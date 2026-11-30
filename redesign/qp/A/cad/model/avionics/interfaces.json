@@ -25,9 +25,9 @@
    "mass_g": 28.0,
    "material": "PCB",
    "cg_xyz_m": [
-    0.0472,
-    -0.075,
-    0.0178
+    0.0475,
+    -0.0726,
+    0.0181
    ],
    "make_or_buy": "buy",
    "electrical": "bus",
@@ -420,6 +420,8 @@
   "E-HRN-09",
   "E-HRN-10",
   "E-HRN-11",
+  "E-HRN-12",
+  "E-HRN-15",
   "E-PRP-13"
  ]
 }

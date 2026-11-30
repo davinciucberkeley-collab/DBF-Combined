@@ -19,7 +19,8 @@ Predicted = basic x 1.1174 + 0.032 x 1.47 (CALC-A-MASS-PRED, T083b_report.md s4.
 FE model inputs (all from the CAD part table, g): wing_g 308.64, avionics_g 175.50, centre_extra_g 83.98, pack_g 295.70, hub_extra_g 59.12, motor_g 101.72, foot_pad_m 5.00, root_g 32.24; bridge_yv 0.285 (STRUT_E y), x_hub -78.0 mm, x_fin 294 mm, fin tube foam 3 mm + tape 55 g/m2 carried from the iteration-3 setup (EST).
 
 ## 2. C1 loads (hand calculation; limit unless marked; ult = 1.5 x limit; mass 1.8796 kg)
-Vs 13.51 m/s (CLmax 0.75 EST), VA = Vs sqrt(3.4) = 24.9, VC 17, VD 24 (D-186). a = 3.74/rad, mu_g 15.2, Kg 0.653.
+Vs 13.51 m/s (CLmax 0.75 EST), VA = Vs sqrt(3.4) = 24.9, VC 17, VD 24 (D-186).
+**AM-071 note (AM-070 audit m-5, 2026-11-29):** the project basis is Vs 13.65 m/s (rho 1.20, D-246) and cruise VC 18 m/s (D-255). Effect on this table: VA = 13.65 x sqrt(3.4) = 25.2 m/s (still above VD 24, so the manoeuvre case stays bounded by VD); the 8 m/s gust at VC 18 gives n = 1 + 3.42 - 1 scaled by 18 / 17 = 3.62, still stall-limited at 18 m/s ((18 / 13.65)^2 = 1.74); the VD 24 cases and every margin below are unchanged (they use VD, n 3.4 and the 1.8796 kg mass). Not re-run. a = 3.74/rad, mu_g 15.2, Kg 0.653.
 | Case | n | Note |
 |---|---|---|
 | Gust U 8 m/s at VC | 3.42 -> stall-limited 1.58 | wing cannot make the gust n at 17 m/s |

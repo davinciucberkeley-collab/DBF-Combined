@@ -121,7 +121,7 @@ def main():
     A('')
     A('**Tools to have on the bench** (BOM G02 lists 0.1 g scale, caliper, IR thermometer, load cell; the rest is `EST`, not in BOM-A): 0.1 g scale (G02), caliper (G02), 1 m steel rule, tube cutter or fine saw, sandpaper, hex keys 1.5 / 2 mm, small screwdrivers, pliers, Z-bend pliers, tweezers, servo tester, multimeter (Jacobs EL), heat gun (Jacobs EL), mixing cups, gloves, IPA, masking and packing tape, 48 mm tape.')
     A('')
-    A('**Consumables from BOM-A:** foam, tape, glue R01; CF tubes R02 (16x14), R08 (12x10 x 3), R09 (14x12), R10 (6x4.5); PETG R03; epoxy (local) and fasteners, hinge tape R05; thin and gap-filling CA R07; threadlocker W06; wire, XT60 and heat-shrink W05; 20 AWG wire W07; silicone sheet W09; lead sheet R11; silicone fluid R12; silicone cord and O-rings R13.')
+    A('**Consumables from BOM-A:** foam, tape, glue R01; CF tubes R02 (16x14), R08 (12x10 x 3), R09 (14x12), R10 (8x6); PETG R03; epoxy (local) and fasteners, hinge tape R05; thin and gap-filling CA R07; threadlocker W06; heat-shrink W05; 18 AWG ETFE wire W07; XT90 pigtails W10; 12 AWG wire W11; silicone sheet W09; lead sheet R11; silicone fluid R12; silicone cord and O-rings R13.')
     A('')
     A('**Safety, for the whole build:**')
     A('')

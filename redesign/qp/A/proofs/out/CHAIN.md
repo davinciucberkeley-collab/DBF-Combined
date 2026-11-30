@@ -6,44 +6,46 @@ Parameter files: `redesign/qp/A/params-A.json`
 
 > **BUILD FAILED** — the numbers below may be stale:
 
-> - STRICT A-P1: CL-A-MASS-GATE-ROOM: FAILS: margin -27.9% (1.881 kg vs <= 1.47 kg)
-> - STRICT A-D3: CL-A-MASS-PRED: FAILS: margin -27.9% (1.881 kg vs <= 1.47 kg)
+> - STRICT A-D2: CL-A-CRUISE-NEED is UNVERIFIED
+> - STRICT A-P1: CL-A-MASS-GATE-ROOM: FAILS: margin -30.5% (1.918 kg vs <= 1.47 kg)
+> - STRICT A-D3: CL-A-MASS-PRED: FAILS: margin -30.5% (1.918 kg vs <= 1.47 kg)
 > - STRICT A-P10: CL-A-VIB-IN-BAND: FAILS: margin -3 abs (3 vs <= 0)
 > - STRICT A-P13: CL-A-FLUTTER-ELEVON-NOM is UNVERIFIED
-> - STRICT CL-A-MASS-PRED: FAILS: margin -27.9% (1.881 kg vs <= 1.47 kg)
-> - STRICT CL-A-MASS-GATE-ROOM: FAILS: margin -27.9% (1.881 kg vs <= 1.47 kg)
-> - STRICT CL-A-CUTS-REQUIRED: FAILS: margin -883.5% (409.1 g vs <= 41.6 g)
+> - STRICT CL-A-MASS-PRED: FAILS: margin -30.5% (1.918 kg vs <= 1.47 kg)
+> - STRICT CL-A-MASS-GATE-ROOM: FAILS: margin -30.5% (1.918 kg vs <= 1.47 kg)
+> - STRICT CL-A-CUTS-REQUIRED: FAILS: margin -964.5% (442.8 g vs <= 41.6 g)
+> - STRICT CL-A-CRUISE-AVAIL: FAILS: margin -3.7% (194.2 s vs >= 201.6 s)
 > - STRICT CL-A-VIB-IN-BAND: FAILS: margin -3 abs (3 vs <= 0)
 > - STRICT CL-A-VIB-FC: FAILS: margin -524.0% (187.2 m/s2 vs <= 30 m/s2)
 > - STRICT CL-A-VIB-GM: FAILS: margin -43.5% (1.13 vs >= 2)
 > - STRICT CL-A-HORN-RIB-FOAM-HOLD: FAILS: margin -420.5% (446.6 kPa vs <= 85.8 kPa)
-> - STRICT CL-A-HORN-RIB-FOAM-STALL: FAILS: margin -903.4% (860.9 kPa vs <= 85.8 kPa)
+> - STRICT CL-A-HORN-RIB-FOAM-STALL: FAILS: margin -1012.0% (954.1 kPa vs <= 85.8 kPa)
 > - STRICT CL-A-ELEVON-TORSION-FOAM: FAILS: margin -507.8% (521.5 kPa vs <= 85.8 kPa)
-> - STRICT CL-A-HORN-BEARING-STALL: FAILS: margin -83.2% (36.65 MPa vs <= 20 MPa)
+> - STRICT CL-A-HORN-BEARING-STALL: FAILS: margin -103.1% (40.62 MPa vs <= 20 MPa)
 > - STRICT CL-A-LINKAGE-FREEPLAY: FAILS: margin -28.0% (1.28 deg vs <= 1 deg)
 > - STRICT CL-A-VIB-GM-SHIFT: FAILS: margin -47.5% (1.05 vs >= 2)
 
 | Requirement | Status | Claims | Smallest margin |
 |---|---|---|---|
-| [A-D2](#a-d2) Mission: 3.0 min hover, 3.41 min cruise at 17 m/s | **UNVERIFIED** | 2 | +4% |
-| [A-D3](#a-d3) Design target <= 1.470 kg; structure <= 494 g | **UNVERIFIED** **FAILS** | 4 | -883% |
+| [A-D2](#a-d2) Mission: 3.0 min hover, 3.41 min cruise at 17 m/s | **UNVERIFIED** **FAILS** | 2 | -4% |
+| [A-D3](#a-d3) Design target <= 1.470 kg; structure <= 494 g | **UNVERIFIED** **FAILS** | 3 | -964% |
 | [A-D8](#a-d8) First tethered hover by 2027-02-18 | **UNVERIFIED** | 2 | — |
-| [A-P1](#a-p1) Mass gate 1.47 kg and T/W at the gate | **UNVERIFIED** **FAILS** | 3 | -28% |
+| [A-P1](#a-p1) Mass gate 1.47 kg and T/W at the gate | **UNVERIFIED** **FAILS** | 3 | -30% |
 | [A-P10](#a-p10) Vibration rule D-185 | **UNVERIFIED** **FAILS** | 8 | -524%; 1 below a limit of 0 |
 | [A-P11](#a-p11) Cruise control authority | **UNVERIFIED** | 7 | +2% |
-| [A-P13](#a-p13) Loads and flutter (G8) | **UNVERIFIED** **FAILS** | 46 | -903% |
+| [A-P13](#a-p13) Loads and flutter (G8) | **UNVERIFIED** **FAILS** | 45 | -1012% |
 | [A-P15](#a-p15) Directional stability | **UNVERIFIED** | 1 | +597% |
-| [A-P16](#a-p16) Motor and ESC current | **UNVERIFIED** | 2 | +25% |
-| [A-P2](#a-p2) Hover T/W >= 2.0 fresh, >= 1.6 worst pack state | **UNVERIFIED** | 4 | +35% |
+| [A-P16](#a-p16) Motor and ESC current | **UNVERIFIED** | 3 | +1% |
+| [A-P2](#a-p2) Hover T/W >= 2.0 fresh, >= 1.6 worst pack state | **UNVERIFIED** | 4 | +18% |
 | [A-P24](#a-p24) Fence and run-out | **UNVERIFIED** | 1 | +6% |
-| [A-P3](#a-p3) Transition window >= +-5 % | **UNVERIFIED** | 3 | +17% |
-| [A-P4](#a-p4) CG band, static margin, lateral CG | **UNVERIFIED** | 6 | +11% |
+| [A-P3](#a-p3) Transition window >= +-5 % | **UNVERIFIED** | 3 | +3% |
+| [A-P4](#a-p4) CG band, static margin, lateral CG | **UNVERIFIED** | 6 | +6% |
 | [A-P5](#a-p5) Pack retained at 12 g crash | **CHECKED** | 1 | — |
-| [A-P6](#a-p6) Stall: 1.3 Vs below cruise | **UNVERIFIED** | 2 | +1% |
+| [A-P6](#a-p6) Stall: 1.3 Vs below cruise | **UNVERIFIED** | 2 | +0% |
 | [A-P7](#a-p7) Hover yaw authority >= 0.35 N m | **UNVERIFIED** | 3 | +4% |
 | [A-P8](#a-p8) Wind limits | **CHECKED** | 3 | +29% |
 | [A-P9](#a-p9) Fin-tip landing tip-over >= 30 deg | **CHECKED** | 1 | +3% |
-| [A-U1](#a-u1) Total spend and the G7 gate | **UNVERIFIED** | 3 | +3% |
+| [A-U1](#a-u1) Total spend and the G7 gate | **UNVERIFIED** | 3 | +0% |
 | [A-U2](#a-u2) Built and flight-tested by 2027-04-30 | **UNVERIFIED** | 1 | — |
 | [A-U3](#a-u3) Packed aircraft fits one car trunk | **UNVERIFIED** | 1 | +0% |
 | [A-U4](#a-u4) 3-D gates pass (interference + swept insertion checks) | **CHECKED** | 6 | +0% |
@@ -51,7 +53,7 @@ Parameter files: `redesign/qp/A/params-A.json`
 
 ## A-D2
 
-**Mission: 3.0 min hover, 3.41 min cruise at 17 m/s** — 3.0 min hover mode incl. 40 s go-around, cruise 3.41 min at 17 m/s (requirement 3.5 min), 20 % reserve; cruise to BATT_LOW lasts longer than the mission needs — **UNVERIFIED**  
+**Mission: 3.0 min hover, 3.41 min cruise at 17 m/s** — 3.0 min hover mode incl. 40 s go-around, cruise 3.41 min at 17 m/s (requirement 3.5 min), 20 % reserve; cruise to BATT_LOW lasts longer than the mission needs — **UNVERIFIED** **FAILS**  
 Defined in: qp/A/REQUIREMENTS-A.md#a-d2
 
 - claim **CL-A-CRUISE-NEED** Cruise time the mission needs (300 m reference lap) = **201.6 s** (limit <= 210 s, margin +4%) — **UNVERIFIED**
@@ -75,7 +77,10 @@ Defined in: qp/A/REQUIREMENTS-A.md#a-d2
       - `SRC-A-MISSION` (see above)
     - `runin` ← param `P:mission.runin_laps` = 0.5 — **CHECKED**
       - `SRC-A-MISSION` (see above)
-- claim **CL-A-CRUISE-AVAIL** Cruise time to BATT_LOW at the predicted mass = **208.6 s** (limit >= 201.6 s, margin +4%) — **UNVERIFIED**
+- claim **CL-A-CRUISE-AVAIL** Cruise time to BATT_LOW at the predicted mass = **194.2 s** (limit >= 201.6 s, margin -4%) — **UNVERIFIED** **FAILS**
+  - ⚠ FAILS: margin -3.7% (194.2 s vs >= 201.6 s)
+  - ⚠ uses P:prop.apc_table, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: prop_a.py T: APC 9x4.5MR static rows (apcprop.com PER3_9x45MR.dat, read 2026-11-14 per prop_a.py), rho 1.225, V = 0; AM-071 (audit M-3): the 13,000 / 14,000 rows are the 12,000 row extended at constant CT / CP (EST), so the one-motor case no longer clamps at the table edge)
+  - ⚠ uses P:prop.rm_ohm, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: AM-071 (audit M-4): effective motor resistance = winding 89 mohm (SunnySky X2216 V3 880KV page, read 2026-11-21) + two phase-lead extensions in series, 2 x 0.419 m mean (EXPOSED-WIRING.md E-HRN-02..05 0.502-0.537 m minus the 0.10 m stock lead) x 20.4 mohm/m (M22759/32-18, 6.23 ohm / 1000 ft, AM-071 vendor scout) = 17.1 mohm; was 0.089 (leads not modelled))
   - ⚠ uses P:prop.i0_a, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: prop_a.py I0 (T-083): SunnySky page 0.5 A at 10 V (read 2026-11-21); used at all voltages (EST); bench step M1 measures it)
   - ⚠ uses P:prop.derate, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: prop_a.py DER: BOARD R3 derate, real thrust = 0.93 x APC table; a guess until bench M1)
   - ⚠ uses P:prop.esc_eff, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: prop_a.py hover: input power = V I / 0.98)
@@ -87,14 +92,16 @@ Defined in: qp/A/REQUIREMENTS-A.md#a-d2
   - ⚠ uses P:mission.trans_exp, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: Etr scales as (m / 1.37)^1.5)
   - ⚠ uses P:mission.cruise_exp, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: Pcruise scales as (m / 1.37)^0.58)
   - ⚠ uses CL-A-CRUISE-NEED, which is UNVERIFIED
-  - how to verify: Log a full-mission flight with power module (F06): BATT_LOW remaining >= 644 mAh of 2300 at the end; MISSION.md s4 energy table; power constants are EST (eta_p 0.26 x 0.76).
+  - how to verify: AM-075 / D-263: carried as a FAIL decided in flight: TP-1 bench derate (the model uses 0.93 EST), then a logged full-mission flight (FC current sensor, D-262): cruise to BATT_LOW >= 201.6 s on the 300 m reference lap (the flown 150 m course needs about 143 s); BATT_LOW at 790 mAh left of 2800; MISSION.md s4 energy table; power constants are EST (eta_p 0.26 x 0.76).
   - parts: PWR-001, PRP-003
   - calc `CALC-A-ENDURANCE` `redesign/qp/A/proofs/claims_a1_flight.py::endurance()`: `t = (E_usable - E_hover - E_trans - E_climb) / P_cruise; E_usable = Ah x V x 0.90 x 0.80; hover and cruise power from the prop model and the (m / 1.37) scalings` — **CHECKED**
-    - `apc_table` ← param `P:prop.apc_table` = table (8 rows) rpm, N, W — **CHECKED**
+    - `apc_table` ← param `P:prop.apc_table` = table (10 rows) rpm, N, W — **UNVERIFIED**
+      - ⚠ marked UNVERIFIED in redesign/qp/A/params-A.json: prop_a.py T: APC 9x4.5MR static rows (apcprop.com PER3_9x45MR.dat, read 2026-11-14 per prop_a.py), rho 1.225, V = 0; AM-071 (audit M-3): the 13,000 / 14,000 rows are the 12,000 row extended at constant CT / CP (EST), so the one-motor case no longer clamps at the table edge
       - source `SRC-A-PROPA` [prop_a.py (APC 9x4.5MR + MN2212 model)](redesign/qp/A/prop_a.py), static rows of apcprop.com PER3_9x45MR.dat (read 2026-11-14 by the file's author), T-Motor MN2212 page Kv / Rm; I0, pack R and the 0.93 derate are estimates, checked 2026-11-15 — **CHECKED**
     - `kv` ← param `P:prop.kv` = 880 rpm/V — **CHECKED**
       - `SRC-A-PROPA` (see above)
-    - `rm_ohm` ← param `P:prop.rm_ohm` = 0.089 ohm — **CHECKED**
+    - `rm_ohm` ← param `P:prop.rm_ohm` = 0.106 ohm — **UNVERIFIED**
+      - ⚠ marked UNVERIFIED in redesign/qp/A/params-A.json: AM-071 (audit M-4): effective motor resistance = winding 89 mohm (SunnySky X2216 V3 880KV page, read 2026-11-21) + two phase-lead extensions in series, 2 x 0.419 m mean (EXPOSED-WIRING.md E-HRN-02..05 0.502-0.537 m minus the 0.10 m stock lead) x 20.4 mohm/m (M22759/32-18, 6.23 ohm / 1000 ft, AM-071 vendor scout) = 17.1 mohm; was 0.089 (leads not modelled)
       - `SRC-A-PROPA` (see above)
     - `i0_a` ← param `P:prop.i0_a` = 0.5 A — **UNVERIFIED**
       - ⚠ marked UNVERIFIED in redesign/qp/A/params-A.json: prop_a.py I0 (T-083): SunnySky page 0.5 A at 10 V (read 2026-11-21); used at all voltages (EST); bench step M1 measures it
@@ -113,7 +120,7 @@ Defined in: qp/A/REQUIREMENTS-A.md#a-d2
       - ⚠ marked UNVERIFIED in redesign/qp/A/params-A.json: prop_a.py hover: x 1.10 control margin (MISSION s4)
       - `SRC-A-PROPA` (see above)
     - `g` ← `P:env.g_ms2` (see above)
-    - `m` ← claim **CL-A-MASS-PRED** Predicted take-off mass (CAD basic x growth + overrun) = **1.881 kg** (limit <= 1.47 kg, margin -28%) — **UNVERIFIED** **FAILS** — chain under [A-D3](#a-d3)
+    - `m` ← claim **CL-A-MASS-PRED** Predicted take-off mass (CAD basic x growth + overrun) = **1.918 kg** (limit <= 1.47 kg, margin -30%) — **UNVERIFIED** **FAILS** — chain under [A-D3](#a-d3)
     - `pack_ah` ← param `P:mission.pack_ah` = 2.8 Ah — **CHECKED**
       - `SRC-A-MGATE` (see above)
     - `pack_v` ← param `P:mission.pack_v` = 14.8 V — **CHECKED**
@@ -148,15 +155,15 @@ Defined in: qp/A/REQUIREMENTS-A.md#a-d2
 **Design target <= 1.470 kg; structure <= 494 g** — Predicted mass incl. growth and overrun <= 1.470 kg (D-208; D-207 1.467; D-205 1.465; D-195 1.46); structure ceiling 494 g (BOARD QP-4 s1) — **UNVERIFIED** **FAILS**  
 Defined in: qp/A/REQUIREMENTS-A.md#a-d3
 
-- claim **CL-A-MASS-PRED** Predicted take-off mass (CAD basic x growth + overrun) = **1.881 kg** (limit <= 1.47 kg, margin -28%) — **UNVERIFIED** **FAILS**
-  - ⚠ FAILS: margin -27.9% (1.881 kg vs <= 1.47 kg)
+- claim **CL-A-MASS-PRED** Predicted take-off mass (CAD basic x growth + overrun) = **1.918 kg** (limit <= 1.47 kg, margin -30%) — **UNVERIFIED** **FAILS**
+  - ⚠ FAILS: margin -30.5% (1.918 kg vs <= 1.47 kg)
   - ⚠ uses P:mass.growth_factor, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: MASS-GATE s7: predicted = basic x 1.1174 + 48 g (growth by maturity, ASM-A3-MGA))
   - ⚠ uses P:mass.overrun_frac, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: MASS-GATE s4: build overrun 3.2 % of the gate (K09-L ratio 84 / 2,600), 48 g)
   - how to verify: Weigh-in (T-A-WEIGH): weigh foam, printed parts and epoxy first, then the aircraft with pack; predicted 1.881 kg EST at D-240 (CAD basic 1,641.0 g x growth + overrun, MASS-GATE.md; 1,423.9 g was the MASS-GATE s7 value at D-195).
   - parts: WNG-001, WNG-002, PWR-001, CGE-001, FIN-001-R, FIN-001-L
   - test `T-A-WEIGH` Weigh-in: foam block, printed parts, epoxy joint, lead strip, one servo, then the aircraft (planned) — **PROPOSED**
   - calc `CALC-A-MASS-PRED` `redesign/qp/A/proofs/claims_a1_flight.py::mass_pred()`: `m = basic_CAD x growth_factor + overrun_frac x gate   (MASS-GATE s7)` — **CHECKED**
-    - `basic` ← param `P:mass.basic_cad_kg` = 1.641 kg — **CHECKED**
+    - `basic` ← param `P:mass.basic_cad_kg` = 1.675 kg — **CHECKED**
       - source `SRC-A-CADMASS` [CAD mass and CG (sitl/cad_mass.json)](redesign/qp/A/sitl/cad_mass.json), mass_basic_kg, cg_x_m, cg_y_m (regenerated by FIXES2, 2026-11-15), checked 2026-11-15 — **CHECKED**
     - `gf` ← param `P:mass.growth_factor` = 1.117 — **UNVERIFIED**
       - ⚠ marked UNVERIFIED in redesign/qp/A/params-A.json: MASS-GATE s7: predicted = basic x 1.1174 + 48 g (growth by maturity, ASM-A3-MGA)
@@ -168,19 +175,8 @@ Defined in: qp/A/REQUIREMENTS-A.md#a-d3
       - source `SRC-A-REQ` [Concept A requirements (REQUIREMENTS-A.md)](redesign/qp/A/REQUIREMENTS-A.md), limits of A-U1 ... A-D12; status PROPOSED, owner A2, checked 2026-11-15 — **CHECKED**
   - param `P:req.mass_target_kg` = 1.47 kg — **CHECKED**
     - `SRC-A-REQ` (see above)
-- claim **CL-A-MASS-ITEM** Predicted mass, itemised growth by maturity (cross-check) = **1.447 kg** (limit <= 1.47 kg, margin +2%) — **UNVERIFIED**
-  - ⚠ uses P:mass.itemised_g_growth, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: mission_gate_a.py `items` (D-195, cage +3.6 g D-196 hub walls; D-198: bay cover, bottom-up harness, cup collars; D-199: raceways, hub conduits, shorter phase extensions, 20 mm strap, drawn pad; CAD 2026-11-15): [basic g, growth fraction by maturity]: wing, fins + feet, motors, props, adapters + spinner nuts (CALC 10 %), ESC, pack, strap, avionics + harness, servos, cage, hardware)
-  - ⚠ uses P:mass.overrun_frac, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: MASS-GATE s4: build overrun 3.2 % of the gate (K09-L ratio 84 / 2,600), 48 g)
-  - how to verify: python -I qp/A/mission_gate_a.py prints the itemised roll-up (1,449 g at D-195, superseded; MASS-GATE.md has the current tally); both methods must stay <= 1.470 kg (D-208).
-  - calc `CALC-A-MASS-ITEM` `redesign/qp/A/proofs/claims_a1_flight.py::mass_itemised()`: `m = (sum of item g x (1 + maturity growth) + overrun) / 1000   (mission_gate_a.py items)` — **CHECKED**
-    - `items` ← param `P:mass.itemised_g_growth` = table (12 rows) g, fraction — **UNVERIFIED**
-      - ⚠ marked UNVERIFIED in redesign/qp/A/params-A.json: mission_gate_a.py `items` (D-195, cage +3.6 g D-196 hub walls; D-198: bay cover, bottom-up harness, cup collars; D-199: raceways, hub conduits, shorter phase extensions, 20 mm strap, drawn pad; CAD 2026-11-15): [basic g, growth fraction by maturity]: wing, fins + feet, motors, props, adapters + spinner nuts (CALC 10 %), ESC, pack, strap, avionics + harness, servos, cage, hardware
-      - source `SRC-A-MGATE` [mission_gate_a.py (mission and mass-gate arithmetic)](redesign/qp/A/mission_gate_a.py), items list, stall, T/W, energy and cruise-to-BATT_LOW lines, checked 2026-11-15 — **CHECKED**
-    - `over` ← `P:mass.overrun_frac` (see above)
-    - `gate` ← `P:req.mass_gate_kg` (see above)
-  - `P:req.mass_target_kg` (see above)
-- claim **CL-A-CUTS-REQUIRED** EST cuts that must be real for <= 1.470 kg = **409.1 g** (limit <= 41.6 g, margin -883%) — **UNVERIFIED** **FAILS**
-  - ⚠ FAILS: margin -883.5% (409.1 g vs <= 41.6 g)
+- claim **CL-A-CUTS-REQUIRED** EST cuts that must be real for <= 1.470 kg = **442.8 g** (limit <= 41.6 g, margin -964%) — **UNVERIFIED** **FAILS**
+  - ⚠ FAILS: margin -964.5% (442.8 g vs <= 41.6 g)
   - ⚠ uses ASM-A-CUTS, which is UNVERIFIED (assumption marked UNVERIFIED by its author)
   - ⚠ uses P:mass.est_cuts_g, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: FIXES2 s5, s7: 41.6 g of EST cuts already in the CAD basic mass (foam 16.6, printed 18.0, hardware 7.0))
   - ⚠ uses CL-A-MASS-PRED, which is UNVERIFIED
@@ -268,14 +264,14 @@ Defined in: qp/A/REQUIREMENTS-A.md#a-d8
 **Mass gate 1.47 kg and T/W at the gate** — As-built mass <= 1.47 kg; at the gate T/W fresh >= 2.0 and sag >= 1.6 with Q_M_SPIN_MAX 0.90 — **UNVERIFIED** **FAILS**  
 Defined in: qp/A/REQUIREMENTS-A.md#a-p1
 
-- claim **CL-A-MASS-GATE-ROOM** Predicted mass against the 1.47 kg gate = **1.881 kg** (limit <= 1.47 kg, margin -28%) — **UNVERIFIED** **FAILS**
-  - ⚠ FAILS: margin -27.9% (1.881 kg vs <= 1.47 kg)
+- claim **CL-A-MASS-GATE-ROOM** Predicted mass against the 1.47 kg gate = **1.918 kg** (limit <= 1.47 kg, margin -30%) — **UNVERIFIED** **FAILS**
+  - ⚠ FAILS: margin -30.5% (1.918 kg vs <= 1.47 kg)
   - ⚠ uses P:mass.growth_factor, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: MASS-GATE s7: predicted = basic x 1.1174 + 48 g (growth by maturity, ASM-A3-MGA))
   - ⚠ uses P:mass.overrun_frac, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: MASS-GATE s4: build overrun 3.2 % of the gate (K09-L ratio 84 / 2,600), 48 g)
   - how to verify: As-built weigh-in <= 1.47 kg (D-190, MASS-GATE s8); the +-5 % window holds to 1.478 kg.
   - test `T-A-WEIGH` Weigh-in: foam block, printed parts, epoxy joint, lead strip, one servo, then the aircraft (planned) — **PROPOSED**
   - calc `CALC-A-MASS-PRED` `redesign/qp/A/proofs/claims_a1_flight.py::mass_pred()`: `m = basic_CAD x growth_factor + overrun_frac x gate   (MASS-GATE s7)` — **CHECKED**
-    - `basic` ← param `P:mass.basic_cad_kg` = 1.641 kg — **CHECKED**
+    - `basic` ← param `P:mass.basic_cad_kg` = 1.675 kg — **CHECKED**
       - source `SRC-A-CADMASS` [CAD mass and CG (sitl/cad_mass.json)](redesign/qp/A/sitl/cad_mass.json), mass_basic_kg, cg_x_m, cg_y_m (regenerated by FIXES2, 2026-11-15), checked 2026-11-15 — **CHECKED**
     - `gf` ← param `P:mass.growth_factor` = 1.117 — **UNVERIFIED**
       - ⚠ marked UNVERIFIED in redesign/qp/A/params-A.json: MASS-GATE s7: predicted = basic x 1.1174 + 48 g (growth by maturity, ASM-A3-MGA)
@@ -286,21 +282,25 @@ Defined in: qp/A/REQUIREMENTS-A.md#a-p1
     - `gate` ← param `P:req.mass_gate_kg` = 1.47 kg — **CHECKED**
       - source `SRC-A-REQ` [Concept A requirements (REQUIREMENTS-A.md)](redesign/qp/A/REQUIREMENTS-A.md), limits of A-U1 ... A-D12; status PROPOSED, owner A2, checked 2026-11-15 — **CHECKED**
   - `P:req.mass_gate_kg` (see above)
-- claim **CL-A-TW-FRESH-GATE** Hover T/W fresh at the 1.47 kg gate (0.90 cap) = **3.471** (limit >= 2, margin +74%) — **UNVERIFIED**
+- claim **CL-A-TW-FRESH-GATE** Hover T/W fresh at the 1.47 kg gate (spin cap) = **3.105** (limit >= 2, margin +55%) — **UNVERIFIED**
+  - ⚠ uses P:prop.apc_table, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: prop_a.py T: APC 9x4.5MR static rows (apcprop.com PER3_9x45MR.dat, read 2026-11-14 per prop_a.py), rho 1.225, V = 0; AM-071 (audit M-3): the 13,000 / 14,000 rows are the 12,000 row extended at constant CT / CP (EST), so the one-motor case no longer clamps at the table edge)
+  - ⚠ uses P:prop.rm_ohm, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: AM-071 (audit M-4): effective motor resistance = winding 89 mohm (SunnySky X2216 V3 880KV page, read 2026-11-21) + two phase-lead extensions in series, 2 x 0.419 m mean (EXPOSED-WIRING.md E-HRN-02..05 0.502-0.537 m minus the 0.10 m stock lead) x 20.4 mohm/m (M22759/32-18, 6.23 ohm / 1000 ft, AM-071 vendor scout) = 17.1 mohm; was 0.089 (leads not modelled))
   - ⚠ uses P:prop.i0_a, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: prop_a.py I0 (T-083): SunnySky page 0.5 A at 10 V (read 2026-11-21); used at all voltages (EST); bench step M1 measures it)
   - ⚠ uses P:prop.rp_ohm, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: prop_a.py rp: pack resistance 30 mohm EST (SIZING-A))
   - ⚠ uses P:prop.derate, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: prop_a.py DER: BOARD R3 derate, real thrust = 0.93 x APC table; a guess until bench M1)
   - ⚠ uses P:prop.hot_sag, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: mission_gate_a.py: hot x0.97 on the sag case)
-  - ⚠ uses P:prop.spin_cap, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: T-083: fresh duty at which the four X2216 draw Q_M_BAT_CURR_MAX 72 A (T083_data/t083_packcap.py, 1.912 kg); the X2216 needs no motor-current cap (spin_cap.lua table = 1.0); was A.param Q_M_SPIN_MAX 0.90)
-  - how to verify: Bench thrust stand (M1): fresh >= 780 gf and sag >= 624 gf per motor with the 0.90 cap (bench_analysis.py); model uses APC static data x 0.93 derate (a guess until M1).
+  - ⚠ uses P:prop.spin_cap, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: AM-071 (audit M-3): A.param Q_M_SPIN_MAX 0.94 holds one saturated motor on a fresh pack at or below the APC MR limit 105,000 / 9 in = 11,667 rpm (apcprop.com rpm limits, read 2026-11-29 by the AM-070 audit; CL-A-PROP-RPM); was 0.993 (the duty at which four motors reach Q_M_BAT_CURR_MAX 72 A, T-083))
+  - how to verify: Bench thrust stand (M1): per-motor thrust at the 0.94 spin cap on a fresh and a sagged pack (bench_analysis.py); model uses APC static data x 0.93 derate (a guess until M1).
   - parts: PRP-001-UR, PRP-001-UL, PRP-001-LR, PRP-001-LL, PRP-002-UR, PRP-002-UL, PRP-002-LR, PRP-002-LL
   - test `T-A-BENCH-THRUST` Bench thrust stand, one MN2212 + APC 9x4.5MR (M1) (planned) — **PROPOSED**
   - calc `CALC-A-TW-GATE` `redesign/qp/A/proofs/claims_a1_flight.py::tw_at()`: `T/W = 4 T(duty) cos(cant) x derate x hot / (m g), prop_a.py model; window = (0.80 TWsag - 1.33)/(0.80 TWsag + 1.33)` — **CHECKED**
-    - `apc_table` ← param `P:prop.apc_table` = table (8 rows) rpm, N, W — **CHECKED**
+    - `apc_table` ← param `P:prop.apc_table` = table (10 rows) rpm, N, W — **UNVERIFIED**
+      - ⚠ marked UNVERIFIED in redesign/qp/A/params-A.json: prop_a.py T: APC 9x4.5MR static rows (apcprop.com PER3_9x45MR.dat, read 2026-11-14 per prop_a.py), rho 1.225, V = 0; AM-071 (audit M-3): the 13,000 / 14,000 rows are the 12,000 row extended at constant CT / CP (EST), so the one-motor case no longer clamps at the table edge
       - source `SRC-A-PROPA` [prop_a.py (APC 9x4.5MR + MN2212 model)](redesign/qp/A/prop_a.py), static rows of apcprop.com PER3_9x45MR.dat (read 2026-11-14 by the file's author), T-Motor MN2212 page Kv / Rm; I0, pack R and the 0.93 derate are estimates, checked 2026-11-15 — **CHECKED**
     - `kv` ← param `P:prop.kv` = 880 rpm/V — **CHECKED**
       - `SRC-A-PROPA` (see above)
-    - `rm_ohm` ← param `P:prop.rm_ohm` = 0.089 ohm — **CHECKED**
+    - `rm_ohm` ← param `P:prop.rm_ohm` = 0.106 ohm — **UNVERIFIED**
+      - ⚠ marked UNVERIFIED in redesign/qp/A/params-A.json: AM-071 (audit M-4): effective motor resistance = winding 89 mohm (SunnySky X2216 V3 880KV page, read 2026-11-21) + two phase-lead extensions in series, 2 x 0.419 m mean (EXPOSED-WIRING.md E-HRN-02..05 0.502-0.537 m minus the 0.10 m stock lead) x 20.4 mohm/m (M22759/32-18, 6.23 ohm / 1000 ft, AM-071 vendor scout) = 17.1 mohm; was 0.089 (leads not modelled)
       - `SRC-A-PROPA` (see above)
     - `i0_a` ← param `P:prop.i0_a` = 0.5 A — **UNVERIFIED**
       - ⚠ marked UNVERIFIED in redesign/qp/A/params-A.json: prop_a.py I0 (T-083): SunnySky page 0.5 A at 10 V (read 2026-11-21); used at all voltages (EST); bench step M1 measures it
@@ -318,8 +318,8 @@ Defined in: qp/A/REQUIREMENTS-A.md#a-p1
     - `hot_sag` ← param `P:prop.hot_sag` = 0.97 — **UNVERIFIED**
       - ⚠ marked UNVERIFIED in redesign/qp/A/params-A.json: mission_gate_a.py: hot x0.97 on the sag case
       - source `SRC-A-MGATE` [mission_gate_a.py (mission and mass-gate arithmetic)](redesign/qp/A/mission_gate_a.py), items list, stall, T/W, energy and cruise-to-BATT_LOW lines, checked 2026-11-15 — **CHECKED**
-    - `spin_cap` ← param `P:prop.spin_cap` = 0.993 — **UNVERIFIED**
-      - ⚠ marked UNVERIFIED in redesign/qp/A/params-A.json: T-083: fresh duty at which the four X2216 draw Q_M_BAT_CURR_MAX 72 A (T083_data/t083_packcap.py, 1.912 kg); the X2216 needs no motor-current cap (spin_cap.lua table = 1.0); was A.param Q_M_SPIN_MAX 0.90
+    - `spin_cap` ← param `P:prop.spin_cap` = 0.94 — **UNVERIFIED**
+      - ⚠ marked UNVERIFIED in redesign/qp/A/params-A.json: AM-071 (audit M-3): A.param Q_M_SPIN_MAX 0.94 holds one saturated motor on a fresh pack at or below the APC MR limit 105,000 / 9 in = 11,667 rpm (apcprop.com rpm limits, read 2026-11-29 by the AM-070 audit; CL-A-PROP-RPM); was 0.993 (the duty at which four motors reach Q_M_BAT_CURR_MAX 72 A, T-083)
       - `SRC-A-PROPA` (see above)
     - `v_fresh` ← param `P:prop.v_fresh` = 16.8 V — **CHECKED**
       - `SRC-A-PROPA` (see above)
@@ -334,13 +334,15 @@ Defined in: qp/A/REQUIREMENTS-A.md#a-p1
     - `m` ← `P:req.mass_gate_kg` (see above)
   - param `P:req.tw_fresh_min` = 2 — **CHECKED**
     - `SRC-A-REQ` (see above)
-- claim **CL-A-TW-SAG-GATE** Hover T/W sagged pack at the 1.47 kg gate (0.90 cap) = **2.753** (limit >= 1.6, margin +72%) — **UNVERIFIED**
+- claim **CL-A-TW-SAG-GATE** Hover T/W sagged pack at the 1.47 kg gate (spin cap) = **2.463** (limit >= 1.6, margin +54%) — **UNVERIFIED**
+  - ⚠ uses P:prop.apc_table, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: prop_a.py T: APC 9x4.5MR static rows (apcprop.com PER3_9x45MR.dat, read 2026-11-14 per prop_a.py), rho 1.225, V = 0; AM-071 (audit M-3): the 13,000 / 14,000 rows are the 12,000 row extended at constant CT / CP (EST), so the one-motor case no longer clamps at the table edge)
+  - ⚠ uses P:prop.rm_ohm, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: AM-071 (audit M-4): effective motor resistance = winding 89 mohm (SunnySky X2216 V3 880KV page, read 2026-11-21) + two phase-lead extensions in series, 2 x 0.419 m mean (EXPOSED-WIRING.md E-HRN-02..05 0.502-0.537 m minus the 0.10 m stock lead) x 20.4 mohm/m (M22759/32-18, 6.23 ohm / 1000 ft, AM-071 vendor scout) = 17.1 mohm; was 0.089 (leads not modelled))
   - ⚠ uses P:prop.i0_a, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: prop_a.py I0 (T-083): SunnySky page 0.5 A at 10 V (read 2026-11-21); used at all voltages (EST); bench step M1 measures it)
   - ⚠ uses P:prop.rp_ohm, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: prop_a.py rp: pack resistance 30 mohm EST (SIZING-A))
   - ⚠ uses P:prop.derate, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: prop_a.py DER: BOARD R3 derate, real thrust = 0.93 x APC table; a guess until bench M1)
   - ⚠ uses P:prop.hot_sag, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: mission_gate_a.py: hot x0.97 on the sag case)
-  - ⚠ uses P:prop.spin_cap, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: T-083: fresh duty at which the four X2216 draw Q_M_BAT_CURR_MAX 72 A (T083_data/t083_packcap.py, 1.912 kg); the X2216 needs no motor-current cap (spin_cap.lua table = 1.0); was A.param Q_M_SPIN_MAX 0.90)
-  - how to verify: Bench thrust stand (M1): fresh >= 780 gf and sag >= 624 gf per motor with the 0.90 cap (bench_analysis.py); model uses APC static data x 0.93 derate (a guess until M1).
+  - ⚠ uses P:prop.spin_cap, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: AM-071 (audit M-3): A.param Q_M_SPIN_MAX 0.94 holds one saturated motor on a fresh pack at or below the APC MR limit 105,000 / 9 in = 11,667 rpm (apcprop.com rpm limits, read 2026-11-29 by the AM-070 audit; CL-A-PROP-RPM); was 0.993 (the duty at which four motors reach Q_M_BAT_CURR_MAX 72 A, T-083))
+  - how to verify: Bench thrust stand (M1): per-motor thrust at the 0.94 spin cap on a fresh and a sagged pack (bench_analysis.py); model uses APC static data x 0.93 derate (a guess until M1).
   - parts: PRP-001-UR, PRP-001-UL, PRP-001-LR, PRP-001-LL, PWR-001
   - `T-A-BENCH-THRUST` (see above)
   - `CALC-A-TW-GATE` (see above)
@@ -467,19 +469,19 @@ Defined in: qp/A/REQUIREMENTS-A.md#a-p11
       - source `SRC-A-LINKLOADS` [Elevon linkage strength checks, D-212 rev 3 (linkage_loads_check.json)](redesign/qp/A/mechanism/out/linkage_loads_check.json), hand calculations + 1-D beam-on-foundation FE of the horn rib; stall force 51.0 N quasi-static; factors KP 2.156 hold, 1.4375 stall (printed / bonded), checked 2026-11-15 — **CHECKED**
   - param `P:linkage.servo_speed_margin_min` = 1 — **CHECKED**
     - `SRC-A-LINKLOADS` (see above)
-- claim **CL-A-SERVO-FACTOR** Servo torque factor at 7.2 V, 25 C (ES3054HV) = **1.556** (limit >= 1.5, margin +4%) — **UNVERIFIED**
-  - ⚠ uses P:servo.stall_72_nm, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: FIXES2 s2: ES3054HV at 7.2 V, interpolated from V 6.0 / 8.4 V figures (EST))
+- claim **CL-A-SERVO-FACTOR** Servo torque factor at 8 V, 25 C (ES3054HV) = **1.724** (limit >= 1.5, margin +15%) — **UNVERIFIED**
+  - ⚠ uses P:servo.stall_72_nm, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: AM-071 (audit M-2): ES3054HV at 8.0 V (Kakute H743-Wing Vx jumper 8 V; the board has no 7.2 V setting), linear between 3.4 kgf cm at 6.0 V and 4.7 at 8.4 V (EST); key name kept from the 7.2 V basis (was 0.397))
   - ⚠ uses P:servo.hinge_vd_nm, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: FIXES2 s2: hinge moment at VD, +-20 deg (0.146 x 0.31 / 0.30))
   - ⚠ uses P:servo.preload_nm, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: FIXES2 s2: preload strips, worst T0 + k_s x 21 deg)
   - ⚠ uses P:servo.damper_slew_cold_nm, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: FIXES2 s2: damper at 0 C (EST x 2))
   - ⚠ uses P:servo.arm_mm, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: D-212 rev 2: servo arm hole 8.5 mm (CAD ARM_R; was 12 mm, FIXES2 s1.3); arm hole row of the ES3054HV arm not published)
   - ⚠ uses P:servo.horn_mm, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: D-212 rev 2: horn hole 9.155 mm directly above the hinge axis (CAD HORN_R = ROD_Z - HINGE_Z; was 12.9 mm on the 44 deg line, FIXES2 s1.3))
-  - how to verify: M12: measure the rail under two-servo load (7.2 V jumper set; at 6.0 V the factor is 1.30 and fails); E1 measures the hinge and damper torque.
+  - how to verify: M12: measure the rail under two-servo load (8 V jumper set (AM-071); at 6.0 V the factor is 1.30 and fails); E1 measures the hinge and damper torque.
   - parts: MEC-001-R, MEC-001-L, MEC-002-R, MEC-002-L, MEC-004-R, MEC-004-L
   - test `T-A-SERVO-RAIL` Servo rail voltage under two-servo load (M12) (planned) — **PROPOSED**
   - calc `CALC-A-SERVO` `redesign/qp/A/proofs/claims_a2_struct.py::servo_factors()`: `factor = servo torque / (1.5 x (hinge moment at VD + preload + damper at slew)); cold case with the real arm ratio 9.155 / 8.5 (D-212 rev 2; the gearing of the solved linkage is 0.906 to 0.929, 1 / 1.077 = 0.929); ratio = servo / hinge` — **CHECKED**
-    - `stall_72_nm` ← param `P:servo.stall_72_nm` = 0.397 N m — **UNVERIFIED**
-      - ⚠ marked UNVERIFIED in redesign/qp/A/params-A.json: FIXES2 s2: ES3054HV at 7.2 V, interpolated from V 6.0 / 8.4 V figures (EST)
+    - `stall_72_nm` ← param `P:servo.stall_72_nm` = 0.44 N m — **UNVERIFIED**
+      - ⚠ marked UNVERIFIED in redesign/qp/A/params-A.json: AM-071 (audit M-2): ES3054HV at 8.0 V (Kakute H743-Wing Vx jumper 8 V; the board has no 7.2 V setting), linear between 3.4 kgf cm at 6.0 V and 4.7 at 8.4 V (EST); key name kept from the 7.2 V basis (was 0.397)
       - source `SRC-A-FIXES2` [QP-4 fixes 2 (FIXES2.md, supersedes FIXES where they differ)](redesign/review/QP-4/FIXES2.md), s1 flutter with damper, s2 servo, s3 gates, s6 foam, s7 mass and cost, checked 2026-11-15 — **CHECKED**
     - `hinge_vd_nm` ← param `P:servo.hinge_vd_nm` = 0.151 N m — **UNVERIFIED**
       - ⚠ marked UNVERIFIED in redesign/qp/A/params-A.json: FIXES2 s2: hinge moment at VD, +-20 deg (0.146 x 0.31 / 0.30)
@@ -502,8 +504,8 @@ Defined in: qp/A/REQUIREMENTS-A.md#a-p11
       - `SRC-A-FIXES2` (see above)
   - param `P:req.servo_factor_min` = 1.5 — **CHECKED**
     - `SRC-A-FIXES2` (see above)
-- claim **CL-A-SERVO-COLD** Servo torque factor at 7.2 V, damper at 0 C, real arm ratio = **1.585** (limit >= 1.5, margin +6%) — **UNVERIFIED**
-  - ⚠ uses P:servo.stall_72_nm, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: FIXES2 s2: ES3054HV at 7.2 V, interpolated from V 6.0 / 8.4 V figures (EST))
+- claim **CL-A-SERVO-COLD** Servo torque factor at 8 V, damper at 0 C, real arm ratio = **1.756** (limit >= 1.5, margin +17%) — **UNVERIFIED**
+  - ⚠ uses P:servo.stall_72_nm, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: AM-071 (audit M-2): ES3054HV at 8.0 V (Kakute H743-Wing Vx jumper 8 V; the board has no 7.2 V setting), linear between 3.4 kgf cm at 6.0 V and 4.7 at 8.4 V (EST); key name kept from the 7.2 V basis (was 0.397))
   - ⚠ uses P:servo.hinge_vd_nm, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: FIXES2 s2: hinge moment at VD, +-20 deg (0.146 x 0.31 / 0.30))
   - ⚠ uses P:servo.preload_nm, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: FIXES2 s2: preload strips, worst T0 + k_s x 21 deg)
   - ⚠ uses P:servo.damper_slew_cold_nm, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: FIXES2 s2: damper at 0 C (EST x 2))
@@ -517,14 +519,14 @@ Defined in: qp/A/REQUIREMENTS-A.md#a-p11
     - ⚠ assumption marked UNVERIFIED by its author
   - `CALC-A-SERVO` (see above)
   - `P:req.servo_factor_min` (see above)
-- claim **CL-A-SERVO-RATIO** Servo stall torque over the hinge moment at VD (A-P11 wording) = **2.629** (limit >= 1.5, margin +75%) — **UNVERIFIED**
-  - ⚠ uses P:servo.stall_72_nm, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: FIXES2 s2: ES3054HV at 7.2 V, interpolated from V 6.0 / 8.4 V figures (EST))
+- claim **CL-A-SERVO-RATIO** Servo stall torque over the hinge moment at VD (A-P11 wording) = **2.914** (limit >= 1.5, margin +94%) — **UNVERIFIED**
+  - ⚠ uses P:servo.stall_72_nm, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: AM-071 (audit M-2): ES3054HV at 8.0 V (Kakute H743-Wing Vx jumper 8 V; the board has no 7.2 V setting), linear between 3.4 kgf cm at 6.0 V and 4.7 at 8.4 V (EST); key name kept from the 7.2 V basis (was 0.397))
   - ⚠ uses P:servo.hinge_vd_nm, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: FIXES2 s2: hinge moment at VD, +-20 deg (0.146 x 0.31 / 0.30))
   - ⚠ uses P:servo.preload_nm, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: FIXES2 s2: preload strips, worst T0 + k_s x 21 deg)
   - ⚠ uses P:servo.damper_slew_cold_nm, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: FIXES2 s2: damper at 0 C (EST x 2))
   - ⚠ uses P:servo.arm_mm, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: D-212 rev 2: servo arm hole 8.5 mm (CAD ARM_R; was 12 mm, FIXES2 s1.3); arm hole row of the ES3054HV arm not published)
   - ⚠ uses P:servo.horn_mm, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: D-212 rev 2: horn hole 9.155 mm directly above the hinge axis (CAD HORN_R = ROD_Z - HINGE_Z; was 12.9 mm on the 44 deg line, FIXES2 s1.3))
-  - how to verify: Bench: stall torque of the flight servo at 7.2 V.
+  - how to verify: Bench: stall torque of the flight servo at 8 V.
   - parts: MEC-001-R, MEC-001-L, MEC-002-R, MEC-002-L, MEC-004-R, MEC-004-L
   - `CALC-A-SERVO` (see above)
   - param `P:req.servo_ratio_min` = 1.5 — **CHECKED**
@@ -623,49 +625,37 @@ Defined in: qp/A/REQUIREMENTS-A.md#a-p13
       - source `SRC-A-STRUCT-RUN` [Structures run, T-084 rerun with the X2216 / 1.8796 kg model (structures_run.md)](redesign/qp/A/structures/structures_run.md), s2 C1 loads, s4 modes vs rotor orders, band 94-321 Hz, forced-response sweep; beam FE fe_a.py, checked 2026-11-15 — **CHECKED**
   - param `P:req.n_limit` = 3.4 g — **CHECKED**
     - `SRC-A-REQ` (see above)
-- claim **CL-A-MS-SPAR** Spar 12x10 root bending, MS at 1.5 x n 3.4 = **2.73** (limit >= 0, margin +2.73 abs) — **CHECKED**
+- claim **CL-A-MS-SPAR** Spar 12x10 root bending, MS at 1.5 x n 3.4 = **1.98** (limit >= 0, margin +1.98 abs) — **CHECKED**
   - how to verify: Re-run qp/A/structures/iter2_run.py or arm_cup_checks.py (1.5 x limit, CF corner values kd / nom / hi); coupon test of the thinnest bond and of the motor cup before the wing is cut.
   - parts: WNG-002
-  - calc `CALC-A-MS-SPAR-READ` `redesign/qp/A/proofs/claims_a2_struct.py::read_value()`: `MS = allowable / design stress - 1 from structures/iter2_margins.md or arm_cup_checks.md (stress already carries the factors); read, not re-run` — **CHECKED**
-    - `v` ← param `P:struct.ms_spar` = 2.73 — **CHECKED**
-      - source `SRC-A-ITER2M` [Structures iteration 2 margins (iter2_margins.md)](redesign/qp/A/structures/iter2_margins.md), MS table at 1.5 x limit, checked 2026-11-15 — **CHECKED**
+  - calc `CALC-A-MS-SPAR-READ` `redesign/qp/A/proofs/claims_a2_struct.py::read_value()`: `MS = allowable / design stress - 1 from structures/structures_run.md, iter2_margins.md (fin tube, scaled) or arm_cup_checks.md (stress already carries the factors); read, not re-run` — **CHECKED**
+    - `v` ← param `P:struct.ms_spar` = 1.98 — **CHECKED**
+      - `SRC-A-STRUCT-RUN` (see above)
   - param `P:req.ms_min` = 0 — **CHECKED**
     - `SRC-A-REQ` (see above)
-- claim **CL-A-MS-BOND** Rib saddle on the spar (thinnest bond), MS = **0.34** (limit >= 0, margin +0.34 abs) — **UNVERIFIED**
-  - ⚠ uses P:struct.ms_bond_thin, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: iter2_margins.md: rib saddle on the 12 mm spar (thinnest bond))
+- claim **CL-A-MS-BOND** Fin node FIN-005 / FIN-009 bonds and straps (N1-N6), MS = **0.11** (limit >= 0, margin +0.11 abs) — **UNVERIFIED**
+  - ⚠ uses P:struct.ms_bond_thin, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: AM-071 (audit M-7): the PETG rib saddle no longer exists (D-226 fin node); structures_run.md s6 fin node FIN-005 / FIN-009 / straps N1-N6, min RF 1.11 at pad zeta 0.05 (x2.23) -> MS +0.11; was 0.34 (iter2 saddle))
   - how to verify: Re-run qp/A/structures/iter2_run.py or arm_cup_checks.py (1.5 x limit, CF corner values kd / nom / hi); coupon test of the thinnest bond and of the motor cup before the wing is cut.
   - parts: FIN-005-R, FIN-005-L, WNG-002
-  - calc `CALC-A-MS-BOND-READ` `redesign/qp/A/proofs/claims_a2_struct.py::read_value()`: `MS = allowable / design stress - 1 from structures/iter2_margins.md or arm_cup_checks.md (stress already carries the factors); read, not re-run` — **CHECKED**
-    - `v` ← param `P:struct.ms_bond_thin` = 0.34 — **UNVERIFIED**
-      - ⚠ marked UNVERIFIED in redesign/qp/A/params-A.json: iter2_margins.md: rib saddle on the 12 mm spar (thinnest bond)
-      - `SRC-A-ITER2M` (see above)
+  - calc `CALC-A-MS-BOND-READ` `redesign/qp/A/proofs/claims_a2_struct.py::read_value()`: `MS = allowable / design stress - 1 from structures/structures_run.md, iter2_margins.md (fin tube, scaled) or arm_cup_checks.md (stress already carries the factors); read, not re-run` — **CHECKED**
+    - `v` ← param `P:struct.ms_bond_thin` = 0.11 — **UNVERIFIED**
+      - ⚠ marked UNVERIFIED in redesign/qp/A/params-A.json: AM-071 (audit M-7): the PETG rib saddle no longer exists (D-226 fin node); structures_run.md s6 fin node FIN-005 / FIN-009 / straps N1-N6, min RF 1.11 at pad zeta 0.05 (x2.23) -> MS +0.11; was 0.34 (iter2 saddle)
+      - `SRC-A-STRUCT-RUN` (see above)
   - `P:req.ms_min` (see above)
-- claim **CL-A-MS-ARM** Motor arm 12x10 under a 30 N prop strike, MS = **1.41** (limit >= 0, margin +1.41 abs) — **UNVERIFIED**
-  - ⚠ uses P:struct.ms_arm_strike, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: iter2_margins.md: arm 12x10 prop strike 30 N, 144.9 vs 350 MPa)
+- claim **CL-A-MS-ARM** Motor arm 12x10 under a 30 N prop strike, MS = **0.82** (limit >= 0, margin +0.82 abs) — **UNVERIFIED**
+  - ⚠ uses P:struct.ms_arm_strike, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: AM-071 (audit M-7): structures_run.md s4 mount table, arm 12x10 prop strike 30 N at lever 0.246 + 0.080 m = 9.8 N m, 192 vs 350 MPa (t083_cup_checks.md +0.82); was 1.41 (iter2))
   - how to verify: Re-run qp/A/structures/iter2_run.py or arm_cup_checks.py (1.5 x limit, CF corner values kd / nom / hi); coupon test of the thinnest bond and of the motor cup before the wing is cut.
   - parts: CGE-002-A, CGE-002-B
-  - calc `CALC-A-MS-ARM-READ` `redesign/qp/A/proofs/claims_a2_struct.py::read_value()`: `MS = allowable / design stress - 1 from structures/iter2_margins.md or arm_cup_checks.md (stress already carries the factors); read, not re-run` — **CHECKED**
-    - `v` ← param `P:struct.ms_arm_strike` = 1.41 — **UNVERIFIED**
-      - ⚠ marked UNVERIFIED in redesign/qp/A/params-A.json: iter2_margins.md: arm 12x10 prop strike 30 N, 144.9 vs 350 MPa
-      - `SRC-A-ITER2M` (see above)
-  - `P:req.ms_min` (see above)
-- claim **CL-A-MS-ARM-SOCKET** Motor arm in its socket, strike couple, MS = **0.48** (limit >= 0, margin +0.48 abs) — **UNVERIFIED**
-  - ⚠ uses ASM-A-HUB-WALL, which is UNVERIFIED (assumption marked UNVERIFIED by its author)
-  - ⚠ uses ASM-A-HUB-WALL, which is UNVERIFIED (assumption marked UNVERIFIED by its author)
-  - how to verify: Re-run qp/A/structures/iter2_run.py or arm_cup_checks.py (1.5 x limit, CF corner values kd / nom / hi); coupon test of the thinnest bond and of the motor cup before the wing is cut.
-  - parts: CGE-002-A, CGE-002-B, CGE-001
-  - assumption `ASM-A-HUB-WALL` The 0.48 socket margin is a bond margin; the wall hoop check passes the crude ring model only with a 12 mm bearing patch (basis: D-196, structures/qp5_checks.md s2/s2b: arm-socket wall raised 0.8 -> 2.0 mm over the 12 mm mouth zone, bridge sleeve 1.2 mm (hub 13.1 -> 17.7 g). Ring model (hoop 2F/(pi l t), F 332 N, allowable 20 MPa EST): MS +0.05 at l 12 mm, -0.47 at l 6 mm; sleeve +0.44 / -0.28. Unproven until the bench coupon: print a socket at 2.0 mm, bond a 12 mm tube, load to 1.5 x 332 N) — **UNVERIFIED**
-    - ⚠ assumption marked UNVERIFIED by its author
-  - calc `CALC-A-MS-ARM-SOCKET-READ` `redesign/qp/A/proofs/claims_a2_struct.py::read_value()`: `MS = allowable / design stress - 1 from structures/iter2_margins.md or arm_cup_checks.md (stress already carries the factors); read, not re-run` — **CHECKED**
-    - `v` ← param `P:struct.ms_arm_socket` = 0.48 — **CHECKED**
-      - `SRC-A-ITER2M` (see above)
-    - `ASM-A-HUB-WALL` (see above)
+  - calc `CALC-A-MS-ARM-READ` `redesign/qp/A/proofs/claims_a2_struct.py::read_value()`: `MS = allowable / design stress - 1 from structures/structures_run.md, iter2_margins.md (fin tube, scaled) or arm_cup_checks.md (stress already carries the factors); read, not re-run` — **CHECKED**
+    - `v` ← param `P:struct.ms_arm_strike` = 0.82 — **UNVERIFIED**
+      - ⚠ marked UNVERIFIED in redesign/qp/A/params-A.json: AM-071 (audit M-7): structures_run.md s4 mount table, arm 12x10 prop strike 30 N at lever 0.246 + 0.080 m = 9.8 N m, 192 vs 350 MPa (t083_cup_checks.md +0.82); was 1.41 (iter2)
+      - `SRC-A-STRUCT-RUN` (see above)
   - `P:req.ms_min` (see above)
 - claim **CL-A-MS-CUP-HEADPULL** Motor cup head pull-through (PETG) at the 0.90 cap thrust + 1P, MS = **14.82** (limit >= 0, margin +14.8 abs) — **UNVERIFIED**
   - ⚠ uses P:struct.ms_cup_op_headpull, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: arm_cup_checks.md: cup head pull-through at the 0.90 cap thrust + 1P, 1.26 vs 20 MPa)
   - how to verify: Re-run qp/A/structures/iter2_run.py or arm_cup_checks.py (1.5 x limit, CF corner values kd / nom / hi); coupon test of the thinnest bond and of the motor cup before the wing is cut.
   - parts: CGE-003-UR, CGE-003-UL, CGE-003-LR, CGE-003-LL
-  - calc `CALC-A-MS-CUP-HEADPULL-READ` `redesign/qp/A/proofs/claims_a2_struct.py::read_value()`: `MS = allowable / design stress - 1 from structures/iter2_margins.md or arm_cup_checks.md (stress already carries the factors); read, not re-run` — **CHECKED**
+  - calc `CALC-A-MS-CUP-HEADPULL-READ` `redesign/qp/A/proofs/claims_a2_struct.py::read_value()`: `MS = allowable / design stress - 1 from structures/structures_run.md, iter2_margins.md (fin tube, scaled) or arm_cup_checks.md (stress already carries the factors); read, not re-run` — **CHECKED**
     - `v` ← param `P:struct.ms_cup_op_headpull` = 14.82 — **UNVERIFIED**
       - ⚠ marked UNVERIFIED in redesign/qp/A/params-A.json: arm_cup_checks.md: cup head pull-through at the 0.90 cap thrust + 1P, 1.26 vs 20 MPa
       - source `SRC-A-ARMCUP` [Arm and motor-cup checks (arm_cup_checks.md)](redesign/qp/A/structures/arm_cup_checks.md), MS table, limit loads x 1.5 x 1.15 (x 1.25 printed/bonded); allowables EST, checked 2026-11-15 — **CHECKED**
@@ -674,7 +664,7 @@ Defined in: qp/A/REQUIREMENTS-A.md#a-p13
   - ⚠ uses P:struct.ms_cup_headpull_strike, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: arm_cup_checks.md: cup head pull-through under the 30 N transverse prop strike, 7.8 vs 20 MPa (PETG bearing EST))
   - how to verify: Re-run qp/A/structures/iter2_run.py or arm_cup_checks.py (1.5 x limit, CF corner values kd / nom / hi); coupon test of the thinnest bond and of the motor cup before the wing is cut.
   - parts: CGE-003-UR, CGE-003-UL, CGE-003-LR, CGE-003-LL
-  - calc `CALC-A-MS-CUP-STRIKE-READ` `redesign/qp/A/proofs/claims_a2_struct.py::read_value()`: `MS = allowable / design stress - 1 from structures/iter2_margins.md or arm_cup_checks.md (stress already carries the factors); read, not re-run` — **CHECKED**
+  - calc `CALC-A-MS-CUP-STRIKE-READ` `redesign/qp/A/proofs/claims_a2_struct.py::read_value()`: `MS = allowable / design stress - 1 from structures/structures_run.md, iter2_margins.md (fin tube, scaled) or arm_cup_checks.md (stress already carries the factors); read, not re-run` — **CHECKED**
     - `v` ← param `P:struct.ms_cup_headpull_strike` = 1.55 — **UNVERIFIED**
       - ⚠ marked UNVERIFIED in redesign/qp/A/params-A.json: arm_cup_checks.md: cup head pull-through under the 30 N transverse prop strike, 7.8 vs 20 MPa (PETG bearing EST)
       - `SRC-A-ARMCUP` (see above)
@@ -683,7 +673,7 @@ Defined in: qp/A/REQUIREMENTS-A.md#a-p13
   - ⚠ uses P:struct.ms_cup_plate_strike, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: arm_cup_checks.md: cup plate cantilever bending past the sleeve end under the strike, 6.4 vs 9.5 MPa (interlayer EST))
   - how to verify: Re-run qp/A/structures/iter2_run.py or arm_cup_checks.py (1.5 x limit, CF corner values kd / nom / hi); coupon test of the thinnest bond and of the motor cup before the wing is cut.
   - parts: CGE-003-UR, CGE-003-UL, CGE-003-LR, CGE-003-LL
-  - calc `CALC-A-MS-CUP-PLATE-READ` `redesign/qp/A/proofs/claims_a2_struct.py::read_value()`: `MS = allowable / design stress - 1 from structures/iter2_margins.md or arm_cup_checks.md (stress already carries the factors); read, not re-run` — **CHECKED**
+  - calc `CALC-A-MS-CUP-PLATE-READ` `redesign/qp/A/proofs/claims_a2_struct.py::read_value()`: `MS = allowable / design stress - 1 from structures/structures_run.md, iter2_margins.md (fin tube, scaled) or arm_cup_checks.md (stress already carries the factors); read, not re-run` — **CHECKED**
     - `v` ← param `P:struct.ms_cup_plate_strike` = 0.49 — **UNVERIFIED**
       - ⚠ marked UNVERIFIED in redesign/qp/A/params-A.json: arm_cup_checks.md: cup plate cantilever bending past the sleeve end under the strike, 6.4 vs 9.5 MPa (interlayer EST)
       - `SRC-A-ARMCUP` (see above)
@@ -692,7 +682,7 @@ Defined in: qp/A/REQUIREMENTS-A.md#a-p13
   - ⚠ uses P:struct.ms_cup_screw_hole_s3, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: arm_cup_checks.md: hole bearing under a blade-stop torque 2.4 N m, 14.4 vs 20 MPa (EST, friction ignored))
   - how to verify: Re-run qp/A/structures/iter2_run.py or arm_cup_checks.py (1.5 x limit, CF corner values kd / nom / hi); coupon test of the thinnest bond and of the motor cup before the wing is cut.
   - parts: CGE-003-UR, CGE-003-UL, CGE-003-LR, CGE-003-LL
-  - calc `CALC-A-MS-CUP-HOLE-READ` `redesign/qp/A/proofs/claims_a2_struct.py::read_value()`: `MS = allowable / design stress - 1 from structures/iter2_margins.md or arm_cup_checks.md (stress already carries the factors); read, not re-run` — **CHECKED**
+  - calc `CALC-A-MS-CUP-HOLE-READ` `redesign/qp/A/proofs/claims_a2_struct.py::read_value()`: `MS = allowable / design stress - 1 from structures/structures_run.md, iter2_margins.md (fin tube, scaled) or arm_cup_checks.md (stress already carries the factors); read, not re-run` — **CHECKED**
     - `v` ← param `P:struct.ms_cup_screw_hole_s3` = 0.39 — **UNVERIFIED**
       - ⚠ marked UNVERIFIED in redesign/qp/A/params-A.json: arm_cup_checks.md: hole bearing under a blade-stop torque 2.4 N m, 14.4 vs 20 MPa (EST, friction ignored)
       - `SRC-A-ARMCUP` (see above)
@@ -701,7 +691,7 @@ Defined in: qp/A/REQUIREMENTS-A.md#a-p13
   - ⚠ uses P:struct.ms_cup_bond_strike, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: arm_cup_checks.md: cup-to-arm bond, strike torsion + torque couple, 0.69 vs 2.0 MPa (EST))
   - how to verify: Re-run qp/A/structures/iter2_run.py or arm_cup_checks.py (1.5 x limit, CF corner values kd / nom / hi); coupon test of the thinnest bond and of the motor cup before the wing is cut.
   - parts: CGE-003-UR, CGE-003-UL, CGE-003-LR, CGE-003-LL, CGE-002-A, CGE-002-B
-  - calc `CALC-A-MS-CUP-BOND-READ` `redesign/qp/A/proofs/claims_a2_struct.py::read_value()`: `MS = allowable / design stress - 1 from structures/iter2_margins.md or arm_cup_checks.md (stress already carries the factors); read, not re-run` — **CHECKED**
+  - calc `CALC-A-MS-CUP-BOND-READ` `redesign/qp/A/proofs/claims_a2_struct.py::read_value()`: `MS = allowable / design stress - 1 from structures/structures_run.md, iter2_margins.md (fin tube, scaled) or arm_cup_checks.md (stress already carries the factors); read, not re-run` — **CHECKED**
     - `v` ← param `P:struct.ms_cup_bond_strike` = 1.88 — **UNVERIFIED**
       - ⚠ marked UNVERIFIED in redesign/qp/A/params-A.json: arm_cup_checks.md: cup-to-arm bond, strike torsion + torque couple, 0.69 vs 2.0 MPa (EST)
       - `SRC-A-ARMCUP` (see above)
@@ -710,7 +700,7 @@ Defined in: qp/A/REQUIREMENTS-A.md#a-p13
   - ⚠ uses P:struct.ms_arm_strike_blade, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: arm_cup_checks.md: arm root bending with the blade offset (30 N x 0.326 m = 9.8 N m), 192 vs 350 MPa)
   - how to verify: Re-run qp/A/structures/iter2_run.py or arm_cup_checks.py (1.5 x limit, CF corner values kd / nom / hi); coupon test of the thinnest bond and of the motor cup before the wing is cut.
   - parts: CGE-002-A, CGE-002-B
-  - calc `CALC-A-MS-ARM-BLADE-READ` `redesign/qp/A/proofs/claims_a2_struct.py::read_value()`: `MS = allowable / design stress - 1 from structures/iter2_margins.md or arm_cup_checks.md (stress already carries the factors); read, not re-run` — **CHECKED**
+  - calc `CALC-A-MS-ARM-BLADE-READ` `redesign/qp/A/proofs/claims_a2_struct.py::read_value()`: `MS = allowable / design stress - 1 from structures/structures_run.md, iter2_margins.md (fin tube, scaled) or arm_cup_checks.md (stress already carries the factors); read, not re-run` — **CHECKED**
     - `v` ← param `P:struct.ms_arm_strike_blade` = 0.82 — **UNVERIFIED**
       - ⚠ marked UNVERIFIED in redesign/qp/A/params-A.json: arm_cup_checks.md: arm root bending with the blade offset (30 N x 0.326 m = 9.8 N m), 192 vs 350 MPa
       - `SRC-A-ARMCUP` (see above)
@@ -719,7 +709,7 @@ Defined in: qp/A/REQUIREMENTS-A.md#a-p13
   - ⚠ uses P:struct.ms_fatigue_hub_wall, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: arm_cup_checks.md: hub arm-socket wall, 2000 cycles 0 to cap, 6 mm patch, 4.6 vs 10 MPa (knock-down EST))
   - how to verify: Re-run qp/A/structures/iter2_run.py or arm_cup_checks.py (1.5 x limit, CF corner values kd / nom / hi); coupon test of the thinnest bond and of the motor cup before the wing is cut.
   - parts: CGE-001
-  - calc `CALC-A-MS-FATIGUE-HUBWALL-READ` `redesign/qp/A/proofs/claims_a2_struct.py::read_value()`: `MS = allowable / design stress - 1 from structures/iter2_margins.md or arm_cup_checks.md (stress already carries the factors); read, not re-run` — **CHECKED**
+  - calc `CALC-A-MS-FATIGUE-HUBWALL-READ` `redesign/qp/A/proofs/claims_a2_struct.py::read_value()`: `MS = allowable / design stress - 1 from structures/structures_run.md, iter2_margins.md (fin tube, scaled) or arm_cup_checks.md (stress already carries the factors); read, not re-run` — **CHECKED**
     - `v` ← param `P:struct.ms_fatigue_hub_wall` = 1.17 — **UNVERIFIED**
       - ⚠ marked UNVERIFIED in redesign/qp/A/params-A.json: arm_cup_checks.md: hub arm-socket wall, 2000 cycles 0 to cap, 6 mm patch, 4.6 vs 10 MPa (knock-down EST)
       - `SRC-A-ARMCUP` (see above)
@@ -728,31 +718,35 @@ Defined in: qp/A/REQUIREMENTS-A.md#a-p13
   - ⚠ uses P:struct.ms_fatigue_arm, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: arm_cup_checks.md: arm tube bending amplitude 8.6 vs 140 MPa at 4e6 cycles (knock-down 0.40 EST))
   - how to verify: Re-run qp/A/structures/iter2_run.py or arm_cup_checks.py (1.5 x limit, CF corner values kd / nom / hi); coupon test of the thinnest bond and of the motor cup before the wing is cut.
   - parts: CGE-002-A, CGE-002-B
-  - calc `CALC-A-MS-FATIGUE-ARM-READ` `redesign/qp/A/proofs/claims_a2_struct.py::read_value()`: `MS = allowable / design stress - 1 from structures/iter2_margins.md or arm_cup_checks.md (stress already carries the factors); read, not re-run` — **CHECKED**
+  - calc `CALC-A-MS-FATIGUE-ARM-READ` `redesign/qp/A/proofs/claims_a2_struct.py::read_value()`: `MS = allowable / design stress - 1 from structures/structures_run.md, iter2_margins.md (fin tube, scaled) or arm_cup_checks.md (stress already carries the factors); read, not re-run` — **CHECKED**
     - `v` ← param `P:struct.ms_fatigue_arm` = 15.32 — **UNVERIFIED**
       - ⚠ marked UNVERIFIED in redesign/qp/A/params-A.json: arm_cup_checks.md: arm tube bending amplitude 8.6 vs 140 MPa at 4e6 cycles (knock-down 0.40 EST)
       - `SRC-A-ARMCUP` (see above)
   - `P:req.ms_min` (see above)
-- claim **CL-A-MS-RIB** Fin rib 14x12 torsion under one foot load, MS = **0.6** (limit >= 0, margin +0.6 abs) — **CHECKED**
+- claim **CL-A-MS-RIB** Fin rib 25x23 under the landing foot loads (R1, R2), MS = **0.06** (limit >= 0, margin +0.06 abs) — **UNVERIFIED**
+  - ⚠ uses P:struct.ms_rib_torsion, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: AM-071 (audit M-7): rib is 25x23 since D-226; structures_run.md s6 rib FIN-002 R1 / R2 min RF 1.06 over pad zeta 0.02-0.10 (x2.23, tau 30 MPa EST) -> MS +0.06; was 0.60 (iter2 rib 14x12, 15 N foot))
   - how to verify: Re-run qp/A/structures/iter2_run.py or arm_cup_checks.py (1.5 x limit, CF corner values kd / nom / hi); coupon test of the thinnest bond and of the motor cup before the wing is cut.
   - parts: FIN-002-R, FIN-002-L
-  - calc `CALC-A-MS-RIB-READ` `redesign/qp/A/proofs/claims_a2_struct.py::read_value()`: `MS = allowable / design stress - 1 from structures/iter2_margins.md or arm_cup_checks.md (stress already carries the factors); read, not re-run` — **CHECKED**
-    - `v` ← param `P:struct.ms_rib_torsion` = 0.6 — **CHECKED**
-      - `SRC-A-ITER2M` (see above)
+  - calc `CALC-A-MS-RIB-READ` `redesign/qp/A/proofs/claims_a2_struct.py::read_value()`: `MS = allowable / design stress - 1 from structures/structures_run.md, iter2_margins.md (fin tube, scaled) or arm_cup_checks.md (stress already carries the factors); read, not re-run` — **CHECKED**
+    - `v` ← param `P:struct.ms_rib_torsion` = 0.06 — **UNVERIFIED**
+      - ⚠ marked UNVERIFIED in redesign/qp/A/params-A.json: AM-071 (audit M-7): rib is 25x23 since D-226; structures_run.md s6 rib FIN-002 R1 / R2 min RF 1.06 over pad zeta 0.02-0.10 (x2.23, tau 30 MPa EST) -> MS +0.06; was 0.60 (iter2 rib 14x12, 15 N foot)
+      - `SRC-A-STRUCT-RUN` (see above)
   - `P:req.ms_min` (see above)
-- claim **CL-A-MS-FIN** Fin tube 16x14 in-plane bending at the foot load, MS = **3.44** (limit >= 0, margin +3.44 abs) — **CHECKED**
+- claim **CL-A-MS-FIN** Fin tube 16x14 in-plane bending at the foot load, MS = **2.06** (limit >= 0, margin +2.06 abs) — **UNVERIFIED**
+  - ⚠ uses P:struct.ms_fin_inplane, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: AM-071 (audit M-7): iter2 fin tube 16x14 (same tube) in-plane, 78.8 MPa at 42 N x 0.18 m = 7.6 N m, scaled to the current worst foot load at pad zeta <= 0.05, 57 N (structures_run.md s5 envelope), at the fin length FIN_H 0.1937 m (T-084): 11.0 N m -> 114.5 MPa vs 350 -> MS +2.06 (stress linear in moment, EST); was 3.44)
   - how to verify: Re-run qp/A/structures/iter2_run.py or arm_cup_checks.py (1.5 x limit, CF corner values kd / nom / hi); coupon test of the thinnest bond and of the motor cup before the wing is cut.
   - parts: FIN-001-R, FIN-001-L
-  - calc `CALC-A-MS-FIN-READ` `redesign/qp/A/proofs/claims_a2_struct.py::read_value()`: `MS = allowable / design stress - 1 from structures/iter2_margins.md or arm_cup_checks.md (stress already carries the factors); read, not re-run` — **CHECKED**
-    - `v` ← param `P:struct.ms_fin_inplane` = 3.44 — **CHECKED**
-      - `SRC-A-ITER2M` (see above)
+  - calc `CALC-A-MS-FIN-READ` `redesign/qp/A/proofs/claims_a2_struct.py::read_value()`: `MS = allowable / design stress - 1 from structures/structures_run.md, iter2_margins.md (fin tube, scaled) or arm_cup_checks.md (stress already carries the factors); read, not re-run` — **CHECKED**
+    - `v` ← param `P:struct.ms_fin_inplane` = 2.06 — **UNVERIFIED**
+      - ⚠ marked UNVERIFIED in redesign/qp/A/params-A.json: AM-071 (audit M-7): iter2 fin tube 16x14 (same tube) in-plane, 78.8 MPa at 42 N x 0.18 m = 7.6 N m, scaled to the current worst foot load at pad zeta <= 0.05, 57 N (structures_run.md s5 envelope), at the fin length FIN_H 0.1937 m (T-084): 11.0 N m -> 114.5 MPa vs 350 -> MS +2.06 (stress linear in moment, EST); was 3.44
+      - source `SRC-A-ITER2M` [Structures iteration 2 margins (iter2_margins.md)](redesign/qp/A/structures/iter2_margins.md), MS table at 1.5 x limit, checked 2026-11-15 — **CHECKED**
   - `P:req.ms_min` (see above)
-- claim **CL-A-MS-PACK-CRASH** Bridge under pack + hub at the 12 g crash, MS (pack retention) = **2.87** (limit >= 0, margin +2.87 abs) — **CHECKED**
+- claim **CL-A-MS-PACK-CRASH** Bridge under pack + hub at the 12 g crash, MS (pack retention) = **5.24** (limit >= 0, margin +5.24 abs) — **CHECKED**
   - how to verify: Re-run qp/A/structures/iter2_run.py or arm_cup_checks.py (1.5 x limit, CF corner values kd / nom / hi); coupon test of the thinnest bond and of the motor cup before the wing is cut.
   - parts: CGE-004, CGE-008, PWR-001
-  - calc `CALC-A-MS-PACK-CRASH-READ` `redesign/qp/A/proofs/claims_a2_struct.py::read_value()`: `MS = allowable / design stress - 1 from structures/iter2_margins.md or arm_cup_checks.md (stress already carries the factors); read, not re-run` — **CHECKED**
-    - `v` ← param `P:struct.ms_bridge_crash` = 2.87 — **CHECKED**
-      - `SRC-A-ITER2M` (see above)
+  - calc `CALC-A-MS-PACK-CRASH-READ` `redesign/qp/A/proofs/claims_a2_struct.py::read_value()`: `MS = allowable / design stress - 1 from structures/structures_run.md, iter2_margins.md (fin tube, scaled) or arm_cup_checks.md (stress already carries the factors); read, not re-run` — **CHECKED**
+    - `v` ← param `P:struct.ms_bridge_crash` = 5.24 — **CHECKED**
+      - `SRC-A-STRUCT-RUN` (see above)
   - `P:req.ms_min` (see above)
 - claim **CL-A-BRIDGE-TORSION-F2** Bridge 16x14 torsion shear, F2 motor fault at the CFRP factor (bridge alone) = **22.65 MPa** (limit <= 30 MPa, margin +24%) — **UNVERIFIED**
   - ⚠ uses P:struct.cf_shear_mpa, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: fea_arm.py ALLOW cf_shear (EST, no coupon))
@@ -862,8 +856,8 @@ Defined in: qp/A/REQUIREMENTS-A.md#a-p13
   - param `P:linkage.foam_shear_kpa` = 85.8 kPa — **UNVERIFIED**
     - ⚠ marked UNVERIFIED in redesign/qp/A/params-A.json: foam shear 100 x 103/120 kPa (EST, foam_103.py)
     - `SRC-A-FOAM103` (see above)
-- claim **CL-A-HORN-RIB-FOAM-STALL** Horn rib face shear in the foam at the 51 N servo stall force (x 1.4375) = **860.9 kPa** (limit <= 85.8 kPa, margin -903%) — **UNVERIFIED** **FAILS**
-  - ⚠ FAILS: margin -903.4% (860.9 kPa vs <= 85.8 kPa)
+- claim **CL-A-HORN-RIB-FOAM-STALL** Horn rib face shear in the foam at the 51 N servo stall force (x 1.4375) = **954.1 kPa** (limit <= 85.8 kPa, margin -1012%) — **UNVERIFIED** **FAILS**
+  - ⚠ FAILS: margin -1012.0% (954.1 kPa vs <= 85.8 kPa)
   - ⚠ uses ASM-A-FOAM-ALLOW, which is UNVERIFIED (assumption marked UNVERIFIED by its author)
   - ⚠ uses P:linkage.rib_foam_stall_kpa, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: same at the 51 N stall force, x 1.4375)
   - ⚠ uses ASM-A-FOAM-ALLOW, which is UNVERIFIED (assumption marked UNVERIFIED by its author)
@@ -874,7 +868,7 @@ Defined in: qp/A/REQUIREMENTS-A.md#a-p13
   - test `T-A-HORN-BENCH-STALL` TP-18 (T-094): bench stall of each built elevon, 51 N / 5 s into the +21 deg stop (BUILD D5b) (planned) — **PROPOSED**
   - `ASM-A-FOAM-ALLOW` (see above)
   - calc `CALC-A-HORN-RIB-FOAM-STALL-READ` `redesign/qp/A/proofs/claims_a2_struct.py::read_value()`: `read from mechanism/out/linkage_loads_check.json (python -I redesign/qp/A/mechanism/linkage_loads_check.py); model, validity and allowable source in that script's header` — **CHECKED**
-    - `v` ← param `P:linkage.rib_foam_stall_kpa` = 860.9 kPa — **UNVERIFIED**
+    - `v` ← param `P:linkage.rib_foam_stall_kpa` = 954.1 kPa — **UNVERIFIED**
       - ⚠ marked UNVERIFIED in redesign/qp/A/params-A.json: same at the 51 N stall force, x 1.4375
       - `SRC-A-LINKLOADS` (see above)
     - `ASM-A-FOAM-ALLOW` (see above)
@@ -895,7 +889,7 @@ Defined in: qp/A/REQUIREMENTS-A.md#a-p13
       - `SRC-A-LINKLOADS` (see above)
     - `ASM-A-FOAM-ALLOW` (see above)
   - `P:linkage.foam_shear_kpa` (see above)
-- claim **CL-A-HORN-BLADE-HOLD** Printed horn blade bending at 1.5 x VD hold (x 2.156), printed lying flat (in-layer) = **3.43 MPa** (limit <= 20 MPa, margin +83%) — **UNVERIFIED**
+- claim **CL-A-HORN-BLADE-HOLD** Printed horn blade bending at 1.5 x VD hold (x 2.156), printed lying flat (in-layer) = **3.4 MPa** (limit <= 20 MPa, margin +83%) — **UNVERIFIED**
   - ⚠ uses ASM-A-PETG-ALLOW, which is UNVERIFIED (assumption marked UNVERIFIED by its author)
   - ⚠ uses P:linkage.blade_root_hold_mpa, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: horn blade governing section, in-layer, x 2.156)
   - ⚠ uses ASM-A-PETG-ALLOW, which is UNVERIFIED (assumption marked UNVERIFIED by its author)
@@ -905,14 +899,14 @@ Defined in: qp/A/REQUIREMENTS-A.md#a-p13
   - assumption `ASM-A-PETG-ALLOW` Printed PETG (Prusament, R03) carries 20 MPa in the layer plane and in hole bearing (basis: structures/fea_arm.py ALLOW['petg'] and arm_cup_checks.py PETG_BEAR: EST, no coupon yet; the horn is printed lying flat so its bending and bearing are in the layer plane) — **UNVERIFIED**
     - ⚠ assumption marked UNVERIFIED by its author
   - calc `CALC-A-HORN-BLADE-HOLD-READ` `redesign/qp/A/proofs/claims_a2_struct.py::read_value()`: `read from mechanism/out/linkage_loads_check.json (python -I redesign/qp/A/mechanism/linkage_loads_check.py); model, validity and allowable source in that script's header` — **CHECKED**
-    - `v` ← param `P:linkage.blade_root_hold_mpa` = 3.43 MPa — **UNVERIFIED**
+    - `v` ← param `P:linkage.blade_root_hold_mpa` = 3.4 MPa — **UNVERIFIED**
       - ⚠ marked UNVERIFIED in redesign/qp/A/params-A.json: horn blade governing section, in-layer, x 2.156
       - `SRC-A-LINKLOADS` (see above)
     - `ASM-A-PETG-ALLOW` (see above)
   - param `P:linkage.petg_allow_mpa` = 20 MPa — **UNVERIFIED**
     - ⚠ marked UNVERIFIED in redesign/qp/A/params-A.json: printed PETG in-layer / bearing allowable (EST, arm_cup_checks.py PETG_BEAR, fea_arm.py ALLOW)
     - `SRC-A-ARMCUP` (see above)
-- claim **CL-A-HORN-BLADE-STALL** Printed horn blade bending at the 51 N stall force (x 1.4375) = **6.62 MPa** (limit <= 20 MPa, margin +67%) — **UNVERIFIED**
+- claim **CL-A-HORN-BLADE-STALL** Printed horn blade bending at the 51 N stall force (x 1.4375) = **7.27 MPa** (limit <= 20 MPa, margin +64%) — **UNVERIFIED**
   - ⚠ uses ASM-A-PETG-ALLOW, which is UNVERIFIED (assumption marked UNVERIFIED by its author)
   - ⚠ uses P:linkage.blade_root_stall_mpa, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: horn blade governing section at 51 N, x 1.4375)
   - ⚠ uses ASM-A-PETG-ALLOW, which is UNVERIFIED (assumption marked UNVERIFIED by its author)
@@ -921,7 +915,7 @@ Defined in: qp/A/REQUIREMENTS-A.md#a-p13
   - parts: MEC-003-R, MEC-003-L, MEC-004-R, MEC-004-L, WNG-006-R, WNG-006-L
   - `ASM-A-PETG-ALLOW` (see above)
   - calc `CALC-A-HORN-BLADE-STALL-READ` `redesign/qp/A/proofs/claims_a2_struct.py::read_value()`: `read from mechanism/out/linkage_loads_check.json (python -I redesign/qp/A/mechanism/linkage_loads_check.py); model, validity and allowable source in that script's header` — **CHECKED**
-    - `v` ← param `P:linkage.blade_root_stall_mpa` = 6.62 MPa — **UNVERIFIED**
+    - `v` ← param `P:linkage.blade_root_stall_mpa` = 7.27 MPa — **UNVERIFIED**
       - ⚠ marked UNVERIFIED in redesign/qp/A/params-A.json: horn blade governing section at 51 N, x 1.4375
       - `SRC-A-LINKLOADS` (see above)
     - `ASM-A-PETG-ALLOW` (see above)
@@ -940,8 +934,8 @@ Defined in: qp/A/REQUIREMENTS-A.md#a-p13
       - `SRC-A-LINKLOADS` (see above)
     - `ASM-A-PETG-ALLOW` (see above)
   - `P:linkage.petg_allow_mpa` (see above)
-- claim **CL-A-HORN-BEARING-STALL** Clevis pin bearing in the 2 mm horn at the 51 N stall force (x 1.4375) = **36.65 MPa** (limit <= 20 MPa, margin -83%) — **UNVERIFIED** **FAILS**
-  - ⚠ FAILS: margin -83.2% (36.65 MPa vs <= 20 MPa)
+- claim **CL-A-HORN-BEARING-STALL** Clevis pin bearing in the 2 mm horn at the 51 N stall force (x 1.4375) = **40.62 MPa** (limit <= 20 MPa, margin -103%) — **UNVERIFIED** **FAILS**
+  - ⚠ FAILS: margin -103.1% (40.62 MPa vs <= 20 MPa)
   - ⚠ uses ASM-A-PETG-ALLOW, which is UNVERIFIED (assumption marked UNVERIFIED by its author)
   - ⚠ uses P:linkage.bearing_stall_mpa, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: same at 51 N, x 1.4375)
   - ⚠ uses ASM-A-PETG-ALLOW, which is UNVERIFIED (assumption marked UNVERIFIED by its author)
@@ -952,14 +946,14 @@ Defined in: qp/A/REQUIREMENTS-A.md#a-p13
   - `T-A-HORN-BENCH-STALL` (see above)
   - `ASM-A-PETG-ALLOW` (see above)
   - calc `CALC-A-HORN-BEARING-STALL-READ` `redesign/qp/A/proofs/claims_a2_struct.py::read_value()`: `read from mechanism/out/linkage_loads_check.json (python -I redesign/qp/A/mechanism/linkage_loads_check.py); model, validity and allowable source in that script's header` — **CHECKED**
-    - `v` ← param `P:linkage.bearing_stall_mpa` = 36.65 MPa — **UNVERIFIED**
+    - `v` ← param `P:linkage.bearing_stall_mpa` = 40.62 MPa — **UNVERIFIED**
       - ⚠ marked UNVERIFIED in redesign/qp/A/params-A.json: same at 51 N, x 1.4375
       - `SRC-A-LINKLOADS` (see above)
     - `ASM-A-PETG-ALLOW` (see above)
   - `P:linkage.petg_allow_mpa` (see above)
-- claim **CL-A-ROD-LEG-STALL** Z-bend leg: yield needed at 1.5 x the 51 N stall force, rod lifted against the keeper (e 1.9 mm), vs the A228 music-wire allowable = **1392 MPa** (limit <= 1680 MPa, margin +17%) — **UNVERIFIED**
+- claim **CL-A-ROD-LEG-STALL** Z-bend leg: yield needed at 1.5 x the 51 N stall force, rod lifted against the keeper (e 1.9 mm), vs the A228 music-wire allowable = **1543 MPa** (limit <= 1680 MPa, margin +8%) — **UNVERIFIED**
   - ⚠ uses ASM-A-ROD-GRADE, which is UNVERIFIED (assumption marked UNVERIFIED by its author)
-  - ⚠ uses P:linkage.rod_yield_req_mpa, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: Z-bend leg yield needed at 1.5 x 51 N with the curved-wire factor 1.625, rod lifted against the keeper (e 1.9 mm, review r3 m-3; was 1.6 mm, 1172 MPa); stall basis: 0.397 N m at 7.2 V, valid with the Kakute rail jumper at 7.2 V (m-8; 8.4 V is not available from the FC, would give about 59 N))
+  - ⚠ uses P:linkage.rod_yield_req_mpa, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: Z-bend leg yield needed at 1.5 x 51 N with the curved-wire factor 1.625, rod lifted against the keeper (e 1.9 mm, review r3 m-3; was 1.6 mm, 1172 MPa); stall basis: 0.440 N m at 8 V (AM-071), valid with the Kakute H743-Wing Vx jumper at 8 V (6 V default; 8.4 V not available))
   - ⚠ uses ASM-A-ROD-GRADE, which is UNVERIFIED (assumption marked UNVERIFIED by its author)
   - ⚠ uses P:linkage.a228_allow_mpa, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: A228 music wire bending allowable 0.78 S_ut at 1.2 mm (Shigley constants RECALLED, not re-read))
   - how to verify: Receipt test of a formed M02 rod at 91 N (1.5 x 51 N x e_hi / e_lo = 1.9 / 1.6, rod lifted against the keeper, review r3 m-3) along the rod, 10 s, no permanent set over 0.2 mm; else A228 1.2 mm wire.
@@ -967,14 +961,14 @@ Defined in: qp/A/REQUIREMENTS-A.md#a-p13
   - assumption `ASM-A-ROD-GRADE` The 1.2 mm M02 rod has a bending allowable >= the 1172 MPa the Z-bend leg needs at 1.5 x the 51 N stall force (basis: D-212 rev 3: RMRC publishes 'steel' only; the A228 constants (S_ut = 2211 / d^0.145 MPa, bending 0.78 S_ut, Shigley Tables 10-4 / 10-6) are RECALLED, not re-read. Receipt test: 77 N along the formed rod, 10 s, no permanent set over 0.2 mm, else A228 wire) — **UNVERIFIED**
     - ⚠ assumption marked UNVERIFIED by its author
   - calc `CALC-A-ROD-LEG-STALL-READ` `redesign/qp/A/proofs/claims_a2_struct.py::read_value()`: `read from mechanism/out/linkage_loads_check.json (python -I redesign/qp/A/mechanism/linkage_loads_check.py); model, validity and allowable source in that script's header` — **CHECKED**
-    - `v` ← param `P:linkage.rod_yield_req_mpa` = 1392 MPa — **UNVERIFIED**
-      - ⚠ marked UNVERIFIED in redesign/qp/A/params-A.json: Z-bend leg yield needed at 1.5 x 51 N with the curved-wire factor 1.625, rod lifted against the keeper (e 1.9 mm, review r3 m-3; was 1.6 mm, 1172 MPa); stall basis: 0.397 N m at 7.2 V, valid with the Kakute rail jumper at 7.2 V (m-8; 8.4 V is not available from the FC, would give about 59 N)
+    - `v` ← param `P:linkage.rod_yield_req_mpa` = 1543 MPa — **UNVERIFIED**
+      - ⚠ marked UNVERIFIED in redesign/qp/A/params-A.json: Z-bend leg yield needed at 1.5 x 51 N with the curved-wire factor 1.625, rod lifted against the keeper (e 1.9 mm, review r3 m-3; was 1.6 mm, 1172 MPa); stall basis: 0.440 N m at 8 V (AM-071), valid with the Kakute H743-Wing Vx jumper at 8 V (6 V default; 8.4 V not available)
       - `SRC-A-LINKLOADS` (see above)
     - `ASM-A-ROD-GRADE` (see above)
   - param `P:linkage.a228_allow_mpa` = 1680 MPa — **UNVERIFIED**
     - ⚠ marked UNVERIFIED in redesign/qp/A/params-A.json: A228 music wire bending allowable 0.78 S_ut at 1.2 mm (Shigley constants RECALLED, not re-read)
     - `SRC-A-LINKLOADS` (see above)
-- claim **CL-A-HORN-SHEAROUT-STALL** Horn hole shear-out (1.65 mm ligament) at the 51 N stall force (x 1.4375); allowable PETG 20 MPa / sqrt(3) EST = **11.11 MPa** (limit <= 11.55 MPa, margin +4%) — **UNVERIFIED**
+- claim **CL-A-HORN-SHEAROUT-STALL** Horn hole shear-out (1.65 mm ligament) at the 51 N stall force (x 1.4375); allowable PETG 20 MPa / sqrt(3) EST = **10.42 MPa** (limit <= 11.55 MPa, margin +10%) — **UNVERIFIED**
   - ⚠ uses ASM-A-PETG-ALLOW, which is UNVERIFIED (assumption marked UNVERIFIED by its author)
   - ⚠ uses P:linkage.shearout_stall_mpa, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: horn hole shear-out F / (2 t e), ligament 1.65 mm, at 51 N, x 1.4375)
   - ⚠ uses ASM-A-PETG-ALLOW, which is UNVERIFIED (assumption marked UNVERIFIED by its author)
@@ -984,14 +978,14 @@ Defined in: qp/A/REQUIREMENTS-A.md#a-p13
   - test `T-A-HORN-RIB` Elevon horn: rib coupon, stall step, elevon-section torsion coupon, bench stall test (D-212 rev 3, review r3 M-1) (planned) — **PROPOSED**
   - `ASM-A-PETG-ALLOW` (see above)
   - calc `CALC-A-HORN-SHEAROUT-STALL-READ` `redesign/qp/A/proofs/claims_a2_struct.py::read_value()`: `read from mechanism/out/linkage_loads_check.json (python -I redesign/qp/A/mechanism/linkage_loads_check.py); model, validity and allowable source in that script's header` — **CHECKED**
-    - `v` ← param `P:linkage.shearout_stall_mpa` = 11.11 MPa — **UNVERIFIED**
+    - `v` ← param `P:linkage.shearout_stall_mpa` = 10.42 MPa — **UNVERIFIED**
       - ⚠ marked UNVERIFIED in redesign/qp/A/params-A.json: horn hole shear-out F / (2 t e), ligament 1.65 mm, at 51 N, x 1.4375
       - `SRC-A-LINKLOADS` (see above)
     - `ASM-A-PETG-ALLOW` (see above)
   - param `P:linkage.shearout_allow_mpa` = 11.55 MPa — **UNVERIFIED**
     - ⚠ marked UNVERIFIED in redesign/qp/A/params-A.json: PETG in-layer 20 MPa / sqrt(3) (the script's shear-out allowable, linkage_loads_check.py; EST)
     - `SRC-A-ARMCUP` (see above)
-- claim **CL-A-KEEPER-BRIDGE-STALL** Keeper bridge (MEC-008) bending at the 51 N stall force (x 1.4375), rod lifted against the keeper; allowable PETG 20 MPa EST = **19.48 MPa** (limit <= 20 MPa, margin +3%) — **UNVERIFIED**
+- claim **CL-A-KEEPER-BRIDGE-STALL** Keeper bridge (MEC-008) bending at the 51 N stall force (x 1.4375), rod lifted against the keeper; allowable PETG 20 MPa EST = **13.82 MPa** (limit <= 20 MPa, margin +31%) — **UNVERIFIED**
   - ⚠ uses ASM-A-PETG-ALLOW, which is UNVERIFIED (assumption marked UNVERIFIED by its author)
   - ⚠ uses P:linkage.keeper_bridge_stall_mpa, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: keeper bridge (MEC-008, 0.8 x 3.1 mm section, 2.0 mm cantilever) bending at the 51 N stall force, rod lifted (e 1.9 mm), V = F e / L (L 43.25 mm), x 1.4375; allowable is the printed PETG 20 MPa EST; creep and preload loss '-')
   - ⚠ uses ASM-A-PETG-ALLOW, which is UNVERIFIED (assumption marked UNVERIFIED by its author)
@@ -1000,7 +994,7 @@ Defined in: qp/A/REQUIREMENTS-A.md#a-p13
   - parts: MEC-008-R, MEC-008-L, MEC-004-R, MEC-004-L
   - `ASM-A-PETG-ALLOW` (see above)
   - calc `CALC-A-KEEPER-BRIDGE-STALL-READ` `redesign/qp/A/proofs/claims_a2_struct.py::read_value()`: `read from mechanism/out/linkage_loads_check.json (python -I redesign/qp/A/mechanism/linkage_loads_check.py); model, validity and allowable source in that script's header` — **CHECKED**
-    - `v` ← param `P:linkage.keeper_bridge_stall_mpa` = 19.48 MPa — **UNVERIFIED**
+    - `v` ← param `P:linkage.keeper_bridge_stall_mpa` = 13.82 MPa — **UNVERIFIED**
       - ⚠ marked UNVERIFIED in redesign/qp/A/params-A.json: keeper bridge (MEC-008, 0.8 x 3.1 mm section, 2.0 mm cantilever) bending at the 51 N stall force, rod lifted (e 1.9 mm), V = F e / L (L 43.25 mm), x 1.4375; allowable is the printed PETG 20 MPa EST; creep and preload loss '-'
       - `SRC-A-LINKLOADS` (see above)
     - `ASM-A-PETG-ALLOW` (see above)
@@ -1018,7 +1012,7 @@ Defined in: qp/A/REQUIREMENTS-A.md#a-p13
   - parts: WNG-006-R, WNG-006-L
   - `T-A-HORN-RIB` (see above)
 - claim **CL-A-HORN-STALL-BENCH** Bench stall test on the built aircraft: 51 N for 5 s into the 21 deg stop, hole elongation = **- mm** — **PROPOSED**
-  - how to verify: BUILD D5b: endpoints temporarily set past the stop, servo at 7.2 V driven into the +21 deg stop (smallest arm lever, 51 N) for 5 s, each elevon. Value = hole elongation (1.2 mm pin gauge), pass <= 0.1 mm with no crack in horn, rib, slot tape or stop, and trailing-edge set < 0.5 deg. Then the endpoints go back to +-20 deg.
+  - how to verify: BUILD D5b: endpoints temporarily set past the stop, servo at 8 V driven into the +21 deg stop (smallest arm lever, 51 N) for 5 s, each elevon. Value = hole elongation (1.2 mm pin gauge), pass <= 0.1 mm with no crack in horn, rib, slot tape or stop, and trailing-edge set < 0.5 deg. Then the endpoints go back to +-20 deg.
   - parts: MEC-004-R, MEC-004-L, WNG-006-R, WNG-006-L, MEC-001-R, MEC-001-L
   - `T-A-HORN-RIB` (see above)
 - claim **CL-A-LINKAGE-FREEPLAY** Elevon linkage free play from the hole clearances and the Z-bend freedom (clevis cheek holes '-') = **1.28 deg** (limit <= 1 deg, margin -28%) — **UNVERIFIED** **FAILS**
@@ -1055,22 +1049,26 @@ Defined in: qp/A/REQUIREMENTS-A.md#a-p15
 **Motor and ESC current** — Winding current <= 13 A with Q_M_SPIN_MAX 0.90; ESC and connectors >= 1.25 x peak — **UNVERIFIED**  
 Defined in: qp/A/REQUIREMENTS-A.md#a-p16
 
-- claim **CL-A-MOTOR-I** One motor at the 0.90 spin cap, winding current = **20.08 A** (limit <= 26.8 A, margin +25%) — **UNVERIFIED**
+- claim **CL-A-MOTOR-I** One motor at the spin cap (Q_M_SPIN_MAX 0.94), winding current = **18.66 A** (limit <= 24.94 A, margin +25%) — **UNVERIFIED**
+  - ⚠ uses P:prop.apc_table, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: prop_a.py T: APC 9x4.5MR static rows (apcprop.com PER3_9x45MR.dat, read 2026-11-14 per prop_a.py), rho 1.225, V = 0; AM-071 (audit M-3): the 13,000 / 14,000 rows are the 12,000 row extended at constant CT / CP (EST), so the one-motor case no longer clamps at the table edge)
+  - ⚠ uses P:prop.rm_ohm, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: AM-071 (audit M-4): effective motor resistance = winding 89 mohm (SunnySky X2216 V3 880KV page, read 2026-11-21) + two phase-lead extensions in series, 2 x 0.419 m mean (EXPOSED-WIRING.md E-HRN-02..05 0.502-0.537 m minus the 0.10 m stock lead) x 20.4 mohm/m (M22759/32-18, 6.23 ohm / 1000 ft, AM-071 vendor scout) = 17.1 mohm; was 0.089 (leads not modelled))
   - ⚠ uses P:prop.i0_a, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: prop_a.py I0 (T-083): SunnySky page 0.5 A at 10 V (read 2026-11-21); used at all voltages (EST); bench step M1 measures it)
   - ⚠ uses P:prop.rp_ohm, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: prop_a.py rp: pack resistance 30 mohm EST (SIZING-A))
   - ⚠ uses P:prop.derate, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: prop_a.py DER: BOARD R3 derate, real thrust = 0.93 x APC table; a guess until bench M1)
-  - ⚠ uses P:prop.spin_cap, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: T-083: fresh duty at which the four X2216 draw Q_M_BAT_CURR_MAX 72 A (T083_data/t083_packcap.py, 1.912 kg); the X2216 needs no motor-current cap (spin_cap.lua table = 1.0); was A.param Q_M_SPIN_MAX 0.90)
-  - ⚠ uses P:prop.spin_cap, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: T-083: fresh duty at which the four X2216 draw Q_M_BAT_CURR_MAX 72 A (T083_data/t083_packcap.py, 1.912 kg); the X2216 needs no motor-current cap (spin_cap.lua table = 1.0); was A.param Q_M_SPIN_MAX 0.90)
-  - ⚠ uses P:req.motor_rating_a, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: T-083: SunnySky X2216 V3 880KV 450 W max continuous / 16.8 V = 26.8 A (32 A / 30 s); sunnyskyusa.com read 2026-11-21. The page gives power, not a continuous current: EST)
-  - how to verify: Bench M2: one motor at duty 0.90 for 180 s, phase A <= 13 A, can <= 80 C. Without Q_M_SPIN_MAX 0.90 the same case is 14.3 A (prop_a.py).
+  - ⚠ uses P:prop.spin_cap, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: AM-071 (audit M-3): A.param Q_M_SPIN_MAX 0.94 holds one saturated motor on a fresh pack at or below the APC MR limit 105,000 / 9 in = 11,667 rpm (apcprop.com rpm limits, read 2026-11-29 by the AM-070 audit; CL-A-PROP-RPM); was 0.993 (the duty at which four motors reach Q_M_BAT_CURR_MAX 72 A, T-083))
+  - ⚠ uses P:prop.spin_cap, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: AM-071 (audit M-3): A.param Q_M_SPIN_MAX 0.94 holds one saturated motor on a fresh pack at or below the APC MR limit 105,000 / 9 in = 11,667 rpm (apcprop.com rpm limits, read 2026-11-29 by the AM-070 audit; CL-A-PROP-RPM); was 0.993 (the duty at which four motors reach Q_M_BAT_CURR_MAX 72 A, T-083))
+  - ⚠ uses P:req.motor_rating_a, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: AM-071 (audit m-4): the A-P16 line I_MOTOR_MAX of prop_a.py = 26.8 A (SunnySky X2216 V3 880KV 450 W max continuous / 16.8 V; 32 A / 30 s; sunnyskyusa.com read 2026-11-21) x 12.1 / 13 margin; was 26.8. The page gives power, not a continuous current: EST)
+  - how to verify: TP-1: one motor at duty 0.94 on a fresh pack for 30 s, phase current <= 24.94 A, can <= 80 C (AM-071; the old 0.90 / 13 A MN2212 lines are history).
   - parts: PRP-001-UR, PRP-001-UL, PRP-001-LR, PRP-001-LL, PRP-003
   - test `T-A-BENCH-MOTOR` One motor at the 0.90 cap, current and can temperature (M2) (planned) — **PROPOSED**
-  - calc `CALC-A-MOTOR-I` `redesign/qp/A/proofs/claims_a1_flight.py::motor_current_capped()`: `phase current of one motor at the duty cap with the other three at hover, 1.50 kg, fresh pack (prop_a.py one_motor)` — **CHECKED**
-    - `apc_table` ← param `P:prop.apc_table` = table (8 rows) rpm, N, W — **CHECKED**
+  - calc `CALC-A-MOTOR-I` `redesign/qp/A/proofs/claims_a1_flight.py::motor_current_capped()`: `phase current and rpm of one motor at the duty cap with the other three at hover, 1.50 kg, fresh pack (prop_a.py one_motor)` — **CHECKED**
+    - `apc_table` ← param `P:prop.apc_table` = table (10 rows) rpm, N, W — **UNVERIFIED**
+      - ⚠ marked UNVERIFIED in redesign/qp/A/params-A.json: prop_a.py T: APC 9x4.5MR static rows (apcprop.com PER3_9x45MR.dat, read 2026-11-14 per prop_a.py), rho 1.225, V = 0; AM-071 (audit M-3): the 13,000 / 14,000 rows are the 12,000 row extended at constant CT / CP (EST), so the one-motor case no longer clamps at the table edge
       - source `SRC-A-PROPA` [prop_a.py (APC 9x4.5MR + MN2212 model)](redesign/qp/A/prop_a.py), static rows of apcprop.com PER3_9x45MR.dat (read 2026-11-14 by the file's author), T-Motor MN2212 page Kv / Rm; I0, pack R and the 0.93 derate are estimates, checked 2026-11-15 — **CHECKED**
     - `kv` ← param `P:prop.kv` = 880 rpm/V — **CHECKED**
       - `SRC-A-PROPA` (see above)
-    - `rm_ohm` ← param `P:prop.rm_ohm` = 0.089 ohm — **CHECKED**
+    - `rm_ohm` ← param `P:prop.rm_ohm` = 0.106 ohm — **UNVERIFIED**
+      - ⚠ marked UNVERIFIED in redesign/qp/A/params-A.json: AM-071 (audit M-4): effective motor resistance = winding 89 mohm (SunnySky X2216 V3 880KV page, read 2026-11-21) + two phase-lead extensions in series, 2 x 0.419 m mean (EXPOSED-WIRING.md E-HRN-02..05 0.502-0.537 m minus the 0.10 m stock lead) x 20.4 mohm/m (M22759/32-18, 6.23 ohm / 1000 ft, AM-071 vendor scout) = 17.1 mohm; was 0.089 (leads not modelled)
       - `SRC-A-PROPA` (see above)
     - `i0_a` ← param `P:prop.i0_a` = 0.5 A — **UNVERIFIED**
       - ⚠ marked UNVERIFIED in redesign/qp/A/params-A.json: prop_a.py I0 (T-083): SunnySky page 0.5 A at 10 V (read 2026-11-21); used at all voltages (EST); bench step M1 measures it
@@ -1085,8 +1083,8 @@ Defined in: qp/A/REQUIREMENTS-A.md#a-p16
       - `SRC-A-PROPA` (see above)
     - `download` ← param `P:prop.download` = 0.97 — **CHECKED**
       - `SRC-A-PROPA` (see above)
-    - `spin_cap` ← param `P:prop.spin_cap` = 0.993 — **UNVERIFIED**
-      - ⚠ marked UNVERIFIED in redesign/qp/A/params-A.json: T-083: fresh duty at which the four X2216 draw Q_M_BAT_CURR_MAX 72 A (T083_data/t083_packcap.py, 1.912 kg); the X2216 needs no motor-current cap (spin_cap.lua table = 1.0); was A.param Q_M_SPIN_MAX 0.90
+    - `spin_cap` ← param `P:prop.spin_cap` = 0.94 — **UNVERIFIED**
+      - ⚠ marked UNVERIFIED in redesign/qp/A/params-A.json: AM-071 (audit M-3): A.param Q_M_SPIN_MAX 0.94 holds one saturated motor on a fresh pack at or below the APC MR limit 105,000 / 9 in = 11,667 rpm (apcprop.com rpm limits, read 2026-11-29 by the AM-070 audit; CL-A-PROP-RPM); was 0.993 (the duty at which four motors reach Q_M_BAT_CURR_MAX 72 A, T-083)
       - `SRC-A-PROPA` (see above)
     - `v_fresh` ← param `P:prop.v_fresh` = 16.8 V — **CHECKED**
       - `SRC-A-PROPA` (see above)
@@ -1095,14 +1093,29 @@ Defined in: qp/A/REQUIREMENTS-A.md#a-p16
     - `m` ← param `P:prop.hover_mass_ref_kg` = 1.5 kg — **CHECKED**
       - `SRC-A-PROPA` (see above)
     - `duty` ← `P:prop.spin_cap` (see above)
-  - param `P:req.motor_rating_a` = 26.8 A — **UNVERIFIED**
-    - ⚠ marked UNVERIFIED in redesign/qp/A/params-A.json: T-083: SunnySky X2216 V3 880KV 450 W max continuous / 16.8 V = 26.8 A (32 A / 30 s); sunnyskyusa.com read 2026-11-21. The page gives power, not a continuous current: EST
+  - param `P:req.motor_rating_a` = 24.94 A — **UNVERIFIED**
+    - ⚠ marked UNVERIFIED in redesign/qp/A/params-A.json: AM-071 (audit m-4): the A-P16 line I_MOTOR_MAX of prop_a.py = 26.8 A (SunnySky X2216 V3 880KV 450 W max continuous / 16.8 V; 32 A / 30 s; sunnyskyusa.com read 2026-11-21) x 12.1 / 13 margin; was 26.8. The page gives power, not a continuous current: EST
     - source `SRC-A-REQ` [Concept A requirements (REQUIREMENTS-A.md)](redesign/qp/A/REQUIREMENTS-A.md), limits of A-U1 ... A-D12; status PROPOSED, owner A2, checked 2026-11-15 — **CHECKED**
-- claim **CL-A-ESC-I** ESC channel and connector current required (1.25 x uncapped peak) = **25.1 A** (limit <= 35 A, margin +28%) — **UNVERIFIED**
+- claim **CL-A-PROP-RPM** One motor at the spin cap (0.94), fresh pack: prop rpm = **1.152e+04 rpm** (limit <= 11667 rpm, margin +1%) — **UNVERIFIED**
+  - ⚠ uses P:prop.apc_table, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: prop_a.py T: APC 9x4.5MR static rows (apcprop.com PER3_9x45MR.dat, read 2026-11-14 per prop_a.py), rho 1.225, V = 0; AM-071 (audit M-3): the 13,000 / 14,000 rows are the 12,000 row extended at constant CT / CP (EST), so the one-motor case no longer clamps at the table edge)
+  - ⚠ uses P:prop.rm_ohm, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: AM-071 (audit M-4): effective motor resistance = winding 89 mohm (SunnySky X2216 V3 880KV page, read 2026-11-21) + two phase-lead extensions in series, 2 x 0.419 m mean (EXPOSED-WIRING.md E-HRN-02..05 0.502-0.537 m minus the 0.10 m stock lead) x 20.4 mohm/m (M22759/32-18, 6.23 ohm / 1000 ft, AM-071 vendor scout) = 17.1 mohm; was 0.089 (leads not modelled))
   - ⚠ uses P:prop.i0_a, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: prop_a.py I0 (T-083): SunnySky page 0.5 A at 10 V (read 2026-11-21); used at all voltages (EST); bench step M1 measures it)
   - ⚠ uses P:prop.rp_ohm, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: prop_a.py rp: pack resistance 30 mohm EST (SIZING-A))
   - ⚠ uses P:prop.derate, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: prop_a.py DER: BOARD R3 derate, real thrust = 0.93 x APC table; a guess until bench M1)
-  - ⚠ uses P:prop.spin_cap, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: T-083: fresh duty at which the four X2216 draw Q_M_BAT_CURR_MAX 72 A (T083_data/t083_packcap.py, 1.912 kg); the X2216 needs no motor-current cap (spin_cap.lua table = 1.0); was A.param Q_M_SPIN_MAX 0.90)
+  - ⚠ uses P:prop.spin_cap, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: AM-071 (audit M-3): A.param Q_M_SPIN_MAX 0.94 holds one saturated motor on a fresh pack at or below the APC MR limit 105,000 / 9 in = 11,667 rpm (apcprop.com rpm limits, read 2026-11-29 by the AM-070 audit; CL-A-PROP-RPM); was 0.993 (the duty at which four motors reach Q_M_BAT_CURR_MAX 72 A, T-083))
+  - ⚠ uses P:prop.spin_cap, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: AM-071 (audit M-3): A.param Q_M_SPIN_MAX 0.94 holds one saturated motor on a fresh pack at or below the APC MR limit 105,000 / 9 in = 11,667 rpm (apcprop.com rpm limits, read 2026-11-29 by the AM-070 audit; CL-A-PROP-RPM); was 0.993 (the duty at which four motors reach Q_M_BAT_CURR_MAX 72 A, T-083))
+  - how to verify: TP-1: rpm at duty 0.94 on a fresh pack by audio FFT <= 11,667 (APC MR limit 105,000 / 9 in).
+  - parts: PRP-002-UR, PRP-002-UL, PRP-002-LR, PRP-002-LL
+  - `CALC-A-MOTOR-I` (see above)
+  - param `P:req.prop_rpm_max` = 11667 rpm — **CHECKED**
+    - `SRC-A-REQ` (see above)
+- claim **CL-A-ESC-I** ESC channel and connector current required (1.25 x uncapped peak) = **25.64 A** (limit <= 35 A, margin +27%) — **UNVERIFIED**
+  - ⚠ uses P:prop.apc_table, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: prop_a.py T: APC 9x4.5MR static rows (apcprop.com PER3_9x45MR.dat, read 2026-11-14 per prop_a.py), rho 1.225, V = 0; AM-071 (audit M-3): the 13,000 / 14,000 rows are the 12,000 row extended at constant CT / CP (EST), so the one-motor case no longer clamps at the table edge)
+  - ⚠ uses P:prop.rm_ohm, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: AM-071 (audit M-4): effective motor resistance = winding 89 mohm (SunnySky X2216 V3 880KV page, read 2026-11-21) + two phase-lead extensions in series, 2 x 0.419 m mean (EXPOSED-WIRING.md E-HRN-02..05 0.502-0.537 m minus the 0.10 m stock lead) x 20.4 mohm/m (M22759/32-18, 6.23 ohm / 1000 ft, AM-071 vendor scout) = 17.1 mohm; was 0.089 (leads not modelled))
+  - ⚠ uses P:prop.i0_a, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: prop_a.py I0 (T-083): SunnySky page 0.5 A at 10 V (read 2026-11-21); used at all voltages (EST); bench step M1 measures it)
+  - ⚠ uses P:prop.rp_ohm, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: prop_a.py rp: pack resistance 30 mohm EST (SIZING-A))
+  - ⚠ uses P:prop.derate, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: prop_a.py DER: BOARD R3 derate, real thrust = 0.93 x APC table; a guess until bench M1)
+  - ⚠ uses P:prop.spin_cap, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: AM-071 (audit M-3): A.param Q_M_SPIN_MAX 0.94 holds one saturated motor on a fresh pack at or below the APC MR limit 105,000 / 9 in = 11,667 rpm (apcprop.com rpm limits, read 2026-11-29 by the AM-070 audit; CL-A-PROP-RPM); was 0.993 (the duty at which four motors reach Q_M_BAT_CURR_MAX 72 A, T-083))
   - how to verify: Compare the SpeedyBee BLS 35A Mini V2 page (35 A continuous per channel) with 1.25 x 14.3 A.
   - parts: PRP-003
   - calc `CALC-A-ESC-REQ` `redesign/qp/A/proofs/claims_a1_flight.py::esc_required()`: `I_req = 1.25 x peak one-motor current with no cap (full duty, three at hover, 1.50 kg, fresh)` — **CHECKED**
@@ -1128,21 +1141,25 @@ Defined in: qp/A/REQUIREMENTS-A.md#a-p16
 **Hover T/W >= 2.0 fresh, >= 1.6 worst pack state** — Hover T/W >= 2.0 fresh, >= 1.6 at the worst pack state (20 % rest, 3.73 V/cell) — **UNVERIFIED**  
 Defined in: qp/A/REQUIREMENTS-A.md#a-p2
 
-- claim **CL-A-TW-FRESH-GATE** Hover T/W fresh at the 1.47 kg gate (0.90 cap) = **3.471** (limit >= 2, margin +74%) — **UNVERIFIED**
+- claim **CL-A-TW-FRESH-GATE** Hover T/W fresh at the 1.47 kg gate (spin cap) = **3.105** (limit >= 2, margin +55%) — **UNVERIFIED**
+  - ⚠ uses P:prop.apc_table, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: prop_a.py T: APC 9x4.5MR static rows (apcprop.com PER3_9x45MR.dat, read 2026-11-14 per prop_a.py), rho 1.225, V = 0; AM-071 (audit M-3): the 13,000 / 14,000 rows are the 12,000 row extended at constant CT / CP (EST), so the one-motor case no longer clamps at the table edge)
+  - ⚠ uses P:prop.rm_ohm, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: AM-071 (audit M-4): effective motor resistance = winding 89 mohm (SunnySky X2216 V3 880KV page, read 2026-11-21) + two phase-lead extensions in series, 2 x 0.419 m mean (EXPOSED-WIRING.md E-HRN-02..05 0.502-0.537 m minus the 0.10 m stock lead) x 20.4 mohm/m (M22759/32-18, 6.23 ohm / 1000 ft, AM-071 vendor scout) = 17.1 mohm; was 0.089 (leads not modelled))
   - ⚠ uses P:prop.i0_a, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: prop_a.py I0 (T-083): SunnySky page 0.5 A at 10 V (read 2026-11-21); used at all voltages (EST); bench step M1 measures it)
   - ⚠ uses P:prop.rp_ohm, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: prop_a.py rp: pack resistance 30 mohm EST (SIZING-A))
   - ⚠ uses P:prop.derate, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: prop_a.py DER: BOARD R3 derate, real thrust = 0.93 x APC table; a guess until bench M1)
   - ⚠ uses P:prop.hot_sag, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: mission_gate_a.py: hot x0.97 on the sag case)
-  - ⚠ uses P:prop.spin_cap, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: T-083: fresh duty at which the four X2216 draw Q_M_BAT_CURR_MAX 72 A (T083_data/t083_packcap.py, 1.912 kg); the X2216 needs no motor-current cap (spin_cap.lua table = 1.0); was A.param Q_M_SPIN_MAX 0.90)
-  - how to verify: Bench thrust stand (M1): fresh >= 780 gf and sag >= 624 gf per motor with the 0.90 cap (bench_analysis.py); model uses APC static data x 0.93 derate (a guess until M1).
+  - ⚠ uses P:prop.spin_cap, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: AM-071 (audit M-3): A.param Q_M_SPIN_MAX 0.94 holds one saturated motor on a fresh pack at or below the APC MR limit 105,000 / 9 in = 11,667 rpm (apcprop.com rpm limits, read 2026-11-29 by the AM-070 audit; CL-A-PROP-RPM); was 0.993 (the duty at which four motors reach Q_M_BAT_CURR_MAX 72 A, T-083))
+  - how to verify: Bench thrust stand (M1): per-motor thrust at the 0.94 spin cap on a fresh and a sagged pack (bench_analysis.py); model uses APC static data x 0.93 derate (a guess until M1).
   - parts: PRP-001-UR, PRP-001-UL, PRP-001-LR, PRP-001-LL, PRP-002-UR, PRP-002-UL, PRP-002-LR, PRP-002-LL
   - test `T-A-BENCH-THRUST` Bench thrust stand, one MN2212 + APC 9x4.5MR (M1) (planned) — **PROPOSED**
   - calc `CALC-A-TW-GATE` `redesign/qp/A/proofs/claims_a1_flight.py::tw_at()`: `T/W = 4 T(duty) cos(cant) x derate x hot / (m g), prop_a.py model; window = (0.80 TWsag - 1.33)/(0.80 TWsag + 1.33)` — **CHECKED**
-    - `apc_table` ← param `P:prop.apc_table` = table (8 rows) rpm, N, W — **CHECKED**
+    - `apc_table` ← param `P:prop.apc_table` = table (10 rows) rpm, N, W — **UNVERIFIED**
+      - ⚠ marked UNVERIFIED in redesign/qp/A/params-A.json: prop_a.py T: APC 9x4.5MR static rows (apcprop.com PER3_9x45MR.dat, read 2026-11-14 per prop_a.py), rho 1.225, V = 0; AM-071 (audit M-3): the 13,000 / 14,000 rows are the 12,000 row extended at constant CT / CP (EST), so the one-motor case no longer clamps at the table edge
       - source `SRC-A-PROPA` [prop_a.py (APC 9x4.5MR + MN2212 model)](redesign/qp/A/prop_a.py), static rows of apcprop.com PER3_9x45MR.dat (read 2026-11-14 by the file's author), T-Motor MN2212 page Kv / Rm; I0, pack R and the 0.93 derate are estimates, checked 2026-11-15 — **CHECKED**
     - `kv` ← param `P:prop.kv` = 880 rpm/V — **CHECKED**
       - `SRC-A-PROPA` (see above)
-    - `rm_ohm` ← param `P:prop.rm_ohm` = 0.089 ohm — **CHECKED**
+    - `rm_ohm` ← param `P:prop.rm_ohm` = 0.106 ohm — **UNVERIFIED**
+      - ⚠ marked UNVERIFIED in redesign/qp/A/params-A.json: AM-071 (audit M-4): effective motor resistance = winding 89 mohm (SunnySky X2216 V3 880KV page, read 2026-11-21) + two phase-lead extensions in series, 2 x 0.419 m mean (EXPOSED-WIRING.md E-HRN-02..05 0.502-0.537 m minus the 0.10 m stock lead) x 20.4 mohm/m (M22759/32-18, 6.23 ohm / 1000 ft, AM-071 vendor scout) = 17.1 mohm; was 0.089 (leads not modelled)
       - `SRC-A-PROPA` (see above)
     - `i0_a` ← param `P:prop.i0_a` = 0.5 A — **UNVERIFIED**
       - ⚠ marked UNVERIFIED in redesign/qp/A/params-A.json: prop_a.py I0 (T-083): SunnySky page 0.5 A at 10 V (read 2026-11-21); used at all voltages (EST); bench step M1 measures it
@@ -1160,8 +1177,8 @@ Defined in: qp/A/REQUIREMENTS-A.md#a-p2
     - `hot_sag` ← param `P:prop.hot_sag` = 0.97 — **UNVERIFIED**
       - ⚠ marked UNVERIFIED in redesign/qp/A/params-A.json: mission_gate_a.py: hot x0.97 on the sag case
       - source `SRC-A-MGATE` [mission_gate_a.py (mission and mass-gate arithmetic)](redesign/qp/A/mission_gate_a.py), items list, stall, T/W, energy and cruise-to-BATT_LOW lines, checked 2026-11-15 — **CHECKED**
-    - `spin_cap` ← param `P:prop.spin_cap` = 0.993 — **UNVERIFIED**
-      - ⚠ marked UNVERIFIED in redesign/qp/A/params-A.json: T-083: fresh duty at which the four X2216 draw Q_M_BAT_CURR_MAX 72 A (T083_data/t083_packcap.py, 1.912 kg); the X2216 needs no motor-current cap (spin_cap.lua table = 1.0); was A.param Q_M_SPIN_MAX 0.90
+    - `spin_cap` ← param `P:prop.spin_cap` = 0.94 — **UNVERIFIED**
+      - ⚠ marked UNVERIFIED in redesign/qp/A/params-A.json: AM-071 (audit M-3): A.param Q_M_SPIN_MAX 0.94 holds one saturated motor on a fresh pack at or below the APC MR limit 105,000 / 9 in = 11,667 rpm (apcprop.com rpm limits, read 2026-11-29 by the AM-070 audit; CL-A-PROP-RPM); was 0.993 (the duty at which four motors reach Q_M_BAT_CURR_MAX 72 A, T-083)
       - `SRC-A-PROPA` (see above)
     - `v_fresh` ← param `P:prop.v_fresh` = 16.8 V — **CHECKED**
       - `SRC-A-PROPA` (see above)
@@ -1177,26 +1194,30 @@ Defined in: qp/A/REQUIREMENTS-A.md#a-p2
       - `SRC-A-REQ` (see above)
   - param `P:req.tw_fresh_min` = 2 — **CHECKED**
     - `SRC-A-REQ` (see above)
-- claim **CL-A-TW-SAG-GATE** Hover T/W sagged pack at the 1.47 kg gate (0.90 cap) = **2.753** (limit >= 1.6, margin +72%) — **UNVERIFIED**
+- claim **CL-A-TW-SAG-GATE** Hover T/W sagged pack at the 1.47 kg gate (spin cap) = **2.463** (limit >= 1.6, margin +54%) — **UNVERIFIED**
+  - ⚠ uses P:prop.apc_table, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: prop_a.py T: APC 9x4.5MR static rows (apcprop.com PER3_9x45MR.dat, read 2026-11-14 per prop_a.py), rho 1.225, V = 0; AM-071 (audit M-3): the 13,000 / 14,000 rows are the 12,000 row extended at constant CT / CP (EST), so the one-motor case no longer clamps at the table edge)
+  - ⚠ uses P:prop.rm_ohm, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: AM-071 (audit M-4): effective motor resistance = winding 89 mohm (SunnySky X2216 V3 880KV page, read 2026-11-21) + two phase-lead extensions in series, 2 x 0.419 m mean (EXPOSED-WIRING.md E-HRN-02..05 0.502-0.537 m minus the 0.10 m stock lead) x 20.4 mohm/m (M22759/32-18, 6.23 ohm / 1000 ft, AM-071 vendor scout) = 17.1 mohm; was 0.089 (leads not modelled))
   - ⚠ uses P:prop.i0_a, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: prop_a.py I0 (T-083): SunnySky page 0.5 A at 10 V (read 2026-11-21); used at all voltages (EST); bench step M1 measures it)
   - ⚠ uses P:prop.rp_ohm, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: prop_a.py rp: pack resistance 30 mohm EST (SIZING-A))
   - ⚠ uses P:prop.derate, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: prop_a.py DER: BOARD R3 derate, real thrust = 0.93 x APC table; a guess until bench M1)
   - ⚠ uses P:prop.hot_sag, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: mission_gate_a.py: hot x0.97 on the sag case)
-  - ⚠ uses P:prop.spin_cap, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: T-083: fresh duty at which the four X2216 draw Q_M_BAT_CURR_MAX 72 A (T083_data/t083_packcap.py, 1.912 kg); the X2216 needs no motor-current cap (spin_cap.lua table = 1.0); was A.param Q_M_SPIN_MAX 0.90)
-  - how to verify: Bench thrust stand (M1): fresh >= 780 gf and sag >= 624 gf per motor with the 0.90 cap (bench_analysis.py); model uses APC static data x 0.93 derate (a guess until M1).
+  - ⚠ uses P:prop.spin_cap, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: AM-071 (audit M-3): A.param Q_M_SPIN_MAX 0.94 holds one saturated motor on a fresh pack at or below the APC MR limit 105,000 / 9 in = 11,667 rpm (apcprop.com rpm limits, read 2026-11-29 by the AM-070 audit; CL-A-PROP-RPM); was 0.993 (the duty at which four motors reach Q_M_BAT_CURR_MAX 72 A, T-083))
+  - how to verify: Bench thrust stand (M1): per-motor thrust at the 0.94 spin cap on a fresh and a sagged pack (bench_analysis.py); model uses APC static data x 0.93 derate (a guess until M1).
   - parts: PRP-001-UR, PRP-001-UL, PRP-001-LR, PRP-001-LL, PWR-001
   - `T-A-BENCH-THRUST` (see above)
   - `CALC-A-TW-GATE` (see above)
   - param `P:req.tw_sag_min` = 1.6 — **CHECKED**
     - `SRC-A-REQ` (see above)
-- claim **CL-A-TW-FRESH-PRED** Hover T/W fresh at the predicted mass (0.90 cap) = **2.713** (limit >= 2, margin +36%) — **UNVERIFIED**
+- claim **CL-A-TW-FRESH-PRED** Hover T/W fresh at the predicted mass (spin cap) = **2.38** (limit >= 2, margin +19%) — **UNVERIFIED**
+  - ⚠ uses P:prop.apc_table, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: prop_a.py T: APC 9x4.5MR static rows (apcprop.com PER3_9x45MR.dat, read 2026-11-14 per prop_a.py), rho 1.225, V = 0; AM-071 (audit M-3): the 13,000 / 14,000 rows are the 12,000 row extended at constant CT / CP (EST), so the one-motor case no longer clamps at the table edge)
+  - ⚠ uses P:prop.rm_ohm, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: AM-071 (audit M-4): effective motor resistance = winding 89 mohm (SunnySky X2216 V3 880KV page, read 2026-11-21) + two phase-lead extensions in series, 2 x 0.419 m mean (EXPOSED-WIRING.md E-HRN-02..05 0.502-0.537 m minus the 0.10 m stock lead) x 20.4 mohm/m (M22759/32-18, 6.23 ohm / 1000 ft, AM-071 vendor scout) = 17.1 mohm; was 0.089 (leads not modelled))
   - ⚠ uses P:prop.i0_a, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: prop_a.py I0 (T-083): SunnySky page 0.5 A at 10 V (read 2026-11-21); used at all voltages (EST); bench step M1 measures it)
   - ⚠ uses P:prop.rp_ohm, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: prop_a.py rp: pack resistance 30 mohm EST (SIZING-A))
   - ⚠ uses P:prop.derate, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: prop_a.py DER: BOARD R3 derate, real thrust = 0.93 x APC table; a guess until bench M1)
   - ⚠ uses P:prop.hot_sag, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: mission_gate_a.py: hot x0.97 on the sag case)
-  - ⚠ uses P:prop.spin_cap, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: T-083: fresh duty at which the four X2216 draw Q_M_BAT_CURR_MAX 72 A (T083_data/t083_packcap.py, 1.912 kg); the X2216 needs no motor-current cap (spin_cap.lua table = 1.0); was A.param Q_M_SPIN_MAX 0.90)
+  - ⚠ uses P:prop.spin_cap, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: AM-071 (audit M-3): A.param Q_M_SPIN_MAX 0.94 holds one saturated motor on a fresh pack at or below the APC MR limit 105,000 / 9 in = 11,667 rpm (apcprop.com rpm limits, read 2026-11-29 by the AM-070 audit; CL-A-PROP-RPM); was 0.993 (the duty at which four motors reach Q_M_BAT_CURR_MAX 72 A, T-083))
   - ⚠ uses CL-A-MASS-PRED, which is UNVERIFIED
-  - how to verify: Bench thrust stand (M1): fresh >= 780 gf and sag >= 624 gf per motor with the 0.90 cap (bench_analysis.py); model uses APC static data x 0.93 derate (a guess until M1).
+  - how to verify: Bench thrust stand (M1): per-motor thrust at the 0.94 spin cap on a fresh and a sagged pack (bench_analysis.py); model uses APC static data x 0.93 derate (a guess until M1).
   - parts: PRP-001-UR, PRP-001-UL, PRP-001-LR, PRP-001-LL
   - calc `CALC-A-TW-PRED` `redesign/qp/A/proofs/claims_a1_flight.py::tw_at()`: `same, at the predicted mass` — **CHECKED**
     - `apc_table` ← `P:prop.apc_table` (see above)
@@ -1214,16 +1235,18 @@ Defined in: qp/A/REQUIREMENTS-A.md#a-p2
     - `g` ← `P:env.g_ms2` (see above)
     - `lo` ← `P:req.entry_low_w` (see above)
     - `hi_frac` ← `P:req.entry_high_frac` (see above)
-    - `m` ← claim **CL-A-MASS-PRED** Predicted take-off mass (CAD basic x growth + overrun) = **1.881 kg** (limit <= 1.47 kg, margin -28%) — **UNVERIFIED** **FAILS** — chain under [A-D3](#a-d3)
+    - `m` ← claim **CL-A-MASS-PRED** Predicted take-off mass (CAD basic x growth + overrun) = **1.918 kg** (limit <= 1.47 kg, margin -30%) — **UNVERIFIED** **FAILS** — chain under [A-D3](#a-d3)
   - `P:req.tw_fresh_min` (see above)
-- claim **CL-A-TW-SAG-PRED** Hover T/W sagged pack at the predicted mass (0.90 cap) = **2.152** (limit >= 1.6, margin +35%) — **UNVERIFIED**
+- claim **CL-A-TW-SAG-PRED** Hover T/W sagged pack at the predicted mass (spin cap) = **1.887** (limit >= 1.6, margin +18%) — **UNVERIFIED**
+  - ⚠ uses P:prop.apc_table, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: prop_a.py T: APC 9x4.5MR static rows (apcprop.com PER3_9x45MR.dat, read 2026-11-14 per prop_a.py), rho 1.225, V = 0; AM-071 (audit M-3): the 13,000 / 14,000 rows are the 12,000 row extended at constant CT / CP (EST), so the one-motor case no longer clamps at the table edge)
+  - ⚠ uses P:prop.rm_ohm, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: AM-071 (audit M-4): effective motor resistance = winding 89 mohm (SunnySky X2216 V3 880KV page, read 2026-11-21) + two phase-lead extensions in series, 2 x 0.419 m mean (EXPOSED-WIRING.md E-HRN-02..05 0.502-0.537 m minus the 0.10 m stock lead) x 20.4 mohm/m (M22759/32-18, 6.23 ohm / 1000 ft, AM-071 vendor scout) = 17.1 mohm; was 0.089 (leads not modelled))
   - ⚠ uses P:prop.i0_a, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: prop_a.py I0 (T-083): SunnySky page 0.5 A at 10 V (read 2026-11-21); used at all voltages (EST); bench step M1 measures it)
   - ⚠ uses P:prop.rp_ohm, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: prop_a.py rp: pack resistance 30 mohm EST (SIZING-A))
   - ⚠ uses P:prop.derate, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: prop_a.py DER: BOARD R3 derate, real thrust = 0.93 x APC table; a guess until bench M1)
   - ⚠ uses P:prop.hot_sag, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: mission_gate_a.py: hot x0.97 on the sag case)
-  - ⚠ uses P:prop.spin_cap, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: T-083: fresh duty at which the four X2216 draw Q_M_BAT_CURR_MAX 72 A (T083_data/t083_packcap.py, 1.912 kg); the X2216 needs no motor-current cap (spin_cap.lua table = 1.0); was A.param Q_M_SPIN_MAX 0.90)
+  - ⚠ uses P:prop.spin_cap, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: AM-071 (audit M-3): A.param Q_M_SPIN_MAX 0.94 holds one saturated motor on a fresh pack at or below the APC MR limit 105,000 / 9 in = 11,667 rpm (apcprop.com rpm limits, read 2026-11-29 by the AM-070 audit; CL-A-PROP-RPM); was 0.993 (the duty at which four motors reach Q_M_BAT_CURR_MAX 72 A, T-083))
   - ⚠ uses CL-A-MASS-PRED, which is UNVERIFIED
-  - how to verify: Bench thrust stand (M1): fresh >= 780 gf and sag >= 624 gf per motor with the 0.90 cap (bench_analysis.py); model uses APC static data x 0.93 derate (a guess until M1).
+  - how to verify: Bench thrust stand (M1): per-motor thrust at the 0.94 spin cap on a fresh and a sagged pack (bench_analysis.py); model uses APC static data x 0.93 derate (a guess until M1).
   - parts: PRP-001-UR, PRP-001-UL, PRP-001-LR, PRP-001-LL, PWR-001
   - `CALC-A-TW-PRED` (see above)
   - `P:req.tw_sag_min` (see above)
@@ -1272,23 +1295,27 @@ Defined in: qp/A/REQUIREMENTS-A.md#a-p24
 **Transition window >= +-5 %** — Transition entry window >= +-5 % of the weight-ratio entry thrust: entry >= 1.33 W, <= 0.80 x T/W sag — **UNVERIFIED**  
 Defined in: qp/A/REQUIREMENTS-A.md#a-p3
 
-- claim **CL-A-WINDOW-PRED** Transition entry window at the predicted mass (0.90 cap) = **12.84 %** (limit >= 5 %, margin +157%) — **UNVERIFIED**
+- claim **CL-A-WINDOW-PRED** Transition entry window at the predicted mass (spin cap) = **6.338 %** (limit >= 5 %, margin +27%) — **UNVERIFIED**
+  - ⚠ uses P:prop.apc_table, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: prop_a.py T: APC 9x4.5MR static rows (apcprop.com PER3_9x45MR.dat, read 2026-11-14 per prop_a.py), rho 1.225, V = 0; AM-071 (audit M-3): the 13,000 / 14,000 rows are the 12,000 row extended at constant CT / CP (EST), so the one-motor case no longer clamps at the table edge)
+  - ⚠ uses P:prop.rm_ohm, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: AM-071 (audit M-4): effective motor resistance = winding 89 mohm (SunnySky X2216 V3 880KV page, read 2026-11-21) + two phase-lead extensions in series, 2 x 0.419 m mean (EXPOSED-WIRING.md E-HRN-02..05 0.502-0.537 m minus the 0.10 m stock lead) x 20.4 mohm/m (M22759/32-18, 6.23 ohm / 1000 ft, AM-071 vendor scout) = 17.1 mohm; was 0.089 (leads not modelled))
   - ⚠ uses P:prop.i0_a, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: prop_a.py I0 (T-083): SunnySky page 0.5 A at 10 V (read 2026-11-21); used at all voltages (EST); bench step M1 measures it)
   - ⚠ uses P:prop.rp_ohm, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: prop_a.py rp: pack resistance 30 mohm EST (SIZING-A))
   - ⚠ uses P:prop.derate, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: prop_a.py DER: BOARD R3 derate, real thrust = 0.93 x APC table; a guess until bench M1)
   - ⚠ uses P:prop.hot_sag, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: mission_gate_a.py: hot x0.97 on the sag case)
-  - ⚠ uses P:prop.spin_cap, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: T-083: fresh duty at which the four X2216 draw Q_M_BAT_CURR_MAX 72 A (T083_data/t083_packcap.py, 1.912 kg); the X2216 needs no motor-current cap (spin_cap.lua table = 1.0); was A.param Q_M_SPIN_MAX 0.90)
+  - ⚠ uses P:prop.spin_cap, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: AM-071 (audit M-3): A.param Q_M_SPIN_MAX 0.94 holds one saturated motor on a fresh pack at or below the APC MR limit 105,000 / 9 in = 11,667 rpm (apcprop.com rpm limits, read 2026-11-29 by the AM-070 audit; CL-A-PROP-RPM); was 0.993 (the duty at which four motors reach Q_M_BAT_CURR_MAX 72 A, T-083))
   - ⚠ uses CL-A-MASS-PRED, which is UNVERIFIED
   - how to verify: C3 time-domain pitch-over run at the as-weighed mass (T-A-C3-PITCHOVER); the window uses 1.33 W low and 0.80 x T/W sag high.
   - parts: PRP-001-UR, PRP-001-UL, PRP-001-LR, PRP-001-LL
   - test `T-A-BENCH-THRUST` Bench thrust stand, one MN2212 + APC 9x4.5MR (M1) (planned) — **PROPOSED**
   - test `T-A-C3-PITCHOVER` C3 time-domain pitch-over run at the as-weighed mass (planned) — **PROPOSED**
   - calc `CALC-A-TW-PRED` `redesign/qp/A/proofs/claims_a1_flight.py::tw_at()`: `same, at the predicted mass` — **CHECKED**
-    - `apc_table` ← param `P:prop.apc_table` = table (8 rows) rpm, N, W — **CHECKED**
+    - `apc_table` ← param `P:prop.apc_table` = table (10 rows) rpm, N, W — **UNVERIFIED**
+      - ⚠ marked UNVERIFIED in redesign/qp/A/params-A.json: prop_a.py T: APC 9x4.5MR static rows (apcprop.com PER3_9x45MR.dat, read 2026-11-14 per prop_a.py), rho 1.225, V = 0; AM-071 (audit M-3): the 13,000 / 14,000 rows are the 12,000 row extended at constant CT / CP (EST), so the one-motor case no longer clamps at the table edge
       - source `SRC-A-PROPA` [prop_a.py (APC 9x4.5MR + MN2212 model)](redesign/qp/A/prop_a.py), static rows of apcprop.com PER3_9x45MR.dat (read 2026-11-14 by the file's author), T-Motor MN2212 page Kv / Rm; I0, pack R and the 0.93 derate are estimates, checked 2026-11-15 — **CHECKED**
     - `kv` ← param `P:prop.kv` = 880 rpm/V — **CHECKED**
       - `SRC-A-PROPA` (see above)
-    - `rm_ohm` ← param `P:prop.rm_ohm` = 0.089 ohm — **CHECKED**
+    - `rm_ohm` ← param `P:prop.rm_ohm` = 0.106 ohm — **UNVERIFIED**
+      - ⚠ marked UNVERIFIED in redesign/qp/A/params-A.json: AM-071 (audit M-4): effective motor resistance = winding 89 mohm (SunnySky X2216 V3 880KV page, read 2026-11-21) + two phase-lead extensions in series, 2 x 0.419 m mean (EXPOSED-WIRING.md E-HRN-02..05 0.502-0.537 m minus the 0.10 m stock lead) x 20.4 mohm/m (M22759/32-18, 6.23 ohm / 1000 ft, AM-071 vendor scout) = 17.1 mohm; was 0.089 (leads not modelled)
       - `SRC-A-PROPA` (see above)
     - `i0_a` ← param `P:prop.i0_a` = 0.5 A — **UNVERIFIED**
       - ⚠ marked UNVERIFIED in redesign/qp/A/params-A.json: prop_a.py I0 (T-083): SunnySky page 0.5 A at 10 V (read 2026-11-21); used at all voltages (EST); bench step M1 measures it
@@ -1306,8 +1333,8 @@ Defined in: qp/A/REQUIREMENTS-A.md#a-p3
     - `hot_sag` ← param `P:prop.hot_sag` = 0.97 — **UNVERIFIED**
       - ⚠ marked UNVERIFIED in redesign/qp/A/params-A.json: mission_gate_a.py: hot x0.97 on the sag case
       - source `SRC-A-MGATE` [mission_gate_a.py (mission and mass-gate arithmetic)](redesign/qp/A/mission_gate_a.py), items list, stall, T/W, energy and cruise-to-BATT_LOW lines, checked 2026-11-15 — **CHECKED**
-    - `spin_cap` ← param `P:prop.spin_cap` = 0.993 — **UNVERIFIED**
-      - ⚠ marked UNVERIFIED in redesign/qp/A/params-A.json: T-083: fresh duty at which the four X2216 draw Q_M_BAT_CURR_MAX 72 A (T083_data/t083_packcap.py, 1.912 kg); the X2216 needs no motor-current cap (spin_cap.lua table = 1.0); was A.param Q_M_SPIN_MAX 0.90
+    - `spin_cap` ← param `P:prop.spin_cap` = 0.94 — **UNVERIFIED**
+      - ⚠ marked UNVERIFIED in redesign/qp/A/params-A.json: AM-071 (audit M-3): A.param Q_M_SPIN_MAX 0.94 holds one saturated motor on a fresh pack at or below the APC MR limit 105,000 / 9 in = 11,667 rpm (apcprop.com rpm limits, read 2026-11-29 by the AM-070 audit; CL-A-PROP-RPM); was 0.993 (the duty at which four motors reach Q_M_BAT_CURR_MAX 72 A, T-083)
       - `SRC-A-PROPA` (see above)
     - `v_fresh` ← param `P:prop.v_fresh` = 16.8 V — **CHECKED**
       - `SRC-A-PROPA` (see above)
@@ -1319,15 +1346,17 @@ Defined in: qp/A/REQUIREMENTS-A.md#a-p3
       - source `SRC-A-REQ` [Concept A requirements (REQUIREMENTS-A.md)](redesign/qp/A/REQUIREMENTS-A.md), limits of A-U1 ... A-D12; status PROPOSED, owner A2, checked 2026-11-15 — **CHECKED**
     - `hi_frac` ← param `P:req.entry_high_frac` = 0.8 — **CHECKED**
       - `SRC-A-REQ` (see above)
-    - `m` ← claim **CL-A-MASS-PRED** Predicted take-off mass (CAD basic x growth + overrun) = **1.881 kg** (limit <= 1.47 kg, margin -28%) — **UNVERIFIED** **FAILS** — chain under [A-D3](#a-d3)
+    - `m` ← claim **CL-A-MASS-PRED** Predicted take-off mass (CAD basic x growth + overrun) = **1.918 kg** (limit <= 1.47 kg, margin -30%) — **UNVERIFIED** **FAILS** — chain under [A-D3](#a-d3)
   - param `P:req.window_min_pct` = 5 % — **CHECKED**
     - `SRC-A-REQ` (see above)
-- claim **CL-A-WINDOW-GATE** Transition entry window at the 1.47 kg gate (0.90 cap) = **24.7 %** (limit >= 5 %, margin +394%) — **UNVERIFIED**
+- claim **CL-A-WINDOW-GATE** Transition entry window at the 1.47 kg gate (spin cap) = **19.41 %** (limit >= 5 %, margin +288%) — **UNVERIFIED**
+  - ⚠ uses P:prop.apc_table, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: prop_a.py T: APC 9x4.5MR static rows (apcprop.com PER3_9x45MR.dat, read 2026-11-14 per prop_a.py), rho 1.225, V = 0; AM-071 (audit M-3): the 13,000 / 14,000 rows are the 12,000 row extended at constant CT / CP (EST), so the one-motor case no longer clamps at the table edge)
+  - ⚠ uses P:prop.rm_ohm, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: AM-071 (audit M-4): effective motor resistance = winding 89 mohm (SunnySky X2216 V3 880KV page, read 2026-11-21) + two phase-lead extensions in series, 2 x 0.419 m mean (EXPOSED-WIRING.md E-HRN-02..05 0.502-0.537 m minus the 0.10 m stock lead) x 20.4 mohm/m (M22759/32-18, 6.23 ohm / 1000 ft, AM-071 vendor scout) = 17.1 mohm; was 0.089 (leads not modelled))
   - ⚠ uses P:prop.i0_a, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: prop_a.py I0 (T-083): SunnySky page 0.5 A at 10 V (read 2026-11-21); used at all voltages (EST); bench step M1 measures it)
   - ⚠ uses P:prop.rp_ohm, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: prop_a.py rp: pack resistance 30 mohm EST (SIZING-A))
   - ⚠ uses P:prop.derate, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: prop_a.py DER: BOARD R3 derate, real thrust = 0.93 x APC table; a guess until bench M1)
   - ⚠ uses P:prop.hot_sag, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: mission_gate_a.py: hot x0.97 on the sag case)
-  - ⚠ uses P:prop.spin_cap, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: T-083: fresh duty at which the four X2216 draw Q_M_BAT_CURR_MAX 72 A (T083_data/t083_packcap.py, 1.912 kg); the X2216 needs no motor-current cap (spin_cap.lua table = 1.0); was A.param Q_M_SPIN_MAX 0.90)
+  - ⚠ uses P:prop.spin_cap, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: AM-071 (audit M-3): A.param Q_M_SPIN_MAX 0.94 holds one saturated motor on a fresh pack at or below the APC MR limit 105,000 / 9 in = 11,667 rpm (apcprop.com rpm limits, read 2026-11-29 by the AM-070 audit; CL-A-PROP-RPM); was 0.993 (the duty at which four motors reach Q_M_BAT_CURR_MAX 72 A, T-083))
   - how to verify: C3 run at the as-weighed mass; MASS-GATE s8: +-5 % holds to 1.478 kg at cant 17, gate 1.47 kg.
   - parts: PRP-001-UR, PRP-001-UL, PRP-001-LR, PRP-001-LL
   - `T-A-C3-PITCHOVER` (see above)
@@ -1350,15 +1379,17 @@ Defined in: qp/A/REQUIREMENTS-A.md#a-p3
     - `m` ← param `P:req.mass_gate_kg` = 1.47 kg — **CHECKED**
       - `SRC-A-REQ` (see above)
   - `P:req.window_min_pct` (see above)
-- claim **CL-A-WINDOW-MASS** Largest mass with a +-5 % window (0.90 cap) = **2.203 kg** (limit >= 1.881 kg, margin +17%) — **UNVERIFIED**
+- claim **CL-A-WINDOW-MASS** Largest mass with a +-5 % window (spin cap) = **1.971 kg** (limit >= 1.918 kg, margin +3%) — **UNVERIFIED**
+  - ⚠ uses P:prop.apc_table, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: prop_a.py T: APC 9x4.5MR static rows (apcprop.com PER3_9x45MR.dat, read 2026-11-14 per prop_a.py), rho 1.225, V = 0; AM-071 (audit M-3): the 13,000 / 14,000 rows are the 12,000 row extended at constant CT / CP (EST), so the one-motor case no longer clamps at the table edge)
+  - ⚠ uses P:prop.rm_ohm, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: AM-071 (audit M-4): effective motor resistance = winding 89 mohm (SunnySky X2216 V3 880KV page, read 2026-11-21) + two phase-lead extensions in series, 2 x 0.419 m mean (EXPOSED-WIRING.md E-HRN-02..05 0.502-0.537 m minus the 0.10 m stock lead) x 20.4 mohm/m (M22759/32-18, 6.23 ohm / 1000 ft, AM-071 vendor scout) = 17.1 mohm; was 0.089 (leads not modelled))
   - ⚠ uses P:prop.i0_a, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: prop_a.py I0 (T-083): SunnySky page 0.5 A at 10 V (read 2026-11-21); used at all voltages (EST); bench step M1 measures it)
   - ⚠ uses P:prop.rp_ohm, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: prop_a.py rp: pack resistance 30 mohm EST (SIZING-A))
   - ⚠ uses P:prop.derate, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: prop_a.py DER: BOARD R3 derate, real thrust = 0.93 x APC table; a guess until bench M1)
   - ⚠ uses P:prop.hot_sag, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: mission_gate_a.py: hot x0.97 on the sag case)
-  - ⚠ uses P:prop.spin_cap, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: T-083: fresh duty at which the four X2216 draw Q_M_BAT_CURR_MAX 72 A (T083_data/t083_packcap.py, 1.912 kg); the X2216 needs no motor-current cap (spin_cap.lua table = 1.0); was A.param Q_M_SPIN_MAX 0.90)
+  - ⚠ uses P:prop.spin_cap, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: AM-071 (audit M-3): A.param Q_M_SPIN_MAX 0.94 holds one saturated motor on a fresh pack at or below the APC MR limit 105,000 / 9 in = 11,667 rpm (apcprop.com rpm limits, read 2026-11-29 by the AM-070 audit; CL-A-PROP-RPM); was 0.993 (the duty at which four motors reach Q_M_BAT_CURR_MAX 72 A, T-083))
   - ⚠ uses CL-A-MASS-PRED, which is UNVERIFIED
   - how to verify: MASS-GATE s8: 1.478 kg capped at cant 17; bench M1 thrust replaces the 0.93 derate.
-  - calc `CALC-A-WINDOW-MASS` `redesign/qp/A/proofs/claims_a1_flight.py::window_mass()`: `m_max = 0.93-derated sag thrust (0.90 cap) x 0.80 / (1.33 (1+w)/(1-w)), w = 5 %` — **CHECKED**
+  - calc `CALC-A-WINDOW-MASS` `redesign/qp/A/proofs/claims_a1_flight.py::window_mass()`: `m_max = 0.93-derated sag thrust (spin cap) x 0.80 / (1.33 (1+w)/(1-w)), w = 5 %` — **CHECKED**
     - `apc_table` ← `P:prop.apc_table` (see above)
     - `kv` ← `P:prop.kv` (see above)
     - `rm_ohm` ← `P:prop.rm_ohm` (see above)
@@ -1382,24 +1413,24 @@ Defined in: qp/A/REQUIREMENTS-A.md#a-p3
 **CG band, static margin, lateral CG** — CG 19-26 mm aft of LE (D-195; was 20-26; hard aft 28.5 mm), static margin >= 5 % chord, lateral CG <= 5 mm, pack trim +-10 mm — **UNVERIFIED**  
 Defined in: qp/A/REQUIREMENTS-A.md#a-p4
 
-- claim **CL-A-CG** CG aft of the leading edge, CAD as drawn = **22.05 mm** (limit >= 19 mm, margin +16%) — **CHECKED**
+- claim **CL-A-CG** CG aft of the leading edge, CAD as drawn = **22.73 mm** (limit >= 19 mm, margin +20%) — **CHECKED**
   - how to verify: CG breadboard (M5): hang the built aircraft, weigh on two knife edges; trim the pack +-10 mm.
   - parts: PWR-001, CGE-008, WNG-001, WNG-002
   - test `T-A-CG-BREADBOARD` CG breadboard on a knife edge (M5, M6) (planned) — **PROPOSED**
   - calc `CALC-A-CG-READ` `redesign/qp/A/proofs/claims_a1_flight.py::read_value()`: `CG from sitl/cad_mass.json (CAD centroids of every part); read, not recomputed` — **CHECKED**
-    - `v` ← param `P:mass.cg_x_mm` = 22.05 mm — **CHECKED**
+    - `v` ← param `P:mass.cg_x_mm` = 22.73 mm — **CHECKED**
       - source `SRC-A-CADMASS` [CAD mass and CG (sitl/cad_mass.json)](redesign/qp/A/sitl/cad_mass.json), mass_basic_kg, cg_x_m, cg_y_m (regenerated by FIXES2, 2026-11-15), checked 2026-11-15 — **CHECKED**
   - param `P:req.cg_lo_mm` = 19 mm — **CHECKED**
     - source `SRC-A-REQ` [Concept A requirements (REQUIREMENTS-A.md)](redesign/qp/A/REQUIREMENTS-A.md), limits of A-U1 ... A-D12; status PROPOSED, owner A2, checked 2026-11-15 — **CHECKED**
-- claim **CL-A-CG-HI** CG aft limit of the design band = **22.05 mm** (limit <= 26 mm, margin +15%) — **CHECKED**
-  - how to verify: CG breadboard (M5); band 19-26 mm (D-195), hard aft limit 28.5 mm.
+- claim **CL-A-CG-HI** CG aft limit of the design band = **22.73 mm** (limit <= 25.5 mm, margin +11%) — **CHECKED**
+  - how to verify: CG breadboard (M5); band 19-25.5 mm, hard aft limit 25.9 mm = NP 38.2 - 5 % chord (AM-071; was 19-26 / 28.5 with NP 40.7).
   - parts: PWR-001, CGE-008
   - `T-A-CG-BREADBOARD` (see above)
   - calc `CALC-A-CG-HI-READ` `redesign/qp/A/proofs/claims_a1_flight.py::read_value()`: `CG from sitl/cad_mass.json; read, not recomputed` — **CHECKED**
     - `v` ← `P:mass.cg_x_mm` (see above)
-  - param `P:req.cg_hi_mm` = 26 mm — **CHECKED**
+  - param `P:req.cg_hi_mm` = 25.5 mm — **CHECKED**
     - `SRC-A-REQ` (see above)
-- claim **CL-A-CG-TRIM-AFT** CG at the aft end of the pack trim travel = **23.69 mm** (limit <= 28.5 mm, margin +17%) — **CHECKED**
+- claim **CL-A-CG-TRIM-AFT** CG at the aft end of the pack trim travel = **24.34 mm** (limit <= 25.9 mm, margin +6%) — **CHECKED**
   - how to verify: Slide the pack to the aft slot stop and re-measure CG (M5).
   - parts: PWR-001, CGE-008
   - calc `CALC-A-CG-TRIM` `redesign/qp/A/proofs/claims_a1_flight.py::cg_trim()`: `ends = CG - m_pack x trim_fwd / m_basic, CG + m_pack x trim / m_basic` — **CHECKED**
@@ -1410,23 +1441,23 @@ Defined in: qp/A/REQUIREMENTS-A.md#a-p4
       - source `SRC-A-FIXES2` [QP-4 fixes 2 (FIXES2.md, supersedes FIXES where they differ)](redesign/review/QP-4/FIXES2.md), s1 flutter with damper, s2 servo, s3 gates, s6 foam, s7 mass and cost, checked 2026-11-15 — **CHECKED**
     - `trim_fwd` ← param `P:mass.pack_trim_fwd_mm` = 6 mm — **CHECKED**
       - `SRC-A-CADMASS` (see above)
-    - `basic` ← param `P:mass.basic_cad_kg` = 1.641 kg — **CHECKED**
+    - `basic` ← param `P:mass.basic_cad_kg` = 1.675 kg — **CHECKED**
       - `SRC-A-CADMASS` (see above)
-  - param `P:req.cg_hard_aft_mm` = 28.5 mm — **CHECKED**
+  - param `P:req.cg_hard_aft_mm` = 25.9 mm — **CHECKED**
     - `SRC-A-REQ` (see above)
-- claim **CL-A-CG-TRIM-FWD** CG at the forward end of the pack trim travel = **21.06 mm** (limit >= 19 mm, margin +11%) — **CHECKED**
+- claim **CL-A-CG-TRIM-FWD** CG at the forward end of the pack trim travel = **21.76 mm** (limit >= 19 mm, margin +15%) — **CHECKED**
   - how to verify: Slide the pack to the forward slot stop and re-measure CG (M5).
   - parts: PWR-001, CGE-008
   - `CALC-A-CG-TRIM` (see above)
   - `P:req.cg_lo_mm` (see above)
-- claim **CL-A-SM** Static margin at the CAD CG = **7.613 % chord** (limit >= 5 % chord, margin +52%) — **UNVERIFIED**
+- claim **CL-A-SM** Static margin at the CAD CG = **6.314 % chord** (limit >= 5 % chord, margin +26%) — **UNVERIFIED**
   - ⚠ uses ASM-A-NP, which is UNVERIFIED (assumption marked UNVERIFIED by its author)
   - ⚠ uses ASM-A-NP, which is UNVERIFIED (assumption marked UNVERIFIED by its author)
   - ⚠ uses ASM-A-NP, which is UNVERIFIED (assumption marked UNVERIFIED by its author)
   - how to verify: Measure NP on the built aircraft (M5, M6); SM >= 5 % chord.
   - parts: WNG-001
   - `T-A-CG-BREADBOARD` (see above)
-  - assumption `ASM-A-NP` Static margin uses NP 40.7 mm = 40.7 mm (basis: MASS-GATE s5: SIZING-A 44.0 inviscid minus 3.3 viscous, EST; the CG breadboard on a knife edge (M5, M6) measures it) — **UNVERIFIED**
+  - assumption `ASM-A-NP` Static margin uses NP 38.2 mm = 38.2 mm (basis: AM-071 (audit M-5): NP 38.2 mm aft of LE by the sizing_a.py cg_sm rule with the prop plane at x -123.4 mm (sitl/cad_mass.json prop_hub_x_aft_of_LE_m): (a_w 0.25 c + a_p x_prop) / (a_w + a_p) - 3.3 mm viscous, a_p = 4 x 0.6 x pi (D/2)^2, 9 in prop; was 40.7 (x_prop -85 mm, 9.5 in prop). EST, the CG breadboard on a knife edge (M5, M6) measures it) — **UNVERIFIED**
     - ⚠ assumption marked UNVERIFIED by its author
   - calc `CALC-A-SM` `redesign/qp/A/proofs/claims_a1_flight.py::static_margin()`: `SM = (NP - CG) / chord x 100` — **CHECKED**
     - `np` ← `ASM-A-NP` (see above)
@@ -1436,11 +1467,11 @@ Defined in: qp/A/REQUIREMENTS-A.md#a-p4
     - `ASM-A-NP` (see above)
   - param `P:req.sm_min_pct` = 5 % chord — **CHECKED**
     - `SRC-A-REQ` (see above)
-- claim **CL-A-CG-LATERAL** Lateral CG offset (CAD) = **3.323 mm** (limit <= 5 mm, margin +34%) — **CHECKED**
+- claim **CL-A-CG-LATERAL** Lateral CG offset (CAD) = **3.285 mm** (limit <= 5 mm, margin +34%) — **CHECKED**
   - how to verify: Hang the built aircraft on its spar centre; lateral CG <= 5 mm.
   - `T-A-CG-BREADBOARD` (see above)
   - calc `CALC-A-CG-LATERAL-READ` `redesign/qp/A/proofs/claims_a1_flight.py::read_value()`: `cg_y from sitl/cad_mass.json; read, not recomputed` — **CHECKED**
-    - `v` ← param `P:mass.cg_y_mm` = 3.323 mm — **CHECKED**
+    - `v` ← param `P:mass.cg_y_mm` = 3.285 mm — **CHECKED**
       - `SRC-A-CADMASS` (see above)
   - param `P:req.cg_lateral_max_mm` = 5 mm — **CHECKED**
     - `SRC-A-REQ` (see above)
@@ -1450,12 +1481,12 @@ Defined in: qp/A/REQUIREMENTS-A.md#a-p4
 **Pack retained at 12 g crash** — Pack retained at 12 g crash deceleration (MS >= 0 on the bridge and tray) — **CHECKED**  
 Defined in: qp/A/REQUIREMENTS-A.md#a-p5
 
-- claim **CL-A-MS-PACK-CRASH** Bridge under pack + hub at the 12 g crash, MS (pack retention) = **2.87** (limit >= 0, margin +2.87 abs) — **CHECKED**
+- claim **CL-A-MS-PACK-CRASH** Bridge under pack + hub at the 12 g crash, MS (pack retention) = **5.24** (limit >= 0, margin +5.24 abs) — **CHECKED**
   - how to verify: Re-run qp/A/structures/iter2_run.py or arm_cup_checks.py (1.5 x limit, CF corner values kd / nom / hi); coupon test of the thinnest bond and of the motor cup before the wing is cut.
   - parts: CGE-004, CGE-008, PWR-001
-  - calc `CALC-A-MS-PACK-CRASH-READ` `redesign/qp/A/proofs/claims_a2_struct.py::read_value()`: `MS = allowable / design stress - 1 from structures/iter2_margins.md or arm_cup_checks.md (stress already carries the factors); read, not re-run` — **CHECKED**
-    - `v` ← param `P:struct.ms_bridge_crash` = 2.87 — **CHECKED**
-      - source `SRC-A-ITER2M` [Structures iteration 2 margins (iter2_margins.md)](redesign/qp/A/structures/iter2_margins.md), MS table at 1.5 x limit, checked 2026-11-15 — **CHECKED**
+  - calc `CALC-A-MS-PACK-CRASH-READ` `redesign/qp/A/proofs/claims_a2_struct.py::read_value()`: `MS = allowable / design stress - 1 from structures/structures_run.md, iter2_margins.md (fin tube, scaled) or arm_cup_checks.md (stress already carries the factors); read, not re-run` — **CHECKED**
+    - `v` ← param `P:struct.ms_bridge_crash` = 5.24 — **CHECKED**
+      - source `SRC-A-STRUCT-RUN` [Structures run, T-084 rerun with the X2216 / 1.8796 kg model (structures_run.md)](redesign/qp/A/structures/structures_run.md), s2 C1 loads, s4 modes vs rotor orders, band 94-321 Hz, forced-response sweep; beam FE fe_a.py, checked 2026-11-15 — **CHECKED**
   - param `P:req.ms_min` = 0 — **CHECKED**
     - source `SRC-A-REQ` [Concept A requirements (REQUIREMENTS-A.md)](redesign/qp/A/REQUIREMENTS-A.md), limits of A-U1 ... A-D12; status PROPOSED, owner A2, checked 2026-11-15 — **CHECKED**
 
@@ -1488,7 +1519,7 @@ Defined in: qp/A/REQUIREMENTS-A.md#a-p6
     - `ASM-A-CLMAX` (see above)
   - param `P:mission.cruise_ms` = 18 m/s — **CHECKED**
     - `SRC-A-MISSION` (see above)
-- claim **CL-A-STALL-PRED** 1.3 x clean stall speed at the predicted take-off mass = **17.74 m/s** (limit <= 18 m/s, margin +1%) — **UNVERIFIED**
+- claim **CL-A-STALL-PRED** 1.3 x clean stall speed at the predicted take-off mass = **17.92 m/s** (limit <= 18 m/s, margin +0%) — **UNVERIFIED**
   - ⚠ uses ASM-A-CLMAX, which is UNVERIFIED (assumption marked UNVERIFIED by its author)
   - ⚠ uses CL-A-MASS-PRED, which is UNVERIFIED
   - ⚠ uses ASM-A-CLMAX, which is UNVERIFIED (assumption marked UNVERIFIED by its author)
@@ -1498,7 +1529,7 @@ Defined in: qp/A/REQUIREMENTS-A.md#a-p6
   - `T-A-FIRST-CRUISE` (see above)
   - `ASM-A-CLMAX` (see above)
   - calc `CALC-A-STALL-PRED` `redesign/qp/A/proofs/claims_a1_flight.py::stall_pred()`: `1.3 Vs = 1.3 sqrt(2 m g / (rho S CLmax)) at the predicted mass; rho 1.20 (MISSION s1), g 9.807, S 0.22 m2, CLmax 0.75 EST (ISA rho 1.225 gives 17.56 m/s at 1.881 kg, T-084; the project basis is 1.20)` — **CHECKED**
-    - `m` ← claim **CL-A-MASS-PRED** Predicted take-off mass (CAD basic x growth + overrun) = **1.881 kg** (limit <= 1.47 kg, margin -28%) — **UNVERIFIED** **FAILS** — chain under [A-D3](#a-d3)
+    - `m` ← claim **CL-A-MASS-PRED** Predicted take-off mass (CAD basic x growth + overrun) = **1.918 kg** (limit <= 1.47 kg, margin -30%) — **UNVERIFIED** **FAILS** — chain under [A-D3](#a-d3)
     - `g` ← `P:env.g_ms2` (see above)
     - `rho` ← `P:env.rho_kgm3` (see above)
     - `s` ← `P:mission.s_m2` (see above)
@@ -1602,18 +1633,18 @@ Defined in: qp/A/REQUIREMENTS-A.md#a-p9
 **Total spend and the G7 gate** — Total physical spend <= $2,000 incl. tax, shipping, packs, charger, radio, test gear, tools, crash reserve; gate G7: total <= $1,800 and +30 % margin on the unverified lines >= $100 — **UNVERIFIED**  
 Defined in: qp/A/REQUIREMENTS-A.md#a-u1
 
-- claim **CL-A-COST-TOTAL** BOM total incl. tax, shipping, FAA and crash reserve (by its definition, AM-018) = **1939 USD** (limit <= 2000 USD, margin +3%) — **UNVERIFIED**
+- claim **CL-A-COST-TOTAL** BOM total incl. tax, shipping, FAA and crash reserve (by its definition, AM-018) = **1998 USD** (limit <= 2000 USD, margin +0%) — **UNVERIFIED**
   - ⚠ uses P:cost.ship_usd, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: bom_a.py SHIP per distinct ship group, read from bom_a.py (single source, D-230), EST)
   - ⚠ uses P:cost.reserve_ship_usd, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: bom_a.py reserve(): 3 shipments at the original EST (definition unchanged, AM-018))
   - how to verify: python -I qp/A/bom_a.py (reads BOM-A.csv): $1,999.12, margin +$0.88 (2026-11-22). AM-013: the only budget gate is the total incl. crash reserve <= $2,000.
   - calc `CALC-A-COST` `redesign/qp/A/proofs/claims_a3_program.py::bom_cost()`: `total = goods x (1 + tax) + shipping + FAA + crash reserve; +30 % on the unverified lines for the margin (bom_a.py)` — **CHECKED**
-    - `rows` ← param `P:cost.bom_rows` = table (53 rows) id, subsystem, ship group, qty, USD each, unverified — **CHECKED**
+    - `rows` ← param `P:cost.bom_rows` = table (55 rows) id, subsystem, ship group, qty, USD each, unverified — **CHECKED**
       - source `SRC-A-BOM` [BOM-A.csv (single BOM, 42 lines)](redesign/qp/A/BOM-A.csv), vendor price per line; date_checked column 2026-11-14 / 15 / 18 for verified lines, checked 2026-11-15 — **CHECKED**
     - `tax` ← param `P:cost.tax` = 0.1025 — **CHECKED**
       - source `SRC-A-BOMPY` [bom_a.py (cost basis and G7)](redesign/qp/A/bom_a.py), tax 10.25 %, FAA $5, shipping by group (EST), +30 % on unverified lines, reserve rule, checked 2026-11-15 — **CHECKED**
     - `faa` ← param `P:cost.faa_usd` = 5 USD — **CHECKED**
       - `SRC-A-BOMPY` (see above)
-    - `ship` ← param `P:cost.ship_usd` = table (12 rows) USD — **UNVERIFIED**
+    - `ship` ← param `P:cost.ship_usd` = table (13 rows) USD — **UNVERIFIED**
       - ⚠ marked UNVERIFIED in redesign/qp/A/params-A.json: bom_a.py SHIP per distinct ship group, read from bom_a.py (single source, D-230), EST
       - `SRC-A-BOMPY` (see above)
     - `bump` ← param `P:cost.bump` = 0.3 — **CHECKED**
@@ -1626,12 +1657,12 @@ Defined in: qp/A/REQUIREMENTS-A.md#a-u1
     - `budget` ← param `P:req.budget_usd` = 2000 USD — **CHECKED**
       - source `SRC-A-USER` [Project constraints (root CLAUDE.md)](https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/CLAUDE.md), Hard constraints: $2,000, 2027-04-30, one car trunk, < 25 kg, 3-D physics simulation (user wording; computed as interference + swept insertion checks), checked 2026-11-15 — **CHECKED**
   - `P:req.budget_usd` (see above)
-- claim **CL-A-COST-MARGIN30** Margin to $2,000 if the unverified lines run 30 % over (information only, AM-013) = **-29.68 USD** — **UNVERIFIED**
+- claim **CL-A-COST-MARGIN30** Margin to $2,000 if the unverified lines run 30 % over (information only, AM-013) = **-88.84 USD** — **UNVERIFIED**
   - ⚠ uses P:cost.ship_usd, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: bom_a.py SHIP per distinct ship group, read from bom_a.py (single source, D-230), EST)
   - ⚠ uses P:cost.reserve_ship_usd, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: bom_a.py reserve(): 3 shipments at the original EST (definition unchanged, AM-018))
   - how to verify: python -I qp/A/bom_a.py; the board G7 rule (margin >= $100 at +30 %) is information only since AM-013.
   - `CALC-A-COST` (see above)
-- claim **CL-A-COST-BUDGET** BOM total with the unverified lines +30 % (information only, AM-013) = **2030 USD** — **UNVERIFIED**
+- claim **CL-A-COST-BUDGET** BOM total with the unverified lines +30 % (information only, AM-013) = **2089 USD** — **UNVERIFIED**
   - ⚠ uses P:cost.ship_usd, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: bom_a.py SHIP per distinct ship group, read from bom_a.py (single source, D-230), EST)
   - ⚠ uses P:cost.reserve_ship_usd, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: bom_a.py reserve(): 3 shipments at the original EST (definition unchanged, AM-018))
   - how to verify: python -I qp/A/bom_a.py; information only since AM-013; Makers Pass outside the budget (user, memory).
@@ -1745,12 +1776,12 @@ Defined in: qp/A/REQUIREMENTS-A.md#a-u4
 **Mass under 25 kg** — Take-off mass < 25 kg (55 lb) — **UNVERIFIED**  
 Defined in: qp/A/REQUIREMENTS-A.md#a-u5
 
-- claim **CL-A-MASS-USER** Predicted mass against the 25 kg user cap = **1.881 kg** (limit <= 25 kg, margin +92%) — **UNVERIFIED**
+- claim **CL-A-MASS-USER** Predicted mass against the 25 kg user cap = **1.918 kg** (limit <= 25 kg, margin +92%) — **UNVERIFIED**
   - ⚠ uses P:mass.growth_factor, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: MASS-GATE s7: predicted = basic x 1.1174 + 48 g (growth by maturity, ASM-A3-MGA))
   - ⚠ uses P:mass.overrun_frac, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: MASS-GATE s4: build overrun 3.2 % of the gate (K09-L ratio 84 / 2,600), 48 g)
   - how to verify: Weigh-in.
   - calc `CALC-A-MASS-PRED` `redesign/qp/A/proofs/claims_a1_flight.py::mass_pred()`: `m = basic_CAD x growth_factor + overrun_frac x gate   (MASS-GATE s7)` — **CHECKED**
-    - `basic` ← param `P:mass.basic_cad_kg` = 1.641 kg — **CHECKED**
+    - `basic` ← param `P:mass.basic_cad_kg` = 1.675 kg — **CHECKED**
       - source `SRC-A-CADMASS` [CAD mass and CG (sitl/cad_mass.json)](redesign/qp/A/sitl/cad_mass.json), mass_basic_kg, cg_x_m, cg_y_m (regenerated by FIXES2, 2026-11-15), checked 2026-11-15 — **CHECKED**
     - `gf` ← param `P:mass.growth_factor` = 1.117 — **UNVERIFIED**
       - ⚠ marked UNVERIFIED in redesign/qp/A/params-A.json: MASS-GATE s7: predicted = basic x 1.1174 + 48 g (growth by maturity, ASM-A3-MGA)

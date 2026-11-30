@@ -13,18 +13,20 @@
 > **Current design (2026-11-24): concept A, a scaled quad tailsitter, re-sit as O4b (D-182, D-219, D-227, D-240).** K09-L, described
 > below, could not be built new within $2,000 (cheapest workable build about $2,577) and is kept as the record. Concept A O4b:
 > 0.90 m wing, 4 x SunnySky X2216 V3 880KV motors on 4 x APC 9x4.5MR props, 4S 2,800 mAh pack, Kakute H743-Wing flight controller
-> 75 mm left of centre, glass wing skin; **1.881 kg predicted (`EST`, CAD basic 1,641.0 g)**, which misses the 1.47 kg weigh-in gate
-> (-27.9 %), so the physics checks govern; **BOM $1,939.17 of $2,000** (spend $1,592.23 + crash reserve $346.94, margin $60.83;
-> $2,029.68 if unverified prices run 30 % over, information only). Design, reports and status:
-> [redesign/qp/README.md](redesign/qp/README.md). Decisions D-182 to D-260: [CHANGE-LOG.md](redesign/params/CHANGE-LOG.md).
+> 75 mm left of centre, glass wing skin; **1.918 kg predicted (`EST`, CAD basic 1,674.7 g)**, which misses the 1.47 kg weigh-in gate
+> (-30.5 %), so the physics checks govern; **BOM $1,997.94 of $2,000** (spend $1,650.99 + crash reserve $346.94, margin $2.06;
+> $2,088.84 if unverified prices run 30 % over, information only). Design, reports and status:
+> [redesign/qp/README.md](redesign/qp/README.md). Decisions D-182 to D-262: [CHANGE-LOG.md](redesign/params/CHANGE-LOG.md).
 > **Status:** designed and checked on paper, in SITL and in the 3-D gates; nothing bought, built or flown. The strict proof build
-> (`python -I redesign/qp/A/proofs/run_all.py`, 2026-11-24) has 12 FAIL claims (mass gate and prediction, hover vibration in band,
-> gain margin, FC vibration, elevon horn / rib foam stress, linkage free play), to be decided by bench and tap tests. Since 2026-11-24 the elevon
+> (`python -I redesign/qp/A/proofs/run_all.py`, 2026-11-30) has 13 FAIL claims (mass gate and prediction, hover vibration in band,
+> gain margin, FC vibration, elevon horn / rib foam stress, linkage free play, to be decided by bench and tap tests; and, since the D-262
+> audit fixes, cruise time to battery-low 194.2 s against 201.6 s, a team decision). An independent audit (AM-070, 2026-11-29) found 1 critical and 9 major
+> defects, all fixed in D-262: battery current now passes the FC sensor, XT90 connectors, 8 V servo rail, prop rpm cap, motor-lead loss modelled, neutral point corrected. Since 2026-11-24 the elevon
 > pitch use passes at 0.59 against 0.60 (D-255: battery at the aft end of its slot, cruise 18 m/s, roll-rate cap 45 deg/s; roll / gust requirement
-> re-derived, D-254) and 1.3 Vs 17.74 m/s sits under the 18 m/s cruise: both thin, the first cruise flights decide (TP-11 / TP-19). Hover in wind
+> re-derived, D-254) and 1.3 Vs 17.92 m/s (at 1.918 kg) sits under the 18 m/s cruise: both thin, the first cruise flights decide (TP-11 / TP-19). Hover in wind
 > (A-P8) re-run for the X2216 motors passes (D-258); directional stability Cn_beta 0.21 /rad passes, the bare-airframe spiral diverges and is held
 > by the autopilot in every selectable mode (D-260). DaVinci: design data and all 129 parts in the team project "Concept A" (T-037 verified,
-> [docs/integration/DAVINCI.md](docs/integration/DAVINCI.md)). Requirements: 103 of 113 verified; tasks 93 of 105. Order 1 ($887.25 EST) awaits approval 1-4 Dec; go/no-go 2027-01-29 (AM-037, D-248).
+> [docs/integration/DAVINCI.md](docs/integration/DAVINCI.md)). Requirements: 103 of 113 verified; tasks 93 of 106. Order 1 ($953.76 EST, D-262) awaits approval 1-4 Dec; go/no-go 2027-01-29 (AM-037, D-248).
 > The Explorer's renders, films and drawings show concept A (the K09-L ones are kept as the record).
 
 **Start here:** concept A lives in [`redesign/qp/`](redesign/qp/README.md) (entry page [`redesign/README.md`](redesign/README.md)); open the Explorer with `START-EXPLORER.bat`; the root map is [below](#the-repository-root-17-entries-at-the-root). Earlier designs (C0, K09-L) are records.
@@ -135,7 +137,7 @@ Concept A comes first. `ls` of the root shows 17 entries (23 counting hidden one
 
 As of 2026-11-24 (concept A, O4b; sources: `CLAUDE.md` status line, [`redesign/qp/A/bom_a.py`](redesign/qp/A/bom_a.py), `run_all.py`, [`docs/audits/2026-11-23-T099-final-design-audit.md`](docs/audits/2026-11-23-T099-final-design-audit.md)):
 
-- **Design:** 1.881 kg EST (CAD 1,641.0 g), X2216 motors, 4S 2,800 mAh, CG 22.05 mm as drawn (flown at 23.49 mm with the pack at the aft end of its slot, D-255), static margin 7.61 % (7.02 % flown); cruise 18 m/s; BOM $1,939.17 of $2,000; Kakute H743-Wing kept (D-259); Lua spin cap dropped (D-256).
+- **Design:** 1.918 kg EST (CAD 1,674.7 g), X2216 motors, 4S 2,800 mAh, CG 22.73 mm as drawn (flown with the pack at the aft end of its slot, D-255, up to 24.34 mm), static margin 6.31 % on NP 38.2 mm (about 5.7 % flown, D-262); cruise 18 m/s; BOM $1,997.94 of $2,000; Kakute H743-Wing kept (D-259); Lua spin cap dropped (D-256).
   Mass gate 1.47 kg missed; the physics checks govern (AM-011).
 - **Checks:** run_all 12 STRICT FAIL claims (list in the current-design paragraph) plus the nominal elevon flutter claim UNVERIFIED;
   3-D gates on the CAD: collide_a 0 pairs above 0.05 mm, 0 open wire ends, a_assembly 66 steps with 129 of 129 parts placed (T-099 gates record).

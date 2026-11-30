@@ -8,12 +8,15 @@ drawing X2216.jpg, "long shaft" view) and would run into the arm tube behind the
 KV780, Kv 780, Rm 0.173 (backup T083_data/prop_a_p8_backup.py).  Pack: sag = 3.73 V/cell rest (20 % left), pack R 30 mohm EST (SIZING-A).
 Hover: m g / (4 cos(CANT) x 0.97 download); input power = V_m I / 0.98 (ESC) x 1.10 control margin (MISSION s4)."""
 import math, sys
-RHO, D, KV, RM, I0 = 1.225, 9*0.0254, 880.0, 0.089, 0.5    # T-083: X2216 V3 880KV (SunnySky page 2026-11-21); was MN2212 780 / 0.173 / 0.5 EST
+RHO, D, KV, RM, I0 = 1.225, 9*0.0254, 880.0, 0.089 + 0.017, 0.5   # AM-071 (audit M-4): + 17 mohm, two M22759/32-18 phase-lead extensions in series (2 x 0.419 m x 20.4 mohm/m, EST)
+#      # T-083: X2216 V3 880KV (SunnySky page 2026-11-21); was MN2212 780 / 0.173 / 0.5 EST
 CANT = 17.0   # deg; D-189 (was 16 in D-184, 14 in D-183): yaw authority
 KT = 60/(2*math.pi*KV)
 # rpm: (thrust N, shaft W) from the APC file, V = 0
 T = {5000:(2.674,20.063),6000:(3.859,34.224),7000:(5.264,53.842),8000:(6.892,79.836),9000:(8.746,113.149),
-     10000:(10.830,154.758),11000:(13.149,205.680),12000:(15.706,266.981)}
+     10000:(10.830,154.758),11000:(13.149,205.680),12000:(15.706,266.981),
+     # AM-071 (audit M-3): rows above the APC file's last row (12,000) extended at constant CT / CP (thrust ~ n^2, power ~ n^3), EST; before this the solver clamped at 12,000
+     13000:(15.706*(13/12)**2,266.981*(13/12)**3),14000:(15.706*(14/12)**2,266.981*(14/12)**3)}
 def prop(n):
     ks = sorted(T); n = max(ks[0], min(ks[-1], n))
     for a, b in zip(ks, ks[1:]):
@@ -21,7 +24,7 @@ def prop(n):
             f = (n-a)/(b-a); return tuple(T[a][i]+f*(T[b][i]-T[a][i]) for i in (0, 1))
 def run(vm):
     """motor terminal voltage vm -> (rpm, I, thrust N, shaft W)"""
-    lo, hi = 3000.0, 12000.0
+    lo, hi = 3000.0, 14000.0
     for _ in range(60):
         n = (lo+hi)/2; th, pw = prop(n); q = pw/(n*2*math.pi/60)
         i = q/KT + I0; v = n/KV + i*RM

@@ -35,7 +35,7 @@ ROD_D = k.ROD_D
 I_ROD = math.pi * ROD_D ** 4 / 64
 P_EULER = math.pi ** 2 * E_STEEL * I_ROD / k.L_ROD ** 2     # pinned-pinned
 HINGE_NM = json.load(open(os.path.join(HERE, '..', 'params-A.json'), encoding='utf-8'))['servo']['hinge_vd_nm']['value']   # N m at VD, EST: the one source is proofs/gen_params_a.py (0.146 x 0.31 / 0.30), via params-A.json
-TAU_STALL = {'7.2V_EST_0.397': 0.397, '6.0V_0.333': 0.333}  # params-A.json:1002-1007 (EST, interpolated) and SERVO.md 3.4 kgf cm at 6.0 V
+TAU_STALL = {'8.0V_EST_0.440': 0.440, '6.0V_0.333': 0.333}   # AM-071: 8 V rail (H743-Wing 6 / 8 V); was 7.2 V 0.397  # params-A.json:1002-1007 (EST, interpolated) and SERVO.md 3.4 kgf cm at 6.0 V
 OMEGA_NL = math.radians(60.0) / 0.13                        # SERVO.md: 0.13 s / 60 deg at 6 V (no load)
 THETA_SAT = math.radians(0.2)                               # servo error for full drive (EST: a digital servo is stiff; steady error at hold is reported)
 EVAL_TOL_DEG, T_LIMIT = 0.5, 0.25

@@ -71,24 +71,24 @@
    "mass_g": 0.95,
    "material": "PETG (printed)",
    "cg_xyz_m": [
-    0.1986,
+    0.1985,
     0.1915,
-    -0.0007
+    -0.0005
    ],
    "make_or_buy": "make",
    "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)"
   },
   {
    "id": "MEC-008-R",
-   "name": "Z-bend keeper (R), printed PETG: 1.5 mm spacer + 0.8 mm bridge over the Z-bend, clamped under the arm screw (D-212 rev 3; mass CALC)",
+   "name": "Z-bend keeper (R), printed PETG: 1.5 mm spacer + 1.0 mm bridge (AM-071 M-2) over the Z-bend, clamped under the arm screw (D-212 rev 3; mass CALC)",
    "subsystem": "mechanisms",
    "status": "MODELLED",
    "mass_g": 0.07,
    "material": "PETG (printed)",
    "cg_xyz_m": [
     0.1405,
-    0.1965,
-    0.01
+    0.1964,
+    0.0101
    ],
    "make_or_buy": "make",
    "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)"
@@ -103,7 +103,7 @@
    "cg_xyz_m": [
     0.1405,
     0.2,
-    0.0088
+    0.009
    ],
    "make_or_buy": "buy",
    "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)"
@@ -177,24 +177,24 @@
    "mass_g": 0.95,
    "material": "PETG (printed)",
    "cg_xyz_m": [
-    0.1986,
+    0.1985,
     -0.1915,
-    -0.0007
+    -0.0005
    ],
    "make_or_buy": "make",
    "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)"
   },
   {
    "id": "MEC-008-L",
-   "name": "Z-bend keeper (L), printed PETG: 1.5 mm spacer + 0.8 mm bridge over the Z-bend, clamped under the arm screw (D-212 rev 3; mass CALC)",
+   "name": "Z-bend keeper (L), printed PETG: 1.5 mm spacer + 1.0 mm bridge (AM-071 M-2) over the Z-bend, clamped under the arm screw (D-212 rev 3; mass CALC)",
    "subsystem": "mechanisms",
    "status": "MODELLED",
    "mass_g": 0.07,
    "material": "PETG (printed)",
    "cg_xyz_m": [
     0.1405,
-    -0.1965,
-    0.01
+    -0.1964,
+    0.0101
    ],
    "make_or_buy": "make",
    "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)"
@@ -209,7 +209,7 @@
    "cg_xyz_m": [
     0.1405,
     -0.2,
-    0.0088
+    0.009
    ],
    "make_or_buy": "buy",
    "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)"

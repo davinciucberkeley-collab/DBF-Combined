@@ -1,10 +1,10 @@
 {
  "inputs": {
   "F_hold_N": 17.63725202661139,
-  "F_stall_N": 50.993721868355266,
+  "F_stall_N": 56.516971340242605,
   "F_stall_at_delta_deg": 21.0,
   "min_arm_lever_ratio": 0.9159143643901201,
-  "tau_stall_Nm": 0.397,
+  "tau_stall_Nm": 0.44,
   "dynamic_step_peak_N_not_used": 42.736829375300886,
   "hinge_vd_Nm": 0.151,
   "KP": 2.15625,
@@ -32,28 +32,28 @@
    }
   },
   "stall": {
-   "F_N": 50.993721868355266,
-   "sigma_nominal_MPa": 571.1190931038464,
-   "sigma_K_MPa": 928.0685262937503,
+   "F_N": 56.516971340242605,
+   "sigma_nominal_MPa": 632.9783399639605,
+   "sigma_K_MPa": 1028.5898024414357,
    "required_yield_MPa": {
-    "1.0": 928.0685262937503,
-    "1.5": 1392.1027894406254
+    "1.0": 1028.5898024414357,
+    "1.5": 1542.8847036621537
    },
    "required_yield_MPa_rod_on_arm_LO": {
-    "1.0": 781.5313905631577,
-    "1.5": 1172.2970858447366
+    "1.0": 866.1808862664719,
+    "1.5": 1299.271329399708
    }
   },
-  "required_yield_MPa_governing": 1392.1027894406254,
-  "collapse_Fc_N_at_required_yield": 211.01347545205257,
+  "required_yield_MPa_governing": 1542.8847036621537,
+  "collapse_Fc_N_at_required_yield": 233.86883929194735,
   "music_wire_ok_recalled": true,
-  "receipt_test_load_N": 90.83256707800786,
-  "receipt_test": "form the Z-bend on an M02 rod, clamp the arm-hole end in a 2 mm plate with a 1.3 mm hole (rod resting on the plate), load the rod end along its axis with 91 N for 10 s (= 1.5 x the 51.0 N stall force x e_hi / e_lo = 1.90 / 1.60, so the rod resting on the plate sees the moment of the keeper-lifted hi state, review r3 m-3): pass = no permanent set over 0.2 mm at the far end; a rod that fails is replaced by ASTM A228 music wire 1.2 mm and the test repeated"
+  "receipt_test_load_N": 100.67085519980719,
+  "receipt_test": "form the Z-bend on an M02 rod, clamp the arm-hole end in a 2 mm plate with a 1.3 mm hole (rod resting on the plate), load the rod end along its axis with 101 N for 10 s (= 1.5 x the 56.5 N stall force x e_hi / e_lo = 1.90 / 1.60, so the rod resting on the plate sees the moment of the keeper-lifted hi state, review r3 m-3): pass = no permanent set over 0.2 mm at the far end; a rod that fails is replaced by ASTM A228 music wire 1.2 mm and the test repeated"
  },
  "keeper_bridge_MEC008": {
   "model": "the rod is a two-force member pinned at the clevis, loaded by the arm hole at the arm\nmid-plane, so the axial force F acts with the eccentricity e_hi (rod axis above the arm mid-plane, rod lifted against the keeper) and the moment F e_hi is\nbalanced by a vertical couple V L over the rod length L: V = F e_hi / L. The keeper bridge reacts V (worst direction = the one that lifts the rod) at the Z-bend\nleg, a cantilever of length a = spacer end to the leg axis from the spacer face, section b x t at the spacer end:\nsigma = 6 V a / (b t^2).",
   "b_mm": 3.1000000000000005,
-  "t_mm": 0.8,
+  "t_mm": 1.0,
   "a_mm": 2.0,
   "L_rod_mm": 43.249999999999986,
   "e_hi_mm": 1.9000000000000006,
@@ -62,28 +62,28 @@
   "hold": {
    "F_N": 17.63725202661139,
    "V_N": 0.7748156959667436,
-   "sigma_MPa": 4.686385257863368,
+   "sigma_MPa": 2.9992865650325555,
    "factor": 2.15625,
-   "factored_MPa": 10.105018212267886,
+   "factored_MPa": 6.467211655851448,
    "ok": true,
-   "utilisation": 0.5052509106133943
+   "utilisation": 0.3233605827925724
   },
   "stall": {
-   "F_N": 50.993721868355266,
-   "V_N": 2.2401866254306375,
-   "sigma_MPa": 13.54951587962079,
+   "F_N": 56.516971340242605,
+   "V_N": 2.4828264866233765,
+   "sigma_MPa": 9.610941238542102,
    "factor": 1.4375,
-   "factored_MPa": 19.477429076954884,
+   "factored_MPa": 13.815728030404271,
    "ok": true,
-   "utilisation": 0.9738714538477442
+   "utilisation": 0.6907864015202135
   }
  },
  "stall_8p4V_informational": {
-  "note": "8.4 V is NOT available from the Kakute (5.3 / 7.2 V); informational, not a claim. Checks are linear in F.",
+  "note": "8.4 V is NOT available from the Kakute H743-Wing (6 / 8 V); informational, not a claim. Checks are linear in F.",
   "tau_stall_Nm": 0.46091255000000003,
   "F_stall_N": 59.20313949706395,
-  "scale_vs_7V2": 1.1609887909319898,
-  "leg_required_yield_MPa_1p0": 1077.4771562438148,
+  "scale_vs_7V2": 1.0475285227272728,
+  "leg_required_yield_MPa_1p0": 1077.4771562438145,
   "leg_required_yield_MPa_1p5": 1616.215734365722
  },
  "servo_speed_torque_T056": {
@@ -119,20 +119,20 @@
     "sine_limit_Hz_at_20deg": 1.7927296152555194,
     "ok": true
    },
-   "7.2V_EST_0.397_speed_at_6V": {
-    "tau_stall_Nm": 0.397,
+   "8.0V_EST_0.440_speed_at_6V": {
+    "tau_stall_Nm": 0.44,
     "tau_hold_Nm": 0.14016014747395422,
-    "torque_margin_hold": 2.8324741886688867,
+    "torque_margin_hold": 3.139266103310605,
     "tau_loaded_Nm": 0.15788901381006365,
-    "torque_margin_loaded": 2.5144244708348147,
-    "servo_speed_loaded_rad_s": 4.8517039178900365,
-    "elevon_rate_loaded_deg_s": 258.0266241874484,
+    "torque_margin_loaded": 2.786767675484429,
+    "servo_speed_loaded_rad_s": 5.164789054261512,
+    "elevon_rate_loaded_deg_s": 274.67733127683135,
     "elevon_rate_no_load_deg_s": 428.4059525439252,
-    "speed_margin_R1": 3.225332802343105,
-    "speed_margin_R2": 1.696950937551538,
-    "speed_margin_R3": 0.9333230156533457,
-    "sine_limit_Hz_at_11deg": 3.733292062613384,
-    "sine_limit_Hz_at_20deg": 2.053310634437361,
+    "speed_margin_R1": 3.433466640960392,
+    "speed_margin_R2": 1.8064568193387511,
+    "speed_margin_R3": 0.993551250636313,
+    "sine_limit_Hz_at_11deg": 3.974205002545253,
+    "sine_limit_Hz_at_20deg": 2.185812751399889,
     "ok": true
    }
   },
@@ -150,37 +150,37 @@
  },
  "horn_blade": {
   "model": "horizontal sections of the drawn outline (slices of electrical.horn_profile, hole not deducted below the hole edge); sigma = 6 F (z_hole - z) / (t w^2); bearing F / (d_pin t); shear-out F / (2 t e)",
-  "governing_z_mm": 0.47877796842399917,
-  "governing_width_mm": 17.265894645948883,
-  "governing_lever_mm": 8.971222031576001,
+  "governing_z_mm": -0.011495353470560877,
+  "governing_width_mm": 17.815221561925583,
+  "governing_lever_mm": 9.46149535347056,
   "print": "lying flat (profile plane = layer plane)",
   "allowable_inlayer_MPa_EST": 20.0,
   "allowable_bearing_MPa_EST": 20.0,
-  "ligament_mm": 1.65,
+  "ligament_mm": 1.95,
   "hold": {
    "F_N": 17.63725202661139,
    "factor": 2.15625,
-   "root_sigma_MPa": 1.5923026124513628,
-   "root_factored_MPa": 3.433402508098251,
+   "root_sigma_MPa": 1.5773551937855905,
+   "root_factored_MPa": 3.4011721366001795,
    "root_ok": true,
    "bearing_MPa": 8.818626013305696,
    "bearing_factored_MPa": 19.015162341190408,
    "bearing_ok": true,
-   "shearout_MPa": 2.6723109131229377,
-   "shearout_factored_MPa": 5.762170406421334,
+   "shearout_MPa": 2.26118615725787,
+   "shearout_factored_MPa": 4.875682651587282,
    "shearout_ok": true
   },
   "stall": {
-   "F_N": 50.993721868355266,
+   "F_N": 56.516971340242605,
    "factor": 1.4375,
-   "root_sigma_MPa": 4.603746458183407,
-   "root_factored_MPa": 6.617885533638647,
+   "root_sigma_MPa": 5.05449137689114,
+   "root_factored_MPa": 7.265831354281014,
    "root_ok": true,
-   "bearing_MPa": 25.496860934177633,
-   "bearing_factored_MPa": 36.651737592880345,
+   "bearing_MPa": 28.258485670121306,
+   "bearing_factored_MPa": 40.62157315079938,
    "bearing_ok": false,
-   "shearout_MPa": 7.726321495205343,
-   "shearout_factored_MPa": 11.106587149357681,
+   "shearout_MPa": 7.24576555644136,
+   "shearout_factored_MPa": 10.415787987384455,
    "shearout_ok": true
   }
  },
@@ -193,7 +193,7 @@
     "l_mm": 2.0,
     "G_over_l_MPa_per_mm": 1.1363636363636362,
     "hold_peak_kPa": 185.02122902619888,
-    "stall_peak_kPa": 534.9428062016924,
+    "stall_peak_kPa": 592.8837146656816,
     "lambda_L_front": 3.780077178101373,
     "at_x_mm": 2.500000000000002
    },
@@ -202,7 +202,7 @@
     "l_mm": 4.0,
     "G_over_l_MPa_per_mm": 0.5681818181818181,
     "hold_peak_kPa": 163.14929988427807,
-    "stall_peak_kPa": 471.70556991229677,
+    "stall_peak_kPa": 522.7971054985226,
     "lambda_L_front": 3.1786533484478214,
     "at_x_mm": 2.500000000000002
    },
@@ -211,7 +211,7 @@
     "l_mm": 8.0,
     "G_over_l_MPa_per_mm": 0.28409090909090906,
     "hold_peak_kPa": 142.78154732650893,
-    "stall_peak_kPa": 412.8172858395259,
+    "stall_peak_kPa": 457.530493106645,
     "lambda_L_front": 2.6729182060439896,
     "at_x_mm": 2.500000000000002
    },
@@ -220,7 +220,7 @@
     "l_mm": 2.0,
     "G_over_l_MPa_per_mm": 2.2727272727272725,
     "hold_peak_kPa": 207.13149688723277,
-    "stall_peak_kPa": 598.869139491976,
+    "stall_peak_kPa": 663.7340587779437,
     "lambda_L_front": 4.4952946754575605,
     "at_x_mm": 2.500000000000002
    },
@@ -229,7 +229,7 @@
     "l_mm": 4.0,
     "G_over_l_MPa_per_mm": 1.1363636363636362,
     "hold_peak_kPa": 185.02122902619888,
-    "stall_peak_kPa": 534.9428062016924,
+    "stall_peak_kPa": 592.8837146656816,
     "lambda_L_front": 3.780077178101373,
     "at_x_mm": 2.500000000000002
    },
@@ -238,7 +238,7 @@
     "l_mm": 8.0,
     "G_over_l_MPa_per_mm": 0.5681818181818181,
     "hold_peak_kPa": 163.14929988427807,
-    "stall_peak_kPa": 471.70556991229677,
+    "stall_peak_kPa": 522.7971054985226,
     "lambda_L_front": 3.1786533484478214,
     "at_x_mm": 2.500000000000002
    }
@@ -255,13 +255,13 @@
    "ok": false
   },
   "stall": {
-   "F_N": 50.993721868355266,
+   "F_N": 56.516971340242605,
    "factor": 1.4375,
    "peak_kPa_range": [
-    412.8172858395259,
-    598.869139491976
+    457.530493106645,
+    663.7340587779437
    ],
-   "factored_kPa_max": 860.8743880197154,
+   "factored_kPa_max": 954.117709493294,
    "ok": false
   }
  },
@@ -283,12 +283,12 @@
    "bredt_note": "tape skin shear flow if the elevon cell is closed (nose face taped): tape strength \"-\", not credited"
   },
   "stall": {
-   "T_Nm": 0.46684887463424785,
+   "T_Nm": 0.5174143698717104,
    "factor": 1.4375,
-   "tau_kPa": 1462.5959492422685,
-   "factored_kPa": 2102.481677035761,
+   "tau_kPa": 1621.013142737023,
+   "factored_kPa": 2330.2063926844703,
    "ok": false,
-   "bredt_q_N_per_m": 948.687631534265,
+   "bredt_q_N_per_m": 1051.4422112722332,
    "bredt_note": "tape skin shear flow if the elevon cell is closed (nose face taped): tape strength \"-\", not credited"
   }
  },
@@ -325,5 +325,5 @@
   "keeper_bridge_stall": true,
   "servo_speed_margin_ge_1": true
  },
- "git_head": "41f0827ed4b2f2ebb857b06d6b6a3800824f1cc3"
+ "git_head": "eb2b657322aa5a7954f72a592b17050a0195157f"
 }

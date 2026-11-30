@@ -8,7 +8,7 @@ for the proof claims (CL-A-HORN-*, CL-A-ELEVON-TORSION-FOAM, CL-A-ROD-LEG-STALL,
 LOAD CASES
   hold  : rod force at the VD hinge moment, max over +-20 deg (elevon_dynamics.py, 17.05 N; hinge moment read from params-A.json servo.hinge_vd_nm, one source gen_params_a.py, EST).
   stall : the servo stalled against the stop or a jammed elevon. Quasi-static: F = tau_stall / (R_arm * min l_a) over +-21 deg (review r2 M-1),
-          tau_stall 0.397 N m at 7.2 V (EST, params servo.stall_72_nm). The dynamic step peak (42.7 N) is lower and is NOT used.
+          tau_stall 0.440 N m at 8.0 V (EST, AM-071; params servo.stall_72_nm keeps its old key name). The dynamic step peak (42.7 N) is lower and is NOT used.
           VOLTAGE BASIS (review r3 m-8): the 7.2 V stall torque is valid ONLY with the Kakute servo-rail jumper at 7.2 V (SERVO.md s2: the FC offers 5.3 V default /
           7.2 V selectable; 8.4 V, 4.7 kgf cm = 0.461 N m, is NOT available from this FC). The 8.4 V case (about 59 N) is reported below as an out-of-spec
           informational case (a different servo supply) and is not a claim; the 0.397 N m is an interpolation (EST) and the 1.5 load factor is not applied to it.
@@ -54,7 +54,7 @@ import linkage_core as k    # noqa: E402
 
 e, c = k._e, k._c
 MM = 1e-3
-TAU_STALL = 0.397                                   # N m, 7.2 V EST (params servo.stall_72_nm; elevon_dynamics.TAU_STALL)
+TAU_STALL = 0.440                                   # N m at 8.0 V, EST (AM-071, audit M-2): the Kakute H743-Wing servo rail is 6 V default / 8 V by jumper (docs.holybro.com kakute-h743-wing overview, read 2026-11-29), no 7.2 V; ES3054HV 3.4 kgf cm at 6.0 V and 4.7 at 8.4 V (AM-071 vendor scout), linear: 3.4 + 1.3 x 2.0 / 2.4 = 4.48 kgf cm = 0.440 N m (params servo.stall_72_nm keeps its key name; was 0.397 at 7.2 V)
 HINGE_NM = json.load(open(os.path.join(HERE, '..', 'params-A.json'), encoding='utf-8'))['servo']['hinge_vd_nm']['value']   # N m at VD, EST: the one source is proofs/gen_params_a.py (0.146 x 0.31 / 0.30), via params-A.json
 KP, KF = 1.5 * 1.15 * 1.25, 1.5 * 1.15             # structures/fea_arm.py
 K_STALL_PRINTED = 1.15 * 1.25
@@ -270,7 +270,7 @@ def keeper_bridge(f_hold, f_stall, e_hi):
 def stall_84(f_stall84, rod):
     """Out-of-spec informational case (review r3 m-8): checks scaled to the 8.4 V stall torque (every check below is linear in F)."""
     sc = f_stall84 / rod['stall']['F_N']
-    return dict(note='8.4 V is NOT available from the Kakute (5.3 / 7.2 V); informational, not a claim. Checks are linear in F.', tau_stall_Nm=TAU_STALL_84,
+    return dict(note='8.4 V is NOT available from the Kakute H743-Wing (6 / 8 V); informational, not a claim. Checks are linear in F.', tau_stall_Nm=TAU_STALL_84,
                 F_stall_N=f_stall84, scale_vs_7V2=sc, leg_required_yield_MPa_1p0=rod['stall']['required_yield_MPa']['1.0'] * sc,
                 leg_required_yield_MPa_1p5=rod['stall']['required_yield_MPa']['1.5'] * sc)
 
@@ -308,7 +308,7 @@ def servo_speed():
     req = dict(R1_step_deg_s=k.ELEV_LIM / ELEV_STEP_S, R2_sine_deg_s=2 * math.pi * CROSSOVER_HZ * ROLL_AMP_DEG, R3_sine_full_throw_deg_s=2 * math.pi * CROSSOVER_HZ * k.ELEV_LIM)
     out['required_elevon_rate_deg_s'] = req
     cases = {}
-    for name, tau_s in (('6.0V_pair_0.333', TAU_STALL_60), ('7.2V_EST_0.397_speed_at_6V', TAU_STALL)):
+    for name, tau_s in (('6.0V_pair_0.333', TAU_STALL_60), ('8.0V_EST_0.440_speed_at_6V', TAU_STALL)):
         tau_hold = g_end * HINGE_NM
         tau_load = g_end * (HINGE_NM + PRELOAD_NM + DAMPER_SLEW_NM)
         om_s = OMEGA_NL * (1 - tau_load / tau_s)

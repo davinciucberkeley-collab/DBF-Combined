@@ -33,7 +33,7 @@ def _prop(tab, n):
 def _run(tab, kv, rm, i0, vm):
     """motor terminal voltage -> (rpm, I, thrust N, shaft W)"""
     kt = 60 / (2 * math.pi * kv)
-    lo, hi = 3000.0, 12000.0
+    lo, hi = 3000.0, 14000.0                 # AM-071: was 12,000 (the table edge clamped the one-motor case); the table now runs to 14,000 (EST extension)
     for _ in range(60):
         n = (lo + hi) / 2
         th, pw = _prop(tab, n)
@@ -79,13 +79,8 @@ def mass_pred(basic, gf, over, gate):
     return basic * gf + over * gate
 
 
-@kit.calc("CALC-A-MASS-ITEM", equation="m = (sum of item g x (1 + maturity growth) + overrun) / 1000   (mission_gate_a.py items)",
-          inputs={"items": "P:mass.itemised_g_growth", "over": "P:mass.overrun_frac", "gate": "P:req.mass_gate_kg"},
-          units={"gate": "kg"}, output="m_kg")
-def mass_itemised(items, over, gate):
-    base = sum(g for g, _ in items)
-    growth = sum(g * k for g, k in items)
-    return (base + growth) / 1000 + over * gate
+# AM-071 (AM-070 audit M-9): CALC-A-MASS-ITEM / CL-A-MASS-ITEM retired: the itemised roll-up (mission_gate_a.py items, 2026-11-19, Tattu 2300) read 1.447 kg against the
+# 1.881 kg CAD prediction, so it no longer checked anything; CL-A-MASS-PRED (CAD part table x growth) is the one mass prediction (A-D6).
 
 
 @kit.calc("CALC-A-CUTS", equation="X = cuts - (target - m_pred) / growth_factor   (grams of the EST cuts that must be real)",
@@ -104,8 +99,6 @@ def structure_mass(g):
 kit.claim("CL-A-MASS-PRED", "Predicted take-off mass (CAD basic x growth + overrun)", calc="CALC-A-MASS-PRED", output="m_kg", unit="kg",
           limit=("<=", "P:req.mass_target_kg"), verifies=["A-D3"], parts=["WNG-001", "WNG-002", "PWR-001", "CGE-001", "FIN-001-R", "FIN-001-L"],
           how="Weigh-in (T-A-WEIGH): weigh foam, printed parts and epoxy first, then the aircraft with pack; predicted 1.881 kg EST at D-240 (CAD basic 1,641.0 g x growth + overrun, MASS-GATE.md; 1,423.9 g was the MASS-GATE s7 value at D-195).")
-kit.claim("CL-A-MASS-ITEM", "Predicted mass, itemised growth by maturity (cross-check)", calc="CALC-A-MASS-ITEM", output="m_kg", unit="kg",
-          limit=("<=", "P:req.mass_target_kg"), verifies=["A-D3"], how="python -I qp/A/mission_gate_a.py prints the itemised roll-up (1,449 g at D-195, superseded; MASS-GATE.md has the current tally); both methods must stay <= 1.470 kg (D-208).")
 kit.claim("CL-A-MASS-GATE-ROOM", "Predicted mass against the 1.47 kg gate", calc="CALC-A-MASS-PRED", output="m_kg", unit="kg",
           limit=("<=", "P:req.mass_gate_kg"), verifies=["A-P1"], how="As-built weigh-in <= 1.47 kg (D-190, MASS-GATE s8); the +-5 % window holds to 1.478 kg.")
 kit.claim("CL-A-MASS-USER", "Predicted mass against the 25 kg user cap", calc="CALC-A-MASS-PRED", output="m_kg", unit="kg",
@@ -137,7 +130,7 @@ stored("CL-A-CG", "CG aft of the leading edge, CAD as drawn", "P:mass.cg_x_mm", 
        parts=["PWR-001", "CGE-008", "WNG-001", "WNG-002"], how="CG breadboard (M5): hang the built aircraft, weigh on two knife edges; trim the pack +-10 mm.",
        equation="CG from sitl/cad_mass.json (CAD centroids of every part); read, not recomputed")
 stored("CL-A-CG-HI", "CG aft limit of the design band", "P:mass.cg_x_mm", "mm", limit=("<=", "P:req.cg_hi_mm"), verifies=["A-P4"], parts=["PWR-001", "CGE-008"],
-       how="CG breadboard (M5); band 19-26 mm (D-195), hard aft limit 28.5 mm.", equation="CG from sitl/cad_mass.json; read, not recomputed")
+       how="CG breadboard (M5); band 19-25.5 mm, hard aft limit 25.9 mm = NP 38.2 - 5 % chord (AM-071; was 19-26 / 28.5 with NP 40.7).", equation="CG from sitl/cad_mass.json; read, not recomputed")
 kit.claim("CL-A-CG-TRIM-AFT", "CG at the aft end of the pack trim travel", calc="CALC-A-CG-TRIM", output="aft_mm", unit="mm",
           limit=("<=", "P:req.cg_hard_aft_mm"), verifies=["A-P4"], parts=["PWR-001", "CGE-008"], how="Slide the pack to the aft slot stop and re-measure CG (M5).")
 kit.claim("CL-A-CG-TRIM-FWD", "CG at the forward end of the pack trim travel", calc="CALC-A-CG-TRIM", output="fwd_mm", unit="mm",
@@ -170,25 +163,25 @@ kit.calc("CALC-A-TW-GATE", equation="T/W = 4 T(duty) cos(cant) x derate x hot / 
          inputs=dict(TW_IN, m="P:req.mass_gate_kg"), units={"m": "kg"})(tw_at)
 kit.calc("CALC-A-TW-PRED", equation="same, at the predicted mass", inputs=dict(TW_IN, m="CL-A-MASS-PRED"), units={"m": "kg"})(tw_at)
 
-TW_HOW = "Bench thrust stand (M1): fresh >= 780 gf and sag >= 624 gf per motor with the 0.90 cap (bench_analysis.py); model uses APC static data x 0.93 derate (a guess until M1)."
-kit.claim("CL-A-TW-FRESH-GATE", "Hover T/W fresh at the 1.47 kg gate (0.90 cap)", calc="CALC-A-TW-GATE", output="fresh_cap", unit="-",
+TW_HOW = "Bench thrust stand (M1): per-motor thrust at the 0.94 spin cap on a fresh and a sagged pack (bench_analysis.py); model uses APC static data x 0.93 derate (a guess until M1)."
+kit.claim("CL-A-TW-FRESH-GATE", "Hover T/W fresh at the 1.47 kg gate (spin cap)", calc="CALC-A-TW-GATE", output="fresh_cap", unit="-",
           limit=(">=", "P:req.tw_fresh_min"), verifies=["A-P1", "A-P2"], parts=["PRP-001-UR", "PRP-001-UL", "PRP-001-LR", "PRP-001-LL", "PRP-002-UR", "PRP-002-UL", "PRP-002-LR", "PRP-002-LL"], how=TW_HOW)
-kit.claim("CL-A-TW-SAG-GATE", "Hover T/W sagged pack at the 1.47 kg gate (0.90 cap)", calc="CALC-A-TW-GATE", output="sag_cap", unit="-",
+kit.claim("CL-A-TW-SAG-GATE", "Hover T/W sagged pack at the 1.47 kg gate (spin cap)", calc="CALC-A-TW-GATE", output="sag_cap", unit="-",
           limit=(">=", "P:req.tw_sag_min"), verifies=["A-P1", "A-P2"], parts=["PRP-001-UR", "PRP-001-UL", "PRP-001-LR", "PRP-001-LL", "PWR-001"], how=TW_HOW)
-kit.claim("CL-A-TW-FRESH-PRED", "Hover T/W fresh at the predicted mass (0.90 cap)", calc="CALC-A-TW-PRED", output="fresh_cap", unit="-",
+kit.claim("CL-A-TW-FRESH-PRED", "Hover T/W fresh at the predicted mass (spin cap)", calc="CALC-A-TW-PRED", output="fresh_cap", unit="-",
           limit=(">=", "P:req.tw_fresh_min"), verifies=["A-P2"], parts=["PRP-001-UR", "PRP-001-UL", "PRP-001-LR", "PRP-001-LL"], how=TW_HOW)
-kit.claim("CL-A-TW-SAG-PRED", "Hover T/W sagged pack at the predicted mass (0.90 cap)", calc="CALC-A-TW-PRED", output="sag_cap", unit="-",
+kit.claim("CL-A-TW-SAG-PRED", "Hover T/W sagged pack at the predicted mass (spin cap)", calc="CALC-A-TW-PRED", output="sag_cap", unit="-",
           limit=(">=", "P:req.tw_sag_min"), verifies=["A-P2"], parts=["PRP-001-UR", "PRP-001-UL", "PRP-001-LR", "PRP-001-LL", "PWR-001"], how=TW_HOW)
-kit.claim("CL-A-WINDOW-PRED", "Transition entry window at the predicted mass (0.90 cap)", calc="CALC-A-TW-PRED", output="window_cap_pct", unit="%",
+kit.claim("CL-A-WINDOW-PRED", "Transition entry window at the predicted mass (spin cap)", calc="CALC-A-TW-PRED", output="window_cap_pct", unit="%",
           limit=(">=", "P:req.window_min_pct"), verifies=["A-P3"], parts=["PRP-001-UR", "PRP-001-UL", "PRP-001-LR", "PRP-001-LL"],
           how="C3 time-domain pitch-over run at the as-weighed mass (T-A-C3-PITCHOVER); the window uses 1.33 W low and 0.80 x T/W sag high.")
-kit.claim("CL-A-WINDOW-GATE", "Transition entry window at the 1.47 kg gate (0.90 cap)", calc="CALC-A-TW-GATE", output="window_cap_pct", unit="%",
+kit.claim("CL-A-WINDOW-GATE", "Transition entry window at the 1.47 kg gate (spin cap)", calc="CALC-A-TW-GATE", output="window_cap_pct", unit="%",
           limit=(">=", "P:req.window_min_pct"), verifies=["A-P3"], parts=["PRP-001-UR", "PRP-001-UL", "PRP-001-LR", "PRP-001-LL"],
           how="C3 run at the as-weighed mass; MASS-GATE s8: +-5 % holds to 1.478 kg at cant 17, gate 1.47 kg.",
           note="D-190 (CLAIMS-FIX s1): the gate was 1.50 kg (window +-4.3 % at cant 17); lowered to 1.47 kg so the window floor holds at the gate. Heavier analyses at 1.50 kg stay conservative.")
 
 
-@kit.calc("CALC-A-WINDOW-MASS", equation="m_max = 0.93-derated sag thrust (0.90 cap) x 0.80 / (1.33 (1+w)/(1-w)), w = 5 %",
+@kit.calc("CALC-A-WINDOW-MASS", equation="m_max = 0.93-derated sag thrust (spin cap) x 0.80 / (1.33 (1+w)/(1-w)), w = 5 %",
           inputs=dict(PROP, g="P:env.g_ms2", lo="P:req.entry_low_w", hi_frac="P:req.entry_high_frac", w="P:req.window_min_pct"), output="m_kg")
 def window_mass(apc_table, kv, rm_ohm, i0_a, rp_ohm, derate, cant_deg, download, hot_sag, spin_cap, v_fresh, v_sag_rest, g, lo, hi_frac, w):
     th = _tw(apc_table, kv, rm_ohm, i0_a, rp_ohm, derate, cant_deg, hot_sag, spin_cap, v_fresh, v_sag_rest, g, lo, hi_frac, 1.0)["sag_cap_gf"]
@@ -196,7 +189,7 @@ def window_mass(apc_table, kv, rm_ohm, i0_a, rp_ohm, derate, cant_deg, download,
     return th * hi_frac / (lo * (1 + w) / (1 - w)) / 1000
 
 
-kit.claim("CL-A-WINDOW-MASS", "Largest mass with a +-5 % window (0.90 cap)", calc="CALC-A-WINDOW-MASS", output="m_kg", unit="kg",
+kit.claim("CL-A-WINDOW-MASS", "Largest mass with a +-5 % window (spin cap)", calc="CALC-A-WINDOW-MASS", output="m_kg", unit="kg",
           limit=(">=", "CL-A-MASS-PRED"), verifies=["A-P3"], how="MASS-GATE s8: 1.478 kg capped at cant 17; bench M1 thrust replaces the 0.93 derate.")
 
 
@@ -205,29 +198,34 @@ def _one_motor(apc_table, kv, rm_ohm, i0_a, rp_ohm, derate, cant_deg, download, 
     ih = _hover(apc_table, kv, rm_ohm, i0_a, m, 1.0, cant_deg, download, 0.98, 1.10, g)
     vb = v_fresh
     for _ in range(30):
-        i = _run(apc_table, kv, rm_ohm, i0_a, vb * duty)[1]
+        n, i = _run(apc_table, kv, rm_ohm, i0_a, vb * duty)[:2]
         ipack = i * duty + 3 * ih[2] * ih[6] / vb
         vb = v_fresh - rp_ohm * ipack
-    return i
+    return i, n
 
 
 MOT_IN = dict(**pin("prop", "apc_table", "kv", "rm_ohm", "i0_a", "rp_ohm", "derate", "cant_deg", "download", "spin_cap", "v_fresh"), g="P:env.g_ms2",
               m="P:prop.hover_mass_ref_kg")
-@kit.calc("CALC-A-MOTOR-I", equation="phase current of one motor at the duty cap with the other three at hover, 1.50 kg, fresh pack (prop_a.py one_motor)",
-          inputs=dict(MOT_IN, duty="P:prop.spin_cap"), units={"m": "kg"}, output="i_a")
+@kit.calc("CALC-A-MOTOR-I", equation="phase current and rpm of one motor at the duty cap with the other three at hover, 1.50 kg, fresh pack (prop_a.py one_motor)",
+          inputs=dict(MOT_IN, duty="P:prop.spin_cap"), units={"m": "kg"})
 def motor_current_capped(apc_table, kv, rm_ohm, i0_a, rp_ohm, derate, cant_deg, download, spin_cap, v_fresh, g, m, duty):
-    return _one_motor(apc_table, kv, rm_ohm, i0_a, rp_ohm, derate, cant_deg, download, spin_cap, v_fresh, g, m, duty)
+    i, n = _one_motor(apc_table, kv, rm_ohm, i0_a, rp_ohm, derate, cant_deg, download, spin_cap, v_fresh, g, m, duty)
+    return {"i_a": i, "rpm": n}
 
 
 @kit.calc("CALC-A-ESC-REQ", equation="I_req = 1.25 x peak one-motor current with no cap (full duty, three at hover, 1.50 kg, fresh)",
           inputs=dict(MOT_IN, factor="P:req.connector_factor"), units={"m": "kg"}, output="i_a")
 def esc_required(apc_table, kv, rm_ohm, i0_a, rp_ohm, derate, cant_deg, download, spin_cap, v_fresh, g, m, factor):
-    return factor * _one_motor(apc_table, kv, rm_ohm, i0_a, rp_ohm, derate, cant_deg, download, spin_cap, v_fresh, g, m, 1.0)
+    return factor * _one_motor(apc_table, kv, rm_ohm, i0_a, rp_ohm, derate, cant_deg, download, spin_cap, v_fresh, g, m, 1.0)[0]
 
 
-kit.claim("CL-A-MOTOR-I", "One motor at the 0.90 spin cap, winding current", calc="CALC-A-MOTOR-I", output="i_a", unit="A",
+kit.claim("CL-A-MOTOR-I", "One motor at the spin cap (Q_M_SPIN_MAX 0.94), winding current", calc="CALC-A-MOTOR-I", output="i_a", unit="A",
           limit=("<=", "P:req.motor_rating_a"), verifies=["A-P16"], parts=["PRP-001-UR", "PRP-001-UL", "PRP-001-LR", "PRP-001-LL", "PRP-003"],
-          how="Bench M2: one motor at duty 0.90 for 180 s, phase A <= 13 A, can <= 80 C. Without Q_M_SPIN_MAX 0.90 the same case is 14.3 A (prop_a.py).")
+          how="TP-1: one motor at duty 0.94 on a fresh pack for 30 s, phase current <= 24.94 A, can <= 80 C (AM-071; the old 0.90 / 13 A MN2212 lines are history).")
+kit.claim("CL-A-PROP-RPM", "One motor at the spin cap (0.94), fresh pack: prop rpm", calc="CALC-A-MOTOR-I", output="rpm", unit="rpm",
+          limit=("<=", "P:req.prop_rpm_max"), verifies=["A-P16"], parts=["PRP-002-UR", "PRP-002-UL", "PRP-002-LR", "PRP-002-LL"],
+          how="TP-1: rpm at duty 0.94 on a fresh pack by audio FFT <= 11,667 (APC MR limit 105,000 / 9 in).",
+          note="AM-071 (AM-070 audit M-3): before the 14,000 rpm table extension the solver clamped at 12,000 and hid the over-speed; uncapped the case is about 12,290 rpm (EST)")
 kit.claim("CL-A-ESC-I", "ESC channel and connector current required (1.25 x uncapped peak)", calc="CALC-A-ESC-REQ", output="i_a", unit="A",
           limit=("<=", "P:req.esc_rating_a"), verifies=["A-P16"], parts=["PRP-003"], how="Compare the SpeedyBee BLS 35A Mini V2 page (35 A continuous per channel) with 1.25 x 14.3 A.")
 
@@ -267,7 +265,7 @@ kit.claim("CL-A-CRUISE-NEED", "Cruise time the mission needs (300 m reference la
 kit.claim("CL-A-CRUISE-RADIUS", "Turn radius at the cruise speed (18 m/s, D-255), 30 deg bank", calc="CALC-A-CRUISE-NEED", output="radius_m", unit="m", how="R = V^2 / (g tan 30) = 57.2 m at 18 m/s (51.0 m at 17 m/s, MISSION s2).")
 kit.claim("CL-A-CRUISE-AVAIL", "Cruise time to BATT_LOW at the predicted mass", calc="CALC-A-ENDURANCE", output="cruise_s", unit="s",
           limit=(">=", "CL-A-CRUISE-NEED"), verifies=["A-D2"], parts=["PWR-001", "PRP-003"],
-          how="Log a full-mission flight with power module (F06): BATT_LOW remaining >= 644 mAh of 2300 at the end; MISSION.md s4 energy table; power constants are EST (eta_p 0.26 x 0.76).")
+          how="AM-075 / D-263: carried as a FAIL decided in flight: TP-1 bench derate (the model uses 0.93 EST), then a logged full-mission flight (FC current sensor, D-262): cruise to BATT_LOW >= 201.6 s on the 300 m reference lap (the flown 150 m course needs about 143 s); BATT_LOW at 790 mAh left of 2800; MISSION.md s4 energy table; power constants are EST (eta_p 0.26 x 0.76).")
 kit.claim("CL-A-FENCE", "Any-direction bound after a cruise BATT_LOW", calc="CALC-A-FENCE", output="bound_m", unit="m",
           limit=("<=", "P:req.fence_bound_m"), verifies=["A-P24"], how="Flight card: racetrack leg 150 m, fence 250 m with FENCE_MARGIN 10 m; run-out 94 m is EST (MISSION s2).")
 

@@ -82,16 +82,16 @@
    "note": "A-P4 band 19-26 mm aft of LE (D-195: forward edge 20 -> 19; SITL transition and roll at CG 19.3 pass, pitch use 0.59)"
   },
   "cg_hi_mm": {
-   "value": 26.0,
+   "value": 25.5,
    "unit": "mm",
    "source": "SRC-A-REQ",
-   "note": "A-P4"
+   "note": "A-P4 (AM-071: 25.5, 0.4 mm inside the hard aft limit; was 26.0)"
   },
   "cg_hard_aft_mm": {
-   "value": 28.5,
+   "value": 25.9,
    "unit": "mm",
    "source": "SRC-A-REQ",
-   "note": "A-P4 hard aft limit"
+   "note": "A-P4 hard aft limit = NP 38.2 - 0.05 x 245 mm chord (AM-071, audit M-5; was 28.5 with NP 40.7)"
   },
   "cg_lateral_max_mm": {
    "value": 5.0,
@@ -112,11 +112,17 @@
    "note": "A-D2: requirement 3.5 min (MISSION s2)"
   },
   "motor_rating_a": {
-   "value": 26.8,
+   "value": 24.94,
    "unit": "A",
    "source": "SRC-A-REQ",
-   "note": "T-083: SunnySky X2216 V3 880KV 450 W max continuous / 16.8 V = 26.8 A (32 A / 30 s); sunnyskyusa.com read 2026-11-21. The page gives power, not a continuous current: EST",
+   "note": "AM-071 (audit m-4): the A-P16 line I_MOTOR_MAX of prop_a.py = 26.8 A (SunnySky X2216 V3 880KV 450 W max continuous / 16.8 V; 32 A / 30 s; sunnyskyusa.com read 2026-11-21) x 12.1 / 13 margin; was 26.8. The page gives power, not a continuous current: EST",
    "status": "UNVERIFIED"
+  },
+  "prop_rpm_max": {
+   "value": 11667.0,
+   "unit": "rpm",
+   "source": "SRC-A-REQ",
+   "note": "AM-071: APC MR limit 105,000 / diameter in = 105,000 / 9 (apcprop.com/technical-information/rpm-limits, read 2026-11-29 by the AM-070 audit; RMRC 86771 lists Max RPM 11,667)"
   },
   "esc_rating_a": {
    "value": 35.0,
@@ -293,7 +299,7 @@
  },
  "mass": {
   "basic_cad_kg": {
-   "value": 1.64098,
+   "value": 1.67468,
    "unit": "kg",
    "source": "SRC-A-CADMASS",
    "note": "cad_mass.json mass_basic_kg (CAD, no growth)"
@@ -407,13 +413,13 @@
    "note": "D-205: forward pack travel 6 mm (D-202: 1 mm; D-199: 6 mm; D-196: 8 mm) (tray front lip 2 mm aft); cad_mass.json trim_fwd_m"
   },
   "cg_x_mm": {
-   "value": 22.049361357237743,
+   "value": 22.731573196073278,
    "unit": "mm",
    "source": "SRC-A-CADMASS",
    "note": "cad_mass.json cg_x_m, aft of the wing leading edge"
   },
   "cg_y_mm": {
-   "value": 3.3228905897695276,
+   "value": 3.2847391740511624,
    "unit": "mm",
    "source": "SRC-A-CADMASS",
    "note": "cad_mass.json cg_y_m (lateral)"
@@ -421,10 +427,10 @@
  },
  "cg": {
   "np_mm": {
-   "value": 40.7,
+   "value": 38.2,
    "unit": "mm",
    "source": "SRC-A-MASSGATE",
-   "note": "MASS-GATE s5: NP 40.7 mm aft of LE (SIZING-A 44.0 inviscid, -3.3 viscous); EST, the CG breadboard measures it",
+   "note": "AM-071 (audit M-5): NP 38.2 mm aft of LE by the sizing_a.py cg_sm rule with the prop plane at x -123.4 mm (sitl/cad_mass.json prop_hub_x_aft_of_LE_m): (a_w 0.25 c + a_p x_prop) / (a_w + a_p) - 3.3 mm viscous, a_p = 4 x 0.6 x pi (D/2)^2, 9 in prop; was 40.7 (x_prop -85 mm, 9.5 in prop). EST, the CG breadboard on a knife edge (M5, M6) measures it",
    "status": "UNVERIFIED"
   },
   "chord_mm": {
@@ -476,11 +482,22 @@
      12000,
      15.706,
      266.981
+    ],
+    [
+     13000,
+     18.433,
+     339.443
+    ],
+    [
+     14000,
+     21.378,
+     423.956
     ]
    ],
    "unit": "rpm, N, W",
    "source": "SRC-A-PROPA",
-   "note": "prop_a.py T: APC 9x4.5MR static rows (apcprop.com PER3_9x45MR.dat, read 2026-11-14 per prop_a.py), rho 1.225, V = 0"
+   "note": "prop_a.py T: APC 9x4.5MR static rows (apcprop.com PER3_9x45MR.dat, read 2026-11-14 per prop_a.py), rho 1.225, V = 0; AM-071 (audit M-3): the 13,000 / 14,000 rows are the 12,000 row extended at constant CT / CP (EST), so the one-motor case no longer clamps at the table edge",
+   "status": "UNVERIFIED"
   },
   "kv": {
    "value": 880.0,
@@ -489,10 +506,11 @@
    "note": "prop_a.py KV (T-083): SunnySky X2216 V3 880KV page (sunnyskyusa.com, read 2026-11-21)"
   },
   "rm_ohm": {
-   "value": 0.089,
+   "value": 0.106,
    "unit": "ohm",
    "source": "SRC-A-PROPA",
-   "note": "prop_a.py RM (T-083): SunnySky X2216 V3 880KV page, 89 mohm (read 2026-11-21)"
+   "note": "AM-071 (audit M-4): effective motor resistance = winding 89 mohm (SunnySky X2216 V3 880KV page, read 2026-11-21) + two phase-lead extensions in series, 2 x 0.419 m mean (EXPOSED-WIRING.md E-HRN-02..05 0.502-0.537 m minus the 0.10 m stock lead) x 20.4 mohm/m (M22759/32-18, 6.23 ohm / 1000 ft, AM-071 vendor scout) = 17.1 mohm; was 0.089 (leads not modelled)",
+   "status": "UNVERIFIED"
   },
   "i0_a": {
    "value": 0.5,
@@ -535,10 +553,10 @@
    "status": "UNVERIFIED"
   },
   "spin_cap": {
-   "value": 0.993,
+   "value": 0.94,
    "unit": "-",
    "source": "SRC-A-PROPA",
-   "note": "T-083: fresh duty at which the four X2216 draw Q_M_BAT_CURR_MAX 72 A (T083_data/t083_packcap.py, 1.912 kg); the X2216 needs no motor-current cap (spin_cap.lua table = 1.0); was A.param Q_M_SPIN_MAX 0.90",
+   "note": "AM-071 (audit M-3): A.param Q_M_SPIN_MAX 0.94 holds one saturated motor on a fresh pack at or below the APC MR limit 105,000 / 9 in = 11,667 rpm (apcprop.com rpm limits, read 2026-11-29 by the AM-070 audit; CL-A-PROP-RPM); was 0.993 (the duty at which four motors reach Q_M_BAT_CURR_MAX 72 A, T-083)",
    "status": "UNVERIFIED"
   },
   "v_fresh": {
@@ -1032,10 +1050,10 @@
  },
  "servo": {
   "stall_72_nm": {
-   "value": 0.397,
+   "value": 0.44,
    "unit": "N m",
    "source": "SRC-A-FIXES2",
-   "note": "FIXES2 s2: ES3054HV at 7.2 V, interpolated from V 6.0 / 8.4 V figures (EST)",
+   "note": "AM-071 (audit M-2): ES3054HV at 8.0 V (Kakute H743-Wing Vx jumper 8 V; the board has no 7.2 V setting), linear between 3.4 kgf cm at 6.0 V and 4.7 at 8.4 V (EST); key name kept from the 7.2 V basis (was 0.397)",
    "status": "UNVERIFIED"
   },
   "hinge_vd_nm": {
@@ -1088,30 +1106,30 @@
  },
  "struct": {
   "ms_spar": {
-   "value": 2.73,
+   "value": 1.98,
    "unit": "-",
-   "source": "SRC-A-ITER2M",
-   "note": "iter2_margins.md: spar 12x10 root bending, unrelieved 4.78 N m, 93.9 vs 350 MPa"
+   "source": "SRC-A-STRUCT-RUN",
+   "note": "AM-071 (audit M-7): structures_run.md s3 row 1, spar 12x10 root bending, ult x fitting, unrelieved 10.3 N m at 1.8796 kg, 118 vs 350 MPa; was 2.73 (iter2, 1.50 kg, 4.78 N m)"
   },
   "ms_bond_thin": {
-   "value": 0.34,
+   "value": 0.11,
    "unit": "-",
-   "source": "SRC-A-ITER2M",
-   "note": "iter2_margins.md: rib saddle on the 12 mm spar (thinnest bond)",
+   "source": "SRC-A-STRUCT-RUN",
+   "note": "AM-071 (audit M-7): the PETG rib saddle no longer exists (D-226 fin node); structures_run.md s6 fin node FIN-005 / FIN-009 / straps N1-N6, min RF 1.11 at pad zeta 0.05 (x2.23) -> MS +0.11; was 0.34 (iter2 saddle)",
    "status": "UNVERIFIED"
   },
   "ms_arm_strike": {
-   "value": 1.41,
+   "value": 0.82,
    "unit": "-",
-   "source": "SRC-A-ITER2M",
-   "note": "iter2_margins.md: arm 12x10 prop strike 30 N, 144.9 vs 350 MPa",
+   "source": "SRC-A-STRUCT-RUN",
+   "note": "AM-071 (audit M-7): structures_run.md s4 mount table, arm 12x10 prop strike 30 N at lever 0.246 + 0.080 m = 9.8 N m, 192 vs 350 MPa (t083_cup_checks.md +0.82); was 1.41 (iter2)",
    "status": "UNVERIFIED"
   },
   "ms_bridge_crash": {
-   "value": 2.87,
+   "value": 5.24,
    "unit": "-",
-   "source": "SRC-A-ITER2M",
-   "note": "iter2_margins.md: bridge 12x10, pack + hub at the 12 g crash (pack retention, A-P5); the D-206 16x14 bridge is stiffer and stronger, so this stands as a lower bound"
+   "source": "SRC-A-STRUCT-RUN",
+   "note": "AM-071 (audit M-7): structures_run.md s4 mount table, bridge 16x14, pack + hub + tray + doublers at 12 g crash (355 g, 5.4 N m), 56 vs 350 MPa; was 2.87 (iter2 12x10). Old note: the D-206 16x14 bridge is stiffer and stronger, so this stands as a lower bound"
   },
   "bridge_od_mm": {
    "value": 16.0,
@@ -1157,22 +1175,18 @@
    "note": "D-202: prop strike is a damage case at factor 1.0"
   },
   "ms_rib_torsion": {
-   "value": 0.6,
+   "value": 0.06,
    "unit": "-",
-   "source": "SRC-A-ITER2M",
-   "note": "iter2_margins.md: rib 14x12 torsion, one foot"
+   "source": "SRC-A-STRUCT-RUN",
+   "note": "AM-071 (audit M-7): rib is 25x23 since D-226; structures_run.md s6 rib FIN-002 R1 / R2 min RF 1.06 over pad zeta 0.02-0.10 (x2.23, tau 30 MPa EST) -> MS +0.06; was 0.60 (iter2 rib 14x12, 15 N foot)",
+   "status": "UNVERIFIED"
   },
   "ms_fin_inplane": {
-   "value": 3.44,
+   "value": 2.06,
    "unit": "-",
    "source": "SRC-A-ITER2M",
-   "note": "iter2_margins.md: fin tube in-plane bending at the foot load"
-  },
-  "ms_arm_socket": {
-   "value": 0.48,
-   "unit": "-",
-   "source": "SRC-A-ITER2M",
-   "note": "iter2_margins.md: arm 12x10 in socket, strike couple"
+   "note": "AM-071 (audit M-7): iter2 fin tube 16x14 (same tube) in-plane, 78.8 MPa at 42 N x 0.18 m = 7.6 N m, scaled to the current worst foot load at pad zeta <= 0.05, 57 N (structures_run.md s5 envelope), at the fin length FIN_H 0.1937 m (T-084): 11.0 N m -> 114.5 MPa vs 350 -> MS +2.06 (stress linear in moment, EST); was 3.44",
+   "status": "UNVERIFIED"
   },
   "ms_cup_headpull_strike": {
    "value": 1.55,
@@ -1285,7 +1299,7 @@
    "status": "UNVERIFIED"
   },
   "f_stall_n": {
-   "value": 50.99,
+   "value": 56.52,
    "unit": "N",
    "source": "SRC-A-LINKLOADS",
    "note": "servo stalled into the stop / jammed elevon: 0.397 N m / (8.5 mm x min arm lever 0.916, +21 deg)",
@@ -1299,7 +1313,7 @@
    "status": "UNVERIFIED"
   },
   "rib_foam_stall_kpa": {
-   "value": 860.9,
+   "value": 954.1,
    "unit": "kPa",
    "source": "SRC-A-LINKLOADS",
    "note": "same at the 51 N stall force, x 1.4375",
@@ -1313,14 +1327,14 @@
    "status": "UNVERIFIED"
   },
   "blade_root_hold_mpa": {
-   "value": 3.43,
+   "value": 3.4,
    "unit": "MPa",
    "source": "SRC-A-LINKLOADS",
    "note": "horn blade governing section, in-layer, x 2.156",
    "status": "UNVERIFIED"
   },
   "blade_root_stall_mpa": {
-   "value": 6.62,
+   "value": 7.27,
    "unit": "MPa",
    "source": "SRC-A-LINKLOADS",
    "note": "horn blade governing section at 51 N, x 1.4375",
@@ -1334,14 +1348,14 @@
    "status": "UNVERIFIED"
   },
   "bearing_stall_mpa": {
-   "value": 36.65,
+   "value": 40.62,
    "unit": "MPa",
    "source": "SRC-A-LINKLOADS",
    "note": "same at 51 N, x 1.4375",
    "status": "UNVERIFIED"
   },
   "shearout_stall_mpa": {
-   "value": 11.11,
+   "value": 10.42,
    "unit": "MPa",
    "source": "SRC-A-LINKLOADS",
    "note": "horn hole shear-out F / (2 t e), ligament 1.65 mm, at 51 N, x 1.4375",
@@ -1355,10 +1369,10 @@
    "status": "UNVERIFIED"
   },
   "rod_yield_req_mpa": {
-   "value": 1392.0,
+   "value": 1543.0,
    "unit": "MPa",
    "source": "SRC-A-LINKLOADS",
-   "note": "Z-bend leg yield needed at 1.5 x 51 N with the curved-wire factor 1.625, rod lifted against the keeper (e 1.9 mm, review r3 m-3; was 1.6 mm, 1172 MPa); stall basis: 0.397 N m at 7.2 V, valid with the Kakute rail jumper at 7.2 V (m-8; 8.4 V is not available from the FC, would give about 59 N)",
+   "note": "Z-bend leg yield needed at 1.5 x 51 N with the curved-wire factor 1.625, rod lifted against the keeper (e 1.9 mm, review r3 m-3; was 1.6 mm, 1172 MPa); stall basis: 0.440 N m at 8 V (AM-071), valid with the Kakute H743-Wing Vx jumper at 8 V (6 V default; 8.4 V not available)",
    "status": "UNVERIFIED"
   },
   "a228_allow_mpa": {
@@ -1369,7 +1383,7 @@
    "status": "UNVERIFIED"
   },
   "keeper_bridge_stall_mpa": {
-   "value": 19.48,
+   "value": 13.82,
    "unit": "MPa",
    "source": "SRC-A-LINKLOADS",
    "note": "keeper bridge (MEC-008, 0.8 x 3.1 mm section, 2.0 mm cantilever) bending at the 51 N stall force, rod lifted (e 1.9 mm), V = F e / L (L 43.25 mm), x 1.4375; allowable is the printed PETG 20 MPa EST; creep and preload loss '-'",
@@ -1480,7 +1494,7 @@
      "power",
      "RMRC",
      1.0,
-     19.94,
+     6.49,
      false
     ],
     [
@@ -1494,10 +1508,10 @@
     [
      "W07",
      "power",
-     "RMRC",
-     2.0,
-     3.96,
-     false
+     "Wiremasters",
+     20.0,
+     0.31,
+     true
     ],
     [
      "W08",
@@ -1553,6 +1567,22 @@
      "RMRC",
      1.0,
      59.99,
+     false
+    ],
+    [
+     "V06",
+     "avionics",
+     "RMRC",
+     1.0,
+     14.99,
+     false
+    ],
+    [
+     "V07",
+     "avionics",
+     "SparkFun",
+     1.0,
+     34.95,
      false
     ],
     [
@@ -1642,14 +1672,6 @@
      1.0,
      13.98,
      false
-    ],
-    [
-     "R06",
-     "airframe",
-     "Amazon",
-     1.0,
-     5.0,
-     true
     ],
     [
      "G01",
@@ -1767,7 +1789,7 @@
      "T5",
      "airframe",
      "RMRC",
-     2.0,
+     1.0,
      2.02,
      false
     ],
@@ -1842,6 +1864,14 @@
      1.0,
      12.99,
      false
+    ],
+    [
+     "W11",
+     "power",
+     "RMRC",
+     2.0,
+     4.29,
+     false
     ]
    ],
    "unit": "id, subsystem, ship group, qty, USD each, unverified",
@@ -1910,6 +1940,10 @@
     ],
     [
      "Wicks",
+     10.71
+    ],
+    [
+     "Wiremasters",
      10.71
     ],
     [

@@ -692,3 +692,59 @@ Requirement IDs: R-VID-02, R-VID-03, R-REPO-08.
 ```text
 resume
 ```
+
+## AM-070 — 2026-11-29 — Independent design-defect audit (Fable)
+Relation: one independent audit of the concept A O4b design by a fresh agent on the Fable model (reviewer role, Agent Standard v0.2), looking for defects the earlier work and review rounds missed; findings verified before any are recorded as defects.
+Requirement IDs: R-GEN-01, R-PHY-10.
+
+```text
+Run an audit with a fable agent to check for any possible defects you missed in the design
+```
+
+## AM-071 — 2026-11-29 — Fix the AM-070 critical and major defects
+Relation: fix C-1 and M-1..M-9 of docs/audits/2026-11-29-fable-design-audit.md before the Order 1 approval (1-4 Dec); minor items where they fall in the same files.
+Requirement IDs: R-PHY-10, R-GEN-01.
+
+```text
+Yes, fix them
+```
+
+## AM-072 — 2026-11-29 — Fix the AM-070 minor findings too
+Relation: extends AM-071 to m-1..m-7 of docs/audits/2026-11-29-fable-design-audit.md.
+Requirement IDs: R-PHY-10, R-GEN-01.
+
+```text
+Also, fix the minor as well
+```
+
+## AM-073 — 2026-11-30 — Pause point for later resumption
+Relation: stop the AM-071 / AM-072 fix work at a clean checkpoint: record state and resume steps in docs/session-state.md, commit what is done.
+Requirement IDs: R-GEN-01.
+
+```text
+reach a good stopping point for later resumption
+```
+
+## AM-074 — 2026-11-30 — Cancel the pause, resume the full AM-071 / AM-072 run
+Relation: AM-073 pause withdrawn; continue T-106 to completion (gates, claims, headline figures, commit, push).
+Requirement IDs: R-GEN-01, R-PHY-10.
+
+```text
+Forget the pausing, resume the entire run of what you were doing earlier
+```
+
+## AM-075 — 2026-11-30 — Cruise-time shortfall carried as a flight item
+Relation: decision on the open D-262 item: CL-A-CRUISE-AVAIL (194.2 s vs 201.6 s, EST) stays a FAIL claim, decided by the TP-1 bench derate and the first mission flights; no requirement relaxed, no further mass cuts now.
+Requirement IDs: R-PHY-10, R-GEN-01.
+
+```text
+Carry as flight item
+```
+
+## AM-076 — 2026-11-30 — Merge redesign/v1 into main
+Relation: merge the D-262 / D-263 work (T-106) into main by pull request.
+Requirement IDs: R-REPO-08.
+
+```text
+Yes, merge to main
+```

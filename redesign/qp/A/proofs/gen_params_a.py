@@ -71,10 +71,11 @@ def build():
         "window_min_pct": V(5.0, "%", R, "A-P3: window >= +-5 % (R2 floor)"),
         "entry_low_w": V(1.33, "-", R, "A-P3: entry thrust >= 1.33 W"), "entry_high_frac": V(0.80, "-", R, "A-P3: entry <= 0.80 x T/W sag"),
         "sm_min_pct": V(5.0, "% chord", R, "A-P4"), "cg_lo_mm": V(19.0, "mm", R, "A-P4 band 19-26 mm aft of LE (D-195: forward edge 20 -> 19; SITL transition and roll at CG 19.3 pass, pitch use 0.59)"),
-        "cg_hi_mm": V(26.0, "mm", R, "A-P4"), "cg_hard_aft_mm": V(28.5, "mm", R, "A-P4 hard aft limit"),
+        "cg_hi_mm": V(25.5, "mm", R, "A-P4 (AM-071: 25.5, 0.4 mm inside the hard aft limit; was 26.0)"), "cg_hard_aft_mm": V(25.9, "mm", R, "A-P4 hard aft limit = NP 38.2 - 0.05 x 245 mm chord (AM-071, audit M-5; was 28.5 with NP 40.7)"),
         "cg_lateral_max_mm": V(5.0, "mm", R, "A-P4"),
         "cruise_ratio": V(1.3, "-", R, "A-P6: 1.3 Vs < cruise"), "cruise_need_max_min": V(3.5, "min", R, "A-D2: requirement 3.5 min (MISSION s2)"),
-        "motor_rating_a": V(26.8, "A", R, "T-083: SunnySky X2216 V3 880KV 450 W max continuous / 16.8 V = 26.8 A (32 A / 30 s); sunnyskyusa.com read 2026-11-21. The page gives power, not a continuous current: EST", est=True),
+        "motor_rating_a": V(24.94, "A", R, "AM-071 (audit m-4): the A-P16 line I_MOTOR_MAX of prop_a.py = 26.8 A (SunnySky X2216 V3 880KV 450 W max continuous / 16.8 V; 32 A / 30 s; sunnyskyusa.com read 2026-11-21) x 12.1 / 13 margin; was 26.8. The page gives power, not a continuous current: EST", est=True),
+        "prop_rpm_max": V(11667.0, "rpm", R, "AM-071: APC MR limit 105,000 / diameter in = 105,000 / 9 (apcprop.com/technical-information/rpm-limits, read 2026-11-29 by the AM-070 audit; RMRC 86771 lists Max RPM 11,667)"),
         "esc_rating_a": V(35.0, "A", "SRC-A-BOM", "BOM-A.csv P04: 35 A continuous per channel"),
         "connector_factor": V(1.25, "-", R, "A-P16: connector >= 1.25 x peak"),
         "roll_min_degs": V(44.8, "deg/s", "SRC-A-AR015", "D-254 / D-255: derived cruise roll requirement, MIL-F-8785C Class I Level 1 Category B (60 deg in 1.7 s; steady 44.8 deg/s, docs/audits/2026-11-24-T101-reserve.md table); replaces the underived 90 deg/s of A-P11 (G5); the D-195 SITL 106.9 / 106.4 deg/s stay as records"), "pitch_use_max": V(0.60, "-", "SRC-A-AR015", "D-245 (2026-11-23): <= 0.60 of the 15 deg basis (SITL-FLIGHT.md l.25); D-245 supersedes BOARD QP-4 s3 G5 (20 deg stop basis), which has no A-specific roll / gust reserve derivation (ASDRAWN s3 asks the board to state the basis; review round 10 98-4)"),
@@ -117,22 +118,22 @@ def build():
         "cg_x_mm": V(cm["cg_x_m"] * 1000, "mm", "SRC-A-CADMASS", "cad_mass.json cg_x_m, aft of the wing leading edge"),
         "cg_y_mm": V(abs(cm["cg_y_m"]) * 1000, "mm", "SRC-A-CADMASS", "cad_mass.json cg_y_m (lateral)"),
     }
-    P["cg"] = {"np_mm": V(40.7, "mm", "SRC-A-MASSGATE", "MASS-GATE s5: NP 40.7 mm aft of LE (SIZING-A 44.0 inviscid, -3.3 viscous); EST, the CG breadboard measures it", est=True),
+    P["cg"] = {"np_mm": V(38.2, "mm", "SRC-A-MASSGATE", "AM-071 (audit M-5): NP 38.2 mm aft of LE by the sizing_a.py cg_sm rule with the prop plane at x -123.4 mm (sitl/cad_mass.json prop_hub_x_aft_of_LE_m): (a_w 0.25 c + a_p x_prop) / (a_w + a_p) - 3.3 mm viscous, a_p = 4 x 0.6 x pi (D/2)^2, 9 in prop; was 40.7 (x_prop -85 mm, 9.5 in prop). EST, the CG breadboard on a knife edge (M5, M6) measures it", est=True),
                "chord_mm": V(245.0, "mm", "SRC-A-MASSGATE", "MASS-GATE s5: chord 245 mm")}
 
     # ---------------------------------------------------------------- propulsion (prop_a.py)
     P["prop"] = {
         "apc_table": V([[5000, 2.674, 20.063], [6000, 3.859, 34.224], [7000, 5.264, 53.842], [8000, 6.892, 79.836], [9000, 8.746, 113.149],
-                        [10000, 10.830, 154.758], [11000, 13.149, 205.680], [12000, 15.706, 266.981]], "rpm, N, W", "SRC-A-PROPA",
-                       "prop_a.py T: APC 9x4.5MR static rows (apcprop.com PER3_9x45MR.dat, read 2026-11-14 per prop_a.py), rho 1.225, V = 0"),
+                        [10000, 10.830, 154.758], [11000, 13.149, 205.680], [12000, 15.706, 266.981], [13000, 18.433, 339.443], [14000, 21.378, 423.956]], "rpm, N, W", "SRC-A-PROPA",
+                       "prop_a.py T: APC 9x4.5MR static rows (apcprop.com PER3_9x45MR.dat, read 2026-11-14 per prop_a.py), rho 1.225, V = 0; AM-071 (audit M-3): the 13,000 / 14,000 rows are the 12,000 row extended at constant CT / CP (EST), so the one-motor case no longer clamps at the table edge", est=True),
         "kv": V(880.0, "rpm/V", "SRC-A-PROPA", "prop_a.py KV (T-083): SunnySky X2216 V3 880KV page (sunnyskyusa.com, read 2026-11-21)"),
-        "rm_ohm": V(0.089, "ohm", "SRC-A-PROPA", "prop_a.py RM (T-083): SunnySky X2216 V3 880KV page, 89 mohm (read 2026-11-21)"),
+        "rm_ohm": V(0.106, "ohm", "SRC-A-PROPA", "AM-071 (audit M-4): effective motor resistance = winding 89 mohm (SunnySky X2216 V3 880KV page, read 2026-11-21) + two phase-lead extensions in series, 2 x 0.419 m mean (EXPOSED-WIRING.md E-HRN-02..05 0.502-0.537 m minus the 0.10 m stock lead) x 20.4 mohm/m (M22759/32-18, 6.23 ohm / 1000 ft, AM-071 vendor scout) = 17.1 mohm; was 0.089 (leads not modelled)", est=True),
         "i0_a": V(0.5, "A", "SRC-A-PROPA", "prop_a.py I0 (T-083): SunnySky page 0.5 A at 10 V (read 2026-11-21); used at all voltages (EST); bench step M1 measures it", est=True),
         "rp_ohm": V(0.030, "ohm", "SRC-A-PROPA", "prop_a.py rp: pack resistance 30 mohm EST (SIZING-A)", est=True),
         "derate": V(0.93, "-", "SRC-A-PROPA", "prop_a.py DER: BOARD R3 derate, real thrust = 0.93 x APC table; a guess until bench M1", est=True),
         "cant_deg": V(17.0, "deg", "SRC-A-PROPA", "prop_a.py CANT (D-189; was 16, D-184)"), "download": V(0.97, "-", "SRC-A-PROPA", "prop_a.py hover: x 0.97 download"),
         "hot_sag": V(0.97, "-", "SRC-A-MGATE", "mission_gate_a.py: hot x0.97 on the sag case", est=True),
-        "spin_cap": V(0.993, "-", "SRC-A-PROPA", "T-083: fresh duty at which the four X2216 draw Q_M_BAT_CURR_MAX 72 A (T083_data/t083_packcap.py, 1.912 kg); the X2216 needs no motor-current cap (spin_cap.lua table = 1.0); was A.param Q_M_SPIN_MAX 0.90", est=True),
+        "spin_cap": V(0.94, "-", "SRC-A-PROPA", "AM-071 (audit M-3): A.param Q_M_SPIN_MAX 0.94 holds one saturated motor on a fresh pack at or below the APC MR limit 105,000 / 9 in = 11,667 rpm (apcprop.com rpm limits, read 2026-11-29 by the AM-070 audit; CL-A-PROP-RPM); was 0.993 (the duty at which four motors reach Q_M_BAT_CURR_MAX 72 A, T-083)", est=True),
         "v_fresh": V(16.8, "V", "SRC-A-PROPA", "4S fresh, 4.2 V/cell"), "v_sag_rest": V(14.92, "V", "SRC-A-PROPA", "prop_a.py: 3.73 V/cell rest (20 % left) x 4"),
         "esc_eff": V(0.98, "-", "SRC-A-PROPA", "prop_a.py hover: input power = V I / 0.98", est=True),
         "ctrl_margin": V(1.10, "-", "SRC-A-PROPA", "prop_a.py hover: x 1.10 control margin (MISSION s4)", est=True),
@@ -204,7 +205,7 @@ def build():
     }
 
     # ---------------------------------------------------------------- servo (FIXES2 s2, SERVO.md)
-    P["servo"] = {"stall_72_nm": V(0.397, "N m", "SRC-A-FIXES2", "FIXES2 s2: ES3054HV at 7.2 V, interpolated from V 6.0 / 8.4 V figures (EST)", est=True),
+    P["servo"] = {"stall_72_nm": V(0.440, "N m", "SRC-A-FIXES2", "AM-071 (audit M-2): ES3054HV at 8.0 V (Kakute H743-Wing Vx jumper 8 V; the board has no 7.2 V setting), linear between 3.4 kgf cm at 6.0 V and 4.7 at 8.4 V (EST); key name kept from the 7.2 V basis (was 0.397)", est=True),
                   "hinge_vd_nm": V(0.151, "N m", "SRC-A-FIXES2", "FIXES2 s2: hinge moment at VD, +-20 deg (0.146 x 0.31 / 0.30)", est=True),
                   "preload_nm": V(0.0093, "N m", "SRC-A-FIXES2", "FIXES2 s2: preload strips, worst T0 + k_s x 21 deg", est=True),
                   "damper_slew_nm": V(0.0098, "N m", "SRC-A-FIXES2", "FIXES2 s2: damper at servo slew, 25 C"),
@@ -214,10 +215,10 @@ def build():
 
     # ---------------------------------------------------------------- structures and foam (stored MS, read from the tables)
     P["struct"] = {
-        "ms_spar": V(2.73, "-", "SRC-A-ITER2M", "iter2_margins.md: spar 12x10 root bending, unrelieved 4.78 N m, 93.9 vs 350 MPa"),
-        "ms_bond_thin": V(0.34, "-", "SRC-A-ITER2M", "iter2_margins.md: rib saddle on the 12 mm spar (thinnest bond)", est=True),
-        "ms_arm_strike": V(1.41, "-", "SRC-A-ITER2M", "iter2_margins.md: arm 12x10 prop strike 30 N, 144.9 vs 350 MPa", est=True),
-        "ms_bridge_crash": V(2.87, "-", "SRC-A-ITER2M", "iter2_margins.md: bridge 12x10, pack + hub at the 12 g crash (pack retention, A-P5); the D-206 16x14 bridge is stiffer and stronger, so this stands as a lower bound"),
+        "ms_spar": V(1.98, "-", "SRC-A-STRUCT-RUN", "AM-071 (audit M-7): structures_run.md s3 row 1, spar 12x10 root bending, ult x fitting, unrelieved 10.3 N m at 1.8796 kg, 118 vs 350 MPa; was 2.73 (iter2, 1.50 kg, 4.78 N m)"),
+        "ms_bond_thin": V(0.11, "-", "SRC-A-STRUCT-RUN", "AM-071 (audit M-7): the PETG rib saddle no longer exists (D-226 fin node); structures_run.md s6 fin node FIN-005 / FIN-009 / straps N1-N6, min RF 1.11 at pad zeta 0.05 (x2.23) -> MS +0.11; was 0.34 (iter2 saddle)", est=True),
+        "ms_arm_strike": V(0.82, "-", "SRC-A-STRUCT-RUN", "AM-071 (audit M-7): structures_run.md s4 mount table, arm 12x10 prop strike 30 N at lever 0.246 + 0.080 m = 9.8 N m, 192 vs 350 MPa (t083_cup_checks.md +0.82); was 1.41 (iter2)", est=True),
+        "ms_bridge_crash": V(5.24, "-", "SRC-A-STRUCT-RUN", "AM-071 (audit M-7): structures_run.md s4 mount table, bridge 16x14, pack + hub + tray + doublers at 12 g crash (355 g, 5.4 N m), 56 vs 350 MPa; was 2.87 (iter2 12x10). Old note: the D-206 16x14 bridge is stiffer and stronger, so this stands as a lower bound"),
         "bridge_od_mm": V(16.0, "mm", "SRC-A-D206BR", "D-206: bridge 16x14 (cad/amodel/wing.py BR_OD)"),
         "bridge_id_mm": V(14.0, "mm", "SRC-A-D206BR", "D-206: bridge 16x14 (cad/amodel/wing.py BR_ID)"),
         "bridge_roll_f2_nm": V(4.37, "N m", "SRC-A-D206BR", "bridge_torsion_d206.md: worst F2 (uncapped fault) roll moment about the bridge axis, hub FEA load set, bridge alone (no struts, tray pad or inertia relief)"),
@@ -225,10 +226,9 @@ def build():
         "cf_shear_mpa": V(30.0, "MPa", "SRC-A-D206BR", "fea_arm.py ALLOW cf_shear (EST, no coupon)", est=True),
         "k_cf": V(1.725, "-", "SRC-A-D206BR", "structures_a.py KF = 1.5 x 1.15 (CFRP)"),
         "k_strike": V(1.0, "-", "SRC-A-D206BR", "D-202: prop strike is a damage case at factor 1.0"),
-        "ms_rib_torsion": V(0.60, "-", "SRC-A-ITER2M", "iter2_margins.md: rib 14x12 torsion, one foot"),
-        "ms_fin_inplane": V(3.44, "-", "SRC-A-ITER2M", "iter2_margins.md: fin tube in-plane bending at the foot load"),
-        "ms_arm_socket": V(0.48, "-", "SRC-A-ITER2M", "iter2_margins.md: arm 12x10 in socket, strike couple"),
-        "ms_cup_headpull_strike": V(1.55, "-", "SRC-A-ARMCUP", "arm_cup_checks.md: cup head pull-through under the 30 N transverse prop strike, 7.8 vs 20 MPa (PETG bearing EST)", est=True),
+        "ms_rib_torsion": V(0.06, "-", "SRC-A-STRUCT-RUN", "AM-071 (audit M-7): rib is 25x23 since D-226; structures_run.md s6 rib FIN-002 R1 / R2 min RF 1.06 over pad zeta 0.02-0.10 (x2.23, tau 30 MPa EST) -> MS +0.06; was 0.60 (iter2 rib 14x12, 15 N foot)", est=True),
+        "ms_fin_inplane": V(2.06, "-", "SRC-A-ITER2M", "AM-071 (audit M-7): iter2 fin tube 16x14 (same tube) in-plane, 78.8 MPa at 42 N x 0.18 m = 7.6 N m, scaled to the current worst foot load at pad zeta <= 0.05, 57 N (structures_run.md s5 envelope), at the fin length FIN_H 0.1937 m (T-084): 11.0 N m -> 114.5 MPa vs 350 -> MS +2.06 (stress linear in moment, EST); was 3.44", est=True),
+                "ms_cup_headpull_strike": V(1.55, "-", "SRC-A-ARMCUP", "arm_cup_checks.md: cup head pull-through under the 30 N transverse prop strike, 7.8 vs 20 MPa (PETG bearing EST)", est=True),
         "ms_cup_plate_strike": V(0.49, "-", "SRC-A-ARMCUP", "arm_cup_checks.md: cup plate cantilever bending past the sleeve end under the strike, 6.4 vs 9.5 MPa (interlayer EST)", est=True),
         "ms_cup_screw_hole_s3": V(0.39, "-", "SRC-A-ARMCUP", "arm_cup_checks.md: hole bearing under a blade-stop torque 2.4 N m, 14.4 vs 20 MPa (EST, friction ignored)", est=True),
         "ms_cup_bond_strike": V(1.88, "-", "SRC-A-ARMCUP", "arm_cup_checks.md: cup-to-arm bond, strike torsion + torque couple, 0.69 vs 2.0 MPa (EST)", est=True),
@@ -263,7 +263,7 @@ def build():
         "bearing_stall_mpa": V(round(bl["stall"]["bearing_factored_MPa"], 2), "MPa", S, "same at 51 N, x 1.4375", est=True),
         "shearout_stall_mpa": V(round(bl["stall"]["shearout_factored_MPa"], 2), "MPa", S, "horn hole shear-out F / (2 t e), ligament 1.65 mm, at 51 N, x 1.4375", est=True),
         "shearout_allow_mpa": V(round(20.0 / math.sqrt(3), 2), "MPa", "SRC-A-ARMCUP", "PETG in-layer 20 MPa / sqrt(3) (the script's shear-out allowable, linkage_loads_check.py; EST)", est=True),
-        "rod_yield_req_mpa": V(round(leg["required_yield_MPa_governing"], 0), "MPa", S, "Z-bend leg yield needed at 1.5 x 51 N with the curved-wire factor 1.625, rod lifted against the keeper (e 1.9 mm, review r3 m-3; was 1.6 mm, 1172 MPa); stall basis: 0.397 N m at 7.2 V, valid with the Kakute rail jumper at 7.2 V (m-8; 8.4 V is not available from the FC, would give about 59 N)", est=True),
+        "rod_yield_req_mpa": V(round(leg["required_yield_MPa_governing"], 0), "MPa", S, "Z-bend leg yield needed at 1.5 x 51 N with the curved-wire factor 1.625, rod lifted against the keeper (e 1.9 mm, review r3 m-3; was 1.6 mm, 1172 MPa); stall basis: 0.440 N m at 8 V (AM-071), valid with the Kakute H743-Wing Vx jumper at 8 V (6 V default; 8.4 V not available)", est=True),
         "a228_allow_mpa": V(round(leg["A228_bending_allow_MPa_recalled"], 0), "MPa", S, "A228 music wire bending allowable 0.78 S_ut at 1.2 mm (Shigley constants RECALLED, not re-read)", est=True),
         "keeper_bridge_stall_mpa": V(round(kb["stall"]["factored_MPa"], 2), "MPa", S, "keeper bridge (MEC-008, 0.8 x 3.1 mm section, 2.0 mm cantilever) bending at the 51 N stall force, rod lifted (e 1.9 mm), V = F e / L (L 43.25 mm), x 1.4375; allowable is the printed PETG 20 MPa EST; creep and preload loss '-'", est=True),
         "servo_speed_margin_r2": V(round(sp["speed_margin_R2"], 3), "-", S, "AR-005: loaded elevon rate (231 deg/s, 6.0 V pair, stall 0.333 N m, 0.13 s / 60 deg, linear torque-speed line, end-point load 0.146 N m + preload + damper) over the 152 deg/s needed for +-11 deg at the 2.2 Hz crossover (EST); the 7.2 V case (1.73) is not used (7.2 V speed unpublished)", est=True),
