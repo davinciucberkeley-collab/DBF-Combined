@@ -740,3 +740,11 @@ Requirement IDs: R-PHY-10, R-GEN-01.
 ```text
 Carry as flight item
 ```
+
+## AM-076 — 2026-11-30 — Merge redesign/v1 into main
+Relation: merge the D-262 / D-263 work (T-106) into main by pull request.
+Requirement IDs: R-REPO-08.
+
+```text
+Yes, merge to main
+```
