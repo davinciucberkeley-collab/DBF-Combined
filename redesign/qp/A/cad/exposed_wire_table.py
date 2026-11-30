@@ -26,8 +26,9 @@ NAME = {
     "E-HRN-09": ("RX CRSF / UART lead", "-  (enclosed under the bay cover and the RX hood; D-199.2 #5 counted the notch exit, the D-240 routing has no exposed run)"),
     "E-HRN-10": ("GPS lead", "leaves the plug inboard through a low bottom-open slot (D-199.2 #7)"),
     "E-HRN-11": ("Airspeed I2C lead, FC to MS4525 board", "-  (cover, window drop and core groove)"),
-    "E-HRN-12": ("Battery tail, XT60 female to ESC BAT pads (14 AWG)", "the XT60 pair must stay outboard of the pack end (field disconnect); the tail lies on the plate and enters the cover through a bottom-open slot (D-199.2 #2)"),
-    "E-HRN-13": ("Vendor pack power leads (2 x 14 AWG), pack face to XT60 male", "vendor leads, taped to the skin; not ours to bury (D-199.2 #3)"),
+    "E-HRN-12": ("Battery tail, XT90 female to FC BAT-IN / GND (12 AWG, D-262)", "the XT90 pair must stay outboard of the pack end (field disconnect); the tail lies on the plate and enters the cover through a bottom-open slot (D-199.2 #2)"),
+    "E-HRN-13": ("Vendor pack power leads (gauge -), pack face to XT90 male (D-262 splice)", "vendor leads, taped to the skin; not ours to bury (D-199.2 #3)"),
+    "E-HRN-15": ("Power pair, FC BAT-OUT / GND to ESC BAT pads (12 AWG, D-262)", "-  (under the bay cover)"),
     "E-HRN-14": ("Pack balance lead", "vendor lead, taped to the skin (D-199.2 #4)"),
 }
 

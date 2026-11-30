@@ -2,7 +2,7 @@
 window.PROOF_GRAPH = {
  "schema": "proofs/1",
  "meta": {
-  "generated": "2026-11-30 11:00 UTC",
+  "generated": "2026-11-30 21:38 UTC",
   "dataset": "concept-a",
   "ok": false,
   "errors": [
@@ -2987,7 +2987,7 @@ window.PROOF_GRAPH = {
     "PWR-001",
     "PRP-003"
    ],
-   "how": "Log a full-mission flight with power module (F06): BATT_LOW remaining >= 644 mAh of 2300 at the end; MISSION.md s4 energy table; power constants are EST (eta_p 0.26 x 0.76).",
+   "how": "AM-075 / D-263: carried as a FAIL decided in flight: TP-1 bench derate (the model uses 0.93 EST), then a logged full-mission flight (FC current sensor, D-262): cruise to BATT_LOW >= 201.6 s on the 300 m reference lap (the flown 150 m course needs about 143 s); BATT_LOW at 790 mAh left of 2800; MISSION.md s4 energy table; power constants are EST (eta_p 0.26 x 0.76).",
    "value": 194.17926650590363,
    "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
    "reasons": [

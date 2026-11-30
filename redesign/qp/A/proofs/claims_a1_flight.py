@@ -265,7 +265,7 @@ kit.claim("CL-A-CRUISE-NEED", "Cruise time the mission needs (300 m reference la
 kit.claim("CL-A-CRUISE-RADIUS", "Turn radius at the cruise speed (18 m/s, D-255), 30 deg bank", calc="CALC-A-CRUISE-NEED", output="radius_m", unit="m", how="R = V^2 / (g tan 30) = 57.2 m at 18 m/s (51.0 m at 17 m/s, MISSION s2).")
 kit.claim("CL-A-CRUISE-AVAIL", "Cruise time to BATT_LOW at the predicted mass", calc="CALC-A-ENDURANCE", output="cruise_s", unit="s",
           limit=(">=", "CL-A-CRUISE-NEED"), verifies=["A-D2"], parts=["PWR-001", "PRP-003"],
-          how="Log a full-mission flight with power module (F06): BATT_LOW remaining >= 644 mAh of 2300 at the end; MISSION.md s4 energy table; power constants are EST (eta_p 0.26 x 0.76).")
+          how="AM-075 / D-263: carried as a FAIL decided in flight: TP-1 bench derate (the model uses 0.93 EST), then a logged full-mission flight (FC current sensor, D-262): cruise to BATT_LOW >= 201.6 s on the 300 m reference lap (the flown 150 m course needs about 143 s); BATT_LOW at 790 mAh left of 2800; MISSION.md s4 energy table; power constants are EST (eta_p 0.26 x 0.76).")
 kit.claim("CL-A-FENCE", "Any-direction bound after a cruise BATT_LOW", calc="CALC-A-FENCE", output="bound_m", unit="m",
           limit=("<=", "P:req.fence_bound_m"), verifies=["A-P24"], how="Flight card: racetrack leg 150 m, fence 250 m with FENCE_MARGIN 10 m; run-out 94 m is EST (MISSION s2).")
 

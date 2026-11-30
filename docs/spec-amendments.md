@@ -732,3 +732,11 @@ Requirement IDs: R-GEN-01, R-PHY-10.
 ```text
 Forget the pausing, resume the entire run of what you were doing earlier
 ```
+
+## AM-075 — 2026-11-30 — Cruise-time shortfall carried as a flight item
+Relation: decision on the open D-262 item: CL-A-CRUISE-AVAIL (194.2 s vs 201.6 s, EST) stays a FAIL claim, decided by the TP-1 bench derate and the first mission flights; no requirement relaxed, no further mass cuts now.
+Requirement IDs: R-PHY-10, R-GEN-01.
+
+```text
+Carry as flight item
+```

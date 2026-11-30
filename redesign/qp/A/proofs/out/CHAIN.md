@@ -92,7 +92,7 @@ Defined in: qp/A/REQUIREMENTS-A.md#a-d2
   - ⚠ uses P:mission.trans_exp, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: Etr scales as (m / 1.37)^1.5)
   - ⚠ uses P:mission.cruise_exp, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: Pcruise scales as (m / 1.37)^0.58)
   - ⚠ uses CL-A-CRUISE-NEED, which is UNVERIFIED
-  - how to verify: Log a full-mission flight with power module (F06): BATT_LOW remaining >= 644 mAh of 2300 at the end; MISSION.md s4 energy table; power constants are EST (eta_p 0.26 x 0.76).
+  - how to verify: AM-075 / D-263: carried as a FAIL decided in flight: TP-1 bench derate (the model uses 0.93 EST), then a logged full-mission flight (FC current sensor, D-262): cruise to BATT_LOW >= 201.6 s on the 300 m reference lap (the flown 150 m course needs about 143 s); BATT_LOW at 790 mAh left of 2800; MISSION.md s4 energy table; power constants are EST (eta_p 0.26 x 0.76).
   - parts: PWR-001, PRP-003
   - calc `CALC-A-ENDURANCE` `redesign/qp/A/proofs/claims_a1_flight.py::endurance()`: `t = (E_usable - E_hover - E_trans - E_climb) / P_cruise; E_usable = Ah x V x 0.90 x 0.80; hover and cruise power from the prop model and the (m / 1.37) scalings` — **CHECKED**
     - `apc_table` ← param `P:prop.apc_table` = table (10 rows) rpm, N, W — **UNVERIFIED**
