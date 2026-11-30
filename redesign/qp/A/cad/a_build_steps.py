@@ -250,11 +250,11 @@ for _k, (_s, _n) in enumerate((('R', 'right'), ('L', 'left')), 1):
 
 step(id='B0k', title='Thread the motor leads (bench)',
      line='Feed each motor\'s 3 leads through cup, tube bore and the 4.8 mm exit hole; lay the free ends flat along the tube.',
-     tools='fish wire / thread, 20 AWG wire, tape',
+     tools='fish wire / thread, 18 AWG ETFE wire, tape',
      check='Each bundle comes out of its exit hole at s 18 mm with free ends long enough for the ESC pads',
      min=90, cure='',
-     need=['20 AWG silicone wire (W07) for the extensions; heat-shrink (W05); fish wire or a long thread'],
-     make=['Phase-lead extensions (T-083): each SunnySky X2216 has only 100 mm of lead (SunnySky drawing; gauge not stated, treat as 20 AWG, EST) and the route to the ESC pads is about 0.5 m (wire_inventory.json), so splice an extension of about 0.42-0.46 m onto each of the 12 strands (BOM W07, 5.4 m in all; 30 mm splice overlap, heat-shrink; the CAD lumps the splices in HRN-001). Put the splices outside the tube bore (EST).'],
+     need=['18 AWG ETFE wire M22759/32-18 (19/30 tinned copper, finished OD 1.52 mm; the new phase-wire line W07, AM-071 M-4) for the extensions; heat-shrink (W05); fish wire or a long thread'],
+     make=['Phase-lead extensions (T-083): each SunnySky X2216 has only 100 mm of lead (SunnySky drawing; gauge not stated, "-") and the route to the ESC pads is about 0.5 m (wire_inventory.json), so splice an extension of about 0.42-0.46 m onto each of the 12 strands (3 x 18 AWG ETFE M22759/32-18 per motor, BOM W07, 5.4 m in all; 30 mm splice overlap, heat-shrink; the CAD lumps the splices in HRN-001). Put the splices outside the tube bore (EST).'],
      fit=['THREAD, on the bench, before the motors go on the cups (T-083: motor already screwed to its X-mount): the leads leave the can sideways at the base end; turn them toward the cup over a 4 mm bend (about 8 mm of each lead stays outside, wire_inventory) and push them through the 4.8 mm lead hole 18 mm outboard of the motor axis, the collar and the tube bore (about 270 mm), out of the 4.8 mm exit hole at s +-18 mm. The exit is on the +t face for the upper arms and the -t face for the lower arms (D-202 CAD note). Keep the bend radius at the collar and at the exit at 4 mm or more. Lay the free ends flat along the tube; they are fished through the hub conduits in B2c.',
           'Use a fish wire pulled through the tube: tape the three lead ends to its tip. The bundle fills 9.7 % of the tube bore (HARNESS-ENCLOSED s2).'],
      checks=['Pull test: the bundle slides freely both ways with two fingers; a tight bundle in a 4 mm bend is a stop.',
@@ -312,7 +312,7 @@ for _k, (_st, _d) in enumerate((('UR', 'lower from above'), ('UL', 'lower from a
 
 step(id='B2c', title='Thread the phase leads to the ditch',
      line='Fish the 12 strand ends through the conduit, raceway and foam ditch; leave them out at x 29 mm.',
-     tools='fish wire, tape, 20 AWG wire only if a lead is short',
+     tools='fish wire, tape, 18 AWG ETFE wire only if a lead is short',
      check='3 leads per motor, no kink; free ends out at x 29 mm (CAD)',
      min=60, cure='',
      fit=['Feed the free ends of the 12 phase strands (from B0k) through their hub conduit, the raceway and the foam ditch. Fish-thread from the ditch end. The free ends stay out at x 29 mm for the ESC pads (E6).',
@@ -532,6 +532,7 @@ step(id='D0', title='Thread the servo leads',
      tools='fish wire, tape',
      check='Free end out of the slit at x 64 mm: right lead at y +24 mm, left lead at y -80 mm (CAD, T-092)',
      min=30,
+     safety=['Before any servo is plugged in or its lead soldered to the FC (E3b): cut / bridge the Kakute Vx jumper pad to the 8 V position (the board offers 6 V default or 8 V by jumper, 6 A continuous; there is no 7.2 V setting: docs.holybro.com kakute-h743-wing overview, read 2026-11-29). The linkage loads are computed for the ES3054HV at 8 V (stall 0.440 N m, EST). Measure the Vx pad with a multimeter before the first servo is plugged in.'],
      fit=['Feed each servo 3-wire lead from the pocket along its foam groove (3 mm under the upper skin, aft of the spar) to its slit at x 64 mm (right lead y +24 mm; left lead y -80 mm, between the FC bosses, T-092 / D-239). Free end stays out for the FC pads (E3b); the right lead is about 75 mm longer than before (route 347 mm to the pad, CAD): if the stock lead is shorter, add the 3-wire extension in E3b.'],
      checks=['Lead routed to the CAD lengths (E-HRN-07 about 347 mm, E-HRN-08 about 198 mm from the pad to the boot, T-092); wire inside the groove, nothing under the skin tape.'],
      fab=dict(kind='thread', pid='MEC-001-R', text='THREAD  servo lead in the foam groove'),
@@ -598,7 +599,7 @@ step(id='D5b', title='Clevis pin, left',
      check='Both elevons move +-20 deg smoothly, equal throw',
      min=10,
      fit=['Press the pin in along y from outboard (6 mm).'],
-     checks=['With the servo tester, each elevon goes +-20 deg without binding; both match within 1 degree (EST).', 'Free play at the trailing edge, servo powered at neutral: record the BUILT value (dial gauge, +-0.05 mm at the trailing edge). Basis: flutter (review r3 m-7): the limit is the 1 deg guide of SERVO.md s4, and the CAD budget is 1.28 deg from the hole clearances; servo gear backlash and the clevis cheek holes are not in that budget ("-"), so the measured value is expected to be above it. The hinge damper makes flutter independent of stiffness (FIXES2 s1), but a nonlinear free-play limit cycle is not covered by that linear sweep: a built value above 1 deg is reported as a FAIL of CL-A-LINKAGE-FREEPLAY, not waived (D-212 rev 3 open item).', 'Bench stall test (D-212 rev 3, review r3 M-1; claim CL-A-HORN-STALL-BENCH, test T-A-HORN-RIB; EST criteria): with the servo at 7.2 V, temporarily set the endpoint past the stop and drive each elevon into its +21 deg stop for 5 s (the 51 N stall case). Pass: no crack in horn, rib, slot tape or stop; hole elongation <= 0.1 mm (a 1.2 mm pin gauge must not enter the 1.1 mm hole); trailing-edge set < 0.5 deg. Record what yields first. A failed bench test is a stop: the fallback is the CF torsion tube of the trade table (docs/engineering-decisions.md, D-212 rev 3 row J).', 'Set the endpoints so neither servo reaches the 21 deg stop (no stall current at full stick); the endpoint is +-20 deg. This stops a SERVO-driven stall only: with the built free play (budget 1.28 deg) the surface can still touch the 21 deg stop under a reversed aerodynamic load, which is a hold-level load (17 N), not the 51 N stall (review r3 m-7). If the measured free play exceeds 1 deg, set the endpoints to +-19 deg.', 'Re-snug both Z-bend keeper screws and inspect each keeper bridge for cracks after the stall test (review r3 m-4); this is also a preflight item (keeper screw snug, bridge intact, rod lifts no more than 0.3 mm).'],
+     checks=['With the servo tester, each elevon goes +-20 deg without binding; both match within 1 degree (EST).', 'Free play at the trailing edge, servo powered at neutral: record the BUILT value (dial gauge, +-0.05 mm at the trailing edge). Basis: flutter (review r3 m-7): the limit is the 1 deg guide of SERVO.md s4, and the CAD budget is 1.28 deg from the hole clearances; servo gear backlash and the clevis cheek holes are not in that budget ("-"), so the measured value is expected to be above it. The hinge damper makes flutter independent of stiffness (FIXES2 s1), but a nonlinear free-play limit cycle is not covered by that linear sweep: a built value above 1 deg is reported as a FAIL of CL-A-LINKAGE-FREEPLAY, not waived (D-212 rev 3 open item).', 'Bench stall test (D-212 rev 3, review r3 M-1; claim CL-A-HORN-STALL-BENCH, test T-A-HORN-RIB; EST criteria): with the servo on the 8 V rail (Kakute Vx jumper set to 8 V), temporarily set the endpoint past the stop and drive each elevon into its +21 deg stop for 5 s (the 51 N stall case). Pass: no crack in horn, rib, slot tape or stop; hole elongation <= 0.1 mm (a 1.2 mm pin gauge must not enter the 1.1 mm hole); trailing-edge set < 0.5 deg. Record what yields first. A failed bench test is a stop: the fallback is the CF torsion tube of the trade table (docs/engineering-decisions.md, D-212 rev 3 row J).', 'Set the endpoints so neither servo reaches the 21 deg stop (no stall current at full stick); the endpoint is +-20 deg. This stops a SERVO-driven stall only: with the built free play (budget 1.28 deg) the surface can still touch the 21 deg stop under a reversed aerodynamic load, which is a hold-level load (17 N), not the 51 N stall (review r3 m-7). If the measured free play exceeds 1 deg, set the endpoints to +-19 deg.', 'Re-snug both Z-bend keeper screws and inspect each keeper bridge for cracks after the stall test (review r3 m-4); this is also a preflight item (keeper screw snug, bridge intact, rod lifts no more than 0.3 mm).'],
      callouts=[('MEC-005-L', 'Clevis pin L')],
      hold=True, cp=['Elevons move +-20 deg, no binding, no rub on the caps.', 'Servo arm screws snug.', 'Weigh: tubes and linkage mass match the CAD.'])
 
@@ -688,19 +689,28 @@ step(id='E4', title='Flight pack in the tray',
      safety=['Pack stays unplugged.'],
      callouts=[('PWR-001', 'Pack RDQ 2800 mAh 4S, 270 g')])
 
-step(id='E4a', title='XT60 female',
-     line='Plug the XT60 female with its tail onto the pack lead XT60 male; tape it on the skin.',
-     tools='soldering (tail to ESC after), heat-shrink', check='Polarity: red to +, black to -',
+step(id='E4p', title='Re-terminate the packs to XT90',
+     line='Cut the XT60 off each RDQ pack, one lead at a time, and solder the XT90 male on; check polarity.',
+     tools='soldering station (Jacobs EL), heat-shrink, multimeter, side cutters, tape', check='Red to + on the meter, black to -, both packs; no short; joints insulated', min=40,
+     need=['XT90 male pigtails (BOM W10, 12 AWG, 3 pairs: aircraft tail, 2 packs, charge lead; the male ends are used on the two packs); 6 mm heat-shrink (W05 kit). Dimensions of the XT90 are EST (CAD): caliper the received connector.'],
+     fit=['Do this on the bench before the first power-up, with the pack on a non-conductive mat, away from the aircraft. Work on ONE lead at a time: cut the first lead (the red one) with the side cutters, cover the cut end of the pack side with heat-shrink or tape at once, and only then touch the second lead; never let the two cut ends touch and never bridge them with a tool. The W10 male comes on a 10 cm 12 AWG pigtail: cut its red pigtail lead to 25 mm, strip 8 mm of it and of the red pack lead, slide 6 mm heat-shrink on, lay the two strands side by side and solder (lap splice), shrink; then repeat for the black lead (the cup joints of the pigtail are left as the factory made them). Splice mass about 3.4 g per pack incl. the heavier XT90 (EST, PWR-001). The RDQ pack lead gauge is "-" (page not readable). Do both packs the same way.'],
+     checks=['With a multimeter on the XT90 male: red lead on the + side of the connector, black on the - side (the longer pin side and the moulded + mark: check the connector, EST), pack voltage 3.8 V per cell storage (EST); polarity matches the aircraft XT90 female before the first plug-in.'],
+     safety=['A shorted LiPo can start a fire: one lead at a time, cut ends insulated before the second cut, pack on a fireproof mat, a LiPo bag within reach.'],
+     callouts=[('PWR-001', 'Pack RDQ 2800 mAh 4S: XT60 cut off, XT90 male soldered on (AM-071 M-1)')])
+
+step(id='E4a', title='XT90 female',
+     line='Plug the XT90 female with its tail onto the pack lead XT90 male; tape it on the skin.',
+     tools='soldering (tail to FC after), heat-shrink', check='Polarity: red to +, black to -',
      min=20,
-     need=['XT60, 14 AWG wire (BOM W05); pack lead extension: 2 x about 50 mm of 14 AWG silicone (red + black, from W05, no extra purchase) with 2 solder splices and 3 mm heat-shrink (W05 kit). The drawn exposed run E-HRN-13 is 126.6 mm per strand (wire_inventory.json) and the RDQ pack lead is 80 mm, so 46.6 mm per strand is added (EST 50 mm to allow for the splice overlap); the XT90 pigtails W10 are a different item'],
-     fit=['Plug the XT60 female on the pack lead XT60 male from aft (15 mm); the XT60 pair stays outboard of the pack end (y 55.75-71.25 mm) so you can unplug it in the field; foam-tape it to the skin and tie it (CAD edge E-HRN-21). The tail is soldered to the ESC pads in E6.'],
-     checks=['Check polarity with a multimeter: pack + to ESC BAT +.'],
-     callouts=[('HRN-002', 'XT60 female + 14 AWG tail')])
+     need=['XT90 female pigtail with 12 AWG tail (BOM W10); 12 AWG silicone wire for the two battery pairs (BOM W10 pigtails and W11 12 AWG, about 0.65 m of conductor in all: CAD lengths in HRN-001, EST); pack lead extension: 2 x about 50 mm of 12 AWG silicone with 2 solder splices and 3 mm heat-shrink. The drawn exposed run E-HRN-13 is about 133 mm per strand (wire_inventory.json) and the RDQ pack lead is 80 mm, so about 50 mm per strand is added (EST, to allow for the splice overlap)'],
+     fit=['Plug the XT90 female on the pack lead XT90 male from aft (15 mm each half, EST); the XT90 pair stays outboard of the pack end (y 53-74 mm, EST) so you can unplug it in the field; foam-tape it to the skin and tie it (CAD edge E-HRN-21). The aircraft tail (12 AWG pair E-HRN-12) is soldered to the FC BAT-IN and GND pads in E6, then the 12 AWG pair E-HRN-15 from the FC BAT-OUT and GND pads to the ESC battery pads.'],
+     checks=['Check polarity with a multimeter: pack + to the FC BAT-IN pad (the wire to the BAT-IN pad is red), and from BAT-OUT to the ESC BAT +.'],
+     callouts=[('HRN-002', 'XT90 female + 12 AWG tail')])
 
 step(id='E4b', title='Pack leads and balance lead',
      line='Tape the pack power leads and the balance lead along the skin; balance plug on the pack top.',
      tools='tape', check='Leads under tape, not pinched', min=20,
-     fit=['Vendor leads taped to the skin along their route; splice the 14 AWG extension (E4a) into each power lead on the exposed run, 3 mm heat-shrink over each splice (the extension is not drawn: CAD draws the full 126.6 mm run as E-HRN-13).'],
+     fit=['Vendor leads taped to the skin along their route; splice the 12 AWG extension (E4a) into each power lead on the exposed run, 3 mm heat-shrink over each splice (the extension is not drawn: CAD draws the full run as E-HRN-13).'],
      checks=['No tension on the connectors.'],
      callouts=[('E-HRN-13', 'Pack power leads'), ('E-HRN-14', 'Balance lead')])
 
@@ -711,15 +721,15 @@ step(id='E5', title='Pack straps',
      checks=['Both straps tight: pack does not move.'],
      callouts=[('PWR-002', 'Pack straps 20 x 300 mm (2)')])
 
-step(id='E6', title='Solder phase leads and battery tail',
-     line='Solder the battery tail to the ESC BAT pads and the 12 phase leads to the motor pads; heat-shrink.',
+step(id='E6', title='Solder phase leads and battery path',
+     line='Solder the tail to FC BAT-IN, FC BAT-OUT to the ESC, and the 12 phase leads; heat-shrink.',
      tools='soldering station (Jacobs EL), heat-shrink, multimeter',
      check='Continuity pad to motor winding; no short between phases; props OFF', min=150,
-     fit=['LAY: battery tail to the ESC BAT pads and the 12 phase leads (free ends from B0 / B2c) to the ESC motor pads; heat-shrink.'],
+     fit=['LAY: (1) the aircraft XT90 tail (12 AWG pair E-HRN-12) to the FC BAT-IN (red) and GND (black) pads on the inboard edge of the Kakute (the battery current must pass through the FC current sensor: the FC is powered from BAT-IN, not from the ESC); (2) a 12 AWG pair E-HRN-15 from the FC BAT-OUT (red) and GND (black) pads to the ESC battery pads; both pairs run under the cover, over the ESC and the right servo lead, as drawn; (3) the 12 phase leads (free ends from B0 / B2c) to the ESC motor pads; heat-shrink every joint. The ESC signal lead to the FC has 5 conductors (no VBAT).'],
      checks=['Continuity each phase to the winding; no short.', 'First power-up: props OFF, pack plugged for the first time.'],
      safety=['Pack stays unplugged until every joint is checked.'],
-     fab=dict(kind='solder', pid='PRP-003', text='SOLDER  tail to BAT pads, 12 phase leads to motor pads'),
-     callouts=[('E-HRN-12', 'Battery tail to BAT pads'), ('E-HRN-02', 'Phase leads to motor pads')],
+     fab=dict(kind='solder', pid='PRP-003', text='SOLDER  tail to FC BAT-IN, FC BAT-OUT to ESC, 12 phase leads'),
+     callouts=[('E-HRN-12', 'Battery tail to FC BAT-IN / GND'), ('E-HRN-15', 'FC BAT-OUT / GND to ESC BAT pads'), ('E-HRN-02', 'Phase leads to motor pads')],
      hold=True, cp=['Continuity each phase; no short between phases.', 'Props OFF for every power-up.'])
 
 step(id='E7', title='Bay cover',

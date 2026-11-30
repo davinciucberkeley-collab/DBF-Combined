@@ -36,7 +36,7 @@ User constraint AM-037 (verbatim, `docs/spec-amendments.md`): "Realistically, we
 | ID | Task | Dates | Critical | Fabrication? |
 |---|---|---|---|---|
 | M1 | Compliance (TRUST, UC drone program, FAA, AMA) | by 30 Nov | no | no |
-| O1 | Order 1 (`ORDER-1.csv`, $887.25 EST, the TP-1 / TP-2 kit, X2216 motors first: RMRC backorder) | 1-4 Dec (approval) | **yes** (motor lead time "-") | no |
+| O1 | Order 1 (`ORDER-1.csv`, $953.76 EST since D-262 (was $887.25), the TP-1 / TP-2 kit, X2216 motors first: RMRC backorder) | 1-4 Dec (approval) | **yes** (motor lead time "-") | no |
 | O1b | Order 1b: config-independent main lines + R15 rib tube (see split below) | 1-11 Dec (with or just after O1) | no | no |
 | O2 | Parts arrive; incoming weigh-in against the mass table (scale G02) | 7-22 Dec EST | no | no |
 | S1 | >= 10 h SITL on A with the Pocket TX (A-D9) | 9 Dec - 15 Jan | no | no |
@@ -66,7 +66,7 @@ Lines from `BOM-A.csv` and `ORDER-1.csv`, prices include 10.25 % tax, shipping p
 
 | Option | Bought 1-11 Dec | Bought after 29 Jan | At risk (i) / (ii) | F01 start, slack |
 |---|---|---|---|---|
-| A: Order 1 only | $887.25 | $704.98 (incl. $5 FAA) | $283.34 / $283.34 | 24 Feb, **-5 d** (the main order's 7 d lead starts at the decision) |
+| A: Order 1 only | $887.25 (D-262: now $953.76; the other columns of this row are the T-103 figures, not recomputed) | $704.98 (incl. $5 FAA) | $283.34 / $283.34 | 24 Feb, **-5 d** (the main order's 7 d lead starts at the decision) |
 | B: Order 1 + config-independent main lines | $1,398.72 | $193.50 | $283.34 / $593.20 | 16 Feb, **+2 d** |
 | **B+ (adopted): B + R15 rib tube (no stock shown, T-088)** | **$1,478.94** | **$113.29** | **$338.56 + $25.00 R15 shipping / $648.42 + $25.00** | **16 Feb, +2 d** |
 | C: everything in December | $1,592.23 | $0 | $440.86 + $30.99 shipping / $750.72 + $30.99 | 16 Feb, +2 d |
@@ -99,7 +99,7 @@ Go / no-go and bench decision: **29 Jan 2027** (was 15 Dec; the 28 Dec latest-sa
 
 | ID | Task | Dates | Critical | Notes |
 |---|---|---|---|---|
-| O1 | Order 1 (`ORDER-1.csv`, rebuilt T-090 2026-11-22 from `BOM-A.csv`; **$887.25** incl. 10.25 % tax and $10.71 RDQ shipping EST, 21 lines, plan only, nothing bought): the TP-1 / TP-2 bench kit (4 SunnySky X2216 V3 880KV, APC 9x4.5MR, SpeedyBee ESC, 2 RDQ 2,800 mAh packs, H743-Wing, TX/RX, WM150, load cell and stand lines, XT90 / wire), plus stock-risk lines (motors BACKORDER to Nov 2026, GPS). No tubes, servos, foam or anemometer. Order 1 + main order ($1,051.92) = BOM total $1,939.17. History: the earlier MN2212 plan ($967.90 / $1,123.02) is withdrawn. | 1-4 Dec | no (14 d slack) | `mechanism/out/T090_report.md` |
+| O1 | Order 1 (`ORDER-1.csv`, rebuilt T-090 2026-11-22 from `BOM-A.csv`, rebuilt again D-262 2026-11-30 with `mechanism/out/AM071_data/build_order1.py`; **$953.76** incl. 10.25 % tax and $29.42 shipping EST (RDQ, SparkFun, Wiremasters), 24 lines (+ W11 12 AWG, V06 18650 cells, V07 microSD; W05 cut, W07 ETFE); was $887.25 / 21 lines, plan only, nothing bought): the TP-1 / TP-2 bench kit (4 SunnySky X2216 V3 880KV, APC 9x4.5MR, SpeedyBee ESC, 2 RDQ 2,800 mAh packs, H743-Wing, TX/RX, WM150, load cell and stand lines, XT90 / wire), plus stock-risk lines (motors BACKORDER to Nov 2026, GPS). No tubes, servos, foam or anemometer. Order 1 + main order ($1,051.92) = BOM total $1,939.17. History: the earlier MN2212 plan ($967.90 / $1,123.02) is withdrawn. | 1-4 Dec | no (14 d slack) | `mechanism/out/T090_report.md` |
 | O2 | Order 1 arrives | 7-15 Dec | no | X2216 motors the latest (RMRC backorder, D-228) |
 | M1 | Compliance (TRUST, UC drone program, FAA, AMA) | 16-30 Nov | no | before any RFS request |
 | S1 | >= 10 h SITL on A with the Pocket TX (A-D9) | 9 Dec - 15 Jan | no (slack 30 d) | break is the pilot-training window |

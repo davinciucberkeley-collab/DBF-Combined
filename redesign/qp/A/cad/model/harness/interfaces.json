@@ -94,15 +94,15 @@
   },
   {
    "id": "HRN-002",
-   "name": "XT60 female + 14 AWG tail to the ESC (modelled)",
+   "name": "XT90 female + 12 AWG tail (modelled housing; the tail wire mass is in HRN-001, AM-071)",
    "subsystem": "harness",
    "status": "MODELLED",
-   "mass_g": 8.0,
+   "mass_g": 4.5,
    "material": "copper / silicone / nylon",
    "cg_xyz_m": [
-    0.0883,
+    0.0868,
     0.0635,
-    0.0168
+    0.0175
    ],
    "make_or_buy": "buy",
    "electrical": "bus",
@@ -114,7 +114,7 @@
    "name": "Harness remainder, bottom-up (D-198): phase-lead extensions, splices, ESC ribbon, sensor leads, servo ties, sleeves / ties / tape / solder - lumped",
    "subsystem": "harness",
    "status": "MODELLED",
-   "mass_g": 54.0,
+   "mass_g": 87.8,
    "material": "copper / silicone",
    "cg_xyz_m": [
     0.03,
@@ -230,7 +230,7 @@
    "part_b": "WNG-001",
    "via": "CT-TAPE-FOAM",
    "owner": "harness",
-   "notes": "XT60 pair and tail taped on the skin (foam tape) and tied",
+   "notes": "XT90 pair and tail taped on the skin (foam tape) and tied",
    "retention": {
     "item": "VHB-class tape",
     "count": 1
@@ -248,12 +248,12 @@
    "id": "E-HRN-01",
    "part_a": "PWR-001",
    "part_b": "HRN-002",
-   "via": "CT-XT60",
+   "via": "CT-XT90",
    "owner": "harness",
-   "notes": "pack lead XT60 male mated to the ESC-side XT60 female (disconnect); both lead pairs run outboard of the plate",
+   "notes": "pack lead XT90 male (re-terminated by the students from the sold XT60, AM-071 M-1) mated to the aircraft XT90 female (disconnect); both lead pairs run outboard of the plate",
    "wire": {
-    "gauge_awg": 14,
-    "connector": "XT60",
+    "gauge_awg": 12,
+    "connector": "XT90",
     "route_id": "R-A-01",
     "support_points": [
      "tape on the skin"
@@ -263,19 +263,19 @@
     "disconnect": true
    },
    "current_a": {
-    "cont": 11,
-    "peak": 41
+    "cont": 19.9,
+    "peak": 72
    }
   },
   {
    "id": "E-HRN-12",
    "part_a": "HRN-002",
-   "part_b": "PRP-003",
+   "part_b": "AVN-002",
    "via": "CT-SOLDER-DC",
    "owner": "harness",
-   "notes": "14 AWG tail from the XT60 female to the ESC battery pads (flat pair, inboard over the ESC)",
+   "notes": "AM-071 C-1: 12 AWG pair from the XT90 female (aircraft tail) to the FC BAT-IN + GND pads (power input of the Kakute current sensor): through the bottom-open cover slot, climbs behind the ESC, crosses over the ESC and the S5 servo lead, down onto the inboard-edge pads (EST layout); enclosed under the cover and its FC annex after the slot",
    "wire": {
-    "gauge_awg": 14,
+    "gauge_awg": 12,
     "connector": "solder + heat-shrink",
     "route_id": "R-A-12",
     "support_points": [
@@ -286,8 +286,31 @@
     "disconnect": false
    },
    "current_a": {
-    "cont": 11,
-    "peak": 41
+    "cont": 19.9,
+    "peak": 72
+   }
+  },
+  {
+   "id": "E-HRN-15",
+   "part_a": "AVN-002",
+   "part_b": "PRP-003",
+   "via": "CT-SOLDER-DC",
+   "owner": "harness",
+   "notes": "AM-071 C-1: 12 AWG pair from the FC BAT-OUT + GND pads (sensor output) to the ESC battery pads, solder both ends: out of the inboard edge pads, +y in the central bay, aft over the S5 servo lead and the ESC, down onto the BAT pad; fully under the cover and its FC annex",
+   "wire": {
+    "gauge_awg": 12,
+    "connector": "solder + heat-shrink",
+    "route_id": "R-A-15",
+    "support_points": [
+     "tie at the plate edge"
+    ],
+    "bend_radius_mm": 6,
+    "strain_relief": "heat-shrink + tie",
+    "disconnect": false
+   },
+   "current_a": {
+    "cont": 19.9,
+    "peak": 72
    }
   },
   {
@@ -296,10 +319,10 @@
    "part_b": "HRN-002",
    "via": "CT-SOLDER-DC",
    "owner": "harness",
-   "notes": "D-199: pack power leads (vendor, 14 AWG about 100 mm) from the pack end face through the tray end-wall notch, down to the skin and along it to the XT60 male; taped on the skin",
+   "notes": "D-199: pack power leads (vendor lead, gauge \"-\": the RDQ page was not readable, AM-071) from the pack end face through the tray end-wall notch, down to the skin and along it to the XT90 male; taped on the skin",
    "wire": {
-    "gauge_awg": 14,
-    "connector": "vendor leads to XT60 male",
+    "gauge_awg": "-",
+    "connector": "vendor leads to XT90 male",
     "route_id": "R-A-13",
     "support_points": [
      "tray end-wall notch",
@@ -310,8 +333,8 @@
     "disconnect": false
    },
    "current_a": {
-    "cont": 11,
-    "peak": 41
+    "cont": 19.9,
+    "peak": 72
    }
   },
   {
@@ -339,9 +362,9 @@
    "part_b": "PRP-001-UR",
    "via": "CT-SOLDER-PHASE",
    "owner": "harness",
-   "notes": "motor phase leads UR (3 x 20 AWG, OD 1.8 mm, V T-Motor / Pimoroni): out of the motor base through the cup lead hole into the cup collar, inside the arm bore to the hub end, out through the socket floor hole, then exposed over the hub and wing (D-198) to the ESC pad",
+   "notes": "motor phase leads UR (X2216 stock leads, gauge \"-\", spliced to 3 x 18 AWG ETFE M22759/32-18 extensions, OD 1.52 mm, 20.4 mohm/m: AM-071 M-4): out of the motor base through the cup lead hole into the cup collar, inside the arm bore to the hub end, out through the socket floor hole, then exposed over the hub and wing (D-198) to the ESC pad",
    "wire": {
-    "gauge_awg": 20,
+    "gauge_awg": 18,
     "connector": "solder + heat-shrink",
     "route_id": "R-A-02",
     "support_points": [
@@ -356,8 +379,8 @@
     "disconnect": false
    },
    "current_a": {
-    "cont": 10.9,
-    "peak": 12.1
+    "cont": 7.4,
+    "peak": 19.1
    }
   },
   {
@@ -366,9 +389,9 @@
    "part_b": "PRP-001-UL",
    "via": "CT-SOLDER-PHASE",
    "owner": "harness",
-   "notes": "motor phase leads UL (3 x 20 AWG, OD 1.8 mm, V T-Motor / Pimoroni): out of the motor base through the cup lead hole into the cup collar, inside the arm bore to the hub end, out through the socket floor hole, then exposed over the hub and wing (D-198) to the ESC pad",
+   "notes": "motor phase leads UL (X2216 stock leads, gauge \"-\", spliced to 3 x 18 AWG ETFE M22759/32-18 extensions, OD 1.52 mm, 20.4 mohm/m: AM-071 M-4): out of the motor base through the cup lead hole into the cup collar, inside the arm bore to the hub end, out through the socket floor hole, then exposed over the hub and wing (D-198) to the ESC pad",
    "wire": {
-    "gauge_awg": 20,
+    "gauge_awg": 18,
     "connector": "solder + heat-shrink",
     "route_id": "R-A-03",
     "support_points": [
@@ -383,8 +406,8 @@
     "disconnect": false
    },
    "current_a": {
-    "cont": 10.9,
-    "peak": 12.1
+    "cont": 7.4,
+    "peak": 19.1
    }
   },
   {
@@ -393,9 +416,9 @@
    "part_b": "PRP-001-LR",
    "via": "CT-SOLDER-PHASE",
    "owner": "harness",
-   "notes": "motor phase leads LR (3 x 20 AWG, OD 1.8 mm, V T-Motor / Pimoroni): out of the motor base through the cup lead hole into the cup collar, inside the arm bore to the hub end, out through the socket floor hole, then exposed over the hub and wing (D-198) to the ESC pad",
+   "notes": "motor phase leads LR (X2216 stock leads, gauge \"-\", spliced to 3 x 18 AWG ETFE M22759/32-18 extensions, OD 1.52 mm, 20.4 mohm/m: AM-071 M-4): out of the motor base through the cup lead hole into the cup collar, inside the arm bore to the hub end, out through the socket floor hole, then exposed over the hub and wing (D-198) to the ESC pad",
    "wire": {
-    "gauge_awg": 20,
+    "gauge_awg": 18,
     "connector": "solder + heat-shrink",
     "route_id": "R-A-04",
     "support_points": [
@@ -410,8 +433,8 @@
     "disconnect": false
    },
    "current_a": {
-    "cont": 10.9,
-    "peak": 12.1
+    "cont": 7.4,
+    "peak": 19.1
    }
   },
   {
@@ -420,9 +443,9 @@
    "part_b": "PRP-001-LL",
    "via": "CT-SOLDER-PHASE",
    "owner": "harness",
-   "notes": "motor phase leads LL (3 x 20 AWG, OD 1.8 mm, V T-Motor / Pimoroni): out of the motor base through the cup lead hole into the cup collar, inside the arm bore to the hub end, out through the socket floor hole, then exposed over the hub and wing (D-198) to the ESC pad",
+   "notes": "motor phase leads LL (X2216 stock leads, gauge \"-\", spliced to 3 x 18 AWG ETFE M22759/32-18 extensions, OD 1.52 mm, 20.4 mohm/m: AM-071 M-4): out of the motor base through the cup lead hole into the cup collar, inside the arm bore to the hub end, out through the socket floor hole, then exposed over the hub and wing (D-198) to the ESC pad",
    "wire": {
-    "gauge_awg": 20,
+    "gauge_awg": 18,
     "connector": "solder + heat-shrink",
     "route_id": "R-A-05",
     "support_points": [
@@ -437,8 +460,8 @@
     "disconnect": false
    },
    "current_a": {
-    "cont": 10.9,
-    "peak": 12.1
+    "cont": 7.4,
+    "peak": 19.1
    }
   },
   {
@@ -447,7 +470,7 @@
    "part_b": "AVN-002",
    "via": "CT-JST-GH-6",
    "owner": "harness",
-   "notes": "ESC lead to the FC (VBAT, signals, telemetry): 6 conductors, soldered to the FC pads (the Kakute has pads, not sockets: docs.holybro.com pinout 2026-11-15)",
+   "notes": "ESC lead to the FC (signals, telemetry): 5 conductors, soldered to the FC pads (the Kakute has pads, not sockets: docs.holybro.com pinout 2026-11-15). AM-071 C-1: the VBAT conductor is removed, the FC is now powered through its BAT-IN pad by the battery pair E-HRN-12 (the 26 AWG strand would have carried the servo-rail input current through a 1.0 mm-pitch contact)",
    "wire": {
     "gauge_awg": 26,
     "connector": "JST-GH 6-pin",

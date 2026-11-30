@@ -1,6 +1,6 @@
 """amodel/electrical.py - LANE C (avionics, power, mechanisms, harness, hardware): pack (PWR-001) + strap (PWR-002), avionics plate +
 FC stack / RX / GPS / airspeed / pitot (AVN-*), servos / arms / pushrods / horns (MEC-*), landing feet (GER-*, kept here so the
-PARTS/EDGES registration order stays identical), harness wires (real gauges), XT60 female + tail (HRN-002), modelled hardware sets
+PARTS/EDGES registration order stays identical), harness wires (real gauges), XT90 female half (HRN-002; AM-071: the 12 AWG power pairs run through the FC current sensor, E-HRN-12 / E-HRN-15), modelled hardware sets
 (HWC-*), the remaining lumps (HRN-001, HRD-001), electrical edges, and builders build_power / build_avionics / build_mechanisms /
 build_landing / build_harness / build_assembly (the generic joint pass over EDGES). Lane C also owns gen_interfaces.py.
 
@@ -20,6 +20,10 @@ from .wing import CN_Y, CN_I2C, CN_I2C_D, FNB_T, FNB_GAP, RIB_Y, RIB_OD, BR_Z, B
 from .propulsion import ESC_PADS, ESC_TOP, ESC_B, ESC_HOLE_PITCH, X_MB, LEAD_DX, LEAD_L   # noqa: F401  (harness wires land on the ESC pads; lane B owns them; T-083: motor lead exit)
 
 MM = 0.001
+
+# AM-071 M-4: the phase-lead extensions are M22759/32-18 ETFE (19/30 tinned Cu, finished OD 0.060 in = 1.52 mm, max 6.23 ohm / 1000 ft = 20.4 mohm/m; awcwire.com/product/m22759_32-18 and the RS datasheet
+# docs.rs-online.com/6cee/0900766b814ddd69.pdf, read 2026-11-29, scout file s8). This overrides common.PH_D (1.8 mm, the 20 AWG silicone of the old extensions); the X2216 stock leads stay as drawn (gauge "-").
+PH_D = 1.52 * MM
 
 
 # ------------------------------------------------------------------ small geometry helpers (2-D loops, 3-D vectors)
@@ -569,22 +573,22 @@ def build_raceway(ctx):
 
 
 # ------------------------------------------------------------------ lane C constants (m)
-PACK_L, PACK_W, PACK_H = 0.107, 0.033, 0.046                    # V T-077: RDQ Series 14.8 V 4S 2800 mAh 100C XT60, 107 x 33 x 46 mm, 270 g +-1 %, XT60 lead 80 mm, JST-XH balance 35 mm (racedayquads.com/products/rdq-series-11-1v-4s-2800mah-100c-lipo-battery-xt60, read 2026-11-19, T079_cost_closure.md addendum). Orientation: 107 along y, 33 along x, 46 up (z): the 46 mm side cannot lie along x (T077_cad.md s1)
+PACK_L, PACK_W, PACK_H = 0.107, 0.033, 0.046                    # V T-077: RDQ Series 14.8 V 4S 2800 mAh 100C (sold with an XT60 on an 80 mm lead; the students re-terminate it to an XT90 male, AM-071 M-1), 107 x 33 x 46 mm, 270 g +-1 %, vendor lead 80 mm, JST-XH balance 35 mm (racedayquads.com/products/rdq-series-11-1v-4s-2800mah-100c-lipo-battery-xt60, read 2026-11-19, T079_cost_closure.md addendum). Orientation: 107 along y, 33 along x, 46 up (z): the 46 mm side cannot lie along x (T077_cad.md s1)
 PAD_T = 1.0 * MM                            # D-199: anti-slip pad on the tray floor, 1.0 mm EST (silicone rubber sheet cut to 100 x 30 mm: thickness and density are EST, measure on arrival)
 PACK_Z0 = 0.008 + PAD_T                     # the pack now stands on the drawn pad (tray plate top z 8.0)
 PACK_R = 3.0 * MM                           # EST pouch corner radius under the shrink (not published): measure
-LEAD_D = 3.0 * MM                           # EST 14 AWG silicone insulation OD (V: Tattu page lists "14 AWG", no OD): measure
-LEAD_LEN = 0.080                            # V RDQ page 2026-11-19: XT60 lead 80 mm (T-077; the Tattu 'about 100 mm' no longer applies). The drawn route is longer: see T077_cad.md exposed-wire table (extension splice)
-LEAD_PITCH = 7.2 * MM                       # EST XT60 pin pitch (Amass XT60: two 3.5 mm pins; not fetched): measure
-XT60_W, XT60_H = 15.5 * MM, 8.1 * MM        # V Pololu 2174/2175 listing "15.5 x 8.1 x 20.5" (pololu.com/product/2174, 2026-11-15); Amass drawing not readable (components101 PDF is an image)
-XT60_L = 12.0 * MM                          # EST: each half 12 mm so a mated pair is 24 mm (V Fingertech listing, robotshop.com, "mated length 24 mm"); Pololu 20.5 mm probably includes solder cups
-XT60_CH = 2.0 * MM                          # EST keying chamfer on the lower corners
+LEAD_D = 3.0 * MM                           # EST pack-lead insulation OD (vendor lead, gauge "-": the RDQ page was not readable, AM-071): measure
+LEAD_LEN = 0.080                            # V RDQ page 2026-11-19: vendor lead 80 mm (T-077; the Tattu 'about 100 mm' no longer applies). The drawn route is longer: see T077_cad.md exposed-wire table (extension splice)
+LEAD_PITCH = 10.0 * MM                      # EST XT90 pin pitch (AM-071; was 7.2 mm for the XT60; no Amass drawing readable): measure on arrival
+XT90_W, XT90_H = 20.8 * MM, 9.9 * MM        # EST, measure on arrival (AM-071 M-1): no Amass XT90 drawing was readable (china-amass XT90-2+2-F-SPEC.pdf has no text dimensions); the retailer figures are a search-snippet body footprint of about 20.8 x 9.9 mm (docs/audits/2026-11-29-AM071-vendor-scout.md s3, page not opened) and rotorama.com "pair 20 x 15 x 8 mm" (opened, conflicting: not used); caliper the XT90 pigtails (BOM W10) on arrival
+XT90_L = 15.0 * MM                          # EST, measure on arrival: each half 15 mm so a mated pair is 30 mm (scout s3 snippet "about 29-31 mm long", page not opened)
+XT90_CH = 2.0 * MM                          # EST keying chamfer on the lower corners (XT60 value kept; measure on arrival)
 BAL_X = PACK_X[1] - 0.0009                  # D-199: balance lead leaves the end face at x 6.6 mm (2.5 mm aft of the nearer power lead, wires 3.0 / 1.2 mm)
 PACK_XL = PACK_X[1] - 0.0050                            # EST: power leads leave the pack end face in its aft 10 mm (x -2.5..7.5), clear of the 25 mm strap (x -27.5..-2.5)   # T-077: 1.0 mm forward of 2.5 so the 3.0 mm power strand clears the balance lead (pack end now x 6.5, was 7.5)
 PACK_ZL = PACK_Z0 + PACK_H / 2              # lead exit height: mid thickness (EST)
 LEAD_Y1 = 0.0635                            # EST: leads leave the end face (y +52.5 mm) 11 mm, then run aft on the skin outboard of the plate (half width 55)
-_xt0 = 0.085 + AV_DX                        # male housing starts here (EST), female to _xt0 + 2 XT60_L (T-077 p5 3b: 15 mm forward, the pack leads' exposed run shortens by 15 mm)
-XT_Z = max(zu(x) for x in (_xt0, _xt0 + 2 * XT60_L)) + XT60_H / 2 + 0.0002          # CALC: connector centre height, sits on the skin
+_xt0 = 0.085 + AV_DX + 0.024 - 2 * XT90_L   # male housing starts here (EST), female to _xt0 + 2 XT90_L; AM-071: the 30 mm XT90 pair (was 24 mm) starts 6 mm further forward so the female back face stays at x 94 and the battery-tail geometry through the cover slot (x 101) is unchanged
+XT_Z = max(zu(x) for x in (_xt0, _xt0 + 2 * XT90_L)) + XT90_H / 2 + 0.0002          # CALC: connector centre height, sits on the skin
 STRAP_W, STRAP_T = 20 * MM, 1.6 * MM        # D-199: BOM W08 = STRIX Non-Slip Battery Strap 20 x 300 mm (V readymaderc, 2026-11-15; was 25 mm hook-and-loop EST); thickness EST
 STRAP_YC = 0.035                            # T-077 p4 (D-224 rung 3a): two straps at y +-35 mm (20 mm wide: y 25..45), outboard of the hub collar (|y| <= 12) and of the raceway / conduits (|y| <= 24.2), inboard of the end walls (|y| 54)
 STRAP_XI = (TRAY_X0 - 0.0003, TRAY_X1 + 0.0003)      # inner faces of the fore and aft legs: 0.3 mm outside the tray plate front (hub aft face, x -57) and aft end (x -2.8): each strap is a closed loop round the whole plate + pack, in the x-z plane
@@ -608,6 +612,17 @@ FC_ENV_TOP = FC_ZB + 0.0135                 # V overall height 13.5 mm (measured
 # T-092: the whole layout moves with the board (y + FC_YC); GPS and I2C pads swap sides (EST layout, the Holybro page gives names only) so that the GPS lead, which arrives from +y, ends on the outer (-y) pad and the I2C lead, which leaves towards +y then -y, does not cross it
 FC_PADS = {'ESC': (FC_X0 + FC_LX - 0.0025, FC_YC, FC_ZB_TOP), 'S5': (FC_X0 + FC_LX - 0.0025, FC_YC + 0.005, FC_ZB_TOP), 'S6': (FC_X0 + FC_LX - 0.0025, FC_YC - 0.005, FC_ZB_TOP),
            'GPS': (FC_X0 + 0.0025, FC_YC - 0.005, FC_ZB_TOP), 'I2C': (FC_X0 + 0.0025, FC_YC + 0.005, FC_ZB_TOP), 'RX': (FC_X0 + FC_LX - 0.0080, FC_YC, FC_ZB_TOP)}
+# AM-071 C-1: the battery current passes through the FC current sensor: pack -> XT90 -> 12 AWG pair -> FC BAT-IN + GND -> FC BAT-OUT + GND -> 12 AWG pair -> ESC battery pads.
+# Holybro pinout (docs.holybro.com/autopilot/kakute-h743-wing/pinout, read 2026-11-29): BAT-IN "Connect to Battery positive", BAT-OUT "Connect to ESC positive", GND; sensor 90 A continuous / 220 A peak, 36.36 A/V.
+# The page names the terminals only: the pad positions, the pad size and the use of a separate GND pad per pair are EST (measure on arrival). Layout choice: all four on the INBOARD (+y) edge of the board
+# (the side the pairs arrive from; the aft edge is the S5 lead / ESC / S6 row, the front edge GPS / I2C), 2.5 mm in from the edge, the IN pair centred at x 55, the OUT pair at x 45, pitch 2 x WIRE12_P.
+WIRE12_D = 3.6 * MM                         # EST 12 AWG silicone OD: no opened source (RMRC pages list no OD; scout s4); measure on arrival
+WIRE12_P = 2.0 * MM                         # EST half pitch of a flat 12 AWG pair (strands 4.0 mm apart, 0.4 mm between the insulation surfaces)
+FC_PWR_PAD = 3.8 * MM                       # EST power pad size (the Holybro page gives none)
+FC_PWR_Y = FC_YC + FC_LY / 2 - 0.0025       # inboard edge row of the four power pads (y -50.0)
+FC_PWR_XI, FC_PWR_XO = FC_X0 + 0.023, FC_X0 + 0.013      # pair centres: IN x 55, OUT x 45
+FC_PADS.update({'BI': (FC_PWR_XI + WIRE12_P, FC_PWR_Y, FC_ZB_TOP), 'GI': (FC_PWR_XI - WIRE12_P, FC_PWR_Y, FC_ZB_TOP),
+                'BO': (FC_PWR_XO + WIRE12_P, FC_PWR_Y, FC_ZB_TOP), 'GO': (FC_PWR_XO - WIRE12_P, FC_PWR_Y, FC_ZB_TOP)})
 RX_B = ((0.102 + AV_DX, -0.0525), (0.124 + AV_DX, -0.0395))  # V RadioMaster RP3 V2 22 x 13 x 4 mm (readymaderc 85670, 2026-11-15): 22 along x, 13 along y
 RX_T = 4.0 * MM
 GPS_B = ((0.045 + AV_DX, 0.0275), (0.070 + AV_DX, 0.0525))   # V TBS M10Q 25 x 25 x 7.7 mm (readymaderc 86501)
@@ -664,12 +679,12 @@ HORN_SLOT_X = (HORN_PX0 - 0.0001, HORN_RIB_X1 + 0.0001)
 HORN_HOLE_D = 1.1 * MM                      # D-212 rev 3 (review M-4): horn hole printed at 0.9 mm and reamed with a 1.1 mm drill (0.1 mm on the 1.0 mm clevis pin; K5 needs >= 0.06 mm)
 ARM_HOLE_D = 1.3 * MM                       # D-212 rev 3 (review M-4): arm hole drilled 1.3 mm for the 1.2 mm rod (0.1 mm; K5 needs >= 0.07 mm for the 1.0 deg leg tilt); was 1.5 mm
 ROD_Y = lambda sy: sy * (SERVO_Y - ARM_R)   # arm tip (neutral) and horn hole share this y: the rod runs parallel to x
-HORN_HR = 2.2 * MM                          # EST head radius round the hole: 1.65 mm of PETG round the 1.1 mm hole
+HORN_HR = 2.5 * MM                          # EST head radius round the hole: 1.95 mm of PETG round the 1.1 mm hole (AM-071 M-2: was 2.2 mm / 1.65 mm; the servo rail is the Kakute's 8 V jumper setting, 8 V stall torque 0.440 N m EST, so the stall-load shear-out ligament grows with the load)
 HORN_TOP = ROD_Z + HORN_HR                  # EST blade top
-# Z-bend keeper (D-212 rev 3, review M-5): printed PETG strip clamped under the arm screw (M2 x 8, was x 6). A 1.5 mm spacer on the arm top and a 0.8 mm bridge whose underside is the
+# Z-bend keeper (D-212 rev 3, review M-5): printed PETG strip clamped under the arm screw (M2 x 8, was x 6). A 1.5 mm spacer on the arm top and a 1.0 mm bridge (0.8 mm before AM-071) whose underside is the
 # rod top in the "hi" state of the joint (ROD_Z + ROD_KEEP / 2 + ROD_D / 2 = 10.20 mm): the bridge covers the Z-bend leg and the bend, so the rod cannot lift more than ROD_KEEP.
 # Arm-local frame: a from the spline axis towards the arm hole, b = sy * (-u_y, u_x) (= +x, towards the horn, at neutral).
-KEEP_T = 0.8 * MM
+KEEP_T = 1.0 * MM                           # AM-071 M-2: keeper bridge MEC-008 1.0 mm (was 0.8 mm) for the 8 V stall load (0.440 N m EST, +10.7 % over the 7.2 V basis)
 KEEP_Z0 = ROD_Z + ROD_KEEP / 2 + ROD_D / 2  # CALC 10.20 mm bridge underside
 KEEP_Z1 = KEEP_Z0 + KEEP_T
 KEEP_A0 = -2.0 * MM                         # strip starts 2 mm behind the spline axis (round the screw)
@@ -749,14 +764,13 @@ M_FC_SCREWS = round(sum(_g_screw(2.0 * MM, L, 3.8 * MM, 1.6 * MM) for L in FCS_L
 M_FC_NUTS = round(4 * _g_nut(4.0 * MM, _NUT_M, 2.0 * MM), 2)
 M_FC_SET = round(M_FC_SCREWS + M_FC_NUTS, 2)    # HWC-001 screws + HWC-003 nuts (nuts are seated in the plate before the plate goes on the skin: separate build step)
 M_ARM_SCREW = round(_g_screw(2.0 * MM, ARM_SCREW_L, 3.8 * MM, 1.6 * MM), 2)     # M2 x 8 pan (D-212 rev 3: clamps the Z-bend keeper; was M2 x 6)
-M_XT60_F = 3.0                              # EST g: XT60 female half
-M_TAIL = 5.0   # EST 2 x 0.10 m of 14 AWG at 25 g/m (V: RMRC wire page lists no mass) = 5 g
+M_XT90_F = 4.5                              # EST g: XT90 female half (AM-071; no opened mass source: weigh on arrival); the 12 AWG power pairs (old tail 5 g) are itemised in HRN-001 from the CAD routes
 M_STRAP = 5.5                               # V 5.5 g each: readymaderc STRIX Non-Slip Battery Strap 20 x 300 mm (page read 2026-11-15; was EST 3.0 g for a 25 mm hook-and-loop)
 
 
 # ------------------------------------------------------------------ parts
 # power / avionics
-P('PWR-001', 'Pack RDQ Series 2800 mAh 4S 100C XT60 (107 x 33 x 46 mm, 270 g, T-077)', 'power', 270.0, 'LiPo', 'buy', 'source')
+P('PWR-001', 'Pack RDQ Series 2800 mAh 4S 100C, XT60 as sold re-terminated to an XT90 male (BOM W10 pigtail cut to 25 mm and lap-spliced, AM-071 review N-6) (107 x 33 x 46 mm, 270 g, T-077; + 3.4 g EST: XT90 male 4.5 g - XT60 3.0 g + 2 x 25 mm of 12 AWG at 38 g/m)', 'power', 273.4, 'LiPo', 'buy', 'source')
 STRAP_LOOP = 2 * ((STRAP_XI[1] - STRAP_XI[0]) + (STRAP_ZT - STRAP_ZB))    # CALC: inner perimeter of one drawn loop (corner radii ignored), 2 straps
 STRAP_NEED = STRAP_LOOP + 0.030                                          # + 30 mm buckle overlap (EST)
 P('PWR-002', 'Pack straps x2: 20 mm webbing with buckle, each about %.0f mm (inner loop %.0f mm + 30 mm overlap, EST), at y +-35 mm, each a closed loop round the tray plate (front and aft edges) and the pack; BOM W08 STRIX 20 x 300 mm covers each loop (second strap price "-"); mass scaled 5.5 g x length / 300 mm per strap, EST (11 g if both are used uncut)' % (STRAP_NEED * 1e3, STRAP_LOOP * 1e3), 'power', round(2 * M_STRAP * STRAP_NEED / 0.300, 1), 'nylon webbing + plastic buckle', 'buy')
@@ -781,7 +795,7 @@ for s in 'RL':
     P('MEC-003-' + s, 'Pushrod 1.2 mm with Z-bend and clevis (%s)' % s, 'mechanisms', 0.97, 'steel', 'buy')
     P('MEC-005-' + s, 'Clevis pin 1.0 x 4.4 mm (%s); mass CALC steel, carried inside the 1.0 g rod before D-194' % s, 'mechanisms', 0.03, 'steel', 'buy')
     P('MEC-004-' + s, 'Control horn (%s), printed PETG 2 mm flat profile: blade with the 1.1 mm reamed hole over the hinge line + rib through a slot in the elevon, 2.5-55 mm aft of the hinge (D-212 rev 3; mass CALC from the drawn volume)' % s, 'mechanisms', round(horn_mass_g(), 2), 'PETG (printed)', 'make')
-    P('MEC-008-' + s, 'Z-bend keeper (%s), printed PETG: 1.5 mm spacer + 0.8 mm bridge over the Z-bend, clamped under the arm screw (D-212 rev 3; mass CALC)' % s, 'mechanisms', round(keeper_mass_g(), 2), 'PETG (printed)', 'make')
+    P('MEC-008-' + s, 'Z-bend keeper (%s), printed PETG: 1.5 mm spacer + 1.0 mm bridge (AM-071 M-2) over the Z-bend, clamped under the arm screw (D-212 rev 3; mass CALC)' % s, 'mechanisms', round(keeper_mass_g(), 2), 'PETG (printed)', 'make')
     P('HWC-002-' + s, 'Servo arm screw M2 x 8 pan (%s)' % s, 'mechanisms', M_ARM_SCREW, 'A2 stainless', 'buy')
 # D-199 phase-lead raceway: printed, mass = drawn wall volume x 1.27 (walls 0.6 mm, EST basis as AVN-008)
 for s_ in 'RL':
@@ -792,8 +806,8 @@ for s_ in ST:
 for s in ST:
     P('GER-001-' + s, 'Foot shoe (%s; T-077 p8: Markforged X7 Onyx, the T-080 s3.5 / CG-closure s2 recovery, -1 g; mass from printed_mass.json at Onyx 1.20 g/cm3)' % s, 'landing', 1.4, 'Onyx (Markforged X7, printed)')
     P('GER-002-' + s, 'Foot pad EVA/PE 12x15x30 (%s)' % s, 'landing', 0.7, 'EVA / PE foam')
-# harness: XT60 female + tail (modelled), remaining lump
-P('HRN-002', 'XT60 female + 14 AWG tail to the ESC (modelled)', 'harness', M_XT60_F + M_TAIL, 'copper / silicone / nylon', 'buy', 'bus', carried=True)
+# harness: XT90 female half (modelled), remaining lump
+P('HRN-002', 'XT90 female + 12 AWG tail (modelled housing; the tail wire mass is in HRN-001, AM-071)', 'harness', M_XT90_F, 'copper / silicone / nylon', 'buy', 'bus', carried=True)
 P('HRN-001', 'Harness remainder (wire, connectors, ties, tubing; MASS-GATE avionics 110 g less itemised parts) - lumped',
   'harness', None, 'copper / silicone', cg=[0.030, 0.0, 0.020], mass_proxy=True, carried=True)
 HRD_BASE_G = 30.0                           # QP-4 FIXES 37 -> 30 g (before this round)
@@ -875,24 +889,29 @@ E('E-HRN-31', 'HRN-003-L', 'CGE-008', EPX, 'harness', 'raceway bonded to the tra
 for _i, s_ in enumerate(ST):
     E('E-HRN-4%d' % _i, 'HRN-004-' + s_, 'CGE-001', EPX, 'harness', 'hub conduit floor bonded on the hub sleeve and the tube (D-199, D-202)')
     E('E-HRN-5%d' % _i, 'HRN-004-' + s_, 'HRN-003-' + ('R' if ST[s_][0] > 0 else 'L'), EPX, 'harness', 'conduit drop column bonded on the raceway wall round its window (D-199, D-202)')
-E('E-HRN-21', 'HRN-002', 'WNG-001', TAPEF, 'harness', 'XT60 pair and tail taped on the skin (foam tape) and tied', retention=dict(item='VHB-class tape', count=1))
+E('E-HRN-21', 'HRN-002', 'WNG-001', TAPEF, 'harness', 'XT90 pair and tail taped on the skin (foam tape) and tied', retention=dict(item='VHB-class tape', count=1))
 E('E-HRN-20', 'HRN-001', 'WNG-001', 'CT-TIE', 'harness', 'harness lump: ties and tape on the wing')
 E('E-ASM-01', 'HRD-001', 'WNG-001', 'CT-TIE', 'assembly', 'hardware lump')
 # electrical (owner harness); ELEC[eid] = wire diameter in the CAD (bundle envelope; strands carry the real diameters)
-EDGES.append(dict(id='E-HRN-01', part_a='PWR-001', part_b='HRN-002', via='CT-XT60', owner='harness',
-                  notes='pack lead XT60 male mated to the ESC-side XT60 female (disconnect); both lead pairs run outboard of the plate',
-                  wire=WIRE(14, 'XT60', 'R-A-01', ['tape on the skin'], 6, 'heat-shrink + tie', True),
-                  current_a=dict(cont=11, peak=41)))
+EDGES.append(dict(id='E-HRN-01', part_a='PWR-001', part_b='HRN-002', via='CT-XT90', owner='harness',
+                  notes='pack lead XT90 male (re-terminated by the students from the sold XT60, AM-071 M-1) mated to the aircraft XT90 female (disconnect); both lead pairs run outboard of the plate',
+                  wire=WIRE(12, 'XT90', 'R-A-01', ['tape on the skin'], 6, 'heat-shrink + tie', True),
+                  current_a=dict(cont=19.9, peak=72)))   # cont: hover pack current (prop_a.py, EST); peak: Q_M_BAT_CURR_MAX 72 A
 ELEC['E-HRN-01'] = 0.003
-EDGES.append(dict(id='E-HRN-12', part_a='HRN-002', part_b='PRP-003', via='CT-SOLDER-DC', owner='harness',
-                  notes='14 AWG tail from the XT60 female to the ESC battery pads (flat pair, inboard over the ESC)',
-                  wire=WIRE(14, 'solder + heat-shrink', 'R-A-12', ['tie at the plate edge'], 6, 'heat-shrink + tie'),
-                  current_a=dict(cont=11, peak=41)))
-ELEC['E-HRN-12'] = 0.0063
+EDGES.append(dict(id='E-HRN-12', part_a='HRN-002', part_b='AVN-002', via='CT-SOLDER-DC', owner='harness',
+                  notes='AM-071 C-1: 12 AWG pair from the XT90 female (aircraft tail) to the FC BAT-IN + GND pads (power input of the Kakute current sensor): through the bottom-open cover slot, climbs behind the ESC, crosses over the ESC and the S5 servo lead, down onto the inboard-edge pads (EST layout); enclosed under the cover and its FC annex after the slot',
+                  wire=WIRE(12, 'solder + heat-shrink', 'R-A-12', ['tie at the plate edge'], 6, 'heat-shrink + tie'),
+                  current_a=dict(cont=19.9, peak=72)))
+ELEC['E-HRN-12'] = 0.0076
+EDGES.append(dict(id='E-HRN-15', part_a='AVN-002', part_b='PRP-003', via='CT-SOLDER-DC', owner='harness',
+                  notes='AM-071 C-1: 12 AWG pair from the FC BAT-OUT + GND pads (sensor output) to the ESC battery pads, solder both ends: out of the inboard edge pads, +y in the central bay, aft over the S5 servo lead and the ESC, down onto the BAT pad; fully under the cover and its FC annex',
+                  wire=WIRE(12, 'solder + heat-shrink', 'R-A-15', ['tie at the plate edge'], 6, 'heat-shrink + tie'),
+                  current_a=dict(cont=19.9, peak=72)))
+ELEC['E-HRN-15'] = 0.0076
 EDGES.append(dict(id='E-HRN-13', part_a='PWR-001', part_b='HRN-002', via='CT-SOLDER-DC', owner='harness',
-                  notes='D-199: pack power leads (vendor, 14 AWG about 100 mm) from the pack end face through the tray end-wall notch, down to the skin and along it to the XT60 male; taped on the skin',
-                  wire=WIRE(14, 'vendor leads to XT60 male', 'R-A-13', ['tray end-wall notch', 'tape on the skin'], 6, 'vendor heat-shrink'),
-                  current_a=dict(cont=11, peak=41)))
+                  notes='D-199: pack power leads (vendor lead, gauge "-": the RDQ page was not readable, AM-071) from the pack end face through the tray end-wall notch, down to the skin and along it to the XT90 male; taped on the skin',
+                  wire=WIRE('-', 'vendor leads to XT90 male', 'R-A-13', ['tray end-wall notch', 'tape on the skin'], 6, 'vendor heat-shrink'),
+                  current_a=dict(cont=19.9, peak=72)))
 ELEC['E-HRN-13'] = 0.0063
 EDGES.append(dict(id='E-HRN-14', part_a='PWR-001', part_b='HRN-002', via='CT-SOLDER-DC', owner='harness',
                   notes='D-199: pack balance lead (5 conductors, EST 1.2 mm bundle) from the end face over the top edge to the JST-XH plug on the pack top',
@@ -901,14 +920,14 @@ ELEC['E-HRN-14'] = 0.0012
 for i, s in enumerate(ST):
     eid = 'E-HRN-%02d' % (2 + i)
     EDGES.append(dict(id=eid, part_a='PRP-003', part_b='PRP-001-' + s, via='CT-SOLDER-PHASE', owner='harness',
-                      notes='motor phase leads %s (3 x 20 AWG, OD 1.8 mm, V T-Motor / Pimoroni): out of the motor base through the cup lead hole into the cup collar, inside the arm bore to the hub end, out through the socket floor hole, then exposed over the hub and wing (D-198) to the ESC pad' % s,
-                      wire=WIRE(20, 'solder + heat-shrink', 'R-A-%02d' % (2 + i),
+                      notes='motor phase leads %s (X2216 stock leads, gauge "-", spliced to 3 x 18 AWG ETFE M22759/32-18 extensions, OD 1.52 mm, 20.4 mohm/m: AM-071 M-4): out of the motor base through the cup lead hole into the cup collar, inside the arm bore to the hub end, out through the socket floor hole, then exposed over the hub and wing (D-198) to the ESC pad' % s,
+                      wire=WIRE(18, 'solder + heat-shrink', 'R-A-%02d' % (2 + i),
                                 ['cup collar', 'inside the arm tube', 'hub socket floor hole', 'tie at the hub aft face', 'tie at the plate edge'], 4,
                                 'heat-shrink + tie at the floor hole'),
-                      current_a=dict(cont=10.9, peak=12.1)))
-    ELEC[eid] = 0.0039
+                      current_a=dict(cont=7.4, peak=19.1)))   # one motor at the 0.94 spin cap (prop_a.py, EST)
+    ELEC[eid] = 2 * (PH_D / math.sqrt(3.0) + PH_D / 2)      # tri-bundle envelope
 EDGES.append(dict(id='E-HRN-06', part_a='PRP-003', part_b='AVN-002', via='CT-JST-GH-6', owner='harness',
-                  notes='ESC lead to the FC (VBAT, signals, telemetry): 6 conductors, soldered to the FC pads (the Kakute has pads, not sockets: docs.holybro.com pinout 2026-11-15)',
+                  notes='ESC lead to the FC (signals, telemetry): 5 conductors, soldered to the FC pads (the Kakute has pads, not sockets: docs.holybro.com pinout 2026-11-15). AM-071 C-1: the VBAT conductor is removed, the FC is now powered through its BAT-IN pad by the battery pair E-HRN-12 (the 26 AWG strand would have carried the servo-rail input current through a 1.0 mm-pitch contact)',
                   wire=WIRE(26, 'JST-GH 6-pin', 'R-A-06', ['tie on the plate'], 3, 'strain loop')))
 ELEC['E-HRN-06'] = 0.0078
 for i, s in enumerate('RL'):
@@ -927,8 +946,8 @@ for eid, a, b, ct, nm, nc in (('E-HRN-09', 'AVN-002', 'AVN-003', 'CT-JST-GH-4', 
 
 
 # ------------------------------------------------------------------ geometry builders
-def _xt60_loop(cx, cz, w=XT60_W, h=XT60_H, ch=XT60_CH):
-    """XT60 housing outline in the (y, z) plane (EST keying: the two lower corners chamfered)."""
+def _xt90_loop(cx, cz, w=XT90_W, h=XT90_H, ch=XT90_CH):
+    """XT90 housing outline in the (y, z) plane (EST keying: the two lower corners chamfered)."""
     return [(cx - w / 2 + ch, cz - h / 2), (cx + w / 2 - ch, cz - h / 2), (cx + w / 2, cz - h / 2 + ch), (cx + w / 2, cz + h / 2),
             (cx - w / 2, cz + h / 2), (cx - w / 2, cz - h / 2 + ch)]
 
@@ -945,7 +964,7 @@ def build_power(ctx):
     pk.prism('Y', -PACK_L / 2, [_rrect(PACK_X[0], PACK_Z0, PACK_X[1], PACK_Z0 + PACK_H, PACK_R, 4)], PACK_L, name='pack cells (shrink-wrapped pouch)')
     # D-199: the vendor power leads are drawn as wires (E-HRN-13, harness build) so they follow the skin and are counted in the exposure inventory
     yc = LEAD_Y1
-    pk.prism('X', _xt0, [_xt60_loop(yc, XT_Z)], XT60_L, name='XT60 male housing')
+    pk.prism('X', _xt0, [_xt90_loop(yc, XT_Z)], XT90_L, name='XT90 male housing (EST dimensions, measure on arrival)')
     # balance lead: 5 x 26 AWG-class (EST 1.2 mm OD), leaves the end face aft of the strap, up over the top edge and inboard along the pack top, JST-XH 5-pin plug
     bx = BAL_X
     zt = PACK_Z0 + PACK_H
@@ -1068,7 +1087,9 @@ def build_avionics(ctx):
     fc = ctx.part('AVN-002', rgb=(0.1, 0.1, 0.5))
     _pcb(fc, FC_X0, FC_YC - FC_LY / 2, FC_X0 + FC_LX, FC_YC + FC_LY / 2, FC_ZB, T_PCB, FC_HOLES, r=1.5 * MM, name='Kakute H743-Wing PCB 45 x 30 mm (thickness EST 1.6 mm, corner radius EST 1.5 mm, M2 holes 25 x 25 drawn 2.2 mm)')
     for k, (x, y, z) in FC_PADS.items():
-        _pad(fc, x, y, z, {'S5': 'servo pad S5', 'S6': 'servo pad S6', 'ESC': 'ESC signal pad', 'GPS': 'GPS pad', 'I2C': 'I2C pad', 'RX': 'RX pad'}[k] + ' (EST position)')
+        _pad(fc, x, y, z, {'S5': 'servo pad S5', 'S6': 'servo pad S6', 'ESC': 'ESC signal pad', 'GPS': 'GPS pad', 'I2C': 'I2C pad', 'RX': 'RX pad',
+                           'BI': 'BAT-IN pad', 'GI': 'GND pad (battery side)', 'BO': 'BAT-OUT pad', 'GO': 'GND pad (ESC side)'}[k] + ' (EST position%s)' % (', size and layout' if k in ('BI', 'GI', 'BO', 'GO') else ''),
+             s=FC_PWR_PAD if k in ('BI', 'GI', 'BO', 'GO') else 1.6 * MM)
     # ---- FC mounting hardware set (screws from the top board down to a thin nut under the plate)
     hw = ctx.part('HWC-001', rgb=(0.7, 0.7, 0.75))
     for hx, hy in FC_HOLES:
@@ -1245,7 +1266,7 @@ def build_mechanisms(ctx):
         kp = ctx.part('MEC-008-' + s, rgb=(0.9, 0.9, 0.9))
         sp_, br_, hl_ = keeper_loops(sy)
         kp.prism('Z', ARM_Z1, [sp_, hl_], KEEP_Z0 - ARM_Z1, name='keeper spacer 1.5 mm (on the arm top, 2 mm short of the arm hole)')
-        kp.prism('Z', KEEP_Z0, [br_, hl_], KEEP_T, name='keeper bridge 0.8 mm over the Z-bend (underside = rod top at the hi joint state, 10.20 mm)')
+        kp.prism('Z', KEEP_Z0, [br_, hl_], KEEP_T, name='keeper bridge 1.0 mm over the Z-bend (underside = rod top at the hi joint state, 10.20 mm; AM-071 M-2)')
         # screw
         hw = ctx.part('HWC-002-' + s, rgb=(0.7, 0.7, 0.75))
         k9.hw_screw(hw, 'Z', (SV_XS, yc, KEEP_Z1), -1, 'M2', ARM_SCREW_L, 'pan', name='M2x8 pan screw')
@@ -1343,7 +1364,8 @@ def phase_path(st, px, py, z_pad):
 
 # D-198 bottom-up mass of the lumped harness remainder HRN-001 (replaces the 50.9 g "110 g allocation less itemised parts"). T-083: the X2216 has 100 mm stock
 # leads (SunnySky drawing), taken to be inside the 67.5 g page mass (EST, not stated), so the length beyond 0.10 m (+ 30 mm splice overlap) is added (was 0.40 m, MN2212).
-WIRE_G_PER_M = {20: 7.1, 26: 2.0, 28: 1.2}   # V 20 AWG: Pimoroni dual silicone 14.2 g per metre for 2 conductors (shop.pimoroni.com/en-us/products/dual-silicone-wire-per-metre, 2026-11-15); 26 / 28 AWG: EST (copper 1.15 / 0.72 g/m + insulation)
+WIRE_G_PER_M = {12: 38.0, 18: 8.6, 26: 2.0, 28: 1.2}   # g per metre PER CONDUCTOR. 12 AWG silicone (AM-071): EST, copper 3.31 mm2 x 8.96 g/cm3 = 29.7 g/m + silicone wall (OD 3.6 mm EST, 1.2 g/cm3) 8.3 g/m. 18 AWG M22759/32-18 ETFE
+# (AM-071 M-4): EST, copper 0.823 mm2 x 8.96 g/cm3 = 7.4 g/m + ETFE wall at 1.7 g/cm3 = 8.6 g/m (no opened mass source). 26 / 28 AWG: EST (copper 1.15 / 0.72 g/m + insulation). The old 20 AWG value (V Pimoroni 14.2 g per 2 conductors) is retired with the 20 AWG extensions.
 
 
 def _plen(pts):
@@ -1393,6 +1415,35 @@ def esc_path():
     return [(sx, sy_, ESC_TOP + 0.002), (sx - 0.007, sy_, _zr), (0.0905 + AV_DX, sy_, _zr), (ESC_XH, sy_, ESC_ZH), (ESC_XH, fy, ESC_ZH), (fx, fy, ESC_ZH), (fx, fy, fz + 0.0016)]
 
 
+BAT_Z_LOW = 0.0150                          # EST lane height of the 12 AWG pairs (centre) low in the bay: under the I2C lane (z 22) and the UART lane (z 25) at |y| 24.4, strands 13.2 .. 16.8 over the skin (z 12 at x 55)
+BAT_Z_MID = 0.0225                          # EST centre height over the S5 servo lead (x 62.2 .. 65.8, top z 19.7): strand bottom 20.7, 1.0 mm clear; the turn to -y is made at this height (a pure yaw), then the descent runs along y
+BAT_Z_HI = 0.0270                           # centre height over the ESC (roof inner face 32.0, strand top 28.8; ESC top 19.4 + phase pad mounds 21.8)
+BAT_Z_PAD_FC = FC_ZB_TOP + 0.00025 + WIRE12_D / 2 - 0.0001   # conductor lying on the FC power pad (pad top + one radius, 0.1 mm into the solder)
+
+
+def bat_in_route():
+    """AM-071 C-1, E-HRN-12 (centre line of the flat 12 AWG pair; strands +-WIRE12_P across): XT90 female back (x 93.5) -> aft 7.5 mm -> inboard along y on the skin to the bottom-open cover slot
+    (x 101, y 26.5) -> 45 deg diagonal to the corridor behind the ESC (x 108) -> climbs to z 27 -> inboard to y -8.5 -> forward over the ESC (the SIG bundle is at y 0, the UL pad bundle at |y| >= 11) and over the S5 servo lead
+    (x 64, z 19.7) at z 22.5 -> -y at x 55, down to z 15 between y -19 and -24 -> low in the central bay, under the I2C (z 22) / UART (z 25) lanes at |y| 24.4 -> up onto the BAT-IN / GND pads (x 53 / 57, y -50). Waypoints (m), bend radii."""
+    mm = 1e-3
+    pts = [(_xt0 + 2 * XT90_L - 0.0005, LEAD_Y1, BAT_Z_LOW), (0.1010, LEAD_Y1, BAT_Z_LOW), (0.1010, 0.0240, BAT_Z_LOW), (0.1080, 0.0170, BAT_Z_LOW), (0.1080, 0.0050, BAT_Z_HI), (0.1080, -0.0085, BAT_Z_HI),
+           (0.0730, -0.0085, BAT_Z_HI), (0.0665, -0.0085, BAT_Z_MID), (FC_PWR_XI, -0.0085, BAT_Z_MID), (FC_PWR_XI, -0.0190, BAT_Z_MID), (FC_PWR_XI, -0.0240, BAT_Z_LOW), (FC_PWR_XI, -0.0400, BAT_Z_LOW),
+           (FC_PWR_XI, -0.0460, BAT_Z_PAD_FC), (FC_PWR_XI, FC_PWR_Y, BAT_Z_PAD_FC)]
+    rad = [0.006] * (len(pts) - 2)
+    rad[7] = 0.005                                           # the yaw turn at (55, -8.5): inner strand radius 3 mm
+    return pts, rad
+
+
+def bat_out_route():
+    """AM-071 C-1, E-HRN-15: FC BAT-OUT / GND pads (x 43 / 47, y -50) -> down to z 15 -> +y low in the central bay (under the I2C lane at |y| 24.4) -> up to z 25.5 -> aft at y 6.5 over the S5 servo lead and the ESC (SIG bundle edge at y 2,
+    UR pad bundle edge at y 11.1) -> diagonal down onto the ESC BAT pad (x 89.5, y 12)."""
+    bx_, by_ = ESC_PADS['BAT']
+    z_p = ESC_TOP + 0.002
+    pts = [(FC_PWR_XO, FC_PWR_Y, BAT_Z_PAD_FC), (FC_PWR_XO, -0.0450, BAT_Z_PAD_FC), (FC_PWR_XO, -0.0390, BAT_Z_LOW), (FC_PWR_XO, -0.0140, BAT_Z_LOW), (FC_PWR_XO, -0.0040, 0.0255), (FC_PWR_XO, 0.0065, 0.0255),
+           (0.0800, 0.0065, 0.0255), (0.0850, 0.0099, 0.0255), (bx_, by_, z_p)]      # 30 deg yaw along the pad line, the descent starts aft of the LR pad joint block (x <= 84.1; strand bottom 23.7 clears its top 23.5)
+    return pts, [0.006] * (len(pts) - 2)
+
+
 def gps_path():
     (gx0, gy0), (gx1, gy1) = GPS_B
     gcx = (gx0 + gx1) / 2
@@ -1406,9 +1457,13 @@ def hrn_items():
     for st in ST:
         px, py = ESC_PADS[st]
         ext += 3 * max(0.0, _plen(phase_path(st, px, py, ESC_TOP + 0.002)[0]) - LEAD_L + 0.030)
-    return [('phase-lead extensions: 12 strands of 20 AWG, CAD route beyond the 0.10 m X2216 stock lead + 30 mm splice (%.2f m)' % ext, round(ext * WIRE_G_PER_M[20], 1)),
+    pin, pout = _plen(bat_in_route()[0]), _plen(bat_out_route()[0])
+    return [('phase-lead extensions: 12 strands of 18 AWG ETFE M22759/32-18, CAD route beyond the 0.10 m X2216 stock lead + 30 mm splice (%.2f m) at 8.6 g/m (EST)' % ext, round(ext * WIRE_G_PER_M[18], 1)),
             ('12 splices: solder + 15 mm heat-shrink, 0.15 g each (EST)', 1.8),
-            ('ESC signal ribbon 6 x 26 AWG x %.0f mm (CAD route to the FC at y -75, T-092) at 2.0 g/m (EST)' % (_plen(esc_path()) * 1e3), round(6 * _plen(esc_path()) * WIRE_G_PER_M[26], 1)),
+            ('battery power path through the FC current sensor (AM-071 C-1): 12 AWG pairs E-HRN-12 (%.0f mm, XT90 to FC BAT-IN / GND) + E-HRN-15 (%.0f mm, FC BAT-OUT / GND to the ESC), 4 conductors, CAD centre-line lengths, 38 g/m per conductor (EST); replaces the 5 g tail of the XT60 era'
+             % (pin * 1e3, pout * 1e3), round(2 * (pin + pout) * WIRE_G_PER_M[12], 1)),
+            ('8 power solder joints (XT90 female cups, 4 FC pads, 2 ESC pads) with 6 mm heat-shrink, 0.3 g each (EST)', 2.4),
+            ('ESC signal ribbon 5 x 26 AWG x %.0f mm (CAD route to the FC at y -75, T-092; AM-071: the VBAT conductor is removed, was 6) at 2.0 g/m (EST)' % (_plen(esc_path()) * 1e3), round(5 * _plen(esc_path()) * WIRE_G_PER_M[26], 1)),
             ('RX / GPS leads: RX 4 conductors of 28 AWG x %.0f mm and GPS 6 x %.0f mm (CAD routes, T-022 Q4, T-092) at 1.2 g/m (EST) + 2 JST plugs 0.5 g each (EST)' % (_plen(uart_path()) * 1e3, _plen(gps_path()) * 1e3),
              round(4 * _plen(uart_path()) * WIRE_G_PER_M[28] + 6 * _plen(gps_path()) * WIRE_G_PER_M[28] + 1.0, 1)),
             ('airspeed I2C lead (D-208): 4 conductors of 28 AWG x %.0f mm (CAD route to the left wing tip) at 1.2 g/m (EST) + JST plug 0.5 g (EST)' % (_plen(i2c_path()) * 1e3),
@@ -1422,6 +1477,23 @@ def hrn_items():
 
 HRN_ITEMS = hrn_items()
 PARTS['HRN-001']['mass_g'] = round(sum(g for _n, g in HRN_ITEMS), 1)
+
+
+def _route_centroid(pts):
+    """Length-weighted centroid of a polyline (m)."""
+    tot, c = 0.0, [0.0, 0.0, 0.0]
+    for a, b in zip(pts, pts[1:]):
+        L = math.dist(a, b)
+        tot += L
+        for k in range(3):
+            c[k] += L * (a[k] + b[k]) / 2
+    return [v / tot for v in c], tot
+
+
+_ci, _li = _route_centroid(bat_in_route()[0])
+_co, _lo = _route_centroid(bat_out_route()[0])
+BAT_PATH_G = round(2 * (_li + _lo) * WIRE_G_PER_M[12], 1)
+BAT_PATH_CG = [(_ci[k] * _li + _co[k] * _lo) / (_li + _lo) for k in range(3)]    # CAD centroid of the two 12 AWG pairs (the rest of HRN-001 sits at the lump position below)
 PARTS['HRN-001']['name'] = 'Harness remainder, bottom-up (D-198): phase-lead extensions, splices, ESC ribbon, sensor leads, servo ties, sleeves / ties / tape / solder - lumped'
 
 
@@ -1439,22 +1511,22 @@ def _wire_s(ctx, eid, wp, R, d, offs, lay=None, sag=None, th0=0.0, extra=None):
 def build_harness(ctx):
     build_raceway(ctx)
     h = ctx.part('HRN-001', proxy=True)
-    h.cylinder('X', (0.030, 0.0, 0.005), 0.002, 0.001, name='harness lump')
+    _f = BAT_PATH_G / PARTS['HRN-001']['mass_g']                 # AM-071: the 12 AWG battery pairs are lumped in HRN-001: the lump sits at the weighted CG of the old lump (x 31, y 0, z 5) and the pairs' centroid
+    h.cylinder('X', ((0.031 * (1 - _f) + BAT_PATH_CG[0] * _f) - 0.001, BAT_PATH_CG[1] * _f, 0.005 * (1 - _f) + BAT_PATH_CG[2] * _f), 0.002, 0.001, name='harness lump (CG includes the 12 AWG battery pairs, AM-071)')
     z_pad = ESC_TOP + 0.002
     bx, by = ESC_PADS['BAT']
-    # XT60 female half (mated to the male on the pack lead), tail to the ESC battery pads
+    # XT90 female half (mated to the male on the pack lead); AM-071 C-1: the 12 AWG pairs run to the FC BAT-IN / GND pads (E-HRN-12) and from the FC BAT-OUT / GND pads to the ESC battery pads (E-HRN-15)
     hf = ctx.part('HRN-002', rgb=(0.15, 0.15, 0.15))
-    hf.prism('X', _xt0 + XT60_L, [_xt60_loop(LEAD_Y1, XT_Z)], XT60_L, name='XT60 female housing')
-    xe = _xt0 + 2 * XT60_L
+    hf.prism('X', _xt0 + XT90_L, [_xt90_loop(LEAD_Y1, XT_Z)], XT90_L, name='XT90 female housing (EST dimensions, measure on arrival)')
+    xe = _xt0 + 2 * XT90_L
     m = 0.5 * MM
-    ctx.wire('E-HRN-01', [(_xt0 + XT60_L - m, LEAD_Y1, XT_Z), (_xt0 + XT60_L + m, LEAD_Y1, XT_Z)], dia=0.003)
-    # D-199 battery tail (14 AWG pair, strands +-1.6 mm side by side): out of the female housing back, aft 7 mm, a smooth 6 mm turn inboard along y at x 116 on the plate level THROUGH THE BOTTOM-OPEN SLOT in the cover end wall (the
-    # cover is lowered over it), climbing inside the cover to z 23.5 over the ESC aft edge, then forward and down onto the BAT pad. Under the cover from y 26.5 on.
-    tx = 0.1160 + AV_DX
-    tail = [(xe - 0.0005, LEAD_Y1, XT_Z), (tx, LEAD_Y1, XT_Z), (tx, 0.030, XT_Z), (tx, by, 0.0235), (bx, by, z_pad)]
-    off = [(LEAD_D * 0.53, 0.0), (-LEAD_D * 0.53, 0.0)]
-    P_t, r_t = _wire_s(ctx, 'E-HRN-12', tail, [0.006, 0.006, 0.006], LEAD_D, off)
-    # D-199 vendor pack power leads (14 AWG, about 100 mm): from the pack end face, out through the tray end-wall notch, down to the skin and along it to the XT60
+    ctx.wire('E-HRN-01', [(_xt0 + XT90_L - m, LEAD_Y1, XT_Z), (_xt0 + XT90_L + m, LEAD_Y1, XT_Z)], dia=0.003)
+    # AM-071 C-1 battery pair IN (12 AWG, flat, strands +-WIRE12_P): out of the female housing back, inboard along y at x 101 on the skin THROUGH THE BOTTOM-OPEN SLOT in the cover end wall (the cover is lowered over it),
+    # aft diagonal to the corridor behind the ESC (x 108), climbs to z 27 over the ESC, forward over the ESC / the S5 servo lead / the central bay, then -y in the FC annex to the BAT-IN / GND pads on the FC inboard edge
+    P_t, r_t = _wire_s(ctx, 'E-HRN-12', bat_in_route()[0], bat_in_route()[1], WIRE12_D, [(WIRE12_P, 0.0), (-WIRE12_P, 0.0)])
+    # AM-071 C-1 battery pair OUT: FC BAT-OUT / GND pads -> +y in the central bay -> aft over the S5 servo lead and the ESC -> down onto the ESC BAT pad
+    P_o, r_o = _wire_s(ctx, 'E-HRN-15', bat_out_route()[0], bat_out_route()[1], WIRE12_D, [(WIRE12_P, 0.0), (-WIRE12_P, 0.0)])
+    # D-199 vendor pack power leads (vendor lead, gauge "-", about 100 mm): from the pack end face, out through the tray end-wall notch, down to the skin and along it to the XT90
     # male; they follow the skin (taped), drawn as wires so the exposure count sees them
     leads = []
     for k in (-1, 1):
@@ -1463,7 +1535,7 @@ def build_harness(ctx):
         y1 = LEAD_Y1 + k * LEAD_PITCH / 2
         sk = lambda x_: zu(x_) + LEAD_D / 2 + 0.0024            # on the skin, taped (chord of the convex skin under the arcs: 0.9 mm of lift)
         wp = [(xk, PACK_L / 2 - 0.0001, PACK_ZL), (xk, y1, PACK_ZL), (xk, y1, sk(xk) + 0.002)]
-        wp += [(x_, y1, sk(x_)) for x_ in (0.003, 0.015, 0.027, 0.039, 0.051, 0.061)]      # T-077 p5 3b: the XT60 is 15 mm further forward (x 70), the run is 15 mm shorter
+        wp += [(x_, y1, sk(x_)) for x_ in (0.003, 0.015, 0.027, 0.039, 0.051, 0.057)]      # T-077 p5 3b: the XT pair is 15 mm further forward; AM-071: the 30 mm XT90 pair starts at x 64 (male back face), last skin waypoint 7 mm before it
         wp += [(_xt0, y1, XT_Z)]
         Pk, rk = _smooth(wp, [0.004, 0.005] + [0.04] * (len(wp) - 3))
         leads.append((Pk, rk))
@@ -1486,7 +1558,7 @@ def build_harness(ctx):
         _terms(ctx, eid)
     # D-194 / T-092 (D-239): ESC signal bundle from the ESC SIG pad forward over the ESC at 24 mm, up to the high lane (x 68.5, z 41.5), along y under the cover roof (main cover, then the FC annex) to the FC row y -75, aft edge, down onto the ESC pad. 6 x 26 AWG as a 3 x 2 bundle, smooth, drape 1 mm
     wd = 1.3 * MM                                              # EST 26 AWG silicone OD
-    rib = [((j % 3 - 1) * wd, (j // 3 - 0.5) * wd) for j in range(6)]
+    rib = [((j % 3 - 1) * wd, (j // 3 - 0.5) * wd) for j in range(5)]   # AM-071: 5 conductors (VBAT removed)
     _wire_s(ctx, 'E-HRN-06', esc_path(), [0.004, 0.006, 0.006, 0.004, 0.004], wd, rib, sag={1: (0.0010, (0, 0, -1))})
     core = ctx.components['WNG-001']
     for i, (key, sg) in enumerate((('S5', 1), ('S6', -1))):

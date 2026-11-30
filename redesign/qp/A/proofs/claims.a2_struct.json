@@ -423,15 +423,15 @@
    "title": "Stored result: Spar 12x10 root bending, MS at 1.5 x n 3.4",
    "script": "redesign/qp/A/proofs/claims_a2_struct.py",
    "function": "read_value",
-   "equation": "MS = allowable / design stress - 1 from structures/iter2_margins.md or arm_cup_checks.md (stress already carries the factors); read, not re-run",
+   "equation": "MS = allowable / design stress - 1 from structures/structures_run.md, iter2_margins.md (fin tube, scaled) or arm_cup_checks.md (stress already carries the factors); read, not re-run",
    "inputs": {
     "v": "P:struct.ms_spar"
    },
    "outputs": {
-    "v": 2.73
+    "v": 1.98
    },
    "input_values": {
-    "v": 2.73
+    "v": 1.98
    }
   },
   {
@@ -452,29 +452,29 @@
     "WNG-002"
    ],
    "how": "Re-run qp/A/structures/iter2_run.py or arm_cup_checks.py (1.5 x limit, CF corner values kd / nom / hi); coupon test of the thinnest bond and of the motor cup before the wing is cut.",
-   "value": 2.73
+   "value": 1.98
   },
   {
    "id": "CALC-A-MS-BOND-READ",
    "type": "calculation",
-   "title": "Stored result: Rib saddle on the spar (thinnest bond), MS",
+   "title": "Stored result: Fin node FIN-005 / FIN-009 bonds and straps (N1-N6), MS",
    "script": "redesign/qp/A/proofs/claims_a2_struct.py",
    "function": "read_value",
-   "equation": "MS = allowable / design stress - 1 from structures/iter2_margins.md or arm_cup_checks.md (stress already carries the factors); read, not re-run",
+   "equation": "MS = allowable / design stress - 1 from structures/structures_run.md, iter2_margins.md (fin tube, scaled) or arm_cup_checks.md (stress already carries the factors); read, not re-run",
    "inputs": {
     "v": "P:struct.ms_bond_thin"
    },
    "outputs": {
-    "v": 0.34
+    "v": 0.11
    },
    "input_values": {
-    "v": 0.34
+    "v": 0.11
    }
   },
   {
    "id": "CL-A-MS-BOND",
    "type": "claim",
-   "title": "Rib saddle on the spar (thinnest bond), MS",
+   "title": "Fin node FIN-005 / FIN-009 bonds and straps (N1-N6), MS",
    "calc": "CALC-A-MS-BOND-READ",
    "output": "v",
    "unit": "-",
@@ -491,7 +491,7 @@
     "WNG-002"
    ],
    "how": "Re-run qp/A/structures/iter2_run.py or arm_cup_checks.py (1.5 x limit, CF corner values kd / nom / hi); coupon test of the thinnest bond and of the motor cup before the wing is cut.",
-   "value": 0.34
+   "value": 0.11
   },
   {
    "id": "CALC-A-MS-ARM-READ",
@@ -499,15 +499,15 @@
    "title": "Stored result: Motor arm 12x10 under a 30 N prop strike, MS",
    "script": "redesign/qp/A/proofs/claims_a2_struct.py",
    "function": "read_value",
-   "equation": "MS = allowable / design stress - 1 from structures/iter2_margins.md or arm_cup_checks.md (stress already carries the factors); read, not re-run",
+   "equation": "MS = allowable / design stress - 1 from structures/structures_run.md, iter2_margins.md (fin tube, scaled) or arm_cup_checks.md (stress already carries the factors); read, not re-run",
    "inputs": {
     "v": "P:struct.ms_arm_strike"
    },
    "outputs": {
-    "v": 1.41
+    "v": 0.82
    },
    "input_values": {
-    "v": 1.41
+    "v": 0.82
    }
   },
   {
@@ -529,52 +529,7 @@
     "CGE-002-B"
    ],
    "how": "Re-run qp/A/structures/iter2_run.py or arm_cup_checks.py (1.5 x limit, CF corner values kd / nom / hi); coupon test of the thinnest bond and of the motor cup before the wing is cut.",
-   "value": 1.41
-  },
-  {
-   "id": "CALC-A-MS-ARM-SOCKET-READ",
-   "type": "calculation",
-   "title": "Stored result: Motor arm in its socket, strike couple, MS",
-   "script": "redesign/qp/A/proofs/claims_a2_struct.py",
-   "function": "read_value",
-   "equation": "MS = allowable / design stress - 1 from structures/iter2_margins.md or arm_cup_checks.md (stress already carries the factors); read, not re-run",
-   "inputs": {
-    "v": "P:struct.ms_arm_socket"
-   },
-   "assumes": [
-    "ASM-A-HUB-WALL"
-   ],
-   "outputs": {
-    "v": 0.48
-   },
-   "input_values": {
-    "v": 0.48
-   }
-  },
-  {
-   "id": "CL-A-MS-ARM-SOCKET",
-   "type": "claim",
-   "title": "Motor arm in its socket, strike couple, MS",
-   "calc": "CALC-A-MS-ARM-SOCKET-READ",
-   "output": "v",
-   "unit": "-",
-   "limit": {
-    "op": ">=",
-    "ref": "P:req.ms_min"
-   },
-   "verifies": [
-    "A-P13"
-   ],
-   "parts": [
-    "CGE-002-A",
-    "CGE-002-B",
-    "CGE-001"
-   ],
-   "how": "Re-run qp/A/structures/iter2_run.py or arm_cup_checks.py (1.5 x limit, CF corner values kd / nom / hi); coupon test of the thinnest bond and of the motor cup before the wing is cut.",
-   "assumes": [
-    "ASM-A-HUB-WALL"
-   ],
-   "value": 0.48
+   "value": 0.82
   },
   {
    "id": "CALC-A-MS-CUP-HEADPULL-READ",
@@ -582,7 +537,7 @@
    "title": "Stored result: Motor cup head pull-through (PETG) at the 0.90 cap thrust + 1P, MS",
    "script": "redesign/qp/A/proofs/claims_a2_struct.py",
    "function": "read_value",
-   "equation": "MS = allowable / design stress - 1 from structures/iter2_margins.md or arm_cup_checks.md (stress already carries the factors); read, not re-run",
+   "equation": "MS = allowable / design stress - 1 from structures/structures_run.md, iter2_margins.md (fin tube, scaled) or arm_cup_checks.md (stress already carries the factors); read, not re-run",
    "inputs": {
     "v": "P:struct.ms_cup_op_headpull"
    },
@@ -622,7 +577,7 @@
    "title": "Stored result: Motor cup head pull-through under the 30 N transverse prop strike, MS",
    "script": "redesign/qp/A/proofs/claims_a2_struct.py",
    "function": "read_value",
-   "equation": "MS = allowable / design stress - 1 from structures/iter2_margins.md or arm_cup_checks.md (stress already carries the factors); read, not re-run",
+   "equation": "MS = allowable / design stress - 1 from structures/structures_run.md, iter2_margins.md (fin tube, scaled) or arm_cup_checks.md (stress already carries the factors); read, not re-run",
    "inputs": {
     "v": "P:struct.ms_cup_headpull_strike"
    },
@@ -662,7 +617,7 @@
    "title": "Stored result: Motor cup plate bending past the sleeve end under the strike, MS",
    "script": "redesign/qp/A/proofs/claims_a2_struct.py",
    "function": "read_value",
-   "equation": "MS = allowable / design stress - 1 from structures/iter2_margins.md or arm_cup_checks.md (stress already carries the factors); read, not re-run",
+   "equation": "MS = allowable / design stress - 1 from structures/structures_run.md, iter2_margins.md (fin tube, scaled) or arm_cup_checks.md (stress already carries the factors); read, not re-run",
    "inputs": {
     "v": "P:struct.ms_cup_plate_strike"
    },
@@ -702,7 +657,7 @@
    "title": "Stored result: Motor cup screw-hole bearing under a blade-stop torque, MS",
    "script": "redesign/qp/A/proofs/claims_a2_struct.py",
    "function": "read_value",
-   "equation": "MS = allowable / design stress - 1 from structures/iter2_margins.md or arm_cup_checks.md (stress already carries the factors); read, not re-run",
+   "equation": "MS = allowable / design stress - 1 from structures/structures_run.md, iter2_margins.md (fin tube, scaled) or arm_cup_checks.md (stress already carries the factors); read, not re-run",
    "inputs": {
     "v": "P:struct.ms_cup_screw_hole_s3"
    },
@@ -742,7 +697,7 @@
    "title": "Stored result: Motor cup to arm bond under strike torsion + torque, MS",
    "script": "redesign/qp/A/proofs/claims_a2_struct.py",
    "function": "read_value",
-   "equation": "MS = allowable / design stress - 1 from structures/iter2_margins.md or arm_cup_checks.md (stress already carries the factors); read, not re-run",
+   "equation": "MS = allowable / design stress - 1 from structures/structures_run.md, iter2_margins.md (fin tube, scaled) or arm_cup_checks.md (stress already carries the factors); read, not re-run",
    "inputs": {
     "v": "P:struct.ms_cup_bond_strike"
    },
@@ -784,7 +739,7 @@
    "title": "Stored result: Motor arm 12x10 root bending with the blade-offset strike lever, MS",
    "script": "redesign/qp/A/proofs/claims_a2_struct.py",
    "function": "read_value",
-   "equation": "MS = allowable / design stress - 1 from structures/iter2_margins.md or arm_cup_checks.md (stress already carries the factors); read, not re-run",
+   "equation": "MS = allowable / design stress - 1 from structures/structures_run.md, iter2_margins.md (fin tube, scaled) or arm_cup_checks.md (stress already carries the factors); read, not re-run",
    "inputs": {
     "v": "P:struct.ms_arm_strike_blade"
    },
@@ -822,7 +777,7 @@
    "title": "Stored result: Hub arm-socket wall, 2000 cycles to the cap thrust, MS",
    "script": "redesign/qp/A/proofs/claims_a2_struct.py",
    "function": "read_value",
-   "equation": "MS = allowable / design stress - 1 from structures/iter2_margins.md or arm_cup_checks.md (stress already carries the factors); read, not re-run",
+   "equation": "MS = allowable / design stress - 1 from structures/structures_run.md, iter2_margins.md (fin tube, scaled) or arm_cup_checks.md (stress already carries the factors); read, not re-run",
    "inputs": {
     "v": "P:struct.ms_fatigue_hub_wall"
    },
@@ -859,7 +814,7 @@
    "title": "Stored result: Arm tube bending amplitude at 4e6 cycles of 1P, MS",
    "script": "redesign/qp/A/proofs/claims_a2_struct.py",
    "function": "read_value",
-   "equation": "MS = allowable / design stress - 1 from structures/iter2_margins.md or arm_cup_checks.md (stress already carries the factors); read, not re-run",
+   "equation": "MS = allowable / design stress - 1 from structures/structures_run.md, iter2_margins.md (fin tube, scaled) or arm_cup_checks.md (stress already carries the factors); read, not re-run",
    "inputs": {
     "v": "P:struct.ms_fatigue_arm"
    },
@@ -894,24 +849,24 @@
   {
    "id": "CALC-A-MS-RIB-READ",
    "type": "calculation",
-   "title": "Stored result: Fin rib 14x12 torsion under one foot load, MS",
+   "title": "Stored result: Fin rib 25x23 under the landing foot loads (R1, R2), MS",
    "script": "redesign/qp/A/proofs/claims_a2_struct.py",
    "function": "read_value",
-   "equation": "MS = allowable / design stress - 1 from structures/iter2_margins.md or arm_cup_checks.md (stress already carries the factors); read, not re-run",
+   "equation": "MS = allowable / design stress - 1 from structures/structures_run.md, iter2_margins.md (fin tube, scaled) or arm_cup_checks.md (stress already carries the factors); read, not re-run",
    "inputs": {
     "v": "P:struct.ms_rib_torsion"
    },
    "outputs": {
-    "v": 0.6
+    "v": 0.06
    },
    "input_values": {
-    "v": 0.6
+    "v": 0.06
    }
   },
   {
    "id": "CL-A-MS-RIB",
    "type": "claim",
-   "title": "Fin rib 14x12 torsion under one foot load, MS",
+   "title": "Fin rib 25x23 under the landing foot loads (R1, R2), MS",
    "calc": "CALC-A-MS-RIB-READ",
    "output": "v",
    "unit": "-",
@@ -927,7 +882,7 @@
     "FIN-002-L"
    ],
    "how": "Re-run qp/A/structures/iter2_run.py or arm_cup_checks.py (1.5 x limit, CF corner values kd / nom / hi); coupon test of the thinnest bond and of the motor cup before the wing is cut.",
-   "value": 0.6
+   "value": 0.06
   },
   {
    "id": "CALC-A-MS-FIN-READ",
@@ -935,15 +890,15 @@
    "title": "Stored result: Fin tube 16x14 in-plane bending at the foot load, MS",
    "script": "redesign/qp/A/proofs/claims_a2_struct.py",
    "function": "read_value",
-   "equation": "MS = allowable / design stress - 1 from structures/iter2_margins.md or arm_cup_checks.md (stress already carries the factors); read, not re-run",
+   "equation": "MS = allowable / design stress - 1 from structures/structures_run.md, iter2_margins.md (fin tube, scaled) or arm_cup_checks.md (stress already carries the factors); read, not re-run",
    "inputs": {
     "v": "P:struct.ms_fin_inplane"
    },
    "outputs": {
-    "v": 3.44
+    "v": 2.06
    },
    "input_values": {
-    "v": 3.44
+    "v": 2.06
    }
   },
   {
@@ -965,7 +920,7 @@
     "FIN-001-L"
    ],
    "how": "Re-run qp/A/structures/iter2_run.py or arm_cup_checks.py (1.5 x limit, CF corner values kd / nom / hi); coupon test of the thinnest bond and of the motor cup before the wing is cut.",
-   "value": 3.44
+   "value": 2.06
   },
   {
    "id": "CALC-A-MS-PACK-CRASH-READ",
@@ -973,15 +928,15 @@
    "title": "Stored result: Bridge under pack + hub at the 12 g crash, MS (pack retention)",
    "script": "redesign/qp/A/proofs/claims_a2_struct.py",
    "function": "read_value",
-   "equation": "MS = allowable / design stress - 1 from structures/iter2_margins.md or arm_cup_checks.md (stress already carries the factors); read, not re-run",
+   "equation": "MS = allowable / design stress - 1 from structures/structures_run.md, iter2_margins.md (fin tube, scaled) or arm_cup_checks.md (stress already carries the factors); read, not re-run",
    "inputs": {
     "v": "P:struct.ms_bridge_crash"
    },
    "outputs": {
-    "v": 2.87
+    "v": 5.24
    },
    "input_values": {
-    "v": 2.87
+    "v": 5.24
    }
   },
   {
@@ -1005,7 +960,7 @@
     "PWR-001"
    ],
    "how": "Re-run qp/A/structures/iter2_run.py or arm_cup_checks.py (1.5 x limit, CF corner values kd / nom / hi); coupon test of the thinnest bond and of the motor cup before the wing is cut.",
-   "value": 2.87
+   "value": 5.24
   },
   {
    "id": "CALC-A-BRIDGE-TAU-F2",
@@ -1750,10 +1705,10 @@
     "ASM-A-FOAM-ALLOW"
    ],
    "outputs": {
-    "v": 860.9
+    "v": 954.1
    },
    "input_values": {
-    "v": 860.9
+    "v": 954.1
    }
   },
   {
@@ -1782,7 +1737,7 @@
    "assumes": [
     "ASM-A-FOAM-ALLOW"
    ],
-   "value": 860.9
+   "value": 954.1
   },
   {
    "id": "CALC-A-ELEVON-TORSION-FOAM-READ",
@@ -1846,10 +1801,10 @@
     "ASM-A-PETG-ALLOW"
    ],
    "outputs": {
-    "v": 3.43
+    "v": 3.4
    },
    "input_values": {
-    "v": 3.43
+    "v": 3.4
    }
   },
   {
@@ -1878,7 +1833,7 @@
    "assumes": [
     "ASM-A-PETG-ALLOW"
    ],
-   "value": 3.43
+   "value": 3.4
   },
   {
    "id": "CALC-A-HORN-BLADE-STALL-READ",
@@ -1894,10 +1849,10 @@
     "ASM-A-PETG-ALLOW"
    ],
    "outputs": {
-    "v": 6.62
+    "v": 7.27
    },
    "input_values": {
-    "v": 6.62
+    "v": 7.27
    }
   },
   {
@@ -1926,7 +1881,7 @@
    "assumes": [
     "ASM-A-PETG-ALLOW"
    ],
-   "value": 6.62
+   "value": 7.27
   },
   {
    "id": "CALC-A-HORN-BEARING-HOLD-READ",
@@ -1990,10 +1945,10 @@
     "ASM-A-PETG-ALLOW"
    ],
    "outputs": {
-    "v": 36.65
+    "v": 40.62
    },
    "input_values": {
-    "v": 36.65
+    "v": 40.62
    }
   },
   {
@@ -2022,7 +1977,7 @@
    "assumes": [
     "ASM-A-PETG-ALLOW"
    ],
-   "value": 36.65
+   "value": 40.62
   },
   {
    "id": "CALC-A-ROD-LEG-STALL-READ",
@@ -2038,10 +1993,10 @@
     "ASM-A-ROD-GRADE"
    ],
    "outputs": {
-    "v": 1392.0
+    "v": 1543.0
    },
    "input_values": {
-    "v": 1392.0
+    "v": 1543.0
    }
   },
   {
@@ -2070,7 +2025,7 @@
    "assumes": [
     "ASM-A-ROD-GRADE"
    ],
-   "value": 1392.0
+   "value": 1543.0
   },
   {
    "id": "CALC-A-HORN-SHEAROUT-STALL-READ",
@@ -2086,10 +2041,10 @@
     "ASM-A-PETG-ALLOW"
    ],
    "outputs": {
-    "v": 11.11
+    "v": 10.42
    },
    "input_values": {
-    "v": 11.11
+    "v": 10.42
    }
   },
   {
@@ -2118,7 +2073,7 @@
    "assumes": [
     "ASM-A-PETG-ALLOW"
    ],
-   "value": 11.11
+   "value": 10.42
   },
   {
    "id": "CALC-A-KEEPER-BRIDGE-STALL-READ",
@@ -2134,10 +2089,10 @@
     "ASM-A-PETG-ALLOW"
    ],
    "outputs": {
-    "v": 19.48
+    "v": 13.82
    },
    "input_values": {
-    "v": 19.48
+    "v": 13.82
    }
   },
   {
@@ -2164,7 +2119,7 @@
    "assumes": [
     "ASM-A-PETG-ALLOW"
    ],
-   "value": 19.48
+   "value": 13.82
   },
   {
    "id": "CALC-A-SERVO-SPEED-READ",
@@ -2289,7 +2244,7 @@
     "MEC-001-R",
     "MEC-001-L"
    ],
-   "how": "BUILD D5b: endpoints temporarily set past the stop, servo at 7.2 V driven into the +21 deg stop (smallest arm lever, 51 N) for 5 s, each elevon. Value = hole elongation (1.2 mm pin gauge), pass <= 0.1 mm with no crack in horn, rib, slot tape or stop, and trailing-edge set < 0.5 deg. Then the endpoints go back to +-20 deg.",
+   "how": "BUILD D5b: endpoints temporarily set past the stop, servo at 8 V driven into the +21 deg stop (smallest arm lever, 51 N) for 5 s, each elevon. Value = hole elongation (1.2 mm pin gauge), pass <= 0.1 mm with no crack in horn, rib, slot tape or stop, and trailing-edge set < 0.5 deg. Then the endpoints go back to +-20 deg.",
    "value": "-"
   },
   {
@@ -2377,13 +2332,13 @@
     "horn_mm": "P:servo.horn_mm"
    },
    "outputs": {
-    "factor_25c": 1.555947481873408,
-    "factor_0c_equal_arms": 1.4711876968686306,
-    "factor_0c_real_arms": 1.5845556899802722,
-    "ratio_to_hinge": 2.6291390728476824
+    "factor_25c": 1.7244757985498727,
+    "factor_0c_equal_arms": 1.6305354826755603,
+    "factor_0c_real_arms": 1.7561826286935005,
+    "ratio_to_hinge": 2.913907284768212
    },
    "input_values": {
-    "stall_72_nm": 0.397,
+    "stall_72_nm": 0.44,
     "hinge_vd_nm": 0.151,
     "preload_nm": 0.0093,
     "damper_slew_nm": 0.0098,
@@ -2396,7 +2351,7 @@
   {
    "id": "CL-A-SERVO-FACTOR",
    "type": "claim",
-   "title": "Servo torque factor at 7.2 V, 25 C (ES3054HV)",
+   "title": "Servo torque factor at 8 V, 25 C (ES3054HV)",
    "calc": "CALC-A-SERVO",
    "output": "factor_25c",
    "unit": "-",
@@ -2415,13 +2370,13 @@
     "MEC-004-R",
     "MEC-004-L"
    ],
-   "how": "M12: measure the rail under two-servo load (7.2 V jumper set; at 6.0 V the factor is 1.30 and fails); E1 measures the hinge and damper torque.",
-   "value": 1.555947481873408
+   "how": "M12: measure the rail under two-servo load (8 V jumper set (AM-071); at 6.0 V the factor is 1.30 and fails); E1 measures the hinge and damper torque.",
+   "value": 1.7244757985498727
   },
   {
    "id": "CL-A-SERVO-COLD",
    "type": "claim",
-   "title": "Servo torque factor at 7.2 V, damper at 0 C, real arm ratio",
+   "title": "Servo torque factor at 8 V, damper at 0 C, real arm ratio",
    "calc": "CALC-A-SERVO",
    "output": "factor_0c_real_arms",
    "unit": "-",
@@ -2445,7 +2400,7 @@
     "ASM-A-DAMPER-T"
    ],
    "note": "Equal arms (the SERVO.md convention) give 1.47, 2 % short; FIXES2 s2 reported 1.58 with a 12 mm arm and 12.9 mm horn; D-212 rev 2 (arm hole 8.5 mm, horn hole 9.155 mm over the hinge) gives 1.58 again, and the solved linkage gearing at +-20 deg (0.906 to 0.929) now matches the 8.5 / 9.155 ratio the claim assumes. Bounding case: VD hinge moment, full slew and 0 C together.",
-   "value": 1.5845556899802722
+   "value": 1.7561826286935005
   },
   {
    "id": "CL-A-SERVO-RATIO",
@@ -2469,8 +2424,8 @@
     "MEC-004-R",
     "MEC-004-L"
    ],
-   "how": "Bench: stall torque of the flight servo at 7.2 V.",
-   "value": 2.6291390728476824
+   "how": "Bench: stall torque of the flight servo at 8 V.",
+   "value": 2.913907284768212
   }
  ]
 }

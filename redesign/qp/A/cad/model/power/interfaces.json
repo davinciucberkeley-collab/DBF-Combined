@@ -4,15 +4,15 @@
  "parts": [
   {
    "id": "PWR-001",
-   "name": "Pack RDQ Series 2800 mAh 4S 100C XT60 (107 x 33 x 46 mm, 270 g, T-077)",
+   "name": "Pack RDQ Series 2800 mAh 4S 100C, XT60 as sold re-terminated to XT90 male (107 x 33 x 46 mm, 270 g, T-077; the XT90 male swap mass is not added: EST < 1 g)",
    "subsystem": "power",
    "status": "MODELLED",
    "mass_g": 270.0,
    "material": "LiPo",
    "cg_xyz_m": [
-    -0.0279,
-    0.0007,
-    0.032
+    -0.027,
+    0.0013,
+    0.0318
    ],
    "make_or_buy": "buy",
    "electrical": "source",

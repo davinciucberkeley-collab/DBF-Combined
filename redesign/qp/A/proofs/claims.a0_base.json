@@ -396,10 +396,10 @@
   {
    "id": "ASM-A-NP",
    "type": "assumption",
-   "title": "Neutral point 40.7 mm aft of LE",
-   "text": "Static margin uses NP 40.7 mm",
-   "basis": "MASS-GATE s5: SIZING-A 44.0 inviscid minus 3.3 viscous, EST; the CG breadboard on a knife edge (M5, M6) measures it",
-   "value": 40.7,
+   "title": "Neutral point 38.2 mm aft of LE",
+   "text": "Static margin uses NP 38.2 mm",
+   "basis": "AM-071 (audit M-5): NP 38.2 mm aft of LE by the sizing_a.py cg_sm rule with the prop plane at x -123.4 mm (sitl/cad_mass.json prop_hub_x_aft_of_LE_m): (a_w 0.25 c + a_p x_prop) / (a_w + a_p) - 3.3 mm viscous, a_p = 4 x 0.6 x pi (D/2)^2, 9 in prop; was 40.7 (x_prop -85 mm, 9.5 in prop). EST, the CG breadboard on a knife edge (M5, M6) measures it",
+   "value": 38.2,
    "unit": "mm",
    "status": "UNVERIFIED"
   },

@@ -73,9 +73,9 @@ src("SRC-A-TRANSPORT", "Configuration-study transport requirement C3", "config-s
 kit.assumption("ASM-A-CLMAX", "Clean CLmax 0.75", "Wing section CLmax 0.75 sets every stall number",
                basis="EST in MISSION s1 (SIZING-A s2); D-195: S5010 2-D CFD stall 11 deg (Mat Yazik et al., abstract) with CLa 3.74 /rad and alpha0 -0.52 deg gives 0.75, consistent; no measured S5010 CLmax found (airfoiltools unreachable 2026-11-15); the measured stall replaces it before airspeed limits are frozen",
                value=0.75, unit="-", status="UNVERIFIED")
-kit.assumption("ASM-A-NP", "Neutral point 40.7 mm aft of LE", "Static margin uses NP 40.7 mm",
-               basis="MASS-GATE s5: SIZING-A 44.0 inviscid minus 3.3 viscous, EST; the CG breadboard on a knife edge (M5, M6) measures it",
-               value=40.7, unit="mm", status="UNVERIFIED")
+kit.assumption("ASM-A-NP", "Neutral point 38.2 mm aft of LE", "Static margin uses NP 38.2 mm",
+               basis="AM-071 (audit M-5): NP 38.2 mm aft of LE by the sizing_a.py cg_sm rule with the prop plane at x -123.4 mm (sitl/cad_mass.json prop_hub_x_aft_of_LE_m): (a_w 0.25 c + a_p x_prop) / (a_w + a_p) - 3.3 mm viscous, a_p = 4 x 0.6 x pi (D/2)^2, 9 in prop; was 40.7 (x_prop -85 mm, 9.5 in prop). EST, the CG breadboard on a knife edge (M5, M6) measures it",
+               value=38.2, unit="mm", status="UNVERIFIED")
 kit.assumption("ASM-A-CUTS", "41.6 g of EST cuts are real", "Predicted mass <= 1.470 kg (D-208; D-207 1.467; D-205 1.465; D-195 1.46) holds only if the foam (25 kg/m3), printed parts and hardware lump weigh in at their cut values",
                basis="BOARD QP-4 s1 and FIXES2 s5: none of the three cuts is weighed; the foam row alone (16.6 g) was the first line; M11 weighs a FOAMULAR 150 block",
                status="UNVERIFIED")

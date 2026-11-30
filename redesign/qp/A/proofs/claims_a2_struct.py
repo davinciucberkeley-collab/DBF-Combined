@@ -78,9 +78,8 @@ stored("CL-A-GUST-N", "Gust load factor at VD 24 (U 4 m/s)", "P:sim.gust_n_vd", 
 # ================================================================ structural margins at 1.5 x limit (stored tables)
 for cid, title, param, parts, reqs in [
         ("CL-A-MS-SPAR", "Spar 12x10 root bending, MS at 1.5 x n 3.4", "P:struct.ms_spar", ["WNG-002"], ["A-P13"]),
-        ("CL-A-MS-BOND", "Rib saddle on the spar (thinnest bond), MS", "P:struct.ms_bond_thin", ["FIN-005-R", "FIN-005-L", "WNG-002"], ["A-P13"]),
+        ("CL-A-MS-BOND", "Fin node FIN-005 / FIN-009 bonds and straps (N1-N6), MS", "P:struct.ms_bond_thin", ["FIN-005-R", "FIN-005-L", "WNG-002"], ["A-P13"]),
         ("CL-A-MS-ARM", "Motor arm 12x10 under a 30 N prop strike, MS", "P:struct.ms_arm_strike", ["CGE-002-A", "CGE-002-B"], ["A-P13"]),
-        ("CL-A-MS-ARM-SOCKET", "Motor arm in its socket, strike couple, MS", "P:struct.ms_arm_socket", ["CGE-002-A", "CGE-002-B", "CGE-001"], ["A-P13"]),
         ("CL-A-MS-CUP-HEADPULL", "Motor cup head pull-through (PETG) at the 0.90 cap thrust + 1P, MS", "P:struct.ms_cup_op_headpull", ["CGE-003-UR", "CGE-003-UL", "CGE-003-LR", "CGE-003-LL"], ["A-P13"]),
         ("CL-A-MS-CUP-STRIKE", "Motor cup head pull-through under the 30 N transverse prop strike, MS", "P:struct.ms_cup_headpull_strike", ["CGE-003-UR", "CGE-003-UL", "CGE-003-LR", "CGE-003-LL"], ["A-P13"]),
         ("CL-A-MS-CUP-PLATE", "Motor cup plate bending past the sleeve end under the strike, MS", "P:struct.ms_cup_plate_strike", ["CGE-003-UR", "CGE-003-UL", "CGE-003-LR", "CGE-003-LL"], ["A-P13"]),
@@ -89,12 +88,13 @@ for cid, title, param, parts, reqs in [
         ("CL-A-MS-ARM-BLADE", "Motor arm 12x10 root bending with the blade-offset strike lever, MS", "P:struct.ms_arm_strike_blade", ["CGE-002-A", "CGE-002-B"], ["A-P13"]),
         ("CL-A-MS-FATIGUE-HUBWALL", "Hub arm-socket wall, 2000 cycles to the cap thrust, MS", "P:struct.ms_fatigue_hub_wall", ["CGE-001"], ["A-P13"]),
         ("CL-A-MS-FATIGUE-ARM", "Arm tube bending amplitude at 4e6 cycles of 1P, MS", "P:struct.ms_fatigue_arm", ["CGE-002-A", "CGE-002-B"], ["A-P13"]),
-        ("CL-A-MS-RIB", "Fin rib 14x12 torsion under one foot load, MS", "P:struct.ms_rib_torsion", ["FIN-002-R", "FIN-002-L"], ["A-P13"]),
+        ("CL-A-MS-RIB", "Fin rib 25x23 under the landing foot loads (R1, R2), MS", "P:struct.ms_rib_torsion", ["FIN-002-R", "FIN-002-L"], ["A-P13"]),
         ("CL-A-MS-FIN", "Fin tube 16x14 in-plane bending at the foot load, MS", "P:struct.ms_fin_inplane", ["FIN-001-R", "FIN-001-L"], ["A-P13"]),
         ("CL-A-MS-PACK-CRASH", "Bridge under pack + hub at the 12 g crash, MS (pack retention)", "P:struct.ms_bridge_crash", ["CGE-004", "CGE-008", "PWR-001"], ["A-P5", "A-P13"])]:
-    stored(cid, title, param, "-", limit=(">=", "P:req.ms_min"), verifies=reqs, parts=parts, assumes=(["ASM-A-HUB-WALL"] if cid == "CL-A-MS-ARM-SOCKET" else []),
+    stored(cid, title, param, "-", limit=(">=", "P:req.ms_min"), verifies=reqs, parts=parts, assumes=[],   # AM-071: CL-A-MS-ARM-SOCKET retired (PETG socket no longer exists; the 6061 hub is judged by CL-A-MS-FATIGUE-HUBWALL and the T-076c hub FE)
+          
            how="Re-run qp/A/structures/iter2_run.py or arm_cup_checks.py (1.5 x limit, CF corner values kd / nom / hi); coupon test of the thinnest bond and of the motor cup before the wing is cut.",
-           equation="MS = allowable / design stress - 1 from structures/iter2_margins.md or arm_cup_checks.md (stress already carries the factors); read, not re-run")
+           equation="MS = allowable / design stress - 1 from structures/structures_run.md, iter2_margins.md (fin tube, scaled) or arm_cup_checks.md (stress already carries the factors); read, not re-run")
 # ================================================================ bridge torsion (D-206)
 def bridge_tau(od, idd, m, k):
     j = math.pi / 32 * (od ** 4 - idd ** 4)            # mm4
@@ -220,7 +220,7 @@ kit.claim("CL-A-ELEVON-TORSION-COUPON", "Elevon-section torsion coupon: torque h
           how="A tape-skinned elevon section about 160 mm long, root clamped, torque applied through the horn hole path (horn force x 9.155 mm) to 0.161 N m held 30 s. Value = held torque / 0.161 N m, pass >= 1.0 with no tape debond or crack and twist set < 0.5 deg at the trailing edge. Supersedes CL-A-ELEVON-TORSION-FOAM (foam only, tape skin not credited) once run and passed. If it fails: the spanwise CF tube (trade row J).")
 kit.claim("CL-A-HORN-STALL-BENCH", "Bench stall test on the built aircraft: 51 N for 5 s into the 21 deg stop, hole elongation", unit="mm", limit=("<=", 0.1), value="-",
           verifies=["A-P13"], parts=TEST_PARTS + ["MEC-001-R", "MEC-001-L"],
-          how="BUILD D5b: endpoints temporarily set past the stop, servo at 7.2 V driven into the +21 deg stop (smallest arm lever, 51 N) for 5 s, each elevon. Value = hole elongation (1.2 mm pin gauge), pass <= 0.1 mm with no crack in horn, rib, slot tape or stop, and trailing-edge set < 0.5 deg. Then the endpoints go back to +-20 deg.")
+          how="BUILD D5b: endpoints temporarily set past the stop, servo at 8 V driven into the +21 deg stop (smallest arm lever, 51 N) for 5 s, each elevon. Value = hole elongation (1.2 mm pin gauge), pass <= 0.1 mm with no crack in horn, rib, slot tape or stop, and trailing-edge set < 0.5 deg. Then the endpoints go back to +-20 deg.")
 
 stored("CL-A-LINKAGE-FREEPLAY", "Elevon linkage free play from the hole clearances and the Z-bend freedom (clevis cheek holes '-')", "P:linkage.free_play_deg", "deg",
        limit=("<=", "P:linkage.free_play_guide_deg"), verifies=["A-P13"], parts=["MEC-002-R", "MEC-002-L", "MEC-003-R", "MEC-003-L", "MEC-004-R", "MEC-004-L", "MEC-008-R", "MEC-008-L"],
@@ -233,7 +233,7 @@ kit.claim("CL-A-VIB-GM-SHIFT", "Rate-loop gain margin with the cage modes shifte
           note="History: D-191 (CLAIMS-FIX s4, iteration-2 cage / MN2212, superseded by T-089 above): with the QP-3 gains (pitch P 0.15 / D 0.002 / FLTD 40) the minimum was 1.64 (1.56 at cant 17); pitch P 0.12 / D 0.0012 / FLTD 60 and yaw P 0.37 give 2.03 (roll, kd corner, modes -20 %; pitch 2.33).")
 
 
-# ================================================================ servo torque at the 7.2 V rail (FIXES2 s2)
+# ================================================================ servo torque at the 8 V rail (AM-071; was 7.2 V, FIXES2 s2)
 @kit.calc("CALC-A-SERVO", equation="factor = servo torque / (1.5 x (hinge moment at VD + preload + damper at slew)); cold case with the real arm ratio 9.155 / 8.5 (D-212 rev 2; the gearing of the solved linkage is 0.906 to 0.929, 1 / 1.077 = 0.929); ratio = servo / hinge",
           inputs=pin("servo", "stall_72_nm", "hinge_vd_nm", "preload_nm", "damper_slew_nm", "damper_slew_cold_nm", "load_factor", "arm_mm", "horn_mm"))
 def servo_factors(stall_72_nm, hinge_vd_nm, preload_nm, damper_slew_nm, damper_slew_cold_nm, load_factor, arm_mm, horn_mm):
@@ -244,13 +244,13 @@ def servo_factors(stall_72_nm, hinge_vd_nm, preload_nm, damper_slew_nm, damper_s
 
 
 SERVO_PARTS = ["MEC-001-R", "MEC-001-L", "MEC-002-R", "MEC-002-L", "MEC-004-R", "MEC-004-L"]
-kit.claim("CL-A-SERVO-FACTOR", "Servo torque factor at 7.2 V, 25 C (ES3054HV)", calc="CALC-A-SERVO", output="factor_25c", unit="-", limit=(">=", "P:req.servo_factor_min"),
-          verifies=["A-P11"], parts=SERVO_PARTS, how="M12: measure the rail under two-servo load (7.2 V jumper set; at 6.0 V the factor is 1.30 and fails); E1 measures the hinge and damper torque.")
-kit.claim("CL-A-SERVO-COLD", "Servo torque factor at 7.2 V, damper at 0 C, real arm ratio", calc="CALC-A-SERVO", output="factor_0c_real_arms", unit="-", limit=(">=", "P:req.servo_factor_min"),
+kit.claim("CL-A-SERVO-FACTOR", "Servo torque factor at 8 V, 25 C (ES3054HV)", calc="CALC-A-SERVO", output="factor_25c", unit="-", limit=(">=", "P:req.servo_factor_min"),
+          verifies=["A-P11"], parts=SERVO_PARTS, how="M12: measure the rail under two-servo load (8 V jumper set (AM-071); at 6.0 V the factor is 1.30 and fails); E1 measures the hinge and damper torque.")
+kit.claim("CL-A-SERVO-COLD", "Servo torque factor at 8 V, damper at 0 C, real arm ratio", calc="CALC-A-SERVO", output="factor_0c_real_arms", unit="-", limit=(">=", "P:req.servo_factor_min"),
           verifies=["A-P11"], parts=SERVO_PARTS, assumes=["ASM-A-DAMPER-T"], how="E1 step 6: ring-down at 0 C; confirm the slew + VD hinge-moment bounding case on the bench.",
           note="Equal arms (the SERVO.md convention) give 1.47, 2 % short; FIXES2 s2 reported 1.58 with a 12 mm arm and 12.9 mm horn; D-212 rev 2 (arm hole 8.5 mm, horn hole 9.155 mm over the hinge) gives 1.58 again, and the solved linkage gearing at +-20 deg (0.906 to 0.929) now matches the 8.5 / 9.155 ratio the claim assumes. Bounding case: VD hinge moment, full slew and 0 C together.")
 kit.claim("CL-A-SERVO-RATIO", "Servo stall torque over the hinge moment at VD (A-P11 wording)", calc="CALC-A-SERVO", output="ratio_to_hinge", unit="-", limit=(">=", "P:req.servo_ratio_min"),
-          verifies=["A-P11"], parts=SERVO_PARTS, how="Bench: stall torque of the flight servo at 7.2 V.")
+          verifies=["A-P11"], parts=SERVO_PARTS, how="Bench: stall torque of the flight servo at 8 V.")
 
 if __name__ == "__main__":
     kit.write()

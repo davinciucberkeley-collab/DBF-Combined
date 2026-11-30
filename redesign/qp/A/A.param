@@ -5,9 +5,9 @@
 #   gains and hover limits below are tuned on that EST model, so every one is a bench-test starting value, not a result.
 # Derived from subsystems/flight-software/K09L.param R11 (names checked there against ArduPlane 4.7.x, SITL 4.7.3-beta1).
 #   A-specific changes are marked "A:". Lines kept from K09-L carry the K09-L lesson in the comment.
-# Source of A's numbers: redesign/qp/sizing_A/sizing_a.py (mass 1.23-1.37 kg, MN2212 KV780, 9545, 4S), review/QP-1/BOARD.md C1-C8.
-# Board-only lines (not in SITL): SERVO_BLH_BDMASK, SERVO_BLH_POLES. Board choice (Kakute or CoreWing, BOARD C6) is open:
-#   BATT_VOLT_MULT / BATT_AMP_PERVLT, SERIALn, GPS/INS offsets and RC maps below are the K09-L CoreWing values or "-" (omitted).
+# O4b basis (AM-071, 2026-11-30): 1.915 kg EST, SunnySky X2216 V3 880KV, APC 9x4.5MR, 4S RDQ 2800 mAh, Kakute H743-Wing (D-259), cruise 18 m/s (D-255), Vs 13.65 m/s (CLmax 0.75 EST, rho 1.20).
+#   Older comments below that name the MN2212, the Tattu 2300, 17 m/s or 1.50 kg are history; the value on each line is the O4b value. History: redesign/params/CHANGE-LOG.md.
+# Board-only lines (not in SITL): SERVO_BLH_BDMASK, SERVO_BLH_POLES. BATT_VOLT_MULT / BATT_AMP_PERVLT are the H743-Wing values (D-259); SERIALn and RC maps are confirmed at the FC0 bench step.
 # Frame: x aft, y right, z up in cruise. Hover copter frame: forward = belly, right = right wing, down = tail. Motor map as K09-L.
 
 # ---------------------------------------------------------------- 1 Frame: copter-motor tailsitter (K09-L unchanged)
@@ -30,15 +30,15 @@ SERVO2_FUNCTION,34
 SERVO3_FUNCTION,35
 SERVO4_FUNCTION,36
 # elevons (K09-L map). QP-4: the drawn elevon is y 0.04-0.34 m with +-20 deg stops (BOARD s1 item 3); SERVO5/6 MIN/MAX below are K09-L pulse values: set them so full travel = +-20 deg when the servo is calibrated (bench), and re-run SITL with the 20 deg stop
-# BUILD NOTE (SERVO.md, D6): elevon servo is the EMAX ES3054HV (6.0-8.4 V, 20.5 g). The Kakute servo BEC defaults to 5.3 V = below the servo's rating: SET THE FC SERVO RAIL JUMPER TO 7.2 V before the first power-up with servos fitted (Kakute F405 Wing Mini: 5.3 V default / 7.2 V selectable, 3 A).
+# BUILD NOTE (AM-071, audit M-2): elevon servo EMAX ES3054HV (6.0-8.4 V, 20.5 g). SET THE KAKUTE H743-WING Vx JUMPER TO 8 V before the servos are plugged in (6 V default, 8 V by jumper, 6 A;
+#   docs.holybro.com kakute-h743-wing overview, read 2026-11-29). The torque claims use 0.440 N m at 8 V (EST); at the 6 V default the torque factor is 1.31 < 1.5 (fails A-P11).
 SERVO5_FUNCTION,77
 SERVO6_FUNCTION,78
 # DShot600 on outputs 1-4 (needs the DShot ESC of BOARD C6)
 Q_M_PWM_TYPE,5
 # QP-4 (BOARD s3): 0 until the Kakute reads rpm from the SpeedyBee on the bench (M4). ArduPilot's DShot ESC page says bidirectional DShot is for BLHeli32 / AM32 ESCs, and stock BLHeli_S J-H-40 (this ESC's page) is not listed (FOLDIN s3); the wrong firmware can give unpredictable motor behaviour. Set 15 only after M4 passes (and with Bluejay if that is what M4 needs)
 SERVO_BLH_BDMASK,0
-# MN2212 = 12N14P = 14 poles (K09-L value 14 was for its own motor; A: 14 from the 12N14P winding, check the datasheet - not read)
-# 14 poles: MN2212 is 12N14P (page not read). Only used with bidirectional DShot rpm
+# 14 poles: X2216 is a 12N14P outrunner (EST: count the magnets on arrival). Only used with bidirectional DShot rpm
 SERVO_BLH_POLES,14
 SERVO_DSHOT_ESC,1
 SERVO5_REVERSED,1
@@ -55,7 +55,9 @@ MIXING_GAIN,0.65
 # A: spin cap 0.90, REQUIRED (D-183): APC 9x4.5MR uncapped full duty is 13.0 A (14.3 A one motor at 1.50 kg) vs the 13 A / 180 s rating; at 0.90 one motor is 12.1 A phase / 10.9 A bus (prop_a.py).
 #   SITL: with this cap the hover cases in wind never need more than the numbers in SITL-A.md; K09-L lesson: the motor has no burst rating
 # T-083: Q_M_SPIN_MAX 1.0: the X2216 needs no motor-current cap (one motor 20.1 A fresh vs the 24.9 A EST line); a 0.90 cap would cut the sag window to +4.6 % (no download, prop_a --sched at 1.912 kg). Was 0.90 (MN2212, A-P16).
-Q_M_SPIN_MAX,1.0
+# AM-071 (audit M-3): 0.94. One motor saturated on a fresh pack reaches 12,285 rpm (prop_a.py with the APC 12,000 rpm row extended at constant CT / CP, EST; was hidden by the table clamp) against the APC MR limit
+#   105,000 / 9 in = 11,667 rpm (apcprop.com rpm limits, read by the AM-070 audit 2026-11-29). 0.94 holds 11,667 even with no phase-lead resistance; sag T/W and the transition window stay in limits (claims).
+Q_M_SPIN_MAX,0.94
 # A: pack limit. sizing_a.py peak pack current 41 A (4 x 10.3 A table at 100 %); no limiter needed below that - EST
 Q_M_BAT_CURR_MAX,72
 Q_M_BAT_IDX,0
@@ -148,27 +150,30 @@ Q_TAILSIT_ANGLE,70
 Q_TAILSIT_ANG_VT,0
 Q_TAILSIT_THR_VT,55
 Q_TAILSIT_GSCMSK,1
-# A: disk loading 66 N/m2 = 6.7 kg/m2 (sizing_a.py; K09-L 10.6)
-Q_TAILSIT_DSKLD,6.7
-# Q-assist: OFF in angle and altitude (K09-L: assist adds no lift on the same motors and bypasses the 35 deg/s clamp); speed assist below 13 m/s
-Q_ASSIST_SPEED,13
+# AM-071 (m-1): disk loading 1.915 kg / (4 x pi x 0.1143^2 m2) = 11.7 kg/m2 (was 6.7 at 1.23 kg); inert while Q_TAILSIT_GSCMSK is 1
+Q_TAILSIT_DSKLD,11.7
+# Q-assist: OFF in angle and altitude (K09-L: assist adds no lift on the same motors and bypasses the 35 deg/s clamp); speed assist below 16 m/s
+# AM-071 (M-6, review N-3): 16 = 1.16 Vs (Vs 13.77 m/s at 1.915 kg), below AIRSPEED_MIN 17; was 13, below the stall speed
+Q_ASSIST_SPEED,16
 Q_ASSIST_ALT,0
 Q_ASSIST_ANGLE,0
 # failed transition: QRTL after 15 s (K09-L)
 Q_TRANS_FAIL,15
 Q_TRANS_FAIL_ACT,1
 
-# ---------------------------------------------------------------- 5 Fixed wing (A: cruise 17 m/s, Vs 11.76 / 12.19 m/s at 1.396 / 1.50 kg EST, MISSION.md s1; QP-3 SITL-FLIGHT.md)
+# ---------------------------------------------------------------- 5 Fixed wing (O4b: cruise 18 m/s (D-255), Vs 13.77 m/s at the predicted 1.915 kg EST (AM-071; CLmax 0.75, rho 1.20, S 0.22 m2); 1.3 Vs 17.9 m/s)
 # T-101 D-255 (AM-059): cruise 18 m/s (cuts the elevon cruise trim about 1 deg; with the pack at the aft end of its tray slot, CG 23.49 mm, pitch use 0.59 worst of the four C3 cases).
 #   Margin to the THR_MAX 68 ceiling shrinks: level speed at the ceiling 18.5-18.8 m/s (above); SITL A1 settled at 18.1-18.3 m/s (0.2-0.7 m/s headroom). Checked on the first cruise logs (duty, M8 / TP-11).
 AIRSPEED_CRUISE,18
-# integer parameter (14.5 read back as 14 in SITL). 1.3 x Vs = 14.3, so 15; K09-L kept MIN = cruise
-AIRSPEED_MIN,16
+# integer parameter (14.5 read back as 14 in SITL). AM-071 (M-6): 17 = 1.23 Vs at 1.915 kg (ArduPlane: about 20 % above the level stall speed = 16.5); above the 45 deg bank stall 16.4 m/s; was 16
+AIRSPEED_MIN,17
 # D-255: 20 (was 18 = the new cruise); below the maximum level speed is not required, VD 24 m/s (A-P13) bounds it
 AIRSPEED_MAX,20
-AIRSPEED_STALL,12.2
+# AM-071 (M-6, review N-3): 14.0 = Vs 13.77 m/s at the predicted 1.915 kg (CLmax 0.75 EST, rho 1.20, S 0.22) rounded up ~2 % (ArduPlane: slightly above the true stall speed); was 12.2 (1.50 kg)
+AIRSPEED_STALL,14.0
 # QP-3: servo-gain scaling speed = cruise (was 15, left from the 15 m/s draft). Not tested separately in SITL (FBWA / CRUISE flew stable at 17 m/s with the stock gains, elevon peak 8.6 deg)
-SCALING_SPEED,17
+# AM-071 (m-2): = cruise 18 (D-255); was 17
+SCALING_SPEED,18
 ROLL_LIMIT_DEG,45
 PTCH_LIM_MAX_DEG,20
 PTCH_LIM_MIN_DEG,-10
@@ -202,7 +207,8 @@ INS_GYRO_FILTER,60
 INS_HNTCH_ENABLE,1
 INS_HNTCH_MODE,1
 INS_HNTCH_REF,0.42
-INS_HNTCH_FREQ,105
+# AM-071 (m-7): hover 1P at 1.881 kg is 7,050 rpm = 117.5 Hz (prop_a.py, derate 0.93); base 115 Hz (was 105 Hz at the 1.50 kg gate); the throttle reference tracks it
+INS_HNTCH_FREQ,115
 INS_HNTCH_BW,40
 INS_HNTCH_HMNCS,3
 INS_LOG_BAT_MASK,1
@@ -210,11 +216,13 @@ INS_LOG_BAT_OPT,5
 
 # ---------------------------------------------------------------- 6 Battery and failsafes (K09-L lessons)
 BATT_MONITOR,4
+# AM-071 (audit C-1): the pack current must pass the FC sensor: pack -> XT90 -> FC BAT-IN, FC BAT-OUT -> ESC battery pads (cad electrical.py E-HRN-12 / E-HRN-15). Wired straight to the ESC the
+#   sensor reads about 0 A and BATT_LOW_MAH / BATT_CRT_MAH / Q_M_BAT_CURR_MAX never act.
 # D-259: Kakute H743-Wing built-in sensor scales 18.18 / 36.36 (https://docs.holybro.com/autopilot/kakute-h743-wing/power-monitor-and-scale.md, read 2026-11-24); were 11.05 / 64 (K09-L CoreWing values, A.param l.10).
 #   The Q_M_BAT_CURR_MAX 72 A limiter depends on this scale. Calibrate against a meter in TP-2 (current to >= 80 A).
 BATT_VOLT_MULT,18.18
 BATT_AMP_PERVLT,36.36
-# A: one Tattu 2300 mAh 4S 75C pack in flight (D-183b: the 2300, not the CNHL 3000; mission_gate_a.py: 24.5 Wh usable of 34.0 Wh). Two packs are bought, flown one at a time
+# O4b: one RDQ 2800 mAh 4S 100C pack in flight (T-083); two packs are bought, flown one at a time
 BATT_CAPACITY,2800
 # T-083: Q_M_BAT_CURR_MAX 72 A = XT90 90 A / 1.25 (A-P16); four X2216 V3 on the APC 9x4.5MR draw 73 A at full duty on a fresh pack (prop_a.py EST), so it binds only there (duty 0.993).
 # T-083: BATT_CAPACITY 2800 (O4b RDQ 2800 pack; was 2300 stale). BATT_LOW_MAH 790 = 2800 - 0.72 x 2800 (784, rounded up); BATT_CRT_MAH 420 = 345 x 2800 / 2300.
