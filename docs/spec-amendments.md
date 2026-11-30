@@ -692,3 +692,11 @@ Requirement IDs: R-VID-02, R-VID-03, R-REPO-08.
 ```text
 resume
 ```
+
+## AM-070 — 2026-11-29 — Independent design-defect audit (Fable)
+Relation: one independent audit of the concept A O4b design by a fresh agent on the Fable model (reviewer role, Agent Standard v0.2), looking for defects the earlier work and review rounds missed; findings verified before any are recorded as defects.
+Requirement IDs: R-GEN-01, R-PHY-10.
+
+```text
+Run an audit with a fable agent to check for any possible defects you missed in the design
+```
