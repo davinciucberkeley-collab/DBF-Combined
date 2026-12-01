@@ -16,7 +16,8 @@ the ledger and the spec are.
 
 - AM-077 done: all sims re-run on the D-262 aircraft (pitch use 0.43, landing 17.53 / 19.91 mm, hover peak 0.783, all PASS), stills and How-it-flies re-rendered.
 - AM-078 done (T-107 VERIFIED COMPLETE, D-264): reviewer audit of the build film (2 critical, 6 major, 6 minor) fixed; film re-rendered (19.1 min, 67 steps); GLB re-exported with E-HRN-13, collide_glb_a PASS; pose check 0 problems.
-- Open: commit + push redesign/v1 (this checkpoint's work); PR to main only if Dillon asks; Order 1 approval 1-4 Dec ($953.76, T-093); 13 FAIL claims as before (12 of D-237 + cruise TP-20).
+- AM-079: merged to main (PR #4). AM-080: READMEs, Explorer (status, sims, build guide, BOM, captions), weekly card and status page brought to D-264; DaVinci update BLOCKED: the token in .env returns 401 (expired); after Dillon makes a new one, run tools/davinci_import_a.py --sha <main sha> plus the per-part / lite STEP upload (docs/integration/DAVINCI.md s6, geometry changed in D-262).
+- Open: Order 1 approval 1-4 Dec ($953.76, T-093); 13 FAIL claims as before (12 of D-237 + cruise TP-20).
 
 ## (2026-11-30: T-106 VERIFIED COMPLETE; D-262 pushed; AM-075 / D-263 cruise shortfall carried as flight item TP-20; remaining from the list below: steps 6 (tell Dillon Order 1 figures: done in chat) and 7 (SITL re-run + film re-render, need Dillon's OK). AM-074: pause cancelled, run resumed 2026-11-30 03:00; steps 1-2 done: a_assembly 67 steps clean, run_all 13 fails, mass 1.918 kg, cruise 194.2 s) PAUSE CHECKPOINT — 2026-11-30 02:00 (Dillon: "reach a good stopping point for later resumption", AM-073; AM-001..AM-073 in force; supersedes the 2026-11-24 checkpoint below, whose steps 1-3 are done: videos, GLB colour, PR #2 merged into main 2026-11-25)
 

@@ -3,7 +3,14 @@
 **This is the current design** (J6 board, 2026-11-14, `../review/QP-1/BOARD.md`). K09-L failed the $2,000 limit
 (cheapest workable build about $2,577, `../review/CLOSURE-ROUND-2026-11-14/DESIGN-TO-COST.md`). The board then
 sized four concepts to equal depth and chose A. D-181 (quadplane B) was reversed the same day. B is the fallback.
-The lifeboat is D2, the ZOHD Altus VTOL kit, used if there is no tethered hover by 2027-02-15.
+The ZOHD Altus kit lifeboat (D2) was withdrawn on 2026-11-19 (AM-008): the aircraft is designed by Claude and built by the students.
+
+**Current status (2026-11-30, D-264).** Concept A continues as O4b: 4 x SunnySky X2216 880KV on APC 9x4.5MR, 4S 2,800 mAh pack with XT90, Kakute H743-Wing
+(battery current through its sensor, 8 V servo rail), glass wing skin, 1.918 kg `EST` (CAD 1,674.7 g), NP 38.2 mm, BOM $1,997.94 of $2,000.
+All 3-D gates pass (collide_a, collide_glb_a, a_assembly 67 steps); the AM-077 simulations all pass (elevon pitch use 0.43 / 0.60, landing 17.53 mm / 20 mm);
+13 strict claims FAIL (bench / tap tests, mass gate, cruise time TP-20). The build film was audited and re-rendered (AM-078). The section
+"The aircraft (baseline 2026-11-15)" below is kept as the record of the first baseline; the current numbers are in the root `CLAUDE.md`,
+`A/BOM-A.csv`, `A/BUILD-GUIDE-A.md` and `../params/CHANGE-LOG.md` (D-182 to D-264).
 
 User constraints (root `CLAUDE.md`):
 - $2,000 total, all bought new (tax, shipping, 2 packs, charger, radio, test gear, tools unless Jacobs lists them,
@@ -14,7 +21,7 @@ User constraints (root `CLAUDE.md`):
 - The CAD looks exactly like the physical aircraft: real shapes from vendor drawings, no stand-in disks or boxes (2026-11-15).
 - Limit exposed wiring: wires inside tubes, core channels or covers; every exposed length listed with its reason (2026-11-15).
 
-Everything else is derived by the team and written with its basis. Decisions D-182 to D-200 are logged in
+Everything else is derived by the team and written with its basis. Decisions D-182 to D-264 are logged in
 `../params/CHANGE-LOG.md`.
 
 ## The aircraft (baseline 2026-11-15)

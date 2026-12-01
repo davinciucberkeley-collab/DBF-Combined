@@ -15,7 +15,7 @@ SRC = os.path.join(HERE, "out", "wire_inventory.json")
 OUT = os.path.join(HERE, "out", "EXPOSED-WIRING.md")
 
 NAME = {
-    "E-HRN-01": ("XT60 mating link (connector pair)", "connector body, 3 mm; the XT60 pair is a field-disconnect item (D-199.2 #9)"),
+    "E-HRN-01": ("XT90 mating link (connector pair, D-262)", "connector body, 3 mm; the XT90 pair is a field-disconnect item (D-199.2 #9)"),
     "E-HRN-02": ("Phase leads, motor UR to ESC", "joint samples only where the bundle leaves a conduit / the raceway / the cover notch (D-199.2 #1)"),
     "E-HRN-03": ("Phase leads, motor UL to ESC", "same as E-HRN-02"),
     "E-HRN-04": ("Phase leads, motor LR to ESC", "same as E-HRN-02"),
