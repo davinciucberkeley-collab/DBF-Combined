@@ -772,3 +772,11 @@ Requirement IDs: R-GEN-01.
 ```text
 Yes, merge to main
 ```
+
+## AM-080 — 2026-11-30 — Bring README / GitHub, Explorer, weekly update and DaVinci up to date
+Relation: after the D-264 merge (AM-079), refresh the READMEs and GitHub main, the Explorer pages, the weekly-update card and the DaVinci "Concept A" project to the current design state (D-262 to D-264, AM-077 / AM-078).
+Requirement IDs: R-GEN-01, R-INT-04.
+
+```text
+Make sure the readme/github and the explorer are all up to date. Additionally, make sure these are logged in the weekly update and that the davinci project is also updated
+```

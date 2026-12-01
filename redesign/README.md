@@ -2,9 +2,9 @@
 
 **Concept A (O4b) is the current design** (D-182, re-sit D-219; status in the root `CLAUDE.md`). It is a scaled quad
 tailsitter VTOL: 0.90 m wing, four motors and APC 9x4.5MR props, one 4S 2,800 mAh pack, Kakute H743-Wing flight
-controller, glass wing skin. Predicted mass 1.881 kg `EST` (CAD basic 1,641 g); the mass gate is missed, so the physics
-checks govern. BOM $1,939.17 of $2,000 (`qp/A/bom_a.py`). As of 2026-11-23 the strict proof build has 14 claims
-that FAIL (the list is in `CLAUDE.md` and `qp/A/proofs/run_all.py`). Nothing is bought, built or flown yet.
+controller, glass wing skin. Predicted mass 1.918 kg `EST` (CAD basic 1,675 g, D-262); the mass gate is missed, so the physics
+checks govern. BOM $1,997.94 of $2,000 (`qp/A/bom_a.py`). As of 2026-11-30 the strict proof build has 13 claims
+that FAIL (the list is in `CLAUDE.md` and `qp/A/proofs/run_all.py`); the AM-077 simulations all pass (D-264). Nothing is bought, built or flown yet.
 
 Design workspace and status: [qp/README.md](qp/README.md). Decisions: [params/CHANGE-LOG.md](params/CHANGE-LOG.md).
 
