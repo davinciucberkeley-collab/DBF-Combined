@@ -800,3 +800,11 @@ Requirement IDs: R-GEN-01.
 ```text
 Merge redesign/v1 to main
 ```
+
+## AM-083 — 2026-11-30 — Publish the final STEP file of the build on GitHub
+Relation: a teammate asked where the final STEP file of the build is; put the whole-aircraft STEP (and the per-part STEPs) of the current design (D-264) in the repository with an easy link from the README.
+Requirement IDs: R-GEN-01, R-INT-04.
+
+```text
+One of my teammates asked for me to share the location of the final step file for the build, so can you make that available in the github for easy access?
+```
