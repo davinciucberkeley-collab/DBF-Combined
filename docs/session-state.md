@@ -12,6 +12,13 @@ the ledger and the spec are.
 7. This file. 8. Active task + unfinished deps. 9. Compare plan vs requirements (`python -I tools/ledger_audit.py`).
 10. Note any lost/changed instruction under "Reconciliation" below. 11. Resume "Next action".
 
+## CHECKPOINT — 2026-12-01 midday (AM-086 / AM-087 unattended run; AM-001..AM-087 in force; supersedes the checkpoints below)
+
+- Done: wing core restored in every CAD output (D-266: core drawn inside the skin, fairings trimmed to the skin, I2C drop-slot clearance); final gates on 559a54f8: collide_a PASS, a_assembly 67 / 129 / 0 blocked, collide_glb_a 0 / 0 / 0; GLB re-exported; STEPs rebuilt (cad/step/, uncommitted at writing); NP re-based to 47 mm EST from two cited sources (D-265; pitch use 0.71, T-109 IN PROGRESS; the 28 mm tray extension was tried and reverted, strap crossed the LE); flutter, gain margins, arm FEA at the current masses / loads; Explorer Structures / Sims / Status, READMEs, CLAUDE.md updated; run_all 14 strict FAIL; reviewer docs/audits/2026-12-01-review-AM084.md (3 blocking stale-text items fixed, non-blocking addressed).
+- External: DaVinci branch concept-a-snapshot-559a54f8 (data done; geometry upload resume running); dbf-hangar PR #15 re-import from 559a54f8 running (then claims, validate, baseline, push).
+- Running: build film re-render (render_build.log); then publish_assets, cache tags, commit, PR to main.
+- Open after this run: T-109 (pitch use at the cited NP: re-routed straps / controls / elevon authority; NP measured on first flights); hub FEA at the new loads; T-108 to VERIFIED after the film and a re-check of the review items.
+
 ## PAUSE CHECKPOINT — 2026-12-01 (AM-085; AM-001..AM-085 in force; supersedes the checkpoints below)
 
 Work in progress: T-108 (AM-084). Main = PR #6/#7 state (STEP files published, but they and the GLB have the core defect below).

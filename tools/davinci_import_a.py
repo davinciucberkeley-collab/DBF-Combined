@@ -54,7 +54,7 @@ def call(name, method, path, body=None):
             out = {"raw": "unreadable"}
     err = ""
     if isinstance(out, dict) and out.get("error"):
-        err = out["error"].get("code", "") + " " + json.dumps(out["error"].get("details", out["error"].get("message", "")))[:500]
+        err = str(out["error"].get("code", "")) + " " + json.dumps(out["error"].get("details", out["error"].get("message", "")))[:500]
     LOG.append({"step": name, "http": code, "err": err})
     print(f"{name:<28} {method:<6} HTTP {code} {err[:300]}")
     return code, out

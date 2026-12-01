@@ -34,7 +34,12 @@ def main():
         st = M.write_step(V, F, pid, path)
         cl = [Fc for Fc in M.components(V, F) if M.is_closed(Fc)]
         vol_mesh = sum(abs(M.solid_volume(V, Fc)) for Fc in cl) if cl else None
-        nv, ns, bb, mass = gm_check(path)
+        try:
+            nv, ns, bb, mass = gm_check(path)
+        except Exception as e:                   # AM-084: the planar-face merge can leave a wire gmsh cannot read (restored wing core): write plain triangles
+            print('merge failed for', pid, '(', e, '): rewriting without the planar merge', flush=True)
+            st = M.write_step(V, F, pid, path, merge=False)
+            nv, ns, bb, mass = gm_check(path)
         gb = m["glb_bbox"]
         bbe = max(abs(bb[i][j] - gb[i][j]) for i in range(3) for j in range(2))
         ve = (abs(mass - vol_mesh) / vol_mesh * 100) if (mass is not None and vol_mesh and len(cl) == st["bodies"]) else None

@@ -2,7 +2,7 @@
 window.PROOF_GRAPH = {
  "schema": "proofs/1",
  "meta": {
-  "generated": "2026-12-01 15:14 UTC",
+  "generated": "2026-12-01 17:32 UTC",
   "dataset": "concept-a",
   "ok": false,
   "errors": [
@@ -41,12 +41,12 @@ window.PROOF_GRAPH = {
     "test": 16,
     "calculation": 89,
     "claim": 110,
-    "parameter": 217,
+    "parameter": 218,
     "part": 65
    },
    "by_status": {
     "CHECKED": 315,
-    "UNVERIFIED": 237,
+    "UNVERIFIED": 238,
     "PROPOSED": 20
    },
    "fails": 20
@@ -1586,11 +1586,11 @@ window.PROOF_GRAPH = {
    },
    "outputs": {
     "shift_mm": 1.6122483101249196,
-    "fwd_mm": 21.764224209998325,
-    "aft_mm": 24.343821506198196
+    "fwd_mm": 21.758246948670788,
+    "aft_mm": 24.33784424487066
    },
    "input_values": {
-    "cg": 22.731573196073278,
+    "cg": 22.72559593474574,
     "pack": 270.0,
     "trim": 10.0,
     "trim_fwd": 6.0,
@@ -1620,11 +1620,11 @@ window.PROOF_GRAPH = {
     "ASM-A-NP"
    ],
    "outputs": {
-    "sm_pct": 9.905480328133356
+    "sm_pct": 9.907920026634391
    },
    "input_values": {
     "np": 47.0,
-    "cg": 22.731573196073278,
+    "cg": 22.72559593474574,
     "c": 245.0
    },
    "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
@@ -1642,10 +1642,10 @@ window.PROOF_GRAPH = {
     "v": "P:mass.cg_x_mm"
    },
    "outputs": {
-    "v": 22.731573196073278
+    "v": 22.72559593474574
    },
    "input_values": {
-    "v": 22.731573196073278
+    "v": 22.72559593474574
    },
    "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
    "status": "CHECKED",
@@ -1673,10 +1673,10 @@ window.PROOF_GRAPH = {
     "WNG-002"
    ],
    "how": "CG breadboard (M5): hang the built aircraft, weigh on two knife edges; trim the pack +-10 mm.",
-   "value": 22.731573196073278,
+   "value": 22.72559593474574,
    "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
    "status": "CHECKED",
-   "margin": 0.19639858926701462,
+   "margin": 0.1960839965655653,
    "importance": 1
   },
   {
@@ -1690,10 +1690,10 @@ window.PROOF_GRAPH = {
     "v": "P:mass.cg_x_mm"
    },
    "outputs": {
-    "v": 22.731573196073278
+    "v": 22.72559593474574
    },
    "input_values": {
-    "v": 22.731573196073278
+    "v": 22.72559593474574
    },
    "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
    "status": "CHECKED",
@@ -1719,10 +1719,10 @@ window.PROOF_GRAPH = {
     "CGE-008"
    ],
    "how": "CG breadboard (M5); band 19-25.5 mm, hard aft limit 25.9 mm = NP 38.2 - 5 % chord (AM-071; was 19-26 / 28.5 with NP 40.7).",
-   "value": 22.731573196073278,
+   "value": 22.72559593474574,
    "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
    "status": "CHECKED",
-   "margin": 0.27490994589877904,
+   "margin": 0.27510060814208165,
    "importance": 1
   },
   {
@@ -1745,10 +1745,10 @@ window.PROOF_GRAPH = {
     "CGE-008"
    ],
    "how": "Slide the pack to the aft slot stop and re-measure CG (M5).",
-   "value": 24.343821506198196,
+   "value": 24.33784424487066,
    "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
    "status": "CHECKED",
-   "margin": 0.23326546437171036,
+   "margin": 0.23345372457100286,
    "importance": 1
   },
   {
@@ -1771,10 +1771,10 @@ window.PROOF_GRAPH = {
     "CGE-008"
    ],
    "how": "Slide the pack to the forward slot stop and re-measure CG (M5).",
-   "value": 21.764224209998325,
+   "value": 21.758246948670788,
    "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
    "status": "CHECKED",
-   "margin": 0.14548548473675393,
+   "margin": 0.14517089203530462,
    "importance": 1
   },
   {
@@ -1799,7 +1799,7 @@ window.PROOF_GRAPH = {
    "assumes": [
     "ASM-A-NP"
    ],
-   "value": 9.905480328133356,
+   "value": 9.907920026634391,
    "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
    "reasons": [
     "uses ASM-A-NP, which is UNVERIFIED (assumption marked UNVERIFIED by its author)",
@@ -1807,7 +1807,7 @@ window.PROOF_GRAPH = {
     "uses ASM-A-NP, which is UNVERIFIED (assumption marked UNVERIFIED by its author)"
    ],
    "status": "UNVERIFIED",
-   "margin": 0.9810960656266712,
+   "margin": 0.9815840053268783,
    "importance": 1
   },
   {
@@ -3701,7 +3701,8 @@ window.PROOF_GRAPH = {
    "value": 0.71,
    "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
    "reasons": [
-    "FAILS: margin -18.3% (0.71 vs <= 0.6)"
+    "FAILS: margin -18.3% (0.71 vs <= 0.6)",
+    "uses P:sim.pitch_use_15_worst, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: D-265 (AM-084): at the cited NP 47 mm with the pack at the existing aft stop (CG 24.16 mm, 1.918 kg): T074 0.71 / 0.70, Z5 0.70; cruise gust RQ4 touches the 20 deg stop 0.4 s (AM084_data/NP_BRACKET_RESULTS.md). Was 0.43 at NP 38.2 (AM-077). Open: T-109)"
    ],
    "status": "UNVERIFIED",
    "margin": -0.18333333333333332,
@@ -8660,7 +8661,7 @@ window.PROOF_GRAPH = {
    "type": "parameter",
    "title": "mass.cg_x_mm",
    "file": "redesign/qp/A/params-A.json",
-   "value": 22.731573196073278,
+   "value": 22.72559593474574,
    "unit": "mm",
    "source": "SRC-A-CADMASS",
    "note": "cad_mass.json cg_x_m, aft of the wing leading edge",
@@ -9396,8 +9397,23 @@ window.PROOF_GRAPH = {
    "unit": "-",
    "source": "SRC-A-AR017",
    "note": "D-265 (AM-084): at the cited NP 47 mm with the pack at the existing aft stop (CG 24.16 mm, 1.918 kg): T074 0.71 / 0.70, Z5 0.70; cruise gust RQ4 touches the 20 deg stop 0.4 s (AM084_data/NP_BRACKET_RESULTS.md). Was 0.43 at NP 38.2 (AM-077). Open: T-109",
-   "status": "CHECKED",
+   "reasons": [
+    "marked UNVERIFIED in redesign/qp/A/params-A.json: D-265 (AM-084): at the cited NP 47 mm with the pack at the existing aft stop (CG 24.16 mm, 1.918 kg): T074 0.71 / 0.70, Z5 0.70; cruise gust RQ4 touches the 20 deg stop 0.4 s (AM084_data/NP_BRACKET_RESULTS.md). Was 0.43 at NP 38.2 (AM-077). Open: T-109"
+   ],
+   "status": "UNVERIFIED",
    "importance": 1
+  },
+  {
+   "id": "P:sim.elevon_stop_deg",
+   "type": "parameter",
+   "title": "sim.elevon_stop_deg",
+   "file": "redesign/qp/A/params-A.json",
+   "value": 20.0,
+   "unit": "deg",
+   "source": "SRC-A-FIXES2",
+   "note": "FIXES2 s3.1: control authority 20 deg (stop 21 deg)",
+   "status": "CHECKED",
+   "importance": 0
   },
   {
    "id": "P:sim.lean_belly_5ms_deg",
@@ -17375,6 +17391,11 @@ window.PROOF_GRAPH = {
   {
    "source": "SRC-A-AR017",
    "target": "P:sim.pitch_use_15_worst",
+   "type": "cites"
+  },
+  {
+   "source": "SRC-A-FIXES2",
+   "target": "P:sim.elevon_stop_deg",
    "type": "cites"
   },
   {

@@ -204,11 +204,11 @@
    },
    "outputs": {
     "shift_mm": 1.6122483101249196,
-    "fwd_mm": 21.764224209998325,
-    "aft_mm": 24.343821506198196
+    "fwd_mm": 21.758246948670788,
+    "aft_mm": 24.33784424487066
    },
    "input_values": {
-    "cg": 22.731573196073278,
+    "cg": 22.72559593474574,
     "pack": 270.0,
     "trim": 10.0,
     "trim_fwd": 6.0,
@@ -235,11 +235,11 @@
     "ASM-A-NP"
    ],
    "outputs": {
-    "sm_pct": 9.905480328133356
+    "sm_pct": 9.907920026634391
    },
    "input_values": {
     "np": 47.0,
-    "cg": 22.731573196073278,
+    "cg": 22.72559593474574,
     "c": 245.0
    }
   },
@@ -254,10 +254,10 @@
     "v": "P:mass.cg_x_mm"
    },
    "outputs": {
-    "v": 22.731573196073278
+    "v": 22.72559593474574
    },
    "input_values": {
-    "v": 22.731573196073278
+    "v": 22.72559593474574
    }
   },
   {
@@ -281,7 +281,7 @@
     "WNG-002"
    ],
    "how": "CG breadboard (M5): hang the built aircraft, weigh on two knife edges; trim the pack +-10 mm.",
-   "value": 22.731573196073278
+   "value": 22.72559593474574
   },
   {
    "id": "CALC-A-CG-HI-READ",
@@ -294,10 +294,10 @@
     "v": "P:mass.cg_x_mm"
    },
    "outputs": {
-    "v": 22.731573196073278
+    "v": 22.72559593474574
    },
    "input_values": {
-    "v": 22.731573196073278
+    "v": 22.72559593474574
    }
   },
   {
@@ -319,7 +319,7 @@
     "CGE-008"
    ],
    "how": "CG breadboard (M5); band 19-25.5 mm, hard aft limit 25.9 mm = NP 38.2 - 5 % chord (AM-071; was 19-26 / 28.5 with NP 40.7).",
-   "value": 22.731573196073278
+   "value": 22.72559593474574
   },
   {
    "id": "CL-A-CG-TRIM-AFT",
@@ -340,7 +340,7 @@
     "CGE-008"
    ],
    "how": "Slide the pack to the aft slot stop and re-measure CG (M5).",
-   "value": 24.343821506198196
+   "value": 24.33784424487066
   },
   {
    "id": "CL-A-CG-TRIM-FWD",
@@ -361,7 +361,7 @@
     "CGE-008"
    ],
    "how": "Slide the pack to the forward slot stop and re-measure CG (M5).",
-   "value": 21.764224209998325
+   "value": 21.758246948670788
   },
   {
    "id": "CL-A-SM",
@@ -384,7 +384,7 @@
    "assumes": [
     "ASM-A-NP"
    ],
-   "value": 9.905480328133356
+   "value": 9.907920026634391
   },
   {
    "id": "CALC-A-CG-LATERAL-READ",

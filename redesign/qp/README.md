@@ -5,10 +5,10 @@
 sized four concepts to equal depth and chose A. D-181 (quadplane B) was reversed the same day. B is the fallback.
 The ZOHD Altus kit lifeboat (D2) was withdrawn on 2026-11-19 (AM-008): the aircraft is designed by Claude and built by the students.
 
-**Current status (2026-11-30, D-264).** Concept A continues as O4b: 4 x SunnySky X2216 880KV on APC 9x4.5MR, 4S 2,800 mAh pack with XT90, Kakute H743-Wing
-(battery current through its sensor, 8 V servo rail), glass wing skin, 1.918 kg `EST` (CAD 1,674.7 g), NP 38.2 mm, BOM $1,997.94 of $2,000.
-All 3-D gates pass (collide_a, collide_glb_a, a_assembly 67 steps); the AM-077 simulations all pass (elevon pitch use 0.43 / 0.60, landing 17.53 mm / 20 mm);
-13 strict claims FAIL (bench / tap tests, mass gate, cruise time TP-20). The build film was audited and re-rendered (AM-078). The section
+**Current status (2026-12-01, D-266).** Concept A continues as O4b: 4 x SunnySky X2216 880KV on APC 9x4.5MR, 4S 2,800 mAh pack with XT90, Kakute H743-Wing
+(battery current through its sensor, 8 V servo rail), glass wing skin, 1.918 kg `EST` (CAD 1,674.7 g), NP 47 mm `EST` (D-265; was 38.2), BOM $1,997.94 of $2,000.
+All 3-D gates pass (collide_a, collide_glb_a, a_assembly 67 steps); the AM-077 simulations passed at the old NP (landing 17.53 mm / 20 mm); elevon pitch use is 0.71 / 0.60 at the cited NP (D-265, T-109);
+14 strict claims FAIL (bench / tap tests, mass gate, cruise time TP-20, elevon pitch use T-109). The build film was audited and re-rendered (AM-078). The section
 "The aircraft (baseline 2026-11-15)" below is kept as the record of the first baseline; the current numbers are in the root `CLAUDE.md`,
 `A/BOM-A.csv`, `A/BUILD-GUIDE-A.md` and `../params/CHANGE-LOG.md` (D-182 to D-264).
 

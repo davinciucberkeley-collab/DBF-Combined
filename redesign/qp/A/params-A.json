@@ -413,7 +413,7 @@
    "note": "D-205: forward pack travel 6 mm (D-202: 1 mm; D-199: 6 mm; D-196: 8 mm) (tray front lip 2 mm aft); cad_mass.json trim_fwd_m"
   },
   "cg_x_mm": {
-   "value": 22.731573196073278,
+   "value": 22.72559593474574,
    "unit": "mm",
    "source": "SRC-A-CADMASS",
    "note": "cad_mass.json cg_x_m, aft of the wing leading edge"
@@ -808,7 +808,14 @@
    "value": 0.71,
    "unit": "-",
    "source": "SRC-A-AR017",
-   "note": "D-265 (AM-084): at the cited NP 47 mm with the pack at the existing aft stop (CG 24.16 mm, 1.918 kg): T074 0.71 / 0.70, Z5 0.70; cruise gust RQ4 touches the 20 deg stop 0.4 s (AM084_data/NP_BRACKET_RESULTS.md). Was 0.43 at NP 38.2 (AM-077). Open: T-109"
+   "note": "D-265 (AM-084): at the cited NP 47 mm with the pack at the existing aft stop (CG 24.16 mm, 1.918 kg): T074 0.71 / 0.70, Z5 0.70; cruise gust RQ4 touches the 20 deg stop 0.4 s (AM084_data/NP_BRACKET_RESULTS.md). Was 0.43 at NP 38.2 (AM-077). Open: T-109",
+   "status": "UNVERIFIED"
+  },
+  "elevon_stop_deg": {
+   "value": 20.0,
+   "unit": "deg",
+   "source": "SRC-A-FIXES2",
+   "note": "FIXES2 s3.1: control authority 20 deg (stop 21 deg)"
   },
   "lean_belly_5ms_deg": {
    "value": 28.3,
