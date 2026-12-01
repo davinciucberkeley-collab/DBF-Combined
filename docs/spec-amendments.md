@@ -840,3 +840,11 @@ Requirement IDs: R-GEN-01.
 ```text
 Okay, I will be away for at least 7 hours so consult the conductor with questions
 ```
+
+## AM-088 — 2026-12-01 — Merge PR #8 (redesign/v1) into main
+Relation: approves merging the AM-084 / D-265 / D-266 work on redesign/v1 into main through PR #8 (merge commit, no force push).
+Requirement IDs: R-GEN-01.
+
+```text
+Yes, merge to main
+```
