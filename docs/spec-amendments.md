@@ -764,3 +764,11 @@ Requirement IDs: R-VID-02, R-VID-03.
 ```text
 Also, have an agent audit the build film to make sure every step is shown, would pass a physics/collisions simulator, and is easy to follow for students and shows the appropriate tools/steps
 ```
+
+## AM-079 — 2026-11-30 — Merge redesign/v1 (D-264) into main
+Relation: merge the AM-077 / AM-078 work (D-264, T-107) into main by pull request, as AM-076 did for D-262 / D-263.
+Requirement IDs: R-GEN-01.
+
+```text
+Yes, merge to main
+```
