@@ -1,7 +1,7 @@
 {
  "schema": "proofs/1",
  "meta": {
-  "generated": "2026-11-30 21:38 UTC",
+  "generated": "2026-11-30 22:05 UTC",
   "dataset": "concept-a",
   "ok": false,
   "errors": [
@@ -3474,10 +3474,10 @@
     "v": "P:sim.cn_beta"
    },
    "outputs": {
-    "v": 0.209
+    "v": 0.208
    },
    "input_values": {
-    "v": 0.209
+    "v": 0.208
    },
    "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
    "status": "CHECKED",
@@ -3504,13 +3504,13 @@
     "WNG-001"
    ],
    "how": "First cruise sorties: rudderless sideslip is not commanded on a flying wing; read the yaw response to the TP-19 roll doublets (Dutch roll period about 0.67 s, damping 0.15 EST) from the IMU log.",
-   "value": 0.209,
+   "value": 0.208,
    "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
    "reasons": [
-    "uses P:sim.cn_beta, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: D-260 (AM-065): sitl/latdir_a.py at 18 m/s, CG 23.49 mm: fins from a_aero.airframe central differences 0.233 (the model has no wing Cn_beta), propeller estimate -0.024 (kp 0.3 per rad on disc area, 4 discs 0.10 m ahead of the CG; kp 0-0.6 gives 0.233-0.185); output mechanism/out/T101_data/latdir_a_18.json)"
+    "uses P:sim.cn_beta, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: AM-077: latdir_a.py 18 m/s, CG 24.16 mm, 1.918 kg: 0.208 (fins 0.233, props -0.025); spiral time to double 2.77 s (mechanism/out/AM077_data/latdir_am077.txt). Before: D-260 (AM-065): sitl/latdir_a.py at 18 m/s, CG 23.49 mm: fins from a_aero.airframe central differences 0.233 (the model has no wing Cn_beta), propeller estimate -0.024 (kp 0.3 per rad on disc area, 4 discs 0.10 m ahead of the CG; kp 0-0.6 gives 0.233-0.185); output mechanism/out/T101_data/latdir_a_18.json)"
    ],
    "status": "UNVERIFIED",
-   "margin": 5.966666666666667,
+   "margin": 5.933333333333334,
    "importance": 1
   },
   {
@@ -3666,10 +3666,10 @@
     "v": "P:sim.pitch_use_15_worst"
    },
    "outputs": {
-    "v": 0.59
+    "v": 0.43
    },
    "input_values": {
-    "v": 0.59
+    "v": 0.43
    },
    "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
    "status": "CHECKED",
@@ -3695,13 +3695,13 @@
     "WNG-006-L"
    ],
    "how": "D-245: the standing line is 0.60 of 15 deg (SITL-FLIGHT.md l.25), worst C3 case 0.651 (0.554 / 0.571 / 0.651 / 0.605, AR-017) against 0.60, so FAIL, open pending the reserve derivation (D-251); the old 0.69-0.79 was the T-097 baseline (AR-015) before C3 controls (AR-010 item 5). Fix path is the ladder from rung 1 (controls: lower the entry pitch-rate demand), then a SITL rerun; a 20 deg basis is not used (no A-specific roll / gust reserve derivation; review round 10 98-4). First transition flight logs the elevon commands.",
-   "value": 0.59,
+   "value": 0.43,
    "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
    "reasons": [
-    "uses P:sim.pitch_use_15_worst, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: D-255 (T-101, AM-059): A1 configuration (C3 controls + pack at the aft slot end, CG 23.49 mm + cruise 18 m/s + RLL2SRV_RMAX 45 / TCONST 0.9): worst of Z5 0.53 / Z5_lua 0.54 / T074 0.59 / T074_lua 0.56 (mechanism/out/T101_data/sitl_batch_A1sum.txt; one sample each, repeat scatter 0.01-0.03); before: AR-017 worst C3 case 0.651 (T-074 without Lua) of 0.554 / 0.571 / 0.651 / 0.605 (T101_results.json); the old 0.69-0.79 was the T-097 baseline (AR-015) before C3 controls; open pending the reserve derivation (D-251))"
+    "uses P:sim.pitch_use_15_worst, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: AM-077 (2026-11-30): re-run on the D-262 aircraft (1.918 kg, flying CG 24.16 mm, NP 38.2 mm, Rm 0.106, Q_M_SPIN_MAX 0.94): Z5 0.41 / T074 0.43 (runs AM077_Z5, AM077_T074; mechanism/out/AM077_data/AM077_summary.md). Before: D-255 (T-101, AM-059): A1 configuration (C3 controls + pack at the aft slot end, CG 23.49 mm + cruise 18 m/s + RLL2SRV_RMAX 45 / TCONST 0.9): worst of Z5 0.53 / Z5_lua 0.54 / T074 0.59 / T074_lua 0.56 (mechanism/out/T101_data/sitl_batch_A1sum.txt; one sample each, repeat scatter 0.01-0.03); before: AR-017 worst C3 case 0.651 (T-074 without Lua) of 0.554 / 0.571 / 0.651 / 0.605 (T101_results.json); the old 0.69-0.79 was the T-097 baseline (AR-015) before C3 controls; open pending the reserve derivation (D-251))"
    ],
    "status": "UNVERIFIED",
-   "margin": 0.016666666666666684,
+   "margin": 0.2833333333333333,
    "importance": 1
   },
   {
@@ -5046,10 +5046,10 @@
     "v": "P:struct.landing_stroke_mm"
    },
    "outputs": {
-    "v": 17.2
+    "v": 17.53
    },
    "input_values": {
-    "v": 17.2
+    "v": 17.53
    },
    "defined_in": "redesign/qp/A/proofs/claims.a2_struct.json",
    "status": "CHECKED",
@@ -5081,10 +5081,10 @@
     "GER-002-LL"
    ],
    "how": "TP-3 drop test of the feet at 1.2 m/s on the built aircraft, with the foam plateau and damping measured; 20 mm available. PASS (17.2 mm) holds only inside the accepted foam region Fp 37.5-39.0 N and zeta 0.02-0.05 (AR-016, D-243); outside it the stroke bottoms (20.2-20.6 mm, FAIL).",
-   "value": 17.2,
+   "value": 17.53,
    "defined_in": "redesign/qp/A/proofs/claims.a2_struct.json",
    "status": "CHECKED",
-   "margin": 0.14000000000000004,
+   "margin": 0.12349999999999994,
    "importance": 1
   },
   {
@@ -9391,12 +9391,12 @@
    "type": "parameter",
    "title": "sim.pitch_use_15_worst",
    "file": "redesign/qp/A/params-A.json",
-   "value": 0.59,
+   "value": 0.43,
    "unit": "-",
    "source": "SRC-A-AR017",
-   "note": "D-255 (T-101, AM-059): A1 configuration (C3 controls + pack at the aft slot end, CG 23.49 mm + cruise 18 m/s + RLL2SRV_RMAX 45 / TCONST 0.9): worst of Z5 0.53 / Z5_lua 0.54 / T074 0.59 / T074_lua 0.56 (mechanism/out/T101_data/sitl_batch_A1sum.txt; one sample each, repeat scatter 0.01-0.03); before: AR-017 worst C3 case 0.651 (T-074 without Lua) of 0.554 / 0.571 / 0.651 / 0.605 (T101_results.json); the old 0.69-0.79 was the T-097 baseline (AR-015) before C3 controls; open pending the reserve derivation (D-251)",
+   "note": "AM-077 (2026-11-30): re-run on the D-262 aircraft (1.918 kg, flying CG 24.16 mm, NP 38.2 mm, Rm 0.106, Q_M_SPIN_MAX 0.94): Z5 0.41 / T074 0.43 (runs AM077_Z5, AM077_T074; mechanism/out/AM077_data/AM077_summary.md). Before: D-255 (T-101, AM-059): A1 configuration (C3 controls + pack at the aft slot end, CG 23.49 mm + cruise 18 m/s + RLL2SRV_RMAX 45 / TCONST 0.9): worst of Z5 0.53 / Z5_lua 0.54 / T074 0.59 / T074_lua 0.56 (mechanism/out/T101_data/sitl_batch_A1sum.txt; one sample each, repeat scatter 0.01-0.03); before: AR-017 worst C3 case 0.651 (T-074 without Lua) of 0.554 / 0.571 / 0.651 / 0.605 (T101_results.json); the old 0.69-0.79 was the T-097 baseline (AR-015) before C3 controls; open pending the reserve derivation (D-251)",
    "reasons": [
-    "marked UNVERIFIED in redesign/qp/A/params-A.json: D-255 (T-101, AM-059): A1 configuration (C3 controls + pack at the aft slot end, CG 23.49 mm + cruise 18 m/s + RLL2SRV_RMAX 45 / TCONST 0.9): worst of Z5 0.53 / Z5_lua 0.54 / T074 0.59 / T074_lua 0.56 (mechanism/out/T101_data/sitl_batch_A1sum.txt; one sample each, repeat scatter 0.01-0.03); before: AR-017 worst C3 case 0.651 (T-074 without Lua) of 0.554 / 0.571 / 0.651 / 0.605 (T101_results.json); the old 0.69-0.79 was the T-097 baseline (AR-015) before C3 controls; open pending the reserve derivation (D-251)"
+    "marked UNVERIFIED in redesign/qp/A/params-A.json: AM-077 (2026-11-30): re-run on the D-262 aircraft (1.918 kg, flying CG 24.16 mm, NP 38.2 mm, Rm 0.106, Q_M_SPIN_MAX 0.94): Z5 0.41 / T074 0.43 (runs AM077_Z5, AM077_T074; mechanism/out/AM077_data/AM077_summary.md). Before: D-255 (T-101, AM-059): A1 configuration (C3 controls + pack at the aft slot end, CG 23.49 mm + cruise 18 m/s + RLL2SRV_RMAX 45 / TCONST 0.9): worst of Z5 0.53 / Z5_lua 0.54 / T074 0.59 / T074_lua 0.56 (mechanism/out/T101_data/sitl_batch_A1sum.txt; one sample each, repeat scatter 0.01-0.03); before: AR-017 worst C3 case 0.651 (T-074 without Lua) of 0.554 / 0.571 / 0.651 / 0.605 (T101_results.json); the old 0.69-0.79 was the T-097 baseline (AR-015) before C3 controls; open pending the reserve derivation (D-251)"
    ],
    "status": "UNVERIFIED",
    "importance": 1
@@ -9421,7 +9421,7 @@
    "value": 28.3,
    "unit": "deg",
    "source": "SRC-A-D195SITL",
-   "note": "D-258 (AM-062): belly into wind, 5 m/s mean + 1 m/s turbulence, 1.881 kg, CG 23.49 mm, arm 1.2, cant 17, X2216 hover thrust model on the worst pack (run AP8_belly5, mechanism/out/T101_data/sitl_batch_AP8.txt); was 31.5 (SITL.md s70, MN2212 era)",
+   "note": "AM-077: AM077_belly5 at 1.918 kg, CG 24.16 mm: 28.3 deg (unchanged). Before: D-258 (AM-062): belly into wind, 5 m/s mean + 1 m/s turbulence, 1.881 kg, CG 23.49 mm, arm 1.2, cant 17, X2216 hover thrust model on the worst pack (run AP8_belly5, mechanism/out/T101_data/sitl_batch_AP8.txt); was 31.5 (SITL.md s70, MN2212 era)",
    "status": "CHECKED",
    "importance": 1
   },
@@ -9433,7 +9433,7 @@
    "value": 0.0,
    "unit": "s",
    "source": "SRC-A-D195SITL",
-   "note": "D-258 (AM-062): seven D-195 cases re-run (4 m/s mean, turbulence 1.0 m/s, from 60-90 deg, seeds 1-3, arm 1.2, cant 17) at 1.881 kg, CG 23.49 mm, X2216 + APC 9x4.5MR hover thrust (a_plant x2216_hover, prop_a.full at 14.92 V rest x 0.93 derate x 0.97 hot; below duty 0.5 thrust ~ duty^2 EST): longest time >= 0.85 is 0 s in all seven, peak output 0.738-0.761 (runs AP8_h60/h60s2/h60s3/h70/h70s2/h80/h90); was 0.20 s at 1.455 kg with the MN2212 table (D-195)",
+   "note": "AM-077: the seven AM077_h* runs at 1.918 kg, CG 24.16 mm, Rm 0.106: 0 s >= 0.85 in all, peak 0.757-0.783. Before: D-258 (AM-062): seven D-195 cases re-run (4 m/s mean, turbulence 1.0 m/s, from 60-90 deg, seeds 1-3, arm 1.2, cant 17) at 1.881 kg, CG 23.49 mm, X2216 + APC 9x4.5MR hover thrust (a_plant x2216_hover, prop_a.full at 14.92 V rest x 0.93 derate x 0.97 hot; below duty 0.5 thrust ~ duty^2 EST): longest time >= 0.85 is 0 s in all seven, peak output 0.738-0.761 (runs AP8_h60/h60s2/h60s3/h70/h70s2/h80/h90); was 0.20 s at 1.455 kg with the MN2212 table (D-195)",
    "status": "CHECKED",
    "importance": 1
   },
@@ -9445,7 +9445,7 @@
    "value": 0.0,
    "unit": "s",
    "source": "SRC-A-D195SITL",
-   "note": "D-258: same seven AP8_h* runs: no sample at full output (the 0.90 cap line of D-192; Q_M_SPIN_MAX is 1.0 since T-083)",
+   "note": "AM-077: AM077_h* runs: no sample at the 0.94 cap. Before: D-258: same seven AP8_h* runs: no sample at full output (the 0.90 cap line of D-192; Q_M_SPIN_MAX is 1.0 since T-083)",
    "status": "CHECKED",
    "importance": 1
   },
@@ -9454,12 +9454,12 @@
    "type": "parameter",
    "title": "sim.cn_beta",
    "file": "redesign/qp/A/params-A.json",
-   "value": 0.209,
+   "value": 0.208,
    "unit": "1/rad",
    "source": "SRC-A-LATDIR",
-   "note": "D-260 (AM-065): sitl/latdir_a.py at 18 m/s, CG 23.49 mm: fins from a_aero.airframe central differences 0.233 (the model has no wing Cn_beta), propeller estimate -0.024 (kp 0.3 per rad on disc area, 4 discs 0.10 m ahead of the CG; kp 0-0.6 gives 0.233-0.185); output mechanism/out/T101_data/latdir_a_18.json",
+   "note": "AM-077: latdir_a.py 18 m/s, CG 24.16 mm, 1.918 kg: 0.208 (fins 0.233, props -0.025); spiral time to double 2.77 s (mechanism/out/AM077_data/latdir_am077.txt). Before: D-260 (AM-065): sitl/latdir_a.py at 18 m/s, CG 23.49 mm: fins from a_aero.airframe central differences 0.233 (the model has no wing Cn_beta), propeller estimate -0.024 (kp 0.3 per rad on disc area, 4 discs 0.10 m ahead of the CG; kp 0-0.6 gives 0.233-0.185); output mechanism/out/T101_data/latdir_a_18.json",
    "reasons": [
-    "marked UNVERIFIED in redesign/qp/A/params-A.json: D-260 (AM-065): sitl/latdir_a.py at 18 m/s, CG 23.49 mm: fins from a_aero.airframe central differences 0.233 (the model has no wing Cn_beta), propeller estimate -0.024 (kp 0.3 per rad on disc area, 4 discs 0.10 m ahead of the CG; kp 0-0.6 gives 0.233-0.185); output mechanism/out/T101_data/latdir_a_18.json"
+    "marked UNVERIFIED in redesign/qp/A/params-A.json: AM-077: latdir_a.py 18 m/s, CG 24.16 mm, 1.918 kg: 0.208 (fins 0.233, props -0.025); spiral time to double 2.77 s (mechanism/out/AM077_data/latdir_am077.txt). Before: D-260 (AM-065): sitl/latdir_a.py at 18 m/s, CG 23.49 mm: fins from a_aero.airframe central differences 0.233 (the model has no wing Cn_beta), propeller estimate -0.024 (kp 0.3 per rad on disc area, 4 discs 0.10 m ahead of the CG; kp 0-0.6 gives 0.233-0.185); output mechanism/out/T101_data/latdir_a_18.json"
    ],
    "status": "UNVERIFIED",
    "importance": 1
@@ -9469,10 +9469,10 @@
    "type": "parameter",
    "title": "sim.wind_peak",
    "file": "redesign/qp/A/params-A.json",
-   "value": 0.761,
+   "value": 0.783,
    "unit": "-",
    "source": "SRC-A-D195SITL",
-   "note": "D-258: seven AP8_h* runs (1.881 kg, X2216 hover model): highest instantaneous output 0.761 (seed 3, from 60 deg); was 0.884 at the R5_h* runs (1.455 kg, MN2212, D-195); reported, not a limit",
+   "note": "AM-077: AM077_h60s3 peak 0.783 (1.918 kg). Before: D-258: seven AP8_h* runs (1.881 kg, X2216 hover model): highest instantaneous output 0.761 (seed 3, from 60 deg); was 0.884 at the R5_h* runs (1.455 kg, MN2212, D-195); reported, not a limit",
    "status": "CHECKED",
    "importance": 0
   },
@@ -10218,10 +10218,10 @@
    "type": "parameter",
    "title": "struct.landing_stroke_mm",
    "file": "redesign/qp/A/params-A.json",
-   "value": 17.2,
+   "value": 17.53,
    "unit": "mm",
    "source": "SRC-A-AR015",
-   "note": "AR-016 record run, 1.881 kg EST, rib 25x23, Fp 37.5 N, zeta 0.05: worst stroke 17.2 mm of 20 (n 10.76 g, tilt 2.3 deg). Holds ONLY inside the accepted foam region Fp 37.5-39.0 N AND zeta 0.02-0.05 (D-243); outside it the stroke reaches 20.2-20.6 mm (FAIL, e.g. zeta 0.01) or 30 / 31.5 N bottom the stroke. Foam plateau and zeta unmeasured: TP-3",
+   "note": "AM-077: land_am077.py at 1.918 kg (T097 part table scaled, EST), Fp 37.5 N, zeta 0.05: worst 17.53 mm (as-drawn CG 22.73 mm; 17.44 at the flying CG 24.16 mm); at zeta 0.02 19.91 mm of 20 (mechanism/out/AM077_data/land_am077.txt). Before: AR-016 record run, 1.881 kg EST, rib 25x23, Fp 37.5 N, zeta 0.05: worst stroke 17.2 mm of 20 (n 10.76 g, tilt 2.3 deg). Holds ONLY inside the accepted foam region Fp 37.5-39.0 N AND zeta 0.02-0.05 (D-243); outside it the stroke reaches 20.2-20.6 mm (FAIL, e.g. zeta 0.01) or 30 / 31.5 N bottom the stroke. Foam plateau and zeta unmeasured: TP-3",
    "status": "CHECKED",
    "importance": 1
   },

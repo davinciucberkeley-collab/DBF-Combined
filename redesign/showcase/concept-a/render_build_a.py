@@ -81,7 +81,7 @@ T_MARK = 3.5                          # s the other marker steps
 T_HOLD_MIN = 1.0                     # s minimum hold after a motion
 T_STAGE_HOLD = 0.8                   # s hold at the end of a stage
 T_END = 6.0                          # s final card with the whole aircraft
-READ_CPS, READ_MIN = 22.0, 6.5       # characters per second a student can read; minimum card time per step
+READ_CPS, READ_MIN = 18.0, 6.5       # characters per second a student can read; minimum card time per step
 CHECK_CPS, CHECK_MIN = 20.0, 5.0
 MIN_TRAVEL_MM = 70.0                 # visual minimum approach (see the module docstring)
 MAX_TRAVEL_MM = 450.0                # long insertions (spar 700, tubes 500) start 450 mm away
@@ -97,7 +97,7 @@ STAGES = [
     ('Elevons, balance strips, lens caps', ['C2', 'C2a', 'C2b']),
     ('Fins: fairings, root blocks, tubes', ['C3', 'C4', 'C5', 'C6']),
     ('Landing feet', ['C7', 'C8', 'C9']),
-    ('Servos, pushrods, horns, lead threading', ['D1', 'D0', 'D2', 'D2a', 'D3', 'D4', 'D5', 'D5b']),
+    ('Servos, pushrods, horns, lead threading', ['D1', 'D0', 'D2', 'D3', 'D4', 'D2a', 'D5', 'D5b']),
     ('Avionics: pitot, R2 bosses, ESC, FC, leads', ['E1', 'E2', 'E3', 'E3a', 'E3d', 'E3b']),
     ('Pack, XT90, strap, phase leads, bay cover', ['E3c', 'E4p', 'E4', 'E4a', 'E4b', 'E5', 'E6', 'E7']),
 ]
@@ -110,9 +110,9 @@ VIEW = {'B1': (-40, -22), 'B2': (-40, -22), 'C2b': (35, -30), 'C8': (60, 8), 'C9
 DEFAULT_VIEW = (38, 30)
 
 # D-198 marker steps (threading / laying wires place no part): the camera frames these parts instead
-MARKER_FOCUS = {'B0a': [], 'B0k': ['CGE-001', 'CGE-002-A', 'CGE-002-B'], 'B2c': ['HRN-003-R', 'HRN-003-L', 'CGE-001', 'HRN-004-UR', 'HRN-004-UL', 'HRN-004-LR', 'HRN-004-LL'],
+MARKER_FOCUS = {'B0a': [], 'E4p': ['CGE-008'], 'B0k': ['CGE-001', 'CGE-002-A', 'CGE-002-B'], 'B2c': ['HRN-003-R', 'HRN-003-L', 'CGE-001', 'HRN-004-UR', 'HRN-004-UL', 'HRN-004-LR', 'HRN-004-LL'],
                 'D0': ['MEC-001-R'], 'E3b': ['AVN-002', 'PRP-003', 'AVN-001'],
-                'E4b': ['HRN-002', 'PWR-001', 'CGE-008'], 'E6': ['PRP-003', 'AVN-001', 'CGE-001']}
+                'E4b': ['HRN-002', 'PWR-001', 'CGE-008'], 'E6': ['PRP-003', 'AVN-001']}       # AM-078 m-2: hub dropped from the E6 frame (closer on the pads)
 # B0 shows the cage unit (B1 parts minus the motors and props, which are screwed on in B1) hovering at its B1 start pose
 # D-202: the parts of the bench steps B0b-B0j2 are shown by their own step (at the B1 start pose); PRESHOW only adds the cage parts no bench step places
 PRESHOW = {'B0k': ('B1', ('PRP-', 'CGE-006', 'CGE-007'))}      # B0k shows the cage unit as built on the bench; the bridge saddle and strut clamps (no bench step) appear with B1
@@ -124,7 +124,7 @@ REVEAL_EDGES = PHASE_EDGES + SERVO_EDGES
 SERVO_START = {'E-HRN-07': 'MEC-001-R', 'E-HRN-08': 'MEC-001-L'}      # the servo lead is threaded from the servo pocket to the slit
 # camera framing: steps with a right and a left part frame the right one only (the left mirrors it); smaller context for small parts
 ONE_SIDE = ('D1', 'D2', 'D2a', 'D3', 'D4', 'D5', 'C7', 'C8', 'C9', 'C1', 'C1a', 'C1b', 'C3', 'C5', 'C6', 'B4', 'C2a', 'C2b')
-MIN_HALF_STEP = {'D1': 0.10, 'D2': 0.07, 'D2a': 0.05, 'D3': 0.07, 'D4': 0.06, 'D5': 0.05, 'D5b': 0.05, 'C7': 0.12, 'C8': 0.12, 'C9': 0.10, 'E1': 0.15, 'E2': 0.07, 'E3': 0.08,
+MIN_HALF_STEP = {'E4p': 0.08, 'D1': 0.10, 'D2': 0.07, 'D2a': 0.05, 'D3': 0.07, 'D4': 0.06, 'D5': 0.05, 'D5b': 0.05, 'C7': 0.12, 'C8': 0.12, 'C9': 0.10, 'E1': 0.15, 'E2': 0.07, 'E3': 0.08,
                  'E3a': 0.06, 'E3d': 0.06, 'E3b': 0.08, 'E3c': 0.07, 'E4': 0.09, 'E4a': 0.08, 'E4b': 0.09, 'E5': 0.09, 'E6': 0.09, 'E7': 0.08, 'D0': 0.09, 'B2a': 0.10, 'B2b1': 0.10, 'B2b2': 0.10, 'B2b3': 0.10, 'B2b4': 0.10, 'B3': 0.10}
 HEAD_R_MM = 4.5                      # bead at the head of a lead being threaded (the lead is 1.2 mm: the bead shows where the fish wire is)
 EXTRA_PTS = {'D0': [(0.064, 0.024, 0.012), (0.14, 0.20, 0.0)]}      # marker steps: points the camera must also frame (servo pocket, slit)
@@ -246,7 +246,7 @@ def timeline():
                 t += T_THREAD.get(sid, T_MARK)
             s['t_mv1'] = t
             s['t_tint1'] = t + 0.3
-            chars = len(info['line']) + len(info['tools']) + len(info['check']) + 30
+            chars = len(info['line']) + len(info['tools']) + len(info['check']) + len(card_safety(info)) + 30
             t = max(t + T_HOLD_MIN, s['t_card0'] + max(READ_MIN, chars / READ_CPS))
             s['t_end'] = t
             s['chk_dur'] = 0.0
@@ -1946,6 +1946,26 @@ def make_fonts(k):
                 small=_font(sans_r, int(16 * k)), mono=_font(mono, int(15 * k)), label=_font(sans_m, int(17 * k)), badge=_font(sans_b, int(30 * k)))
 
 
+def card_safety(info):
+    """AM-078 M-6: the step's first safety note, first sentence, for the film card ('' = none)."""
+    if info.get('card_safety'):
+        return info['card_safety']
+    sf = (info.get('safety') or [''])[0]
+    return sf.split('. ')[0].rstrip('.') if sf else ''
+
+
+def clip(d, lines, n, font, maxw):
+    """AM-078 M-5: keep n lines; mark cut text with an ellipsis instead of dropping it silently."""
+    if len(lines) <= n:
+        return lines
+    out = lines[:n]
+    last = out[-1]
+    while last and d.textlength(last + ' ...', font=font) > maxw:
+        last = last.rsplit(' ', 1)[0] if ' ' in last else last[:-1]
+    out[-1] = last + ' ...'
+    return out
+
+
 def wrap(d, text, font, maxw):
     words, lines, cur = text.split(), [], ''
     for w_ in words:
@@ -1974,20 +1994,22 @@ def part_names():
 
 
 def key_of(pid):
-    return re.sub(r'-(UR|UL|LR|LL|RU|RL|LU|[RLC])$', '', pid)
+    return re.sub(r'-(UR|UL|LR|LL|RU|RL|LU|[RLCABTS])$', '', pid)      # AM-078 M-4: A/B tubes and T/S pitot lines grouped too
 
 
-SHORT = {'WNG-001': 'Wing core (XPS + tape)', 'WNG-002': 'Spar, CF 12x10, 900 mm', 'WNG-003': 'Spar plug (PETG)', 'WNG-004': 'Spar plug (PETG)', 'WNG-005': 'Spar plug (PETG)',
-         'CGE-001': 'Hub (6061-T6, machined)', 'CGE-002': 'Arm, CF 12x10, 245 mm', 'CGE-003': 'Motor cup (PETG)', 'CGE-004': 'Bridge, CF 16x14, 108 mm', 'CGE-005': 'V strut, CF 6x4.5',
-         'CGE-006': 'Bridge saddle', 'CGE-007': 'Strut clamp', 'CGE-008': 'Pack tray (PETG)', 'PRP-001': 'Motor SunnySky X2216 880KV', 'PRP-002': 'Prop APC 9x4.5 (MR / MRP)',
-         'PRP-003': 'ESC SpeedyBee 4-in-1', 'PRP-004': 'Prop adapter', 'PRP-005': 'Spinner nut', 'FIN-005': 'Rib saddle (PETG)', 'HRN-003': 'Phase-lead raceway',
-         'HRN-004': 'Hub conduit', 'WNG-009': 'Damper stator + silicone', 'WNG-010': 'Damper rotor', 'FIN-002': 'Fin rib, CF 14x12', 'FIN-006': 'Rib fairing (XPS)',
+SHORT = {'WNG-001': 'Wing core (XPS, glass skin)', 'WNG-002': 'Spar, CF 12x10, 900 mm', 'WNG-003': 'Spar plug (PETG)', 'WNG-004': 'Spar plug (PETG)', 'WNG-005': 'Spar plug (PETG)',
+         'CGE-001': 'Hub (6061-T6, machined)', 'CGE-002': 'Arm tube, CF 12x10, 552.4 mm', 'CGE-003': 'Motor cup (PETG)', 'CGE-004': 'Bridge, CF 16x14, 114.5 mm', 'CGE-005': 'V strut, CF 8x6, 291.2 mm',
+         'CGE-006': 'Centre node (6061, machined)', 'CGE-007': 'Strut clamp', 'CGE-008': 'Pack tray (PETG)', 'PRP-001': 'Motor SunnySky X2216 880KV', 'PRP-002': 'Prop APC 9x4.5 (MR / MRP)',
+         'PRP-003': 'ESC SpeedyBee 4-in-1', 'PRP-004': 'Prop adapter', 'PRP-005': 'Spinner nut', 'FIN-005': 'Fin-node bulkheads (CF sheet)', 'HRN-003': 'Phase-lead raceway',
+         'HRN-004': 'Hub conduit', 'WNG-009': 'Damper stator + silicone', 'WNG-010': 'Damper rotor', 'FIN-002': 'Fin rib, CF tube', 'FIN-006': 'Rib fairing (XPS)',
          'WNG-006': 'Elevon (XPS + tape)', 'WNG-007': 'Balance: lead strip + tabs', 'WNG-008': 'Lens cap (PETG)', 'FIN-004': 'Fin fairing (XPS 3 mm)', 'FIN-003': 'Fin root block (PETG)',
-         'FIN-001': 'Fin tube, CF 16x14, 360 mm', 'GER-001': 'Foot shoe (PETG)', 'GER-002': 'Foot pad (EVA/PE)', 'MEC-001': 'Servo EMAX ES3054HV', 'MEC-002': 'Servo arm',
-         'HWC-002': 'Arm screw M2x6', 'MEC-004': 'Control horn', 'MEC-003': 'Pushrod + clevis', 'MEC-005': 'Clevis pin', 'AVN-006': 'Pitot probe', 'AVN-001': 'Avionics plate (PETG)',
-         'HWC-003': 'M2 thin nuts', 'AVN-007': 'Foam-tape pads', 'AVN-002': 'Flight controller Kakute F405', 'AVN-003': 'Receiver RP3', 'AVN-004': 'GPS + compass',
-         'AVN-005': 'Airspeed board', 'HWC-001': 'FC screws M2x25', 'PWR-003': 'Anti-slip pad', 'PWR-001': 'Pack RDQ 2800 mAh 4S', 'HRN-002': 'XT60 female + tail', 'PWR-002': 'Pack strap',
-         'AVN-008': 'Bay cover (PETG)'}
+         'FIN-001': 'Fin tube, CF 16x14, 387.4 mm', 'GER-001': 'Foot shoe (PETG)', 'GER-002': 'Foot pad (EVA/PE)', 'MEC-001': 'Servo EMAX ES3054HV', 'MEC-002': 'Servo arm',
+         'HWC-002': 'Arm screw M2x8', 'MEC-004': 'Control horn', 'MEC-003': 'Pushrod + clevis', 'MEC-005': 'Clevis pin', 'AVN-006': 'Pitot probe', 'AVN-001': 'Avionics plate (PETG)',
+         'HWC-003': 'M2 thin nuts', 'AVN-007': 'Foam-tape pads', 'AVN-002': 'Flight controller Kakute H743-Wing', 'AVN-003': 'Receiver RP3', 'AVN-004': 'GPS + compass',
+         'AVN-005': 'Airspeed board', 'HWC-001': 'FC screws M2 (8-10 mm)', 'PWR-003': 'Anti-slip pad', 'PWR-001': 'Pack RDQ 2800 mAh 4S', 'HRN-002': 'XT90 female + 12 AWG tail', 'PWR-002': 'Pack strap',
+         'AVN-008': 'Bay cover (PETG)', 'AVN-009': 'Pitot line (silicone)', 'AVN-010': 'R2 mounting bosses', 'CGE-009': 'Arm doubler, CF 14x12', 'CGE-010': 'Pin, 3 mm CF rod',
+         'FIN-009': 'Fin-node plates (CF sheet)', 'FIN-010': 'Rib fairing, lower (XPS)', 'MEC-008': 'Z-bend keeper (PETG)', 'PRP-006': 'Motor X-mount', 'WNG-011': 'Glass skin, ply 1',
+         'WNG-012': 'Cove CF strip', 'WNG-013': 'Centre bulkhead (CF sheet)', 'WNG-014': 'Glass skin, plies 2-3'}
 
 
 def stage_parts(si, rows):
@@ -2007,7 +2029,7 @@ def stage_tools(si, rows):
     for r in rows:
         if r['stage'] != si:
             continue
-        for tl in r['info']['tools'].split(', '):
+        for tl in re.split(r',\s*(?![^()]*\))', r['info']['tools']):      # AM-078 m-3: never split inside brackets
             tl = tl.strip()
             key = tl.lower().rstrip('s')
             if tl and key not in seen and tl.lower() != 'none' and not tl.lower().startswith('as '):
@@ -2127,12 +2149,22 @@ def overlay(src, dst, f, fm, sw, sh):
         d.text((x0, y), 'PARTS YOU FIT IN THIS STAGE', font=F['mono'], fill=ORANGE + (255,))
         d.text((x0 + colw + x0, y), 'TOOLS AND CONSUMABLES', font=F['mono'], fill=ORANGE + (255,))
         yy = y + 24 * k
-        for s in stage_parts(si, rows)[:14]:
-            for j, ln in enumerate(wrap(d, s, F['body'], colw)):
+        ylim = sh - 104 * k                    # AM-078 m-3: stop above the footer; say how many more
+        sp = stage_parts(si, rows)
+        for n_, s in enumerate(sp):
+            ls_ = wrap(d, s, F['body'], colw)
+            if yy + 24 * k * (len(ls_) + 1) > ylim and n_ < len(sp) - 1:
+                d.text((x0, yy), '+ %d more (written guide)' % (len(sp) - n_), font=F['body'], fill=SUB + (255,))
+                break
+            for j, ln in enumerate(ls_):
                 d.text((x0 + 14 * k * (j > 0), yy), ('- ' if j == 0 else '') + ln, font=F['body'], fill=INK + (255,))
                 yy += 24 * k
         yy = y + 24 * k
-        for s in stage_tools(si, rows)[:14]:
+        st_ = stage_tools(si, rows)
+        for n_, s in enumerate(st_):
+            if yy + 24 * k * (len(wrap(d, s, F['body'], colw)) + 1) > ylim and n_ < len(st_) - 1:
+                d.text((x0 + colw + x0, yy), clip(d, wrap(d, '+ %d more: %s' % (len(st_) - n_, ', '.join(st_[n_:])), F['body'], colw), 1, F['body'], colw)[0], font=F['body'], fill=SUB + (255,))
+                break
             for j, ln in enumerate(wrap(d, s, F['body'], colw)):
                 d.text((x0 + colw + x0 + 14 * k * (j > 0), yy), ('- ' if j == 0 else '') + ln, font=F['body'], fill=INK + (255,))
                 yy += 24 * k
@@ -2140,7 +2172,7 @@ def overlay(src, dst, f, fm, sw, sh):
         ids = [r['id'] for r in rows if r['stage'] == si]
         cures = [r['info']['cure'] for r in rows if r['stage'] == si and r['info']['cure']]
         cures = [c for c in cures if '24 h' in c][:1] or cures[-1:]
-        foot = 'Steps %s   |   hands-on %s (EST)%s' % (' '.join(ids), fmt_min(mn), ('   |   cure: ' + cures[0].split(' (')[0].split(': ')[0]) if cures else '')
+        foot = 'Steps %s   |   hands-on %s (EST)%s' % (' '.join(ids) if len(ids) <= 9 else '%s to %s (%d steps)' % (ids[0], ids[-1], len(ids)), fmt_min(mn), ('   |   cure: ' + cures[0].split(' (')[0].split(': ')[0]) if cures else '')
         d.rounded_rectangle((x0, sh - 74 * k, x1, sh - 28 * k), radius=int(8 * k), fill=(255, 255, 255, 245), outline=(203, 210, 219, 255))
         d.text((x0 + 18 * k, sh - 62 * k), foot, font=F['h2'], fill=INK + (255,))
     elif kind == 'end':
@@ -2148,18 +2180,18 @@ def overlay(src, dst, f, fm, sw, sh):
         d.rounded_rectangle((x0_, y0_, x1, y1_), radius=int(8 * k), fill=(255, 255, 255, 245), outline=(203, 210, 219, 255))
         d.text((x0_ + 22 * k, y0_ + 14 * k), 'BUILD COMPLETE', font=F['mono'], fill=ORANGE + (255,))
         d.text((x0_ + 22 * k, y0_ + 38 * k), 'All %d plan parts fitted in %d steps (CAD)' % (len({p for r_ in rows for p in r_['parts']}), nsteps), font=F['h1'], fill=INK + (255,))
-        for i, s in enumerate(['Now: weigh-in (gate 1.47 kg), CG 19-26 mm aft of the leading edge, motor directions with props OFF.',
+        for i, s in enumerate(['Now: weigh-in (1.918 kg EST), CG 19-25.5 mm aft of the leading edge; props OFF, then first power-up.',
                                'Written guide: qp/A/BUILD-GUIDE-A.md (section 14). Time EST %s hands-on.' % fmt_min(sum(r['info']['min'] for r in rows))]):
             d.text((x0_ + 22 * k, y0_ + 82 * k + i * 30 * k), s, font=F['body'], fill=SUB + (255,))
     else:
         # ---- make-it banner
-        fab = row['fab'] if (t < row['t_mv0'] and row['fab']) else (row['marker_chip'] if (row['marker_chip'] and row['t_mv0'] - 0.01 <= t < row['t_mv1'] + 1.5) else None)
+        fab = row['fab'] if (t < row['t_mv0'] and row['fab']) else (row['marker_chip'] if (row['marker_chip'] and row['t_mv0'] - 0.01 <= t and (t < row['t_mv1'] + 1.5 or not row['parts'])) else None)
         if fab and kind == 'step':
             txt = fab['text']
-            head = 'MAKE IT' if row['fab'] else ('THREAD' if fab['kind'] == 'thread' else 'SOLDER')
+            head = 'MAKE IT' if row['fab'] else {'thread': 'THREAD', 'bench': 'BENCH'}.get(fab['kind'], 'SOLDER')
             lines = wrap(d, txt, F['h2'], sw - 2 * x0 - 150 * k)[:2]
             bh = (14 + 26 * len(lines) + (24 if fab.get('orient') else 0)) * k
-            by = 70 * k
+            by = 76 * k                  # AM-078 m-4: below the header line
             d.rounded_rectangle((x0, by, x1, by + bh), radius=int(8 * k), fill=TEAL + (240,))
             d.text((x0 + 16 * k, by + 8 * k), head, font=F['mono'], fill=(255, 255, 255, 255))
             for i, s in enumerate(lines):
@@ -2218,10 +2250,12 @@ def overlay(src, dst, f, fm, sw, sh):
                     y += 29 * k
         else:
             chars_w = x1 - x0 - 120 * k - 24 * k
-            l1 = wrap(d, info['line'], F['h1'], chars_w)[:2]
-            l3 = wrap(d, info['check'], F['body'], chars_w - 90 * k)[:2]
-            l2 = wrap(d, info['tools'], F['body'], chars_w - 90 * k)[:1]
-            ch = (22 + 32 * len(l1) + 28 * len(l2) + 26 * len(l3) + 34) * k
+            l1 = clip(d, wrap(d, info['line'], F['h1'], chars_w), 2, F['h1'], chars_w)
+            l3 = clip(d, wrap(d, info['check'], F['body'], chars_w - 90 * k), 2, F['body'], chars_w - 90 * k)
+            l2 = clip(d, wrap(d, info['tools'], F['body'], chars_w - 90 * k), 2, F['body'], chars_w - 90 * k)
+            sft = card_safety(info)
+            l4 = clip(d, wrap(d, sft, F['body'], chars_w - 90 * k), 2, F['body'], chars_w - 90 * k) if sft else []
+            ch = (22 + 32 * len(l1) + 26 * len(l2) + 26 * len(l3) + 26 * len(l4) + 34) * k
             y1_ = sh - 28 * k
             y0_ = y1_ - max(ch, 128 * k)
             d.rounded_rectangle((x0, y0_, x1, y1_), radius=int(10 * k), fill=(255, 255, 255, 244), outline=(203, 210, 219, 255))
@@ -2235,14 +2269,20 @@ def overlay(src, dst, f, fm, sw, sh):
                 d.text((tx, y), ln, font=F['h1'], fill=INK + (255,))
                 y += 32 * k
             y += 4 * k
-            for ln in l2:
-                d.text((tx, y), 'TOOLS', font=F['mono'], fill=ORANGE + (255,))
+            for j, ln in enumerate(l2):
+                if j == 0:
+                    d.text((tx, y), 'TOOLS', font=F['mono'], fill=ORANGE + (255,))
                 d.text((tx + 62 * k, y - 2 * k), ln, font=F['body'], fill=SUB + (255,))
-                y += 28 * k
+                y += 26 * k
             for j, ln in enumerate(l3):
                 if j == 0:
                     d.text((tx, y), 'CHECK', font=F['mono'], fill=GREEN + (255,))
                 d.text((tx + 62 * k, y - 2 * k), ln, font=F['body'], fill=SUB + (255,))
+                y += 26 * k
+            for j, ln in enumerate(l4):
+                if j == 0:
+                    d.text((tx, y), 'SAFETY', font=F['mono'], fill=(190, 30, 30, 255))
+                d.text((tx + 62 * k, y - 2 * k), ln, font=F['body'], fill=(150, 25, 25, 255))
                 y += 26 * k
             tstr = '%s EST' % fmt_min(info['min']) + (' | ' + info['cure'].split(':')[0].split('(')[0].strip()[:40] if info['cure'] else '')
             tw = d.textlength(tstr, font=F['mono'])
@@ -2913,8 +2953,13 @@ def driver():
     me = os.path.abspath(__file__)
     every, scale = (4, 0.5) if a.preview else (1, 1.0)
     chunk_maps = []
+    if not a.skip_render and not a.frames:
+        # AM-078 C-1: maps of earlier runs (other worker ranges) were read too and overwrote this run's frames; a full render starts clean
+        for fn in os.listdir(a.work):
+            if fn.startswith('map_') and fn.endswith('.json') and fn != 'map_frames.json':
+                os.remove(os.path.join(a.work, fn))
     if not a.skip_render:
-        base = [a.blender, '-b', '--factory-startup', '-P', me, '--', 'render', '--out', a.work, '--samples', str(a.samples), '--scale', str(scale)] + RES_FLAGS(a)
+        base =[a.blender, '-b', '--factory-startup', '-P', me, '--', 'render', '--out', a.work, '--samples', str(a.samples), '--scale', str(scale)] + RES_FLAGS(a)
         if a.frames:
             run(base + ['--frames', a.frames])
         else:
@@ -2961,7 +3006,7 @@ def driver():
         info = frame_info(rows, total, f)
         row = info[1]
         t = f / FPS
-        fab_on = bool(row['fab'] and t < row['t_mv0']) or bool(row['marker_chip'] and row['t_mv0'] - 0.01 <= t < row['t_mv1'] + 1.5)
+        fab_on = bool(row['fab'] and t < row['t_mv0']) or bool(row['marker_chip'] and row['t_mv0'] - 0.01 <= t and (t < row['t_mv1'] + 1.5 or not row['parts']))
         key = (fm['raw'], info[3], row['id'], fab_on, round(title_alpha(row, t) * 12) if info[3] == 'title' else 0, json.dumps(fm['anc'], sort_keys=True))
         if key not in keys:
             nm = 'lab_%05d.png' % len(keys)

@@ -1,15 +1,39 @@
 {
- "version": "20261124a",
+ "version": "20261130a",
  "note": "Playback of recorded simulation output (not a new simulation).",
  "source": "redesign/qp/A/sims3d/out/",
  "flight": [
+  {
+   "id": "AM077_T074",
+   "file": "flight_AM077_T074.json",
+   "label": "Current design D-262, hard case T-074 (AM-077), without Lua",
+   "short": "current D-262, hard T-074",
+   "kb": 104.9,
+   "default": true
+  },
+  {
+   "id": "AM077_Z5",
+   "file": "flight_AM077_Z5.json",
+   "label": "Current design D-262, full flight Z5 (AM-077), without Lua",
+   "short": "current D-262, full flight Z5",
+   "kb": 252.7,
+   "default": false
+  },
+  {
+   "id": "AM077RQ4_T074",
+   "file": "flight_AM077RQ4_T074.json",
+   "label": "Current design, gust + roll reversal, hard case T-074 (AM-077), without Lua",
+   "short": "current, gust + roll, hard T-074",
+   "kb": 113.0,
+   "default": false
+  },
   {
    "id": "T101A1_T074",
    "file": "flight_T101A1_T074.json",
    "label": "Adopted design D-255, hard case T-074 (D-255), without Lua",
    "short": "adopted D-255, hard T-074",
-   "kb": 104.6,
-   "default": true
+   "kb": 104.7,
+   "default": false
   },
   {
    "id": "T101A1_T074_lua",
@@ -24,7 +48,7 @@
    "file": "flight_T101A1_Z5.json",
    "label": "Adopted design D-255, full flight Z5 (D-255), without Lua",
    "short": "adopted D-255, full flight Z5",
-   "kb": 252.6,
+   "kb": 252.7,
    "default": false
   },
   {
@@ -40,7 +64,7 @@
    "file": "flight_T101A1RQ4_T074.json",
    "label": "Adopted design, gust + roll reversal, hard case T-074 (D-255), without Lua",
    "short": "adopted, gust + roll, hard T-074",
-   "kb": 112.7,
+   "kb": 112.8,
    "default": false
   },
   {
@@ -260,9 +284,9 @@
  },
  "glb": {
   "file": "../concept-a.opt.glb",
-  "kb": 2437.2
+  "kb": 2456.3
  },
- "total_kb": 4275.5,
+ "total_kb": 4746.4,
  "props": {
   "UL": {
    "center": [

@@ -8,7 +8,7 @@
  "engine": "CYCLES",
  "device": "GPU",
  "samples": 64,
- "render_s": 17.47,
+ "render_s": 17.0,
  "explode": 0.0,
  "camera": {
   "preset": "closeup",
@@ -258,10 +258,10 @@
    "mass_g": null,
    "subsystem": "harness",
    "bbox_px": [
-    595,
-    476,
-    1439,
-    876
+    597,
+    477,
+    1438,
+    875
    ]
   }
  ],
@@ -306,8 +306,8 @@
   "E-HRN-10",
   "E-HRN-11",
   "E-HRN-12",
-  "E-HRN-13",
   "E-HRN-14",
+  "E-HRN-15",
   "FIN-001-L",
   "FIN-001-R",
   "FIN-002-L",

@@ -1231,13 +1231,13 @@
   {
    "id": "PWR-001",
    "role": "context",
-   "name": "Pack RDQ Series 2800 mAh 4S 100C XT60 (107 x 33 x 46 mm, 270 g, T-077)",
+   "name": "Pack RDQ Series 2800 mAh 4S 100C, XT60 as sold re-terminated to XT90 male (107 x 33 x 46 mm, 270 g, T-077; the XT90 male swap mass is not added: EST < 1 g)",
    "status": "MODELLED",
    "mass_g": 270.0,
    "subsystem": "power",
    "bbox_px": [
     766,
-    497,
+    495,
     938,
     617
    ]
@@ -1307,7 +1307,7 @@
    "subsystem": "avionics",
    "bbox_px": [
     976,
-    547,
+    542,
     1059,
     579
    ]
@@ -1469,7 +1469,7 @@
   {
    "id": "MEC-008-R",
    "role": "context",
-   "name": "Z-bend keeper (R), printed PETG: 1.5 mm spacer + 0.8 mm bridge over the Z-bend, clamped under the arm screw (D-212 rev 3; mass CALC)",
+   "name": "Z-bend keeper (R), printed PETG: 1.5 mm spacer + 1.0 mm bridge (AM-071 M-2) over the Z-bend, clamped under the arm screw (D-212 rev 3; mass CALC)",
    "status": "MODELLED",
    "mass_g": 0.07,
    "subsystem": "mechanisms",
@@ -1503,7 +1503,7 @@
    "subsystem": "mechanisms",
    "bbox_px": [
     799,
-    431,
+    430,
     848,
     458
    ]
@@ -1567,13 +1567,13 @@
   {
    "id": "MEC-008-L",
    "role": "context",
-   "name": "Z-bend keeper (L), printed PETG: 1.5 mm spacer + 0.8 mm bridge over the Z-bend, clamped under the arm screw (D-212 rev 3; mass CALC)",
+   "name": "Z-bend keeper (L), printed PETG: 1.5 mm spacer + 1.0 mm bridge (AM-071 M-2) over the Z-bend, clamped under the arm screw (D-212 rev 3; mass CALC)",
    "status": "MODELLED",
    "mass_g": 0.07,
    "subsystem": "mechanisms",
    "bbox_px": [
     1245,
-    561,
+    560,
     1264,
     569
    ]
@@ -1587,7 +1587,7 @@
    "subsystem": "mechanisms",
    "bbox_px": [
     1257,
-    562,
+    561,
     1263,
     577
    ]
@@ -1600,7 +1600,7 @@
    "mass_g": 0.95,
    "subsystem": "mechanisms",
    "bbox_px": [
-    1276,
+    1275,
     536,
     1316,
     566
@@ -1833,15 +1833,15 @@
   {
    "id": "HRN-002",
    "role": "context",
-   "name": "XT60 female + 14 AWG tail to the ESC (modelled)",
+   "name": "XT90 female + 12 AWG tail (modelled housing; the tail wire mass is in HRN-001, AM-071)",
    "status": "MODELLED",
-   "mass_g": 8.0,
+   "mass_g": 4.5,
    "subsystem": "harness",
    "bbox_px": [
-    859,
-    492,
-    888,
-    512
+    853,
+    488,
+    892,
+    514
    ]
   },
   {
@@ -1852,9 +1852,9 @@
    "mass_g": null,
    "subsystem": "harness",
    "bbox_px": [
-    866,
+    864,
     503,
-    871,
+    868,
     507
    ]
   },
@@ -1866,24 +1866,24 @@
    "mass_g": null,
    "subsystem": "harness",
    "bbox_px": [
-    875,
-    494,
-    950,
-    512
+    874,
+    491,
+    1000,
+    556
    ]
   },
   {
-   "id": "E-HRN-13",
+   "id": "E-HRN-15",
    "role": "context",
    "name": "",
    "status": null,
    "mass_g": null,
    "subsystem": "harness",
    "bbox_px": [
-    775,
-    507,
-    865,
-    577
+    906,
+    505,
+    992,
+    560
    ]
   },
   {
@@ -1908,10 +1908,10 @@
    "mass_g": null,
    "subsystem": "harness",
    "bbox_px": [
-    465,
+    466,
     309,
-    924,
-    612
+    923,
+    611
    ]
   },
   {
@@ -1922,10 +1922,10 @@
    "mass_g": null,
    "subsystem": "harness",
    "bbox_px": [
-    822,
-    447,
+    823,
+    448,
     1165,
-    622
+    621
    ]
   },
   {
@@ -1936,10 +1936,10 @@
    "mass_g": null,
    "subsystem": "harness",
    "bbox_px": [
-    510,
-    498,
+    511,
+    499,
     933,
-    778
+    777
    ]
   },
   {
@@ -1952,7 +1952,7 @@
    "bbox_px": [
     812,
     512,
-    1140,
+    1139,
     995
    ]
   },

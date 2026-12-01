@@ -128,7 +128,8 @@ def material_for(info, mode='material'):
 
 
 def wire_material(wire_block, dia):
-    power = (wire_block.get('gauge_awg', 30) <= 18) or dia >= 0.0025
+    g = wire_block.get('gauge_awg', 30)
+    power = (isinstance(g, (int, float)) and g <= 18) or dia >= 0.0025      # AM-078: gauge '-' (vendor lead, unknown) made this raise and the wire was silently dropped
     return _principled('wire power' if power else 'wire signal', srgb('#B42323' if power else TOKENS['sub']['HRN']),
                        0.4, coat=0.2)
 

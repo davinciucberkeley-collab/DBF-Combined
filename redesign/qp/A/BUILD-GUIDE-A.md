@@ -16,7 +16,7 @@ Status `PROPOSED`, nothing built yet. Written for a team of four students at Jac
 8. Stage 5: Elevons, balance strips, lens caps (steps C2, C2a, C2b)
 9. Stage 6: Fins: fairings, root blocks, tubes (steps C3, C4, C5, C6)
 10. Stage 7: Landing feet (steps C7, C8, C9)
-11. Stage 8: Servos, pushrods, horns, lead threading (steps D1, D0, D2, D2a, D3, D4, D5, D5b)
+11. Stage 8: Servos, pushrods, horns, lead threading (steps D1, D0, D2, D3, D4, D2a, D5, D5b)
 12. Stage 9: Avionics: pitot, R2 bosses, ESC, FC, leads (steps E1, E2, E3, E3a, E3d, E3b)
 13. Stage 10: Pack, XT90, strap, phase leads, bay cover (steps E3c, E4p, E4, E4a, E4b, E5, E6, E7)
 14. After the last step: weigh-in, CG, power-up (props off)
@@ -113,7 +113,7 @@ Film clip: `assets/animation/build/a-stage-01.mp4` (Explorer, "How it's built", 
 
 *Step 1 of 67. Plan caption: Wing core on the bench*
 
-**Do this:** Machine the S5010 core (245 x 900 mm) on the Jacobs ShopBot CNC router in two halves split at the spar bore, with every pocket and groove; bond the halves; tape both skins.
+**Do this:** ShopBot the S5010 core (245 x 900 mm) in two halves; bond; CF bulkheads in; wet-lay the glass skin.
 
 **Time (EST):** 10 h 00 min hands-on.
 
@@ -138,7 +138,7 @@ Mass placed by this step 223.3 g; running total of placed parts 223.3 g (CAD; th
 - Backup (D-203): if Jacobs does not allow foam on the ShopBot, hot-wire the core at workspace W from two laser-cut S5010 templates instead; the gear is not in BOM-A (K09-L lines G11 supply + Ni80 wire $46.01 and H05 bow + template stock $16.54, priced 2026-11-14 in `review/CLOSURE-ROUND-2026-11-14/COST-TRADE.md`): buy it only if the ShopBot is refused.
 - Calipers, steel rule, 0.1 g scale (BOM G02)
 
-**Tools:** Jacobs ShopBot PRSalpha CNC router, 1/2 in ball-nose and 1/4 in flat end mills (EST), 6 mm registration pins, S5010 gauge (laser), knife, 48 mm tape.
+**Tools:** ShopBot CNC + end mills, S5010 gauge, glass cloth, epoxy, nitrile gloves, squeegee.
 
 **Make it:**
 
@@ -164,6 +164,7 @@ Mass placed by this step 223.3 g; running total of placed parts 223.3 g (CAD; th
 **Safety:**
 
 - ShopBot: Jacobs training first, dust collection on, eye and ear protection; never reach in while the spindle turns.
+- Glass wet lay-up: nitrile gloves, ventilation, mask when cutting cloth or sanding.
 
 ## Stage 2: Cage frame on the bench (D-202), centre node, motor leads threaded, motors, props, dock; then the spar and plugs
 
@@ -173,7 +174,7 @@ Film clip: `assets/animation/build/a-stage-02.mp4` (Explorer, "How it's built", 
 
 *Step 2 of 67. Plan caption: Bench: cut the two arm tubes*
 
-**Do this:** Cut two 552.4 mm arm tubes, one 120 mm bridge and two 291.2 mm struts; sand every end square.
+**Do this:** Cut two 552.4 mm arm tubes, one 114.5 mm bridge and two 291.2 mm struts; sand every end square.
 
 **Time (EST):** 30 min hands-on.
 
@@ -187,7 +188,7 @@ Film clip: `assets/animation/build/a-stage-02.mp4` (Explorer, "How it's built", 
 
 **Make it:**
 
-- Arm tubes A and B: cut 2 x 552.4 mm (CAD `2 x R_M`; each runs motor cup to motor cup through the hub; 30.6 g each, CALC). Bridge: cut 120 mm (CAD `BR_X1 - BR_X0`, 9.0 g); sand a 0.8 mm x 45 deg chamfer on the outside of the end that goes into the hub, so it seats on the cone in the bore floor (D-207, hub FEA run d209).
+- Arm tubes A and B: cut 2 x 552.4 mm (CAD `2 x R_M`; each runs motor cup to motor cup through the hub; 30.6 g each, CALC). Bridge: cut 114.5 mm (CAD `BR_X1 - BR_X0` = 51.5 - (-63.0) mm, 8.6 g); sand a 0.8 mm x 45 deg chamfer on the outside of the end that goes into the hub, so it seats on the cone in the bore floor (D-207, hub FEA run d209).
 - Doublers: cut 4 x 21 mm from the 14x12 tube (1.4 g each). Pins: cut 4 x 15-16 mm and 1 x 29 mm from the 3 mm rod (0.17-0.33 g). Struts: cut 2 x 291.2 mm (CAD).
 - Sand all cut ends wet or with a vacuum (carbon dust). Check each end with a square.
 
@@ -1595,7 +1596,7 @@ Mass placed by this step 2.8 g; running total of placed parts 1305.9 g (CAD; the
 
 ## Stage 8: Servos, pushrods, horns, lead threading
 
-Film clip: `assets/animation/build/a-stage-08.mp4` (Explorer, "How it's built", stage 8). Steps D1, D0, D2, D2a, D3, D4, D5, D5b. Hands-on time EST 3 h 20 min.
+Film clip: `assets/animation/build/a-stage-08.mp4` (Explorer, "How it's built", stage 8). Steps D1, D0, D2, D3, D4, D2a, D5, D5b. Hands-on time EST 3 h 20 min.
 
 ### D1. Servos in their pockets
 
@@ -1689,47 +1690,9 @@ Mass placed by this step 2.0 g; running total of placed parts 1348.9 g (CAD; the
 
 - [ ] Arm hole radius 8.5 mm (D-212 rev 2), hole 1.3 mm (rev 3).
 
-### D2a. Z-bend keepers and arm screws
-
-*Step 49 of 67. Plan caption: Z-bend keepers over the Z-bends, then the M2x8 arm screws through keeper and arm into the output shafts*
-
-**Do this:** Lay the printed keeper on the arm over the Z-bend; fit the M2 x 8 screw through keeper and arm into the output shaft; snug, threadlocker.
-
-**Time (EST):** 15 min hands-on.
-
-**Parts (CAD id, BOM-A line, CAD mass):**
-
-| CAD id | Part | Made / bought | BOM line | CAD mass (g) |
-|---|---|---|---|---|
-| `MEC-008` x2 | Z-bend keeper over the Z-bend, clamped under the arm screw | made | R03 Amazon | 0.1 |
-| `HWC-002` x2 | Servo arm screw M2 x 8 pan | bought | R05 Amazon | 0.6 |
-
-Mass placed by this step 0.8 g; running total of placed parts 1349.7 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
-
-**You need:**
-
-- M2 x 8 pan screws (R05 stock screws, local)
-
-**Tools:** small screwdriver, threadlocker.
-
-**Make it:**
-
-- Print 2 Z-bend keepers (CAD MEC-008, PETG, 0.08 g each, drawing MEC-008): flat, bridge face down.
-
-**Fit it:**
-
-- Keeper spacer on the arm top, its bridge over the Z-bend leg and bend (CAD MEC-008: spacer 1.5 mm, bridge 0.8 mm, bridge underside 0.3 mm above the rod top resting on the arm); M2 x 8 pan screw (CAD HWC-002) through keeper and arm into the shaft; a little threadlocker (W06).
-- Motion (CAD, checked by `a_assembly.py`): along (0, 0, -1) for 10 mm.
-
-**Checkpoint (do not go on until it passes):**
-
-- [ ] Feeler 0.3 mm between rod top and bridge with the rod resting on the arm; the rod swings +-25 deg about the leg without touching the spacer.
-- [ ] Arm cannot be pulled off.
-- [ ] Keeper retorque and inspection (review r3 m-4; the keeper is a 2.3 mm printed PETG stack clamped by one M2 screw and held against rotation by clamp friction only, creep and preload loss "-"): after the first full-travel run (step D5b) and after the stall test re-snug the M2 screw and look for a crack or white stress line at the bridge root (spacer end); repeat at every preflight. Hand check: bridge stress 19.5 of 20 MPa EST at the 51 N stall case (linkage_loads_check.py keeper_bridge_MEC008), so a cracked or loose keeper is replaced, not repaired.
-
 ### D3. Horns on the elevons
 
-*Step 50 of 67. Plan caption: Horns on the elevons: each printed horn rib pushed down into its slot through the elevon, bonded*
+*Step 49 of 67. Plan caption: Horns on the elevons: each printed horn rib pushed down into its slot through the elevon, bonded*
 
 **Do this:** Cut a 2.2 mm slot through each elevon, push the printed horn rib down into it and bond it; tape over the slot.
 
@@ -1741,7 +1704,7 @@ Mass placed by this step 0.8 g; running total of placed parts 1349.7 g (CAD; the
 |---|---|---|---|---|
 | `MEC-004` x2 | Control horn | made | R03 Amazon | 1.9 |
 
-Mass placed by this step 1.9 g; running total of placed parts 1351.6 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
+Mass placed by this step 1.9 g; running total of placed parts 1350.8 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
 
 **You need:**
 
@@ -1766,7 +1729,7 @@ Mass placed by this step 1.9 g; running total of placed parts 1351.6 g (CAD; the
 
 ### D4. Pushrods
 
-*Step 51 of 67. Plan caption: Pushrods into arm hole*
+*Step 50 of 67. Plan caption: Pushrods into arm hole*
 
 **Do this:** Bend-test one rod; Z-bend the 1.2 mm rod into the 1.3 mm arm hole; set the clevis cheeks over the horn blade.
 
@@ -1778,7 +1741,7 @@ Mass placed by this step 1.9 g; running total of placed parts 1351.6 g (CAD; the
 |---|---|---|---|---|
 | `MEC-003` x2 | Pushrod 1.2 mm with Z-bend and clevis | bought | M02 RMRC | 1.9 |
 
-Mass placed by this step 1.9 g; running total of placed parts 1353.5 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
+Mass placed by this step 1.9 g; running total of placed parts 1352.7 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
 
 **You need:**
 
@@ -1798,6 +1761,44 @@ Mass placed by this step 1.9 g; running total of placed parts 1353.5 g (CAD; the
 **Checkpoint (do not go on until it passes):**
 
 - [ ] Elevon neutral with servo centred: straight edge on the elevon and the core.
+
+### D2a. Z-bend keepers and arm screws
+
+*Step 51 of 67. Plan caption: Z-bend keepers over the Z-bends, then the M2x8 arm screws through keeper and arm into the output shafts*
+
+**Do this:** Lay the printed keeper on the arm over the Z-bend; fit the M2 x 8 screw through keeper and arm into the output shaft; snug, threadlocker.
+
+**Time (EST):** 15 min hands-on.
+
+**Parts (CAD id, BOM-A line, CAD mass):**
+
+| CAD id | Part | Made / bought | BOM line | CAD mass (g) |
+|---|---|---|---|---|
+| `MEC-008` x2 | Z-bend keeper over the Z-bend, clamped under the arm screw | made | R03 Amazon | 0.1 |
+| `HWC-002` x2 | Servo arm screw M2 x 8 pan | bought | R05 Amazon | 0.6 |
+
+Mass placed by this step 0.8 g; running total of placed parts 1353.5 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
+
+**You need:**
+
+- M2 x 8 pan screws (R05 stock screws, local)
+
+**Tools:** small screwdriver, threadlocker.
+
+**Make it:**
+
+- Print 2 Z-bend keepers (CAD MEC-008, PETG, 0.08 g each, drawing MEC-008): flat, bridge face down.
+
+**Fit it:**
+
+- Keeper spacer on the arm top, its bridge over the Z-bend leg and bend (CAD MEC-008: spacer 1.5 mm, bridge 0.8 mm, bridge underside 0.3 mm above the rod top resting on the arm); M2 x 8 pan screw (CAD HWC-002) through keeper and arm into the shaft; a little threadlocker (W06).
+- Motion (CAD, checked by `a_assembly.py`): along (0, 0, -1) for 10 mm.
+
+**Checkpoint (do not go on until it passes):**
+
+- [ ] Feeler 0.3 mm between rod top and bridge with the rod resting on the arm; the rod swings +-25 deg about the leg without touching the spacer.
+- [ ] Arm cannot be pulled off.
+- [ ] Keeper retorque and inspection (review r3 m-4; the keeper is a 2.3 mm printed PETG stack clamped by one M2 screw and held against rotation by clamp friction only, creep and preload loss "-"): after the first full-travel run (step D5b) and after the stall test re-snug the M2 screw and look for a crack or white stress line at the bridge root (spacer end); repeat at every preflight. Hand check: bridge stress 19.5 of 20 MPa EST at the 51 N stall case (linkage_loads_check.py keeper_bridge_MEC008), so a cracked or loose keeper is replaced, not repaired.
 
 ### D5. Clevis pin, right
 
@@ -2051,7 +2052,7 @@ Mass placed by this step 0.8 g; running total of placed parts 1432.7 g (CAD; the
 
 - Jacobs Electronics Lab soldering station + multimeter + extraction
 
-**Tools:** soldering station (Jacobs EL), heat-shrink, multimeter.
+**Tools:** soldering station (Jacobs EL), solder, flux, strippers, helping hands, heat-shrink, meter.
 
 **Fit it:**
 
@@ -2165,9 +2166,9 @@ Mass placed by this step 273.4 g; running total of placed parts 1709.6 g (CAD; t
 
 ### E4a. XT90 female
 
-*Step 63 of 67. Plan caption: XT90 female with its 12 AWG tail mated to the pack lead XT90 male*
+*Step 63 of 67. Plan caption: XT90 female with its 12 AWG tail dry-fitted to the pack lead XT90 male, then unplugged until the first power-up after E7 with the props off*
 
-**Do this:** Plug the XT90 female with its tail onto the pack lead XT90 male; tape it on the skin.
+**Do this:** Dry-fit the XT90 female on the pack XT90 male to set the tail route; tape it; UNPLUG it again.
 
 **Time (EST):** 20 min hands-on.
 
@@ -2183,11 +2184,11 @@ Mass placed by this step 4.5 g; running total of placed parts 1714.1 g (CAD; the
 
 - XT90 female pigtail with 12 AWG tail (BOM W10); 12 AWG silicone wire for the two battery pairs (BOM W10 pigtails and W11 12 AWG, about 0.65 m of conductor in all: CAD lengths in HRN-001, EST); pack lead extension: 2 x about 50 mm of 12 AWG silicone with 2 solder splices and 3 mm heat-shrink. The drawn exposed run E-HRN-13 is about 133 mm per strand (wire_inventory.json) and the RDQ pack lead is 80 mm, so about 50 mm per strand is added (EST, to allow for the splice overlap)
 
-**Tools:** soldering (tail to FC after), heat-shrink.
+**Tools:** multimeter, foam tape, cable ties.
 
 **Fit it:**
 
-- Plug the XT90 female on the pack lead XT90 male from aft (15 mm each half, EST); the XT90 pair stays outboard of the pack end (y 53-74 mm, EST) so you can unplug it in the field; foam-tape it to the skin and tie it (CAD edge E-HRN-21). The aircraft tail (12 AWG pair E-HRN-12) is soldered to the FC BAT-IN and GND pads in E6, then the 12 AWG pair E-HRN-15 from the FC BAT-OUT and GND pads to the ESC battery pads.
+- Dry-fit only (AM-078 C-2): the pack stays UNPLUGGED until the first power-up after E6 and E7. Plug the XT90 female on the pack lead XT90 male from aft (15 mm each half, EST); the XT90 pair stays outboard of the pack end (y 53-74 mm, EST) so you can unplug it in the field; foam-tape it to the skin and tie it (CAD edge E-HRN-21). The aircraft tail (12 AWG pair E-HRN-12) is soldered to the FC BAT-IN and GND pads in E6, then the 12 AWG pair E-HRN-15 from the FC BAT-OUT and GND pads to the ESC battery pads.
 - Motion (CAD, checked by `a_assembly.py`): along (-1, 0, 0) for 15 mm.
 
 **Checkpoint (do not go on until it passes):**
@@ -2196,7 +2197,7 @@ Mass placed by this step 4.5 g; running total of placed parts 1714.1 g (CAD; the
 
 ### E4b. Pack leads and balance lead
 
-*Step 64 of 67. Plan caption: LAY: mate the pack XT90 male (re-terminated in E4p, AM-071) to the XT90 female (E4a) (done in E4a); the vendor pack power leads (E-HRN-13) and balance lead (E-HRN-14) come on the pack and are taped to the skin along their route, the balance plug on the pack top*
+*Step 64 of 67. Plan caption: LAY: mate the pack XT90 male (re-terminated in E4p, AM-071) to the XT90 female (E4a) (dry-fit in E4a, unplugged again); the vendor pack power leads (E-HRN-13) and balance lead (E-HRN-14) come on the pack and are taped to the skin along their route, the balance plug on the pack top*
 
 **Do this:** Tape the pack power leads and the balance lead along the skin; balance plug on the pack top.
 
@@ -2230,7 +2231,7 @@ Mass placed by this step 4.5 g; running total of placed parts 1714.1 g (CAD; the
 
 Mass placed by this step 8.9 g; running total of placed parts 1723.0 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
 
-**Tools:** none.
+**Tools:** two pack straps (W08), hands only.
 
 **Fit it:**
 
@@ -2250,7 +2251,7 @@ Mass placed by this step 8.9 g; running total of placed parts 1723.0 g (CAD; the
 
 **Parts:** none placed (marker step: it lays wires or threads leads). Wires used: see the checks below and `review/QP-5/HARNESS-ENCLOSED.md`.
 
-**Tools:** soldering station (Jacobs EL), heat-shrink, multimeter.
+**Tools:** soldering station (Jacobs EL), solder, flux, wire strippers, helping hands, heat-shrink, multimeter.
 
 **Fit it:**
 
@@ -2259,11 +2260,11 @@ Mass placed by this step 8.9 g; running total of placed parts 1723.0 g (CAD; the
 **Checkpoint (do not go on until it passes):**
 
 - [ ] Continuity each phase to the winding; no short.
-- [ ] First power-up: props OFF, pack plugged for the first time.
+- [ ] No power-up yet: the first power-up is after E7, props removed.
 
 **Safety:**
 
-- Pack stays unplugged until every joint is checked.
+- Pack XT90 UNPLUGGED (left apart since E4a) while soldering and until every joint is checked; soldering only in the Electronics Lab with fume extraction.
 
 ### E7. Bay cover
 
@@ -2298,7 +2299,12 @@ Mass placed by this step 14.6 g; running total of placed parts 1737.6 g (CAD; th
 
 **Checkpoint (do not go on until it passes):**
 
-- [ ] Final weigh-in: gate 1.47 kg (D-190); CG 19-26 mm aft of the LE.
+- [ ] Final weigh-in: record the mass; the 1.47 kg gate (D-190) is already missed on paper (1.918 kg EST, D-262): the physics checks govern, so a reading near 1.92 kg is expected; CG 19-25.5 mm aft of the LE (D-262, hard aft limit 25.9 mm).
+- [ ] First power-up: REMOVE ALL FOUR PROPS, then plug the pack XT90 for the first time; props stay off for every bench power-up.
+
+**Safety:**
+
+- Props OFF before the pack is plugged in (first power-up); LiPo on the fire mat, bag within reach.
 
 ## 14. After the last step
 

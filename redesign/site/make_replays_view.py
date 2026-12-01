@@ -15,7 +15,7 @@ SRC = os.path.join(ROOT, 'redesign', 'qp', 'A', 'sims3d', 'out')
 DST = os.path.join(HERE, 'assets', 'sims3d')
 GH = 'https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/'
 SRC_REL = 'redesign/qp/A/sims3d/out/'
-VER = '20261124a'
+VER = '20261130a'
 e = html.escape
 LABEL = 'Playback of recorded simulation output (not a new simulation).'
 
@@ -27,15 +27,18 @@ DESIGN = {
     'T101C3': 'Controls fix C3 at 0.25 chord, 17 m/s (T-101, record)',
     'T101A1': 'Adopted design (D-255): C3 + battery aft + 18 m/s cruise + roll cap 45 deg/s',
     'T101A1RQ4': 'Adopted design (D-255): cruise, worst 3 m/s gust + 30 deg bank reversal',
+    'AM077': 'Current design (D-262, 1.918 kg, AM-077 re-run): D-255 controls on the audited aircraft',
+    'AM077RQ4': 'Current design (D-262): cruise, worst 3 m/s gust + 30 deg bank reversal',
 }
 DESIGN_SHORT = {'T097': 'Baseline 1.881 kg', 'T101C1': 'Controls fix C1', 'T101C2': 'Controls fix C2',
-                'T101C3': 'Controls fix C3 (record)', 'T101A1': 'Adopted design D-255', 'T101A1RQ4': 'Adopted design, gust + roll reversal'}
-DESIGN_TAG = {'T097': 'baseline', 'T101C1': 'fix C1', 'T101C2': 'fix C2', 'T101C3': 'C3 (record)', 'T101A1': 'adopted D-255', 'T101A1RQ4': 'adopted, gust + roll'}   # option text
+                'T101C3': 'Controls fix C3 (record)', 'T101A1': 'Adopted design D-255', 'T101A1RQ4': 'Adopted design, gust + roll reversal', 'AM077': 'Current design D-262', 'AM077RQ4': 'Current design, gust + roll reversal'}
+DESIGN_TAG = {'T097': 'baseline', 'T101C1': 'fix C1', 'T101C2': 'fix C2', 'T101C3': 'C3 (record)', 'T101A1': 'adopted D-255', 'T101A1RQ4': 'adopted, gust + roll', 'AM077': 'current D-262', 'AM077RQ4': 'current, gust + roll'}   # option text
 CASE = {'T074': 'hard case T-074', 'Z5': 'full flight Z5'}
-CASE_REF = {'T097': ' (T-097)', 'T101C1': ' (T-101)', 'T101C2': ' (T-101)', 'T101C3': ' (T-101)', 'T101A1': ' (D-255)', 'T101A1RQ4': ' (D-255)'}
-DEFAULT_FLIGHT = 'T101A1_T074'
+CASE_REF = {'T097': ' (T-097)', 'T101C1': ' (T-101)', 'T101C2': ' (T-101)', 'T101C3': ' (T-101)', 'T101A1': ' (D-255)', 'T101A1RQ4': ' (D-255)', 'AM077': ' (AM-077)', 'AM077RQ4': ' (AM-077)'}
+DEFAULT_FLIGHT = 'AM077_T074'
 FLIGHT_RUNS = [d + '_' + c + l for d in ('T101A1', 'T101C3', 'T101C1', 'T101C2', 'T097') for c in ('T074', 'Z5') for l in ('', '_lua')]
 FLIGHT_RUNS.insert(4, 'T101A1RQ4_T074')
+FLIGHT_RUNS[0:0] = ['AM077_T074', 'AM077_Z5', 'AM077RQ4_T074']   # AM-077: the current design first
 
 def flight_label(run):
     lua = run.endswith('_lua'); base = run[:-4] if lua else run

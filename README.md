@@ -22,8 +22,8 @@
 > gain margin, FC vibration, elevon horn / rib foam stress, linkage free play, to be decided by bench and tap tests; and, since the D-262
 > audit fixes, cruise time to battery-low 194.2 s against 201.6 s, a team decision). An independent audit (AM-070, 2026-11-29) found 1 critical and 9 major
 > defects, all fixed in D-262: battery current now passes the FC sensor, XT90 connectors, 8 V servo rail, prop rpm cap, motor-lead loss modelled, neutral point corrected. Since 2026-11-24 the elevon
-> pitch use passes at 0.59 against 0.60 (D-255: battery at the aft end of its slot, cruise 18 m/s, roll-rate cap 45 deg/s; roll / gust requirement
-> re-derived, D-254) and 1.3 Vs 17.92 m/s (at 1.918 kg) sits under the 18 m/s cruise: both thin, the first cruise flights decide (TP-11 / TP-19). Hover in wind
+> pitch use passes at 0.43 against 0.60 at 1.918 kg (AM-077 re-run, D-264; fix of D-255: battery at the aft end of its slot, cruise 18 m/s, roll-rate cap 45 deg/s; roll / gust requirement
+> re-derived, D-254) and 1.3 Vs 17.92 m/s (at 1.918 kg) sits under the 18 m/s cruise: thin, the first cruise flights decide (TP-11 / TP-19). Hover in wind
 > (A-P8) re-run for the X2216 motors passes (D-258); directional stability Cn_beta 0.21 /rad passes, the bare-airframe spiral diverges and is held
 > by the autopilot in every selectable mode (D-260). DaVinci: design data and all 129 parts in the team project "Concept A" (T-037 verified,
 > [docs/integration/DAVINCI.md](docs/integration/DAVINCI.md)). Requirements: 103 of 113 verified; tasks 93 of 106. Order 1 ($953.76 EST, D-262) awaits approval 1-4 Dec; go/no-go 2027-01-29 (AM-037, D-248).

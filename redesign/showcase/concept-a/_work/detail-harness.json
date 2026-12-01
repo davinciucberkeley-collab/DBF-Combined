@@ -8,7 +8,7 @@
  "engine": "CYCLES",
  "device": "GPU",
  "samples": 64,
- "render_s": 22.0,
+ "render_s": 20.9,
  "explode": 0.0,
  "camera": {
   "preset": "iso",
@@ -49,7 +49,7 @@
  "callouts": [
   {
    "item": "E-HRN-02",
-   "x": 592.8,
+   "x": 592.9,
    "y": 287.9,
    "title": "E-HRN-02",
    "text": "Phase leads, upper right: arm, hub conduit, raceway, cover",
@@ -57,75 +57,75 @@
    "role": "context",
    "occluded": false,
    "world_m": [
-    -0.0868,
+    -0.0866,
     0.119,
     0.0819
    ]
   },
   {
    "item": "E-HRN-04",
-   "x": 737.4,
-   "y": 477.8,
+   "x": 737.3,
+   "y": 477.6,
    "title": "E-HRN-04",
    "text": "ESC leads, lower right motor",
    "detail": "bend >= 4 mm",
    "role": "context",
    "occluded": false,
    "world_m": [
-    -0.0729,
-    0.0386,
-    -0.0275
+    -0.0725,
+    0.0388,
+    -0.0278
    ]
   },
   {
    "item": "E-HRN-07",
-   "x": 757.1,
-   "y": 271.5,
+   "x": 743.4,
+   "y": 265.3,
    "title": "E-HRN-07",
    "text": "Servo lead, right",
    "detail": "bend >= 3 mm",
    "role": "context",
    "occluded": false,
    "world_m": [
-    0.0623,
-    0.1058,
-    0.0095
+    0.0636,
+    0.1162,
+    0.0097
    ]
   },
   {
    "item": "HRN-002",
-   "x": 842.3,
-   "y": 256.7,
+   "x": 842.0,
+   "y": 255.9,
    "title": "HRN-002",
    "text": "XT60 pack connector",
    "detail": null,
    "role": "context",
    "occluded": false,
    "world_m": [
-    0.0872,
-    0.0611,
-    0.0207
+    0.0856,
+    0.0604,
+    0.0225
    ]
   },
   {
    "item": "PRP-003",
-   "x": 943.2,
-   "y": 288.5,
+   "x": 920.3,
+   "y": 294.1,
    "title": "PRP-003",
    "text": "4-in-1 ESC",
    "detail": null,
    "role": "context",
    "occluded": false,
    "world_m": [
-    0.0894,
-    -0.0057,
+    0.0776,
+    0.0033,
     0.0194
    ]
   },
   {
    "item": "PWR-001",
    "x": 834.2,
-   "y": 363.4,
+   "y": 362.8,
    "title": "PWR-001",
    "text": "Flight pack",
    "detail": null,
@@ -134,7 +134,7 @@
    "world_m": [
     -0.0455,
     -0.0075,
-    0.0517
+    0.0521
    ]
   }
  ],
@@ -338,13 +338,13 @@
   {
    "id": "PWR-001",
    "role": "context",
-   "name": "Pack RDQ Series 2800 mAh 4S 100C XT60 (107 x 33 x 46 mm, 270 g, T-077)",
+   "name": "Pack RDQ Series 2800 mAh 4S 100C, XT60 as sold re-terminated to XT90 male (107 x 33 x 46 mm, 270 g, T-077; the XT90 male swap mass is not added: EST < 1 g)",
    "status": "MODELLED",
    "mass_g": 270.0,
    "subsystem": "power",
    "bbox_px": [
     737,
-    256,
+    255,
     938,
     450
    ]
@@ -400,7 +400,7 @@
    "subsystem": "avionics",
    "bbox_px": [
     971,
-    337,
+    333,
     1065,
     390
    ]
@@ -590,15 +590,15 @@
   {
    "id": "HRN-002",
    "role": "context",
-   "name": "XT60 female + 14 AWG tail to the ESC (modelled)",
+   "name": "XT90 female + 12 AWG tail (modelled housing; the tail wire mass is in HRN-001, AM-071)",
    "status": "MODELLED",
-   "mass_g": 8.0,
+   "mass_g": 4.5,
    "subsystem": "harness",
    "bbox_px": [
-    823,
-    247,
-    856,
-    274
+    817,
+    243,
+    860,
+    278
    ]
   },
   {
@@ -609,10 +609,10 @@
    "mass_g": null,
    "subsystem": "harness",
    "bbox_px": [
-    832,
-    263,
-    837,
-    268
+    829,
+    264,
+    835,
+    269
    ]
   },
   {
@@ -623,24 +623,24 @@
    "mass_g": null,
    "subsystem": "harness",
    "bbox_px": [
-    839,
-    248,
-    927,
-    279
+    838,
+    250,
+    996,
+    347
    ]
   },
   {
-   "id": "E-HRN-13",
+   "id": "E-HRN-15",
    "role": "context",
    "name": "",
    "status": null,
    "mass_g": null,
    "subsystem": "harness",
    "bbox_px": [
-    742,
-    271,
-    832,
-    375
+    886,
+    273,
+    988,
+    355
    ]
   },
   {
@@ -665,7 +665,7 @@
    "mass_g": null,
    "subsystem": "harness",
    "bbox_px": [
-    377,
+    378,
     89,
     902,
     448
@@ -681,7 +681,7 @@
    "bbox_px": [
     810,
     295,
-    1260,
+    1259,
     452
    ]
   },
@@ -694,9 +694,9 @@
    "subsystem": "harness",
    "bbox_px": [
     448,
-    270,
+    271,
     911,
-    554
+    553
    ]
   },
   {
@@ -709,7 +709,7 @@
    "bbox_px": [
     798,
     291,
-    1169,
+    1168,
     870
    ]
   },
@@ -723,7 +723,7 @@
    "bbox_px": [
     917,
     271,
-    1038,
+    1037,
     350
    ]
   },

@@ -8,7 +8,7 @@
  "engine": "CYCLES",
  "device": "GPU",
  "samples": 64,
- "render_s": 14.91,
+ "render_s": 14.83,
  "explode": 0.0,
  "camera": {
   "preset": "top",
@@ -1234,15 +1234,15 @@
   {
    "id": "PWR-001",
    "role": "context",
-   "name": "Pack RDQ Series 2800 mAh 4S 100C XT60 (107 x 33 x 46 mm, 270 g, T-077)",
+   "name": "Pack RDQ Series 2800 mAh 4S 100C, XT60 as sold re-terminated to XT90 male (107 x 33 x 46 mm, 270 g, T-077; the XT90 male swap mass is not added: EST < 1 g)",
    "status": "MODELLED",
    "mass_g": 270.0,
    "subsystem": "power",
    "bbox_px": [
     716,
     283,
-    911,
-    483
+    916,
+    478
    ]
   },
   {
@@ -1472,7 +1472,7 @@
   {
    "id": "MEC-008-R",
    "role": "context",
-   "name": "Z-bend keeper (R), printed PETG: 1.5 mm spacer + 0.8 mm bridge over the Z-bend, clamped under the arm screw (D-212 rev 3; mass CALC)",
+   "name": "Z-bend keeper (R), printed PETG: 1.5 mm spacer + 1.0 mm bridge (AM-071 M-2) over the Z-bend, clamped under the arm screw (D-212 rev 3; mass CALC)",
    "status": "MODELLED",
    "mass_g": 0.07,
    "subsystem": "mechanisms",
@@ -1506,7 +1506,7 @@
    "subsystem": "mechanisms",
    "bbox_px": [
     1098,
-    639,
+    638,
     1101,
     728
    ]
@@ -1570,7 +1570,7 @@
   {
    "id": "MEC-008-L",
    "role": "context",
-   "name": "Z-bend keeper (L), printed PETG: 1.5 mm spacer + 0.8 mm bridge over the Z-bend, clamped under the arm screw (D-212 rev 3; mass CALC)",
+   "name": "Z-bend keeper (L), printed PETG: 1.5 mm spacer + 1.0 mm bridge (AM-071 M-2) over the Z-bend, clamped under the arm screw (D-212 rev 3; mass CALC)",
    "status": "MODELLED",
    "mass_g": 0.07,
    "subsystem": "mechanisms",
@@ -1604,7 +1604,7 @@
    "subsystem": "mechanisms",
    "bbox_px": [
     499,
-    639,
+    638,
     502,
     728
    ]
@@ -1836,14 +1836,14 @@
   {
    "id": "HRN-002",
    "role": "context",
-   "name": "XT60 female + 14 AWG tail to the ESC (modelled)",
+   "name": "XT90 female + 12 AWG tail (modelled housing; the tail wire mass is in HRN-001, AM-071)",
    "status": "MODELLED",
-   "mass_g": 8.0,
+   "mass_g": 4.5,
    "subsystem": "harness",
    "bbox_px": [
-    887,
-    483,
-    911,
+    883,
+    478,
+    916,
     504
    ]
   },
@@ -1856,9 +1856,9 @@
    "subsystem": "harness",
    "bbox_px": [
     897,
-    482,
+    477,
     902,
-    484
+    479
    ]
   },
   {
@@ -1869,24 +1869,24 @@
    "mass_g": null,
    "subsystem": "harness",
    "bbox_px": [
-    814,
-    494,
-    904,
-    517
+    714,
+    435,
+    905,
+    529
    ]
   },
   {
-   "id": "E-HRN-13",
+   "id": "E-HRN-15",
    "role": "context",
    "name": "",
    "status": null,
    "mass_g": null,
    "subsystem": "harness",
    "bbox_px": [
-    884,
-    322,
-    907,
-    464
+    714,
+    419,
+    824,
+    498
    ]
   },
   {
@@ -1911,7 +1911,7 @@
    "mass_g": null,
    "subsystem": "harness",
    "bbox_px": [
-    809,
+    810,
     194,
     1181,
     466
@@ -1925,10 +1925,10 @@
    "mass_g": null,
    "subsystem": "harness",
    "bbox_px": [
-    414,
+    415,
     214,
     790,
-    467
+    466
    ]
   },
   {
@@ -1940,7 +1940,7 @@
    "subsystem": "harness",
    "bbox_px": [
     810,
-    214,
+    215,
     1186,
     485
    ]
@@ -1953,10 +1953,10 @@
    "mass_g": null,
    "subsystem": "harness",
    "bbox_px": [
-    418,
-    193,
+    419,
+    194,
     790,
-    486
+    485
    ]
   },
   {
@@ -1967,8 +1967,8 @@
    "mass_g": null,
    "subsystem": "harness",
    "bbox_px": [
-    680,
-    445,
+    681,
+    444,
     803,
     511
    ]

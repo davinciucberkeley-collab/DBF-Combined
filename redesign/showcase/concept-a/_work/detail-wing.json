@@ -8,7 +8,7 @@
  "engine": "CYCLES",
  "device": "GPU",
  "samples": 64,
- "render_s": 19.34,
+ "render_s": 17.45,
  "explode": 0.0,
  "camera": {
   "preset": "iso",
@@ -541,7 +541,7 @@
   {
    "id": "MEC-008-R",
    "role": "context",
-   "name": "Z-bend keeper (R), printed PETG: 1.5 mm spacer + 0.8 mm bridge over the Z-bend, clamped under the arm screw (D-212 rev 3; mass CALC)",
+   "name": "Z-bend keeper (R), printed PETG: 1.5 mm spacer + 1.0 mm bridge (AM-071 M-2) over the Z-bend, clamped under the arm screw (D-212 rev 3; mass CALC)",
    "status": "MODELLED",
    "mass_g": 0.07,
    "subsystem": "mechanisms",
@@ -562,7 +562,7 @@
    "bbox_px": [
     904,
     597,
-    930,
+    931,
     653
    ]
   },
@@ -625,7 +625,7 @@
   {
    "id": "MEC-008-L",
    "role": "context",
-   "name": "Z-bend keeper (L), printed PETG: 1.5 mm spacer + 0.8 mm bridge over the Z-bend, clamped under the arm screw (D-212 rev 3; mass CALC)",
+   "name": "Z-bend keeper (L), printed PETG: 1.5 mm spacer + 1.0 mm bridge (AM-071 M-2) over the Z-bend, clamped under the arm screw (D-212 rev 3; mass CALC)",
    "status": "MODELLED",
    "mass_g": 0.07,
    "subsystem": "mechanisms",
@@ -645,8 +645,8 @@
    "subsystem": "mechanisms",
    "bbox_px": [
     542,
-    467,
-    571,
+    466,
+    572,
     518
    ]
   },
@@ -725,8 +725,8 @@
   "E-HRN-10",
   "E-HRN-11",
   "E-HRN-12",
-  "E-HRN-13",
   "E-HRN-14",
+  "E-HRN-15",
   "FIN-001-L",
   "FIN-001-R",
   "FIN-002-L",

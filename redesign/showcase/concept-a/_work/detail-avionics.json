@@ -8,7 +8,7 @@
  "engine": "CYCLES",
  "device": "GPU",
  "samples": 64,
- "render_s": 19.22,
+ "render_s": 18.97,
  "explode": 0.0,
  "camera": {
   "preset": "closeup",
@@ -17,9 +17,9 @@
   "ortho": false,
   "lens_mm": 70,
   "location_m": [
-   -0.4164,
-   -0.2619,
-   0.4618
+   -0.4162,
+   -0.2618,
+   0.4621
   ],
   "fit": [
    "CGE-008",
@@ -40,30 +40,30 @@
  },
  "subject_px": [
   -704,
-  -288,
-  3124,
-  2155
+  -287,
+  3123,
+  2157
  ],
  "callouts": [
   {
    "item": "AVN-002",
    "x": 1166.4,
-   "y": 500.1,
+   "y": 502.7,
    "title": "AVN-002",
    "text": "Flight controller",
    "detail": null,
    "role": "context",
    "occluded": false,
    "world_m": [
-    0.049,
-    -0.0833,
+    0.0487,
+    -0.0835,
     0.0185
    ]
   },
   {
    "item": "AVN-003",
    "x": 1128.2,
-   "y": 318.9,
+   "y": 320.3,
    "title": "AVN-003",
    "text": "ELRS receiver",
    "detail": null,
@@ -78,7 +78,7 @@
   {
    "item": "AVN-004",
    "x": 661.4,
-   "y": 334.3,
+   "y": 335.7,
    "title": "AVN-004",
    "text": "GPS + compass",
    "detail": null,
@@ -92,8 +92,8 @@
   },
   {
    "item": "AVN-005",
-   "x": 2919.7,
-   "y": 1097.6,
+   "x": 2919.3,
+   "y": 1099.2,
    "title": "AVN-005",
    "text": "Airspeed sensor",
    "detail": null,
@@ -107,31 +107,31 @@
   },
   {
    "item": "PRP-003",
-   "x": 920.0,
-   "y": 292.7,
+   "x": 875.9,
+   "y": 304.3,
    "title": "PRP-003",
    "text": "4-in-1 ESC",
    "detail": null,
    "role": "context",
    "occluded": false,
    "world_m": [
-    0.0845,
-    -0.0045,
+    0.0762,
+    0.0024,
     0.0194
    ]
   },
   {
    "item": "PWR-001",
    "x": 647.8,
-   "y": 505.1,
+   "y": 505.3,
    "title": "PWR-001",
    "text": "4S 2800 mAh pack",
    "detail": null,
    "role": "context",
    "occluded": false,
    "world_m": [
-    -0.0412,
-    -0.011,
+    -0.0409,
+    -0.0108,
     0.055
    ]
   }
@@ -146,9 +146,9 @@
    "subsystem": "wing",
    "bbox_px": [
     -704,
-    -288,
-    3124,
-    1529
+    -287,
+    3123,
+    1530
    ]
   },
   {
@@ -160,9 +160,9 @@
    "subsystem": "cage",
    "bbox_px": [
     350,
-    385,
+    386,
     944,
-    803
+    805
    ]
   },
   {
@@ -174,23 +174,23 @@
    "subsystem": "propulsion",
    "bbox_px": [
     799,
-    229,
+    231,
     1005,
-    371
+    373
    ]
   },
   {
    "id": "PWR-001",
    "role": "context",
-   "name": "Pack RDQ Series 2800 mAh 4S 100C XT60 (107 x 33 x 46 mm, 270 g, T-077)",
+   "name": "Pack RDQ Series 2800 mAh 4S 100C, XT60 as sold re-terminated to XT90 male (107 x 33 x 46 mm, 270 g, T-077; the XT90 male swap mass is not added: EST < 1 g)",
    "status": "MODELLED",
    "mass_g": 270.0,
    "subsystem": "power",
    "bbox_px": [
     367,
-    195,
+    194,
     909,
-    755
+    756
    ]
   },
   {
@@ -202,9 +202,9 @@
    "subsystem": "power",
    "bbox_px": [
     406,
-    493,
+    494,
     888,
-    750
+    751
    ]
   },
   {
@@ -216,9 +216,9 @@
    "subsystem": "power",
    "bbox_px": [
     368,
-    282,
+    283,
     907,
-    792
+    793
    ]
   },
   {
@@ -230,9 +230,9 @@
    "subsystem": "avionics",
    "bbox_px": [
     592,
-    259,
+    260,
     1222,
-    591
+    592
    ]
   },
   {
@@ -244,9 +244,9 @@
    "subsystem": "avionics",
    "bbox_px": [
     1028,
-    434,
+    435,
     1223,
-    576
+    578
    ]
   },
   {
@@ -258,9 +258,9 @@
    "subsystem": "avionics",
    "bbox_px": [
     1003,
-    420,
+    412,
     1250,
-    574
+    576
    ]
   },
   {
@@ -272,9 +272,9 @@
    "subsystem": "avionics",
    "bbox_px": [
     1039,
-    431,
+    432,
     1214,
-    578
+    579
    ]
   },
   {
@@ -286,9 +286,9 @@
    "subsystem": "avionics",
    "bbox_px": [
     1037,
-    450,
+    452,
     1213,
-    582
+    583
    ]
   },
   {
@@ -300,9 +300,9 @@
    "subsystem": "avionics",
    "bbox_px": [
     1032,
-    177,
+    178,
     1390,
-    371
+    372
    ]
   },
   {
@@ -314,9 +314,9 @@
    "subsystem": "avionics",
    "bbox_px": [
     584,
-    290,
+    292,
     733,
-    398
+    399
    ]
   },
   {
@@ -328,9 +328,9 @@
    "subsystem": "avionics",
    "bbox_px": [
     2862,
-    1038,
+    1040,
     2963,
-    1139
+    1140
    ]
   },
   {
@@ -342,9 +342,9 @@
    "subsystem": "avionics",
    "bbox_px": [
     662,
-    140,
+    141,
     1293,
-    638
+    640
    ]
   },
   {
@@ -355,10 +355,10 @@
    "mass_g": 5.0,
    "subsystem": "avionics",
    "bbox_px": [
-    2793,
-    1227,
+    2792,
+    1228,
     2924,
-    2155
+    2157
    ]
   },
   {
@@ -370,9 +370,9 @@
    "subsystem": "avionics",
    "bbox_px": [
     2860,
-    1089,
-    2922,
-    1258
+    1091,
+    2921,
+    1259
    ]
   },
   {
@@ -384,23 +384,23 @@
    "subsystem": "avionics",
    "bbox_px": [
     2888,
-    1099,
+    1101,
     2949,
-    1268
+    1270
    ]
   },
   {
    "id": "HRN-002",
    "role": "context",
-   "name": "XT60 female + 14 AWG tail to the ESC (modelled)",
+   "name": "XT90 female + 12 AWG tail (modelled housing; the tail wire mass is in HRN-001, AM-071)",
    "status": "MODELLED",
-   "mass_g": 8.0,
+   "mass_g": 4.5,
    "subsystem": "harness",
    "bbox_px": [
-    635,
-    170,
-    717,
-    240
+    618,
+    162,
+    726,
+    251
    ]
   },
   {
@@ -411,24 +411,24 @@
    "mass_g": null,
    "subsystem": "harness",
    "bbox_px": [
-    677,
-    173,
-    895,
-    259
+    675,
+    178,
+    1068,
+    450
    ]
   },
   {
-   "id": "E-HRN-13",
+   "id": "E-HRN-15",
    "role": "context",
    "name": "",
    "status": null,
    "mass_g": null,
    "subsystem": "harness",
    "bbox_px": [
-    400,
-    236,
-    654,
-    518
+    784,
+    245,
+    1047,
+    475
    ]
   },
   {
@@ -440,9 +440,9 @@
    "subsystem": "harness",
    "bbox_px": [
     446,
-    316,
+    317,
     605,
-    411
+    412
    ]
   },
   {
@@ -453,9 +453,9 @@
    "mass_g": null,
    "subsystem": "harness",
    "bbox_px": [
-    -677,
-    -240,
-    829,
+    -675,
+    -236,
+    828,
     755
    ]
   },
@@ -467,9 +467,9 @@
    "mass_g": null,
    "subsystem": "harness",
    "bbox_px": [
-    557,
-    309,
-    1946,
+    558,
+    312,
+    1944,
     766
    ]
   },
@@ -481,9 +481,9 @@
    "mass_g": null,
    "subsystem": "harness",
    "bbox_px": [
-    -251,
-    238,
-    853,
+    -250,
+    240,
+    852,
     901
    ]
   },
@@ -495,10 +495,10 @@
    "mass_g": null,
    "subsystem": "harness",
    "bbox_px": [
-    531,
-    294,
-    1525,
-    1874
+    532,
+    296,
+    1524,
+    1873
    ]
   },
   {
@@ -510,9 +510,9 @@
    "subsystem": "harness",
    "bbox_px": [
     865,
-    238,
-    1179,
-    459
+    240,
+    1178,
+    461
    ]
   },
   {
@@ -524,9 +524,9 @@
    "subsystem": "harness",
    "bbox_px": [
     195,
-    -14,
+    -13,
     1144,
-    454
+    455
    ]
   },
   {
@@ -538,9 +538,9 @@
    "subsystem": "harness",
    "bbox_px": [
     1170,
-    450,
+    452,
     1810,
-    668
+    670
    ]
   },
   {
@@ -552,9 +552,9 @@
    "subsystem": "harness",
    "bbox_px": [
     929,
-    303,
+    305,
     1154,
-    475
+    477
    ]
   },
   {
@@ -566,9 +566,9 @@
    "subsystem": "harness",
    "bbox_px": [
     695,
-    274,
+    276,
     1149,
-    538
+    539
    ]
   },
   {
@@ -580,9 +580,9 @@
    "subsystem": "harness",
    "bbox_px": [
     890,
-    313,
+    315,
     2931,
-    1100
+    1102
    ]
   }
  ],

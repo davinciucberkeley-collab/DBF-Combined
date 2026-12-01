@@ -16,7 +16,7 @@ import a_aero as A
 V = float(sys.argv[1]) if len(sys.argv) > 1 else 18.0
 CG = (float(sys.argv[2]) if len(sys.argv) > 2 else 23.49) * 1e-3
 KP = float(sys.argv[3]) if len(sys.argv) > 3 else 0.3
-M = 1.881; G = 9.80665
+M = float(sys.argv[4]) if len(sys.argv) > 4 else 1.881; G = 9.80665   # AM-077: optional 4th arg mass kg (default 1.881, the D-260 run)
 A.set_cg(CG)
 cm = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "cad_mass.json")))["I_cad_axes_kgm2"]
 IXX, IZZ = cm["Ixx"], cm["Izz"]
