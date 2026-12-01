@@ -824,3 +824,19 @@ Requirement IDs: R-GEN-01.
 ```text
 Reach a good stopping point for later resumption
 ```
+
+## AM-086 — 2026-12-01 — Resume AM-084
+Relation: resume T-108 from the AM-085 checkpoint (docs/session-state.md, next actions 1-7).
+Requirement IDs: R-PHY-10, R-INT-04.
+
+```text
+Resume
+```
+
+## AM-087 — 2026-12-01 — User away about 7 hours; questions go to the conductor
+Relation: run the T-108 / AM-084 list unattended; engineering questions are decided by the conductor (this main session), using the advisor role for a second opinion where a decision is close, and logged in CHANGE-LOG; only budget / size / schedule / 3-D physics constraint questions would wait for Dillon.
+Requirement IDs: R-GEN-01.
+
+```text
+Okay, I will be away for at least 7 hours so consult the conductor with questions
+```

@@ -269,18 +269,18 @@
   {
    "id": "SRC-A-D195FL",
    "type": "source",
-   "title": "Elevon flutter, lead 12.8 g (D-205; flutter_d205.md, else as flutter_d195.md)",
+   "title": "Elevon flutter, lead 10.0 g (T-077 p8; flutter_p8.md, else as flutter_d205.md)",
    "kind": "file",
-   "url": "redesign/qp/A/structures/flutter_d205.md",
+   "url": "redesign/qp/A/mechanism/out/T077p8_data/flutter_p8.md",
    "checked": "2026-11-15",
    "where": "elevon 6.7 g, lead 12.8 g at 20 mm (D-205), damper c 1.03e-3 hot / nominal / cold / half; p-method K sweep"
   },
   {
    "id": "SRC-A-D195FW",
    "type": "source",
-   "title": "Wing bending-torsion flutter, lead 12.8 g (D-205; flutter_d205_wing.md)",
+   "title": "Wing bending-torsion flutter, lead 10.0 g (AM-084 re-run of flutter_d205_wing.py)",
    "kind": "file",
-   "url": "redesign/qp/A/structures/flutter_d205_wing.md",
+   "url": "redesign/qp/A/mechanism/out/AM084_data/flutter_am084_wing.md",
    "checked": "2026-11-15",
    "where": "Ritz + strip Theodorsen, lumps 23.8 g per semispan (D-205)"
   },
@@ -396,10 +396,10 @@
   {
    "id": "ASM-A-NP",
    "type": "assumption",
-   "title": "Neutral point 38.2 mm aft of LE",
-   "text": "Static margin uses NP 38.2 mm",
-   "basis": "AM-071 (audit M-5): NP 38.2 mm aft of LE by the sizing_a.py cg_sm rule with the prop plane at x -123.4 mm (sitl/cad_mass.json prop_hub_x_aft_of_LE_m): (a_w 0.25 c + a_p x_prop) / (a_w + a_p) - 3.3 mm viscous, a_p = 4 x 0.6 x pi (D/2)^2, 9 in prop; was 40.7 (x_prop -85 mm, 9.5 in prop). EST, the CG breadboard on a knife edge (M5, M6) measures it",
-   "value": 38.2,
+   "title": "Neutral point 47 mm aft of LE (D-265, cited band 44-51)",
+   "text": "Static margin uses NP 47 mm",
+   "basis": "D-265 (AM-084): VLM wing NP 56.8 mm (AeroSandbox, aero_am084.json) with the propeller normal force of Ribner NACA Rep 819 and Leng et al. AIAA 2019-1331 at the prop plane x -121 mm gives 46-51 mm (AM084_data/SCOUT-PROP-NORMAL-FORCE*.md); 47 mm taken (arms, pods and hub ahead not modelled). Was 38.2 from the uncited a_p = 4 x 0.6 pi R^2 rule. Measured on the aircraft by the trim-elevon gradient (TP-11).",
+   "value": 47.0,
    "unit": "mm",
    "status": "UNVERIFIED"
   },

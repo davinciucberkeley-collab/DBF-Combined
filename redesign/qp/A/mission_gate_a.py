@@ -72,7 +72,7 @@ for V_ in (17.0,):
 # landing
 print("hard landing 1.2 m/s on 6 mm crush: decel g =", round(1.2**2/(2*0.006)/G, 1), "; impact energy at 1.50 kg (J) =", round(0.5*1.5*1.44, 2))
 # CG (QP-4): anchored on the CAD (QP-3 CAD s4): basic 1,204.6 g, CG 16.2 mm aft of LE with the pack centred at x -20 mm. The old 'rest of aircraft 35.7 mm' estimate is withdrawn.
-NP, CHORD = 38.2, 245.0   # AM-071 (audit M-5): NP rule of sizing_a.py cg_sm with the prop plane at -123.4 mm (was 40.7 at -85 mm)
+NP, CHORD = 47.0, 245.0   # D-265 (AM-084): cited NP 47 mm EST (band 44-51); was 38.2 from the uncited prop rule (AM-071)
 CAD_BASIC, CAD_CG, PACK_X = 1273.30, 21.37, -10.0   # 2026-11-19 re-roll (T-025 follow-up): CAD part table 1,273.30 g, CG 21.366 mm (sitl/cad_mass.py run to a scratch file; D-205 hub 6 mm aft and lead -5.6 g, D-206 bridge, D-207 fillets, D-208 pitot, D-212 rev 3 horn/keeper; was 1277.97 / 19.52 at D-202); D-202 hub (continuous arm tubes, doublers, pins, new conduits, bridge 114 mm: +16.7 g, CG -1.0 mm; was 1261.24 / 20.51 at D-200); D-200 fin ribs at the drawn 215.5 mm (-1.4 g); D-199 (raceways + hub conduits +6.8 g, phase extensions -9.7 g, buckle strap +2.5 g, drawn pad +3.5 g, hub slots -0.2 g; was 1259.74 / 21.32 at D-198); D-198 (bay cover +9.6 g, bottom-up harness -22.8 g, cup collars +1.2 g; was 1263.74 / 21.13 at D-196); older: D-196 (hub walls; was 1259.14 / 21.47 at D-195): as-drawn CAD 2026-11-15, cad_mass.json (was 1215.9 / 22.5 at QP-4 FIXES)
 if O4B:
     import json as _j, os as _o
