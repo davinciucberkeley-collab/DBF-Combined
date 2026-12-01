@@ -1059,7 +1059,11 @@ E(en('CGE'), 'CGE-008', 'CGE-001', EPX, 'cage', 'pack tray bonded to the hub aft
 # ------------------------------------------------------------------ geometry builders
 def build_wing(ctx):
     core = ctx.part('WNG-001', rgb=(0.85, 0.85, 0.80))
-    core.loft('Y', [(-B / 2, core_loop()), (B / 2, core_loop())], smooth=False, name='core box')
+    # AM-084: the core is drawn already machined inside the glass skin (1 ply |y| < 52 mm, 3 plies |y| 52..400 mm, bare foam at the tips) instead of
+    # subtracting the 0.054 mm skin shell: the thin boolean left near-coincident faces (891 non-manifold edges, no closed STEP solid)
+    _o = core_loop(); _i1 = _offset_loop(_o, SKIN_T); _i3 = _offset_loop(_o, SKIN_N * SKIN_T)
+    for _y0, _y1, _lp in ((-B / 2, -SKIN_Y, _o), (-SKIN_Y, -SKN2_Y[0], _i3), (-SKN2_Y[0], SKN2_Y[0], _i1), (SKN2_Y[0], SKIN_Y, _i3), (SKIN_Y, B / 2, _o)):
+        core.loft('Y', [(_y0, _lp), (_y1, _lp)], smooth=False, name='core box')
     spar = ctx.part('WNG-002', rgb=(0.1, 0.1, 0.1))
     spar.tube('Y', (SPAR_X, -B / 2, 0.0), B, SPAR_OD / 2, SPAR_ID / 2, name='spar tube')
     for pid, y in (('WNG-003-C', 0.0), ('WNG-004-R', 0.30), ('WNG-004-L', -0.30), ('WNG-005-R', YFIN), ('WNG-005-L', -YFIN)):
@@ -1159,7 +1163,7 @@ def build_wing(ctx):
     sk.prism('Y', -SKIN_Y, [o_, i_], 2 * SKIN_Y, name='glass skin shell 1 ply +-45 deg, 0.054 mm (EST)')
     stp = ctx.part('WNG-012', rgb=(0.1, 0.1, 0.1))
     stp.prism('Y', -SKIN_Y, [strip_loop()], 2 * SKIN_Y, name='cove CF strip 6 x 0.5 mm (3 mm2; width / thickness EST)')
-    ctx.seat('WNG-001', 'WNG-011', 'core outline machined inside by the 0.054 mm skin (the skin is wet-laid on the foam)', fill=False)   # AM-084: the filled shell emptied the core
+    # AM-084: no WNG-001 <- WNG-011 seat: the core is drawn inside the skin (build_wing core segments)
     ctx.seat('WNG-001', 'WNG-012', 'cove strip pocket under the skin')
     # T-077 p8 (D-226): skin plies 2..SKIN_N over the torsion bay (WNG-014-R/L) and the centre bulkheads (WNG-013-R/L)
     po_, pi_ = ply_loops()
@@ -1167,7 +1171,7 @@ def build_wing(ctx):
         pl_ = ctx.part('WNG-014-' + s_, rgb=(0.70, 0.82, 0.76))
         y0_ = SKN2_Y[0] if sg__ > 0 else -SKN2_Y[1]
         pl_.prism('Y', y0_, [po_, pi_], SKN2_Y[1] - SKN2_Y[0], name='glass skin plies 2-%d +-45 deg, %.3f mm (EST), |y| %.0f..%.0f mm (D-226)' % (SKIN_N, (SKIN_N - 1) * SKIN_T * 1e3, SKN2_Y[0] * 1e3, SKN2_Y[1] * 1e3))
-        ctx.seat('WNG-001', 'WNG-014-' + s_, 'core outline machined inside by the plies 2-%d' % SKIN_N, fill=False)
+        # AM-084: no WNG-001 <- WNG-014 seat: the core is drawn inside the plies (build_wing core segments)
         ctx.seat('WNG-012', 'WNG-014-' + s_, 'cove strip under the plies', fill=False)
     bh_ = ctx.part('WNG-013-R', rgb=(0.15, 0.15, 0.15))
     bh_.prism('Y', CN_Y, [bulkhead_loop()], FNB_T, name='centre bulkhead 0.5 mm CF sheet, cell inside the plies, LE to the cove (D-226)')
@@ -1259,13 +1263,13 @@ def build_fins(ctx):
         ctx.seat('FIN-005-' + s, 'WNG-002', 'spar holes 12 mm in both bulkheads (flox)')
         ctx.seat('FIN-005-' + s, 'FIN-009-' + s, 'bulkhead tops / bottoms trimmed under the in-plane plates')
         ctx.seat('FIN-009-' + s, 'FIN-002-' + s, 'plate notch round the rib (flox)')
-        ctx.seat('FIN-010-' + s, 'WNG-001', 'lower blister trimmed to the skin (sits on it)')
+        ctx.seat('FIN-010-' + s, 'WNG-011', 'lower blister trimmed to the skin outer surface (sits on it; AM-084: was trimmed to the core, which is now drawn inside the skin)')
         if P5_CLAMSHELL:
             ctx.seat('FIN-005-' + s, 'FIN-008-' + s, 'pin holes in the cradle bosses and walls')
             ctx.seat('FIN-002-' + s, 'FIN-008-' + s, 'pin cross holes in the rib walls')
             ctx.seat('FIN-007-' + s, 'FIN-005-' + s, 'plates cut round the cradle bosses')
             ctx.seat('FIN-007-' + s, 'FIN-008-' + s, 'pin holes in the plates')
-        ctx.seat('FIN-006-' + s, 'WNG-001', 'blister trimmed to the skin (sits on it)')
+        ctx.seat('FIN-006-' + s, 'WNG-011', 'blister trimmed to the skin outer surface (sits on it; AM-084: was trimmed to the core)')
     for st in ST:
         ctx.seat('FIN-004-' + ('R' if ST[st][0] > 0 else 'L'), 'GER-001-' + st, 'fairing notch for the shoe')
 
