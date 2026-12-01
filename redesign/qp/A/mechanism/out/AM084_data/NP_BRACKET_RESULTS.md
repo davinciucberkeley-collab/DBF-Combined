@@ -32,3 +32,8 @@ Reading: past CG about 26.7 mm the T074 pitch use no longer falls with CG (0.62 
 ## Repeat runs at the D-265 basis (NP 47, CG 26.72; run_np_repeat.sh)
 
 T074 pitch use 0.62 / 0.66 / 0.63 / 0.63 (mean 0.635, scatter 0.04); Z5 0.58 / 0.58. T074 sits just over the 0.60 limit on every run: T-109.
+
+## B1 tray extension reverted (D-265 revision); basis runs at the existing aft stop (run_np_basis.sh)
+
+The 28 mm aft travel failed collide_a / collide_glb_a: with the plate end over the wing, the strap loop's bottom run crosses the leading edge (PWR-002 x WNG-001 0.92 mm, x WNG-011 0.80 mm at x 13.6-15 mm). Reverted to 10 mm.
+At NP 47 / CG 24.16 mm (1.918 kg): T074 pitch use 0.71 / 0.70, Z5 0.70, RQ4 cruise gust 20.0 deg / 0.4 s at the stop. These are the claim values (CL-A-PITCH-USE 0.71, FAIL) until T-109.

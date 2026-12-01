@@ -299,7 +299,7 @@
  },
  "mass": {
   "basic_cad_kg": {
-   "value": 1.67608,
+   "value": 1.67468,
    "unit": "kg",
    "source": "SRC-A-CADMASS",
    "note": "cad_mass.json mass_basic_kg (CAD, no growth)"
@@ -401,10 +401,10 @@
    "note": "BOM-A.csv W01: RDQ 2800 mAh 4S 100C, listing 270 g (D-230)"
   },
   "pack_trim_mm": {
-   "value": 28.0,
+   "value": 10.0,
    "unit": "mm",
    "source": "SRC-A-FIXES2",
-   "note": "D-265 (AM-084): aft pack travel 28 mm in the existing tray slot, tray plate lengthened (MEMO-AFT-PACK-TRAVEL.md B1; was 10 mm, FIXES2 s7)"
+   "note": "FIXES2 s7 / MASS-GATE s7: pack trim 10 mm aft in the tray slots (D-265: a 28 mm extension was tried and reverted: the strap loop round the longer plate end crossed the wing LE, collide_a FAIL)"
   },
   "pack_trim_fwd_mm": {
    "value": 6.0,
@@ -413,13 +413,13 @@
    "note": "D-205: forward pack travel 6 mm (D-202: 1 mm; D-199: 6 mm; D-196: 8 mm) (tray front lip 2 mm aft); cad_mass.json trim_fwd_m"
   },
   "cg_x_mm": {
-   "value": 22.815254045152976,
+   "value": 22.731573196073278,
    "unit": "mm",
    "source": "SRC-A-CADMASS",
    "note": "cad_mass.json cg_x_m, aft of the wing leading edge"
   },
   "cg_y_mm": {
-   "value": 3.281995489475443,
+   "value": 3.2847391740511624,
    "unit": "mm",
    "source": "SRC-A-CADMASS",
    "note": "cad_mass.json cg_y_m (lateral)"
@@ -805,10 +805,10 @@
    "note": "D-195: worst elevon peak in the transition runs at the CAD CG, 1.455 / 1.47 kg (R5_t0, R5_g0 11.5; wind 4 m/s 10.3; CG 19.3 forward trim end 12.0, R5_cgf)"
   },
   "pitch_use_15_worst": {
-   "value": 0.66,
+   "value": 0.71,
    "unit": "-",
    "source": "SRC-A-AR017",
-   "note": "D-265 (AM-084): at the cited NP 47 mm and the new aft pack stop (CG 26.72 mm, 1.918 kg): T074 0.62 / 0.66 / 0.63 / 0.63 (4 runs), Z5 0.58 / 0.58 (AM084_data/NP_BRACKET_RESULTS.md); worst 0.66. Was 0.43 at NP 38.2 / CG 24.16 (AM-077). Open: T-109"
+   "note": "D-265 (AM-084): at the cited NP 47 mm with the pack at the existing aft stop (CG 24.16 mm, 1.918 kg): T074 0.71 / 0.70, Z5 0.70; cruise gust RQ4 touches the 20 deg stop 0.4 s (AM084_data/NP_BRACKET_RESULTS.md). Was 0.43 at NP 38.2 (AM-077). Open: T-109"
   },
   "lean_belly_5ms_deg": {
    "value": 28.3,

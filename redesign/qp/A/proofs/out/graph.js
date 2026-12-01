@@ -2,21 +2,21 @@
 window.PROOF_GRAPH = {
  "schema": "proofs/1",
  "meta": {
-  "generated": "2026-12-01 13:55 UTC",
+  "generated": "2026-12-01 15:14 UTC",
   "dataset": "concept-a",
   "ok": false,
   "errors": [
    "STRICT A-D2: CL-A-CRUISE-NEED is UNVERIFIED",
-   "STRICT A-P1: CL-A-MASS-GATE-ROOM: FAILS: margin -30.6% (1.92 kg vs <= 1.47 kg)",
-   "STRICT A-D3: CL-A-MASS-PRED: FAILS: margin -30.6% (1.92 kg vs <= 1.47 kg)",
+   "STRICT A-P1: CL-A-MASS-GATE-ROOM: FAILS: margin -30.5% (1.918 kg vs <= 1.47 kg)",
+   "STRICT A-D3: CL-A-MASS-PRED: FAILS: margin -30.5% (1.918 kg vs <= 1.47 kg)",
    "STRICT A-P10: CL-A-VIB-IN-BAND: FAILS: margin -3 abs (3 vs <= 0)",
-   "STRICT A-P11: CL-A-PITCH-USE: FAILS: margin -10.0% (0.66 vs <= 0.6)",
+   "STRICT A-P11: CL-A-PITCH-USE: FAILS: margin -18.3% (0.71 vs <= 0.6)",
    "STRICT A-P13: CL-A-FLUTTER-ELEVON-NOM is UNVERIFIED",
-   "STRICT CL-A-MASS-PRED: FAILS: margin -30.6% (1.92 kg vs <= 1.47 kg)",
-   "STRICT CL-A-MASS-GATE-ROOM: FAILS: margin -30.6% (1.92 kg vs <= 1.47 kg)",
-   "STRICT CL-A-CUTS-REQUIRED: FAILS: margin -967.8% (444.2 g vs <= 41.6 g)",
-   "STRICT CL-A-CRUISE-AVAIL: FAILS: margin -3.9% (193.7 s vs >= 201.6 s)",
-   "STRICT CL-A-PITCH-USE: FAILS: margin -10.0% (0.66 vs <= 0.6)",
+   "STRICT CL-A-MASS-PRED: FAILS: margin -30.5% (1.918 kg vs <= 1.47 kg)",
+   "STRICT CL-A-MASS-GATE-ROOM: FAILS: margin -30.5% (1.918 kg vs <= 1.47 kg)",
+   "STRICT CL-A-CUTS-REQUIRED: FAILS: margin -964.5% (442.8 g vs <= 41.6 g)",
+   "STRICT CL-A-CRUISE-AVAIL: FAILS: margin -3.7% (194.2 s vs >= 201.6 s)",
+   "STRICT CL-A-PITCH-USE: FAILS: margin -18.3% (0.71 vs <= 0.6)",
    "STRICT CL-A-VIB-IN-BAND: FAILS: margin -3 abs (3 vs <= 0)",
    "STRICT CL-A-VIB-FC: FAILS: margin -524.0% (187.2 m/s2 vs <= 30 m/s2)",
    "STRICT CL-A-VIB-GM: FAILS: margin -45.0% (1.1 vs >= 2)",
@@ -790,7 +790,7 @@ window.PROOF_GRAPH = {
    "defined_in": "redesign/qp/A/proofs/claims.a0_base.json",
    "reasons": [
     "CL-A-CRUISE-NEED is UNVERIFIED",
-    "CL-A-CRUISE-AVAIL: FAILS: margin -3.9% (193.7 s vs >= 201.6 s)"
+    "CL-A-CRUISE-AVAIL: FAILS: margin -3.7% (194.2 s vs >= 201.6 s)"
    ],
    "status": "UNVERIFIED",
    "fails": true,
@@ -804,7 +804,7 @@ window.PROOF_GRAPH = {
    "ref": "qp/A/REQUIREMENTS-A.md#a-p1",
    "defined_in": "redesign/qp/A/proofs/claims.a0_base.json",
    "reasons": [
-    "CL-A-MASS-GATE-ROOM: FAILS: margin -30.6% (1.92 kg vs <= 1.47 kg)",
+    "CL-A-MASS-GATE-ROOM: FAILS: margin -30.5% (1.918 kg vs <= 1.47 kg)",
     "CL-A-TW-FRESH-GATE is UNVERIFIED",
     "CL-A-TW-SAG-GATE is UNVERIFIED"
    ],
@@ -820,8 +820,8 @@ window.PROOF_GRAPH = {
    "ref": "qp/A/REQUIREMENTS-A.md#a-d3",
    "defined_in": "redesign/qp/A/proofs/claims.a0_base.json",
    "reasons": [
-    "CL-A-MASS-PRED: FAILS: margin -30.6% (1.92 kg vs <= 1.47 kg)",
-    "CL-A-CUTS-REQUIRED: FAILS: margin -967.8% (444.2 g vs <= 41.6 g)",
+    "CL-A-MASS-PRED: FAILS: margin -30.5% (1.918 kg vs <= 1.47 kg)",
+    "CL-A-CUTS-REQUIRED: FAILS: margin -964.5% (442.8 g vs <= 41.6 g)",
     "CL-A-STRUCT-MASS is UNVERIFIED"
    ],
    "status": "UNVERIFIED",
@@ -975,7 +975,7 @@ window.PROOF_GRAPH = {
    "ref": "qp/A/REQUIREMENTS-A.md#a-p11",
    "defined_in": "redesign/qp/A/proofs/claims.a0_base.json",
    "reasons": [
-    "CL-A-PITCH-USE: FAILS: margin -10.0% (0.66 vs <= 0.6)",
+    "CL-A-PITCH-USE: FAILS: margin -18.3% (0.71 vs <= 0.6)",
     "CL-A-SERVO-SPEED is UNVERIFIED",
     "CL-A-SERVO-FACTOR is UNVERIFIED",
     "CL-A-SERVO-COLD is UNVERIFIED",
@@ -1341,10 +1341,10 @@ window.PROOF_GRAPH = {
     "gate": "kg"
    },
    "outputs": {
-    "m_kg": 1.9198917919999998
+    "m_kg": 1.9183274319999999
    },
    "input_values": {
-    "basic": 1.67608,
+    "basic": 1.67468,
     "gf": 1.1174,
     "over": 0.032,
     "gate": 1.47
@@ -1374,12 +1374,12 @@ window.PROOF_GRAPH = {
     "ASM-A-CUTS"
    ],
    "outputs": {
-    "x_g": 444.2237623053516
+    "x_g": 442.8237623053517
    },
    "input_values": {
     "cuts": 41.6,
     "target": 1.47,
-    "m": 1.9198917919999998,
+    "m": 1.9183274319999999,
     "gf": 1.1174
    },
    "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
@@ -1436,15 +1436,15 @@ window.PROOF_GRAPH = {
     "FIN-001-L"
    ],
    "how": "Weigh-in (T-A-WEIGH): weigh foam, printed parts and epoxy first, then the aircraft with pack; predicted 1.881 kg EST at D-240 (CAD basic 1,641.0 g x growth + overrun, MASS-GATE.md; 1,423.9 g was the MASS-GATE s7 value at D-195).",
-   "value": 1.9198917919999998,
+   "value": 1.9183274319999999,
    "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
    "reasons": [
-    "FAILS: margin -30.6% (1.92 kg vs <= 1.47 kg)",
+    "FAILS: margin -30.5% (1.918 kg vs <= 1.47 kg)",
     "uses P:mass.growth_factor, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: MASS-GATE s7: predicted = basic x 1.1174 + 48 g (growth by maturity, ASM-A3-MGA))",
     "uses P:mass.overrun_frac, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: MASS-GATE s4: build overrun 3.2 % of the gate (K09-L ratio 84 / 2,600), 48 g)"
    ],
    "status": "UNVERIFIED",
-   "margin": -0.306048838095238,
+   "margin": -0.3049846476190476,
    "fails": true,
    "importance": 8
   },
@@ -1464,15 +1464,15 @@ window.PROOF_GRAPH = {
     "A-P1"
    ],
    "how": "As-built weigh-in <= 1.47 kg (D-190, MASS-GATE s8); the +-5 % window holds to 1.478 kg.",
-   "value": 1.9198917919999998,
+   "value": 1.9183274319999999,
    "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
    "reasons": [
-    "FAILS: margin -30.6% (1.92 kg vs <= 1.47 kg)",
+    "FAILS: margin -30.5% (1.918 kg vs <= 1.47 kg)",
     "uses P:mass.growth_factor, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: MASS-GATE s7: predicted = basic x 1.1174 + 48 g (growth by maturity, ASM-A3-MGA))",
     "uses P:mass.overrun_frac, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: MASS-GATE s4: build overrun 3.2 % of the gate (K09-L ratio 84 / 2,600), 48 g)"
    ],
    "status": "UNVERIFIED",
-   "margin": -0.306048838095238,
+   "margin": -0.3049846476190476,
    "fails": true,
    "importance": 1
   },
@@ -1492,14 +1492,14 @@ window.PROOF_GRAPH = {
     "A-U5"
    ],
    "how": "Weigh-in.",
-   "value": 1.9198917919999998,
+   "value": 1.9183274319999999,
    "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
    "reasons": [
     "uses P:mass.growth_factor, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: MASS-GATE s7: predicted = basic x 1.1174 + 48 g (growth by maturity, ASM-A3-MGA))",
     "uses P:mass.overrun_frac, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: MASS-GATE s4: build overrun 3.2 % of the gate (K09-L ratio 84 / 2,600), 48 g)"
    ],
    "status": "UNVERIFIED",
-   "margin": 0.92320432832,
+   "margin": 0.9232669027200001,
    "importance": 1
   },
   {
@@ -1521,10 +1521,10 @@ window.PROOF_GRAPH = {
    "assumes": [
     "ASM-A-CUTS"
    ],
-   "value": 444.2237623053516,
+   "value": 442.8237623053517,
    "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
    "reasons": [
-    "FAILS: margin -967.8% (444.2 g vs <= 41.6 g)",
+    "FAILS: margin -964.5% (442.8 g vs <= 41.6 g)",
     "uses ASM-A-CUTS, which is UNVERIFIED (assumption marked UNVERIFIED by its author)",
     "uses P:mass.est_cuts_g, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: FIXES2 s5, s7: 41.6 g of EST cuts already in the CAD basic mass (foam 16.6, printed 18.0, hardware 7.0))",
     "uses CL-A-MASS-PRED, which is UNVERIFIED",
@@ -1533,7 +1533,7 @@ window.PROOF_GRAPH = {
     "uses P:mass.est_cuts_g, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: FIXES2 s5, s7: 41.6 g of EST cuts already in the CAD basic mass (foam 16.6, printed 18.0, hardware 7.0))"
    ],
    "status": "UNVERIFIED",
-   "margin": -9.678455824647875,
+   "margin": -9.64480197849403,
    "fails": true,
    "importance": 1
   },
@@ -1585,16 +1585,16 @@ window.PROOF_GRAPH = {
     "basic": "kg"
    },
    "outputs": {
-    "shift_mm": 4.510524557300368,
-    "fwd_mm": 21.848713068588612,
-    "aft_mm": 27.325778602453344
+    "shift_mm": 1.6122483101249196,
+    "fwd_mm": 21.764224209998325,
+    "aft_mm": 24.343821506198196
    },
    "input_values": {
-    "cg": 22.815254045152976,
+    "cg": 22.731573196073278,
     "pack": 270.0,
-    "trim": 28.0,
+    "trim": 10.0,
     "trim_fwd": 6.0,
-    "basic": 1.67608
+    "basic": 1.67468
    },
    "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
    "status": "CHECKED",
@@ -1620,11 +1620,11 @@ window.PROOF_GRAPH = {
     "ASM-A-NP"
    ],
    "outputs": {
-    "sm_pct": 9.871324879529396
+    "sm_pct": 9.905480328133356
    },
    "input_values": {
     "np": 47.0,
-    "cg": 22.815254045152976,
+    "cg": 22.731573196073278,
     "c": 245.0
    },
    "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
@@ -1642,10 +1642,10 @@ window.PROOF_GRAPH = {
     "v": "P:mass.cg_x_mm"
    },
    "outputs": {
-    "v": 22.815254045152976
+    "v": 22.731573196073278
    },
    "input_values": {
-    "v": 22.815254045152976
+    "v": 22.731573196073278
    },
    "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
    "status": "CHECKED",
@@ -1673,10 +1673,10 @@ window.PROOF_GRAPH = {
     "WNG-002"
    ],
    "how": "CG breadboard (M5): hang the built aircraft, weigh on two knife edges; trim the pack +-10 mm.",
-   "value": 22.815254045152976,
+   "value": 22.731573196073278,
    "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
    "status": "CHECKED",
-   "margin": 0.20080284448173558,
+   "margin": 0.19639858926701462,
    "importance": 1
   },
   {
@@ -1690,10 +1690,10 @@ window.PROOF_GRAPH = {
     "v": "P:mass.cg_x_mm"
    },
    "outputs": {
-    "v": 22.815254045152976
+    "v": 22.731573196073278
    },
    "input_values": {
-    "v": 22.815254045152976
+    "v": 22.731573196073278
    },
    "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
    "status": "CHECKED",
@@ -1719,10 +1719,10 @@ window.PROOF_GRAPH = {
     "CGE-008"
    ],
    "how": "CG breadboard (M5); band 19-25.5 mm, hard aft limit 25.9 mm = NP 38.2 - 5 % chord (AM-071; was 19-26 / 28.5 with NP 40.7).",
-   "value": 22.815254045152976,
+   "value": 22.731573196073278,
    "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
    "status": "CHECKED",
-   "margin": 0.2722407003140997,
+   "margin": 0.27490994589877904,
    "importance": 1
   },
   {
@@ -1745,10 +1745,10 @@ window.PROOF_GRAPH = {
     "CGE-008"
    ],
    "how": "Slide the pack to the aft slot stop and re-measure CG (M5).",
-   "value": 27.325778602453344,
+   "value": 24.343821506198196,
    "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
    "status": "CHECKED",
-   "margin": 0.13934555582824115,
+   "margin": 0.23326546437171036,
    "importance": 1
   },
   {
@@ -1771,10 +1771,10 @@ window.PROOF_GRAPH = {
     "CGE-008"
    ],
    "how": "Slide the pack to the forward slot stop and re-measure CG (M5).",
-   "value": 21.848713068588612,
+   "value": 21.764224209998325,
    "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
    "status": "CHECKED",
-   "margin": 0.1499322667678217,
+   "margin": 0.14548548473675393,
    "importance": 1
   },
   {
@@ -1799,7 +1799,7 @@ window.PROOF_GRAPH = {
    "assumes": [
     "ASM-A-NP"
    ],
-   "value": 9.871324879529396,
+   "value": 9.905480328133356,
    "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
    "reasons": [
     "uses ASM-A-NP, which is UNVERIFIED (assumption marked UNVERIFIED by its author)",
@@ -1807,7 +1807,7 @@ window.PROOF_GRAPH = {
     "uses ASM-A-NP, which is UNVERIFIED (assumption marked UNVERIFIED by its author)"
    ],
    "status": "UNVERIFIED",
-   "margin": 0.9742649759058792,
+   "margin": 0.9810960656266712,
    "importance": 1
   },
   {
@@ -1821,10 +1821,10 @@ window.PROOF_GRAPH = {
     "v": "P:mass.cg_y_mm"
    },
    "outputs": {
-    "v": 3.281995489475443
+    "v": 3.2847391740511624
    },
    "input_values": {
-    "v": 3.281995489475443
+    "v": 3.2847391740511624
    },
    "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
    "status": "CHECKED",
@@ -1846,10 +1846,10 @@ window.PROOF_GRAPH = {
     "A-P4"
    ],
    "how": "Hang the built aircraft on its spar centre; lateral CG <= 5 mm.",
-   "value": 3.281995489475443,
+   "value": 3.2847391740511624,
    "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
    "status": "CHECKED",
-   "margin": 0.3436009021049114,
+   "margin": 0.3430521651897675,
    "importance": 1
   },
   {
@@ -1991,12 +1991,12 @@ window.PROOF_GRAPH = {
     "m": "kg"
    },
    "outputs": {
-    "fresh_cap": 2.377577570950491,
-    "sag_cap": 1.8859444701894965,
-    "fresh_unc": 2.6041163743374938,
-    "sag_unc": 2.0698553679896894,
-    "window_cap_pct": 6.296969617719961,
-    "window_unc_pct": 10.914163519458706,
+    "fresh_cap": 2.3795164408153786,
+    "sag_cap": 1.887482422492201,
+    "fresh_unc": 2.6062399823427818,
+    "sag_unc": 2.0715432961762206,
+    "window_cap_pct": 6.337564407833217,
+    "window_unc_pct": 10.954433672343702,
     "sag_cap_gf": 3620.8093084846028
    },
    "input_values": {
@@ -2066,7 +2066,7 @@ window.PROOF_GRAPH = {
     "g": 9.807,
     "lo": 1.33,
     "hi_frac": 0.8,
-    "m": 1.9198917919999998
+    "m": 1.9183274319999999
    },
    "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
    "status": "CHECKED",
@@ -2175,7 +2175,7 @@ window.PROOF_GRAPH = {
     "PRP-001-LL"
    ],
    "how": "Bench thrust stand (M1): per-motor thrust at the 0.94 spin cap on a fresh and a sagged pack (bench_analysis.py); model uses APC static data x 0.93 derate (a guess until M1).",
-   "value": 2.377577570950491,
+   "value": 2.3795164408153786,
    "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
    "reasons": [
     "uses P:prop.apc_table, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: prop_a.py T: APC 9x4.5MR static rows (apcprop.com PER3_9x45MR.dat, read 2026-11-14 per prop_a.py), rho 1.225, V = 0; AM-071 (audit M-3): the 13,000 / 14,000 rows are the 12,000 row extended at constant CT / CP (EST), so the one-motor case no longer clamps at the table edge)",
@@ -2188,7 +2188,7 @@ window.PROOF_GRAPH = {
     "uses CL-A-MASS-PRED, which is UNVERIFIED"
    ],
    "status": "UNVERIFIED",
-   "margin": 0.18878878547524547,
+   "margin": 0.1897582204076893,
    "importance": 1
   },
   {
@@ -2214,7 +2214,7 @@ window.PROOF_GRAPH = {
     "PWR-001"
    ],
    "how": "Bench thrust stand (M1): per-motor thrust at the 0.94 spin cap on a fresh and a sagged pack (bench_analysis.py); model uses APC static data x 0.93 derate (a guess until M1).",
-   "value": 1.8859444701894965,
+   "value": 1.887482422492201,
    "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
    "reasons": [
     "uses P:prop.apc_table, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: prop_a.py T: APC 9x4.5MR static rows (apcprop.com PER3_9x45MR.dat, read 2026-11-14 per prop_a.py), rho 1.225, V = 0; AM-071 (audit M-3): the 13,000 / 14,000 rows are the 12,000 row extended at constant CT / CP (EST), so the one-motor case no longer clamps at the table edge)",
@@ -2227,7 +2227,7 @@ window.PROOF_GRAPH = {
     "uses CL-A-MASS-PRED, which is UNVERIFIED"
    ],
    "status": "UNVERIFIED",
-   "margin": 0.17871529386843527,
+   "margin": 0.17967651405762564,
    "importance": 1
   },
   {
@@ -2252,7 +2252,7 @@ window.PROOF_GRAPH = {
     "PRP-001-LL"
    ],
    "how": "C3 time-domain pitch-over run at the as-weighed mass (T-A-C3-PITCHOVER); the window uses 1.33 W low and 0.80 x T/W sag high.",
-   "value": 6.296969617719961,
+   "value": 6.337564407833217,
    "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
    "reasons": [
     "uses P:prop.apc_table, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: prop_a.py T: APC 9x4.5MR static rows (apcprop.com PER3_9x45MR.dat, read 2026-11-14 per prop_a.py), rho 1.225, V = 0; AM-071 (audit M-3): the 13,000 / 14,000 rows are the 12,000 row extended at constant CT / CP (EST), so the one-motor case no longer clamps at the table edge)",
@@ -2265,7 +2265,7 @@ window.PROOF_GRAPH = {
     "uses CL-A-MASS-PRED, which is UNVERIFIED"
    ],
    "status": "UNVERIFIED",
-   "margin": 0.25939392354399227,
+   "margin": 0.2675128815666435,
    "importance": 1
   },
   {
@@ -2417,7 +2417,7 @@ window.PROOF_GRAPH = {
    "limit": {
     "op": ">=",
     "ref": "CL-A-MASS-PRED",
-    "resolved": 1.9198917919999998
+    "resolved": 1.9183274319999999
    },
    "verifies": [
     "A-P3"
@@ -2436,7 +2436,7 @@ window.PROOF_GRAPH = {
     "uses CL-A-MASS-PRED, which is UNVERIFIED"
    ],
    "status": "UNVERIFIED",
-   "margin": 0.02636433751809332,
+   "margin": 0.027201318363102543,
    "importance": 1
   },
   {
@@ -2817,10 +2817,10 @@ window.PROOF_GRAPH = {
     "m": "kg"
    },
    "outputs": {
-    "cruise_s": 193.72720311351242,
+    "cruise_s": 194.17926650590363,
     "usable_wh": 29.8368,
-    "hover_w": 300.7153410446049,
-    "cruise_w": 219.4012615160458
+    "hover_w": 300.3460690324205,
+    "cruise_w": 219.29755610914913
    },
    "input_values": {
     "apc_table": [
@@ -2884,7 +2884,7 @@ window.PROOF_GRAPH = {
     "esc_eff": 0.98,
     "ctrl_margin": 1.1,
     "g": 9.807,
-    "m": 1.9198917919999998,
+    "m": 1.9183274319999999,
     "pack_ah": 2.8,
     "pack_v": 14.8,
     "floor_frac": 0.9,
@@ -2990,10 +2990,10 @@ window.PROOF_GRAPH = {
     "PRP-003"
    ],
    "how": "AM-075 / D-263: carried as a FAIL decided in flight: TP-1 bench derate (the model uses 0.93 EST), then a logged full-mission flight (FC current sensor, D-262): cruise to BATT_LOW >= 201.6 s on the 300 m reference lap (the flown 150 m course needs about 143 s); BATT_LOW at 790 mAh left of 2800; MISSION.md s4 energy table; power constants are EST (eta_p 0.26 x 0.76).",
-   "value": 193.72720311351242,
+   "value": 194.17926650590363,
    "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
    "reasons": [
-    "FAILS: margin -3.9% (193.7 s vs >= 201.6 s)",
+    "FAILS: margin -3.7% (194.2 s vs >= 201.6 s)",
     "uses P:prop.apc_table, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: prop_a.py T: APC 9x4.5MR static rows (apcprop.com PER3_9x45MR.dat, read 2026-11-14 per prop_a.py), rho 1.225, V = 0; AM-071 (audit M-3): the 13,000 / 14,000 rows are the 12,000 row extended at constant CT / CP (EST), so the one-motor case no longer clamps at the table edge)",
     "uses P:prop.rm_ohm, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: AM-071 (audit M-4): effective motor resistance = winding 89 mohm (SunnySky X2216 V3 880KV page, read 2026-11-21) + two phase-lead extensions in series, 2 x 0.419 m mean (EXPOSED-WIRING.md E-HRN-02..05 0.502-0.537 m minus the 0.10 m stock lead) x 20.4 mohm/m (M22759/32-18, 6.23 ohm / 1000 ft, AM-071 vendor scout) = 17.1 mohm; was 0.089 (leads not modelled))",
     "uses P:prop.i0_a, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: prop_a.py I0 (T-083): SunnySky page 0.5 A at 10 V (read 2026-11-21); used at all voltages (EST); bench step M1 measures it)",
@@ -3009,7 +3009,7 @@ window.PROOF_GRAPH = {
     "uses CL-A-CRUISE-NEED, which is UNVERIFIED"
    ],
    "status": "UNVERIFIED",
-   "margin": -0.03894461122026779,
+   "margin": -0.036701983688639965,
    "fails": true,
    "importance": 1
   },
@@ -3135,11 +3135,11 @@ window.PROOF_GRAPH = {
     "ASM-A-CLMAX"
    ],
    "outputs": {
-    "vs_ms": 13.790781141266184,
-    "k_vs_ms": 17.92801548364604
+    "vs_ms": 13.785161516522251,
+    "k_vs_ms": 17.920709971478928
    },
    "input_values": {
-    "m": 1.9198917919999998,
+    "m": 1.9183274319999999,
     "g": 9.807,
     "rho": 1.2,
     "s": 0.22,
@@ -3172,7 +3172,7 @@ window.PROOF_GRAPH = {
    "assumes": [
     "ASM-A-CLMAX"
    ],
-   "value": 17.92801548364604,
+   "value": 17.920709971478928,
    "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
    "reasons": [
     "uses ASM-A-CLMAX, which is UNVERIFIED (assumption marked UNVERIFIED by its author)",
@@ -3181,7 +3181,7 @@ window.PROOF_GRAPH = {
     "uses ASM-A-CLMAX, which is UNVERIFIED (assumption marked UNVERIFIED by its author)"
    ],
    "status": "UNVERIFIED",
-   "margin": 0.003999139797442276,
+   "margin": 0.004405001584504002,
    "importance": 1
   },
   {
@@ -3669,10 +3669,10 @@ window.PROOF_GRAPH = {
     "v": "P:sim.pitch_use_15_worst"
    },
    "outputs": {
-    "v": 0.66
+    "v": 0.71
    },
    "input_values": {
-    "v": 0.66
+    "v": 0.71
    },
    "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
    "status": "CHECKED",
@@ -3698,13 +3698,13 @@ window.PROOF_GRAPH = {
     "WNG-006-L"
    ],
    "how": "D-245: the standing line is 0.60 of 15 deg (SITL-FLIGHT.md l.25), worst C3 case 0.651 (0.554 / 0.571 / 0.651 / 0.605, AR-017) against 0.60, so FAIL, open pending the reserve derivation (D-251); the old 0.69-0.79 was the T-097 baseline (AR-015) before C3 controls (AR-010 item 5). Fix path is the ladder from rung 1 (controls: lower the entry pitch-rate demand), then a SITL rerun; a 20 deg basis is not used (no A-specific roll / gust reserve derivation; review round 10 98-4). First transition flight logs the elevon commands.",
-   "value": 0.66,
+   "value": 0.71,
    "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
    "reasons": [
-    "FAILS: margin -10.0% (0.66 vs <= 0.6)"
+    "FAILS: margin -18.3% (0.71 vs <= 0.6)"
    ],
    "status": "UNVERIFIED",
-   "margin": -0.10000000000000009,
+   "margin": -0.18333333333333332,
    "fails": true,
    "importance": 1
   },
@@ -8482,7 +8482,7 @@ window.PROOF_GRAPH = {
    "type": "parameter",
    "title": "mass.basic_cad_kg",
    "file": "redesign/qp/A/params-A.json",
-   "value": 1.67608,
+   "value": 1.67468,
    "unit": "kg",
    "source": "SRC-A-CADMASS",
    "note": "cad_mass.json mass_basic_kg (CAD, no growth)",
@@ -8636,10 +8636,10 @@ window.PROOF_GRAPH = {
    "type": "parameter",
    "title": "mass.pack_trim_mm",
    "file": "redesign/qp/A/params-A.json",
-   "value": 28.0,
+   "value": 10.0,
    "unit": "mm",
    "source": "SRC-A-FIXES2",
-   "note": "D-265 (AM-084): aft pack travel 28 mm in the existing tray slot, tray plate lengthened (MEMO-AFT-PACK-TRAVEL.md B1; was 10 mm, FIXES2 s7)",
+   "note": "FIXES2 s7 / MASS-GATE s7: pack trim 10 mm aft in the tray slots (D-265: a 28 mm extension was tried and reverted: the strap loop round the longer plate end crossed the wing LE, collide_a FAIL)",
    "status": "CHECKED",
    "importance": 2
   },
@@ -8660,7 +8660,7 @@ window.PROOF_GRAPH = {
    "type": "parameter",
    "title": "mass.cg_x_mm",
    "file": "redesign/qp/A/params-A.json",
-   "value": 22.815254045152976,
+   "value": 22.731573196073278,
    "unit": "mm",
    "source": "SRC-A-CADMASS",
    "note": "cad_mass.json cg_x_m, aft of the wing leading edge",
@@ -8672,7 +8672,7 @@ window.PROOF_GRAPH = {
    "type": "parameter",
    "title": "mass.cg_y_mm",
    "file": "redesign/qp/A/params-A.json",
-   "value": 3.281995489475443,
+   "value": 3.2847391740511624,
    "unit": "mm",
    "source": "SRC-A-CADMASS",
    "note": "cad_mass.json cg_y_m (lateral)",
@@ -9392,10 +9392,10 @@ window.PROOF_GRAPH = {
    "type": "parameter",
    "title": "sim.pitch_use_15_worst",
    "file": "redesign/qp/A/params-A.json",
-   "value": 0.66,
+   "value": 0.71,
    "unit": "-",
    "source": "SRC-A-AR017",
-   "note": "D-265 (AM-084): at the cited NP 47 mm and the new aft pack stop (CG 26.72 mm, 1.918 kg): T074 0.62 / 0.66 / 0.63 / 0.63 (4 runs), Z5 0.58 / 0.58 (AM084_data/NP_BRACKET_RESULTS.md); worst 0.66. Was 0.43 at NP 38.2 / CG 24.16 (AM-077). Open: T-109",
+   "note": "D-265 (AM-084): at the cited NP 47 mm with the pack at the existing aft stop (CG 24.16 mm, 1.918 kg): T074 0.71 / 0.70, Z5 0.70; cruise gust RQ4 touches the 20 deg stop 0.4 s (AM084_data/NP_BRACKET_RESULTS.md). Was 0.43 at NP 38.2 (AM-077). Open: T-109",
    "status": "CHECKED",
    "importance": 1
   },

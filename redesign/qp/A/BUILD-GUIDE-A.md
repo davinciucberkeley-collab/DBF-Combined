@@ -1058,7 +1058,7 @@ Mass placed by this step 13.3 g; running total of placed parts 1077.2 g (CAD; th
 
 **Make it:**
 
-- Print CGE-008: one part, 66 x 109 mm plate, 1.5 mm floor with ribs, integral lips at the trim ends: the pack can be placed 6 mm forward to 28 mm aft of nominal (CAD `TRIM_FWD`, `TRIM`; D-265: plate lengthened 18 mm aft, TRAY_X1 18.2 mm); floor basis EST (D-194).
+- Print CGE-008: one part, 66 x 109 mm plate, 1.5 mm floor with ribs, integral lips at the trim ends: the pack can be placed 6 mm forward to 10 mm aft of nominal (CAD `TRIM_FWD`, `TRIM`); floor basis EST (D-194).
 
 **Fit it:**
 
@@ -2153,7 +2153,7 @@ Mass placed by this step 273.4 g; running total of placed parts 1709.6 g (CAD; t
 
 **Fit it:**
 
-- Lay the pack on the anti-slip pad, between the tray lips (30 mm from above). The strap (E5) holds it. Fore-aft trim (6 mm forward to 28 mm aft, D-265; tape the 28 mm power-lead slack as an S-bend on the skin) is set later at the CG check.
+- Lay the pack on the anti-slip pad, between the tray lips (30 mm from above). The strap (E5) holds it. Fore-aft trim (6 mm forward to 10 mm aft) is set later at the CG check.
 - Motion (CAD, checked by `a_assembly.py`): along (0, 0, -1) for 30 mm.
 
 **Checkpoint (do not go on until it passes):**
@@ -2227,9 +2227,9 @@ Mass placed by this step 4.5 g; running total of placed parts 1714.1 g (CAD; the
 
 | CAD id | Part | Made / bought | BOM line | CAD mass (g) |
 |---|---|---|---|---|
-| `PWR-002` x1 | Pack straps x2: 20 mm webbing with buckle, each about 280 mm | bought | W08 RMRC | 10.3 |
+| `PWR-002` x1 | Pack straps x2: 20 mm webbing with buckle, each about 244 mm | bought | W08 RMRC | 8.9 |
 
-Mass placed by this step 10.3 g; running total of placed parts 1724.4 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
+Mass placed by this step 8.9 g; running total of placed parts 1723.0 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
 
 **Tools:** two pack straps (W08), hands only.
 
@@ -2280,7 +2280,7 @@ Mass placed by this step 10.3 g; running total of placed parts 1724.4 g (CAD; th
 |---|---|---|---|---|
 | `AVN-008` x1 | Bay cover | made | R03 Amazon | 14.6 |
 
-Mass placed by this step 14.6 g; running total of placed parts 1739.0 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
+Mass placed by this step 14.6 g; running total of placed parts 1737.6 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
 
 **You need:**
 
@@ -2308,7 +2308,7 @@ Mass placed by this step 14.6 g; running total of placed parts 1739.0 g (CAD; th
 
 ## 14. After the last step
 
-1. **Weigh-in.** Weigh the aircraft with the pack. The gate is **1.47 kg** (`MASS-GATE.md` s8, D-190); the CAD basic mass is 1676.1 g (placed parts 1739.0 g plus the harness lump 18.4 g and the hardware lump 26.1 g) and the design target is 1.46 kg predicted including growth and overrun (`params-A.json`). If the weight is above the gate the aircraft does not fly until the C3 window check is re-run at the as-weighed mass (`MASS-GATE.md` s6).
+1. **Weigh-in.** Weigh the aircraft with the pack. The gate is **1.47 kg** (`MASS-GATE.md` s8, D-190); the CAD basic mass is 1674.7 g (placed parts 1737.6 g plus the harness lump 18.4 g and the hardware lump 26.1 g) and the design target is 1.46 kg predicted including growth and overrun (`params-A.json`). If the weight is above the gate the aircraft does not fly until the C3 window check is re-run at the as-weighed mass (`MASS-GATE.md` s6).
 2. **CG.** Balance the aircraft on a knife edge in the cruise attitude: the band is **19-26 mm aft of the wing leading edge**, hard aft limit 28.5 mm, lateral within 5 mm (`params-A.json`, A-P4). **Flying position (D-255, T-101): the pack at the aft end of the tray slot, 10 mm aft of nominal**, which moves the CG about 1.4-1.6 mm aft (270 g pack in a 1.64-1.88 kg aircraft; predicted CG 23.49 mm, EST): this cuts the elevon cruise trim. The slot allows 6 mm forward to 10 mm aft (`common.py` `TRIM`); if the measured CG at the aft end is outside the band, record it and stop (no ballast first). Then load `A.param` (cruise 18 m/s, roll-rate cap 45 deg/s; flight settings in `TEST-PLAN-O4B.md`).
 3. **Controls.** Each elevon +-20 deg (servo limit), stops at +-21 deg; both surfaces move the right way for the stick (EST: check with the TX, props off).
 4. **Power-up, props OFF.** First power-up with the props removed. Check each motor direction: UR and LL clockwise, UL and LR counter-clockwise, seen from the thrust side (BOM P02, MR and MRP); if one is wrong swap two phase leads (EST). Then fit the props, props-on tests only on the thrust stand (`bench_analysis.py`, `SCHEDULE-A.md` B3).
@@ -2333,7 +2333,7 @@ Mass placed by this step 14.6 g; running total of placed parts 1739.0 g (CAD; th
 
 The steps total **50.9 h** hands-on (`EST`; machine time for printing and the 24 h cures are not counted). `SCHEDULE-A.md` plans 53 h of build (range 41-66 h), including 10 h of checks and a 2 h range check (`EST`, K09-L 82 h x 0.65). This guide steps 50.9 h plus those 12 h is 62.9 h, inside that range.
 
-**Mass check at the end:** the CAD basic mass is 1676.08 g (`a_model.py`); the pack is 270 g of that.
+**Mass check at the end:** the CAD basic mass is 1674.68 g (`a_model.py`); the pack is 270 g of that.
 
 ### Open items (not in the repo, or in conflict)
 
