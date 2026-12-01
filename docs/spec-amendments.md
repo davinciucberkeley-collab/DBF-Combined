@@ -780,3 +780,23 @@ Requirement IDs: R-GEN-01, R-INT-04.
 ```text
 Make sure the readme/github and the explorer are all up to date. Additionally, make sure these are logged in the weekly update and that the davinci project is also updated
 ```
+
+## AM-081 — 2026-11-30 — Add the design to the dbf-hangar repository
+Relation: import the current concept A (DBF-Combined main be7a25b5, D-264) into davinciucberkeley-collab/dbf-hangar as design concept-a-reborn, following that repo's guide plans/2026-11-20-standardization/u4.40/dillon-import-guide.md (draft PR; Tristan merges). Also confirms the DaVinci update of AM-080 ("Token is in .env").
+Requirement IDs: R-INT-04, R-GEN-01.
+
+```text
+Token is in .env
+```
+
+```text
+Also, add the design to the hangar repository using the steps outlined here https://github.com/davinciucberkeley-collab/dbf-hangar/blob/main/plans/2026-11-20-standardization/u4.40/dillon-import-guide.md
+```
+
+## AM-082 — 2026-11-30 — Merge redesign/v1 into main
+Relation: merge the AM-080 / AM-081 records (DaVinci update, hangar import note) into main by pull request.
+Requirement IDs: R-GEN-01.
+
+```text
+Merge redesign/v1 to main
+```

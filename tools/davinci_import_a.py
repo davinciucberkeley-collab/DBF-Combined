@@ -116,8 +116,8 @@ def main():
     bom_total = round(T["total"], 2)
     rec["bom_total_computed"] = bom_total
     rec["bom_parts"] = {k: round(v, 2) for k, v in T.items()}
-    print("BOM total", bom_total, "(expected 1939.17)")
-    if abs(bom_total - 1939.17) > 0.005:
+    print("BOM total", bom_total, "(expected 1997.94, bom_a.py after D-262)")
+    if abs(bom_total - 1997.94) > 0.005:          # D-262 total (was 1939.17 at D-255)
         rec["blocker"] = "bom total mismatch"
         return fin(rec, a)
 

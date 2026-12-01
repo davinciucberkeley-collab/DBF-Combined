@@ -27,6 +27,8 @@ What it does not do for us:
 
 ## 3. What was attempted
 
+**Latest (2026-11-30, D-264, AM-080): branch `concept-a-snapshot-be7a25b5`** holds the design data at main be7a25b5, all 129 part STEPs from the D-264 GLB and the lite whole-aircraft STEP (davinci-findings.md, last section).
+
 **On 2026-11-24, into Concept A, branch `concept-a-snapshot-2aba012d`:**
 1. Design data at git 2aba012d (`tools/davinci_import_a.py --project ... --sha 2aba012d`):
    - BOM with costs;
