@@ -1,7 +1,7 @@
 {
  "schema": "proofs/1",
  "meta": {
-  "generated": "2026-12-01 17:32 UTC",
+  "generated": "2026-12-01 18:39 UTC",
   "dataset": "concept-a",
   "ok": false,
   "errors": [
@@ -1717,7 +1717,7 @@
     "PWR-001",
     "CGE-008"
    ],
-   "how": "CG breadboard (M5); band 19-25.5 mm, hard aft limit 25.9 mm = NP 38.2 - 5 % chord (AM-071; was 19-26 / 28.5 with NP 40.7).",
+   "how": "CG breadboard (M5); band 19-31.35 mm, hard aft limit 31.75 mm = NP 44 - 5 % chord (D-265: 44 = the lowest cited NP estimate 46.2 less an EST 2 mm allowance for the arms, pods and hub ahead, not modelled; was 19-25.5 / 25.9 with NP 38.2). The NP is unmeasured: TP-11 trim gradient.",
    "value": 22.72559593474574,
    "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
    "status": "CHECKED",
@@ -8070,7 +8070,7 @@
    "value": 31.75,
    "unit": "mm",
    "source": "SRC-A-REQ",
-   "note": "A-P4 hard aft limit = lower end of the cited NP band 44 mm - 0.05 x 245 mm chord (D-265; was 25.9 with NP 38.2)",
+   "note": "A-P4 hard aft limit = NP 44 mm - 0.05 x 245 mm chord (D-265: 44 = lowest cited NP estimate 46.2 less an EST 2 mm allowance for the arms, pods and hub ahead, not modelled; was 25.9 with NP 38.2)",
    "status": "CHECKED",
    "importance": 1
   },
@@ -8687,7 +8687,7 @@
    "value": 47.0,
    "unit": "mm",
    "source": "SRC-A-MASSGATE",
-   "note": "D-265 (AM-084): NP 47 mm EST (cited band 44-51): VLM wing (AeroSandbox, aero_am084.json) + propeller normal force from Ribner NACA Rep 819 and Leng et al. AIAA 2019-1331 at the prop plane x -121 mm (AM084_data/SCOUT-PROP-NORMAL-FORCE*.md); was 38.2 from the uncited 0.6 pi R^2 rule",
+   "note": "D-265 (AM-084): NP 47 mm EST (cited estimates 46.2-51.1; design band 44-51 with an EST 2 mm allowance for the bodies ahead): VLM wing (AeroSandbox, aero_am084.json) + propeller normal force from Ribner NACA Rep 819 and Leng et al. AIAA 2019-1331 at the prop plane x -121 mm (AM084_data/SCOUT-PROP-NORMAL-FORCE*.md); was 38.2 from the uncited 0.6 pi R^2 rule",
    "status": "CHECKED",
    "importance": 0
   },

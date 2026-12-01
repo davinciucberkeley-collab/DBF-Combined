@@ -1426,7 +1426,7 @@ Defined in: qp/A/REQUIREMENTS-A.md#a-p4
   - param `P:req.cg_lo_mm` = 19 mm — **CHECKED**
     - source `SRC-A-REQ` [Concept A requirements (REQUIREMENTS-A.md)](redesign/qp/A/REQUIREMENTS-A.md), limits of A-U1 ... A-D12; status PROPOSED, owner A2, checked 2026-11-15 — **CHECKED**
 - claim **CL-A-CG-HI** CG aft limit of the design band = **22.73 mm** (limit <= 31.35 mm, margin +28%) — **CHECKED**
-  - how to verify: CG breadboard (M5); band 19-25.5 mm, hard aft limit 25.9 mm = NP 38.2 - 5 % chord (AM-071; was 19-26 / 28.5 with NP 40.7).
+  - how to verify: CG breadboard (M5); band 19-31.35 mm, hard aft limit 31.75 mm = NP 44 - 5 % chord (D-265: 44 = the lowest cited NP estimate 46.2 less an EST 2 mm allowance for the arms, pods and hub ahead, not modelled; was 19-25.5 / 25.9 with NP 38.2). The NP is unmeasured: TP-11 trim gradient.
   - parts: PWR-001, CGE-008
   - `T-A-CG-BREADBOARD` (see above)
   - calc `CALC-A-CG-HI-READ` `redesign/qp/A/proofs/claims_a1_flight.py::read_value()`: `CG from sitl/cad_mass.json; read, not recomputed` — **CHECKED**

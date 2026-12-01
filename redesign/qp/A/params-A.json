@@ -91,7 +91,7 @@
    "value": 31.75,
    "unit": "mm",
    "source": "SRC-A-REQ",
-   "note": "A-P4 hard aft limit = lower end of the cited NP band 44 mm - 0.05 x 245 mm chord (D-265; was 25.9 with NP 38.2)"
+   "note": "A-P4 hard aft limit = NP 44 mm - 0.05 x 245 mm chord (D-265: 44 = lowest cited NP estimate 46.2 less an EST 2 mm allowance for the arms, pods and hub ahead, not modelled; was 25.9 with NP 38.2)"
   },
   "cg_lateral_max_mm": {
    "value": 5.0,
@@ -430,7 +430,7 @@
    "value": 47.0,
    "unit": "mm",
    "source": "SRC-A-MASSGATE",
-   "note": "D-265 (AM-084): NP 47 mm EST (cited band 44-51): VLM wing (AeroSandbox, aero_am084.json) + propeller normal force from Ribner NACA Rep 819 and Leng et al. AIAA 2019-1331 at the prop plane x -121 mm (AM084_data/SCOUT-PROP-NORMAL-FORCE*.md); was 38.2 from the uncited 0.6 pi R^2 rule"
+   "note": "D-265 (AM-084): NP 47 mm EST (cited estimates 46.2-51.1; design band 44-51 with an EST 2 mm allowance for the bodies ahead): VLM wing (AeroSandbox, aero_am084.json) + propeller normal force from Ribner NACA Rep 819 and Leng et al. AIAA 2019-1331 at the prop plane x -121 mm (AM084_data/SCOUT-PROP-NORMAL-FORCE*.md); was 38.2 from the uncited 0.6 pi R^2 rule"
   },
   "chord_mm": {
    "value": 245.0,
