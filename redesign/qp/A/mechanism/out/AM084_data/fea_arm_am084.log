@@ -1,0 +1,95 @@
+chol flag 0, 23.0 s, nnz(R) 640 M
+solved 31.3 s, residual 8.2e-09 
+relative residual per load case: 1.0e-08 5.8e-10 8.3e-09 4.6e-10 2.2e-10 3.4e-10
+equilibrium error per unit case (N, or N mm / 100 mm): 1.8e-10 3.6e-12 1.1e-10 4.6e-13 5.4e-13 1.5e-13
+fields F1: max utilisation 0.42 (outside the sleeve)
+fields F2: max utilisation 0.44 (outside the sleeve)
+fields S1: max utilisation 0.55 (outside the sleeve)
+fields S2: max utilisation 0.79 (outside the sleeve)
+skin material 0: 9753 vertices, 19510 triangles
+skin material 1: 25673 vertices, 51358 triangles
+skin material 2: 10705 vertices, 21422 triangles
+{"level": 0, "nodes": 334337, "elements": 199587, "dof_free": 950799, "rbe3_nodes": 2881, "fixed_nodes": 17404, "t_mesh": 0.1, "t_assemble": 32.8, "t_factor": 0.0, "t_solve": 39.5, "equilibrium_err": [1.76e-10, 3.59e-12, 1.11e-10, 4.57e-13, 5.42e-13, 1.49e-13]}
+{"tip_defl_1N_mm": 0.10131407487607115, "tip_defl_beam_clamped_at_mouth_mm": 0.10754501827632779, "mid_axial_1N_MPa": 1.378695691753295, "mid_axial_beam_MPa": 1.3904729129936726}
+F1 hover/transition at the spin cap, pitch-over, 1P
+   doubler    {'axial': 29.45, 'hoop': 3.96, 'shear': 6.93, 'at': [-5.96, 46.86, 1.1]}
+   tube_hub   {}
+   tube_root  {'axial': 58.07, 'hoop': 4.42, 'shear': 5.49, 'at': [5.57, 47.09, -2.04]}
+   tube_mid   {'axial': 30.14, 'hoop': 0.04, 'shear': 0.73, 'at': [-5.75, 62.69, 1.13]}
+   tube_tip   {'axial': 7.7, 'hoop': 1.08, 'shear': 0.98, 'at': [-4.91, 236.37, 3.18]}
+   cup        {'p1': 3.88, 'vm': 2.67, 'p1_p99': 0.97, 'at': [-8.95, 279.73, -5.4]}
+F2 uncapped motor fault + pitch-over + 1P
+   doubler    {'axial': 32.06, 'hoop': 4.31, 'shear': 7.54, 'at': [-5.96, 46.86, 1.1]}
+   tube_hub   {}
+   tube_root  {'axial': 63.22, 'hoop': 4.81, 'shear': 5.98, 'at': [5.57, 47.09, -2.04]}
+   tube_mid   {'axial': 32.79, 'hoop': 0.04, 'shear': 0.8, 'at': [-5.75, 62.69, 1.13]}
+   tube_tip   {'axial': 8.22, 'hoop': 1.12, 'shear': 1.03, 'at': [-4.91, 236.37, 3.18]}
+   cup        {'p1': 4.0, 'vm': 2.75, 'p1_p99': 1.0, 'at': [-8.95, 279.73, -5.4]}
+S2 prop strike 30 N transverse at the prop plane (ground handling, not flight)
+   doubler    {'axial': 68.02, 'hoop': 10.15, 'shear': 17.91, 'at': [1.95, 46.93, 5.74]}
+   tube_hub   {}
+   tube_root  {'axial': 127.32, 'hoop': 10.12, 'shear': 14.59, 'at': [-3.45, 47.05, -4.82]}
+   tube_mid   {'axial': 71.36, 'hoop': 0.08, 'shear': 9.5, 'at': [1.61, 62.36, 5.63]}
+   tube_tip   {'axial': 21.07, 'hoop': 4.1, 'shear': 3.46, 'at': [-5.5, 251.12, 2.02]}
+   cup        {'p1': 15.89, 'vm': 11.27, 'p1_p99': 4.05, 'at': [-8.95, 279.73, -5.4]}
+S3 blade stop, torque 30 N x 80 mm about the shaft (ground handling, not flight)
+   doubler    {'axial': 23.45, 'hoop': 3.53, 'shear': 5.87, 'at': [1.95, 46.93, 5.74]}
+   tube_hub   {}
+   tube_root  {'axial': 43.67, 'hoop': 3.47, 'shear': 3.53, 'at': [-3.45, 47.05, -4.82]}
+   tube_mid   {'axial': 26.75, 'hoop': 0.38, 'shear': 0.2, 'at': [1.67, 234.97, 5.62]}
+   tube_tip   {'axial': 33.0, 'hoop': 6.0, 'shear': 6.33, 'at': [1.07, 251.05, 5.76]}
+   cup        {'p1': 12.76, 'vm': 10.74, 'p1_p99': 3.43, 'at': [-8.21, 259.85, -5.11]}
+S1 prop strike 30 N along the shaft (ground handling, not flight)
+   doubler    {'axial': 69.77, 'hoop': 9.4, 'shear': 16.5, 'at': [-5.96, 46.86, 1.1]}
+   tube_hub   {}
+   tube_root  {'axial': 138.29, 'hoop': 10.61, 'shear': 13.1, 'at': [5.57, 47.09, -2.04]}
+   tube_mid   {'axial': 71.29, 'hoop': 0.04, 'shear': 1.85, 'at': [-5.62, 62.29, 1.64]}
+   tube_tip   {'axial': 13.32, 'hoop': 1.15, 'shear': 1.94, 'at': [-5.55, 236.4, 1.87]}
+   cup        {'p1': 2.39, 'vm': 1.76, 'p1_p99': 0.74, 'at': [-8.95, 279.73, -5.4]}
+{
+"F1 hover/transition at the spin cap, pitch-over, 1P": {
+"cup": {
+"shear": 0.6232927167836355,
+"peel": 0.49471665923578506,
+"shear_p99": 0.3513343328814728,
+"shear_mean": 0.07717957964942983,
+"n_points": 13363
+}
+},
+"F2 uncapped motor fault + pitch-over + 1P": {
+"cup": {
+"shear": 0.6428598392783711,
+"peel": 0.5255453343976696,
+"shear_p99": 0.3594252839740409,
+"shear_mean": 0.07994848017064544,
+"n_points": 13363
+}
+},
+"S2 prop strike 30 N transverse at the prop plane (ground handling, not flight)": {
+"cup": {
+"shear": 3.1755504646011263,
+"peel": 1.888169922929885,
+"shear_p99": 2.028566968397157,
+"shear_mean": 0.359622791885248,
+"n_points": 13363
+}
+},
+"S3 blade stop, torque 30 N x 80 mm about the shaft (ground handling, not flight)": {
+"cup": {
+"shear": 3.4619802751292963,
+"peel": 2.813551130544482,
+"shear_p99": 1.5001524773988721,
+"shear_mean": 0.4431561572507766,
+"n_points": 13363
+}
+},
+"S1 prop strike 30 N along the shaft (ground handling, not flight)": {
+"cup": {
+"shear": 0.5017485475119339,
+"peel": 0.621320365044852,
+"shear_p99": 0.3332602037981002,
+"shear_mean": 0.07274981993894696,
+"n_points": 13363
+}
+}
+}

@@ -1,0 +1,7 @@
+collide_a exit 0 1004 s
+cad_mass exit 0
+export exit 0
+compress exit 0
+collide_glb_a exit 0 679 s
+wire table exit 0
+CHAINDONE

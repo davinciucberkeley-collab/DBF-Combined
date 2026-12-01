@@ -1,0 +1,95 @@
+> C:/Users/dillo/tools/blender/blender-4.5.14-windows-x64/blender.exe -b --factory-startup -P C:\Users\dillo\Downloads\Berkeley\Fall\Capstone\DBF-Combined\redesign\showcase\concept-a\render_build_a.py -- render --out C:\Users\dillo\AppData\Local\Temp\a_build_film --camplan --width 1280 --height 720 --fps 24
+    CAMPLAN written C:\Users\dillo\Downloads\Berkeley\Fall\Capstone\DBF-Combined\redesign\showcase\concept-a\cam_plan.json 67
+67 steps, 10 stages, 1144.0 s (19.1 min), 27455 frames
+> worker 0: frames 0-9776
+> worker 1: frames 9777-18589
+> worker 2: frames 18590-27454
+mapped 27455 frames, 6994 distinct pictures
+7203 overlay pictures
+OVERLAY 300 / 7203
+OVERLAY 600 / 7203
+OVERLAY 900 / 7203
+OVERLAY 1200 / 7203
+OVERLAY 1500 / 7203
+OVERLAY 1800 / 7203
+OVERLAY 2100 / 7203
+OVERLAY 2400 / 7203
+OVERLAY 2700 / 7203
+OVERLAY 3000 / 7203
+OVERLAY 3300 / 7203
+OVERLAY 3600 / 7203
+OVERLAY 3900 / 7203
+OVERLAY 4200 / 7203
+OVERLAY 4500 / 7203
+OVERLAY 4800 / 7203
+OVERLAY 5100 / 7203
+OVERLAY 5400 / 7203
+OVERLAY 5700 / 7203
+OVERLAY 6000 / 7203
+OVERLAY 6300 / 7203
+OVERLAY 6600 / 7203
+OVERLAY 6900 / 7203
+OVERLAY 7200 / 7203
+> C:/Users/dillo/tools/blender/blender-4.5.14-windows-x64/blender.exe -b --factory-startup -P C:\Users\dillo\Downloads\Berkeley\Fall\Capstone\DBF-Combined\redesign\showcase\concept-a\render_build_a.py -- encode --src C:\Users\dillo\AppData\Local\Temp\a_build_film --list C:\Users\dillo\AppData\Local\Temp\a_build_film\_list.txt --out C:\Users\dillo\Downloads\Berkeley\Fall\Capstone\DBF-Combined\redesign\showcase\concept-a\animation\a-build.mp4 --crf MEDIUM --w 1280 --h 720 --fps 24
+    ENCODED C:\Users\dillo\Downloads\Berkeley\Fall\Capstone\DBF-Combined\redesign\showcase\concept-a\animation\a-build.mp4
+a-build.mp4 crf MEDIUM: 60.99 MB
+> C:/Users/dillo/tools/blender/blender-4.5.14-windows-x64/blender.exe -b --factory-startup -P C:\Users\dillo\Downloads\Berkeley\Fall\Capstone\DBF-Combined\redesign\showcase\concept-a\render_build_a.py -- encode --src C:\Users\dillo\AppData\Local\Temp\a_build_film --list C:\Users\dillo\AppData\Local\Temp\a_build_film\_list.txt --out C:\Users\dillo\Downloads\Berkeley\Fall\Capstone\DBF-Combined\redesign\showcase\concept-a\animation\a-build.mp4 --crf LOW --w 1280 --h 720 --fps 24
+    ENCODED C:\Users\dillo\Downloads\Berkeley\Fall\Capstone\DBF-Combined\redesign\showcase\concept-a\animation\a-build.mp4
+a-build.mp4 crf LOW: 43.76 MB
+> C:/Users/dillo/tools/blender/blender-4.5.14-windows-x64/blender.exe -b --factory-startup -P C:\Users\dillo\Downloads\Berkeley\Fall\Capstone\DBF-Combined\redesign\showcase\concept-a\render_build_a.py -- encode --src C:\Users\dillo\AppData\Local\Temp\a_build_film --list C:\Users\dillo\AppData\Local\Temp\a_build_film\_list.txt --out C:\Users\dillo\Downloads\Berkeley\Fall\Capstone\DBF-Combined\redesign\showcase\concept-a\animation\a-build.mp4 --crf VERYLOW --w 1280 --h 720 --fps 24
+    ENCODED C:\Users\dillo\Downloads\Berkeley\Fall\Capstone\DBF-Combined\redesign\showcase\concept-a\animation\a-build.mp4
+a-build.mp4 crf VERYLOW: 35.06 MB
+> C:/Users/dillo/tools/blender/blender-4.5.14-windows-x64/blender.exe -b --factory-startup -P C:\Users\dillo\Downloads\Berkeley\Fall\Capstone\DBF-Combined\redesign\showcase\concept-a\render_build_a.py -- encode --src C:\Users\dillo\AppData\Local\Temp\a_build_film --list C:\Users\dillo\AppData\Local\Temp\a_build_film\_list.txt --out C:\Users\dillo\Downloads\Berkeley\Fall\Capstone\DBF-Combined\redesign\showcase\concept-a\animation\a-build.mp4 --crf LOWEST --w 1280 --h 720 --fps 24
+    ENCODED C:\Users\dillo\Downloads\Berkeley\Fall\Capstone\DBF-Combined\redesign\showcase\concept-a\animation\a-build.mp4
+a-build.mp4 crf LOWEST: 27.46 MB
+> C:/Users/dillo/tools/blender/blender-4.5.14-windows-x64/blender.exe -b --factory-startup -P C:\Users\dillo\Downloads\Berkeley\Fall\Capstone\DBF-Combined\redesign\showcase\concept-a\render_build_a.py -- encode --src C:\Users\dillo\AppData\Local\Temp\a_build_film --list C:\Users\dillo\AppData\Local\Temp\a_build_film\_list.txt --out C:\Users\dillo\Downloads\Berkeley\Fall\Capstone\DBF-Combined\redesign\showcase\concept-a\animation\stage-01.mp4 --crf MEDIUM --w 1280 --h 720 --fps 24
+    ENCODED C:\Users\dillo\Downloads\Berkeley\Fall\Capstone\DBF-Combined\redesign\showcase\concept-a\animation\stage-01.mp4
+> C:/Users/dillo/tools/blender/blender-4.5.14-windows-x64/blender.exe -b --factory-startup -P C:\Users\dillo\Downloads\Berkeley\Fall\Capstone\DBF-Combined\redesign\showcase\concept-a\render_build_a.py -- encode --src C:\Users\dillo\AppData\Local\Temp\a_build_film --list C:\Users\dillo\AppData\Local\Temp\a_build_film\_list.txt --out C:\Users\dillo\Downloads\Berkeley\Fall\Capstone\DBF-Combined\redesign\showcase\concept-a\animation\stage-02.mp4 --crf MEDIUM --w 1280 --h 720 --fps 24
+    ENCODED C:\Users\dillo\Downloads\Berkeley\Fall\Capstone\DBF-Combined\redesign\showcase\concept-a\animation\stage-02.mp4
+> C:/Users/dillo/tools/blender/blender-4.5.14-windows-x64/blender.exe -b --factory-startup -P C:\Users\dillo\Downloads\Berkeley\Fall\Capstone\DBF-Combined\redesign\showcase\concept-a\render_build_a.py -- encode --src C:\Users\dillo\AppData\Local\Temp\a_build_film --list C:\Users\dillo\AppData\Local\Temp\a_build_film\_list.txt --out C:\Users\dillo\Downloads\Berkeley\Fall\Capstone\DBF-Combined\redesign\showcase\concept-a\animation\stage-02.mp4 --crf LOW --w 1280 --h 720 --fps 24
+    ENCODED C:\Users\dillo\Downloads\Berkeley\Fall\Capstone\DBF-Combined\redesign\showcase\concept-a\animation\stage-02.mp4
+> C:/Users/dillo/tools/blender/blender-4.5.14-windows-x64/blender.exe -b --factory-startup -P C:\Users\dillo\Downloads\Berkeley\Fall\Capstone\DBF-Combined\redesign\showcase\concept-a\render_build_a.py -- encode --src C:\Users\dillo\AppData\Local\Temp\a_build_film --list C:\Users\dillo\AppData\Local\Temp\a_build_film\_list.txt --out C:\Users\dillo\Downloads\Berkeley\Fall\Capstone\DBF-Combined\redesign\showcase\concept-a\animation\stage-03.mp4 --crf MEDIUM --w 1280 --h 720 --fps 24
+    ENCODED C:\Users\dillo\Downloads\Berkeley\Fall\Capstone\DBF-Combined\redesign\showcase\concept-a\animation\stage-03.mp4
+> C:/Users/dillo/tools/blender/blender-4.5.14-windows-x64/blender.exe -b --factory-startup -P C:\Users\dillo\Downloads\Berkeley\Fall\Capstone\DBF-Combined\redesign\showcase\concept-a\render_build_a.py -- encode --src C:\Users\dillo\AppData\Local\Temp\a_build_film --list C:\Users\dillo\AppData\Local\Temp\a_build_film\_list.txt --out C:\Users\dillo\Downloads\Berkeley\Fall\Capstone\DBF-Combined\redesign\showcase\concept-a\animation\stage-04.mp4 --crf MEDIUM --w 1280 --h 720 --fps 24
+    ENCODED C:\Users\dillo\Downloads\Berkeley\Fall\Capstone\DBF-Combined\redesign\showcase\concept-a\animation\stage-04.mp4
+> C:/Users/dillo/tools/blender/blender-4.5.14-windows-x64/blender.exe -b --factory-startup -P C:\Users\dillo\Downloads\Berkeley\Fall\Capstone\DBF-Combined\redesign\showcase\concept-a\render_build_a.py -- encode --src C:\Users\dillo\AppData\Local\Temp\a_build_film --list C:\Users\dillo\AppData\Local\Temp\a_build_film\_list.txt --out C:\Users\dillo\Downloads\Berkeley\Fall\Capstone\DBF-Combined\redesign\showcase\concept-a\animation\stage-05.mp4 --crf MEDIUM --w 1280 --h 720 --fps 24
+    ENCODED C:\Users\dillo\Downloads\Berkeley\Fall\Capstone\DBF-Combined\redesign\showcase\concept-a\animation\stage-05.mp4
+> C:/Users/dillo/tools/blender/blender-4.5.14-windows-x64/blender.exe -b --factory-startup -P C:\Users\dillo\Downloads\Berkeley\Fall\Capstone\DBF-Combined\redesign\showcase\concept-a\render_build_a.py -- encode --src C:\Users\dillo\AppData\Local\Temp\a_build_film --list C:\Users\dillo\AppData\Local\Temp\a_build_film\_list.txt --out C:\Users\dillo\Downloads\Berkeley\Fall\Capstone\DBF-Combined\redesign\showcase\concept-a\animation\stage-06.mp4 --crf MEDIUM --w 1280 --h 720 --fps 24
+    ENCODED C:\Users\dillo\Downloads\Berkeley\Fall\Capstone\DBF-Combined\redesign\showcase\concept-a\animation\stage-06.mp4
+> C:/Users/dillo/tools/blender/blender-4.5.14-windows-x64/blender.exe -b --factory-startup -P C:\Users\dillo\Downloads\Berkeley\Fall\Capstone\DBF-Combined\redesign\showcase\concept-a\render_build_a.py -- encode --src C:\Users\dillo\AppData\Local\Temp\a_build_film --list C:\Users\dillo\AppData\Local\Temp\a_build_film\_list.txt --out C:\Users\dillo\Downloads\Berkeley\Fall\Capstone\DBF-Combined\redesign\showcase\concept-a\animation\stage-07.mp4 --crf MEDIUM --w 1280 --h 720 --fps 24
+    ENCODED C:\Users\dillo\Downloads\Berkeley\Fall\Capstone\DBF-Combined\redesign\showcase\concept-a\animation\stage-07.mp4
+> C:/Users/dillo/tools/blender/blender-4.5.14-windows-x64/blender.exe -b --factory-startup -P C:\Users\dillo\Downloads\Berkeley\Fall\Capstone\DBF-Combined\redesign\showcase\concept-a\render_build_a.py -- encode --src C:\Users\dillo\AppData\Local\Temp\a_build_film --list C:\Users\dillo\AppData\Local\Temp\a_build_film\_list.txt --out C:\Users\dillo\Downloads\Berkeley\Fall\Capstone\DBF-Combined\redesign\showcase\concept-a\animation\stage-08.mp4 --crf MEDIUM --w 1280 --h 720 --fps 24
+    ENCODED C:\Users\dillo\Downloads\Berkeley\Fall\Capstone\DBF-Combined\redesign\showcase\concept-a\animation\stage-08.mp4
+> C:/Users/dillo/tools/blender/blender-4.5.14-windows-x64/blender.exe -b --factory-startup -P C:\Users\dillo\Downloads\Berkeley\Fall\Capstone\DBF-Combined\redesign\showcase\concept-a\render_build_a.py -- encode --src C:\Users\dillo\AppData\Local\Temp\a_build_film --list C:\Users\dillo\AppData\Local\Temp\a_build_film\_list.txt --out C:\Users\dillo\Downloads\Berkeley\Fall\Capstone\DBF-Combined\redesign\showcase\concept-a\animation\stage-09.mp4 --crf MEDIUM --w 1280 --h 720 --fps 24
+    ENCODED C:\Users\dillo\Downloads\Berkeley\Fall\Capstone\DBF-Combined\redesign\showcase\concept-a\animation\stage-09.mp4
+> C:/Users/dillo/tools/blender/blender-4.5.14-windows-x64/blender.exe -b --factory-startup -P C:\Users\dillo\Downloads\Berkeley\Fall\Capstone\DBF-Combined\redesign\showcase\concept-a\render_build_a.py -- encode --src C:\Users\dillo\AppData\Local\Temp\a_build_film --list C:\Users\dillo\AppData\Local\Temp\a_build_film\_list.txt --out C:\Users\dillo\Downloads\Berkeley\Fall\Capstone\DBF-Combined\redesign\showcase\concept-a\animation\stage-10.mp4 --crf MEDIUM --w 1280 --h 720 --fps 24
+    ENCODED C:\Users\dillo\Downloads\Berkeley\Fall\Capstone\DBF-Combined\redesign\showcase\concept-a\animation\stage-10.mp4
+a-build-poster.webp         0.03 MB
+a-build.json                0.05 MB
+a-build.mp4                27.46 MB
+a-how-it-flies.mp4          4.82 MB
+a-poster.webp               0.03 MB
+stage-01.mp4                1.61 MB
+stage-01.webp               0.04 MB
+stage-02.mp4               11.11 MB
+stage-02.webp               0.04 MB
+stage-03.mp4                5.99 MB
+stage-03.webp               0.04 MB
+stage-04.mp4                2.57 MB
+stage-04.webp               0.04 MB
+stage-05.mp4                3.50 MB
+stage-05.webp               0.03 MB
+stage-06.mp4                4.89 MB
+stage-06.webp               0.05 MB
+stage-07.mp4                3.14 MB
+stage-07.webp               0.04 MB
+stage-08.mp4                7.49 MB
+stage-08.webp               0.03 MB
+stage-09.mp4                6.83 MB
+stage-09.webp               0.04 MB
+stage-10.mp4                8.99 MB
+stage-10.webp               0.04 MB
+timing.json                 0.00 MB
+total 81.9 min
+TIMING C:\Users\dillo\Downloads\Berkeley\Fall\Capstone\DBF-Combined\redesign\showcase\concept-a\animation\timing.json {"film": "a-build", "frames": 27455, "rendered": 6994, "overlay_pictures": 7203, "seconds": 4912.2, "workers": 3, "samples": 12, "resolution": [1280, 720], "fps": 24}
+build exit 0 4913 s

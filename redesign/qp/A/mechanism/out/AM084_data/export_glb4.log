@@ -1,0 +1,758 @@
+WARN (bke.modifier): C:\Users\blender\git\blender-v450\blender.git\source\blender\blenkernel\intern\modifier.cc:425 BKE_modifier_set_error: Object: "WNG-001 tmp", Modifier: "cut", Cannot execute, non-manifold inputs
+WARN (bke.modifier): C:\Users\blender\git\blender-v450\blender.git\source\blender\blenkernel\intern\modifier.cc:425 BKE_modifier_set_error: Object: "WNG-001 tmp", Modifier: "cut", Cannot execute, non-manifold inputs
+WARN (bke.modifier): C:\Users\blender\git\blender-v450\blender.git\source\blender\blenkernel\intern\modifier.cc:425 BKE_modifier_set_error: Object: "WNG-001 tmp", Modifier: "cut", Cannot execute, non-manifold inputs
+WARN (bke.modifier): C:\Users\blender\git\blender-v450\blender.git\source\blender\blenkernel\intern\modifier.cc:425 BKE_modifier_set_error: Object: "WNG-001 tmp", Modifier: "cut", Cannot execute, non-manifold inputs
+WARN (bke.modifier): C:\Users\blender\git\blender-v450\blender.git\source\blender\blenkernel\intern\modifier.cc:425 BKE_modifier_set_error: Object: "WNG-001 tmp", Modifier: "cut", Cannot execute, non-manifold inputs
+WARN (bke.modifier): C:\Users\blender\git\blender-v450\blender.git\source\blender\blenkernel\intern\modifier.cc:425 BKE_modifier_set_error: Object: "WNG-001 tmp", Modifier: "cut", Cannot execute, non-manifold inputs
+WARN (bke.modifier): C:\Users\blender\git\blender-v450\blender.git\source\blender\blenkernel\intern\modifier.cc:425 BKE_modifier_set_error: Object: "WNG-001 tmp", Modifier: "cut", Cannot execute, non-manifold inputs
+WARN (bke.modifier): C:\Users\blender\git\blender-v450\blender.git\source\blender\blenkernel\intern\modifier.cc:425 BKE_modifier_set_error: Object: "WNG-001 tmp", Modifier: "cut", Cannot execute, non-manifold inputs
+WARN (bke.modifier): C:\Users\blender\git\blender-v450\blender.git\source\blender\blenkernel\intern\modifier.cc:425 BKE_modifier_set_error: Object: "WNG-001 tmp", Modifier: "cut", Cannot execute, non-manifold inputs
+WARN (bke.modifier): C:\Users\blender\git\blender-v450\blender.git\source\blender\blenkernel\intern\modifier.cc:425 BKE_modifier_set_error: Object: "WNG-001 tmp", Modifier: "cut", Cannot execute, non-manifold inputs
+WARN (bke.modifier): C:\Users\blender\git\blender-v450\blender.git\source\blender\blenkernel\intern\modifier.cc:425 BKE_modifier_set_error: Object: "WNG-001 tmp", Modifier: "cut", Cannot execute, non-manifold inputs
+WARN (bke.modifier): C:\Users\blender\git\blender-v450\blender.git\source\blender\blenkernel\intern\modifier.cc:425 BKE_modifier_set_error: Object: "WNG-001 tmp", Modifier: "cut", Cannot execute, non-manifold inputs
+WARN (bke.modifier): C:\Users\blender\git\blender-v450\blender.git\source\blender\blenkernel\intern\modifier.cc:425 BKE_modifier_set_error: Object: "WNG-001 tmp", Modifier: "cut", Cannot execute, non-manifold inputs
+WARN (bke.modifier): C:\Users\blender\git\blender-v450\blender.git\source\blender\blenkernel\intern\modifier.cc:425 BKE_modifier_set_error: Object: "WNG-001 tmp", Modifier: "cut", Cannot execute, non-manifold inputs
+WARN (bke.modifier): C:\Users\blender\git\blender-v450\blender.git\source\blender\blenkernel\intern\modifier.cc:425 BKE_modifier_set_error: Object: "WNG-001 tmp", Modifier: "cut", Cannot execute, non-manifold inputs
+WARN (bke.modifier): C:\Users\blender\git\blender-v450\blender.git\source\blender\blenkernel\intern\modifier.cc:425 BKE_modifier_set_error: Object: "WNG-001 tmp", Modifier: "cut", Cannot execute, non-manifold inputs
+WARN (bke.modifier): C:\Users\blender\git\blender-v450\blender.git\source\blender\blenkernel\intern\modifier.cc:425 BKE_modifier_set_error: Object: "WNG-001 tmp", Modifier: "cut", Cannot execute, non-manifold inputs
+WARN (bke.modifier): C:\Users\blender\git\blender-v450\blender.git\source\blender\blenkernel\intern\modifier.cc:425 BKE_modifier_set_error: Object: "WNG-001 tmp", Modifier: "cut", Cannot execute, non-manifold inputs
+WARN (bke.modifier): C:\Users\blender\git\blender-v450\blender.git\source\blender\blenkernel\intern\modifier.cc:425 BKE_modifier_set_error: Object: "WNG-001 tmp", Modifier: "cut", Cannot execute, non-manifold inputs
+WARN (bke.modifier): C:\Users\blender\git\blender-v450\blender.git\source\blender\blenkernel\intern\modifier.cc:425 BKE_modifier_set_error: Object: "WNG-001 tmp", Modifier: "cut", Cannot execute, non-manifold inputs
+CUT NOT VERIFIED: WNG-001 WNG-001 cut 52 (glass skin shell 1 ply +-45 deg, 0.054 mm (EST)): 14690 samples left inside the cutter (surface up to 0.054 mm deep, first at (121.96, -155.56, 8.93) mm), 0 open edges
+CUT NOT VERIFIED: WNG-001 WNG-001 cut 53 (cove CF strip 6 x 0.5 mm (3 mm2; width / thickness EST)): 10 samples left inside the cutter (surface up to 0.000 mm deep, first at (182.75, -55.56, -1.44) mm), 0 open edges
+CUT NOT VERIFIED: WNG-001 WNG-001 cut 54 (glass skin plies 2-3 +-45 deg, 0.108 mm (EST), |y| 52..400 mm (D-226)): 3197 samples left inside the cutter (surface up to 0.108 mm deep, first at (182.64, 105.17, -1.67) mm), 0 open edges
+CUT NOT VERIFIED: WNG-001 WNG-001 cut 55 (glass skin plies 2-3 +-45 deg, 0.108 mm (EST), |y| 52..400 mm (D-226)): 3094 samples left inside the cutter (surface up to 0.108 mm deep, first at (111.0, -317.83, 10.03) mm), 0 open edges
+CUT NOT VERIFIED: WNG-001 WNG-001 cut 73 (end flange 1.0 mm, x 20..120, |z| <= 8, inside the skin (bonded on the centre bulkhead)): 1 samples left inside the cutter (surface up to 0.000 mm deep, first at (63.33, 58.85, -1.44) mm), 0 open edges
+CUT NOT VERIFIED: WNG-001 WNG-001 cut 111 (fin-node in-plane plate upper, 0.5 mm CF, x 58..168, 40 mm wide, bent to the airfoil, notched by the rib (D-226)): 47 samples left inside the cutter (surface up to 0.000 mm deep, first at (71.68, 385.22, 12.16) mm), 62 open edges
+CUT NOT VERIFIED: WNG-001 WNG-001 cut 112 (fin-node in-plane plate lower, 0.5 mm CF, x 58..168, 40 mm wide, bent to the airfoil, notched by the rib (D-226)): 0 samples left inside the cutter (surface up to 0.000 mm deep, first at None mm), 126 open edges
+CUT NOT VERIFIED: WNG-001 WNG-001 cut 113 (fin-node in-plane plate upper, 0.5 mm CF, x 58..168, 40 mm wide, bent to the airfoil, notched by the rib (D-226)): 0 samples left inside the cutter (surface up to 0.000 mm deep, first at None mm), 199 open edges
+CUT NOT VERIFIED: WNG-001 WNG-001 cut 114 (fin-node in-plane plate lower, 0.5 mm CF, x 58..168, 40 mm wide, bent to the airfoil, notched by the rib (D-226)): 0 samples left inside the cutter (surface up to 0.000 mm deep, first at None mm), 263 open edges
+CUT NOT VERIFIED: WNG-001 WNG-001 cut 115 (centre bulkhead 0.5 mm CF sheet, cell inside the plies, LE to the cove (D-226)): 11959 samples left inside the cutter (surface up to 0.233 mm deep, first at (119.83, 60.05, 8.24) mm), 311 open edges
+CUT NOT VERIFIED: WNG-001 WNG-001 cut 116 (centre bulkhead 0.5 mm CF sheet, cell inside the plies, LE to the cove (D-226)): 482 samples left inside the cutter (surface up to 0.000 mm deep, first at (110.07, -60.05, 8.44) mm), 548 open edges
+UNION NOT CLEAN: WNG-001 (1 body, 548 open edges)
+blender: 131 parts, 15 wires, 39 joints
+INFO Draco mesh compression is available, use library at C:\Users\dillo\tools\blender\blender-4.5.14-windows-x64\4.5\scripts\addons_core\io_scene_gltf2\extern_draco.dll
+07:14:35 | INFO: Starting glTF 2.0 export
+07:14:35 | INFO: Extracting primitive: WNG-001
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: WNG-002
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: WNG-003-C
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: WNG-004-R
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: WNG-004-L
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: WNG-005-R
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: WNG-005-L
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: WNG-006-R
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: WNG-006-L
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: WNG-007-R
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: WNG-007-L
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: WNG-008-RU
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: WNG-008-LU
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: WNG-008-RL
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: WNG-008-LL
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: WNG-010-R
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: WNG-010-L
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: WNG-009-R
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: WNG-009-L
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: WNG-011
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: WNG-012
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: WNG-014-R
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: WNG-014-L
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: WNG-013-R
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: WNG-013-L
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: FIN-001-R
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: FIN-001-L
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: FIN-002-R
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: FIN-002-L
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: FIN-003-R
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: FIN-003-L
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: FIN-004-R
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: FIN-004-L
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: FIN-006-R
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: FIN-006-L
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: FIN-010-R
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: FIN-010-L
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: FIN-009-R
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: FIN-009-L
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: FIN-005-R
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: FIN-005-L
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: CGE-001
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: CGE-002-A
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: CGE-002-B
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: CGE-009-UR
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: CGE-003-UR
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: CGE-010-UR
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: CGE-009-UL
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: CGE-003-UL
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: CGE-010-UL
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: CGE-009-LR
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: CGE-003-LR
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: CGE-010-LR
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: CGE-009-LL
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: CGE-003-LL
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: CGE-010-LL
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: CGE-010-C
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: CGE-004
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: CGE-005-R
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: CGE-005-L
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: CGE-006
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: CGE-007-R
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: CGE-007-L
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: CGE-008
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: PRP-001-UR
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: PRP-006-UR
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: PRP-004-UR
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: PRP-005-UR
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: PRP-002-UR
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: PRP-001-UL
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: PRP-006-UL
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: PRP-004-UL
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: PRP-005-UL
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: PRP-002-UL
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: PRP-001-LR
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: PRP-006-LR
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: PRP-004-LR
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: PRP-005-LR
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: PRP-002-LR
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: PRP-001-LL
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: PRP-006-LL
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: PRP-004-LL
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: PRP-005-LL
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: PRP-002-LL
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: PRP-003
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: PWR-001
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: PWR-003
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: PWR-002
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: AVN-010
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: AVN-007
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: AVN-002
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: HWC-001
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: HWC-003
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: AVN-003
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: AVN-004
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: AVN-005
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: AVN-008
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: AVN-006
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: AVN-009-T
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: AVN-009-S
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: MEC-001-R
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: MEC-002-R
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: MEC-008-R
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: HWC-002-R
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: MEC-004-R
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: MEC-003-R
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: MEC-005-R
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: MEC-001-L
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: MEC-002-L
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: MEC-008-L
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: HWC-002-L
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: MEC-004-L
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: MEC-003-L
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: MEC-005-L
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: GER-001-UR
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: GER-002-UR
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: GER-001-UL
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: GER-001-LR
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: GER-001-LL
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: GER-002-UL
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: GER-002-LR
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: GER-002-LL
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: HRN-003-R
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: HRN-003-L
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: HRN-004-UR
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: HRN-004-UL
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: HRN-004-LR
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: HRN-004-LL
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: HRN-002
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: E-HRN-01
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: E-HRN-12
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: E-HRN-15
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: E-HRN-13
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: E-HRN-14
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: E-HRN-02
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: E-HRN-03
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: E-HRN-04
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: E-HRN-05
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: E-HRN-06
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: E-HRN-07
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: E-HRN-08
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: E-HRN-09
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: E-HRN-10
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: E-HRN-11
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Finished glTF 2.0 export in 0.5668323040008545 s
+
+07:14:35 | INFO: Starting glTF 2.0 export
+07:14:35 | INFO: Extracting primitive: AVN-010
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: AVN-007
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: AVN-002
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: HWC-001
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: HWC-003
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: AVN-003
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: AVN-004
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: AVN-005
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: AVN-008
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: AVN-006
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: AVN-009-T
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: AVN-009-S
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Finished glTF 2.0 export in 0.04463362693786621 s
+
+07:14:35 | INFO: Starting glTF 2.0 export
+07:14:35 | INFO: Extracting primitive: CGE-001
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: CGE-002-A
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: CGE-002-B
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: CGE-009-UR
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: CGE-003-UR
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: CGE-010-UR
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: CGE-009-UL
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: CGE-003-UL
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: CGE-010-UL
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: CGE-009-LR
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: CGE-003-LR
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: CGE-010-LR
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: CGE-009-LL
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: CGE-003-LL
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: CGE-010-LL
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: CGE-010-C
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: CGE-004
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: CGE-005-R
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: CGE-005-L
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: CGE-006
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: CGE-007-R
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: CGE-007-L
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: CGE-008
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Finished glTF 2.0 export in 0.08319401741027832 s
+
+07:14:35 | INFO: Starting glTF 2.0 export
+07:14:35 | INFO: Extracting primitive: FIN-001-R
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: FIN-001-L
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: FIN-002-R
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: FIN-002-L
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: FIN-003-R
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: FIN-003-L
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: FIN-004-R
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: FIN-004-L
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: FIN-006-R
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: FIN-006-L
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: FIN-010-R
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: FIN-010-L
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: FIN-009-R
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: FIN-009-L
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: FIN-005-R
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Extracting primitive: FIN-005-L
+07:14:35 | INFO: Primitives created: 1
+07:14:35 | INFO: Finished glTF 2.0 export in 0.025150299072265625 s
+
+07:14:35 | INFO: Starting glTF 2.0 export
+07:14:36 | INFO: Extracting primitive: HRN-003-R
+07:14:36 | INFO: Primitives created: 1
+07:14:36 | INFO: Extracting primitive: HRN-003-L
+07:14:36 | INFO: Primitives created: 1
+07:14:36 | INFO: Extracting primitive: HRN-004-UR
+07:14:36 | INFO: Primitives created: 1
+07:14:36 | INFO: Extracting primitive: HRN-004-UL
+07:14:36 | INFO: Primitives created: 1
+07:14:36 | INFO: Extracting primitive: HRN-004-LR
+07:14:36 | INFO: Primitives created: 1
+07:14:36 | INFO: Extracting primitive: HRN-004-LL
+07:14:36 | INFO: Primitives created: 1
+07:14:36 | INFO: Extracting primitive: HRN-002
+07:14:36 | INFO: Primitives created: 1
+07:14:36 | INFO: Extracting primitive: E-HRN-01
+07:14:36 | INFO: Primitives created: 1
+07:14:36 | INFO: Extracting primitive: E-HRN-12
+07:14:36 | INFO: Primitives created: 1
+07:14:36 | INFO: Extracting primitive: E-HRN-15
+07:14:36 | INFO: Primitives created: 1
+07:14:36 | INFO: Extracting primitive: E-HRN-13
+07:14:36 | INFO: Primitives created: 1
+07:14:36 | INFO: Extracting primitive: E-HRN-14
+07:14:36 | INFO: Primitives created: 1
+07:14:36 | INFO: Extracting primitive: E-HRN-02
+07:14:36 | INFO: Primitives created: 1
+07:14:36 | INFO: Extracting primitive: E-HRN-03
+07:14:36 | INFO: Primitives created: 1
+07:14:36 | INFO: Extracting primitive: E-HRN-04
+07:14:36 | INFO: Primitives created: 1
+07:14:36 | INFO: Extracting primitive: E-HRN-05
+07:14:36 | INFO: Primitives created: 1
+07:14:36 | INFO: Extracting primitive: E-HRN-06
+07:14:36 | INFO: Primitives created: 1
+07:14:36 | INFO: Extracting primitive: E-HRN-07
+07:14:36 | INFO: Primitives created: 1
+07:14:36 | INFO: Extracting primitive: E-HRN-08
+07:14:36 | INFO: Primitives created: 1
+07:14:36 | INFO: Extracting primitive: E-HRN-09
+07:14:36 | INFO: Primitives created: 1
+07:14:36 | INFO: Extracting primitive: E-HRN-10
+07:14:36 | INFO: Primitives created: 1
+07:14:36 | INFO: Extracting primitive: E-HRN-11
+07:14:36 | INFO: Primitives created: 1
+07:14:36 | INFO: Finished glTF 2.0 export in 0.23822236061096191 s
+
+07:14:36 | INFO: Starting glTF 2.0 export
+07:14:36 | INFO: Extracting primitive: GER-001-UR
+07:14:36 | INFO: Primitives created: 1
+07:14:36 | INFO: Extracting primitive: GER-002-UR
+07:14:36 | INFO: Primitives created: 1
+07:14:36 | INFO: Extracting primitive: GER-001-UL
+07:14:36 | INFO: Primitives created: 1
+07:14:36 | INFO: Extracting primitive: GER-001-LR
+07:14:36 | INFO: Primitives created: 1
+07:14:36 | INFO: Extracting primitive: GER-001-LL
+07:14:36 | INFO: Primitives created: 1
+07:14:36 | INFO: Extracting primitive: GER-002-UL
+07:14:36 | INFO: Primitives created: 1
+07:14:36 | INFO: Extracting primitive: GER-002-LR
+07:14:36 | INFO: Primitives created: 1
+07:14:36 | INFO: Extracting primitive: GER-002-LL
+07:14:36 | INFO: Primitives created: 1
+07:14:36 | INFO: Finished glTF 2.0 export in 0.0048329830169677734 s
+
+07:14:36 | INFO: Starting glTF 2.0 export
+07:14:36 | INFO: Extracting primitive: MEC-001-R
+07:14:36 | INFO: Primitives created: 1
+07:14:36 | INFO: Extracting primitive: MEC-002-R
+07:14:36 | INFO: Primitives created: 1
+07:14:36 | INFO: Extracting primitive: MEC-008-R
+07:14:36 | INFO: Primitives created: 1
+07:14:36 | INFO: Extracting primitive: HWC-002-R
+07:14:36 | INFO: Primitives created: 1
+07:14:36 | INFO: Extracting primitive: MEC-004-R
+07:14:36 | INFO: Primitives created: 1
+07:14:36 | INFO: Extracting primitive: MEC-003-R
+07:14:36 | INFO: Primitives created: 1
+07:14:36 | INFO: Extracting primitive: MEC-005-R
+07:14:36 | INFO: Primitives created: 1
+07:14:36 | INFO: Extracting primitive: MEC-001-L
+07:14:36 | INFO: Primitives created: 1
+07:14:36 | INFO: Extracting primitive: MEC-002-L
+07:14:36 | INFO: Primitives created: 1
+07:14:36 | INFO: Extracting primitive: MEC-008-L
+07:14:36 | INFO: Primitives created: 1
+07:14:36 | INFO: Extracting primitive: HWC-002-L
+07:14:36 | INFO: Primitives created: 1
+07:14:36 | INFO: Extracting primitive: MEC-004-L
+07:14:36 | INFO: Primitives created: 1
+07:14:36 | INFO: Extracting primitive: MEC-003-L
+07:14:36 | INFO: Primitives created: 1
+07:14:36 | INFO: Extracting primitive: MEC-005-L
+07:14:36 | INFO: Primitives created: 1
+07:14:36 | INFO: Finished glTF 2.0 export in 0.0197904109954834 s
+
+07:14:36 | INFO: Starting glTF 2.0 export
+07:14:36 | INFO: Extracting primitive: PWR-001
+07:14:36 | INFO: Primitives created: 1
+07:14:36 | INFO: Extracting primitive: PWR-003
+07:14:36 | INFO: Primitives created: 1
+07:14:36 | INFO: Extracting primitive: PWR-002
+07:14:36 | INFO: Primitives created: 1
+07:14:36 | INFO: Finished glTF 2.0 export in 0.0 s
+
+07:14:36 | INFO: Starting glTF 2.0 export
+07:14:36 | INFO: Extracting primitive: PRP-001-UR
+07:14:36 | INFO: Primitives created: 1
+07:14:36 | INFO: Extracting primitive: PRP-006-UR
+07:14:36 | INFO: Primitives created: 1
+07:14:36 | INFO: Extracting primitive: PRP-004-UR
+07:14:36 | INFO: Primitives created: 1
+07:14:36 | INFO: Extracting primitive: PRP-005-UR
+07:14:36 | INFO: Primitives created: 1
+07:14:36 | INFO: Extracting primitive: PRP-002-UR
+07:14:36 | INFO: Primitives created: 1
+07:14:36 | INFO: Extracting primitive: PRP-001-UL
+07:14:36 | INFO: Primitives created: 1
+07:14:36 | INFO: Extracting primitive: PRP-006-UL
+07:14:36 | INFO: Primitives created: 1
+07:14:36 | INFO: Extracting primitive: PRP-004-UL
+07:14:36 | INFO: Primitives created: 1
+07:14:36 | INFO: Extracting primitive: PRP-005-UL
+07:14:36 | INFO: Primitives created: 1
+07:14:36 | INFO: Extracting primitive: PRP-002-UL
+07:14:36 | INFO: Primitives created: 1
+07:14:36 | INFO: Extracting primitive: PRP-001-LR
+07:14:36 | INFO: Primitives created: 1
+07:14:36 | INFO: Extracting primitive: PRP-006-LR
+07:14:36 | INFO: Primitives created: 1
+07:14:36 | INFO: Extracting primitive: PRP-004-LR
+07:14:36 | INFO: Primitives created: 1
+07:14:36 | INFO: Extracting primitive: PRP-005-LR
+07:14:36 | INFO: Primitives created: 1
+07:14:36 | INFO: Extracting primitive: PRP-002-LR
+07:14:36 | INFO: Primitives created: 1
+07:14:36 | INFO: Extracting primitive: PRP-001-LL
+07:14:36 | INFO: Primitives created: 1
+07:14:36 | INFO: Extracting primitive: PRP-006-LL
+07:14:36 | INFO: Primitives created: 1
+07:14:36 | INFO: Extracting primitive: PRP-004-LL
+07:14:36 | INFO: Primitives created: 1
+07:14:36 | INFO: Extracting primitive: PRP-005-LL
+07:14:36 | INFO: Primitives created: 1
+07:14:36 | INFO: Extracting primitive: PRP-002-LL
+07:14:36 | INFO: Primitives created: 1
+07:14:36 | INFO: Extracting primitive: PRP-003
+07:14:36 | INFO: Primitives created: 1
+07:14:36 | INFO: Finished glTF 2.0 export in 0.07040834426879883 s
+
+07:14:36 | INFO: Starting glTF 2.0 export
+07:14:36 | INFO: Extracting primitive: WNG-001
+07:14:36 | INFO: Primitives created: 1
+07:14:36 | INFO: Extracting primitive: WNG-002
+07:14:36 | INFO: Primitives created: 1
+07:14:36 | INFO: Extracting primitive: WNG-003-C
+07:14:36 | INFO: Primitives created: 1
+07:14:36 | INFO: Extracting primitive: WNG-004-R
+07:14:36 | INFO: Primitives created: 1
+07:14:36 | INFO: Extracting primitive: WNG-004-L
+07:14:36 | INFO: Primitives created: 1
+07:14:36 | INFO: Extracting primitive: WNG-005-R
+07:14:36 | INFO: Primitives created: 1
+07:14:36 | INFO: Extracting primitive: WNG-005-L
+07:14:36 | INFO: Primitives created: 1
+07:14:36 | INFO: Extracting primitive: WNG-006-R
+07:14:36 | INFO: Primitives created: 1
+07:14:36 | INFO: Extracting primitive: WNG-006-L
+07:14:36 | INFO: Primitives created: 1
+07:14:36 | INFO: Extracting primitive: WNG-007-R
+07:14:36 | INFO: Primitives created: 1
+07:14:36 | INFO: Extracting primitive: WNG-007-L
+07:14:36 | INFO: Primitives created: 1
+07:14:36 | INFO: Extracting primitive: WNG-008-RU
+07:14:36 | INFO: Primitives created: 1
+07:14:36 | INFO: Extracting primitive: WNG-008-LU
+07:14:36 | INFO: Primitives created: 1
+07:14:36 | INFO: Extracting primitive: WNG-008-RL
+07:14:36 | INFO: Primitives created: 1
+07:14:36 | INFO: Extracting primitive: WNG-008-LL
+07:14:36 | INFO: Primitives created: 1
+07:14:36 | INFO: Extracting primitive: WNG-010-R
+07:14:36 | INFO: Primitives created: 1
+07:14:36 | INFO: Extracting primitive: WNG-010-L
+07:14:36 | INFO: Primitives created: 1
+07:14:36 | INFO: Extracting primitive: WNG-009-R
+07:14:36 | INFO: Primitives created: 1
+07:14:36 | INFO: Extracting primitive: WNG-009-L
+07:14:36 | INFO: Primitives created: 1
+07:14:36 | INFO: Extracting primitive: WNG-011
+07:14:36 | INFO: Primitives created: 1
+07:14:36 | INFO: Extracting primitive: WNG-012
+07:14:36 | INFO: Primitives created: 1
+07:14:36 | INFO: Extracting primitive: WNG-014-R
+07:14:36 | INFO: Primitives created: 1
+07:14:36 | INFO: Extracting primitive: WNG-014-L
+07:14:36 | INFO: Primitives created: 1
+07:14:36 | INFO: Extracting primitive: WNG-013-R
+07:14:36 | INFO: Primitives created: 1
+07:14:36 | INFO: Extracting primitive: WNG-013-L
+07:14:36 | INFO: Primitives created: 1
+07:14:36 | INFO: Finished glTF 2.0 export in 0.06664466857910156 s
+
+wrote assembly.glb           12234.6 kB
+wrote avionics.glb             335.6 kB
+wrote cage.glb                1662.4 kB
+wrote fins.glb                 396.0 kB
+wrote harness.glb             6588.4 kB
+wrote landing.glb               78.2 kB
+wrote mechanisms.glb           141.6 kB
+wrote power.glb                 19.1 kB
+wrote propulsion.glb          1662.8 kB
+wrote wing.glb                1347.5 kB
+export_glb: 131 parts, 15 wires, 344.1 s -> C:/Users/dillo/AppData/Local/Temp/am084_glb
+Blender 4.5.14 LTS (hash 62c1db4208e8 built 2026-09-15 01:33:49)
+Using fallback
+Using fallback
+Using fallback
+Using fallback
+Using fallback
+Using fallback
+Using fallback
+Using fallback
+Using fallback
+Using fallback
+Using fallback
+Using fallback
+Using fallback
+Using fallback
+Using fallback
+Using fallback
+Using fallback
+Using fallback
+Using fallback
+Using fallback
+Using fallback
+Using fallback
+Using fallback
+Using fallback
+Using fallback
+Using fallback
+Using fallback
+Using fallback
+Using fallback
+Using fallback
+Using fallback
+Using fallback
+Using fallback
+Using fallback
+Using fallback
+Using fallback
+Using fallback
+Using fallback
+Using fallback
+Using fallback
+Using fallback
+Using fallback
+Using fallback
+Using fallback
+Using fallback
+Using fallback
+Using fallback
+Using fallback
+Using fallback
+Using fallback
+Using fallback
+Using fallback
+Using fallback
+Using fallback
+Using fallback
+Using fallback
+Using fallback
+Using fallback
+Using fallback
+Using fallback
+Using fallback
+Using fallback
+Using fallback
+Using fallback
+Using fallback
+Using fallback
+Using fallback
+Using fallback
+Using fallback
+Using fallback
+Using fallback
+Using fallback
+Using fallback
+Using fallback
+Using fallback
+Using fallback
+Using fallback
+Using fallback
+Using fallback
+Using fallback
+Using fallback
+Using fallback
+Using fallback
+Using fallback
+Using fallback
+Using fallback
+Using fallback
+Using fallback
+Using fallback
+Using fallback
+Using fallback
+Using fallback
+Using fallback
+Using fallback
+Using fallback
+Using fallback
+Using fallback
+Using fallback
+Using fallback
+Using fallback
+Using fallback
+Using fallback
+Using fallback
+Using fallback
+
+Blender quit
