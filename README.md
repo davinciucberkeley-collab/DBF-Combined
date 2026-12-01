@@ -29,6 +29,8 @@
 > [docs/integration/DAVINCI.md](docs/integration/DAVINCI.md)). Requirements: 103 of 113 verified; tasks 95 of 107. Order 1 ($953.76 EST, D-262) awaits approval 1-4 Dec; go/no-go 2027-01-29 (AM-037, D-248).
 > The Explorer's renders, films and drawings show concept A as of D-264 (build film audited and re-rendered, AM-078; the K09-L ones are kept as the record).
 
+**Whole-aircraft STEP of the current design (D-264):** [`redesign/qp/A/cad/step/concept-a-whole.step`](redesign/qp/A/cad/step/concept-a-whole.step) (lite version and one STEP per part in the same [folder](redesign/qp/A/cad/step/)).
+
 **Start here:** concept A lives in [`redesign/qp/`](redesign/qp/README.md) (entry page [`redesign/README.md`](redesign/README.md)); open the Explorer with `START-EXPLORER.bat`; the root map is [below](#the-repository-root-17-entries-at-the-root). Earlier designs (C0, K09-L) are records.
 
 **Hard constraints (team lead; full text in [CLAUDE.md](CLAUDE.md)):**
