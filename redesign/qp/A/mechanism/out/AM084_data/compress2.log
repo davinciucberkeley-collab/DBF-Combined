@@ -1,0 +1,4 @@
+info: prune: Removed types... Accessor (428)
+info: prune: Removed types... Accessor (159)
+info: concept-a.glb (12.53 MB) → concept-a.opt.glb (2.63 MB)
+viewer_data_a: model 12.53 MB -> 2.63 MB compressed (site\assets\concept-a.opt.glb), 1 embedded part(s)

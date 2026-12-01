@@ -1,0 +1,5 @@
+export exit 0
+compress exit 0
+collide_glb_a exit 0 567 s
+wire table exit 0
+CHAINDONE

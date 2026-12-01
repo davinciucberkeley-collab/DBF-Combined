@@ -1,0 +1,15 @@
+usage                        GET    HTTP 200 
+pkgs[0]                      POST   HTTP 201 
+tree                         GET    HTTP 200 
+to upload 24 of 129
+open_session                 POST   HTTP 201 
+uploaded 1 / 24
+uploaded 11 / 24
+uploaded 21 / 24
+close_session                DELETE HTTP 200 
+tree                         GET    HTTP 200 
+geometries in tree 129 missing [] dups []
+usage                        GET    HTTP 200 
+commit                       POST   HTTP 201 
+usage                        GET    HTTP 200 
+commit HTTP 201

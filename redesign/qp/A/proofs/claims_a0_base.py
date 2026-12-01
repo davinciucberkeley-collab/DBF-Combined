@@ -54,8 +54,8 @@ src("SRC-A-ITER3", "Structures iteration 3 (iter3_run.md, D-185 as ruled)", "qp/
 src("SRC-A-STRUCT-RUN", "Structures run, T-084 rerun with the X2216 / 1.8796 kg model (structures_run.md)", "qp/A/structures/structures_run.md", "s2 C1 loads, s4 modes vs rotor orders, band 94-321 Hz, forced-response sweep; beam FE fe_a.py", kind="file")
 src("SRC-A-T085", "T-085 D-185 FE upgrade, D-236 (T085_report.md)", "qp/A/mechanism/out/T085_report.md", "s3 strong modes in the band under credible pad / tray / hub / cell bounds; FEA-lite beam FE, EST springs bounded", kind="file")
 src("SRC-A-T084", "T-084 static tip-over on the drawn pads (fin ends at FIN_H 0.1937, option T3)", "qp/A/mechanism/out/T084_data/tipover_t084.txt", "minimum over the drawn and tallied CG and both pack-trim ends; pivot = outer pad edge on the CG z side (D-215 s4)", kind="file")
-src("SRC-A-D195FL", "Elevon flutter, lead 12.8 g (D-205; flutter_d205.md, else as flutter_d195.md)", "qp/A/structures/flutter_d205.md", "elevon 6.7 g, lead 12.8 g at 20 mm (D-205), damper c 1.03e-3 hot / nominal / cold / half; p-method K sweep", kind="file")
-src("SRC-A-D195FW", "Wing bending-torsion flutter, lead 12.8 g (D-205; flutter_d205_wing.md)", "qp/A/structures/flutter_d205_wing.md", "Ritz + strip Theodorsen, lumps 23.8 g per semispan (D-205)", kind="file")
+src("SRC-A-D195FL", "Elevon flutter, lead 10.0 g (T-077 p8; flutter_p8.md, else as flutter_d205.md)", "qp/A/mechanism/out/T077p8_data/flutter_p8.md", "elevon 6.7 g, lead 12.8 g at 20 mm (D-205), damper c 1.03e-3 hot / nominal / cold / half; p-method K sweep", kind="file")
+src("SRC-A-D195FW", "Wing bending-torsion flutter, lead 10.0 g (AM-084 re-run of flutter_d205_wing.py)", "qp/A/mechanism/out/AM084_data/flutter_am084_wing.md", "Ritz + strip Theodorsen, lumps 23.8 g per semispan (D-205)", kind="file")
 src("SRC-A-D195", "QP-5 analyses (ANALYSES.md): S5010 aero, mass decision, flutter, SITL at cant 17, G7", "review/QP-5/ANALYSES.md", "results with sources and open items")
 src("SRC-A-D195SITL", "QP-5 SITL runs R5_* (sitl/results_fwd.jsonl, runs/R5_*)", "qp/A/sitl/jobs_qp5.txt", "cant 17, D-191 gains, CAD mass / CG / inertia 2026-11-15, S5010 aero; batch_qp5.sh", kind="file")
 src("SRC-A-AR017", "Analysis record AR-017 (T-101 C3 controls, SITL transition pitch use at the 0.25 elevon chord)", GH + "docs/analysis-records.md", "AR-017 result: C3 elevon pitch use on the 15 deg basis 0.554 / 0.571 / 0.651 / 0.605 (Z5, Z5 Lua, T-074, T-074 Lua); worst 0.651 (T-074 without Lua)", kind="file")
@@ -73,9 +73,9 @@ src("SRC-A-TRANSPORT", "Configuration-study transport requirement C3", "config-s
 kit.assumption("ASM-A-CLMAX", "Clean CLmax 0.75", "Wing section CLmax 0.75 sets every stall number",
                basis="EST in MISSION s1 (SIZING-A s2); D-195: S5010 2-D CFD stall 11 deg (Mat Yazik et al., abstract) with CLa 3.74 /rad and alpha0 -0.52 deg gives 0.75, consistent; no measured S5010 CLmax found (airfoiltools unreachable 2026-11-15); the measured stall replaces it before airspeed limits are frozen",
                value=0.75, unit="-", status="UNVERIFIED")
-kit.assumption("ASM-A-NP", "Neutral point 38.2 mm aft of LE", "Static margin uses NP 38.2 mm",
-               basis="AM-071 (audit M-5): NP 38.2 mm aft of LE by the sizing_a.py cg_sm rule with the prop plane at x -123.4 mm (sitl/cad_mass.json prop_hub_x_aft_of_LE_m): (a_w 0.25 c + a_p x_prop) / (a_w + a_p) - 3.3 mm viscous, a_p = 4 x 0.6 x pi (D/2)^2, 9 in prop; was 40.7 (x_prop -85 mm, 9.5 in prop). EST, the CG breadboard on a knife edge (M5, M6) measures it",
-               value=38.2, unit="mm", status="UNVERIFIED")
+kit.assumption("ASM-A-NP", "Neutral point 47 mm aft of LE (D-265, cited band 44-51)", "Static margin uses NP 47 mm",
+               basis="D-265 (AM-084): VLM wing NP 56.8 mm (AeroSandbox, aero_am084.json) with the propeller normal force of Ribner NACA Rep 819 and Leng et al. AIAA 2019-1331 at the prop plane x -121 mm gives 46-51 mm (AM084_data/SCOUT-PROP-NORMAL-FORCE*.md); 47 mm taken (arms, pods and hub ahead not modelled). Was 38.2 from the uncited a_p = 4 x 0.6 pi R^2 rule. Measured on the aircraft by the trim-elevon gradient (TP-11).",
+               value=47.0, unit="mm", status="UNVERIFIED")
 kit.assumption("ASM-A-CUTS", "41.6 g of EST cuts are real", "Predicted mass <= 1.470 kg (D-208; D-207 1.467; D-205 1.465; D-195 1.46) holds only if the foam (25 kg/m3), printed parts and hardware lump weigh in at their cut values",
                basis="BOARD QP-4 s1 and FIXES2 s5: none of the three cuts is weighed; the foam row alone (16.6 g) was the first line; M11 weighs a FOAMULAR 150 block",
                status="UNVERIFIED")

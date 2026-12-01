@@ -1,0 +1,586 @@
+{
+ "CAD|gm_nominal": {
+  "values": [
+   1.32,
+   1.22,
+   1.1,
+   2.6,
+   2.64,
+   2.72,
+   2.19,
+   2.41,
+   2.41
+  ],
+  "worst_group": [
+   [
+    "lower",
+    "al6061",
+    "pad soft (30A, E 1.142, Ec=E), tray 24",
+    [
+     0.003,
+     1.25
+    ]
+   ],
+   [
+    "lower",
+    "al6061",
+    "pad soft (30A, E 1.142, Ec=E), tray 24",
+    [
+     0.003,
+     1.25
+    ]
+   ],
+   [
+    "lower",
+    "al6061",
+    "pad soft (30A, E 1.142, Ec=E), tray 24",
+    [
+     0.003,
+     1.25
+    ]
+   ],
+   [
+    "nominal",
+    "petg",
+    "pad soft (30A, E 1.142, Ec=E), tray 24",
+    [
+     0.003,
+     1.25
+    ]
+   ],
+   [
+    "nominal",
+    "petg",
+    "pad soft (30A, E 1.142, Ec=E), tray 24",
+    [
+     0.003,
+     1.25
+    ]
+   ],
+   [
+    "lower",
+    "petg",
+    "pad soft (30A, E 1.142, Ec=E), tray 24",
+    [
+     0.003,
+     1.25
+    ]
+   ],
+   [
+    "lower",
+    "al6061",
+    "pad soft (30A, E 1.142, Ec=E), tray 24",
+    [
+     0.003,
+     1.25
+    ]
+   ],
+   [
+    "nominal",
+    "al6061",
+    "pad soft (30A, E 1.142, Ec=E), tray 24",
+    [
+     0.003,
+     1.25
+    ]
+   ],
+   [
+    "nominal",
+    "al6061",
+    "pad nom (50A, E 2.456, zm 161), tray 24",
+    [
+     0.003,
+     1.25
+    ]
+   ]
+  ]
+ },
+ "CAD|gm_shifted": {
+  "values": [
+   2.37,
+   2.0,
+   1.59,
+   2.72,
+   2.6,
+   2.37,
+   2.06,
+   2.06,
+   2.13
+  ],
+  "worst_group": [
+   [
+    "lower",
+    "al6061",
+    "pad soft (30A, E 1.142, Ec=E), tray 24",
+    [
+     0.003,
+     1.25
+    ]
+   ],
+   [
+    "lower",
+    "al6061",
+    "pad soft (30A, E 1.142, Ec=E), tray 24",
+    [
+     0.003,
+     1.25
+    ]
+   ],
+   [
+    "lower",
+    "al6061",
+    "pad soft (30A, E 1.142, Ec=E), tray 24",
+    [
+     0.003,
+     1.25
+    ]
+   ],
+   [
+    "nominal",
+    "petg",
+    "pad soft (30A, E 1.142, Ec=E), tray 24",
+    [
+     0.003,
+     1.25
+    ]
+   ],
+   [
+    "nominal",
+    "petg",
+    "pad soft (30A, E 1.142, Ec=E), tray 24",
+    [
+     0.003,
+     1.25
+    ]
+   ],
+   [
+    "lower",
+    "petg",
+    "pad soft (30A, E 1.142, Ec=E), tray 24",
+    [
+     0.003,
+     1.25
+    ]
+   ],
+   [
+    "lower",
+    "petg",
+    "pad stiff (70A, E 5.52, zm 108), tray 24",
+    [
+     0.003,
+     1.25
+    ]
+   ],
+   [
+    "nominal",
+    "petg",
+    "pad soft (30A, E 1.142, Ec=E), tray 24",
+    [
+     0.003,
+     1.25
+    ]
+   ],
+   [
+    "lower",
+    "al6061",
+    "pad soft (30A, E 1.142, Ec=E), tray 24",
+    [
+     0.003,
+     1.25
+    ]
+   ]
+  ]
+ },
+ "CAD|gm_shifted_up": {
+  "values": [
+   1.1,
+   1.05,
+   1.02,
+   3.27,
+   3.48,
+   3.94,
+   2.41,
+   2.41,
+   2.41
+  ],
+  "worst_group": [
+   [
+    "lower",
+    "al6061",
+    "pad soft (30A, E 1.142, Ec=E), tray 24",
+    [
+     0.003,
+     1.25
+    ]
+   ],
+   [
+    "lower",
+    "al6061",
+    "pad soft (30A, E 1.142, Ec=E), tray 24",
+    [
+     0.003,
+     1.25
+    ]
+   ],
+   [
+    "lower",
+    "al6061",
+    "pad soft (30A, E 1.142, Ec=E), tray 24",
+    [
+     0.003,
+     1.25
+    ]
+   ],
+   [
+    "nominal",
+    "petg",
+    "pad soft (30A, E 1.142, Ec=E), tray 24",
+    [
+     0.003,
+     1.25
+    ]
+   ],
+   [
+    "nominal",
+    "petg",
+    "pad soft (30A, E 1.142, Ec=E), tray 24",
+    [
+     0.003,
+     1.25
+    ]
+   ],
+   [
+    "lower",
+    "petg",
+    "pad soft (30A, E 1.142, Ec=E), tray 24",
+    [
+     0.003,
+     1.25
+    ]
+   ],
+   [
+    "nominal",
+    "al6061",
+    "pad nom (50A, E 2.456, zm 161), tray 24",
+    [
+     0.003,
+     1.25
+    ]
+   ],
+   [
+    "nominal",
+    "al6061",
+    "pad soft (30A, E 1.142, Ec=E), tray 24",
+    [
+     0.003,
+     1.25
+    ]
+   ],
+   [
+    "nominal",
+    "al6061",
+    "pad stiff (70A, E 5.52, zm 108), tray 112",
+    [
+     0.003,
+     1.25
+    ]
+   ]
+  ]
+ },
+ "FE|gm_nominal": {
+  "values": [
+   1.0,
+   1.0,
+   1.0,
+   2.41,
+   2.44,
+   2.52,
+   1.91,
+   2.09,
+   2.13
+  ],
+  "worst_group": [
+   [
+    "lower",
+    "al6061",
+    "pad soft (30A, E 1.142, Ec=E), tray 24",
+    [
+     0.003,
+     1.25
+    ]
+   ],
+   [
+    "lower",
+    "al6061",
+    "pad soft (30A, E 1.142, Ec=E), tray 24",
+    [
+     0.003,
+     1.25
+    ]
+   ],
+   [
+    "nominal",
+    "al6061",
+    "pad soft (30A, E 1.142, Ec=E), tray 24",
+    [
+     0.003,
+     1.25
+    ]
+   ],
+   [
+    "nominal",
+    "petg",
+    "pad soft (30A, E 1.142, Ec=E), tray 24",
+    [
+     0.003,
+     1.25
+    ]
+   ],
+   [
+    "nominal",
+    "petg",
+    "pad soft (30A, E 1.142, Ec=E), tray 24",
+    [
+     0.003,
+     1.25
+    ]
+   ],
+   [
+    "lower",
+    "petg",
+    "pad soft (30A, E 1.142, Ec=E), tray 24",
+    [
+     0.003,
+     1.25
+    ]
+   ],
+   [
+    "lower",
+    "petg",
+    "pad soft (30A, E 1.142, Ec=E), tray 24",
+    [
+     0.003,
+     1.25
+    ]
+   ],
+   [
+    "nominal",
+    "al6061",
+    "pad stiff (70A, E 5.52, zm 108), tray 112",
+    [
+     0.003,
+     1.25
+    ]
+   ],
+   [
+    "nominal",
+    "al6061",
+    "pad soft (30A, E 1.142, Ec=E), tray 24",
+    [
+     0.003,
+     1.25
+    ]
+   ]
+  ]
+ },
+ "FE|gm_shifted": {
+  "values": [
+   1.66,
+   1.4,
+   1.11,
+   2.52,
+   2.41,
+   2.19,
+   1.82,
+   1.82,
+   1.88
+  ],
+  "worst_group": [
+   [
+    "lower",
+    "al6061",
+    "pad soft (30A, E 1.142, Ec=E), tray 24",
+    [
+     0.003,
+     1.25
+    ]
+   ],
+   [
+    "lower",
+    "al6061",
+    "pad stiff (70A, E 5.52, zm 108), tray 112",
+    [
+     0.003,
+     1.25
+    ]
+   ],
+   [
+    "lower",
+    "al6061",
+    "pad soft (30A, E 1.142, Ec=E), tray 24",
+    [
+     0.003,
+     1.25
+    ]
+   ],
+   [
+    "nominal",
+    "petg",
+    "pad soft (30A, E 1.142, Ec=E), tray 24",
+    [
+     0.003,
+     1.25
+    ]
+   ],
+   [
+    "nominal",
+    "petg",
+    "pad soft (30A, E 1.142, Ec=E), tray 24",
+    [
+     0.003,
+     1.25
+    ]
+   ],
+   [
+    "lower",
+    "petg",
+    "pad soft (30A, E 1.142, Ec=E), tray 24",
+    [
+     0.003,
+     1.25
+    ]
+   ],
+   [
+    "nominal",
+    "petg",
+    "pad stiff (70A, E 5.52, zm 108), tray 24",
+    [
+     0.003,
+     1.25
+    ]
+   ],
+   [
+    "nominal",
+    "al6061",
+    "pad soft (30A, E 1.142, Ec=E), tray 24",
+    [
+     0.003,
+     1.25
+    ]
+   ],
+   [
+    "nominal",
+    "al6061",
+    "pad soft (30A, E 1.142, Ec=E), tray 24",
+    [
+     0.003,
+     1.25
+    ]
+   ]
+  ]
+ },
+ "FE|gm_shifted_up": {
+  "values": [
+   1.0,
+   1.0,
+   1.0,
+   3.03,
+   3.22,
+   3.65,
+   2.13,
+   2.13,
+   2.13
+  ],
+  "worst_group": [
+   [
+    "lower",
+    "al6061",
+    "pad soft (30A, E 1.142, Ec=E), tray 24",
+    [
+     0.003,
+     1.0
+    ]
+   ],
+   [
+    "lower",
+    "al6061",
+    "pad soft (30A, E 1.142, Ec=E), tray 24",
+    [
+     0.003,
+     1.0
+    ]
+   ],
+   [
+    "nominal",
+    "al6061",
+    "pad soft (30A, E 1.142, Ec=E), tray 24",
+    [
+     0.003,
+     1.25
+    ]
+   ],
+   [
+    "nominal",
+    "petg",
+    "pad soft (30A, E 1.142, Ec=E), tray 24",
+    [
+     0.003,
+     1.25
+    ]
+   ],
+   [
+    "nominal",
+    "petg",
+    "pad soft (30A, E 1.142, Ec=E), tray 24",
+    [
+     0.003,
+     1.25
+    ]
+   ],
+   [
+    "lower",
+    "petg",
+    "pad soft (30A, E 1.142, Ec=E), tray 24",
+    [
+     0.003,
+     1.25
+    ]
+   ],
+   [
+    "nominal",
+    "al6061",
+    "pad soft (30A, E 1.142, Ec=E), tray 24",
+    [
+     0.003,
+     1.25
+    ]
+   ],
+   [
+    "nominal",
+    "al6061",
+    "pad soft (30A, E 1.142, Ec=E), tray 24",
+    [
+     0.003,
+     1.25
+    ]
+   ],
+   [
+    "nominal",
+    "al6061",
+    "pad soft (30A, E 1.142, Ec=E), tray 24",
+    [
+     0.003,
+     1.25
+    ]
+   ]
+  ]
+ },
+ "vib_fc_ms2": [
+  82.7,
+  157.2,
+  87.6,
+  167.9,
+  97.9,
+  187.2
+ ]
+}

@@ -1,0 +1,7 @@
+# AM-084-TRAY-B1 build record (D-265, brief B1 of MEMO-AFT-PACK-TRAVEL.md)
+1. Edited redesign/qp/A/cad/amodel/common.py only: line 52 TRIM 0.010 -> 0.028; line 57 TRAY_X1 = PACK_X[1] + TRIM + 0.0027 (18.2 mm). Each line tagged "D-265 (AM-084): aft pack travel 10 -> 28 mm". No other constant touched; nothing removed or consolidated.
+2. P1 (PASS): TRAY_X1 18.2 mm; strap outer face (STRAP_XI[1]+STRAP_T) 20.1 mm <= 22.1; STRAP_NEED 279.8 mm <= 300. Memo note: its "unchanged at TRIM 0.010" claim is wrong (that formula gives 0.2 mm at TRIM 0.010); 18.2 mm is the TRIM 0.028 value, as P1 expects.
+3. P2 (FAIL, mass): cad_mass.py regenerated, trim_m 0.028, trim_fwd_m 0.006 (PASS). mass_basic_kg 1.67468 -> 1.67608 kg (+1.40 g, limit 0.5 g). cg_x_m 22.7316 -> 22.8153 mm (+0.084 mm, within 0.3 mm). Mass rise is from the longer tray plate, end wall and straps; not reduced (stop rule).
+4. P3: python -I tools/ledger_audit.py exit status recorded in the report (log: scratchpad ledger_audit_b1.log). Not run: collide_a, a_assembly, GLB, sims. Nothing committed.
+5. Status: STOPPED at P2 for conductor decision (accept +1.4 g, or TRIM 0.025 per memo stop rule, or other mass offset). Edited files: amodel/common.py, sitl/cad_mass.json (regenerated), this record.
+- Conductor (D-265): +1.40 g basic accepted (real material of the longer plate, end wall and straps; the 0.5 g check limit in the brief was arbitrary). Predicted mass about 1.920 kg.

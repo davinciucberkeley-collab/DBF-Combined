@@ -1,5 +1,5 @@
 {
- "bodies": 592,
+ "bodies": 596,
  "defects": [
   "WNG-008-LL body \"lens cap arch\": zero-width spike / repeated point in a loop (removed in the export)",
   "WNG-008-LL body \"lens cap end wall\": zero-width spike / repeated point in a loop (removed in the export)",
@@ -133,7 +133,7 @@
    ]
   }
  ],
- "seconds": 927.6,
+ "seconds": 429.5,
  "skipped": [
   [
    "HRD-001",

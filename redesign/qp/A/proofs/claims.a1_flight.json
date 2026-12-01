@@ -204,11 +204,11 @@
    },
    "outputs": {
     "shift_mm": 1.6122483101249196,
-    "fwd_mm": 21.764224209998325,
-    "aft_mm": 24.343821506198196
+    "fwd_mm": 21.758246948670788,
+    "aft_mm": 24.33784424487066
    },
    "input_values": {
-    "cg": 22.731573196073278,
+    "cg": 22.72559593474574,
     "pack": 270.0,
     "trim": 10.0,
     "trim_fwd": 6.0,
@@ -235,11 +235,11 @@
     "ASM-A-NP"
    ],
    "outputs": {
-    "sm_pct": 6.313643593439481
+    "sm_pct": 9.907920026634391
    },
    "input_values": {
-    "np": 38.2,
-    "cg": 22.731573196073278,
+    "np": 47.0,
+    "cg": 22.72559593474574,
     "c": 245.0
    }
   },
@@ -254,10 +254,10 @@
     "v": "P:mass.cg_x_mm"
    },
    "outputs": {
-    "v": 22.731573196073278
+    "v": 22.72559593474574
    },
    "input_values": {
-    "v": 22.731573196073278
+    "v": 22.72559593474574
    }
   },
   {
@@ -281,7 +281,7 @@
     "WNG-002"
    ],
    "how": "CG breadboard (M5): hang the built aircraft, weigh on two knife edges; trim the pack +-10 mm.",
-   "value": 22.731573196073278
+   "value": 22.72559593474574
   },
   {
    "id": "CALC-A-CG-HI-READ",
@@ -294,10 +294,10 @@
     "v": "P:mass.cg_x_mm"
    },
    "outputs": {
-    "v": 22.731573196073278
+    "v": 22.72559593474574
    },
    "input_values": {
-    "v": 22.731573196073278
+    "v": 22.72559593474574
    }
   },
   {
@@ -318,8 +318,8 @@
     "PWR-001",
     "CGE-008"
    ],
-   "how": "CG breadboard (M5); band 19-25.5 mm, hard aft limit 25.9 mm = NP 38.2 - 5 % chord (AM-071; was 19-26 / 28.5 with NP 40.7).",
-   "value": 22.731573196073278
+   "how": "CG breadboard (M5); band 19-31.35 mm, hard aft limit 31.75 mm = NP 44 - 5 % chord (D-265: 44 = the lowest cited NP estimate 46.2 less an EST 2 mm allowance for the arms, pods and hub ahead, not modelled; was 19-25.5 / 25.9 with NP 38.2). The NP is unmeasured: TP-11 trim gradient.",
+   "value": 22.72559593474574
   },
   {
    "id": "CL-A-CG-TRIM-AFT",
@@ -340,7 +340,7 @@
     "CGE-008"
    ],
    "how": "Slide the pack to the aft slot stop and re-measure CG (M5).",
-   "value": 24.343821506198196
+   "value": 24.33784424487066
   },
   {
    "id": "CL-A-CG-TRIM-FWD",
@@ -361,7 +361,7 @@
     "CGE-008"
    ],
    "how": "Slide the pack to the forward slot stop and re-measure CG (M5).",
-   "value": 21.764224209998325
+   "value": 21.758246948670788
   },
   {
    "id": "CL-A-SM",
@@ -384,7 +384,7 @@
    "assumes": [
     "ASM-A-NP"
    ],
-   "value": 6.313643593439481
+   "value": 9.907920026634391
   },
   {
    "id": "CALC-A-CG-LATERAL-READ",
@@ -1905,10 +1905,10 @@
     "v": "P:sim.pitch_use_15_worst"
    },
    "outputs": {
-    "v": 0.43
+    "v": 0.71
    },
    "input_values": {
-    "v": 0.43
+    "v": 0.71
    }
   },
   {
@@ -1930,7 +1930,7 @@
     "WNG-006-L"
    ],
    "how": "D-245: the standing line is 0.60 of 15 deg (SITL-FLIGHT.md l.25), worst C3 case 0.651 (0.554 / 0.571 / 0.651 / 0.605, AR-017) against 0.60, so FAIL, open pending the reserve derivation (D-251); the old 0.69-0.79 was the T-097 baseline (AR-015) before C3 controls (AR-010 item 5). Fix path is the ladder from rung 1 (controls: lower the entry pitch-rate demand), then a SITL rerun; a 20 deg basis is not used (no A-specific roll / gust reserve derivation; review round 10 98-4). First transition flight logs the elevon commands.",
-   "value": 0.43
+   "value": 0.71
   }
  ]
 }

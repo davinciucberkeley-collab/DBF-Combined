@@ -10,20 +10,22 @@ Parameter files: `redesign/qp/A/params-A.json`
 > - STRICT A-P1: CL-A-MASS-GATE-ROOM: FAILS: margin -30.5% (1.918 kg vs <= 1.47 kg)
 > - STRICT A-D3: CL-A-MASS-PRED: FAILS: margin -30.5% (1.918 kg vs <= 1.47 kg)
 > - STRICT A-P10: CL-A-VIB-IN-BAND: FAILS: margin -3 abs (3 vs <= 0)
+> - STRICT A-P11: CL-A-PITCH-USE: FAILS: margin -18.3% (0.71 vs <= 0.6)
 > - STRICT A-P13: CL-A-FLUTTER-ELEVON-NOM is UNVERIFIED
 > - STRICT CL-A-MASS-PRED: FAILS: margin -30.5% (1.918 kg vs <= 1.47 kg)
 > - STRICT CL-A-MASS-GATE-ROOM: FAILS: margin -30.5% (1.918 kg vs <= 1.47 kg)
 > - STRICT CL-A-CUTS-REQUIRED: FAILS: margin -964.5% (442.8 g vs <= 41.6 g)
 > - STRICT CL-A-CRUISE-AVAIL: FAILS: margin -3.7% (194.2 s vs >= 201.6 s)
+> - STRICT CL-A-PITCH-USE: FAILS: margin -18.3% (0.71 vs <= 0.6)
 > - STRICT CL-A-VIB-IN-BAND: FAILS: margin -3 abs (3 vs <= 0)
 > - STRICT CL-A-VIB-FC: FAILS: margin -524.0% (187.2 m/s2 vs <= 30 m/s2)
-> - STRICT CL-A-VIB-GM: FAILS: margin -43.5% (1.13 vs >= 2)
+> - STRICT CL-A-VIB-GM: FAILS: margin -45.0% (1.1 vs >= 2)
 > - STRICT CL-A-HORN-RIB-FOAM-HOLD: FAILS: margin -420.5% (446.6 kPa vs <= 85.8 kPa)
 > - STRICT CL-A-HORN-RIB-FOAM-STALL: FAILS: margin -1012.0% (954.1 kPa vs <= 85.8 kPa)
 > - STRICT CL-A-ELEVON-TORSION-FOAM: FAILS: margin -507.8% (521.5 kPa vs <= 85.8 kPa)
 > - STRICT CL-A-HORN-BEARING-STALL: FAILS: margin -103.1% (40.62 MPa vs <= 20 MPa)
 > - STRICT CL-A-LINKAGE-FREEPLAY: FAILS: margin -28.0% (1.28 deg vs <= 1 deg)
-> - STRICT CL-A-VIB-GM-SHIFT: FAILS: margin -47.5% (1.05 vs >= 2)
+> - STRICT CL-A-VIB-GM-SHIFT: FAILS: margin -49.0% (1.02 vs >= 2)
 
 | Requirement | Status | Claims | Smallest margin |
 |---|---|---|---|
@@ -32,14 +34,14 @@ Parameter files: `redesign/qp/A/params-A.json`
 | [A-D8](#a-d8) First tethered hover by 2027-02-18 | **UNVERIFIED** | 2 | — |
 | [A-P1](#a-p1) Mass gate 1.47 kg and T/W at the gate | **UNVERIFIED** **FAILS** | 3 | -30% |
 | [A-P10](#a-p10) Vibration rule D-185 | **UNVERIFIED** **FAILS** | 8 | -524%; 1 below a limit of 0 |
-| [A-P11](#a-p11) Cruise control authority | **UNVERIFIED** | 7 | +15% |
+| [A-P11](#a-p11) Cruise control authority | **UNVERIFIED** **FAILS** | 7 | -18% |
 | [A-P13](#a-p13) Loads and flutter (G8) | **UNVERIFIED** **FAILS** | 45 | -1012% |
 | [A-P15](#a-p15) Directional stability | **UNVERIFIED** | 1 | +593% |
 | [A-P16](#a-p16) Motor and ESC current | **UNVERIFIED** | 3 | +1% |
 | [A-P2](#a-p2) Hover T/W >= 2.0 fresh, >= 1.6 worst pack state | **UNVERIFIED** | 4 | +18% |
 | [A-P24](#a-p24) Fence and run-out | **UNVERIFIED** | 1 | +6% |
 | [A-P3](#a-p3) Transition window >= +-5 % | **UNVERIFIED** | 3 | +3% |
-| [A-P4](#a-p4) CG band, static margin, lateral CG | **UNVERIFIED** | 6 | +6% |
+| [A-P4](#a-p4) CG band, static margin, lateral CG | **UNVERIFIED** | 6 | +15% |
 | [A-P5](#a-p5) Pack retained at 12 g crash | **CHECKED** | 1 | — |
 | [A-P6](#a-p6) Stall: 1.3 Vs below cruise | **UNVERIFIED** | 2 | +0% |
 | [A-P7](#a-p7) Hover yaw authority >= 0.35 N m | **UNVERIFIED** | 3 | +4% |
@@ -404,33 +406,33 @@ Defined in: qp/A/REQUIREMENTS-A.md#a-p10
       - ⚠ marked UNVERIFIED in redesign/qp/A/params-A.json: T-089 (D-237 proposed): forced response at the FC of the T-085 upgraded model (structures_a.py s4 forcing: 1P U 1.0 g mm per rotor, 2P 5 % of static thrust, four rotors worst phase, modes summed in absolute value, sum of the three axes, 6,000-11,415 rpm, 400 modes), worst over the 24 T-085 bound groups: kd 1 % / kd 0.5 % / nom 1 % / nom 0.5 % / hi 1 % / hi 0.5 %; the worst point is the 94.6-108.7 Hz wing-flap / cage-bounce mode at its 1P resonance (5,676-6,521 rpm, below the lowest operating rpm 6,789); inside the operating window 6,789-8,028 rpm the same runs read 19.3-32.9 m/s2 (T089_report.md s3). Was 26.5..22.7 (spar-only model, structures_run.md s4, which has no mode there). EST: zeta 1 / 0.5 % is a guess, steady-state response (the transient spool-up pass is not credited)
   - param `P:req.vibe_max_ms2` = 30 m/s2 — **CHECKED**
     - `SRC-A-REQ` (see above)
-- claim **CL-A-VIB-GM** Rate-loop gain margin, minimum over axes and corners (nominal modes) = **1.13** (limit >= 2, margin -44%) — **UNVERIFIED** **FAILS**
-  - ⚠ FAILS: margin -43.5% (1.13 vs >= 2)
-  - ⚠ uses P:sim.gm_nominal, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: T-089 (D-237 proposed): sitl/fu_cage.py configure('t089') (X2216 V3 880KV on APC 9x4.5MR, spin cap 1.0, TFULL 14.17 N, KQ 0.0145 m, D-191 gains, motor lag 40 ms and delay 4 ms EST), FE = structures/fe_a.py with the T-085 options at kd / nom / hi, minimum over the 24 T-085 bound groups (cell nominal / lower, hub 6061 / PETG, pad 30 / 50 / 70 A + rigid + K 0.25 GPa, tray 24 / 112), zeta 0.3 / 1 %, thrust scale 0.77 / 1.0 / 1.25, loop gain rescaled to the current 1.8796 kg inertia (cad_mass.json), FC at the spar centre; mechanism/out/T089_data/t089_gm.json, T089_report.md. Order: pit / rll / yaw x kd, nom, hi. Limits and D-191 method unchanged; flexible modes at the FE frequencies (x 1.0). With the FE own (lighter, 1.64 kg) inertia the pitch rows are 1.0 (unstable at some thrust scale); T089_report.md s2)
+- claim **CL-A-VIB-GM** Rate-loop gain margin, minimum over axes and corners (nominal modes) = **1.1** (limit >= 2, margin -45%) — **UNVERIFIED** **FAILS**
+  - ⚠ FAILS: margin -45.0% (1.1 vs >= 2)
+  - ⚠ uses P:sim.gm_nominal, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: AM-084 re-run at 1.9199 / 1.67608 kg (mechanism/out/AM084_data/gm_am084*.json; was [1.36, 1.26, 1.13, 2.68, 2.72, 2.81, 2.44, 2.48, 2.48] at 1.8796 kg). T-089 (D-237 proposed): sitl/fu_cage.py configure('t089') (X2216 V3 880KV on APC 9x4.5MR, spin cap 1.0, TFULL 14.17 N, KQ 0.0145 m, D-191 gains, motor lag 40 ms and delay 4 ms EST), FE = structures/fe_a.py with the T-085 options at kd / nom / hi, minimum over the 24 T-085 bound groups (cell nominal / lower, hub 6061 / PETG, pad 30 / 50 / 70 A + rigid + K 0.25 GPa, tray 24 / 112), zeta 0.3 / 1 %, thrust scale 0.77 / 1.0 / 1.25, loop gain rescaled to the current 1.8796 kg inertia (cad_mass.json), FC at the spar centre; mechanism/out/T089_data/t089_gm.json, T089_report.md. Order: pit / rll / yaw x kd, nom, hi. Limits and D-191 method unchanged; flexible modes at the FE frequencies (x 1.0). With the FE own (lighter, 1.64 kg) inertia the pitch rows are 1.0 (unstable at some thrust scale); T089_report.md s2)
   - how to verify: T-092 (D-239 proposed): the design now has the FC hard-mounted 75 mm off the wing centre along the spar (-y side); the beam-FE model with the IMU there gives pitch GM 2.52-4.00 (modes x1.0 / 0.8 / 1.2, all 24 bound groups x kd / nom / hi, T091_report.md s0, s2), but this claim still evaluates the FC-at-centre model (P:sim.gm_nominal) and stays FAIL: the FC benefit is credited only after T-A-TAP / the tether hover confirm the 27-30 Hz mode shape (D-239). T-089 (D-237 proposed): FAILS on the rebuilt model (pitch 1.13-1.36, roll 2.68-2.81, yaw 2.44-2.48; limit 2.0, D-191 method unchanged). The pitch loop at P 0.12 / D 0.0012 / FLTD 60 has too little margin against the first symmetric wing-flap / cage mode (26.7-29.6 Hz at kd / nom / hi, pitch gain 0.23-0.25 of the rigid gain; the limiting closed-loop pole is at 27-33 Hz, T089_report.md s2) with the X2216 thrust (TFULL 14.17 N per motor) and the heavier 1.88 kg airframe; the 94-109 Hz mode is not the limit. Re-run with the built-cage tap-test frequencies (T-A-TAP) and, if the built mode is as modelled, re-tune the pitch rate gains or add a notch before flight (T089_report.md s2, illustrative sensitivities only); hard-mounted FC.
   - parts: AVN-002, CGE-004, CGE-002-A
   - calc `CALC-A-VIB-GM` `redesign/qp/A/proofs/claims_a2_struct.py::lowest()`: `smallest gain margin over pitch / roll / yaw x kd / nom / hi at the nominal mode frequencies (fu_cage.py, T-089 rebuild: X2216 / APC 9x4.5MR plant, T-085 FE, 1.8796 kg inertia, 24 bound groups); the iter3_run.md MN2212 values (2.19 min) are superseded` — **CHECKED**
     - `x` ← param `P:sim.gm_nominal` = table (9 rows) (SRC-A-T089) — **UNVERIFIED**
-      - ⚠ marked UNVERIFIED in redesign/qp/A/params-A.json: T-089 (D-237 proposed): sitl/fu_cage.py configure('t089') (X2216 V3 880KV on APC 9x4.5MR, spin cap 1.0, TFULL 14.17 N, KQ 0.0145 m, D-191 gains, motor lag 40 ms and delay 4 ms EST), FE = structures/fe_a.py with the T-085 options at kd / nom / hi, minimum over the 24 T-085 bound groups (cell nominal / lower, hub 6061 / PETG, pad 30 / 50 / 70 A + rigid + K 0.25 GPa, tray 24 / 112), zeta 0.3 / 1 %, thrust scale 0.77 / 1.0 / 1.25, loop gain rescaled to the current 1.8796 kg inertia (cad_mass.json), FC at the spar centre; mechanism/out/T089_data/t089_gm.json, T089_report.md. Order: pit / rll / yaw x kd, nom, hi. Limits and D-191 method unchanged; flexible modes at the FE frequencies (x 1.0). With the FE own (lighter, 1.64 kg) inertia the pitch rows are 1.0 (unstable at some thrust scale); T089_report.md s2
+      - ⚠ marked UNVERIFIED in redesign/qp/A/params-A.json: AM-084 re-run at 1.9199 / 1.67608 kg (mechanism/out/AM084_data/gm_am084*.json; was [1.36, 1.26, 1.13, 2.68, 2.72, 2.81, 2.44, 2.48, 2.48] at 1.8796 kg). T-089 (D-237 proposed): sitl/fu_cage.py configure('t089') (X2216 V3 880KV on APC 9x4.5MR, spin cap 1.0, TFULL 14.17 N, KQ 0.0145 m, D-191 gains, motor lag 40 ms and delay 4 ms EST), FE = structures/fe_a.py with the T-085 options at kd / nom / hi, minimum over the 24 T-085 bound groups (cell nominal / lower, hub 6061 / PETG, pad 30 / 50 / 70 A + rigid + K 0.25 GPa, tray 24 / 112), zeta 0.3 / 1 %, thrust scale 0.77 / 1.0 / 1.25, loop gain rescaled to the current 1.8796 kg inertia (cad_mass.json), FC at the spar centre; mechanism/out/T089_data/t089_gm.json, T089_report.md. Order: pit / rll / yaw x kd, nom, hi. Limits and D-191 method unchanged; flexible modes at the FE frequencies (x 1.0). With the FE own (lighter, 1.64 kg) inertia the pitch rows are 1.0 (unstable at some thrust scale); T089_report.md s2
   - param `P:req.gm_min` = 2 — **CHECKED**
     - `SRC-A-REQ` (see above)
-- claim **CL-A-VIB-GM-SHIFT** Rate-loop gain margin with the cage modes shifted +-20 % = **1.05** (limit >= 2, margin -48%) — **UNVERIFIED** **FAILS**
-  - ⚠ FAILS: margin -47.5% (1.05 vs >= 2)
-  - ⚠ uses P:sim.gm_shifted, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: T-089 (D-237 proposed): sitl/fu_cage.py configure('t089') (X2216 V3 880KV on APC 9x4.5MR, spin cap 1.0, TFULL 14.17 N, KQ 0.0145 m, D-191 gains, motor lag 40 ms and delay 4 ms EST), FE = structures/fe_a.py with the T-085 options at kd / nom / hi, minimum over the 24 T-085 bound groups (cell nominal / lower, hub 6061 / PETG, pad 30 / 50 / 70 A + rigid + K 0.25 GPa, tray 24 / 112), zeta 0.3 / 1 %, thrust scale 0.77 / 1.0 / 1.25, loop gain rescaled to the current 1.8796 kg inertia (cad_mass.json), FC at the spar centre; mechanism/out/T089_data/t089_gm.json, T089_report.md. Order: pit / rll / yaw x kd, nom, hi. Limits and D-191 method unchanged; all flexible modes shifted -20 %)
-  - ⚠ uses P:sim.gm_shifted_up, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: T-089 (D-237 proposed): sitl/fu_cage.py configure('t089') (X2216 V3 880KV on APC 9x4.5MR, spin cap 1.0, TFULL 14.17 N, KQ 0.0145 m, D-191 gains, motor lag 40 ms and delay 4 ms EST), FE = structures/fe_a.py with the T-085 options at kd / nom / hi, minimum over the 24 T-085 bound groups (cell nominal / lower, hub 6061 / PETG, pad 30 / 50 / 70 A + rigid + K 0.25 GPa, tray 24 / 112), zeta 0.3 / 1 %, thrust scale 0.77 / 1.0 / 1.25, loop gain rescaled to the current 1.8796 kg inertia (cad_mass.json), FC at the spar centre; mechanism/out/T089_data/t089_gm.json, T089_report.md. Order: pit / rll / yaw x kd, nom, hi. Limits and D-191 method unchanged; all flexible modes shifted +20 %)
+- claim **CL-A-VIB-GM-SHIFT** Rate-loop gain margin with the cage modes shifted +-20 % = **1.02** (limit >= 2, margin -49%) — **UNVERIFIED** **FAILS**
+  - ⚠ FAILS: margin -49.0% (1.02 vs >= 2)
+  - ⚠ uses P:sim.gm_shifted, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: AM-084 re-run at 1.9199 / 1.67608 kg (mechanism/out/AM084_data/gm_am084*.json; was [2.37, 2.03, 1.61, 2.76, 2.68, 2.44, 2.13, 2.19, 2.33] at 1.8796 kg). T-089 (D-237 proposed): sitl/fu_cage.py configure('t089') (X2216 V3 880KV on APC 9x4.5MR, spin cap 1.0, TFULL 14.17 N, KQ 0.0145 m, D-191 gains, motor lag 40 ms and delay 4 ms EST), FE = structures/fe_a.py with the T-085 options at kd / nom / hi, minimum over the 24 T-085 bound groups (cell nominal / lower, hub 6061 / PETG, pad 30 / 50 / 70 A + rigid + K 0.25 GPa, tray 24 / 112), zeta 0.3 / 1 %, thrust scale 0.77 / 1.0 / 1.25, loop gain rescaled to the current 1.8796 kg inertia (cad_mass.json), FC at the spar centre; mechanism/out/T089_data/t089_gm.json, T089_report.md. Order: pit / rll / yaw x kd, nom, hi. Limits and D-191 method unchanged; all flexible modes shifted -20 %)
+  - ⚠ uses P:sim.gm_shifted_up, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: AM-084 re-run at 1.9199 / 1.67608 kg (mechanism/out/AM084_data/gm_am084*.json; was [1.13, 1.08, 1.05, 3.38, 3.65, 4.12, 2.48, 2.48, 2.48] at 1.8796 kg). T-089 (D-237 proposed): sitl/fu_cage.py configure('t089') (X2216 V3 880KV on APC 9x4.5MR, spin cap 1.0, TFULL 14.17 N, KQ 0.0145 m, D-191 gains, motor lag 40 ms and delay 4 ms EST), FE = structures/fe_a.py with the T-085 options at kd / nom / hi, minimum over the 24 T-085 bound groups (cell nominal / lower, hub 6061 / PETG, pad 30 / 50 / 70 A + rigid + K 0.25 GPa, tray 24 / 112), zeta 0.3 / 1 %, thrust scale 0.77 / 1.0 / 1.25, loop gain rescaled to the current 1.8796 kg inertia (cad_mass.json), FC at the spar centre; mechanism/out/T089_data/t089_gm.json, T089_report.md. Order: pit / rll / yaw x kd, nom, hi. Limits and D-191 method unchanged; all flexible modes shifted +20 %)
   - how to verify: T-092 (D-239 proposed): the design now has the FC hard-mounted 75 mm off the wing centre along the spar (-y side); the beam-FE model with the IMU there gives pitch GM 2.52-4.00 (modes x1.0 / 0.8 / 1.2, all 24 bound groups x kd / nom / hi, T091_report.md s0, s2), but this claim still evaluates the FC-at-centre model (P:sim.gm_nominal) and stays FAIL: the FC benefit is credited only after T-A-TAP / the tether hover confirm the 27-30 Hz mode shape (D-239). T-089 (D-237 proposed): FAILS on the rebuilt model with the modes shifted -20 % and +20 % (min 1.05, pitch +20 %); the 9-17 Hz / 21-43 Hz window of iter3_run.md belonged to the iteration-2 cage and is superseded. Tap test of the built cage (T-A-TAP) gives the real frequencies; re-tune the rate loop if the built mode is in the modelled range (T089_report.md s2).
   - parts: AVN-002, CGE-004, CGE-002-A
   - `T-A-TAP` (see above)
   - calc `CALC-A-VIB-GM-SHIFT` `redesign/qp/A/proofs/claims_a2_struct.py::gm_shifted()`: `smallest gain margin with all flexible modes shifted -20 % and +20 % (tap-test tolerance)` — **CHECKED**
     - `lo` ← param `P:sim.gm_shifted` = table (9 rows) (SRC-A-T089) — **UNVERIFIED**
-      - ⚠ marked UNVERIFIED in redesign/qp/A/params-A.json: T-089 (D-237 proposed): sitl/fu_cage.py configure('t089') (X2216 V3 880KV on APC 9x4.5MR, spin cap 1.0, TFULL 14.17 N, KQ 0.0145 m, D-191 gains, motor lag 40 ms and delay 4 ms EST), FE = structures/fe_a.py with the T-085 options at kd / nom / hi, minimum over the 24 T-085 bound groups (cell nominal / lower, hub 6061 / PETG, pad 30 / 50 / 70 A + rigid + K 0.25 GPa, tray 24 / 112), zeta 0.3 / 1 %, thrust scale 0.77 / 1.0 / 1.25, loop gain rescaled to the current 1.8796 kg inertia (cad_mass.json), FC at the spar centre; mechanism/out/T089_data/t089_gm.json, T089_report.md. Order: pit / rll / yaw x kd, nom, hi. Limits and D-191 method unchanged; all flexible modes shifted -20 %
+      - ⚠ marked UNVERIFIED in redesign/qp/A/params-A.json: AM-084 re-run at 1.9199 / 1.67608 kg (mechanism/out/AM084_data/gm_am084*.json; was [2.37, 2.03, 1.61, 2.76, 2.68, 2.44, 2.13, 2.19, 2.33] at 1.8796 kg). T-089 (D-237 proposed): sitl/fu_cage.py configure('t089') (X2216 V3 880KV on APC 9x4.5MR, spin cap 1.0, TFULL 14.17 N, KQ 0.0145 m, D-191 gains, motor lag 40 ms and delay 4 ms EST), FE = structures/fe_a.py with the T-085 options at kd / nom / hi, minimum over the 24 T-085 bound groups (cell nominal / lower, hub 6061 / PETG, pad 30 / 50 / 70 A + rigid + K 0.25 GPa, tray 24 / 112), zeta 0.3 / 1 %, thrust scale 0.77 / 1.0 / 1.25, loop gain rescaled to the current 1.8796 kg inertia (cad_mass.json), FC at the spar centre; mechanism/out/T089_data/t089_gm.json, T089_report.md. Order: pit / rll / yaw x kd, nom, hi. Limits and D-191 method unchanged; all flexible modes shifted -20 %
     - `hi` ← param `P:sim.gm_shifted_up` = table (9 rows) (SRC-A-T089) — **UNVERIFIED**
-      - ⚠ marked UNVERIFIED in redesign/qp/A/params-A.json: T-089 (D-237 proposed): sitl/fu_cage.py configure('t089') (X2216 V3 880KV on APC 9x4.5MR, spin cap 1.0, TFULL 14.17 N, KQ 0.0145 m, D-191 gains, motor lag 40 ms and delay 4 ms EST), FE = structures/fe_a.py with the T-085 options at kd / nom / hi, minimum over the 24 T-085 bound groups (cell nominal / lower, hub 6061 / PETG, pad 30 / 50 / 70 A + rigid + K 0.25 GPa, tray 24 / 112), zeta 0.3 / 1 %, thrust scale 0.77 / 1.0 / 1.25, loop gain rescaled to the current 1.8796 kg inertia (cad_mass.json), FC at the spar centre; mechanism/out/T089_data/t089_gm.json, T089_report.md. Order: pit / rll / yaw x kd, nom, hi. Limits and D-191 method unchanged; all flexible modes shifted +20 %
+      - ⚠ marked UNVERIFIED in redesign/qp/A/params-A.json: AM-084 re-run at 1.9199 / 1.67608 kg (mechanism/out/AM084_data/gm_am084*.json; was [1.13, 1.08, 1.05, 3.38, 3.65, 4.12, 2.48, 2.48, 2.48] at 1.8796 kg). T-089 (D-237 proposed): sitl/fu_cage.py configure('t089') (X2216 V3 880KV on APC 9x4.5MR, spin cap 1.0, TFULL 14.17 N, KQ 0.0145 m, D-191 gains, motor lag 40 ms and delay 4 ms EST), FE = structures/fe_a.py with the T-085 options at kd / nom / hi, minimum over the 24 T-085 bound groups (cell nominal / lower, hub 6061 / PETG, pad 30 / 50 / 70 A + rigid + K 0.25 GPa, tray 24 / 112), zeta 0.3 / 1 %, thrust scale 0.77 / 1.0 / 1.25, loop gain rescaled to the current 1.8796 kg inertia (cad_mass.json), FC at the spar centre; mechanism/out/T089_data/t089_gm.json, T089_report.md. Order: pit / rll / yaw x kd, nom, hi. Limits and D-191 method unchanged; all flexible modes shifted +20 %
   - `P:req.gm_min` (see above)
 
 ## A-P11
 
-**Cruise control authority** — Roll rate >= 90 deg/s within +-20 deg; pitch use <= 0.60 of the stop; servo torque factor >= 1.5 at the 7.2 V rail — **UNVERIFIED**  
+**Cruise control authority** — Roll rate >= 90 deg/s within +-20 deg; pitch use <= 0.60 of the stop; servo torque factor >= 1.5 at the 7.2 V rail — **UNVERIFIED** **FAILS**  
 Defined in: qp/A/REQUIREMENTS-A.md#a-p11
 
 - claim **CL-A-ROLL-141** Peak roll rate in SITL at cruise speed, 1.455 kg (D-195 target mass) = **106.9 deg/s** (limit >= 44.8 deg/s, margin +139%) — **CHECKED**
@@ -449,13 +451,14 @@ Defined in: qp/A/REQUIREMENTS-A.md#a-p11
     - `v` ← param `P:sim.roll_150_degs` = 106.4 deg/s — **CHECKED**
       - `SRC-A-D195SITL` (see above)
   - `P:req.roll_min_degs` (see above)
-- claim **CL-A-PITCH-USE** Elevon pitch use in transition (share of the 15 deg basis; the 0.60 line is 9 deg) = **0.43** (limit <= 0.6, margin +28%) — **UNVERIFIED**
-  - ⚠ uses P:sim.pitch_use_15_worst, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: AM-077 (2026-11-30): re-run on the D-262 aircraft (1.918 kg, flying CG 24.16 mm, NP 38.2 mm, Rm 0.106, Q_M_SPIN_MAX 0.94): Z5 0.41 / T074 0.43 (runs AM077_Z5, AM077_T074; mechanism/out/AM077_data/AM077_summary.md). Before: D-255 (T-101, AM-059): A1 configuration (C3 controls + pack at the aft slot end, CG 23.49 mm + cruise 18 m/s + RLL2SRV_RMAX 45 / TCONST 0.9): worst of Z5 0.53 / Z5_lua 0.54 / T074 0.59 / T074_lua 0.56 (mechanism/out/T101_data/sitl_batch_A1sum.txt; one sample each, repeat scatter 0.01-0.03); before: AR-017 worst C3 case 0.651 (T-074 without Lua) of 0.554 / 0.571 / 0.651 / 0.605 (T101_results.json); the old 0.69-0.79 was the T-097 baseline (AR-015) before C3 controls; open pending the reserve derivation (D-251))
+- claim **CL-A-PITCH-USE** Elevon pitch use in transition (share of the 15 deg basis; the 0.60 line is 9 deg) = **0.71** (limit <= 0.6, margin -18%) — **UNVERIFIED** **FAILS**
+  - ⚠ FAILS: margin -18.3% (0.71 vs <= 0.6)
+  - ⚠ uses P:sim.pitch_use_15_worst, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: D-265 (AM-084): at the cited NP 47 mm with the pack at the existing aft stop (CG 24.16 mm, 1.918 kg): T074 0.71 / 0.70, Z5 0.70; cruise gust RQ4 touches the 20 deg stop 0.4 s (AM084_data/NP_BRACKET_RESULTS.md). Was 0.43 at NP 38.2 (AM-077). Open: T-109)
   - how to verify: D-245: the standing line is 0.60 of 15 deg (SITL-FLIGHT.md l.25), worst C3 case 0.651 (0.554 / 0.571 / 0.651 / 0.605, AR-017) against 0.60, so FAIL, open pending the reserve derivation (D-251); the old 0.69-0.79 was the T-097 baseline (AR-015) before C3 controls (AR-010 item 5). Fix path is the ladder from rung 1 (controls: lower the entry pitch-rate demand), then a SITL rerun; a 20 deg basis is not used (no A-specific roll / gust reserve derivation; review round 10 98-4). First transition flight logs the elevon commands.
   - parts: WNG-006-R, WNG-006-L
   - calc `CALC-A-PITCH-USE-READ` `redesign/qp/A/proofs/claims_a1_flight.py::read_value()`: `SITL (ArduPlane, 6-DOF plant) transition runs T-097, pitch_use_15 in sum.json; read, not re-run` — **CHECKED**
-    - `v` ← param `P:sim.pitch_use_15_worst` = 0.43 — **UNVERIFIED**
-      - ⚠ marked UNVERIFIED in redesign/qp/A/params-A.json: AM-077 (2026-11-30): re-run on the D-262 aircraft (1.918 kg, flying CG 24.16 mm, NP 38.2 mm, Rm 0.106, Q_M_SPIN_MAX 0.94): Z5 0.41 / T074 0.43 (runs AM077_Z5, AM077_T074; mechanism/out/AM077_data/AM077_summary.md). Before: D-255 (T-101, AM-059): A1 configuration (C3 controls + pack at the aft slot end, CG 23.49 mm + cruise 18 m/s + RLL2SRV_RMAX 45 / TCONST 0.9): worst of Z5 0.53 / Z5_lua 0.54 / T074 0.59 / T074_lua 0.56 (mechanism/out/T101_data/sitl_batch_A1sum.txt; one sample each, repeat scatter 0.01-0.03); before: AR-017 worst C3 case 0.651 (T-074 without Lua) of 0.554 / 0.571 / 0.651 / 0.605 (T101_results.json); the old 0.69-0.79 was the T-097 baseline (AR-015) before C3 controls; open pending the reserve derivation (D-251)
+    - `v` ← param `P:sim.pitch_use_15_worst` = 0.71 — **UNVERIFIED**
+      - ⚠ marked UNVERIFIED in redesign/qp/A/params-A.json: D-265 (AM-084): at the cited NP 47 mm with the pack at the existing aft stop (CG 24.16 mm, 1.918 kg): T074 0.71 / 0.70, Z5 0.70; cruise gust RQ4 touches the 20 deg stop 0.4 s (AM084_data/NP_BRACKET_RESULTS.md). Was 0.43 at NP 38.2 (AM-077). Open: T-109
       - source `SRC-A-AR017` [Analysis record AR-017 (T-101 C3 controls, SITL transition pitch use at the 0.25 elevon chord)](https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/docs/analysis-records.md), AR-017 result: C3 elevon pitch use on the 15 deg basis 0.554 / 0.571 / 0.651 / 0.605 (Z5, Z5 Lua, T-074, T-074 Lua); worst 0.651 (T-074 without Lua), checked 2026-11-15 — **CHECKED**
   - param `P:req.pitch_use_max` = 0.6 — **CHECKED**
     - `SRC-A-AR015` (see above)
@@ -544,7 +547,7 @@ Defined in: qp/A/REQUIREMENTS-A.md#a-p13
       - source `SRC-A-REQ` [Concept A requirements (REQUIREMENTS-A.md)](redesign/qp/A/REQUIREMENTS-A.md), limits of A-U1 ... A-D12; status PROPOSED, owner A2, checked 2026-11-15 — **CHECKED**
     - `vd` ← param `P:req.vd_ms` = 24 m/s — **CHECKED**
       - `SRC-A-REQ` (see above)
-- claim **CL-A-FLUTTER-ELEVON-NOM** Elevon flutter onset with the hinge damper, nominal 25 C (lowest of kd / nom / hi) = **41 m/s** (limit >= 28.8 m/s, margin +42%) — **UNVERIFIED**
+- claim **CL-A-FLUTTER-ELEVON-NOM** Elevon flutter onset with the hinge damper, nominal 25 C (lowest of kd / nom / hi) = **39.5 m/s** (limit >= 28.8 m/s, margin +37%) — **UNVERIFIED**
   - ⚠ uses ASM-A-RELIABLE, which is UNVERIFIED (assumption marked UNVERIFIED by its author)
   - ⚠ uses ASM-A-RELIABLE, which is UNVERIFIED (assumption marked UNVERIFIED by its author)
   - how to verify: E1 coupon (FIXES2 s8): ring-down damping c >= 7.1e-4 N m s/rad at 25 C, c(50 C) >= 4.0e-4; the model holds for every K from 0.01 to 20 N m/rad, so free play does not matter while the damper is filled and sealed (O-rings BOM R13, fill checked every preflight).
@@ -554,13 +557,13 @@ Defined in: qp/A/REQUIREMENTS-A.md#a-p13
     - ⚠ assumption marked UNVERIFIED by its author
   - calc `CALC-A-FLUTTER-ELEVON-NOM` `redesign/qp/A/proofs/claims_a2_struct.py::lowest()`: `min over the three wing corners (kd / nom / hi) of the lowest onset over the K grid 0.01-20 N m/rad, read from structures/fixes2_cdamp.md (p-method, 600 K points, V <= 60 m/s); not re-run` — **CHECKED**
     - `x` ← param `P:sim.flutter_nom_ms` = table (3 rows) m/s — **CHECKED**
-      - source `SRC-A-D195FL` [Elevon flutter, lead 12.8 g (D-205; flutter_d205.md, else as flutter_d195.md)](redesign/qp/A/structures/flutter_d205.md), elevon 6.7 g, lead 12.8 g at 20 mm (D-205), damper c 1.03e-3 hot / nominal / cold / half; p-method K sweep, checked 2026-11-15 — **CHECKED**
+      - source `SRC-A-D195FL` [Elevon flutter, lead 10.0 g (T-077 p8; flutter_p8.md, else as flutter_d205.md)](redesign/qp/A/mechanism/out/T077p8_data/flutter_p8.md), elevon 6.7 g, lead 12.8 g at 20 mm (D-205), damper c 1.03e-3 hot / nominal / cold / half; p-method K sweep, checked 2026-11-15 — **CHECKED**
     - `ASM-A-RELIABLE` (see above)
   - `CL-A-FLUTTER-LINE` (see above)
-- claim **CL-A-FLUTTER-ELEVON-HOT** Elevon flutter onset with the hinge damper, hot 50 C (lowest of kd / nom / hi) = **37.5 m/s** (limit >= 28.8 m/s, margin +30%) — **UNVERIFIED**
+- claim **CL-A-FLUTTER-ELEVON-HOT** Elevon flutter onset with the hinge damper, hot 50 C (lowest of kd / nom / hi) = **35.5 m/s** (limit >= 28.8 m/s, margin +23%) — **UNVERIFIED**
   - ⚠ uses ASM-A-DAMPER-T, which is UNVERIFIED (assumption marked UNVERIFIED by its author)
   - ⚠ uses ASM-A-RELIABLE, which is UNVERIFIED (assumption marked UNVERIFIED by its author)
-  - ⚠ uses P:sim.flutter_hot_ms, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: flutter_d205.md case B (D-205 lead 12.8 g, elevon 6.7 g): hot 50 C (EST x0.6) lowest onset, wing corners kd / nom / hi)
+  - ⚠ uses P:sim.flutter_hot_ms, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: T077p8_data/flutter_p8.md case B (lead 10.0 g, T-077 p8; elevon 6.7 g): hot 50 C (EST x0.6) lowest onset, wing corners kd / nom / hi (AM-084: was the D-205 12.8 g run))
   - ⚠ uses ASM-A-DAMPER-T, which is UNVERIFIED (assumption marked UNVERIFIED by its author)
   - ⚠ uses ASM-A-RELIABLE, which is UNVERIFIED (assumption marked UNVERIFIED by its author)
   - how to verify: E1 coupon (FIXES2 s8): ring-down damping c >= 7.1e-4 N m s/rad at 25 C, c(50 C) >= 4.0e-4; the model holds for every K from 0.01 to 20 N m/rad, so free play does not matter while the damper is filled and sealed (O-rings BOM R13, fill checked every preflight).
@@ -571,15 +574,15 @@ Defined in: qp/A/REQUIREMENTS-A.md#a-p13
   - `ASM-A-RELIABLE` (see above)
   - calc `CALC-A-FLUTTER-ELEVON-HOT` `redesign/qp/A/proofs/claims_a2_struct.py::lowest()`: `min over the three wing corners (kd / nom / hi) of the lowest onset over the K grid 0.01-20 N m/rad, read from structures/fixes2_cdamp.md (p-method, 600 K points, V <= 60 m/s); not re-run` — **CHECKED**
     - `x` ← param `P:sim.flutter_hot_ms` = table (3 rows) m/s — **UNVERIFIED**
-      - ⚠ marked UNVERIFIED in redesign/qp/A/params-A.json: flutter_d205.md case B (D-205 lead 12.8 g, elevon 6.7 g): hot 50 C (EST x0.6) lowest onset, wing corners kd / nom / hi
+      - ⚠ marked UNVERIFIED in redesign/qp/A/params-A.json: T077p8_data/flutter_p8.md case B (lead 10.0 g, T-077 p8; elevon 6.7 g): hot 50 C (EST x0.6) lowest onset, wing corners kd / nom / hi (AM-084: was the D-205 12.8 g run)
       - `SRC-A-D195FL` (see above)
     - `ASM-A-DAMPER-T` (see above)
     - `ASM-A-RELIABLE` (see above)
   - `CL-A-FLUTTER-LINE` (see above)
-- claim **CL-A-FLUTTER-ELEVON-COLD** Elevon flutter onset with the hinge damper, cold 0 C (lowest of kd / nom / hi) = **44 m/s** (limit >= 28.8 m/s, margin +53%) — **UNVERIFIED**
+- claim **CL-A-FLUTTER-ELEVON-COLD** Elevon flutter onset with the hinge damper, cold 0 C (lowest of kd / nom / hi) = **43 m/s** (limit >= 28.8 m/s, margin +49%) — **UNVERIFIED**
   - ⚠ uses ASM-A-DAMPER-T, which is UNVERIFIED (assumption marked UNVERIFIED by its author)
   - ⚠ uses ASM-A-RELIABLE, which is UNVERIFIED (assumption marked UNVERIFIED by its author)
-  - ⚠ uses P:sim.flutter_cold_ms, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: flutter_d205.md case D: cold 0 C (EST x2), kd / nom / hi)
+  - ⚠ uses P:sim.flutter_cold_ms, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: T077p8_data/flutter_p8.md case D (lead 10.0 g): cold 0 C (EST x2), kd / nom / hi)
   - ⚠ uses ASM-A-DAMPER-T, which is UNVERIFIED (assumption marked UNVERIFIED by its author)
   - ⚠ uses ASM-A-RELIABLE, which is UNVERIFIED (assumption marked UNVERIFIED by its author)
   - how to verify: E1 coupon (FIXES2 s8): ring-down damping c >= 7.1e-4 N m s/rad at 25 C, c(50 C) >= 4.0e-4; the model holds for every K from 0.01 to 20 N m/rad, so free play does not matter while the damper is filled and sealed (O-rings BOM R13, fill checked every preflight).
@@ -589,17 +592,17 @@ Defined in: qp/A/REQUIREMENTS-A.md#a-p13
   - `ASM-A-RELIABLE` (see above)
   - calc `CALC-A-FLUTTER-ELEVON-COLD` `redesign/qp/A/proofs/claims_a2_struct.py::lowest()`: `min over the three wing corners (kd / nom / hi) of the lowest onset over the K grid 0.01-20 N m/rad, read from structures/fixes2_cdamp.md (p-method, 600 K points, V <= 60 m/s); not re-run` — **CHECKED**
     - `x` ← param `P:sim.flutter_cold_ms` = table (3 rows) m/s — **UNVERIFIED**
-      - ⚠ marked UNVERIFIED in redesign/qp/A/params-A.json: flutter_d205.md case D: cold 0 C (EST x2), kd / nom / hi
+      - ⚠ marked UNVERIFIED in redesign/qp/A/params-A.json: T077p8_data/flutter_p8.md case D (lead 10.0 g): cold 0 C (EST x2), kd / nom / hi
       - `SRC-A-D195FL` (see above)
     - `ASM-A-DAMPER-T` (see above)
     - `ASM-A-RELIABLE` (see above)
   - `CL-A-FLUTTER-LINE` (see above)
-- claim **CL-A-FLUTTER-WING** Wing bending-torsion flutter speed, lowest case (fins off, kd corner) = **33.7 m/s** (limit >= 28.8 m/s, margin +17%) — **CHECKED**
+- claim **CL-A-FLUTTER-WING** Wing bending-torsion flutter speed, lowest case (fins off, kd corner) = **34.1 m/s** (limit >= 28.8 m/s, margin +18%) — **CHECKED**
   - how to verify: Tap / ground-vibration test with the fin on one tip (12 Hz and 44 Hz modes); FLUTTER.md open item 3.
   - parts: WNG-001, WNG-002, FIN-001-R, FIN-001-L
   - calc `CALC-A-FLUTTER-WING` `redesign/qp/A/proofs/claims_a2_struct.py::wing_flutter_lowest()`: `min over kd / nom / hi of the base case and of the fins-off sensitivity (Ritz + strip Theodorsen, balance lumps on the wing); read from FIXES s1.3, not re-run` — **CHECKED**
     - `base` ← param `P:sim.wing_flutter_ms` = table (3 rows) m/s — **CHECKED**
-      - source `SRC-A-D195FW` [Wing bending-torsion flutter, lead 12.8 g (D-205; flutter_d205_wing.md)](redesign/qp/A/structures/flutter_d205_wing.md), Ritz + strip Theodorsen, lumps 23.8 g per semispan (D-205), checked 2026-11-15 — **CHECKED**
+      - source `SRC-A-D195FW` [Wing bending-torsion flutter, lead 10.0 g (AM-084 re-run of flutter_d205_wing.py)](redesign/qp/A/mechanism/out/AM084_data/flutter_am084_wing.md), Ritz + strip Theodorsen, lumps 23.8 g per semispan (D-205), checked 2026-11-15 — **CHECKED**
     - `nofin` ← param `P:sim.wing_flutter_nofin_ms` = table (3 rows) m/s — **CHECKED**
       - `SRC-A-D195FW` (see above)
   - `CL-A-FLUTTER-LINE` (see above)
@@ -1422,15 +1425,15 @@ Defined in: qp/A/REQUIREMENTS-A.md#a-p4
       - source `SRC-A-CADMASS` [CAD mass and CG (sitl/cad_mass.json)](redesign/qp/A/sitl/cad_mass.json), mass_basic_kg, cg_x_m, cg_y_m (regenerated by FIXES2, 2026-11-15), checked 2026-11-15 — **CHECKED**
   - param `P:req.cg_lo_mm` = 19 mm — **CHECKED**
     - source `SRC-A-REQ` [Concept A requirements (REQUIREMENTS-A.md)](redesign/qp/A/REQUIREMENTS-A.md), limits of A-U1 ... A-D12; status PROPOSED, owner A2, checked 2026-11-15 — **CHECKED**
-- claim **CL-A-CG-HI** CG aft limit of the design band = **22.73 mm** (limit <= 25.5 mm, margin +11%) — **CHECKED**
-  - how to verify: CG breadboard (M5); band 19-25.5 mm, hard aft limit 25.9 mm = NP 38.2 - 5 % chord (AM-071; was 19-26 / 28.5 with NP 40.7).
+- claim **CL-A-CG-HI** CG aft limit of the design band = **22.73 mm** (limit <= 31.35 mm, margin +28%) — **CHECKED**
+  - how to verify: CG breadboard (M5); band 19-31.35 mm, hard aft limit 31.75 mm = NP 44 - 5 % chord (D-265: 44 = the lowest cited NP estimate 46.2 less an EST 2 mm allowance for the arms, pods and hub ahead, not modelled; was 19-25.5 / 25.9 with NP 38.2). The NP is unmeasured: TP-11 trim gradient.
   - parts: PWR-001, CGE-008
   - `T-A-CG-BREADBOARD` (see above)
   - calc `CALC-A-CG-HI-READ` `redesign/qp/A/proofs/claims_a1_flight.py::read_value()`: `CG from sitl/cad_mass.json; read, not recomputed` — **CHECKED**
     - `v` ← `P:mass.cg_x_mm` (see above)
-  - param `P:req.cg_hi_mm` = 25.5 mm — **CHECKED**
+  - param `P:req.cg_hi_mm` = 31.35 mm — **CHECKED**
     - `SRC-A-REQ` (see above)
-- claim **CL-A-CG-TRIM-AFT** CG at the aft end of the pack trim travel = **24.34 mm** (limit <= 25.9 mm, margin +6%) — **CHECKED**
+- claim **CL-A-CG-TRIM-AFT** CG at the aft end of the pack trim travel = **24.34 mm** (limit <= 31.75 mm, margin +23%) — **CHECKED**
   - how to verify: Slide the pack to the aft slot stop and re-measure CG (M5).
   - parts: PWR-001, CGE-008
   - calc `CALC-A-CG-TRIM` `redesign/qp/A/proofs/claims_a1_flight.py::cg_trim()`: `ends = CG - m_pack x trim_fwd / m_basic, CG + m_pack x trim / m_basic` — **CHECKED**
@@ -1443,21 +1446,21 @@ Defined in: qp/A/REQUIREMENTS-A.md#a-p4
       - `SRC-A-CADMASS` (see above)
     - `basic` ← param `P:mass.basic_cad_kg` = 1.675 kg — **CHECKED**
       - `SRC-A-CADMASS` (see above)
-  - param `P:req.cg_hard_aft_mm` = 25.9 mm — **CHECKED**
+  - param `P:req.cg_hard_aft_mm` = 31.75 mm — **CHECKED**
     - `SRC-A-REQ` (see above)
 - claim **CL-A-CG-TRIM-FWD** CG at the forward end of the pack trim travel = **21.76 mm** (limit >= 19 mm, margin +15%) — **CHECKED**
   - how to verify: Slide the pack to the forward slot stop and re-measure CG (M5).
   - parts: PWR-001, CGE-008
   - `CALC-A-CG-TRIM` (see above)
   - `P:req.cg_lo_mm` (see above)
-- claim **CL-A-SM** Static margin at the CAD CG = **6.314 % chord** (limit >= 5 % chord, margin +26%) — **UNVERIFIED**
+- claim **CL-A-SM** Static margin at the CAD CG = **9.908 % chord** (limit >= 5 % chord, margin +98%) — **UNVERIFIED**
   - ⚠ uses ASM-A-NP, which is UNVERIFIED (assumption marked UNVERIFIED by its author)
   - ⚠ uses ASM-A-NP, which is UNVERIFIED (assumption marked UNVERIFIED by its author)
   - ⚠ uses ASM-A-NP, which is UNVERIFIED (assumption marked UNVERIFIED by its author)
   - how to verify: Measure NP on the built aircraft (M5, M6); SM >= 5 % chord.
   - parts: WNG-001
   - `T-A-CG-BREADBOARD` (see above)
-  - assumption `ASM-A-NP` Static margin uses NP 38.2 mm = 38.2 mm (basis: AM-071 (audit M-5): NP 38.2 mm aft of LE by the sizing_a.py cg_sm rule with the prop plane at x -123.4 mm (sitl/cad_mass.json prop_hub_x_aft_of_LE_m): (a_w 0.25 c + a_p x_prop) / (a_w + a_p) - 3.3 mm viscous, a_p = 4 x 0.6 x pi (D/2)^2, 9 in prop; was 40.7 (x_prop -85 mm, 9.5 in prop). EST, the CG breadboard on a knife edge (M5, M6) measures it) — **UNVERIFIED**
+  - assumption `ASM-A-NP` Static margin uses NP 47 mm = 47 mm (basis: D-265 (AM-084): VLM wing NP 56.8 mm (AeroSandbox, aero_am084.json) with the propeller normal force of Ribner NACA Rep 819 and Leng et al. AIAA 2019-1331 at the prop plane x -121 mm gives 46-51 mm (AM084_data/SCOUT-PROP-NORMAL-FORCE*.md); 47 mm taken (arms, pods and hub ahead not modelled). Was 38.2 from the uncited a_p = 4 x 0.6 pi R^2 rule. Measured on the aircraft by the trim-elevon gradient (TP-11).) — **UNVERIFIED**
     - ⚠ assumption marked UNVERIFIED by its author
   - calc `CALC-A-SM` `redesign/qp/A/proofs/claims_a1_flight.py::static_margin()`: `SM = (NP - CG) / chord x 100` — **CHECKED**
     - `np` ← `ASM-A-NP` (see above)
@@ -1797,7 +1800,7 @@ Defined in: qp/A/REQUIREMENTS-A.md#a-u5
 ## Claims not tied to a requirement
 
 - claim **CL-A-CRUISE-RADIUS** Turn radius at the cruise speed (18 m/s, D-255), 30 deg bank = **57.22 m** — **UNVERIFIED** — chain printed above
-- claim **CL-A-FLUTTER-HALF** Elevon flutter onset with a half-filled (leaking) damper, kd corner = **31.5 m/s** — **UNVERIFIED**
+- claim **CL-A-FLUTTER-HALF** Elevon flutter onset with a half-filled (leaking) damper, kd corner = **29.5 m/s** — **UNVERIFIED**
   - ⚠ uses ASM-A-RELIABLE, which is UNVERIFIED (assumption marked UNVERIFIED by its author)
   - ⚠ uses ASM-A-RELIABLE, which is UNVERIFIED (assumption marked UNVERIFIED by its author)
   - how to verify: Fault case, no limit stated: seal with the two O-rings (BOM R13) and check the fill at every preflight (FIXES2 s1.3, s9).
@@ -1805,8 +1808,8 @@ Defined in: qp/A/REQUIREMENTS-A.md#a-u5
   - assumption `ASM-A-RELIABLE` Half-fill damper (33.0 m/s at kd, D-195; 28.5 before the 6.7 g elevon) is excluded by O-rings and a preflight fill check (basis: FIXES2 s1.3 and s9 item 2: a leaking damper loses the margin; seal with the BOM R13 O-rings, check the fill every preflight) — **UNVERIFIED**
     - ⚠ assumption marked UNVERIFIED by its author
   - calc `CALC-A-FLUTTER-HALF-READ` `redesign/qp/A/proofs/claims_a2_struct.py::read_value()`: `min onset, half of the hot damper c, kd corner; read from structures/fixes2_cdamp.md, not re-run` — **CHECKED**
-    - `v` ← param `P:sim.flutter_half_kd_ms` = 31.5 m/s — **CHECKED**
-      - source `SRC-A-D195FL` [Elevon flutter, lead 12.8 g (D-205; flutter_d205.md, else as flutter_d195.md)](redesign/qp/A/structures/flutter_d205.md), elevon 6.7 g, lead 12.8 g at 20 mm (D-205), damper c 1.03e-3 hot / nominal / cold / half; p-method K sweep, checked 2026-11-15 — **CHECKED**
+    - `v` ← param `P:sim.flutter_half_kd_ms` = 29.5 m/s — **CHECKED**
+      - source `SRC-A-D195FL` [Elevon flutter, lead 10.0 g (T-077 p8; flutter_p8.md, else as flutter_d205.md)](redesign/qp/A/mechanism/out/T077p8_data/flutter_p8.md), elevon 6.7 g, lead 12.8 g at 20 mm (D-205), damper c 1.03e-3 hot / nominal / cold / half; p-method K sweep, checked 2026-11-15 — **CHECKED**
     - `ASM-A-RELIABLE` (see above)
 - claim **CL-A-SCHED-SENS** Slack at p 0.60 (sensitivity, not the baseline) = **-5 d** — **UNVERIFIED**
   - ⚠ uses P:sched.gates, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: schedule_a.py GATES: F01-F06 = 22 flown mornings (H2 plan numbers))

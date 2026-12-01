@@ -1,0 +1,25 @@
+usage                        GET    HTTP 200 
+pkgs[0]                      POST   HTTP 201 
+tree                         GET    HTTP 200 
+to upload 106 of 129
+open_session                 POST   HTTP 201 
+uploaded 1 / 106
+uploaded 11 / 106
+uploaded 21 / 106
+uploaded 31 / 106
+uploaded 41 / 106
+uploaded 51 / 106
+uploaded 61 / 106
+uploaded 71 / 106
+uploaded 81 / 106
+FAIL WNG-003-C 500 {"raw": "unreadable"}
+FAIL WNG-004-L 500 {"raw": "unreadable"}
+two failures of the same kind: stop
+close_session                DELETE HTTP 200 
+tree                         GET    HTTP 200 
+geometries in tree 105 missing ['WNG-002', 'WNG-003-C', 'WNG-004-L', 'WNG-004-R', 'WNG-005-L', 'WNG-005-R', 'WNG-006-L', 'WNG-006-R', 'WNG-007-L', 'WNG-007-R', 'WNG-008-LL', 'WNG-008-LU', 'WNG-008-RL', 'WNG-008-RU', 'WNG-009-L', 'WNG-009-R', 'WNG-010-L', 'WNG-010-R', 'WNG-011', 'WNG-012', 'WNG-013-L', 'WNG-013-R', 'WNG-014-L', 'WNG-014-R'] dups []
+usage                        GET    HTTP 200 
+commit                       POST   HTTP 201 
+usage                        GET    HTTP 200 
+commit HTTP 201
+exit 0

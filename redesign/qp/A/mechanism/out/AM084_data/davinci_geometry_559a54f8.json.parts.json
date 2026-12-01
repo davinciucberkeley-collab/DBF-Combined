@@ -1,0 +1,314 @@
+{
+ "usage_before": {
+  "usd": 49.060351,
+  "events": 1093,
+  "asOf": "2026-11-09T07:22:13.141Z"
+ },
+ "uploads": {
+  "AVN-002": {
+   "http": 200,
+   "bytes": 79608
+  },
+  "AVN-003": {
+   "http": 200,
+   "bytes": 390235
+  },
+  "AVN-004": {
+   "http": 200,
+   "bytes": 13282
+  },
+  "AVN-005": {
+   "http": 200,
+   "bytes": 34318
+  },
+  "AVN-006": {
+   "http": 200,
+   "bytes": 62932
+  },
+  "AVN-007": {
+   "http": 200,
+   "bytes": 31638
+  },
+  "AVN-008": {
+   "http": 200,
+   "bytes": 40765
+  },
+  "AVN-009-S": {
+   "http": 200,
+   "bytes": 320822
+  },
+  "AVN-009-T": {
+   "http": 200,
+   "bytes": 320822
+  },
+  "AVN-010": {
+   "http": 200,
+   "bytes": 138008
+  },
+  "CGE-001": {
+   "http": 200,
+   "bytes": 3946773
+  },
+  "CGE-002-A": {
+   "http": 200,
+   "bytes": 159246
+  },
+  "CGE-002-B": {
+   "http": 200,
+   "bytes": 159220
+  },
+  "CGE-003-LL": {
+   "http": 200,
+   "bytes": 290770
+  },
+  "CGE-003-LR": {
+   "http": 200,
+   "bytes": 290292
+  },
+  "CGE-003-UL": {
+   "http": 200,
+   "bytes": 305772
+  },
+  "CGE-003-UR": {
+   "http": 200,
+   "bytes": 285444
+  },
+  "CGE-004": {
+   "http": 200,
+   "bytes": 61193
+  },
+  "CGE-005-L": {
+   "http": 200,
+   "bytes": 22588
+  },
+  "CGE-005-R": {
+   "http": 200,
+   "bytes": 22488
+  },
+  "CGE-006": {
+   "http": 200,
+   "bytes": 273499
+  },
+  "CGE-007-L": {
+   "http": 200,
+   "bytes": 2469172
+  },
+  "CGE-007-R": {
+   "http": 200,
+   "bytes": 2462268
+  },
+  "CGE-008": {
+   "http": 200,
+   "bytes": 153989
+  },
+  "CGE-009-LL": {
+   "http": 500,
+   "bytes": 77290,
+   "resp": "{\"raw\": \"unreadable\"}"
+  },
+  "CGE-009-LR": {
+   "http": 500,
+   "bytes": 77032,
+   "resp": "{\"raw\": \"unreadable\"}"
+  }
+ },
+ "geometry_ids": {
+  "AVN-002": [
+   "91c41942-e0bc-4855-ba92-7968aa9beede"
+  ],
+  "AVN-003": [
+   "8faf1a59-9e5c-4f09-b6a1-4c827d6d3a23"
+  ],
+  "AVN-004": [
+   "0d232c5e-54a6-419f-aeb1-015ad8263107"
+  ],
+  "AVN-005": [
+   "580c1ac6-ee5e-4926-8806-b15c6a9edf05"
+  ],
+  "AVN-006": [
+   "fa87c003-af17-4de7-b088-c508788064fe"
+  ],
+  "AVN-007": [
+   "860669a3-d874-4fed-a3a3-67199238e071"
+  ],
+  "AVN-008": [
+   "3dc861de-c09c-4f67-8d2f-6c72843250e2"
+  ],
+  "AVN-009-S": [
+   "0a49664a-b973-4e49-8fe9-b73f919883b3"
+  ],
+  "AVN-009-T": [
+   "f2af58a5-9bed-427a-b305-d1764b56fe98"
+  ],
+  "AVN-010": [
+   "076da53a-81dd-4303-803b-850f67c02fab"
+  ],
+  "CGE-001": [
+   "77415c74-f8bc-4045-b57e-b97eb185a0fe"
+  ],
+  "CGE-002-A": [
+   "e09add5f-7fb7-47d2-87e9-fc43de9fbcd9"
+  ],
+  "CGE-002-B": [
+   "4539825e-9d5e-4b96-bca5-84cd6aecb5e5"
+  ],
+  "CGE-003-LL": [
+   "bc63dd2e-4597-49d0-84a8-fc5be428bcbc"
+  ],
+  "CGE-003-LR": [
+   "4f082dcb-3726-4ca4-bed3-2e039a61607e"
+  ],
+  "CGE-003-UL": [
+   "50e14be6-dc41-4735-90eb-82d2495d4136"
+  ],
+  "CGE-003-UR": [
+   "b1bf3d39-89f1-41c2-804c-97984672a77d"
+  ],
+  "CGE-004": [
+   "93123e9a-0ff8-4a7b-8f29-a4b2a03631fd"
+  ],
+  "CGE-005-L": [
+   "ab9d99d6-5b3a-40bc-ad63-1bdd34ca76bd"
+  ],
+  "CGE-005-R": [
+   "e698cc74-5b76-435c-bb45-fa4aff1588a4"
+  ],
+  "CGE-006": [
+   "6cff7d8f-9118-43aa-9fe3-e85395cc6acb"
+  ],
+  "CGE-007-L": [
+   "262cac63-b0f6-408e-b5bc-392931761bad"
+  ],
+  "CGE-007-R": [
+   "5ac77a07-547f-4c03-b8c6-40e9647fb411"
+  ]
+ },
+ "root": "742fe0a4-8d30-5e62-8e3e-159029b03357",
+ "subs": {
+  "assembly": "229745e8-dbef-5ee4-b80e-75494509ac53",
+  "avionics": "0c523bbe-550c-5673-854a-568c3e1d1adf",
+  "cage": "0600644d-83d4-5e10-8304-a06dde29884d",
+  "fins": "6885e499-9fc5-5194-847d-73dac5462396",
+  "harness": "6112218a-5b46-59a4-9ae2-33ffed67e8c8",
+  "landing": "fdda9093-8847-54cd-ae8a-cbc9e344ca79",
+  "mechanisms": "50df9417-3a03-5606-b2b2-bb257539c4f7",
+  "power": "8fc76b87-74e8-5fb9-8a2a-bcd45b2b6076",
+  "propulsion": "e2ca4b51-85e7-5095-a95e-91dff8f0d21a",
+  "wing": "b17d8361-e7e6-5bcd-9090-0d91d000ec97"
+ },
+ "geometries_in_tree": 23,
+ "missing": [
+  "CGE-008",
+  "CGE-009-LL",
+  "CGE-009-LR",
+  "CGE-009-UL",
+  "CGE-009-UR",
+  "CGE-010-C",
+  "CGE-010-LL",
+  "CGE-010-LR",
+  "CGE-010-UL",
+  "CGE-010-UR",
+  "FIN-001-L",
+  "FIN-001-R",
+  "FIN-002-L",
+  "FIN-002-R",
+  "FIN-003-L",
+  "FIN-003-R",
+  "FIN-004-L",
+  "FIN-004-R",
+  "FIN-005-L",
+  "FIN-005-R",
+  "FIN-006-L",
+  "FIN-006-R",
+  "FIN-009-L",
+  "FIN-009-R",
+  "FIN-010-L",
+  "FIN-010-R",
+  "GER-001-LL",
+  "GER-001-LR",
+  "GER-001-UL",
+  "GER-001-UR",
+  "GER-002-LL",
+  "GER-002-LR",
+  "GER-002-UL",
+  "GER-002-UR",
+  "HRN-002",
+  "HRN-003-L",
+  "HRN-003-R",
+  "HRN-004-LL",
+  "HRN-004-LR",
+  "HRN-004-UL",
+  "HRN-004-UR",
+  "HWC-001",
+  "HWC-002-L",
+  "HWC-002-R",
+  "HWC-003",
+  "MEC-001-L",
+  "MEC-001-R",
+  "MEC-002-L",
+  "MEC-002-R",
+  "MEC-003-L",
+  "MEC-003-R",
+  "MEC-004-L",
+  "MEC-004-R",
+  "MEC-005-L",
+  "MEC-005-R",
+  "MEC-008-L",
+  "MEC-008-R",
+  "PRP-001-LL",
+  "PRP-001-LR",
+  "PRP-001-UL",
+  "PRP-001-UR",
+  "PRP-002-LL",
+  "PRP-002-LR",
+  "PRP-002-UL",
+  "PRP-002-UR",
+  "PRP-003",
+  "PRP-004-LL",
+  "PRP-004-LR",
+  "PRP-004-UL",
+  "PRP-004-UR",
+  "PRP-005-LL",
+  "PRP-005-LR",
+  "PRP-005-UL",
+  "PRP-005-UR",
+  "PRP-006-LL",
+  "PRP-006-LR",
+  "PRP-006-UL",
+  "PRP-006-UR",
+  "PWR-001",
+  "PWR-002",
+  "PWR-003",
+  "WNG-001",
+  "WNG-002",
+  "WNG-003-C",
+  "WNG-004-L",
+  "WNG-004-R",
+  "WNG-005-L",
+  "WNG-005-R",
+  "WNG-006-L",
+  "WNG-006-R",
+  "WNG-007-L",
+  "WNG-007-R",
+  "WNG-008-LL",
+  "WNG-008-LU",
+  "WNG-008-RL",
+  "WNG-008-RU",
+  "WNG-009-L",
+  "WNG-009-R",
+  "WNG-010-L",
+  "WNG-010-R",
+  "WNG-011",
+  "WNG-012",
+  "WNG-013-L",
+  "WNG-013-R",
+  "WNG-014-L",
+  "WNG-014-R"
+ ],
+ "duplicates": [],
+ "usage_after": {
+  "usd": 49.060351,
+  "events": 1093,
+  "asOf": "2026-11-09T07:22:13.141Z"
+ }
+}

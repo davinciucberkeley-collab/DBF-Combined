@@ -1,9 +1,9 @@
 {
  "film": "a-build",
  "frames": 27455,
- "rendered": 6989,
- "overlay_pictures": 7198,
- "seconds": 4683.4,
+ "rendered": 6994,
+ "overlay_pictures": 7203,
+ "seconds": 4912.2,
  "workers": 3,
  "samples": 12,
  "resolution": [

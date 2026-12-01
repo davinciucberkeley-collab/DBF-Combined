@@ -1,0 +1,5 @@
+job: 129 parts, 15 wires (8 s)
+  GLB: part pairs penetrate > 0.05 mm: 0 (export artefact 0, real clash 0)
+  GLB: wire ends not seated: 0
+  GLB: bad wire entries: 0
+collide_glb_a: PASS (129 part bodies, 45 wire strands, 678 s)

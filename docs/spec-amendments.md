@@ -808,3 +808,43 @@ Requirement IDs: R-GEN-01, R-INT-04.
 ```text
 One of my teammates asked for me to share the location of the final step file for the build, so can you make that available in the github for easy access?
 ```
+
+## AM-084 — 2026-11-30 — Reconcile the hangar checks and firm up the paper validation
+Relation: after AM-081, compare the dbf-hangar validation findings for concept-a-reborn (hover pitch control 1.37 vs 1.5, drop-test joint ratings, attachment gaps, harness point mass) with the DBF-Combined model and make both agree where possible (not critical: both check sets are generated); and do the no-hardware firming up: neutral point and CLmax by an independent method, repeated SITL seeds, flutter and cage gain-margin re-runs at 1.918 kg.
+Requirement IDs: R-PHY-10, R-INT-04.
+
+```text
+I think the hangar checks were generated, similar to ours. If you can get them to match both, great, but it is not dire. Feel free to do the firming up you mentioned as well
+```
+
+## AM-085 — 2026-12-01 — Pause at a resumable point
+Relation: stop the AM-084 work at a clean checkpoint (state on disk, work in progress committed to redesign/v1, background chain left to finish), to resume later.
+Requirement IDs: R-GEN-01.
+
+```text
+Reach a good stopping point for later resumption
+```
+
+## AM-086 — 2026-12-01 — Resume AM-084
+Relation: resume T-108 from the AM-085 checkpoint (docs/session-state.md, next actions 1-7).
+Requirement IDs: R-PHY-10, R-INT-04.
+
+```text
+Resume
+```
+
+## AM-087 — 2026-12-01 — User away about 7 hours; questions go to the conductor
+Relation: run the T-108 / AM-084 list unattended; engineering questions are decided by the conductor (this main session), using the advisor role for a second opinion where a decision is close, and logged in CHANGE-LOG; only budget / size / schedule / 3-D physics constraint questions would wait for Dillon.
+Requirement IDs: R-GEN-01.
+
+```text
+Okay, I will be away for at least 7 hours so consult the conductor with questions
+```
+
+## AM-088 — 2026-12-01 — Merge PR #8 (redesign/v1) into main
+Relation: approves merging the AM-084 / D-265 / D-266 work on redesign/v1 into main through PR #8 (merge commit, no force push).
+Requirement IDs: R-GEN-01.
+
+```text
+Yes, merge to main
+```

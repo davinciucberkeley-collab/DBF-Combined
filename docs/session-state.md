@@ -12,6 +12,49 @@ the ledger and the spec are.
 7. This file. 8. Active task + unfinished deps. 9. Compare plan vs requirements (`python -I tools/ledger_audit.py`).
 10. Note any lost/changed instruction under "Reconciliation" below. 11. Resume "Next action".
 
+## CHECKPOINT — 2026-12-01 midday (AM-086 / AM-087 unattended run; AM-001..AM-087 in force; supersedes the checkpoints below)
+
+- Done: wing core restored in every CAD output (D-266: core drawn inside the skin, fairings trimmed to the skin, I2C drop-slot clearance); final gates on 559a54f8: collide_a PASS, a_assembly 67 / 129 / 0 blocked, collide_glb_a 0 / 0 / 0; GLB re-exported; STEPs rebuilt (cad/step/, uncommitted at writing); NP re-based to 47 mm EST from two cited sources (D-265; pitch use 0.71, T-109 IN PROGRESS; the 28 mm tray extension was tried and reverted, strap crossed the LE); flutter, gain margins, arm FEA at the current masses / loads; Explorer Structures / Sims / Status, READMEs, CLAUDE.md updated; run_all 14 strict FAIL; reviewer docs/audits/2026-12-01-review-AM084.md (3 blocking stale-text items fixed, non-blocking addressed).
+- External: DaVinci branch concept-a-snapshot-559a54f8 (data done; geometry upload resume running); dbf-hangar PR #15 re-import from 559a54f8 running (then claims, validate, baseline, push).
+- Running: build film re-render (render_build.log); then publish_assets, cache tags, commit, PR to main.
+- Open after this run: T-109 (pitch use at the cited NP: re-routed straps / controls / elevon authority; NP measured on first flights); hub FEA at the new loads; T-108 to VERIFIED after the film and a re-check of the review items.
+
+## PAUSE CHECKPOINT — 2026-12-01 (AM-085; AM-001..AM-085 in force; supersedes the checkpoints below)
+
+Work in progress: T-108 (AM-084). Main = PR #6/#7 state (STEP files published, but they and the GLB have the core defect below).
+
+**Finding (AM-084):** `redesign/fusion/fusionkit.py` seat() subtracted the *filled* envelope of a guest; the glass skin WNG-011 and plies
+WNG-014 are shells, so their filled outline emptied the wing core WNG-001 inside |y| <= 0.40 m everywhere the CAD is built (gates, GLB,
+STEPs, build film, hangar import). Fix done: seat(..., fill=False) for the three skin seats in `qp/A/cad/amodel/wing.py`; core volume now
+2,557 cm3 (was about 315 cm3). Mass (PARTS table) unaffected; CG to be re-read from cad_mass.json.
+
+**Done since the 11-30 checkpoint:** collide_a PASS with the full core (AM084_data/collide_a.log, 0 pairs, 975 s); aero_am084.py (VLM NP
+37.7 mm with props at -85 mm, 34.9 mm at the CAD prop plane -110 mm; NeuralFoil CLmax_3d 0.96-1.02 trimmed vs 0.75 EST); arm loads now
+from prop_a (arm_cup_checks.py, fea_arm.py: 11.70 N, 0.172 N m; checks all pass, arm strike MS +0.82); flutter claims moved to
+T077p8 flutter_p8.md (lead 10.0 g; hot 35.5, half-damper 29.5 vs 28.8 m/s, PASS); sims view FEA pointer; hangar (../dbf-hangar, branch
+design/concept-a-reborn/concept-a-reborn-import-dbf-combined, PR #15): motor max_thrust_n 8.81 -> 11.70 (hover pitch ratio ~2.7 expected),
+10 joint ratings from real bond areas; the ledger-progress mod was deleted (user OK).
+
+**Running at pause:** background chain `qp/A/mechanism/out/AM084_data/chain_am084.sh` (a_assembly -> cad_mass -> GLB export -> compress ->
+collide_glb_a -> exposed_wire_table), log `AM084_data/chain.log` (ends CHAINDONE). If it did not finish, re-run that script.
+
+**Chain finished 2026-12-01 01:0x:** a_assembly PASS (67 steps, 129 of 129 parts, 0 blocked, 2,039 s); cad_mass unchanged (1,674.7 g, CG 22.73 / -3.28 mm); GLB exported and compressed (site/assets, site/data, not committed yet); wire table 0.583 strand-m; **collide_glb_a FAIL: 1 real clash**, the airspeed I2C lead E-HRN-11 strand 0.31 mm into the restored core WNG-001 at (80.0, -24.7, 5.8) mm (its window drop / groove; hidden while the core was missing).
+
+**Next actions on resume, in order:**
+1. Fix the E-HRN-11 clash (enlarge the core cut where the airspeed lead drops at x 80, y -24.7 mm, or move that waypoint), re-run collide_a and collide_glb_a (re-export the GLB first); both PASS required.
+2. Rebuild the STEPs (tools/davinci_export_meshes.py -> davinci_step_build.py -> blender_decimate_whole.py 0.25/400 and 1.0/1e8 ->
+   mesh_to_step.py) into `qp/A/cad/step/` (update README numbers); re-upload to DaVinci (davinci_geometry_a.py, new branch for the sha).
+3. Hangar: re-extract + `plane import dbf` (concept-a-reborn, overwrite), re-apply the CHANGELOG.yaml edits (description, 4 x
+   max_thrust_n 11.70, 10 joint ratings), claims import, validate, baseline update/check; push to PR #15 and correct the PR text (B7 was
+   the missing core, not a gate quirk).
+4. NP decision: CL-A-SM is 4.4 % at the flying CG 24.16 mm if the props act at -110 mm (5.5 % at -85 mm). Options: pack mid-slot
+   (CG 22.73, SM 5.0 % conservative) + SITL pitch-use re-check, or carry as a flight item. Engineering decision, log as D-265.
+5. Repeat-seed SITL (T074 / Z5 at 3 seeds) and the wing bending-torsion flutter at lead 10.0 g; cage gain margins at 1.918 kg.
+6. Arm FEA: `python -I qp/A/structures/fea_arm.py --level 0 --variant current --tag _am084 --fields`, then fea_arm_figs.py; Structures page:
+   current results first (fea_hub_figs.py text); hub landing rows stay with D-226 / TP-4 / TP-5 (say so).
+7. gen_params / run_all (flutter values changed), Explorer regen (make_index), film re-render (core visible in the x-ray steps), D-264+1
+   change-log entry, fresh reviewer on the batch, T-108 to VERIFIED COMPLETE, PR to main.
+
 ## CHECKPOINT — 2026-11-30 evening (AM-001..AM-078 in force; supersedes the checkpoints below)
 
 - AM-077 done: all sims re-run on the D-262 aircraft (pitch use 0.43, landing 17.53 / 19.91 mm, hover peak 0.783, all PASS), stills and How-it-flies re-rendered.

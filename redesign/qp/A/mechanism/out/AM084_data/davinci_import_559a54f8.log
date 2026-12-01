@@ -1,0 +1,31 @@
+usage                        GET    HTTP 200 
+BOM total 1997.94 (expected 1997.94, bom_a.py after D-262)
+create_branch                POST   HTTP 409 BRANCH_ALREADY_EXISTS "Branch 'concept-a-snapshot-559a54f8' already exists"
+package_root[0]              POST   HTTP 201 
+packages[0]                  POST   HTTP 201 
+bom_items[0]                 POST   HTTP 201 
+bom_items[40]                POST   HTTP 201 
+bom_attrs[0]                 POST   HTTP 201 
+bom_attrs[40]                POST   HTTP 201 
+bom_attrs[80]                POST   HTTP 201 
+bom_attrs[120]               POST   HTTP 201 
+bom_attrs[160]               POST   HTTP 201 
+bom_attrs[200]               POST   HTTP 201 
+parts[0]                     POST   HTTP 201 
+part_attrs[0]                POST   HTTP 201 
+requirements[0]              POST   HTTP 201 
+requirements[40]             POST   HTTP 201 
+tests[0]                     POST   HTTP 201 
+hard_req[0]                  POST   HTTP 201 
+hard_constraints[0]          POST   HTTP 201 
+commit                       POST   HTTP 201 
+tree                         GET    HTTP 200 
+open_session                 POST   HTTP 201 
+read BOM total               POST   HTTP 200 
+read Aircraft mass           POST   HTTP 200 
+read P01 unit cost           POST   HTTP 200 
+read A-U1 requirement        POST   HTTP 200 
+read TP-1 test               POST   HTTP 200 
+close_session                DELETE HTTP 200 
+usage                        GET    HTTP 200 
+usage {'usd': 49.060351, 'events': 1093, 'asOf': '2026-11-09T07:22:13.141Z'} -> {'usd': 49.060351, 'events': 1093, 'asOf': '2026-11-09T07:22:13.141Z'}

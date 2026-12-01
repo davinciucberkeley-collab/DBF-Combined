@@ -1,0 +1,2 @@
+TFULL 14.549 N per motor, KQ_SHAFT 0.0146 m, yaw arm 0.0953 m, config t089
+done 24 groups in 159 s (8 procs)

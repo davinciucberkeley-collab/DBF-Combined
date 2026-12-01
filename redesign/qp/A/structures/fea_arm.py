@@ -97,8 +97,12 @@ KF, KP = 1.5 * 1.15, 1.5 * 1.15 * 1.25   # structures_a.py: CFRP/metal 1.725, pr
 
 # ---------------- loads (limit) ----------------
 G = 9.80665
-T_CAP, Q_CAP = 8.81, 0.130        # arm_cup_checks.md: APC 9x4.5MR at the 0.90 spin cap, 9,349 rpm
-T_UNC, Q_UNC = 10.38, 0.153       # uncapped fault (structures_a.py)
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+import prop_a as _PA                                   # noqa: E402  AM-084: loads from the current motor model (was 8.81 N / 0.130 N m, MN2212-era 0.90 cap)
+_c = _PA.full(16.8, 0.94)                             # A.param Q_M_SPIN_MAX 0.94, fresh pack
+T_CAP, Q_CAP = _c[2] * _PA.DER, _PA.prop(_c[0])[1] / (_c[0] * 2 * math.pi / 60)    # 11.70 N, 0.172 N m (X2216 880KV, APC 9x4.5MR, x0.93)
+_u = _PA.full(16.8, 1.0)                              # AM-084: uncapped fault (ESC cap failed, duty 1.0, fresh pack) from the current motor model (was 10.38 N / 0.153 N m)
+T_UNC, Q_UNC = _u[2] * _PA.DER, _PA.prop(_u[0])[1] / (_u[0] * 2 * math.pi / 60)
 F_1P = 0.96                       # 1 g mm imbalance at 9,349 rpm (iter3_run.md, EST)
 I_ROT = 0.01106 * (9 * 25.4e-3) ** 2 / 12 + 0.025 * 0.014 ** 2   # prop 11.06 g as a rod of 9 in + bell 25 g at 14 mm (EST), kg m2
 W_CAP = 9349 * 2 * math.pi / 60

@@ -1590,8 +1590,8 @@ def build_harness(ctx):
     hg = 0.0017                                  # groove half width / height round the 2 x 2 bundle (envelope 1.4 mm) + 0.3 mm
     hw = hg + 0.0005                             # T-099 F-2b (D-247): plan-view clearance of the shallow grooves +0.5 mm (the 4 mm bend fillet and the bundle offset put a strand up to 0.34 mm into the foam wall at the corners; GLB gate)
     core = ctx.components['WNG-001']
-    core.cut_box((I2C_XD - hg, -UART_Y - hg, I2C_ZD - hg), (I2C_XD + hg, -UART_Y + hg, 0.0150), name='I2C lead drop slot through the skin, inside the cover (D-208, moved by T-022 Q4, T-077 p5)')
-    core.cut_box((I2C_XD - hg, -UART_Y - hg, I2C_ZD - hg), (I2C_X + hg, -UART_Y + hg, I2C_ZD + hg), name='I2C lead groove along x, deep, from the drop to the groove along y (T-077 p5)')
+    core.cut_box((I2C_XD - hw, -UART_Y - hw, I2C_ZD - hw), (I2C_XD + hw, -UART_Y + hw, 0.0150), name='I2C lead drop slot through the skin, inside the cover (D-208, moved by T-022 Q4, T-077 p5; AM-084: hw clearance, the bend fillet put a strand 0.31 mm into the restored core)')
+    core.cut_box((I2C_XD - hw, -UART_Y - hw, I2C_ZD - hw), (I2C_X + hg, -UART_Y + hw, I2C_ZD + hw), name='I2C lead groove along x, deep, from the drop to the groove along y (T-077 p5; AM-084: hw clearance at the drop corner)')
     core.cut_box((I2C_X - hg, -0.2300, I2C_ZD - hg), (I2C_X + hg, -UART_Y + hg, I2C_ZD + hg), name='I2C lead groove along y, deep (under the servo-lead groove) (D-208, extended inboard to the drop slot by T-022 Q4)')
     core.cut_prism('X', I2C_X - hg, [[(-0.2300, I2C_ZD - hg), (-0.2300, I2C_ZD + hg), (-0.2800, I2C_ZS + hg), (-0.2800, I2C_ZS - hg)]], 2 * hg,
                    name='I2C lead groove ramp (D-208)')
