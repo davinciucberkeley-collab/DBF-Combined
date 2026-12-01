@@ -808,3 +808,19 @@ Requirement IDs: R-GEN-01, R-INT-04.
 ```text
 One of my teammates asked for me to share the location of the final step file for the build, so can you make that available in the github for easy access?
 ```
+
+## AM-084 — 2026-11-30 — Reconcile the hangar checks and firm up the paper validation
+Relation: after AM-081, compare the dbf-hangar validation findings for concept-a-reborn (hover pitch control 1.37 vs 1.5, drop-test joint ratings, attachment gaps, harness point mass) with the DBF-Combined model and make both agree where possible (not critical: both check sets are generated); and do the no-hardware firming up: neutral point and CLmax by an independent method, repeated SITL seeds, flutter and cage gain-margin re-runs at 1.918 kg.
+Requirement IDs: R-PHY-10, R-INT-04.
+
+```text
+I think the hangar checks were generated, similar to ours. If you can get them to match both, great, but it is not dire. Feel free to do the firming up you mentioned as well
+```
+
+## AM-085 — 2026-12-01 — Pause at a resumable point
+Relation: stop the AM-084 work at a clean checkpoint (state on disk, work in progress committed to redesign/v1, background chain left to finish), to resume later.
+Requirement IDs: R-GEN-01.
+
+```text
+Reach a good stopping point for later resumption
+```

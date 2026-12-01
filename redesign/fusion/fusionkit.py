@@ -770,13 +770,15 @@ class Context:
         """Edge held by bond/tape/strap/thermal pad that the geometry already shows touching; no CAD joint."""
         self.contacts[edge] = (note, self.sub)
 
-    def seat(self, host, guest, note='', bodies=None, shop=False):
+    def seat(self, host, guest, note='', bodies=None, shop=False, fill=True):
         """The host part is machined to receive the guest exactly (pocket, bore, slot, screw hole): every body of
         the guest (or those whose name contains one of `bodies`) is subtracted from the host when the build finishes,
         so the two touch and do not overlap (collision/collide.py). Both parts may be built in any module order.
         shop=True when the shop file must carry the cavity at that exact size (a slot or pocket); False (default)
         for screw holes, which the shop files keep as their printed pilots or drill-on-assembly notes."""
-        self.seats.append((host, guest, note, tuple(bodies) if bodies else None, self.sub, shop))
+        # fill=False: subtract the guest as drawn, not its solid envelope (needed for a shell wrapping the host, e.g. a skin on a core;
+        # AM-084: the filled glass-skin outline emptied the concept A wing core inside |y| <= 0.40 m)
+        self.seats.append((host, guest, note, tuple(bodies) if bodies else None, self.sub, shop, fill))
 
     def wire(self, edge, points, dia=0.004, strands=None):
         """Electrical edge as a routed wire: world polyline from part_a's connector to part_b's connector.
@@ -785,7 +787,7 @@ class Context:
 
     def finish(self):
         """Realise seats, joints and wires in the backend once every module has built its components."""
-        for host, guest, note, names, sub, shop in self.seats:
+        for host, guest, note, names, sub, shop, fill in self.seats:
             h, g = self.components.get(host), self.components.get(guest)
             if h is None or g is None:
                 if h is None and g is not None:
@@ -794,7 +796,7 @@ class Context:
             M = g.matrix()
             for s in g.shapes:
                 if names is None or any(n in (s.name or '') for n in names):
-                    h.cut(filled(s), M, note or 'seat for %s' % guest, shop)
+                    h.cut(filled(s) if fill else s, M, note or 'seat for %s' % guest, shop)
         for j in self.joints:
             ca, cb = self.components.get(j.a), self.components.get(j.b)
             if ca is None or cb is None:

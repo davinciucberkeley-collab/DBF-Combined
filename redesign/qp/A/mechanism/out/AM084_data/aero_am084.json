@@ -1,0 +1,61 @@
+{
+ "section V14 d+0": {
+  "Re": 228667,
+  "clmax": 1.241,
+  "alpha_stall": 13.75,
+  "cm_at_cl0": -0.0052,
+  "cla_per_rad": 5.891,
+  "CLmax_3d": 1.117,
+  "Vs_mps": 11.3,
+  "V13_mps": 14.68
+ },
+ "section V14 d-5": {
+  "Re": 228667,
+  "clmax": 1.133,
+  "alpha_stall": 15.0,
+  "cm_at_cl0": 0.0331,
+  "cla_per_rad": 7.039,
+  "CLmax_3d": 1.02,
+  "Vs_mps": 11.82,
+  "V13_mps": 15.37
+ },
+ "section V14 d-10": {
+  "Re": 228667,
+  "clmax": 1.064,
+  "alpha_stall": 14.25,
+  "cm_at_cl0": 0.0716,
+  "cla_per_rad": 9.303,
+  "CLmax_3d": 0.958,
+  "Vs_mps": 12.2,
+  "V13_mps": 15.86
+ },
+ "section V18 d+0": {
+  "Re": 294000,
+  "clmax": 1.251,
+  "alpha_stall": 13.25,
+  "cm_at_cl0": -0.0009,
+  "cla_per_rad": 5.986
+ },
+ "section V18 d-5": {
+  "Re": 294000,
+  "clmax": 1.137,
+  "alpha_stall": 14.5,
+  "cm_at_cl0": 0.0398,
+  "cla_per_rad": 7.995
+ },
+ "section V18 d-10": {
+  "Re": 294000,
+  "clmax": 1.071,
+  "alpha_stall": 14.25,
+  "cm_at_cl0": 0.0828,
+  "cla_per_rad": 8.583
+ },
+ "vlm": {
+  "CLa_per_rad": 3.572,
+  "NP_wing_mm": 56.8,
+  "NP_with_props_xp85_mm": 37.7,
+  "SM_flying_xp85_pct": 5.53,
+  "NP_with_props_xp110_mm": 34.9,
+  "SM_flying_xp110_pct": 4.39
+ }
+}

@@ -1159,7 +1159,7 @@ def build_wing(ctx):
     sk.prism('Y', -SKIN_Y, [o_, i_], 2 * SKIN_Y, name='glass skin shell 1 ply +-45 deg, 0.054 mm (EST)')
     stp = ctx.part('WNG-012', rgb=(0.1, 0.1, 0.1))
     stp.prism('Y', -SKIN_Y, [strip_loop()], 2 * SKIN_Y, name='cove CF strip 6 x 0.5 mm (3 mm2; width / thickness EST)')
-    ctx.seat('WNG-001', 'WNG-011', 'core outline machined inside by the 0.054 mm skin (the skin is wet-laid on the foam)')
+    ctx.seat('WNG-001', 'WNG-011', 'core outline machined inside by the 0.054 mm skin (the skin is wet-laid on the foam)', fill=False)   # AM-084: the filled shell emptied the core
     ctx.seat('WNG-001', 'WNG-012', 'cove strip pocket under the skin')
     # T-077 p8 (D-226): skin plies 2..SKIN_N over the torsion bay (WNG-014-R/L) and the centre bulkheads (WNG-013-R/L)
     po_, pi_ = ply_loops()
@@ -1167,8 +1167,8 @@ def build_wing(ctx):
         pl_ = ctx.part('WNG-014-' + s_, rgb=(0.70, 0.82, 0.76))
         y0_ = SKN2_Y[0] if sg__ > 0 else -SKN2_Y[1]
         pl_.prism('Y', y0_, [po_, pi_], SKN2_Y[1] - SKN2_Y[0], name='glass skin plies 2-%d +-45 deg, %.3f mm (EST), |y| %.0f..%.0f mm (D-226)' % (SKIN_N, (SKIN_N - 1) * SKIN_T * 1e3, SKN2_Y[0] * 1e3, SKN2_Y[1] * 1e3))
-        ctx.seat('WNG-001', 'WNG-014-' + s_, 'core outline machined inside by the plies 2-%d' % SKIN_N)
-        ctx.seat('WNG-012', 'WNG-014-' + s_, 'cove strip under the plies')
+        ctx.seat('WNG-001', 'WNG-014-' + s_, 'core outline machined inside by the plies 2-%d' % SKIN_N, fill=False)
+        ctx.seat('WNG-012', 'WNG-014-' + s_, 'cove strip under the plies', fill=False)
     bh_ = ctx.part('WNG-013-R', rgb=(0.15, 0.15, 0.15))
     bh_.prism('Y', CN_Y, [bulkhead_loop()], FNB_T, name='centre bulkhead 0.5 mm CF sheet, cell inside the plies, LE to the cove (D-226)')
     ctx.mirror('WNG-013-R', 'WNG-013-L', plane='XZ')

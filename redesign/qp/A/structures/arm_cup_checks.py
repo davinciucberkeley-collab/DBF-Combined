@@ -70,16 +70,18 @@ EI_NOM, EI_KD = E_NOM * I_ARM, E_KD * I_ARM
 
 # ---------------------------------------------------------------- loads
 # Thrust and shaft torque from the APC 9x4.5MR static table (prop_a.py T dict), x0.93 derate (prop_a.py DER)
-TAB = {9000: (8.746, 113.149), 10000: (10.830, 154.758)}
-def tp(n):
-    f = (n - 9000) / 1000
-    return tuple(TAB[9000][i] + f * (TAB[10000][i] - TAB[9000][i]) for i in (0, 1))
-N_CAP, N_UNC = 9349.0, 10142.0                         # prop_a.py output: duty 0.90 and 1.00, fresh pack
-T_CAP = 0.898 * G                                      # 8.81 N: prop_a.py 898 gf x0.93 = structures_run.md T_cap
-T_UNC = 1.058 * G                                      # 10.38 N: prop_a.py 1058 gf x0.93 (uncapped fault)
+# AM-084: computed from the current motor model (prop_a.py: SunnySky X2216 880KV, Rm 0.106 ohm incl. phase leads, APC 9x4.5MR table, x0.93 derate)
+# instead of the MN2212-era constants (9,349 rpm, 898 gf = 8.81 N at the 0.90 cap). Cap = A.param Q_M_SPIN_MAX 0.94, fresh pack 16.8 V.
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+import prop_a as _PA                                   # noqa: E402
+_c, _u = _PA.full(16.8, 0.94), _PA.full(16.8, 1.0)
+N_CAP, N_UNC = _c[0], _u[0]
+T_CAP, T_UNC = _c[2] * _PA.DER, _u[2] * _PA.DER        # real thrust (table x DER)
+def tp(n):                                             # (table thrust N, shaft power W) of the APC table at rpm n (prop_a.py)
+    return _PA.prop(n)
 Q_CAP = tp(N_CAP)[1] / (N_CAP * 2 * math.pi / 60)      # shaft torque = P/omega (APC power, same rpm)
-Q_UNC = tp(N_UNC)[1] / (N_UNC * 2 * math.pi / 60) if N_UNC <= 10000 else (154.758 + (N_UNC - 10000) / 1000 * (205.680 - 154.758)) / (N_UNC * 2 * math.pi / 60)
-T_HOV = 0.404 * G * 0.93 / 0.93                        # prop_a.py hover 1.5 kg: 404 gf per motor (already the real thrust)
+Q_UNC = tp(N_UNC)[1] / (N_UNC * 2 * math.pi / 60)
+T_HOV = _PA.hover(1.918)[0] / 1000 * G                 # hover thrust per motor at the 1.918 kg prediction (D-262), N
 U_UNB = 1.0e-6                                         # 1 g mm per rotor, iter3_run.md EST (ISO G16 prop would be 0.27 g mm)
 F_STRIKE = 30.0                                        # N, prop strike (structures_a.py, iter2_margins.md EST)
 M_STRIKE_HUB = F_STRIKE * 0.2762                       # 8.29 N m couple at the hub (structures_run.md)
@@ -99,7 +101,7 @@ P("Reproduce: `python -I redesign/qp/A/structures/arm_cup_checks.py`. Limit load
 P("")
 P("## 0. Inputs")
 P(f"- Arm 12x10 CFRP: I {I_ARM*1e12:.0f} mm4, Z {Z_ARM*1e9:.1f} mm3, EI {EI_NOM:.1f} N m2 (E 70 GPa nom; kd 61 GPa gives {EI_KD:.1f}); lever to the motor axis {L_ARM*1e3:.0f} mm.")
-P(f"- Thrust at the 0.90 spin cap {T_CAP:.2f} N / shaft torque {Q_CAP*1e3:.0f} N mm (prop_a.py: APC 9x4.5MR PER3 table, {N_CAP:.0f} rpm, P = {tp(N_CAP)[1]:.0f} W, Q = P/omega); uncapped fault {T_UNC:.2f} N / {Q_UNC*1e3:.0f} N mm at {N_UNC:.0f} rpm (structures_a.py: the 0.153 N m value). Hover {T_HOV:.2f} N per motor (prop_a.py, 1.50 kg).")
+P(f"- Thrust at the 0.94 spin cap {T_CAP:.2f} N / shaft torque {Q_CAP*1e3:.0f} N mm (prop_a.py: APC 9x4.5MR PER3 table, {N_CAP:.0f} rpm, P = {tp(N_CAP)[1]:.0f} W, Q = P/omega); uncapped fault {T_UNC:.2f} N / {Q_UNC*1e3:.0f} N mm at {N_UNC:.0f} rpm (structures_a.py: the 0.153 N m value). Hover {T_HOV:.2f} N per motor (prop_a.py, 1.50 kg).")
 P(f"- 1P unbalance 1 g mm (iter3_run.md EST): force {U_UNB*(N_CAP*2*math.pi/60)**2:.2f} N at the cap rpm, {U_UNB*(7600*2*math.pi/60)**2:.2f} N at cruise 7,600 rpm.")
 P("- Cup (wing.py L575-584): plate 33 x 33 x 5 mm (corner R 6), 4 holes 2.9 mm on 19 x 16; arm sleeve OD 19.2 / ID 12.2 (0.1 mm epoxy gap, D-198) / 28.5 mm long (y -25 .. +3.5) + a 1.0 mm wall lead collar y 3.5 .. 8.8 and a 4.8 mm lead hole through the plate at y 5.5 mm (D-198; net plate section 30.3 x 5 mm at the sleeve end); 25 mm embed, epoxy. **There are no screw bosses and no nut: the screws are M2.5x8 SHCS with heads on the plate REAR face, threading 3 mm into the tapped aluminium motor base** (propulsion.py `_m25_screw`, E-PRP STACK eng 3.0). The motor is pulled away from the plate by thrust, so the head bears on the PETG (pull-through) and the thread is loaded in tension.")
 P(f"- Strike (structures_a.py: 30 N EST): S1 axial 30 N along the shaft; S2 transverse 30 N at the prop plane {X_PROP*1e3:.0f} mm above the arm axis ({LEV*1e3:.0f} mm above the motor base face, EST); S3 tangential blade stop, torque {F_STRIKE*R_B:.1f} N m about the shaft (r {R_B*1e3:.0f} mm EST). The repo's existing 7.4 N m arm-root number assumes force only; S3 adds the blade offset to the arm-root moment (arm row below).")
@@ -136,7 +138,7 @@ A_JUN = 0.0128 * 0.020
 mrow("Plate-to-sleeve crest junction (12.8 x 20 mm strip), tension from thrust", f"{T:.1f} N", T * KP / A_JUN / 1e6, PETG_ILAY / 1e6, "")
 # uncapped fault case
 P_unc = T_UNC / 4 * 2.0
-mrow("FAULT uncapped (10.4 N): head pull-through", f"{P_unc:.1f} N/screw", P_unc * KP / A_HEAD / 1e6, PETG_BEAR / 1e6, "ESC cap failed; ultimate factors kept")
+mrow(f"FAULT uncapped ({T_UNC:.1f} N): head pull-through", f"{P_unc:.1f} N/screw", P_unc * KP / A_HEAD / 1e6, PETG_BEAR / 1e6, "ESC cap failed; ultimate factors kept")
 
 # ---------------------------------------------------------------- (b) prop strike
 # S1 axial 30 N
