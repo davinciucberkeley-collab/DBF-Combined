@@ -792,3 +792,11 @@ Token is in .env
 ```text
 Also, add the design to the hangar repository using the steps outlined here https://github.com/davinciucberkeley-collab/dbf-hangar/blob/main/plans/2026-11-20-standardization/u4.40/dillon-import-guide.md
 ```
+
+## AM-082 — 2026-11-30 — Merge redesign/v1 into main
+Relation: merge the AM-080 / AM-081 records (DaVinci update, hangar import note) into main by pull request.
+Requirement IDs: R-GEN-01.
+
+```text
+Merge redesign/v1 to main
+```
