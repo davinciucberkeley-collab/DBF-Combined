@@ -32,8 +32,8 @@
 its O4 resize (D-217). Re-sit (AM-009, D-219): concept A continues as **O4b** (9x4.5 props, Kakute
 H743-Wing FC (Lua spin cap dropped, D-256), 4S 2,800 mAh pack, glass wing skin, mass recovery; predicted 1.64 kg at D-219, now 1.918 kg EST (CAD 1,675 g, D-262) with SunnySky X2216
 880KV motors (D-227) and the FC 75 mm left of centre (D-239/D-240); mass gate missed, physics checks govern; 13 proof claims
-FAIL (run_all, 2026-11-30: the 12 of D-237, bench / tap tests and the mass gate, + cruise time 194.2 s vs 201.6 s after the D-262 audit fixes, team decision open); elevon pitch use 0.59 of the 0.60 line after D-255 (pack aft,
-cruise 18 m/s, roll-rate cap 45 deg/s, TCONST 0.9; roll / gust requirement re-derived, D-254), and 1.3 Vs 17.9 m/s at 1.918 kg under the 18 m/s cruise, both thin, TP-11 decides); D-262 (AM-070 audit fixes): battery current through the FC sensor, XT90, 8 V servo rail, Q_M_SPIN_MAX 0.94, ETFE phase leads, NP 38.2 mm; landing stroke passes (17.2 mm) only inside
+FAIL (run_all, 2026-11-30: the 12 of D-237, bench / tap tests and the mass gate, + cruise time 194.2 s vs 201.6 s after the D-262 audit fixes, carried as flight item TP-20, D-263); elevon pitch use 0.43 of the 0.60 line at 1.918 kg (AM-077 re-run, D-264; fix of D-255: pack aft,
+cruise 18 m/s, roll-rate cap 45 deg/s, TCONST 0.9; roll / gust requirement re-derived, D-254); 1.3 Vs 17.9 m/s at 1.918 kg under the 18 m/s cruise is thin, TP-11 decides; D-262 (AM-070 audit fixes): battery current through the FC sensor, XT90, 8 V servo rail, Q_M_SPIN_MAX 0.94, ETFE phase leads, NP 38.2 mm; landing stroke passes (17.53 mm at zeta 0.05, 19.91 mm at 0.02, AM-077) only inside
 the foam region Fp 37.5-39.0 N, zeta 0.02-0.05 (D-243, TP-3); BOM $1,997.94 of $2,000 (D-262, margin $2.06); Order 1 $953.76 for approval 1-4 Dec (T-093, D-262); no fabrication before Jacobs reopens (AM-037), go/no-go Fri 2027-01-29 (D-248, slack +2 d)).
 
 **History (superseded by the O4b status above): configuration changed 2026-11-14 (D-182, J6 board, `redesign/review/QP-1/BOARD.md`):**

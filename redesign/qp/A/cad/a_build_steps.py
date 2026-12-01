@@ -61,8 +61,8 @@ def step(**kw):
 
 # ============================================================ STAGE 1: wing core and spar
 step(id='A1', title='Wing core on the bench',
-     line='Machine the S5010 core (245 x 900 mm) on the Jacobs ShopBot CNC router in two halves split at the spar bore, with every pocket and groove; bond the halves; tape both skins.',
-     tools='Jacobs ShopBot PRSalpha CNC router, 1/2 in ball-nose and 1/4 in flat end mills (EST), 6 mm registration pins, S5010 gauge (laser), knife, 48 mm tape',
+     line='ShopBot the S5010 core (245 x 900 mm) in two halves; bond; CF bulkheads in; wet-lay the glass skin.',
+     tools='ShopBot CNC + end mills, S5010 gauge, glass cloth, epoxy, nitrile gloves, squeegee',
      check='Core straight within 1 mm, no twist (EST); weigh: CAD 100.1 g with skin tape',
      min=600, cure='',
      need=['XPS foam (BOM R01): two slabs at least 960 x 280 x 15 mm (EST: each half is about 12 mm thick plus a skim cut); packing tape for the skin (R01 line, "tape, glue"); foam-safe epoxy for the split line (R05); gauge material: 3 mm ply from the Jacobs laser cutter (EST)',
@@ -81,7 +81,7 @@ step(id='A1', title='Wing core on the bench',
              'Laser-cut S5010 gauge at three stations: thickness within 0.3 mm of the S5010 (EST tolerance); log the real trailing-edge thickness and the split-line step (sand flush).',
              'Dry-fit the 12 mm spar tube through the bore before taping: it must slide without force. The CAD bore equals the tube OD (12.0 mm); a real foam bore needs a small oversize for the epoxy (EST 0.2 mm): cut a test bore in a scrap first.',
              'Weigh the taped core: CAD 100.1 g (MASS-GATE wing group 191 g EST, D-185). Write the number down; every later step is compared with the CAD mass.'],
-     safety=['ShopBot: Jacobs training first, dust collection on, eye and ear protection; never reach in while the spindle turns.'],
+     safety=['ShopBot: Jacobs training first, dust collection on, eye and ear protection; never reach in while the spindle turns.', 'Glass wet lay-up: nitrile gloves, ventilation, mask when cutting cloth or sanding.'],
      fab=dict(kind='core', pid='WNG-001', text='CNC  ShopBot, S5010 in two halves split at the spar bore, XPS 25 kg/m3, 900 x 245 mm; pockets machined; halves bonded'),
      callouts=[('WNG-001', 'Core: XPS, S5010, chord 245 mm, span 900 mm'),
                (('pt', (0.060, 0.45, 0.0), 'right'), 'Spar bore 12 mm at x 60 mm'),
@@ -149,18 +149,18 @@ step(id='A5', title='Left plugs in the spar',
 
 # ============================================================ STAGE 2: cage unit
 step(id='B0a', title='Cut the cage tubes (bench)',
-     line='Cut two 552.4 mm arm tubes, one 120 mm bridge and two 291.2 mm struts; sand every end square.',
+     line='Cut two 552.4 mm arm tubes, one 114.5 mm bridge and two 291.2 mm struts; sand every end square.',
      tools='tube cutter or hacksaw, sanding block, caliper, steel rule',
-     check='Arm tubes 552.4 mm +-0.5 (30.6 g each); bridge 120 mm (9.0 g); struts 291.2 mm; ends square',
+     check='Arm tubes 552.4 mm +-0.5 (30.6 g each); bridge 114.5 mm (8.6 g); struts 291.2 mm; ends square',
      min=30,
      need=['2 x 12x10 tubes of BOM R08 for the arm tubes (one per 1 m tube; the bridge comes from the 16x14 fin-tube offcut, D-206); 2 x 8x6 struts (CF tube 8x6, T-077 p7 / D-225 resize; BOM line, availability and price -: R10 6x4.5 no longer fits); 14x12 tube (R09) for the 4 doublers and 3 mm carbon rod (R14, price not found) for the 5 pins'],
-     make=['Arm tubes A and B: cut 2 x 552.4 mm (CAD `2 x R_M`; each runs motor cup to motor cup through the hub; 30.6 g each, CALC). Bridge: cut 120 mm (CAD `BR_X1 - BR_X0`, 9.0 g); sand a 0.8 mm x 45 deg chamfer on the outside of the end that goes into the hub, so it seats on the cone in the bore floor (D-207, hub FEA run d209).',
+     make=['Arm tubes A and B: cut 2 x 552.4 mm (CAD `2 x R_M`; each runs motor cup to motor cup through the hub; 30.6 g each, CALC). Bridge: cut 114.5 mm (CAD `BR_X1 - BR_X0` = 51.5 - (-63.0) mm, 8.6 g); sand a 0.8 mm x 45 deg chamfer on the outside of the end that goes into the hub, so it seats on the cone in the bore floor (D-207, hub FEA run d209).',
            'Doublers: cut 4 x 21 mm from the 14x12 tube (1.4 g each). Pins: cut 4 x 15-16 mm and 1 x 29 mm from the 3 mm rod (0.17-0.33 g). Struts: cut 2 x 291.2 mm (CAD).',
            'Sand all cut ends wet or with a vacuum (carbon dust). Check each end with a square.'],
      checks=['Weigh the two arm tubes: 61.2 g (CALC from 1.6 g/cm3, EST).', 'Slide a doubler over a scrap piece of arm tube: it must slide by hand (bore 12.2 mm nominal; measure on arrival, EST).'],
      safety=['Carbon dust: mask, wet sanding.'],
-     fab=dict(kind='tube', pid='CGE-002-A', text='CUT  2 arm tubes 552.4 mm, bridge 117.5 mm, 4 doublers 21 mm, 5 pins, 2 struts 291 mm', dims=[('CGE-002-A', 'cut 552.4 mm'), ('CGE-004', 'cut 108 mm')]),
-     callouts=[('CGE-002-A', 'Arm tube: one 552.4 mm tube per diagonal, 30.6 g'), ('CGE-004', 'Bridge: 120 mm, 9.0 g, chamfered end')])
+     fab=dict(kind='tube', pid='CGE-002-A', text='CUT  2 arm tubes 552.4 mm, bridge 114.5 mm, 4 doublers 21 mm, 5 pins, 2 struts 291 mm', dims=[('CGE-002-A', 'cut 552.4 mm'), ('CGE-004', 'cut 114.5 mm')]),
+     callouts=[('CGE-002-A', 'Arm tube: one 552.4 mm tube per diagonal, 30.6 g'), ('CGE-004', 'Bridge: 114.5 mm, 8.6 g, chamfered end')])
 
 step(id='B0b', title='Machine the hub',
      line='Machine the hub from 6061-T6 bar (D-220 / D-221, mass from the CAD in PARTS: drawn solid, no pockets); stand it on the bench, aft face down. A PLA print of CGE-001.stl is the fit check first (T-080).',
@@ -225,7 +225,7 @@ for _k, (_st, _tb, _s) in enumerate((('UR', 'A', 'UR'), ('LL', 'A', 'LL'), ('LR'
 
 step(id='B0h', title='Bridge into the boss',
      line='Push the bridge forward into the hub bore from aft until its chamfered end meets the conical floor; bond.',
-     tools='epoxy, wipes', check='Bridge end seated on the bore floor cone; 120 mm tube, 9.0 g', min=15, cure='24 h epoxy cure',
+     tools='epoxy, wipes', check='Bridge end seated on the bore floor cone; 114.5 mm tube, 8.6 g', min=15, cure='24 h epoxy cure',
      fit=['Coat the first 9 mm of the bridge (the bore depth), push it in from aft until it stops. The tube end is chamfered 0.8 mm x 45 deg to match the cone in the bore floor.'],
      fab=dict(kind='fit', pid='CGE-004', text='FIT  bridge into the hub bore, epoxy'),
      callouts=[('CGE-004', 'Bridge: bonded 9 mm in the hub, seated on the floor')])
@@ -532,6 +532,7 @@ step(id='D0', title='Thread the servo leads',
      tools='fish wire, tape',
      check='Free end out of the slit at x 64 mm: right lead at y +24 mm, left lead at y -80 mm (CAD, T-092)',
      min=30,
+     card_safety='Set the Kakute Vx jumper to 8 V and check it with the meter BEFORE any servo is plugged in or soldered',
      safety=['Before any servo is plugged in or its lead soldered to the FC (E3b): cut / bridge the Kakute Vx jumper pad to the 8 V position (the board offers 6 V default or 8 V by jumper, 6 A continuous; there is no 7.2 V setting: docs.holybro.com kakute-h743-wing overview, read 2026-11-29). The linkage loads are computed for the ES3054HV at 8 V (stall 0.440 N m, EST). Measure the Vx pad with a multimeter before the first servo is plugged in.'],
      fit=['Feed each servo 3-wire lead from the pocket along its foam groove (3 mm under the upper skin, aft of the spar) to its slit at x 64 mm (right lead y +24 mm; left lead y -80 mm, between the FC bosses, T-092 / D-239). Free end stays out for the FC pads (E3b); the right lead is about 75 mm longer than before (route 347 mm to the pad, CAD): if the stock lead is shorter, add the 3-wire extension in E3b.'],
      checks=['Lead routed to the CAD lengths (E-HRN-07 about 347 mm, E-HRN-08 about 198 mm from the pad to the boot, T-092); wire inside the groove, nothing under the skin tape.'],
@@ -659,7 +660,7 @@ step(id='E3d', title='Pitot lines',
 
 step(id='E3b', title='Solder the signal wiring',
      line='Solder the ESC signal ribbon, servo leads, RX, GPS and airspeed leads to the FC.',
-     tools='soldering station (Jacobs EL), heat-shrink, multimeter',
+     tools='soldering station (Jacobs EL), solder, flux, strippers, helping hands, heat-shrink, meter',
      check='Continuity on every joint; no short to neighbour pads',
      min=120, cure='',
      need=['Jacobs Electronics Lab soldering station + multimeter + extraction'],
@@ -696,14 +697,15 @@ step(id='E4p', title='Re-terminate the packs to XT90',
      fit=['Do this on the bench before the first power-up, with the pack on a non-conductive mat, away from the aircraft. Work on ONE lead at a time: cut the first lead (the red one) with the side cutters, cover the cut end of the pack side with heat-shrink or tape at once, and only then touch the second lead; never let the two cut ends touch and never bridge them with a tool. The W10 male comes on a 10 cm 12 AWG pigtail: cut its red pigtail lead to 25 mm, strip 8 mm of it and of the red pack lead, slide 6 mm heat-shrink on, lay the two strands side by side and solder (lap splice), shrink; then repeat for the black lead (the cup joints of the pigtail are left as the factory made them). Splice mass about 3.4 g per pack incl. the heavier XT90 (EST, PWR-001). The RDQ pack lead gauge is "-" (page not readable). Do both packs the same way.'],
      checks=['With a multimeter on the XT90 male: red lead on the + side of the connector, black on the - side (the longer pin side and the moulded + mark: check the connector, EST), pack voltage 3.8 V per cell storage (EST); polarity matches the aircraft XT90 female before the first plug-in.'],
      safety=['A shorted LiPo can start a fire: one lead at a time, cut ends insulated before the second cut, pack on a fireproof mat, a LiPo bag within reach.'],
+     chip=dict(kind='bench', text='Away from the aircraft, pack on the LiPo mat: cut ONE lead, insulate it, solder it; then the other'),
      callouts=[('PWR-001', 'Pack RDQ 2800 mAh 4S: XT60 cut off, XT90 male soldered on (AM-071 M-1)')])
 
 step(id='E4a', title='XT90 female',
-     line='Plug the XT90 female with its tail onto the pack lead XT90 male; tape it on the skin.',
-     tools='soldering (tail to FC after), heat-shrink', check='Polarity: red to +, black to -',
+     line='Dry-fit the XT90 female on the pack XT90 male to set the tail route; tape it; UNPLUG it again.',
+     tools='multimeter, foam tape, cable ties', check='Polarity: red to +, black to -; pack unplugged when done',
      min=20,
      need=['XT90 female pigtail with 12 AWG tail (BOM W10); 12 AWG silicone wire for the two battery pairs (BOM W10 pigtails and W11 12 AWG, about 0.65 m of conductor in all: CAD lengths in HRN-001, EST); pack lead extension: 2 x about 50 mm of 12 AWG silicone with 2 solder splices and 3 mm heat-shrink. The drawn exposed run E-HRN-13 is about 133 mm per strand (wire_inventory.json) and the RDQ pack lead is 80 mm, so about 50 mm per strand is added (EST, to allow for the splice overlap)'],
-     fit=['Plug the XT90 female on the pack lead XT90 male from aft (15 mm each half, EST); the XT90 pair stays outboard of the pack end (y 53-74 mm, EST) so you can unplug it in the field; foam-tape it to the skin and tie it (CAD edge E-HRN-21). The aircraft tail (12 AWG pair E-HRN-12) is soldered to the FC BAT-IN and GND pads in E6, then the 12 AWG pair E-HRN-15 from the FC BAT-OUT and GND pads to the ESC battery pads.'],
+     fit=['Dry-fit only (AM-078 C-2): the pack stays UNPLUGGED until the first power-up after E6 and E7. Plug the XT90 female on the pack lead XT90 male from aft (15 mm each half, EST); the XT90 pair stays outboard of the pack end (y 53-74 mm, EST) so you can unplug it in the field; foam-tape it to the skin and tie it (CAD edge E-HRN-21). The aircraft tail (12 AWG pair E-HRN-12) is soldered to the FC BAT-IN and GND pads in E6, then the 12 AWG pair E-HRN-15 from the FC BAT-OUT and GND pads to the ESC battery pads.'],
      checks=['Check polarity with a multimeter: pack + to the FC BAT-IN pad (the wire to the BAT-IN pad is red), and from BAT-OUT to the ESC BAT +.'],
      callouts=[('HRN-002', 'XT90 female + 12 AWG tail')])
 
@@ -716,21 +718,21 @@ step(id='E4b', title='Pack leads and balance lead',
 
 step(id='E5', title='Pack straps',
      line='Pass each of the two straps round the tray plate and over the pack and close the buckle.',
-     tools='none', check='Pack does not move when you shake the aircraft', min=10,
+     tools='two pack straps (W08), hands only', check='Pack does not move when you shake the aircraft; XT90 still unplugged', min=10,
      fit=['Two 20 x 300 mm straps (BOM W08, qty 2; each loop is about 244 mm, EST) at y +-35 mm, i.e. outboard of the hub collar (y +-12): over the pack top (over the balance lead), round the tray plate front edge at the hub aft face, under the tray plate, round the plate aft end and back up behind the pack. Buckle each over the pack. The CAD thickness 1.6 mm is EST. The bridge tube is NOT enclosed any more (D-224 rung 3a).'],
      checks=['Both straps tight: pack does not move.'],
      callouts=[('PWR-002', 'Pack straps 20 x 300 mm (2)')])
 
 step(id='E6', title='Solder phase leads and battery path',
      line='Solder the tail to FC BAT-IN, FC BAT-OUT to the ESC, and the 12 phase leads; heat-shrink.',
-     tools='soldering station (Jacobs EL), heat-shrink, multimeter',
-     check='Continuity pad to motor winding; no short between phases; props OFF', min=150,
+     tools='soldering station (Jacobs EL), solder, flux, wire strippers, helping hands, heat-shrink, multimeter',
+     check='Continuity pad to motor winding; no short between phases; pack UNPLUGGED', min=150,
      fit=['LAY: (1) the aircraft XT90 tail (12 AWG pair E-HRN-12) to the FC BAT-IN (red) and GND (black) pads on the inboard edge of the Kakute (the battery current must pass through the FC current sensor: the FC is powered from BAT-IN, not from the ESC); (2) a 12 AWG pair E-HRN-15 from the FC BAT-OUT (red) and GND (black) pads to the ESC battery pads; both pairs run under the cover, over the ESC and the right servo lead, as drawn; (3) the 12 phase leads (free ends from B0 / B2c) to the ESC motor pads; heat-shrink every joint. The ESC signal lead to the FC has 5 conductors (no VBAT).'],
-     checks=['Continuity each phase to the winding; no short.', 'First power-up: props OFF, pack plugged for the first time.'],
-     safety=['Pack stays unplugged until every joint is checked.'],
+     checks=['Continuity each phase to the winding; no short.', 'No power-up yet: the first power-up is after E7, props removed.'],
+     safety=['Pack XT90 UNPLUGGED (left apart since E4a) while soldering and until every joint is checked; soldering only in the Electronics Lab with fume extraction.'],
      fab=dict(kind='solder', pid='PRP-003', text='SOLDER  tail to FC BAT-IN, FC BAT-OUT to ESC, 12 phase leads'),
      callouts=[('E-HRN-12', 'Battery tail to FC BAT-IN / GND'), ('E-HRN-15', 'FC BAT-OUT / GND to ESC BAT pads'), ('E-HRN-02', 'Phase leads to motor pads')],
-     hold=True, cp=['Continuity each phase; no short between phases.', 'Props OFF for every power-up.'])
+     hold=True, cp=['Continuity each phase; no short between phases.', 'Pack stays unplugged; no power-up yet.'])
 
 step(id='E7', title='Bay cover',
      line='Print the bay cover; lower it over the FC (annex on the left) and the ESC; foam tape and two ties.',
@@ -738,9 +740,10 @@ step(id='E7', title='Bay cover',
      need=['PETG (R03). Print file: AVN-008.stl (qp/A/drawings/out/stl/)'],
      make=['AVN-008: 0.5 mm hood (D-221: vacuum-formed over a printed buck; part-4 text said 0.6 mm printed), x 22.5-114.5 mm, |y| <= 26.5 mm, roof 45 mm over the FC up to x 72 and 32.5 mm over the ESC, plus the FC annex on the -y side (T-092, D-239: x 22.5-72.2 mm, y -26.5 to -99.0 mm, roof 45 mm like the cover, over the FC at y -75 mm and the leads that cross to the main cover) and the RX hood annex on the -y side (x 84.5-111.5 mm, y -26.5 to -53.7 mm, roof 8 mm over the RX pad plane; T-022 Q4); the walls stand on the skin (no plate, T-077 p5).'],
      fit=['Lower the cover (40 mm) onto the skin, with the RX hood over the receiver; the GPS lead, the battery tail and the two taped antennas drop into the bottom-open slots in the walls (the RX and I2C leads are already inside); tape and tie.'],
-     checks=['Final weigh-in: gate 1.47 kg (D-190); CG 19-26 mm aft of the LE.'],
+     checks=['Final weigh-in: record the mass; the 1.47 kg gate (D-190) is already missed on paper (1.918 kg EST, D-262): the physics checks govern, so a reading near 1.92 kg is expected; CG 19-25.5 mm aft of the LE (D-262, hard aft limit 25.9 mm).', 'First power-up: REMOVE ALL FOUR PROPS, then plug the pack XT90 for the first time; props stay off for every bench power-up.'],
+     safety=['Props OFF before the pack is plugged in (first power-up); LiPo on the fire mat, bag within reach.'],
      fab=dict(kind='print', pid='AVN-008', orient='roof up, open side down (EST)', text='PRINT  PETG  AVN-008.stl (qp/A/drawings/out/stl/)'),
      callouts=[('AVN-008', 'Bay cover with FC annex and RX hood: PETG, 14.6 g (T-092)')],
-     hold=True, cp=['Weigh-in: gate 1.47 kg.', 'CG 19-26 mm aft of the leading edge.'])
+     hold=True, cp=['Weigh-in: record it (1.918 kg EST; 1.47 kg gate missed, D-262).', 'CG 19-25.5 mm aft of the leading edge.', 'Props OFF, then plug the pack: first power-up.'])
 
 BY_ID = {s['id']: s for s in S}

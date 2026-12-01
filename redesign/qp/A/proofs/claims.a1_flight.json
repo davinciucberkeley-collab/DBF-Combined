@@ -1748,10 +1748,10 @@
     "v": "P:sim.cn_beta"
    },
    "outputs": {
-    "v": 0.209
+    "v": 0.208
    },
    "input_values": {
-    "v": 0.209
+    "v": 0.208
    }
   },
   {
@@ -1774,7 +1774,7 @@
     "WNG-001"
    ],
    "how": "First cruise sorties: rudderless sideslip is not commanded on a flying wing; read the yaw response to the TP-19 roll doublets (Dutch roll period about 0.67 s, damping 0.15 EST) from the IMU log.",
-   "value": 0.209
+   "value": 0.208
   },
   {
    "id": "CALC-A-TIPOVER-READ",
@@ -1905,10 +1905,10 @@
     "v": "P:sim.pitch_use_15_worst"
    },
    "outputs": {
-    "v": 0.59
+    "v": 0.43
    },
    "input_values": {
-    "v": 0.59
+    "v": 0.43
    }
   },
   {
@@ -1930,7 +1930,7 @@
     "WNG-006-L"
    ],
    "how": "D-245: the standing line is 0.60 of 15 deg (SITL-FLIGHT.md l.25), worst C3 case 0.651 (0.554 / 0.571 / 0.651 / 0.605, AR-017) against 0.60, so FAIL, open pending the reserve derivation (D-251); the old 0.69-0.79 was the T-097 baseline (AR-015) before C3 controls (AR-010 item 5). Fix path is the ladder from rung 1 (controls: lower the entry pitch-rate demand), then a SITL rerun; a 20 deg basis is not used (no A-specific roll / gust reserve derivation; review round 10 98-4). First transition flight logs the elevon commands.",
-   "value": 0.59
+   "value": 0.43
   }
  ]
 }

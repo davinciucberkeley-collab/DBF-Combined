@@ -8,7 +8,7 @@
  "engine": "CYCLES",
  "device": "GPU",
  "samples": 64,
- "render_s": 19.37,
+ "render_s": 19.04,
  "explode": 0.0,
  "camera": {
   "preset": "closeup",
@@ -565,13 +565,13 @@
   {
    "id": "PWR-001",
    "role": "ghost",
-   "name": "Pack RDQ Series 2800 mAh 4S 100C XT60 (107 x 33 x 46 mm, 270 g, T-077)",
+   "name": "Pack RDQ Series 2800 mAh 4S 100C, XT60 as sold re-terminated to XT90 male (107 x 33 x 46 mm, 270 g, T-077; the XT90 male swap mass is not added: EST < 1 g)",
    "status": "MODELLED",
    "mass_g": 270.0,
    "subsystem": "power",
    "bbox_px": [
     656,
-    311,
+    310,
     843,
     476
    ]
@@ -684,8 +684,8 @@
   "E-HRN-10",
   "E-HRN-11",
   "E-HRN-12",
-  "E-HRN-13",
   "E-HRN-14",
+  "E-HRN-15",
   "FIN-001-L",
   "FIN-001-R",
   "FIN-002-L",

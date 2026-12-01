@@ -748,3 +748,19 @@ Requirement IDs: R-REPO-08.
 ```text
 Yes, merge to main
 ```
+
+## AM-077 — 2026-11-30 — Re-run all simulations and the build films
+Relation: approves the sim round deferred under the no-sims-until-final rule: re-run the flight / landing / hover-wind / lateral-directional cases on the D-262 aircraft (1.918 kg, NP 38.2 mm, CG 22.73 mm, Rm 0.106, spin cap 0.94) and re-render the build film (and the renders that show the harness).
+Requirement IDs: R-PHY-10, R-PHY-06, R-VID-02, R-VID-03.
+
+```text
+Rerun all the simulations and build films
+```
+
+## AM-078 — 2026-11-30 — Independent audit of the build film
+Relation: after the AM-077 re-render, a fresh agent (reviewer role) audits the concept A build film: every build step shown, each shown state passes the physics / collision gates, easy to follow for students, correct tools and steps shown.
+Requirement IDs: R-VID-02, R-VID-03.
+
+```text
+Also, have an agent audit the build film to make sure every step is shown, would pass a physics/collisions simulator, and is easy to follow for students and shows the appropriate tools/steps
+```

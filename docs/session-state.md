@@ -12,6 +12,12 @@ the ledger and the spec are.
 7. This file. 8. Active task + unfinished deps. 9. Compare plan vs requirements (`python -I tools/ledger_audit.py`).
 10. Note any lost/changed instruction under "Reconciliation" below. 11. Resume "Next action".
 
+## CHECKPOINT — 2026-11-30 evening (AM-001..AM-078 in force; supersedes the checkpoints below)
+
+- AM-077 done: all sims re-run on the D-262 aircraft (pitch use 0.43, landing 17.53 / 19.91 mm, hover peak 0.783, all PASS), stills and How-it-flies re-rendered.
+- AM-078 done (T-107 VERIFIED COMPLETE, D-264): reviewer audit of the build film (2 critical, 6 major, 6 minor) fixed; film re-rendered (19.1 min, 67 steps); GLB re-exported with E-HRN-13, collide_glb_a PASS; pose check 0 problems.
+- Open: commit + push redesign/v1 (this checkpoint's work); PR to main only if Dillon asks; Order 1 approval 1-4 Dec ($953.76, T-093); 13 FAIL claims as before (12 of D-237 + cruise TP-20).
+
 ## (2026-11-30: T-106 VERIFIED COMPLETE; D-262 pushed; AM-075 / D-263 cruise shortfall carried as flight item TP-20; remaining from the list below: steps 6 (tell Dillon Order 1 figures: done in chat) and 7 (SITL re-run + film re-render, need Dillon's OK). AM-074: pause cancelled, run resumed 2026-11-30 03:00; steps 1-2 done: a_assembly 67 steps clean, run_all 13 fails, mass 1.918 kg, cruise 194.2 s) PAUSE CHECKPOINT — 2026-11-30 02:00 (Dillon: "reach a good stopping point for later resumption", AM-073; AM-001..AM-073 in force; supersedes the 2026-11-24 checkpoint below, whose steps 1-3 are done: videos, GLB colour, PR #2 merged into main 2026-11-25)
 
 **Active task T-106 (IN PROGRESS):** AM-070 Fable audit (docs/audits/2026-11-29-fable-design-audit.md: 1 critical, 9 major, 7 minor) and the AM-071 / AM-072 fixes, recorded as CHANGE-LOG **D-262**. Done and checked: model / params / claims / BOM edits (D-262 lists every one), harness + linkage CAD (redesign/qp/A/mechanism/out/AM071_harness.md), collide_a PASS, collide_glb_a PASS 0/0/0 (GLB re-exported, ?v=20261130 in replay.js / viewer.js), build guide regenerated (67 steps incl. new E4p pack re-termination), assembly plan updated (E4p, E-HRN-15 in E6). Independent review: docs/audits/2026-11-30-review-AM071.md (its blocking N-1, N-2, N-3, N-5, N-6 fixed; N-4 = tell Dillon the new Order 1 / budget figures; N-7 = SITL not re-run).
