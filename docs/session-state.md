@@ -31,8 +31,10 @@ design/concept-a-reborn/concept-a-reborn-import-dbf-combined, PR #15): motor max
 **Running at pause:** background chain `qp/A/mechanism/out/AM084_data/chain_am084.sh` (a_assembly -> cad_mass -> GLB export -> compress ->
 collide_glb_a -> exposed_wire_table), log `AM084_data/chain.log` (ends CHAINDONE). If it did not finish, re-run that script.
 
+**Chain finished 2026-12-01 01:0x:** a_assembly PASS (67 steps, 129 of 129 parts, 0 blocked, 2,039 s); cad_mass unchanged (1,674.7 g, CG 22.73 / -3.28 mm); GLB exported and compressed (site/assets, site/data, not committed yet); wire table 0.583 strand-m; **collide_glb_a FAIL: 1 real clash**, the airspeed I2C lead E-HRN-11 strand 0.31 mm into the restored core WNG-001 at (80.0, -24.7, 5.8) mm (its window drop / groove; hidden while the core was missing).
+
 **Next actions on resume, in order:**
-1. Read `AM084_data/chain.log` and its per-step logs; a_assembly 67 steps / 129 parts / 0 blocked and collide_glb_a PASS required.
+1. Fix the E-HRN-11 clash (enlarge the core cut where the airspeed lead drops at x 80, y -24.7 mm, or move that waypoint), re-run collide_a and collide_glb_a (re-export the GLB first); both PASS required.
 2. Rebuild the STEPs (tools/davinci_export_meshes.py -> davinci_step_build.py -> blender_decimate_whole.py 0.25/400 and 1.0/1e8 ->
    mesh_to_step.py) into `qp/A/cad/step/` (update README numbers); re-upload to DaVinci (davinci_geometry_a.py, new branch for the sha).
 3. Hangar: re-extract + `plane import dbf` (concept-a-reborn, overwrite), re-apply the CHANGELOG.yaml edits (description, 4 x
