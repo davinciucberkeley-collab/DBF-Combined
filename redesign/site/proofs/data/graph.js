@@ -2,7 +2,7 @@
 window.PROOF_GRAPH = {
  "schema": "proofs/1",
  "meta": {
-  "generated": "2026-12-02 02:14 UTC",
+  "generated": "2026-12-02 02:26 UTC",
   "dataset": "concept-a",
   "ok": false,
   "errors": [
@@ -863,7 +863,7 @@ window.PROOF_GRAPH = {
    "id": "A-P4",
    "type": "requirement",
    "title": "CG band, static margin, lateral CG",
-   "text": "CG 19-26 mm aft of LE (D-195; was 20-26; hard aft 28.5 mm), static margin >= 5 % chord, lateral CG <= 5 mm, pack trim +-10 mm",
+   "text": "CG 19-31.35 mm aft of LE (D-265; was 19-26 / hard aft 28.5 mm, D-195), hard aft 31.75 mm, static margin >= 5 % chord, lateral CG <= 5 mm, pack trim 6 mm forward / 29 mm aft (D-267)",
    "ref": "qp/A/REQUIREMENTS-A.md#a-p4",
    "defined_in": "redesign/qp/A/proofs/claims.a0_base.json",
    "reasons": [
@@ -1244,7 +1244,7 @@ window.PROOF_GRAPH = {
     "CL-A-CG-LATERAL"
    ],
    "state": "planned",
-   "procedure": "Measure CG and NP on the built aircraft; trim the pack +-10 mm in the tray slots; CG 20-26 mm, SM >= 5 %",
+   "procedure": "Measure CG and NP on the built aircraft; trim the pack 6 mm forward to 29 mm aft in the tray (D-267); CG 19-31.35 mm, SM >= 5 %",
    "defined_in": "redesign/qp/A/proofs/claims.a0_base.json",
    "status": "PROPOSED",
    "importance": 4

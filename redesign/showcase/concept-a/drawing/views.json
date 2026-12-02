@@ -674,7 +674,7 @@
       586.6,
       171.8,
       743.4,
-      247.7
+      274.3
      ],
      "subsystem": "cage",
      "name": "Pack tray R1 (T-077: 1.2 mm windowed plate on a 2.0 mm root pad + ribs, 2.0 mm end walls with windows, two 40 x 2.0 mm tabs per lip; mass = drawn solid volume x 1.27, T-067 basis M applied by printed_mass.json when present)"
@@ -893,11 +893,11 @@
      "bbox_px": [
       590.1,
       183.7,
-      764.7,
-      362.2
+      768.5,
+      358.0
      ],
      "subsystem": "power",
-     "name": "Pack RDQ Series 2800 mAh 4S 100C XT60 (107 x 33 x 46 mm, 270 g, T-077)"
+     "name": "Pack RDQ Series 2800 mAh 4S 100C, XT60 as sold re-terminated to XT90 male (107 x 33 x 46 mm, 270 g, T-077; the XT90 male swap mass is not added: EST < 1 g)"
     },
     "PWR-003": {
      "bbox_px": [
@@ -914,7 +914,7 @@
       602.0,
       169.2,
       728.0,
-      250.4
+      277.0
      ],
      "subsystem": "power",
      "name": "Pack straps x2: 20 mm webbing with buckle, each about 244 mm (inner loop 214 mm + 30 mm overlap, EST), at y +-35 mm, each a closed loop round the tray plate (front and aft edges) and the pack; BOM W08 STRIX 20 x 300 mm covers each loop (second strap price \"-\"); mass scaled 5.5 g x length / 300 mm per strap, EST (11 g if both are used uncut)"
@@ -1067,7 +1067,7 @@
       446.4
      ],
      "subsystem": "mechanisms",
-     "name": "Z-bend keeper (R), printed PETG: 1.5 mm spacer + 0.8 mm bridge over the Z-bend, clamped under the arm screw (D-212 rev 3; mass CALC)"
+     "name": "Z-bend keeper (R), printed PETG: 1.5 mm spacer + 1.0 mm bridge (AM-071 M-2) over the Z-bend, clamped under the arm screw (D-212 rev 3; mass CALC)"
     },
     "HWC-002-R": {
      "bbox_px": [
@@ -1082,7 +1082,7 @@
     "MEC-004-R": {
      "bbox_px": [
       931.7,
-      501.6,
+      501.2,
       934.5,
       581.7
      ],
@@ -1137,7 +1137,7 @@
       446.4
      ],
      "subsystem": "mechanisms",
-     "name": "Z-bend keeper (L), printed PETG: 1.5 mm spacer + 0.8 mm bridge over the Z-bend, clamped under the arm screw (D-212 rev 3; mass CALC)"
+     "name": "Z-bend keeper (L), printed PETG: 1.5 mm spacer + 1.0 mm bridge (AM-071 M-2) over the Z-bend, clamped under the arm screw (D-212 rev 3; mass CALC)"
     },
     "HWC-002-L": {
      "bbox_px": [
@@ -1152,7 +1152,7 @@
     "MEC-004-L": {
      "bbox_px": [
       395.5,
-      501.6,
+      501.2,
       398.3,
       581.7
      ],
@@ -1261,13 +1261,13 @@
     },
     "HRN-002": {
      "bbox_px": [
-      743.1,
-      362.2,
-      764.7,
-      380.8
+      739.3,
+      358.0,
+      768.5,
+      381.3
      ],
      "subsystem": "harness",
-     "name": "XT60 female + 14 AWG tail to the ESC (modelled)"
+     "name": "XT90 female + 12 AWG tail (modelled housing; the tail wire mass is in HRN-001, AM-071)"
     }
    }
   },
@@ -2134,7 +2134,7 @@
     "PRP-003": {
      "bbox_px": [
       640.5,
-      328.2,
+      328.0,
       689.5,
       341.6
      ],
@@ -2143,13 +2143,13 @@
     },
     "PWR-001": {
      "bbox_px": [
-      565.3,
+      561.5,
       273.9,
       739.9,
       348.4
      ],
      "subsystem": "power",
-     "name": "Pack RDQ Series 2800 mAh 4S 100C XT60 (107 x 33 x 46 mm, 270 g, T-077)"
+     "name": "Pack RDQ Series 2800 mAh 4S 100C, XT60 as sold re-terminated to XT90 male (107 x 33 x 46 mm, 270 g, T-077; the XT90 male swap mass is not added: EST < 1 g)"
     },
     "PWR-003": {
      "bbox_px": [
@@ -2194,7 +2194,7 @@
     "AVN-002": {
      "bbox_px": [
       738.5,
-      331.3,
+      328.5,
       801.5,
       337.4
      ],
@@ -2314,19 +2314,19 @@
     "MEC-008-R": {
      "bbox_px": [
       382.2,
-      345.6,
+      345.3,
       399.1,
       348.8
      ],
      "subsystem": "mechanisms",
-     "name": "Z-bend keeper (R), printed PETG: 1.5 mm spacer + 0.8 mm bridge over the Z-bend, clamped under the arm screw (D-212 rev 3; mass CALC)"
+     "name": "Z-bend keeper (R), printed PETG: 1.5 mm spacer + 1.0 mm bridge (AM-071 M-2) over the Z-bend, clamped under the arm screw (D-212 rev 3; mass CALC)"
     },
     "HWC-002-R": {
      "bbox_px": [
       382.3,
-      343.4,
+      343.1,
       387.7,
-      356.8
+      356.5
      ],
      "subsystem": "mechanisms",
      "name": "Servo arm screw M2 x 8 pan (R)"
@@ -2334,7 +2334,7 @@
     "MEC-004-R": {
      "bbox_px": [
       395.5,
-      344.7,
+      344.3,
       398.3,
       372.2
      ],
@@ -2384,19 +2384,19 @@
     "MEC-008-L": {
      "bbox_px": [
       930.9,
-      345.6,
+      345.3,
       947.8,
       348.8
      ],
      "subsystem": "mechanisms",
-     "name": "Z-bend keeper (L), printed PETG: 1.5 mm spacer + 0.8 mm bridge over the Z-bend, clamped under the arm screw (D-212 rev 3; mass CALC)"
+     "name": "Z-bend keeper (L), printed PETG: 1.5 mm spacer + 1.0 mm bridge (AM-071 M-2) over the Z-bend, clamped under the arm screw (D-212 rev 3; mass CALC)"
     },
     "HWC-002-L": {
      "bbox_px": [
       942.3,
-      343.4,
+      343.1,
       947.7,
-      356.8
+      356.5
      ],
      "subsystem": "mechanisms",
      "name": "Servo arm screw M2 x 8 pan (L)"
@@ -2404,7 +2404,7 @@
     "MEC-004-L": {
      "bbox_px": [
       931.7,
-      344.7,
+      344.3,
       934.5,
       372.2
      ],
@@ -2513,13 +2513,13 @@
     },
     "HRN-002": {
      "bbox_px": [
-      565.3,
-      332.0,
-      586.9,
+      561.5,
+      329.6,
+      590.7,
       343.4
      ],
      "subsystem": "harness",
-     "name": "XT60 female + 14 AWG tail to the ESC (modelled)"
+     "name": "XT90 female + 12 AWG tail (modelled housing; the tail wire mass is in HRN-001, AM-071)"
     }
    }
   },
@@ -3177,7 +3177,7 @@
      "bbox_px": [
       171.8,
       319.7,
-      247.7,
+      274.3,
       352.6
      ],
      "subsystem": "cage",
@@ -3386,7 +3386,7 @@
     "PRP-003": {
      "bbox_px": [
       341.2,
-      328.2,
+      328.0,
       390.2,
       341.6
      ],
@@ -3397,11 +3397,11 @@
      "bbox_px": [
       183.7,
       273.9,
-      362.2,
+      358.0,
       348.4
      ],
      "subsystem": "power",
-     "name": "Pack RDQ Series 2800 mAh 4S 100C XT60 (107 x 33 x 46 mm, 270 g, T-077)"
+     "name": "Pack RDQ Series 2800 mAh 4S 100C, XT60 as sold re-terminated to XT90 male (107 x 33 x 46 mm, 270 g, T-077; the XT90 male swap mass is not added: EST < 1 g)"
     },
     "PWR-003": {
      "bbox_px": [
@@ -3417,7 +3417,7 @@
      "bbox_px": [
       169.2,
       277.6,
-      250.4,
+      277.0,
       355.0
      ],
      "subsystem": "power",
@@ -3446,7 +3446,7 @@
     "AVN-002": {
      "bbox_px": [
       292.2,
-      331.3,
+      328.5,
       334.2,
       337.4
      ],
@@ -3566,27 +3566,27 @@
     "MEC-008-R": {
      "bbox_px": [
       442.0,
-      345.6,
+      345.3,
       446.4,
       348.8
      ],
      "subsystem": "mechanisms",
-     "name": "Z-bend keeper (R), printed PETG: 1.5 mm spacer + 0.8 mm bridge over the Z-bend, clamped under the arm screw (D-212 rev 3; mass CALC)"
+     "name": "Z-bend keeper (R), printed PETG: 1.5 mm spacer + 1.0 mm bridge (AM-071 M-2) over the Z-bend, clamped under the arm screw (D-212 rev 3; mass CALC)"
     },
     "HWC-002-R": {
      "bbox_px": [
       441.5,
-      343.4,
+      343.1,
       446.8,
-      356.8
+      356.5
      ],
      "subsystem": "mechanisms",
      "name": "Servo arm screw M2 x 8 pan (R)"
     },
     "MEC-004-R": {
      "bbox_px": [
-      501.6,
-      344.7,
+      501.2,
+      344.3,
       581.7,
       372.2
      ],
@@ -3636,27 +3636,27 @@
     "MEC-008-L": {
      "bbox_px": [
       442.0,
-      345.6,
+      345.3,
       446.4,
       348.8
      ],
      "subsystem": "mechanisms",
-     "name": "Z-bend keeper (L), printed PETG: 1.5 mm spacer + 0.8 mm bridge over the Z-bend, clamped under the arm screw (D-212 rev 3; mass CALC)"
+     "name": "Z-bend keeper (L), printed PETG: 1.5 mm spacer + 1.0 mm bridge (AM-071 M-2) over the Z-bend, clamped under the arm screw (D-212 rev 3; mass CALC)"
     },
     "HWC-002-L": {
      "bbox_px": [
       441.5,
-      343.4,
+      343.1,
       446.8,
-      356.8
+      356.5
      ],
      "subsystem": "mechanisms",
      "name": "Servo arm screw M2 x 8 pan (L)"
     },
     "MEC-004-L": {
      "bbox_px": [
-      501.6,
-      344.7,
+      501.2,
+      344.3,
       581.7,
       372.2
      ],
@@ -3765,13 +3765,13 @@
     },
     "HRN-002": {
      "bbox_px": [
-      362.2,
-      332.0,
-      380.8,
+      358.0,
+      329.6,
+      381.3,
       343.4
      ],
      "subsystem": "harness",
-     "name": "XT60 female + 14 AWG tail to the ESC (modelled)"
+     "name": "XT90 female + 12 AWG tail (modelled housing; the tail wire mass is in HRN-001, AM-071)"
     }
    }
   },

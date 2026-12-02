@@ -15,7 +15,7 @@ SRC = os.path.join(ROOT, 'redesign', 'qp', 'A', 'sims3d', 'out')
 DST = os.path.join(HERE, 'assets', 'sims3d')
 GH = 'https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/'
 SRC_REL = 'redesign/qp/A/sims3d/out/'
-VER = '20261130a'
+VER = '20261202a'
 e = html.escape
 LABEL = 'Playback of recorded simulation output (not a new simulation).'
 
@@ -27,18 +27,19 @@ DESIGN = {
     'T101C3': 'Controls fix C3 at 0.25 chord, 17 m/s (T-101, record)',
     'T101A1': 'Adopted design (D-255): C3 + battery aft + 18 m/s cruise + roll cap 45 deg/s',
     'T101A1RQ4': 'Adopted design (D-255): cruise, worst 3 m/s gust + 30 deg bank reversal',
-    'AM077': 'Current design (D-262, 1.918 kg, AM-077 re-run): D-255 controls on the audited aircraft',
-    'AM077RQ4': 'Current design (D-262): cruise, worst 3 m/s gust + 30 deg bank reversal',
+    'AM077': 'D-262 aircraft before D-267 (1.918 kg, AM-077 re-run, NP 38.2): D-255 controls (record)',
+    'AM077RQ4': 'D-262 aircraft before D-267: cruise, worst 3 m/s gust + 30 deg bank reversal (record)',
+    'T109W10': 'Current design (D-267, T-109): pack 29 mm aft (CG 26.87 mm), NP 47 mm EST, softer pitch settings, pitch-over 10 deg/s',
 }
 DESIGN_SHORT = {'T097': 'Baseline 1.881 kg', 'T101C1': 'Controls fix C1', 'T101C2': 'Controls fix C2',
-                'T101C3': 'Controls fix C3 (record)', 'T101A1': 'Adopted design D-255', 'T101A1RQ4': 'Adopted design, gust + roll reversal', 'AM077': 'Current design D-262', 'AM077RQ4': 'Current design, gust + roll reversal'}
-DESIGN_TAG = {'T097': 'baseline', 'T101C1': 'fix C1', 'T101C2': 'fix C2', 'T101C3': 'C3 (record)', 'T101A1': 'adopted D-255', 'T101A1RQ4': 'adopted, gust + roll', 'AM077': 'current D-262', 'AM077RQ4': 'current, gust + roll'}   # option text
-CASE = {'T074': 'hard case T-074', 'Z5': 'full flight Z5'}
-CASE_REF = {'T097': ' (T-097)', 'T101C1': ' (T-101)', 'T101C2': ' (T-101)', 'T101C3': ' (T-101)', 'T101A1': ' (D-255)', 'T101A1RQ4': ' (D-255)', 'AM077': ' (AM-077)', 'AM077RQ4': ' (AM-077)'}
-DEFAULT_FLIGHT = 'AM077_T074'
+                'T101C3': 'Controls fix C3 (record)', 'T101A1': 'Adopted design D-255', 'T101A1RQ4': 'Adopted design, gust + roll reversal', 'T109W10': 'Current design D-267', 'AM077': 'D-262 before D-267 (record)', 'AM077RQ4': 'D-262 before D-267, gust + roll (record)'}
+DESIGN_TAG = {'T097': 'baseline', 'T101C1': 'fix C1', 'T101C2': 'fix C2', 'T101C3': 'C3 (record)', 'T101A1': 'adopted D-255', 'T101A1RQ4': 'adopted, gust + roll', 'T109W10': 'current D-267', 'AM077': 'D-262 (record)', 'AM077RQ4': 'D-262, gust + roll (record)'}   # option text
+CASE = {'T074': 'hard case T-074', 'Z5': 'full flight Z5', 'RQ4': 'cruise, worst 3 m/s gust + 30 deg bank reversal'}
+CASE_REF = {'T097': ' (T-097)', 'T101C1': ' (T-101)', 'T101C2': ' (T-101)', 'T101C3': ' (T-101)', 'T101A1': ' (D-255)', 'T101A1RQ4': ' (D-255)', 'AM077': ' (AM-077)', 'AM077RQ4': ' (AM-077)', 'T109W10': ' (T-109)'}
+DEFAULT_FLIGHT = 'T109W10_T074'
 FLIGHT_RUNS = [d + '_' + c + l for d in ('T101A1', 'T101C3', 'T101C1', 'T101C2', 'T097') for c in ('T074', 'Z5') for l in ('', '_lua')]
 FLIGHT_RUNS.insert(4, 'T101A1RQ4_T074')
-FLIGHT_RUNS[0:0] = ['AM077_T074', 'AM077_Z5', 'AM077RQ4_T074']   # AM-077: the current design first
+FLIGHT_RUNS[0:0] = ['T109W10_T074', 'T109W10_Z5', 'T109W10_RQ4', 'AM077_T074', 'AM077_Z5', 'AM077RQ4_T074']   # D-267 (T-109): the current design first; AM-077 = D-262 record
 
 def flight_label(run):
     lua = run.endswith('_lua'); base = run[:-4] if lua else run
@@ -49,7 +50,7 @@ def flight_label(run):
 def flight_short(run):
     lua = run.endswith('_lua'); base = run[:-4] if lua else run
     d, c = base.split('_')
-    return '%s, %s%s' % (DESIGN_TAG[d], 'hard T-074' if c == 'T074' else 'full flight Z5', ', Lua' if lua else '')
+    return '%s, %s%s' % (DESIGN_TAG[d], {'T074': 'hard T-074', 'Z5': 'full flight Z5', 'RQ4': 'gust + roll'}[c], ', Lua' if lua else '')
 
 LANDING = [  # file stem, plain label, T-098 case name (as in make_sims_view.py), short option text
     ('hard_level', 'Hard level landing, 1.2 m/s sink', 'hard level', 'Hard, level, 1.2 m/s sink'),
@@ -119,7 +120,8 @@ def build():
     fl_default = next(i for i in flight if i['default'])
     htm = f'''
   <h3 class="ds-h2" id="sims-replay">Replays of the recorded runs</h3>
-  <p class="use"><b>{LABEL}</b> Three replays of the files in {link(SRC_REL, 'qp/A/sims3d/out')}: the flight runs (take-off, transition, cruise), the ten landing cases and the elevon linkage sweep. Nothing is recomputed in your browser, and the pass lines are the ones in the tables below. The 3-D model is loaded once and shared by the first two replays.</p>
+  <p class="use"><b>{LABEL}</b> Three replays of the files in {link(SRC_REL, 'qp/A/sims3d/out')}.</p>
+  <ul class="pts"><li>The flight runs (take-off, transition, cruise), the ten landing cases and the elevon linkage sweep.</li><li>Nothing is recomputed in your browser; the pass lines are the ones in the tables below.</li><li>The 3-D model is loaded once and shared by the first two replays.</li></ul>
   <noscript><p class="use">The replays need JavaScript.</p></noscript>
 
   <h3 class="ds-h2" id="sims-replay-flight">Flight replay</h3>
@@ -135,7 +137,7 @@ def build():
         <div class="rp-sliderwrap"><input type="range" class="rp-slider" id="rp-f-slider" min="0" max="1" step="0.1" value="0" aria-label="Flight time, seconds"><div class="rp-ticks" id="rp-f-ticks" aria-hidden="true"></div></div>
         <div class="rp-key" id="rp-f-key" aria-hidden="true"></div>
         <div class="rp-chips" id="rp-f-marks" role="group" aria-label="Timeline: events and autopilot modes"></div>
-        <p class="rp-cap">Keyboard: the slider moves through the run and every plot follows it; a click or drag on a plot also moves it. Timeline: each autopilot mode is one entry on the simulation clock. An event with no mode entry (marked &dagger;) comes from the test driver&rsquo;s clock and sits about 0.1&ndash;0.4 s off the slider, so do not read sub-second alignment from it. Propeller spin is a visual cue (rate follows the square root of thrust, capped), not the real rpm. Attitude: pitch is drawn exactly; roll and heading are not defined near hover, so they are held at their last valid value above 80&deg; pitch.</p>
+        <ul class="pts rp-cap"><li><b>Keyboard:</b> the slider moves through the run and every plot follows it; a click or drag on a plot also moves it.</li><li><b>Timeline:</b> each autopilot mode is one entry on the simulation clock.</li><li>An event with no mode entry (marked &dagger;) comes from the test driver&rsquo;s clock and sits about 0.1&ndash;0.4 s off the slider; do not read sub-second alignment from it.</li><li>Propeller spin is a visual cue (rate follows the square root of thrust, capped), not the real rpm.</li><li><b>Attitude:</b> pitch is drawn exactly; roll and heading are not defined near hover, so they are held at their last valid value above 80&deg; pitch.</li></ul>
       </div>
       <div class="rp-right">
         <div class="rp-read" id="rp-f-read" aria-live="off"></div>
@@ -157,7 +159,7 @@ def build():
         {transport('l', (0.1, 0.5, 1), 0.1)}
         <div class="rp-sliderwrap"><input type="range" class="rp-slider" id="rp-l-slider" min="0" max="1" step="0.005" value="0" aria-label="Landing time, seconds"></div>
         <div class="rp-key" id="rp-l-key" aria-hidden="true"></div>
-        <p class="rp-cap">The aircraft stands on its fin feet (nose up). Pads: UR and LR are the right-side feet, upper and lower in the cruise frame; UL and LL are the left-side feet. Each pad is labelled on the 3-D and drawn shortened by its recorded crush. The 3-D motion is the recorded rigid-body pose at 200 Hz. The limits are the T-098 ones. Keyboard: the slider moves through the case and the plots follow it.</p>
+        <ul class="pts rp-cap"><li>The aircraft stands on its fin feet (nose up).</li><li><b>Pads:</b> UR and LR are the right-side feet, upper and lower in the cruise frame; UL and LL are the left-side feet.</li><li>Each pad is labelled on the 3-D and drawn shortened by its recorded crush.</li><li>The 3-D motion is the recorded rigid-body pose at 200 Hz; the limits are the T-098 ones.</li><li><b>Keyboard:</b> the slider moves through the case and the plots follow it.</li></ul>
       </div>
       <div class="rp-right"><div class="rp-read" id="rp-l-read" aria-live="off"></div></div>
     </div>

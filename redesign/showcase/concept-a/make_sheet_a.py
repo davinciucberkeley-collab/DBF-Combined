@@ -25,7 +25,10 @@ P = json.load(open(os.path.join(REDESIGN, 'qp', 'A', 'params-A.json'), encoding=
 V = json.load(open(os.path.join(SRC, 'views.json'), encoding='utf-8'))
 
 SHEET_W, GUTTER, SCALE = 1200, 48, 520.0
-DATE = '2026-11-19'
+# revision and date: the latest decision row of redesign/params/CHANGE-LOG.md (was a fixed 'D-196' / '2026-11-19' until 2026-12-02)
+_cl = open(os.path.join(REDESIGN, 'params', 'CHANGE-LOG.md'), encoding='utf-8').read()
+_last = re.findall(r'^\| \*\*(D-\d+)\s.*?(\d{4}-\d{2}-\d{2})', _cl, flags=re.M)[-1]
+REV, DATE = _last
 NBSP = ' '
 
 # CAD facts (m), see the module docstring
@@ -213,7 +216,7 @@ def build(prefix, mk, standalone=False):
     w = SHEET_W - 2 * GUTTER
     o.append('<rect class="ga-tb" x="%.1f" y="%.1f" width="%.1f" height="%.1f"/>' % (x, y, w, TB_H))
     cells = [('', None, 290), ('Concept A', 'General arrangement · three views, one scale', 330),
-             ('REV', 'D-196', 90), ('SCALE', 'bar · %d px/m' % SCALE, 120), ('UNITS', 'mm', 64),
+             ('REV', REV, 90), ('SCALE', 'bar · %d px/m' % SCALE, 120), ('UNITS', 'mm', 64),
              ('DATE', DATE, 110), ('STATUS', 'PROPOSED', 100)]
     cx = x
     for i, (lab, val, cw) in enumerate(cells):

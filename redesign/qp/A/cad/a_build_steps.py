@@ -740,10 +740,10 @@ step(id='E7', title='Bay cover',
      need=['PETG (R03). Print file: AVN-008.stl (qp/A/drawings/out/stl/)'],
      make=['AVN-008: 0.5 mm hood (D-221: vacuum-formed over a printed buck; part-4 text said 0.6 mm printed), x 22.5-114.5 mm, |y| <= 26.5 mm, roof 45 mm over the FC up to x 72 and 32.5 mm over the ESC, plus the FC annex on the -y side (T-092, D-239: x 22.5-72.2 mm, y -26.5 to -99.0 mm, roof 45 mm like the cover, over the FC at y -75 mm and the leads that cross to the main cover) and the RX hood annex on the -y side (x 84.5-111.5 mm, y -26.5 to -53.7 mm, roof 8 mm over the RX pad plane; T-022 Q4); the walls stand on the skin (no plate, T-077 p5).'],
      fit=['Lower the cover (40 mm) onto the skin, with the RX hood over the receiver; the GPS lead, the battery tail and the two taped antennas drop into the bottom-open slots in the walls (the RX and I2C leads are already inside); tape and tie.'],
-     checks=['Final weigh-in: record the mass; the 1.47 kg gate (D-190) is already missed on paper (1.918 kg EST, D-262): the physics checks govern, so a reading near 1.92 kg is expected; CG 19-25.5 mm aft of the LE (D-262, hard aft limit 25.9 mm).', 'First power-up: REMOVE ALL FOUR PROPS, then plug the pack XT90 for the first time; props stay off for every bench power-up.'],
+     checks=['Final weigh-in: record the mass; the 1.47 kg gate (D-190) is already missed on paper (1.920 kg EST, D-267): the physics checks govern, so a reading near 1.92 kg is expected; CG 19-31.35 mm aft of the LE (D-265, hard aft limit 31.75 mm); flying position: pack at the 29 mm aft stop, CG about 26.9 mm (D-267).', 'First power-up: REMOVE ALL FOUR PROPS, then plug the pack XT90 for the first time; props stay off for every bench power-up.'],
      safety=['Props OFF before the pack is plugged in (first power-up); LiPo on the fire mat, bag within reach.'],
      fab=dict(kind='print', pid='AVN-008', orient='roof up, open side down (EST)', text='PRINT  PETG  AVN-008.stl (qp/A/drawings/out/stl/)'),
      callouts=[('AVN-008', 'Bay cover with FC annex and RX hood: PETG, 14.6 g (T-092)')],
-     hold=True, cp=['Weigh-in: record it (1.918 kg EST; 1.47 kg gate missed, D-262).', 'CG 19-25.5 mm aft of the leading edge.', 'Props OFF, then plug the pack: first power-up.'])
+     hold=True, cp=['Weigh-in: record it (1.920 kg EST; 1.47 kg gate missed, D-267).', 'CG 19-31.35 mm aft of the leading edge (pack at the 29 mm aft stop for flight, D-267).', 'Props OFF, then plug the pack: first power-up.'])
 
 BY_ID = {s['id']: s for s in S}
