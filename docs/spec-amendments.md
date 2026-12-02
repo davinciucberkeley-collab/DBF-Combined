@@ -912,3 +912,11 @@ Requirement IDs: R-GEN-01.
 ```text
 Okay, done with the build film, I'm gonna give you a few more fixes, wait until I give you the go until you begin. Here, try to better incorporate this graph so it is not the only white thing on the screen
 ```
+
+## AM-097 — 2026-12-02 — Fix the pushrod checks and design now
+Relation: the pushrod buckling check (qp5_checks, 34.8 N, 2026-11-15) and the linkage claims (51 N) predate the 8 V servo rail (D-262, stall force 56.5 N); re-check at the current load and fix the design (thicker rod and / or servo end points short of the stop).
+Requirement IDs: R-PHY-10, R-GEN-01.
+
+```text
+Yes, fix it now
+```
