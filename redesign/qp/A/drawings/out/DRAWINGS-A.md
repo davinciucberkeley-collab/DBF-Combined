@@ -1,6 +1,6 @@
 # Concept A engineering drawings
 
-Generated from the CAD by `drawings/make_drawings_a.py` (commit 915346da, 2026-12-01). One sheet per distinct made part; mirror pairs and identical parts share a sheet. Every dimension is the CAD value; feature names that say EST are estimates. Re-run after any CAD change. All sheets: [DRAWINGS-A.pdf](DRAWINGS-A.pdf).
+Generated from the CAD by `drawings/make_drawings_a.py` (commit c7fd7621, 2026-12-01). One sheet per distinct made part; mirror pairs and identical parts share a sheet. Every dimension is the CAD value; feature names that say EST are estimates. Re-run after any CAD change. All sheets: [DRAWINGS-A.pdf](DRAWINGS-A.pdf).
 
 | Drawing | Parts (qty) | Material | Size mm (design frame) | Sheets |
 |---|---|---|---|---|
@@ -61,7 +61,7 @@ One STL per printed part (mirror images have their own file), in mm, in the part
 | Part | STL | Drawing | Material | CAD mass g | Size mm | Pieces | Open edges |
 |---|---|---|---|---|---|---|---|
 | AVN-008 | [AVN-008.stl](stl/AVN-008.stl) | [AVN-008](AVN-008.pdf) | PETG (printed) | 14.61 | 92.0 x 126.5 x 37.1 | 1 | 0 |
-| AVN-010 | [AVN-010.stl](stl/AVN-010.stl) | [AVN-010](AVN-010.pdf) | PETG (printed) | 1.63 | 76.5 x 141.5 x 4.2 | **14: CHECK (a body is not attached)** | 0 |
+| AVN-010 | [AVN-010-carriers.stl](stl/AVN-010-carriers.stl) | [AVN-010](AVN-010.pdf) | PETG (printed) | 1.63 | 76.5 x 141.5 x 4.2 | 4 (4 carriers by design (one per screw / pad pattern, D-268)) | 0 |
 | CGE-003-LL | [CGE-003-LL.stl](stl/CGE-003-LL.stl) | [CGE-003](CGE-003.pdf) | PETG (printed) | 8.96 | 19.9 x 47.5 x 33.0 | 1 | 9 |
 | CGE-003-LR | [CGE-003-LR.stl](stl/CGE-003-LR.stl) | [CGE-003](CGE-003.pdf) | PETG (printed) | 8.96 | 19.9 x 47.5 x 33.0 | 1 | 0 |
 | CGE-003-UL | [CGE-003-UL.stl](stl/CGE-003-UL.stl) | [CGE-003](CGE-003.pdf) | PETG (printed) | 8.96 | 19.9 x 47.5 x 33.0 | 1 | 3 |

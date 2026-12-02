@@ -1902,7 +1902,7 @@ Mass placed by this step 5.0 g; running total of placed parts 1358.6 g (CAD; the
 
 *Step 55 of 67. Plan caption: R2 bosses and pads on the skin with the four M2 thin nuts already seated in the FC boss hex pockets*
 
-**Do this:** Print the bosses and pads; seat four M2 thin nuts in the FC boss hex pockets; bond them on the skin (no plate).
+**Do this:** Print the pads on their 4 breakaway carriers; seat four M2 thin nuts; bond one carrier at a time on the skin; snip the rails (no plate).
 
 **Time (EST):** 25 min hands-on.
 
@@ -1917,22 +1917,22 @@ Mass placed by this step 2.0 g; running total of placed parts 1360.6 g (CAD; the
 
 **You need:**
 
-- PETG (R03). Print file: AVN-010.stl (qp/A/drawings/out/stl/); 4 x M2 thin nuts DIN 439 1.2 mm (R05 stock hardware)
+- PETG (R03). Print file: AVN-010-carriers.stl (qp/A/drawings/out/stl/; D-268); 4 x M2 thin nuts DIN 439 1.2 mm (R05 stock hardware)
 
-**Tools:** printer (PETG), M2 thin nuts (DIN 439), tweezers.
+**Tools:** printer (PETG), M2 thin nuts (DIN 439), tweezers, flush cutters, fine file.
 
 **Make it:**
 
-- Print AVN-010: PETG, 14 bosses / pads (4 FC 6 x 6, 4 ESC 6 x 6, 4 GPS corner 6 x 6, 2 RX strips 5 x 11), each with its base on the skin and its top on the pad plane (T-073 R2 and Phase 2); 4 hex pockets 4.2 mm across, 2.2 mm clearance holes in the FC bosses (CAD).
+- Print AVN-010-carriers.stl: PETG, upside down (the file is already oriented: pad tops on the bed). 14 bosses / pads (4 FC 6 x 6, 4 ESC 6 x 6, 4 GPS corner 6 x 6, 2 RX strips 5 x 11) on 4 breakaway carriers, one per pattern (FC 25 x 25, ESC 20 x 20, GPS 16 x 16, RX pair): 0.8 x 2 mm rails at the pad plane, joined 0.5 mm into the pad sides, clear of the holes and pockets (D-268). Each base follows the skin; 4 hex pockets 4.2 mm across, 2.2 mm clearance holes in the FC bosses (CAD).
 
 **Fit it:**
 
-- Press the nuts into the hex pockets, then set the bosses on the skin (20 mm from above) at their CAD places and bond them with foam-safe CA (CAD edge: CA, boss bases follow the upper skin). The FC 25 x 25 mm M2 pattern is centred at x 47 mm and y -75 mm (T-092, D-239: the FC is hard-mounted 75 mm off the wing centre along the spar, on the left, for the pitch-rate gain margin; the avionics group is 13-15 mm further forward than in part 4, D-224 3b); the FC (45 mm along y, y -52.5 to -97.5 mm, orientation chosen in the CAD) sits ahead of the spar axis; its bosses stand on the skin outboard of the left centre bulkhead face at y -60 mm (the bulkhead is under the skin).
+- Press the nuts into the hex pockets. Bond one carrier at a time: set it on the skin (20 mm from above) at its CAD place (positions on the AVN-010 drawing), the carrier holds that pattern exactly; bond with foam-safe CA; after cure snip each rail flush at the pad side and file smooth, so no rail is left on the aircraft (CAD edge: CA, boss bases follow the upper skin). The FC 25 x 25 mm M2 pattern is centred at x 47 mm and y -75 mm (T-092, D-239: the FC is hard-mounted 75 mm off the wing centre along the spar, on the left, for the pitch-rate gain margin; the avionics group is 13-15 mm further forward than in part 4, D-224 3b); the FC (45 mm along y, y -52.5 to -97.5 mm, orientation chosen in the CAD) sits ahead of the spar axis; its bosses stand on the skin outboard of the left centre bulkhead face at y -60 mm (the bulkhead is under the skin).
 - Motion (CAD, checked by `a_assembly.py`): along (0, 0, -1) for 20 mm.
 
 **Checkpoint (do not go on until it passes):**
 
-- [ ] Nuts flush; each boss lies flat on the skin.
+- [ ] Nuts flush; each boss lies flat on the skin; FC bosses 25.0 x 25.0 mm and ESC bosses 20.0 x 20.0 mm centre to centre; no rail stub left proud of a pad side.
 
 ### E3. ESC, FC, RX, GPS, airspeed
 
