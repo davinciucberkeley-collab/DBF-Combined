@@ -456,3 +456,9 @@ ul.pts b { color: var(--fg); }
 details.hist { margin: var(--space-2) 0 var(--space-3); max-width: 72ch; border-left: 2px solid var(--line-3); padding: 2px 0 2px var(--space-3); color: var(--fg-3); font-size: var(--text-sm); }
 details.hist > summary { cursor: pointer; color: var(--fg-2); font-weight: 600; list-style-position: outside; }
 details.hist[open] > summary { margin-bottom: var(--space-2); }
+
+/* 2026-12-02: video bar (-10 s, +10 s, speed) under every video, added by site.js */
+.vctl { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 6px 0 var(--space-3); font-size: var(--text-sm); color: var(--fg-2); }
+.vctl .ds-btn { min-height: 32px; padding: 4px 10px; font-size: var(--text-sm); }
+.vctl label { display: inline-flex; align-items: center; gap: 6px; margin-left: 4px; }
+.vctl select { min-height: 32px; background: var(--panel-2, var(--bg)); color: var(--fg); border: 1px solid var(--line-2); padding: 2px 6px; font: inherit; }
