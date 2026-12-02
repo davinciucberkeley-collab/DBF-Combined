@@ -24,8 +24,9 @@ PARAMS = os.path.join(ROOT, "redesign", "qp", "A", "params-A.json")
 GRAPH = os.path.join(ROOT, "redesign", "qp", "A", "proofs", "out", "graph.json")
 DOC = os.path.join(ROOT, "docs", "integration", "davinci-verification-run.md")
 NS = uuid.uuid5(uuid.NAMESPACE_URL, "https://github.com/davinciucberkeley-collab/DBF-Combined/verify-a")
-BRANCH_RE = re.compile(r"^verify-a-[0-9a-f]{8}-[1-9][0-9]*$")
+BRANCH_RE = re.compile(r"^(verify-a-[0-9a-f]{8}-[1-9][0-9]*|concept-a-snapshot-[0-9a-f]{8})$")   # AM-099: the combined snapshot branch (data + verification + CAD) is allowed too
 TOL = 1e-3
+SHA8 = os.popen("git -C \"%s\" rev-parse --short=8 HEAD" % ROOT).read().strip() or "-"
 KEY = ""
 BR = ""
 LOG = []
@@ -67,7 +68,7 @@ LIVE = [
         "{P:struct.k_strike} * {P:struct.bridge_roll_s2_nm} * ({P:struct.bridge_od_mm} / 2) / (pi / 32 * "
         "({P:struct.bridge_od_mm}^4 - {P:struct.bridge_id_mm}^4))")]),
     ("CALC-A-FLUTTER-LINE", [("v_ms", "m/s", "{P:req.flutter_factor} * {P:req.vd_ms}")]),
-    ("CALC-A-VIB-LOW-LIMIT", [("f_hz", "Hz", "to({P:sim.hover_1p_rpm_lo}, Hz) / {P:req.band_sep}")]),      # run 8: rpm / 60 kept the unit rpm
+    ("CALC-A-VIB-LOW-LIMIT", [("f_hz", "", "number({P:sim.hover_1p_rpm_lo}, \"rpm\") / 60 / {P:req.band_sep}")]),      # run 9: DaVinci rpm is angle / time, so to(rpm, Hz) fails; plain number in Hz
     ("CALC-A-VIB-HIGH-LIMIT", [("f_hz", "Hz", "{P:sim.hover_lean_2p_hz} * {P:req.band_sep}")]),
 ]
 LIVE_IDS = {c for c, _ in LIVE}
@@ -102,7 +103,14 @@ def load_key():
     return k
 
 
+# run 9 (AM-099): objects whose equations changed get new ids (DaVinci has no object update, and a delete + re-post under the same id
+# in one commit left the old object): key + "#r9".
+REV = {"CL-A-SM", "CL-A-WINDOW-PRED", "CL-A-WINDOW-GATE", "CL-A-CNBETA", "CL-A-VIB-LOW-LIMIT", "CALC-A-VIB-LOW-LIMIT|f_hz"}
+
+
 def oid(kind, key):
+    if kind in ("CLV", "CLL", "CON", "MRG", "C") and key in REV:
+        key += "#r9"
     return str(uuid.uuid5(NS, kind + "/" + key))
 
 
@@ -153,6 +161,7 @@ def param_fields(e):
 
 
 UNITS = {}
+RAW_UNITS = {"%", "% chord", "1/rad"}
 
 
 def nu(u):
@@ -307,7 +316,8 @@ def build(p, g, climit):
         else:
             vobj = dict(type="attribute", parent=PK["claims"], name=cid, kind="number", value=num_str(vtxt[1]),
                         documentation=f"Claim value (graph status {n.get('status')}), stored literal (no live source).")
-        cu = nu(n.get("unit")) if n.get("unit") not in (None, "", "-", "%") else None
+        raw = n.get("unit") in RAW_UNITS      # run 9: DaVinci cannot carry these units through math; value and limit stored as plain numbers
+        cu = nu(n.get("unit")) if n.get("unit") not in (None, "", "-") and not raw else None
         if cu:
             vobj["unit"] = cu
         cl_val.append(dict(cat="claim_value", id=vid, name=cid, obj=vobj))
@@ -315,7 +325,10 @@ def build(p, g, climit):
             skipped_claim.append((cid, "no comparison limit" if ltxt is None else f"op {op}"))
             continue
         lid = oid("CLL", cid)
-        if ltxt[0] == "ref":
+        if ltxt[0] == "ref" and raw and is_num(lim.get("resolved")):
+            lobj = dict(type="attribute", parent=PK["claims"], name=cid + " limit", kind="number", value=num_str(lim["resolved"]),
+                        documentation=f"Limit {op} from {lim.get('ref')} = {lim.get('resolved')} {n.get('unit')} (stored literal: DaVinci math cannot carry the unit '{n.get('unit')}').")
+        elif ltxt[0] == "ref":
             lobj = dict(type="attribute", parent=PK["claims"], name=cid + " limit", kind="number", value="[" + ltxt[1] + "]",
                         documentation=f"Limit {op} from {lim.get('ref')}.")
             if cu:
@@ -654,7 +667,7 @@ def main():
         print("no DaVinci token in the environment or .env"); return 2
     if a.verify_only:
         rec = {"when": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"), "branch": BR,
-               "sha": "78ecff17", "status": "", "failed": [], "usage_before": usage()}
+               "sha": SHA8, "status": "", "failed": [], "usage_before": usage()}
         created = {x["id"]: x for _, items in phases for x in items}
         code, tree = call("tree", "GET", f"/projects/{PID}/tree?branch={BR}", quiet=True)
         objs = tree.get("objects") or tree.get("tree") or tree.get("nodes") or [] if isinstance(tree, dict) else []
@@ -664,7 +677,7 @@ def main():
         rec["rows"], rec["mismatches"] = crosscheck(meta, created)
         return finish(rec, meta, a, created, in_tree, intended, phases)
     rec = {"when": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"), "branch": BR,
-           "sha": "78ecff17", "status": "", "failed": []}
+           "sha": SHA8, "status": "", "failed": []}
     rec["usage_before"] = usage()
     code, _ = call("create_branch", "POST", f"/projects/{PID}/branches", {"name": BR, "sourceBranch": "main"})
     if code not in (201, 409, 500):

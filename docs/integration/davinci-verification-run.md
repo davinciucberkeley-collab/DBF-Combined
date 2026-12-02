@@ -1,7 +1,7 @@
 # DaVinci verification layer, run record (AM-098, plan steps 1-7)
 
-Status: **DONE WITH EXCEPTIONS**. Written by `tools/davinci_verify_a.py` at 2026-12-02T09:57:50+00:00.
-Project: Concept A (`bbb1b6e0-63d1-4a95-8e6d-0e300beed2c9`), branch `verify-a-78ecff17-8` (new scratch branch, created from main; main not written). Repo head `78ecff17`.
+Status: **DONE WITH EXCEPTIONS**. Written by `tools/davinci_verify_a.py` at 2026-12-02T14:03:47+00:00.
+Project: Concept A (`bbb1b6e0-63d1-4a95-8e6d-0e300beed2c9`), branch `concept-a-snapshot-fc08af93` (new scratch branch, created from main; main not written). Repo head `fc08af93`.
 
 ## 1. Probe (plan step 1), run on branch verify-a-78ecff17-1
 
@@ -30,13 +30,13 @@ Syntax used for the bulk run: `[<attribute uuid>]` for every reference; numbers 
 | reference (source) | 42 | 42 | 42 |
 | requirement | 23 | 23 | 23 |
 | test | 16 | 16 | 16 |
-| attribute (live calc) | 20 | 20 | 20 |
+| attribute (live calc) | 20 | 20 | 19 |
 | attribute (stored result) | 103 | 103 | 103 |
-| attribute (claim value) | 107 | 107 | 107 |
-| attribute (limit) | 99 | 99 | 99 |
-| constraint | 99 | 99 | 99 |
-| attribute (margin) | 99 | 99 | 99 |
-| total | 862 | 862 | 862 |
+| attribute (claim value) | 107 | 107 | 102 |
+| attribute (limit) | 99 | 99 | 95 |
+| constraint | 99 | 99 | 95 |
+| attribute (margin) | 99 | 99 | 95 |
+| total | 862 | 862 | 844 |
 
 graph.json node counts (source of intent): parameter 219, calculation 90, claim 111, requirement 23, test 16, assumption 10, source 42.
 
@@ -46,7 +46,7 @@ None.
 
 ## 4. Cross-check (DaVinci computed value vs graph.json, relative tolerance 1e-3)
 
-Rows compared: 298. Mismatches: 6.
+Rows compared: 298. Mismatches: 14.
 
 | Kind | Name | Graph / expected | DaVinci | Status | Stale graph input behind it / DaVinci note |
 |---|---|---|---|---|---|
@@ -55,6 +55,9 @@ Rows compared: 298. Mismatches: 6.
 | live calc | CALC-A-CRUISE-NEED.lap_s | 53.3079 | 53.3079 | OK |  |
 | live calc | CALC-A-CRUISE-NEED.need_s | 201.578 | 201.578 | OK |  |
 | live calc | CALC-A-FENCE.bound_m | 226.223 | 226.223 | OK |  |
+| live calc | CALC-A-CUTS.x_g | 446.164 | 446.164 | OK |  |
+| live calc | CALC-A-STALL.vs_ms | 12.0673 | 12.0673 | OK |  |
+| live calc | CALC-A-STALL.k_vs_ms | 15.6875 | 15.6875 | OK |  |
 | live calc | CALC-A-STALL-PRED.vs_ms | 13.7986 | 13.7986 | OK |  |
 | live calc | CALC-A-STALL-PRED.k_vs_ms | 17.9381 | 17.9381 | OK |  |
 | live calc | CALC-A-SM.sm_pct | 9.80667 | 9.80667 | OK |  |
@@ -65,17 +68,18 @@ Rows compared: 298. Mismatches: 6.
 | live calc | CALC-A-BRIDGE-TAU-F2.tau_mpa | 22.6501 | 22.6501 | OK |  |
 | live calc | CALC-A-BRIDGE-TAU-S2.tau_mpa | 23.8272 | 23.8272 | OK |  |
 | live calc | CALC-A-FLUTTER-LINE.v_ms | 28.8 | 28.8 | OK |  |
-| live calc | CALC-A-VIB-LOW-LIMIT.f_hz | 94.2917 | 94.2917 | OK |  |
 | live calc | CALC-A-VIB-HIGH-LIMIT.f_hz | 321.12 | 321.12 | OK |  |
 | claim value | CL-A-MASS-PRED | 1.92206 | 1.92206 | OK |  |
-| constraint | CL-A-MASS-PRED | False | False | OK |  |
-| margin (computed) | CL-A-MASS-PRED | -30.7524 | -30.7524 | OK | DaVinci: graph margin field -0.30752350204081635 (fraction x100 = -30.7524) |
 | claim value | CL-A-MASS-GATE-ROOM | 1.92206 | 1.92206 | OK |  |
 | constraint | CL-A-MASS-GATE-ROOM | False | False | OK |  |
 | margin (computed) | CL-A-MASS-GATE-ROOM | -30.7524 | -30.7524 | OK | DaVinci: graph margin field -0.30752350204081635 (fraction x100 = -30.7524) |
 | claim value | CL-A-MASS-USER | 1.92206 | 1.92206 | OK |  |
 | constraint | CL-A-MASS-USER | True | True | OK |  |
 | margin (computed) | CL-A-MASS-USER | 92.3118 | 92.3118 | OK | DaVinci: graph margin field 0.92311761808 (fraction x100 = 92.3118) |
+| claim value | CL-A-CUTS-REQUIRED | 446.164 | 446.164 | OK |  |
+| constraint | CL-A-CUTS-REQUIRED | False | False | OK |  |
+| margin (computed) | CL-A-CUTS-REQUIRED | -972.509 | -972.509 | OK | DaVinci: graph margin field -9.725090440032494 (fraction x100 = -972.509) |
+| claim value | CL-A-STRUCT-MASS | 483.6 | 483.6 | OK |  |
 | constraint | CL-A-STRUCT-MASS | True | True | OK |  |
 | margin (computed) | CL-A-STRUCT-MASS | 2.10526 | 2.10526 | OK | DaVinci: graph margin field 0.021052631578947323 (fraction x100 = 2.10526) |
 | claim value | CL-A-CG | 22.9737 | 22.9737 | OK |  |
@@ -87,16 +91,14 @@ Rows compared: 298. Mismatches: 6.
 | claim value | CL-A-CG-TRIM-AFT | 27.6399 | 27.6399 | OK |  |
 | constraint | CL-A-CG-TRIM-AFT | True | True | OK |  |
 | margin (computed) | CL-A-CG-TRIM-AFT | 12.9453 | 12.9453 | OK | DaVinci: graph margin field 0.12945298203441316 (fraction x100 = 12.9453) |
-| claim value | CL-A-CG-TRIM-FWD | 22.0082 | 22.0082 | OK |  |
-| constraint | CL-A-CG-TRIM-FWD | True | True | OK |  |
 | margin (computed) | CL-A-CG-TRIM-FWD | 15.8328 | 15.8328 | OK | DaVinci: graph margin field 0.15832792282131997 (fraction x100 = 15.8328) |
-| claim value | CL-A-SM | 9.80667 | (Error) | MISMATCH | DaVinci: Unexpected type of argument in function to (expected: Array or DenseMatrix or Matrix, actual: Unit, index: 1) |
-| constraint | CL-A-SM | True | (Error) | MISMATCH | DaVinci: Referenced object(s) have errors |
-| margin (computed) | CL-A-SM | 96.1334 | (Error) | MISMATCH | DaVinci: Referenced object(s) have errors |
 | claim value | CL-A-CG-LATERAL | 3.2782 | 3.2782 | OK |  |
 | constraint | CL-A-CG-LATERAL | True | True | OK |  |
 | margin (computed) | CL-A-CG-LATERAL | 34.436 | 34.436 | OK | DaVinci: graph margin field 0.34435978117066546 (fraction x100 = 34.436) |
 | claim value | CL-A-TW-FRESH-GATE | 3.10523 | 3.10523 | OK |  |
+| constraint | CL-A-TW-FRESH-GATE | True | True | OK |  |
+| margin (computed) | CL-A-TW-FRESH-GATE | 55.2616 | 55.2616 | OK | DaVinci: graph margin field 0.5526162120105935 (fraction x100 = 55.2616) |
+| claim value | CL-A-TW-SAG-GATE | 2.46314 | 2.46314 | OK |  |
 | constraint | CL-A-TW-SAG-GATE | True | True | OK |  |
 | margin (computed) | CL-A-TW-SAG-GATE | 53.946 | 53.946 | OK | DaVinci: graph margin field 0.5394597400019568 (fraction x100 = 53.946) |
 | claim value | CL-A-TW-FRESH-PRED | 2.3749 | 2.3749 | OK |  |
@@ -105,12 +107,6 @@ Rows compared: 298. Mismatches: 6.
 | claim value | CL-A-TW-SAG-PRED | 1.88382 | 1.88382 | OK |  |
 | constraint | CL-A-TW-SAG-PRED | True | True | OK |  |
 | margin (computed) | CL-A-TW-SAG-PRED | 17.7386 | 17.7386 | OK | DaVinci: graph margin field 0.17738590365613205 (fraction x100 = 17.7386) |
-| claim value | CL-A-WINDOW-PRED | 6.24077 | 6.24077 | OK |  |
-| constraint | CL-A-WINDOW-PRED | True | True | OK |  |
-| margin (computed) | CL-A-WINDOW-PRED | 24.8154 | 12381.5 | MISMATCH | DaVinci: graph margin field 0.24815360852038176 (fraction x100 = 24.8154) |
-| claim value | CL-A-WINDOW-GATE | 19.4064 | 19.4064 | OK |  |
-| constraint | CL-A-WINDOW-GATE | True | True | OK |  |
-| margin (computed) | CL-A-WINDOW-GATE | 288.127 | 38712.7 | MISMATCH | DaVinci: graph margin field 2.881271468122587 (fraction x100 = 288.127) |
 | claim value | CL-A-WINDOW-MASS | 1.97051 | 1.97051 | OK |  |
 | constraint | CL-A-WINDOW-MASS | True | True | OK |  |
 | margin (computed) | CL-A-WINDOW-MASS | 2.52068 | 2.52068 | OK | DaVinci: graph margin field 0.02520677325159794 (fraction x100 = 2.52068) |
@@ -119,6 +115,7 @@ Rows compared: 298. Mismatches: 6.
 | margin (computed) | CL-A-MOTOR-I | 25.1879 | 25.1879 | OK | DaVinci: graph margin field 0.2518785873278939 (fraction x100 = 25.1879) |
 | claim value | CL-A-PROP-RPM | 11523.7 | 11523.7 | OK |  |
 | constraint | CL-A-PROP-RPM | True | True | OK |  |
+| margin (computed) | CL-A-PROP-RPM | 1.22832 | 1.22832 | OK | DaVinci: graph margin field 0.01228318444886412 (fraction x100 = 1.22832) |
 | claim value | CL-A-ESC-I | 25.6364 | 25.6364 | OK |  |
 | constraint | CL-A-ESC-I | True | True | OK |  |
 | margin (computed) | CL-A-ESC-I | 26.7531 | 26.7531 | OK | DaVinci: graph margin field 0.26753114345239604 (fraction x100 = 26.7531) |
@@ -130,7 +127,6 @@ Rows compared: 298. Mismatches: 6.
 | constraint | CL-A-CRUISE-AVAIL | False | False | OK |  |
 | margin (computed) | CL-A-CRUISE-AVAIL | -4.20487 | -4.20487 | OK | DaVinci: graph margin field -0.04204867891624022 (fraction x100 = -4.20487) |
 | claim value | CL-A-FENCE | 226.223 | 226.223 | OK |  |
-| constraint | CL-A-FENCE | True | True | OK |  |
 | margin (computed) | CL-A-FENCE | 5.74048 | 5.74048 | OK | DaVinci: graph margin field 0.05740480368940718 (fraction x100 = 5.74048) |
 | claim value | CL-A-STALL | 15.6875 | 15.6875 | OK |  |
 | constraint | CL-A-STALL | True | True | OK |  |
@@ -138,6 +134,7 @@ Rows compared: 298. Mismatches: 6.
 | claim value | CL-A-STALL-PRED | 17.9381 | 17.9381 | OK |  |
 | constraint | CL-A-STALL-PRED | True | True | OK |  |
 | margin (computed) | CL-A-STALL-PRED | 0.3437 | 0.3437 | OK | DaVinci: graph margin field 0.0034370045418103956 (fraction x100 = 0.3437) |
+| claim value | CL-A-YAW-MODEL | 0.363139 | 0.363139 | OK |  |
 | constraint | CL-A-YAW-MODEL | True | True | OK |  |
 | margin (computed) | CL-A-YAW-MODEL | 3.75408 | 3.75408 | OK | DaVinci: graph margin field 0.037540762155268616 (fraction x100 = 3.75408) |
 | claim value | CL-A-YAW-R2 | 0.363139 | 0.363139 | OK |  |
@@ -147,14 +144,11 @@ Rows compared: 298. Mismatches: 6.
 | constraint | CL-A-YAW-Q | True | True | OK |  |
 | margin (computed) | CL-A-YAW-Q | 8.54545 | 8.54545 | OK | DaVinci: graph margin field 0.0854545454545455 (fraction x100 = 8.54545) |
 | claim value | CL-A-WIND-LEAN | 28.2 | 28.2 | OK |  |
+| constraint | CL-A-WIND-LEAN | True | True | OK |  |
+| margin (computed) | CL-A-WIND-LEAN | 29.5 | 29.5 | OK | DaVinci: graph margin field 0.29500000000000004 (fraction x100 = 29.5) |
 | claim value | CL-A-WIND-OUTPUT | 0 | 0 | OK |  |
-| constraint | CL-A-WIND-OUTPUT | True | True | OK |  |
-| margin (computed) | CL-A-WIND-OUTPUT | 100 | 100 | OK | DaVinci: graph margin field 1.0 (fraction x100 = 100) |
 | claim value | CL-A-WIND-CAP | 0 | 0 | OK |  |
 | constraint | CL-A-WIND-CAP | True | True | OK |  |
-| claim value | CL-A-CNBETA | 0.204 | 0.204 | OK |  |
-| constraint | CL-A-CNBETA | True | True | OK |  |
-| margin (computed) | CL-A-CNBETA | 580 | 580 | OK | DaVinci: graph margin field 5.8 (fraction x100 = 580) |
 | claim value | CL-A-TIPOVER | 31 | 31 | OK |  |
 | constraint | CL-A-TIPOVER | True | True | OK |  |
 | margin (computed) | CL-A-TIPOVER | 3.33333 | 3.33333 | OK | DaVinci: graph margin field 0.03333333333333333 (fraction x100 = 3.33333) |
@@ -168,11 +162,10 @@ Rows compared: 298. Mismatches: 6.
 | constraint | CL-A-PITCH-USE | True | True | OK |  |
 | margin (computed) | CL-A-PITCH-USE | 3.33333 | 3.33333 | OK | DaVinci: graph margin field 0.03333333333333337 (fraction x100 = 3.33333) |
 | claim value | CL-A-FLUTTER-LINE | 28.8 | 28.8 | OK |  |
+| claim value | CL-A-FLUTTER-ELEVON-NOM | 39.5 | 39.5 | OK |  |
 | constraint | CL-A-FLUTTER-ELEVON-NOM | True | True | OK |  |
 | margin (computed) | CL-A-FLUTTER-ELEVON-NOM | 37.1528 | 37.1528 | OK | DaVinci: graph margin field 0.3715277777777779 (fraction x100 = 37.1528) |
 | claim value | CL-A-FLUTTER-ELEVON-HOT | 35.5 | 35.5 | OK |  |
-| constraint | CL-A-FLUTTER-ELEVON-HOT | True | True | OK |  |
-| margin (computed) | CL-A-FLUTTER-ELEVON-HOT | 23.2639 | 23.2639 | OK | DaVinci: graph margin field 0.232638888888889 (fraction x100 = 23.2639) |
 | claim value | CL-A-FLUTTER-ELEVON-COLD | 43 | 43 | OK |  |
 | constraint | CL-A-FLUTTER-ELEVON-COLD | True | True | OK |  |
 | margin (computed) | CL-A-FLUTTER-ELEVON-COLD | 49.3056 | 49.3056 | OK | DaVinci: graph margin field 0.4930555555555557 (fraction x100 = 49.3056) |
@@ -180,6 +173,7 @@ Rows compared: 298. Mismatches: 6.
 | claim value | CL-A-FLUTTER-WING | 34.1 | 34.1 | OK |  |
 | constraint | CL-A-FLUTTER-WING | True | True | OK |  |
 | margin (computed) | CL-A-FLUTTER-WING | 18.4028 | 18.4028 | OK | DaVinci: graph margin field 0.18402777777777796 (fraction x100 = 18.4028) |
+| claim value | CL-A-DIVERGENCE | 128 | 128 | OK |  |
 | constraint | CL-A-DIVERGENCE | True | True | OK |  |
 | margin (computed) | CL-A-DIVERGENCE | 344.444 | 344.444 | OK | DaVinci: graph margin field 3.444444444444445 (fraction x100 = 344.444) |
 | claim value | CL-A-REVERSAL | 37 | 37 | OK |  |
@@ -193,7 +187,6 @@ Rows compared: 298. Mismatches: 6.
 | claim value | CL-A-MS-BOND | 0.11 | 0.11 | OK |  |
 | constraint | CL-A-MS-BOND | True | True | OK |  |
 | claim value | CL-A-MS-ARM | 0.82 | 0.82 | OK |  |
-| claim value | CL-A-MS-CUP-HEADPULL | 14.82 | 14.82 | OK |  |
 | constraint | CL-A-MS-CUP-HEADPULL | True | True | OK |  |
 | claim value | CL-A-MS-CUP-STRIKE | 1.55 | 1.55 | OK |  |
 | constraint | CL-A-MS-CUP-STRIKE | True | True | OK |  |
@@ -214,7 +207,7 @@ Rows compared: 298. Mismatches: 6.
 | claim value | CL-A-MS-FIN | 2.06 | 2.06 | OK |  |
 | constraint | CL-A-MS-FIN | True | True | OK |  |
 | claim value | CL-A-MS-PACK-CRASH | 5.24 | 5.24 | OK |  |
-| claim value | CL-A-BRIDGE-TORSION-F2 | 22.6501 | 22.6501 | OK |  |
+| constraint | CL-A-MS-PACK-CRASH | True | True | OK |  |
 | constraint | CL-A-BRIDGE-TORSION-F2 | True | True | OK |  |
 | margin (computed) | CL-A-BRIDGE-TORSION-F2 | 24.4995 | 24.4995 | OK | DaVinci: graph margin field 0.24499524105409307 (fraction x100 = 24.4995) |
 | claim value | CL-A-BRIDGE-TORSION-S2 | 23.8272 | 23.8272 | OK |  |
@@ -231,11 +224,10 @@ Rows compared: 298. Mismatches: 6.
 | constraint | CL-A-FOAM-TRAY | True | True | OK |  |
 | claim value | CL-A-FOAM-SERVO | 0.73 | 0.73 | OK |  |
 | constraint | CL-A-FOAM-SERVO | True | True | OK |  |
+| claim value | CL-A-FOAM-CAP-PEEL | 0.37 | 0.37 | OK |  |
 | constraint | CL-A-FOAM-CAP-PEEL | True | True | OK |  |
-| claim value | CL-A-VIB-LOW-LIMIT | 94.2917 | (Error) | MISMATCH | DaVinci: Units do not match ('Hz' != '94.2916666666667 rpm') |
 | claim value | CL-A-VIB-HIGH-LIMIT | 321.12 | 321.12 | OK |  |
 | claim value | CL-A-VIB-LOW | 81 | 81 | OK |  |
-| constraint | CL-A-VIB-LOW | True | True | OK |  |
 | margin (computed) | CL-A-VIB-LOW | 14.0963 | 14.0963 | OK | DaVinci: graph margin field 0.1409633230225365 (fraction x100 = 14.0963) |
 | claim value | CL-A-VIB-HIGH | 438 | 438 | OK |  |
 | constraint | CL-A-VIB-HIGH | True | True | OK |  |
@@ -252,11 +244,11 @@ Rows compared: 298. Mismatches: 6.
 | constraint | CL-A-HORN-RIB-FOAM-HOLD | False | False | OK |  |
 | margin (computed) | CL-A-HORN-RIB-FOAM-HOLD | -413.403 | -413.403 | OK | DaVinci: graph margin field -4.134032634032634 (fraction x100 = -413.403) |
 | claim value | CL-A-HORN-RIB-FOAM-STALL | 980 | 980 | OK |  |
+| constraint | CL-A-HORN-RIB-FOAM-STALL | False | False | OK |  |
 | margin (computed) | CL-A-HORN-RIB-FOAM-STALL | -1042.19 | -1042.19 | OK | DaVinci: graph margin field -10.421911421911423 (fraction x100 = -1042.19) |
 | claim value | CL-A-ELEVON-TORSION-FOAM | 521.5 | 521.5 | OK |  |
 | constraint | CL-A-ELEVON-TORSION-FOAM | False | False | OK |  |
 | margin (computed) | CL-A-ELEVON-TORSION-FOAM | -507.809 | -507.809 | OK | DaVinci: graph margin field -5.078088578088578 (fraction x100 = -507.809) |
-| claim value | CL-A-HORN-BLADE-HOLD | 3.37 | 3.37 | OK |  |
 | constraint | CL-A-HORN-BLADE-HOLD | True | True | OK |  |
 | margin (computed) | CL-A-HORN-BLADE-HOLD | 83.15 | 83.15 | OK | DaVinci: graph margin field 0.8314999999999999 (fraction x100 = 83.15) |
 | claim value | CL-A-HORN-BLADE-STALL | 7.5 | 7.5 | OK |  |
@@ -273,11 +265,11 @@ Rows compared: 298. Mismatches: 6.
 | margin (computed) | CL-A-ROD-LEG-STALL | 67.5949 | 67.5949 | OK | DaVinci: graph margin field 0.6759493670886076 (fraction x100 = 67.5949) |
 | claim value | CL-A-ROD-COLUMN-STALL | 347 | 347 | OK |  |
 | constraint | CL-A-ROD-COLUMN-STALL | True | True | OK |  |
+| margin (computed) | CL-A-ROD-COLUMN-STALL | 78.038 | 78.038 | OK | DaVinci: graph margin field 0.7803797468354431 (fraction x100 = 78.038) |
 | claim value | CL-A-HORN-SHEAROUT-STALL | 10.49 | 10.49 | OK |  |
 | constraint | CL-A-HORN-SHEAROUT-STALL | True | True | OK |  |
 | margin (computed) | CL-A-HORN-SHEAROUT-STALL | 9.17749 | 9.17749 | OK | DaVinci: graph margin field 0.09177489177489181 (fraction x100 = 9.17749) |
 | claim value | CL-A-KEEPER-BRIDGE-STALL | 16.22 | 16.22 | OK |  |
-| constraint | CL-A-KEEPER-BRIDGE-STALL | True | True | OK |  |
 | margin (computed) | CL-A-KEEPER-BRIDGE-STALL | 18.9 | 18.9 | OK | DaVinci: graph margin field 0.18900000000000006 (fraction x100 = 18.9) |
 | claim value | CL-A-SERVO-SPEED | 1.474 | 1.474 | OK |  |
 | constraint | CL-A-SERVO-SPEED | True | True | OK |  |
@@ -295,10 +287,10 @@ Rows compared: 298. Mismatches: 6.
 | constraint | CL-A-SERVO-COLD | True | True | OK |  |
 | margin (computed) | CL-A-SERVO-COLD | 17.0788 | 17.0788 | OK | DaVinci: graph margin field 0.17078841912900034 (fraction x100 = 17.0788) |
 | claim value | CL-A-SERVO-RATIO | 2.91391 | 2.91391 | OK |  |
+| constraint | CL-A-SERVO-RATIO | True | True | OK |  |
 | margin (computed) | CL-A-SERVO-RATIO | 94.2605 | 94.2605 | OK | DaVinci: graph margin field 0.9426048565121414 (fraction x100 = 94.2605) |
 | claim value | CL-A-COST-TOTAL | 1992.19 | 1992.19 | OK |  |
 | constraint | CL-A-COST-TOTAL | True | True | OK |  |
-| margin (computed) | CL-A-COST-TOTAL | 0.390427 | 0.390427 | OK | DaVinci: graph margin field 0.0039042687500000285 (fraction x100 = 0.390427) |
 | claim value | CL-A-COST-MARGIN30 | -83.0931 | -83.0931 | OK |  |
 | claim value | CL-A-COST-BUDGET | 2083.09 | 2083.09 | OK |  |
 | claim value | CL-A-SCHED-SLACK | 11 | 11 | OK |  |
@@ -315,39 +307,47 @@ Rows compared: 298. Mismatches: 6.
 | constraint | CL-A-COLL-COUNT | True | True | OK |  |
 | claim value | CL-A-COLL-DEPTH | 0.034 | 0.034 | OK |  |
 | constraint | CL-A-COLL-DEPTH | True | True | OK |  |
+| margin (computed) | CL-A-COLL-DEPTH | 32 | 32 | OK | DaVinci: graph margin field 0.32 (fraction x100 = 32) |
 | claim value | CL-A-WIRE-ENDS | 0 | 0 | OK |  |
 | constraint | CL-A-WIRE-ENDS | True | True | OK |  |
 | claim value | CL-A-WIRE-FOLDS | 0 | 0 | OK |  |
-| constraint | CL-A-WIRE-FOLDS | True | True | OK |  |
-| claim value | CL-A-ASSY-STEPS | 59 | 59 | OK |  |
+| claim value | CL-A-ASSY-STEPS | 60 | 60 | OK |  |
 | constraint | CL-A-ASSY-STEPS | True | True | OK |  |
 | margin (computed) | CL-A-ASSY-STEPS | 0 | 0 | OK | DaVinci: graph margin field 0.0 (fraction x100 = 0) |
 | claim value | CL-A-ASSY-PARTS | 129 | 129 | OK |  |
 | constraint | CL-A-ASSY-PARTS | True | True | OK |  |
 | margin (computed) | CL-A-ASSY-PARTS | 0 | 0 | OK | DaVinci: graph margin field 0.0 (fraction x100 = 0) |
-| live calc | CALC-A-CUTS.x_g | 446.164 | 446.164 | OK |  |
-| live calc | CALC-A-STALL.vs_ms | 12.0673 | 12.0673 | OK |  |
-| live calc | CALC-A-STALL.k_vs_ms | 15.6875 | 15.6875 | OK |  |
-| claim value | CL-A-CUTS-REQUIRED | 446.164 | 446.164 | OK |  |
-| constraint | CL-A-CUTS-REQUIRED | False | False | OK |  |
-| margin (computed) | CL-A-CUTS-REQUIRED | -972.509 | -972.509 | OK | DaVinci: graph margin field -9.725090440032494 (fraction x100 = -972.509) |
-| claim value | CL-A-STRUCT-MASS | 483.6 | 483.6 | OK |  |
-| constraint | CL-A-TW-FRESH-GATE | True | True | OK |  |
-| margin (computed) | CL-A-TW-FRESH-GATE | 55.2616 | 55.2616 | OK | DaVinci: graph margin field 0.5526162120105935 (fraction x100 = 55.2616) |
-| claim value | CL-A-TW-SAG-GATE | 2.46314 | 2.46314 | OK |  |
-| margin (computed) | CL-A-PROP-RPM | 1.22832 | 1.22832 | OK | DaVinci: graph margin field 0.01228318444886412 (fraction x100 = 1.22832) |
-| claim value | CL-A-YAW-MODEL | 0.363139 | 0.363139 | OK |  |
-| constraint | CL-A-WIND-LEAN | True | True | OK |  |
-| margin (computed) | CL-A-WIND-LEAN | 29.5 | 29.5 | OK | DaVinci: graph margin field 0.29500000000000004 (fraction x100 = 29.5) |
-| claim value | CL-A-FLUTTER-ELEVON-NOM | 39.5 | 39.5 | OK |  |
-| claim value | CL-A-DIVERGENCE | 128 | 128 | OK |  |
+| constraint | CL-A-MASS-PRED | False | False | OK |  |
+| margin (computed) | CL-A-MASS-PRED | -30.7524 | -30.7524 | OK | DaVinci: graph margin field -0.30752350204081635 (fraction x100 = -30.7524) |
+| claim value | CL-A-CG-TRIM-FWD | 22.0082 | 22.0082 | OK |  |
+| constraint | CL-A-CG-TRIM-FWD | True | True | OK |  |
+| constraint | CL-A-FENCE | True | True | OK |  |
+| constraint | CL-A-WIND-OUTPUT | True | True | OK |  |
+| margin (computed) | CL-A-WIND-OUTPUT | 100 | 100 | OK | DaVinci: graph margin field 1.0 (fraction x100 = 100) |
 | constraint | CL-A-MS-ARM | True | True | OK |  |
-| constraint | CL-A-MS-PACK-CRASH | True | True | OK |  |
-| claim value | CL-A-FOAM-CAP-PEEL | 0.37 | 0.37 | OK |  |
-| constraint | CL-A-HORN-RIB-FOAM-STALL | False | False | OK |  |
-| constraint | CL-A-SERVO-RATIO | True | True | OK |  |
-| margin (computed) | CL-A-COLL-DEPTH | 32 | 32 | OK | DaVinci: graph margin field 0.32 (fraction x100 = 32) |
-| margin (computed) | CL-A-ROD-COLUMN-STALL | 78.038 | 78.038 | OK | DaVinci: graph margin field 0.7803797468354431 (fraction x100 = 78.038) |
+| claim value | CL-A-MS-CUP-HEADPULL | 14.82 | 14.82 | OK |  |
+| claim value | CL-A-BRIDGE-TORSION-F2 | 22.6501 | 22.6501 | OK |  |
+| constraint | CL-A-VIB-LOW | True | True | OK |  |
+| claim value | CL-A-HORN-BLADE-HOLD | 3.37 | 3.37 | OK |  |
+| constraint | CL-A-KEEPER-BRIDGE-STALL | True | True | OK |  |
+| margin (computed) | CL-A-COST-TOTAL | 0.390427 | 0.390427 | OK | DaVinci: graph margin field 0.0039042687500000285 (fraction x100 = 0.390427) |
+| constraint | CL-A-WIRE-FOLDS | True | True | OK |  |
+| constraint | CL-A-FLUTTER-ELEVON-HOT | True | True | OK |  |
+| margin (computed) | CL-A-FLUTTER-ELEVON-HOT | 23.2639 | 23.2639 | OK | DaVinci: graph margin field 0.232638888888889 (fraction x100 = 23.2639) |
+| live calc | CALC-A-VIB-LOW-LIMIT.f_hz | 94.2917 | None | UNREAD | DaVinci: GET failed on 3 passes (rate limit or server) |
+| claim value | CL-A-SM | 9.80667 | None | UNREAD | DaVinci: GET failed on 3 passes (rate limit or server) |
+| constraint | CL-A-SM | True | None | UNREAD | DaVinci: GET failed on 3 passes (rate limit or server) |
+| margin (computed) | CL-A-SM | 96.1334 | None | UNREAD | DaVinci: GET failed on 3 passes (rate limit or server) |
+| claim value | CL-A-WINDOW-PRED | 6.24077 | None | UNREAD | DaVinci: GET failed on 3 passes (rate limit or server) |
+| constraint | CL-A-WINDOW-PRED | True | None | UNREAD | DaVinci: GET failed on 3 passes (rate limit or server) |
+| margin (computed) | CL-A-WINDOW-PRED | 24.8154 | None | UNREAD | DaVinci: GET failed on 3 passes (rate limit or server) |
+| claim value | CL-A-WINDOW-GATE | 19.4064 | None | UNREAD | DaVinci: GET failed on 3 passes (rate limit or server) |
+| constraint | CL-A-WINDOW-GATE | True | None | UNREAD | DaVinci: GET failed on 3 passes (rate limit or server) |
+| margin (computed) | CL-A-WINDOW-GATE | 288.127 | None | UNREAD | DaVinci: GET failed on 3 passes (rate limit or server) |
+| claim value | CL-A-CNBETA | 0.204 | None | UNREAD | DaVinci: GET failed on 3 passes (rate limit or server) |
+| constraint | CL-A-CNBETA | True | None | UNREAD | DaVinci: GET failed on 3 passes (rate limit or server) |
+| margin (computed) | CL-A-CNBETA | 580 | None | UNREAD | DaVinci: GET failed on 3 passes (rate limit or server) |
+| claim value | CL-A-VIB-LOW-LIMIT | 94.2917 | None | UNREAD | DaVinci: GET failed on 3 passes (rate limit or server) |
 
 ## 5. Calculations: live, stored, skipped (all 90 in graph.json)
 
@@ -477,10 +477,18 @@ The token is read from the environment or the git-ignored `.env` and is never pr
 - Assumption and source references are reference objects with documentation; their value attributes exist only for numeric assumptions.
 
 
-## Read-back of run 8 (lead, 2026-12-02, completed on the third attempt)
-`python -I -u tools/davinci_verify_a.py --branch verify-a-78ecff17-8 --verify-only`: created 862 of 862, in tree 862, failed writes 0; cross-check 298 rows,
-**6 mismatches, 3 causes, all in how the script writes the equations (DaVinci computes what it was given):**
-1. CL-A-SM (claim value, constraint, margin: 3 rows): the static-margin equation hands a Unit to Math.js `to()` where it expects a matrix: the unit conversion in the equation is malformed.
-2. CL-A-WINDOW-PRED / CL-A-WINDOW-GATE margins (2 rows): DaVinci 12381.5 / 38712.7 vs Python 24.8 / 288.1 %: the margin equation mixes a unit-carrying value with a plain fraction (unit scale lands in the margin).
-3. CL-A-VIB-LOW-LIMIT (1 row): rpm / 60 keeps the unit rpm, so the comparison with Hz fails; the number (94.29) matches.
-Fix in `tools/davinci_verify_a.py` before the combined branch push; usage unchanged ($49.06, asOf 2026-11-09).
+## Lead status, AM-099 combined branch (2026-12-02, written by the lead after the script runs)
+
+Branch `concept-a-snapshot-fc08af93` (GitHub commit fc08af93, PR #13), one branch for data + verification + CAD. Records: `redesign/qp/A/mechanism/out/AM099_data/`.
+- Verification layer: 862 of 862 posted, 0 failed writes; tree lists 844. Run 8's six mismatches had three causes: rpm in DaVinci is angle / time, so `to(rpm, Hz)` fails; `% chord` is not a unit; a `%` limit evaluates to 0.05 against a plain claim value.
+  - Fix (run 9): the vibration limit is computed from a plain rpm number. Claims in %, % chord and 1/rad store value and limit as plain numbers, with the limit as a documented literal.
+  - The 18 changed objects were posted under new ids (key + "#r9", `REV` in davinci_verify_a.py; tools/davinci_verify_patch.py) and committed (201). Deleting and re-posting under the same id in one commit had left the old objects.
+  - 5 superseded objects of CL-A-WINDOW-GATE / CL-A-CNBETA could not be deleted (HTTP 500).
+- Read-back after run 9: all 14 rows of the changed claims are UNREAD (GET failed on 3 passes); the other 284 rows were read. **The fix is not verified yet.**
+- Geometry: 129 part STEPs + the lite whole aircraft; the tree lists 130 geometries. The whole-aircraft package was uploaded before the last 38 parts, by the order of the resume passes. After them the CAD geometry childrenCount reads 10 again (11 right after the whole-aircraft upload). The listing bug recurs whenever children are added after it.
+- Data import: all objects re-posted HTTP 201 on the second run, but every import commit returned 500, and the tree does not list the import package.
+- DaVinci was unhealthy during the run: "Failed to commit" 500s, 409 commit-lease conflicts, 503 PROJECT_NOT_READY and "OPEN_PROJECT_FAILED ... start-instance failed: 500". AI spend unchanged ($49.060351, usage asOf 2026-11-09).
+- To finish when the service is healthy:
+  1. re-run the data import and commit;
+  2. delete the "Whole aircraft" package geometry and upload it again as the last object, then check childrenCount 11;
+  3. run `davinci_verify_a.py --verify-only` (expect 0 mismatches).
