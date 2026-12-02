@@ -1,9 +1,9 @@
 {
- "_note": "concept A: CAD mass gate 1.50 kg (MASS-GATE s1, build_a; weigh-in limit 1.47 kg A-P1; predicted 1.881 kg EST misses both, allowed by AM-011, physics checks govern); CG band 4.0..28.5 mm aft of the LE (forward limit / aft hard limit, MASS-GATE s5)",
- "limit_g": 1500,
+ "_note": "concept A: weigh-in mass gate 1.47 kg (A-P1, D-190; the earlier 1.50 kg CAD gate of MASS-GATE s1 is superseded); predicted 1.920 kg EST misses it, allowed by AM-011 / D-219, physics checks govern; CG band 19.0..31.35 mm aft of the LE (A-P4, D-265; hard aft 31.75 mm), pack travel 6 mm fwd / 29 mm aft (D-267)",
+ "limit_g": 1470,
  "allocations_g": {},
  "cg_x_m": [
-  0.004,
-  0.0285
+  0.019,
+  0.03135
  ]
 }
