@@ -2,7 +2,7 @@
    mobile drawer), character of "Drawing sheet" (serif display headings, hairline rules, square corners, paper and ink),
    and "Mission control" on the Aircraft page only (status bar, three panes). Loaded after site.css, app.css and proofs/embed.css,
    so it overrides their tokens and layout; the component CSS they define is kept.
-   Type scale: 12 / 14 / 16 / 20 / 28 / 40 px. Serif (Newsreader) for headings and the page summary; IBM Plex Sans for text and UI;
+   Type scale: 12 / 14 / 16 / 20 / 28 / 40 px. Serif (Newsreader) for page titles and section headings only; IBM Plex Sans for all other text and UI (2026-12-02: summary, captions and labels moved to Plex Sans so every page reads the same);
    IBM Plex Mono only for numbers, ids and code. Contrast checked 2026-11-16: text >= 4.5:1, control borders >= 3:1 in both themes. */
 
 /* ================= tokens ================= */
@@ -115,7 +115,7 @@ section.c > header { gap: var(--space-2); }
 .secno { font-size: var(--text-xs); font-weight: 500; letter-spacing: 0.02em; text-transform: none; color: var(--fg-3); }
 .crumb { margin: 0; font-size: var(--text-xs); color: var(--fg-3); }
 .use, section.c > header .use { font-size: var(--text-sm); color: var(--fg-2); max-width: var(--measure); }
-.summary, .hero .lede .ds-body:first-of-type { font-family: var(--font-display); font-size: var(--text-lg); line-height: 1.4; color: var(--fg-2); max-width: 54ch; margin: 0; }
+.summary, .hero .lede .ds-body:first-of-type { font-family: var(--font-sans); font-size: var(--text-md); line-height: 1.55; color: var(--fg-2); max-width: 54ch; margin: 0; }
 .ds-body { color: var(--fg-2); max-width: var(--measure); }
 .ds-note { margin: 0; font-size: var(--text-sm); color: var(--fg-2); max-width: var(--measure); }
 .pagehead { max-width: var(--page-max); margin: 0 auto; padding: var(--space-6) max(var(--space-5), env(safe-area-inset-right, 0px)) var(--space-4) max(var(--space-5), env(safe-area-inset-left, 0px)); display: grid; gap: var(--space-2); }
@@ -139,7 +139,7 @@ section.c > header { gap: var(--space-2); }
 .constraints { gap: 0 var(--space-5); border-top: 1px solid var(--fg); }
 .constraint { background: transparent; border: 0; border-bottom: 1px solid var(--line); padding: var(--space-3) 0; }
 .constraint .n { font-family: var(--font-sans); }
-.constraint b { font-family: var(--font-display); font-size: var(--text-lg); font-weight: 500; }
+.constraint b { font-family: var(--font-sans); font-size: var(--text-lg); font-weight: 600; }
 .constraint .how { font-size: var(--text-xs); color: var(--fg-2); }
 .ds-callout { background: transparent; border: 0; border-left: 2px solid var(--line-3); padding: var(--space-2) 0 var(--space-2) var(--space-3); }
 /* a callout without its icon (text only) spans both grid columns; before 2026-12-02 its text fell into the 20 px icon column */
@@ -156,7 +156,7 @@ section.c > header { gap: var(--space-2); }
 
 /* tables: ruled ledgers */
 .ds-table, .ds-trade { background: transparent; border: 0; border-top: 1px solid var(--fg); border-bottom: 1px solid var(--line-3); border-radius: 0; }
-.ds-table caption { font-family: var(--font-display); font-size: var(--text-md); font-weight: 500; }
+.ds-table caption { font-family: var(--font-sans); font-size: var(--text-md); font-weight: 600; }
 .ds-table th, .ds-trade th { font-family: var(--font-sans); font-size: var(--text-xs); font-weight: 600; letter-spacing: 0.02em; text-transform: none; color: var(--fg-3); background: transparent; border-bottom: 1px solid var(--line-3); padding: 10px 12px; }
 .ds-table td { border-bottom: 1px solid var(--line); }
 .ds-table tbody tr:hover td { background: var(--panel-2); }
@@ -219,7 +219,7 @@ dl.key dt { margin: 0; } dl.key dd { margin: 0; color: var(--fg-2); }
 .org { grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); gap: var(--space-6) var(--space-6); }
 .group { background: transparent; border: 0; border-top: 1px solid var(--fg); }
 .group > header { background: transparent; border-bottom: 1px solid var(--line-3); padding: var(--space-2) 0; }
-.group > header .g { color: var(--fg-3); } .group > header .n { font-family: var(--font-display); font-size: var(--text-md); font-weight: 500; }
+.group > header .g { color: var(--fg-3); } .group > header .n { font-family: var(--font-sans); font-size: var(--text-md); font-weight: 600; }
 .role { padding: var(--space-2) 0; }
 .subs { grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: var(--space-5) var(--space-5); }
 .sub { background: transparent; border: 0; border-top: 1px solid var(--line-3); padding: var(--space-3) 0 0; }
@@ -397,7 +397,7 @@ details.md-step > :not(summary) { margin-left: 14px; margin-right: 14px; }
 .rp-plot svg { display: block; width: 100%; max-width: 100%; height: auto; overflow: hidden; }   /* CSS width (not the width attribute) so the SVG cannot widen its grid cell */
 .rp-pf { min-width: 0; }
 .rp-pf table { width: 100%; table-layout: fixed; }
-.rp-pf caption { caption-side: top; text-align: left; font-family: var(--font-display); font-size: var(--text-md); font-weight: 500; padding-bottom: var(--space-2); }
+.rp-pf caption { caption-side: top; text-align: left; font-family: var(--font-sans); font-size: var(--text-md); font-weight: 600; padding-bottom: var(--space-2); }
 .rp-pf th, .rp-pf td { overflow-wrap: anywhere; }
 .rp-pf td.val { font-family: var(--font-mono); }
 .rp-pf td.rp-bad, .rp-pf td.rp-ok { white-space: nowrap; }
