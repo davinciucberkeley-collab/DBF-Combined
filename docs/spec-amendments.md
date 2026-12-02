@@ -896,3 +896,11 @@ Requirement IDs: R-GEN-01.
 ```text
 Yes, PR and merge
 ```
+
+## AM-095 — 2026-12-02 — Build-film audit by Dillon: store the fixes, do not render yet
+Relation: Dillon audits the build film and gives fixes one by one; record each in docs/audits/2026-12-02-film-fixes.md (queue); no film re-render until he gives the go-ahead.
+Requirement IDs: R-GEN-01.
+
+```text
+I'm going to audit the build film and give multiple fixes, just store them for now until I give you the go ahead to do the new build film. For example, in this step, it is hard to see what is happening.
+```
