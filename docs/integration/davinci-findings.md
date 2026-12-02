@@ -222,3 +222,7 @@ Dillon's DaVinci transaction list shows the Concept A work **does cost something
 - Branch `concept-a-snapshot-559a54f8`: data import (BOM 1,997.94 read back; the first attempt stopped on an error the script could not format, `davinci_import_a.py` now formats integer error codes; the branch already existed: 409, then commit 201) and geometry from the D-266 GLB with the restored wing core (WNG-001 written as plain triangles, 6 closed solids, after the planar merge left a face gmsh could not read; `davinci_step_build.py` falls back automatically). Upload passes: 23 + 82 + 24 parts (HTTP 500 pairs from the server stopped the first two passes; the idempotent resume finished): 129 geometries, 0 missing, 0 duplicates; lite whole aircraft HTTP 200; commits 201.
 - Usage unchanged ($49.060351, asOf 2026-11-09); storage 2.24 GB of 50 GB.
 - The be7a25b5 branch geometry has the missing-core defect.
+
+## D-267 update (2026-12-01, AM-091)
+
+- Branch `concept-a-snapshot-990bce6e` (main after PR #9): data import (BOM 1,997.94 read back; 377 tree objects; the first create_branch returned HTTP 500 "Failed to create branch" but had created it: the retry got 409 and committed, 201) and geometry from the D-267 GLB (first pass 86 of 129 parts in the tree, resume passes 43 then 18 uploads, final check 129 in the tree, missing [], dups []; lite whole-aircraft STEP 13.6 MB, commit 201). Usage unchanged ($49.06, asOf 2026-11-09) in every pass. Logs: redesign/qp/A/mechanism/out/T109_data/davinci_*990bce6e*.

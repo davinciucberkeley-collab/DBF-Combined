@@ -864,3 +864,11 @@ Requirement IDs: R-GEN-01.
 ```text
 Yes, merge
 ```
+
+## AM-091 — 2026-12-01 — Re-sync STEP files, DaVinci and the hangar to D-267
+Relation: rebuild the STEP files from the D-267 CAD (29 mm pack tray, core strap channels), push them to DaVinci Concept A and re-import concept-a-reborn into dbf-hangar (draft PR #15, Tristan merges), same procedure as AM-084 / T-108.
+Requirement IDs: R-INT-04, R-GEN-01.
+
+```text
+Re-sync the STEP files, DaVinci and hangar
+```

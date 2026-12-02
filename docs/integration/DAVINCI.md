@@ -27,7 +27,7 @@ What it does not do for us:
 
 ## 3. What was attempted
 
-**Latest (2026-12-01, D-266, AM-084): branch `concept-a-snapshot-559a54f8`** holds the design data at 559a54f8, all 129 part STEPs from the D-266 GLB (wing core restored) and the lite whole-aircraft STEP. The 2026-11-30 branch `concept-a-snapshot-be7a25b5` has the core defect (core missing inside |y| 400 mm): do not use its geometry.
+**Latest (2026-12-01, D-267, AM-091): branch `concept-a-snapshot-990bce6e`** holds the design data at main 990bce6e, all 129 part STEPs from the D-267 GLB (battery tray 29 mm aft travel, strap channels in the wing core) and the lite whole-aircraft STEP. The earlier branch `concept-a-snapshot-559a54f8` (D-266) has the 10 mm tray; `concept-a-snapshot-be7a25b5` has the core defect: do not use its geometry.
 
 **On 2026-11-24, into Concept A, branch `concept-a-snapshot-2aba012d`:**
 1. Design data at git 2aba012d (`tools/davinci_import_a.py --project ... --sha 2aba012d`):
