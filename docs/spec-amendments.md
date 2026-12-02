@@ -920,3 +920,11 @@ Requirement IDs: R-PHY-10, R-GEN-01.
 ```text
 Yes, fix it now
 ```
+
+## AM-098 — 2026-12-02 — Queue the DaVinci verification layer; begin all fixes and the film rebuild
+Relation: go-ahead for the film fix queue (F1-F23, AM-095), the Explorer fix queue (X1-X9, AM-096), the D-269 pushrod fix in progress (AM-097) and the DaVinci verification layer (queued as X10 / plan in docs/integration/davinci-verification-plan.md); then rebuild the film.
+Requirement IDs: R-INT-04, R-PHY-10, R-GEN-01.
+
+```text
+Yes, queue it and begin all the fixes and rebuild of the film
+```
