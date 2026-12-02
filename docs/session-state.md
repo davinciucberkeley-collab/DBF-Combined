@@ -12,6 +12,18 @@ the ledger and the spec are.
 7. This file. 8. Active task + unfinished deps. 9. Compare plan vs requirements (`python -I tools/ledger_audit.py`).
 10. Note any lost/changed instruction under "Reconciliation" below. 11. Resume "Next action".
 
+## CHECKPOINT — 2026-12-02 (AM-098 run: all fixes + film rebuild; supersedes the checkpoints below)
+Go-ahead given (AM-098). Work list, in order:
+1. D-269 pushrod (AM-097): CAD ROD_D 1.83 mm DuBro 2-56 + Kwik-Link (BOM M02 $3.78, total $1,992.19, margin $7.81), arm hole
+   1.95 mm, new beam-column check (linkage_loads_check rod_column, claim CL-A-ROD-COLUMN-STALL), elevon_dynamics 0.397 filter fixed,
+   51 N -> 56.5 N labels. Gates via `tools/refresh.py --only cad_mass gate_cad ... explorer` (log T109_data/refresh_d269.log).
+   Then CHANGE-LOG D-269, fresh reviewer, commit.
+2. Explorer fixes X1-X9: docs/audits/2026-12-02-explorer-fixes.md (builders by file set; do not run app.html generators in parallel).
+3. Film fixes F1-F23: docs/audits/2026-12-02-film-fixes.md (procedure / CAD changes F2, F5, F7, F15, F18 first, then renderer).
+4. Film render: `tools/refresh.py --only film` (~80 min), frame checks per fixed step.
+5. DaVinci verification layer: docs/integration/davinci-verification-plan.md.
+6. Full refresh, fresh review, commit / PR (merge only when Dillon asks).
+
 ## CHECKPOINT — 2026-12-02 early (Explorer refresh; supersedes the checkpoint below)
 Done on redesign/v1 (not merged to main yet, last main merge PR #10): Explorer part data rebuilt, structures callout, fonts, Back button,
 drawings with feature dimensions (49 drawings / 60 sheets, 7 obsolete removed), text pass (long prose 22,471 -> 5,299 chars, checker
