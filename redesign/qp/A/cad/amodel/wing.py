@@ -1119,6 +1119,10 @@ def build_wing(ctx):
         core.cut_box((0.1245, y0, SV_Z1), (0.1655, y1, 0.020), name='servo pocket')
     core.cut_box((0.0, -(BR_RO + 0.0005), -0.05), (0.056, BR_RO + 0.0005, 0.0075), name='bridge slot (open below; D-206 16 mm bridge)')
     core.cut_box((-0.010, -0.0585, 0.0055), (0.0225, 0.0585, 0.060), name='pack tray slot (open above; T-077 y +-58.5 clears the 20 mm strap, outer face 57.6, over the whole trim travel)')
+    # T-109: strap channel; STRAP_YC 0.035 / STRAP_W 0.020 are electrical.py values (wing.py STRAP_W is the rib strap, not this)
+    for _sy in (1, -1):
+        _y0, _y1 = 0.035 - 0.010 - 0.0005, 0.035 + 0.010 + 0.0005
+        core.cut_box((0.008, min(_sy * _y0, _sy * _y1), 0.0039), (0.0225, max(_sy * _y0, _sy * _y1), 0.060), name='pack strap channel (T-109: strap bottom run under the plate over the aft trim travel)')
     # T-077 p8 (D-226): the centre node CGE-006 docks from below with the cage: sleeve channel, socket-boss channel and two flange slits, all open below (the lower skin openings are
     # taped over after docking: tape not drawn); the printed bridge saddle slot (x 29.5..71, |y| <= 16.5) is gone
     core.cut_box((SPAR_X - CN_SLV_A - 0.0006, -CN_Y, -0.05), (SPAR_X + CN_SLV_A + 0.0006, CN_Y, CN_SLV_A + 0.0006), name='centre node sleeve channel (open below, T-077 p8)')

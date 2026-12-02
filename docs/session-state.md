@@ -12,6 +12,14 @@ the ledger and the spec are.
 7. This file. 8. Active task + unfinished deps. 9. Compare plan vs requirements (`python -I tools/ledger_audit.py`).
 10. Note any lost/changed instruction under "Reconciliation" below. 11. Resume "Next action".
 
+## CHECKPOINT — 2026-12-01 evening (AM-089 "Run the open thing" = T-109; supersedes the checkpoints below)
+DONE: T-109 and T-101 VERIFIED COMPLETE (D-267; review docs/audits/2026-12-01-review-T109.md, 2 blocking fixed). Follow-ups: STEP / DaVinci / hangar re-sync of the tray + core geometry; the NP 51 gust run only if TP-11 measures NP > 49. Record below as written mid-task: T-109 (IN PROGRESS). Chosen fix (D-267, to write): pack aft travel 29 mm (CAD TRIM 0.029, TRAY_X1 follows, strap channels in the core; builder
+PASS: mechanism/out/T109_data/TRAY-T109-RESULT.md) -> flying CG 26.87 mm; A.param PTCH2SRV_RMAX_UP 26, PTCH2SRV_TCONST 0.8, PTCH2SRV_RLL 0.6,
+Q_TAILSIT_RAT_FW 10 (edited). SITL NP 47: T074 0.57/0.58/0.58, Z5 0.54, RQ4 19.3/19.4 deg 0 s at stop; hover 8 cases pass; landing land_t109 8/8 PASS;
+latdir Cn_beta 0.204. Edited (uncommitted): A.param, gen_params_a.py, claims_a1_flight.py, explain_a.py, a_build_steps.py, make_build_guide_a.py,
+REQUIREMENTS-A.md A-P4, TEST-PLAN-O4B.md, common.py/wing.py. Running/next: GLB chain (T109_data/chain_t109.sh), run_np51.sh (NP 51 plan), then
+CHANGE-LOG D-267 (+ correct the D-265 ballast pairing), NP_BRACKET_RESULTS.md, build guide regen, run_all, ledger, fresh reviewer, commit/PR, status page.
+
 ## CHECKPOINT — 2026-12-01 midday (AM-086 / AM-087 unattended run; AM-001..AM-087 in force; supersedes the checkpoints below)
 
 - Done: wing core restored in every CAD output (D-266: core drawn inside the skin, fairings trimmed to the skin, I2C drop-slot clearance); final gates on 559a54f8: collide_a PASS, a_assembly 67 / 129 / 0 blocked, collide_glb_a 0 / 0 / 0; GLB re-exported; STEPs rebuilt (cad/step/, uncommitted at writing); NP re-based to 47 mm EST from two cited sources (D-265; pitch use 0.71, T-109 IN PROGRESS; the 28 mm tray extension was tried and reverted, strap crossed the LE); flutter, gain margins, arm FEA at the current masses / loads; Explorer Structures / Sims / Status, READMEs, CLAUDE.md updated; run_all 14 strict FAIL; reviewer docs/audits/2026-12-01-review-AM084.md (3 blocking stale-text items fixed, non-blocking addressed).

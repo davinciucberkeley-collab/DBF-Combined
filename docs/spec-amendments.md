@@ -848,3 +848,19 @@ Requirement IDs: R-GEN-01.
 ```text
 Yes, merge to main
 ```
+
+## AM-089 — 2026-12-01 — Run the open item (T-109)
+Relation: start T-109 (close elevon pitch use <= 0.60 and the cruise gust stop reserve at the cited NP 47 mm) under the AM-084 rules; engineering decisions by the team, logged in CHANGE-LOG; no limit relaxed.
+Requirement IDs: R-PHY-10, R-OPT-01, R-GEN-01.
+
+```text
+Run the open thing
+```
+
+## AM-090 — 2026-12-01 — Merge PR #9 (redesign/v1) into main
+Relation: approves merging the T-109 / D-267 work on redesign/v1 into main through PR #9 (merge commit, no force push).
+Requirement IDs: R-GEN-01.
+
+```text
+Yes, merge
+```

@@ -22,7 +22,7 @@
 > gain margin, FC vibration, elevon horn / rib foam stress, linkage free play, to be decided by bench and tap tests; and, since the D-262
 > audit fixes, cruise time to battery-low 194.2 s against 201.6 s, carried as flight test TP-20, D-263). An independent audit (AM-070, 2026-11-29) found 1 critical and 9 major
 > defects, all fixed in D-262: battery current now passes the FC sensor, XT90 connectors, 8 V servo rail, prop rpm cap, motor-lead loss modelled, neutral point corrected. Since D-265 (2026-12-01) the elevon
-> pitch use fails at 0.71 against 0.60: the neutral point was re-based on cited propeller data (38.2 -> 47 mm EST; T-109 works on it; 0.43 at the old NP, AM-077; fix of D-255: battery at the aft end of its slot, cruise 18 m/s, roll-rate cap 45 deg/s; roll / gust requirement
+> pitch use passes at 0.58 against 0.60 at the neutral point re-based on cited propeller data (38.2 -> 47 mm EST, D-265; closed by D-267 / T-109: pack aft travel 29 mm with core strap channels, flying CG 26.87 mm, softer pitch settings, pitch-over 10 deg/s; NP 51 plan: fin ballast + calm-air transitions, TP-11; 0.43 at the old NP, AM-077; fix of D-255: battery at the aft end of its slot, cruise 18 m/s, roll-rate cap 45 deg/s; roll / gust requirement
 > re-derived, D-254) and 1.3 Vs 17.92 m/s (at 1.918 kg) sits under the 18 m/s cruise: thin, the first cruise flights decide (TP-11 / TP-19). Hover in wind
 > (A-P8) passes (peak output 0.783 of 0.85 at 1.918 kg, D-264); directional stability Cn_beta 0.21 /rad passes, the bare-airframe spiral diverges and is held
 > by the autopilot in every selectable mode (D-260). DaVinci: design data and all 129 parts in the team project "Concept A" (T-037 verified,
@@ -139,11 +139,11 @@ Concept A comes first. `ls` of the root shows 17 entries (23 counting hidden one
 
 As of 2026-11-30 (concept A, O4b; sources: `CLAUDE.md` status line, [`redesign/qp/A/bom_a.py`](redesign/qp/A/bom_a.py), `run_all.py`, [`docs/audits/2026-11-23-T099-final-design-audit.md`](docs/audits/2026-11-23-T099-final-design-audit.md)):
 
-- **Design:** 1.918 kg EST (CAD 1,674.7 g), X2216 motors, 4S 2,800 mAh, CG 22.73 mm as drawn (flown with the pack at the aft end of its slot, D-255: 24.16 mm, the AM-077 sim case), static margin about 9.9 % on NP 47 mm EST (D-265; was 6.31 % on the uncited 38.2 mm); cruise 18 m/s; BOM $1,997.94 of $2,000; Kakute H743-Wing kept (D-259); Lua spin cap dropped (D-256).
+- **Design:** 1.920 kg EST (CAD 1,676.1 g), X2216 motors, 4S 2,800 mAh, CG 22.82 mm as drawn (flown with the pack at the 29 mm aft stop, D-267: 26.87 mm), static margin about 9.9 % as drawn / 8.2 % as flown on NP 47 mm EST (D-265; was 6.31 % on the uncited 38.2 mm); cruise 18 m/s; BOM $1,997.94 of $2,000; Kakute H743-Wing kept (D-259); Lua spin cap dropped (D-256).
   Mass gate 1.47 kg missed; the physics checks govern (AM-011).
-- **Checks:** run_all 14 STRICT FAIL claims (the 12 of D-237, cruise time 194.2 s vs 201.6 s carried as flight test TP-20 (D-263), elevon pitch use 0.71 vs 0.60 at the cited NP (D-265, T-109));
+- **Checks:** run_all 13 STRICT FAIL claims (the 12 of D-237, cruise time 193.7 s vs 201.6 s carried as flight test TP-20 (D-263)); elevon pitch use 0.58 vs 0.60 at the cited NP 47 mm (D-267);
   3-D gates on the CAD: collide_a 0 pairs above 0.05 mm, 0 open wire ends, a_assembly 67 steps with 129 of 129 parts placed (D-262).
-  AM-077 sims at 1.918 kg passed at the old NP 38.2 (elevon pitch use 0.43 / 0.60; at the cited NP 47: 0.71, D-265), gust elevon peak 16.3 / 20 deg, hover-wind peak output 0.783 / 0.85, landing stroke 17.53 mm (19.91 mm at zeta 0.02) / 20 mm (D-264).
+  AM-077 sims at 1.918 kg passed at the old NP 38.2 (elevon pitch use 0.43 / 0.60; at the cited NP 47: 0.71 at D-265, 0.58 after D-267), gust elevon peak 16.3 / 20 deg, hover-wind peak output 0.783 / 0.85, landing stroke 17.53 mm (19.91 mm at zeta 0.02) / 20 mm (D-264).
   Build film audited (AM-078) and re-rendered: 67 steps, 19.1 min, safety line on every card, 0 visibility problems on 6,864 poses.
   Everything is modelled; nothing is VERIFIED by hardware.
 - **Open:** stall margin (1.3 Vs 17.9 m/s under the 18 m/s cruise) is thin on the model (TP-11 / TP-19 decide); cruise time to battery-low 194 s vs 202 s (TP-20); the bare-airframe spiral mode diverges (2.77 s doubling EST, D-260 / D-264; flown only in roll-stabilized modes);
