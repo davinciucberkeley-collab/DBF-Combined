@@ -864,3 +864,19 @@ Requirement IDs: R-GEN-01.
 ```text
 Yes, merge
 ```
+
+## AM-091 — 2026-12-01 — Re-sync STEP files, DaVinci and the hangar to D-267
+Relation: rebuild the STEP files from the D-267 CAD (29 mm pack tray, core strap channels), push them to DaVinci Concept A and re-import concept-a-reborn into dbf-hangar (draft PR #15, Tristan merges), same procedure as AM-084 / T-108.
+Requirement IDs: R-INT-04, R-GEN-01.
+
+```text
+Re-sync the STEP files, DaVinci and hangar
+```
+
+## AM-092 — 2026-12-01 — PR and merge the AM-091 re-sync into main
+Relation: approves opening a PR from redesign/v1 (AM-091 STEP / DaVinci / hangar re-sync, 0281193b) into main and merging it (merge commit, no force push).
+Requirement IDs: R-GEN-01.
+
+```text
+Yes, PR and merge
+```
