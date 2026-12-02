@@ -12,7 +12,26 @@ the ledger and the spec are.
 7. This file. 8. Active task + unfinished deps. 9. Compare plan vs requirements (`python -I tools/ledger_audit.py`).
 10. Note any lost/changed instruction under "Reconciliation" below. 11. Resume "Next action".
 
+## CHECKPOINT - 2026-12-02 05:30 (AM-099 run; supersedes the checkpoints below)
+Done: full refresh (refresh_am099.log; status / bibliography / explorer re-run after transient Errno 22 file-write errors, stamps accepted), gates PASS
+(collide_a 596 bodies, a_assembly 77 / 129 / 0, collide_glb_a 129 + 45 strands), proofs 13 strict FAILs (unchanged list), drawings 67/67, film rendered
+04:49; pose audit 0 visibility problems (audit_film.py now knows bench scenes), FILM-CHECKS 0 wire errors, 4 size FAILs (B4, D5, D5b, E6); F1-F23 marked
+(F16, F20 PARTIAL); T-111 stays IN PROGRESS for the size rule. Next: commit + push + PR, DaVinci combined branch + verification push + read-back
+(T-113), status page, weekly card. Sims stale (+1.9 g, manual: ask Dillon).
+
+## CHECKPOINT — 2026-12-02 late (AM-099 "Do all of that": finish the AM-098 run; supersedes the checkpoints below)
+Done: D-269 / D-270 code, gates PASS (collide_a, a_assembly 77 / 129 / 0, collide_glb_a), drawings 67/67 in frame, Explorer X1-X9 DONE,
+ledger T-110..T-113. Running: full film render (refresh_film_am099.log), fresh reviewer (docs/audits/2026-12-02-review-AM098.md),
+DaVinci read-back of verify-a-78ecff17-8 (tree GET now 1.3 s). Next: frame checks per fixed step, mark F rows, fix review findings,
+commit + push + PR (merge only when Dillon asks), then DaVinci combined branch concept-a-snapshot-<sha> from the CAD snapshot
+(whole aircraft uploaded LAST, verify the CAD geometry children count), verification push onto it, status page, weekly card.
+
 ## CHECKPOINT — 2026-12-02 (AM-098 run: all fixes + film rebuild; supersedes the checkpoints below)
+Progress (2026-12-01 23:30 local): D-269 docs + CHANGE-LOG D-269 / D-270 written, BOM docs $1,992.19; plan now 77 steps (A2b-A5 spar-plug bench run
+SPAR_BENCH, B0m, B1a/B1b, C2c, E3e/f/g, E3h, E6a); a_assembly / proxy_collide run SPAR_BENCH; renderer: bench scenes, constant-length feed (feed_state),
+straps threaded (F22), SECURED banner (cad/secure_a.py, F11), audit checks (audit_film.py --checks -> FILM-CHECKS.md); landing plot D-267
+(T109_data/land_t109_plot.py); builders running X2/X3, X4/X5, X7/X8/X9, DaVinci layer. Pending: gate_build re-run on the 77-step plan, film render,
+X1 structures <picture>, make_sims_view + explorer refresh, review, commit.
 Go-ahead given (AM-098). Work list, in order:
 1. D-269 pushrod (AM-097): CAD ROD_D 1.83 mm DuBro 2-56 + Kwik-Link (BOM M02 $3.78, total $1,992.19, margin $7.81), arm hole
    1.95 mm, new beam-column check (linkage_loads_check rod_column, claim CL-A-ROD-COLUMN-STALL), elevon_dynamics 0.397 filter fixed,

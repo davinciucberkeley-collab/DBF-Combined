@@ -39,13 +39,19 @@ STEPS = [
     ('B0i4', 'Motor cup UL slid onto the tube B end', ['CGE-003-UL'], (0, 0.8253073, -0.5646839), 60, 5),
     ('B0j1', 'Right strut pushed into its hub socket along its own axis', ['CGE-005-R'], (-0.42766, -0.90394, 0), 40, 5),  # T-083b: axis for the 9 mm cage shift (T083_DX +3, STRUT_S x -74 mm). T-083: axis after the 15 mm cage shift (STRUT_S x -80 mm); was (-0.43605, -0.89992) for 12 mm  # D-224 p4: strut axis direction after the 12 mm cage shift (STRUT_S x -77 mm: atan2(262.1, 127) = 64.15 deg; was 66.3 deg, (-0.40179, -0.91573))
     ('B0j2', 'Left strut pushed into its hub socket along its own axis', ['CGE-005-L'], (-0.42766, 0.90394, 0), 40, 5),
-    ('B0k', 'THREAD (bench, before the motors go on the cups): feed the three 20 AWG leads of each motor (100 mm X2216 stock + extension, EST) from the cup side through the 4.8 mm lead hole, the collar and the tube bore to the 4.8 mm exit hole at s +-18 mm; the free ends are laid flat along the tube until the hub conduits are on (B2b1-B2b4); then screw the motors on (B1)', [], None, 0, 0),
+    ('B0m', 'Bench: each X2216 screwed to its X-mount, the three 18 AWG extensions spliced on and heat-shrunk (F2: before the leads are threaded in B0k)', [], None, 0, 0),
+    ('B0k', 'THREAD (bench, before the motors go on the cups): feed the three 20 AWG leads of each motor (100 mm X2216 stock + extension, EST) from the cup side through the 4.8 mm lead hole, the collar and the tube bore to the 4.8 mm exit hole at s +-18 mm; the free ends are laid flat along the tube until the hub conduits are on (B2b1-B2b4); the motors are already on their X-mounts (B0m); the mounts are bolted to the cups in B1a', [], None, 0, 0),
+    ('B1a', 'Bench (F1 split): each motor mount bolted to its cup plate (4 x M3x14 + nyloc)', [], None, 0, 0),
+    ('B1b', 'Bench (F1 split): props on (adapter, prop, washer, M5 nyloc); rotation marked', [], None, 0, 0),
     ('B1', 'Cage unit (hub, arms, cups, bridge with the machined centre node CGE-006 bonded on it, struts, strut clamps, motors, props) built on the bench, docked '
            'from below BEFORE the spar (T-077 p8, D-226: the centre node sleeve is a closed bore): sleeve, socket boss and end flanges rise into their open-below core channels, the flanges beside the centre bulkheads', CAGE, (0, 0, 1), 30, 3),
-    ('A2', 'Spar through the core bore from the right tip (T-077 p8: after the cage dock, through the fin-node and centre bulkhead holes, the strut clamps and the centre node sleeve)', ['WNG-002'], (0, -1, 0), 700, 100),
-    ('A3', 'Centre plug up the bore', ['WNG-003-C'], (0, -1, 0), 600, 100),
-    ('A4', 'Right plugs up the bore', ['WNG-004-R', 'WNG-005-R'], (0, -1, 0), 600, 100),
-    ('A5', 'Left plugs up the bore from the left tip', ['WNG-004-L', 'WNG-005-L'], (0, 1, 0), 600, 100),
+    # F5 (2026-12-02 film audit, D-270): the five spar plugs are fitted on the BENCH into the bare spar (SPAR_BENCH run: nothing else placed), at marks measured from the spar ends;
+    # then A2 slides the spar WITH its bonded plugs through the wing as one rigid body (no blind push into a closed bore).
+    ('A2b', 'Bench: the cut spar lies on the bench, centre line and plug marks drawn on the outside (SPAR_BENCH start)', ['WNG-002'], None, 0, 0),
+    ('A3', 'Bench: centre plug pushed into the bare spar from the right end to the centre mark (pusher with a tape stop at 440 mm)', ['WNG-003-C'], (0, -1, 0), 600, 100),
+    ('A4', 'Bench: right plugs pushed in from the right end (tape stops at 140 and 60 mm)', ['WNG-004-R', 'WNG-005-R'], (0, -1, 0), 600, 100),
+    ('A5', 'Bench: left plugs pushed in from the left end (tape stops at 140 and 60 mm)', ['WNG-004-L', 'WNG-005-L'], (0, 1, 0), 600, 100),
+    ('A2', 'Spar with its five bonded plugs through the core bore from the right tip (T-077 p8: after the cage dock, through the fin-node and centre bulkhead holes, the strut clamps and the centre node sleeve)', ['WNG-002'] + ['WNG-003-C', 'WNG-004-R', 'WNG-005-R', 'WNG-004-L', 'WNG-005-L'], (0, -1, 0), 700, 100),
     ('B2a', 'D-199: phase-lead raceways R and L lowered from above into their foam grooves (through the slots in the hub pad flange), before the tray', ['HRN-003-R', 'HRN-003-L'], (0, 0, -1), 30, 3),
     ('B2b1', 'D-202: hub conduit UR lowered onto its sleeve and the raceway window (along the tube t axis, toward the tube)', ['HRN-004-UR'], (0, 0.5646839, -0.8253073), 40, 4),
     ('B2b2', 'D-202: hub conduit UL lowered onto its sleeve and the raceway window', ['HRN-004-UL'], (0, -0.5646839, -0.8253073), 40, 4),
@@ -57,7 +63,8 @@ STEPS = [
     ('C1', 'Ribs (25x23, T-077 p8) in from aft between the fin-node bulkheads, through the plate notches; flox fillets, then the 4-ply rib straps over the rib top and bottom (straps not drawn)', ['FIN-002-R', 'FIN-002-L'], (-1, 0, 0), 300, 60),
     ('C1a', 'Upper rib fairings (half-round blisters over the rib and strap) lowered onto the skin from above, bonded', ['FIN-006-R', 'FIN-006-L'], (0, 0, -1), 15, 3),
     ('C1b', 'Lower rib fairings (half-round blisters under the rib, T-077 p8) raised onto the lower skin from below, bonded', ['FIN-010-R', 'FIN-010-L'], (0, 0, 1), 15, 3),
-    ('C2', 'Elevons with their balance horns on from aft (horn and lead enter the core pocket; tape hinge after)', ['WNG-006-R', 'WNG-006-L', 'WNG-007-R', 'WNG-007-L'], (-1, 0, 0), 25, 5),
+    ('C2', 'Right elevon with its balance horn on from aft (horn and lead enter the core pocket; tape hinge after)', ['WNG-006-R', 'WNG-007-R'], (-1, 0, 0), 25, 5),
+    ('C2c', 'Left elevon with its balance horn on from aft (F12 split: one elevon per step)', ['WNG-006-L', 'WNG-007-L'], (-1, 0, 0), 25, 5),
     ('C2a', 'Upper lens caps (with stop bosses) lowered onto the skin over the strip windows, bonded', ['WNG-008-RU', 'WNG-008-LU'], (0, 0, -1), 15, 3),
     ('C2b', 'Lower lens caps (with stop bosses) raised onto the skin, bonded', ['WNG-008-RL', 'WNG-008-LL'], (0, 0, 1), 15, 3),
     ('C3', 'Fairing, right, from outboard', ['FIN-004-R'], (0, -1, 0), 40, 5),
@@ -77,21 +84,28 @@ STEPS = [
     ('E1', 'Pitot into its groove from the front (left wing, y -420; its attachment block runs in the nose channel)', ['AVN-006'], (1, 0, 0), 250, 50),
     ('D0', 'THREAD: each servo 3-wire lead is fed from the servo pocket along its foam groove (3 mm under the skin, aft of the spar) to the slit at x 64 mm (right lead |y| 24 mm, left lead y -80 mm, T-092 / D-239) with a fish wire; the free end stays out of the slit for the FC pads', [], None, 0, 0),
     ('E2', 'R2 bosses and pads on the skin with the four M2 thin nuts already seated in the FC boss hex pockets (no plate, T-073 R2)', ['AVN-010', 'HWC-003'], (0, 0, -1), 20, 5),
-    ('E3', 'ESC, foam-tape pads (hard mount), FC on the pads, RX, GPS on their pads; airspeed board into its pocket in the left wing tip', ['PRP-003', 'AVN-007', 'AVN-002', 'AVN-003', 'AVN-004', 'AVN-005'], (0, 0, -1), 30, 5),
+    ('E3', 'ESC on its bosses and pads (F17 split: one board per step)', ['PRP-003'], (0, 0, -1), 30, 5),
+    ('E3e', 'Foam-tape pads (hard mount) on the FC bosses, FC pressed on the pads', ['AVN-007', 'AVN-002'], (0, 0, -1), 30, 5),
+    ('E3f', 'RX and GPS on their bosses and pads', ['AVN-003', 'AVN-004'], (0, 0, -1), 30, 5),
+    ('E3g', 'Airspeed board into its pocket in the left wing tip (seated dry: lifted again for the pitot lines in E3d)', ['AVN-005'], (0, 0, -1), 30, 5),
     ('E3a', 'Four M2 x 25 screws down through the FC stack into the nuts', ['HWC-001'], (0, 0, -1), 20, 5),
     ('E3d', 'Pitot lines (FLEXIBLE silicone: no rigid insertion path, travel 0, so a_assembly runs no sweep and no pair check for this step; the fitted position is covered only by the static collide_a check of the finished model): each 39 mm line pushed on its probe barb, laid in the pocket over the spar and pushed on its board port; pocket taped', ['AVN-009-T', 'AVN-009-S'], None, 0, 0),
-    ('E3b', 'LAY: solder the ESC signal ribbon to the FC (at y -75 mm, T-092 / D-239; every lead stays under the cover or in a groove), the servo leads to the FC pads S5 / S6, the RX CRSF lead, the GPS and airspeed leads (JST plugs on the sensor boards); the I2C and RX leads run inside the cover lane, then the RX antennas are taped in a 90 deg V on the plate and skin (T-022 Q1, Q4)', [], None, 0, 0, ['E-HRN-06', 'E-HRN-07', 'E-HRN-08', 'E-HRN-09', 'E-HRN-10', 'E-HRN-11']),
+    ('E3b', 'LAY: solder the ESC signal ribbon to the FC (at y -75 mm, T-092 / D-239) and the servo leads to the FC pads S5 / S6 (every lead stays under the cover or in a groove); the RX, GPS and airspeed leads follow in E3h', [], None, 0, 0, ['E-HRN-06', 'E-HRN-07', 'E-HRN-08']),
+    ('E3h', 'LAY (F19 split): solder the RX CRSF lead, the GPS lead and the airspeed I2C lead to the FC (JST plugs on the sensor ends)', [], None, 0, 0, ['E-HRN-09', 'E-HRN-10', 'E-HRN-11']),
     ('E3c', 'Anti-slip pad stuck on the tray floor', ['PWR-003'], (0, 0, -1), 10, 2),
     ('E4p', 'Bench (AM-071): re-terminate both RDQ packs from XT60 to XT90 male (W10 pigtail lap-spliced), one lead at a time, polarity checked', [], None, 0, 0),
     ('E4', 'Pack into the tray', ['PWR-001'], (0, 0, -1), 30, 5),
     ('E4a', 'XT90 female with its 12 AWG tail dry-fitted to the pack lead XT90 male, then unplugged until the first power-up after E7 with the props off (AM-078 C-2; the CAD draws the mated flight position) (AM-071; plugs on from aft, taped on the skin; tail soldered to the FC BAT-IN / GND pads after)', ['HRN-002'], (-1, 0, 0), 15, 3),
     ('E4b', 'LAY: mate the pack XT90 male (re-terminated in E4p, AM-071) to the XT90 female (E4a) (dry-fit in E4a, unplugged again); the vendor pack power leads (E-HRN-13) and balance lead (E-HRN-14) come on the pack and are taped to the skin along their route, the balance plug on the pack top', [], None, 0, 0, ['E-HRN-01', 'E-HRN-13', 'E-HRN-14']),
     ('E5', 'Two pack straps (y +-35 mm), each passed round the tray plate front edge and aft end and closed over the pack (FLEXIBLE: no rigid insertion path exists, travel 0, so a_assembly runs no sweep and no pair check for this step; the fitted position is covered only by the static collide_a check of the finished model; the threading is by hand; D-224 rung 3a: the bridge tube and the hub collar are not enclosed)', ['PWR-002'], None, 0, 0),
-    ('E6', 'LAY: solder the battery tail to the FC BAT-IN / GND pads (E-HRN-12), the FC BAT-OUT / GND pads to the ESC BAT pads with the 12 AWG pair (E-HRN-15; AM-071 C-1: the pack current passes the FC sensor), and the 4 x 3 phase leads (free ends from B0 / B2c: out of the foam ditch at x 29, straight up to z 36, aft over the FC, down to z 28 behind it under the cover roof) to the ESC motor pads; heat-shrink', [], None, 0, 0, ['E-HRN-12', 'E-HRN-15', 'E-HRN-02', 'E-HRN-03', 'E-HRN-04', 'E-HRN-05']),
+    ('E6a', 'LAY (F23 split): solder the battery tail to the FC BAT-IN / GND pads (E-HRN-12) and the FC BAT-OUT / GND pads to the ESC BAT pads (E-HRN-15, AM-071 C-1)', [], None, 0, 0, ['E-HRN-12', 'E-HRN-15']),
+    ('E6', 'LAY: solder the 12 phase leads (free ends fed out of the ditch in B2c) to the ESC motor pads; the battery path is soldered in E6a', [], None, 0, 0, ['E-HRN-02', 'E-HRN-03', 'E-HRN-04', 'E-HRN-05']),
     ('E7', 'Bay cover (with the T-092 FC annex over the FC at y -75 mm) lowered over the FC and ESC onto the skin (the GPS lead and the battery tail drop into the bottom-open slots, the two antennas into the slots of the RX hood aft wall; the RX UART and I2C leads and the phase bundles are already inside), foam tape + two ties', ['AVN-008'], (0, 0, -1), 40, 4),
 ]
 THREAD_BEFORE = {'B0k': 'B1', 'D0': 'E2', 'B2c': 'E2'}
 # D-202 bench steps: swept in their own run (nothing of the wing placed), their parts are placed in the main run by B1 (the dock of the finished frame)
 BENCH = ('B0b', 'B0c', 'B0d', 'B0e', 'B0f', 'B0g1', 'B0g2', 'B0g3', 'B0g4', 'B0h', 'B0i1', 'B0i2', 'B0i3', 'B0i4', 'B0j1', 'B0j2')
 BENCH_START = 'B0b'                          # the hub is the first part of the frame: it rests on the bench (like the wing core in A1), so it has no earlier part to bond to
-
+# F5 (D-270): the spar-plug bench run: the bare spar (A2b, the run's start: it lies on the bench) and the plugs pushed into it; A2 then places the spar and plugs in the main run
+SPAR_BENCH = ('A2b', 'A3', 'A4', 'A5')
+SPAR_BENCH_START = 'A2b'

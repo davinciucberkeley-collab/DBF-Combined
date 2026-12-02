@@ -431,7 +431,7 @@
    "id": "ASM-A-ROD-GRADE",
    "type": "assumption",
    "title": "The M02 pushrod is music wire (ASTM A228) or as strong",
-   "text": "The 1.2 mm M02 rod has a bending allowable >= the 1172 MPa the Z-bend leg needs at 1.5 x the 51 N stall force",
+   "text": "The 1.83 mm M02 rod (DuBro 2-56, D-269) has a bending allowable >= the stress the Z-bend leg and the beam-column check need at 1.5 x the 56.9 N stall force (CL-A-ROD-LEG-STALL, CL-A-ROD-COLUMN-STALL)",
    "basis": "D-212 rev 3: RMRC publishes 'steel' only; the A228 constants (S_ut = 2211 / d^0.145 MPa, bending 0.78 S_ut, Shigley Tables 10-4 / 10-6) are RECALLED, not re-read. Receipt test: 77 N along the formed rod, 10 s, no permanent set over 0.2 mm, else A228 wire",
    "status": "UNVERIFIED"
   },
@@ -686,7 +686,7 @@
     "CL-A-HORN-SHEAROUT-STALL"
    ],
    "state": "planned",
-   "procedure": "(1) horn-rib coupon 36.8 N / 30 s, no crack, no slip, set < 0.5 deg; (2) then 51 N / 5 s, hole elongation <= 0.1 mm, no crack; (3) elevon-section torsion coupon 0.161 N m / 30 s, twist set < 0.5 deg, no debond; (4) bench stall test 51 N / 5 s into the stop (BUILD D5b). >= 3 coupons, lowest governs. A pass replaces the analysis FAIL claims (CL-A-HORN-RIB-FOAM-*, CL-A-ELEVON-TORSION-FOAM, CL-A-HORN-BEARING-STALL) as the basis of A-P13"
+   "procedure": "(1) horn-rib coupon 36.8 N / 30 s, no crack, no slip, set < 0.5 deg; (2) then 56.9 N / 5 s, hole elongation <= 0.1 mm, no crack; (3) elevon-section torsion coupon 0.161 N m / 30 s, twist set < 0.5 deg, no debond; (4) bench stall test 56.9 N / 5 s into the stop (BUILD D5b). >= 3 coupons, lowest governs. A pass replaces the analysis FAIL claims (CL-A-HORN-RIB-FOAM-*, CL-A-ELEVON-TORSION-FOAM, CL-A-HORN-BEARING-STALL) as the basis of A-P13"
   },
   {
    "id": "T-A-FREEPLAY",
@@ -709,12 +709,12 @@
     "CL-A-HORN-BEARING-STALL"
    ],
    "state": "planned",
-   "procedure": "TP-16: 36.8 N / 30 s then 51 N / 5 s along the chord, no crack, no slip, set < 0.5 deg, hole elongation <= 0.1 mm; TP-17: 0.161 N m / 30 s, no debond, twist set < 0.5 deg; lowest of 3 governs"
+   "procedure": "TP-16: 36.8 N / 30 s then 56.9 N / 5 s along the chord, no crack, no slip, set < 0.5 deg, hole elongation <= 0.1 mm; TP-17: 0.161 N m / 30 s, no debond, twist set < 0.5 deg; lowest of 3 governs"
   },
   {
    "id": "T-A-HORN-BENCH-STALL",
    "type": "test",
-   "title": "TP-18 (T-094): bench stall of each built elevon, 51 N / 5 s into the +21 deg stop (BUILD D5b)",
+   "title": "TP-18 (T-094): bench stall of each built elevon, 56.9 N / 5 s into the +21 deg stop (BUILD D5b)",
    "verifies": [
     "CL-A-HORN-RIB-FOAM-STALL",
     "CL-A-HORN-BEARING-STALL"

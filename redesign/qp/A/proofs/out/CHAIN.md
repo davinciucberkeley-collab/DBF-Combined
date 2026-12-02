@@ -7,33 +7,33 @@ Parameter files: `redesign/qp/A/params-A.json`
 > **BUILD FAILED** — the numbers below may be stale:
 
 > - STRICT A-D2: CL-A-CRUISE-NEED is UNVERIFIED
-> - STRICT A-P1: CL-A-MASS-GATE-ROOM: FAILS: margin -30.6% (1.92 kg vs <= 1.47 kg)
-> - STRICT A-D3: CL-A-MASS-PRED: FAILS: margin -30.6% (1.92 kg vs <= 1.47 kg)
+> - STRICT A-P1: CL-A-MASS-GATE-ROOM: FAILS: margin -30.8% (1.922 kg vs <= 1.47 kg)
+> - STRICT A-D3: CL-A-MASS-PRED: FAILS: margin -30.8% (1.922 kg vs <= 1.47 kg)
 > - STRICT A-P10: CL-A-VIB-IN-BAND: FAILS: margin -3 abs (3 vs <= 0)
 > - STRICT A-P13: CL-A-FLUTTER-ELEVON-NOM is UNVERIFIED
-> - STRICT CL-A-MASS-PRED: FAILS: margin -30.6% (1.92 kg vs <= 1.47 kg)
-> - STRICT CL-A-MASS-GATE-ROOM: FAILS: margin -30.6% (1.92 kg vs <= 1.47 kg)
-> - STRICT CL-A-CUTS-REQUIRED: FAILS: margin -967.8% (444.2 g vs <= 41.6 g)
-> - STRICT CL-A-CRUISE-AVAIL: FAILS: margin -3.9% (193.7 s vs >= 201.6 s)
+> - STRICT CL-A-MASS-PRED: FAILS: margin -30.8% (1.922 kg vs <= 1.47 kg)
+> - STRICT CL-A-MASS-GATE-ROOM: FAILS: margin -30.8% (1.922 kg vs <= 1.47 kg)
+> - STRICT CL-A-CUTS-REQUIRED: FAILS: margin -972.5% (446.2 g vs <= 41.6 g)
+> - STRICT CL-A-CRUISE-AVAIL: FAILS: margin -4.2% (193.1 s vs >= 201.6 s)
 > - STRICT CL-A-VIB-IN-BAND: FAILS: margin -3 abs (3 vs <= 0)
 > - STRICT CL-A-VIB-FC: FAILS: margin -524.0% (187.2 m/s2 vs <= 30 m/s2)
 > - STRICT CL-A-VIB-GM: FAILS: margin -45.0% (1.1 vs >= 2)
-> - STRICT CL-A-HORN-RIB-FOAM-HOLD: FAILS: margin -420.5% (446.6 kPa vs <= 85.8 kPa)
-> - STRICT CL-A-HORN-RIB-FOAM-STALL: FAILS: margin -1012.0% (954.1 kPa vs <= 85.8 kPa)
+> - STRICT CL-A-HORN-RIB-FOAM-HOLD: FAILS: margin -413.4% (440.5 kPa vs <= 85.8 kPa)
+> - STRICT CL-A-HORN-RIB-FOAM-STALL: FAILS: margin -1042.2% (980 kPa vs <= 85.8 kPa)
 > - STRICT CL-A-ELEVON-TORSION-FOAM: FAILS: margin -507.8% (521.5 kPa vs <= 85.8 kPa)
-> - STRICT CL-A-HORN-BEARING-STALL: FAILS: margin -103.1% (40.62 MPa vs <= 20 MPa)
-> - STRICT CL-A-LINKAGE-FREEPLAY: FAILS: margin -28.0% (1.28 deg vs <= 1 deg)
+> - STRICT CL-A-HORN-BEARING-STALL: FAILS: margin -104.5% (40.91 MPa vs <= 20 MPa)
+> - STRICT CL-A-LINKAGE-FREEPLAY: FAILS: margin -23.9% (1.239 deg vs <= 1 deg)
 > - STRICT CL-A-VIB-GM-SHIFT: FAILS: margin -49.0% (1.02 vs >= 2)
 
 | Requirement | Status | Claims | Smallest margin |
 |---|---|---|---|
 | [A-D2](#a-d2) Mission: 3.0 min hover, 3.41 min cruise at 17 m/s | **UNVERIFIED** **FAILS** | 2 | -4% |
-| [A-D3](#a-d3) Design target <= 1.470 kg; structure <= 494 g | **UNVERIFIED** **FAILS** | 3 | -968% |
+| [A-D3](#a-d3) Design target <= 1.470 kg; structure <= 494 g | **UNVERIFIED** **FAILS** | 3 | -973% |
 | [A-D8](#a-d8) First tethered hover by 2027-02-18 | **UNVERIFIED** | 2 | — |
 | [A-P1](#a-p1) Mass gate 1.47 kg and T/W at the gate | **UNVERIFIED** **FAILS** | 3 | -31% |
 | [A-P10](#a-p10) Vibration rule D-185 | **UNVERIFIED** **FAILS** | 8 | -524%; 1 below a limit of 0 |
 | [A-P11](#a-p11) Cruise control authority | **UNVERIFIED** | 7 | +3% |
-| [A-P13](#a-p13) Loads and flutter (G8) | **UNVERIFIED** **FAILS** | 45 | -1012% |
+| [A-P13](#a-p13) Loads and flutter (G8) | **UNVERIFIED** **FAILS** | 46 | -1042% |
 | [A-P15](#a-p15) Directional stability | **UNVERIFIED** | 1 | +580% |
 | [A-P16](#a-p16) Motor and ESC current | **UNVERIFIED** | 3 | +1% |
 | [A-P2](#a-p2) Hover T/W >= 2.0 fresh, >= 1.6 worst pack state | **UNVERIFIED** | 4 | +18% |
@@ -77,8 +77,8 @@ Defined in: qp/A/REQUIREMENTS-A.md#a-d2
       - `SRC-A-MISSION` (see above)
     - `runin` ← param `P:mission.runin_laps` = 0.5 — **CHECKED**
       - `SRC-A-MISSION` (see above)
-- claim **CL-A-CRUISE-AVAIL** Cruise time to BATT_LOW at the predicted mass = **193.7 s** (limit >= 201.6 s, margin -4%) — **UNVERIFIED** **FAILS**
-  - ⚠ FAILS: margin -3.9% (193.7 s vs >= 201.6 s)
+- claim **CL-A-CRUISE-AVAIL** Cruise time to BATT_LOW at the predicted mass = **193.1 s** (limit >= 201.6 s, margin -4%) — **UNVERIFIED** **FAILS**
+  - ⚠ FAILS: margin -4.2% (193.1 s vs >= 201.6 s)
   - ⚠ uses P:prop.apc_table, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: prop_a.py T: APC 9x4.5MR static rows (apcprop.com PER3_9x45MR.dat, read 2026-11-14 per prop_a.py), rho 1.225, V = 0; AM-071 (audit M-3): the 13,000 / 14,000 rows are the 12,000 row extended at constant CT / CP (EST), so the one-motor case no longer clamps at the table edge)
   - ⚠ uses P:prop.rm_ohm, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: AM-071 (audit M-4): effective motor resistance = winding 89 mohm (SunnySky X2216 V3 880KV page, read 2026-11-21) + two phase-lead extensions in series, 2 x 0.419 m mean (EXPOSED-WIRING.md E-HRN-02..05 0.502-0.537 m minus the 0.10 m stock lead) x 20.4 mohm/m (M22759/32-18, 6.23 ohm / 1000 ft, AM-071 vendor scout) = 17.1 mohm; was 0.089 (leads not modelled))
   - ⚠ uses P:prop.i0_a, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: prop_a.py I0 (T-083): SunnySky page 0.5 A at 10 V (read 2026-11-21); used at all voltages (EST); bench step M1 measures it)
@@ -120,7 +120,7 @@ Defined in: qp/A/REQUIREMENTS-A.md#a-d2
       - ⚠ marked UNVERIFIED in redesign/qp/A/params-A.json: prop_a.py hover: x 1.10 control margin (MISSION s4)
       - `SRC-A-PROPA` (see above)
     - `g` ← `P:env.g_ms2` (see above)
-    - `m` ← claim **CL-A-MASS-PRED** Predicted take-off mass (CAD basic x growth + overrun) = **1.92 kg** (limit <= 1.47 kg, margin -31%) — **UNVERIFIED** **FAILS** — chain under [A-D3](#a-d3)
+    - `m` ← claim **CL-A-MASS-PRED** Predicted take-off mass (CAD basic x growth + overrun) = **1.922 kg** (limit <= 1.47 kg, margin -31%) — **UNVERIFIED** **FAILS** — chain under [A-D3](#a-d3)
     - `pack_ah` ← param `P:mission.pack_ah` = 2.8 Ah — **CHECKED**
       - `SRC-A-MGATE` (see above)
     - `pack_v` ← param `P:mission.pack_v` = 14.8 V — **CHECKED**
@@ -155,15 +155,15 @@ Defined in: qp/A/REQUIREMENTS-A.md#a-d2
 **Design target <= 1.470 kg; structure <= 494 g** — Predicted mass incl. growth and overrun <= 1.470 kg (D-208; D-207 1.467; D-205 1.465; D-195 1.46); structure ceiling 494 g (BOARD QP-4 s1) — **UNVERIFIED** **FAILS**  
 Defined in: qp/A/REQUIREMENTS-A.md#a-d3
 
-- claim **CL-A-MASS-PRED** Predicted take-off mass (CAD basic x growth + overrun) = **1.92 kg** (limit <= 1.47 kg, margin -31%) — **UNVERIFIED** **FAILS**
-  - ⚠ FAILS: margin -30.6% (1.92 kg vs <= 1.47 kg)
+- claim **CL-A-MASS-PRED** Predicted take-off mass (CAD basic x growth + overrun) = **1.922 kg** (limit <= 1.47 kg, margin -31%) — **UNVERIFIED** **FAILS**
+  - ⚠ FAILS: margin -30.8% (1.922 kg vs <= 1.47 kg)
   - ⚠ uses P:mass.growth_factor, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: MASS-GATE s7: predicted = basic x 1.1174 + 48 g (growth by maturity, ASM-A3-MGA))
   - ⚠ uses P:mass.overrun_frac, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: MASS-GATE s4: build overrun 3.2 % of the gate (K09-L ratio 84 / 2,600), 48 g)
   - how to verify: Weigh-in (T-A-WEIGH): weigh foam, printed parts and epoxy first, then the aircraft with pack; predicted 1.881 kg EST at D-240 (CAD basic 1,641.0 g x growth + overrun, MASS-GATE.md; 1,423.9 g was the MASS-GATE s7 value at D-195).
   - parts: WNG-001, WNG-002, PWR-001, CGE-001, FIN-001-R, FIN-001-L
   - test `T-A-WEIGH` Weigh-in: foam block, printed parts, epoxy joint, lead strip, one servo, then the aircraft (planned) — **PROPOSED**
   - calc `CALC-A-MASS-PRED` `redesign/qp/A/proofs/claims_a1_flight.py::mass_pred()`: `m = basic_CAD x growth_factor + overrun_frac x gate   (MASS-GATE s7)` — **CHECKED**
-    - `basic` ← param `P:mass.basic_cad_kg` = 1.676 kg — **CHECKED**
+    - `basic` ← param `P:mass.basic_cad_kg` = 1.678 kg — **CHECKED**
       - source `SRC-A-CADMASS` [CAD mass and CG (sitl/cad_mass.json)](redesign/qp/A/sitl/cad_mass.json), mass_basic_kg, cg_x_m, cg_y_m (regenerated by FIXES2, 2026-11-15), checked 2026-11-15 — **CHECKED**
     - `gf` ← param `P:mass.growth_factor` = 1.117 — **UNVERIFIED**
       - ⚠ marked UNVERIFIED in redesign/qp/A/params-A.json: MASS-GATE s7: predicted = basic x 1.1174 + 48 g (growth by maturity, ASM-A3-MGA)
@@ -175,8 +175,8 @@ Defined in: qp/A/REQUIREMENTS-A.md#a-d3
       - source `SRC-A-REQ` [Concept A requirements (REQUIREMENTS-A.md)](redesign/qp/A/REQUIREMENTS-A.md), limits of A-U1 ... A-D12; status PROPOSED, owner A2, checked 2026-11-15 — **CHECKED**
   - param `P:req.mass_target_kg` = 1.47 kg — **CHECKED**
     - `SRC-A-REQ` (see above)
-- claim **CL-A-CUTS-REQUIRED** EST cuts that must be real for <= 1.470 kg = **444.2 g** (limit <= 41.6 g, margin -968%) — **UNVERIFIED** **FAILS**
-  - ⚠ FAILS: margin -967.8% (444.2 g vs <= 41.6 g)
+- claim **CL-A-CUTS-REQUIRED** EST cuts that must be real for <= 1.470 kg = **446.2 g** (limit <= 41.6 g, margin -973%) — **UNVERIFIED** **FAILS**
+  - ⚠ FAILS: margin -972.5% (446.2 g vs <= 41.6 g)
   - ⚠ uses ASM-A-CUTS, which is UNVERIFIED (assumption marked UNVERIFIED by its author)
   - ⚠ uses P:mass.est_cuts_g, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: FIXES2 s5, s7: 41.6 g of EST cuts already in the CAD basic mass (foam 16.6, printed 18.0, hardware 7.0))
   - ⚠ uses CL-A-MASS-PRED, which is UNVERIFIED
@@ -264,14 +264,14 @@ Defined in: qp/A/REQUIREMENTS-A.md#a-d8
 **Mass gate 1.47 kg and T/W at the gate** — As-built mass <= 1.47 kg; at the gate T/W fresh >= 2.0 and sag >= 1.6 with Q_M_SPIN_MAX 0.90 — **UNVERIFIED** **FAILS**  
 Defined in: qp/A/REQUIREMENTS-A.md#a-p1
 
-- claim **CL-A-MASS-GATE-ROOM** Predicted mass against the 1.47 kg gate = **1.92 kg** (limit <= 1.47 kg, margin -31%) — **UNVERIFIED** **FAILS**
-  - ⚠ FAILS: margin -30.6% (1.92 kg vs <= 1.47 kg)
+- claim **CL-A-MASS-GATE-ROOM** Predicted mass against the 1.47 kg gate = **1.922 kg** (limit <= 1.47 kg, margin -31%) — **UNVERIFIED** **FAILS**
+  - ⚠ FAILS: margin -30.8% (1.922 kg vs <= 1.47 kg)
   - ⚠ uses P:mass.growth_factor, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: MASS-GATE s7: predicted = basic x 1.1174 + 48 g (growth by maturity, ASM-A3-MGA))
   - ⚠ uses P:mass.overrun_frac, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: MASS-GATE s4: build overrun 3.2 % of the gate (K09-L ratio 84 / 2,600), 48 g)
   - how to verify: As-built weigh-in <= 1.47 kg (D-190, MASS-GATE s8); the +-5 % window holds to 1.478 kg.
   - test `T-A-WEIGH` Weigh-in: foam block, printed parts, epoxy joint, lead strip, one servo, then the aircraft (planned) — **PROPOSED**
   - calc `CALC-A-MASS-PRED` `redesign/qp/A/proofs/claims_a1_flight.py::mass_pred()`: `m = basic_CAD x growth_factor + overrun_frac x gate   (MASS-GATE s7)` — **CHECKED**
-    - `basic` ← param `P:mass.basic_cad_kg` = 1.676 kg — **CHECKED**
+    - `basic` ← param `P:mass.basic_cad_kg` = 1.678 kg — **CHECKED**
       - source `SRC-A-CADMASS` [CAD mass and CG (sitl/cad_mass.json)](redesign/qp/A/sitl/cad_mass.json), mass_basic_kg, cg_x_m, cg_y_m (regenerated by FIXES2, 2026-11-15), checked 2026-11-15 — **CHECKED**
     - `gf` ← param `P:mass.growth_factor` = 1.117 — **UNVERIFIED**
       - ⚠ marked UNVERIFIED in redesign/qp/A/params-A.json: MASS-GATE s7: predicted = basic x 1.1174 + 48 g (growth by maturity, ASM-A3-MGA)
@@ -459,12 +459,12 @@ Defined in: qp/A/REQUIREMENTS-A.md#a-p11
       - source `SRC-A-AR017` [Analysis record AR-017 (T-101 C3 controls, SITL transition pitch use at the 0.25 elevon chord)](https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/docs/analysis-records.md), AR-017 result: C3 elevon pitch use on the 15 deg basis 0.554 / 0.571 / 0.651 / 0.605 (Z5, Z5 Lua, T-074, T-074 Lua); worst 0.651 (T-074 without Lua), checked 2026-11-15 — **CHECKED**
   - param `P:req.pitch_use_max` = 0.6 — **CHECKED**
     - `SRC-A-AR015` (see above)
-- claim **CL-A-SERVO-SPEED** Elevon servo speed margin: loaded rate over the 152 deg/s of the +-11 deg, 2.2 Hz roll sinusoid (AR-005, 6.0 V pair) = **1.482** (limit >= 1, margin +48%) — **UNVERIFIED**
+- claim **CL-A-SERVO-SPEED** Elevon servo speed margin: loaded rate over the 152 deg/s of the +-11 deg, 2.2 Hz roll sinusoid (AR-005, 6.0 V pair) = **1.474** (limit >= 1, margin +47%) — **UNVERIFIED**
   - ⚠ uses P:linkage.servo_speed_margin_r2, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: AR-005: loaded elevon rate (231 deg/s, 6.0 V pair, stall 0.333 N m, 0.13 s / 60 deg, linear torque-speed line, end-point load 0.146 N m + preload + damper) over the 152 deg/s needed for +-11 deg at the 2.2 Hz crossover (EST); the 7.2 V case (1.73) is not used (7.2 V speed unpublished))
   - how to verify: Hand calculation (AR-005): linear torque-speed line, gearing 0.909-0.928 from the solved linkage, end-point load. Required rates are EST; 7.2 V speed is not published so the 6 V no-load speed is used. Bench ramp of the built rail at BUILD D5b closes it. The full-throw sinusoid R3 (0.84) is not a required case.
   - parts: MEC-001-R, MEC-001-L, MEC-002-R, MEC-002-L, MEC-004-R, MEC-004-L
   - calc `CALC-A-SERVO-SPEED-READ` `redesign/qp/A/proofs/claims_a2_struct.py::read_value()`: `read from mechanism/out/linkage_loads_check.json servo_speed_torque_T056 (python -I redesign/qp/A/mechanism/linkage_loads_check.py)` — **CHECKED**
-    - `v` ← param `P:linkage.servo_speed_margin_r2` = 1.482 — **UNVERIFIED**
+    - `v` ← param `P:linkage.servo_speed_margin_r2` = 1.474 — **UNVERIFIED**
       - ⚠ marked UNVERIFIED in redesign/qp/A/params-A.json: AR-005: loaded elevon rate (231 deg/s, 6.0 V pair, stall 0.333 N m, 0.13 s / 60 deg, linear torque-speed line, end-point load 0.146 N m + preload + damper) over the 152 deg/s needed for +-11 deg at the 2.2 Hz crossover (EST); the 7.2 V case (1.73) is not used (7.2 V speed unpublished)
       - source `SRC-A-LINKLOADS` [Elevon linkage strength checks, D-212 rev 3 (linkage_loads_check.json)](redesign/qp/A/mechanism/out/linkage_loads_check.json), hand calculations + 1-D beam-on-foundation FE of the horn rib; stall force 51.0 N quasi-static; factors KP 2.156 hold, 1.4375 stall (printed / bonded), checked 2026-11-15 — **CHECKED**
   - param `P:linkage.servo_speed_margin_min` = 1 — **CHECKED**
@@ -838,38 +838,38 @@ Defined in: qp/A/REQUIREMENTS-A.md#a-p13
       - `SRC-A-FOAM103` (see above)
     - `ASM-A-FOAM-ALLOW` (see above)
   - `P:req.ms_min` (see above)
-- claim **CL-A-HORN-RIB-FOAM-HOLD** Horn rib face shear in the elevon foam at 1.5 x VD hold (x 2.156), beam-on-foundation FE, worst foam case = **446.6 kPa** (limit <= 85.8 kPa, margin -421%) — **UNVERIFIED** **FAILS**
-  - ⚠ FAILS: margin -420.5% (446.6 kPa vs <= 85.8 kPa)
+- claim **CL-A-HORN-RIB-FOAM-HOLD** Horn rib face shear in the elevon foam at 1.5 x VD hold (x 2.156), beam-on-foundation FE, worst foam case = **440.5 kPa** (limit <= 85.8 kPa, margin -413%) — **UNVERIFIED** **FAILS**
+  - ⚠ FAILS: margin -413.4% (440.5 kPa vs <= 85.8 kPa)
   - ⚠ uses ASM-A-FOAM-ALLOW, which is UNVERIFIED (assumption marked UNVERIFIED by its author)
-  - ⚠ uses P:linkage.rib_foam_hold_kpa, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: horn rib face shear in the foam, beam-on-foundation FE, worst of E 5-10 MPa x l 2-8 mm, x 2.156 (range 143-207 kPa unfactored))
+  - ⚠ uses P:linkage.rib_foam_hold_kpa, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: horn rib face shear in the foam, beam-on-foundation FE, worst of E 5-10 MPa x l 2-8 mm, x 2.156 (range 141-204 kPa unfactored))
   - ⚠ uses ASM-A-FOAM-ALLOW, which is UNVERIFIED (assumption marked UNVERIFIED by its author)
   - ⚠ uses P:linkage.foam_shear_kpa, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: foam shear 100 x 103/120 kPa (EST, foam_103.py))
-  - how to verify: NOT SHOWN BY ANALYSIS; superseded by the test claims CL-A-HORN-RIB-COUPON, CL-A-HORN-STALL-STEP, CL-A-ELEVON-TORSION-COUPON and CL-A-HORN-STALL-BENCH (test node T-A-HORN-RIB) once those tests have run and pass (route to A-P13, review r3 M-1). Gate: E1 horn-rib coupon, a 100 mm span of tape-skinned elevon with the printed horn bonded in its slot, both ends clamped 50 mm either side of the rib; pull the horn hole along the chord with 2.156 x 17.05 = 36.8 N for 30 s (pass: no crack, no slip, < 0.5 deg set; local result only: in flight the elevon continues ~160 mm outboard), then the 51 N stall step (pass: no crack, hole elongation <= 0.1 mm). Bench stall test on the aircraft (BUILD D5b): endpoints set to +-20 deg, then drive one servo into the stop for 5 s and inspect horn, rib, elevon and stop. Fallback if these fail: a spanwise CF torsion tube along the hinge line (trade table D-212 rev 3, row J).
+  - how to verify: NOT SHOWN BY ANALYSIS; superseded by the test claims CL-A-HORN-RIB-COUPON, CL-A-HORN-STALL-STEP, CL-A-ELEVON-TORSION-COUPON and CL-A-HORN-STALL-BENCH (test node T-A-HORN-RIB) once those tests have run and pass (route to A-P13, review r3 M-1). Gate: E1 horn-rib coupon, a 100 mm span of tape-skinned elevon with the printed horn bonded in its slot, both ends clamped 50 mm either side of the rib; pull the horn hole along the chord with 2.156 x 17.05 = 36.8 N for 30 s (pass: no crack, no slip, < 0.5 deg set; local result only: in flight the elevon continues ~160 mm outboard), then the 56.9 N stall step (pass: no crack, hole elongation <= 0.1 mm). Bench stall test on the aircraft (BUILD D5b): endpoints set to +-20 deg, then drive one servo into the stop for 5 s and inspect horn, rib, elevon and stop. Fallback if these fail: a spanwise CF torsion tube along the hinge line (trade table D-212 rev 3, row J).
   - parts: MEC-003-R, MEC-003-L, MEC-004-R, MEC-004-L, WNG-006-R, WNG-006-L
   - test `T-A-HORN-FOAM-COUPON` TP-16 / TP-17 (T-094): horn-rib and elevon-torsion foam coupons, n = 3 each, 10 kg cell on the lever rig (planned) — **PROPOSED**
   - `ASM-A-FOAM-ALLOW` (see above)
   - calc `CALC-A-HORN-RIB-FOAM-HOLD-READ` `redesign/qp/A/proofs/claims_a2_struct.py::read_value()`: `read from mechanism/out/linkage_loads_check.json (python -I redesign/qp/A/mechanism/linkage_loads_check.py); model, validity and allowable source in that script's header` — **CHECKED**
-    - `v` ← param `P:linkage.rib_foam_hold_kpa` = 446.6 kPa — **UNVERIFIED**
-      - ⚠ marked UNVERIFIED in redesign/qp/A/params-A.json: horn rib face shear in the foam, beam-on-foundation FE, worst of E 5-10 MPa x l 2-8 mm, x 2.156 (range 143-207 kPa unfactored)
+    - `v` ← param `P:linkage.rib_foam_hold_kpa` = 440.5 kPa — **UNVERIFIED**
+      - ⚠ marked UNVERIFIED in redesign/qp/A/params-A.json: horn rib face shear in the foam, beam-on-foundation FE, worst of E 5-10 MPa x l 2-8 mm, x 2.156 (range 141-204 kPa unfactored)
       - source `SRC-A-LINKLOADS` [Elevon linkage strength checks, D-212 rev 3 (linkage_loads_check.json)](redesign/qp/A/mechanism/out/linkage_loads_check.json), hand calculations + 1-D beam-on-foundation FE of the horn rib; stall force 51.0 N quasi-static; factors KP 2.156 hold, 1.4375 stall (printed / bonded), checked 2026-11-15 — **CHECKED**
     - `ASM-A-FOAM-ALLOW` (see above)
   - param `P:linkage.foam_shear_kpa` = 85.8 kPa — **UNVERIFIED**
     - ⚠ marked UNVERIFIED in redesign/qp/A/params-A.json: foam shear 100 x 103/120 kPa (EST, foam_103.py)
     - `SRC-A-FOAM103` (see above)
-- claim **CL-A-HORN-RIB-FOAM-STALL** Horn rib face shear in the foam at the 51 N servo stall force (x 1.4375) = **954.1 kPa** (limit <= 85.8 kPa, margin -1012%) — **UNVERIFIED** **FAILS**
-  - ⚠ FAILS: margin -1012.0% (954.1 kPa vs <= 85.8 kPa)
+- claim **CL-A-HORN-RIB-FOAM-STALL** Horn rib face shear in the foam at the 56.9 N servo stall force (x 1.4375) = **980 kPa** (limit <= 85.8 kPa, margin -1042%) — **UNVERIFIED** **FAILS**
+  - ⚠ FAILS: margin -1042.2% (980 kPa vs <= 85.8 kPa)
   - ⚠ uses ASM-A-FOAM-ALLOW, which is UNVERIFIED (assumption marked UNVERIFIED by its author)
-  - ⚠ uses P:linkage.rib_foam_stall_kpa, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: same at the 51 N stall force, x 1.4375)
+  - ⚠ uses P:linkage.rib_foam_stall_kpa, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: same at the 56.9 N stall force, x 1.4375)
   - ⚠ uses ASM-A-FOAM-ALLOW, which is UNVERIFIED (assumption marked UNVERIFIED by its author)
   - ⚠ uses P:linkage.foam_shear_kpa, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: foam shear 100 x 103/120 kPa (EST, foam_103.py))
-  - how to verify: NOT SHOWN BY ANALYSIS; superseded by the test claims CL-A-HORN-RIB-COUPON, CL-A-HORN-STALL-STEP, CL-A-ELEVON-TORSION-COUPON and CL-A-HORN-STALL-BENCH (test node T-A-HORN-RIB) once those tests have run and pass (route to A-P13, review r3 M-1). Gate: E1 horn-rib coupon, a 100 mm span of tape-skinned elevon with the printed horn bonded in its slot, both ends clamped 50 mm either side of the rib; pull the horn hole along the chord with 2.156 x 17.05 = 36.8 N for 30 s (pass: no crack, no slip, < 0.5 deg set; local result only: in flight the elevon continues ~160 mm outboard), then the 51 N stall step (pass: no crack, hole elongation <= 0.1 mm). Bench stall test on the aircraft (BUILD D5b): endpoints set to +-20 deg, then drive one servo into the stop for 5 s and inspect horn, rib, elevon and stop. Fallback if these fail: a spanwise CF torsion tube along the hinge line (trade table D-212 rev 3, row J).
+  - how to verify: NOT SHOWN BY ANALYSIS; superseded by the test claims CL-A-HORN-RIB-COUPON, CL-A-HORN-STALL-STEP, CL-A-ELEVON-TORSION-COUPON and CL-A-HORN-STALL-BENCH (test node T-A-HORN-RIB) once those tests have run and pass (route to A-P13, review r3 M-1). Gate: E1 horn-rib coupon, a 100 mm span of tape-skinned elevon with the printed horn bonded in its slot, both ends clamped 50 mm either side of the rib; pull the horn hole along the chord with 2.156 x 17.05 = 36.8 N for 30 s (pass: no crack, no slip, < 0.5 deg set; local result only: in flight the elevon continues ~160 mm outboard), then the 56.9 N stall step (pass: no crack, hole elongation <= 0.1 mm). Bench stall test on the aircraft (BUILD D5b): endpoints set to +-20 deg, then drive one servo into the stop for 5 s and inspect horn, rib, elevon and stop. Fallback if these fail: a spanwise CF torsion tube along the hinge line (trade table D-212 rev 3, row J).
   - parts: MEC-003-R, MEC-003-L, MEC-004-R, MEC-004-L, WNG-006-R, WNG-006-L
   - `T-A-HORN-FOAM-COUPON` (see above)
-  - test `T-A-HORN-BENCH-STALL` TP-18 (T-094): bench stall of each built elevon, 51 N / 5 s into the +21 deg stop (BUILD D5b) (planned) — **PROPOSED**
+  - test `T-A-HORN-BENCH-STALL` TP-18 (T-094): bench stall of each built elevon, 56.9 N / 5 s into the +21 deg stop (BUILD D5b) (planned) — **PROPOSED**
   - `ASM-A-FOAM-ALLOW` (see above)
   - calc `CALC-A-HORN-RIB-FOAM-STALL-READ` `redesign/qp/A/proofs/claims_a2_struct.py::read_value()`: `read from mechanism/out/linkage_loads_check.json (python -I redesign/qp/A/mechanism/linkage_loads_check.py); model, validity and allowable source in that script's header` — **CHECKED**
-    - `v` ← param `P:linkage.rib_foam_stall_kpa` = 954.1 kPa — **UNVERIFIED**
-      - ⚠ marked UNVERIFIED in redesign/qp/A/params-A.json: same at the 51 N stall force, x 1.4375
+    - `v` ← param `P:linkage.rib_foam_stall_kpa` = 980 kPa — **UNVERIFIED**
+      - ⚠ marked UNVERIFIED in redesign/qp/A/params-A.json: same at the 56.9 N stall force, x 1.4375
       - `SRC-A-LINKLOADS` (see above)
     - `ASM-A-FOAM-ALLOW` (see above)
   - `P:linkage.foam_shear_kpa` (see above)
@@ -879,7 +879,7 @@ Defined in: qp/A/REQUIREMENTS-A.md#a-p13
   - ⚠ uses P:linkage.elevon_torsion_hold_kpa, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: elevon beside the horn, foam-only Saint-Venant torsion, outboard share 0.51 of 0.146 N m, x 2.156 (tape skin not credited))
   - ⚠ uses ASM-A-FOAM-ALLOW, which is UNVERIFIED (assumption marked UNVERIFIED by its author)
   - ⚠ uses P:linkage.foam_shear_kpa, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: foam shear 100 x 103/120 kPa (EST, foam_103.py))
-  - how to verify: NOT SHOWN BY ANALYSIS; superseded by the test claims CL-A-HORN-RIB-COUPON, CL-A-HORN-STALL-STEP, CL-A-ELEVON-TORSION-COUPON and CL-A-HORN-STALL-BENCH (test node T-A-HORN-RIB) once those tests have run and pass (route to A-P13, review r3 M-1). Gate: E1 horn-rib coupon, a 100 mm span of tape-skinned elevon with the printed horn bonded in its slot, both ends clamped 50 mm either side of the rib; pull the horn hole along the chord with 2.156 x 17.05 = 36.8 N for 30 s (pass: no crack, no slip, < 0.5 deg set; local result only: in flight the elevon continues ~160 mm outboard), then the 51 N stall step (pass: no crack, hole elongation <= 0.1 mm). Bench stall test on the aircraft (BUILD D5b): endpoints set to +-20 deg, then drive one servo into the stop for 5 s and inspect horn, rib, elevon and stop. Fallback if these fail: a spanwise CF torsion tube along the hinge line (trade table D-212 rev 3, row J).
+  - how to verify: NOT SHOWN BY ANALYSIS; superseded by the test claims CL-A-HORN-RIB-COUPON, CL-A-HORN-STALL-STEP, CL-A-ELEVON-TORSION-COUPON and CL-A-HORN-STALL-BENCH (test node T-A-HORN-RIB) once those tests have run and pass (route to A-P13, review r3 M-1). Gate: E1 horn-rib coupon, a 100 mm span of tape-skinned elevon with the printed horn bonded in its slot, both ends clamped 50 mm either side of the rib; pull the horn hole along the chord with 2.156 x 17.05 = 36.8 N for 30 s (pass: no crack, no slip, < 0.5 deg set; local result only: in flight the elevon continues ~160 mm outboard), then the 56.9 N stall step (pass: no crack, hole elongation <= 0.1 mm). Bench stall test on the aircraft (BUILD D5b): endpoints set to +-20 deg, then drive one servo into the stop for 5 s and inspect horn, rib, elevon and stop. Fallback if these fail: a spanwise CF torsion tube along the hinge line (trade table D-212 rev 3, row J).
   - parts: MEC-003-R, MEC-003-L, MEC-004-R, MEC-004-L, WNG-006-R, WNG-006-L
   - `T-A-HORN-FOAM-COUPON` (see above)
   - `ASM-A-FOAM-ALLOW` (see above)
@@ -889,113 +889,127 @@ Defined in: qp/A/REQUIREMENTS-A.md#a-p13
       - `SRC-A-LINKLOADS` (see above)
     - `ASM-A-FOAM-ALLOW` (see above)
   - `P:linkage.foam_shear_kpa` (see above)
-- claim **CL-A-HORN-BLADE-HOLD** Printed horn blade bending at 1.5 x VD hold (x 2.156), printed lying flat (in-layer) = **3.4 MPa** (limit <= 20 MPa, margin +83%) — **UNVERIFIED**
+- claim **CL-A-HORN-BLADE-HOLD** Printed horn blade bending at 1.5 x VD hold (x 2.156), printed lying flat (in-layer) = **3.37 MPa** (limit <= 20 MPa, margin +83%) — **UNVERIFIED**
   - ⚠ uses ASM-A-PETG-ALLOW, which is UNVERIFIED (assumption marked UNVERIFIED by its author)
   - ⚠ uses P:linkage.blade_root_hold_mpa, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: horn blade governing section, in-layer, x 2.156)
   - ⚠ uses ASM-A-PETG-ALLOW, which is UNVERIFIED (assumption marked UNVERIFIED by its author)
   - ⚠ uses P:linkage.petg_allow_mpa, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: printed PETG in-layer / bearing allowable (EST, arm_cup_checks.py PETG_BEAR, fea_arm.py ALLOW))
-  - how to verify: NOT SHOWN BY ANALYSIS; superseded by the test claims CL-A-HORN-RIB-COUPON, CL-A-HORN-STALL-STEP, CL-A-ELEVON-TORSION-COUPON and CL-A-HORN-STALL-BENCH (test node T-A-HORN-RIB) once those tests have run and pass (route to A-P13, review r3 M-1). Gate: E1 horn-rib coupon, a 100 mm span of tape-skinned elevon with the printed horn bonded in its slot, both ends clamped 50 mm either side of the rib; pull the horn hole along the chord with 2.156 x 17.05 = 36.8 N for 30 s (pass: no crack, no slip, < 0.5 deg set; local result only: in flight the elevon continues ~160 mm outboard), then the 51 N stall step (pass: no crack, hole elongation <= 0.1 mm). Bench stall test on the aircraft (BUILD D5b): endpoints set to +-20 deg, then drive one servo into the stop for 5 s and inspect horn, rib, elevon and stop. Fallback if these fail: a spanwise CF torsion tube along the hinge line (trade table D-212 rev 3, row J).
+  - how to verify: NOT SHOWN BY ANALYSIS; superseded by the test claims CL-A-HORN-RIB-COUPON, CL-A-HORN-STALL-STEP, CL-A-ELEVON-TORSION-COUPON and CL-A-HORN-STALL-BENCH (test node T-A-HORN-RIB) once those tests have run and pass (route to A-P13, review r3 M-1). Gate: E1 horn-rib coupon, a 100 mm span of tape-skinned elevon with the printed horn bonded in its slot, both ends clamped 50 mm either side of the rib; pull the horn hole along the chord with 2.156 x 17.05 = 36.8 N for 30 s (pass: no crack, no slip, < 0.5 deg set; local result only: in flight the elevon continues ~160 mm outboard), then the 56.9 N stall step (pass: no crack, hole elongation <= 0.1 mm). Bench stall test on the aircraft (BUILD D5b): endpoints set to +-20 deg, then drive one servo into the stop for 5 s and inspect horn, rib, elevon and stop. Fallback if these fail: a spanwise CF torsion tube along the hinge line (trade table D-212 rev 3, row J).
   - parts: MEC-003-R, MEC-003-L, MEC-004-R, MEC-004-L, WNG-006-R, WNG-006-L
   - assumption `ASM-A-PETG-ALLOW` Printed PETG (Prusament, R03) carries 20 MPa in the layer plane and in hole bearing (basis: structures/fea_arm.py ALLOW['petg'] and arm_cup_checks.py PETG_BEAR: EST, no coupon yet; the horn is printed lying flat so its bending and bearing are in the layer plane) — **UNVERIFIED**
     - ⚠ assumption marked UNVERIFIED by its author
   - calc `CALC-A-HORN-BLADE-HOLD-READ` `redesign/qp/A/proofs/claims_a2_struct.py::read_value()`: `read from mechanism/out/linkage_loads_check.json (python -I redesign/qp/A/mechanism/linkage_loads_check.py); model, validity and allowable source in that script's header` — **CHECKED**
-    - `v` ← param `P:linkage.blade_root_hold_mpa` = 3.4 MPa — **UNVERIFIED**
+    - `v` ← param `P:linkage.blade_root_hold_mpa` = 3.37 MPa — **UNVERIFIED**
       - ⚠ marked UNVERIFIED in redesign/qp/A/params-A.json: horn blade governing section, in-layer, x 2.156
       - `SRC-A-LINKLOADS` (see above)
     - `ASM-A-PETG-ALLOW` (see above)
   - param `P:linkage.petg_allow_mpa` = 20 MPa — **UNVERIFIED**
     - ⚠ marked UNVERIFIED in redesign/qp/A/params-A.json: printed PETG in-layer / bearing allowable (EST, arm_cup_checks.py PETG_BEAR, fea_arm.py ALLOW)
     - `SRC-A-ARMCUP` (see above)
-- claim **CL-A-HORN-BLADE-STALL** Printed horn blade bending at the 51 N stall force (x 1.4375) = **7.27 MPa** (limit <= 20 MPa, margin +64%) — **UNVERIFIED**
+- claim **CL-A-HORN-BLADE-STALL** Printed horn blade bending at the 56.9 N stall force (x 1.4375) = **7.5 MPa** (limit <= 20 MPa, margin +62%) — **UNVERIFIED**
   - ⚠ uses ASM-A-PETG-ALLOW, which is UNVERIFIED (assumption marked UNVERIFIED by its author)
-  - ⚠ uses P:linkage.blade_root_stall_mpa, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: horn blade governing section at 51 N, x 1.4375)
+  - ⚠ uses P:linkage.blade_root_stall_mpa, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: horn blade governing section at 56.9 N, x 1.4375)
   - ⚠ uses ASM-A-PETG-ALLOW, which is UNVERIFIED (assumption marked UNVERIFIED by its author)
   - ⚠ uses P:linkage.petg_allow_mpa, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: printed PETG in-layer / bearing allowable (EST, arm_cup_checks.py PETG_BEAR, fea_arm.py ALLOW))
-  - how to verify: NOT SHOWN BY ANALYSIS; superseded by the test claims CL-A-HORN-RIB-COUPON, CL-A-HORN-STALL-STEP, CL-A-ELEVON-TORSION-COUPON and CL-A-HORN-STALL-BENCH (test node T-A-HORN-RIB) once those tests have run and pass (route to A-P13, review r3 M-1). Gate: E1 horn-rib coupon, a 100 mm span of tape-skinned elevon with the printed horn bonded in its slot, both ends clamped 50 mm either side of the rib; pull the horn hole along the chord with 2.156 x 17.05 = 36.8 N for 30 s (pass: no crack, no slip, < 0.5 deg set; local result only: in flight the elevon continues ~160 mm outboard), then the 51 N stall step (pass: no crack, hole elongation <= 0.1 mm). Bench stall test on the aircraft (BUILD D5b): endpoints set to +-20 deg, then drive one servo into the stop for 5 s and inspect horn, rib, elevon and stop. Fallback if these fail: a spanwise CF torsion tube along the hinge line (trade table D-212 rev 3, row J).
+  - how to verify: NOT SHOWN BY ANALYSIS; superseded by the test claims CL-A-HORN-RIB-COUPON, CL-A-HORN-STALL-STEP, CL-A-ELEVON-TORSION-COUPON and CL-A-HORN-STALL-BENCH (test node T-A-HORN-RIB) once those tests have run and pass (route to A-P13, review r3 M-1). Gate: E1 horn-rib coupon, a 100 mm span of tape-skinned elevon with the printed horn bonded in its slot, both ends clamped 50 mm either side of the rib; pull the horn hole along the chord with 2.156 x 17.05 = 36.8 N for 30 s (pass: no crack, no slip, < 0.5 deg set; local result only: in flight the elevon continues ~160 mm outboard), then the 56.9 N stall step (pass: no crack, hole elongation <= 0.1 mm). Bench stall test on the aircraft (BUILD D5b): endpoints set to +-20 deg, then drive one servo into the stop for 5 s and inspect horn, rib, elevon and stop. Fallback if these fail: a spanwise CF torsion tube along the hinge line (trade table D-212 rev 3, row J).
   - parts: MEC-003-R, MEC-003-L, MEC-004-R, MEC-004-L, WNG-006-R, WNG-006-L
   - `ASM-A-PETG-ALLOW` (see above)
   - calc `CALC-A-HORN-BLADE-STALL-READ` `redesign/qp/A/proofs/claims_a2_struct.py::read_value()`: `read from mechanism/out/linkage_loads_check.json (python -I redesign/qp/A/mechanism/linkage_loads_check.py); model, validity and allowable source in that script's header` — **CHECKED**
-    - `v` ← param `P:linkage.blade_root_stall_mpa` = 7.27 MPa — **UNVERIFIED**
-      - ⚠ marked UNVERIFIED in redesign/qp/A/params-A.json: horn blade governing section at 51 N, x 1.4375
+    - `v` ← param `P:linkage.blade_root_stall_mpa` = 7.5 MPa — **UNVERIFIED**
+      - ⚠ marked UNVERIFIED in redesign/qp/A/params-A.json: horn blade governing section at 56.9 N, x 1.4375
       - `SRC-A-LINKLOADS` (see above)
     - `ASM-A-PETG-ALLOW` (see above)
   - `P:linkage.petg_allow_mpa` (see above)
-- claim **CL-A-HORN-BEARING-HOLD** Clevis pin bearing in the 2 mm horn at 1.5 x VD hold (x 2.156) = **19.02 MPa** (limit <= 20 MPa, margin +5%) — **UNVERIFIED**
+- claim **CL-A-HORN-BEARING-HOLD** Clevis pin bearing in the 2 mm horn at 1.5 x VD hold (x 2.156) = **18.39 MPa** (limit <= 20 MPa, margin +8%) — **UNVERIFIED**
   - ⚠ uses ASM-A-PETG-ALLOW, which is UNVERIFIED (assumption marked UNVERIFIED by its author)
   - ⚠ uses P:linkage.bearing_hold_mpa, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: 1.0 mm clevis pin bearing in the 2 mm horn, x 2.156)
   - ⚠ uses ASM-A-PETG-ALLOW, which is UNVERIFIED (assumption marked UNVERIFIED by its author)
   - ⚠ uses P:linkage.petg_allow_mpa, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: printed PETG in-layer / bearing allowable (EST, arm_cup_checks.py PETG_BEAR, fea_arm.py ALLOW))
-  - how to verify: NOT SHOWN BY ANALYSIS; superseded by the test claims CL-A-HORN-RIB-COUPON, CL-A-HORN-STALL-STEP, CL-A-ELEVON-TORSION-COUPON and CL-A-HORN-STALL-BENCH (test node T-A-HORN-RIB) once those tests have run and pass (route to A-P13, review r3 M-1). Gate: E1 horn-rib coupon, a 100 mm span of tape-skinned elevon with the printed horn bonded in its slot, both ends clamped 50 mm either side of the rib; pull the horn hole along the chord with 2.156 x 17.05 = 36.8 N for 30 s (pass: no crack, no slip, < 0.5 deg set; local result only: in flight the elevon continues ~160 mm outboard), then the 51 N stall step (pass: no crack, hole elongation <= 0.1 mm). Bench stall test on the aircraft (BUILD D5b): endpoints set to +-20 deg, then drive one servo into the stop for 5 s and inspect horn, rib, elevon and stop. Fallback if these fail: a spanwise CF torsion tube along the hinge line (trade table D-212 rev 3, row J).
+  - how to verify: NOT SHOWN BY ANALYSIS; superseded by the test claims CL-A-HORN-RIB-COUPON, CL-A-HORN-STALL-STEP, CL-A-ELEVON-TORSION-COUPON and CL-A-HORN-STALL-BENCH (test node T-A-HORN-RIB) once those tests have run and pass (route to A-P13, review r3 M-1). Gate: E1 horn-rib coupon, a 100 mm span of tape-skinned elevon with the printed horn bonded in its slot, both ends clamped 50 mm either side of the rib; pull the horn hole along the chord with 2.156 x 17.05 = 36.8 N for 30 s (pass: no crack, no slip, < 0.5 deg set; local result only: in flight the elevon continues ~160 mm outboard), then the 56.9 N stall step (pass: no crack, hole elongation <= 0.1 mm). Bench stall test on the aircraft (BUILD D5b): endpoints set to +-20 deg, then drive one servo into the stop for 5 s and inspect horn, rib, elevon and stop. Fallback if these fail: a spanwise CF torsion tube along the hinge line (trade table D-212 rev 3, row J).
   - parts: MEC-003-R, MEC-003-L, MEC-004-R, MEC-004-L, WNG-006-R, WNG-006-L
   - `ASM-A-PETG-ALLOW` (see above)
   - calc `CALC-A-HORN-BEARING-HOLD-READ` `redesign/qp/A/proofs/claims_a2_struct.py::read_value()`: `read from mechanism/out/linkage_loads_check.json (python -I redesign/qp/A/mechanism/linkage_loads_check.py); model, validity and allowable source in that script's header` — **CHECKED**
-    - `v` ← param `P:linkage.bearing_hold_mpa` = 19.02 MPa — **UNVERIFIED**
+    - `v` ← param `P:linkage.bearing_hold_mpa` = 18.39 MPa — **UNVERIFIED**
       - ⚠ marked UNVERIFIED in redesign/qp/A/params-A.json: 1.0 mm clevis pin bearing in the 2 mm horn, x 2.156
       - `SRC-A-LINKLOADS` (see above)
     - `ASM-A-PETG-ALLOW` (see above)
   - `P:linkage.petg_allow_mpa` (see above)
-- claim **CL-A-HORN-BEARING-STALL** Clevis pin bearing in the 2 mm horn at the 51 N stall force (x 1.4375) = **40.62 MPa** (limit <= 20 MPa, margin -103%) — **UNVERIFIED** **FAILS**
-  - ⚠ FAILS: margin -103.1% (40.62 MPa vs <= 20 MPa)
+- claim **CL-A-HORN-BEARING-STALL** Clevis pin bearing in the 2 mm horn at the 56.9 N stall force (x 1.4375) = **40.91 MPa** (limit <= 20 MPa, margin -105%) — **UNVERIFIED** **FAILS**
+  - ⚠ FAILS: margin -104.5% (40.91 MPa vs <= 20 MPa)
   - ⚠ uses ASM-A-PETG-ALLOW, which is UNVERIFIED (assumption marked UNVERIFIED by its author)
-  - ⚠ uses P:linkage.bearing_stall_mpa, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: same at 51 N, x 1.4375)
+  - ⚠ uses P:linkage.bearing_stall_mpa, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: same at 56.9 N, x 1.4375)
   - ⚠ uses ASM-A-PETG-ALLOW, which is UNVERIFIED (assumption marked UNVERIFIED by its author)
   - ⚠ uses P:linkage.petg_allow_mpa, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: printed PETG in-layer / bearing allowable (EST, arm_cup_checks.py PETG_BEAR, fea_arm.py ALLOW))
-  - how to verify: NOT SHOWN BY ANALYSIS; superseded by the test claims CL-A-HORN-RIB-COUPON, CL-A-HORN-STALL-STEP, CL-A-ELEVON-TORSION-COUPON and CL-A-HORN-STALL-BENCH (test node T-A-HORN-RIB) once those tests have run and pass (route to A-P13, review r3 M-1). Gate: E1 horn-rib coupon, a 100 mm span of tape-skinned elevon with the printed horn bonded in its slot, both ends clamped 50 mm either side of the rib; pull the horn hole along the chord with 2.156 x 17.05 = 36.8 N for 30 s (pass: no crack, no slip, < 0.5 deg set; local result only: in flight the elevon continues ~160 mm outboard), then the 51 N stall step (pass: no crack, hole elongation <= 0.1 mm). Bench stall test on the aircraft (BUILD D5b): endpoints set to +-20 deg, then drive one servo into the stop for 5 s and inspect horn, rib, elevon and stop. Fallback if these fail: a spanwise CF torsion tube along the hinge line (trade table D-212 rev 3, row J).
+  - how to verify: NOT SHOWN BY ANALYSIS; superseded by the test claims CL-A-HORN-RIB-COUPON, CL-A-HORN-STALL-STEP, CL-A-ELEVON-TORSION-COUPON and CL-A-HORN-STALL-BENCH (test node T-A-HORN-RIB) once those tests have run and pass (route to A-P13, review r3 M-1). Gate: E1 horn-rib coupon, a 100 mm span of tape-skinned elevon with the printed horn bonded in its slot, both ends clamped 50 mm either side of the rib; pull the horn hole along the chord with 2.156 x 17.05 = 36.8 N for 30 s (pass: no crack, no slip, < 0.5 deg set; local result only: in flight the elevon continues ~160 mm outboard), then the 56.9 N stall step (pass: no crack, hole elongation <= 0.1 mm). Bench stall test on the aircraft (BUILD D5b): endpoints set to +-20 deg, then drive one servo into the stop for 5 s and inspect horn, rib, elevon and stop. Fallback if these fail: a spanwise CF torsion tube along the hinge line (trade table D-212 rev 3, row J).
   - parts: MEC-003-R, MEC-003-L, MEC-004-R, MEC-004-L, WNG-006-R, WNG-006-L
   - `T-A-HORN-FOAM-COUPON` (see above)
   - `T-A-HORN-BENCH-STALL` (see above)
   - `ASM-A-PETG-ALLOW` (see above)
   - calc `CALC-A-HORN-BEARING-STALL-READ` `redesign/qp/A/proofs/claims_a2_struct.py::read_value()`: `read from mechanism/out/linkage_loads_check.json (python -I redesign/qp/A/mechanism/linkage_loads_check.py); model, validity and allowable source in that script's header` — **CHECKED**
-    - `v` ← param `P:linkage.bearing_stall_mpa` = 40.62 MPa — **UNVERIFIED**
-      - ⚠ marked UNVERIFIED in redesign/qp/A/params-A.json: same at 51 N, x 1.4375
+    - `v` ← param `P:linkage.bearing_stall_mpa` = 40.91 MPa — **UNVERIFIED**
+      - ⚠ marked UNVERIFIED in redesign/qp/A/params-A.json: same at 56.9 N, x 1.4375
       - `SRC-A-LINKLOADS` (see above)
     - `ASM-A-PETG-ALLOW` (see above)
   - `P:linkage.petg_allow_mpa` (see above)
-- claim **CL-A-ROD-LEG-STALL** Z-bend leg: yield needed at 1.5 x the 51 N stall force, rod lifted against the keeper (e 1.9 mm), vs the A228 music-wire allowable = **1543 MPa** (limit <= 1680 MPa, margin +8%) — **UNVERIFIED**
+- claim **CL-A-ROD-LEG-STALL** Z-bend leg: yield needed at 1.5 x the 56.9 N stall force, rod lifted against the keeper (e 2.21 mm), vs the A228 music-wire allowable = **512 MPa** (limit <= 1580 MPa, margin +68%) — **UNVERIFIED**
   - ⚠ uses ASM-A-ROD-GRADE, which is UNVERIFIED (assumption marked UNVERIFIED by its author)
-  - ⚠ uses P:linkage.rod_yield_req_mpa, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: Z-bend leg yield needed at 1.5 x 51 N with the curved-wire factor 1.625, rod lifted against the keeper (e 1.9 mm, review r3 m-3; was 1.6 mm, 1172 MPa); stall basis: 0.440 N m at 8 V (AM-071), valid with the Kakute H743-Wing Vx jumper at 8 V (6 V default; 8.4 V not available))
+  - ⚠ uses P:linkage.rod_yield_req_mpa, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: Z-bend leg yield needed at 1.5 x 56.9 N with the curved-wire factor 1.625, rod lifted against the keeper (e 2.21 mm with the 1.83 mm rod, D-269; 1.9 mm with the old 1.2 mm rod, review r3 m-3); stall basis: 0.440 N m at 8 V (AM-071), valid with the Kakute H743-Wing Vx jumper at 8 V (6 V default; 8.4 V not available))
   - ⚠ uses ASM-A-ROD-GRADE, which is UNVERIFIED (assumption marked UNVERIFIED by its author)
   - ⚠ uses P:linkage.a228_allow_mpa, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: A228 music wire bending allowable 0.78 S_ut at 1.2 mm (Shigley constants RECALLED, not re-read))
-  - how to verify: Receipt test of a formed M02 rod at 91 N (1.5 x 51 N x e_hi / e_lo = 1.9 / 1.6, rod lifted against the keeper, review r3 m-3) along the rod, 10 s, no permanent set over 0.2 mm; else A228 1.2 mm wire.
+  - how to verify: Receipt test of a formed M02 rod (DuBro 2-56, 1.83 mm) at 99 N (1.5 x 56.9 N x e_hi / e_lo = 2.21 / 1.91, rod lifted against the keeper, review r3 m-3) along the rod, 10 s, no permanent set over 0.2 mm; else A228 music wire of the same 1.83 mm diameter (never thinner, D-269).
   - parts: MEC-003-R, MEC-003-L, MEC-004-R, MEC-004-L, WNG-006-R, WNG-006-L
-  - assumption `ASM-A-ROD-GRADE` The 1.2 mm M02 rod has a bending allowable >= the 1172 MPa the Z-bend leg needs at 1.5 x the 51 N stall force (basis: D-212 rev 3: RMRC publishes 'steel' only; the A228 constants (S_ut = 2211 / d^0.145 MPa, bending 0.78 S_ut, Shigley Tables 10-4 / 10-6) are RECALLED, not re-read. Receipt test: 77 N along the formed rod, 10 s, no permanent set over 0.2 mm, else A228 wire) — **UNVERIFIED**
+  - assumption `ASM-A-ROD-GRADE` The 1.83 mm M02 rod (DuBro 2-56, D-269) has a bending allowable >= the stress the Z-bend leg and the beam-column check need at 1.5 x the 56.9 N stall force (CL-A-ROD-LEG-STALL, CL-A-ROD-COLUMN-STALL) (basis: D-212 rev 3: RMRC publishes 'steel' only; the A228 constants (S_ut = 2211 / d^0.145 MPa, bending 0.78 S_ut, Shigley Tables 10-4 / 10-6) are RECALLED, not re-read. Receipt test: 77 N along the formed rod, 10 s, no permanent set over 0.2 mm, else A228 wire) — **UNVERIFIED**
     - ⚠ assumption marked UNVERIFIED by its author
   - calc `CALC-A-ROD-LEG-STALL-READ` `redesign/qp/A/proofs/claims_a2_struct.py::read_value()`: `read from mechanism/out/linkage_loads_check.json (python -I redesign/qp/A/mechanism/linkage_loads_check.py); model, validity and allowable source in that script's header` — **CHECKED**
-    - `v` ← param `P:linkage.rod_yield_req_mpa` = 1543 MPa — **UNVERIFIED**
-      - ⚠ marked UNVERIFIED in redesign/qp/A/params-A.json: Z-bend leg yield needed at 1.5 x 51 N with the curved-wire factor 1.625, rod lifted against the keeper (e 1.9 mm, review r3 m-3; was 1.6 mm, 1172 MPa); stall basis: 0.440 N m at 8 V (AM-071), valid with the Kakute H743-Wing Vx jumper at 8 V (6 V default; 8.4 V not available)
+    - `v` ← param `P:linkage.rod_yield_req_mpa` = 512 MPa — **UNVERIFIED**
+      - ⚠ marked UNVERIFIED in redesign/qp/A/params-A.json: Z-bend leg yield needed at 1.5 x 56.9 N with the curved-wire factor 1.625, rod lifted against the keeper (e 2.21 mm with the 1.83 mm rod, D-269; 1.9 mm with the old 1.2 mm rod, review r3 m-3); stall basis: 0.440 N m at 8 V (AM-071), valid with the Kakute H743-Wing Vx jumper at 8 V (6 V default; 8.4 V not available)
       - `SRC-A-LINKLOADS` (see above)
     - `ASM-A-ROD-GRADE` (see above)
-  - param `P:linkage.a228_allow_mpa` = 1680 MPa — **UNVERIFIED**
+  - param `P:linkage.a228_allow_mpa` = 1580 MPa — **UNVERIFIED**
     - ⚠ marked UNVERIFIED in redesign/qp/A/params-A.json: A228 music wire bending allowable 0.78 S_ut at 1.2 mm (Shigley constants RECALLED, not re-read)
     - `SRC-A-LINKLOADS` (see above)
-- claim **CL-A-HORN-SHEAROUT-STALL** Horn hole shear-out (1.65 mm ligament) at the 51 N stall force (x 1.4375); allowable PETG 20 MPa / sqrt(3) EST = **10.42 MPa** (limit <= 11.55 MPa, margin +10%) — **UNVERIFIED**
+- claim **CL-A-ROD-COLUMN-STALL** Pushrod as a beam-column at 1.5 x the servo stall force, load entering off-axis at the Z-bend (rod lifted against the keeper), vs the A228 music-wire allowable = **347 MPa** (limit <= 1580 MPa, margin +78%) — **UNVERIFIED**
+  - ⚠ uses ASM-A-ROD-GRADE, which is UNVERIFIED (assumption marked UNVERIFIED by its author)
+  - ⚠ uses P:linkage.rod_column_sigma_mpa, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: D-269: whole pushrod as a beam-column (pinned-pinned, L 43.25 mm, d 1.8 mm, E 200 GPa EST): axial force 1.5 x the 56.9 N stall force entering 2.2 mm off the rod axis at the Z-bend end; peak sigma = F/A + M_max c / I, M_max from the exact solution M0 sin(k(L-x))/sin(kL); Euler load 579 N (linkage_loads_check.py rod_column))
+  - ⚠ uses ASM-A-ROD-GRADE, which is UNVERIFIED (assumption marked UNVERIFIED by its author)
+  - ⚠ uses P:linkage.a228_allow_mpa, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: A228 music wire bending allowable 0.78 S_ut at 1.2 mm (Shigley constants RECALLED, not re-read))
+  - how to verify: D-269: replaces the 2026-11-15 Euler-only check (qp5_checks.md s1, 34.8 N, no eccentricity). Bench: the rod receipt test loads a formed rod along its axis at 1.5 x stall x e_hi / e_lo; a rod that buckles or takes a set fails.
+  - parts: MEC-003-R, MEC-003-L, MEC-004-R, MEC-004-L, WNG-006-R, WNG-006-L
+  - `ASM-A-ROD-GRADE` (see above)
+  - calc `CALC-A-ROD-COLUMN-STALL-READ` `redesign/qp/A/proofs/claims_a2_struct.py::read_value()`: `sigma = F/A + M_max c / I,  M_max = max_x F e sin(k (L - x)) / sin(k L),  k = sqrt(F / (E I)),  F = 1.5 F_stall` — **CHECKED**
+    - `v` ← param `P:linkage.rod_column_sigma_mpa` = 347 MPa — **UNVERIFIED**
+      - ⚠ marked UNVERIFIED in redesign/qp/A/params-A.json: D-269: whole pushrod as a beam-column (pinned-pinned, L 43.25 mm, d 1.8 mm, E 200 GPa EST): axial force 1.5 x the 56.9 N stall force entering 2.2 mm off the rod axis at the Z-bend end; peak sigma = F/A + M_max c / I, M_max from the exact solution M0 sin(k(L-x))/sin(kL); Euler load 579 N (linkage_loads_check.py rod_column)
+      - `SRC-A-LINKLOADS` (see above)
+    - `ASM-A-ROD-GRADE` (see above)
+  - `P:linkage.a228_allow_mpa` (see above)
+- claim **CL-A-HORN-SHEAROUT-STALL** Horn hole shear-out (1.65 mm ligament) at the 56.9 N stall force (x 1.4375); allowable PETG 20 MPa / sqrt(3) EST = **10.49 MPa** (limit <= 11.55 MPa, margin +9%) — **UNVERIFIED**
   - ⚠ uses ASM-A-PETG-ALLOW, which is UNVERIFIED (assumption marked UNVERIFIED by its author)
-  - ⚠ uses P:linkage.shearout_stall_mpa, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: horn hole shear-out F / (2 t e), ligament 1.65 mm, at 51 N, x 1.4375)
+  - ⚠ uses P:linkage.shearout_stall_mpa, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: horn hole shear-out F / (2 t e), ligament 1.65 mm, at 56.9 N, x 1.4375)
   - ⚠ uses ASM-A-PETG-ALLOW, which is UNVERIFIED (assumption marked UNVERIFIED by its author)
   - ⚠ uses P:linkage.shearout_allow_mpa, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: PETG in-layer 20 MPa / sqrt(3) (the script's shear-out allowable, linkage_loads_check.py; EST))
-  - how to verify: Passes by 4 % on an EST allowable (review r3 m-13), so it is no margin: the stall step of the horn-rib coupon (CL-A-HORN-STALL-STEP) and the bench stall test decide it.
+  - how to verify: Passes with about 10 % to spare on an EST allowable (10.5 vs 11.5 MPa, review r3 m-13), so it is no margin: the stall step of the horn-rib coupon (CL-A-HORN-STALL-STEP) and the bench stall test decide it.
   - parts: MEC-003-R, MEC-003-L, MEC-004-R, MEC-004-L, WNG-006-R, WNG-006-L
   - test `T-A-HORN-RIB` Elevon horn: rib coupon, stall step, elevon-section torsion coupon, bench stall test (D-212 rev 3, review r3 M-1) (planned) — **PROPOSED**
   - `ASM-A-PETG-ALLOW` (see above)
   - calc `CALC-A-HORN-SHEAROUT-STALL-READ` `redesign/qp/A/proofs/claims_a2_struct.py::read_value()`: `read from mechanism/out/linkage_loads_check.json (python -I redesign/qp/A/mechanism/linkage_loads_check.py); model, validity and allowable source in that script's header` — **CHECKED**
-    - `v` ← param `P:linkage.shearout_stall_mpa` = 10.42 MPa — **UNVERIFIED**
-      - ⚠ marked UNVERIFIED in redesign/qp/A/params-A.json: horn hole shear-out F / (2 t e), ligament 1.65 mm, at 51 N, x 1.4375
+    - `v` ← param `P:linkage.shearout_stall_mpa` = 10.49 MPa — **UNVERIFIED**
+      - ⚠ marked UNVERIFIED in redesign/qp/A/params-A.json: horn hole shear-out F / (2 t e), ligament 1.65 mm, at 56.9 N, x 1.4375
       - `SRC-A-LINKLOADS` (see above)
     - `ASM-A-PETG-ALLOW` (see above)
   - param `P:linkage.shearout_allow_mpa` = 11.55 MPa — **UNVERIFIED**
     - ⚠ marked UNVERIFIED in redesign/qp/A/params-A.json: PETG in-layer 20 MPa / sqrt(3) (the script's shear-out allowable, linkage_loads_check.py; EST)
     - `SRC-A-ARMCUP` (see above)
-- claim **CL-A-KEEPER-BRIDGE-STALL** Keeper bridge (MEC-008) bending at the 51 N stall force (x 1.4375), rod lifted against the keeper; allowable PETG 20 MPa EST = **13.82 MPa** (limit <= 20 MPa, margin +31%) — **UNVERIFIED**
+- claim **CL-A-KEEPER-BRIDGE-STALL** Keeper bridge (MEC-008) bending at the 56.9 N stall force (x 1.4375), rod lifted against the keeper; allowable PETG 20 MPa EST = **16.22 MPa** (limit <= 20 MPa, margin +19%) — **UNVERIFIED**
   - ⚠ uses ASM-A-PETG-ALLOW, which is UNVERIFIED (assumption marked UNVERIFIED by its author)
-  - ⚠ uses P:linkage.keeper_bridge_stall_mpa, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: keeper bridge (MEC-008, 0.8 x 3.1 mm section, 2.0 mm cantilever) bending at the 51 N stall force, rod lifted (e 1.9 mm), V = F e / L (L 43.25 mm), x 1.4375; allowable is the printed PETG 20 MPa EST; creep and preload loss '-')
+  - ⚠ uses P:linkage.keeper_bridge_stall_mpa, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: keeper bridge (MEC-008, 0.8 x 3.1 mm section, 2.0 mm cantilever) bending at the 56.9 N stall force, rod lifted (e 2.21 mm), V = F e / L (L 43.25 mm), x 1.4375; allowable is the printed PETG 20 MPa EST; creep and preload loss '-')
   - ⚠ uses ASM-A-PETG-ALLOW, which is UNVERIFIED (assumption marked UNVERIFIED by its author)
   - ⚠ uses P:linkage.petg_allow_mpa, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: printed PETG in-layer / bearing allowable (EST, arm_cup_checks.py PETG_BEAR, fea_arm.py ALLOW))
-  - how to verify: Passes by 3 % on an EST allowable (19.5 vs 20 MPa; 9.8 MPa at hold), so it is no margin. Creep and preload loss are '-' (not analysed): retorque and inspect the keeper screw at BUILD D2a, D5b and every preflight; the bench stall test (CL-A-HORN-STALL-BENCH) loads it too, inspect the keeper for a crack afterwards (review r3 m-4).
+  - how to verify: Passes with 19 % to spare on an EST allowable (16.2 vs 20 MPa at stall, D-269 rod), a thin margin. Creep and preload loss are '-' (not analysed): retorque and inspect the keeper screw at BUILD D2a, D5b and every preflight; the bench stall test (CL-A-HORN-STALL-BENCH) loads it too, inspect the keeper for a crack afterwards (review r3 m-4).
   - parts: MEC-008-R, MEC-008-L, MEC-004-R, MEC-004-L
   - `ASM-A-PETG-ALLOW` (see above)
   - calc `CALC-A-KEEPER-BRIDGE-STALL-READ` `redesign/qp/A/proofs/claims_a2_struct.py::read_value()`: `read from mechanism/out/linkage_loads_check.json (python -I redesign/qp/A/mechanism/linkage_loads_check.py); model, validity and allowable source in that script's header` — **CHECKED**
-    - `v` ← param `P:linkage.keeper_bridge_stall_mpa` = 13.82 MPa — **UNVERIFIED**
-      - ⚠ marked UNVERIFIED in redesign/qp/A/params-A.json: keeper bridge (MEC-008, 0.8 x 3.1 mm section, 2.0 mm cantilever) bending at the 51 N stall force, rod lifted (e 1.9 mm), V = F e / L (L 43.25 mm), x 1.4375; allowable is the printed PETG 20 MPa EST; creep and preload loss '-'
+    - `v` ← param `P:linkage.keeper_bridge_stall_mpa` = 16.22 MPa — **UNVERIFIED**
+      - ⚠ marked UNVERIFIED in redesign/qp/A/params-A.json: keeper bridge (MEC-008, 0.8 x 3.1 mm section, 2.0 mm cantilever) bending at the 56.9 N stall force, rod lifted (e 2.21 mm), V = F e / L (L 43.25 mm), x 1.4375; allowable is the printed PETG 20 MPa EST; creep and preload loss '-'
       - `SRC-A-LINKLOADS` (see above)
     - `ASM-A-PETG-ALLOW` (see above)
   - `P:linkage.petg_allow_mpa` (see above)
@@ -1003,26 +1017,26 @@ Defined in: qp/A/REQUIREMENTS-A.md#a-p13
   - how to verify: E1 coupon: 100 mm tape-skinned elevon span, horn bonded in the slot, clamps 50 mm each side of the rib; 36.8 N along the chord for 30 s. Value = held load / 36.8 N, pass >= 1.0 with no crack, no slip, set < 0.5 deg. Local result only (clamps 50 mm from the rib, ~160 mm of elevon in flight). Supersedes CL-A-HORN-RIB-FOAM-HOLD once run and passed.
   - parts: MEC-004-R, MEC-004-L, WNG-006-R, WNG-006-L
   - `T-A-HORN-RIB` (see above)
-- claim **CL-A-HORN-STALL-STEP** Horn-rib coupon, stall step: 51 N held 5 s, hole elongation and cracks = **- mm** — **PROPOSED**
-  - how to verify: After the 36.8 N step, 51 N (the servo stall force, 0.397 N m / (8.5 mm x 0.916)) along the chord for 5 s. Value = hole elongation measured with a 1.2 mm pin gauge, pass <= 0.1 mm with no crack and set < 0.5 deg. Record what yields first. Supersedes CL-A-HORN-RIB-FOAM-STALL and CL-A-HORN-BEARING-STALL once run and passed; the 1.4375 scatter factor is not in the coupon (one coupon): run 3 coupons, lowest governs.
+- claim **CL-A-HORN-STALL-STEP** Horn-rib coupon, stall step: 56.9 N held 5 s, hole elongation and cracks = **- mm** — **PROPOSED**
+  - how to verify: After the 36.8 N step, 56.9 N (the servo stall force, 0.440 N m at 8 V / (8.5 mm x 0.910)) along the chord for 5 s. Value = hole elongation measured with a 1.2 mm pin gauge, pass <= 0.1 mm with no crack and set < 0.5 deg. Record what yields first. Supersedes CL-A-HORN-RIB-FOAM-STALL and CL-A-HORN-BEARING-STALL once run and passed; the 1.4375 scatter factor is not in the coupon (one coupon): run 3 coupons, lowest governs.
   - parts: MEC-004-R, MEC-004-L, WNG-006-R, WNG-006-L
   - `T-A-HORN-RIB` (see above)
 - claim **CL-A-ELEVON-TORSION-COUPON** Elevon-section torsion coupon: torque held over the required 0.161 N m (2.156 x the 74.65 N mm outboard hinge moment at VD) = **-** — **PROPOSED**
   - how to verify: A tape-skinned elevon section about 160 mm long, root clamped, torque applied through the horn hole path (horn force x 9.155 mm) to 0.161 N m held 30 s. Value = held torque / 0.161 N m, pass >= 1.0 with no tape debond or crack and twist set < 0.5 deg at the trailing edge. Supersedes CL-A-ELEVON-TORSION-FOAM (foam only, tape skin not credited) once run and passed. If it fails: the spanwise CF tube (trade row J).
   - parts: WNG-006-R, WNG-006-L
   - `T-A-HORN-RIB` (see above)
-- claim **CL-A-HORN-STALL-BENCH** Bench stall test on the built aircraft: 51 N for 5 s into the 21 deg stop, hole elongation = **- mm** — **PROPOSED**
-  - how to verify: BUILD D5b: endpoints temporarily set past the stop, servo at 8 V driven into the +21 deg stop (smallest arm lever, 51 N) for 5 s, each elevon. Value = hole elongation (1.2 mm pin gauge), pass <= 0.1 mm with no crack in horn, rib, slot tape or stop, and trailing-edge set < 0.5 deg. Then the endpoints go back to +-20 deg.
+- claim **CL-A-HORN-STALL-BENCH** Bench stall test on the built aircraft: 56.9 N for 5 s into the 21 deg stop, hole elongation = **- mm** — **PROPOSED**
+  - how to verify: BUILD D5b: endpoints temporarily set past the stop, servo at 8 V driven into the +21 deg stop (smallest arm lever, 56.9 N) for 5 s, each elevon. Value = hole elongation (1.2 mm pin gauge), pass <= 0.1 mm with no crack in horn, rib, slot tape or stop, and trailing-edge set < 0.5 deg. Then the endpoints go back to +-20 deg.
   - parts: MEC-004-R, MEC-004-L, WNG-006-R, WNG-006-L, MEC-001-R, MEC-001-L
   - `T-A-HORN-RIB` (see above)
-- claim **CL-A-LINKAGE-FREEPLAY** Elevon linkage free play from the hole clearances and the Z-bend freedom (clevis cheek holes '-') = **1.28 deg** (limit <= 1 deg, margin -28%) — **UNVERIFIED** **FAILS**
-  - ⚠ FAILS: margin -28.0% (1.28 deg vs <= 1 deg)
+- claim **CL-A-LINKAGE-FREEPLAY** Elevon linkage free play from the hole clearances and the Z-bend freedom (clevis cheek holes '-') = **1.239 deg** (limit <= 1 deg, margin -24%) — **UNVERIFIED** **FAILS**
+  - ⚠ FAILS: margin -23.9% (1.239 deg vs <= 1 deg)
   - ⚠ uses P:linkage.free_play_deg, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: arm hole 0.1 + horn hole 0.1 mm over the 9.155 mm horn + Z-bend freedom; clevis cheek holes '-')
   - how to verify: BASIS = FLUTTER (review r3 m-7): the 1 deg limit is the SERVO.md s4 flutter guide, the only sourced number; a control-precision limit has none. BUILD D5b / E1: measure the BUILT trailing-edge free play with the servo powered at neutral (dial gauge, +-0.05 mm); the budget excludes servo gear backlash and the clevis cheek holes (both '-'). The hinge damper (FIXES2 s1) removes the linear flutter dependence on K, but a free-play limit cycle is nonlinear and not covered, so a measured value above 1 deg stays a FAIL; the +-20 deg endpoints (1 deg short of the 21 deg stop) prevent a servo-driven stall only.
   - parts: MEC-002-R, MEC-002-L, MEC-003-R, MEC-003-L, MEC-004-R, MEC-004-L, MEC-008-R, MEC-008-L
   - test `T-A-FREEPLAY` TP-15 (TEST-PLAN-O4B.md, T-094): elevon linkage free play, dial gauge or laser pointer at the trailing edge, bench coupon then built elevon (planned) — **PROPOSED**
   - calc `CALC-A-LINKAGE-FREEPLAY-READ` `redesign/qp/A/proofs/claims_a2_struct.py::read_value()`: `read from mechanism/out/linkage_kinematics.json free_play_budget_deg (python -I redesign/qp/A/mechanism/elevon_linkage.py)` — **CHECKED**
-    - `v` ← param `P:linkage.free_play_deg` = 1.28 deg — **UNVERIFIED**
+    - `v` ← param `P:linkage.free_play_deg` = 1.239 deg — **UNVERIFIED**
       - ⚠ marked UNVERIFIED in redesign/qp/A/params-A.json: arm hole 0.1 + horn hole 0.1 mm over the 9.155 mm horn + Z-bend freedom; clevis cheek holes '-'
       - source `SRC-A-LINKKIN` [Elevon linkage kinematics, D-212 rev 3 (linkage_kinematics.json)](redesign/qp/A/mechanism/out/linkage_kinematics.json), free_play_budget_deg: hole clearances / horn radius + Z-bend freedom (K7), checked 2026-11-15 — **CHECKED**
   - param `P:linkage.free_play_guide_deg` = 1 deg — **CHECKED**
@@ -1208,7 +1222,7 @@ Defined in: qp/A/REQUIREMENTS-A.md#a-p2
   - `CALC-A-TW-GATE` (see above)
   - param `P:req.tw_sag_min` = 1.6 — **CHECKED**
     - `SRC-A-REQ` (see above)
-- claim **CL-A-TW-FRESH-PRED** Hover T/W fresh at the predicted mass (spin cap) = **2.378** (limit >= 2, margin +19%) — **UNVERIFIED**
+- claim **CL-A-TW-FRESH-PRED** Hover T/W fresh at the predicted mass (spin cap) = **2.375** (limit >= 2, margin +19%) — **UNVERIFIED**
   - ⚠ uses P:prop.apc_table, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: prop_a.py T: APC 9x4.5MR static rows (apcprop.com PER3_9x45MR.dat, read 2026-11-14 per prop_a.py), rho 1.225, V = 0; AM-071 (audit M-3): the 13,000 / 14,000 rows are the 12,000 row extended at constant CT / CP (EST), so the one-motor case no longer clamps at the table edge)
   - ⚠ uses P:prop.rm_ohm, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: AM-071 (audit M-4): effective motor resistance = winding 89 mohm (SunnySky X2216 V3 880KV page, read 2026-11-21) + two phase-lead extensions in series, 2 x 0.419 m mean (EXPOSED-WIRING.md E-HRN-02..05 0.502-0.537 m minus the 0.10 m stock lead) x 20.4 mohm/m (M22759/32-18, 6.23 ohm / 1000 ft, AM-071 vendor scout) = 17.1 mohm; was 0.089 (leads not modelled))
   - ⚠ uses P:prop.i0_a, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: prop_a.py I0 (T-083): SunnySky page 0.5 A at 10 V (read 2026-11-21); used at all voltages (EST); bench step M1 measures it)
@@ -1235,9 +1249,9 @@ Defined in: qp/A/REQUIREMENTS-A.md#a-p2
     - `g` ← `P:env.g_ms2` (see above)
     - `lo` ← `P:req.entry_low_w` (see above)
     - `hi_frac` ← `P:req.entry_high_frac` (see above)
-    - `m` ← claim **CL-A-MASS-PRED** Predicted take-off mass (CAD basic x growth + overrun) = **1.92 kg** (limit <= 1.47 kg, margin -31%) — **UNVERIFIED** **FAILS** — chain under [A-D3](#a-d3)
+    - `m` ← claim **CL-A-MASS-PRED** Predicted take-off mass (CAD basic x growth + overrun) = **1.922 kg** (limit <= 1.47 kg, margin -31%) — **UNVERIFIED** **FAILS** — chain under [A-D3](#a-d3)
   - `P:req.tw_fresh_min` (see above)
-- claim **CL-A-TW-SAG-PRED** Hover T/W sagged pack at the predicted mass (spin cap) = **1.886** (limit >= 1.6, margin +18%) — **UNVERIFIED**
+- claim **CL-A-TW-SAG-PRED** Hover T/W sagged pack at the predicted mass (spin cap) = **1.884** (limit >= 1.6, margin +18%) — **UNVERIFIED**
   - ⚠ uses P:prop.apc_table, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: prop_a.py T: APC 9x4.5MR static rows (apcprop.com PER3_9x45MR.dat, read 2026-11-14 per prop_a.py), rho 1.225, V = 0; AM-071 (audit M-3): the 13,000 / 14,000 rows are the 12,000 row extended at constant CT / CP (EST), so the one-motor case no longer clamps at the table edge)
   - ⚠ uses P:prop.rm_ohm, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: AM-071 (audit M-4): effective motor resistance = winding 89 mohm (SunnySky X2216 V3 880KV page, read 2026-11-21) + two phase-lead extensions in series, 2 x 0.419 m mean (EXPOSED-WIRING.md E-HRN-02..05 0.502-0.537 m minus the 0.10 m stock lead) x 20.4 mohm/m (M22759/32-18, 6.23 ohm / 1000 ft, AM-071 vendor scout) = 17.1 mohm; was 0.089 (leads not modelled))
   - ⚠ uses P:prop.i0_a, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: prop_a.py I0 (T-083): SunnySky page 0.5 A at 10 V (read 2026-11-21); used at all voltages (EST); bench step M1 measures it)
@@ -1295,7 +1309,7 @@ Defined in: qp/A/REQUIREMENTS-A.md#a-p24
 **Transition window >= +-5 %** — Transition entry window >= +-5 % of the weight-ratio entry thrust: entry >= 1.33 W, <= 0.80 x T/W sag — **UNVERIFIED**  
 Defined in: qp/A/REQUIREMENTS-A.md#a-p3
 
-- claim **CL-A-WINDOW-PRED** Transition entry window at the predicted mass (spin cap) = **6.297 %** (limit >= 5 %, margin +26%) — **UNVERIFIED**
+- claim **CL-A-WINDOW-PRED** Transition entry window at the predicted mass (spin cap) = **6.241 %** (limit >= 5 %, margin +25%) — **UNVERIFIED**
   - ⚠ uses P:prop.apc_table, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: prop_a.py T: APC 9x4.5MR static rows (apcprop.com PER3_9x45MR.dat, read 2026-11-14 per prop_a.py), rho 1.225, V = 0; AM-071 (audit M-3): the 13,000 / 14,000 rows are the 12,000 row extended at constant CT / CP (EST), so the one-motor case no longer clamps at the table edge)
   - ⚠ uses P:prop.rm_ohm, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: AM-071 (audit M-4): effective motor resistance = winding 89 mohm (SunnySky X2216 V3 880KV page, read 2026-11-21) + two phase-lead extensions in series, 2 x 0.419 m mean (EXPOSED-WIRING.md E-HRN-02..05 0.502-0.537 m minus the 0.10 m stock lead) x 20.4 mohm/m (M22759/32-18, 6.23 ohm / 1000 ft, AM-071 vendor scout) = 17.1 mohm; was 0.089 (leads not modelled))
   - ⚠ uses P:prop.i0_a, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: prop_a.py I0 (T-083): SunnySky page 0.5 A at 10 V (read 2026-11-21); used at all voltages (EST); bench step M1 measures it)
@@ -1346,7 +1360,7 @@ Defined in: qp/A/REQUIREMENTS-A.md#a-p3
       - source `SRC-A-REQ` [Concept A requirements (REQUIREMENTS-A.md)](redesign/qp/A/REQUIREMENTS-A.md), limits of A-U1 ... A-D12; status PROPOSED, owner A2, checked 2026-11-15 — **CHECKED**
     - `hi_frac` ← param `P:req.entry_high_frac` = 0.8 — **CHECKED**
       - `SRC-A-REQ` (see above)
-    - `m` ← claim **CL-A-MASS-PRED** Predicted take-off mass (CAD basic x growth + overrun) = **1.92 kg** (limit <= 1.47 kg, margin -31%) — **UNVERIFIED** **FAILS** — chain under [A-D3](#a-d3)
+    - `m` ← claim **CL-A-MASS-PRED** Predicted take-off mass (CAD basic x growth + overrun) = **1.922 kg** (limit <= 1.47 kg, margin -31%) — **UNVERIFIED** **FAILS** — chain under [A-D3](#a-d3)
   - param `P:req.window_min_pct` = 5 % — **CHECKED**
     - `SRC-A-REQ` (see above)
 - claim **CL-A-WINDOW-GATE** Transition entry window at the 1.47 kg gate (spin cap) = **19.41 %** (limit >= 5 %, margin +288%) — **UNVERIFIED**
@@ -1379,7 +1393,7 @@ Defined in: qp/A/REQUIREMENTS-A.md#a-p3
     - `m` ← param `P:req.mass_gate_kg` = 1.47 kg — **CHECKED**
       - `SRC-A-REQ` (see above)
   - `P:req.window_min_pct` (see above)
-- claim **CL-A-WINDOW-MASS** Largest mass with a +-5 % window (spin cap) = **1.971 kg** (limit >= 1.92 kg, margin +3%) — **UNVERIFIED**
+- claim **CL-A-WINDOW-MASS** Largest mass with a +-5 % window (spin cap) = **1.971 kg** (limit >= 1.922 kg, margin +3%) — **UNVERIFIED**
   - ⚠ uses P:prop.apc_table, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: prop_a.py T: APC 9x4.5MR static rows (apcprop.com PER3_9x45MR.dat, read 2026-11-14 per prop_a.py), rho 1.225, V = 0; AM-071 (audit M-3): the 13,000 / 14,000 rows are the 12,000 row extended at constant CT / CP (EST), so the one-motor case no longer clamps at the table edge)
   - ⚠ uses P:prop.rm_ohm, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: AM-071 (audit M-4): effective motor resistance = winding 89 mohm (SunnySky X2216 V3 880KV page, read 2026-11-21) + two phase-lead extensions in series, 2 x 0.419 m mean (EXPOSED-WIRING.md E-HRN-02..05 0.502-0.537 m minus the 0.10 m stock lead) x 20.4 mohm/m (M22759/32-18, 6.23 ohm / 1000 ft, AM-071 vendor scout) = 17.1 mohm; was 0.089 (leads not modelled))
   - ⚠ uses P:prop.i0_a, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: prop_a.py I0 (T-083): SunnySky page 0.5 A at 10 V (read 2026-11-21); used at all voltages (EST); bench step M1 measures it)
@@ -1413,16 +1427,16 @@ Defined in: qp/A/REQUIREMENTS-A.md#a-p3
 **CG band, static margin, lateral CG** — CG 19-31.35 mm aft of LE (D-265; was 19-26 / hard aft 28.5 mm, D-195), hard aft 31.75 mm, static margin >= 5 % chord, lateral CG <= 5 mm, pack trim 6 mm forward / 29 mm aft (D-267) — **UNVERIFIED**  
 Defined in: qp/A/REQUIREMENTS-A.md#a-p4
 
-- claim **CL-A-CG** CG aft of the leading edge, CAD as drawn = **22.82 mm** (limit >= 19 mm, margin +20%) — **CHECKED**
+- claim **CL-A-CG** CG aft of the leading edge, CAD as drawn = **22.97 mm** (limit >= 19 mm, margin +21%) — **CHECKED**
   - how to verify: CG breadboard (M5): hang the built aircraft, weigh on two knife edges; trim the pack 6 mm forward to 29 mm aft (D-267).
   - parts: PWR-001, CGE-008, WNG-001, WNG-002
   - test `T-A-CG-BREADBOARD` CG breadboard on a knife edge (M5, M6) (planned) — **PROPOSED**
   - calc `CALC-A-CG-READ` `redesign/qp/A/proofs/claims_a1_flight.py::read_value()`: `CG from sitl/cad_mass.json (CAD centroids of every part); read, not recomputed` — **CHECKED**
-    - `v` ← param `P:mass.cg_x_mm` = 22.82 mm — **CHECKED**
+    - `v` ← param `P:mass.cg_x_mm` = 22.97 mm — **CHECKED**
       - source `SRC-A-CADMASS` [CAD mass and CG (sitl/cad_mass.json)](redesign/qp/A/sitl/cad_mass.json), mass_basic_kg, cg_x_m, cg_y_m (regenerated by FIXES2, 2026-11-15), checked 2026-11-15 — **CHECKED**
   - param `P:req.cg_lo_mm` = 19 mm — **CHECKED**
     - source `SRC-A-REQ` [Concept A requirements (REQUIREMENTS-A.md)](redesign/qp/A/REQUIREMENTS-A.md), limits of A-U1 ... A-D12; status PROPOSED, owner A2, checked 2026-11-15 — **CHECKED**
-- claim **CL-A-CG-HI** CG aft limit of the design band = **22.82 mm** (limit <= 31.35 mm, margin +27%) — **CHECKED**
+- claim **CL-A-CG-HI** CG aft limit of the design band = **22.97 mm** (limit <= 31.35 mm, margin +27%) — **CHECKED**
   - how to verify: CG breadboard (M5); band 19-31.35 mm, hard aft limit 31.75 mm = NP 44 - 5 % chord (D-265: 44 = the lowest cited NP estimate 46.2 less an EST 2 mm allowance for the arms, pods and hub ahead, not modelled; was 19-25.5 / 25.9 with NP 38.2). The NP is unmeasured: TP-11 trim gradient.
   - parts: PWR-001, CGE-008
   - `T-A-CG-BREADBOARD` (see above)
@@ -1430,7 +1444,7 @@ Defined in: qp/A/REQUIREMENTS-A.md#a-p4
     - `v` ← `P:mass.cg_x_mm` (see above)
   - param `P:req.cg_hi_mm` = 31.35 mm — **CHECKED**
     - `SRC-A-REQ` (see above)
-- claim **CL-A-CG-TRIM-AFT** CG at the aft end of the pack trim travel = **27.49 mm** (limit <= 31.75 mm, margin +13%) — **CHECKED**
+- claim **CL-A-CG-TRIM-AFT** CG at the aft end of the pack trim travel = **27.64 mm** (limit <= 31.75 mm, margin +13%) — **CHECKED**
   - how to verify: Slide the pack to the aft slot stop and re-measure CG (M5).
   - parts: PWR-001, CGE-008
   - calc `CALC-A-CG-TRIM` `redesign/qp/A/proofs/claims_a1_flight.py::cg_trim()`: `ends = CG - m_pack x trim_fwd / m_basic, CG + m_pack x trim / m_basic` — **CHECKED**
@@ -1441,16 +1455,16 @@ Defined in: qp/A/REQUIREMENTS-A.md#a-p4
       - `SRC-A-CADMASS` (see above)
     - `trim_fwd` ← param `P:mass.pack_trim_fwd_mm` = 6 mm — **CHECKED**
       - `SRC-A-CADMASS` (see above)
-    - `basic` ← param `P:mass.basic_cad_kg` = 1.676 kg — **CHECKED**
+    - `basic` ← param `P:mass.basic_cad_kg` = 1.678 kg — **CHECKED**
       - `SRC-A-CADMASS` (see above)
   - param `P:req.cg_hard_aft_mm` = 31.75 mm — **CHECKED**
     - `SRC-A-REQ` (see above)
-- claim **CL-A-CG-TRIM-FWD** CG at the forward end of the pack trim travel = **21.85 mm** (limit >= 19 mm, margin +15%) — **CHECKED**
+- claim **CL-A-CG-TRIM-FWD** CG at the forward end of the pack trim travel = **22.01 mm** (limit >= 19 mm, margin +16%) — **CHECKED**
   - how to verify: Slide the pack to the forward slot stop and re-measure CG (M5).
   - parts: PWR-001, CGE-008
   - `CALC-A-CG-TRIM` (see above)
   - `P:req.cg_lo_mm` (see above)
-- claim **CL-A-SM** Static margin at the CAD CG = **9.871 % chord** (limit >= 5 % chord, margin +97%) — **UNVERIFIED**
+- claim **CL-A-SM** Static margin at the CAD CG = **9.807 % chord** (limit >= 5 % chord, margin +96%) — **UNVERIFIED**
   - ⚠ uses ASM-A-NP, which is UNVERIFIED (assumption marked UNVERIFIED by its author)
   - ⚠ uses ASM-A-NP, which is UNVERIFIED (assumption marked UNVERIFIED by its author)
   - ⚠ uses ASM-A-NP, which is UNVERIFIED (assumption marked UNVERIFIED by its author)
@@ -1467,11 +1481,11 @@ Defined in: qp/A/REQUIREMENTS-A.md#a-p4
     - `ASM-A-NP` (see above)
   - param `P:req.sm_min_pct` = 5 % chord — **CHECKED**
     - `SRC-A-REQ` (see above)
-- claim **CL-A-CG-LATERAL** Lateral CG offset (CAD) = **3.282 mm** (limit <= 5 mm, margin +34%) — **CHECKED**
+- claim **CL-A-CG-LATERAL** Lateral CG offset (CAD) = **3.278 mm** (limit <= 5 mm, margin +34%) — **CHECKED**
   - how to verify: Hang the built aircraft on its spar centre; lateral CG <= 5 mm.
   - `T-A-CG-BREADBOARD` (see above)
   - calc `CALC-A-CG-LATERAL-READ` `redesign/qp/A/proofs/claims_a1_flight.py::read_value()`: `cg_y from sitl/cad_mass.json; read, not recomputed` — **CHECKED**
-    - `v` ← param `P:mass.cg_y_mm` = 3.282 mm — **CHECKED**
+    - `v` ← param `P:mass.cg_y_mm` = 3.278 mm — **CHECKED**
       - `SRC-A-CADMASS` (see above)
   - param `P:req.cg_lateral_max_mm` = 5 mm — **CHECKED**
     - `SRC-A-REQ` (see above)
@@ -1519,7 +1533,7 @@ Defined in: qp/A/REQUIREMENTS-A.md#a-p6
     - `ASM-A-CLMAX` (see above)
   - param `P:mission.cruise_ms` = 18 m/s — **CHECKED**
     - `SRC-A-MISSION` (see above)
-- claim **CL-A-STALL-PRED** 1.3 x clean stall speed at the predicted take-off mass = **17.93 m/s** (limit <= 18 m/s, margin +0%) — **UNVERIFIED**
+- claim **CL-A-STALL-PRED** 1.3 x clean stall speed at the predicted take-off mass = **17.94 m/s** (limit <= 18 m/s, margin +0%) — **UNVERIFIED**
   - ⚠ uses ASM-A-CLMAX, which is UNVERIFIED (assumption marked UNVERIFIED by its author)
   - ⚠ uses CL-A-MASS-PRED, which is UNVERIFIED
   - ⚠ uses ASM-A-CLMAX, which is UNVERIFIED (assumption marked UNVERIFIED by its author)
@@ -1529,7 +1543,7 @@ Defined in: qp/A/REQUIREMENTS-A.md#a-p6
   - `T-A-FIRST-CRUISE` (see above)
   - `ASM-A-CLMAX` (see above)
   - calc `CALC-A-STALL-PRED` `redesign/qp/A/proofs/claims_a1_flight.py::stall_pred()`: `1.3 Vs = 1.3 sqrt(2 m g / (rho S CLmax)) at the predicted mass; rho 1.20 (MISSION s1), g 9.807, S 0.22 m2, CLmax 0.75 EST (ISA rho 1.225 gives 17.56 m/s at 1.881 kg, T-084; the project basis is 1.20)` — **CHECKED**
-    - `m` ← claim **CL-A-MASS-PRED** Predicted take-off mass (CAD basic x growth + overrun) = **1.92 kg** (limit <= 1.47 kg, margin -31%) — **UNVERIFIED** **FAILS** — chain under [A-D3](#a-d3)
+    - `m` ← claim **CL-A-MASS-PRED** Predicted take-off mass (CAD basic x growth + overrun) = **1.922 kg** (limit <= 1.47 kg, margin -31%) — **UNVERIFIED** **FAILS** — chain under [A-D3](#a-d3)
     - `g` ← `P:env.g_ms2` (see above)
     - `rho` ← `P:env.rho_kgm3` (see above)
     - `s` ← `P:mission.s_m2` (see above)
@@ -1633,7 +1647,7 @@ Defined in: qp/A/REQUIREMENTS-A.md#a-p9
 **Total spend and the G7 gate** — Total physical spend <= $2,000 incl. tax, shipping, packs, charger, radio, test gear, tools, crash reserve; gate G7: total <= $1,800 and +30 % margin on the unverified lines >= $100 — **UNVERIFIED**  
 Defined in: qp/A/REQUIREMENTS-A.md#a-u1
 
-- claim **CL-A-COST-TOTAL** BOM total incl. tax, shipping, FAA and crash reserve (by its definition, AM-018) = **1998 USD** (limit <= 2000 USD, margin +0%) — **UNVERIFIED**
+- claim **CL-A-COST-TOTAL** BOM total incl. tax, shipping, FAA and crash reserve (by its definition, AM-018) = **1992 USD** (limit <= 2000 USD, margin +0%) — **UNVERIFIED**
   - ⚠ uses P:cost.ship_usd, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: bom_a.py SHIP per distinct ship group, read from bom_a.py (single source, D-230), EST)
   - ⚠ uses P:cost.reserve_ship_usd, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: bom_a.py reserve(): 3 shipments at the original EST (definition unchanged, AM-018))
   - how to verify: python -I qp/A/bom_a.py (reads BOM-A.csv): $1,999.12, margin +$0.88 (2026-11-22). AM-013: the only budget gate is the total incl. crash reserve <= $2,000.
@@ -1657,12 +1671,12 @@ Defined in: qp/A/REQUIREMENTS-A.md#a-u1
     - `budget` ← param `P:req.budget_usd` = 2000 USD — **CHECKED**
       - source `SRC-A-USER` [Project constraints (root CLAUDE.md)](https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/CLAUDE.md), Hard constraints: $2,000, 2027-04-30, one car trunk, < 25 kg, 3-D physics simulation (user wording; computed as interference + swept insertion checks), checked 2026-11-15 — **CHECKED**
   - `P:req.budget_usd` (see above)
-- claim **CL-A-COST-MARGIN30** Margin to $2,000 if the unverified lines run 30 % over (information only, AM-013) = **-88.84 USD** — **UNVERIFIED**
+- claim **CL-A-COST-MARGIN30** Margin to $2,000 if the unverified lines run 30 % over (information only, AM-013) = **-83.09 USD** — **UNVERIFIED**
   - ⚠ uses P:cost.ship_usd, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: bom_a.py SHIP per distinct ship group, read from bom_a.py (single source, D-230), EST)
   - ⚠ uses P:cost.reserve_ship_usd, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: bom_a.py reserve(): 3 shipments at the original EST (definition unchanged, AM-018))
   - how to verify: python -I qp/A/bom_a.py; the board G7 rule (margin >= $100 at +30 %) is information only since AM-013.
   - `CALC-A-COST` (see above)
-- claim **CL-A-COST-BUDGET** BOM total with the unverified lines +30 % (information only, AM-013) = **2089 USD** — **UNVERIFIED**
+- claim **CL-A-COST-BUDGET** BOM total with the unverified lines +30 % (information only, AM-013) = **2083 USD** — **UNVERIFIED**
   - ⚠ uses P:cost.ship_usd, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: bom_a.py SHIP per distinct ship group, read from bom_a.py (single source, D-230), EST)
   - ⚠ uses P:cost.reserve_ship_usd, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: bom_a.py reserve(): 3 shipments at the original EST (definition unchanged, AM-018))
   - how to verify: python -I qp/A/bom_a.py; information only since AM-013; Makers Pass outside the budget (user, memory).
@@ -1756,12 +1770,12 @@ Defined in: qp/A/REQUIREMENTS-A.md#a-u4
   - calc `CALC-A-WIRE-FOLDS-READ` `redesign/qp/A/proofs/claims_a3_program.py::read_value()`: `len(kinks) in cad/out/report.json; read, not re-run` — **CHECKED**
     - `v` ← param `P:cad3d.wire_kinks` = 0 — **CHECKED**
       - `SRC-A-COLL` (see above)
-- claim **CL-A-ASSY-STEPS** Build steps that pass the assembly sweep = **59** (limit >= 59, margin +0%) — **CHECKED**
+- claim **CL-A-ASSY-STEPS** Build steps that pass the assembly sweep = **60** (limit >= 60, margin +0%) — **CHECKED**
   - how to verify: python -I qp/A/cad/a_assembly.py: 0 blocked, 0 unsupported, no wire laid before its ends (T-099 gates record 2026-11-23: 66 steps, 59 with parts plus 7 marker steps).
   - calc `CALC-A-ASSY-STEPS-READ` `redesign/qp/A/proofs/claims_a3_program.py::read_value()`: `steps with no blocking pair in cad/out/assembly.json; read, not re-run` — **CHECKED**
-    - `v` ← param `P:cad3d.assy_steps_ok` = 59 — **CHECKED**
+    - `v` ← param `P:cad3d.assy_steps_ok` = 60 — **CHECKED**
       - source `SRC-A-ASSY` [Build-sequence check output (cad/out/assembly.json, ASSEMBLY.md)](redesign/qp/A/cad/out/ASSEMBLY.md), step and part counts are computed from assembly.json; T-099 gates record 2026-11-23: 66 steps, 129 of 129 parts placed, checked 2026-11-15 — **CHECKED**
-  - param `P:cad3d.assy_steps` = 59 — **CHECKED**
+  - param `P:cad3d.assy_steps` = 60 — **CHECKED**
     - `SRC-A-ASSY` (see above)
 - claim **CL-A-ASSY-PARTS** Parts placed by the build sequence = **129** (limit >= 129, margin +0%) — **CHECKED**
   - how to verify: a_assembly.py: 129 of 129 parts placed (T-099 gates record 2026-11-23), none missing from the sequence.
@@ -1776,12 +1790,12 @@ Defined in: qp/A/REQUIREMENTS-A.md#a-u4
 **Mass under 25 kg** — Take-off mass < 25 kg (55 lb) — **UNVERIFIED**  
 Defined in: qp/A/REQUIREMENTS-A.md#a-u5
 
-- claim **CL-A-MASS-USER** Predicted mass against the 25 kg user cap = **1.92 kg** (limit <= 25 kg, margin +92%) — **UNVERIFIED**
+- claim **CL-A-MASS-USER** Predicted mass against the 25 kg user cap = **1.922 kg** (limit <= 25 kg, margin +92%) — **UNVERIFIED**
   - ⚠ uses P:mass.growth_factor, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: MASS-GATE s7: predicted = basic x 1.1174 + 48 g (growth by maturity, ASM-A3-MGA))
   - ⚠ uses P:mass.overrun_frac, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: MASS-GATE s4: build overrun 3.2 % of the gate (K09-L ratio 84 / 2,600), 48 g)
   - how to verify: Weigh-in.
   - calc `CALC-A-MASS-PRED` `redesign/qp/A/proofs/claims_a1_flight.py::mass_pred()`: `m = basic_CAD x growth_factor + overrun_frac x gate   (MASS-GATE s7)` — **CHECKED**
-    - `basic` ← param `P:mass.basic_cad_kg` = 1.676 kg — **CHECKED**
+    - `basic` ← param `P:mass.basic_cad_kg` = 1.678 kg — **CHECKED**
       - source `SRC-A-CADMASS` [CAD mass and CG (sitl/cad_mass.json)](redesign/qp/A/sitl/cad_mass.json), mass_basic_kg, cg_x_m, cg_y_m (regenerated by FIXES2, 2026-11-15), checked 2026-11-15 — **CHECKED**
     - `gf` ← param `P:mass.growth_factor` = 1.117 — **UNVERIFIED**
       - ⚠ marked UNVERIFIED in redesign/qp/A/params-A.json: MASS-GATE s7: predicted = basic x 1.1174 + 48 g (growth by maturity, ASM-A3-MGA)

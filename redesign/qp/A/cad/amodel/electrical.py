@@ -657,11 +657,11 @@ I2C_ZH = 0.0220                             # T-022 Q4: height of the I2C lead i
 UART_ZH, UART_ZL = 0.0250, 0.0195           # T-022 Q4: UART lane height under the roof step (aft of x 83), and inside the RX hood (roof inner face 21.3 mm)
 SV_X0, SV_X1, SV_DY, SV_Z0 = 0.1270, 0.1554, 0.01335, -0.0013 - WING_DZ    # SERVO.md: EMAX ES3054HV 28.4 x 13.0 x 26.7 (servodatabase / getfpv, 2026-11-15); ears, output boss: "-" (no drawing)
 SV_XS = 0.1405                              # spline axis x (kept; spline axis is vertical, arm turns in the x-y plane)
-ARM_R = 8.5 * MM                            # D-212 rev 2: servo arm hole 8.5 mm from the spline axis (was 12; the ES3054HV arm hole row is not published, "-": drill 1.3 mm at 8.5 mm (rev 3) and measure; window 7.8..8.97 mm, review m-4). Horn / arm = 1.077 keeps the proof claim ratio (was 12.9 / 12 = 1.075)
+ARM_R = 8.5 * MM                            # D-212 rev 2: servo arm hole 8.5 mm from the spline axis (was 12; the ES3054HV arm hole row is not published, "-": drill #48 (1.93 mm, D-269) at 8.5 mm and measure; window 7.8..8.97 mm, review m-4). Horn / arm = 1.077 keeps the proof claim ratio (was 12.9 / 12 = 1.075)
 ARM_Z0 = SV_Z1                              # arm sits on the case top (output boss height "-": measure; a real boss lifts the arm)
 ARM_T = 2.0 * MM                            # EST arm thickness
 ARM_Z1 = ARM_Z0 + ARM_T
-ROD_D = 1.2 * MM                            # V RMRC linkage set 1.2 mm rods
+ROD_D = 0.072 * 25.4 * MM                   # D-269: V DuBro 2-56 rod 0.072 in = 1.83 mm (RMRC page read 2026-12-02); was the RMRC set's 1.2 mm rod, which failed the beam-column check at 1.5 x the 56.9 N stall force
 ROD_KEEP = 0.3 * MM                         # vertical freedom of the Z-bend leg in its hole: from the rod resting on the arm top up to the printed keeper bridge (MEC-008, D-212 rev 3; 0.3 mm is the drawn gap, print tolerance EST). Boss height under the arm "-": if a measured boss lifts the arm, ARM_Z0 and every height above it (rod, horn hole, keeper) follow the measured value before printing
 ROD_Z = ARM_Z1 + ROD_D / 2 + ROD_KEEP / 2   # CALC 9.45 mm: rod axis at the middle of its vertical freedom (9.30 resting on the arm, 9.60 against the keeper); the rod is NOT a fixed-height point, mechanism/linkage_core.py models the arm joint as prismatic in z over [ROD_Z - KEEP/2, ROD_Z + KEEP/2]
 ROD_LEG_GAP = 0.25 * MM                     # T-020 rung 2: the wire's leg end stops 0.25 mm inside the arm hole at the mid joint height (leg length from the rod axis ROD_LEG_L = 2.50 mm, a cut dimension, tolerance EST +-0.2 mm). The leg is rigid with the rod, so at the lo state (rod resting on the arm, 0.15 mm lower) its end is still 0.10 mm above the servo case top (the arm sits on the case, no tail below it); at hi it is 1.60 mm inside the 2 mm arm. Was 0.1 mm: the lo state then put the end 0.05 mm into the case (mesh sweep T-020)
@@ -677,7 +677,7 @@ HORN_RIB_IN = 0.2 * MM                      # rib top / bottom edges 0.2 mm insi
 HORN_SLOT_W = HORN_T + 0.2 * MM             # slot through the elevon 2.2 mm wide (0.1 mm epoxy each side), cut with a 2 mm saw / hot wire guide
 HORN_SLOT_X = (HORN_PX0 - 0.0001, HORN_RIB_X1 + 0.0001)
 HORN_HOLE_D = 1.1 * MM                      # D-212 rev 3 (review M-4): horn hole printed at 0.9 mm and reamed with a 1.1 mm drill (0.1 mm on the 1.0 mm clevis pin; K5 needs >= 0.06 mm)
-ARM_HOLE_D = 1.3 * MM                       # D-212 rev 3 (review M-4): arm hole drilled 1.3 mm for the 1.2 mm rod (0.1 mm; K5 needs >= 0.07 mm for the 1.0 deg leg tilt); was 1.5 mm
+ARM_HOLE_D = ROD_D + 0.1 * MM               # D-269: arm hole drilled 0.1 mm over the rod (1.93 mm = a #48 drill, 0.0760 in; a #47 is 1.994 mm); D-212 rev 3 rule 0.1 mm clearance (K5 needs >= 0.07 mm for the 1.0 deg leg tilt); was 1.3 mm for the 1.2 mm rod
 ROD_Y = lambda sy: sy * (SERVO_Y - ARM_R)   # arm tip (neutral) and horn hole share this y: the rod runs parallel to x
 HORN_HR = 2.5 * MM                          # EST head radius round the hole: 1.95 mm of PETG round the 1.1 mm hole (AM-071 M-2: was 2.2 mm / 1.65 mm; the servo rail is the Kakute's 8 V jumper setting, 8 V stall torque 0.440 N m EST, so the stall-load shear-out ligament grows with the load)
 HORN_TOP = ROD_Z + HORN_HR                  # EST blade top
@@ -792,8 +792,8 @@ P('HWC-003', 'FC mounting nuts: 4 x M2 thin nut (DIN 439 1.2 mm) in the boss hex
 for s in 'RL':
     P('MEC-001-' + s, 'Servo EMAX ES3054HV (%s)' % s, 'mechanisms', 20.5, 'plastic / metal gear', 'buy', 'sink')
     P('MEC-002-' + s, 'Servo arm (%s)' % s, 'mechanisms', 1.0, 'nylon', 'buy')
-    P('MEC-003-' + s, 'Pushrod 1.2 mm with Z-bend and clevis (%s)' % s, 'mechanisms', 0.97, 'steel', 'buy')
-    P('MEC-005-' + s, 'Clevis pin 1.0 x 4.4 mm (%s); mass CALC steel, carried inside the 1.0 g rod before D-194' % s, 'mechanisms', 0.03, 'steel', 'buy')
+    P('MEC-003-' + s, 'Pushrod DuBro 2-56 rod 1.83 mm with Z-bend and spring-steel Kwik-Link clevis (%s, D-269; link 1 g per DuBro #109 page, rod 45 mm x 1.83 mm steel 0.94 g, CALC; link dimensions not published: clevis drawn EST)' % s, 'mechanisms', 1.94, 'steel', 'buy')
+    P('MEC-005-' + s, 'Clevis pin of the Kwik-Link, drawn 1.0 x 4.4 mm EST (%s; D-269: DuBro publishes no pin diameter, caliper on arrival); mass CALC steel' % s, 'mechanisms', 0.03, 'steel', 'buy')
     P('MEC-004-' + s, 'Control horn (%s), printed PETG 2 mm flat profile: blade with the 1.1 mm reamed hole over the hinge line + rib through a slot in the elevon, 2.5-55 mm aft of the hinge (D-212 rev 3; mass CALC from the drawn volume)' % s, 'mechanisms', round(horn_mass_g(), 2), 'PETG (printed)', 'make')
     P('MEC-008-' + s, 'Z-bend keeper (%s), printed PETG: 1.5 mm spacer + 1.0 mm bridge (AM-071 M-2) over the Z-bend, clamped under the arm screw (D-212 rev 3; mass CALC)' % s, 'mechanisms', round(keeper_mass_g(), 2), 'PETG (printed)', 'make')
     P('HWC-002-' + s, 'Servo arm screw M2 x 8 pan (%s)' % s, 'mechanisms', M_ARM_SCREW, 'A2 stainless', 'buy')
@@ -1261,7 +1261,7 @@ def build_mechanisms(ctx):
         ux, uy = 0.0, -sy
         ar = ctx.part('MEC-002-' + s, rgb=(0.9, 0.9, 0.9))
         loops = [_arm_loop(SV_XS, yc, ux, uy), _ring(SV_XS, yc, 1.1 * MM, 12), _ring(SV_XS, yc + uy * ARM_R, ARM_HOLE_D / 2, 12)]
-        ar.prism('Z', ARM_Z0, loops, ARM_T, name='servo arm (hub bore for the 23T spline; hole 1.3 mm drilled at 8.5 mm, D-212 rev 3; hole row beyond the used hole "-")')
+        ar.prism('Z', ARM_Z0, loops, ARM_T, name='servo arm (hub bore for the 23T spline; hole 1.93 mm drilled at 8.5 mm, D-269 (was 1.3 mm, D-212 rev 3); hole row beyond the used hole "-")')
         # Z-bend keeper (D-212 rev 3): spacer + bridge, clamped by the arm screw
         kp = ctx.part('MEC-008-' + s, rgb=(0.9, 0.9, 0.9))
         sp_, br_, hl_ = keeper_loops(sy)

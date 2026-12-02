@@ -299,7 +299,7 @@
  },
  "mass": {
   "basic_cad_kg": {
-   "value": 1.67608,
+   "value": 1.67802,
    "unit": "kg",
    "source": "SRC-A-CADMASS",
    "note": "cad_mass.json mass_basic_kg (CAD, no growth)"
@@ -413,13 +413,13 @@
    "note": "D-205: forward pack travel 6 mm (D-202: 1 mm; D-199: 6 mm; D-196: 8 mm) (tray front lip 2 mm aft); cad_mass.json trim_fwd_m"
   },
   "cg_x_mm": {
-   "value": 22.81632201326905,
+   "value": 22.973654068485473,
    "unit": "mm",
    "source": "SRC-A-CADMASS",
    "note": "cad_mass.json cg_x_m, aft of the wing leading edge"
   },
   "cg_y_mm": {
-   "value": 3.281995489475443,
+   "value": 3.278201094146673,
    "unit": "mm",
    "source": "SRC-A-CADMASS",
    "note": "cad_mass.json cg_y_m (lateral)"
@@ -1291,31 +1291,31 @@
  },
  "linkage": {
   "f_hold_n": {
-   "value": 17.64,
+   "value": 17.05,
    "unit": "N",
    "source": "SRC-A-LINKLOADS",
    "note": "rod force at the VD hinge moment, max over +-20 deg (elevon_dynamics.py)",
    "status": "UNVERIFIED"
   },
   "f_stall_n": {
-   "value": 56.52,
+   "value": 56.92,
    "unit": "N",
    "source": "SRC-A-LINKLOADS",
-   "note": "servo stalled into the stop / jammed elevon: 0.397 N m / (8.5 mm x min arm lever 0.916, +21 deg)",
+   "note": "servo stalled into the stop / jammed elevon: 0.440 N m at 8 V / (8.5 mm x min arm lever 0.910, +21 deg; lever from linkage_loads_check.json)",
    "status": "UNVERIFIED"
   },
   "rib_foam_hold_kpa": {
-   "value": 446.6,
+   "value": 440.5,
    "unit": "kPa",
    "source": "SRC-A-LINKLOADS",
-   "note": "horn rib face shear in the foam, beam-on-foundation FE, worst of E 5-10 MPa x l 2-8 mm, x 2.156 (range 143-207 kPa unfactored)",
+   "note": "horn rib face shear in the foam, beam-on-foundation FE, worst of E 5-10 MPa x l 2-8 mm, x 2.156 (range 141-204 kPa unfactored)",
    "status": "UNVERIFIED"
   },
   "rib_foam_stall_kpa": {
-   "value": 954.1,
+   "value": 980.0,
    "unit": "kPa",
    "source": "SRC-A-LINKLOADS",
-   "note": "same at the 51 N stall force, x 1.4375",
+   "note": "same at the 56.9 N stall force, x 1.4375",
    "status": "UNVERIFIED"
   },
   "elevon_torsion_hold_kpa": {
@@ -1326,38 +1326,38 @@
    "status": "UNVERIFIED"
   },
   "blade_root_hold_mpa": {
-   "value": 3.4,
+   "value": 3.37,
    "unit": "MPa",
    "source": "SRC-A-LINKLOADS",
    "note": "horn blade governing section, in-layer, x 2.156",
    "status": "UNVERIFIED"
   },
   "blade_root_stall_mpa": {
-   "value": 7.27,
+   "value": 7.5,
    "unit": "MPa",
    "source": "SRC-A-LINKLOADS",
-   "note": "horn blade governing section at 51 N, x 1.4375",
+   "note": "horn blade governing section at 56.9 N, x 1.4375",
    "status": "UNVERIFIED"
   },
   "bearing_hold_mpa": {
-   "value": 19.02,
+   "value": 18.39,
    "unit": "MPa",
    "source": "SRC-A-LINKLOADS",
    "note": "1.0 mm clevis pin bearing in the 2 mm horn, x 2.156",
    "status": "UNVERIFIED"
   },
   "bearing_stall_mpa": {
-   "value": 40.62,
+   "value": 40.91,
    "unit": "MPa",
    "source": "SRC-A-LINKLOADS",
-   "note": "same at 51 N, x 1.4375",
+   "note": "same at 56.9 N, x 1.4375",
    "status": "UNVERIFIED"
   },
   "shearout_stall_mpa": {
-   "value": 10.42,
+   "value": 10.49,
    "unit": "MPa",
    "source": "SRC-A-LINKLOADS",
-   "note": "horn hole shear-out F / (2 t e), ligament 1.65 mm, at 51 N, x 1.4375",
+   "note": "horn hole shear-out F / (2 t e), ligament 1.65 mm, at 56.9 N, x 1.4375",
    "status": "UNVERIFIED"
   },
   "shearout_allow_mpa": {
@@ -1368,28 +1368,35 @@
    "status": "UNVERIFIED"
   },
   "rod_yield_req_mpa": {
-   "value": 1543.0,
+   "value": 512.0,
    "unit": "MPa",
    "source": "SRC-A-LINKLOADS",
-   "note": "Z-bend leg yield needed at 1.5 x 51 N with the curved-wire factor 1.625, rod lifted against the keeper (e 1.9 mm, review r3 m-3; was 1.6 mm, 1172 MPa); stall basis: 0.440 N m at 8 V (AM-071), valid with the Kakute H743-Wing Vx jumper at 8 V (6 V default; 8.4 V not available)",
+   "note": "Z-bend leg yield needed at 1.5 x 56.9 N with the curved-wire factor 1.625, rod lifted against the keeper (e 2.21 mm with the 1.83 mm rod, D-269; 1.9 mm with the old 1.2 mm rod, review r3 m-3); stall basis: 0.440 N m at 8 V (AM-071), valid with the Kakute H743-Wing Vx jumper at 8 V (6 V default; 8.4 V not available)",
+   "status": "UNVERIFIED"
+  },
+  "rod_column_sigma_mpa": {
+   "value": 347.0,
+   "unit": "MPa",
+   "source": "SRC-A-LINKLOADS",
+   "note": "D-269: whole pushrod as a beam-column (pinned-pinned, L 43.25 mm, d 1.8 mm, E 200 GPa EST): axial force 1.5 x the 56.9 N stall force entering 2.2 mm off the rod axis at the Z-bend end; peak sigma = F/A + M_max c / I, M_max from the exact solution M0 sin(k(L-x))/sin(kL); Euler load 579 N (linkage_loads_check.py rod_column)",
    "status": "UNVERIFIED"
   },
   "a228_allow_mpa": {
-   "value": 1680.0,
+   "value": 1580.0,
    "unit": "MPa",
    "source": "SRC-A-LINKLOADS",
    "note": "A228 music wire bending allowable 0.78 S_ut at 1.2 mm (Shigley constants RECALLED, not re-read)",
    "status": "UNVERIFIED"
   },
   "keeper_bridge_stall_mpa": {
-   "value": 13.82,
+   "value": 16.22,
    "unit": "MPa",
    "source": "SRC-A-LINKLOADS",
-   "note": "keeper bridge (MEC-008, 0.8 x 3.1 mm section, 2.0 mm cantilever) bending at the 51 N stall force, rod lifted (e 1.9 mm), V = F e / L (L 43.25 mm), x 1.4375; allowable is the printed PETG 20 MPa EST; creep and preload loss '-'",
+   "note": "keeper bridge (MEC-008, 0.8 x 3.1 mm section, 2.0 mm cantilever) bending at the 56.9 N stall force, rod lifted (e 2.21 mm), V = F e / L (L 43.25 mm), x 1.4375; allowable is the printed PETG 20 MPa EST; creep and preload loss '-'",
    "status": "UNVERIFIED"
   },
   "servo_speed_margin_r2": {
-   "value": 1.482,
+   "value": 1.474,
    "unit": "-",
    "source": "SRC-A-LINKLOADS",
    "note": "AR-005: loaded elevon rate (231 deg/s, 6.0 V pair, stall 0.333 N m, 0.13 s / 60 deg, linear torque-speed line, end-point load 0.146 N m + preload + damper) over the 152 deg/s needed for +-11 deg at the 2.2 Hz crossover (EST); the 7.2 V case (1.73) is not used (7.2 V speed unpublished)",
@@ -1416,7 +1423,7 @@
    "status": "UNVERIFIED"
   },
   "free_play_deg": {
-   "value": 1.28,
+   "value": 1.239,
    "unit": "deg",
    "source": "SRC-A-LINKKIN",
    "note": "arm hole 0.1 + horn hole 0.1 mm over the 9.155 mm horn + Z-bend freedom; clevis cheek holes '-'",
@@ -1596,8 +1603,8 @@
      "M02",
      "mechanisms",
      "RMRC",
-     1.0,
-     8.99,
+     2.0,
+     1.89,
      false
     ],
     [
@@ -2101,13 +2108,13 @@
    "note": "report.json parts checked"
   },
   "assy_steps": {
-   "value": 59,
+   "value": 60,
    "unit": "-",
    "source": "SRC-A-ASSY",
    "note": "assembly.json steps + assembly_bench.json steps (D-202 bench run)"
   },
   "assy_steps_ok": {
-   "value": 59,
+   "value": 60,
    "unit": "-",
    "source": "SRC-A-ASSY",
    "note": "assembly.json steps with no blocking pair at or above the tolerance (count is computed; current a_assembly run per T-099 gates record: 66 steps, 59 with parts plus 7 marker steps, 0 blocked)"

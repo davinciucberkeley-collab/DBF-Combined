@@ -23,10 +23,10 @@
     "budget": "P:req.budget_usd"
    },
    "outputs": {
-    "total_usd": 1997.9354875,
-    "total_30_usd": 2088.83716375,
-    "margin_usd": 2.0645125000000917,
-    "margin_30_usd": -88.83716374999995,
+    "total_usd": 1992.1914625,
+    "total_30_usd": 2083.09313875,
+    "margin_usd": 7.808537500000057,
+    "margin_30_usd": -83.09313874999998,
     "reserve_usd": 346.9446375,
     "shipping_usd": 81.83
    },
@@ -196,8 +196,8 @@
       "M02",
       "mechanisms",
       "RMRC",
-      1.0,
-      8.99,
+      2.0,
+      1.89,
       false
      ],
      [
@@ -560,7 +560,7 @@
     "A-U1"
    ],
    "how": "python -I qp/A/bom_a.py (reads BOM-A.csv): $1,999.12, margin +$0.88 (2026-11-22). AM-013: the only budget gate is the total incl. crash reserve <= $2,000.",
-   "value": 1997.9354875
+   "value": 1992.1914625
   },
   {
    "id": "CL-A-COST-MARGIN30",
@@ -573,7 +573,7 @@
     "A-U1"
    ],
    "how": "python -I qp/A/bom_a.py; the board G7 rule (margin >= $100 at +30 %) is information only since AM-013.",
-   "value": -88.83716374999995
+   "value": -83.09313874999998
   },
   {
    "id": "CL-A-COST-BUDGET",
@@ -586,7 +586,7 @@
     "A-U1"
    ],
    "how": "python -I qp/A/bom_a.py; information only since AM-013; Makers Pass outside the budget (user, memory).",
-   "value": 2088.83716375
+   "value": 2083.09313875
   },
   {
    "id": "CALC-A-SCHED",
@@ -912,10 +912,10 @@
     "v": "P:cad3d.assy_steps_ok"
    },
    "outputs": {
-    "v": 59
+    "v": 60
    },
    "input_values": {
-    "v": 59
+    "v": 60
    }
   },
   {
@@ -933,7 +933,7 @@
     "A-U4"
    ],
    "how": "python -I qp/A/cad/a_assembly.py: 0 blocked, 0 unsupported, no wire laid before its ends (T-099 gates record 2026-11-23: 66 steps, 59 with parts plus 7 marker steps).",
-   "value": 59
+   "value": 60
   },
   {
    "id": "CALC-A-ASSY-PARTS-READ",

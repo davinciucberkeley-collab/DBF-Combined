@@ -2,7 +2,7 @@
 // the decision page's morphological chart and concept table (logic from redesign/config-study/web/index.html),
 // the render / plot lightbox, and the 3-D explorer (viewer.js). Everything is relative: works on GitHub Pages and as an artifact.
 import { DIMS, C } from './data/concepts.js?v=0ea74783db';
-import { start as startViewer, viewer } from './viewer.js?v=c30b4eafab';
+import { start as startViewer, viewer } from './viewer.js?v=6f1fb75e94';
 
 const ROUTES = ['aircraft', 'decision', 'team', 'subsystems', 'build', 'proof', 'structures', 'sims', 'status', 'bom', 'docs'];
 const TITLES = { aircraft: 'Aircraft', decision: 'Decision', team: 'Team', subsystems: 'Subsystems', build: 'Build guide', proof: 'Proof chain', structures: 'Structures', sims: 'Simulations', status: 'Status', bom: 'BOM', docs: 'Docs' };
@@ -96,7 +96,7 @@ function route() {
   if (name === 'aircraft') { viewer.resize(); if (focusPartId) focusPart(focusPartId); focusPartId = null; }
   if (name === 'decision') redrawMorph();
   if (name === 'structures') import('./fea-view.js?v=67b9b52976').then(m => m.mountFea());
-  if (name === 'sims') import('./replay.js?v=071762fab9').then(m => m.mountReplays()).catch(e => console.error('replay.js: ' + e.message));   // T-105: lazy, first visit only
+  if (name === 'sims') import('./replay.js?v=f9bfe743e6').then(m => m.mountReplays()).catch(e => console.error('replay.js: ' + e.message));   // T-105: lazy, first visit only
   closeNav(false); buildRail(name);
   const pb = document.querySelector('.phead-back');      // Back only when there is a step inside the proof chain to return to (else it equals Close)
   if (pb) pb.hidden = !(name === 'proof' && hops > 1);
@@ -111,7 +111,7 @@ function enterProof() {
   const home = document.getElementById('home');
   if (home) home.innerHTML = '<p class="sub">Loading the proof graph (about 7 MB, once)…</p>';
   window.PROOF_EMBED = { root: document.getElementById('proofapp'), base: 'proofs/', repo: GH_ROOT };
-  loadScript('proofs/model.js?v=ceb742cf4d').then(() => loadScript('proofs/app.js?v=b4a73a786a'))
+  loadScript('proofs/model.js?v=ceb742cf4d').then(() => loadScript('proofs/app.js?v=a5f5ae2d9e'))
     .catch(e => { if (home) home.innerHTML = '<p class="sub">Could not load ' + esc(e.message) + '. The standalone viewer is <a href="proofs/index.html">proofs/index.html</a>.</p>'; });
 }
 document.addEventListener('click', e => {
@@ -414,3 +414,12 @@ function addVideoBar(v) {
 document.querySelectorAll('video').forEach(addVideoBar);
 new MutationObserver(() => document.querySelectorAll('video:not([data-vbar])').forEach(addVideoBar))
   .observe(document.body, { childList: true, subtree: true });
+
+// ---------------- themed plots (X1): <img class="themed-plot" data-dark data-light> follows the site theme toggle ----------------
+function swapPlots() {
+  const dark = isDark();
+  document.querySelectorAll('img.themed-plot').forEach(im => { const s = dark ? im.dataset.dark : im.dataset.light; if (s && im.getAttribute('src') !== s) im.setAttribute('src', s); const so = im.previousElementSibling; if (so && so.tagName === 'SOURCE' && s) so.srcset = s; });   // the <source media> would beat a src swap, so set it too
+}
+new MutationObserver(swapPlots).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+swapPlots(); addEventListener('hashchange', swapPlots);
+try { matchMedia('(prefers-color-scheme: dark)').addEventListener('change', swapPlots); } catch (e) {}   // follow a system theme change too (review AM-098 m-8)

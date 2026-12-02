@@ -10,6 +10,7 @@ import datetime
 import json
 import os
 import shutil
+import sys
 import subprocess
 import textwrap
 
@@ -17,6 +18,9 @@ import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt                  # noqa: E402
 from matplotlib.backends.backend_pdf import PdfPages   # noqa: E402
+from matplotlib.patches import Ellipse, Patch   # noqa: E402
+from matplotlib.text import Text   # noqa: E402
+from matplotlib.spines import Spine   # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, 'out')
@@ -105,6 +109,163 @@ def _dot(a, b):
 AXV = {'X': [1, 0, 0], 'Y': [0, 1, 0], 'Z': [0, 0, 1]}
 
 
+PAD = 0.8                    # in: margin for dimensions and ordinates beside each view
+LBL_FS = 5.6                 # pt: callout text
+LBL_LINE = 0.105             # in: callout line pitch in a column
+LBL_CHARS = 30               # callout text is wrapped to this many characters (keeps the label columns narrow)
+LBL_DIM = 0.25               # in: clear space between a view's dimension text and its left callout column
+LBL_EDGE = 0.15              # in: clear space between a view outline and its right callout column
+LBL_GAP = 0.1                # in: spare width after a column
+DETAIL_MIN = 1.5             # X5: the cut-and-drill detail band is drawn only at this enlargement or more
+DETAIL_BAND_IN = 0.5         # X5: detail band height (in); a hole wider than the band is drawn at the band height and says so
+HAND_FAMILIES = ('tube', 'foam')
+DRILL_TAG = '[drill / cut on assembly]'
+
+
+def called_out(job, tag, f):
+    """X4 (Dillon, 2026-12-02): call out only what the team makes by hand: features the CAD marks '[drill / cut on assembly]', and every
+    cut of a carbon-tube (tube) or foam part. Printed and CNC parts keep the overall dimensions and the feature table (complete)."""
+    if DRILL_TAG in f['name']:
+        return True
+    return tag == 'cut' and job['family'] in HAND_FAMILIES
+
+
+def callout_text(m):
+    return '(%d) %s' % (m['n'], m['text'])
+
+
+def label_lines(m):
+    """Callout text as wrapped lines (X4: labels stay narrow so the label columns do not take the views' scale)."""
+    return textwrap.wrap(callout_text(m), LBL_CHARS, break_long_words=False) or ['']
+
+
+def label_width(m):
+    """Estimated width of a wrapped callout label (in); the layout check measures the real boxes."""
+    return max(len(t) for t in label_lines(m)) * LBL_FS * 0.6 / 72
+
+
+def split_sides(ms, vbn):
+    """Each callout goes to the column on the side of its view it sits on (L: left half of the view, R: right half)."""
+    cu = (vbn[0] + vbn[1]) / 2
+    return [(m, 'L' if m['pts'][0][0] < cu else 'R') for m in ms]
+
+
+def place_callouts(fig, sides, geom, pad):
+    """X4: labels in columns OUTSIDE each view's outline (left column beyond the view's dimension text, right column beyond the
+    outline), stacked without overlap, each joined to its feature by a thin leader. geom[view] = (cx, cy, a0, a1, b0, b1, k):
+    box corner (in), view extent (mm), scale (in/mm)."""
+    ov = fig.add_axes([0, 0, 1, 1], zorder=20)
+    ov.set_xlim(0, W_IN)
+    ov.set_ylim(0, H_IN)
+    ov.set_axis_off()
+    ov.patch.set_visible(False)
+    for n, items in sides.items():
+        if not items:
+            continue
+        cx, cy, a0, a1, b0, b1, k = geom[n]
+        for side in ('L', 'R'):
+            col_items = []
+            for m, s in items:
+                if s != side:
+                    continue
+                u, v = m['pts'][0]
+                u, v = min(max(u, a0), a1), min(max(v, b0), b1)            # anchor on the part's box
+                col_items.append((cy + (v - b0) * k, cx + (u - a0) * k, m))
+            col_items.sort(key=lambda t: t[0])
+            hts = [len(label_lines(m)) * LBL_LINE for _Y, _X, m in col_items]
+            ys = []
+            for i, (Y, _X, _m) in enumerate(col_items):
+                if not ys:
+                    ys.append(Y)
+                else:
+                    ys.append(max(Y, ys[-1] + (hts[i - 1] + hts[i]) / 2 + 0.03))
+            top = cy + (b1 - b0) * k + 0.1
+            if ys and ys[-1] > top:                         # column runs past the view top: move the whole stack down
+                shift = ys[-1] - top
+                ys = [y - shift for y in ys]
+            if side == 'L':
+                xe = cx - pad - LBL_DIM
+            else:
+                xe = cx + (a1 - a0) * k + LBL_EDGE
+            for (Y, X, m), y in zip(col_items, ys):
+                col = '#0b4f9c' if m['tag'] == 'cut' else '#7a3e00'
+                xl = xe + 0.03 if side == 'L' else xe - 0.03
+                ov.plot([X, xl], [Y, y], color=col, lw=0.35)
+                ov.text(xe, y, '\n'.join(label_lines(m)), fontsize=LBL_FS, color=col, ha='right' if side == 'L' else 'left', va='center',
+                        linespacing=1.2)
+
+
+def fit_lines(fig, text, fs, max_in, weight='normal'):
+    """Word-wrap text so that every line is at most max_in wide (measured with the renderer at fontsize fs)."""
+    r = fig.canvas.get_renderer()
+
+    def wid(s):
+        t = fig.text(0, 0, s, fontsize=fs, weight=weight)
+        bb = t.get_window_extent(renderer=r)
+        t.remove()
+        return bb.width / fig.dpi
+    out = []
+    for para in text.split('\n'):
+        cur = ''
+        for word in para.split(' '):
+            cand = word if not cur else cur + ' ' + word
+            if cur and wid(cand) > max_in:
+                out.append(cur)
+                cur = word
+            else:
+                cur = cand
+        out.append(cur)
+    return out
+
+
+def short_ids(ids):
+    """Part ids of one drawing without the shared prefix: ['HRN-004-UR', 'HRN-004-LL'] -> ['UR', 'LL']."""
+    if len(ids) < 2:
+        return list(ids)
+    pre = os.path.commonprefix(ids)
+    pre = pre[:pre.rfind('-') + 1]
+    return [i[len(pre):] if (pre and i.startswith(pre) and len(i) > len(pre)) else i for i in ids]
+
+
+def layout_check(fig):
+    """X5b: every text and patch box must lie inside the sheet frame (0.25 in margin). Returns the offending boxes (empty = pass)."""
+    r = fig.canvas.get_renderer()
+    Wp, Hp = fig.bbox.width, fig.bbox.height
+    m = 0.25
+    fr = (m / W_IN * Wp, m / H_IN * Hp, Wp - m / W_IN * Wp, Hp - m / H_IN * Hp)
+    bad = []
+
+    def inside(bb, what):
+        if bb.x0 < fr[0] - 0.5 or bb.y0 < fr[1] - 0.5 or bb.x1 > fr[2] + 0.5 or bb.y1 > fr[3] + 0.5:
+            bad.append('%s at x %.2f-%.2f, y %.2f-%.2f in' % (what, bb.x0 / fig.dpi, bb.x1 / fig.dpi, bb.y0 / fig.dpi, bb.y1 / fig.dpi))
+    for t in fig.findobj(Text):
+        if t.get_visible() and t.get_text().strip():
+            inside(t.get_window_extent(renderer=r), 'text "%s"' % t.get_text()[:40])
+    for p in fig.findobj(Patch):
+        if not p.get_visible() or p is fig.patch or (p.axes is not None and p is p.axes.patch):
+            continue
+        if isinstance(p, Spine) and (p.axes is None or not p.axes.axison):      # frame lines of axis-off axes are not drawn
+            continue
+        bb = p.get_window_extent(renderer=r)
+        if p.axes is None and bb.width >= Wp - 1 and bb.height >= Hp - 1:      # figure background
+            continue
+        inside(bb, 'patch %s' % type(p).__name__)
+    return bad
+
+
+LAYOUT = {'checked': 0, 'fail': []}
+
+
+def check_sheet(jid, n, fig):
+    """Run the layout check on one sheet and record it (the run exits non-zero if any sheet fails)."""
+    bad = layout_check(fig)
+    LAYOUT['checked'] += 1
+    if bad:
+        LAYOUT['fail'].append((jid, n, bad))
+        print('LAYOUT FAIL %s sheet %d: %s' % (jid, n, '; '.join(bad[:4])))
+
+
+
 def feature_marks(job, meta):
     """Every hole, extrude and cut of the part, placed in the view that shows its true shape (2026-12-02, Dillon: 'dimension features
     such as holes, extrudes, and cuts'). Returns {view: [mark]}; a mark = dict(n=table row number, pts=[(u, v), ...] instances,
@@ -120,6 +281,8 @@ def feature_marks(job, meta):
             f, at = g['f'], g['at']
             if f['kind'] == 'mesh':                       # the main body: the overall dimensions cover it
                 continue
+            if not called_out(job, tag, f):               # X4: callouts only for features the team makes by hand
+                continue
             cnt = ('%d x ' % len(at)) if len(at) > 1 else ''
             if f['kind'] == 'revolve':
                 a = f['axis']
@@ -131,7 +294,8 @@ def feature_marks(job, meta):
                 pts = []
                 for h_ in at:
                     s, L = h_['start'], h_['length']
-                    pts.append(proj([s[i] + a[i] * L / 2 for i in range(3)], v))
+                    mid = [min(max(s[i] + a[i] * L / 2, plo[i]), phi[i]) for i in range(3)]   # longer than the part: anchor inside its box
+                    pts.append(proj(mid, v))
                 k = max(range(3), key=lambda i: abs(a[i]))
                 thru = abs(a[k]) > 0.999 and min(h_['lo'][k] for h_ in at) <= plo[k] + 0.05 and max(h_['hi'][k] for h_ in at) >= phi[k] - 0.05
                 d = '%s%s%.2f' % (cnt, '⌀', f['d_out']) + (' / ⌀%.2f bore' % f['d_in'] if f['d_in'] else '')
@@ -171,46 +335,26 @@ def feature_marks(job, meta):
 
 
 def draw_marks(ax, marks, vb, pm, k):
-    """Callouts (leader + row number + size) and ordinate location dimensions from the view datum (lower-left corner of the part)."""
+    """In-view part of the call-outs (X4): dashed outlines of the called-out features, ordinate location dimensions from the view datum
+    (lower-left corner of the part) for the called-out features only, and extra instance markers. Labels: place_callouts."""
     a0, a1, b0, b1 = vb
     us, vs = set(), set()
-    placed = []                                         # label boxes already drawn (data mm): later labels step away from them
-    th = 5.6 / 72 / k * 1.25                            # label line height, mm on this view
-    for j, m in enumerate(marks):
+    for m in marks:
         col = '#0b4f9c' if m['tag'] == 'cut' else '#7a3e00'
         for r in m['rect'] or []:
-            ax.add_patch(plt.Rectangle((r[0], r[1]), r[2] - r[0], r[3] - r[1], fill=False, ec=col, lw=0.6, ls='--'))
+            c = (max(r[0], a0), max(r[1], b0), min(r[2], a1), min(r[3], b1))   # outline clipped to the part's box
+            if c[2] > c[0] and c[3] > c[1]:
+                ax.add_patch(plt.Rectangle((c[0], c[1]), c[2] - c[0], c[3] - c[1], fill=False, ec=col, lw=0.6, ls='--'))
         for (u, v) in m['loc']:
-            us.add(round(u - a0, 1))
-            vs.add(round(v - b0, 1))
-        u, v = m['pts'][0]
-        cu, cv = (a0 + a1) / 2, (b0 + b1) / 2
-        side = -1 if u >= cu else 1                     # text runs toward the middle of the view, so it never leaves the sheet area
-        sz = max(a1 - a0, b1 - b0)
-        tu = u + side * 0.04 * sz
-        tv = v + (0.045 if v >= cv else -0.045) * sz
-        lab = '(%d) %s' % (m['n'], m['text'])
-        tw = len(lab) * 5.6 * 0.56 / 72 / k
-        def box(tv_):
-            x0_ = tu if side > 0 else tu - tw
-            return (x0_, tv_ - th / 2, x0_ + tw, tv_ + th / 2)
-        def hit(b):
-            return any(b[0] < q[2] and q[0] < b[2] and b[1] < q[3] and q[1] < b[3] for q in placed)
-        step = 1 if v >= cv else -1
-        for n_ in range(60):
-            c = tv + step * ((n_ + 1) // 2) * th * (1 if n_ % 2 else -1) if n_ else tv
-            if not hit(box(c)):
-                tv = c
-                break
-        placed.append(box(tv))
-        ax.annotate(lab, (u, v), (tu, tv), fontsize=5.6, color=col, ha='left' if side > 0 else 'right', va='center',
-                    arrowprops=dict(arrowstyle='-', lw=0.4, color=col, shrinkA=0, shrinkB=0),
-                    bbox=dict(boxstyle='square,pad=0.1', fc='white', ec='none'), annotation_clip=False)
+            if a0 - 0.05 <= u <= a1 + 0.05 and b0 - 0.05 <= v <= b1 + 0.05:   # ordinates only for positions on the part's box
+                us.add(round(u - a0, 1))
+                vs.add(round(v - b0, 1))
         for (pu, pv) in m['pts'][1:]:
-            ax.plot([pu], [pv], marker='+', ms=4, color=col, mew=0.6)
-    # ordinates: every distinct position (0.1 mm) from the datum, below and left of the view; values closer than ~2 % of the view
-    # alternate between two rows so none is dropped or overprinted
+            if a0 <= pu <= a1 and b0 <= pv <= b1:
+                ax.plot([pu], [pv], marker='+', ms=4, color=col, mew=0.6)
     gap = 0.022 * max(a1 - a0, b1 - b0)
+
+    # ordinates: every distinct position (0.1 mm) from the datum; values closer than ~2 % of the view alternate between two rows
     def rows(vals):
         o, last = [], [None, None, None]
         for x in sorted(vals):
@@ -231,18 +375,33 @@ def draw_marks(ax, marks, vb, pm, k):
 
 def place_views(fig, meta, box, job):
     """FRONT / TOP / RIGHT SIDE at ONE scale inside box (x0, y0, w, h, inches), third-angle; the views are oriented by the part's own
-    proportions (render stage: long axis across the sheet). Each axes includes its dimension margin, so mm map to inches exactly.
-    The largest free region takes the isometric view, or for a carbon tube / rod the cut-and-drill layout. Returns the scale (in/mm)."""
+    proportions (render stage: long axis across the sheet). Each view keeps a dimension margin (PAD); a view with callouts also gets
+    a label column outside its outline (X4). The largest free region takes the isometric view, or for a carbon tube / rod the
+    cut-and-drill layout. Returns the scale (in/mm)."""
     x0, y0, w, h = box
     vb = {n: view_box(meta, n) for n in ('front', 'top', 'side')}
     W = {n: max(b[1] - b[0], 0.5) for n, b in vb.items()}
     H = {n: max(b[3] - b[2], 0.5) for n, b in vb.items()}
-    pad = 0.8
-    k = min((w - 3 * pad) / (W['front'] + W['side']), (h - 3.4 * pad) / (H['top'] + H['front']))
-    k = min(k, 4.0 / 25.4 * 4)                                 # cap the enlargement at 4:1
-    org = {'front': (x0 + pad, y0 + pad), 'side': (x0 + 2 * pad + W['front'] * k, y0 + pad), 'top': (x0 + pad, y0 + 2.2 * pad + H['front'] * k)}
+    pad = PAD
+    marks = feature_marks(job, meta)
+    sides = {n: split_sides(marks.get(n, []), vb[n]) for n in vb}
+    def colw(ns, side):
+        ws = [label_width(m) for n in ns for m, s in sides[n] if s == side]
+        return max(ws) if ws else 0
+    LL = colw(('front', 'top'), 'L')                                # front and top share the left column
+    RR = colw(('front', 'top'), 'R')
+    LLs, RRs = colw(('side',), 'L'), colw(('side',), 'R')
+    Lpart = pad + ((LBL_DIM + LL + LBL_GAP) if LL else 0)          # space left of the front view
+    Rf = (LBL_EDGE + RR + LBL_GAP) if RR else 0                     # space right of the front view (in the gap)
+    Ls = pad + ((LBL_DIM + LLs + LBL_GAP) if LLs else 0)           # space left of the side view (in the gap)
+    Rpart = (LBL_EDGE + RRs + LBL_GAP) if RRs else 0                # space right of the side view
+    G = Rf + Ls                                                     # space between the front and the side view
+    k = min((w - Lpart - G - Rpart) / (W['front'] + W['side']), (h - 3.4 * pad) / (H['top'] + H['front']))
+    k = min(k, 4.0 / 25.4 * 4)                                      # cap the enlargement at 4:1
+    org = {'front': (x0 + Lpart, y0 + pad), 'side': (x0 + Lpart + W['front'] * k + G, y0 + pad),
+           'top': (x0 + Lpart, y0 + 2.2 * pad + H['front'] * k)}
     pm = pad / k
-    axes = {}
+    axes, geom = {}, {}
     for n, (cx, cy) in org.items():
         a0, a1, b0, b1 = vb[n]
         ax = fig.add_axes([(cx - pad) / W_IN, (cy - pad) / H_IN, (W[n] * k + 1.1 * pad) / W_IN, (H[n] * k + 1.1 * pad) / H_IN])
@@ -251,11 +410,11 @@ def place_views(fig, meta, box, job):
         ax.set_ylim(b0 - pm, b0 + H[n] + 0.1 * pm)
         ax.text(a0, b0 + H[n] + 0.06 * pm, {'top': 'TOP', 'front': 'FRONT', 'side': 'RIGHT SIDE'}[n], fontsize=8.5, color=MUTED, va='bottom')
         axes[n] = (ax, vb[n])
-    ax_l = meta.get('axes') or {}
-    marks = feature_marks(job, meta)
+        geom[n] = (cx, cy, a0, a1, b0, b1, k)
     for n, (ax_, vb_) in axes.items():
         if marks.get(n):
             draw_marks(ax_, marks[n], vb_, pm, k)
+    place_callouts(fig, sides, geom, pad)
     fa, (a0, a1, b0, b1) = axes['front']
     dim(fa, a0, a1, b0 - 0.8 * pm, True, '%.1f' % (a1 - a0))
     dim(fa, b0, b1, a0 - 0.8 * pm, False, '%.1f' % (b1 - b0))
@@ -263,10 +422,11 @@ def place_views(fig, meta, box, job):
     dim(sa, a0, a1, b0 - 0.8 * pm, True, '%.1f' % (a1 - a0))
     ta, (a0, a1, b0, b1) = axes['top']
     dim(ta, b0, b1, a0 - 0.8 * pm, False, '%.1f' % (b1 - b0))
-    fig.text((x0 + 0.1) / W_IN, (y0 - 0.12) / H_IN, 'Feature callouts: (n) = row n of the feature table; brown = body / extrude, blue = cut / hole (dashed = outline). '
-             'Small numbers along the bottom and left of a view = positions in mm from the lower-left corner of the part in that view.', fontsize=6.5, color=MUTED)
-    # free regions: right column above the side view, and the band above the top view
-    rx0, ry0 = x0 + 2 * pad + W['front'] * k, y0 + 2.2 * pad + H['front'] * k
+    fig.text((x0 + 0.1) / W_IN, (y0 - 0.12) / H_IN, 'Callouts: only features the team cuts or drills by hand. (n) = row n of the feature table; '
+             'brown = body / extrude, blue = cut / hole (dashed = outline). Small numbers = mm from the lower-left corner of the view.',
+             fontsize=6.5, color=MUTED)
+    # free regions: right of the side view above its box, and the band above the top view
+    rx0, ry0 = org['side'][0] + W['side'] * k + Rpart, y0 + 2.2 * pad + H['front'] * k
     r1 = (rx0, ry0, x0 + w - rx0, y0 + h - ry0)
     by0 = y0 + 3.0 * pad + (H['front'] + H['top']) * k
     r2 = (x0 + 0.2, by0, w - 0.4, y0 + h - by0)
@@ -278,13 +438,16 @@ def place_views(fig, meta, box, job):
         ax = fig.add_axes([(reg[0] + (reg[2] - sq) / 2) / W_IN, reg[1] / H_IN, sq / W_IN, sq / H_IN])
         show(ax, meta, 'iso')
         ax.set_title('ISOMETRIC (not to scale)', fontsize=8.5, color=MUTED, loc='left')
+    ax_l = meta.get('axes') or {}
     fig.text((x0 + 0.1) / W_IN, (y0 + h + 0.02) / H_IN, 'Views: long axis %s across, short axis %s up in FRONT (part design frame)'
              % (ax_l.get('long', '?'), ax_l.get('short', '?')), fontsize=7, color=MUTED)
     return k
 
 
 def drill_layout(fig, job, meta, reg):
-    """Cut-and-drill layout of a tube / rod: the stock length, then every hole as an ordinate from the left end along the long axis."""
+    """Cut-and-drill layout of a tube / rod: the stock length, then every hole as an ordinate from the left end along the long axis.
+    X5: the detail band is drawn only at >= DETAIL_MIN enlargement; each detail hole is a true-size circle (a patch) in data units,
+    drawn no wider than the band."""
     x0, y0, w, h = reg
     L = (meta.get('axes') or {}).get('long', 'y')
     li = 'xyz'.index(L)
@@ -317,23 +480,36 @@ def drill_layout(fig, job, meta, reg):
         ax.plot([c, c], [0.42, 0.5], color=INK, lw=0.8)
         ax.plot(c, 0.46, 'o', ms=4, mfc='white', mec=INK, mew=0.8)
         ax.text(c, 0.52 + 0.035 * (n % 2), str(n + 1), fontsize=6.5, ha='center', va='bottom', color=INK)
+    head = []
     if holes:
         c0, c1 = holes[0][0], holes[-1][0]
         span = max(c1 - c0, 1.0)
         m = max(0.15 * span, 6.0)
         d0, d1 = max(0.0, c0 - m), min(Lt, c1 + m)
-        sx = lambda v: (v - d0) / (d1 - d0) * Lt              # noqa: E731  detail coordinate -> axes x
-        yb = 0.66
-        ax.text(0, yb + 0.2, 'DETAIL: %.1f to %.1f from the left end (enlarged %.0f x)' % (d0, d1, Lt / (d1 - d0)), fontsize=7.5, color=MUTED, va='bottom')
-        ax.add_patch(plt.Rectangle((0, yb), Lt, 0.08, fill=False, ec=INK, lw=0.8))
-        ax.plot([sx(d0), 0], [yb, 0.5], color=RULE, lw=0.5, ls=':')
-        ax.plot([c0 - m if c0 - m > 0 else 0, c0 - m if c0 - m > 0 else 0], [0.42, 0.5], color=RULE, lw=0.5)
-        for n, (c, d, a, name) in enumerate(holes):
-            x_ = sx(c)
-            ax.plot(x_, yb + 0.04, 'o', ms=max(3, d / (d1 - d0) * 400), mfc='white', mec=INK, mew=0.8)
-            ax.text(x_, yb + 0.09 + 0.04 * (n % 2), '%d: %.1f' % (n + 1, c), fontsize=6.8, ha='center', va='bottom', color=INK)
+        enl = Lt / (d1 - d0)
+        if enl >= DETAIL_MIN:
+            sx = lambda v: (v - d0) / (d1 - d0) * Lt              # noqa: E731  detail coordinate -> axes x
+            band = min(DETAIL_BAND_IN, 0.15 * h)                  # detail band height, in
+            bh = band / h                                         # axes units (y 0..1 = h inches)
+            yb = 0.66
+            head.append('DETAIL: %.1f to %.1f from the left end (enlarged %.1f x)' % (d0, d1, enl))
+            ax.add_patch(plt.Rectangle((0, yb), Lt, bh, fill=False, ec=INK, lw=0.8))
+            ax.plot([c0 - m if c0 - m > 0 else 0, c0 - m if c0 - m > 0 else 0], [0.42, 0.5], color=RULE, lw=0.5)
+            mm_in = w / (1.12 * (d1 - d0))                        # inches per mm at the detail scale (axes span 1.12 x the length)
+            capped = False
+            for n, (c, d, a, name) in enumerate(holes):
+                dia = d * mm_in                                   # true diameter on the sheet
+                dr = min(dia, band)
+                capped = capped or dia > band
+                ax.add_patch(Ellipse((sx(c), yb + bh / 2), width=dr * 1.12 * Lt / w, height=dr / h, fill=False, ec=INK, lw=0.8))
+                ax.text(sx(c), yb + bh + 0.04 + 0.05 * (n % 2), '%d: %.1f' % (n + 1, c), fontsize=6.8, ha='center', va='bottom', color=INK)
+            if capped:
+                head.append('holes wider than the band are drawn at band height (true size: see the table)')
+        else:
+            head.append('no detail band: the stock is short for a %.1f x enlargement (under %.1f x)' % (enl, DETAIL_MIN))
     rows = ['%d   %.1f from the left end   dia %.1f, %s   (%s)' % (n + 1, c, d, a, name) for n, (c, d, a, name) in enumerate(holes)]
-    ax.text(-0.05 * Lt, 0.22, 'HOLES' + chr(10) + chr(10).join(rows), fontsize=6.8, color=INK, va='top', family='monospace', linespacing=1.35)
+    text = 'HOLES' + chr(10) + chr(10).join((head + [''] + rows) if head else rows)
+    ax.text(-0.05 * Lt, 0.22, text, fontsize=6.8, color=INK, va='top', family='monospace', linespacing=1.35)
 
 
 def feature_rows(job):
@@ -380,8 +556,25 @@ def table(fig, rows, box, start):
     return i
 
 
+def wrap_into(fig, ax, lines, fs, tw, ytop, linespacing):
+    """Wrap lines to tw (in) and draw them in ax from ytop down; if a drawn line still runs past the block's right edge, wrap narrower."""
+    r = fig.canvas.get_renderer()
+    right_px = ax.transData.transform((ax.get_xlim()[1], 0))[0]
+    for _ in range(12):
+        wrapped = []
+        for ln in lines:
+            wrapped += fit_lines(fig, ln, fs, tw)
+        t = ax.text(0.1, ytop, '\n'.join(wrapped), fontsize=fs, va='top', color=INK, linespacing=linespacing)
+        if t.get_window_extent(renderer=r).x1 <= right_px - 2:
+            return wrapped, t
+        t.remove()
+        tw *= 0.93
+    raise ValueError('title block line cannot be wrapped inside the block: %s' % lines[0][:40])
+
+
 def title_block(fig, job, meta, sheet, nsheets, k, rev):
-    x0, y0, w, h = 10.9, 0.35, 5.75, 2.25
+    """Title block (X5b): every line wrapped to the block width. Returns the lowest y (in, sheet frame) of the text, for the overflow check."""
+    x0, y0, w, h = 10.9, 0.35, 5.75, 2.45
     ax = fig.add_axes([x0 / W_IN, y0 / H_IN, w / W_IN, h / H_IN])
     ax.set_xlim(0, w)
     ax.set_ylim(0, h)
@@ -390,22 +583,29 @@ def title_block(fig, job, meta, sheet, nsheets, k, rev):
     for sp in ax.spines.values():
         sp.set_color(INK)
         sp.set_linewidth(1.0)
-    name = job['name']
+    tw = (w - 0.2) * 0.9                                      # text width inside the block (in); 10 % spare: text is a little wider at PNG resolution
     ax.text(0.1, h - 0.12, job['id'], fontsize=15, weight='bold', va='top', color=INK)
-    ax.text(0.1, h - 0.5, '\n'.join(textwrap.wrap(name, 82)[:3]), fontsize=7.5, va='top', color=INK)
-    mem = ', '.join(job['members'])
-    mir = (' (%s: mirror image of the one shown, y -> -y)' % ', '.join(job['mirrored'])) if job.get('mirrored') else ''
-    lines = ['Qty %d: %s%s' % (job['qty'], mem, mir),
+    name_lines, _t = wrap_into(fig, ax, [job['name']], 7.0, tw, h - 0.4, 1.2)      # the whole name (no truncation)
+    sep = h - 0.4 - len(name_lines) * 0.118 - 0.05
+    ax.plot([0, w], [sep, sep], color=INK, lw=0.6)
+    members = job['members']
+    sm = dict(zip(members, short_ids(members)))
+    qty_line = 'Qty: %d %s: %s' % (job['qty'], 'part' if job['qty'] == 1 else 'parts', ', '.join(sm[p] for p in members))
+    if job.get('mirrored'):
+        qty_line += ' (%s mirror of %s)' % (', '.join(sm[p] for p in job['mirrored']), sm[members[0]])
+    lines = [qty_line,
              'Material: %s    CAD mass: %s g each' % (job['material'], job['mass_g']),
              'Size (design frame): %.1f x %.1f x %.1f mm' % tuple(meta['hi'][i] - meta['lo'][i] for i in range(3)),
              'Units mm. Third-angle projection. Views scale %s on a 17 x 11 in sheet.' % (('%.2g:1' % (k * 25.4)) if k * 25.4 >= 1 else ('1:%.2g' % (1 / (k * 25.4)))),
              'Tolerances: not set in the CAD (-). EST in a feature name = estimate in the CAD: measure the bought part first.',
              'Source: qp/A/cad (commit %s), drawings/make_drawings_a.py, %s. Sheet %d of %d.' % (rev, datetime.date.today().isoformat(), sheet, nsheets)]
-    ax.text(0.1, 0.95, '\n'.join(lines), fontsize=7, va='top', color=INK, linespacing=1.45)
-    ax.plot([0, w], [1.02, 1.02], color=INK, lw=0.6)
+    top = sep - 0.08
+    wrapped, _t = wrap_into(fig, ax, lines, 7, tw, top, 1.3)
+    bottom = top - len(wrapped) * 7 * 1.3 / 72
     stls = ', '.join('stl/%s.stl' % p for p in sorted((meta.get('stl') or {}).keys()))
     fig.text(0.6 / W_IN, 0.4 / H_IN, '\n'.join(textwrap.wrap('Process: ' + PROCESS[job['family']].replace('%s', stls or '-') + PART_NOTES.get(job['id'], ''), 150)),
              fontsize=7.5, color=INK, va='bottom')
+    return y0 + bottom
 
 
 def sheet_frame(fig):
@@ -434,6 +634,7 @@ def main():
             hfigs, _hc, hrows = core_hand.sheets(job, rev, os.path.join(WORK, 'WNG-001.stl'))
             with PdfPages(os.path.join(OUT, job['id'] + '.pdf')) as pdf:
                 for n, f in enumerate(hfigs):
+                    check_sheet(job['id'], n + 1, f)
                     pdf.savefig(f)
                     allpdf.savefig(f)
                     f.savefig(os.path.join(OUT, job['id'] + ('.png' if n == 0 else '-%d.png' % (n + 1))), dpi=110)
@@ -463,7 +664,11 @@ def main():
             figs.append(fig)
         with PdfPages(os.path.join(OUT, job['id'] + '.pdf')) as pdf:
             for n, f in enumerate(figs):
-                title_block(f, job, meta, n + 1, len(figs), k, rev)
+                bottom = title_block(f, job, meta, n + 1, len(figs), k, rev)
+                check_sheet(job['id'], n + 1, f)
+                if bottom < 0.35 + 0.1:                       # block bottom (0.35 in) + 0.1 in: the text stays inside the block
+                    LAYOUT['fail'].append((job['id'], n + 1, ['title block text runs below the block (%.2f in)' % bottom]))
+                    print('LAYOUT FAIL %s sheet %d: title block text runs below the block' % (job['id'], n + 1))
                 pdf.savefig(f)
                 allpdf.savefig(f)
                 if n == 0:
@@ -512,6 +717,9 @@ def main():
     json.dump(links, open(os.path.join(OUT, 'links.json'), 'w', encoding='utf-8'), indent=1, sort_keys=True)
     print('stage 3: %d STL files for printed parts, links for %d parts' % (len(prints), len(links)))
     print('stage 3: %d of %d drawings composed -> out/DRAWINGS-A.pdf' % (len(made), len(jobs)))
+    print('stage 3: layout check (X5): %d sheet(s) checked, %d outside the sheet frame' % (LAYOUT['checked'], len(LAYOUT['fail'])))
+    if LAYOUT['fail']:
+        sys.exit(1)
 
 
 if __name__ == '__main__':

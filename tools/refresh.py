@@ -54,7 +54,7 @@ TARGETS = {
     'cad_mass':   dict(inputs=CAD, cmds=[py(A + '/sitl/cad_mass.py')], est=1, what='mass and CG from the CAD (sitl/cad_mass.json)'),
     'gate_cad':   dict(inputs=CAD, cmds=[py(A + '/cad/collide_a.py')], est=18, what='3-D gate: CAD interference (collide_a)'),
     'gate_build': dict(inputs=CAD + [A + '/cad/a_build_steps.py'], cmds=[py(A + '/cad/a_assembly.py')], after=['gate_cad'], est=35,
-                       what='3-D gate: build sequence, 67 steps, no part blocked (a_assembly)'),
+                       what='3-D gate: build sequence, 77 steps, no part blocked (a_assembly)'),
     'glb':        dict(inputs=CAD, after=['gate_build'], est=4, what='exported 3-D model (GLB) for the Explorer, replays and viewer',
                        cmds=[blender('redesign/blender/export_glb.py', '--root', A + '/cad/model', '--out', W + '/glb'),
                              [PY, '-I', '-c', "import shutil,sys; sys.path.insert(0,'%s/cad'); shutil.copy('%s/glb/assembly.glb','%s/data/assembly.glb');"
@@ -93,7 +93,7 @@ TARGETS = {
                                      '--out', os.path.join(ROOT, 'redesign', 'showcase', 'concept-a', 'drawing')),
                              py('redesign/showcase/concept-a/make_sheet_a.py')]),
     'film':       dict(inputs=CAD + [A + '/cad/a_build_steps.py', 'redesign/showcase/concept-a/render_build_a.py'], after=['gate_build'], est=80,
-                       what='build film (13.5 min) and stage clips, published to the Explorer',
+                       what='build film (15.5 min) and stage clips, published to the Explorer',
                        cmds=[[PY, 'redesign/showcase/concept-a/render_build_a.py'], py('redesign/showcase/concept-a/publish_assets.py')]),
     'sims':       dict(inputs=[A + '/A.param', A + '/sitl/a_plant.py', A + '/sitl/a_aero.py', A + '/sitl/run_fwd.py', A + '/sitl/cad_mass.json',
                                A + '/structures/landing_a.py'], manual=True, est=240,

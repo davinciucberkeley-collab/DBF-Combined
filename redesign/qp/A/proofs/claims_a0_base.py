@@ -85,7 +85,7 @@ kit.assumption("ASM-A-HUB-WALL", "Printed hub socket walls (2.0 mm, D-196) carry
 kit.assumption("ASM-A-FOAM-ALLOW", "Foam tension 129 kPa and shear 86 kPa", "Foam shear and tension allowables are the old 150 / 100 kPa scaled by 103 / 120",
                basis="FIXES2 s6: the FOAMULAR 150 data sheet has no tension or shear row (searched 2026-11-15); the 103 kPa compressive value is the data sheet (OC, ASTM D1621)",
                status="UNVERIFIED")
-kit.assumption("ASM-A-ROD-GRADE", "The M02 pushrod is music wire (ASTM A228) or as strong", "The 1.83 mm M02 rod (DuBro 2-56, D-269) has a bending allowable >= the stress the Z-bend leg and the beam-column check need at 1.5 x the 56.5 N stall force (CL-A-ROD-LEG-STALL, CL-A-ROD-COLUMN-STALL)",
+kit.assumption("ASM-A-ROD-GRADE", "The M02 pushrod is music wire (ASTM A228) or as strong", "The 1.83 mm M02 rod (DuBro 2-56, D-269) has a bending allowable >= the stress the Z-bend leg and the beam-column check need at 1.5 x the 56.9 N stall force (CL-A-ROD-LEG-STALL, CL-A-ROD-COLUMN-STALL)",
                basis="D-212 rev 3: RMRC publishes 'steel' only; the A228 constants (S_ut = 2211 / d^0.145 MPa, bending 0.78 S_ut, Shigley Tables 10-4 / 10-6) are RECALLED, not re-read. Receipt test: 77 N along the formed rod, 10 s, no permanent set over 0.2 mm, else A228 wire",
                status="UNVERIFIED")
 kit.assumption("ASM-A-PETG-ALLOW", "Printed PETG 20 MPa in-layer and bearing", "Printed PETG (Prusament, R03) carries 20 MPa in the layer plane and in hole bearing",
@@ -141,13 +141,13 @@ kit.test("T-A-ELEVON-E1", "Elevon coupon E1: K, free play, ring-down, stop, damp
          procedure="FIXES2 s8 steps 1-7 on a 300 mm wing section with the real elevon, lead strip, caps, damper and ES3054HV at 7.2 V; c >= 7.1e-4 N m s/rad at 25 C, c(50 C) >= 4.0e-4")
 kit.test("T-A-HORN-RIB", "Elevon horn: rib coupon, stall step, elevon-section torsion coupon, bench stall test (D-212 rev 3, review r3 M-1)",
          ["CL-A-HORN-RIB-COUPON", "CL-A-HORN-STALL-STEP", "CL-A-ELEVON-TORSION-COUPON", "CL-A-HORN-STALL-BENCH", "CL-A-HORN-SHEAROUT-STALL"], state="planned",
-         procedure="(1) horn-rib coupon 36.8 N / 30 s, no crack, no slip, set < 0.5 deg; (2) then 56.5 N / 5 s, hole elongation <= 0.1 mm, no crack; (3) elevon-section torsion coupon 0.161 N m / 30 s, twist set < 0.5 deg, no debond; "
-                   "(4) bench stall test 56.5 N / 5 s into the stop (BUILD D5b). >= 3 coupons, lowest governs. A pass replaces the analysis FAIL claims (CL-A-HORN-RIB-FOAM-*, CL-A-ELEVON-TORSION-FOAM, CL-A-HORN-BEARING-STALL) as the basis of A-P13")
+         procedure="(1) horn-rib coupon 36.8 N / 30 s, no crack, no slip, set < 0.5 deg; (2) then 56.9 N / 5 s, hole elongation <= 0.1 mm, no crack; (3) elevon-section torsion coupon 0.161 N m / 30 s, twist set < 0.5 deg, no debond; "
+                   "(4) bench stall test 56.9 N / 5 s into the stop (BUILD D5b). >= 3 coupons, lowest governs. A pass replaces the analysis FAIL claims (CL-A-HORN-RIB-FOAM-*, CL-A-ELEVON-TORSION-FOAM, CL-A-HORN-BEARING-STALL) as the basis of A-P13")
 kit.test("T-A-FREEPLAY", "TP-15 (TEST-PLAN-O4B.md, T-094): elevon linkage free play, dial gauge or laser pointer at the trailing edge, bench coupon then built elevon", ["CL-A-LINKAGE-FREEPLAY"], state="planned",
          procedure="Servo locked at neutral, push the TE to both ends of the play, free play = atan(travel / radius); pass <= 1.0 deg (SERVO.md s4) on each of 3 coupons and each built elevon")
 kit.test("T-A-HORN-FOAM-COUPON", "TP-16 / TP-17 (T-094): horn-rib and elevon-torsion foam coupons, n = 3 each, 10 kg cell on the lever rig", ["CL-A-HORN-RIB-FOAM-HOLD", "CL-A-HORN-RIB-FOAM-STALL", "CL-A-ELEVON-TORSION-FOAM", "CL-A-HORN-BEARING-STALL"], state="planned",
-         procedure="TP-16: 36.8 N / 30 s then 56.5 N / 5 s along the chord, no crack, no slip, set < 0.5 deg, hole elongation <= 0.1 mm; TP-17: 0.161 N m / 30 s, no debond, twist set < 0.5 deg; lowest of 3 governs")
-kit.test("T-A-HORN-BENCH-STALL", "TP-18 (T-094): bench stall of each built elevon, 56.5 N / 5 s into the +21 deg stop (BUILD D5b)", ["CL-A-HORN-RIB-FOAM-STALL", "CL-A-HORN-BEARING-STALL"], state="planned",
+         procedure="TP-16: 36.8 N / 30 s then 56.9 N / 5 s along the chord, no crack, no slip, set < 0.5 deg, hole elongation <= 0.1 mm; TP-17: 0.161 N m / 30 s, no debond, twist set < 0.5 deg; lowest of 3 governs")
+kit.test("T-A-HORN-BENCH-STALL", "TP-18 (T-094): bench stall of each built elevon, 56.9 N / 5 s into the +21 deg stop (BUILD D5b)", ["CL-A-HORN-RIB-FOAM-STALL", "CL-A-HORN-BEARING-STALL"], state="planned",
          procedure="Servo 7.2 V into the stop for 5 s: hole elongation <= 0.1 mm, no crack in horn, rib, slot tape, stop or keeper, TE set < 0.5 deg")
 kit.test("T-A-SERVO-RAIL", "Servo rail voltage under two-servo load (M12)", ["CL-A-SERVO-FACTOR"], state="planned",
          procedure="Kakute servo rail set to 7.2 V and measured under load; below 6.0 V the servo fails the 1.5 factor")

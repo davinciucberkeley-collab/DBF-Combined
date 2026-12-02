@@ -447,6 +447,44 @@ TEX = {
     "CL-A-VIB-HIGH-LIMIT": r"f_{\mathrm{high}} = 1.2\, f_{2P,\max}",
     "CL-A-BOX-FIT": r"\rho = \max_i \frac{a_i}{b_i}",
 }
+# Typeset forms for the claims that state a formula in words only (X3, 2026-12-02). Presentation only: the
+# calculation itself is the one named on the card; where the repo does not write the closed form the equation
+# says so (f(...) = "computed in the named script"), so no formula is invented here.
+TEX.update({
+    "CL-A-WINDOW-MASS": r"m_{\max} = \frac{0.80\,T_{\mathrm{sag}}}{1.33\,\frac{1+w}{1-w}},\quad w = 5\,\%",
+    "CL-A-MOTOR-I": r"I_{\mathrm{ph}} = I(d = 0.90)",
+    "CL-A-YAW-Q": r"Q = Q_{\mathrm{motor}}(\pm 0.10\ \text{throttle})",
+    "CL-A-WIND-LEAN": r"\theta_{\mathrm{lean}} = \text{tilt angle held in a 5 m/s wind}",
+    "CL-A-WIND-OUTPUT": r"t_{\max} = \max_{\text{run}}\ \mathrm{duration}(\omega \ge 0.85)",
+    "CL-A-WIND-CAP": r"t_{\mathrm{cap}} = \sum_{\text{runs}} \mathrm{duration}(\omega = 0.90)",
+    "CL-A-CNBETA": r"C_{n\beta} = \frac{(\mathrm{d}N/\mathrm{d}v)\,V}{q\,S\,b} - C_{n\beta,\mathrm{prop}}",
+    "CL-A-TIPOVER": r"\theta_{\mathrm{tip}} = \arctan\frac{s/2}{h_{\mathrm{CG}}}",
+    "CL-A-ROLL-141": r"p_{\max} = \max_t\,|p(t)|",
+    "CL-A-ROLL-GATE": r"p_{\max} = \max_t\,|p(t)|",
+    "CL-A-PITCH-USE": r"\mathrm{use} = \frac{\max\,\delta_e}{15\ \mathrm{deg}}",
+    "CL-A-FLUTTER-ELEVON-NOM": r"V_{\mathrm{flutter}} = \min_{\text{corners}}\ \min_{K}\ V_{\mathrm{onset}}(K)",
+    "CL-A-FLUTTER-ELEVON-HOT": r"V_{\mathrm{flutter}} = \min_{\text{corners}}\ \min_{K}\ V_{\mathrm{onset}}(K)",
+    "CL-A-FLUTTER-ELEVON-COLD": r"V_{\mathrm{flutter}} = \min_{\text{corners}}\ \min_{K}\ V_{\mathrm{onset}}(K)",
+    "CL-A-FLUTTER-HALF": r"V_{\mathrm{flutter}}(c/2) = \min_{K}\ V_{\mathrm{onset}}(K)",
+    "CL-A-FLUTTER-WING": r"V_{\mathrm{flutter}} = \min\left(V_{\mathrm{base}},\ V_{\mathrm{fins off}}\right)",
+    "CL-A-DIVERGENCE": r"V_{\mathrm{div}} = f(GJ,\ e_{\mathrm{ac}})",
+    "CL-A-REVERSAL": r"V_{\mathrm{rev}} = f(GJ,\ \eta_{\delta})",
+    "CL-A-GUST-N": r"n = 1 + \frac{\Delta L_{\mathrm{gust}}}{W}",
+    "CL-A-LANDING-STROKE": r"s = \frac{E_{k}}{F_{\mathrm{crush}}},\quad E_{k} = \frac{m\,v^{2}}{2}",
+    "CL-A-VIB-LOW": r"f_{\mathrm{low}} = \max\{\,f_i : \kappa_i \ge 0.5,\ f_i < f_{\mathrm{band}}\,\}",
+    "CL-A-VIB-HIGH": r"f_{\mathrm{high}} = \min\{\,f_i : \kappa_i \ge 0.5,\ f_i > f_{\mathrm{band}}\,\}",
+    "CL-A-VIB-IN-BAND": r"N_{\mathrm{band}} = \#\{\text{corners with a strong mode in the band}\}",
+    "CL-A-VIB-FC": r"a_{\max} = \max_{\text{cases}}\ \sum_{\text{axes}} |a|",
+    "CL-A-VIB-GM": r"\mathrm{GM} = \min_{\text{axis, corner}}\ \mathrm{GM}",
+    "CL-A-VIB-GM-SHIFT": r"\mathrm{GM} = \min_{f_i \to f_i(1 \pm 0.20)}\ \mathrm{GM}",
+    "CL-A-COST-BUDGET": r"C_{+30\%} = \left(1.30\,G_{\mathrm{unv}} + G_{\mathrm{rest}}\right)(1+t) + S + F + R",
+    "CL-A-SCHED-SLACK": r"\mathrm{slack} = t_{\mathrm{deadline}} - t_{\mathrm{end}}(F06)",
+    "CL-A-SCHED-F01": r"\mathrm{slack} = t_{\mathrm{deadline}} - t_{\mathrm{end}}(F06)",
+    "CL-A-SCHED-F01-DATE": r"\mathrm{slack} = t_{\mathrm{deadline}} - t_{\mathrm{end}}(F06)",
+    "CL-A-SCHED-SENS": r"\mathrm{slack} = t_{\mathrm{deadline}} - t_{\mathrm{end}}(F06)",
+    "CL-A-PROP-RPM": r"\mathrm{rpm} = \mathrm{rpm}_{\mathrm{motor}}(d = 0.90)\text{with the other three at hover}",
+    "CL-A-ROD-COLUMN-STALL": r"\sigma = \frac{F}{A} + \frac{M_{\max}\,c}{I},\quad M_{\max} = \max_x \frac{F\,e\,\sin(k(L-x))}{\sin(kL)},\quad k = \sqrt{\frac{F}{E\,I}}",
+})
 _MS_TEX = r"\mathrm{MS} = \frac{\sigma_{\mathrm{allow}}}{\sigma_{\mathrm{design}}} - 1"
 for _k, _v in E.items():
     if "ms" in _v:

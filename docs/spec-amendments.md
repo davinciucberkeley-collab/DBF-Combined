@@ -928,3 +928,11 @@ Requirement IDs: R-INT-04, R-PHY-10, R-GEN-01.
 ```text
 Yes, queue it and begin all the fixes and rebuild of the film
 ```
+
+## AM-099 — 2026-12-02 — Finish every open item of the AM-098 run
+Relation: completes AM-098: full film render and frame checks, the fix-queue rows, DaVinci (combined snapshot branch with the verification layer and read-back), fresh review, commit / PR, status page, weekly card, ledger. Asked after the status list of open items (whole-aircraft STEP missing from the DaVinci tree, film not rendered, nothing committed).
+Requirement IDs: R-INT-04, R-PHY-10, R-GEN-01.
+
+```text
+Do all of that, it seems like you stopped
+```

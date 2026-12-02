@@ -23,10 +23,10 @@
     "gate": "kg"
    },
    "outputs": {
-    "m_kg": 1.9198917919999998
+    "m_kg": 1.922059548
    },
    "input_values": {
-    "basic": 1.67608,
+    "basic": 1.67802,
     "gf": 1.1174,
     "over": 0.032,
     "gate": 1.47
@@ -53,12 +53,12 @@
     "ASM-A-CUTS"
    ],
    "outputs": {
-    "x_g": 444.2237623053516
+    "x_g": 446.1637623053518
    },
    "input_values": {
     "cuts": 41.6,
     "target": 1.47,
-    "m": 1.9198917919999998,
+    "m": 1.922059548,
     "gf": 1.1174
    }
   },
@@ -108,7 +108,7 @@
     "FIN-001-L"
    ],
    "how": "Weigh-in (T-A-WEIGH): weigh foam, printed parts and epoxy first, then the aircraft with pack; predicted 1.881 kg EST at D-240 (CAD basic 1,641.0 g x growth + overrun, MASS-GATE.md; 1,423.9 g was the MASS-GATE s7 value at D-195).",
-   "value": 1.9198917919999998
+   "value": 1.922059548
   },
   {
    "id": "CL-A-MASS-GATE-ROOM",
@@ -125,7 +125,7 @@
     "A-P1"
    ],
    "how": "As-built weigh-in <= 1.47 kg (D-190, MASS-GATE s8); the +-5 % window holds to 1.478 kg.",
-   "value": 1.9198917919999998
+   "value": 1.922059548
   },
   {
    "id": "CL-A-MASS-USER",
@@ -142,7 +142,7 @@
     "A-U5"
    ],
    "how": "Weigh-in.",
-   "value": 1.9198917919999998
+   "value": 1.922059548
   },
   {
    "id": "CL-A-CUTS-REQUIRED",
@@ -162,7 +162,7 @@
    "assumes": [
     "ASM-A-CUTS"
    ],
-   "value": 444.2237623053516
+   "value": 446.1637623053518
   },
   {
    "id": "CL-A-STRUCT-MASS",
@@ -203,16 +203,16 @@
     "basic": "kg"
    },
    "outputs": {
-    "shift_mm": 4.671614720061095,
-    "fwd_mm": 21.849781036704687,
-    "aft_mm": 27.487936733330145
+    "shift_mm": 4.666213751921908,
+    "fwd_mm": 22.00823053360508,
+    "aft_mm": 27.63986782040738
    },
    "input_values": {
-    "cg": 22.81632201326905,
+    "cg": 22.973654068485473,
     "pack": 270.0,
     "trim": 29.0,
     "trim_fwd": 6.0,
-    "basic": 1.67608
+    "basic": 1.67802
    }
   },
   {
@@ -235,11 +235,11 @@
     "ASM-A-NP"
    ],
    "outputs": {
-    "sm_pct": 9.870888974175898
+    "sm_pct": 9.80667180878144
    },
    "input_values": {
     "np": 47.0,
-    "cg": 22.81632201326905,
+    "cg": 22.973654068485473,
     "c": 245.0
    }
   },
@@ -254,10 +254,10 @@
     "v": "P:mass.cg_x_mm"
    },
    "outputs": {
-    "v": 22.81632201326905
+    "v": 22.973654068485473
    },
    "input_values": {
-    "v": 22.81632201326905
+    "v": 22.973654068485473
    }
   },
   {
@@ -281,7 +281,7 @@
     "WNG-002"
    ],
    "how": "CG breadboard (M5): hang the built aircraft, weigh on two knife edges; trim the pack 6 mm forward to 29 mm aft (D-267).",
-   "value": 22.81632201326905
+   "value": 22.973654068485473
   },
   {
    "id": "CALC-A-CG-HI-READ",
@@ -294,10 +294,10 @@
     "v": "P:mass.cg_x_mm"
    },
    "outputs": {
-    "v": 22.81632201326905
+    "v": 22.973654068485473
    },
    "input_values": {
-    "v": 22.81632201326905
+    "v": 22.973654068485473
    }
   },
   {
@@ -319,7 +319,7 @@
     "CGE-008"
    ],
    "how": "CG breadboard (M5); band 19-31.35 mm, hard aft limit 31.75 mm = NP 44 - 5 % chord (D-265: 44 = the lowest cited NP estimate 46.2 less an EST 2 mm allowance for the arms, pods and hub ahead, not modelled; was 19-25.5 / 25.9 with NP 38.2). The NP is unmeasured: TP-11 trim gradient.",
-   "value": 22.81632201326905
+   "value": 22.973654068485473
   },
   {
    "id": "CL-A-CG-TRIM-AFT",
@@ -340,7 +340,7 @@
     "CGE-008"
    ],
    "how": "Slide the pack to the aft slot stop and re-measure CG (M5).",
-   "value": 27.487936733330145
+   "value": 27.63986782040738
   },
   {
    "id": "CL-A-CG-TRIM-FWD",
@@ -361,7 +361,7 @@
     "CGE-008"
    ],
    "how": "Slide the pack to the forward slot stop and re-measure CG (M5).",
-   "value": 21.849781036704687
+   "value": 22.00823053360508
   },
   {
    "id": "CL-A-SM",
@@ -384,7 +384,7 @@
    "assumes": [
     "ASM-A-NP"
    ],
-   "value": 9.870888974175898
+   "value": 9.80667180878144
   },
   {
    "id": "CALC-A-CG-LATERAL-READ",
@@ -397,10 +397,10 @@
     "v": "P:mass.cg_y_mm"
    },
    "outputs": {
-    "v": 3.281995489475443
+    "v": 3.278201094146673
    },
    "input_values": {
-    "v": 3.281995489475443
+    "v": 3.278201094146673
    }
   },
   {
@@ -418,7 +418,7 @@
     "A-P4"
    ],
    "how": "Hang the built aircraft on its spar centre; lateral CG <= 5 mm.",
-   "value": 3.281995489475443
+   "value": 3.278201094146673
   },
   {
    "id": "CALC-A-TW-GATE",
@@ -556,12 +556,12 @@
     "m": "kg"
    },
    "outputs": {
-    "fresh_cap": 2.377577570950491,
-    "sag_cap": 1.8859444701894965,
-    "fresh_unc": 2.6041163743374938,
-    "sag_unc": 2.0698553679896894,
-    "window_cap_pct": 6.296969617719961,
-    "window_unc_pct": 10.914163519458706,
+    "fresh_cap": 2.3748960681582094,
+    "sag_cap": 1.8838174458498114,
+    "fresh_unc": 2.601179374336093,
+    "sag_unc": 2.067520923462328,
+    "window_cap_pct": 6.240768042601909,
+    "window_unc_pct": 10.858408887593434,
     "sag_cap_gf": 3620.8093084846028
    },
    "input_values": {
@@ -631,7 +631,7 @@
     "g": 9.807,
     "lo": 1.33,
     "hi_frac": 0.8,
-    "m": 1.9198917919999998
+    "m": 1.922059548
    }
   },
   {
@@ -708,7 +708,7 @@
     "PRP-001-LL"
    ],
    "how": "Bench thrust stand (M1): per-motor thrust at the 0.94 spin cap on a fresh and a sagged pack (bench_analysis.py); model uses APC static data x 0.93 derate (a guess until M1).",
-   "value": 2.377577570950491
+   "value": 2.3748960681582094
   },
   {
    "id": "CL-A-TW-SAG-PRED",
@@ -732,7 +732,7 @@
     "PWR-001"
    ],
    "how": "Bench thrust stand (M1): per-motor thrust at the 0.94 spin cap on a fresh and a sagged pack (bench_analysis.py); model uses APC static data x 0.93 derate (a guess until M1).",
-   "value": 1.8859444701894965
+   "value": 1.8838174458498114
   },
   {
    "id": "CL-A-WINDOW-PRED",
@@ -755,7 +755,7 @@
     "PRP-001-LL"
    ],
    "how": "C3 time-domain pitch-over run at the as-weighed mass (T-A-C3-PITCHOVER); the window uses 1.33 W low and 0.80 x T/W sag high.",
-   "value": 6.296969617719961
+   "value": 6.240768042601909
   },
   {
    "id": "CL-A-WINDOW-GATE",
@@ -1223,10 +1223,10 @@
     "m": "kg"
    },
    "outputs": {
-    "cruise_s": 193.72720311351242,
+    "cruise_s": 193.10149271218032,
     "usable_wh": 29.8368,
-    "hover_w": 300.7153410446049,
-    "cruise_w": 219.4012615160458
+    "hover_w": 301.22704935007005,
+    "cruise_w": 219.54490893448855
    },
    "input_values": {
     "apc_table": [
@@ -1290,7 +1290,7 @@
     "esc_eff": 0.98,
     "ctrl_margin": 1.1,
     "g": 9.807,
-    "m": 1.9198917919999998,
+    "m": 1.922059548,
     "pack_ah": 2.8,
     "pack_v": 14.8,
     "floor_frac": 0.9,
@@ -1375,7 +1375,7 @@
     "PRP-003"
    ],
    "how": "AM-075 / D-263: carried as a FAIL decided in flight: TP-1 bench derate (the model uses 0.93 EST), then a logged full-mission flight (FC current sensor, D-262): cruise to BATT_LOW >= 201.6 s on the 300 m reference lap (the flown 150 m course needs about 143 s); BATT_LOW at 790 mAh left of 2800; MISSION.md s4 energy table; power constants are EST (eta_p 0.26 x 0.76).",
-   "value": 193.72720311351242
+   "value": 193.10149271218032
   },
   {
    "id": "CL-A-FENCE",
@@ -1477,11 +1477,11 @@
     "ASM-A-CLMAX"
    ],
    "outputs": {
-    "vs_ms": 13.790781141266184,
-    "k_vs_ms": 17.92801548364604
+    "vs_ms": 13.798564552498009,
+    "k_vs_ms": 17.938133918247413
    },
    "input_values": {
-    "m": 1.9198917919999998,
+    "m": 1.922059548,
     "g": 9.807,
     "rho": 1.2,
     "s": 0.22,
@@ -1510,7 +1510,7 @@
    "assumes": [
     "ASM-A-CLMAX"
    ],
-   "value": 17.92801548364604
+   "value": 17.938133918247413
   },
   {
    "id": "CALC-A-YAW",

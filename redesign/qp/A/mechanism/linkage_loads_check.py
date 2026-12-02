@@ -122,10 +122,10 @@ def rod_leg(f_hold, f_stall):
     out['music_wire_ok_recalled'] = bool(out['required_yield_MPa_governing'] <= ALLOW_A228)
     f_test = 1.5 * f_stall * e_hi / e_lo
     out['receipt_test_load_N'] = f_test
-    out['receipt_test'] = ('form the Z-bend on an M02 rod, clamp the arm-hole end in a 2 mm plate with a 1.3 mm hole (rod resting on the plate), load the rod end along its axis with '
+    out['receipt_test'] = ('form the Z-bend on an M02 rod (DuBro 2-56, d %.2f mm), clamp the arm-hole end in a 2 mm plate with a %.2f mm hole (rod resting on the plate), load the rod end along its axis with '
                            '%.0f N for 10 s (= 1.5 x the %.1f N stall force x e_hi / e_lo = %.2f / %.2f, so the rod resting on the plate sees the moment of the keeper-lifted hi state, '
-                           'review r3 m-3): pass = no permanent set over 0.2 mm at the far end; a rod that fails is replaced by ASTM A228 music wire 1.2 mm and the test repeated'
-                           % (f_test, f_stall, e_hi * 1e3, e_lo * 1e3))
+                           'review r3 m-3): pass = no permanent set over 0.2 mm at the far end; a rod that fails is replaced by ASTM A228 music wire of the same diameter and the test repeated'
+                           % (D * 1e3, e.ARM_HOLE_D * 1e3, f_test, f_stall, e_hi * 1e3, e_lo * 1e3))
     return out
 
 
@@ -248,6 +248,46 @@ def elevon_torsion(f_stall):
     return out
 
 
+E_STEEL = 200e9                                    # Pa, steel rod (EST: A228 music wire 205-210 GPa, not re-read; 200 is the low, conservative end)
+
+
+def rod_column(f_hold, f_stall, e_lo, e_hi):
+    """Section 1b (2026-12-02, D-269): the whole pushrod as a beam-column. MODEL: pinned-pinned rod of length L (arm hole to clevis pin, k.L_ROD), the
+    axial force F enters at the Z-bend end with the eccentricity e (rod axis above the arm mid-plane: e_lo resting on the arm, e_hi against the keeper)
+    and on the axis at the clevis end, so the rod carries an end moment M0 = F e at one end, zero at the other. Exact beam-column solution
+    M(x) = M0 sin(k (L - x)) / sin(k L), k = sqrt(F / (E I)); the peak over x and the axial stress give sigma = F / A + M_max c / I, judged against the A228
+    bending allowable (the same recalled constants as section 1). Euler load Pcr = pi^2 E I / L^2 is reported (F must stay below it). VALIDITY: slender
+    straight rod, linear elastic, small deflection; the end fixity of a Z-bend in a hole and a clevis on a pin is taken as pinned (K = 1, conservative).
+    FACTOR: the stall force x 1.0 and x 1.5 (as the leg); hold x 1.5. Replaces the 2026-11-15 Euler-only check in structures/qp5_checks.md section 1
+    (34.8 N, no eccentricity), which predates the 8 V servo rail (D-262)."""
+    I = math.pi * D ** 4 / 64
+    A = math.pi * D * D / 4
+    L = k.L_ROD
+    pcr = math.pi ** 2 * E_STEEL * I / L ** 2
+    out = dict(model=rod_column.__doc__.split('MODEL:')[1].split('VALIDITY')[0].strip(), d_mm=D * 1e3, L_mm=L * 1e3, E_GPa=E_STEEL / 1e9,
+               Pcr_N=pcr, allowable_MPa_recalled=ALLOW_A228)
+
+    def peak(F, ecc):
+        kk = math.sqrt(F / (E_STEEL * I))
+        if kk * L >= math.pi:
+            return float('inf'), float('inf')
+        m0 = F * ecc
+        mmax = max(m0 * math.sin(kk * (L - x)) / math.sin(kk * L) for x in np.linspace(0, L, 401))
+        return mmax / m0, (F / A + mmax * (D / 2) / I) / 1e6
+    cases = {}
+    for name, F, sf in (('hold_x1.5', f_hold, 1.5), ('stall_x1.0', f_stall, 1.0), ('stall_x1.5', f_stall, 1.5)):
+        for tag, ecc in (('lo', e_lo), ('hi', e_hi)):
+            amp, sig = peak(F * sf, ecc)
+            cases['%s_%s' % (name, tag)] = dict(F_N=F * sf, P_over_Pcr=F * sf / pcr, moment_amplification=amp, sigma_MPa=sig,
+                                                margin=ALLOW_A228 / sig - 1 if sig else float('inf'))
+    out['cases'] = cases
+    gov = cases['stall_x1.5_hi']
+    out['governing'] = 'stall_x1.5_hi'
+    out['sigma_governing_MPa'] = gov['sigma_MPa']
+    out['ok'] = bool(gov['sigma_MPa'] <= ALLOW_A228)
+    return out
+
+
 def keeper_bridge(f_hold, f_stall, e_hi):
     """Section 6 (review r3 m-4). MEC-008 bridge, hand calculation. MODEL: the rod is a two-force member pinned at the clevis, loaded by the arm hole at the arm
     mid-plane, so the axial force F acts with the eccentricity e_hi (rod axis above the arm mid-plane, rod lifted against the keeper) and the moment F e_hi is
@@ -342,6 +382,7 @@ def main():
                           dynamic_step_peak_N_not_used=dyn['rod']['peak_compression_N'], hinge_vd_Nm=HINGE_NM, KP=KP, K_stall_printed=K_STALL_PRINTED,
                           arm_joint_state=k.STATE)}
     out['z_bend_leg'] = rod_leg(f_hold, fs)
+    out['rod_column'] = rod_column(f_hold, fs, out['z_bend_leg']['e_lo_mm'] * MM, out['z_bend_leg']['e_hi_mm'] * MM)
     out['keeper_bridge_MEC008'] = keeper_bridge(f_hold, fs, out['z_bend_leg']['e_hi_mm'] * MM)
     out['stall_8p4V_informational'] = stall_84(stall_force_at(TAU_STALL_84)[0], out['z_bend_leg'])
     out['servo_speed_torque_T056'] = servo_speed()
@@ -354,7 +395,7 @@ def main():
     out['free_play'] = dict(total_known_deg=fp['total_known_deg'], guide_deg=1.0, ok=bool(fp['total_known_deg'] <= 1.0), parts=fp,
                             basis='FLUTTER basis (review r3 m-7): the 1 deg guide is the SERVO.md s4 flutter limit, kept as the claim limit because it is the only sourced number (a control-precision limit has none). Not in the budget: servo gear backlash ("-") and the clevis cheek holes ("-"): measure the BUILT value at BUILD D5b / E1 and compare it with 1 deg.',
                             mitigation='hinge viscous damper: flutter has no instability for any K 0.01-20 N m/rad (FIXES2 s1, CL-A-FLUTTER-ELEVON-*), preload strips remove low-amplitude slack; E1 bench measurement')
-    out['pass'] = dict(rod_leg_music_wire_recalled=out['z_bend_leg']['music_wire_ok_recalled'],
+    out['pass'] = dict(rod_leg_music_wire_recalled=out['z_bend_leg']['music_wire_ok_recalled'], rod_column_stall=out['rod_column']['ok'],
                        blade_root_hold=out['horn_blade']['hold']['root_ok'], blade_root_stall=out['horn_blade']['stall']['root_ok'],
                        hole_bearing_hold=out['horn_blade']['hold']['bearing_ok'], hole_bearing_stall=out['horn_blade']['stall']['bearing_ok'],
                        rib_foam_hold=out['horn_rib_foam']['hold']['ok'], rib_foam_stall=out['horn_rib_foam']['stall']['ok'],
