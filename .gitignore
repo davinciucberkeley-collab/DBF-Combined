@@ -159,3 +159,6 @@ redesign/qp/A/mechanism/out/T083_data/fea/*.npz
 docs/integration/davinci-probe-*.json
 docs/integration/davinci-probe2-*.json
 redesign/qp/A/cad/out/glb/
+
+# tools/refresh.py scratch (GLB export, STEP meshes, merged interfaces, logs)
+redesign/.refresh_work/

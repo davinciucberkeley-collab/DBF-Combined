@@ -1,0 +1,9 @@
+#!/bin/sh
+# tools/refresh.py guard (2026-12-02): warn before pushing a design whose drawings, film, guide, Explorer etc. are out of date.
+# Warns only (does not block): heavy targets run on the design PC, and a push of work in progress is still allowed.
+python -I tools/refresh.py --check
+if [ $? -ne 0 ]; then
+  echo ""
+  echo "pre-push: the outputs above are out of date. Run:  python -I tools/refresh.py   (or --accept <target> if rebuilt by hand)."
+fi
+exit 0
