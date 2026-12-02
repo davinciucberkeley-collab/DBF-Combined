@@ -2,7 +2,7 @@
 // the decision page's morphological chart and concept table (logic from redesign/config-study/web/index.html),
 // the render / plot lightbox, and the 3-D explorer (viewer.js). Everything is relative: works on GitHub Pages and as an artifact.
 import { DIMS, C } from './data/concepts.js?v=20261115f';
-import { start as startViewer, viewer } from './viewer.js?v=20261201a';
+import { start as startViewer, viewer } from './viewer.js?v=20261202b';
 
 const ROUTES = ['aircraft', 'decision', 'team', 'subsystems', 'build', 'proof', 'structures', 'sims', 'status', 'bom', 'docs'];
 const TITLES = { aircraft: 'Aircraft', decision: 'Decision', team: 'Team', subsystems: 'Subsystems', build: 'Build guide', proof: 'Proof chain', structures: 'Structures', sims: 'Simulations', status: 'Status', bom: 'BOM', docs: 'Docs' };
@@ -71,11 +71,11 @@ function buildRail(name) {
 }
 
 // ---------------- router ----------------
-let current = null, lastOutside = '#aircraft', hops = 0, focusPartId = null;
+let current = null, lastOutside = '#aircraft', hops = 0, backing = false, focusPartId = null;
 function route() {
   let name = decodeURIComponent(location.hash.replace(/^#\/?/, '')) || 'aircraft', target = null;
   // #proof, #proof-overview, #proof-<node id>: the proof chain page; #part-<id>: the 3-D explorer with that part selected
-  if (/^proof(-|$)/.test(name)) { if (current !== null) hops++; name = 'proof'; }
+  if (/^proof(-|$)/.test(name)) { if (backing) backing = false; else if (current !== null) hops++; name = 'proof'; }
   else if (/^part-/.test(name)) { focusPartId = name.slice(5); name = 'aircraft'; }
   else if (current !== null) hops = 0;
   if (!ROUTES.includes(name)) {
@@ -95,9 +95,11 @@ function route() {
   if (name === 'build') { const h = hydrateBuild(); if (target) h.then(() => target.scrollIntoView({ block: 'start', behavior: 'instant' })); }
   if (name === 'aircraft') { viewer.resize(); if (focusPartId) focusPart(focusPartId); focusPartId = null; }
   if (name === 'decision') redrawMorph();
-  if (name === 'structures') import('./fea-view.js?v=20261118f').then(m => m.mountFea());
-  if (name === 'sims') import('./replay.js?v=20261201a').then(m => m.mountReplays()).catch(e => console.error('replay.js: ' + e.message));   // T-105: lazy, first visit only
+  if (name === 'structures') import('./fea-view.js?v=20261202a').then(m => m.mountFea());
+  if (name === 'sims') import('./replay.js?v=20261202b').then(m => m.mountReplays()).catch(e => console.error('replay.js: ' + e.message));   // T-105: lazy, first visit only
   closeNav(false); buildRail(name);
+  const pb = document.querySelector('.phead-back');      // Back only when there is a step inside the proof chain to return to (else it equals Close)
+  if (pb) pb.hidden = !(name === 'proof' && hops > 1);
 }
 window.addEventListener('hashchange', route);
 
@@ -109,12 +111,12 @@ function enterProof() {
   const home = document.getElementById('home');
   if (home) home.innerHTML = '<p class="sub">Loading the proof graph (about 7 MB, once)…</p>';
   window.PROOF_EMBED = { root: document.getElementById('proofapp'), base: 'proofs/', repo: GH_ROOT };
-  loadScript('proofs/model.js?v=20261112a').then(() => loadScript('proofs/app.js?v=20261118h'))
+  loadScript('proofs/model.js?v=20261112a').then(() => loadScript('proofs/app.js?v=20261202b'))
     .catch(e => { if (home) home.innerHTML = '<p class="sub">Could not load ' + esc(e.message) + '. The standalone viewer is <a href="proofs/index.html">proofs/index.html</a>.</p>'; });
 }
 document.addEventListener('click', e => {
   if (e.target.closest('[data-pclose]')) { location.hash = lastOutside; }
-  else if (e.target.closest('[data-pback]')) { if (hops > 0) { hops--; history.back(); } else location.hash = lastOutside; }
+  else if (e.target.closest('[data-pback]')) { if (hops > 1) { hops--; backing = true; history.back(); } else location.hash = lastOutside; }
 });
 function focusPart(id, tries) {                              // the explorer loads its data after the page; wait for it
   if (viewer.selectPart && viewer.selectPart(id)) return;

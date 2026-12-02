@@ -7,9 +7,9 @@
   "rbe3_nodes": 2881,
   "fixed_nodes": 17404,
   "t_mesh": 0.1,
-  "t_assemble": 32.8,
+  "t_assemble": 53.3,
   "t_factor": 0.0,
-  "t_solve": 39.5,
+  "t_solve": 126.5,
   "equilibrium_err": [
    1.76e-10,
    3.59e-12,

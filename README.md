@@ -144,7 +144,7 @@ As of 2026-11-30 (concept A, O4b; sources: `CLAUDE.md` status line, [`redesign/q
 - **Checks:** run_all 13 STRICT FAIL claims (the 12 of D-237, cruise time 193.7 s vs 201.6 s carried as flight test TP-20 (D-263)); elevon pitch use 0.58 vs 0.60 at the cited NP 47 mm (D-267);
   3-D gates on the CAD: collide_a 0 pairs above 0.05 mm, 0 open wire ends, a_assembly 67 steps with 129 of 129 parts placed (D-262).
   AM-077 sims at 1.918 kg passed at the old NP 38.2 (elevon pitch use 0.43 / 0.60; at the cited NP 47: 0.71 at D-265, 0.58 after D-267), gust elevon peak 16.3 / 20 deg, hover-wind peak output 0.783 / 0.85, landing stroke 17.53 mm (19.91 mm at zeta 0.02) / 20 mm (D-264).
-  Build film audited (AM-078) and re-rendered: 67 steps, 19.1 min, safety line on every card, 0 visibility problems on 6,864 poses.
+  Build film audited (AM-078) and re-rendered (2026-12-02, D-267, shorter holds): 67 steps, 13.5 min, safety line on every card, 0 visibility problems on 6,864 poses.
   Everything is modelled; nothing is VERIFIED by hardware.
 - **Open:** stall margin (1.3 Vs 17.9 m/s under the 18 m/s cruise) is thin on the model (TP-11 / TP-19 decide); cruise time to battery-low 194 s vs 202 s (TP-20); the bare-airframe spiral mode diverges (2.77 s doubling EST, D-260 / D-264; flown only in roll-stabilized modes);
   landing stroke passes only inside the foam region Fp 37.5-39.0 N, zeta 0.02-0.05 (TP-3); the X2216 is on RMRC backorder (T-088);

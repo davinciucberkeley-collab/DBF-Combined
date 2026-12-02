@@ -2299,7 +2299,7 @@ Mass placed by this step 14.6 g; running total of placed parts 1739.0 g (CAD; th
 
 **Checkpoint (do not go on until it passes):**
 
-- [ ] Final weigh-in: record the mass; the 1.47 kg gate (D-190) is already missed on paper (1.918 kg EST, D-262): the physics checks govern, so a reading near 1.92 kg is expected; CG 19-25.5 mm aft of the LE (D-262, hard aft limit 25.9 mm).
+- [ ] Final weigh-in: record the mass; the 1.47 kg gate (D-190) is already missed on paper (1.920 kg EST, D-267): the physics checks govern, so a reading near 1.92 kg is expected; CG 19-31.35 mm aft of the LE (D-265, hard aft limit 31.75 mm); flying position: pack at the 29 mm aft stop, CG about 26.9 mm (D-267).
 - [ ] First power-up: REMOVE ALL FOUR PROPS, then plug the pack XT90 for the first time; props stay off for every bench power-up.
 
 **Safety:**
@@ -2308,7 +2308,7 @@ Mass placed by this step 14.6 g; running total of placed parts 1739.0 g (CAD; th
 
 ## 14. After the last step
 
-1. **Weigh-in.** Weigh the aircraft with the pack. The gate is **1.47 kg** (`MASS-GATE.md` s8, D-190); the CAD basic mass is 1676.1 g (placed parts 1739.0 g plus the harness lump 18.4 g and the hardware lump 26.1 g) and the design target is 1.46 kg predicted including growth and overrun (`params-A.json`). If the weight is above the gate the aircraft does not fly until the C3 window check is re-run at the as-weighed mass (`MASS-GATE.md` s6).
+1. **Weigh-in.** Weigh the aircraft with the pack. The gate is **1.47 kg** (`MASS-GATE.md` s8, D-190); the CAD basic mass is 1676.1 g (placed parts 1739.0 g plus the harness lump 18.4 g and the hardware lump 26.1 g) and the prediction including growth is 1.920 kg EST (`params-A.json`, D-267), so the gate is already missed on paper: the aircraft flies on the physics checks (AM-011, D-219), re-run at the as-weighed mass before the first flight (`MASS-GATE.md` s6).
 2. **CG.** Balance the aircraft on a knife edge in the cruise attitude: the band is **19-31.35 mm aft of the wing leading edge**, hard aft limit 31.75 mm, lateral within 5 mm (`params-A.json`, A-P4, D-265). **Flying position (D-267, T-109): the pack at the aft end of the tray, 29 mm aft of nominal**, which moves the CG about 4.1 mm aft (270 g pack in a 1.918 kg aircraft; predicted CG 26.87 mm, EST): this cuts the elevon cruise trim. The tray allows 6 mm forward to 29 mm aft (`common.py` `TRIM`); if the measured CG at the aft end is outside the band, record it and stop (no ballast first). Then load `A.param` (cruise 18 m/s, roll-rate cap 45 deg/s; flight settings in `TEST-PLAN-O4B.md`).
 3. **Controls.** Each elevon +-20 deg (servo limit), stops at +-21 deg; both surfaces move the right way for the stick (EST: check with the TX, props off).
 4. **Power-up, props OFF.** First power-up with the props removed. Check each motor direction: UR and LL clockwise, UL and LR counter-clockwise, seen from the thrust side (BOM P02, MR and MRP); if one is wrong swap two phase leads (EST). Then fit the props, props-on tests only on the thrust stand (`bench_analysis.py`, `SCHEDULE-A.md` B3).

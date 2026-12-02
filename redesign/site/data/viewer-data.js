@@ -2,10 +2,10 @@
 window.VIEWER_DATA = {
  "schema": "dbf-viewer/1",
  "dataset": "concept-a",
- "generated": "2026-11-23 18:06 UTC",
+ "generated": "2026-12-02 03:57 UTC",
  "sources": {
-  "glb": "../../../../../AppData/Local/Temp/claude/1dc032cbc6faa005/7cb35b0a-c71b-43ed-9be1-fbe0a7ff151f/scratchpad/glb",
-  "interfaces": "../../../../../AppData/Local/Temp/claude/1dc032cbc6faa005/7cb35b0a-c71b-43ed-9be1-fbe0a7ff151f/scratchpad/mi/interfaces.json",
+  "glb": "../../../../../AppData/Local/Temp/t109_glb",
+  "interfaces": "../../../../../AppData/Local/Temp/t109_merge/interfaces.json",
   "proofs": "redesign/qp/A/proofs/out/graph.json",
   "budget": "redesign/qp/A/cad/model/mass_budget.json",
   "csv": [
@@ -14,9 +14,9 @@ window.VIEWER_DATA = {
  },
  "glb": {
   "file": "assembly.glb",
-  "bytes": 11739104,
+  "bytes": 12455148,
   "js_parts": 2,
-  "sha256": "b887f962ad9ba61c057cf05c747a16c6b9f8ebb4811beefce54ee1d5146a118f"
+  "sha256": "9193851dc3b9dea08bf8773959886ab853700a6a11961d4e49a7c124e08ccba8"
  },
  "frame": "aircraft frame: metres, x aft, y right, z up. glTF (x, y, z) = aircraft (x, z, -y).",
  "parts": [
@@ -28,9 +28,9 @@ window.VIEWER_DATA = {
    "mass_g": 28.0,
    "material": "PCB",
    "cg_xyz_m": [
-    0.0472,
-    -0.075,
-    0.0178
+    0.0475,
+    -0.0726,
+    0.0181
    ],
    "make_or_buy": "buy",
    "electrical": "bus",
@@ -183,7 +183,7 @@ window.VIEWER_DATA = {
    "make_or_buy": "make",
    "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)",
    "in_model": true,
-   "vendor": "Made (printed PETG; includes the FC annex over y -26.5 to -99 mm (T-092 / D-239)) from BOM R03 Amazon; fitted in build step E7 \"Bay cover (with the T-092 FC annex over the FC at y -75 mm) lowered over the FC and ESC onto the skin (the GPS lead and the battery tail drop into the bottom-open slots, the two antennas into the slots of the RX hood aft wall; the RX UART and I2C leads and the phase bundles are already inside), foam tape + two ties\", stage 10 (Pack, XT60, strap, phase leads, bay cover)",
+   "vendor": "Made (printed PETG; includes the FC annex over y -26.5 to -99 mm (T-092 / D-239)) from BOM R03 Amazon; fitted in build step E7 \"Bay cover (with the T-092 FC annex over the FC at y -75 mm) lowered over the FC and ESC onto the skin (the GPS lead and the battery tail drop into the bottom-open slots, the two antennas into the slots of the RX hood aft wall; the RX UART and I2C leads and the phase bundles are already inside), foam tape + two ties\", stage 10 (Pack, XT90, strap, phase leads, bay cover)",
    "vendor_url": "https://www.amazon.com/s?k=PETG+filament+1.75mm+1kg+black",
    "how_url": "assets/animation/build/a-stage-10.mp4",
    "unit_cost_usd": null,
@@ -209,7 +209,7 @@ window.VIEWER_DATA = {
    "make_or_buy": "buy",
    "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)",
    "in_model": true,
-   "vendor": "Bought: BOM V05 RMRC (cut from the 2 / 4 mm tubing in the V05 kit (D-208)); fitted in build step E3d \"Pitot lines (FLEXIBLE silicone: no rigid insertion path, so this step checks the fitted position only, travel 0): each 39 mm line pushed on its probe barb, laid in the pocket over the spar and pushed on its board port; pocket taped\", stage 9 (Avionics: pitot, R2 bosses, ESC, FC, leads)",
+   "vendor": "Bought: BOM V05 RMRC (cut from the 2 / 4 mm tubing in the V05 kit (D-208)); fitted in build step E3d \"Pitot lines (FLEXIBLE silicone: no rigid insertion path, travel 0, so a_assembly runs no sweep and no pair check for this step; the fitted position is covered only by the static collide_a check of the finished model): each 39 mm line pushed on its probe barb, laid in the pocket over the spar and pushed on its board port; pocket taped\", stage 9 (Avionics: pitot, R2 bosses, ESC, FC, leads)",
    "vendor_url": "https://www.readymaderc.com/products/details/rmrc-digital-air-speed-sensor-pixhawk-ii-2",
    "how_url": "assets/animation/build/a-stage-09.mp4",
    "unit_cost_usd": null,
@@ -233,7 +233,7 @@ window.VIEWER_DATA = {
    "make_or_buy": "buy",
    "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)",
    "in_model": true,
-   "vendor": "Bought: BOM V05 RMRC (cut from the 2 / 4 mm tubing in the V05 kit (D-208)); fitted in build step E3d \"Pitot lines (FLEXIBLE silicone: no rigid insertion path, so this step checks the fitted position only, travel 0): each 39 mm line pushed on its probe barb, laid in the pocket over the spar and pushed on its board port; pocket taped\", stage 9 (Avionics: pitot, R2 bosses, ESC, FC, leads)",
+   "vendor": "Bought: BOM V05 RMRC (cut from the 2 / 4 mm tubing in the V05 kit (D-208)); fitted in build step E3d \"Pitot lines (FLEXIBLE silicone: no rigid insertion path, travel 0, so a_assembly runs no sweep and no pair check for this step; the fitted position is covered only by the static collide_a check of the finished model): each 39 mm line pushed on its probe barb, laid in the pocket over the spar and pushed on its board port; pocket taped\", stage 9 (Avionics: pitot, R2 bosses, ESC, FC, leads)",
    "vendor_url": "https://www.readymaderc.com/products/details/rmrc-digital-air-speed-sensor-pixhawk-ii-2",
    "how_url": "assets/animation/build/a-stage-09.mp4",
    "unit_cost_usd": null,
@@ -1485,7 +1485,7 @@ window.VIEWER_DATA = {
    "name": "Harness remainder, bottom-up (D-198): phase-lead extensions, splices, ESC ribbon, sensor leads, servo ties, sleeves / ties / tape / solder - lumped",
    "subsystem": "harness",
    "status": "MODELLED",
-   "mass_g": 54.0,
+   "mass_g": 87.8,
    "material": "copper / silicone",
    "cg_xyz_m": [
     0.03,
@@ -1497,8 +1497,8 @@ window.VIEWER_DATA = {
    "carried": true,
    "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)",
    "in_model": true,
-   "vendor": "Made (wire, heat-shrink, ties) from BOM W07 RMRC, W05 RMRC",
-   "vendor_url": "https://www.readymaderc.com/products/details/premium-silicone-wire-20ga-red-1m",
+   "vendor": "Made (wire, heat-shrink, ties) from BOM W07 Wiremasters, W05 RMRC",
+   "vendor_url": "https://www.wiremasters.com/m22759-32-18-4",
    "how_url": null,
    "unit_cost_usd": null,
    "qty": null,
@@ -1508,22 +1508,22 @@ window.VIEWER_DATA = {
   },
   {
    "id": "HRN-002",
-   "name": "XT60 female + 14 AWG tail to the ESC (modelled)",
+   "name": "XT90 female + 12 AWG tail (modelled housing; the tail wire mass is in HRN-001, AM-071)",
    "subsystem": "harness",
    "status": "MODELLED",
-   "mass_g": 8.0,
+   "mass_g": 4.5,
    "material": "copper / silicone / nylon",
    "cg_xyz_m": [
-    0.0883,
+    0.0868,
     0.0635,
-    0.0168
+    0.0175
    ],
    "make_or_buy": "buy",
    "electrical": "bus",
    "carried": true,
    "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)",
    "in_model": true,
-   "vendor": "Bought: BOM W05 RMRC (XT60 and 14 AWG from the W05 kit); fitted in build step E4a \"XT60 female with its tail mated to the pack lead XT60 male (plugs on from aft, taped on the skin; tail soldered to the ESC pads after)\", stage 10 (Pack, XT60, strap, phase leads, bay cover)",
+   "vendor": "Bought: BOM W05 RMRC (XT60 and 14 AWG from the W05 kit); fitted in build step E4a \"XT90 female with its 12 AWG tail dry-fitted to the pack lead XT90 male, then unplugged until the first power-up after E7 with the props off (AM-078 C-2; the CAD draws the mated flight position) (AM-071; plugs on from aft, taped on the skin; tail soldered to the FC BAT-IN / GND pads after)\", stage 10 (Pack, XT90, strap, phase leads, bay cover)",
    "vendor_url": "https://www.readymaderc.com/products/details/premium-silicone-wire-14ga-red-1m",
    "how_url": "assets/animation/build/a-stage-10.mp4",
    "unit_cost_usd": null,
@@ -1722,7 +1722,7 @@ window.VIEWER_DATA = {
    "cg_xyz_m": [
     0.1405,
     -0.2,
-    0.0088
+    0.009
    ],
    "make_or_buy": "buy",
    "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)",
@@ -1746,7 +1746,7 @@ window.VIEWER_DATA = {
    "cg_xyz_m": [
     0.1405,
     0.2,
-    0.0088
+    0.009
    ],
    "make_or_buy": "buy",
    "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)",
@@ -1938,9 +1938,9 @@ window.VIEWER_DATA = {
    "mass_g": 0.95,
    "material": "PETG (printed)",
    "cg_xyz_m": [
-    0.1986,
+    0.1985,
     -0.1915,
-    -0.0007
+    -0.0005
    ],
    "make_or_buy": "make",
    "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)",
@@ -1964,9 +1964,9 @@ window.VIEWER_DATA = {
    "mass_g": 0.95,
    "material": "PETG (printed)",
    "cg_xyz_m": [
-    0.1986,
+    0.1985,
     0.1915,
-    -0.0007
+    -0.0005
    ],
    "make_or_buy": "make",
    "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)",
@@ -2032,15 +2032,15 @@ window.VIEWER_DATA = {
   },
   {
    "id": "MEC-008-L",
-   "name": "Z-bend keeper (L), printed PETG: 1.5 mm spacer + 0.8 mm bridge over the Z-bend, clamped under the arm screw (D-212 rev 3; mass CALC)",
+   "name": "Z-bend keeper (L), printed PETG: 1.5 mm spacer + 1.0 mm bridge (AM-071 M-2) over the Z-bend, clamped under the arm screw (D-212 rev 3; mass CALC)",
    "subsystem": "mechanisms",
    "status": "MODELLED",
    "mass_g": 0.07,
    "material": "PETG (printed)",
    "cg_xyz_m": [
     0.1405,
-    -0.1965,
-    0.01
+    -0.1964,
+    0.0101
    ],
    "make_or_buy": "make",
    "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)",
@@ -2058,15 +2058,15 @@ window.VIEWER_DATA = {
   },
   {
    "id": "MEC-008-R",
-   "name": "Z-bend keeper (R), printed PETG: 1.5 mm spacer + 0.8 mm bridge over the Z-bend, clamped under the arm screw (D-212 rev 3; mass CALC)",
+   "name": "Z-bend keeper (R), printed PETG: 1.5 mm spacer + 1.0 mm bridge (AM-071 M-2) over the Z-bend, clamped under the arm screw (D-212 rev 3; mass CALC)",
    "subsystem": "mechanisms",
    "status": "MODELLED",
    "mass_g": 0.07,
    "material": "PETG (printed)",
    "cg_xyz_m": [
     0.1405,
-    0.1965,
-    0.01
+    0.1964,
+    0.0101
    ],
    "make_or_buy": "make",
    "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)",
@@ -2117,7 +2117,7 @@ window.VIEWER_DATA = {
    "cg_xyz_m": [
     -0.1011,
     0.2331,
-    -0.1486
+    -0.1485
    ],
    "make_or_buy": "buy",
    "electrical": "sink",
@@ -2142,7 +2142,7 @@ window.VIEWER_DATA = {
    "cg_xyz_m": [
     -0.1011,
     -0.2331,
-    0.1486
+    0.1485
    ],
    "make_or_buy": "buy",
    "electrical": "sink",
@@ -2286,8 +2286,8 @@ window.VIEWER_DATA = {
    "mass_g": 20.0,
    "material": "PCB",
    "cg_xyz_m": [
-    0.0844,
-    0.0003,
+    0.0845,
+    0.0004,
     0.0169
    ],
    "make_or_buy": "buy",
@@ -2593,21 +2593,21 @@ window.VIEWER_DATA = {
   },
   {
    "id": "PWR-001",
-   "name": "Pack RDQ Series 2800 mAh 4S 100C XT60 (107 x 33 x 46 mm, 270 g, T-077)",
+   "name": "Pack RDQ Series 2800 mAh 4S 100C, XT60 as sold re-terminated to XT90 male (107 x 33 x 46 mm, 270 g, T-077; the XT90 male swap mass is not added: EST < 1 g)",
    "subsystem": "power",
    "status": "MODELLED",
    "mass_g": 270.0,
    "material": "LiPo",
    "cg_xyz_m": [
-    -0.0279,
-    0.0007,
-    0.032
+    -0.027,
+    0.0013,
+    0.0318
    ],
    "make_or_buy": "buy",
    "electrical": "source",
    "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)",
    "in_model": true,
-   "vendor": "Bought: BOM W01 RDQ; fitted in build step E4 \"Pack into the tray\", stage 10 (Pack, XT60, strap, phase leads, bay cover)",
+   "vendor": "Bought: BOM W01 RDQ; fitted in build step E4 \"Pack into the tray\", stage 10 (Pack, XT90, strap, phase leads, bay cover)",
    "vendor_url": "https://www.racedayquads.com/products/rdq-series-11-1v-4s-2800mah-100c-lipo-battery-xt60",
    "how_url": "assets/animation/build/a-stage-10.mp4",
    "unit_cost_usd": null,
@@ -2631,7 +2631,7 @@ window.VIEWER_DATA = {
    "make_or_buy": "buy",
    "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)",
    "in_model": true,
-   "vendor": "Bought: BOM W08 RMRC (STRIX 20 x 300 mm buckle strap); fitted in build step E5 \"Two pack straps (y +-35 mm), each passed round the tray plate front edge and aft end and closed over the pack (FLEXIBLE: no rigid insertion path exists, so this step checks the fitted position only, travel 0; the threading is by hand; D-224 rung 3a: the bridge tube and the hub collar are not enclosed)\", stage 10 (Pack, XT60, strap, phase leads, bay cover)",
+   "vendor": "Bought: BOM W08 RMRC (STRIX 20 x 300 mm buckle strap); fitted in build step E5 \"Two pack straps (y +-35 mm), each passed round the tray plate front edge and aft end and closed over the pack (FLEXIBLE: no rigid insertion path exists, travel 0, so a_assembly runs no sweep and no pair check for this step; the fitted position is covered only by the static collide_a check of the finished model; the threading is by hand; D-224 rung 3a: the bridge tube and the hub collar are not enclosed)\", stage 10 (Pack, XT90, strap, phase leads, bay cover)",
    "vendor_url": "https://www.readymaderc.com/products/details/strix-battery-strap-20-300-mm-2pcs",
    "how_url": "assets/animation/build/a-stage-10.mp4",
    "unit_cost_usd": null,
@@ -2655,7 +2655,7 @@ window.VIEWER_DATA = {
    "make_or_buy": "buy",
    "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)",
    "in_model": true,
-   "vendor": "Bought: BOM W09 Amazon (silicone rubber sheet cut to 100 x 30 x 1 mm (EST)); fitted in build step E3c \"Anti-slip pad stuck on the tray floor\", stage 10 (Pack, XT60, strap, phase leads, bay cover)",
+   "vendor": "Bought: BOM W09 Amazon (silicone rubber sheet cut to 100 x 30 x 1 mm (EST)); fitted in build step E3c \"Anti-slip pad stuck on the tray floor\", stage 10 (Pack, XT90, strap, phase leads, bay cover)",
    "vendor_url": null,
    "how_url": "assets/animation/build/a-stage-10.mp4",
    "unit_cost_usd": null,
@@ -4224,12 +4224,12 @@ window.VIEWER_DATA = {
    "id": "E-HRN-01",
    "part_a": "PWR-001",
    "part_b": "HRN-002",
-   "via": "CT-XT60",
+   "via": "CT-XT90",
    "owner": "harness",
-   "notes": "pack lead XT60 male mated to the ESC-side XT60 female (disconnect); both lead pairs run outboard of the plate",
+   "notes": "pack lead XT90 male (re-terminated by the students from the sold XT60, AM-071 M-1) mated to the aircraft XT90 female (disconnect); both lead pairs run outboard of the plate",
    "wire": {
-    "gauge_awg": 14,
-    "connector": "XT60",
+    "gauge_awg": 12,
+    "connector": "XT90",
     "route_id": "R-A-01",
     "support_points": [
      "tape on the skin"
@@ -4239,8 +4239,8 @@ window.VIEWER_DATA = {
     "disconnect": true
    },
    "current_a": {
-    "cont": 11,
-    "peak": 41
+    "cont": 19.9,
+    "peak": 72
    },
    "declared_in": "harness"
   },
@@ -4250,9 +4250,9 @@ window.VIEWER_DATA = {
    "part_b": "PRP-001-UR",
    "via": "CT-SOLDER-PHASE",
    "owner": "harness",
-   "notes": "motor phase leads UR (3 x 20 AWG, OD 1.8 mm, V T-Motor / Pimoroni): out of the motor base through the cup lead hole into the cup collar, inside the arm bore to the hub end, out through the socket floor hole, then exposed over the hub and wing (D-198) to the ESC pad",
+   "notes": "motor phase leads UR (X2216 stock leads, gauge \"-\", spliced to 3 x 18 AWG ETFE M22759/32-18 extensions, OD 1.52 mm, 20.4 mohm/m: AM-071 M-4): out of the motor base through the cup lead hole into the cup collar, inside the arm bore to the hub end, out through the socket floor hole, then exposed over the hub and wing (D-198) to the ESC pad",
    "wire": {
-    "gauge_awg": 20,
+    "gauge_awg": 18,
     "connector": "solder + heat-shrink",
     "route_id": "R-A-02",
     "support_points": [
@@ -4267,8 +4267,8 @@ window.VIEWER_DATA = {
     "disconnect": false
    },
    "current_a": {
-    "cont": 10.9,
-    "peak": 12.1
+    "cont": 7.4,
+    "peak": 19.1
    },
    "declared_in": "harness"
   },
@@ -4278,9 +4278,9 @@ window.VIEWER_DATA = {
    "part_b": "PRP-001-UL",
    "via": "CT-SOLDER-PHASE",
    "owner": "harness",
-   "notes": "motor phase leads UL (3 x 20 AWG, OD 1.8 mm, V T-Motor / Pimoroni): out of the motor base through the cup lead hole into the cup collar, inside the arm bore to the hub end, out through the socket floor hole, then exposed over the hub and wing (D-198) to the ESC pad",
+   "notes": "motor phase leads UL (X2216 stock leads, gauge \"-\", spliced to 3 x 18 AWG ETFE M22759/32-18 extensions, OD 1.52 mm, 20.4 mohm/m: AM-071 M-4): out of the motor base through the cup lead hole into the cup collar, inside the arm bore to the hub end, out through the socket floor hole, then exposed over the hub and wing (D-198) to the ESC pad",
    "wire": {
-    "gauge_awg": 20,
+    "gauge_awg": 18,
     "connector": "solder + heat-shrink",
     "route_id": "R-A-03",
     "support_points": [
@@ -4295,8 +4295,8 @@ window.VIEWER_DATA = {
     "disconnect": false
    },
    "current_a": {
-    "cont": 10.9,
-    "peak": 12.1
+    "cont": 7.4,
+    "peak": 19.1
    },
    "declared_in": "harness"
   },
@@ -4306,9 +4306,9 @@ window.VIEWER_DATA = {
    "part_b": "PRP-001-LR",
    "via": "CT-SOLDER-PHASE",
    "owner": "harness",
-   "notes": "motor phase leads LR (3 x 20 AWG, OD 1.8 mm, V T-Motor / Pimoroni): out of the motor base through the cup lead hole into the cup collar, inside the arm bore to the hub end, out through the socket floor hole, then exposed over the hub and wing (D-198) to the ESC pad",
+   "notes": "motor phase leads LR (X2216 stock leads, gauge \"-\", spliced to 3 x 18 AWG ETFE M22759/32-18 extensions, OD 1.52 mm, 20.4 mohm/m: AM-071 M-4): out of the motor base through the cup lead hole into the cup collar, inside the arm bore to the hub end, out through the socket floor hole, then exposed over the hub and wing (D-198) to the ESC pad",
    "wire": {
-    "gauge_awg": 20,
+    "gauge_awg": 18,
     "connector": "solder + heat-shrink",
     "route_id": "R-A-04",
     "support_points": [
@@ -4323,8 +4323,8 @@ window.VIEWER_DATA = {
     "disconnect": false
    },
    "current_a": {
-    "cont": 10.9,
-    "peak": 12.1
+    "cont": 7.4,
+    "peak": 19.1
    },
    "declared_in": "harness"
   },
@@ -4334,9 +4334,9 @@ window.VIEWER_DATA = {
    "part_b": "PRP-001-LL",
    "via": "CT-SOLDER-PHASE",
    "owner": "harness",
-   "notes": "motor phase leads LL (3 x 20 AWG, OD 1.8 mm, V T-Motor / Pimoroni): out of the motor base through the cup lead hole into the cup collar, inside the arm bore to the hub end, out through the socket floor hole, then exposed over the hub and wing (D-198) to the ESC pad",
+   "notes": "motor phase leads LL (X2216 stock leads, gauge \"-\", spliced to 3 x 18 AWG ETFE M22759/32-18 extensions, OD 1.52 mm, 20.4 mohm/m: AM-071 M-4): out of the motor base through the cup lead hole into the cup collar, inside the arm bore to the hub end, out through the socket floor hole, then exposed over the hub and wing (D-198) to the ESC pad",
    "wire": {
-    "gauge_awg": 20,
+    "gauge_awg": 18,
     "connector": "solder + heat-shrink",
     "route_id": "R-A-05",
     "support_points": [
@@ -4351,8 +4351,8 @@ window.VIEWER_DATA = {
     "disconnect": false
    },
    "current_a": {
-    "cont": 10.9,
-    "peak": 12.1
+    "cont": 7.4,
+    "peak": 19.1
    },
    "declared_in": "harness"
   },
@@ -4362,7 +4362,7 @@ window.VIEWER_DATA = {
    "part_b": "AVN-002",
    "via": "CT-JST-GH-6",
    "owner": "harness",
-   "notes": "ESC lead to the FC (VBAT, signals, telemetry): 6 conductors, soldered to the FC pads (the Kakute has pads, not sockets: docs.holybro.com pinout 2026-11-15)",
+   "notes": "ESC lead to the FC (signals, telemetry): 5 conductors, soldered to the FC pads (the Kakute has pads, not sockets: docs.holybro.com pinout 2026-11-15). AM-071 C-1: the VBAT conductor is removed, the FC is now powered through its BAT-IN pad by the battery pair E-HRN-12 (the 26 AWG strand would have carried the servo-rail input current through a 1.0 mm-pitch contact)",
    "wire": {
     "gauge_awg": 26,
     "connector": "JST-GH 6-pin",
@@ -4481,12 +4481,12 @@ window.VIEWER_DATA = {
   {
    "id": "E-HRN-12",
    "part_a": "HRN-002",
-   "part_b": "PRP-003",
+   "part_b": "AVN-002",
    "via": "CT-SOLDER-DC",
    "owner": "harness",
-   "notes": "14 AWG tail from the XT60 female to the ESC battery pads (flat pair, inboard over the ESC)",
+   "notes": "AM-071 C-1: 12 AWG pair from the XT90 female (aircraft tail) to the FC BAT-IN + GND pads (power input of the Kakute current sensor): through the bottom-open cover slot, climbs behind the ESC, crosses over the ESC and the S5 servo lead, down onto the inboard-edge pads (EST layout); enclosed under the cover and its FC annex after the slot",
    "wire": {
-    "gauge_awg": 14,
+    "gauge_awg": 12,
     "connector": "solder + heat-shrink",
     "route_id": "R-A-12",
     "support_points": [
@@ -4497,8 +4497,8 @@ window.VIEWER_DATA = {
     "disconnect": false
    },
    "current_a": {
-    "cont": 11,
-    "peak": 41
+    "cont": 19.9,
+    "peak": 72
    },
    "declared_in": "harness"
   },
@@ -4508,10 +4508,10 @@ window.VIEWER_DATA = {
    "part_b": "HRN-002",
    "via": "CT-SOLDER-DC",
    "owner": "harness",
-   "notes": "D-199: pack power leads (vendor, 14 AWG about 100 mm) from the pack end face through the tray end-wall notch, down to the skin and along it to the XT60 male; taped on the skin",
+   "notes": "D-199: pack power leads (vendor lead, gauge \"-\": the RDQ page was not readable, AM-071) from the pack end face through the tray end-wall notch, down to the skin and along it to the XT90 male; taped on the skin",
    "wire": {
-    "gauge_awg": 14,
-    "connector": "vendor leads to XT60 male",
+    "gauge_awg": "-",
+    "connector": "vendor leads to XT90 male",
     "route_id": "R-A-13",
     "support_points": [
      "tray end-wall notch",
@@ -4522,8 +4522,8 @@ window.VIEWER_DATA = {
     "disconnect": false
    },
    "current_a": {
-    "cont": 11,
-    "peak": 41
+    "cont": 19.9,
+    "peak": 72
    },
    "declared_in": "harness"
   },
@@ -4548,6 +4548,30 @@ window.VIEWER_DATA = {
    "declared_in": "harness"
   },
   {
+   "id": "E-HRN-15",
+   "part_a": "AVN-002",
+   "part_b": "PRP-003",
+   "via": "CT-SOLDER-DC",
+   "owner": "harness",
+   "notes": "AM-071 C-1: 12 AWG pair from the FC BAT-OUT + GND pads (sensor output) to the ESC battery pads, solder both ends: out of the inboard edge pads, +y in the central bay, aft over the S5 servo lead and the ESC, down onto the BAT pad; fully under the cover and its FC annex",
+   "wire": {
+    "gauge_awg": 12,
+    "connector": "solder + heat-shrink",
+    "route_id": "R-A-15",
+    "support_points": [
+     "tie at the plate edge"
+    ],
+    "bend_radius_mm": 6,
+    "strain_relief": "heat-shrink + tie",
+    "disconnect": false
+   },
+   "current_a": {
+    "cont": 19.9,
+    "peak": 72
+   },
+   "declared_in": "harness"
+  },
+  {
    "id": "E-HRN-20",
    "part_a": "HRN-001",
    "part_b": "WNG-001",
@@ -4562,7 +4586,7 @@ window.VIEWER_DATA = {
    "part_b": "WNG-001",
    "via": "CT-TAPE-FOAM",
    "owner": "harness",
-   "notes": "XT60 pair and tail taped on the skin (foam tape) and tied",
+   "notes": "XT90 pair and tail taped on the skin (foam tape) and tied",
    "retention": {
     "item": "VHB-class tape",
     "count": 1
@@ -6187,7 +6211,7 @@ window.VIEWER_DATA = {
   {
    "id": "CL-A-MASS-PRED",
    "title": "Predicted take-off mass (CAD basic x growth + overrun)",
-   "value": 1.880671052,
+   "value": 1.9198917919999998,
    "unit": "kg",
    "limit": {
     "op": "<=",
@@ -6196,7 +6220,7 @@ window.VIEWER_DATA = {
    },
    "status": "UNVERIFIED",
    "how": "Weigh-in (T-A-WEIGH): weigh foam, printed parts and epoxy first, then the aircraft with pack; predicted 1.881 kg EST at D-240 (CAD basic 1,641.0 g x growth + overrun, MASS-GATE.md; 1,423.9 g was the MASS-GATE s7 value at D-195).",
-   "margin": -0.2793680625850341,
+   "margin": -0.306048838095238,
    "parts": [
     "WNG-001",
     "WNG-002",
@@ -6209,7 +6233,7 @@ window.VIEWER_DATA = {
   {
    "id": "CL-A-CG",
    "title": "CG aft of the leading edge, CAD as drawn",
-   "value": 22.049361357237743,
+   "value": 22.81632201326905,
    "unit": "mm",
    "limit": {
     "op": ">=",
@@ -6217,8 +6241,8 @@ window.VIEWER_DATA = {
     "resolved": 19.0
    },
    "status": "CHECKED",
-   "how": "CG breadboard (M5): hang the built aircraft, weigh on two knife edges; trim the pack +-10 mm.",
-   "margin": 0.16049270301251278,
+   "how": "CG breadboard (M5): hang the built aircraft, weigh on two knife edges; trim the pack 6 mm forward to 29 mm aft (D-267).",
+   "margin": 0.20085905332995005,
    "parts": [
     "PWR-001",
     "CGE-008",
@@ -6229,16 +6253,16 @@ window.VIEWER_DATA = {
   {
    "id": "CL-A-CG-HI",
    "title": "CG aft limit of the design band",
-   "value": 22.049361357237743,
+   "value": 22.81632201326905,
    "unit": "mm",
    "limit": {
     "op": "<=",
     "ref": "P:req.cg_hi_mm",
-    "resolved": 26.0
+    "resolved": 31.35
    },
    "status": "CHECKED",
-   "how": "CG breadboard (M5); band 19-26 mm (D-195), hard aft limit 28.5 mm.",
-   "margin": 0.15194764010624068,
+   "how": "CG breadboard (M5); band 19-31.35 mm, hard aft limit 31.75 mm = NP 44 - 5 % chord (D-265: 44 = the lowest cited NP estimate 46.2 less an EST 2 mm allowance for the arms, pods and hub ahead, not modelled; was 19-25.5 / 25.9 with NP 38.2). The NP is unmeasured: TP-11 trim gradient.",
+   "margin": 0.27220663434548487,
    "parts": [
     "PWR-001",
     "CGE-008"
@@ -6247,16 +6271,16 @@ window.VIEWER_DATA = {
   {
    "id": "CL-A-CG-TRIM-AFT",
    "title": "CG at the aft end of the pack trim travel",
-   "value": 23.694719618764392,
+   "value": 27.487936733330145,
    "unit": "mm",
    "limit": {
     "op": "<=",
     "ref": "P:req.cg_hard_aft_mm",
-    "resolved": 28.5
+    "resolved": 31.75
    },
    "status": "CHECKED",
    "how": "Slide the pack to the aft slot stop and re-measure CG (M5).",
-   "margin": 0.1686063291661617,
+   "margin": 0.13423821312346002,
    "parts": [
     "PWR-001",
     "CGE-008"
@@ -6265,7 +6289,7 @@ window.VIEWER_DATA = {
   {
    "id": "CL-A-CG-TRIM-FWD",
    "title": "CG at the forward end of the pack trim travel",
-   "value": 21.062146400321755,
+   "value": 21.849781036704687,
    "unit": "mm",
    "limit": {
     "op": ">=",
@@ -6274,7 +6298,7 @@ window.VIEWER_DATA = {
    },
    "status": "CHECKED",
    "how": "Slide the pack to the forward slot stop and re-measure CG (M5).",
-   "margin": 0.10853402106956604,
+   "margin": 0.14998847561603618,
    "parts": [
     "PWR-001",
     "CGE-008"
@@ -6283,7 +6307,7 @@ window.VIEWER_DATA = {
   {
    "id": "CL-A-SM",
    "title": "Static margin at the CAD CG",
-   "value": 7.6125055684743925,
+   "value": 9.870888974175898,
    "unit": "% chord",
    "limit": {
     "op": ">=",
@@ -6292,15 +6316,15 @@ window.VIEWER_DATA = {
    },
    "status": "UNVERIFIED",
    "how": "Measure NP on the built aircraft (M5, M6); SM >= 5 % chord.",
-   "margin": 0.5225011136948785,
+   "margin": 0.9741777948351796,
    "parts": [
     "WNG-001"
    ]
   },
   {
    "id": "CL-A-TW-FRESH-GATE",
-   "title": "Hover T/W fresh at the 1.47 kg gate (0.90 cap)",
-   "value": 3.4707516142866486,
+   "title": "Hover T/W fresh at the 1.47 kg gate (spin cap)",
+   "value": 3.105232424021187,
    "unit": "-",
    "limit": {
     "op": ">=",
@@ -6308,8 +6332,8 @@ window.VIEWER_DATA = {
     "resolved": 2.0
    },
    "status": "UNVERIFIED",
-   "how": "Bench thrust stand (M1): fresh >= 780 gf and sag >= 624 gf per motor with the 0.90 cap (bench_analysis.py); model uses APC static data x 0.93 derate (a guess until M1).",
-   "margin": 0.7353758071433243,
+   "how": "Bench thrust stand (M1): per-motor thrust at the 0.94 spin cap on a fresh and a sagged pack (bench_analysis.py); model uses APC static data x 0.93 derate (a guess until M1).",
+   "margin": 0.5526162120105935,
    "parts": [
     "PRP-001-UR",
     "PRP-001-UL",
@@ -6323,8 +6347,8 @@ window.VIEWER_DATA = {
   },
   {
    "id": "CL-A-TW-SAG-GATE",
-   "title": "Hover T/W sagged pack at the 1.47 kg gate (0.90 cap)",
-   "value": 2.753416768359602,
+   "title": "Hover T/W sagged pack at the 1.47 kg gate (spin cap)",
+   "value": 2.463135584003131,
    "unit": "-",
    "limit": {
     "op": ">=",
@@ -6332,8 +6356,8 @@ window.VIEWER_DATA = {
     "resolved": 1.6
    },
    "status": "UNVERIFIED",
-   "how": "Bench thrust stand (M1): fresh >= 780 gf and sag >= 624 gf per motor with the 0.90 cap (bench_analysis.py); model uses APC static data x 0.93 derate (a guess until M1).",
-   "margin": 0.7208854802247511,
+   "how": "Bench thrust stand (M1): per-motor thrust at the 0.94 spin cap on a fresh and a sagged pack (bench_analysis.py); model uses APC static data x 0.93 derate (a guess until M1).",
+   "margin": 0.5394597400019568,
    "parts": [
     "PRP-001-UR",
     "PRP-001-UL",
@@ -6344,8 +6368,8 @@ window.VIEWER_DATA = {
   },
   {
    "id": "CL-A-TW-FRESH-PRED",
-   "title": "Hover T/W fresh at the predicted mass (0.90 cap)",
-   "value": 2.7128640426382087,
+   "title": "Hover T/W fresh at the predicted mass (spin cap)",
+   "value": 2.377577570950491,
    "unit": "-",
    "limit": {
     "op": ">=",
@@ -6353,8 +6377,8 @@ window.VIEWER_DATA = {
     "resolved": 2.0
    },
    "status": "UNVERIFIED",
-   "how": "Bench thrust stand (M1): fresh >= 780 gf and sag >= 624 gf per motor with the 0.90 cap (bench_analysis.py); model uses APC static data x 0.93 derate (a guess until M1).",
-   "margin": 0.35643202131910434,
+   "how": "Bench thrust stand (M1): per-motor thrust at the 0.94 spin cap on a fresh and a sagged pack (bench_analysis.py); model uses APC static data x 0.93 derate (a guess until M1).",
+   "margin": 0.18878878547524547,
    "parts": [
     "PRP-001-UR",
     "PRP-001-UL",
@@ -6364,8 +6388,8 @@ window.VIEWER_DATA = {
   },
   {
    "id": "CL-A-TW-SAG-PRED",
-   "title": "Hover T/W sagged pack at the predicted mass (0.90 cap)",
-   "value": 2.152169378682293,
+   "title": "Hover T/W sagged pack at the predicted mass (spin cap)",
+   "value": 1.8859444701894965,
    "unit": "-",
    "limit": {
     "op": ">=",
@@ -6373,8 +6397,8 @@ window.VIEWER_DATA = {
     "resolved": 1.6
    },
    "status": "UNVERIFIED",
-   "how": "Bench thrust stand (M1): fresh >= 780 gf and sag >= 624 gf per motor with the 0.90 cap (bench_analysis.py); model uses APC static data x 0.93 derate (a guess until M1).",
-   "margin": 0.345105861676433,
+   "how": "Bench thrust stand (M1): per-motor thrust at the 0.94 spin cap on a fresh and a sagged pack (bench_analysis.py); model uses APC static data x 0.93 derate (a guess until M1).",
+   "margin": 0.17871529386843527,
    "parts": [
     "PRP-001-UR",
     "PRP-001-UL",
@@ -6385,8 +6409,8 @@ window.VIEWER_DATA = {
   },
   {
    "id": "CL-A-WINDOW-PRED",
-   "title": "Transition entry window at the predicted mass (0.90 cap)",
-   "value": 12.836482800285044,
+   "title": "Transition entry window at the predicted mass (spin cap)",
+   "value": 6.296969617719961,
    "unit": "%",
    "limit": {
     "op": ">=",
@@ -6395,7 +6419,7 @@ window.VIEWER_DATA = {
    },
    "status": "UNVERIFIED",
    "how": "C3 time-domain pitch-over run at the as-weighed mass (T-A-C3-PITCHOVER); the window uses 1.33 W low and 0.80 x T/W sag high.",
-   "margin": 1.5672965600570088,
+   "margin": 0.25939392354399227,
    "parts": [
     "PRP-001-UR",
     "PRP-001-UL",
@@ -6405,8 +6429,8 @@ window.VIEWER_DATA = {
   },
   {
    "id": "CL-A-WINDOW-GATE",
-   "title": "Transition entry window at the 1.47 kg gate (0.90 cap)",
-   "value": 24.70419678595638,
+   "title": "Transition entry window at the 1.47 kg gate (spin cap)",
+   "value": 19.406357340612935,
    "unit": "%",
    "limit": {
     "op": ">=",
@@ -6415,7 +6439,7 @@ window.VIEWER_DATA = {
    },
    "status": "UNVERIFIED",
    "how": "C3 run at the as-weighed mass; MASS-GATE s8: +-5 % holds to 1.478 kg at cant 17, gate 1.47 kg.",
-   "margin": 3.940839357191276,
+   "margin": 2.881271468122587,
    "parts": [
     "PRP-001-UR",
     "PRP-001-UL",
@@ -6425,17 +6449,17 @@ window.VIEWER_DATA = {
   },
   {
    "id": "CL-A-MOTOR-I",
-   "title": "One motor at the 0.90 spin cap, winding current",
-   "value": 20.07860666666667,
+   "title": "One motor at the spin cap (Q_M_SPIN_MAX 0.94), winding current",
+   "value": 18.658148032042327,
    "unit": "A",
    "limit": {
     "op": "<=",
     "ref": "P:req.motor_rating_a",
-    "resolved": 26.8
+    "resolved": 24.94
    },
    "status": "UNVERIFIED",
-   "how": "Bench M2: one motor at duty 0.90 for 180 s, phase A <= 13 A, can <= 80 C. Without Q_M_SPIN_MAX 0.90 the same case is 14.3 A (prop_a.py).",
-   "margin": 0.2507982587064676,
+   "how": "TP-1: one motor at duty 0.94 on a fresh pack for 30 s, phase current <= 24.94 A, can <= 80 C (AM-071; the old 0.90 / 13 A MN2212 lines are history).",
+   "margin": 0.2518785873278939,
    "parts": [
     "PRP-001-UR",
     "PRP-001-UL",
@@ -6445,9 +6469,29 @@ window.VIEWER_DATA = {
    ]
   },
   {
+   "id": "CL-A-PROP-RPM",
+   "title": "One motor at the spin cap (0.94), fresh pack: prop rpm",
+   "value": 11523.692087035102,
+   "unit": "rpm",
+   "limit": {
+    "op": "<=",
+    "ref": "P:req.prop_rpm_max",
+    "resolved": 11667.0
+   },
+   "status": "UNVERIFIED",
+   "how": "TP-1: rpm at duty 0.94 on a fresh pack by audio FFT <= 11,667 (APC MR limit 105,000 / 9 in).",
+   "margin": 0.01228318444886412,
+   "parts": [
+    "PRP-002-UR",
+    "PRP-002-UL",
+    "PRP-002-LR",
+    "PRP-002-LL"
+   ]
+  },
+  {
    "id": "CL-A-ESC-I",
    "title": "ESC channel and connector current required (1.25 x uncapped peak)",
-   "value": 25.098258333333337,
+   "value": 25.63640997916614,
    "unit": "A",
    "limit": {
     "op": "<=",
@@ -6456,7 +6500,7 @@ window.VIEWER_DATA = {
    },
    "status": "UNVERIFIED",
    "how": "Compare the SpeedyBee BLS 35A Mini V2 page (35 A continuous per channel) with 1.25 x 14.3 A.",
-   "margin": 0.28290690476190467,
+   "margin": 0.26753114345239604,
    "parts": [
     "PRP-003"
    ]
@@ -6464,16 +6508,16 @@ window.VIEWER_DATA = {
   {
    "id": "CL-A-CRUISE-AVAIL",
    "title": "Cruise time to BATT_LOW at the predicted mass",
-   "value": 233.78998459499445,
+   "value": 193.72720311351242,
    "unit": "s",
    "limit": {
     "op": ">=",
     "ref": "CL-A-CRUISE-NEED",
-    "resolved": 204.55636934924914
+    "resolved": 201.57756293265368
    },
    "status": "UNVERIFIED",
-   "how": "Log a full-mission flight with power module (F06): BATT_LOW remaining >= 644 mAh of 2300 at the end; MISSION.md s4 energy table; power constants are EST (eta_p 0.26 x 0.76).",
-   "margin": 0.1429122707777108,
+   "how": "AM-075 / D-263: carried as a FAIL decided in flight: TP-1 bench derate (the model uses 0.93 EST), then a logged full-mission flight (FC current sensor, D-262): cruise to BATT_LOW >= 201.6 s on the 300 m reference lap (the flown 150 m course needs about 143 s); BATT_LOW at 790 mAh left of 2800; MISSION.md s4 energy table; power constants are EST (eta_p 0.26 x 0.76).",
+   "margin": -0.03894461122026779,
    "parts": [
     "PWR-001",
     "PRP-003"
@@ -6487,11 +6531,28 @@ window.VIEWER_DATA = {
    "limit": {
     "op": "<=",
     "ref": "P:mission.cruise_ms",
-    "resolved": 17.0
+    "resolved": 18.0
    },
    "status": "UNVERIFIED",
    "how": "Measured stall on the first cruise sorties (T-A-FIRST-CRUISE) replaces CLmax 0.75; 12.07 m/s stall, 15.69 m/s at 1.3 Vs at 1.47 kg (12.19 / 15.85 at 1.50 kg, MISSION s1).",
-   "margin": 0.07720849330322277,
+   "margin": 0.1284746881197104,
+   "parts": [
+    "WNG-001"
+   ]
+  },
+  {
+   "id": "CL-A-STALL-PRED",
+   "title": "1.3 x clean stall speed at the predicted take-off mass",
+   "value": 17.92801548364604,
+   "unit": "m/s",
+   "limit": {
+    "op": "<=",
+    "ref": "P:mission.cruise_ms",
+    "resolved": 18.0
+   },
+   "status": "UNVERIFIED",
+   "how": "FAIL on the estimate (AM-011: physics checks apply at the predicted mass). Gated by TP-11 (TEST-PLAN-O4B): the measured stall (T-A-FIRST-CRUISE) must give CLmax >= 0.81 at this mass; D-255: cruise raised to 18 m/s for the elevon trim (T-101), so 17.74 m/s now passes with 0.26 m/s (1.4 %) on CLmax 0.75 EST; the measured stall (TP-11, CLmax >= 0.81 at this mass for a 17 m/s basis) still decides it (A-P6).",
+   "margin": 0.003999139797442276,
    "parts": [
     "WNG-001"
    ]
@@ -6521,7 +6582,7 @@ window.VIEWER_DATA = {
   {
    "id": "CL-A-WIND-LEAN",
    "title": "Belly-on hover lean at 5 m/s (SITL max)",
-   "value": 31.5,
+   "value": 28.2,
    "unit": "deg",
    "limit": {
     "op": "<=",
@@ -6530,15 +6591,15 @@ window.VIEWER_DATA = {
    },
    "status": "CHECKED",
    "how": "Tethered hover with the wing edge into the wind (M9); the heading rule keeps the belly out of the wind above 3 m/s.",
-   "margin": 0.2125,
+   "margin": 0.29500000000000004,
    "parts": [
     "WNG-001"
    ]
   },
   {
    "id": "CL-A-WIND-OUTPUT",
-   "title": "Longest time any motor is at or above 0.85 output, 4 m/s turbulence hover (SITL, 1.47 kg gate, worst pack)",
-   "value": 0.2,
+   "title": "Longest time any motor is at or above 0.85 output, 4 m/s turbulence hover (SITL, 1.881 kg predicted, X2216, worst pack; D-258)",
+   "value": 0.0,
    "unit": "s",
    "limit": {
     "op": "<=",
@@ -6547,7 +6608,7 @@ window.VIEWER_DATA = {
    },
    "status": "CHECKED",
    "how": "Log motor outputs in the tethered turbulence hover (M9) at <= 4 m/s mean: no motor above 0.85 for more than 0.5 s, none at the 0.90 cap.",
-   "margin": 0.6,
+   "margin": 1.0,
    "parts": [
     "PRP-001-UR",
     "PRP-001-UL",
@@ -6557,7 +6618,7 @@ window.VIEWER_DATA = {
   },
   {
    "id": "CL-A-WIND-CAP",
-   "title": "Time any motor is at the 0.90 spin cap, 4 m/s turbulence hover (SITL, 1.47 kg gate, worst pack)",
+   "title": "Time any motor is at full output (the 0.90 cap line), 4 m/s turbulence hover (SITL, 1.881 kg, X2216, worst pack; D-258)",
    "value": 0.0,
    "unit": "s",
    "limit": {
@@ -6573,6 +6634,25 @@ window.VIEWER_DATA = {
     "PRP-001-UL",
     "PRP-001-LR",
     "PRP-001-LL"
+   ]
+  },
+  {
+   "id": "CL-A-CNBETA",
+   "title": "Directional stability Cn_beta in cruise (18 m/s, flying CG 26.87 mm; fins + wing + propeller estimate)",
+   "value": 0.204,
+   "unit": "1/rad",
+   "limit": {
+    "op": ">=",
+    "ref": "P:req.cn_beta_min",
+    "resolved": 0.03
+   },
+   "status": "UNVERIFIED",
+   "how": "First cruise sorties: rudderless sideslip is not commanded on a flying wing; read the yaw response to the TP-19 roll doublets (Dutch roll period about 0.67 s, damping 0.15 EST) from the IMU log.",
+   "margin": 5.8,
+   "parts": [
+    "FIN-001-R",
+    "FIN-001-L",
+    "WNG-001"
    ]
   },
   {
@@ -6605,11 +6685,11 @@ window.VIEWER_DATA = {
    "limit": {
     "op": ">=",
     "ref": "P:req.roll_min_degs",
-    "resolved": 90.0
+    "resolved": 44.8
    },
    "status": "CHECKED",
    "how": "Measure the roll rate on the first cruise (M8 extended); the surface is at its 20 deg stop at the peak, +3-5 % is smaller than the EST aero error.",
-   "margin": 0.18777777777777785,
+   "margin": 1.3861607142857146,
    "parts": [
     "WNG-006-R",
     "WNG-006-L"
@@ -6623,11 +6703,11 @@ window.VIEWER_DATA = {
    "limit": {
     "op": ">=",
     "ref": "P:req.roll_min_degs",
-    "resolved": 90.0
+    "resolved": 44.8
    },
    "status": "CHECKED",
    "how": "Measure the roll rate on the first cruise (T-A-FIRST-CRUISE).",
-   "margin": 0.18222222222222229,
+   "margin": 1.3750000000000002,
    "parts": [
     "WNG-006-R",
     "WNG-006-L"
@@ -6636,7 +6716,7 @@ window.VIEWER_DATA = {
   {
    "id": "CL-A-PITCH-USE",
    "title": "Elevon pitch use in transition (share of the 15 deg basis; the 0.60 line is 9 deg)",
-   "value": 0.79,
+   "value": 0.58,
    "unit": "-",
    "limit": {
     "op": "<=",
@@ -6644,8 +6724,8 @@ window.VIEWER_DATA = {
     "resolved": 0.6
    },
    "status": "UNVERIFIED",
-   "how": "D-245: the standing line is 0.60 of 15 deg (SITL-FLIGHT.md l.25), 0.69 (Z5) to 0.79 (T-074) in AR-015, so FAIL, open (AR-010 item 5). Fix path is the ladder from rung 1 (controls: lower the entry pitch-rate demand), then a SITL rerun; a 20 deg basis is not used (no A-specific roll / gust reserve derivation; review round 10 98-4). First transition flight logs the elevon commands.",
-   "margin": -0.31666666666666676,
+   "how": "D-267 (T-109): at NP 47 mm EST the pack flies at its new 29 mm aft stop (flying CG 26.87 mm) with A.param PTCH2SRV_RMAX_UP 26, PTCH2SRV_TCONST 0.8, PTCH2SRV_RLL 0.6 and Q_TAILSIT_RAT_FW 10; worst transition 0.58 (T074 x3, Z5 x2), cruise gust RQ4 0 s at the 20 deg stop. Margin 0.02 is inside the SITL repeat scatter (about 0.03) and the NP is an estimate (band 44-51): TP-11 measures the trim gradient on the first cruise and the D-267 NP plan sets ballast or a flight restriction if the NP is aft of 47. First transition flight logs the elevon commands.",
+   "margin": 0.03333333333333337,
    "parts": [
     "WNG-006-R",
     "WNG-006-L"
@@ -6654,7 +6734,7 @@ window.VIEWER_DATA = {
   {
    "id": "CL-A-FLUTTER-ELEVON-NOM",
    "title": "Elevon flutter onset with the hinge damper, nominal 25 C (lowest of kd / nom / hi)",
-   "value": 41.0,
+   "value": 39.5,
    "unit": "m/s",
    "limit": {
     "op": ">=",
@@ -6663,7 +6743,7 @@ window.VIEWER_DATA = {
    },
    "status": "UNVERIFIED",
    "how": "E1 coupon (FIXES2 s8): ring-down damping c >= 7.1e-4 N m s/rad at 25 C, c(50 C) >= 4.0e-4; the model holds for every K from 0.01 to 20 N m/rad, so free play does not matter while the damper is filled and sealed (O-rings BOM R13, fill checked every preflight).",
-   "margin": 0.42361111111111127,
+   "margin": 0.3715277777777779,
    "parts": [
     "WNG-006-R",
     "WNG-006-L",
@@ -6678,7 +6758,7 @@ window.VIEWER_DATA = {
   {
    "id": "CL-A-FLUTTER-ELEVON-HOT",
    "title": "Elevon flutter onset with the hinge damper, hot 50 C (lowest of kd / nom / hi)",
-   "value": 37.5,
+   "value": 35.5,
    "unit": "m/s",
    "limit": {
     "op": ">=",
@@ -6687,7 +6767,7 @@ window.VIEWER_DATA = {
    },
    "status": "UNVERIFIED",
    "how": "E1 coupon (FIXES2 s8): ring-down damping c >= 7.1e-4 N m s/rad at 25 C, c(50 C) >= 4.0e-4; the model holds for every K from 0.01 to 20 N m/rad, so free play does not matter while the damper is filled and sealed (O-rings BOM R13, fill checked every preflight).",
-   "margin": 0.3020833333333335,
+   "margin": 0.232638888888889,
    "parts": [
     "WNG-006-R",
     "WNG-006-L",
@@ -6702,7 +6782,7 @@ window.VIEWER_DATA = {
   {
    "id": "CL-A-FLUTTER-ELEVON-COLD",
    "title": "Elevon flutter onset with the hinge damper, cold 0 C (lowest of kd / nom / hi)",
-   "value": 44.0,
+   "value": 43.0,
    "unit": "m/s",
    "limit": {
     "op": ">=",
@@ -6711,7 +6791,7 @@ window.VIEWER_DATA = {
    },
    "status": "UNVERIFIED",
    "how": "E1 coupon (FIXES2 s8): ring-down damping c >= 7.1e-4 N m s/rad at 25 C, c(50 C) >= 4.0e-4; the model holds for every K from 0.01 to 20 N m/rad, so free play does not matter while the damper is filled and sealed (O-rings BOM R13, fill checked every preflight).",
-   "margin": 0.5277777777777779,
+   "margin": 0.4930555555555557,
    "parts": [
     "WNG-006-R",
     "WNG-006-L",
@@ -6726,7 +6806,7 @@ window.VIEWER_DATA = {
   {
    "id": "CL-A-FLUTTER-HALF",
    "title": "Elevon flutter onset with a half-filled (leaking) damper, kd corner",
-   "value": 31.5,
+   "value": 29.5,
    "unit": "m/s",
    "limit": null,
    "status": "UNVERIFIED",
@@ -6746,7 +6826,7 @@ window.VIEWER_DATA = {
   {
    "id": "CL-A-FLUTTER-WING",
    "title": "Wing bending-torsion flutter speed, lowest case (fins off, kd corner)",
-   "value": 33.7,
+   "value": 34.1,
    "unit": "m/s",
    "limit": {
     "op": ">=",
@@ -6755,7 +6835,7 @@ window.VIEWER_DATA = {
    },
    "status": "CHECKED",
    "how": "Tap / ground-vibration test with the fin on one tip (12 Hz and 44 Hz modes); FLUTTER.md open item 3.",
-   "margin": 0.1701388888888891,
+   "margin": 0.18402777777777796,
    "parts": [
     "WNG-001",
     "WNG-002",
@@ -6819,7 +6899,7 @@ window.VIEWER_DATA = {
   {
    "id": "CL-A-MS-SPAR",
    "title": "Spar 12x10 root bending, MS at 1.5 x n 3.4",
-   "value": 2.73,
+   "value": 1.98,
    "unit": "-",
    "limit": {
     "op": ">=",
@@ -6828,15 +6908,15 @@ window.VIEWER_DATA = {
    },
    "status": "CHECKED",
    "how": "Re-run qp/A/structures/iter2_run.py or arm_cup_checks.py (1.5 x limit, CF corner values kd / nom / hi); coupon test of the thinnest bond and of the motor cup before the wing is cut.",
-   "margin": 2.73,
+   "margin": 1.98,
    "parts": [
     "WNG-002"
    ]
   },
   {
    "id": "CL-A-MS-BOND",
-   "title": "Rib saddle on the spar (thinnest bond), MS",
-   "value": 0.34,
+   "title": "Fin node FIN-005 / FIN-009 bonds and straps (N1-N6), MS",
+   "value": 0.11,
    "unit": "-",
    "limit": {
     "op": ">=",
@@ -6845,7 +6925,7 @@ window.VIEWER_DATA = {
    },
    "status": "UNVERIFIED",
    "how": "Re-run qp/A/structures/iter2_run.py or arm_cup_checks.py (1.5 x limit, CF corner values kd / nom / hi); coupon test of the thinnest bond and of the motor cup before the wing is cut.",
-   "margin": 0.34,
+   "margin": 0.11,
    "parts": [
     "FIN-005-R",
     "FIN-005-L",
@@ -6855,7 +6935,7 @@ window.VIEWER_DATA = {
   {
    "id": "CL-A-MS-ARM",
    "title": "Motor arm 12x10 under a 30 N prop strike, MS",
-   "value": 1.41,
+   "value": 0.82,
    "unit": "-",
    "limit": {
     "op": ">=",
@@ -6864,29 +6944,10 @@ window.VIEWER_DATA = {
    },
    "status": "UNVERIFIED",
    "how": "Re-run qp/A/structures/iter2_run.py or arm_cup_checks.py (1.5 x limit, CF corner values kd / nom / hi); coupon test of the thinnest bond and of the motor cup before the wing is cut.",
-   "margin": 1.41,
+   "margin": 0.82,
    "parts": [
     "CGE-002-A",
     "CGE-002-B"
-   ]
-  },
-  {
-   "id": "CL-A-MS-ARM-SOCKET",
-   "title": "Motor arm in its socket, strike couple, MS",
-   "value": 0.48,
-   "unit": "-",
-   "limit": {
-    "op": ">=",
-    "ref": "P:req.ms_min",
-    "resolved": 0.0
-   },
-   "status": "UNVERIFIED",
-   "how": "Re-run qp/A/structures/iter2_run.py or arm_cup_checks.py (1.5 x limit, CF corner values kd / nom / hi); coupon test of the thinnest bond and of the motor cup before the wing is cut.",
-   "margin": 0.48,
-   "parts": [
-    "CGE-002-A",
-    "CGE-002-B",
-    "CGE-001"
    ]
   },
   {
@@ -7046,17 +7107,17 @@ window.VIEWER_DATA = {
   },
   {
    "id": "CL-A-MS-RIB",
-   "title": "Fin rib 14x12 torsion under one foot load, MS",
-   "value": 0.6,
+   "title": "Fin rib 25x23 under the landing foot loads (R1, R2), MS",
+   "value": 0.06,
    "unit": "-",
    "limit": {
     "op": ">=",
     "ref": "P:req.ms_min",
     "resolved": 0.0
    },
-   "status": "CHECKED",
+   "status": "UNVERIFIED",
    "how": "Re-run qp/A/structures/iter2_run.py or arm_cup_checks.py (1.5 x limit, CF corner values kd / nom / hi); coupon test of the thinnest bond and of the motor cup before the wing is cut.",
-   "margin": 0.6,
+   "margin": 0.06,
    "parts": [
     "FIN-002-R",
     "FIN-002-L"
@@ -7065,16 +7126,16 @@ window.VIEWER_DATA = {
   {
    "id": "CL-A-MS-FIN",
    "title": "Fin tube 16x14 in-plane bending at the foot load, MS",
-   "value": 3.44,
+   "value": 2.06,
    "unit": "-",
    "limit": {
     "op": ">=",
     "ref": "P:req.ms_min",
     "resolved": 0.0
    },
-   "status": "CHECKED",
+   "status": "UNVERIFIED",
    "how": "Re-run qp/A/structures/iter2_run.py or arm_cup_checks.py (1.5 x limit, CF corner values kd / nom / hi); coupon test of the thinnest bond and of the motor cup before the wing is cut.",
-   "margin": 3.44,
+   "margin": 2.06,
    "parts": [
     "FIN-001-R",
     "FIN-001-L"
@@ -7083,7 +7144,7 @@ window.VIEWER_DATA = {
   {
    "id": "CL-A-MS-PACK-CRASH",
    "title": "Bridge under pack + hub at the 12 g crash, MS (pack retention)",
-   "value": 2.87,
+   "value": 5.24,
    "unit": "-",
    "limit": {
     "op": ">=",
@@ -7092,7 +7153,7 @@ window.VIEWER_DATA = {
    },
    "status": "CHECKED",
    "how": "Re-run qp/A/structures/iter2_run.py or arm_cup_checks.py (1.5 x limit, CF corner values kd / nom / hi); coupon test of the thinnest bond and of the motor cup before the wing is cut.",
-   "margin": 2.87,
+   "margin": 5.24,
    "parts": [
     "CGE-004",
     "CGE-008",
@@ -7140,7 +7201,7 @@ window.VIEWER_DATA = {
   {
    "id": "CL-A-LANDING-STROKE",
    "title": "Landing crush stroke at 1.2 m/s on the fin-tip feet",
-   "value": 17.2,
+   "value": 17.55,
    "unit": "mm",
    "limit": {
     "op": "<=",
@@ -7149,7 +7210,7 @@ window.VIEWER_DATA = {
    },
    "status": "CHECKED",
    "how": "TP-3 drop test of the feet at 1.2 m/s on the built aircraft, with the foam plateau and damping measured; 20 mm available. PASS (17.2 mm) holds only inside the accepted foam region Fp 37.5-39.0 N and zeta 0.02-0.05 (AR-016, D-243); outside it the stroke bottoms (20.2-20.6 mm, FAIL).",
-   "margin": 0.14000000000000004,
+   "margin": 0.12249999999999997,
    "parts": [
     "GER-001-UR",
     "GER-001-UL",
@@ -7336,7 +7397,7 @@ window.VIEWER_DATA = {
   {
    "id": "CL-A-VIB-GM",
    "title": "Rate-loop gain margin, minimum over axes and corners (nominal modes)",
-   "value": 1.13,
+   "value": 1.1,
    "unit": "-",
    "limit": {
     "op": ">=",
@@ -7345,7 +7406,7 @@ window.VIEWER_DATA = {
    },
    "status": "UNVERIFIED",
    "how": "T-092 (D-239 proposed): the design now has the FC hard-mounted 75 mm off the wing centre along the spar (-y side); the beam-FE model with the IMU there gives pitch GM 2.52-4.00 (modes x1.0 / 0.8 / 1.2, all 24 bound groups x kd / nom / hi, T091_report.md s0, s2), but this claim still evaluates the FC-at-centre model (P:sim.gm_nominal) and stays FAIL: the FC benefit is credited only after T-A-TAP / the tether hover confirm the 27-30 Hz mode shape (D-239). T-089 (D-237 proposed): FAILS on the rebuilt model (pitch 1.13-1.36, roll 2.68-2.81, yaw 2.44-2.48; limit 2.0, D-191 method unchanged). The pitch loop at P 0.12 / D 0.0012 / FLTD 60 has too little margin against the first symmetric wing-flap / cage mode (26.7-29.6 Hz at kd / nom / hi, pitch gain 0.23-0.25 of the rigid gain; the limiting closed-loop pole is at 27-33 Hz, T089_report.md s2) with the X2216 thrust (TFULL 14.17 N per motor) and the heavier 1.88 kg airframe; the 94-109 Hz mode is not the limit. Re-run with the built-cage tap-test frequencies (T-A-TAP) and, if the built mode is as modelled, re-tune the pitch rate gains or add a notch before flight (T089_report.md s2, illustrative sensitivities only); hard-mounted FC.",
-   "margin": -0.43500000000000005,
+   "margin": -0.44999999999999996,
    "parts": [
     "AVN-002",
     "CGE-004",
@@ -7355,7 +7416,7 @@ window.VIEWER_DATA = {
   {
    "id": "CL-A-HORN-RIB-FOAM-HOLD",
    "title": "Horn rib face shear in the elevon foam at 1.5 x VD hold (x 2.156), beam-on-foundation FE, worst foam case",
-   "value": 431.8,
+   "value": 446.6,
    "unit": "kPa",
    "limit": {
     "op": "<=",
@@ -7364,7 +7425,7 @@ window.VIEWER_DATA = {
    },
    "status": "UNVERIFIED",
    "how": "NOT SHOWN BY ANALYSIS; superseded by the test claims CL-A-HORN-RIB-COUPON, CL-A-HORN-STALL-STEP, CL-A-ELEVON-TORSION-COUPON and CL-A-HORN-STALL-BENCH (test node T-A-HORN-RIB) once those tests have run and pass (route to A-P13, review r3 M-1). Gate: E1 horn-rib coupon, a 100 mm span of tape-skinned elevon with the printed horn bonded in its slot, both ends clamped 50 mm either side of the rib; pull the horn hole along the chord with 2.156 x 17.05 = 36.8 N for 30 s (pass: no crack, no slip, < 0.5 deg set; local result only: in flight the elevon continues ~160 mm outboard), then the 51 N stall step (pass: no crack, hole elongation <= 0.1 mm). Bench stall test on the aircraft (BUILD D5b): endpoints set to +-20 deg, then drive one servo into the stop for 5 s and inspect horn, rib, elevon and stop. Fallback if these fail: a spanwise CF torsion tube along the hinge line (trade table D-212 rev 3, row J).",
-   "margin": -4.032634032634033,
+   "margin": -4.205128205128205,
    "parts": [
     "MEC-003-R",
     "MEC-003-L",
@@ -7377,7 +7438,7 @@ window.VIEWER_DATA = {
   {
    "id": "CL-A-HORN-RIB-FOAM-STALL",
    "title": "Horn rib face shear in the foam at the 51 N servo stall force (x 1.4375)",
-   "value": 860.9,
+   "value": 954.1,
    "unit": "kPa",
    "limit": {
     "op": "<=",
@@ -7386,7 +7447,7 @@ window.VIEWER_DATA = {
    },
    "status": "UNVERIFIED",
    "how": "NOT SHOWN BY ANALYSIS; superseded by the test claims CL-A-HORN-RIB-COUPON, CL-A-HORN-STALL-STEP, CL-A-ELEVON-TORSION-COUPON and CL-A-HORN-STALL-BENCH (test node T-A-HORN-RIB) once those tests have run and pass (route to A-P13, review r3 M-1). Gate: E1 horn-rib coupon, a 100 mm span of tape-skinned elevon with the printed horn bonded in its slot, both ends clamped 50 mm either side of the rib; pull the horn hole along the chord with 2.156 x 17.05 = 36.8 N for 30 s (pass: no crack, no slip, < 0.5 deg set; local result only: in flight the elevon continues ~160 mm outboard), then the 51 N stall step (pass: no crack, hole elongation <= 0.1 mm). Bench stall test on the aircraft (BUILD D5b): endpoints set to +-20 deg, then drive one servo into the stop for 5 s and inspect horn, rib, elevon and stop. Fallback if these fail: a spanwise CF torsion tube along the hinge line (trade table D-212 rev 3, row J).",
-   "margin": -9.033799533799534,
+   "margin": -10.12004662004662,
    "parts": [
     "MEC-003-R",
     "MEC-003-L",
@@ -7399,7 +7460,7 @@ window.VIEWER_DATA = {
   {
    "id": "CL-A-ELEVON-TORSION-FOAM",
    "title": "Elevon torsion beside the horn, foam only (tape skin not credited), 1.5 x VD hold (x 2.156)",
-   "value": 504.3,
+   "value": 521.5,
    "unit": "kPa",
    "limit": {
     "op": "<=",
@@ -7408,7 +7469,7 @@ window.VIEWER_DATA = {
    },
    "status": "UNVERIFIED",
    "how": "NOT SHOWN BY ANALYSIS; superseded by the test claims CL-A-HORN-RIB-COUPON, CL-A-HORN-STALL-STEP, CL-A-ELEVON-TORSION-COUPON and CL-A-HORN-STALL-BENCH (test node T-A-HORN-RIB) once those tests have run and pass (route to A-P13, review r3 M-1). Gate: E1 horn-rib coupon, a 100 mm span of tape-skinned elevon with the printed horn bonded in its slot, both ends clamped 50 mm either side of the rib; pull the horn hole along the chord with 2.156 x 17.05 = 36.8 N for 30 s (pass: no crack, no slip, < 0.5 deg set; local result only: in flight the elevon continues ~160 mm outboard), then the 51 N stall step (pass: no crack, hole elongation <= 0.1 mm). Bench stall test on the aircraft (BUILD D5b): endpoints set to +-20 deg, then drive one servo into the stop for 5 s and inspect horn, rib, elevon and stop. Fallback if these fail: a spanwise CF torsion tube along the hinge line (trade table D-212 rev 3, row J).",
-   "margin": -4.8776223776223775,
+   "margin": -5.078088578088578,
    "parts": [
     "MEC-003-R",
     "MEC-003-L",
@@ -7421,7 +7482,7 @@ window.VIEWER_DATA = {
   {
    "id": "CL-A-HORN-BLADE-HOLD",
    "title": "Printed horn blade bending at 1.5 x VD hold (x 2.156), printed lying flat (in-layer)",
-   "value": 3.32,
+   "value": 3.4,
    "unit": "MPa",
    "limit": {
     "op": "<=",
@@ -7430,7 +7491,7 @@ window.VIEWER_DATA = {
    },
    "status": "UNVERIFIED",
    "how": "NOT SHOWN BY ANALYSIS; superseded by the test claims CL-A-HORN-RIB-COUPON, CL-A-HORN-STALL-STEP, CL-A-ELEVON-TORSION-COUPON and CL-A-HORN-STALL-BENCH (test node T-A-HORN-RIB) once those tests have run and pass (route to A-P13, review r3 M-1). Gate: E1 horn-rib coupon, a 100 mm span of tape-skinned elevon with the printed horn bonded in its slot, both ends clamped 50 mm either side of the rib; pull the horn hole along the chord with 2.156 x 17.05 = 36.8 N for 30 s (pass: no crack, no slip, < 0.5 deg set; local result only: in flight the elevon continues ~160 mm outboard), then the 51 N stall step (pass: no crack, hole elongation <= 0.1 mm). Bench stall test on the aircraft (BUILD D5b): endpoints set to +-20 deg, then drive one servo into the stop for 5 s and inspect horn, rib, elevon and stop. Fallback if these fail: a spanwise CF torsion tube along the hinge line (trade table D-212 rev 3, row J).",
-   "margin": 0.834,
+   "margin": 0.8300000000000001,
    "parts": [
     "MEC-003-R",
     "MEC-003-L",
@@ -7443,7 +7504,7 @@ window.VIEWER_DATA = {
   {
    "id": "CL-A-HORN-BLADE-STALL",
    "title": "Printed horn blade bending at the 51 N stall force (x 1.4375)",
-   "value": 6.62,
+   "value": 7.27,
    "unit": "MPa",
    "limit": {
     "op": "<=",
@@ -7452,7 +7513,7 @@ window.VIEWER_DATA = {
    },
    "status": "UNVERIFIED",
    "how": "NOT SHOWN BY ANALYSIS; superseded by the test claims CL-A-HORN-RIB-COUPON, CL-A-HORN-STALL-STEP, CL-A-ELEVON-TORSION-COUPON and CL-A-HORN-STALL-BENCH (test node T-A-HORN-RIB) once those tests have run and pass (route to A-P13, review r3 M-1). Gate: E1 horn-rib coupon, a 100 mm span of tape-skinned elevon with the printed horn bonded in its slot, both ends clamped 50 mm either side of the rib; pull the horn hole along the chord with 2.156 x 17.05 = 36.8 N for 30 s (pass: no crack, no slip, < 0.5 deg set; local result only: in flight the elevon continues ~160 mm outboard), then the 51 N stall step (pass: no crack, hole elongation <= 0.1 mm). Bench stall test on the aircraft (BUILD D5b): endpoints set to +-20 deg, then drive one servo into the stop for 5 s and inspect horn, rib, elevon and stop. Fallback if these fail: a spanwise CF torsion tube along the hinge line (trade table D-212 rev 3, row J).",
-   "margin": 0.6689999999999999,
+   "margin": 0.6365000000000001,
    "parts": [
     "MEC-003-R",
     "MEC-003-L",
@@ -7465,7 +7526,7 @@ window.VIEWER_DATA = {
   {
    "id": "CL-A-HORN-BEARING-HOLD",
    "title": "Clevis pin bearing in the 2 mm horn at 1.5 x VD hold (x 2.156)",
-   "value": 18.39,
+   "value": 19.02,
    "unit": "MPa",
    "limit": {
     "op": "<=",
@@ -7474,7 +7535,7 @@ window.VIEWER_DATA = {
    },
    "status": "UNVERIFIED",
    "how": "NOT SHOWN BY ANALYSIS; superseded by the test claims CL-A-HORN-RIB-COUPON, CL-A-HORN-STALL-STEP, CL-A-ELEVON-TORSION-COUPON and CL-A-HORN-STALL-BENCH (test node T-A-HORN-RIB) once those tests have run and pass (route to A-P13, review r3 M-1). Gate: E1 horn-rib coupon, a 100 mm span of tape-skinned elevon with the printed horn bonded in its slot, both ends clamped 50 mm either side of the rib; pull the horn hole along the chord with 2.156 x 17.05 = 36.8 N for 30 s (pass: no crack, no slip, < 0.5 deg set; local result only: in flight the elevon continues ~160 mm outboard), then the 51 N stall step (pass: no crack, hole elongation <= 0.1 mm). Bench stall test on the aircraft (BUILD D5b): endpoints set to +-20 deg, then drive one servo into the stop for 5 s and inspect horn, rib, elevon and stop. Fallback if these fail: a spanwise CF torsion tube along the hinge line (trade table D-212 rev 3, row J).",
-   "margin": 0.08049999999999997,
+   "margin": 0.04900000000000002,
    "parts": [
     "MEC-003-R",
     "MEC-003-L",
@@ -7487,7 +7548,7 @@ window.VIEWER_DATA = {
   {
    "id": "CL-A-HORN-BEARING-STALL",
    "title": "Clevis pin bearing in the 2 mm horn at the 51 N stall force (x 1.4375)",
-   "value": 36.65,
+   "value": 40.62,
    "unit": "MPa",
    "limit": {
     "op": "<=",
@@ -7496,7 +7557,7 @@ window.VIEWER_DATA = {
    },
    "status": "UNVERIFIED",
    "how": "NOT SHOWN BY ANALYSIS; superseded by the test claims CL-A-HORN-RIB-COUPON, CL-A-HORN-STALL-STEP, CL-A-ELEVON-TORSION-COUPON and CL-A-HORN-STALL-BENCH (test node T-A-HORN-RIB) once those tests have run and pass (route to A-P13, review r3 M-1). Gate: E1 horn-rib coupon, a 100 mm span of tape-skinned elevon with the printed horn bonded in its slot, both ends clamped 50 mm either side of the rib; pull the horn hole along the chord with 2.156 x 17.05 = 36.8 N for 30 s (pass: no crack, no slip, < 0.5 deg set; local result only: in flight the elevon continues ~160 mm outboard), then the 51 N stall step (pass: no crack, hole elongation <= 0.1 mm). Bench stall test on the aircraft (BUILD D5b): endpoints set to +-20 deg, then drive one servo into the stop for 5 s and inspect horn, rib, elevon and stop. Fallback if these fail: a spanwise CF torsion tube along the hinge line (trade table D-212 rev 3, row J).",
-   "margin": -0.8324999999999999,
+   "margin": -1.031,
    "parts": [
     "MEC-003-R",
     "MEC-003-L",
@@ -7509,7 +7570,7 @@ window.VIEWER_DATA = {
   {
    "id": "CL-A-ROD-LEG-STALL",
    "title": "Z-bend leg: yield needed at 1.5 x the 51 N stall force, rod lifted against the keeper (e 1.9 mm), vs the A228 music-wire allowable",
-   "value": 1392.0,
+   "value": 1543.0,
    "unit": "MPa",
    "limit": {
     "op": "<=",
@@ -7518,7 +7579,7 @@ window.VIEWER_DATA = {
    },
    "status": "UNVERIFIED",
    "how": "Receipt test of a formed M02 rod at 91 N (1.5 x 51 N x e_hi / e_lo = 1.9 / 1.6, rod lifted against the keeper, review r3 m-3) along the rod, 10 s, no permanent set over 0.2 mm; else A228 1.2 mm wire.",
-   "margin": 0.17142857142857143,
+   "margin": 0.08154761904761905,
    "parts": [
     "MEC-003-R",
     "MEC-003-L",
@@ -7531,7 +7592,7 @@ window.VIEWER_DATA = {
   {
    "id": "CL-A-HORN-SHEAROUT-STALL",
    "title": "Horn hole shear-out (1.65 mm ligament) at the 51 N stall force (x 1.4375); allowable PETG 20 MPa / sqrt(3) EST",
-   "value": 11.11,
+   "value": 10.42,
    "unit": "MPa",
    "limit": {
     "op": "<=",
@@ -7540,7 +7601,7 @@ window.VIEWER_DATA = {
    },
    "status": "UNVERIFIED",
    "how": "Passes by 4 % on an EST allowable (review r3 m-13), so it is no margin: the stall step of the horn-rib coupon (CL-A-HORN-STALL-STEP) and the bench stall test decide it.",
-   "margin": 0.0380952380952382,
+   "margin": 0.0978354978354979,
    "parts": [
     "MEC-003-R",
     "MEC-003-L",
@@ -7553,7 +7614,7 @@ window.VIEWER_DATA = {
   {
    "id": "CL-A-KEEPER-BRIDGE-STALL",
    "title": "Keeper bridge (MEC-008) bending at the 51 N stall force (x 1.4375), rod lifted against the keeper; allowable PETG 20 MPa EST",
-   "value": 19.48,
+   "value": 13.82,
    "unit": "MPa",
    "limit": {
     "op": "<=",
@@ -7562,7 +7623,7 @@ window.VIEWER_DATA = {
    },
    "status": "UNVERIFIED",
    "how": "Passes by 3 % on an EST allowable (19.5 vs 20 MPa; 9.8 MPa at hold), so it is no margin. Creep and preload loss are '-' (not analysed): retorque and inspect the keeper screw at BUILD D2a, D5b and every preflight; the bench stall test (CL-A-HORN-STALL-BENCH) loads it too, inspect the keeper for a crack afterwards (review r3 m-4).",
-   "margin": 0.025999999999999978,
+   "margin": 0.309,
    "parts": [
     "MEC-008-R",
     "MEC-008-L",
@@ -7573,7 +7634,7 @@ window.VIEWER_DATA = {
   {
    "id": "CL-A-SERVO-SPEED",
    "title": "Elevon servo speed margin: loaded rate over the 152 deg/s of the +-11 deg, 2.2 Hz roll sinusoid (AR-005, 6.0 V pair)",
-   "value": 1.521,
+   "value": 1.482,
    "unit": "-",
    "limit": {
     "op": ">=",
@@ -7582,7 +7643,7 @@ window.VIEWER_DATA = {
    },
    "status": "UNVERIFIED",
    "how": "Hand calculation (AR-005): linear torque-speed line, gearing 0.909-0.928 from the solved linkage, end-point load. Required rates are EST; 7.2 V speed is not published so the 6 V no-load speed is used. Bench ramp of the built rail at BUILD D5b closes it. The full-throw sinusoid R3 (0.84) is not a required case.",
-   "margin": 0.5209999999999999,
+   "margin": 0.482,
    "parts": [
     "MEC-001-R",
     "MEC-001-L",
@@ -7661,7 +7722,7 @@ window.VIEWER_DATA = {
     "resolved": 0.1
    },
    "status": "PROPOSED",
-   "how": "BUILD D5b: endpoints temporarily set past the stop, servo at 7.2 V driven into the +21 deg stop (smallest arm lever, 51 N) for 5 s, each elevon. Value = hole elongation (1.2 mm pin gauge), pass <= 0.1 mm with no crack in horn, rib, slot tape or stop, and trailing-edge set < 0.5 deg. Then the endpoints go back to +-20 deg.",
+   "how": "BUILD D5b: endpoints temporarily set past the stop, servo at 8 V driven into the +21 deg stop (smallest arm lever, 51 N) for 5 s, each elevon. Value = hole elongation (1.2 mm pin gauge), pass <= 0.1 mm with no crack in horn, rib, slot tape or stop, and trailing-edge set < 0.5 deg. Then the endpoints go back to +-20 deg.",
    "margin": null,
    "parts": [
     "MEC-004-R",
@@ -7699,7 +7760,7 @@ window.VIEWER_DATA = {
   {
    "id": "CL-A-VIB-GM-SHIFT",
    "title": "Rate-loop gain margin with the cage modes shifted +-20 %",
-   "value": 1.05,
+   "value": 1.02,
    "unit": "-",
    "limit": {
     "op": ">=",
@@ -7708,7 +7769,7 @@ window.VIEWER_DATA = {
    },
    "status": "UNVERIFIED",
    "how": "T-092 (D-239 proposed): the design now has the FC hard-mounted 75 mm off the wing centre along the spar (-y side); the beam-FE model with the IMU there gives pitch GM 2.52-4.00 (modes x1.0 / 0.8 / 1.2, all 24 bound groups x kd / nom / hi, T091_report.md s0, s2), but this claim still evaluates the FC-at-centre model (P:sim.gm_nominal) and stays FAIL: the FC benefit is credited only after T-A-TAP / the tether hover confirm the 27-30 Hz mode shape (D-239). T-089 (D-237 proposed): FAILS on the rebuilt model with the modes shifted -20 % and +20 % (min 1.05, pitch +20 %); the 9-17 Hz / 21-43 Hz window of iter3_run.md belonged to the iteration-2 cage and is superseded. Tap test of the built cage (T-A-TAP) gives the real frequencies; re-tune the rate loop if the built mode is in the modelled range (T089_report.md s2).",
-   "margin": -0.475,
+   "margin": -0.49,
    "parts": [
     "AVN-002",
     "CGE-004",
@@ -7717,8 +7778,8 @@ window.VIEWER_DATA = {
   },
   {
    "id": "CL-A-SERVO-FACTOR",
-   "title": "Servo torque factor at 7.2 V, 25 C (ES3054HV)",
-   "value": 1.555947481873408,
+   "title": "Servo torque factor at 8 V, 25 C (ES3054HV)",
+   "value": 1.7244757985498727,
    "unit": "-",
    "limit": {
     "op": ">=",
@@ -7726,8 +7787,8 @@ window.VIEWER_DATA = {
     "resolved": 1.5
    },
    "status": "UNVERIFIED",
-   "how": "M12: measure the rail under two-servo load (7.2 V jumper set; at 6.0 V the factor is 1.30 and fails); E1 measures the hinge and damper torque.",
-   "margin": 0.03729832124893869,
+   "how": "M12: measure the rail under two-servo load (8 V jumper set (AM-071); at 6.0 V the factor is 1.30 and fails); E1 measures the hinge and damper torque.",
+   "margin": 0.14965053236658177,
    "parts": [
     "MEC-001-R",
     "MEC-001-L",
@@ -7739,8 +7800,8 @@ window.VIEWER_DATA = {
   },
   {
    "id": "CL-A-SERVO-COLD",
-   "title": "Servo torque factor at 7.2 V, damper at 0 C, real arm ratio",
-   "value": 1.5845556899802722,
+   "title": "Servo torque factor at 8 V, damper at 0 C, real arm ratio",
+   "value": 1.7561826286935005,
    "unit": "-",
    "limit": {
     "op": ">=",
@@ -7749,7 +7810,7 @@ window.VIEWER_DATA = {
    },
    "status": "UNVERIFIED",
    "how": "E1 step 6: ring-down at 0 C; confirm the slew + VD hinge-moment bounding case on the bench.",
-   "margin": 0.05637045998684812,
+   "margin": 0.17078841912900034,
    "parts": [
     "MEC-001-R",
     "MEC-001-L",
@@ -7762,7 +7823,7 @@ window.VIEWER_DATA = {
   {
    "id": "CL-A-SERVO-RATIO",
    "title": "Servo stall torque over the hinge moment at VD (A-P11 wording)",
-   "value": 2.6291390728476824,
+   "value": 2.913907284768212,
    "unit": "-",
    "limit": {
     "op": ">=",
@@ -7770,8 +7831,8 @@ window.VIEWER_DATA = {
     "resolved": 1.5
    },
    "status": "UNVERIFIED",
-   "how": "Bench: stall torque of the flight servo at 7.2 V.",
-   "margin": 0.7527593818984549,
+   "how": "Bench: stall torque of the flight servo at 8 V.",
+   "margin": 0.9426048565121414,
    "parts": [
     "MEC-001-R",
     "MEC-001-L",
@@ -7824,33 +7885,16 @@ window.VIEWER_DATA = {
     "HWC-001",
     "HWC-003"
    ]
-  },
-  {
-   "id": "CL-A-STALL-PRED",
-   "title": "1.3 x clean stall speed at the predicted take-off mass",
-   "value": 17.74394826463012,
-   "unit": "m/s",
-   "limit": {
-    "op": "<=",
-    "ref": "P:mission.cruise_ms",
-    "resolved": 17.0
-   },
-   "status": "UNVERIFIED",
-   "how": "FAIL on the estimate (AM-011: physics checks apply at the predicted mass). Gated by TP-11 (TEST-PLAN-O4B): the measured stall (T-A-FIRST-CRUISE) must give CLmax >= 0.81 at this mass; a cruise-speed re-derivation alone has zero margin (A-P6).",
-   "margin": -0.04376166262530118,
-   "parts": [
-    "WNG-001"
-   ]
   }
  ],
  "proofs_viewer": "../proofs/viewer/index.html?data=redesign#node={id}",
  "budget": {
-  "_note": "concept A: CAD mass gate 1.50 kg (MASS-GATE s1, build_a; weigh-in limit 1.47 kg A-P1; predicted 1.881 kg EST misses both, allowed by AM-011, physics checks govern); CG band 4.0..28.5 mm aft of the LE (forward limit / aft hard limit, MASS-GATE s5)",
-  "limit_g": 1500,
+  "_note": "concept A: weigh-in mass gate 1.47 kg (A-P1, D-190; the earlier 1.50 kg CAD gate of MASS-GATE s1 is superseded); predicted 1.920 kg EST misses it, allowed by AM-011 / D-219, physics checks govern; CG band 19.0..31.35 mm aft of the LE (A-P4, D-265; hard aft 31.75 mm), pack travel 6 mm fwd / 29 mm aft (D-267)",
+  "limit_g": 1470,
   "allocations_g": {},
   "cg_x_m": [
-   0.004,
-   0.0285
+   0.019,
+   0.03135
   ]
  },
  "warnings": []
