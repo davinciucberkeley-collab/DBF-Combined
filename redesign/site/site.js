@@ -71,11 +71,11 @@ function buildRail(name) {
 }
 
 // ---------------- router ----------------
-let current = null, lastOutside = '#aircraft', hops = 0, focusPartId = null;
+let current = null, lastOutside = '#aircraft', hops = 0, backing = false, focusPartId = null;
 function route() {
   let name = decodeURIComponent(location.hash.replace(/^#\/?/, '')) || 'aircraft', target = null;
   // #proof, #proof-overview, #proof-<node id>: the proof chain page; #part-<id>: the 3-D explorer with that part selected
-  if (/^proof(-|$)/.test(name)) { if (current !== null) hops++; name = 'proof'; }
+  if (/^proof(-|$)/.test(name)) { if (backing) backing = false; else if (current !== null) hops++; name = 'proof'; }
   else if (/^part-/.test(name)) { focusPartId = name.slice(5); name = 'aircraft'; }
   else if (current !== null) hops = 0;
   if (!ROUTES.includes(name)) {
@@ -98,6 +98,8 @@ function route() {
   if (name === 'structures') import('./fea-view.js?v=20261118f').then(m => m.mountFea());
   if (name === 'sims') import('./replay.js?v=20261201a').then(m => m.mountReplays()).catch(e => console.error('replay.js: ' + e.message));   // T-105: lazy, first visit only
   closeNav(false); buildRail(name);
+  const pb = document.querySelector('.phead-back');      // Back only when there is a step inside the proof chain to return to (else it equals Close)
+  if (pb) pb.hidden = !(name === 'proof' && hops > 1);
 }
 window.addEventListener('hashchange', route);
 
@@ -114,7 +116,7 @@ function enterProof() {
 }
 document.addEventListener('click', e => {
   if (e.target.closest('[data-pclose]')) { location.hash = lastOutside; }
-  else if (e.target.closest('[data-pback]')) { if (hops > 0) { hops--; history.back(); } else location.hash = lastOutside; }
+  else if (e.target.closest('[data-pback]')) { if (hops > 1) { hops--; backing = true; history.back(); } else location.hash = lastOutside; }
 });
 function focusPart(id, tries) {                              // the explorer loads its data after the page; wait for it
   if (viewer.selectPart && viewer.selectPart(id)) return;

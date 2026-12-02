@@ -89,6 +89,141 @@ def dim(ax, a, b, off, horiz, text):
         ax.text(x, (a + b) / 2, text, ha='right', va='center', fontsize=8, color=INK, rotation=90, backgroundcolor='white')
 
 
+def _cross(a, b):
+    return [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]
+
+
+def _dot(a, b):
+    return sum(a[i] * b[i] for i in range(3))
+
+
+AXV = {'X': [1, 0, 0], 'Y': [0, 1, 0], 'Z': [0, 0, 1]}
+
+
+def feature_marks(job, meta):
+    """Every hole, extrude and cut of the part, placed in the view that shows its true shape (2026-12-02, Dillon: 'dimension features
+    such as holes, extrudes, and cuts'). Returns {view: [mark]}; a mark = dict(n=table row number, pts=[(u, v), ...] instances,
+    loc=[(u, v), ...] ordinate points, rect=[(u0, v0, u1, v1)] outlines or None, text=callout). All values are the CAD's (mm)."""
+    views = {n: meta['views'][n] for n in ('front', 'top', 'side')}
+    nrm = {n: _cross(v['right'], v['up']) for n, v in views.items()}
+    plo, phi = meta['lo'], meta['hi']
+    out = {n: [] for n in views}
+    num = 0
+    for tag, feats in (('body', job['body_features']), ('cut', job['cut_features'])):
+        for g in mk.collapse(feats):
+            num += 1
+            f, at = g['f'], g['at']
+            if f['kind'] == 'mesh':                       # the main body: the overall dimensions cover it
+                continue
+            cnt = ('%d x ' % len(at)) if len(at) > 1 else ''
+            if f['kind'] == 'revolve':
+                a = f['axis']
+                best = max(views, key=lambda n: abs(_dot(a, nrm[n])))
+                circ = abs(_dot(a, nrm[best])) > 0.999
+                if not circ:                               # oblique axis: show it where the axis lies most in the plane
+                    best = min(views, key=lambda n: abs(_dot(a, nrm[n])))
+                v = views[best]
+                pts = []
+                for h_ in at:
+                    s, L = h_['start'], h_['length']
+                    pts.append(proj([s[i] + a[i] * L / 2 for i in range(3)], v))
+                k = max(range(3), key=lambda i: abs(a[i]))
+                thru = abs(a[k]) > 0.999 and min(h_['lo'][k] for h_ in at) <= plo[k] + 0.05 and max(h_['hi'][k] for h_ in at) >= phi[k] - 0.05
+                d = '%s%s%.2f' % (cnt, '⌀', f['d_out']) + (' / ⌀%.2f bore' % f['d_in'] if f['d_in'] else '')
+                d += ' THRU' if thru else (' x %.1f deep' % f['length'] if tag == 'cut' else ' x %.1f long' % f['length'])
+                if not circ:
+                    d += ', axis (%.2f, %.2f, %.2f)' % tuple(a)
+                out[best].append(dict(n=num, pts=pts, loc=pts, rect=None, text=d, tag=tag))
+                continue
+            # box-like body or cut (prism / box): the view whose normal is its depth axis (prism) or its thinnest extent
+            ext = [f['hi'][i] - f['lo'][i] for i in range(3)]
+            dax = AXV.get(f.get('axis')) if isinstance(f.get('axis'), str) else None
+            if dax is None:
+                t = min(range(3), key=lambda i: ext[i])
+                dax = [1 if i == t else 0 for i in range(3)]
+            best = max(views, key=lambda n: abs(_dot(dax, nrm[n])))
+            v = views[best]
+            rects, locs, pts = [], [], []
+            for h_ in at:
+                cs = [proj((x, y, z), v) for x in (h_['lo'][0], h_['hi'][0]) for y in (h_['lo'][1], h_['hi'][1]) for z in (h_['lo'][2], h_['hi'][2])]
+                u0, u1 = min(c[0] for c in cs), max(c[0] for c in cs)
+                v0, v1 = min(c[1] for c in cs), max(c[1] for c in cs)
+                rects.append((u0, v0, u1, v1))
+                locs += [(u0, v0), (u1, v1)]
+                pts.append(((u0 + u1) / 2, (v0 + v1) / 2))
+            u0, v0, u1, v1 = rects[0]
+            di = [i for i in range(3) if dax[i]][0]
+            dep = f.get('depth') or ext[di]
+            # a prism whose part-frame extent along its depth axis is not its depth sits at an angle: its box is not its true shape
+            aligned = f['kind'] == 'prism' and abs(ext[di] - dep) < 0.1
+            if aligned:
+                d = '%s%.1f x %.1f' % (cnt, u1 - u0, v1 - v0) + (' x %.1f deep' % dep if tag == 'cut' else ' x %.1f thick' % dep)
+            else:
+                d = '%s%s, at an angle: size in the table' % (cnt, 'cut' if tag == 'cut' else 'body')
+                locs = pts
+            out[best].append(dict(n=num, pts=pts, loc=locs, rect=rects if aligned else None, text=d, tag=tag))
+    return out
+
+
+def draw_marks(ax, marks, vb, pm, k):
+    """Callouts (leader + row number + size) and ordinate location dimensions from the view datum (lower-left corner of the part)."""
+    a0, a1, b0, b1 = vb
+    us, vs = set(), set()
+    placed = []                                         # label boxes already drawn (data mm): later labels step away from them
+    th = 5.6 / 72 / k * 1.25                            # label line height, mm on this view
+    for j, m in enumerate(marks):
+        col = '#0b4f9c' if m['tag'] == 'cut' else '#7a3e00'
+        for r in m['rect'] or []:
+            ax.add_patch(plt.Rectangle((r[0], r[1]), r[2] - r[0], r[3] - r[1], fill=False, ec=col, lw=0.6, ls='--'))
+        for (u, v) in m['loc']:
+            us.add(round(u - a0, 1))
+            vs.add(round(v - b0, 1))
+        u, v = m['pts'][0]
+        cu, cv = (a0 + a1) / 2, (b0 + b1) / 2
+        side = -1 if u >= cu else 1                     # text runs toward the middle of the view, so it never leaves the sheet area
+        sz = max(a1 - a0, b1 - b0)
+        tu = u + side * 0.04 * sz
+        tv = v + (0.045 if v >= cv else -0.045) * sz
+        lab = '(%d) %s' % (m['n'], m['text'])
+        tw = len(lab) * 5.6 * 0.56 / 72 / k
+        def box(tv_):
+            x0_ = tu if side > 0 else tu - tw
+            return (x0_, tv_ - th / 2, x0_ + tw, tv_ + th / 2)
+        def hit(b):
+            return any(b[0] < q[2] and q[0] < b[2] and b[1] < q[3] and q[1] < b[3] for q in placed)
+        step = 1 if v >= cv else -1
+        for n_ in range(60):
+            c = tv + step * ((n_ + 1) // 2) * th * (1 if n_ % 2 else -1) if n_ else tv
+            if not hit(box(c)):
+                tv = c
+                break
+        placed.append(box(tv))
+        ax.annotate(lab, (u, v), (tu, tv), fontsize=5.6, color=col, ha='left' if side > 0 else 'right', va='center',
+                    arrowprops=dict(arrowstyle='-', lw=0.4, color=col, shrinkA=0, shrinkB=0),
+                    bbox=dict(boxstyle='square,pad=0.1', fc='white', ec='none'), annotation_clip=False)
+        for (pu, pv) in m['pts'][1:]:
+            ax.plot([pu], [pv], marker='+', ms=4, color=col, mew=0.6)
+    # ordinates: every distinct position (0.1 mm) from the datum, below and left of the view; values closer than ~2 % of the view
+    # alternate between two rows so none is dropped or overprinted
+    gap = 0.022 * max(a1 - a0, b1 - b0)
+    def rows(vals):
+        o, last = [], [None, None, None]
+        for x in sorted(vals):
+            free = [i for i in range(3) if last[i] is None or x - last[i] > gap]
+            r = free[0] if free else min(range(3), key=lambda i: last[i])
+            o.append((x, r))
+            last[r] = x
+        return o
+    for x, r in rows(us | {0.0}):
+        yb = b0 - (0.1 + 0.19 * r) * pm
+        ax.plot([a0 + x, a0 + x], [yb, b0 - 0.04 * pm], color=RULE, lw=0.35)
+        ax.text(a0 + x, yb - 0.01 * pm, '%g' % x, fontsize=4.8, color=INK, rotation=90, ha='center', va='top')
+    for y, r in rows(vs | {0.0}):
+        xl = a0 - (0.1 + 0.19 * r) * pm
+        ax.plot([xl, a0 - 0.04 * pm], [b0 + y, b0 + y], color=RULE, lw=0.35)
+        ax.text(xl - 0.01 * pm, b0 + y, '%g' % y, fontsize=4.8, color=INK, ha='right', va='center')
+
+
 def place_views(fig, meta, box, job):
     """FRONT / TOP / RIGHT SIDE at ONE scale inside box (x0, y0, w, h, inches), third-angle; the views are oriented by the part's own
     proportions (render stage: long axis across the sheet). Each axes includes its dimension margin, so mm map to inches exactly.
@@ -112,13 +247,19 @@ def place_views(fig, meta, box, job):
         ax.text(a0, b0 + H[n] + 0.06 * pm, {'top': 'TOP', 'front': 'FRONT', 'side': 'RIGHT SIDE'}[n], fontsize=8.5, color=MUTED, va='bottom')
         axes[n] = (ax, vb[n])
     ax_l = meta.get('axes') or {}
+    marks = feature_marks(job, meta)
+    for n, (ax_, vb_) in axes.items():
+        if marks.get(n):
+            draw_marks(ax_, marks[n], vb_, pm, k)
     fa, (a0, a1, b0, b1) = axes['front']
-    dim(fa, a0, a1, b0 - 0.45 * pm, True, '%.1f' % (a1 - a0))
-    dim(fa, b0, b1, a0 - 0.45 * pm, False, '%.1f' % (b1 - b0))
+    dim(fa, a0, a1, b0 - 0.8 * pm, True, '%.1f' % (a1 - a0))
+    dim(fa, b0, b1, a0 - 0.8 * pm, False, '%.1f' % (b1 - b0))
     sa, (a0, a1, b0, b1) = axes['side']
-    dim(sa, a0, a1, b0 - 0.45 * pm, True, '%.1f' % (a1 - a0))
+    dim(sa, a0, a1, b0 - 0.8 * pm, True, '%.1f' % (a1 - a0))
     ta, (a0, a1, b0, b1) = axes['top']
-    dim(ta, b0, b1, a0 - 0.45 * pm, False, '%.1f' % (b1 - b0))
+    dim(ta, b0, b1, a0 - 0.8 * pm, False, '%.1f' % (b1 - b0))
+    fig.text((x0 + 0.1) / W_IN, (y0 - 0.12) / H_IN, 'Feature callouts: (n) = row n of the feature table; brown = body / extrude, blue = cut / hole (dashed = outline). '
+             'Small numbers along the bottom and left of a view = positions in mm from the lower-left corner of the part in that view.', fontsize=6.5, color=MUTED)
     # free regions: right column above the side view, and the band above the top view
     rx0, ry0 = x0 + 2 * pad + W['front'] * k, y0 + 2.2 * pad + H['front'] * k
     r1 = (rx0, ry0, x0 + w - rx0, y0 + h - ry0)

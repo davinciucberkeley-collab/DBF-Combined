@@ -443,3 +443,6 @@ details.md-step > :not(summary) { margin-left: 14px; margin-right: 14px; }
   .rp-key span { display: block; font-size: var(--text-xs); color: var(--fg-3); }
   .rp-key b { display: block; font: var(--weight-medium) var(--text-md)/1.3 var(--font-mono); color: var(--fg); overflow-wrap: anywhere; }
   .rp-stagebar .rp-btn { margin-left: 0; } }
+
+/* 2026-12-02: the proof chain Back button is hidden until there is a step inside the chain to go back to */
+.phead-back[hidden] { display: none; }
