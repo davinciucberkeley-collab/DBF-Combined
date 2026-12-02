@@ -904,3 +904,11 @@ Requirement IDs: R-GEN-01.
 ```text
 I'm going to audit the build film and give multiple fixes, just store them for now until I give you the go ahead to do the new build film. For example, in this step, it is hard to see what is happening.
 ```
+
+## AM-096 — 2026-12-02 — Build-film audit finished; Explorer fixes to queue, no work until go-ahead
+Relation: the film audit is complete (F1-F23 in docs/audits/2026-12-02-film-fixes.md); further Explorer fixes go into docs/audits/2026-12-02-explorer-fixes.md; nothing is started until Dillon gives the go-ahead.
+Requirement IDs: R-GEN-01.
+
+```text
+Okay, done with the build film, I'm gonna give you a few more fixes, wait until I give you the go until you begin. Here, try to better incorporate this graph so it is not the only white thing on the screen
+```
