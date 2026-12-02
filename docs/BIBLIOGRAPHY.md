@@ -1,36 +1,36 @@
 # Bibliography: external sources used for concept A
 
-Generated 2026-12-02 from commit `78ecff17` by `python -I tools/make_bibliography.py`. Do not edit by hand; regenerate.
+Generated 2026-12-02 from commit `9c18431b` by `python -I tools/make_bibliography.py`. Do not edit by hand; regenerate.
 
-**305 sources** in two views (by kind, by subsystem). 15 entries whose page could not be used are listed last. Titles and status come from the reviewed table `docs/audits/explorer-text-2026-12-02/bib_titles.json`.
+**312 sources** in two views (by kind, by subsystem). 15 entries whose page could not be used are listed last. Titles and status come from the reviewed table `docs/audits/explorer-text-2026-12-02/bib_titles.json`.
 
 | Kind (By kind view) | Sources |
 |---|---|
-| Research papers and reports | 41 |
+| Research papers and reports | 42 |
 | Standards and regulations | 21 |
 | Airfoil and aero data | 17 |
 | Autopilot and ArduPilot docs | 28 |
 | Component data sheets and vendor specs | 24 |
-| Suppliers and prices | 141 |
+| Suppliers and prices | 147 |
 | Tools and services | 33 |
-| **Total** | **305** |
+| **Total** | **312** |
 
 | Subsystem (By subsystem view) | Source rows |
 |---|---|
 | propulsion | 40 |
 | wing / aero | 57 |
-| structures | 102 |
+| structures | 105 |
 | landing gear | 17 |
 | flight control | 98 |
-| avionics | 90 |
-| power | 56 |
-| mechanisms | 61 |
-| general | 30 |
+| avionics | 94 |
+| power | 59 |
+| mechanisms | 66 |
+| general | 31 |
 
 ## How the list was built
 
-- Scanned 501 git-tracked text files: `redesign/qp/A` (no `runs/`, `*_data/`, logs or CSV dumps; JSON only for claims and params), `redesign/params/CHANGE-LOG.md`, `docs/` (not `docs/archive`, not `MASTER_PROJECT_SPEC.md`), `redesign/site/*.py` and `app.html`. `archive/` and K09-L-only folders are not scanned.
-- Found 551 distinct raw http(s) URL strings. Merging http/https/www variants and trailing-slash variants, stripping trailing punctuation, fragments and tracking queries, and dropping links to our own repo, localhost, 127.0.0.1, claude.ai and placeholders (422 occurrences dropped) leaves the URL entries. Formal citations without a URL are added as their own entries: NACA reports and TNs, AIAA papers, MIL standards, ASTM, ISO, FAA, 14 CFR, and the author names Ribner, Leng et al., Raymer, Drela and Selig.
+- Scanned 511 git-tracked text files: `redesign/qp/A` (no `runs/`, `*_data/`, logs or CSV dumps; JSON only for claims and params), `redesign/params/CHANGE-LOG.md`, `docs/` (not `docs/archive`, not `MASTER_PROJECT_SPEC.md`), `redesign/site/*.py` and `app.html`. `archive/` and K09-L-only folders are not scanned.
+- Found 558 distinct raw http(s) URL strings. Merging http/https/www variants and trailing-slash variants, stripping trailing punctuation, fragments and tracking queries, and dropping links to our own repo, localhost, 127.0.0.1, claude.ai and placeholders (422 occurrences dropped) leaves the URL entries. Formal citations without a URL are added as their own entries: NACA reports and TNs, AIAA papers, MIL standards, ASTM, ISO, FAA, 14 CFR, and the author names Ribner, Leng et al., Raymer, Drela and Selig.
 - Title: the reviewed title in `docs/audits/explorer-text-2026-12-02/bib_titles.json` (read from the page, or from the vendor / supplier name). Repo wording is not used as a title. Any status note inside a reviewed title (not usable, unconfirmed, read date, repo remarks) moves to the Status column.
 - Status: the read date (2026-12-01 or 2026-12-02 for the reviewed entries) and any qualifier (citation only, number unconfirmed, ...). Entries whose page could not be used are listed in the last section, with the reason.
 - Subsystem: each citing line is matched to the subsystem words it contains (propulsion, wing / aero, structures, landing gear, flight control, avionics, power, mechanisms); if none match, the citing file's subsystem applies, and otherwise `general`. A source is listed under every subsystem that cites it; `general` is dropped when a source has a specific subsystem. Papers and standards are listed first within each subsystem.
@@ -38,7 +38,7 @@ Generated 2026-12-02 from commit `78ecff17` by `python -I tools/make_bibliograph
 
 ## By kind
 
-### Research papers and reports (41)
+### Research papers and reports (42)
 
 | Title | Status | Used in |
 |---|---|---|
@@ -49,6 +49,7 @@ Generated 2026-12-02 from commit `78ecff17` by `python -I tools/make_bibliograph
 | [Cole, K., Wickenheiser, A., Spatio-Temporal Wind Modeling for UAV Simulations, arXiv:1905.09954, 2019](https://ar5iv.labs.arxiv.org/html/1905.09954) | read 2026-12-02 | `docs/audits/2026-11-24-T101-reserve-scout.md` |
 | [Croston, L.J., All Wing Aircraft, US Patent 5,082,204, granted 1992-01-21](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/5082204) | read 2026-12-02 | `docs/audits/2026-11-23-T101-scout-trim.md` |
 | [Dynamic Crushing Behavior of Ethylene Vinyl Acetate Copolymer Foam Based on Energy Method, MDPI Polymers, 2023 (PubMed Central copy)](https://pmc.ncbi.nlm.nih.gov/articles/PMC10385341) | read 2026-12-02 | `docs/audits/2026-11-23-T098-landing-ladder.md`, `docs/engineering-decisions.md`, `redesign/params/CHANGE-LOG.md` |
+| [en.wikipedia.org: Drill bit sizes](https://en.wikipedia.org/wiki/Drill_bit_sizes) | unreviewed: title from the URL path, page not opened | `docs/audits/2026-12-02-review-AM098.md` |
 | [Jacobs Institute for Design Innovation (UC Berkeley): Labs & Equipment](https://jacobsinstitute.berkeley.edu/our-spaces-at-a-glance/labs-and-equipment) | read 2026-12-02 | `docs/reference/jacobs-equipment.md` |
 | [Kay, J., Mason, W.H., Durham, W., Lutze, F., Benoliel, A., Control Authority Issues in Aircraft Conceptual Design: Critical Conditions, Estimation Methodology, Spreadsheet Assessment, Trim and Bibliography, VPI-Aero-200, Nov 1993](https://archive.aoe.vt.edu/mason/Mason_f/VPI-Aero-200.pdf) | read 2026-12-02 | `docs/audits/2026-11-24-T101-reserve-scout.md`, `redesign/params/CHANGE-LOG.md` |
 | [Khan, M.H.U., Deng, K., Khan, I.M., Fu, K., Rapid Manufacturing of Lightweight Drone Frames Using Single-Tow Architected Composites, arXiv:2509.09024, 2025](https://arxiv.org/abs/2509.09024v1) | read 2026-12-02 | `docs/audits/2026-11-23-T050-benchmarks.md` |
@@ -56,7 +57,7 @@ Generated 2026-12-02 from commit `78ecff17` by `python -I tools/make_bibliograph
 | [KITPLANES: Design Process: Roll Control](https://kitplanes.com/design-process-roll-control) | read 2026-12-02 | `docs/audits/2026-11-24-T101-reserve-scout.md`, `redesign/params/CHANGE-LOG.md` |
 | [Krause, A., Condron, R., Day, E., Dessens, D., Wagner, P. (advisors Seiler, P., Venkataraman, R.), Single Control Surface UAV Report, University of Minnesota AEM 4331/4333 senior design, 2016](https://dept.aem.umn.edu/~SeilerControl/Papers/2016/KrauseEtAl_16TR_SingleControlSurfaceUAV.pdf) | read 2026-12-02 | `docs/audits/2026-11-23-T101-scout-trim.md`, `docs/audits/explorer-text-2026-12-02/bibliography.md` |
 | [Lavalette, N., Bergsma, O., Zarouchas, D., Benedictus, R., Carbon fiber-reinforced polymer pultrusions adhesively bonded inside aluminum joints: experimental and numerical study, Proc. 18th European Conference on Composite Materials (ECCM18), 2018](https://repository.tudelft.nl/file/File_7fa28bf9-0946-402f-87bc-bd1703234cf6) | read 2026-12-02 | `docs/audits/2026-11-23-T050-close.md`, `redesign/params/CHANGE-LOG.md` |
-| Leng et al., Experimental Analysis of Propeller Forces and Moments at High Angle of Incidence, AIAA SciTech Forum, 2019 (DOI 10.2514/6.2019-1331) | read 2026-12-01; HAL record hal-01979061; doi.org page blocked to scripted clients | `docs/audits/explorer-text-2026-12-02/bibliography.md`, `redesign/qp/A/proofs/out/graph.js`, `redesign/params/CHANGE-LOG.md`, `redesign/qp/A/params-A.json`, `redesign/qp/A/proofs/claims.a0_base.json` (+6 more) |
+| Leng et al., Experimental Analysis of Propeller Forces and Moments at High Angle of Incidence, AIAA SciTech Forum, 2019 (DOI 10.2514/6.2019-1331) | read 2026-12-01; HAL record hal-01979061; doi.org page blocked to scripted clients | `docs/audits/explorer-text-2026-12-02/bibliography.md`, `redesign/qp/A/proofs/out/graph.js`, `docs/audits/explorer-text-2026-12-02/X7X8X9.md`, `redesign/params/CHANGE-LOG.md`, `redesign/qp/A/params-A.json` (+7 more) |
 | Leng et al., Experimental Analysis of Propeller Forces and Moments at High Angle of Incidence, AIAA SciTech Forum, 2019 (DOI 10.2514/6.2019-1331) | read 2026-12-01; HAL record hal-01979061; doi.org page blocked to scripted clients | `docs/audits/explorer-text-2026-12-02/bibliography.md`, `redesign/qp/A/proofs/out/graph.js`, `redesign/params/CHANGE-LOG.md`, `redesign/qp/A/params-A.json`, `redesign/qp/A/proofs/claims.a0_base.json` (+6 more) |
 | [Liang, J., Guo, H., Lyu, X., et al., Design and Control of a Coaxial Dual-rotor Reconfigurable Tailsitter UAV Based on Swashplateless Mechanism, arXiv:2511.04251, 2025](https://arxiv.org/abs/2511.04251) | read 2026-12-02 | `redesign/site/app.html` |
 | [Ma, Z., Smeur, E.J.J., de Croon, G.C.H.E., Design and Control of A Tilt-Rotor Tailsitter Aircraft with Pivoting VTOL Capability, IEEE Robotics and Automation Letters, 2025 (DOI 10.1109/LRA.2025.3563821)](https://repository.tudelft.nl/file/File_b3334c3a-c07d-4dbe-99ee-0313c1d61960) | read 2026-12-02 | `docs/audits/2026-11-23-T050-benchmarks.md` |
@@ -88,7 +89,7 @@ Generated 2026-12-02 from commit `78ecff17` by `python -I tools/make_bibliograph
 
 | Title | Status | Used in |
 |---|---|---|
-| ASTM A228/A228M, Standard Specification for Steel Wire, Music Spring Quality | read 2026-12-02 | `redesign/qp/A/proofs/out/readable.js`, `docs/audits/2026-11-23-T101-linkage-scout.md`, `redesign/qp/A/proofs/out/READABLE.md`, `docs/audits/2026-11-18-D212-review.md`, `docs/audits/2026-11-23-T101-chord.md` (+7 more) |
+| ASTM A228/A228M, Standard Specification for Steel Wire, Music Spring Quality | read 2026-12-02 | `redesign/qp/A/proofs/out/readable.js`, `docs/audits/2026-11-23-T101-linkage-scout.md`, `redesign/qp/A/proofs/out/READABLE.md`, `docs/audits/2026-11-18-D212-review.md`, `docs/audits/2026-11-23-T101-chord.md` (+8 more) |
 | ASTM B221, Standard Specification for Aluminum and Aluminum-Alloy Extruded Bars, Rods, Wire, Profiles, and Tubes | read 2026-12-02 | `redesign/qp/A/mechanism/out/T087_report.md` |
 | ASTM B927/B927M, Standard Specification for Brass Rod, Bar, and Shapes | read 2026-12-02 | `docs/audits/2026-11-23-T101-linkage-scout.md` |
 | ASTM D1621, Standard Test Method for Compressive Properties of Rigid Cellular Plastics | read 2026-12-02 | `redesign/qp/A/mechanism/out/T069_phase1.md`, `redesign/qp/A/proofs/claims.a0_base.json`, `redesign/qp/A/proofs/claims_a0_base.py`, `redesign/qp/A/proofs/out/CHAIN.md`, `redesign/qp/A/proofs/out/graph.js` (+2 more) |
@@ -194,7 +195,7 @@ Generated 2026-12-02 from commit `78ecff17` by `python -I tools/make_bibliograph
 | [SpeedyBee: F405 Mini BLS 35A 20x20 Stack User Manual V1.0](https://robu-prod-media.s3.ap-south-1.amazonaws.com/uploads/2024/02/SpeedyBee-f405-mini-stack-Manual-en.pdf) | read 2026-12-02 | `docs/audits/2026-11-29-AM071-vendor-scout.md` |
 | [US Composites: 635 Thin Epoxy Resin Product Data (all hardeners; copy attached on Rocketry Forum)](https://cdn.rocketryforum.com/attach/184/184170-635-thin-Epoxy-all-hardeners.pdf) | read 2026-12-02 | `docs/audits/2026-11-20-T082-budget.md` |
 
-### Suppliers and prices (141)
+### Suppliers and prices (147)
 
 | Title | Status | Used in |
 |---|---|---|
@@ -261,25 +262,30 @@ Generated 2026-12-02 from commit `78ecff17` by `python -I tools/make_bibliograph
 | [rcuniverse.com: 3467431 delta static margin print](https://rcuniverse.com/forum/aerodynamics/3467431-delta-static-margin-print.html) | unreviewed: title from the URL path, page not opened | `docs/audits/2026-11-23-T050-benchmarks.md` |
 | [rcuniverse.com: 9089570 how does one determine control horn location](https://rcuniverse.com/forum/questions-answers-154/9089570-how-does-one-determine-control-horn-location.html) | unreviewed: title from the URL path, page not opened | `redesign/params/CHANGE-LOG.md` |
 | [RDQ: RDQ 2800 mAh 4S 100C XT60 270 g](https://racedayquads.com/products/rdq-series-11-1v-4s-2800mah-100c-lipo-battery-xt60) | unreviewed: BOM-A line W01 item name, page not opened | `redesign/qp/A/TEST-PLAN-O4B.md`, `redesign/qp/A/mechanism/out/T079_cost_closure.md`, `redesign/site/app.html` |
-| [ReadyMadeRC: 059 piano wire 6 pcs with z bends](https://readymaderc.com/products/details/-059-piano-wire-6-pcs-with-z-bends) | unreviewed: title from the URL path, page not opened | `docs/audits/2026-11-23-T101-linkage-scout.md`, `redesign/params/CHANGE-LOG.md` |
+| [ReadyMadeRC: 059 piano wire 6 pcs with z bends](https://readymaderc.com/products/details/-059-piano-wire-6-pcs-with-z-bends) | unreviewed: title from the URL path, page not opened | `docs/audits/2026-11-23-T101-linkage-scout.md`, `docs/audits/2026-12-02-pushrod-scout.md`, `redesign/params/CHANGE-LOG.md` |
 | [ReadyMadeRC: 18650 li ion cell 3200mah](https://readymaderc.com/products/details/18650-li-ion-cell-3200mah) | unreviewed: title from the URL path, page not opened | `docs/audits/2026-11-29-AM071-vendor-scout.md` |
 | [ReadyMadeRC: 85786 speedybee f405 wing app fixed wing flight controller](https://readymaderc.com/products/details/85786-speedybee-f405-wing-app-fixed-wing-flight-controller) | unreviewed: title from the URL path, page not opened | `docs/audits/2026-11-24-fc-scout.md` |
 | [ReadyMadeRC: 85810 sunnysky x2216 brushless motors long shaft version 880kv](https://readymaderc.com/products/details/85810-sunnysky-x2216-brushless-motors-long-shaft-version-880kv) | unreviewed: title from the URL path, page not opened | `docs/audits/2026-11-21-config-study.md`, `redesign/qp/A/mechanism/out/T083_report.md` |
 | [ReadyMadeRC: 85973 emax es08ma ii hv high voltage 12g metal gear servo](https://readymaderc.com/products/details/85973-emax-es08ma-ii-hv-high-voltage-12g-metal-gear-servo) | unreviewed: title from the URL path, page not opened | `docs/audits/2026-11-24-T101-servo-scout.md` |
 | [ReadyMadeRC: 86401 gens ace 3300mah 4s 45c 14 8v g tech lipo battery pack with ec3](https://readymaderc.com/products/details/86401-gens-ace-3300mah-4s-45c-14-8v-g-tech-lipo-battery-pack-with-ec3) | unreviewed: title from the URL path, page not opened | `redesign/qp/A/mechanism/out/T086_report.md` |
 | [ReadyMadeRC: 86458 tbs lucid h7 wing flight controller](https://readymaderc.com/products/details/86458-tbs-lucid-h7-wing-flight-controller) | unreviewed: title from the URL path, page not opened | `docs/audits/2026-11-24-fc-scout.md` |
+| [ReadyMadeRC: 86772 du bro mini nylon kwik link on 12 2 56 rod rc pushrod assembly](https://readymaderc.com/products/details/86772-du-bro-mini-nylon-kwik-link-on-12-2-56-rod-rc-pushrod-assembly) | unreviewed: title from the URL path, page not opened | `docs/audits/2026-12-02-pushrod-scout.md` |
 | [ReadyMadeRC: 86830 xt60 power connectors 5 pair](https://readymaderc.com/products/details/86830-xt60-power-connectors-5-pair) | unreviewed: title from the URL path, page not opened | `docs/audits/2026-11-29-AM071-vendor-scout.md` |
 | [ReadyMadeRC: 87174 corewing f405 wing mini fixed wing flight controller](https://readymaderc.com/products/details/87174-corewing-f405-wing-mini-fixed-wing-flight-controller) | unreviewed: title from the URL path, page not opened | `docs/audits/2026-11-24-fc-scout.md` |
 | [ReadyMadeRC: 87184 holybro kakute f405 wing mini flight controller](https://readymaderc.com/products/details/87184-holybro-kakute-f405-wing-mini-flight-controller) | unreviewed: title from the URL path, page not opened | `docs/audits/2026-11-24-fc-scout.md` |
 | [ReadyMadeRC: carbon fiber solid rod 3mm 1m long](https://readymaderc.com/products/details/carbon-fiber-solid-rod-3mm-1m-long) | unreviewed: title from the URL path, page not opened | `docs/audits/2026-11-20-T082-budget.md` |
-| [ReadyMadeRC: control horns hinges linkages](https://readymaderc.com/collections/airplanes/build-and-repair-parts/control-horns-hinges-linkages) | unreviewed: title from the URL path, page not opened | `docs/audits/2026-11-23-T101-linkage-scout.md` |
+| [ReadyMadeRC: control horns hinges linkages](https://readymaderc.com/collections/airplanes/build-and-repair-parts/control-horns-hinges-linkages) | unreviewed: title from the URL path, page not opened | `docs/audits/2026-11-23-T101-linkage-scout.md`, `docs/audits/2026-12-02-pushrod-scout.md` |
+| [ReadyMadeRC: dubro 2 56 spring steel kwik link clevis 109](https://readymaderc.com/products/details/dubro-2-56-spring-steel-kwik-link-clevis-109) | unreviewed: title from the URL path, page not opened | `docs/audits/2026-12-02-pushrod-scout.md` |
+| [ReadyMadeRC: dubro 2 56 spring steel kwik link clevis 112](https://readymaderc.com/products/details/dubro-2-56-spring-steel-kwik-link-clevis-112) | unreviewed: title from the URL path, page not opened | `docs/audits/2026-12-02-pushrod-scout.md` |
+| [ReadyMadeRC: dubro micro2 e z link for 062 number 940 4pcs](https://readymaderc.com/products/details/dubro-micro2-e-z-link-for-062-number-940-4pcs) | unreviewed: title from the URL path, page not opened | `docs/audits/2026-12-02-pushrod-scout.md` |
+| [ReadyMadeRC: dubro nylon kwik link on 12 2 56 rod 1 pkg](https://readymaderc.com/products/details/dubro-nylon-kwik-link-on-12-2-56-rod-1-pkg-) | unreviewed: title from the URL path, page not opened | `docs/audits/2026-12-02-pushrod-scout.md` |
 | [ReadyMadeRC: electronics and wiring](https://readymaderc.com/collections/electronics-and-wiring/wire-cables/wire?brand=RMRC) | unreviewed: title from the URL path, page not opened | `docs/audits/2026-11-29-AM071-vendor-scout.md` |
 | [ReadyMadeRC: flight controllers osd](https://readymaderc.com/collections/airplanes/electronics/flight-controllers-osd?size=36) | unreviewed: title from the URL path, page not opened | `docs/audits/2026-11-24-fc-scout.md` |
 | [ReadyMadeRC: matek flight controller f405 wmn](https://readymaderc.com/products/details/matek-flight-controller-f405-wmn) | unreviewed: title from the URL path, page not opened | `docs/audits/2026-11-24-fc-scout.md` |
 | [ReadyMadeRC: premium silicone wire 12ga black 1m](https://readymaderc.com/products/details/premium-silicone-wire-12ga-black-1m) | unreviewed: title from the URL path, page not opened | `docs/audits/2026-11-29-AM071-vendor-scout.md` |
 | [ReadyMadeRC: premium silicone wire 18ga black 1m](https://readymaderc.com/products/details/premium-silicone-wire-18ga-black-1m) | unreviewed: title from the URL path, page not opened | `docs/audits/2026-11-29-AM071-vendor-scout.md` |
 | [ReadyMadeRC: premium silicone wire 20ga red 1m](https://readymaderc.com/products/details/premium-silicone-wire-20ga-red-1m) | unreviewed: title from the URL path, page not opened | `redesign/qp/A/mechanism/out/T086_report.md` |
-| [ReadyMadeRC: rmrc 10pc pushrod linkage set control horn](https://readymaderc.com/products/details/rmrc-10pc-pushrod-linkage-set-control-horn) | unreviewed: title from the URL path, page not opened | `docs/audits/2026-11-23-T101-linkage-scout.md`, `redesign/params/CHANGE-LOG.md`, `docs/engineering-decisions.md`, `redesign/site/app.html` |
+| [ReadyMadeRC: rmrc 10pc pushrod linkage set control horn](https://readymaderc.com/products/details/rmrc-10pc-pushrod-linkage-set-control-horn) | unreviewed: title from the URL path, page not opened | `docs/audits/2026-11-23-T101-linkage-scout.md`, `docs/audits/2026-12-02-pushrod-scout.md`, `redesign/params/CHANGE-LOG.md`, `docs/engineering-decisions.md`, `redesign/site/app.html` |
 | [ReadyMadeRC: search for 18650](https://readymaderc.com/search?q=18650) | unreviewed: title from the URL path, page not opened | `docs/audits/2026-11-29-AM071-vendor-scout.md` |
 | [ReadyMadeRC: search for micro sd](https://readymaderc.com/search?q=micro+sd) | unreviewed: title from the URL path, page not opened | `docs/audits/2026-11-29-AM071-vendor-scout.md` |
 | [ReadyMadeRC: search for silicone wire](https://readymaderc.com/search?q=silicone+wire) | unreviewed: title from the URL path, page not opened | `docs/audits/2026-11-29-AM071-vendor-scout.md` |
@@ -292,6 +298,7 @@ Generated 2026-12-02 from commit `78ecff17` by `python -I tools/make_bibliograph
 | [RMRC: EMAX ES3054HV servo](https://readymaderc.com/products/details/85975-emax-es3054-hv-high-voltage-17g-metal-gear-digital-servo) | unreviewed: BOM-A line M01 item name, page not opened | `docs/audits/2026-11-29-AM071-vendor-scout.md`, `redesign/qp/A/mechanism/out/T086_report.md`, `redesign/site/app.html` |
 | [RMRC: Heat-shrink kit 500 pc](https://readymaderc.com/products/details/premium-silicone-wire-14ga-red-1m) | unreviewed: BOM-A line W05 item name, page not opened | `redesign/site/app.html` |
 | [RMRC: Holybro Kakute H743-Wing FC](https://readymaderc.com/products/details/87185-holybro-kakute-h743-wing-flight-controller) | unreviewed: BOM-A line V03 item name, page not opened | `docs/audits/2026-11-24-fc-scout.md`, `redesign/qp/A/TEST-PLAN-O4B.md`, `redesign/qp/A/mechanism/out/T074_checks12.md`, `redesign/qp/A/mechanism/out/T079_cost_closure.md`, `redesign/site/app.html` |
+| [RMRC: Linkage: DuBro Kwik-Link on 12 in 2-56 rod](https://readymaderc.com/products/details/dubro-kwik-link-on-12-2-56-rod-1-pkg-) | unreviewed: BOM-A line M02 item name, page not opened | `docs/audits/2026-12-02-pushrod-scout.md` |
 | [RMRC: Mercury thin CA M5T 1 oz + gap-filling CA M1100G 1 oz](https://readymaderc.com/collections/airplanes/build-and-repair-parts/glue-and-epoxy) | unreviewed: BOM-A line R07 item name, page not opened | `redesign/site/app.html` |
 | [RMRC: Radiomaster Pocket ELRS TX](https://readymaderc.com/products/details/85660-radiomaster-pocket-radio-controller-expresslrs-elrs-2-4ghz-charcoal-mode-2) | unreviewed: BOM-A line V01 item name, page not opened | `redesign/site/app.html` |
 | [RMRC: Radiomaster RP3 V2 ELRS RX](https://readymaderc.com/products/details/85670-radiomaster-rp3-expresslrs-2-4ghz-nano-receiver-v2) | unreviewed: BOM-A line V02 item name, page not opened | `docs/audits/2026-11-19-T022-decisions.md`, `redesign/site/app.html` |
@@ -385,7 +392,7 @@ Generated 2026-12-02 from commit `78ecff17` by `python -I tools/make_bibliograph
 | Title | Kind | Status | Used in |
 |---|---|---|---|
 | [Bansal, V.K., Design and Multi-Faceted Validation of UAV Arm Clamps, Landing Gear and Motor Mounts via Generative Design in Autodesk Fusion 360, SAE Technical Paper 2026-26-0734, 2026](https://saemobilus.sae.org/papers/design-multi-faceted-validation-uav-arm-clamps-landing-gear-motor-mounts-via-generative-design-autodesk-fusion-360-2026-26-0734) | Research papers and reports | read 2026-12-02 | `docs/audits/2026-11-23-T050-close.md`, `redesign/params/CHANGE-LOG.md` |
-| Leng et al., Experimental Analysis of Propeller Forces and Moments at High Angle of Incidence, AIAA SciTech Forum, 2019 (DOI 10.2514/6.2019-1331) | Research papers and reports | read 2026-12-01; HAL record hal-01979061; doi.org page blocked to scripted clients | `docs/audits/explorer-text-2026-12-02/bibliography.md`, `redesign/qp/A/proofs/out/graph.js`, `redesign/params/CHANGE-LOG.md`, `redesign/qp/A/params-A.json`, `redesign/qp/A/proofs/claims.a0_base.json` (+6 more) |
+| Leng et al., Experimental Analysis of Propeller Forces and Moments at High Angle of Incidence, AIAA SciTech Forum, 2019 (DOI 10.2514/6.2019-1331) | Research papers and reports | read 2026-12-01; HAL record hal-01979061; doi.org page blocked to scripted clients | `docs/audits/explorer-text-2026-12-02/bibliography.md`, `redesign/qp/A/proofs/out/graph.js`, `docs/audits/explorer-text-2026-12-02/X7X8X9.md`, `redesign/params/CHANGE-LOG.md`, `redesign/qp/A/params-A.json` (+7 more) |
 | Leng et al., Experimental Analysis of Propeller Forces and Moments at High Angle of Incidence, AIAA SciTech Forum, 2019 (DOI 10.2514/6.2019-1331) | Research papers and reports | read 2026-12-01; HAL record hal-01979061; doi.org page blocked to scripted clients | `docs/audits/explorer-text-2026-12-02/bibliography.md`, `redesign/qp/A/proofs/out/graph.js`, `redesign/params/CHANGE-LOG.md`, `redesign/qp/A/params-A.json`, `redesign/qp/A/proofs/claims.a0_base.json` (+6 more) |
 | Ribner, H.S., Formulas for Propellers in Yaw and Charts of the Side-Force Derivative, NACA Report 819, 1945 | Research papers and reports | read 2026-12-02; same work as NACA Report 819 | `docs/audits/explorer-text-2026-12-02/bibliography.md`, `docs/audits/2026-12-01-review-AM084.md`, `redesign/qp/A/proofs/out/graph.js`, `redesign/params/CHANGE-LOG.md`, `redesign/qp/A/params-A.json` (+7 more) |
 | Ribner, H.S., Formulas for Propellers in Yaw and Charts of the Side-Force Derivative, NACA Report 819, 1945 (published 1948) | Research papers and reports | read 2026-12-02 | `docs/audits/explorer-text-2026-12-02/bibliography.md`, `redesign/qp/A/proofs/out/graph.js`, `redesign/params/CHANGE-LOG.md`, `redesign/qp/A/params-A.json`, `redesign/qp/A/proofs/claims.a0_base.json` (+6 more) |
@@ -431,7 +438,7 @@ Generated 2026-12-02 from commit `78ecff17` by `python -I tools/make_bibliograph
 |---|---|---|---|
 | [Kay, J., Mason, W.H., Durham, W., Lutze, F., Benoliel, A., Control Authority Issues in Aircraft Conceptual Design: Critical Conditions, Estimation Methodology, Spreadsheet Assessment, Trim and Bibliography, VPI-Aero-200, Nov 1993](https://archive.aoe.vt.edu/mason/Mason_f/VPI-Aero-200.pdf) | Research papers and reports | read 2026-12-02 | `docs/audits/2026-11-24-T101-reserve-scout.md`, `redesign/params/CHANGE-LOG.md` |
 | [KITPLANES: Design Process: Roll Control](https://kitplanes.com/design-process-roll-control) | Research papers and reports | read 2026-12-02 | `redesign/params/CHANGE-LOG.md` |
-| Leng et al., Experimental Analysis of Propeller Forces and Moments at High Angle of Incidence, AIAA SciTech Forum, 2019 (DOI 10.2514/6.2019-1331) | Research papers and reports | read 2026-12-01; HAL record hal-01979061; doi.org page blocked to scripted clients | `docs/audits/explorer-text-2026-12-02/bibliography.md`, `redesign/qp/A/proofs/out/graph.js`, `redesign/params/CHANGE-LOG.md`, `redesign/qp/A/params-A.json`, `redesign/qp/A/proofs/claims.a0_base.json` (+6 more) |
+| Leng et al., Experimental Analysis of Propeller Forces and Moments at High Angle of Incidence, AIAA SciTech Forum, 2019 (DOI 10.2514/6.2019-1331) | Research papers and reports | read 2026-12-01; HAL record hal-01979061; doi.org page blocked to scripted clients | `docs/audits/explorer-text-2026-12-02/bibliography.md`, `redesign/qp/A/proofs/out/graph.js`, `docs/audits/explorer-text-2026-12-02/X7X8X9.md`, `redesign/params/CHANGE-LOG.md`, `redesign/qp/A/params-A.json` (+7 more) |
 | Leng et al., Experimental Analysis of Propeller Forces and Moments at High Angle of Incidence, AIAA SciTech Forum, 2019 (DOI 10.2514/6.2019-1331) | Research papers and reports | read 2026-12-01; HAL record hal-01979061; doi.org page blocked to scripted clients | `docs/audits/explorer-text-2026-12-02/bibliography.md`, `redesign/qp/A/proofs/out/graph.js`, `redesign/params/CHANGE-LOG.md`, `redesign/qp/A/params-A.json`, `redesign/qp/A/proofs/claims.a0_base.json` (+6 more) |
 | [Ma, Z., Smeur, E.J.J., de Croon, G.C.H.E., Design and Control of A Tilt-Rotor Tailsitter Aircraft with Pivoting VTOL Capability, IEEE Robotics and Automation Letters, 2025 (DOI 10.1109/LRA.2025.3563821)](https://repository.tudelft.nl/file/File_b3334c3a-c07d-4dbe-99ee-0313c1d61960) | Research papers and reports | read 2026-12-02 | `docs/audits/2026-11-23-T050-benchmarks.md` |
 | [Model Aviation Library: If It Flies (August 2009 issue)](https://library.modelaviation.com/article/if-it-flies-200908) | Research papers and reports | read 2026-12-02 | `docs/audits/2026-11-23-T050-benchmarks.md` |
@@ -487,7 +494,7 @@ Generated 2026-12-02 from commit `78ecff17` by `python -I tools/make_bibliograph
 | [tapplastics.com: Pultruded Carbon Rods Tubes.pdf](https://tapplastics.com/image/pdf/Pultruded_Carbon_Rods__Tubes.pdf) | Suppliers and prices | unreviewed: title from the URL path, page not opened | `docs/engineering-decisions.md` |
 | [USComposites: US Composites 635 thin epoxy + 556 hardener 2:1, 16 + 8 oz](https://uscomposites.com/prices.html) | Suppliers and prices | unreviewed: BOM-A line T4 item name, page not opened | `redesign/site/app.html` |
 
-### Structures (102)
+### Structures (105)
 
 | Title | Kind | Status | Used in |
 |---|---|---|---|
@@ -504,7 +511,7 @@ Generated 2026-12-02 from commit `78ecff17` by `python -I tools/make_bibliograph
 | [The Engineering ToolBox: Friction - Coefficients for Common Materials and Surfaces](https://engineeringtoolbox.com/friction-coefficients-d_778.html) | Research papers and reports | read 2026-12-02 | `docs/audits/2026-11-23-T050-close.md`, `redesign/params/CHANGE-LOG.md` |
 | [Wikipedia: 6061 aluminium alloy](https://en.wikipedia.org/wiki/6061_aluminium_alloy) | Research papers and reports | read 2026-12-02 | `docs/audits/2026-11-20-T080-manufacturing.md`, `redesign/qp/A/mechanism/out/T076c_hub_al.md`, `redesign/qp/A/mechanism/out/T077_cad.md` |
 | [Xu et al., Effect of notch on static and fatigue properties of T800 fabric reinforced composites, Science and Engineering of Composite Materials, 2020 (DOI 10.1515/secm-2020-0037)](https://degruyterbrill.com/document/doi/10.1515/secm-2020-0037/html) | Research papers and reports | read 2026-12-02 | `redesign/qp/A/structures/arm_cup_checks.md`, `redesign/qp/A/structures/arm_cup_checks.py` |
-| ASTM A228/A228M, Standard Specification for Steel Wire, Music Spring Quality | Standards and regulations | read 2026-12-02 | `redesign/qp/A/proofs/out/readable.js`, `docs/audits/2026-11-23-T101-linkage-scout.md`, `redesign/qp/A/proofs/out/READABLE.md`, `docs/audits/2026-11-18-D212-review.md`, `docs/audits/2026-11-23-T101-chord.md` (+7 more) |
+| ASTM A228/A228M, Standard Specification for Steel Wire, Music Spring Quality | Standards and regulations | read 2026-12-02 | `redesign/qp/A/proofs/out/readable.js`, `docs/audits/2026-11-23-T101-linkage-scout.md`, `redesign/qp/A/proofs/out/READABLE.md`, `docs/audits/2026-11-18-D212-review.md`, `docs/audits/2026-11-23-T101-chord.md` (+8 more) |
 | ASTM B221, Standard Specification for Aluminum and Aluminum-Alloy Extruded Bars, Rods, Wire, Profiles, and Tubes | Standards and regulations | read 2026-12-02 | `redesign/qp/A/mechanism/out/T087_report.md` |
 | ASTM B927/B927M, Standard Specification for Brass Rod, Bar, and Shapes | Standards and regulations | read 2026-12-02 | `docs/audits/2026-11-23-T101-linkage-scout.md` |
 | ASTM D1621, Standard Test Method for Compressive Properties of Rigid Cellular Plastics | Standards and regulations | read 2026-12-02 | `redesign/qp/A/mechanism/out/T069_phase1.md`, `redesign/qp/A/proofs/claims.a0_base.json`, `redesign/qp/A/proofs/claims_a0_base.py`, `redesign/qp/A/proofs/out/CHAIN.md`, `redesign/qp/A/proofs/out/graph.js` (+2 more) |
@@ -564,7 +571,10 @@ Generated 2026-12-02 from commit `78ecff17` by `python -I tools/make_bibliograph
 | [printedsolid.com: 37036739 3d printing design tips part 1 stress concentrations](https://printedsolid.com/blogs/news/37036739-3d-printing-design-tips-part-1-stress-concentrations) | Suppliers and prices | unreviewed: title from the URL path, page not opened | `docs/audits/2026-11-23-T050-benchmarks.md` |
 | [rcuniverse.com: 9089570 how does one determine control horn location](https://rcuniverse.com/forum/questions-answers-154/9089570-how-does-one-determine-control-horn-location.html) | Suppliers and prices | unreviewed: title from the URL path, page not opened | `redesign/params/CHANGE-LOG.md` |
 | [ReadyMadeRC: 059 piano wire 6 pcs with z bends](https://readymaderc.com/products/details/-059-piano-wire-6-pcs-with-z-bends) | Suppliers and prices | unreviewed: title from the URL path, page not opened | `redesign/params/CHANGE-LOG.md` |
+| [ReadyMadeRC: 86772 du bro mini nylon kwik link on 12 2 56 rod rc pushrod assembly](https://readymaderc.com/products/details/86772-du-bro-mini-nylon-kwik-link-on-12-2-56-rod-rc-pushrod-assembly) | Suppliers and prices | unreviewed: title from the URL path, page not opened | `docs/audits/2026-12-02-pushrod-scout.md` |
 | [ReadyMadeRC: carbon fiber solid rod 3mm 1m long](https://readymaderc.com/products/details/carbon-fiber-solid-rod-3mm-1m-long) | Suppliers and prices | unreviewed: title from the URL path, page not opened | `docs/audits/2026-11-20-T082-budget.md` |
+| [ReadyMadeRC: dubro micro2 e z link for 062 number 940 4pcs](https://readymaderc.com/products/details/dubro-micro2-e-z-link-for-062-number-940-4pcs) | Suppliers and prices | unreviewed: title from the URL path, page not opened | `docs/audits/2026-12-02-pushrod-scout.md` |
+| [ReadyMadeRC: dubro nylon kwik link on 12 2 56 rod 1 pkg](https://readymaderc.com/products/details/dubro-nylon-kwik-link-on-12-2-56-rod-1-pkg-) | Suppliers and prices | unreviewed: title from the URL path, page not opened | `docs/audits/2026-12-02-pushrod-scout.md` |
 | [ReadyMadeRC: rmrc 10pc pushrod linkage set control horn](https://readymaderc.com/products/details/rmrc-10pc-pushrod-linkage-set-control-horn) | Suppliers and prices | unreviewed: title from the URL path, page not opened | `docs/engineering-decisions.md` |
 | [RMRC: Carbon fibre rod 3 mm solid, 1 m](https://readymaderc.com/collections/hardware/build-hardware/carbon-fiber-strips-tubes-spars/carbon-fiber-tubes) | Suppliers and prices | unreviewed: BOM-A line R14 item name, page not opened | `redesign/site/app.html` |
 | [RMRC: CF strip 3 x 1 mm 1 m](https://readymaderc.com/collections/airplanes/build-and-repair-parts/carbon-fiber-strips-tubes-spars/carbon-fiber-strips) | Suppliers and prices | unreviewed: BOM-A line T5 item name, page not opened | `redesign/qp/A/TEST-PLAN-O4B.md`, `redesign/site/app.html` |
@@ -719,7 +729,7 @@ Generated 2026-12-02 from commit `78ecff17` by `python -I tools/make_bibliograph
 | [ArduPilot source: AP_Scripting/docs/docs.lua (Lua scripting API reference, master)](https://raw.githubusercontent.com/ArduPilot/ardupilot/master/libraries/AP_Scripting/docs/docs.lua) | Tools and services | read 2026-12-02 | `redesign/qp/A/mechanism/out/T076_o4b_analysis.md` |
 | [Davinci documentation: Relationships](https://docs.davinci-app.com/pages/modeling/common/relationships.md) | Tools and services | read 2026-12-02 | `docs/integration/davinci-mapping.md` |
 
-### Avionics (90)
+### Avionics (94)
 
 | Title | Kind | Status | Used in |
 |---|---|---|---|
@@ -733,7 +743,7 @@ Generated 2026-12-02 from commit `78ecff17` by `python -I tools/make_bibliograph
 | [Model Aviation: Control Linkage Roundup](https://modelaviation.com/node/1891) | Research papers and reports | read 2026-12-02 | `redesign/params/CHANGE-LOG.md` |
 | [NASA NEPP: AS22759 wire specification sheet (/18)](https://nepp.nasa.gov/npsl/wire/22759/22759_18.htm) | Research papers and reports | read 2026-12-02 | `docs/audits/2026-11-29-AM071-vendor-scout.md` |
 | [The Engineering ToolBox: Friction - Coefficients for Common Materials and Surfaces](https://engineeringtoolbox.com/friction-coefficients-d_778.html) | Research papers and reports | read 2026-12-02 | `redesign/params/CHANGE-LOG.md` |
-| ASTM A228/A228M, Standard Specification for Steel Wire, Music Spring Quality | Standards and regulations | read 2026-12-02 | `redesign/qp/A/proofs/out/readable.js`, `docs/audits/2026-11-23-T101-linkage-scout.md`, `redesign/qp/A/proofs/out/READABLE.md`, `docs/audits/2026-11-18-D212-review.md`, `redesign/qp/A/BUILD-GUIDE-A.md` (+6 more) |
+| ASTM A228/A228M, Standard Specification for Steel Wire, Music Spring Quality | Standards and regulations | read 2026-12-02 | `redesign/qp/A/proofs/out/readable.js`, `docs/audits/2026-11-23-T101-linkage-scout.md`, `redesign/qp/A/proofs/out/READABLE.md`, `docs/audits/2026-11-18-D212-review.md`, `docs/audits/2026-12-02-review-AM098.md` (+7 more) |
 | ASTM F3298, Standard Specification for Design and Construction of Lightweight Unmanned Aircraft Systems (UAS) (the -19 edition adds 'Verification' to the title) | Standards and regulations | read 2026-12-02 | `docs/audits/2026-11-24-T101-reserve-scout.md` |
 | ISO 4762, Hexagon socket head cap screws (2004) | Standards and regulations | read 2026-12-02 | `redesign/params/CHANGE-LOG.md` |
 | MIL-F-8785C, Military Specification: Flying Qualities of Piloted Airplanes, 5 Nov 1980 | Standards and regulations | read 2026-12-02 | `redesign/params/CHANGE-LOG.md`, `docs/analysis-records.md` |
@@ -781,15 +791,19 @@ Generated 2026-12-02 from commit `78ecff17` by `python -I tools/make_bibliograph
 | [motionrc.com: freewing 1 5mm clevises 8 pack n213](https://motionrc.com/products/freewing-1-5mm-clevises-8-pack-n213) | Suppliers and prices | unreviewed: title from the URL path, page not opened | `docs/audits/2026-11-23-T101-linkage-scout.md` |
 | [rcuniverse.com: 9089570 how does one determine control horn location](https://rcuniverse.com/forum/questions-answers-154/9089570-how-does-one-determine-control-horn-location.html) | Suppliers and prices | unreviewed: title from the URL path, page not opened | `redesign/params/CHANGE-LOG.md` |
 | [RDQ: RDQ 2800 mAh 4S 100C XT60 270 g](https://racedayquads.com/products/rdq-series-11-1v-4s-2800mah-100c-lipo-battery-xt60) | Suppliers and prices | unreviewed: BOM-A line W01 item name, page not opened | `redesign/qp/A/TEST-PLAN-O4B.md`, `redesign/qp/A/mechanism/out/T079_cost_closure.md`, `redesign/site/app.html` |
-| [ReadyMadeRC: 059 piano wire 6 pcs with z bends](https://readymaderc.com/products/details/-059-piano-wire-6-pcs-with-z-bends) | Suppliers and prices | unreviewed: title from the URL path, page not opened | `docs/audits/2026-11-23-T101-linkage-scout.md`, `redesign/params/CHANGE-LOG.md` |
+| [ReadyMadeRC: 059 piano wire 6 pcs with z bends](https://readymaderc.com/products/details/-059-piano-wire-6-pcs-with-z-bends) | Suppliers and prices | unreviewed: title from the URL path, page not opened | `docs/audits/2026-11-23-T101-linkage-scout.md`, `docs/audits/2026-12-02-pushrod-scout.md`, `redesign/params/CHANGE-LOG.md` |
 | [ReadyMadeRC: 86830 xt60 power connectors 5 pair](https://readymaderc.com/products/details/86830-xt60-power-connectors-5-pair) | Suppliers and prices | unreviewed: title from the URL path, page not opened | `docs/audits/2026-11-29-AM071-vendor-scout.md` |
 | [ReadyMadeRC: 87184 holybro kakute f405 wing mini flight controller](https://readymaderc.com/products/details/87184-holybro-kakute-f405-wing-mini-flight-controller) | Suppliers and prices | unreviewed: title from the URL path, page not opened | `docs/audits/2026-11-24-fc-scout.md` |
 | [ReadyMadeRC: control horns hinges linkages](https://readymaderc.com/collections/airplanes/build-and-repair-parts/control-horns-hinges-linkages) | Suppliers and prices | unreviewed: title from the URL path, page not opened | `docs/audits/2026-11-23-T101-linkage-scout.md` |
+| [ReadyMadeRC: dubro 2 56 spring steel kwik link clevis 109](https://readymaderc.com/products/details/dubro-2-56-spring-steel-kwik-link-clevis-109) | Suppliers and prices | unreviewed: title from the URL path, page not opened | `docs/audits/2026-12-02-pushrod-scout.md` |
+| [ReadyMadeRC: dubro 2 56 spring steel kwik link clevis 112](https://readymaderc.com/products/details/dubro-2-56-spring-steel-kwik-link-clevis-112) | Suppliers and prices | unreviewed: title from the URL path, page not opened | `docs/audits/2026-12-02-pushrod-scout.md` |
+| [ReadyMadeRC: dubro micro2 e z link for 062 number 940 4pcs](https://readymaderc.com/products/details/dubro-micro2-e-z-link-for-062-number-940-4pcs) | Suppliers and prices | unreviewed: title from the URL path, page not opened | `docs/audits/2026-12-02-pushrod-scout.md` |
+| [ReadyMadeRC: dubro nylon kwik link on 12 2 56 rod 1 pkg](https://readymaderc.com/products/details/dubro-nylon-kwik-link-on-12-2-56-rod-1-pkg-) | Suppliers and prices | unreviewed: title from the URL path, page not opened | `docs/audits/2026-12-02-pushrod-scout.md` |
 | [ReadyMadeRC: electronics and wiring](https://readymaderc.com/collections/electronics-and-wiring/wire-cables/wire?brand=RMRC) | Suppliers and prices | unreviewed: title from the URL path, page not opened | `docs/audits/2026-11-29-AM071-vendor-scout.md` |
 | [ReadyMadeRC: premium silicone wire 12ga black 1m](https://readymaderc.com/products/details/premium-silicone-wire-12ga-black-1m) | Suppliers and prices | unreviewed: title from the URL path, page not opened | `docs/audits/2026-11-29-AM071-vendor-scout.md` |
 | [ReadyMadeRC: premium silicone wire 18ga black 1m](https://readymaderc.com/products/details/premium-silicone-wire-18ga-black-1m) | Suppliers and prices | unreviewed: title from the URL path, page not opened | `docs/audits/2026-11-29-AM071-vendor-scout.md` |
 | [ReadyMadeRC: premium silicone wire 20ga red 1m](https://readymaderc.com/products/details/premium-silicone-wire-20ga-red-1m) | Suppliers and prices | unreviewed: title from the URL path, page not opened | `redesign/qp/A/mechanism/out/T086_report.md` |
-| [ReadyMadeRC: rmrc 10pc pushrod linkage set control horn](https://readymaderc.com/products/details/rmrc-10pc-pushrod-linkage-set-control-horn) | Suppliers and prices | unreviewed: title from the URL path, page not opened | `docs/audits/2026-11-23-T101-linkage-scout.md`, `redesign/params/CHANGE-LOG.md` |
+| [ReadyMadeRC: rmrc 10pc pushrod linkage set control horn](https://readymaderc.com/products/details/rmrc-10pc-pushrod-linkage-set-control-horn) | Suppliers and prices | unreviewed: title from the URL path, page not opened | `docs/audits/2026-11-23-T101-linkage-scout.md`, `docs/audits/2026-12-02-pushrod-scout.md`, `redesign/params/CHANGE-LOG.md` |
 | [ReadyMadeRC: search for silicone wire](https://readymaderc.com/search?q=silicone+wire) | Suppliers and prices | unreviewed: title from the URL path, page not opened | `docs/audits/2026-11-29-AM071-vendor-scout.md` |
 | [ReadyMadeRC: search for xt90](https://readymaderc.com/search?q=xt90) | Suppliers and prices | unreviewed: title from the URL path, page not opened | `docs/audits/2026-11-29-AM071-vendor-scout.md` |
 | [RMRC: Heat-shrink kit 500 pc](https://readymaderc.com/products/details/premium-silicone-wire-14ga-red-1m) | Suppliers and prices | unreviewed: BOM-A line W05 item name, page not opened | `redesign/site/app.html` |
@@ -814,7 +828,7 @@ Generated 2026-12-02 from commit `78ecff17` by `python -I tools/make_bibliograph
 | [Davinci documentation: Integrations Overview](https://docs.davinci-app.com/pages/integrations/overview.md) | Tools and services | read 2026-12-02 | `docs/integration/davinci-research.md` |
 | [Davinci documentation: MCP Configuration](https://docs.davinci-app.com/pages/editor/project-settings/mcp.md) | Tools and services | read 2026-12-02 | `docs/integration/davinci-research.md` |
 
-### Power (56)
+### Power (59)
 
 | Title | Kind | Status | Used in |
 |---|---|---|---|
@@ -846,7 +860,9 @@ Generated 2026-12-02 from commit `78ecff17` by `python -I tools/make_bibliograph
 | [ReadyMadeRC: 18650 li ion cell 3200mah](https://readymaderc.com/products/details/18650-li-ion-cell-3200mah) | Suppliers and prices | unreviewed: title from the URL path, page not opened | `docs/audits/2026-11-29-AM071-vendor-scout.md` |
 | [ReadyMadeRC: 85973 emax es08ma ii hv high voltage 12g metal gear servo](https://readymaderc.com/products/details/85973-emax-es08ma-ii-hv-high-voltage-12g-metal-gear-servo) | Suppliers and prices | unreviewed: title from the URL path, page not opened | `docs/audits/2026-11-24-T101-servo-scout.md` |
 | [ReadyMadeRC: 86401 gens ace 3300mah 4s 45c 14 8v g tech lipo battery pack with ec3](https://readymaderc.com/products/details/86401-gens-ace-3300mah-4s-45c-14-8v-g-tech-lipo-battery-pack-with-ec3) | Suppliers and prices | unreviewed: title from the URL path, page not opened | `redesign/qp/A/mechanism/out/T086_report.md` |
+| [ReadyMadeRC: 86772 du bro mini nylon kwik link on 12 2 56 rod rc pushrod assembly](https://readymaderc.com/products/details/86772-du-bro-mini-nylon-kwik-link-on-12-2-56-rod-rc-pushrod-assembly) | Suppliers and prices | unreviewed: title from the URL path, page not opened | `docs/audits/2026-12-02-pushrod-scout.md` |
 | [ReadyMadeRC: 86830 xt60 power connectors 5 pair](https://readymaderc.com/products/details/86830-xt60-power-connectors-5-pair) | Suppliers and prices | unreviewed: title from the URL path, page not opened | `docs/audits/2026-11-29-AM071-vendor-scout.md` |
+| [ReadyMadeRC: dubro nylon kwik link on 12 2 56 rod 1 pkg](https://readymaderc.com/products/details/dubro-nylon-kwik-link-on-12-2-56-rod-1-pkg-) | Suppliers and prices | unreviewed: title from the URL path, page not opened | `docs/audits/2026-12-02-pushrod-scout.md` |
 | [ReadyMadeRC: rmrc 10pc pushrod linkage set control horn](https://readymaderc.com/products/details/rmrc-10pc-pushrod-linkage-set-control-horn) | Suppliers and prices | unreviewed: title from the URL path, page not opened | `redesign/params/CHANGE-LOG.md` |
 | [ReadyMadeRC: search for 18650](https://readymaderc.com/search?q=18650) | Suppliers and prices | unreviewed: title from the URL path, page not opened | `docs/audits/2026-11-29-AM071-vendor-scout.md` |
 | [ReadyMadeRC: search for xt90](https://readymaderc.com/search?q=xt90) | Suppliers and prices | unreviewed: title from the URL path, page not opened | `docs/audits/2026-11-29-AM071-vendor-scout.md` |
@@ -854,6 +870,7 @@ Generated 2026-12-02 from commit `78ecff17` by `python -I tools/make_bibliograph
 | [RMRC: Battery strap 20 x 300 mm](https://readymaderc.com/products/details/strix-battery-strap-20-300-mm-2pcs) | Suppliers and prices | unreviewed: BOM-A line W08 item name, page not opened | `redesign/site/app.html` |
 | [RMRC: EMAX ES3054HV servo](https://readymaderc.com/products/details/85975-emax-es3054-hv-high-voltage-17g-metal-gear-digital-servo) | Suppliers and prices | unreviewed: BOM-A line M01 item name, page not opened | `docs/audits/2026-11-29-AM071-vendor-scout.md`, `redesign/qp/A/mechanism/out/T086_report.md`, `redesign/site/app.html` |
 | [RMRC: Holybro Kakute H743-Wing FC](https://readymaderc.com/products/details/87185-holybro-kakute-h743-wing-flight-controller) | Suppliers and prices | unreviewed: BOM-A line V03 item name, page not opened | `redesign/qp/A/mechanism/out/T074_checks12.md`, `redesign/qp/A/mechanism/out/T079_cost_closure.md` |
+| [RMRC: Linkage: DuBro Kwik-Link on 12 in 2-56 rod](https://readymaderc.com/products/details/dubro-kwik-link-on-12-2-56-rod-1-pkg-) | Suppliers and prices | unreviewed: BOM-A line M02 item name, page not opened | `docs/audits/2026-12-02-pushrod-scout.md` |
 | [RMRC: SpeedyBee BLS 35A Mini V2 4-in-1 ESC 20x20](https://readymaderc.com/products/details/86873-speedybee-bls-35a-mini-v2-20x20-4-in-1-esc) | Suppliers and prices | unreviewed: BOM-A line P04 item name, page not opened | `docs/audits/2026-11-29-AM071-vendor-scout.md` |
 | [RMRC: TBS LiPo bag](https://readymaderc.com/products/details/tbs-lipo-battery-bag) | Suppliers and prices | unreviewed: BOM-A line W03 item name, page not opened | `redesign/site/app.html` |
 | [RMRC: ToolkitRC M6AC charger](https://readymaderc.com/products/details/86179-toolkitrc-m6ac-charger) | Suppliers and prices | unreviewed: BOM-A line W02 item name, page not opened | `redesign/site/app.html` |
@@ -875,7 +892,7 @@ Generated 2026-12-02 from commit `78ecff17` by `python -I tools/make_bibliograph
 | [Davinci documentation: Relationships](https://docs.davinci-app.com/pages/modeling/common/relationships.md) | Tools and services | read 2026-12-02 | `docs/integration/davinci-mapping.md` |
 | [Davinci documentation: Usage And Costs](https://docs.davinci-app.com/pages/admin/usage-and-billing.md) | Tools and services | read 2026-12-02 | `docs/integration/davinci-research.md` |
 
-### Mechanisms (61)
+### Mechanisms (66)
 
 | Title | Kind | Status | Used in |
 |---|---|---|---|
@@ -928,10 +945,15 @@ Generated 2026-12-02 from commit `78ecff17` by `python -I tools/make_bibliograph
 | [motionrc.com: du bro pushrod 062 x 12 dub976](https://motionrc.com/products/du-bro-pushrod-062-x-12-dub976) | Suppliers and prices | unreviewed: title from the URL path, page not opened | `docs/audits/2026-11-23-T101-linkage-scout.md` |
 | [motionrc.com: freewing 1 5mm clevises 8 pack n213](https://motionrc.com/products/freewing-1-5mm-clevises-8-pack-n213) | Suppliers and prices | unreviewed: title from the URL path, page not opened | `docs/audits/2026-11-23-T101-linkage-scout.md` |
 | [rcuniverse.com: 9089570 how does one determine control horn location](https://rcuniverse.com/forum/questions-answers-154/9089570-how-does-one-determine-control-horn-location.html) | Suppliers and prices | unreviewed: title from the URL path, page not opened | `redesign/params/CHANGE-LOG.md` |
-| [ReadyMadeRC: 059 piano wire 6 pcs with z bends](https://readymaderc.com/products/details/-059-piano-wire-6-pcs-with-z-bends) | Suppliers and prices | unreviewed: title from the URL path, page not opened | `docs/audits/2026-11-23-T101-linkage-scout.md`, `redesign/params/CHANGE-LOG.md` |
+| [ReadyMadeRC: 059 piano wire 6 pcs with z bends](https://readymaderc.com/products/details/-059-piano-wire-6-pcs-with-z-bends) | Suppliers and prices | unreviewed: title from the URL path, page not opened | `docs/audits/2026-11-23-T101-linkage-scout.md`, `docs/audits/2026-12-02-pushrod-scout.md`, `redesign/params/CHANGE-LOG.md` |
 | [ReadyMadeRC: 85973 emax es08ma ii hv high voltage 12g metal gear servo](https://readymaderc.com/products/details/85973-emax-es08ma-ii-hv-high-voltage-12g-metal-gear-servo) | Suppliers and prices | unreviewed: title from the URL path, page not opened | `docs/audits/2026-11-24-T101-servo-scout.md` |
-| [ReadyMadeRC: control horns hinges linkages](https://readymaderc.com/collections/airplanes/build-and-repair-parts/control-horns-hinges-linkages) | Suppliers and prices | unreviewed: title from the URL path, page not opened | `docs/audits/2026-11-23-T101-linkage-scout.md` |
-| [ReadyMadeRC: rmrc 10pc pushrod linkage set control horn](https://readymaderc.com/products/details/rmrc-10pc-pushrod-linkage-set-control-horn) | Suppliers and prices | unreviewed: title from the URL path, page not opened | `docs/audits/2026-11-23-T101-linkage-scout.md`, `redesign/params/CHANGE-LOG.md`, `docs/engineering-decisions.md`, `redesign/site/app.html` |
+| [ReadyMadeRC: 86772 du bro mini nylon kwik link on 12 2 56 rod rc pushrod assembly](https://readymaderc.com/products/details/86772-du-bro-mini-nylon-kwik-link-on-12-2-56-rod-rc-pushrod-assembly) | Suppliers and prices | unreviewed: title from the URL path, page not opened | `docs/audits/2026-12-02-pushrod-scout.md` |
+| [ReadyMadeRC: control horns hinges linkages](https://readymaderc.com/collections/airplanes/build-and-repair-parts/control-horns-hinges-linkages) | Suppliers and prices | unreviewed: title from the URL path, page not opened | `docs/audits/2026-11-23-T101-linkage-scout.md`, `docs/audits/2026-12-02-pushrod-scout.md` |
+| [ReadyMadeRC: dubro 2 56 spring steel kwik link clevis 109](https://readymaderc.com/products/details/dubro-2-56-spring-steel-kwik-link-clevis-109) | Suppliers and prices | unreviewed: title from the URL path, page not opened | `docs/audits/2026-12-02-pushrod-scout.md` |
+| [ReadyMadeRC: dubro 2 56 spring steel kwik link clevis 112](https://readymaderc.com/products/details/dubro-2-56-spring-steel-kwik-link-clevis-112) | Suppliers and prices | unreviewed: title from the URL path, page not opened | `docs/audits/2026-12-02-pushrod-scout.md` |
+| [ReadyMadeRC: dubro micro2 e z link for 062 number 940 4pcs](https://readymaderc.com/products/details/dubro-micro2-e-z-link-for-062-number-940-4pcs) | Suppliers and prices | unreviewed: title from the URL path, page not opened | `docs/audits/2026-12-02-pushrod-scout.md` |
+| [ReadyMadeRC: dubro nylon kwik link on 12 2 56 rod 1 pkg](https://readymaderc.com/products/details/dubro-nylon-kwik-link-on-12-2-56-rod-1-pkg-) | Suppliers and prices | unreviewed: title from the URL path, page not opened | `docs/audits/2026-12-02-pushrod-scout.md` |
+| [ReadyMadeRC: rmrc 10pc pushrod linkage set control horn](https://readymaderc.com/products/details/rmrc-10pc-pushrod-linkage-set-control-horn) | Suppliers and prices | unreviewed: title from the URL path, page not opened | `docs/audits/2026-11-23-T101-linkage-scout.md`, `docs/audits/2026-12-02-pushrod-scout.md`, `redesign/params/CHANGE-LOG.md`, `docs/engineering-decisions.md`, `redesign/site/app.html` |
 | [RMRC: EMAX ES3054HV servo](https://readymaderc.com/products/details/85975-emax-es3054-hv-high-voltage-17g-metal-gear-digital-servo) | Suppliers and prices | unreviewed: BOM-A line M01 item name, page not opened | `docs/audits/2026-11-29-AM071-vendor-scout.md`, `redesign/qp/A/mechanism/out/T086_report.md`, `redesign/site/app.html` |
 | [RMRC: Holybro Kakute H743-Wing FC](https://readymaderc.com/products/details/87185-holybro-kakute-h743-wing-flight-controller) | Suppliers and prices | unreviewed: BOM-A line V03 item name, page not opened | `redesign/qp/A/mechanism/out/T074_checks12.md` |
 | [rockwestcomposites.com: t rnd 197 l12](https://rockwestcomposites.com/t-rnd-197-l12.html) | Suppliers and prices | unreviewed: title from the URL path, page not opened | `docs/engineering-decisions.md` |
@@ -941,10 +963,11 @@ Generated 2026-12-02 from commit `78ecff17` by `python -I tools/make_bibliograph
 | [Davinci documentation: Schema (objects)](https://docs.davinci-app.com/pages/modeling/objects/objects.md) | Tools and services | read 2026-12-02 | `docs/integration/davinci-research.md` |
 | [Rodrigues et al., Mechanical, Fatigue, and Thermal Characterization of ASA, Nylon 12, PC, and PC-ABS Manufactured by Fused Filament Fabrication (FFF), Polymers (MDPI), 2026](https://api.crossref.org/works/10.3390/polym18020302) | Tools and services | read 2026-12-02 | `redesign/qp/A/structures/arm_cup_checks.md`, `redesign/qp/A/structures/arm_cup_checks.py` |
 
-### General (30)
+### General (31)
 
 | Title | Kind | Status | Used in |
 |---|---|---|---|
+| [en.wikipedia.org: Drill bit sizes](https://en.wikipedia.org/wiki/Drill_bit_sizes) | Research papers and reports | unreviewed: title from the URL path, page not opened | `docs/audits/2026-12-02-review-AM098.md` |
 | [Jacobs Institute for Design Innovation (UC Berkeley): Labs & Equipment](https://jacobsinstitute.berkeley.edu/our-spaces-at-a-glance/labs-and-equipment) | Research papers and reports | read 2026-12-02 | `docs/reference/jacobs-equipment.md` |
 | [NOAA National Data Buoy Center: Station AAMC1 recent data (wind)](https://ndbc.noaa.gov/station_page.php?station=aamc1) | Research papers and reports | read 2026-12-02 | `redesign/site/app.html` |
 | [NOAA National Data Buoy Center: Station RCMC1 recent data (wind)](https://ndbc.noaa.gov/station_page.php?station=rcmc1) | Research papers and reports | read 2026-12-02 | `redesign/site/app.html` |
