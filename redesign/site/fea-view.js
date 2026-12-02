@@ -5,8 +5,8 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
 const TOOLS = [
-  { sfx: '', src: 'data/fea-hub.js?v=20261118', key: 'FEA_HUB', cam: [-125, 110, 92], target: [8, 0, 0], frame: 'hub frame', start: 'F2' },
-  { sfx: '-arm', src: 'data/fea-arm.js?v=20261202a', key: 'FEA_ARM', cam: [-195, 90, 142], target: [0, 150, 0], frame: 'arm frame: y along the arm from the hub crossing', start: 'F2' },
+  { sfx: '', src: 'data/fea-hub.js?v=d9d92ffcb4', key: 'FEA_HUB', cam: [-125, 110, 92], target: [8, 0, 0], frame: 'hub frame', start: 'F2' },
+  { sfx: '-arm', src: 'data/fea-arm.js?v=d8ec1ddcf5', key: 'FEA_ARM', cam: [-195, 90, 142], target: [0, 150, 0], frame: 'arm frame: y along the arm from the hub crossing', start: 'F2' },
 ];
 const states = {};
 

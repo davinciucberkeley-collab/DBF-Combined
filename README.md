@@ -117,6 +117,20 @@ Concept A comes first. `ls` of the root shows 17 entries (23 counting hidden one
 | `PROVENANCE.md` | Which source repo and commit each area came from |
 | `PRODUCT.md`, `DESIGN.md` | Design-tool context files for the review page |
 
+## Keeping every output current after a design change
+
+One command rebuilds whatever a design change made out of date: the 3-D gates, GLB, STEP files, drawings and print files, the build guide, the build film, the general-arrangement sheet, the proof chain, the Explorer pages and the bibliography. It runs in dependency order and stops at the first failing 3-D gate.
+
+```
+python -I tools/refresh.py --check     # seconds: what is out of date and why
+python -I tools/refresh.py             # rebuild only that (the film takes about 80 min)
+python -I tools/refresh.py --list      # every target, its inputs' owner and time
+```
+
+- Targets and inputs are in `tools/refresh.py`; the last good build of each is in `tools/refresh_stamps.json`.
+- The simulation rounds (`sims`) are flagged, never started automatically: ask first, run them, then `--accept sims`.
+- A git pre-push hook (`.githooks/pre-push`, enable once with `git config core.hooksPath .githooks`) warns before a push with stale outputs.
+
 ## Where things are
 
 | Path | What it is |

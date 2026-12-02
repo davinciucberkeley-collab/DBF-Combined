@@ -1,0 +1,87 @@
+{
+ "bibliography": {
+  "at": "2026-12-01 21:56",
+  "hash": "adb4ddb14ab54cb7",
+  "how": "built 2 s"
+ },
+ "build_guide": {
+  "at": "2026-12-01 21:54",
+  "hash": "e5b1b61c559fde0a",
+  "how": "accepted (built by hand)"
+ },
+ "cad_mass": {
+  "at": "2026-12-01 21:54",
+  "hash": "55b301e7bfd75a17",
+  "how": "accepted (built by hand)"
+ },
+ "drawings": {
+  "at": "2026-12-01 21:54",
+  "hash": "be8ec318eb60a932",
+  "how": "accepted (built by hand)"
+ },
+ "explorer": {
+  "at": "2026-12-01 21:56",
+  "hash": "4241931cd2ae501c",
+  "how": "built 1 s"
+ },
+ "ga_sheet": {
+  "at": "2026-12-01 21:54",
+  "hash": "7ca421901eb4e85b",
+  "how": "accepted (built by hand)"
+ },
+ "gate_build": {
+  "at": "2026-12-01 21:54",
+  "hash": "64dbe4cf851c6e51",
+  "how": "accepted (built by hand)"
+ },
+ "gate_cad": {
+  "at": "2026-12-01 21:54",
+  "hash": "c6e87a42f8194818",
+  "how": "accepted (built by hand)"
+ },
+ "gate_glb": {
+  "at": "2026-12-01 21:54",
+  "hash": "f4bd11bf1096ecd0",
+  "how": "accepted (built by hand)"
+ },
+ "glb": {
+  "at": "2026-12-01 21:54",
+  "hash": "34cfb7760ef78f64",
+  "how": "accepted (built by hand)"
+ },
+ "proofs": {
+  "at": "2026-12-01 21:54",
+  "hash": "d0bd33b4ef8b6779",
+  "how": "accepted (built by hand)"
+ },
+ "replays": {
+  "at": "2026-12-01 21:54",
+  "hash": "f9eaab91c0b94a1b",
+  "how": "accepted (built by hand)"
+ },
+ "sims": {
+  "at": "2026-12-01 21:54",
+  "hash": "e3f07fdac77070f9",
+  "how": "accepted (built by hand)"
+ },
+ "status": {
+  "at": "2026-12-01 21:56",
+  "hash": "857a01194ddb301b",
+  "how": "built 0 s"
+ },
+ "step": {
+  "at": "2026-12-01 21:54",
+  "hash": "464d270aa418403e",
+  "how": "accepted (built by hand)"
+ },
+ "viewer_data": {
+  "at": "2026-12-01 21:54",
+  "hash": "dbf64f34e1688eae",
+  "how": "accepted (built by hand)"
+ },
+ "wire_table": {
+  "at": "2026-12-01 21:54",
+  "hash": "90c30bcd522cbf56",
+  "how": "accepted (built by hand)"
+ }
+}
