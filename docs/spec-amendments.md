@@ -880,3 +880,11 @@ Requirement IDs: R-GEN-01.
 ```text
 Yes, PR and merge
 ```
+
+## AM-093 — 2026-12-02 — PR and merge the Explorer refresh into main
+Relation: approves opening a PR from redesign/v1 (Explorer data / text / drawings / bibliography / film refresh after AM-092) into main and merging it (merge commit, no force push).
+Requirement IDs: R-GEN-01.
+
+```text
+Yes, PR and merge
+```
