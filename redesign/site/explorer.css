@@ -142,6 +142,8 @@ section.c > header { gap: var(--space-2); }
 .constraint b { font-family: var(--font-display); font-size: var(--text-lg); font-weight: 500; }
 .constraint .how { font-size: var(--text-xs); color: var(--fg-2); }
 .ds-callout { background: transparent; border: 0; border-left: 2px solid var(--line-3); padding: var(--space-2) 0 var(--space-2) var(--space-3); }
+/* a callout without its icon (text only) spans both grid columns; before 2026-12-02 its text fell into the 20 px icon column */
+.ds-callout:not(:has(> svg)) { display: block; }
 .ds-callout.caution { background: transparent; border-left-color: var(--st-unverified); }
 .ds-callout.stop { background: transparent; border-left-color: var(--st-fail); }
 .ds-callout.check { background: transparent; border-left-color: var(--st-checked); }
