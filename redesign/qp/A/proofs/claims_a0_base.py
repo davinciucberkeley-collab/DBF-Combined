@@ -114,7 +114,7 @@ for rid, title, text in [
     ("A-D3", "Design target <= 1.470 kg; structure <= 494 g", "Predicted mass incl. growth and overrun <= 1.470 kg (D-208; D-207 1.467; D-205 1.465; D-195 1.46); structure ceiling 494 g (BOARD QP-4 s1)"),
     ("A-P2", "Hover T/W >= 2.0 fresh, >= 1.6 worst pack state", "Hover T/W >= 2.0 fresh, >= 1.6 at the worst pack state (20 % rest, 3.73 V/cell)"),
     ("A-P3", "Transition window >= +-5 %", "Transition entry window >= +-5 % of the weight-ratio entry thrust: entry >= 1.33 W, <= 0.80 x T/W sag"),
-    ("A-P4", "CG band, static margin, lateral CG", "CG 19-26 mm aft of LE (D-195; was 20-26; hard aft 28.5 mm), static margin >= 5 % chord, lateral CG <= 5 mm, pack trim +-10 mm"),
+    ("A-P4", "CG band, static margin, lateral CG", "CG 19-31.35 mm aft of LE (D-265; was 19-26 / hard aft 28.5 mm, D-195), hard aft 31.75 mm, static margin >= 5 % chord, lateral CG <= 5 mm, pack trim 6 mm forward / 29 mm aft (D-267)"),
     ("A-P5", "Pack retained at 12 g crash", "Pack retained at 12 g crash deceleration (MS >= 0 on the bridge and tray)"),
     ("A-P6", "Stall: 1.3 Vs below cruise", "Clean stall Vs <= cruise / 1.3 at the gate mass (1.3 Vs < 17 m/s)"),
     ("A-P7", "Hover yaw authority >= 0.35 N m", "Hover yaw authority >= 0.35 N m at +-0.10 throttle (R2 below 0.30), rotor reaction Q >= 55 N mm"),
@@ -154,7 +154,7 @@ kit.test("T-A-SERVO-RAIL", "Servo rail voltage under two-servo load (M12)", ["CL
 kit.test("T-A-WEIGH", "Weigh-in: foam block, printed parts, epoxy joint, lead strip, one servo, then the aircraft", ["CL-A-MASS-PRED", "CL-A-CUTS-REQUIRED", "CL-A-STRUCT-MASS", "CL-A-MASS-GATE-ROOM"], state="planned",
          procedure="BOARD QP-4 s1 and FIXES2 s9: >= 27.2 g of the 41.6 g EST cuts must be real; as-built <= 1.47 kg (D-190; the +-5 % window holds to 1.478 kg)")
 kit.test("T-A-CG-BREADBOARD", "CG breadboard on a knife edge (M5, M6)", ["CL-A-CG", "CL-A-CG-HI", "CL-A-SM", "CL-A-CG-LATERAL"], state="planned",
-         procedure="Measure CG and NP on the built aircraft; trim the pack +-10 mm in the tray slots; CG 20-26 mm, SM >= 5 %")
+         procedure="Measure CG and NP on the built aircraft; trim the pack 6 mm forward to 29 mm aft in the tray (D-267); CG 19-31.35 mm, SM >= 5 %")
 kit.test("T-A-TAP", "Tap test: built cage and fin against the FE modes", ["CL-A-VIB-LOW", "CL-A-VIB-HIGH", "CL-A-VIB-IN-BAND", "CL-A-VIB-GM-SHIFT"], state="planned",
          procedure="TP-10b (TEST-PLAN-O4B.md): rule applied to the measured modes with pack and motors installed (T-085, D-236). Measured modes against the FE (T-089 / T-091): rate-loop band 16-18 / 26.8-29.7 / 42-47 Hz (the 26.8-29.7 Hz symmetric wing-flap / cage mode limits the pitch gain margin) and the 94.6-108.7 Hz wing-flap / cage-bounce mode (D-185, VIB-FC); fin f1 within +-20 % of FE, else re-tune (BOARD QP-4, STRUCTURES-R). With the FC 75 mm off centre (D-239) the pitch-rate mode shape at the FC site is measured here; the FC benefit is credited only after this test / the tether hover")
 kit.test("T-A-TETHER-VIBE", "First tethered hover, IMU VIBE", ["CL-A-VIB-FC"], state="planned", procedure="IMU VIBE < 30 m/s2 in the first tethered hover (A-P10(d))")

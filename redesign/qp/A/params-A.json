@@ -299,7 +299,7 @@
  },
  "mass": {
   "basic_cad_kg": {
-   "value": 1.67468,
+   "value": 1.67608,
    "unit": "kg",
    "source": "SRC-A-CADMASS",
    "note": "cad_mass.json mass_basic_kg (CAD, no growth)"
@@ -401,10 +401,10 @@
    "note": "BOM-A.csv W01: RDQ 2800 mAh 4S 100C, listing 270 g (D-230)"
   },
   "pack_trim_mm": {
-   "value": 10.0,
+   "value": 29.0,
    "unit": "mm",
-   "source": "SRC-A-FIXES2",
-   "note": "FIXES2 s7 / MASS-GATE s7: pack trim 10 mm aft in the tray slots (D-265: a 28 mm extension was tried and reverted: the strap loop round the longer plate end crossed the wing LE, collide_a FAIL)"
+   "source": "SRC-A-CADMASS",
+   "note": "D-267 (T-109): pack aft travel 29 mm (was 10 mm, FIXES2 s7): tray plate TRAY_X1 19.2 mm, strap channels cut through the wing core at |y| 24.5-45.5 mm so the strap loop clears the LE (strap outer face 21.1 mm, need 281.8 of 300 mm); collide_a / collide_glb_a / a_assembly PASS (mechanism/out/T109_data/TRAY-T109-RESULT.md); cad_mass.json trim_m. D-265 tried 28 mm without the channel: strap crossed the LE, reverted"
   },
   "pack_trim_fwd_mm": {
    "value": 6.0,
@@ -413,13 +413,13 @@
    "note": "D-205: forward pack travel 6 mm (D-202: 1 mm; D-199: 6 mm; D-196: 8 mm) (tray front lip 2 mm aft); cad_mass.json trim_fwd_m"
   },
   "cg_x_mm": {
-   "value": 22.72559593474574,
+   "value": 22.81632201326905,
    "unit": "mm",
    "source": "SRC-A-CADMASS",
    "note": "cad_mass.json cg_x_m, aft of the wing leading edge"
   },
   "cg_y_mm": {
-   "value": 3.2847391740511624,
+   "value": 3.281995489475443,
    "unit": "mm",
    "source": "SRC-A-CADMASS",
    "note": "cad_mass.json cg_y_m (lateral)"
@@ -805,10 +805,10 @@
    "note": "D-195: worst elevon peak in the transition runs at the CAD CG, 1.455 / 1.47 kg (R5_t0, R5_g0 11.5; wind 4 m/s 10.3; CG 19.3 forward trim end 12.0, R5_cgf)"
   },
   "pitch_use_15_worst": {
-   "value": 0.71,
+   "value": 0.58,
    "unit": "-",
    "source": "SRC-A-AR017",
-   "note": "D-265 (AM-084): at the cited NP 47 mm with the pack at the existing aft stop (CG 24.16 mm, 1.918 kg): T074 0.71 / 0.70, Z5 0.70; cruise gust RQ4 touches the 20 deg stop 0.4 s (AM084_data/NP_BRACKET_RESULTS.md). Was 0.43 at NP 38.2 (AM-077). Open: T-109",
+   "note": "D-267 (T-109): NP 47 mm EST, 1.918 kg, pack at the new 29 mm aft stop (flying CG 26.87 mm), A.param PTCH2SRV_RMAX_UP 26 / TCONST 0.8 / RLL 0.6, Q_TAILSIT_RAT_FW 10: T074 0.57 / 0.58 / 0.58, Z5 0.54 / 0.55; cruise gust RQ4 19.3 / 19.4 deg, 0 s at the 20 deg stop (mechanism/out/T109_data/t109_results.json, T109W10_*). Repeat scatter about 0.03, so margin 0.02 is inside the SITL noise band: the NP is measured at TP-11. At NP 51.1 (cited high) 0.72: see the NP plan in D-267. Was 0.71 at D-265 (CG 24.16, A.param before T-109)",
    "status": "UNVERIFIED"
   },
   "elevon_stop_deg": {
@@ -818,16 +818,16 @@
    "note": "FIXES2 s3.1: control authority 20 deg (stop 21 deg)"
   },
   "lean_belly_5ms_deg": {
-   "value": 28.3,
+   "value": 28.2,
    "unit": "deg",
    "source": "SRC-A-D195SITL",
-   "note": "AM-077: AM077_belly5 at 1.918 kg, CG 24.16 mm: 28.3 deg (unchanged). Before: D-258 (AM-062): belly into wind, 5 m/s mean + 1 m/s turbulence, 1.881 kg, CG 23.49 mm, arm 1.2, cant 17, X2216 hover thrust model on the worst pack (run AP8_belly5, mechanism/out/T101_data/sitl_batch_AP8.txt); was 31.5 (SITL.md s70, MN2212 era)"
+   "note": "D-267 (T-109): T109F_belly5 at the new flying CG 26.87 mm, 1.918 kg: 28.2 deg (mechanism/out/T109_data/hover_t109_wsum.txt). AM-077: AM077_belly5 at 1.918 kg, CG 24.16 mm: 28.3 deg (unchanged). Before: D-258 (AM-062): belly into wind, 5 m/s mean + 1 m/s turbulence, 1.881 kg, CG 23.49 mm, arm 1.2, cant 17, X2216 hover thrust model on the worst pack (run AP8_belly5, mechanism/out/T101_data/sitl_batch_AP8.txt); was 31.5 (SITL.md s70, MN2212 era)"
   },
   "wind_ge85_s": {
    "value": 0.0,
    "unit": "s",
    "source": "SRC-A-D195SITL",
-   "note": "AM-077: the seven AM077_h* runs at 1.918 kg, CG 24.16 mm, Rm 0.106: 0 s >= 0.85 in all, peak 0.757-0.783. Before: D-258 (AM-062): seven D-195 cases re-run (4 m/s mean, turbulence 1.0 m/s, from 60-90 deg, seeds 1-3, arm 1.2, cant 17) at 1.881 kg, CG 23.49 mm, X2216 + APC 9x4.5MR hover thrust (a_plant x2216_hover, prop_a.full at 14.92 V rest x 0.93 derate x 0.97 hot; below duty 0.5 thrust ~ duty^2 EST): longest time >= 0.85 is 0 s in all seven, peak output 0.738-0.761 (runs AP8_h60/h60s2/h60s3/h70/h70s2/h80/h90); was 0.20 s at 1.455 kg with the MN2212 table (D-195)"
+   "note": "D-267 (T-109): the seven T109F_h* runs at the flying CG 26.87 mm, 1.918 kg: 0 s >= 0.85 in all, peak 0.756-0.782 (mechanism/out/T109_data/hover_t109_wsum.txt). AM-077: the seven AM077_h* runs at 1.918 kg, CG 24.16 mm, Rm 0.106: 0 s >= 0.85 in all, peak 0.757-0.783. Before: D-258 (AM-062): seven D-195 cases re-run (4 m/s mean, turbulence 1.0 m/s, from 60-90 deg, seeds 1-3, arm 1.2, cant 17) at 1.881 kg, CG 23.49 mm, X2216 + APC 9x4.5MR hover thrust (a_plant x2216_hover, prop_a.full at 14.92 V rest x 0.93 derate x 0.97 hot; below duty 0.5 thrust ~ duty^2 EST): longest time >= 0.85 is 0 s in all seven, peak output 0.738-0.761 (runs AP8_h60/h60s2/h60s3/h70/h70s2/h80/h90); was 0.20 s at 1.455 kg with the MN2212 table (D-195)"
   },
   "wind_cap_s": {
    "value": 0.0,
@@ -836,10 +836,10 @@
    "note": "AM-077: AM077_h* runs: no sample at the 0.94 cap. Before: D-258: same seven AP8_h* runs: no sample at full output (the 0.90 cap line of D-192; Q_M_SPIN_MAX is 1.0 since T-083)"
   },
   "cn_beta": {
-   "value": 0.208,
+   "value": 0.204,
    "unit": "1/rad",
    "source": "SRC-A-LATDIR",
-   "note": "AM-077: latdir_a.py 18 m/s, CG 24.16 mm, 1.918 kg: 0.208 (fins 0.233, props -0.025); spiral time to double 2.77 s (mechanism/out/AM077_data/latdir_am077.txt). Before: D-260 (AM-065): sitl/latdir_a.py at 18 m/s, CG 23.49 mm: fins from a_aero.airframe central differences 0.233 (the model has no wing Cn_beta), propeller estimate -0.024 (kp 0.3 per rad on disc area, 4 discs 0.10 m ahead of the CG; kp 0-0.6 gives 0.233-0.185); output mechanism/out/T101_data/latdir_a_18.json",
+   "note": "D-267 (T-109): latdir_a.py 18 m/s, CG 26.87 mm, 1.918 kg: 0.204 (fins 0.230, props -0.025); spiral time to double 2.74 s; dutch roll wn 9.31 rad/s, zeta 0.150 (mechanism/out/T109_data/latdir_t109.txt). AM-077: latdir_a.py 18 m/s, CG 24.16 mm, 1.918 kg: 0.208 (fins 0.233, props -0.025); spiral time to double 2.77 s (mechanism/out/AM077_data/latdir_am077.txt). Before: D-260 (AM-065): sitl/latdir_a.py at 18 m/s, CG 23.49 mm: fins from a_aero.airframe central differences 0.233 (the model has no wing Cn_beta), propeller estimate -0.024 (kp 0.3 per rad on disc area, 4 discs 0.10 m ahead of the CG; kp 0-0.6 gives 0.233-0.185); output mechanism/out/T101_data/latdir_a_18.json",
    "status": "UNVERIFIED"
   },
   "wind_peak": {
@@ -1244,10 +1244,10 @@
    "status": "UNVERIFIED"
   },
   "landing_stroke_mm": {
-   "value": 17.53,
+   "value": 17.55,
    "unit": "mm",
    "source": "SRC-A-AR015",
-   "note": "AM-077: land_am077.py at 1.918 kg (T097 part table scaled, EST), Fp 37.5 N, zeta 0.05: worst 17.53 mm (as-drawn CG 22.73 mm; 17.44 at the flying CG 24.16 mm); at zeta 0.02 19.91 mm of 20 (mechanism/out/AM077_data/land_am077.txt). Before: AR-016 record run, 1.881 kg EST, rib 25x23, Fp 37.5 N, zeta 0.05: worst stroke 17.2 mm of 20 (n 10.76 g, tilt 2.3 deg). Holds ONLY inside the accepted foam region Fp 37.5-39.0 N AND zeta 0.02-0.05 (D-243); outside it the stroke reaches 20.2-20.6 mm (FAIL, e.g. zeta 0.01) or 30 / 31.5 N bottom the stroke. Foam plateau and zeta unmeasured: TP-3"
+   "note": "D-267 (T-109): land_t109.py at 1.918 kg, Fp 37.5 N, zeta 0.05: worst 17.55 mm (as-drawn CG 22.73 mm; 17.36 at the new flying CG 26.87 mm); at zeta 0.02 19.90 mm of 20; all 8 corners PASS (mechanism/out/T109_data/land_t109.txt). AM-077: land_am077.py at 1.918 kg (T097 part table scaled, EST), Fp 37.5 N, zeta 0.05: worst 17.53 mm (as-drawn CG 22.73 mm; 17.44 at the flying CG 24.16 mm); at zeta 0.02 19.91 mm of 20 (mechanism/out/AM077_data/land_am077.txt). Before: AR-016 record run, 1.881 kg EST, rib 25x23, Fp 37.5 N, zeta 0.05: worst stroke 17.2 mm of 20 (n 10.76 g, tilt 2.3 deg). Holds ONLY inside the accepted foam region Fp 37.5-39.0 N AND zeta 0.02-0.05 (D-243); outside it the stroke reaches 20.2-20.6 mm (FAIL, e.g. zeta 0.01) or 30 / 31.5 N bottom the stroke. Foam plateau and zeta unmeasured: TP-3"
   },
   "landing_stroke_max_mm": {
    "value": 20.0,

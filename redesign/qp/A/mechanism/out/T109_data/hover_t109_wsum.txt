@@ -1,0 +1,16 @@
+AM077_belly5 lean 28.3 umax 0.758 t_ge85 0.0 floor 0.0
+AM077_h60 lean 11.0 umax 0.764 t_ge85 0.0 floor 0.0
+AM077_h60s2 lean 17.8 umax 0.758 t_ge85 0.0 floor 0.0
+AM077_h60s3 lean 18.0 umax 0.783 t_ge85 0.0 floor 0.0
+AM077_h70 lean 11.0 umax 0.772 t_ge85 0.0 floor 0.0
+AM077_h70s2 lean 14.5 umax 0.757 t_ge85 0.0 floor 0.0
+AM077_h80 lean 11.7 umax 0.772 t_ge85 0.0 floor 0.0
+AM077_h90 lean 12.0 umax 0.761 t_ge85 0.0 floor 0.0
+T109F_belly5 lean 28.2 umax 0.756 t_ge85 0.0 floor 0.0
+T109F_h60 lean 10.9 umax 0.764 t_ge85 0.0 floor 0.0
+T109F_h60s2 lean 17.8 umax 0.758 t_ge85 0.0 floor 0.0
+T109F_h60s3 lean 17.8 umax 0.782 t_ge85 0.0 floor 0.0
+T109F_h70 lean 11.1 umax 0.772 t_ge85 0.0 floor 0.0
+T109F_h70s2 lean 14.5 umax 0.756 t_ge85 0.0 floor 0.0
+T109F_h80 lean 11.7 umax 0.771 t_ge85 0.0 floor 0.0
+T109F_h90 lean 12.0 umax 0.760 t_ge85 0.0 floor 0.0

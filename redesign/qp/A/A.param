@@ -136,8 +136,10 @@ Q_WVANE_SPD_MAX,2
 # pitch-over rate cap 12 deg/s (K09-L B3 entry law, A's sizing used the same 12 deg/s to 70 deg). QP-3 SITL ran the entry (held throttle, 1.0 s pre-climb in QSTABILIZE, then FBWA):
 #   transmitter throttle override = static T/W 1.33-1.42 at the sag state (window centre 1.38 at 1.50 kg, 1.44 at 1.381 kg); at the learnt Q_M_THST_HOVER about 0.46-0.51 in SITL that is a
 #   stick of about 1790-1800 us. The K09-L ratio 1.285 x learnt hover throttle gives T/W 1.285 = BELOW A's 1.33 low edge (still flew, but see SITL-FLIGHT.md). Pre-climb 0 raises elevon use from 0.53 to 0.91
-Q_TAILSIT_RAT_FW,12
-# inert while RAT_FW is set (K09-L); kept so the firmware would derive 70 / (11.667 / 2) = 12 deg/s
+# T-109 / D-267: 10 deg/s (was 12) halves the nose-down overshoot after the CRUISE switch that set the peak elevon (SITL NP 47 EST, CG 26.87, 1.918 kg: T074 pitch use 0.57-0.58 x3 vs 0.58-0.61 at 12;
+#   altitude peak 94.4-95.4 m vs fence 110, gain 43-44 m; 1.3 Vs at 10.1-10.3 s). 9 deg/s gave 0.55 but gain 49.5 m / peak 100.7 m, rejected. Evidence mechanism/out/T109_data/t109_results.json
+Q_TAILSIT_RAT_FW,10
+# inert while RAT_FW is set (K09-L); kept from the 12 deg/s sizing (70 / (11.667 / 2) = 12 deg/s); RAT_FW 10 governs
 Q_TRANSITION_MS,11667
 # K09-L R8: boost must be SET to 0 (class 1 does not get the tailsitter defaults); throttle held through the pitch-over
 Q_A_ANGLE_BOOST,0
@@ -183,9 +185,16 @@ PTCH_LIM_MIN_DEG,-10
 RLL2SRV_RMAX,45
 RLL2SRV_TCONST,0.9
 # pitch-rate caps (K09-L: from its torsion mode and CL-F4-PTCH-RMAX-TURN). A: a 45 deg bank level turn at 15 m/s needs g tan(phi) sin(phi) / V = 26.5 deg/s
-#   (K09-L 17 m/s: 23.4), so UP 35 still covers it. No A structural basis for the cap yet (fin f1 / wing torsion not computed): keep the K09-L numbers
-PTCH2SRV_RMAX_UP,35
+#   (K09-L 17 m/s: 23.4); since D-255 AIRSPEED_MIN is 17 m/s, so the 17 m/s figure governs (T-109 below). No A structural basis for the cap yet (fin f1 / wing torsion not computed): keep the K09-L numbers
+# T-109 / D-267: UP 26 (was 35) with AIRSPEED_MIN 17: 45 deg level turn needs 9.81 tan45 sin45 / 17 = 0.408 rad/s = 23.4 deg/s, so 26 keeps 11 % margin (20 was tried and rejected for this reason).
+#   The slower pull-up after the CRUISE switch plus TCONST 0.8 and PTCH2SRV_RLL 0.6 brings pitch use to <= 0.60 of 15 deg at flying CG 26.87 (pack 29 mm aft). Flight tune at TP-11.
+PTCH2SRV_RMAX_UP,26
 PTCH2SRV_RMAX_DN,20
+# T-109 / D-267: pitch time constant 0.8 (default 0.5) softens the pitch-rate demand at the CRUISE handover (T074 at CG 24.16: 0.71 -> 0.68).
+PTCH2SRV_TCONST,0.8
+# T-109 / D-267: turn compensation 0.6 (default 1.0). The RQ4 gust case peaked at the 20 deg stop from turn pitch-up in a ~40 deg bank plus roll differential;
+#   0.6 gives 19.0-19.3 deg, 0 s at the stop (SITL). TECS holds height in the turn. Flight tune at TP-11.
+PTCH2SRV_RLL,0.6
 # QP-3 follow-up 1: climb attainable at 17 m/s at the THR_MAX 68 ceiling is 2.8-3.2 m/s fresh, 2.2-2.5 m/s at 13.2 V rest (EST); the cap follows the worst state
 TECS_CLMB_MAX,2
 TECS_SINK_MAX,2.5

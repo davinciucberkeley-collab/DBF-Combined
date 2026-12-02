@@ -2,28 +2,28 @@
 window.PROOF_GRAPH = {
  "schema": "proofs/1",
  "meta": {
-  "generated": "2026-11-30 22:05 UTC",
+  "generated": "2026-12-02 02:14 UTC",
   "dataset": "concept-a",
   "ok": false,
   "errors": [
    "STRICT A-D2: CL-A-CRUISE-NEED is UNVERIFIED",
-   "STRICT A-P1: CL-A-MASS-GATE-ROOM: FAILS: margin -30.5% (1.918 kg vs <= 1.47 kg)",
-   "STRICT A-D3: CL-A-MASS-PRED: FAILS: margin -30.5% (1.918 kg vs <= 1.47 kg)",
+   "STRICT A-P1: CL-A-MASS-GATE-ROOM: FAILS: margin -30.6% (1.92 kg vs <= 1.47 kg)",
+   "STRICT A-D3: CL-A-MASS-PRED: FAILS: margin -30.6% (1.92 kg vs <= 1.47 kg)",
    "STRICT A-P10: CL-A-VIB-IN-BAND: FAILS: margin -3 abs (3 vs <= 0)",
    "STRICT A-P13: CL-A-FLUTTER-ELEVON-NOM is UNVERIFIED",
-   "STRICT CL-A-MASS-PRED: FAILS: margin -30.5% (1.918 kg vs <= 1.47 kg)",
-   "STRICT CL-A-MASS-GATE-ROOM: FAILS: margin -30.5% (1.918 kg vs <= 1.47 kg)",
-   "STRICT CL-A-CUTS-REQUIRED: FAILS: margin -964.5% (442.8 g vs <= 41.6 g)",
-   "STRICT CL-A-CRUISE-AVAIL: FAILS: margin -3.7% (194.2 s vs >= 201.6 s)",
+   "STRICT CL-A-MASS-PRED: FAILS: margin -30.6% (1.92 kg vs <= 1.47 kg)",
+   "STRICT CL-A-MASS-GATE-ROOM: FAILS: margin -30.6% (1.92 kg vs <= 1.47 kg)",
+   "STRICT CL-A-CUTS-REQUIRED: FAILS: margin -967.8% (444.2 g vs <= 41.6 g)",
+   "STRICT CL-A-CRUISE-AVAIL: FAILS: margin -3.9% (193.7 s vs >= 201.6 s)",
    "STRICT CL-A-VIB-IN-BAND: FAILS: margin -3 abs (3 vs <= 0)",
    "STRICT CL-A-VIB-FC: FAILS: margin -524.0% (187.2 m/s2 vs <= 30 m/s2)",
-   "STRICT CL-A-VIB-GM: FAILS: margin -43.5% (1.13 vs >= 2)",
+   "STRICT CL-A-VIB-GM: FAILS: margin -45.0% (1.1 vs >= 2)",
    "STRICT CL-A-HORN-RIB-FOAM-HOLD: FAILS: margin -420.5% (446.6 kPa vs <= 85.8 kPa)",
    "STRICT CL-A-HORN-RIB-FOAM-STALL: FAILS: margin -1012.0% (954.1 kPa vs <= 85.8 kPa)",
    "STRICT CL-A-ELEVON-TORSION-FOAM: FAILS: margin -507.8% (521.5 kPa vs <= 85.8 kPa)",
    "STRICT CL-A-HORN-BEARING-STALL: FAILS: margin -103.1% (40.62 MPa vs <= 20 MPa)",
    "STRICT CL-A-LINKAGE-FREEPLAY: FAILS: margin -28.0% (1.28 deg vs <= 1 deg)",
-   "STRICT CL-A-VIB-GM-SHIFT: FAILS: margin -47.5% (1.05 vs >= 2)"
+   "STRICT CL-A-VIB-GM-SHIFT: FAILS: margin -49.0% (1.02 vs >= 2)"
   ],
   "warnings": [
    "CL-A-HORN-RIB-COUPON: has a limit, but its value '-' is not a number, so pass / fail is not judged",
@@ -43,8 +43,8 @@ window.PROOF_GRAPH = {
     "part": 65
    },
    "by_status": {
-    "CHECKED": 314,
-    "UNVERIFIED": 239,
+    "CHECKED": 315,
+    "UNVERIFIED": 238,
     "PROPOSED": 20
    },
    "fails": 18
@@ -266,7 +266,7 @@ window.PROOF_GRAPH = {
    "where": "s1 flutter with damper, s2 servo, s3 gates, s6 foam, s7 mass and cost",
    "defined_in": "redesign/qp/A/proofs/claims.a0_base.json",
    "status": "CHECKED",
-   "importance": 6
+   "importance": 4
   },
   {
    "id": "SRC-A-CDAMP",
@@ -415,9 +415,9 @@ window.PROOF_GRAPH = {
   {
    "id": "SRC-A-D195FL",
    "type": "source",
-   "title": "Elevon flutter, lead 12.8 g (D-205; flutter_d205.md, else as flutter_d195.md)",
+   "title": "Elevon flutter, lead 10.0 g (T-077 p8; flutter_p8.md, else as flutter_d205.md)",
    "kind": "file",
-   "url": "redesign/qp/A/structures/flutter_d205.md",
+   "url": "redesign/qp/A/mechanism/out/T077p8_data/flutter_p8.md",
    "checked": "2026-11-15",
    "where": "elevon 6.7 g, lead 12.8 g at 20 mm (D-205), damper c 1.03e-3 hot / nominal / cold / half; p-method K sweep",
    "defined_in": "redesign/qp/A/proofs/claims.a0_base.json",
@@ -427,9 +427,9 @@ window.PROOF_GRAPH = {
   {
    "id": "SRC-A-D195FW",
    "type": "source",
-   "title": "Wing bending-torsion flutter, lead 12.8 g (D-205; flutter_d205_wing.md)",
+   "title": "Wing bending-torsion flutter, lead 10.0 g (AM-084 re-run of flutter_d205_wing.py)",
    "kind": "file",
-   "url": "redesign/qp/A/structures/flutter_d205_wing.md",
+   "url": "redesign/qp/A/mechanism/out/AM084_data/flutter_am084_wing.md",
    "checked": "2026-11-15",
    "where": "Ritz + strip Theodorsen, lumps 23.8 g per semispan (D-205)",
    "defined_in": "redesign/qp/A/proofs/claims.a0_base.json",
@@ -586,10 +586,10 @@ window.PROOF_GRAPH = {
   {
    "id": "ASM-A-NP",
    "type": "assumption",
-   "title": "Neutral point 38.2 mm aft of LE",
-   "text": "Static margin uses NP 38.2 mm",
-   "basis": "AM-071 (audit M-5): NP 38.2 mm aft of LE by the sizing_a.py cg_sm rule with the prop plane at x -123.4 mm (sitl/cad_mass.json prop_hub_x_aft_of_LE_m): (a_w 0.25 c + a_p x_prop) / (a_w + a_p) - 3.3 mm viscous, a_p = 4 x 0.6 x pi (D/2)^2, 9 in prop; was 40.7 (x_prop -85 mm, 9.5 in prop). EST, the CG breadboard on a knife edge (M5, M6) measures it",
-   "value": 38.2,
+   "title": "Neutral point 47 mm aft of LE (D-265, cited band 44-51)",
+   "text": "Static margin uses NP 47 mm",
+   "basis": "D-265 (AM-084): VLM wing NP 56.8 mm (AeroSandbox, aero_am084.json) with the propeller normal force of Ribner NACA Rep 819 and Leng et al. AIAA 2019-1331 at the prop plane x -121 mm gives 46-51 mm (AM084_data/SCOUT-PROP-NORMAL-FORCE*.md); 47 mm taken (arms, pods and hub ahead not modelled). Was 38.2 from the uncited a_p = 4 x 0.6 pi R^2 rule. Measured on the aircraft by the trim-elevon gradient (TP-11).",
+   "value": 47.0,
    "unit": "mm",
    "defined_in": "redesign/qp/A/proofs/claims.a0_base.json",
    "reasons": [
@@ -788,7 +788,7 @@ window.PROOF_GRAPH = {
    "defined_in": "redesign/qp/A/proofs/claims.a0_base.json",
    "reasons": [
     "CL-A-CRUISE-NEED is UNVERIFIED",
-    "CL-A-CRUISE-AVAIL: FAILS: margin -3.7% (194.2 s vs >= 201.6 s)"
+    "CL-A-CRUISE-AVAIL: FAILS: margin -3.9% (193.7 s vs >= 201.6 s)"
    ],
    "status": "UNVERIFIED",
    "fails": true,
@@ -802,7 +802,7 @@ window.PROOF_GRAPH = {
    "ref": "qp/A/REQUIREMENTS-A.md#a-p1",
    "defined_in": "redesign/qp/A/proofs/claims.a0_base.json",
    "reasons": [
-    "CL-A-MASS-GATE-ROOM: FAILS: margin -30.5% (1.918 kg vs <= 1.47 kg)",
+    "CL-A-MASS-GATE-ROOM: FAILS: margin -30.6% (1.92 kg vs <= 1.47 kg)",
     "CL-A-TW-FRESH-GATE is UNVERIFIED",
     "CL-A-TW-SAG-GATE is UNVERIFIED"
    ],
@@ -818,8 +818,8 @@ window.PROOF_GRAPH = {
    "ref": "qp/A/REQUIREMENTS-A.md#a-d3",
    "defined_in": "redesign/qp/A/proofs/claims.a0_base.json",
    "reasons": [
-    "CL-A-MASS-PRED: FAILS: margin -30.5% (1.918 kg vs <= 1.47 kg)",
-    "CL-A-CUTS-REQUIRED: FAILS: margin -964.5% (442.8 g vs <= 41.6 g)",
+    "CL-A-MASS-PRED: FAILS: margin -30.6% (1.92 kg vs <= 1.47 kg)",
+    "CL-A-CUTS-REQUIRED: FAILS: margin -967.8% (444.2 g vs <= 41.6 g)",
     "CL-A-STRUCT-MASS is UNVERIFIED"
    ],
    "status": "UNVERIFIED",
@@ -958,8 +958,8 @@ window.PROOF_GRAPH = {
    "reasons": [
     "CL-A-VIB-IN-BAND: FAILS: margin -3 abs (3 vs <= 0)",
     "CL-A-VIB-FC: FAILS: margin -524.0% (187.2 m/s2 vs <= 30 m/s2)",
-    "CL-A-VIB-GM: FAILS: margin -43.5% (1.13 vs >= 2)",
-    "CL-A-VIB-GM-SHIFT: FAILS: margin -47.5% (1.05 vs >= 2)"
+    "CL-A-VIB-GM: FAILS: margin -45.0% (1.1 vs >= 2)",
+    "CL-A-VIB-GM-SHIFT: FAILS: margin -49.0% (1.02 vs >= 2)"
    ],
    "status": "UNVERIFIED",
    "fails": true,
@@ -1339,10 +1339,10 @@ window.PROOF_GRAPH = {
     "gate": "kg"
    },
    "outputs": {
-    "m_kg": 1.9183274319999999
+    "m_kg": 1.9198917919999998
    },
    "input_values": {
-    "basic": 1.67468,
+    "basic": 1.67608,
     "gf": 1.1174,
     "over": 0.032,
     "gate": 1.47
@@ -1372,12 +1372,12 @@ window.PROOF_GRAPH = {
     "ASM-A-CUTS"
    ],
    "outputs": {
-    "x_g": 442.8237623053517
+    "x_g": 444.2237623053516
    },
    "input_values": {
     "cuts": 41.6,
     "target": 1.47,
-    "m": 1.9183274319999999,
+    "m": 1.9198917919999998,
     "gf": 1.1174
    },
    "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
@@ -1434,15 +1434,15 @@ window.PROOF_GRAPH = {
     "FIN-001-L"
    ],
    "how": "Weigh-in (T-A-WEIGH): weigh foam, printed parts and epoxy first, then the aircraft with pack; predicted 1.881 kg EST at D-240 (CAD basic 1,641.0 g x growth + overrun, MASS-GATE.md; 1,423.9 g was the MASS-GATE s7 value at D-195).",
-   "value": 1.9183274319999999,
+   "value": 1.9198917919999998,
    "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
    "reasons": [
-    "FAILS: margin -30.5% (1.918 kg vs <= 1.47 kg)",
+    "FAILS: margin -30.6% (1.92 kg vs <= 1.47 kg)",
     "uses P:mass.growth_factor, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: MASS-GATE s7: predicted = basic x 1.1174 + 48 g (growth by maturity, ASM-A3-MGA))",
     "uses P:mass.overrun_frac, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: MASS-GATE s4: build overrun 3.2 % of the gate (K09-L ratio 84 / 2,600), 48 g)"
    ],
    "status": "UNVERIFIED",
-   "margin": -0.3049846476190476,
+   "margin": -0.306048838095238,
    "fails": true,
    "importance": 8
   },
@@ -1462,15 +1462,15 @@ window.PROOF_GRAPH = {
     "A-P1"
    ],
    "how": "As-built weigh-in <= 1.47 kg (D-190, MASS-GATE s8); the +-5 % window holds to 1.478 kg.",
-   "value": 1.9183274319999999,
+   "value": 1.9198917919999998,
    "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
    "reasons": [
-    "FAILS: margin -30.5% (1.918 kg vs <= 1.47 kg)",
+    "FAILS: margin -30.6% (1.92 kg vs <= 1.47 kg)",
     "uses P:mass.growth_factor, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: MASS-GATE s7: predicted = basic x 1.1174 + 48 g (growth by maturity, ASM-A3-MGA))",
     "uses P:mass.overrun_frac, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: MASS-GATE s4: build overrun 3.2 % of the gate (K09-L ratio 84 / 2,600), 48 g)"
    ],
    "status": "UNVERIFIED",
-   "margin": -0.3049846476190476,
+   "margin": -0.306048838095238,
    "fails": true,
    "importance": 1
   },
@@ -1490,14 +1490,14 @@ window.PROOF_GRAPH = {
     "A-U5"
    ],
    "how": "Weigh-in.",
-   "value": 1.9183274319999999,
+   "value": 1.9198917919999998,
    "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
    "reasons": [
     "uses P:mass.growth_factor, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: MASS-GATE s7: predicted = basic x 1.1174 + 48 g (growth by maturity, ASM-A3-MGA))",
     "uses P:mass.overrun_frac, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: MASS-GATE s4: build overrun 3.2 % of the gate (K09-L ratio 84 / 2,600), 48 g)"
    ],
    "status": "UNVERIFIED",
-   "margin": 0.9232669027200001,
+   "margin": 0.92320432832,
    "importance": 1
   },
   {
@@ -1519,10 +1519,10 @@ window.PROOF_GRAPH = {
    "assumes": [
     "ASM-A-CUTS"
    ],
-   "value": 442.8237623053517,
+   "value": 444.2237623053516,
    "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
    "reasons": [
-    "FAILS: margin -964.5% (442.8 g vs <= 41.6 g)",
+    "FAILS: margin -967.8% (444.2 g vs <= 41.6 g)",
     "uses ASM-A-CUTS, which is UNVERIFIED (assumption marked UNVERIFIED by its author)",
     "uses P:mass.est_cuts_g, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: FIXES2 s5, s7: 41.6 g of EST cuts already in the CAD basic mass (foam 16.6, printed 18.0, hardware 7.0))",
     "uses CL-A-MASS-PRED, which is UNVERIFIED",
@@ -1531,7 +1531,7 @@ window.PROOF_GRAPH = {
     "uses P:mass.est_cuts_g, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: FIXES2 s5, s7: 41.6 g of EST cuts already in the CAD basic mass (foam 16.6, printed 18.0, hardware 7.0))"
    ],
    "status": "UNVERIFIED",
-   "margin": -9.64480197849403,
+   "margin": -9.678455824647875,
    "fails": true,
    "importance": 1
   },
@@ -1583,16 +1583,16 @@ window.PROOF_GRAPH = {
     "basic": "kg"
    },
    "outputs": {
-    "shift_mm": 1.6122483101249196,
-    "fwd_mm": 21.764224209998325,
-    "aft_mm": 24.343821506198196
+    "shift_mm": 4.671614720061095,
+    "fwd_mm": 21.849781036704687,
+    "aft_mm": 27.487936733330145
    },
    "input_values": {
-    "cg": 22.731573196073278,
+    "cg": 22.81632201326905,
     "pack": 270.0,
-    "trim": 10.0,
+    "trim": 29.0,
     "trim_fwd": 6.0,
-    "basic": 1.67468
+    "basic": 1.67608
    },
    "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
    "status": "CHECKED",
@@ -1618,11 +1618,11 @@ window.PROOF_GRAPH = {
     "ASM-A-NP"
    ],
    "outputs": {
-    "sm_pct": 6.313643593439481
+    "sm_pct": 9.870888974175898
    },
    "input_values": {
-    "np": 38.2,
-    "cg": 22.731573196073278,
+    "np": 47.0,
+    "cg": 22.81632201326905,
     "c": 245.0
    },
    "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
@@ -1640,10 +1640,10 @@ window.PROOF_GRAPH = {
     "v": "P:mass.cg_x_mm"
    },
    "outputs": {
-    "v": 22.731573196073278
+    "v": 22.81632201326905
    },
    "input_values": {
-    "v": 22.731573196073278
+    "v": 22.81632201326905
    },
    "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
    "status": "CHECKED",
@@ -1670,11 +1670,11 @@ window.PROOF_GRAPH = {
     "WNG-001",
     "WNG-002"
    ],
-   "how": "CG breadboard (M5): hang the built aircraft, weigh on two knife edges; trim the pack +-10 mm.",
-   "value": 22.731573196073278,
+   "how": "CG breadboard (M5): hang the built aircraft, weigh on two knife edges; trim the pack 6 mm forward to 29 mm aft (D-267).",
+   "value": 22.81632201326905,
    "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
    "status": "CHECKED",
-   "margin": 0.19639858926701462,
+   "margin": 0.20085905332995005,
    "importance": 1
   },
   {
@@ -1688,10 +1688,10 @@ window.PROOF_GRAPH = {
     "v": "P:mass.cg_x_mm"
    },
    "outputs": {
-    "v": 22.731573196073278
+    "v": 22.81632201326905
    },
    "input_values": {
-    "v": 22.731573196073278
+    "v": 22.81632201326905
    },
    "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
    "status": "CHECKED",
@@ -1707,7 +1707,7 @@ window.PROOF_GRAPH = {
    "limit": {
     "op": "<=",
     "ref": "P:req.cg_hi_mm",
-    "resolved": 25.5
+    "resolved": 31.35
    },
    "verifies": [
     "A-P4"
@@ -1716,11 +1716,11 @@ window.PROOF_GRAPH = {
     "PWR-001",
     "CGE-008"
    ],
-   "how": "CG breadboard (M5); band 19-25.5 mm, hard aft limit 25.9 mm = NP 38.2 - 5 % chord (AM-071; was 19-26 / 28.5 with NP 40.7).",
-   "value": 22.731573196073278,
+   "how": "CG breadboard (M5); band 19-31.35 mm, hard aft limit 31.75 mm = NP 44 - 5 % chord (D-265: 44 = the lowest cited NP estimate 46.2 less an EST 2 mm allowance for the arms, pods and hub ahead, not modelled; was 19-25.5 / 25.9 with NP 38.2). The NP is unmeasured: TP-11 trim gradient.",
+   "value": 22.81632201326905,
    "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
    "status": "CHECKED",
-   "margin": 0.10856575701673421,
+   "margin": 0.27220663434548487,
    "importance": 1
   },
   {
@@ -1733,7 +1733,7 @@ window.PROOF_GRAPH = {
    "limit": {
     "op": "<=",
     "ref": "P:req.cg_hard_aft_mm",
-    "resolved": 25.9
+    "resolved": 31.75
    },
    "verifies": [
     "A-P4"
@@ -1743,10 +1743,10 @@ window.PROOF_GRAPH = {
     "CGE-008"
    ],
    "how": "Slide the pack to the aft slot stop and re-measure CG (M5).",
-   "value": 24.343821506198196,
+   "value": 27.487936733330145,
    "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
    "status": "CHECKED",
-   "margin": 0.060084111729799314,
+   "margin": 0.13423821312346002,
    "importance": 1
   },
   {
@@ -1769,10 +1769,10 @@ window.PROOF_GRAPH = {
     "CGE-008"
    ],
    "how": "Slide the pack to the forward slot stop and re-measure CG (M5).",
-   "value": 21.764224209998325,
+   "value": 21.849781036704687,
    "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
    "status": "CHECKED",
-   "margin": 0.14548548473675393,
+   "margin": 0.14998847561603618,
    "importance": 1
   },
   {
@@ -1797,7 +1797,7 @@ window.PROOF_GRAPH = {
    "assumes": [
     "ASM-A-NP"
    ],
-   "value": 6.313643593439481,
+   "value": 9.870888974175898,
    "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
    "reasons": [
     "uses ASM-A-NP, which is UNVERIFIED (assumption marked UNVERIFIED by its author)",
@@ -1805,7 +1805,7 @@ window.PROOF_GRAPH = {
     "uses ASM-A-NP, which is UNVERIFIED (assumption marked UNVERIFIED by its author)"
    ],
    "status": "UNVERIFIED",
-   "margin": 0.2627287186878961,
+   "margin": 0.9741777948351796,
    "importance": 1
   },
   {
@@ -1819,10 +1819,10 @@ window.PROOF_GRAPH = {
     "v": "P:mass.cg_y_mm"
    },
    "outputs": {
-    "v": 3.2847391740511624
+    "v": 3.281995489475443
    },
    "input_values": {
-    "v": 3.2847391740511624
+    "v": 3.281995489475443
    },
    "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
    "status": "CHECKED",
@@ -1844,10 +1844,10 @@ window.PROOF_GRAPH = {
     "A-P4"
    ],
    "how": "Hang the built aircraft on its spar centre; lateral CG <= 5 mm.",
-   "value": 3.2847391740511624,
+   "value": 3.281995489475443,
    "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
    "status": "CHECKED",
-   "margin": 0.3430521651897675,
+   "margin": 0.3436009021049114,
    "importance": 1
   },
   {
@@ -1989,12 +1989,12 @@ window.PROOF_GRAPH = {
     "m": "kg"
    },
    "outputs": {
-    "fresh_cap": 2.3795164408153786,
-    "sag_cap": 1.887482422492201,
-    "fresh_unc": 2.6062399823427818,
-    "sag_unc": 2.0715432961762206,
-    "window_cap_pct": 6.337564407833217,
-    "window_unc_pct": 10.954433672343702,
+    "fresh_cap": 2.377577570950491,
+    "sag_cap": 1.8859444701894965,
+    "fresh_unc": 2.6041163743374938,
+    "sag_unc": 2.0698553679896894,
+    "window_cap_pct": 6.296969617719961,
+    "window_unc_pct": 10.914163519458706,
     "sag_cap_gf": 3620.8093084846028
    },
    "input_values": {
@@ -2064,7 +2064,7 @@ window.PROOF_GRAPH = {
     "g": 9.807,
     "lo": 1.33,
     "hi_frac": 0.8,
-    "m": 1.9183274319999999
+    "m": 1.9198917919999998
    },
    "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
    "status": "CHECKED",
@@ -2173,7 +2173,7 @@ window.PROOF_GRAPH = {
     "PRP-001-LL"
    ],
    "how": "Bench thrust stand (M1): per-motor thrust at the 0.94 spin cap on a fresh and a sagged pack (bench_analysis.py); model uses APC static data x 0.93 derate (a guess until M1).",
-   "value": 2.3795164408153786,
+   "value": 2.377577570950491,
    "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
    "reasons": [
     "uses P:prop.apc_table, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: prop_a.py T: APC 9x4.5MR static rows (apcprop.com PER3_9x45MR.dat, read 2026-11-14 per prop_a.py), rho 1.225, V = 0; AM-071 (audit M-3): the 13,000 / 14,000 rows are the 12,000 row extended at constant CT / CP (EST), so the one-motor case no longer clamps at the table edge)",
@@ -2186,7 +2186,7 @@ window.PROOF_GRAPH = {
     "uses CL-A-MASS-PRED, which is UNVERIFIED"
    ],
    "status": "UNVERIFIED",
-   "margin": 0.1897582204076893,
+   "margin": 0.18878878547524547,
    "importance": 1
   },
   {
@@ -2212,7 +2212,7 @@ window.PROOF_GRAPH = {
     "PWR-001"
    ],
    "how": "Bench thrust stand (M1): per-motor thrust at the 0.94 spin cap on a fresh and a sagged pack (bench_analysis.py); model uses APC static data x 0.93 derate (a guess until M1).",
-   "value": 1.887482422492201,
+   "value": 1.8859444701894965,
    "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
    "reasons": [
     "uses P:prop.apc_table, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: prop_a.py T: APC 9x4.5MR static rows (apcprop.com PER3_9x45MR.dat, read 2026-11-14 per prop_a.py), rho 1.225, V = 0; AM-071 (audit M-3): the 13,000 / 14,000 rows are the 12,000 row extended at constant CT / CP (EST), so the one-motor case no longer clamps at the table edge)",
@@ -2225,7 +2225,7 @@ window.PROOF_GRAPH = {
     "uses CL-A-MASS-PRED, which is UNVERIFIED"
    ],
    "status": "UNVERIFIED",
-   "margin": 0.17967651405762564,
+   "margin": 0.17871529386843527,
    "importance": 1
   },
   {
@@ -2250,7 +2250,7 @@ window.PROOF_GRAPH = {
     "PRP-001-LL"
    ],
    "how": "C3 time-domain pitch-over run at the as-weighed mass (T-A-C3-PITCHOVER); the window uses 1.33 W low and 0.80 x T/W sag high.",
-   "value": 6.337564407833217,
+   "value": 6.296969617719961,
    "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
    "reasons": [
     "uses P:prop.apc_table, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: prop_a.py T: APC 9x4.5MR static rows (apcprop.com PER3_9x45MR.dat, read 2026-11-14 per prop_a.py), rho 1.225, V = 0; AM-071 (audit M-3): the 13,000 / 14,000 rows are the 12,000 row extended at constant CT / CP (EST), so the one-motor case no longer clamps at the table edge)",
@@ -2263,7 +2263,7 @@ window.PROOF_GRAPH = {
     "uses CL-A-MASS-PRED, which is UNVERIFIED"
    ],
    "status": "UNVERIFIED",
-   "margin": 0.2675128815666435,
+   "margin": 0.25939392354399227,
    "importance": 1
   },
   {
@@ -2415,7 +2415,7 @@ window.PROOF_GRAPH = {
    "limit": {
     "op": ">=",
     "ref": "CL-A-MASS-PRED",
-    "resolved": 1.9183274319999999
+    "resolved": 1.9198917919999998
    },
    "verifies": [
     "A-P3"
@@ -2434,7 +2434,7 @@ window.PROOF_GRAPH = {
     "uses CL-A-MASS-PRED, which is UNVERIFIED"
    ],
    "status": "UNVERIFIED",
-   "margin": 0.027201318363102543,
+   "margin": 0.02636433751809332,
    "importance": 1
   },
   {
@@ -2815,10 +2815,10 @@ window.PROOF_GRAPH = {
     "m": "kg"
    },
    "outputs": {
-    "cruise_s": 194.17926650590363,
+    "cruise_s": 193.72720311351242,
     "usable_wh": 29.8368,
-    "hover_w": 300.3460690324205,
-    "cruise_w": 219.29755610914913
+    "hover_w": 300.7153410446049,
+    "cruise_w": 219.4012615160458
    },
    "input_values": {
     "apc_table": [
@@ -2882,7 +2882,7 @@ window.PROOF_GRAPH = {
     "esc_eff": 0.98,
     "ctrl_margin": 1.1,
     "g": 9.807,
-    "m": 1.9183274319999999,
+    "m": 1.9198917919999998,
     "pack_ah": 2.8,
     "pack_v": 14.8,
     "floor_frac": 0.9,
@@ -2988,10 +2988,10 @@ window.PROOF_GRAPH = {
     "PRP-003"
    ],
    "how": "AM-075 / D-263: carried as a FAIL decided in flight: TP-1 bench derate (the model uses 0.93 EST), then a logged full-mission flight (FC current sensor, D-262): cruise to BATT_LOW >= 201.6 s on the 300 m reference lap (the flown 150 m course needs about 143 s); BATT_LOW at 790 mAh left of 2800; MISSION.md s4 energy table; power constants are EST (eta_p 0.26 x 0.76).",
-   "value": 194.17926650590363,
+   "value": 193.72720311351242,
    "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
    "reasons": [
-    "FAILS: margin -3.7% (194.2 s vs >= 201.6 s)",
+    "FAILS: margin -3.9% (193.7 s vs >= 201.6 s)",
     "uses P:prop.apc_table, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: prop_a.py T: APC 9x4.5MR static rows (apcprop.com PER3_9x45MR.dat, read 2026-11-14 per prop_a.py), rho 1.225, V = 0; AM-071 (audit M-3): the 13,000 / 14,000 rows are the 12,000 row extended at constant CT / CP (EST), so the one-motor case no longer clamps at the table edge)",
     "uses P:prop.rm_ohm, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: AM-071 (audit M-4): effective motor resistance = winding 89 mohm (SunnySky X2216 V3 880KV page, read 2026-11-21) + two phase-lead extensions in series, 2 x 0.419 m mean (EXPOSED-WIRING.md E-HRN-02..05 0.502-0.537 m minus the 0.10 m stock lead) x 20.4 mohm/m (M22759/32-18, 6.23 ohm / 1000 ft, AM-071 vendor scout) = 17.1 mohm; was 0.089 (leads not modelled))",
     "uses P:prop.i0_a, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: prop_a.py I0 (T-083): SunnySky page 0.5 A at 10 V (read 2026-11-21); used at all voltages (EST); bench step M1 measures it)",
@@ -3007,7 +3007,7 @@ window.PROOF_GRAPH = {
     "uses CL-A-CRUISE-NEED, which is UNVERIFIED"
    ],
    "status": "UNVERIFIED",
-   "margin": -0.036701983688639965,
+   "margin": -0.03894461122026779,
    "fails": true,
    "importance": 1
   },
@@ -3133,11 +3133,11 @@ window.PROOF_GRAPH = {
     "ASM-A-CLMAX"
    ],
    "outputs": {
-    "vs_ms": 13.785161516522251,
-    "k_vs_ms": 17.920709971478928
+    "vs_ms": 13.790781141266184,
+    "k_vs_ms": 17.92801548364604
    },
    "input_values": {
-    "m": 1.9183274319999999,
+    "m": 1.9198917919999998,
     "g": 9.807,
     "rho": 1.2,
     "s": 0.22,
@@ -3170,7 +3170,7 @@ window.PROOF_GRAPH = {
    "assumes": [
     "ASM-A-CLMAX"
    ],
-   "value": 17.920709971478928,
+   "value": 17.92801548364604,
    "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
    "reasons": [
     "uses ASM-A-CLMAX, which is UNVERIFIED (assumption marked UNVERIFIED by its author)",
@@ -3179,7 +3179,7 @@ window.PROOF_GRAPH = {
     "uses ASM-A-CLMAX, which is UNVERIFIED (assumption marked UNVERIFIED by its author)"
    ],
    "status": "UNVERIFIED",
-   "margin": 0.004405001584504002,
+   "margin": 0.003999139797442276,
    "importance": 1
   },
   {
@@ -3332,10 +3332,10 @@ window.PROOF_GRAPH = {
     "v": "P:sim.lean_belly_5ms_deg"
    },
    "outputs": {
-    "v": 28.3
+    "v": 28.2
    },
    "input_values": {
-    "v": 28.3
+    "v": 28.2
    },
    "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
    "status": "CHECKED",
@@ -3360,10 +3360,10 @@ window.PROOF_GRAPH = {
     "WNG-001"
    ],
    "how": "Tethered hover with the wing edge into the wind (M9); the heading rule keeps the belly out of the wind above 3 m/s.",
-   "value": 28.3,
+   "value": 28.2,
    "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
    "status": "CHECKED",
-   "margin": 0.2925,
+   "margin": 0.29500000000000004,
    "importance": 1
   },
   {
@@ -3467,7 +3467,7 @@ window.PROOF_GRAPH = {
   {
    "id": "CALC-A-CNBETA-READ",
    "type": "calculation",
-   "title": "Stored result: Directional stability Cn_beta in cruise (18 m/s, CG 23.49 mm; fins + wing + propeller estimate)",
+   "title": "Stored result: Directional stability Cn_beta in cruise (18 m/s, flying CG 26.87 mm; fins + wing + propeller estimate)",
    "script": "redesign/qp/A/proofs/claims_a1_flight.py",
    "function": "read_value",
    "equation": "sitl/latdir_a.py (D-260): N_v from a_aero.airframe central differences, Cn_beta = N_v V / (q S b), plus -4 kp A_disc x_p / (S b) for the propellers; read, not re-run",
@@ -3475,10 +3475,10 @@ window.PROOF_GRAPH = {
     "v": "P:sim.cn_beta"
    },
    "outputs": {
-    "v": 0.208
+    "v": 0.204
    },
    "input_values": {
-    "v": 0.208
+    "v": 0.204
    },
    "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
    "status": "CHECKED",
@@ -3487,7 +3487,7 @@ window.PROOF_GRAPH = {
   {
    "id": "CL-A-CNBETA",
    "type": "claim",
-   "title": "Directional stability Cn_beta in cruise (18 m/s, CG 23.49 mm; fins + wing + propeller estimate)",
+   "title": "Directional stability Cn_beta in cruise (18 m/s, flying CG 26.87 mm; fins + wing + propeller estimate)",
    "calc": "CALC-A-CNBETA-READ",
    "output": "v",
    "unit": "1/rad",
@@ -3505,13 +3505,13 @@ window.PROOF_GRAPH = {
     "WNG-001"
    ],
    "how": "First cruise sorties: rudderless sideslip is not commanded on a flying wing; read the yaw response to the TP-19 roll doublets (Dutch roll period about 0.67 s, damping 0.15 EST) from the IMU log.",
-   "value": 0.208,
+   "value": 0.204,
    "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
    "reasons": [
-    "uses P:sim.cn_beta, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: AM-077: latdir_a.py 18 m/s, CG 24.16 mm, 1.918 kg: 0.208 (fins 0.233, props -0.025); spiral time to double 2.77 s (mechanism/out/AM077_data/latdir_am077.txt). Before: D-260 (AM-065): sitl/latdir_a.py at 18 m/s, CG 23.49 mm: fins from a_aero.airframe central differences 0.233 (the model has no wing Cn_beta), propeller estimate -0.024 (kp 0.3 per rad on disc area, 4 discs 0.10 m ahead of the CG; kp 0-0.6 gives 0.233-0.185); output mechanism/out/T101_data/latdir_a_18.json)"
+    "uses P:sim.cn_beta, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: D-267 (T-109): latdir_a.py 18 m/s, CG 26.87 mm, 1.918 kg: 0.204 (fins 0.230, props -0.025); spiral time to double 2.74 s; dutch roll wn 9.31 rad/s, zeta 0.150 (mechanism/out/T109_data/latdir_t109.txt). AM-077: latdir_a.py 18 m/s, CG 24.16 mm, 1.918 kg: 0.208 (fins 0.233, props -0.025); spiral time to double 2.77 s (mechanism/out/AM077_data/latdir_am077.txt). Before: D-260 (AM-065): sitl/latdir_a.py at 18 m/s, CG 23.49 mm: fins from a_aero.airframe central differences 0.233 (the model has no wing Cn_beta), propeller estimate -0.024 (kp 0.3 per rad on disc area, 4 discs 0.10 m ahead of the CG; kp 0-0.6 gives 0.233-0.185); output mechanism/out/T101_data/latdir_a_18.json)"
    ],
    "status": "UNVERIFIED",
-   "margin": 5.933333333333334,
+   "margin": 5.8,
    "importance": 1
   },
   {
@@ -3662,15 +3662,15 @@ window.PROOF_GRAPH = {
    "title": "Stored result: Elevon pitch use in transition (share of the 15 deg basis; the 0.60 line is 9 deg)",
    "script": "redesign/qp/A/proofs/claims_a1_flight.py",
    "function": "read_value",
-   "equation": "SITL (ArduPlane, 6-DOF plant) transition runs T-097, pitch_use_15 in sum.json; read, not re-run",
+   "equation": "SITL (ArduPlane, 6-DOF plant) transition runs T109W10_* (fwd_sum.py pitch_use_15 = max mean elevon / 15 deg over t_fbwa..t_cruise_end), mechanism/out/T109_data/t109_results.json; read, not re-run",
    "inputs": {
     "v": "P:sim.pitch_use_15_worst"
    },
    "outputs": {
-    "v": 0.43
+    "v": 0.58
    },
    "input_values": {
-    "v": 0.43
+    "v": 0.58
    },
    "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
    "status": "CHECKED",
@@ -3695,14 +3695,14 @@ window.PROOF_GRAPH = {
     "WNG-006-R",
     "WNG-006-L"
    ],
-   "how": "D-245: the standing line is 0.60 of 15 deg (SITL-FLIGHT.md l.25), worst C3 case 0.651 (0.554 / 0.571 / 0.651 / 0.605, AR-017) against 0.60, so FAIL, open pending the reserve derivation (D-251); the old 0.69-0.79 was the T-097 baseline (AR-015) before C3 controls (AR-010 item 5). Fix path is the ladder from rung 1 (controls: lower the entry pitch-rate demand), then a SITL rerun; a 20 deg basis is not used (no A-specific roll / gust reserve derivation; review round 10 98-4). First transition flight logs the elevon commands.",
-   "value": 0.43,
+   "how": "D-267 (T-109): at NP 47 mm EST the pack flies at its new 29 mm aft stop (flying CG 26.87 mm) with A.param PTCH2SRV_RMAX_UP 26, PTCH2SRV_TCONST 0.8, PTCH2SRV_RLL 0.6 and Q_TAILSIT_RAT_FW 10; worst transition 0.58 (T074 x3, Z5 x2), cruise gust RQ4 0 s at the 20 deg stop. Margin 0.02 is inside the SITL repeat scatter (about 0.03) and the NP is an estimate (band 44-51): TP-11 measures the trim gradient on the first cruise and the D-267 NP plan sets ballast or a flight restriction if the NP is aft of 47. First transition flight logs the elevon commands.",
+   "value": 0.58,
    "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
    "reasons": [
-    "uses P:sim.pitch_use_15_worst, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: AM-077 (2026-11-30): re-run on the D-262 aircraft (1.918 kg, flying CG 24.16 mm, NP 38.2 mm, Rm 0.106, Q_M_SPIN_MAX 0.94): Z5 0.41 / T074 0.43 (runs AM077_Z5, AM077_T074; mechanism/out/AM077_data/AM077_summary.md). Before: D-255 (T-101, AM-059): A1 configuration (C3 controls + pack at the aft slot end, CG 23.49 mm + cruise 18 m/s + RLL2SRV_RMAX 45 / TCONST 0.9): worst of Z5 0.53 / Z5_lua 0.54 / T074 0.59 / T074_lua 0.56 (mechanism/out/T101_data/sitl_batch_A1sum.txt; one sample each, repeat scatter 0.01-0.03); before: AR-017 worst C3 case 0.651 (T-074 without Lua) of 0.554 / 0.571 / 0.651 / 0.605 (T101_results.json); the old 0.69-0.79 was the T-097 baseline (AR-015) before C3 controls; open pending the reserve derivation (D-251))"
+    "uses P:sim.pitch_use_15_worst, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: D-267 (T-109): NP 47 mm EST, 1.918 kg, pack at the new 29 mm aft stop (flying CG 26.87 mm), A.param PTCH2SRV_RMAX_UP 26 / TCONST 0.8 / RLL 0.6, Q_TAILSIT_RAT_FW 10: T074 0.57 / 0.58 / 0.58, Z5 0.54 / 0.55; cruise gust RQ4 19.3 / 19.4 deg, 0 s at the 20 deg stop (mechanism/out/T109_data/t109_results.json, T109W10_*). Repeat scatter about 0.03, so margin 0.02 is inside the SITL noise band: the NP is measured at TP-11. At NP 51.1 (cited high) 0.72: see the NP plan in D-267. Was 0.71 at D-265 (CG 24.16, A.param before T-109))"
    ],
    "status": "UNVERIFIED",
-   "margin": 0.2833333333333333,
+   "margin": 0.03333333333333337,
    "importance": 1
   },
   {
@@ -3760,13 +3760,13 @@ window.PROOF_GRAPH = {
     "ASM-A-RELIABLE"
    ],
    "outputs": {
-    "v_ms": 41.0
+    "v_ms": 39.5
    },
    "input_values": {
     "x": [
-     41.0,
-     44.0,
-     49.0
+     39.5,
+     42.0,
+     47.0
     ]
    },
    "defined_in": "redesign/qp/A/proofs/claims.a2_struct.json",
@@ -3802,14 +3802,14 @@ window.PROOF_GRAPH = {
    "assumes": [
     "ASM-A-RELIABLE"
    ],
-   "value": 41.0,
+   "value": 39.5,
    "defined_in": "redesign/qp/A/proofs/claims.a2_struct.json",
    "reasons": [
     "uses ASM-A-RELIABLE, which is UNVERIFIED (assumption marked UNVERIFIED by its author)",
     "uses ASM-A-RELIABLE, which is UNVERIFIED (assumption marked UNVERIFIED by its author)"
    ],
    "status": "UNVERIFIED",
-   "margin": 0.42361111111111127,
+   "margin": 0.3715277777777779,
    "importance": 1
   },
   {
@@ -3827,13 +3827,13 @@ window.PROOF_GRAPH = {
     "ASM-A-RELIABLE"
    ],
    "outputs": {
-    "v_ms": 37.5
+    "v_ms": 35.5
    },
    "input_values": {
     "x": [
-     37.5,
-     40.0,
-     44.0
+     35.5,
+     38.0,
+     41.5
     ]
    },
    "defined_in": "redesign/qp/A/proofs/claims.a2_struct.json",
@@ -3870,17 +3870,17 @@ window.PROOF_GRAPH = {
     "ASM-A-DAMPER-T",
     "ASM-A-RELIABLE"
    ],
-   "value": 37.5,
+   "value": 35.5,
    "defined_in": "redesign/qp/A/proofs/claims.a2_struct.json",
    "reasons": [
     "uses ASM-A-DAMPER-T, which is UNVERIFIED (assumption marked UNVERIFIED by its author)",
     "uses ASM-A-RELIABLE, which is UNVERIFIED (assumption marked UNVERIFIED by its author)",
-    "uses P:sim.flutter_hot_ms, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: flutter_d205.md case B (D-205 lead 12.8 g, elevon 6.7 g): hot 50 C (EST x0.6) lowest onset, wing corners kd / nom / hi)",
+    "uses P:sim.flutter_hot_ms, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: T077p8_data/flutter_p8.md case B (lead 10.0 g, T-077 p8; elevon 6.7 g): hot 50 C (EST x0.6) lowest onset, wing corners kd / nom / hi (AM-084: was the D-205 12.8 g run))",
     "uses ASM-A-DAMPER-T, which is UNVERIFIED (assumption marked UNVERIFIED by its author)",
     "uses ASM-A-RELIABLE, which is UNVERIFIED (assumption marked UNVERIFIED by its author)"
    ],
    "status": "UNVERIFIED",
-   "margin": 0.3020833333333335,
+   "margin": 0.232638888888889,
    "importance": 1
   },
   {
@@ -3898,13 +3898,13 @@ window.PROOF_GRAPH = {
     "ASM-A-RELIABLE"
    ],
    "outputs": {
-    "v_ms": 44.0
+    "v_ms": 43.0
    },
    "input_values": {
     "x": [
-     44.0,
-     47.5,
-     53.5
+     43.0,
+     46.5,
+     52.0
     ]
    },
    "defined_in": "redesign/qp/A/proofs/claims.a2_struct.json",
@@ -3941,17 +3941,17 @@ window.PROOF_GRAPH = {
     "ASM-A-DAMPER-T",
     "ASM-A-RELIABLE"
    ],
-   "value": 44.0,
+   "value": 43.0,
    "defined_in": "redesign/qp/A/proofs/claims.a2_struct.json",
    "reasons": [
     "uses ASM-A-DAMPER-T, which is UNVERIFIED (assumption marked UNVERIFIED by its author)",
     "uses ASM-A-RELIABLE, which is UNVERIFIED (assumption marked UNVERIFIED by its author)",
-    "uses P:sim.flutter_cold_ms, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: flutter_d205.md case D: cold 0 C (EST x2), kd / nom / hi)",
+    "uses P:sim.flutter_cold_ms, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: T077p8_data/flutter_p8.md case D (lead 10.0 g): cold 0 C (EST x2), kd / nom / hi)",
     "uses ASM-A-DAMPER-T, which is UNVERIFIED (assumption marked UNVERIFIED by its author)",
     "uses ASM-A-RELIABLE, which is UNVERIFIED (assumption marked UNVERIFIED by its author)"
    ],
    "status": "UNVERIFIED",
-   "margin": 0.5277777777777779,
+   "margin": 0.4930555555555557,
    "importance": 1
   },
   {
@@ -3968,10 +3968,10 @@ window.PROOF_GRAPH = {
     "ASM-A-RELIABLE"
    ],
    "outputs": {
-    "v": 31.5
+    "v": 29.5
    },
    "input_values": {
-    "v": 31.5
+    "v": 29.5
    },
    "defined_in": "redesign/qp/A/proofs/claims.a2_struct.json",
    "status": "CHECKED",
@@ -3999,7 +3999,7 @@ window.PROOF_GRAPH = {
     "ASM-A-RELIABLE"
    ],
    "note": "Fault case, not a requirement. D-195: 33.0 m/s (kd; nom 35.0, hi 39.0), all above the 28.8 line; the lighter 6.7 g elevon removed the old 0.3 m/s shortfall. Recorded without a limit on purpose: the mitigation is the seal and the preflight check.",
-   "value": 31.5,
+   "value": 29.5,
    "defined_in": "redesign/qp/A/proofs/claims.a2_struct.json",
    "reasons": [
     "uses ASM-A-RELIABLE, which is UNVERIFIED (assumption marked UNVERIFIED by its author)",
@@ -4020,18 +4020,18 @@ window.PROOF_GRAPH = {
     "nofin": "P:sim.wing_flutter_nofin_ms"
    },
    "outputs": {
-    "v_ms": 33.7
+    "v_ms": 34.1
    },
    "input_values": {
     "base": [
      46.2,
-     49.5,
+     49.6,
      56.3
     ],
     "nofin": [
-     33.7,
-     39.9,
-     46.5
+     34.1,
+     40.6,
+     47.3
     ]
    },
    "defined_in": "redesign/qp/A/proofs/claims.a2_struct.json",
@@ -4060,10 +4060,10 @@ window.PROOF_GRAPH = {
     "FIN-001-L"
    ],
    "how": "Tap / ground-vibration test with the fin on one tip (12 Hz and 44 Hz modes); FLUTTER.md open item 3.",
-   "value": 33.7,
+   "value": 34.1,
    "defined_in": "redesign/qp/A/proofs/claims.a2_struct.json",
    "status": "CHECKED",
-   "margin": 0.1701388888888891,
+   "margin": 0.18402777777777796,
    "importance": 1
   },
   {
@@ -5047,10 +5047,10 @@ window.PROOF_GRAPH = {
     "v": "P:struct.landing_stroke_mm"
    },
    "outputs": {
-    "v": 17.53
+    "v": 17.55
    },
    "input_values": {
-    "v": 17.53
+    "v": 17.55
    },
    "defined_in": "redesign/qp/A/proofs/claims.a2_struct.json",
    "status": "CHECKED",
@@ -5082,10 +5082,10 @@ window.PROOF_GRAPH = {
     "GER-002-LL"
    ],
    "how": "TP-3 drop test of the feet at 1.2 m/s on the built aircraft, with the foam plateau and damping measured; 20 mm available. PASS (17.2 mm) holds only inside the accepted foam region Fp 37.5-39.0 N and zeta 0.02-0.05 (AR-016, D-243); outside it the stroke bottoms (20.2-20.6 mm, FAIL).",
-   "value": 17.53,
+   "value": 17.55,
    "defined_in": "redesign/qp/A/proofs/claims.a2_struct.json",
    "status": "CHECKED",
-   "margin": 0.12349999999999994,
+   "margin": 0.12249999999999997,
    "importance": 1
   },
   {
@@ -5663,19 +5663,19 @@ window.PROOF_GRAPH = {
     "x": "P:sim.gm_nominal"
    },
    "outputs": {
-    "gm": 1.13
+    "gm": 1.1
    },
    "input_values": {
     "x": [
-     1.36,
-     1.26,
-     1.13,
-     2.68,
+     1.32,
+     1.22,
+     1.1,
+     2.6,
+     2.64,
      2.72,
-     2.81,
-     2.44,
-     2.48,
-     2.48
+     2.19,
+     2.41,
+     2.41
     ]
    },
    "defined_in": "redesign/qp/A/proofs/claims.a2_struct.json",
@@ -5703,14 +5703,14 @@ window.PROOF_GRAPH = {
     "CGE-002-A"
    ],
    "how": "T-092 (D-239 proposed): the design now has the FC hard-mounted 75 mm off the wing centre along the spar (-y side); the beam-FE model with the IMU there gives pitch GM 2.52-4.00 (modes x1.0 / 0.8 / 1.2, all 24 bound groups x kd / nom / hi, T091_report.md s0, s2), but this claim still evaluates the FC-at-centre model (P:sim.gm_nominal) and stays FAIL: the FC benefit is credited only after T-A-TAP / the tether hover confirm the 27-30 Hz mode shape (D-239). T-089 (D-237 proposed): FAILS on the rebuilt model (pitch 1.13-1.36, roll 2.68-2.81, yaw 2.44-2.48; limit 2.0, D-191 method unchanged). The pitch loop at P 0.12 / D 0.0012 / FLTD 60 has too little margin against the first symmetric wing-flap / cage mode (26.7-29.6 Hz at kd / nom / hi, pitch gain 0.23-0.25 of the rigid gain; the limiting closed-loop pole is at 27-33 Hz, T089_report.md s2) with the X2216 thrust (TFULL 14.17 N per motor) and the heavier 1.88 kg airframe; the 94-109 Hz mode is not the limit. Re-run with the built-cage tap-test frequencies (T-A-TAP) and, if the built mode is as modelled, re-tune the pitch rate gains or add a notch before flight (T089_report.md s2, illustrative sensitivities only); hard-mounted FC.",
-   "value": 1.13,
+   "value": 1.1,
    "defined_in": "redesign/qp/A/proofs/claims.a2_struct.json",
    "reasons": [
-    "FAILS: margin -43.5% (1.13 vs >= 2)",
-    "uses P:sim.gm_nominal, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: T-089 (D-237 proposed): sitl/fu_cage.py configure('t089') (X2216 V3 880KV on APC 9x4.5MR, spin cap 1.0, TFULL 14.17 N, KQ 0.0145 m, D-191 gains, motor lag 40 ms and delay 4 ms EST), FE = structures/fe_a.py with the T-085 options at kd / nom / hi, minimum over the 24 T-085 bound groups (cell nominal / lower, hub 6061 / PETG, pad 30 / 50 / 70 A + rigid + K 0.25 GPa, tray 24 / 112), zeta 0.3 / 1 %, thrust scale 0.77 / 1.0 / 1.25, loop gain rescaled to the current 1.8796 kg inertia (cad_mass.json), FC at the spar centre; mechanism/out/T089_data/t089_gm.json, T089_report.md. Order: pit / rll / yaw x kd, nom, hi. Limits and D-191 method unchanged; flexible modes at the FE frequencies (x 1.0). With the FE own (lighter, 1.64 kg) inertia the pitch rows are 1.0 (unstable at some thrust scale); T089_report.md s2)"
+    "FAILS: margin -45.0% (1.1 vs >= 2)",
+    "uses P:sim.gm_nominal, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: AM-084 re-run at 1.9199 / 1.67608 kg (mechanism/out/AM084_data/gm_am084*.json; was [1.36, 1.26, 1.13, 2.68, 2.72, 2.81, 2.44, 2.48, 2.48] at 1.8796 kg). T-089 (D-237 proposed): sitl/fu_cage.py configure('t089') (X2216 V3 880KV on APC 9x4.5MR, spin cap 1.0, TFULL 14.17 N, KQ 0.0145 m, D-191 gains, motor lag 40 ms and delay 4 ms EST), FE = structures/fe_a.py with the T-085 options at kd / nom / hi, minimum over the 24 T-085 bound groups (cell nominal / lower, hub 6061 / PETG, pad 30 / 50 / 70 A + rigid + K 0.25 GPa, tray 24 / 112), zeta 0.3 / 1 %, thrust scale 0.77 / 1.0 / 1.25, loop gain rescaled to the current 1.8796 kg inertia (cad_mass.json), FC at the spar centre; mechanism/out/T089_data/t089_gm.json, T089_report.md. Order: pit / rll / yaw x kd, nom, hi. Limits and D-191 method unchanged; flexible modes at the FE frequencies (x 1.0). With the FE own (lighter, 1.64 kg) inertia the pitch rows are 1.0 (unstable at some thrust scale); T089_report.md s2)"
    ],
    "status": "UNVERIFIED",
-   "margin": -0.43500000000000005,
+   "margin": -0.44999999999999996,
    "fails": true,
    "importance": 1
   },
@@ -5726,30 +5726,30 @@ window.PROOF_GRAPH = {
     "hi": "P:sim.gm_shifted_up"
    },
    "outputs": {
-    "gm": 1.05
+    "gm": 1.02
    },
    "input_values": {
     "lo": [
      2.37,
-     2.03,
-     1.61,
-     2.76,
-     2.68,
-     2.44,
-     2.13,
-     2.19,
-     2.33
+     2.0,
+     1.59,
+     2.72,
+     2.6,
+     2.37,
+     2.06,
+     2.06,
+     2.13
     ],
     "hi": [
-     1.13,
-     1.08,
+     1.1,
      1.05,
-     3.38,
-     3.65,
-     4.12,
-     2.48,
-     2.48,
-     2.48
+     1.02,
+     3.27,
+     3.48,
+     3.94,
+     2.41,
+     2.41,
+     2.41
     ]
    },
    "defined_in": "redesign/qp/A/proofs/claims.a2_struct.json",
@@ -6614,15 +6614,15 @@ window.PROOF_GRAPH = {
    ],
    "how": "T-092 (D-239 proposed): the design now has the FC hard-mounted 75 mm off the wing centre along the spar (-y side); the beam-FE model with the IMU there gives pitch GM 2.52-4.00 (modes x1.0 / 0.8 / 1.2, all 24 bound groups x kd / nom / hi, T091_report.md s0, s2), but this claim still evaluates the FC-at-centre model (P:sim.gm_nominal) and stays FAIL: the FC benefit is credited only after T-A-TAP / the tether hover confirm the 27-30 Hz mode shape (D-239). T-089 (D-237 proposed): FAILS on the rebuilt model with the modes shifted -20 % and +20 % (min 1.05, pitch +20 %); the 9-17 Hz / 21-43 Hz window of iter3_run.md belonged to the iteration-2 cage and is superseded. Tap test of the built cage (T-A-TAP) gives the real frequencies; re-tune the rate loop if the built mode is in the modelled range (T089_report.md s2).",
    "note": "History: D-191 (CLAIMS-FIX s4, iteration-2 cage / MN2212, superseded by T-089 above): with the QP-3 gains (pitch P 0.15 / D 0.002 / FLTD 40) the minimum was 1.64 (1.56 at cant 17); pitch P 0.12 / D 0.0012 / FLTD 60 and yaw P 0.37 give 2.03 (roll, kd corner, modes -20 %; pitch 2.33).",
-   "value": 1.05,
+   "value": 1.02,
    "defined_in": "redesign/qp/A/proofs/claims.a2_struct.json",
    "reasons": [
-    "FAILS: margin -47.5% (1.05 vs >= 2)",
-    "uses P:sim.gm_shifted, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: T-089 (D-237 proposed): sitl/fu_cage.py configure('t089') (X2216 V3 880KV on APC 9x4.5MR, spin cap 1.0, TFULL 14.17 N, KQ 0.0145 m, D-191 gains, motor lag 40 ms and delay 4 ms EST), FE = structures/fe_a.py with the T-085 options at kd / nom / hi, minimum over the 24 T-085 bound groups (cell nominal / lower, hub 6061 / PETG, pad 30 / 50 / 70 A + rigid + K 0.25 GPa, tray 24 / 112), zeta 0.3 / 1 %, thrust scale 0.77 / 1.0 / 1.25, loop gain rescaled to the current 1.8796 kg inertia (cad_mass.json), FC at the spar centre; mechanism/out/T089_data/t089_gm.json, T089_report.md. Order: pit / rll / yaw x kd, nom, hi. Limits and D-191 method unchanged; all flexible modes shifted -20 %)",
-    "uses P:sim.gm_shifted_up, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: T-089 (D-237 proposed): sitl/fu_cage.py configure('t089') (X2216 V3 880KV on APC 9x4.5MR, spin cap 1.0, TFULL 14.17 N, KQ 0.0145 m, D-191 gains, motor lag 40 ms and delay 4 ms EST), FE = structures/fe_a.py with the T-085 options at kd / nom / hi, minimum over the 24 T-085 bound groups (cell nominal / lower, hub 6061 / PETG, pad 30 / 50 / 70 A + rigid + K 0.25 GPa, tray 24 / 112), zeta 0.3 / 1 %, thrust scale 0.77 / 1.0 / 1.25, loop gain rescaled to the current 1.8796 kg inertia (cad_mass.json), FC at the spar centre; mechanism/out/T089_data/t089_gm.json, T089_report.md. Order: pit / rll / yaw x kd, nom, hi. Limits and D-191 method unchanged; all flexible modes shifted +20 %)"
+    "FAILS: margin -49.0% (1.02 vs >= 2)",
+    "uses P:sim.gm_shifted, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: AM-084 re-run at 1.9199 / 1.67608 kg (mechanism/out/AM084_data/gm_am084*.json; was [2.37, 2.03, 1.61, 2.76, 2.68, 2.44, 2.13, 2.19, 2.33] at 1.8796 kg). T-089 (D-237 proposed): sitl/fu_cage.py configure('t089') (X2216 V3 880KV on APC 9x4.5MR, spin cap 1.0, TFULL 14.17 N, KQ 0.0145 m, D-191 gains, motor lag 40 ms and delay 4 ms EST), FE = structures/fe_a.py with the T-085 options at kd / nom / hi, minimum over the 24 T-085 bound groups (cell nominal / lower, hub 6061 / PETG, pad 30 / 50 / 70 A + rigid + K 0.25 GPa, tray 24 / 112), zeta 0.3 / 1 %, thrust scale 0.77 / 1.0 / 1.25, loop gain rescaled to the current 1.8796 kg inertia (cad_mass.json), FC at the spar centre; mechanism/out/T089_data/t089_gm.json, T089_report.md. Order: pit / rll / yaw x kd, nom, hi. Limits and D-191 method unchanged; all flexible modes shifted -20 %)",
+    "uses P:sim.gm_shifted_up, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: AM-084 re-run at 1.9199 / 1.67608 kg (mechanism/out/AM084_data/gm_am084*.json; was [1.13, 1.08, 1.05, 3.38, 3.65, 4.12, 2.48, 2.48, 2.48] at 1.8796 kg). T-089 (D-237 proposed): sitl/fu_cage.py configure('t089') (X2216 V3 880KV on APC 9x4.5MR, spin cap 1.0, TFULL 14.17 N, KQ 0.0145 m, D-191 gains, motor lag 40 ms and delay 4 ms EST), FE = structures/fe_a.py with the T-085 options at kd / nom / hi, minimum over the 24 T-085 bound groups (cell nominal / lower, hub 6061 / PETG, pad 30 / 50 / 70 A + rigid + K 0.25 GPa, tray 24 / 112), zeta 0.3 / 1 %, thrust scale 0.77 / 1.0 / 1.25, loop gain rescaled to the current 1.8796 kg inertia (cad_mass.json), FC at the spar centre; mechanism/out/T089_data/t089_gm.json, T089_report.md. Order: pit / rll / yaw x kd, nom, hi. Limits and D-191 method unchanged; all flexible modes shifted +20 %)"
    ],
    "status": "UNVERIFIED",
-   "margin": -0.475,
+   "margin": -0.49,
    "fails": true,
    "importance": 1
   },
@@ -8052,10 +8052,10 @@ window.PROOF_GRAPH = {
    "type": "parameter",
    "title": "req.cg_hi_mm",
    "file": "redesign/qp/A/params-A.json",
-   "value": 25.5,
+   "value": 31.35,
    "unit": "mm",
    "source": "SRC-A-REQ",
-   "note": "A-P4 (AM-071: 25.5, 0.4 mm inside the hard aft limit; was 26.0)",
+   "note": "A-P4: 0.4 mm inside the hard aft limit (D-265; was 25.5 with NP 38.2)",
    "status": "CHECKED",
    "importance": 1
   },
@@ -8064,10 +8064,10 @@ window.PROOF_GRAPH = {
    "type": "parameter",
    "title": "req.cg_hard_aft_mm",
    "file": "redesign/qp/A/params-A.json",
-   "value": 25.9,
+   "value": 31.75,
    "unit": "mm",
    "source": "SRC-A-REQ",
-   "note": "A-P4 hard aft limit = NP 38.2 - 0.05 x 245 mm chord (AM-071, audit M-5; was 28.5 with NP 40.7)",
+   "note": "A-P4 hard aft limit = NP 44 mm - 0.05 x 245 mm chord (D-265: 44 = lowest cited NP estimate 46.2 less an EST 2 mm allowance for the arms, pods and hub ahead, not modelled; was 25.9 with NP 38.2)",
    "status": "CHECKED",
    "importance": 1
   },
@@ -8479,7 +8479,7 @@ window.PROOF_GRAPH = {
    "type": "parameter",
    "title": "mass.basic_cad_kg",
    "file": "redesign/qp/A/params-A.json",
-   "value": 1.67468,
+   "value": 1.67608,
    "unit": "kg",
    "source": "SRC-A-CADMASS",
    "note": "cad_mass.json mass_basic_kg (CAD, no growth)",
@@ -8633,10 +8633,10 @@ window.PROOF_GRAPH = {
    "type": "parameter",
    "title": "mass.pack_trim_mm",
    "file": "redesign/qp/A/params-A.json",
-   "value": 10.0,
+   "value": 29.0,
    "unit": "mm",
-   "source": "SRC-A-FIXES2",
-   "note": "FIXES2 s7 / MASS-GATE s7: pack trim 10 mm aft in the tray slots",
+   "source": "SRC-A-CADMASS",
+   "note": "D-267 (T-109): pack aft travel 29 mm (was 10 mm, FIXES2 s7): tray plate TRAY_X1 19.2 mm, strap channels cut through the wing core at |y| 24.5-45.5 mm so the strap loop clears the LE (strap outer face 21.1 mm, need 281.8 of 300 mm); collide_a / collide_glb_a / a_assembly PASS (mechanism/out/T109_data/TRAY-T109-RESULT.md); cad_mass.json trim_m. D-265 tried 28 mm without the channel: strap crossed the LE, reverted",
    "status": "CHECKED",
    "importance": 2
   },
@@ -8657,7 +8657,7 @@ window.PROOF_GRAPH = {
    "type": "parameter",
    "title": "mass.cg_x_mm",
    "file": "redesign/qp/A/params-A.json",
-   "value": 22.731573196073278,
+   "value": 22.81632201326905,
    "unit": "mm",
    "source": "SRC-A-CADMASS",
    "note": "cad_mass.json cg_x_m, aft of the wing leading edge",
@@ -8669,7 +8669,7 @@ window.PROOF_GRAPH = {
    "type": "parameter",
    "title": "mass.cg_y_mm",
    "file": "redesign/qp/A/params-A.json",
-   "value": 3.2847391740511624,
+   "value": 3.281995489475443,
    "unit": "mm",
    "source": "SRC-A-CADMASS",
    "note": "cad_mass.json cg_y_m (lateral)",
@@ -8681,14 +8681,11 @@ window.PROOF_GRAPH = {
    "type": "parameter",
    "title": "cg.np_mm",
    "file": "redesign/qp/A/params-A.json",
-   "value": 38.2,
+   "value": 47.0,
    "unit": "mm",
    "source": "SRC-A-MASSGATE",
-   "note": "AM-071 (audit M-5): NP 38.2 mm aft of LE by the sizing_a.py cg_sm rule with the prop plane at x -123.4 mm (sitl/cad_mass.json prop_hub_x_aft_of_LE_m): (a_w 0.25 c + a_p x_prop) / (a_w + a_p) - 3.3 mm viscous, a_p = 4 x 0.6 x pi (D/2)^2, 9 in prop; was 40.7 (x_prop -85 mm, 9.5 in prop). EST, the CG breadboard on a knife edge (M5, M6) measures it",
-   "reasons": [
-    "marked UNVERIFIED in redesign/qp/A/params-A.json: AM-071 (audit M-5): NP 38.2 mm aft of LE by the sizing_a.py cg_sm rule with the prop plane at x -123.4 mm (sitl/cad_mass.json prop_hub_x_aft_of_LE_m): (a_w 0.25 c + a_p x_prop) / (a_w + a_p) - 3.3 mm viscous, a_p = 4 x 0.6 x pi (D/2)^2, 9 in prop; was 40.7 (x_prop -85 mm, 9.5 in prop). EST, the CG breadboard on a knife edge (M5, M6) measures it"
-   ],
-   "status": "UNVERIFIED",
+   "note": "D-265 (AM-084): NP 47 mm EST (cited estimates 46.2-51.1; design band 44-51 with an EST 2 mm allowance for the bodies ahead): VLM wing (AeroSandbox, aero_am084.json) + propeller normal force from Ribner NACA Rep 819 and Leng et al. AIAA 2019-1331 at the prop plane x -121 mm (AM084_data/SCOUT-PROP-NORMAL-FORCE*.md); was 38.2 from the uncited 0.6 pi R^2 rule",
+   "status": "CHECKED",
    "importance": 0
   },
   {
@@ -9392,12 +9389,12 @@ window.PROOF_GRAPH = {
    "type": "parameter",
    "title": "sim.pitch_use_15_worst",
    "file": "redesign/qp/A/params-A.json",
-   "value": 0.43,
+   "value": 0.58,
    "unit": "-",
    "source": "SRC-A-AR017",
-   "note": "AM-077 (2026-11-30): re-run on the D-262 aircraft (1.918 kg, flying CG 24.16 mm, NP 38.2 mm, Rm 0.106, Q_M_SPIN_MAX 0.94): Z5 0.41 / T074 0.43 (runs AM077_Z5, AM077_T074; mechanism/out/AM077_data/AM077_summary.md). Before: D-255 (T-101, AM-059): A1 configuration (C3 controls + pack at the aft slot end, CG 23.49 mm + cruise 18 m/s + RLL2SRV_RMAX 45 / TCONST 0.9): worst of Z5 0.53 / Z5_lua 0.54 / T074 0.59 / T074_lua 0.56 (mechanism/out/T101_data/sitl_batch_A1sum.txt; one sample each, repeat scatter 0.01-0.03); before: AR-017 worst C3 case 0.651 (T-074 without Lua) of 0.554 / 0.571 / 0.651 / 0.605 (T101_results.json); the old 0.69-0.79 was the T-097 baseline (AR-015) before C3 controls; open pending the reserve derivation (D-251)",
+   "note": "D-267 (T-109): NP 47 mm EST, 1.918 kg, pack at the new 29 mm aft stop (flying CG 26.87 mm), A.param PTCH2SRV_RMAX_UP 26 / TCONST 0.8 / RLL 0.6, Q_TAILSIT_RAT_FW 10: T074 0.57 / 0.58 / 0.58, Z5 0.54 / 0.55; cruise gust RQ4 19.3 / 19.4 deg, 0 s at the 20 deg stop (mechanism/out/T109_data/t109_results.json, T109W10_*). Repeat scatter about 0.03, so margin 0.02 is inside the SITL noise band: the NP is measured at TP-11. At NP 51.1 (cited high) 0.72: see the NP plan in D-267. Was 0.71 at D-265 (CG 24.16, A.param before T-109)",
    "reasons": [
-    "marked UNVERIFIED in redesign/qp/A/params-A.json: AM-077 (2026-11-30): re-run on the D-262 aircraft (1.918 kg, flying CG 24.16 mm, NP 38.2 mm, Rm 0.106, Q_M_SPIN_MAX 0.94): Z5 0.41 / T074 0.43 (runs AM077_Z5, AM077_T074; mechanism/out/AM077_data/AM077_summary.md). Before: D-255 (T-101, AM-059): A1 configuration (C3 controls + pack at the aft slot end, CG 23.49 mm + cruise 18 m/s + RLL2SRV_RMAX 45 / TCONST 0.9): worst of Z5 0.53 / Z5_lua 0.54 / T074 0.59 / T074_lua 0.56 (mechanism/out/T101_data/sitl_batch_A1sum.txt; one sample each, repeat scatter 0.01-0.03); before: AR-017 worst C3 case 0.651 (T-074 without Lua) of 0.554 / 0.571 / 0.651 / 0.605 (T101_results.json); the old 0.69-0.79 was the T-097 baseline (AR-015) before C3 controls; open pending the reserve derivation (D-251)"
+    "marked UNVERIFIED in redesign/qp/A/params-A.json: D-267 (T-109): NP 47 mm EST, 1.918 kg, pack at the new 29 mm aft stop (flying CG 26.87 mm), A.param PTCH2SRV_RMAX_UP 26 / TCONST 0.8 / RLL 0.6, Q_TAILSIT_RAT_FW 10: T074 0.57 / 0.58 / 0.58, Z5 0.54 / 0.55; cruise gust RQ4 19.3 / 19.4 deg, 0 s at the 20 deg stop (mechanism/out/T109_data/t109_results.json, T109W10_*). Repeat scatter about 0.03, so margin 0.02 is inside the SITL noise band: the NP is measured at TP-11. At NP 51.1 (cited high) 0.72: see the NP plan in D-267. Was 0.71 at D-265 (CG 24.16, A.param before T-109)"
    ],
    "status": "UNVERIFIED",
    "importance": 1
@@ -9419,10 +9416,10 @@ window.PROOF_GRAPH = {
    "type": "parameter",
    "title": "sim.lean_belly_5ms_deg",
    "file": "redesign/qp/A/params-A.json",
-   "value": 28.3,
+   "value": 28.2,
    "unit": "deg",
    "source": "SRC-A-D195SITL",
-   "note": "AM-077: AM077_belly5 at 1.918 kg, CG 24.16 mm: 28.3 deg (unchanged). Before: D-258 (AM-062): belly into wind, 5 m/s mean + 1 m/s turbulence, 1.881 kg, CG 23.49 mm, arm 1.2, cant 17, X2216 hover thrust model on the worst pack (run AP8_belly5, mechanism/out/T101_data/sitl_batch_AP8.txt); was 31.5 (SITL.md s70, MN2212 era)",
+   "note": "D-267 (T-109): T109F_belly5 at the new flying CG 26.87 mm, 1.918 kg: 28.2 deg (mechanism/out/T109_data/hover_t109_wsum.txt). AM-077: AM077_belly5 at 1.918 kg, CG 24.16 mm: 28.3 deg (unchanged). Before: D-258 (AM-062): belly into wind, 5 m/s mean + 1 m/s turbulence, 1.881 kg, CG 23.49 mm, arm 1.2, cant 17, X2216 hover thrust model on the worst pack (run AP8_belly5, mechanism/out/T101_data/sitl_batch_AP8.txt); was 31.5 (SITL.md s70, MN2212 era)",
    "status": "CHECKED",
    "importance": 1
   },
@@ -9434,7 +9431,7 @@ window.PROOF_GRAPH = {
    "value": 0.0,
    "unit": "s",
    "source": "SRC-A-D195SITL",
-   "note": "AM-077: the seven AM077_h* runs at 1.918 kg, CG 24.16 mm, Rm 0.106: 0 s >= 0.85 in all, peak 0.757-0.783. Before: D-258 (AM-062): seven D-195 cases re-run (4 m/s mean, turbulence 1.0 m/s, from 60-90 deg, seeds 1-3, arm 1.2, cant 17) at 1.881 kg, CG 23.49 mm, X2216 + APC 9x4.5MR hover thrust (a_plant x2216_hover, prop_a.full at 14.92 V rest x 0.93 derate x 0.97 hot; below duty 0.5 thrust ~ duty^2 EST): longest time >= 0.85 is 0 s in all seven, peak output 0.738-0.761 (runs AP8_h60/h60s2/h60s3/h70/h70s2/h80/h90); was 0.20 s at 1.455 kg with the MN2212 table (D-195)",
+   "note": "D-267 (T-109): the seven T109F_h* runs at the flying CG 26.87 mm, 1.918 kg: 0 s >= 0.85 in all, peak 0.756-0.782 (mechanism/out/T109_data/hover_t109_wsum.txt). AM-077: the seven AM077_h* runs at 1.918 kg, CG 24.16 mm, Rm 0.106: 0 s >= 0.85 in all, peak 0.757-0.783. Before: D-258 (AM-062): seven D-195 cases re-run (4 m/s mean, turbulence 1.0 m/s, from 60-90 deg, seeds 1-3, arm 1.2, cant 17) at 1.881 kg, CG 23.49 mm, X2216 + APC 9x4.5MR hover thrust (a_plant x2216_hover, prop_a.full at 14.92 V rest x 0.93 derate x 0.97 hot; below duty 0.5 thrust ~ duty^2 EST): longest time >= 0.85 is 0 s in all seven, peak output 0.738-0.761 (runs AP8_h60/h60s2/h60s3/h70/h70s2/h80/h90); was 0.20 s at 1.455 kg with the MN2212 table (D-195)",
    "status": "CHECKED",
    "importance": 1
   },
@@ -9455,12 +9452,12 @@ window.PROOF_GRAPH = {
    "type": "parameter",
    "title": "sim.cn_beta",
    "file": "redesign/qp/A/params-A.json",
-   "value": 0.208,
+   "value": 0.204,
    "unit": "1/rad",
    "source": "SRC-A-LATDIR",
-   "note": "AM-077: latdir_a.py 18 m/s, CG 24.16 mm, 1.918 kg: 0.208 (fins 0.233, props -0.025); spiral time to double 2.77 s (mechanism/out/AM077_data/latdir_am077.txt). Before: D-260 (AM-065): sitl/latdir_a.py at 18 m/s, CG 23.49 mm: fins from a_aero.airframe central differences 0.233 (the model has no wing Cn_beta), propeller estimate -0.024 (kp 0.3 per rad on disc area, 4 discs 0.10 m ahead of the CG; kp 0-0.6 gives 0.233-0.185); output mechanism/out/T101_data/latdir_a_18.json",
+   "note": "D-267 (T-109): latdir_a.py 18 m/s, CG 26.87 mm, 1.918 kg: 0.204 (fins 0.230, props -0.025); spiral time to double 2.74 s; dutch roll wn 9.31 rad/s, zeta 0.150 (mechanism/out/T109_data/latdir_t109.txt). AM-077: latdir_a.py 18 m/s, CG 24.16 mm, 1.918 kg: 0.208 (fins 0.233, props -0.025); spiral time to double 2.77 s (mechanism/out/AM077_data/latdir_am077.txt). Before: D-260 (AM-065): sitl/latdir_a.py at 18 m/s, CG 23.49 mm: fins from a_aero.airframe central differences 0.233 (the model has no wing Cn_beta), propeller estimate -0.024 (kp 0.3 per rad on disc area, 4 discs 0.10 m ahead of the CG; kp 0-0.6 gives 0.233-0.185); output mechanism/out/T101_data/latdir_a_18.json",
    "reasons": [
-    "marked UNVERIFIED in redesign/qp/A/params-A.json: AM-077: latdir_a.py 18 m/s, CG 24.16 mm, 1.918 kg: 0.208 (fins 0.233, props -0.025); spiral time to double 2.77 s (mechanism/out/AM077_data/latdir_am077.txt). Before: D-260 (AM-065): sitl/latdir_a.py at 18 m/s, CG 23.49 mm: fins from a_aero.airframe central differences 0.233 (the model has no wing Cn_beta), propeller estimate -0.024 (kp 0.3 per rad on disc area, 4 discs 0.10 m ahead of the CG; kp 0-0.6 gives 0.233-0.185); output mechanism/out/T101_data/latdir_a_18.json"
+    "marked UNVERIFIED in redesign/qp/A/params-A.json: D-267 (T-109): latdir_a.py 18 m/s, CG 26.87 mm, 1.918 kg: 0.204 (fins 0.230, props -0.025); spiral time to double 2.74 s; dutch roll wn 9.31 rad/s, zeta 0.150 (mechanism/out/T109_data/latdir_t109.txt). AM-077: latdir_a.py 18 m/s, CG 24.16 mm, 1.918 kg: 0.208 (fins 0.233, props -0.025); spiral time to double 2.77 s (mechanism/out/AM077_data/latdir_am077.txt). Before: D-260 (AM-065): sitl/latdir_a.py at 18 m/s, CG 23.49 mm: fins from a_aero.airframe central differences 0.233 (the model has no wing Cn_beta), propeller estimate -0.024 (kp 0.3 per rad on disc area, 4 discs 0.10 m ahead of the CG; kp 0-0.6 gives 0.233-0.185); output mechanism/out/T101_data/latdir_a_18.json"
    ],
    "status": "UNVERIFIED",
    "importance": 1
@@ -9507,15 +9504,15 @@ window.PROOF_GRAPH = {
    "title": "sim.flutter_hot_ms",
    "file": "redesign/qp/A/params-A.json",
    "value": [
-    37.5,
-    40.0,
-    44.0
+    35.5,
+    38.0,
+    41.5
    ],
    "unit": "m/s",
    "source": "SRC-A-D195FL",
-   "note": "flutter_d205.md case B (D-205 lead 12.8 g, elevon 6.7 g): hot 50 C (EST x0.6) lowest onset, wing corners kd / nom / hi",
+   "note": "T077p8_data/flutter_p8.md case B (lead 10.0 g, T-077 p8; elevon 6.7 g): hot 50 C (EST x0.6) lowest onset, wing corners kd / nom / hi (AM-084: was the D-205 12.8 g run)",
    "reasons": [
-    "marked UNVERIFIED in redesign/qp/A/params-A.json: flutter_d205.md case B (D-205 lead 12.8 g, elevon 6.7 g): hot 50 C (EST x0.6) lowest onset, wing corners kd / nom / hi"
+    "marked UNVERIFIED in redesign/qp/A/params-A.json: T077p8_data/flutter_p8.md case B (lead 10.0 g, T-077 p8; elevon 6.7 g): hot 50 C (EST x0.6) lowest onset, wing corners kd / nom / hi (AM-084: was the D-205 12.8 g run)"
    ],
    "status": "UNVERIFIED",
    "importance": 1
@@ -9526,13 +9523,13 @@ window.PROOF_GRAPH = {
    "title": "sim.flutter_nom_ms",
    "file": "redesign/qp/A/params-A.json",
    "value": [
-    41.0,
-    44.0,
-    49.0
+    39.5,
+    42.0,
+    47.0
    ],
    "unit": "m/s",
    "source": "SRC-A-D195FL",
-   "note": "flutter_d205.md case C: nominal 25 C, kd / nom / hi",
+   "note": "T077p8_data/flutter_p8.md case C (lead 10.0 g): nominal 25 C, kd / nom / hi",
    "status": "CHECKED",
    "importance": 1
   },
@@ -9542,15 +9539,15 @@ window.PROOF_GRAPH = {
    "title": "sim.flutter_cold_ms",
    "file": "redesign/qp/A/params-A.json",
    "value": [
-    44.0,
-    47.5,
-    53.5
+    43.0,
+    46.5,
+    52.0
    ],
    "unit": "m/s",
    "source": "SRC-A-D195FL",
-   "note": "flutter_d205.md case D: cold 0 C (EST x2), kd / nom / hi",
+   "note": "T077p8_data/flutter_p8.md case D (lead 10.0 g): cold 0 C (EST x2), kd / nom / hi",
    "reasons": [
-    "marked UNVERIFIED in redesign/qp/A/params-A.json: flutter_d205.md case D: cold 0 C (EST x2), kd / nom / hi"
+    "marked UNVERIFIED in redesign/qp/A/params-A.json: T077p8_data/flutter_p8.md case D (lead 10.0 g): cold 0 C (EST x2), kd / nom / hi"
    ],
    "status": "UNVERIFIED",
    "importance": 1
@@ -9560,10 +9557,10 @@ window.PROOF_GRAPH = {
    "type": "parameter",
    "title": "sim.flutter_half_kd_ms",
    "file": "redesign/qp/A/params-A.json",
-   "value": 31.5,
+   "value": 29.5,
    "unit": "m/s",
    "source": "SRC-A-D195FL",
-   "note": "flutter_d205.md case E: half-filled / leaking damper (0.3 x c), kd corner, onset 31.5 at K 0.47 (PASS; 33.0 with the 15.6 g lead, D-195)",
+   "note": "T077p8_data/flutter_p8.md case E (lead 10.0 g): half-filled / leaking damper, kd corner, onset 29.5 at K 0.34 (PASS against 28.8; 31.5 with the 12.8 g lead, D-205)",
    "status": "CHECKED",
    "importance": 1
   },
@@ -9574,12 +9571,12 @@ window.PROOF_GRAPH = {
    "file": "redesign/qp/A/params-A.json",
    "value": [
     46.2,
-    49.5,
+    49.6,
     56.3
    ],
    "unit": "m/s",
    "source": "SRC-A-D195FW",
-   "note": "flutter_d205_wing.md: bending-torsion with the balance, fin on tip, kd / nom / hi (D-205 lead 12.8 g)",
+   "note": "AM084_data/flutter_am084_wing.md: bending-torsion with the balance, fin on tip, kd / nom / hi (lead 10.0 g, T-077 p8; AM-084 re-run)",
    "status": "CHECKED",
    "importance": 1
   },
@@ -9589,13 +9586,13 @@ window.PROOF_GRAPH = {
    "title": "sim.wing_flutter_nofin_ms",
    "file": "redesign/qp/A/params-A.json",
    "value": [
-    33.7,
-    39.9,
-    46.5
+    34.1,
+    40.6,
+    47.3
    ],
    "unit": "m/s",
    "source": "SRC-A-D195FW",
-   "note": "flutter_d205_wing.md: fins off (worst sensitivity), kd / nom / hi",
+   "note": "AM084_data/flutter_am084_wing.md: fins off (worst sensitivity), kd / nom / hi (lead 10.0 g)",
    "status": "CHECKED",
    "importance": 1
   },
@@ -9740,21 +9737,21 @@ window.PROOF_GRAPH = {
    "title": "sim.gm_nominal",
    "file": "redesign/qp/A/params-A.json",
    "value": [
-    1.36,
-    1.26,
-    1.13,
-    2.68,
+    1.32,
+    1.22,
+    1.1,
+    2.6,
+    2.64,
     2.72,
-    2.81,
-    2.44,
-    2.48,
-    2.48
+    2.19,
+    2.41,
+    2.41
    ],
    "unit": "-",
    "source": "SRC-A-T089",
-   "note": "T-089 (D-237 proposed): sitl/fu_cage.py configure('t089') (X2216 V3 880KV on APC 9x4.5MR, spin cap 1.0, TFULL 14.17 N, KQ 0.0145 m, D-191 gains, motor lag 40 ms and delay 4 ms EST), FE = structures/fe_a.py with the T-085 options at kd / nom / hi, minimum over the 24 T-085 bound groups (cell nominal / lower, hub 6061 / PETG, pad 30 / 50 / 70 A + rigid + K 0.25 GPa, tray 24 / 112), zeta 0.3 / 1 %, thrust scale 0.77 / 1.0 / 1.25, loop gain rescaled to the current 1.8796 kg inertia (cad_mass.json), FC at the spar centre; mechanism/out/T089_data/t089_gm.json, T089_report.md. Order: pit / rll / yaw x kd, nom, hi. Limits and D-191 method unchanged; flexible modes at the FE frequencies (x 1.0). With the FE own (lighter, 1.64 kg) inertia the pitch rows are 1.0 (unstable at some thrust scale); T089_report.md s2",
+   "note": "AM-084 re-run at 1.9199 / 1.67608 kg (mechanism/out/AM084_data/gm_am084*.json; was [1.36, 1.26, 1.13, 2.68, 2.72, 2.81, 2.44, 2.48, 2.48] at 1.8796 kg). T-089 (D-237 proposed): sitl/fu_cage.py configure('t089') (X2216 V3 880KV on APC 9x4.5MR, spin cap 1.0, TFULL 14.17 N, KQ 0.0145 m, D-191 gains, motor lag 40 ms and delay 4 ms EST), FE = structures/fe_a.py with the T-085 options at kd / nom / hi, minimum over the 24 T-085 bound groups (cell nominal / lower, hub 6061 / PETG, pad 30 / 50 / 70 A + rigid + K 0.25 GPa, tray 24 / 112), zeta 0.3 / 1 %, thrust scale 0.77 / 1.0 / 1.25, loop gain rescaled to the current 1.8796 kg inertia (cad_mass.json), FC at the spar centre; mechanism/out/T089_data/t089_gm.json, T089_report.md. Order: pit / rll / yaw x kd, nom, hi. Limits and D-191 method unchanged; flexible modes at the FE frequencies (x 1.0). With the FE own (lighter, 1.64 kg) inertia the pitch rows are 1.0 (unstable at some thrust scale); T089_report.md s2",
    "reasons": [
-    "marked UNVERIFIED in redesign/qp/A/params-A.json: T-089 (D-237 proposed): sitl/fu_cage.py configure('t089') (X2216 V3 880KV on APC 9x4.5MR, spin cap 1.0, TFULL 14.17 N, KQ 0.0145 m, D-191 gains, motor lag 40 ms and delay 4 ms EST), FE = structures/fe_a.py with the T-085 options at kd / nom / hi, minimum over the 24 T-085 bound groups (cell nominal / lower, hub 6061 / PETG, pad 30 / 50 / 70 A + rigid + K 0.25 GPa, tray 24 / 112), zeta 0.3 / 1 %, thrust scale 0.77 / 1.0 / 1.25, loop gain rescaled to the current 1.8796 kg inertia (cad_mass.json), FC at the spar centre; mechanism/out/T089_data/t089_gm.json, T089_report.md. Order: pit / rll / yaw x kd, nom, hi. Limits and D-191 method unchanged; flexible modes at the FE frequencies (x 1.0). With the FE own (lighter, 1.64 kg) inertia the pitch rows are 1.0 (unstable at some thrust scale); T089_report.md s2"
+    "marked UNVERIFIED in redesign/qp/A/params-A.json: AM-084 re-run at 1.9199 / 1.67608 kg (mechanism/out/AM084_data/gm_am084*.json; was [1.36, 1.26, 1.13, 2.68, 2.72, 2.81, 2.44, 2.48, 2.48] at 1.8796 kg). T-089 (D-237 proposed): sitl/fu_cage.py configure('t089') (X2216 V3 880KV on APC 9x4.5MR, spin cap 1.0, TFULL 14.17 N, KQ 0.0145 m, D-191 gains, motor lag 40 ms and delay 4 ms EST), FE = structures/fe_a.py with the T-085 options at kd / nom / hi, minimum over the 24 T-085 bound groups (cell nominal / lower, hub 6061 / PETG, pad 30 / 50 / 70 A + rigid + K 0.25 GPa, tray 24 / 112), zeta 0.3 / 1 %, thrust scale 0.77 / 1.0 / 1.25, loop gain rescaled to the current 1.8796 kg inertia (cad_mass.json), FC at the spar centre; mechanism/out/T089_data/t089_gm.json, T089_report.md. Order: pit / rll / yaw x kd, nom, hi. Limits and D-191 method unchanged; flexible modes at the FE frequencies (x 1.0). With the FE own (lighter, 1.64 kg) inertia the pitch rows are 1.0 (unstable at some thrust scale); T089_report.md s2"
    ],
    "status": "UNVERIFIED",
    "importance": 1
@@ -9766,20 +9763,20 @@ window.PROOF_GRAPH = {
    "file": "redesign/qp/A/params-A.json",
    "value": [
     2.37,
-    2.03,
-    1.61,
-    2.76,
-    2.68,
-    2.44,
-    2.13,
-    2.19,
-    2.33
+    2.0,
+    1.59,
+    2.72,
+    2.6,
+    2.37,
+    2.06,
+    2.06,
+    2.13
    ],
    "unit": "-",
    "source": "SRC-A-T089",
-   "note": "T-089 (D-237 proposed): sitl/fu_cage.py configure('t089') (X2216 V3 880KV on APC 9x4.5MR, spin cap 1.0, TFULL 14.17 N, KQ 0.0145 m, D-191 gains, motor lag 40 ms and delay 4 ms EST), FE = structures/fe_a.py with the T-085 options at kd / nom / hi, minimum over the 24 T-085 bound groups (cell nominal / lower, hub 6061 / PETG, pad 30 / 50 / 70 A + rigid + K 0.25 GPa, tray 24 / 112), zeta 0.3 / 1 %, thrust scale 0.77 / 1.0 / 1.25, loop gain rescaled to the current 1.8796 kg inertia (cad_mass.json), FC at the spar centre; mechanism/out/T089_data/t089_gm.json, T089_report.md. Order: pit / rll / yaw x kd, nom, hi. Limits and D-191 method unchanged; all flexible modes shifted -20 %",
+   "note": "AM-084 re-run at 1.9199 / 1.67608 kg (mechanism/out/AM084_data/gm_am084*.json; was [2.37, 2.03, 1.61, 2.76, 2.68, 2.44, 2.13, 2.19, 2.33] at 1.8796 kg). T-089 (D-237 proposed): sitl/fu_cage.py configure('t089') (X2216 V3 880KV on APC 9x4.5MR, spin cap 1.0, TFULL 14.17 N, KQ 0.0145 m, D-191 gains, motor lag 40 ms and delay 4 ms EST), FE = structures/fe_a.py with the T-085 options at kd / nom / hi, minimum over the 24 T-085 bound groups (cell nominal / lower, hub 6061 / PETG, pad 30 / 50 / 70 A + rigid + K 0.25 GPa, tray 24 / 112), zeta 0.3 / 1 %, thrust scale 0.77 / 1.0 / 1.25, loop gain rescaled to the current 1.8796 kg inertia (cad_mass.json), FC at the spar centre; mechanism/out/T089_data/t089_gm.json, T089_report.md. Order: pit / rll / yaw x kd, nom, hi. Limits and D-191 method unchanged; all flexible modes shifted -20 %",
    "reasons": [
-    "marked UNVERIFIED in redesign/qp/A/params-A.json: T-089 (D-237 proposed): sitl/fu_cage.py configure('t089') (X2216 V3 880KV on APC 9x4.5MR, spin cap 1.0, TFULL 14.17 N, KQ 0.0145 m, D-191 gains, motor lag 40 ms and delay 4 ms EST), FE = structures/fe_a.py with the T-085 options at kd / nom / hi, minimum over the 24 T-085 bound groups (cell nominal / lower, hub 6061 / PETG, pad 30 / 50 / 70 A + rigid + K 0.25 GPa, tray 24 / 112), zeta 0.3 / 1 %, thrust scale 0.77 / 1.0 / 1.25, loop gain rescaled to the current 1.8796 kg inertia (cad_mass.json), FC at the spar centre; mechanism/out/T089_data/t089_gm.json, T089_report.md. Order: pit / rll / yaw x kd, nom, hi. Limits and D-191 method unchanged; all flexible modes shifted -20 %"
+    "marked UNVERIFIED in redesign/qp/A/params-A.json: AM-084 re-run at 1.9199 / 1.67608 kg (mechanism/out/AM084_data/gm_am084*.json; was [2.37, 2.03, 1.61, 2.76, 2.68, 2.44, 2.13, 2.19, 2.33] at 1.8796 kg). T-089 (D-237 proposed): sitl/fu_cage.py configure('t089') (X2216 V3 880KV on APC 9x4.5MR, spin cap 1.0, TFULL 14.17 N, KQ 0.0145 m, D-191 gains, motor lag 40 ms and delay 4 ms EST), FE = structures/fe_a.py with the T-085 options at kd / nom / hi, minimum over the 24 T-085 bound groups (cell nominal / lower, hub 6061 / PETG, pad 30 / 50 / 70 A + rigid + K 0.25 GPa, tray 24 / 112), zeta 0.3 / 1 %, thrust scale 0.77 / 1.0 / 1.25, loop gain rescaled to the current 1.8796 kg inertia (cad_mass.json), FC at the spar centre; mechanism/out/T089_data/t089_gm.json, T089_report.md. Order: pit / rll / yaw x kd, nom, hi. Limits and D-191 method unchanged; all flexible modes shifted -20 %"
    ],
    "status": "UNVERIFIED",
    "importance": 1
@@ -9790,21 +9787,21 @@ window.PROOF_GRAPH = {
    "title": "sim.gm_shifted_up",
    "file": "redesign/qp/A/params-A.json",
    "value": [
-    1.13,
-    1.08,
+    1.1,
     1.05,
-    3.38,
-    3.65,
-    4.12,
-    2.48,
-    2.48,
-    2.48
+    1.02,
+    3.27,
+    3.48,
+    3.94,
+    2.41,
+    2.41,
+    2.41
    ],
    "unit": "-",
    "source": "SRC-A-T089",
-   "note": "T-089 (D-237 proposed): sitl/fu_cage.py configure('t089') (X2216 V3 880KV on APC 9x4.5MR, spin cap 1.0, TFULL 14.17 N, KQ 0.0145 m, D-191 gains, motor lag 40 ms and delay 4 ms EST), FE = structures/fe_a.py with the T-085 options at kd / nom / hi, minimum over the 24 T-085 bound groups (cell nominal / lower, hub 6061 / PETG, pad 30 / 50 / 70 A + rigid + K 0.25 GPa, tray 24 / 112), zeta 0.3 / 1 %, thrust scale 0.77 / 1.0 / 1.25, loop gain rescaled to the current 1.8796 kg inertia (cad_mass.json), FC at the spar centre; mechanism/out/T089_data/t089_gm.json, T089_report.md. Order: pit / rll / yaw x kd, nom, hi. Limits and D-191 method unchanged; all flexible modes shifted +20 %",
+   "note": "AM-084 re-run at 1.9199 / 1.67608 kg (mechanism/out/AM084_data/gm_am084*.json; was [1.13, 1.08, 1.05, 3.38, 3.65, 4.12, 2.48, 2.48, 2.48] at 1.8796 kg). T-089 (D-237 proposed): sitl/fu_cage.py configure('t089') (X2216 V3 880KV on APC 9x4.5MR, spin cap 1.0, TFULL 14.17 N, KQ 0.0145 m, D-191 gains, motor lag 40 ms and delay 4 ms EST), FE = structures/fe_a.py with the T-085 options at kd / nom / hi, minimum over the 24 T-085 bound groups (cell nominal / lower, hub 6061 / PETG, pad 30 / 50 / 70 A + rigid + K 0.25 GPa, tray 24 / 112), zeta 0.3 / 1 %, thrust scale 0.77 / 1.0 / 1.25, loop gain rescaled to the current 1.8796 kg inertia (cad_mass.json), FC at the spar centre; mechanism/out/T089_data/t089_gm.json, T089_report.md. Order: pit / rll / yaw x kd, nom, hi. Limits and D-191 method unchanged; all flexible modes shifted +20 %",
    "reasons": [
-    "marked UNVERIFIED in redesign/qp/A/params-A.json: T-089 (D-237 proposed): sitl/fu_cage.py configure('t089') (X2216 V3 880KV on APC 9x4.5MR, spin cap 1.0, TFULL 14.17 N, KQ 0.0145 m, D-191 gains, motor lag 40 ms and delay 4 ms EST), FE = structures/fe_a.py with the T-085 options at kd / nom / hi, minimum over the 24 T-085 bound groups (cell nominal / lower, hub 6061 / PETG, pad 30 / 50 / 70 A + rigid + K 0.25 GPa, tray 24 / 112), zeta 0.3 / 1 %, thrust scale 0.77 / 1.0 / 1.25, loop gain rescaled to the current 1.8796 kg inertia (cad_mass.json), FC at the spar centre; mechanism/out/T089_data/t089_gm.json, T089_report.md. Order: pit / rll / yaw x kd, nom, hi. Limits and D-191 method unchanged; all flexible modes shifted +20 %"
+    "marked UNVERIFIED in redesign/qp/A/params-A.json: AM-084 re-run at 1.9199 / 1.67608 kg (mechanism/out/AM084_data/gm_am084*.json; was [1.13, 1.08, 1.05, 3.38, 3.65, 4.12, 2.48, 2.48, 2.48] at 1.8796 kg). T-089 (D-237 proposed): sitl/fu_cage.py configure('t089') (X2216 V3 880KV on APC 9x4.5MR, spin cap 1.0, TFULL 14.17 N, KQ 0.0145 m, D-191 gains, motor lag 40 ms and delay 4 ms EST), FE = structures/fe_a.py with the T-085 options at kd / nom / hi, minimum over the 24 T-085 bound groups (cell nominal / lower, hub 6061 / PETG, pad 30 / 50 / 70 A + rigid + K 0.25 GPa, tray 24 / 112), zeta 0.3 / 1 %, thrust scale 0.77 / 1.0 / 1.25, loop gain rescaled to the current 1.8796 kg inertia (cad_mass.json), FC at the spar centre; mechanism/out/T089_data/t089_gm.json, T089_report.md. Order: pit / rll / yaw x kd, nom, hi. Limits and D-191 method unchanged; all flexible modes shifted +20 %"
    ],
    "status": "UNVERIFIED",
    "importance": 1
@@ -10219,10 +10216,10 @@ window.PROOF_GRAPH = {
    "type": "parameter",
    "title": "struct.landing_stroke_mm",
    "file": "redesign/qp/A/params-A.json",
-   "value": 17.53,
+   "value": 17.55,
    "unit": "mm",
    "source": "SRC-A-AR015",
-   "note": "AM-077: land_am077.py at 1.918 kg (T097 part table scaled, EST), Fp 37.5 N, zeta 0.05: worst 17.53 mm (as-drawn CG 22.73 mm; 17.44 at the flying CG 24.16 mm); at zeta 0.02 19.91 mm of 20 (mechanism/out/AM077_data/land_am077.txt). Before: AR-016 record run, 1.881 kg EST, rib 25x23, Fp 37.5 N, zeta 0.05: worst stroke 17.2 mm of 20 (n 10.76 g, tilt 2.3 deg). Holds ONLY inside the accepted foam region Fp 37.5-39.0 N AND zeta 0.02-0.05 (D-243); outside it the stroke reaches 20.2-20.6 mm (FAIL, e.g. zeta 0.01) or 30 / 31.5 N bottom the stroke. Foam plateau and zeta unmeasured: TP-3",
+   "note": "D-267 (T-109): land_t109.py at 1.918 kg, Fp 37.5 N, zeta 0.05: worst 17.55 mm (as-drawn CG 22.73 mm; 17.36 at the new flying CG 26.87 mm); at zeta 0.02 19.90 mm of 20; all 8 corners PASS (mechanism/out/T109_data/land_t109.txt). AM-077: land_am077.py at 1.918 kg (T097 part table scaled, EST), Fp 37.5 N, zeta 0.05: worst 17.53 mm (as-drawn CG 22.73 mm; 17.44 at the flying CG 24.16 mm); at zeta 0.02 19.91 mm of 20 (mechanism/out/AM077_data/land_am077.txt). Before: AR-016 record run, 1.881 kg EST, rib 25x23, Fp 37.5 N, zeta 0.05: worst stroke 17.2 mm of 20 (n 10.76 g, tilt 2.3 deg). Holds ONLY inside the accepted foam region Fp 37.5-39.0 N AND zeta 0.02-0.05 (D-243); outside it the stroke reaches 20.2-20.6 mm (FAIL, e.g. zeta 0.01) or 30 / 31.5 N bottom the stroke. Foam plateau and zeta unmeasured: TP-3",
    "status": "CHECKED",
    "importance": 1
   },
@@ -17118,7 +17115,7 @@ window.PROOF_GRAPH = {
    "type": "cites"
   },
   {
-   "source": "SRC-A-FIXES2",
+   "source": "SRC-A-CADMASS",
    "target": "P:mass.pack_trim_mm",
    "type": "cites"
   },

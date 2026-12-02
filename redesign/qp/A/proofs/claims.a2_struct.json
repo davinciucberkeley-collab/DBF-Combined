@@ -1073,10 +1073,10 @@
     "v": "P:struct.landing_stroke_mm"
    },
    "outputs": {
-    "v": 17.53
+    "v": 17.55
    },
    "input_values": {
-    "v": 17.53
+    "v": 17.55
    }
   },
   {
@@ -1104,7 +1104,7 @@
     "GER-002-LL"
    ],
    "how": "TP-3 drop test of the feet at 1.2 m/s on the built aircraft, with the foam plateau and damping measured; 20 mm available. PASS (17.2 mm) holds only inside the accepted foam region Fp 37.5-39.0 N and zeta 0.02-0.05 (AR-016, D-243); outside it the stroke bottoms (20.2-20.6 mm, FAIL).",
-   "value": 17.53
+   "value": 17.55
   },
   {
    "id": "CALC-A-FOAM-SPAR-BOND-READ",
