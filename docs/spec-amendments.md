@@ -888,3 +888,11 @@ Requirement IDs: R-GEN-01.
 ```text
 Yes, PR and merge
 ```
+
+## AM-094 — 2026-12-02 — PR and merge the AVN-010 fix and the refresh system into main
+Relation: approves opening a PR from redesign/v1 (D-268 AVN-010 carriers, tools/refresh.py, tools/cache_tags.py, pre-push hook) into main and merging it (merge commit, no force push).
+Requirement IDs: R-GEN-01.
+
+```text
+Yes, PR and merge
+```
