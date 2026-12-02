@@ -12,6 +12,14 @@ the ledger and the spec are.
 7. This file. 8. Active task + unfinished deps. 9. Compare plan vs requirements (`python -I tools/ledger_audit.py`).
 10. Note any lost/changed instruction under "Reconciliation" below. 11. Resume "Next action".
 
+## CHECKPOINT — 2026-12-02 early (Explorer refresh; supersedes the checkpoint below)
+Done on redesign/v1 (not merged to main yet, last main merge PR #10): Explorer part data rebuilt, structures callout, fonts, Back button,
+drawings with feature dimensions (49 drawings / 60 sheets, 7 obsolete removed), text pass (long prose 22,471 -> 5,299 chars, checker
+tools/explorer_text_check.py), staleness sweep fixed (docs/audits/explorer-text-2026-12-02/), GA sheet at D-267, D-267 replays,
+bibliography (tools/make_bibliography.py, 319 sources, Docs page), arm FEA tables from current_am084 (log saved), build film 13.5 min.
+Open: AVN-010 print file is 14 pieces (DRAWINGS-A.md print list); hero stills / how-it-flies film not re-rendered at D-267 (tray
+change not visible at that scale); Order 1 approval 1-4 Dec; hangar PR #15 (Tristan).
+
 ## CHECKPOINT — 2026-12-01 evening (AM-089 "Run the open thing" = T-109; supersedes the checkpoints below)
 DONE: T-109 and T-101 VERIFIED COMPLETE (D-267; review docs/audits/2026-12-01-review-T109.md, 2 blocking fixed). Merged to main (PR #9, AM-090). AM-091 re-sync done: STEPs (redesign/qp/A/cad/step, D-267), DaVinci branch concept-a-snapshot-990bce6e (data + 129 geometries + lite whole), dbf-hangar PR #15 re-imported from 990bce6e (18 FAIL, baseline 0 regressions). Follow-ups: the NP 51 gust run only if TP-11 measures NP > 49. Record below as written mid-task: T-109 (IN PROGRESS). Chosen fix (D-267, to write): pack aft travel 29 mm (CAD TRIM 0.029, TRAY_X1 follows, strap channels in the core; builder
 PASS: mechanism/out/T109_data/TRAY-T109-RESULT.md) -> flying CG 26.87 mm; A.param PTCH2SRV_RMAX_UP 26, PTCH2SRV_TCONST 0.8, PTCH2SRV_RLL 0.6,
