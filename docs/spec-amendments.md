@@ -936,3 +936,99 @@ Requirement IDs: R-INT-04, R-PHY-10, R-GEN-01.
 ```text
 Do all of that, it seems like you stopped
 ```
+
+## AM-100 — 2026-12-02 — Film small-subject re-render deferred
+Relation: answer to the AM-099 close-out question "Fix the 4 small film shots and re-render (~80 min)?". The 4 size-rule FAILs (B4, D5, D5b, E6) stay open under T-111; no re-render until the user asks.
+Requirement IDs: R-VID-02, R-VID-03.
+
+```text
+Not now
+```
+
+## AM-101 — 2026-12-02 — Whole aircraft must be visible in DaVinci
+Relation: reopens the AM-099 DaVinci geometry item (whole-aircraft package not listed by the web tree on concept-a-snapshot-fc08af93). Cause found: the tree's childrenCount per package counts only the children of the last commit that touched it; fix is a one-commit rebuild of the CAD geometry tree (tools/davinci_cad_rebuild_a.py).
+Requirement IDs: R-INT-04.
+
+```text
+I need the whole aircraft to be visible so try again in Davinci
+```
+
+## AM-102 — 2026-12-02 — Fix the failing claims as design flaws
+Relation: answer to "Start a design-fix pass on the 13 failing claims?" after the user observed that the failing claims (horn rib / elevon foam, vibration, mass) are design flaws, not items for physical testing. Supersedes the D-212 rev 3 / D-237 / D-239 deferral of these FAILs to bench / tap tests.
+Requirement IDs: R-PHY-09, R-PHY-10, R-OPT-01.
+
+```text
+Why are there still failing claims, these don't seem like something that is based on physical testing but a design flaw instead
+```
+
+```text
+Yes, fix them
+```
+
+## AM-103 — 2026-12-02 — Mass is not a hard constraint
+Relation: amends the mass gate (A-P1 / A-D3, 1.47 kg) for AM-102: mass is a derived requirement; the governing check is that the aircraft flies at its real mass; the team can carry up to about 20 kg (CLAUDE.md hard cap stays < 25 kg).
+Requirement IDs: R-PHY-10, R-OPT-01.
+
+```text
+Also, the mass isn't a hard constraint as long as it can fly, the team can carry something up to likely 20kg
+```
+
+## AM-104 — 2026-12-02 — Subtract or modify before adding mass
+Relation: qualifies AM-103 for the AM-102 fix pass: added mass is allowed, but the design ladder (subtract, modify, rearrange before add; CLAUDE.md "subtract before adding") is applied first and the lowest working rung is chosen.
+Requirement IDs: R-PHY-10, R-OPT-01.
+
+```text
+While adding mass is allowed, remember our earlier specification that sometimes subtractions or modification is better but LLMs can often overlook that
+```
+
+## AM-105 — 2026-12-02 — No 3-minute hover limit; the aircraft must fly effectively
+Relation: amends the mission basis of A-D2 (hover_s 180 s "3.0 min hover mode incl. 40 s go-around") for the AM-102 cruise-time fix: the hover time is a derived phase budget, not a hard limit; the mission must remain an effective flight.
+Requirement IDs: R-PHY-10, R-OPT-01.
+
+```text
+There is not 3-minute hover hard limit
+```
+
+```text
+But it should effectively fly
+```
+
+## AM-106 — 2026-12-02 — Judge vibration on forced response
+Relation: answer to "For the vibration band rule, which way should I go?" (options: use forced response / keep iterating). D-185 (a) (strongly coupled modes >= 20 % from the rotor bands) is replaced as a pass / fail criterion by the forced-response checks (FC acceleration <= 30 m/s2 over the operating window and the rpm sweep, control gain margins >= 2.0); the modal screen is kept as information.
+Requirement IDs: R-PHY-10, R-PHY-09.
+
+```text
+Use forced response
+```
+
+## AM-107 — 2026-12-02 — Implement vibration design E2 (with the flight-sim re-run it needs)
+Relation: answer to "Implement E2 and allow the flight-sim re-run it needs?" (T-115): arms 10x8 (RMRC), pack 10 mm forward, FC on a carrier plate on 4 Sorbothane 50 pads at 80 mm, f_trans 40 Hz, centre bay recut; approves the SITL re-run for the CG change (pitch use) — sims are otherwise manual (ask first).
+Requirement IDs: R-PHY-10, R-PHY-09.
+
+```text
+Yes, implement E2
+```
+
+## AM-108 — 2026-12-03 — Re-run the full build film after everything else
+Relation: go-ahead for the film re-render held since the 2 Dec film-fix audit (docs/audits/2026-12-02-film-fixes.md); run it after the D-272 refresh, 3-D gates, run_all and commit are finished.
+Requirement IDs: R-VID-02, R-VID-03.
+
+```text
+Also, rerun the full build film when everything else is finished
+```
+
+## AM-109 — 2026-12-02 (recorded late, 2026-12-03) — Check the cup FEA
+Relation: given after AM-107 (before AM-108); asks for a check of the D-272 motor-cup FEA. Answered by the fresh review (T115_review.md) and the converged mesh ladder in mechanism/out/T115_cup_fea.md "Review M1 response" (T-115).
+Requirement IDs: R-PHY-10.
+
+```text
+Check the fea
+```
+
+## AM-110 — 2026-12-03 — Re-run the flight sims too
+Relation: follows AM-108; approves the full SITL flight / hover / landing rounds (refresh target "sims", normally manual) on the D-272 geometry, run before the film so the proofs and status use the new results.
+Requirement IDs: R-PHY-10, R-PHY-09.
+
+```text
+Also the flight sims
+```

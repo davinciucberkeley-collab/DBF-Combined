@@ -1,6 +1,6 @@
 # Bibliography: external sources used for concept A
 
-Generated 2026-12-02 from commit `9c18431b` by `python -I tools/make_bibliography.py`. Do not edit by hand; regenerate.
+Generated 2026-12-03 from commit `71d05f14` by `python -I tools/make_bibliography.py`. Do not edit by hand; regenerate.
 
 **312 sources** in two views (by kind, by subsystem). 15 entries whose page could not be used are listed last. Titles and status come from the reviewed table `docs/audits/explorer-text-2026-12-02/bib_titles.json`.
 
@@ -30,7 +30,7 @@ Generated 2026-12-02 from commit `9c18431b` by `python -I tools/make_bibliograph
 ## How the list was built
 
 - Scanned 511 git-tracked text files: `redesign/qp/A` (no `runs/`, `*_data/`, logs or CSV dumps; JSON only for claims and params), `redesign/params/CHANGE-LOG.md`, `docs/` (not `docs/archive`, not `MASTER_PROJECT_SPEC.md`), `redesign/site/*.py` and `app.html`. `archive/` and K09-L-only folders are not scanned.
-- Found 558 distinct raw http(s) URL strings. Merging http/https/www variants and trailing-slash variants, stripping trailing punctuation, fragments and tracking queries, and dropping links to our own repo, localhost, 127.0.0.1, claude.ai and placeholders (422 occurrences dropped) leaves the URL entries. Formal citations without a URL are added as their own entries: NACA reports and TNs, AIAA papers, MIL standards, ASTM, ISO, FAA, 14 CFR, and the author names Ribner, Leng et al., Raymer, Drela and Selig.
+- Found 563 distinct raw http(s) URL strings. Merging http/https/www variants and trailing-slash variants, stripping trailing punctuation, fragments and tracking queries, and dropping links to our own repo, localhost, 127.0.0.1, claude.ai and placeholders (431 occurrences dropped) leaves the URL entries. Formal citations without a URL are added as their own entries: NACA reports and TNs, AIAA papers, MIL standards, ASTM, ISO, FAA, 14 CFR, and the author names Ribner, Leng et al., Raymer, Drela and Selig.
 - Title: the reviewed title in `docs/audits/explorer-text-2026-12-02/bib_titles.json` (read from the page, or from the vendor / supplier name). Repo wording is not used as a title. Any status note inside a reviewed title (not usable, unconfirmed, read date, repo remarks) moves to the Status column.
 - Status: the read date (2026-12-01 or 2026-12-02 for the reviewed entries) and any qualifier (citation only, number unconfirmed, ...). Entries whose page could not be used are listed in the last section, with the reason.
 - Subsystem: each citing line is matched to the subsystem words it contains (propulsion, wing / aero, structures, landing gear, flight control, avionics, power, mechanisms); if none match, the citing file's subsystem applies, and otherwise `general`. A source is listed under every subsystem that cites it; `general` is dropped when a source has a specific subsystem. Papers and standards are listed first within each subsystem.
@@ -322,7 +322,7 @@ Generated 2026-12-02 from commit `9c18431b` by `python -I tools/make_bibliograph
 | [rotorama.com: gnb 2800mah 4s 100c](https://rotorama.com/product/gnb-2800mah-4s-100c) | unreviewed: title from the URL path, page not opened | `redesign/qp/A/mechanism/out/T074_checks12.md`, `redesign/qp/A/mechanism/out/T079_cost_closure.md` |
 | [rotorama.com: xt90 konektor par](https://rotorama.com/product/xt90-konektor-par) | unreviewed: title from the URL path, page not opened | `docs/audits/2026-11-29-AM071-vendor-scout.md`, `docs/audits/explorer-text-2026-12-02/bibliography.md` |
 | [servocity.com: male xt90 connector](https://servocity.com/male-xt90-connector) | unreviewed: title from the URL path, page not opened | `docs/audits/2026-11-29-AM071-vendor-scout.md` |
-| [SparkFun: microSD card 32 GB Class 10 for the Kakute H743-Wing log](https://sparkfun.com/microsd-card-32gb-class-10.html) | unreviewed: BOM-A line V07 item name, page not opened | `redesign/site/app.html` |
+| [SparkFun: microsd card 32gb class 10](https://sparkfun.com/microsd-card-32gb-class-10.html) | unreviewed: title from the URL path, page not opened | `redesign/site/app.html` |
 | [speedymetals.com: p 2363 2 x 2 12 6061 t6511 aluminum extruded](https://speedymetals.com/p-2363-2-x-2-12-6061-t6511-aluminum-extruded.aspx) | unreviewed: title from the URL path, page not opened | `redesign/qp/A/mechanism/out/T086_report.md`, `redesign/qp/A/mechanism/out/T087_report.md` |
 | [store.fimi.com: fimi manta vtol fixed wing](https://store.fimi.com/products/fimi-manta-vtol-fixed-wing) | unreviewed: title from the URL path, page not opened | `redesign/site/app.html` |
 | [store.flitetest.com: ft control horn 20 pieces](https://store.flitetest.com/ft-control-horn-20-pieces) | unreviewed: title from the URL path, page not opened | `docs/engineering-decisions.md` |
@@ -817,7 +817,7 @@ Generated 2026-12-02 from commit `9c18431b` by `python -I tools/make_bibliograph
 | [rotorama.com: gnb 2800mah 4s 100c](https://rotorama.com/product/gnb-2800mah-4s-100c) | Suppliers and prices | unreviewed: title from the URL path, page not opened | `redesign/qp/A/mechanism/out/T074_checks12.md` |
 | [rotorama.com: xt90 konektor par](https://rotorama.com/product/xt90-konektor-par) | Suppliers and prices | unreviewed: title from the URL path, page not opened | `docs/audits/2026-11-29-AM071-vendor-scout.md`, `docs/audits/explorer-text-2026-12-02/bibliography.md` |
 | [servocity.com: male xt90 connector](https://servocity.com/male-xt90-connector) | Suppliers and prices | unreviewed: title from the URL path, page not opened | `docs/audits/2026-11-29-AM071-vendor-scout.md` |
-| [SparkFun: microSD card 32 GB Class 10 for the Kakute H743-Wing log](https://sparkfun.com/microsd-card-32gb-class-10.html) | Suppliers and prices | unreviewed: BOM-A line V07 item name, page not opened | `redesign/site/app.html` |
+| [SparkFun: microsd card 32gb class 10](https://sparkfun.com/microsd-card-32gb-class-10.html) | Suppliers and prices | unreviewed: title from the URL path, page not opened | `redesign/site/app.html` |
 | [store.hobbyetc.com product page, cited in 2026-11-23-T101-linkage-scout.md](https://store.hobbyetc.com/parts/view/172747) | Suppliers and prices | unreviewed: page not opened; title from the site and the citing file) | `docs/audits/2026-11-23-T101-linkage-scout.md` |
 | [sunwardhobbies.ca: 055 pack of 3 music wire 36 long ks engineering 503](https://sunwardhobbies.ca/055-pack-of-3-music-wire-36-long-ks-engineering-503) | Suppliers and prices | unreviewed: title from the URL path, page not opened | `docs/audits/2026-11-23-T101-linkage-scout.md` |
 | [sunwardhobbies.ca: 062 pack of 3 music wire 36 long ks engineering 504](https://sunwardhobbies.ca/062-pack-of-3-music-wire-36-long-ks-engineering-504) | Suppliers and prices | unreviewed: title from the URL path, page not opened | `docs/audits/2026-11-23-T101-linkage-scout.md` |

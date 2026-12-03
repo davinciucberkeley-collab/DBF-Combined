@@ -1,5 +1,5 @@
 {
- "git_head": "16fbe6e366272330559188392de6566591b301ba",
+ "git_head": "71d05f141254602f8de3a721c72ad6ff7c7432e8",
  "criteria": {
   "freeplay_deg": 0.25,
   "res_m": 1e-09,
@@ -35,8 +35,8 @@
   "horn_hole_radius_check_mm": 9.46942649207404,
   "ELEV_LIM": 20.0,
   "ELEV_STOP": 21.0,
-  "tilt_allow_Zbend_deg": 2.862405226111749,
-  "tilt_allow_clevis_deg": 2.862405226111749
+  "tilt_allow_Zbend_deg": 2.038868714684233,
+  "tilt_allow_clevis_deg": 1.9129679037341774
  },
  "sweep": {
   "step_deg": 0.05,
@@ -118,13 +118,13 @@
   "note": "delta(theta) range between joint heights lo and hi, evaluated about the state selected by ELEVON_ZJ"
  },
  "free_play_budget_deg": {
-  "arm_hole_clearance_mm": 0.10000000000000005,
-  "horn_hole_clearance_mm": 0.10000000000000005,
-  "arm_hole_deg": 0.6050607136666535,
-  "horn_hole_deg": 0.6050607136666535,
+  "arm_hole_clearance_mm": 0.07120000000000021,
+  "horn_hole_clearance_mm": 0.06679999999999989,
+  "arm_hole_deg": 0.43080322813065847,
+  "horn_hole_deg": 0.40418055672932374,
   "zbend_z_freedom_deg": 0.028445639089459813,
   "clevis_cheek_holes_deg": "-",
-  "total_known_deg": 1.2385670664227668,
+  "total_known_deg": 0.863429423949442,
   "model": "slop along the rod = sum of the diametral clearances, elevon free play = slop / horn radius (small angle, rod along the horn tangent at neutral); clevis cheek holes are vendor parts with no published size (\"-\"): measured at E1"
  },
  "pass": {

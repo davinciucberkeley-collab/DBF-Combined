@@ -1,0 +1,1 @@
+C7 arms 9x7 + pack -10 mm + 20 g off outer wing + FC mount 30 Hz trans / 60 Hz rot zeta 0.3

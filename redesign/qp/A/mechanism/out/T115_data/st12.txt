@@ -1,0 +1,15 @@
+E0 as drawn (arms 12x10, pack as drawn)
+E1 arms 12x10 + pack -10 mm
+E2 arms 10x8 (RMRC) + pack -10 mm
+E3 arms 9x7 (no US vendor) + pack -10 mm
+E4 arms 8x6 (RMRC) + pack -10 mm
+E5 arms 10x8 (RMRC), pack as drawn
+ST E2 arms 10x8 (RMRC) + pack -10 mm
+ST E3 arms 9x7 (no US vendor) + pack -10 mm
+ST E1 arms 12x10 + pack -10 mm
+O1 E2 + fin tube 14x12 (was 16x14)
+O2 E2 + fin rib tube 12x10 (was 14x12)
+O3 E2 + fin fairing foam 2 mm (was 3)
+O4 E2 + root fitting pocketed -4 g each
+O5 E2 + O1 + O2 + O3 + O4
+O6 E2 + foot shoes -1 g each (4)

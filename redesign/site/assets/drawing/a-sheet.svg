@@ -40,8 +40,8 @@
 <line class="ga-hid" x1="235.9" y1="88.2" x2="117.0" y2="88.2"/>
 <line class="ga-hid" x1="818.2" y1="696.2" x2="818.2" y2="815.1"/>
 <line class="ga-hid" x1="61.0" y1="183.1" x2="529.0" y2="183.1"/>
-<g transform="translate(295.0,163.8)"><circle class="ga-cgc" r="6"/><path class="ga-cgf" d="M0,0 L6,0 A6,6 0 0 0 0,-6 Z M0,0 L-6,0 A6,6 0 0 0 0,6 Z"/></g>
-<text class="ga-cgl" x="304.0" y="156.8" text-anchor="start">CG</text>
+<g transform="translate(295.0,163.9)"><circle class="ga-cgc" r="6"/><path class="ga-cgf" d="M0,0 L6,0 A6,6 0 0 0 0,-6 Z M0,0 L-6,0 A6,6 0 0 0 0,6 Z"/></g>
+<text class="ga-cgl" x="304.0" y="156.9" text-anchor="start">CG</text>
 <line class="ga-ext" x1="176.4" y1="79.0" x2="176.4" y2="40.0"/>
 <line class="ga-ext" x1="413.6" y1="79.0" x2="413.6" y2="40.0"/>
 <line class="ga-dim" x1="176.4" y1="44.0" x2="413.6" y2="44.0" marker-start="url(#ga0-a)" marker-end="url(#ga0-a)"/>
@@ -89,7 +89,7 @@
 <text class="ga-note" x="640.0" y="368.4" text-anchor="start">Hover: nose up on the four fin-tip feet; props cant 17°.</text>
 <text class="ga-note" x="640.0" y="383.4" text-anchor="start">Elevon panels at y 41–350 mm each side.</text>
 <text class="ga-note" x="640.0" y="398.4" text-anchor="start">Dashed: prop disc, hidden spar. Blue: dimension, mm.</text>
-<text class="ga-note" x="640.0" y="413.4" text-anchor="start">Geometry: qp/A/cad CAD build, 129 parts.</text>
+<text class="ga-note" x="640.0" y="413.4" text-anchor="start">Geometry: qp/A/cad CAD build, 134 parts.</text>
 <rect class="ga-tb" x="48.0" y="900.6" width="1104.0" height="46.0"/>
 <path class="ga-bar" d="M62.0,926.6 h260.0 M62.0,922.6 v8 M192.0,922.6 v8 M322.0,922.6 v8" />
 <text class="ga-tbv" x="62.0" y="942.6" text-anchor="start">0</text>
@@ -100,7 +100,7 @@
 <text class="ga-tbv" x="350.0" y="936.6" text-anchor="start">General arrangement · three views, one scale</text>
 <line class="ga-tbl" x1="668.0" y1="900.6" x2="668.0" y2="946.6"/>
 <text class="ga-tbk" x="678.0" y="916.6" text-anchor="start">REV</text>
-<text class="ga-tbv" x="678.0" y="934.6" text-anchor="start">D-270</text>
+<text class="ga-tbv" x="678.0" y="934.6" text-anchor="start">D-273</text>
 <line class="ga-tbl" x1="758.0" y1="900.6" x2="758.0" y2="946.6"/>
 <text class="ga-tbk" x="768.0" y="916.6" text-anchor="start">SCALE</text>
 <text class="ga-tbv" x="768.0" y="934.6" text-anchor="start">bar · 520 px/m</text>

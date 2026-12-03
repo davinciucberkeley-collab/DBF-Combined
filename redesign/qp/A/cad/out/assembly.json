@@ -314,7 +314,9 @@
    "id": "D3",
    "parts": [
     "MEC-004-R",
-    "MEC-004-L"
+    "MEC-004-L",
+    "MEC-009-R",
+    "MEC-009-L"
    ],
    "worst_mm": 0.0,
    "first_hit_t_mm": null,
@@ -372,8 +374,7 @@
   {
    "id": "E2",
    "parts": [
-    "AVN-010",
-    "HWC-003"
+    "AVN-010"
    ],
    "worst_mm": 0.0,
    "first_hit_t_mm": null,
@@ -391,7 +392,11 @@
   {
    "id": "E3e",
    "parts": [
+    "AVN-013",
     "AVN-007",
+    "HWC-003",
+    "AVN-011",
+    "AVN-012",
     "AVN-002"
    ],
    "worst_mm": 0.0,
@@ -483,5 +488,5 @@
   }
  ],
  "tol_mm": 0.05,
- "flipped": 1782
+ "flipped": 1838
 }

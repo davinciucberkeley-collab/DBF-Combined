@@ -1,0 +1,10 @@
+Q0 C6 base, no isolator (D-185 only)
+Q1 C6 -35 g at the wing spar nodes
+Q2 C6 -35 g at the centre node
+Q3 C6 -35 g at the hub
+Q4 C6 arm modulus x1.15
+Q5 C6 hub joint x1.5
+Q6 C6 hub joint x0.7
+Q7 C6 bridge z-bending x1.5
+Q8 C6 arm length x0.9
+Q9 C6 +35 g at the hub

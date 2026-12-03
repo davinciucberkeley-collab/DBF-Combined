@@ -43,7 +43,7 @@ def tube(od, id_):
 
 # ======================================================================= current inputs, one place, every value with its source
 SP = (m.SPAR_OD, m.SPAR_ID)                      # 12 x 10: wing.py / common.py SPAR_OD, SPAR_ID (iteration 2)
-ARM = (0.012, 0.010)                             # arm tubes 12x10, two continuous tubes: common.py D-202 note (TUBE_*), wing.py TUBE_RO (6 mm) / TUBE_RI; part CGE-002-A/B "Arm tube 12x10 x 0.5525 m"
+ARM = (0.010, 0.008)                             # arm tubes 10x8 (T-115 / D-272; was 12x10), two continuous tubes: common.py D-202 note (TUBE_*), wing.py TUBE_RO (6 mm) / TUBE_RI; part CGE-002-A/B "Arm tube 12x10 x 0.5525 m"
 BR = (m.BR_OD, m.BR_ID)                          # bridge 16x14: wing.py BR_OD / BR_ID (D-206)
 STR = (m.STRUT_OD, m.STRUT_ID)                   # struts 8x6 (T-077 p7 / D-225 condition); the ledger row's 6x4.5 is stale: wing.py STRUT_OD / STRUT_ID = 0.008 / 0.006
 RIB = (m.RIB_OD, m.RIB_ID)                       # rib 25x23: wing.py RIB_OD / RIB_ID (T-077 p8, D-226 s3, AM-016)
@@ -277,7 +277,7 @@ arm_L = R_ARM-0.03
 M_arm = T_u*arm_L
 sig_arm = M_arm/Z_A*KF
 P("| Item | Value | Allowable | MS | Result |"); P("|---|---|---|---|---|")
-P(f"| Arm 12x10 root bending, thrust {T_u:.2f} N at {arm_L:.3f} m = {M_arm:.2f} N m | {sig_arm/1e6:.0f} MPa | 350 | {ms(CF_SIG_ARM,sig_arm):+.2f} | {rating(ms(CF_SIG_ARM,sig_arm))} (T-083 cup checks: 63.38 MPa, MS +4.52 with torque) |")
+P(f"| Arm 10x8 root bending, thrust {T_u:.2f} N at {arm_L:.3f} m = {M_arm:.2f} N m | {sig_arm/1e6:.0f} MPa | 350 | {ms(CF_SIG_ARM,sig_arm):+.2f} | {rating(ms(CF_SIG_ARM,sig_arm))} (T-083 cup checks: 63.38 MPa, MS +4.52 with torque) |")
 M_ps = 30*(arm_L+0.080); sig_ps = M_ps/Z_A*KF
 P(f"| Arm, prop strike 30 N (EST) at lever {arm_L:.3f} + 0.080 m = {M_ps:.1f} N m (lever as t083_cup_checks.md: MS +0.82) | {sig_ps/1e6:.0f} MPa | 350 | {ms(CF_SIG_ARM,sig_ps):+.2f} | {rating(ms(CF_SIG_ARM,sig_ps))} |")
 M_br = 30*Z_M; sig_br = M_br/Z_B*KF

@@ -23,12 +23,12 @@
     "budget": "P:req.budget_usd"
    },
    "outputs": {
-    "total_usd": 1992.1914625,
-    "total_30_usd": 2083.09313875,
-    "margin_usd": 7.808537500000057,
-    "margin_30_usd": -83.09313874999998,
-    "reserve_usd": 346.9446375,
-    "shipping_usd": 81.83
+    "total_usd": 1997.6506875,
+    "total_30_usd": 2110.14372375,
+    "margin_usd": 2.3493124999999964,
+    "margin_30_usd": -110.14372374999994,
+    "reserve_usd": 348.4660875,
+    "shipping_usd": 82.78
    },
    "input_values": {
     "rows": [
@@ -179,10 +179,10 @@
      [
       "V07",
       "avionics",
-      "SparkFun",
+      "Amazon",
       1.0,
-      34.95,
-      false
+      21.3,
+      true
      ],
      [
       "M01",
@@ -220,7 +220,7 @@
       "R08",
       "airframe",
       "RMRC",
-      3.0,
+      2.0,
       12.26,
       false
      ],
@@ -228,7 +228,7 @@
       "R09",
       "airframe",
       "RMRC",
-      1.0,
+      0.0,
       15.36,
       false
      ],
@@ -471,6 +471,22 @@
       2.0,
       4.29,
       false
+     ],
+     [
+      "R16",
+      "airframe",
+      "RMRC",
+      2.0,
+      14.5,
+      true
+     ],
+     [
+      "S1",
+      "avionics",
+      "eBay",
+      1.0,
+      14.98,
+      true
      ]
     ],
     "tax": 0.1025,
@@ -527,6 +543,10 @@
      [
       "Zoro",
       5.99
+     ],
+     [
+      "eBay",
+      8.95
      ]
     ],
     "bump": 0.3,
@@ -535,7 +555,8 @@
      "R08",
      "R09",
      "R10",
-     "R15"
+     "R15",
+     "R16"
     ],
     "rship": [
      10.71,
@@ -560,7 +581,7 @@
     "A-U1"
    ],
    "how": "python -I qp/A/bom_a.py (reads BOM-A.csv): $1,999.12, margin +$0.88 (2026-11-22). AM-013: the only budget gate is the total incl. crash reserve <= $2,000.",
-   "value": 1992.1914625
+   "value": 1997.6506875
   },
   {
    "id": "CL-A-COST-MARGIN30",
@@ -573,7 +594,7 @@
     "A-U1"
    ],
    "how": "python -I qp/A/bom_a.py; the board G7 rule (margin >= $100 at +30 %) is information only since AM-013.",
-   "value": -83.09313874999998
+   "value": -110.14372374999994
   },
   {
    "id": "CL-A-COST-BUDGET",
@@ -586,7 +607,7 @@
     "A-U1"
    ],
    "how": "python -I qp/A/bom_a.py; information only since AM-013; Makers Pass outside the budget (user, memory).",
-   "value": 2083.09313875
+   "value": 2110.14372375
   },
   {
    "id": "CALC-A-SCHED",
@@ -946,10 +967,10 @@
     "v": "P:cad3d.assy_parts_placed"
    },
    "outputs": {
-    "v": 129
+    "v": 134
    },
    "input_values": {
-    "v": 129
+    "v": 134
    }
   },
   {
@@ -967,7 +988,7 @@
     "A-U4"
    ],
    "how": "a_assembly.py: 129 of 129 parts placed (T-099 gates record 2026-11-23), none missing from the sequence.",
-   "value": 129
+   "value": 134
   }
  ]
 }

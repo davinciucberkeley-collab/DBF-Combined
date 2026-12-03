@@ -10,7 +10,7 @@
    "mass_g": 100.1,
    "material": "XPS foam 25 kg/m3 + packing tape",
    "cg_xyz_m": [
-    0.0869,
+    0.0868,
     0.0,
     -0.0008
    ],
@@ -199,11 +199,11 @@
   },
   {
    "id": "WNG-006-R",
-   "name": "Elevon right",
+   "name": "Elevon right (D-271: 2 plies 1080 glass + epoxy wet-layup skin on both faces and the nose face, a closed torsion cell; tape hinge on the upper surface only; mass 6.7 g foam + tape + 5.7 g EST glass net of the tape)",
    "subsystem": "wing",
    "status": "MODELLED",
-   "mass_g": 6.7,
-   "material": "XPS foam + tape",
+   "mass_g": 12.4,
+   "material": "XPS foam + 1080 glass / epoxy skin",
    "cg_xyz_m": [
     0.2042,
     0.195,
@@ -214,11 +214,11 @@
   },
   {
    "id": "WNG-006-L",
-   "name": "Elevon left",
+   "name": "Elevon left (D-271: glass skin as the right elevon)",
    "subsystem": "wing",
    "status": "MODELLED",
-   "mass_g": 6.7,
-   "material": "XPS foam + tape",
+   "mass_g": 12.4,
+   "material": "XPS foam + 1080 glass / epoxy skin",
    "cg_xyz_m": [
     0.2042,
     -0.195,
@@ -274,7 +274,7 @@
   },
   {
    "id": "WNG-009-R",
-   "name": "Hinge damper stator (R): printed housing + pin, 12,500 cSt silicone fluid, 2 silicone preload strips",
+   "name": "Hinge damper stator (R): printed housing + pin, 35,000 cSt silicone fluid (D-271; preload strips removed)",
    "subsystem": "wing",
    "status": "MODELLED",
    "mass_g": 2.0,
@@ -349,7 +349,7 @@
   },
   {
    "id": "WNG-009-L",
-   "name": "Hinge damper stator (L): printed housing + pin, 12,500 cSt silicone fluid, 2 silicone preload strips",
+   "name": "Hinge damper stator (L): printed housing + pin, 35,000 cSt silicone fluid (D-271; preload strips removed)",
    "subsystem": "wing",
    "status": "MODELLED",
    "mass_g": 2.0,
@@ -645,11 +645,11 @@
  "acknowledges": [
   "E-ASM-01",
   "E-AVN-01",
-  "E-AVN-04",
-  "E-AVN-07",
-  "E-AVN-10",
-  "E-AVN-13",
+  "E-AVN-08",
+  "E-AVN-11",
   "E-AVN-14",
+  "E-AVN-17",
+  "E-AVN-18",
   "E-CGE-28",
   "E-CGE-29",
   "E-CGE-32",
@@ -671,8 +671,8 @@
   "E-HRN-32",
   "E-HRN-33",
   "E-MEC-01",
-  "E-MEC-05",
-  "E-MEC-07",
-  "E-MEC-11"
+  "E-MEC-06",
+  "E-MEC-08",
+  "E-MEC-13"
  ]
 }

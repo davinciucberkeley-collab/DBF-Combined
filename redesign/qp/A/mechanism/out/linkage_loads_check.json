@@ -5,7 +5,7 @@
   "F_stall_at_delta_deg": 21.0,
   "min_arm_lever_ratio": 0.9095039882823466,
   "tau_stall_Nm": 0.44,
-  "dynamic_step_peak_N_not_used": 47.35864617472322,
+  "dynamic_step_peak_N_not_used": 47.35847484669817,
   "hinge_vd_Nm": 0.151,
   "KP": 2.15625,
   "K_stall_printed": 1.4375,
@@ -48,7 +48,7 @@
   "collapse_Fc_N_at_required_yield": 235.51719624152065,
   "music_wire_ok_recalled": true,
   "receipt_test_load_N": 98.75152001795895,
-  "receipt_test": "form the Z-bend on an M02 rod (DuBro 2-56, d 1.83 mm), clamp the arm-hole end in a 2 mm plate with a 1.93 mm hole (rod resting on the plate), load the rod end along its axis with 99 N for 10 s (= 1.5 x the 56.9 N stall force x e_hi / e_lo = 2.21 / 1.91, so the rod resting on the plate sees the moment of the keeper-lifted hi state, review r3 m-3): pass = no permanent set over 0.2 mm at the far end; a rod that fails is replaced by ASTM A228 music wire of the same diameter and the test repeated"
+  "receipt_test": "form the Z-bend on an M02 rod (DuBro 2-56, d 1.83 mm), clamp the arm-hole end in a 2 mm plate with a 1.90 mm hole (rod resting on the plate), load the rod end along its axis with 99 N for 10 s (= 1.5 x the 56.9 N stall force x e_hi / e_lo = 2.21 / 1.91, so the rod resting on the plate sees the moment of the keeper-lifted hi state, review r3 m-3): pass = no permanent set over 0.2 mm at the far end; a rod that fails is replaced by ASTM A228 music wire of the same diameter and the test repeated"
  },
  "rod_column": {
   "model": "pinned-pinned rod of length L (arm hole to clevis pin, k.L_ROD), the\naxial force F enters at the Z-bend end with the eccentricity e (rod axis above the arm mid-plane: e_lo resting on the arm, e_hi against the keeper)\nand on the axis at the clevis end, so the rod carries an end moment M0 = F e at one end, zero at the other. Exact beam-column solution\nM(x) = M0 sin(k (L - x)) / sin(k L), k = sqrt(F / (E I)); the peak over x and the axial stress give sigma = F / A + M_max c / I, judged against the A228\nbending allowable (the same recalled constants as section 1). Euler load Pcr = pi^2 E I / L^2 is reported (F must stay below it).",
@@ -162,37 +162,51 @@
     "tau_stall_Nm": 0.333,
     "tau_hold_Nm": 0.13487516964804636,
     "torque_margin_hold": 2.468949628526554,
-    "tau_loaded_Nm": 0.15193553878895819,
-    "torque_margin_loaded": 2.19171895301299,
-    "servo_speed_loaded_rad_s": 4.380001394985778,
-    "elevon_rate_loaded_deg_s": 224.15681020566402,
+    "tau_loaded_Nm": 0.15938493557614164,
+    "torque_margin_loaded": 2.0892815170786245,
+    "superseded_damper_12500cSt": {
+     "damper_slew_Nm": 0.0098,
+     "tau_loaded_Nm": 0.14362865747950895,
+     "torque_margin_loaded": 2.318478817832772,
+     "elevon_rate_loaded_deg_s": 234.44068372026194
+    },
+    "damper_slew_Nm": 0.02744,
+    "servo_speed_loaded_rad_s": 4.199798344086487,
+    "elevon_rate_loaded_deg_s": 214.9344978280568,
     "elevon_rate_no_load_deg_s": 412.25217416621393,
-    "speed_margin_R1": 2.8019601275708004,
-    "speed_margin_R2": 1.4742010071050926,
-    "speed_margin_R3": 0.8108105539078009,
-    "sine_limit_Hz_at_11deg": 3.243242215631204,
-    "sine_limit_Hz_at_20deg": 1.783783218597162,
+    "speed_margin_R1": 2.68668122285071,
+    "speed_margin_R2": 1.4135490814177472,
+    "speed_margin_R3": 0.7774519947797609,
+    "sine_limit_Hz_at_11deg": 3.1098079791190445,
+    "sine_limit_Hz_at_20deg": 1.7103943885154742,
     "ok": true
    },
    "8.0V_EST_0.440_speed_at_6V": {
     "tau_stall_Nm": 0.44,
     "tau_hold_Nm": 0.13487516964804636,
     "torque_margin_hold": 3.2622757854404916,
-    "tau_loaded_Nm": 0.15193553878895819,
-    "torque_margin_loaded": 2.8959649829601073,
-    "servo_speed_loaded_rad_s": 5.273783188233746,
-    "elevon_rate_loaded_deg_s": 269.89818280516135,
+    "tau_loaded_Nm": 0.15938493557614164,
+    "torque_margin_loaded": 2.7606122147585426,
+    "superseded_damper_12500cSt": {
+     "damper_slew_Nm": 0.0098,
+     "tau_loaded_Nm": 0.14362865747950895,
+     "torque_margin_loaded": 3.063455495034293,
+     "elevon_rate_loaded_deg_s": 277.68120526052763
+    },
+    "damper_slew_Nm": 0.02744,
+    "servo_speed_loaded_rad_s": 5.137402242894055,
+    "elevon_rate_loaded_deg_s": 262.9185691193814,
     "elevon_rate_no_load_deg_s": 412.25217416621393,
-    "speed_margin_R1": 3.373727285064517,
-    "speed_margin_R2": 1.7750260299570835,
-    "speed_margin_R3": 0.9762643164763959,
-    "sine_limit_Hz_at_11deg": 3.905057265905584,
-    "sine_limit_Hz_at_20deg": 2.1477814962480712,
+    "speed_margin_R1": 3.2864821139922675,
+    "speed_margin_R2": 1.7291235498346156,
+    "speed_margin_R3": 0.9510179524090385,
+    "sine_limit_Hz_at_11deg": 3.804071809636155,
+    "sine_limit_Hz_at_20deg": 2.092239495299885,
     "ok": true
    }
   },
   "ok": true,
-  "cross_check": "AR-002 (linkage_dynamics.json): hold_margin 2.93 at 0.397 N m and 2.46 at 0.333 N m for tau = g x 0.146; this adds preload + damper (g x 0.1653 N m) and the speed",
+  "cross_check": "AR-002 (linkage_dynamics.json): hold_margin 2.93 at 0.397 N m and 2.46 at 0.333 N m for tau = g x 0.146; this adds preload + damper (g x (0.0 preload, strips removed + 0.02744) N m with the 35,000 cSt damper, D-271; was 0.0098) and the speed",
   "not_modelled": "servo rotor / gear inertia, BEC rail sag under load (lowers torque and speed), stall current: all \"-\""
  },
  "motor_mount_evidence_D209": {
@@ -204,39 +218,57 @@
   "results_D210": "run current_d210 (167 k elements, 0.81 M unknowns): every point under 1 in every case; cup peak F2 4.4 / 9.3, S2 18.0 / 20, S3 13.6; cup 99th percentile F2 0.98, S2 4.2; bond mean 0.07 / 0.35"
  },
  "horn_blade": {
-  "model": "horizontal sections of the drawn outline (slices of electrical.horn_profile, hole not deducted below the hole edge); sigma = 6 F (z_hole - z) / (t w^2); bearing F / (d_pin t); shear-out F / (2 t e)",
+  "model": "horizontal sections of the drawn outline (slices of electrical.horn_profile, hole not deducted below the hole edge); sigma = 6 F (z_hole - z) / (t w^2) with t = the 1.0 mm PETG core (D-271, CF cheeks not credited); PETG bearing F / (d_pin 2.0 mm) and shear-out are the SUPERSEDED record, the CF checks are in cf",
   "governing_z_mm": -0.011495353470560877,
   "governing_width_mm": 17.89118796025052,
   "governing_lever_mm": 9.77589535347056,
   "print": "lying flat (profile plane = layer plane)",
   "allowable_inlayer_MPa_EST": 20.0,
   "allowable_bearing_MPa_EST": 20.0,
-  "ligament_mm": 1.95,
+  "ligament_mm": 1.9666000000000001,
   "hold": {
    "F_N": 17.054742043200623,
    "factor": 2.15625,
-   "root_sigma_MPa": 1.562588403946436,
-   "root_factored_MPa": 3.3693312460095024,
+   "root_sigma_MPa": 3.125176807892872,
+   "root_factored_MPa": 6.738662492019005,
    "root_ok": true,
    "bearing_MPa": 8.527371021600311,
    "bearing_factored_MPa": 18.38714376532567,
    "bearing_ok": true,
-   "shearout_MPa": 2.186505390153926,
-   "shearout_factored_MPa": 4.714652247519403,
-   "shearout_ok": true
+   "shearout_MPa": 2.168049176650135,
+   "shearout_factored_MPa": 4.674856037151853,
+   "shearout_ok": true,
+   "cf": {
+    "t_cf_total_mm": 1.0,
+    "bearing_factored_MPa": 36.77428753065134,
+    "bearing_allow_MPa_EST": 220.0,
+    "bearing_ok": true,
+    "shearout_factored_MPa": 9.349712074303705,
+    "shearout_allow_MPa_EST": 30.0,
+    "shearout_ok": true
+   }
   },
   "stall": {
    "F_N": 56.915314885109765,
    "factor": 1.4375,
-   "root_sigma_MPa": 5.214691070738836,
-   "root_factored_MPa": 7.496118414187078,
+   "root_sigma_MPa": 10.429382141477673,
+   "root_factored_MPa": 14.992236828374155,
    "root_ok": true,
    "bearing_MPa": 28.457657442554883,
    "bearing_factored_MPa": 40.907882573672644,
    "bearing_ok": false,
-   "shearout_MPa": 7.296835241680739,
-   "shearout_factored_MPa": 10.489200659916062,
-   "shearout_ok": true
+   "shearout_MPa": 7.235242917358608,
+   "shearout_factored_MPa": 10.400661693702999,
+   "shearout_ok": true,
+   "cf": {
+    "t_cf_total_mm": 1.0,
+    "bearing_factored_MPa": 81.81576514734529,
+    "bearing_allow_MPa_EST": 220.0,
+    "bearing_ok": true,
+    "shearout_factored_MPa": 20.801323387406,
+    "shearout_allow_MPa_EST": 30.0,
+    "shearout_ok": true
+   }
   }
  },
  "horn_rib_foam": {
@@ -347,39 +379,107 @@
    "bredt_note": "tape skin shear flow if the elevon cell is closed (nose face taped): tape strength \"-\", not credited"
   }
  },
+ "glass_cell_D271": {
+  "model": "closed cell (Bredt-Batho) J_cell = 4 A^2 t / s in parallel with the foam (Saint-Venant J_foam): twist rate = T / (G_skin J_cell + G_foam J_foam); foam tau = G_foam t_max x twist rate; skin q = T / (2 A), tau = q / t",
+  "A_mm2": 246.04983722578766,
+  "perimeter_mm": 131.47709177865576,
+  "t_skin_mm": 0.1,
+  "J_cell_mm4": 184.18576675169462,
+  "J_foam_mm4": 2756.737236411379,
+  "G_skin_GPa_EST": 3.0,
+  "G_foam_MPa": 4.545454545454545,
+  "foam_allow_kPa_EST": 85.83333333333333,
+  "skin_allow_MPa_EST": 25.0,
+  "foam_share_of_stiffness": 0.02217464445516442,
+  "hold": {
+   "T_Nm": 0.07720483870967741,
+   "factor": 2.15625,
+   "twist_rate_deg_per_m": 7.828005568221851,
+   "foam_tau_kPa": 5.363511735303797,
+   "foam_factored_kPa": 11.565072179248814,
+   "foam_ok": true,
+   "skin_q_N_per_m": 156.8886197612689,
+   "skin_tau_MPa": 1.5688861976126889,
+   "skin_factored_MPa": 3.38291086360236,
+   "skin_ok": true
+  },
+  "stall": {
+   "T_Nm": 0.5389553905777944,
+   "factor": 1.4375,
+   "twist_rate_deg_per_m": 54.646131887292235,
+   "foam_tau_kPa": 37.441870360476535,
+   "foam_factored_kPa": 53.82268864318502,
+   "foam_ok": true,
+   "skin_q_N_per_m": 1095.215905554983,
+   "skin_tau_MPa": 10.95215905554983,
+   "skin_factored_MPa": 15.743728642352881,
+   "skin_ok": true
+  }
+ },
+ "horn_rib_foam_glass_D271": {
+  "model": "The rib is tied to the skin cell by the straps, so the foam beside it strains only with the cell twist: horn-rib foam face shear = the foam shear of\nthe cell (glass_cell foam_tau), same allowable; hold x 2.156 (outboard share of the hinge moment), stall x 1.4375 (whole stall torque).",
+  "hold": {
+   "factored_kPa": 11.565072179248814,
+   "ok": true
+  },
+  "stall": {
+   "factored_kPa": 53.82268864318502,
+   "ok": true
+  },
+  "allowable_kPa_EST": 85.83333333333333
+ },
+ "horn_strap_bond_D271": {
+  "model": "(F + F h / L_rib) x 1.4375 over the strap lap area 2 laps x 8 mm x L_rib x 2 edges (scalar sum of the shear and the couple force: conservative)",
+  "F_N": 56.915314885109765,
+  "h_mm": 14.784060175812577,
+  "L_rib_mm": 52.49999999999999,
+  "area_mm2": 1679.9999999999998,
+  "force_factored_N": 104.85517839055484,
+  "tau_MPa": 0.06241379666104455,
+  "allow_MPa_EST": 5.0,
+  "ok": true
+ },
  "horn_rib_vs_elevon_body_hold": 0.844614553241618,
  "free_play": {
-  "total_known_deg": 1.2385670664227668,
+  "total_known_deg": 0.863429423949442,
   "guide_deg": 1.0,
-  "ok": false,
+  "ok": true,
   "parts": {
-   "arm_hole_clearance_mm": 0.10000000000000005,
-   "horn_hole_clearance_mm": 0.10000000000000005,
-   "arm_hole_deg": 0.6050607136666535,
-   "horn_hole_deg": 0.6050607136666535,
+   "arm_hole_clearance_mm": 0.07120000000000021,
+   "horn_hole_clearance_mm": 0.06679999999999989,
+   "arm_hole_deg": 0.43080322813065847,
+   "horn_hole_deg": 0.40418055672932374,
    "zbend_z_freedom_deg": 0.028445639089459813,
    "clevis_cheek_holes_deg": "-",
-   "total_known_deg": 1.2385670664227668,
+   "total_known_deg": 0.863429423949442,
    "model": "slop along the rod = sum of the diametral clearances, elevon free play = slop / horn radius (small angle, rod along the horn tangent at neutral); clevis cheek holes are vendor parts with no published size (\"-\"): measured at E1"
   },
   "basis": "FLUTTER basis (review r3 m-7): the 1 deg guide is the SERVO.md s4 flutter limit, kept as the claim limit because it is the only sourced number (a control-precision limit has none). Not in the budget: servo gear backlash (\"-\") and the clevis cheek holes (\"-\"): measure the BUILT value at BUILD D5b / E1 and compare it with 1 deg.",
-  "mitigation": "hinge viscous damper: flutter has no instability for any K 0.01-20 N m/rad (FIXES2 s1, CL-A-FLUTTER-ELEVON-*), preload strips remove low-amplitude slack; E1 bench measurement"
+  "mitigation": "hinge viscous damper: flutter has no instability for any K 0.01-20 N m/rad (FIXES2 s1, CL-A-FLUTTER-ELEVON-*, D-271 35,000 cSt fluid); free play now inside the 1 deg guide with the #58 / 1.90 mm drilled holes, so the hinge preload strips are removed (D-271); E1 bench measurement"
  },
  "pass": {
   "rod_leg_music_wire_recalled": true,
   "rod_column_stall": true,
   "blade_root_hold": true,
   "blade_root_stall": true,
-  "hole_bearing_hold": true,
-  "hole_bearing_stall": false,
-  "rib_foam_hold": false,
-  "rib_foam_stall": false,
-  "elevon_torsion_foam_hold": false,
-  "elevon_torsion_foam_stall": false,
-  "free_play_le_1deg": false,
+  "hole_bearing_cf_hold": true,
+  "hole_bearing_cf_stall": true,
+  "hole_shearout_cf_stall": true,
+  "rib_foam_hold": true,
+  "rib_foam_stall": true,
+  "elevon_torsion_foam_hold": true,
+  "elevon_torsion_foam_stall": true,
+  "elevon_skin_hold": true,
+  "elevon_skin_stall": true,
+  "horn_strap_stall": true,
+  "superseded_foam_only_rib_hold": false,
+  "superseded_foam_only_rib_stall": false,
+  "superseded_foam_only_torsion_hold": false,
+  "superseded_petg_bearing_stall": false,
+  "free_play_le_1deg": true,
   "keeper_bridge_hold": true,
   "keeper_bridge_stall": true,
   "servo_speed_margin_ge_1": true
  },
- "git_head": "78ecff177cecee52fcec5da39323c7b92b151991"
+ "git_head": "71d05f141254602f8de3a721c72ad6ff7c7432e8"
 }

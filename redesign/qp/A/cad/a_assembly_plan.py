@@ -22,7 +22,7 @@ STEPS = [
     ('A1', 'Wing core on the bench (lower surface up), built in segments round the four CF bulkheads (centre WNG-013-R/L at |y| 60, fin node FIN-005-R/L) with the fin-node in-plane plates FIN-009 under the skin, the cove CF strip and the glass skin (ply 1 + plies 2-3 over |y| 52..400) wet-laid on it (T-070, T-077 p8 / D-226; the packing-tape skin, hinge tape and bulkhead tape laps are not drawn)',
      ['WNG-001', 'WNG-011', 'WNG-012', 'WNG-014-R', 'WNG-014-L', 'WNG-013-R', 'WNG-013-L', 'FIN-005-R', 'FIN-005-L', 'FIN-009-R', 'FIN-009-L'], None, 0, 0),
     # ---- D-202 bench build of the cage frame (swept in the bench run, see BENCH; unit vectors from the CAD: u_A = (0, cos 34.38, sin 34.38) along tube A toward UR, u_B = (0, cos 34.38, -sin 34.38) along tube B toward LR)
-    ('B0a', 'Bench: cut the two arm tubes (552.4 mm of 12x10), the bridge (117.5 mm, D-206 / T-077 p8, from the 16x14 fin-tube offcut) and the two struts (291.2 mm of 8x6) from the carbon stock; sand the ends square', [], None, 0, 0),
+    ('B0a', 'Bench: cut the two arm tubes (552.4 mm of 10x8), the bridge (117.5 mm, D-206 / T-077 p8, from the 16x14 fin-tube offcut) and the two struts (291.2 mm of 8x6) from the carbon stock; sand the ends square', [], None, 0, 0),
     ('B0b', 'Bench: the machined hub stands on the bench, aft face down', ['CGE-001'], None, 0, 0),
     ('B0c', 'Arm tube B slid through its sleeve and the centre block (from the LL side, along its axis)', ['CGE-002-B'], (0, 0.8253073, -0.5646839), 330, 15),
     ('B0d', 'Two 3 mm pins (LR, UL) pushed in along x from the nose side through the block access holes, the sleeve and tube B', ['CGE-010-LR', 'CGE-010-UL'], (1, 0, 0), 30, 3),
@@ -76,16 +76,16 @@ STEPS = [
     ('C9', 'Foot pads on the shoe plates', ['GER-002-' + s for s in ST], (-1, 0, 0), 30, 5),
     ('D1', 'Servos into their pockets', ['MEC-001-R', 'MEC-001-L'], (0, 0, -1), 30, 5),
     ('D2', 'Servo arms on the splines', ['MEC-002-R', 'MEC-002-L'], (0, 0, -1), 15, 5),
-    ('D3', 'Horns on the elevons: each printed horn rib pushed down into its slot through the elevon, bonded (D-212 rev 3)', ['MEC-004-R', 'MEC-004-L'], (0, 0, -1), 15, 5),
+    ('D3', 'Horns on the elevons: each printed horn rib pushed down into its slot through the elevon, bonded (D-212 rev 3)', ['MEC-004-R', 'MEC-004-L', 'MEC-009-R', 'MEC-009-L'], (0, 0, -1), 15, 5),
     ('D4', 'Pushrods into arm hole (Z-bend) and over the horn blade (clevis cheeks straddle it; pin follows in D5)', ['MEC-003-R', 'MEC-003-L'], (0, 0, -1), 10, 5),
     ('D2a', 'Z-bend keepers over the Z-bends, then the M2x8 arm screws through keeper and arm into the output shafts (D-212 rev 3; was M2x6 before D4)', ['MEC-008-R', 'MEC-008-L', 'HWC-002-R', 'HWC-002-L'], (0, 0, -1), 10, 5),
     ('D5', 'Clevis pin R pressed in along y through the cheeks and the horn hole (from outboard)', ['MEC-005-R'], (0, -1, 0), 6, 1),
     ('D5b', 'Clevis pin L pressed in along y (from outboard)', ['MEC-005-L'], (0, 1, 0), 6, 1),
     ('E1', 'Pitot into its groove from the front (left wing, y -420; its attachment block runs in the nose channel)', ['AVN-006'], (1, 0, 0), 250, 50),
     ('D0', 'THREAD: each servo 3-wire lead is fed from the servo pocket along its foam groove (3 mm under the skin, aft of the spar) to the slit at x 64 mm (right lead |y| 24 mm, left lead y -80 mm, T-092 / D-239) with a fish wire; the free end stays out of the slit for the FC pads', [], None, 0, 0),
-    ('E2', 'R2 bosses and pads on the skin with the four M2 thin nuts already seated in the FC boss hex pockets (no plate, T-073 R2)', ['AVN-010', 'HWC-003'], (0, 0, -1), 20, 5),
+    ('E2', 'R2 bosses and pads on the skin (the four FC posts carry no nuts now: the thin nuts sit under the FC carrier, T-115 / D-272; no plate, T-073 R2)', ['AVN-010'], (0, 0, -1), 20, 5),
     ('E3', 'ESC on its bosses and pads (F17 split: one board per step)', ['PRP-003'], (0, 0, -1), 30, 5),
-    ('E3e', 'Foam-tape pads (hard mount) on the FC bosses, FC pressed on the pads', ['AVN-007', 'AVN-002'], (0, 0, -1), 30, 5),
+    ('E3e', 'FC soft mount (T-115 / D-272 E): printed wedges on the four posts, the four inclined Sorbothane pads on the wedges, the carrier (nuts seated under its plate, wedges bonded under its arm tips) on the pads, the spacers and the FC', ['AVN-013', 'AVN-007', 'HWC-003', 'AVN-011', 'AVN-012', 'AVN-002'], (0, 0, -1), 30, 5),
     ('E3f', 'RX and GPS on their bosses and pads', ['AVN-003', 'AVN-004'], (0, 0, -1), 30, 5),
     ('E3g', 'Airspeed board into its pocket in the left wing tip (seated dry: lifted again for the pitot lines in E3d)', ['AVN-005'], (0, 0, -1), 30, 5),
     ('E3a', 'Four M2 x 25 screws down through the FC stack into the nuts', ['HWC-001'], (0, 0, -1), 20, 5),
@@ -100,7 +100,7 @@ STEPS = [
     ('E5', 'Two pack straps (y +-35 mm), each passed round the tray plate front edge and aft end and closed over the pack (FLEXIBLE: no rigid insertion path exists, travel 0, so a_assembly runs no sweep and no pair check for this step; the fitted position is covered only by the static collide_a check of the finished model; the threading is by hand; D-224 rung 3a: the bridge tube and the hub collar are not enclosed)', ['PWR-002'], None, 0, 0),
     ('E6a', 'LAY (F23 split): solder the battery tail to the FC BAT-IN / GND pads (E-HRN-12) and the FC BAT-OUT / GND pads to the ESC BAT pads (E-HRN-15, AM-071 C-1)', [], None, 0, 0, ['E-HRN-12', 'E-HRN-15']),
     ('E6', 'LAY: solder the 12 phase leads (free ends fed out of the ditch in B2c) to the ESC motor pads; the battery path is soldered in E6a', [], None, 0, 0, ['E-HRN-02', 'E-HRN-03', 'E-HRN-04', 'E-HRN-05']),
-    ('E7', 'Bay cover (with the T-092 FC annex over the FC at y -75 mm) lowered over the FC and ESC onto the skin (the GPS lead and the battery tail drop into the bottom-open slots, the two antennas into the slots of the RX hood aft wall; the RX UART and I2C leads and the phase bundles are already inside), foam tape + two ties', ['AVN-008'], (0, 0, -1), 40, 4),
+    ('E7', 'Bay cover (with the T-092 FC annex over the FC at y -75 mm) lowered over the FC and ESC onto the skin (the GPS lead and the battery tail drop into the bottom-open slots, the two antennas into the slots of the annex aft wall at x 114.5 (D-272: the RX hood is deleted, the RX sits under the aft annex roof); the RX UART and I2C leads and the phase bundles are already inside), foam tape + two ties', ['AVN-008'], (0, 0, -1), 40, 4),
 ]
 THREAD_BEFORE = {'B0k': 'B1', 'D0': 'E2', 'B2c': 'E2'}
 # D-202 bench steps: swept in their own run (nothing of the wing placed), their parts are placed in the main run by B1 (the dock of the finished frame)

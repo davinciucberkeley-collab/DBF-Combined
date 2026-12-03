@@ -1,0 +1,18 @@
+| config | cases | mass kg | GM pit | GM rll | GM yaw | FC window 1 / 0.5 % | FC sweep 1 / 0.5 % | PASS (GM >= 2.0, window and sweep <= 30) |
+|---|---|---|---|---|---|---|---|---|
+| DIAG fz40 zeta0.4 f_trans 39/37/40 Hz f_rot 241/317/123 Hz@s+0.075 | 72 | 1.930 | 6.65 | 3.13 | 2.37 | 4.4 / 4.5 | 17.9 / 30.1 | no |
+|  worst pit | 6.65 at group ['lower', 'petg', 'pad stiff (70A, E 5.52, zm 108), tray 112'] kind kd scale 0.8 | | | | | | | |
+|  worst rll | 3.13 at group ['lower', 'petg', 'pad soft (30A, E 1.142, Ec=E), tray 24'] kind hi scale 1.0 | | | | | | | |
+|  worst yaw | 2.37 at group ['nominal', 'al6061', 'pad stiff (70A, E 5.52, zm 108), tray 112'] kind kd scale 0.8 | | | | | | | |
+| DIAG fz50 zeta0.4 f_trans 39/37/50 Hz f_rot 241/317/123 Hz@s+0.075 | 72 | 1.930 | 6.65 | 3.13 | 2.37 | 5.4 / 5.4 | 22.2 / 37.7 | no |
+|  worst pit | 6.65 at group ['lower', 'petg', 'pad stiff (70A, E 5.52, zm 108), tray 112'] kind kd scale 0.8 | | | | | | | |
+|  worst rll | 3.13 at group ['lower', 'petg', 'pad soft (30A, E 1.142, Ec=E), tray 24'] kind hi scale 1.0 | | | | | | | |
+|  worst yaw | 2.37 at group ['nominal', 'al6061', 'pad stiff (70A, E 5.52, zm 108), tray 112'] kind kd scale 0.8 | | | | | | | |
+| DIAG fz60 zeta0.4 f_trans 39/37/60 Hz f_rot 241/317/123 Hz@s+0.075 | 72 | 1.930 | 6.65 | 3.13 | 2.37 | 6.8 / 6.8 | 27.0 / 46.2 | no |
+|  worst pit | 6.65 at group ['lower', 'petg', 'pad stiff (70A, E 5.52, zm 108), tray 112'] kind kd scale 0.8 | | | | | | | |
+|  worst rll | 3.13 at group ['lower', 'petg', 'pad soft (30A, E 1.142, Ec=E), tray 24'] kind hi scale 1.0 | | | | | | | |
+|  worst yaw | 2.37 at group ['nominal', 'al6061', 'pad stiff (70A, E 5.52, zm 108), tray 112'] kind kd scale 0.8 | | | | | | | |
+| DIAG fz70 zeta0.4 f_trans 39/37/70 Hz f_rot 241/317/123 Hz@s+0.075 | 72 | 1.930 | 6.65 | 3.13 | 2.37 | 8.4 / 8.4 | 32.4 / 55.7 | no |
+|  worst pit | 6.65 at group ['lower', 'petg', 'pad stiff (70A, E 5.52, zm 108), tray 112'] kind kd scale 0.8 | | | | | | | |
+|  worst rll | 3.13 at group ['lower', 'petg', 'pad soft (30A, E 1.142, Ec=E), tray 24'] kind hi scale 1.0 | | | | | | | |
+|  worst yaw | 2.37 at group ['nominal', 'al6061', 'pad stiff (70A, E 5.52, zm 108), tray 112'] kind kd scale 0.8 | | | | | | | |

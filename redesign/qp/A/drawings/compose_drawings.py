@@ -39,7 +39,8 @@ PROCESS = {
 
 # Part-specific process notes (D-212 rev 3, review r3 m-5): printed here AFTER the generic process line; keyed by drawing id.
 PART_NOTES = {
-    'MEC-004': ' ORIENTATION: PRINT FLAT on the 2.0 mm face (BUILD D3). Hole: STL = finished 1.1 mm; print 0.9 mm, ream 1.1 mm.',
+    'MEC-004': ' ORIENTATION: PRINT FLAT on the 2.0 mm face (BUILD D3); the head and blade are the 1.0 mm PETG core (D-271), the rib is 2.0 mm. Hole: print 0.9 mm, drill #58 (1.067 mm) through the core and the two CF cheeks (MEC-009).',
+    'MEC-009': ' CUT two 0.5 mm CF (BOM T2) plates per horn (waterjet or saw), outline = horn head and blade down to the skin line; bond on both faces of the MEC-004 head with epoxy (BUILD D3, D-271); drill #58 through the stack.',
     'MEC-008': ' ORIENTATION: PRINT FLAT, bridge face down (BUILD D2a). Retorque the M2 screw and inspect at D5b and each preflight.',
     'AVN-010': ' PRINT stl/AVN-010-carriers.stl, not the loose-pad file: the 14 pads UPSIDE DOWN on the pad plane, one breakaway carrier per pattern'
                ' (FC 25 x 25, ESC 20 x 20, GPS 16 x 16, RX pair; 0.8 x 2 mm rails into the pad sides). Bond one carrier at a time, snip the rails flush'

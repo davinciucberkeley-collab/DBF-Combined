@@ -7,12 +7,12 @@
    "name": "R2 mounting bosses (T-073 R2, T-077 p5): 4 FC bosses 6 x 6 mm on the 25 x 25 pattern with M2 hex-nut pockets, 4 ESC bosses 6 x 6 on the 20 x 20 pattern, 4 GPS corner pads 6 x 6 and 2 RX strip pads 5 x 11 mm (T-073 s.R2 Phase 2: GPS / RX pads), each up to the pad plane ZP (heights from the skin), bonded to the skin, printed PETG 6 x 6 x h (T-070); mass = drawn volume x T-067 basis",
    "subsystem": "avionics",
    "status": "MODELLED",
-   "mass_g": 1.63,
+   "mass_g": 1.27,
    "material": "PETG (printed)",
    "cg_xyz_m": [
-    0.0629,
-    -0.0187,
-    0.0125
+    0.0643,
+    -0.0304,
+    0.0122
    ],
    "make_or_buy": "make",
    "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)"
@@ -27,7 +27,7 @@
    "cg_xyz_m": [
     0.0475,
     -0.0726,
-    0.0181
+    0.0263
    ],
    "make_or_buy": "buy",
    "electrical": "bus",
@@ -35,15 +35,60 @@
   },
   {
    "id": "AVN-007",
-   "name": "Foam-tape pads x4 (FC hard mount, 3.0 mm)",
+   "name": "Sorbothane 30 durometer pads x4 (T-115 / D-272 sub-decisions C, E: FC soft mount; replaces the foam-tape hard mount): 4.0 x 4.0 mm x 6.35 mm each (0.25 in sheet, cut into 4 mm square strips), compression axis inclined 35.26 deg above horizontal pointing toward the pad centroid; dynamic E 0.658 MPa at 40 Hz 15 % strain, G = E / 3 EST, tan delta 0.80 (Sorbothane Data Sheet 101 via knowledge/fc-soft-mount-2026-12-02.md); kc 1,741 / ks 301 N/m per pad EST (t115_mount12.py); density 1.3 g/cm3 EST; vendor part and price: BOM S1",
    "subsystem": "avionics",
    "status": "MODELLED",
-   "mass_g": 1.0,
-   "material": "VHB-class foam tape",
+   "mass_g": 0.528,
+   "material": "Sorbothane 30 (polyurethane)",
+   "cg_xyz_m": [
+    0.067,
+    -0.075,
+    0.0199
+   ],
+   "make_or_buy": "buy",
+   "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)"
+  },
+  {
+   "id": "AVN-011",
+   "name": "FC carrier (T-115 / D-272 sub-decisions D, E): BOM T2 0.5 mm CF sheet, all parts cut from the same sheet: central 37 x 37 mm plate under the FC and four 12 mm arms to the pad tips (cap), each with a T-section web strip (6 mm deep, 0.5 mm, stops 3 mm before the tip) bonded on edge under the cap; 4 M2 holes 2.2 mm on the FC 25 x 25 pattern; first plate mode 381 Hz (E 50 GPa EST, t115_inc12.py); mass = (cap raster area 3076 mm2 + web side area 703 mm2) x 0.5 mm x 1.6 g/cm3",
+   "subsystem": "avionics",
+   "status": "MODELLED",
+   "mass_g": 3.02,
+   "material": "CFRP sheet",
+   "cg_xyz_m": [
+    0.0613,
+    -0.075,
+    0.0222
+   ],
+   "make_or_buy": "make",
+   "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)"
+  },
+  {
+   "id": "AVN-013",
+   "name": "Pad wedges x8 (T-115 / D-272 sub-decision E): printed PETG, four on the FC posts and four under the carrier arm tips, each a trapezoid prism 5.5 mm wide whose face (normal tilted 35.26 deg above horizontal) carries the pad end; mass = drawn volume x 1.27 g/cm3 (EST)",
+   "subsystem": "avionics",
+   "status": "MODELLED",
+   "mass_g": 0.35,
+   "material": "PETG (printed)",
+   "cg_xyz_m": [
+    0.067,
+    -0.075,
+    0.0193
+   ],
+   "make_or_buy": "make",
+   "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)"
+  },
+  {
+   "id": "AVN-012",
+   "name": "M2 spacers x4 (T-115 / D-272): nylon, OD 4.0 x ID 2.2 x 2.0 mm between the carrier and the FC board (Stage 5: 2 mm standoff); dimensions EST, vendor part and price \"-\"",
+   "subsystem": "avionics",
+   "status": "MODELLED",
+   "mass_g": 0.08,
+   "material": "PA66 (nylon)",
    "cg_xyz_m": [
     0.047,
     -0.075,
-    0.0154
+    0.0241
    ],
    "make_or_buy": "buy",
    "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)"
@@ -56,9 +101,9 @@
    "mass_g": 4.6,
    "material": "PCB",
    "cg_xyz_m": [
-    0.1035,
-    -0.046,
-    0.0142
+    0.0965,
+    -0.075,
+    0.0143
    ],
    "make_or_buy": "buy",
    "electrical": "sink",
@@ -146,12 +191,12 @@
    "name": "Bay cover (D-198, T-022 Q4): 0.6 mm printed PETG hood over the FC (T-092: now at y -75 under the FC annex, x 22.5-72.2, y -99 to -26.5), ESC and the phase-lead runs from the foam ditch to the ESC pads, with a low annex (RX hood) over the receiver enclosing the RX UART lead; bottom-open slots for the GPS lead, the battery tail and the two antennas",
    "subsystem": "avionics",
    "status": "MODELLED",
-   "mass_g": 14.61,
+   "mass_g": 18.27,
    "material": "PETG (printed)",
    "cg_xyz_m": [
-    0.0594,
-    -0.0312,
-    0.0295
+    0.064,
+    -0.0489,
+    0.0312
    ],
    "make_or_buy": "make",
    "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)"
@@ -161,12 +206,12 @@
    "name": "FC mounting screws: 4 x M2 pan screw (stock, length per hole 8-10 mm, T-077 p5)",
    "subsystem": "avionics",
    "status": "MODELLED",
-   "mass_g": 1.18,
+   "mass_g": 1.08,
    "material": "A2 stainless",
    "cg_xyz_m": [
-    0.0459,
+    0.047,
     -0.075,
-    0.0167
+    0.0253
    ],
    "make_or_buy": "buy",
    "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)"
@@ -181,7 +226,7 @@
    "cg_xyz_m": [
     0.047,
     -0.075,
-    0.0121
+    0.022
    ],
    "make_or_buy": "buy",
    "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)"
@@ -202,18 +247,50 @@
    "part_b": "AVN-010",
    "via": "CT-GEL-PAD",
    "owner": "avionics",
-   "notes": "four thin foam-tape pads on the FC bosses (FC on the wing, 75 mm left of centre (D-239 / D-240), not on the cage hub: SITL-FLIGHT follow-up 2; hard mount, BOARD D-186)"
+   "notes": "four Sorbothane pads glued on the four corner posts at the 80 mm square (FC on the wing, 75 mm left of centre (D-239 / D-240), not on the cage hub; T-115 soft mount)"
   },
   {
    "id": "E-AVN-03",
-   "part_a": "AVN-002",
+   "part_a": "AVN-011",
    "part_b": "AVN-007",
    "via": "CT-GEL-PAD",
    "owner": "avionics",
-   "notes": "FC on the tape pads, M2 screws (hard mount; gel only if its frequency is measured at 40-70 Hz)"
+   "notes": "carrier plate bonded on the four pads (T-115 soft mount)"
   },
   {
    "id": "E-AVN-04",
+   "part_a": "AVN-013",
+   "part_b": "AVN-010",
+   "via": "CT-GEL-PAD",
+   "owner": "avionics",
+   "notes": "four printed wedges bonded on the FC posts, one under each pad (T-115 sub-decision E)"
+  },
+  {
+   "id": "E-AVN-05",
+   "part_a": "AVN-011",
+   "part_b": "AVN-013",
+   "via": "CT-GEL-PAD",
+   "owner": "avionics",
+   "notes": "four printed wedges bonded under the carrier arm tips, facing the pads (T-115 sub-decision E)"
+  },
+  {
+   "id": "E-AVN-06",
+   "part_a": "AVN-012",
+   "part_b": "AVN-011",
+   "via": "CT-GEL-PAD",
+   "owner": "avionics",
+   "notes": "spacers between the carrier and the board, held by the M2 screws (T-115)"
+  },
+  {
+   "id": "E-AVN-07",
+   "part_a": "AVN-002",
+   "part_b": "AVN-012",
+   "via": "CT-GEL-PAD",
+   "owner": "avionics",
+   "notes": "FC on the spacers and the carrier plate, M2 screws and thin nuts under the plate (T-115 soft mount, translation 40 Hz EST)"
+  },
+  {
+   "id": "E-AVN-08",
    "part_a": "AVN-005",
    "part_b": "WNG-001",
    "via": "CT-TAPE-FOAM",
@@ -225,7 +302,7 @@
    }
   },
   {
-   "id": "E-AVN-05",
+   "id": "E-AVN-09",
    "part_a": "AVN-003",
    "part_b": "AVN-010",
    "via": "CT-TAPE-FOAM",
@@ -237,7 +314,7 @@
    }
   },
   {
-   "id": "E-AVN-06",
+   "id": "E-AVN-10",
    "part_a": "AVN-004",
    "part_b": "AVN-010",
    "via": "CT-TAPE-FOAM",
@@ -249,7 +326,7 @@
    }
   },
   {
-   "id": "E-AVN-07",
+   "id": "E-AVN-11",
    "part_a": "AVN-006",
    "part_b": "WNG-001",
    "via": "CT-EPOXY",
@@ -257,7 +334,7 @@
    "notes": "pitot in a groove in the LE at y = -0.42 (D-208: left wing, the sensor board side; 0.11 m outboard of the prop discs, EST)"
   },
   {
-   "id": "E-AVN-08",
+   "id": "E-AVN-12",
    "part_a": "AVN-009-T",
    "part_b": "AVN-006",
    "via": "CT-PITOT-TUBING",
@@ -271,7 +348,7 @@
    }
   },
   {
-   "id": "E-AVN-09",
+   "id": "E-AVN-13",
    "part_a": "AVN-009-T",
    "part_b": "AVN-005",
    "via": "CT-PITOT-TUBING",
@@ -285,7 +362,7 @@
    }
   },
   {
-   "id": "E-AVN-10",
+   "id": "E-AVN-14",
    "part_a": "AVN-009-T",
    "part_b": "WNG-001",
    "via": "CT-TAPE-FOAM",
@@ -293,7 +370,7 @@
    "notes": "total line in its foam-core groove, laid in from above through a slit in the skin, slit taped (as the servo grooves; D-208)"
   },
   {
-   "id": "E-AVN-11",
+   "id": "E-AVN-15",
    "part_a": "AVN-009-S",
    "part_b": "AVN-006",
    "via": "CT-PITOT-TUBING",
@@ -307,7 +384,7 @@
    }
   },
   {
-   "id": "E-AVN-12",
+   "id": "E-AVN-16",
    "part_a": "AVN-009-S",
    "part_b": "AVN-005",
    "via": "CT-PITOT-TUBING",
@@ -321,7 +398,7 @@
    }
   },
   {
-   "id": "E-AVN-13",
+   "id": "E-AVN-17",
    "part_a": "AVN-009-S",
    "part_b": "WNG-001",
    "via": "CT-TAPE-FOAM",
@@ -329,7 +406,7 @@
    "notes": "static line in its foam-core groove, laid in from above through a slit in the skin, slit taped (as the servo grooves; D-208)"
   },
   {
-   "id": "E-AVN-14",
+   "id": "E-AVN-18",
    "part_a": "AVN-008",
    "part_b": "WNG-001",
    "via": "CT-TAPE-FOAM",
@@ -341,13 +418,13 @@
    }
   },
   {
-   "id": "E-AVN-15",
+   "id": "E-AVN-19",
    "part_a": "HWC-001",
    "part_b": "AVN-002",
    "via": "CT-HW-SEATED",
    "owner": "avionics",
    "hardware": true,
-   "notes": "four M2 screws through the board, the tape pads and the bosses (hardware of E-AVN-03)",
+   "notes": "four M2 screws through the board, the spacers and the carrier plate (hardware of E-AVN-03; T-115)",
    "joint_stack": {
     "fastener": "M2 pan screw (stock 6..25 mm, per hole)",
     "count": 4,
@@ -365,7 +442,7 @@
    }
   },
   {
-   "id": "E-AVN-16",
+   "id": "E-AVN-20",
    "part_a": "HWC-001",
    "part_b": "HWC-003",
    "via": "CT-HW-SEATED",
@@ -389,13 +466,13 @@
    }
   },
   {
-   "id": "E-AVN-17",
+   "id": "E-AVN-21",
    "part_a": "HWC-003",
-   "part_b": "AVN-010",
+   "part_b": "AVN-011",
    "via": "CT-HW-SEATED",
    "owner": "avionics",
    "hardware": true,
-   "notes": "four M2 thin nuts trapped in hex pockets in the FC bosses (seated before the bosses go on the skin)",
+   "notes": "four M2 thin nuts under the carrier central plate, clamped by the screws and the spacers (T-115 soft mount)",
    "joint_stack": {
     "fastener": "M2 pan screw + M2 thin nut (DIN 439, 1.2 mm)",
     "count": 4,

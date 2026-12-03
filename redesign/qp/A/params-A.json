@@ -27,6 +27,12 @@
    "source": "SRC-A-REQ",
    "note": "A-D3 (D-208, user 2026-11-18): design target <= 1.470 kg predicted incl. growth and overrun, now equal to the 1.47 kg gate (D-195: 1.46; D-205: 1.465; D-207: 1.467; the D-207 hub added 1.3 g, the D-208 pitot lines and the 0.5 m airspeed lead 3.3 g basic)"
   },
+  "mass_carry_kg": {
+   "value": 20.0,
+   "unit": "kg",
+   "source": "SRC-A-USER",
+   "note": "AM-103 (user 2026-12-02): mass is not a hard constraint as long as it flies; the team can carry up to about 20 kg (user cap 25 kg, A-U5)"
+  },
   "mass_user_max_kg": {
    "value": 25.0,
    "unit": "kg",
@@ -299,7 +305,7 @@
  },
  "mass": {
   "basic_cad_kg": {
-   "value": 1.67802,
+   "value": 1.688848,
    "unit": "kg",
    "source": "SRC-A-CADMASS",
    "note": "cad_mass.json mass_basic_kg (CAD, no growth)"
@@ -407,19 +413,19 @@
    "note": "D-267 (T-109): pack aft travel 29 mm (was 10 mm, FIXES2 s7): tray plate TRAY_X1 19.2 mm, strap channels cut through the wing core at |y| 24.5-45.5 mm so the strap loop clears the LE (strap outer face 21.1 mm, need 281.8 of 300 mm); collide_a / collide_glb_a / a_assembly PASS (mechanism/out/T109_data/TRAY-T109-RESULT.md); cad_mass.json trim_m. D-265 tried 28 mm without the channel: strap crossed the LE, reverted"
   },
   "pack_trim_fwd_mm": {
-   "value": 6.0,
+   "value": 0.0,
    "unit": "mm",
    "source": "SRC-A-CADMASS",
    "note": "D-205: forward pack travel 6 mm (D-202: 1 mm; D-199: 6 mm; D-196: 8 mm) (tray front lip 2 mm aft); cad_mass.json trim_fwd_m"
   },
   "cg_x_mm": {
-   "value": 22.973654068485473,
+   "value": 23.119727174973708,
    "unit": "mm",
    "source": "SRC-A-CADMASS",
    "note": "cad_mass.json cg_x_m, aft of the wing leading edge"
   },
   "cg_y_mm": {
-   "value": 3.278201094146673,
+   "value": 3.639339952440954,
    "unit": "mm",
    "source": "SRC-A-CADMASS",
    "note": "cad_mass.json cg_y_m (lateral)"
@@ -679,10 +685,11 @@
    "note": "20 % reserve"
   },
   "hover_s": {
-   "value": 180.0,
+   "value": 161.7,
    "unit": "s",
    "source": "SRC-A-MGATE",
-   "note": "3.0 min hover mode incl. 40 s go-around (A-D2)"
+   "note": "D-273 (AM-105): hover phases at the A.param settings, landing in QLAND after the back-transition (qland-mode.html, read 2026-12-02: descends at Q_WP_SPD_DN to Q_LAND_FINAL_ALT, then Q_LAND_FINAL_SPD; landed after motors at minimum 5 s): climb 0-50 m 25 s (A2) + hold 35 s (A2 EST) + descent 50-6 m at Q_WP_SPD_DN 1.2 m/s 36.7 s + final 6 m at Q_LAND_FINAL_SPD 0.3 m/s 20 s + landing detection 5 s + go-around 40 s; was 180 s with a 1 m/s descent and a 30 s landing hover not matching A.param",
+   "status": "UNVERIFIED"
   },
   "trans_wh_ref": {
    "value": 1.56,
@@ -805,10 +812,10 @@
    "note": "D-195: worst elevon peak in the transition runs at the CAD CG, 1.455 / 1.47 kg (R5_t0, R5_g0 11.5; wind 4 m/s 10.3; CG 19.3 forward trim end 12.0, R5_cgf)"
   },
   "pitch_use_15_worst": {
-   "value": 0.58,
+   "value": 0.54,
    "unit": "-",
    "source": "SRC-A-AR017",
-   "note": "D-267 (T-109): NP 47 mm EST, 1.918 kg, pack at the new 29 mm aft stop (flying CG 26.87 mm), A.param PTCH2SRV_RMAX_UP 26 / TCONST 0.8 / RLL 0.6, Q_TAILSIT_RAT_FW 10: T074 0.57 / 0.58 / 0.58, Z5 0.54 / 0.55; cruise gust RQ4 19.3 / 19.4 deg, 0 s at the 20 deg stop (mechanism/out/T109_data/t109_results.json, T109W10_*). Repeat scatter about 0.03, so margin 0.02 is inside the SITL noise band: the NP is measured at TP-11. At NP 51.1 (cited high) 0.72: see the NP plan in D-267. Was 0.71 at D-265 (CG 24.16, A.param before T-109)",
+   "note": "D-272 (T-115): NP 47 mm EST, 1.935 kg (CL-A-MASS-PRED), pack at the 29 mm aft stop (flying CG 28.15 mm = CL-A-CG-TRIM-AFT, cg=28.15 in the SITL), A.param PTCH2SRV_RMAX_UP 26 / TCONST 0.8 / RLL 0.6, Q_TAILSIT_RAT_FW 10: T074 0.54 / 0.54 / 0.53, Z5 0.52 / 0.51; cruise gust RQ4 18.8 deg, 0 s at the 20 deg stop (mechanism/out/T115_data/sitl_t115/t115_results.json, t115_*). Repeat scatter about 0.03, so margin 0.06 is about two noise bands: the NP is measured at TP-11. At NP 51.1 (cited high) T-109 gave 0.72 (not re-run at D-272). Was 0.58 at D-267 (T-109, CG 26.87, 1.918 kg)",
    "status": "UNVERIFIED"
   },
   "elevon_stop_deg": {
@@ -862,41 +869,40 @@
   },
   "flutter_hot_ms": {
    "value": [
-    35.5,
     38.0,
-    41.5
+    40.5,
+    44.5
    ],
    "unit": "m/s",
    "source": "SRC-A-D195FL",
-   "note": "T077p8_data/flutter_p8.md case B (lead 10.0 g, T-077 p8; elevon 6.7 g): hot 50 C (EST x0.6) lowest onset, wing corners kd / nom / hi (AM-084: was the D-205 12.8 g run)",
-   "status": "UNVERIFIED"
+   "note": "T114_data/flutter_d28full_t114.md case B hot 50 C (EST x0.6), lowest of the cf 0.25 / 0.35 conventions, wing corners kd / nom / hi (D-271 final: 2-ply glass elevon 12.4 g EST, lead 10.0 g, damper fluid 35,000 cSt = DMP_C x2.8, preload strips removed)"
   },
   "flutter_nom_ms": {
    "value": [
-    39.5,
-    42.0,
-    47.0
+    42.5,
+    45.5,
+    51.0
    ],
    "unit": "m/s",
    "source": "SRC-A-D195FL",
-   "note": "T077p8_data/flutter_p8.md case C (lead 10.0 g): nominal 25 C, kd / nom / hi"
+   "note": "T114_data/flutter_d28full_t114.md case C nominal 25 C (D-271 final, 35,000 cSt), kd / nom / hi"
   },
   "flutter_cold_ms": {
    "value": [
-    43.0,
-    46.5,
-    52.0
+    45.5,
+    49.0,
+    55.0
    ],
    "unit": "m/s",
    "source": "SRC-A-D195FL",
-   "note": "T077p8_data/flutter_p8.md case D (lead 10.0 g): cold 0 C (EST x2), kd / nom / hi",
+   "note": "T114_data/flutter_d28full_t114.md case D cold 0 C (x1.71, PDMS VTC 0.60 + Arrhenius, D-271 final), kd / nom / hi",
    "status": "UNVERIFIED"
   },
   "flutter_half_kd_ms": {
-   "value": 29.5,
+   "value": 30.0,
    "unit": "m/s",
    "source": "SRC-A-D195FL",
-   "note": "T077p8_data/flutter_p8.md case E (lead 10.0 g): half-filled / leaking damper, kd corner, onset 29.5 at K 0.34 (PASS against 28.8; 31.5 with the 12.8 g lead, D-205)"
+   "note": "T114_data/flutter_d28full_t114.md case E half-filled / leaking damper (0.3 x the 35,000 cSt damper), kd corner, cf 0.25: onset 30.0 m/s, the lowest of the whole run (PASS against 28.8 = 1.2 VD; margin 4 %)"
   },
   "wing_flutter_ms": {
    "value": [
@@ -983,67 +989,67 @@
   },
   "vib_fc_ms2": {
    "value": [
-    82.7,
-    157.2,
-    87.6,
-    167.9,
-    97.9,
-    187.2
+    17.71,
+    29.56,
+    17.63,
+    29.42,
+    12.73,
+    13.5
    ],
    "unit": "m/s2",
-   "source": "SRC-A-T089",
-   "note": "T-089 (D-237 proposed): forced response at the FC of the T-085 upgraded model (structures_a.py s4 forcing: 1P U 1.0 g mm per rotor, 2P 5 % of static thrust, four rotors worst phase, modes summed in absolute value, sum of the three axes, 6,000-11,415 rpm, 400 modes), worst over the 24 T-085 bound groups: kd 1 % / kd 0.5 % / nom 1 % / nom 0.5 % / hi 1 % / hi 0.5 %; the worst point is the 94.6-108.7 Hz wing-flap / cage-bounce mode at its 1P resonance (5,676-6,521 rpm, below the lowest operating rpm 6,789); inside the operating window 6,789-8,028 rpm the same runs read 19.3-32.9 m/s2 (T089_report.md s3). Was 26.5..22.7 (spar-only model, structures_run.md s4, which has no mode there). EST: zeta 1 / 0.5 % is a guess, steady-state response (the transient spool-up pass is not credited)",
+   "source": "SRC-A-T115",
+   "note": "Forced response at the FC, worst over the 72 cases, order kd 1 % / kd 0.5 % / nom 1 % / nom 0.5 % / hi 1 % / hi 0.5 % (sweep 6,000-11,415 rpm; worst 29.56 at zeta 0.5 %, window 4.44 / 4.48 m/s2); was [82.7 .. 187.2] (T-089). T-115 / D-272 sub-decision E (AM-106 forced-response rule, AM-107): AS-DRAWN design = arms 10x8 + pack 8 mm toward the hub + FC on a T-arm 0.5 mm CF carrier on 4 inclined (35.26 deg) Sorbothane 30 pads 4.0 x 4.0 x 6.35 mm, mount modes x / y / z 39 / 40 / 39 Hz, rotations 95 / 155 / 95 Hz, zeta 0.40 (tan delta 0.80 / 2), FC CG 20 mm forward of the pad centroid, at s+0.075 + D-271 elevons + cups / doublers, 72 FE bound cases, mass 1.931 kg (mechanism/out/T115_data/fin13.json, fin13_table.txt; mount model t115_inc12.py, T115_impl.md E1). EST: pad stiffness (G = E/3, E_c = E(1+2S^2), tall-block bending), zeta, carrier E 50 GPa, arm / hub / pad bounds. The 0.5 % sweep margin is 1.3 %",
    "status": "UNVERIFIED"
   },
   "gm_nominal": {
    "value": [
-    1.32,
-    1.22,
-    1.1,
-    2.6,
-    2.64,
-    2.72,
-    2.19,
+    8.12,
+    8.25,
+    7.18,
+    4.39,
+    3.38,
+    2.68,
     2.41,
-    2.41
+    2.44,
+    2.44
    ],
    "unit": "-",
-   "source": "SRC-A-T089",
-   "note": "AM-084 re-run at 1.9199 / 1.67608 kg (mechanism/out/AM084_data/gm_am084*.json; was [1.36, 1.26, 1.13, 2.68, 2.72, 2.81, 2.44, 2.48, 2.48] at 1.8796 kg). T-089 (D-237 proposed): sitl/fu_cage.py configure('t089') (X2216 V3 880KV on APC 9x4.5MR, spin cap 1.0, TFULL 14.17 N, KQ 0.0145 m, D-191 gains, motor lag 40 ms and delay 4 ms EST), FE = structures/fe_a.py with the T-085 options at kd / nom / hi, minimum over the 24 T-085 bound groups (cell nominal / lower, hub 6061 / PETG, pad 30 / 50 / 70 A + rigid + K 0.25 GPa, tray 24 / 112), zeta 0.3 / 1 %, thrust scale 0.77 / 1.0 / 1.25, loop gain rescaled to the current 1.8796 kg inertia (cad_mass.json), FC at the spar centre; mechanism/out/T089_data/t089_gm.json, T089_report.md. Order: pit / rll / yaw x kd, nom, hi. Limits and D-191 method unchanged; flexible modes at the FE frequencies (x 1.0). With the FE own (lighter, 1.64 kg) inertia the pitch rows are 1.0 (unstable at some thrust scale); T089_report.md s2",
+   "source": "SRC-A-T115",
+   "note": "Minimum gain margin over the 72 cases at the nominal mode frequencies, order pit / rll / yaw x kd, nom, hi (min pit 7.18, roll 2.68, yaw 2.41); was [1.32 .. 2.41] (AM-084). T-115 / D-272 sub-decision E (AM-106 forced-response rule, AM-107): AS-DRAWN design = arms 10x8 + pack 8 mm toward the hub + FC on a T-arm 0.5 mm CF carrier on 4 inclined (35.26 deg) Sorbothane 30 pads 4.0 x 4.0 x 6.35 mm, mount modes x / y / z 39 / 40 / 39 Hz, rotations 95 / 155 / 95 Hz, zeta 0.40 (tan delta 0.80 / 2), FC CG 20 mm forward of the pad centroid, at s+0.075 + D-271 elevons + cups / doublers, 72 FE bound cases, mass 1.931 kg (mechanism/out/T115_data/fin13.json, fin13_table.txt; mount model t115_inc12.py, T115_impl.md E1). EST: pad stiffness (G = E/3, E_c = E(1+2S^2), tall-block bending), zeta, carrier E 50 GPa, arm / hub / pad bounds. The 0.5 % sweep margin is 1.3 %",
    "status": "UNVERIFIED"
   },
   "gm_shifted": {
    "value": [
+    6.55,
+    7.88,
+    9.77,
+    5.44,
+    6.16,
+    3.76,
     2.37,
-    2.0,
-    1.59,
-    2.72,
-    2.6,
-    2.37,
-    2.06,
-    2.06,
-    2.13
-   ],
-   "unit": "-",
-   "source": "SRC-A-T089",
-   "note": "AM-084 re-run at 1.9199 / 1.67608 kg (mechanism/out/AM084_data/gm_am084*.json; was [2.37, 2.03, 1.61, 2.76, 2.68, 2.44, 2.13, 2.19, 2.33] at 1.8796 kg). T-089 (D-237 proposed): sitl/fu_cage.py configure('t089') (X2216 V3 880KV on APC 9x4.5MR, spin cap 1.0, TFULL 14.17 N, KQ 0.0145 m, D-191 gains, motor lag 40 ms and delay 4 ms EST), FE = structures/fe_a.py with the T-085 options at kd / nom / hi, minimum over the 24 T-085 bound groups (cell nominal / lower, hub 6061 / PETG, pad 30 / 50 / 70 A + rigid + K 0.25 GPa, tray 24 / 112), zeta 0.3 / 1 %, thrust scale 0.77 / 1.0 / 1.25, loop gain rescaled to the current 1.8796 kg inertia (cad_mass.json), FC at the spar centre; mechanism/out/T089_data/t089_gm.json, T089_report.md. Order: pit / rll / yaw x kd, nom, hi. Limits and D-191 method unchanged; all flexible modes shifted -20 %",
-   "status": "UNVERIFIED"
-  },
-  "gm_shifted_up": {
-   "value": [
-    1.1,
-    1.05,
-    1.02,
-    3.27,
-    3.48,
-    3.94,
-    2.41,
     2.41,
     2.41
    ],
    "unit": "-",
-   "source": "SRC-A-T089",
-   "note": "AM-084 re-run at 1.9199 / 1.67608 kg (mechanism/out/AM084_data/gm_am084*.json; was [1.13, 1.08, 1.05, 3.38, 3.65, 4.12, 2.48, 2.48, 2.48] at 1.8796 kg). T-089 (D-237 proposed): sitl/fu_cage.py configure('t089') (X2216 V3 880KV on APC 9x4.5MR, spin cap 1.0, TFULL 14.17 N, KQ 0.0145 m, D-191 gains, motor lag 40 ms and delay 4 ms EST), FE = structures/fe_a.py with the T-085 options at kd / nom / hi, minimum over the 24 T-085 bound groups (cell nominal / lower, hub 6061 / PETG, pad 30 / 50 / 70 A + rigid + K 0.25 GPa, tray 24 / 112), zeta 0.3 / 1 %, thrust scale 0.77 / 1.0 / 1.25, loop gain rescaled to the current 1.8796 kg inertia (cad_mass.json), FC at the spar centre; mechanism/out/T089_data/t089_gm.json, T089_report.md. Order: pit / rll / yaw x kd, nom, hi. Limits and D-191 method unchanged; all flexible modes shifted +20 %",
+   "source": "SRC-A-T115",
+   "note": "Same, all flexible modes shifted -20 % (FE scale 0.8); the three-axis minimum over both shifts is pit 5.97 / roll 2.81 / yaw 2.37; was [2.37 .. 2.13] (AM-084). T-115 / D-272 sub-decision E (AM-106 forced-response rule, AM-107): AS-DRAWN design = arms 10x8 + pack 8 mm toward the hub + FC on a T-arm 0.5 mm CF carrier on 4 inclined (35.26 deg) Sorbothane 30 pads 4.0 x 4.0 x 6.35 mm, mount modes x / y / z 39 / 40 / 39 Hz, rotations 95 / 155 / 95 Hz, zeta 0.40 (tan delta 0.80 / 2), FC CG 20 mm forward of the pad centroid, at s+0.075 + D-271 elevons + cups / doublers, 72 FE bound cases, mass 1.931 kg (mechanism/out/T115_data/fin13.json, fin13_table.txt; mount model t115_inc12.py, T115_impl.md E1). EST: pad stiffness (G = E/3, E_c = E(1+2S^2), tall-block bending), zeta, carrier E 50 GPa, arm / hub / pad bounds. The 0.5 % sweep margin is 1.3 %",
+   "status": "UNVERIFIED"
+  },
+  "gm_shifted_up": {
+   "value": [
+    6.65,
+    6.25,
+    5.97,
+    3.32,
+    2.98,
+    2.81,
+    2.44,
+    2.44,
+    2.44
+   ],
+   "unit": "-",
+   "source": "SRC-A-T115",
+   "note": "Same, all flexible modes shifted +20 % (FE scale 1.2); was [1.1 .. 2.41] (AM-084). T-115 / D-272 sub-decision E (AM-106 forced-response rule, AM-107): AS-DRAWN design = arms 10x8 + pack 8 mm toward the hub + FC on a T-arm 0.5 mm CF carrier on 4 inclined (35.26 deg) Sorbothane 30 pads 4.0 x 4.0 x 6.35 mm, mount modes x / y / z 39 / 40 / 39 Hz, rotations 95 / 155 / 95 Hz, zeta 0.40 (tan delta 0.80 / 2), FC CG 20 mm forward of the pad centroid, at s+0.075 + D-271 elevons + cups / doublers, 72 FE bound cases, mass 1.931 kg (mechanism/out/T115_data/fin13.json, fin13_table.txt; mount model t115_inc12.py, T115_impl.md E1). EST: pad stiffness (G = E/3, E_c = E(1+2S^2), tall-block bending), zeta, carrier E 50 GPa, arm / hub / pad bounds. The 0.5 % sweep margin is 1.3 %",
    "status": "UNVERIFIED"
   }
  },
@@ -1063,23 +1069,23 @@
    "status": "UNVERIFIED"
   },
   "preload_nm": {
-   "value": 0.0093,
+   "value": 0.0,
    "unit": "N m",
    "source": "SRC-A-FIXES2",
-   "note": "FIXES2 s2: preload strips, worst T0 + k_s x 21 deg",
-   "status": "UNVERIFIED"
+   "note": "D-271 (T-114, AM-104 subtract): hinge preload strips removed (were 0.0093 N m, FIXES2 s2): free play now 0.863 deg <= 1.0 with the #58 / 1.90 mm holes and flutter is checked for any hinge stiffness K 0.01-20 N m/rad, so the strips no longer carry a check"
   },
   "damper_slew_nm": {
-   "value": 0.0098,
+   "value": 0.02744,
    "unit": "N m",
    "source": "SRC-A-FIXES2",
-   "note": "FIXES2 s2: damper at servo slew, 25 C"
+   "note": "FIXES2 s2: damper at servo slew, 25 C, 0.0098 N m with the 12,500 cSt fluid (no-load slew 8.0-9.5 rad/s, a bounding basis); x2.8 = 0.02744 for the 35,000 cSt fluid (D-271, T-114: DMP_C x2.8, c proportional to viscosity, EST)",
+   "status": "UNVERIFIED"
   },
   "damper_slew_cold_nm": {
-   "value": 0.0196,
+   "value": 0.04692,
    "unit": "N m",
    "source": "SRC-A-FIXES2",
-   "note": "FIXES2 s2: damper at 0 C (EST x 2)",
+   "note": "D-271: damper at 0 C = 1.71 x the 25 C value (PDMS viscosity-temperature coefficient VTC 0.60 = 1 - eta(99 C) / eta(38 C), Dow XIAMETER PMX-0210 data sheet (galindberg.se copy, read 2026-12-02), Arrhenius fit E/R 1739 K -> eta(0 C) / eta(25 C) = 1.71; was x2 EST): 1.71 x 0.02744 = 0.04692 N m",
    "status": "UNVERIFIED"
   },
   "load_factor": {
@@ -1118,10 +1124,10 @@
    "status": "UNVERIFIED"
   },
   "ms_arm_strike": {
-   "value": 0.82,
+   "value": 0.2,
    "unit": "-",
    "source": "SRC-A-STRUCT-RUN",
-   "note": "AM-071 (audit M-7): structures_run.md s4 mount table, arm 12x10 prop strike 30 N at lever 0.246 + 0.080 m = 9.8 N m, 192 vs 350 MPa (t083_cup_checks.md +0.82); was 1.41 (iter2)",
+   "note": "T-115 / D-272: arm 10x8 prop strike, 9.8 N m, 291 MPa vs 350 (arm_cup_checks.md re-run with the real 10x8 section: ARM = 0.010 / 0.008); was 0.82 at 12x10; PREVIOUS NOTE: AM-071 (audit M-7): structures_run.md s4 mount table, arm 12x10 prop strike 30 N at lever 0.246 + 0.080 m = 9.8 N m, 192 vs 350 MPa (t083_cup_checks.md +0.82); was 1.41 (iter2)",
    "status": "UNVERIFIED"
   },
   "ms_bridge_crash": {
@@ -1188,38 +1194,38 @@
    "status": "UNVERIFIED"
   },
   "ms_cup_headpull_strike": {
-   "value": 1.55,
+   "value": 1.53,
    "unit": "-",
    "source": "SRC-A-ARMCUP",
-   "note": "arm_cup_checks.md: cup head pull-through under the 30 N transverse prop strike, 7.8 vs 20 MPa (PETG bearing EST)",
+   "note": "T-115: arm_cup_checks.md S2 head pull-through 7.9 vs 20 MPa; was 1.55; PREVIOUS NOTE: arm_cup_checks.md: cup head pull-through under the 30 N transverse prop strike, 7.8 vs 20 MPa (PETG bearing EST)",
    "status": "UNVERIFIED"
   },
   "ms_cup_plate_strike": {
-   "value": 0.49,
+   "value": 0.36,
    "unit": "-",
    "source": "SRC-A-ARMCUP",
-   "note": "arm_cup_checks.md: cup plate cantilever bending past the sleeve end under the strike, 6.4 vs 9.5 MPa (interlayer EST)",
+   "note": "T-115: arm_cup_checks.md S2 plate cantilever bending 6.97 vs 9.5 MPa (cup sleeve OD 15.8 / bore 10.2); was 0.49 (stale, the checks file had +0.36 before T-115 too); PREVIOUS NOTE: arm_cup_checks.md: cup plate cantilever bending past the sleeve end under the strike, 6.4 vs 9.5 MPa (interlayer EST)",
    "status": "UNVERIFIED"
   },
   "ms_cup_screw_hole_s3": {
    "value": 0.39,
    "unit": "-",
    "source": "SRC-A-ARMCUP",
-   "note": "arm_cup_checks.md: hole bearing under a blade-stop torque 2.4 N m, 14.4 vs 20 MPa (EST, friction ignored)",
+   "note": "T-115: arm_cup_checks.md S3 hole bearing 14.37 vs 20 MPa; unchanged; PREVIOUS NOTE: arm_cup_checks.md: hole bearing under a blade-stop torque 2.4 N m, 14.4 vs 20 MPa (EST, friction ignored)",
    "status": "UNVERIFIED"
   },
   "ms_cup_bond_strike": {
-   "value": 1.88,
+   "value": 1.14,
    "unit": "-",
    "source": "SRC-A-ARMCUP",
-   "note": "arm_cup_checks.md: cup-to-arm bond, strike torsion + torque couple, 0.69 vs 2.0 MPa (EST)",
+   "note": "T-115: arm_cup_checks.md cup-to-arm bond 0.94 vs 2.0 MPa on the 10 mm tube; was 1.88; PREVIOUS NOTE: arm_cup_checks.md: cup-to-arm bond, strike torsion + torque couple, 0.69 vs 2.0 MPa (EST)",
    "status": "UNVERIFIED"
   },
   "ms_arm_strike_blade": {
-   "value": 0.82,
+   "value": 0.2,
    "unit": "-",
    "source": "SRC-A-ARMCUP",
-   "note": "arm_cup_checks.md: arm root bending with the blade offset (30 N x 0.326 m = 9.8 N m), 192 vs 350 MPa",
+   "note": "T-115 / D-272: arm 10x8 root bending with the blade offset, 291 vs 350 MPa; was 0.82; PREVIOUS NOTE: arm_cup_checks.md: arm root bending with the blade offset (30 N x 0.326 m = 9.8 N m), 192 vs 350 MPa",
    "status": "UNVERIFIED"
   },
   "ms_cup_op_headpull": {
@@ -1230,17 +1236,17 @@
    "status": "UNVERIFIED"
   },
   "ms_fatigue_hub_wall": {
-   "value": 1.17,
+   "value": 0.64,
    "unit": "-",
    "source": "SRC-A-ARMCUP",
-   "note": "arm_cup_checks.md: hub arm-socket wall, 2000 cycles 0 to cap, 6 mm patch, 4.6 vs 10 MPa (knock-down EST)",
+   "note": "T-115: arm_cup_checks.md hub arm-socket wall, 0 -> cap cycles 6.11 vs 10 MPa (the hub socket wall now sits on the 12 mm doubler / 10 mm tube); was 1.17 (stale: the checks file gave +0.64 before T-115); PREVIOUS NOTE: arm_cup_checks.md: hub arm-socket wall, 2000 cycles 0 to cap, 6 mm patch, 4.6 vs 10 MPa (knock-down EST)",
    "status": "UNVERIFIED"
   },
   "ms_fatigue_arm": {
-   "value": 15.32,
+   "value": 8.87,
    "unit": "-",
    "source": "SRC-A-ARMCUP",
-   "note": "arm_cup_checks.md: arm tube bending amplitude 8.6 vs 140 MPa at 4e6 cycles (knock-down 0.40 EST)",
+   "note": "T-115: arm tube 10x8 bending amplitude 14.2 vs 140 MPa at 4e6 cycles; was 15.32; PREVIOUS NOTE: arm_cup_checks.md: arm tube bending amplitude 8.6 vs 140 MPa at 4e6 cycles (knock-down 0.40 EST)",
    "status": "UNVERIFIED"
   },
   "landing_stroke_mm": {
@@ -1305,66 +1311,108 @@
    "status": "UNVERIFIED"
   },
   "rib_foam_hold_kpa": {
-   "value": 440.5,
+   "value": 11.57,
    "unit": "kPa",
    "source": "SRC-A-LINKLOADS",
-   "note": "horn rib face shear in the foam, beam-on-foundation FE, worst of E 5-10 MPa x l 2-8 mm, x 2.156 (range 141-204 kPa unfactored)",
+   "note": "D-271: horn rib strapped to the 2-ply glass skin cell, so the foam beside it strains only with the cell twist (Bredt-Batho cell + foam in parallel, G_skin 3.0 GPa EST, t 2 x 0.05 mm, foam E 10 MPa), hold x 2.156; superseded foam-only beam-on-foundation value 441 kPa (tape skin not credited)",
    "status": "UNVERIFIED"
   },
   "rib_foam_stall_kpa": {
-   "value": 980.0,
+   "value": 53.82,
    "unit": "kPa",
    "source": "SRC-A-LINKLOADS",
-   "note": "same at the 56.9 N stall force, x 1.4375",
+   "note": "D-271: same glass-cell foam share at the whole stall torque, x 1.4375; superseded foam-only value 980 kPa",
    "status": "UNVERIFIED"
   },
   "elevon_torsion_hold_kpa": {
-   "value": 521.5,
+   "value": 11.57,
    "unit": "kPa",
    "source": "SRC-A-LINKLOADS",
-   "note": "elevon beside the horn, foam-only Saint-Venant torsion, outboard share 0.51 of 0.146 N m, x 2.156 (tape skin not credited)",
+   "note": "D-271: elevon foam shear in the glass-skinned closed cell (foam share of the twist), outboard share 0.51 of the VD hinge moment, x 2.156; superseded foam-only Saint-Venant value 522 kPa (tape skin not credited)",
+   "status": "UNVERIFIED"
+  },
+  "elevon_skin_hold_mpa": {
+   "value": 3.38,
+   "unit": "MPa",
+   "source": "SRC-A-LINKLOADS",
+   "note": "D-271: skin shear q = T / (2 A), tau = q / t in the 2-ply 1080 glass cell (A 246.0 mm2, t 2 x 0.05 mm), hold x 2.156",
+   "status": "UNVERIFIED"
+  },
+  "elevon_skin_stall_mpa": {
+   "value": 15.74,
+   "unit": "MPa",
+   "source": "SRC-A-LINKLOADS",
+   "note": "D-271: same skin shear at the whole stall torque F_stall x 9.155 mm, x 1.4375",
+   "status": "UNVERIFIED"
+  },
+  "skin_shear_allow_mpa": {
+   "value": 25.0,
+   "unit": "MPa",
+   "source": "SRC-A-LINKLOADS",
+   "note": "0/90 wet-layup E-glass in-plane shear allowable, EST (no sourced value found, '-' source; elevon-load-path-2026-12-02.md)",
+   "status": "UNVERIFIED"
+  },
+  "strap_stall_mpa": {
+   "value": 0.06,
+   "unit": "MPa",
+   "source": "SRC-A-LINKLOADS",
+   "note": "D-271: horn strap bond at stall, (F + F h / L_rib) x 1.4375 = 104.9 N over 2 laps x 8 mm x 52.5 mm x 2 edges = 1680 mm2",
+   "status": "UNVERIFIED"
+  },
+  "strap_allow_mpa": {
+   "value": 5.0,
+   "unit": "MPa",
+   "source": "SRC-A-LINKLOADS",
+   "note": "epoxy / glass lap shear allowable, EST",
    "status": "UNVERIFIED"
   },
   "blade_root_hold_mpa": {
-   "value": 3.37,
+   "value": 6.74,
    "unit": "MPa",
    "source": "SRC-A-LINKLOADS",
    "note": "horn blade governing section, in-layer, x 2.156",
    "status": "UNVERIFIED"
   },
   "blade_root_stall_mpa": {
-   "value": 7.5,
+   "value": 14.99,
    "unit": "MPa",
    "source": "SRC-A-LINKLOADS",
    "note": "horn blade governing section at 56.9 N, x 1.4375",
    "status": "UNVERIFIED"
   },
   "bearing_hold_mpa": {
-   "value": 18.39,
+   "value": 36.77,
    "unit": "MPa",
    "source": "SRC-A-LINKLOADS",
-   "note": "1.0 mm clevis pin bearing in the 2 mm horn, x 2.156",
+   "note": "D-271: 1.0 mm clevis pin bearing on the two 0.5 mm CF cheeks (PETG ignored), x 2.156; superseded PETG-only 18.4 MPa",
    "status": "UNVERIFIED"
   },
   "bearing_stall_mpa": {
-   "value": 40.91,
+   "value": 81.82,
    "unit": "MPa",
    "source": "SRC-A-LINKLOADS",
-   "note": "same at 56.9 N, x 1.4375",
+   "note": "D-271: same on the CF cheeks at 56.9 N, x 1.4375; superseded PETG-only 40.9 MPa",
+   "status": "UNVERIFIED"
+  },
+  "cf_bearing_allow_mpa": {
+   "value": 220.0,
+   "unit": "MPa",
+   "source": "SRC-A-LINKLOADS",
+   "note": "CF cheek pin bearing allowable 220 MPa, EST: NCAMP 3K plain-weave pin bearing B-basis 551 MPa (autoclave prepreg, knowledge/elevon-load-path-2026-12-02.md) x 0.4 for a thin press sheet, e/D about 2.3, drilled hole",
    "status": "UNVERIFIED"
   },
   "shearout_stall_mpa": {
-   "value": 10.49,
+   "value": 20.8,
    "unit": "MPa",
    "source": "SRC-A-LINKLOADS",
-   "note": "horn hole shear-out F / (2 t e), ligament 1.65 mm, at 56.9 N, x 1.4375",
+   "note": "D-271: horn hole shear-out on the CF cheeks F / (2 x 1.0 mm x e), ligament 1.97 mm, at 56.9 N, x 1.4375; superseded PETG-only 10.4 MPa",
    "status": "UNVERIFIED"
   },
   "shearout_allow_mpa": {
-   "value": 11.55,
+   "value": 30.0,
    "unit": "MPa",
-   "source": "SRC-A-ARMCUP",
-   "note": "PETG in-layer 20 MPa / sqrt(3) (the script's shear-out allowable, linkage_loads_check.py; EST)",
+   "source": "SRC-A-LINKLOADS",
+   "note": "CF cheek shear-out allowable 30 MPa, EST: low end of the 30-41 MPa CF short-beam shear (knowledge/elevon-load-path-2026-12-02.md); was PETG 20 MPa / sqrt(3) = 11.55",
    "status": "UNVERIFIED"
   },
   "rod_yield_req_mpa": {
@@ -1396,10 +1444,10 @@
    "status": "UNVERIFIED"
   },
   "servo_speed_margin_r2": {
-   "value": 1.474,
+   "value": 1.414,
    "unit": "-",
    "source": "SRC-A-LINKLOADS",
-   "note": "AR-005: loaded elevon rate (231 deg/s, 6.0 V pair, stall 0.333 N m, 0.13 s / 60 deg, linear torque-speed line, end-point load 0.146 N m + preload + damper) over the 152 deg/s needed for +-11 deg at the 2.2 Hz crossover (EST); the 7.2 V case (1.73) is not used (7.2 V speed unpublished)",
+   "note": "AR-005: loaded elevon rate (191.6 deg/s, 6.0 V pair, stall 0.333 N m, 0.13 s / 60 deg, linear torque-speed line, end-point load 0.151 N m + preload + damper 0.0392 N m with the 50,000 cSt fluid, D-271; was 231 deg/s, 1.52 with the 12,500 cSt damper) over the 152 deg/s needed for +-11 deg at the 2.2 Hz crossover (EST); the 8 V EST stall case (1.61) is not used (8 V speed unpublished)",
    "status": "UNVERIFIED"
   },
   "servo_speed_margin_min": {
@@ -1423,10 +1471,10 @@
    "status": "UNVERIFIED"
   },
   "free_play_deg": {
-   "value": 1.239,
+   "value": 0.863,
    "unit": "deg",
    "source": "SRC-A-LINKKIN",
-   "note": "arm hole 0.1 + horn hole 0.1 mm over the 9.155 mm horn + Z-bend freedom; clevis cheek holes '-'",
+   "note": "D-271: arm hole 1.90 mm (0.071 mm on the 1.83 mm rod) + horn hole #58 1.067 mm (0.067 mm on the 1.0 mm pin) over the 9.155 mm horn + Z-bend freedom; clevis cheek holes '-'; was 1.239 deg at 0.1 + 0.1 mm",
    "status": "UNVERIFIED"
   },
   "free_play_guide_deg": {
@@ -1586,10 +1634,10 @@
     [
      "V07",
      "avionics",
-     "SparkFun",
+     "Amazon",
      1.0,
-     34.95,
-     false
+     21.3,
+     true
     ],
     [
      "M01",
@@ -1627,7 +1675,7 @@
      "R08",
      "airframe",
      "RMRC",
-     3.0,
+     2.0,
      12.26,
      false
     ],
@@ -1635,7 +1683,7 @@
      "R09",
      "airframe",
      "RMRC",
-     1.0,
+     0.0,
      15.36,
      false
     ],
@@ -1878,6 +1926,22 @@
      2.0,
      4.29,
      false
+    ],
+    [
+     "R16",
+     "airframe",
+     "RMRC",
+     2.0,
+     14.5,
+     true
+    ],
+    [
+     "S1",
+     "avionics",
+     "eBay",
+     1.0,
+     14.98,
+     true
     ]
    ],
    "unit": "id, subsystem, ship group, qty, USD each, unverified",
@@ -1955,6 +2019,10 @@
     [
      "Zoro",
      5.99
+    ],
+    [
+     "eBay",
+     8.95
     ]
    ],
    "unit": "USD",
@@ -1979,11 +2047,12 @@
     "R08",
     "R09",
     "R10",
-    "R15"
+    "R15",
+    "R16"
    ],
    "unit": "-",
    "source": "SRC-A-BOMPY",
-   "note": "bom_a.py reserve(): full carbon-tube set incl. R15 25x23 rib"
+   "note": "bom_a.py reserve(): full carbon-tube set incl. R15 25x23 rib and R16 10x8 arm tube (T-115)"
   }
  },
  "sched": {
@@ -2102,7 +2171,7 @@
    "note": "report.json kinks (wire folds)"
   },
   "parts": {
-   "value": 129,
+   "value": 134,
    "unit": "-",
    "source": "SRC-A-COLL",
    "note": "report.json parts checked"
@@ -2120,7 +2189,7 @@
    "note": "assembly.json steps with no blocking pair at or above the tolerance (count is computed; current a_assembly run per T-099 gates record: 66 steps, 59 with parts plus 7 marker steps, 0 blocked)"
   },
   "assy_parts_placed": {
-   "value": 129,
+   "value": 134,
    "unit": "-",
    "source": "SRC-A-ASSY",
    "note": "assembly.json parts placed (computed; current a_assembly run per T-099 gates record: 129 of 129)"
