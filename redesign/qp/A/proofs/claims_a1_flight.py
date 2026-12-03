@@ -96,16 +96,17 @@ def structure_mass(g):
     return sum(g)
 
 
-kit.claim("CL-A-MASS-PRED", "Predicted take-off mass (CAD basic x growth + overrun)", calc="CALC-A-MASS-PRED", output="m_kg", unit="kg",
-          limit=("<=", "P:req.mass_target_kg"), verifies=["A-D3"], parts=["WNG-001", "WNG-002", "PWR-001", "CGE-001", "FIN-001-R", "FIN-001-L"],
-          how="Weigh-in (T-A-WEIGH): weigh foam, printed parts and epoxy first, then the aircraft with pack; predicted 1.881 kg EST at D-240 (CAD basic 1,641.0 g x growth + overrun, MASS-GATE.md; 1,423.9 g was the MASS-GATE s7 value at D-195).")
-kit.claim("CL-A-MASS-GATE-ROOM", "Predicted mass against the 1.47 kg gate", calc="CALC-A-MASS-PRED", output="m_kg", unit="kg",
-          limit=("<=", "P:req.mass_gate_kg"), verifies=["A-P1"], how="As-built weigh-in <= 1.47 kg (D-190, MASS-GATE s8); the +-5 % window holds to 1.478 kg.")
+kit.claim("CL-A-MASS-PRED", "Predicted take-off mass against the 20 kg team carry figure (AM-103)", calc="CALC-A-MASS-PRED", output="m_kg", unit="kg",
+          limit=("<=", "P:req.mass_carry_kg"), verifies=["A-D3"], parts=["WNG-001", "WNG-002", "PWR-001", "CGE-001", "FIN-001-R", "FIN-001-L"],
+          how="Weigh-in (T-A-WEIGH): weigh foam, printed parts and epoxy first, then the aircraft with pack. AM-103 / D-273: mass is not a design target; the aircraft must fly at its real mass (CL-A-MASS-GATE-ROOM, CL-A-TW-*-PRED, CL-A-STALL-PRED, CL-A-CRUISE-AVAIL) and stay carryable (team figure about 20 kg, user cap 25 kg).",
+          note="D-273 (AM-103): limit was the 1.470 kg design target (A-D3, D-208), retired with the mass gate.")
+kit.claim("CL-A-MASS-GATE-ROOM", "Predicted mass against the flyable mass (largest mass with a +-5 % transition window, spin cap)", calc="CALC-A-MASS-PRED", output="m_kg", unit="kg",
+          limit=("<=", "CL-A-WINDOW-MASS"), verifies=["A-P1"],
+          how="As-built weigh-in against the window mass, then the C3 pitch-over at the as-weighed mass (T-A-C3-PITCHOVER); bench M1 thrust replaces the 0.93 derate.",
+          note="D-273 (AM-103): the 1.47 kg weigh-in gate (D-190) is retired; the gate is now the physical limit, the largest mass that keeps the +-5 % transition entry window (A-P3).")
 kit.claim("CL-A-MASS-USER", "Predicted mass against the 25 kg user cap", calc="CALC-A-MASS-PRED", output="m_kg", unit="kg",
           limit=("<=", "P:req.mass_user_max_kg"), verifies=["A-U5"], how="Weigh-in.")
-kit.claim("CL-A-CUTS-REQUIRED", "EST cuts that must be real for <= 1.470 kg", calc="CALC-A-CUTS", output="x_g", unit="g",
-          limit=("<=", "P:mass.est_cuts_g"), verifies=["A-D3"], assumes=["ASM-A-CUTS"],
-          how="Weigh a FOAMULAR 150 block, a printed cup / hub, an epoxy joint (M11, BOARD QP-4 s1); >= 27.2 g of the 41.6 g must be real. Lead fallback 15.6 -> 12.8 g already applied (D-205).")
+# D-273 (AM-103): CL-A-CUTS-REQUIRED retired: it counted the EST cuts needed to reach the 1.470 kg target, which no longer exists. CALC-A-CUTS kept for the record.
 kit.claim("CL-A-STRUCT-MASS", "Structure mass (CAD groups, with the EST cuts)", calc="CALC-A-STRUCT", output="g", unit="g",
           limit=("<=", "P:req.structure_ceiling_g"), verifies=["A-D3"], assumes=["ASM-A-CUTS"],
           how="Weigh the airframe groups (wing, fins, feet, hardware, cage); ceiling 494 g, about 521 g without the cuts (FIXES2 s4).")
@@ -164,9 +165,9 @@ kit.calc("CALC-A-TW-GATE", equation="T/W = 4 T(duty) cos(cant) x derate x hot / 
 kit.calc("CALC-A-TW-PRED", equation="same, at the predicted mass", inputs=dict(TW_IN, m="CL-A-MASS-PRED"), units={"m": "kg"})(tw_at)
 
 TW_HOW = "Bench thrust stand (M1): per-motor thrust at the 0.94 spin cap on a fresh and a sagged pack (bench_analysis.py); model uses APC static data x 0.93 derate (a guess until M1)."
-kit.claim("CL-A-TW-FRESH-GATE", "Hover T/W fresh at the 1.47 kg gate (spin cap)", calc="CALC-A-TW-GATE", output="fresh_cap", unit="-",
+kit.claim("CL-A-TW-FRESH-GATE", "Hover T/W fresh at the 1.47 kg reference mass (former gate, D-273) (spin cap)", calc="CALC-A-TW-GATE", output="fresh_cap", unit="-",
           limit=(">=", "P:req.tw_fresh_min"), verifies=["A-P1", "A-P2"], parts=["PRP-001-UR", "PRP-001-UL", "PRP-001-LR", "PRP-001-LL", "PRP-002-UR", "PRP-002-UL", "PRP-002-LR", "PRP-002-LL"], how=TW_HOW)
-kit.claim("CL-A-TW-SAG-GATE", "Hover T/W sagged pack at the 1.47 kg gate (spin cap)", calc="CALC-A-TW-GATE", output="sag_cap", unit="-",
+kit.claim("CL-A-TW-SAG-GATE", "Hover T/W sagged pack at the 1.47 kg reference mass (former gate, D-273) (spin cap)", calc="CALC-A-TW-GATE", output="sag_cap", unit="-",
           limit=(">=", "P:req.tw_sag_min"), verifies=["A-P1", "A-P2"], parts=["PRP-001-UR", "PRP-001-UL", "PRP-001-LR", "PRP-001-LL", "PWR-001"], how=TW_HOW)
 kit.claim("CL-A-TW-FRESH-PRED", "Hover T/W fresh at the predicted mass (spin cap)", calc="CALC-A-TW-PRED", output="fresh_cap", unit="-",
           limit=(">=", "P:req.tw_fresh_min"), verifies=["A-P2"], parts=["PRP-001-UR", "PRP-001-UL", "PRP-001-LR", "PRP-001-LL"], how=TW_HOW)
@@ -175,7 +176,7 @@ kit.claim("CL-A-TW-SAG-PRED", "Hover T/W sagged pack at the predicted mass (spin
 kit.claim("CL-A-WINDOW-PRED", "Transition entry window at the predicted mass (spin cap)", calc="CALC-A-TW-PRED", output="window_cap_pct", unit="%",
           limit=(">=", "P:req.window_min_pct"), verifies=["A-P3"], parts=["PRP-001-UR", "PRP-001-UL", "PRP-001-LR", "PRP-001-LL"],
           how="C3 time-domain pitch-over run at the as-weighed mass (T-A-C3-PITCHOVER); the window uses 1.33 W low and 0.80 x T/W sag high.")
-kit.claim("CL-A-WINDOW-GATE", "Transition entry window at the 1.47 kg gate (spin cap)", calc="CALC-A-TW-GATE", output="window_cap_pct", unit="%",
+kit.claim("CL-A-WINDOW-GATE", "Transition entry window at the 1.47 kg reference mass (former gate, D-273) (spin cap)", calc="CALC-A-TW-GATE", output="window_cap_pct", unit="%",
           limit=(">=", "P:req.window_min_pct"), verifies=["A-P3"], parts=["PRP-001-UR", "PRP-001-UL", "PRP-001-LR", "PRP-001-LL"],
           how="C3 run at the as-weighed mass; MASS-GATE s8: +-5 % holds to 1.478 kg at cant 17, gate 1.47 kg.",
           note="D-190 (CLAIMS-FIX s1): the gate was 1.50 kg (window +-4.3 % at cant 17); lowered to 1.47 kg so the window floor holds at the gate. Heavier analyses at 1.50 kg stay conservative.")
@@ -265,7 +266,7 @@ kit.claim("CL-A-CRUISE-NEED", "Cruise time the mission needs (300 m reference la
 kit.claim("CL-A-CRUISE-RADIUS", "Turn radius at the cruise speed (18 m/s, D-255), 30 deg bank", calc="CALC-A-CRUISE-NEED", output="radius_m", unit="m", how="R = V^2 / (g tan 30) = 57.2 m at 18 m/s (51.0 m at 17 m/s, MISSION s2).")
 kit.claim("CL-A-CRUISE-AVAIL", "Cruise time to BATT_LOW at the predicted mass", calc="CALC-A-ENDURANCE", output="cruise_s", unit="s",
           limit=(">=", "CL-A-CRUISE-NEED"), verifies=["A-D2"], parts=["PWR-001", "PRP-003"],
-          how="AM-075 / D-263: carried as a FAIL decided in flight: TP-1 bench derate (the model uses 0.93 EST), then a logged full-mission flight (FC current sensor, D-262): cruise to BATT_LOW >= 201.6 s on the 300 m reference lap (the flown 150 m course needs about 143 s); BATT_LOW at 790 mAh left of 2800; MISSION.md s4 energy table; power constants are EST (eta_p 0.26 x 0.76).")
+          how="D-273 (AM-102 / AM-105): hover budget re-derived from the A.param QLAND descent (161.7 s, was 180 s). Then TP-1 bench derate (the model uses 0.93 EST), then a logged full-mission flight (FC current sensor, D-262): cruise to BATT_LOW >= 201.6 s on the 300 m reference lap (the flown 150 m course needs about 143 s); BATT_LOW at 790 mAh left of 2800; MISSION.md s4 energy table; power constants are EST (eta_p 0.26 x 0.76).")
 kit.claim("CL-A-FENCE", "Any-direction bound after a cruise BATT_LOW", calc="CALC-A-FENCE", output="bound_m", unit="m",
           limit=("<=", "P:req.fence_bound_m"), verifies=["A-P24"], how="Flight card: racetrack leg 150 m, fence 250 m with FENCE_MARGIN 10 m; run-out 94 m is EST (MISSION s2).")
 
@@ -279,7 +280,7 @@ def stall(m, g, rho, s, cl, k):
     return {"vs_ms": vs, "k_vs_ms": k * vs}
 
 
-kit.claim("CL-A-STALL", "1.3 x clean stall speed at the 1.47 kg gate", calc="CALC-A-STALL", output="k_vs_ms", unit="m/s",
+kit.claim("CL-A-STALL", "1.3 x clean stall speed at the 1.47 kg reference mass (former gate, D-273)", calc="CALC-A-STALL", output="k_vs_ms", unit="m/s",
           limit=("<=", "P:mission.cruise_ms"), verifies=["A-P6"], assumes=["ASM-A-CLMAX"], parts=["WNG-001"],
           how="Measured stall on the first cruise sorties (T-A-FIRST-CRUISE) replaces CLmax 0.75; 12.07 m/s stall, 15.69 m/s at 1.3 Vs at 1.47 kg (12.19 / 15.85 at 1.50 kg, MISSION s1).")
 
@@ -322,7 +323,7 @@ stored("CL-A-WIND-LEAN", "Belly-on hover lean at 5 m/s (SITL max)", "P:sim.lean_
 stored("CL-A-WIND-OUTPUT", "Longest time any motor is at or above 0.85 output, 4 m/s turbulence hover (SITL, 1.881 kg predicted, X2216, worst pack; D-258)", "P:sim.wind_ge85_s", "s",
        limit=("<=", "P:req.motor_ge85_s_max"), verifies=["A-P8"], parts=["PRP-001-UR", "PRP-001-UL", "PRP-001-LR", "PRP-001-LL"],
        how="Log motor outputs in the tethered turbulence hover (M9) at <= 4 m/s mean: no motor above 0.85 for more than 0.5 s, none at the 0.90 cap.",
-       note="D-258 (2026-11-24): re-run at 1.881 kg with the X2216 hover model: 0 s >= 0.85 in all seven, peak 0.738-0.761. History: D-192 (CLAIMS-FIX s3): the old claim read the 0.87 peak of the BASE airframe at 1.23 kg; at the 1.47 kg gate on the worst pack the 5 m/s peak is 0.89-0.90 (0.5-1.9 s above 0.85, cap touched), so the hover limit is 4 m/s (peak 0.83-0.873, <= 0.20 s above 0.85) and the line is stated as a duration. Peak 0.873 is reported, not a limit.",
+       note="D-258 (2026-11-24): re-run at 1.881 kg with the X2216 hover model: 0 s >= 0.85 in all seven, peak 0.738-0.761. History: D-192 (CLAIMS-FIX s3): the old claim read the 0.87 peak of the BASE airframe at 1.23 kg; at the 1.47 kg reference mass (former gate, D-273) on the worst pack the 5 m/s peak is 0.89-0.90 (0.5-1.9 s above 0.85, cap touched), so the hover limit is 4 m/s (peak 0.83-0.873, <= 0.20 s above 0.85) and the line is stated as a duration. Peak 0.873 is reported, not a limit.",
        equation="SITL turbulence cases AP8_h* (D-258: run_case.py x2216_hover=1, 1.881 kg, CG 23.49 mm, A.param, arm 1.2, cant 17; mechanism/out/T101_data/sitl_batch_AP8.txt); read, not re-run (was N4_* / R5_h*)")
 stored("CL-A-WIND-CAP", "Time any motor is at full output (the 0.90 cap line), 4 m/s turbulence hover (SITL, 1.881 kg, X2216, worst pack; D-258)", "P:sim.wind_cap_s", "s",
        limit=("<=", "P:req.motor_cap_s_max"), verifies=["A-P8"], parts=["PRP-001-UR", "PRP-001-UL", "PRP-001-LR", "PRP-001-LL"],
@@ -344,8 +345,8 @@ stored("CL-A-ROLL-GATE", "Peak roll rate in SITL at cruise speed, 1.47 kg (the g
 
 
 stored("CL-A-PITCH-USE", "Elevon pitch use in transition (share of the 15 deg basis; the 0.60 line is 9 deg)", "P:sim.pitch_use_15_worst", "-", limit=("<=", "P:req.pitch_use_max"), verifies=["A-P11"], parts=["WNG-006-R", "WNG-006-L"],
-       how="D-267 (T-109): at NP 47 mm EST the pack flies at its new 29 mm aft stop (flying CG 26.87 mm) with A.param PTCH2SRV_RMAX_UP 26, PTCH2SRV_TCONST 0.8, PTCH2SRV_RLL 0.6 and Q_TAILSIT_RAT_FW 10; worst transition 0.58 (T074 x3, Z5 x2), cruise gust RQ4 0 s at the 20 deg stop. Margin 0.02 is inside the SITL repeat scatter (about 0.03) and the NP is an estimate (band 44-51): TP-11 measures the trim gradient on the first cruise and the D-267 NP plan sets ballast or a flight restriction if the NP is aft of 47. First transition flight logs the elevon commands.",
-       equation="SITL (ArduPlane, 6-DOF plant) transition runs T109W10_* (fwd_sum.py pitch_use_15 = max mean elevon / 15 deg over t_fbwa..t_cruise_end), mechanism/out/T109_data/t109_results.json; read, not re-run")
+       how="D-272 (T-115) re-run of D-267 (T-109): at NP 47 mm EST the pack flies at its 29 mm aft stop (flying CG 28.15 mm, 1.935 kg; T-109 26.87 mm: 0.58) with A.param PTCH2SRV_RMAX_UP 26, PTCH2SRV_TCONST 0.8, PTCH2SRV_RLL 0.6 and Q_TAILSIT_RAT_FW 10; worst transition 0.54 (T074 x3, Z5 x2), cruise gust RQ4 0 s at the 20 deg stop. Margin 0.06 is about two SITL repeat-scatter bands (about 0.03) and the NP is an estimate (band 44-51): TP-11 measures the trim gradient on the first cruise and the D-267 NP plan sets ballast or a flight restriction if the NP is aft of 47. First transition flight logs the elevon commands.",
+       equation="SITL (ArduPlane, 6-DOF plant) transition runs t115_* (D-272: CG 28.15 mm at 1.935 kg; fwd_sum.py pitch_use_15 = max mean elevon / 15 deg over t_fbwa..t_cruise_end), mechanism/out/T115_data/sitl_t115/t115_results.json (T-109 runs T109W10_*: 0.58); read, not re-run")
 
 
 if __name__ == "__main__":

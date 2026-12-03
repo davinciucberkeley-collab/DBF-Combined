@@ -2,7 +2,7 @@
 // the decision page's morphological chart and concept table (logic from redesign/config-study/web/index.html),
 // the render / plot lightbox, and the 3-D explorer (viewer.js). Everything is relative: works on GitHub Pages and as an artifact.
 import { DIMS, C } from './data/concepts.js?v=0ea74783db';
-import { start as startViewer, viewer } from './viewer.js?v=9a0a115ff9';
+import { start as startViewer, viewer } from './viewer.js?v=19fbf82ba4';
 
 const ROUTES = ['aircraft', 'decision', 'team', 'subsystems', 'build', 'proof', 'structures', 'sims', 'status', 'bom', 'docs'];
 const TITLES = { aircraft: 'Aircraft', decision: 'Decision', team: 'Team', subsystems: 'Subsystems', build: 'Build guide', proof: 'Proof chain', structures: 'Structures', sims: 'Simulations', status: 'Status', bom: 'BOM', docs: 'Docs' };
@@ -95,8 +95,8 @@ function route() {
   if (name === 'build') { const h = hydrateBuild(); if (target) h.then(() => target.scrollIntoView({ block: 'start', behavior: 'instant' })); }
   if (name === 'aircraft') { viewer.resize(); if (focusPartId) focusPart(focusPartId); focusPartId = null; }
   if (name === 'decision') redrawMorph();
-  if (name === 'structures') import('./fea-view.js?v=fdf55cdcfb').then(m => m.mountFea());
-  if (name === 'sims') import('./replay.js?v=97b9365f77').then(m => m.mountReplays()).catch(e => console.error('replay.js: ' + e.message));   // T-105: lazy, first visit only
+  if (name === 'structures') import('./fea-view.js?v=67b9b52976').then(m => m.mountFea());
+  if (name === 'sims') import('./replay.js?v=bf2712903f').then(m => m.mountReplays()).catch(e => console.error('replay.js: ' + e.message));   // T-105: lazy, first visit only
   closeNav(false); buildRail(name);
   const pb = document.querySelector('.phead-back');      // Back only when there is a step inside the proof chain to return to (else it equals Close)
   if (pb) pb.hidden = !(name === 'proof' && hops > 1);
@@ -111,7 +111,7 @@ function enterProof() {
   const home = document.getElementById('home');
   if (home) home.innerHTML = '<p class="sub">Loading the proof graph (about 7 MB, once)…</p>';
   window.PROOF_EMBED = { root: document.getElementById('proofapp'), base: 'proofs/', repo: GH_ROOT };
-  loadScript('proofs/model.js?v=ceb742cf4d').then(() => loadScript('proofs/app.js?v=851fbcfc0a'))
+  loadScript('proofs/model.js?v=ceb742cf4d').then(() => loadScript('proofs/app.js?v=54d4be0ef8'))
     .catch(e => { if (home) home.innerHTML = '<p class="sub">Could not load ' + esc(e.message) + '. The standalone viewer is <a href="proofs/index.html">proofs/index.html</a>.</p>'; });
 }
 document.addEventListener('click', e => {
@@ -378,3 +378,48 @@ addPermalinks();
 initMorph();
 route();
 startViewer();
+
+// ---------------- video controls (2026-12-02, Dillon: jump 10 s back / forward and change the speed) ----------------
+// One small bar under every <video> on the page: -10 s, +10 s and a speed menu. The speed is kept when a player loads a new
+// clip (the build film stage buttons swap the src) and is remembered for the visit.
+const SPEEDS = [0.5, 0.75, 1, 1.25, 1.5, 2];
+let vSpeed = 1;
+try { vSpeed = parseFloat(sessionStorage.getItem('vSpeed')) || 1; } catch (e) { /* storage blocked: default 1x */ }
+function addVideoBar(v) {
+  if (v.dataset.vbar) return;
+  v.dataset.vbar = '1';
+  const bar = document.createElement('div');
+  bar.className = 'vctl';
+  bar.innerHTML = '<button type="button" class="ds-btn" data-vj="-10" aria-label="Back 10 seconds">&#8722;10 s</button>'
+    + '<button type="button" class="ds-btn" data-vj="10" aria-label="Forward 10 seconds">+10 s</button>'
+    + '<label>Speed <select aria-label="Playback speed">' + SPEEDS.map(s => '<option value="' + s + '"' + (s === vSpeed ? ' selected' : '') + '>' + s + '&times;</option>').join('') + '</select></label>';
+  v.insertAdjacentElement('afterend', bar);
+  const sel = bar.querySelector('select');
+  const apply = () => { v.playbackRate = parseFloat(sel.value) || 1; };
+  apply();
+  v.addEventListener('loadedmetadata', apply);
+  sel.addEventListener('change', () => {
+    apply();
+    vSpeed = parseFloat(sel.value) || 1;
+    try { sessionStorage.setItem('vSpeed', String(vSpeed)); } catch (e) { /* ignore */ }
+  });
+  bar.addEventListener('click', e => {
+    const b = e.target.closest('[data-vj]');
+    if (!b) return;
+    const d = parseFloat(b.dataset.vj);
+    const end = isFinite(v.duration) ? v.duration : Infinity;
+    v.currentTime = Math.min(Math.max(0, v.currentTime + d), end);
+  });
+}
+document.querySelectorAll('video').forEach(addVideoBar);
+new MutationObserver(() => document.querySelectorAll('video:not([data-vbar])').forEach(addVideoBar))
+  .observe(document.body, { childList: true, subtree: true });
+
+// ---------------- themed plots (X1): <img class="themed-plot" data-dark data-light> follows the site theme toggle ----------------
+function swapPlots() {
+  const dark = isDark();
+  document.querySelectorAll('img.themed-plot').forEach(im => { const s = dark ? im.dataset.dark : im.dataset.light; if (s && im.getAttribute('src') !== s) im.setAttribute('src', s); const so = im.previousElementSibling; if (so && so.tagName === 'SOURCE' && s) so.srcset = s; });   // the <source media> would beat a src swap, so set it too
+}
+new MutationObserver(swapPlots).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+swapPlots(); addEventListener('hashchange', swapPlots);
+try { matchMedia('(prefers-color-scheme: dark)').addEventListener('change', swapPlots); } catch (e) {}   // follow a system theme change too (review AM-098 m-8)

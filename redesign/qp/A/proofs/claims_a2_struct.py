@@ -79,13 +79,13 @@ stored("CL-A-GUST-N", "Gust load factor at VD 24 (U 4 m/s)", "P:sim.gust_n_vd", 
 for cid, title, param, parts, reqs in [
         ("CL-A-MS-SPAR", "Spar 12x10 root bending, MS at 1.5 x n 3.4", "P:struct.ms_spar", ["WNG-002"], ["A-P13"]),
         ("CL-A-MS-BOND", "Fin node FIN-005 / FIN-009 bonds and straps (N1-N6), MS", "P:struct.ms_bond_thin", ["FIN-005-R", "FIN-005-L", "WNG-002"], ["A-P13"]),
-        ("CL-A-MS-ARM", "Motor arm 12x10 under a 30 N prop strike, MS", "P:struct.ms_arm_strike", ["CGE-002-A", "CGE-002-B"], ["A-P13"]),
+        ("CL-A-MS-ARM", "Motor arm 10x8 under a 30 N prop strike, MS", "P:struct.ms_arm_strike", ["CGE-002-A", "CGE-002-B"], ["A-P13"]),
         ("CL-A-MS-CUP-HEADPULL", "Motor cup head pull-through (PETG) at the 0.90 cap thrust + 1P, MS", "P:struct.ms_cup_op_headpull", ["CGE-003-UR", "CGE-003-UL", "CGE-003-LR", "CGE-003-LL"], ["A-P13"]),
         ("CL-A-MS-CUP-STRIKE", "Motor cup head pull-through under the 30 N transverse prop strike, MS", "P:struct.ms_cup_headpull_strike", ["CGE-003-UR", "CGE-003-UL", "CGE-003-LR", "CGE-003-LL"], ["A-P13"]),
         ("CL-A-MS-CUP-PLATE", "Motor cup plate bending past the sleeve end under the strike, MS", "P:struct.ms_cup_plate_strike", ["CGE-003-UR", "CGE-003-UL", "CGE-003-LR", "CGE-003-LL"], ["A-P13"]),
         ("CL-A-MS-CUP-HOLE", "Motor cup screw-hole bearing under a blade-stop torque, MS", "P:struct.ms_cup_screw_hole_s3", ["CGE-003-UR", "CGE-003-UL", "CGE-003-LR", "CGE-003-LL"], ["A-P13"]),
         ("CL-A-MS-CUP-BOND", "Motor cup to arm bond under strike torsion + torque, MS", "P:struct.ms_cup_bond_strike", ["CGE-003-UR", "CGE-003-UL", "CGE-003-LR", "CGE-003-LL"] + ["CGE-002-A", "CGE-002-B"], ["A-P13"]),
-        ("CL-A-MS-ARM-BLADE", "Motor arm 12x10 root bending with the blade-offset strike lever, MS", "P:struct.ms_arm_strike_blade", ["CGE-002-A", "CGE-002-B"], ["A-P13"]),
+        ("CL-A-MS-ARM-BLADE", "Motor arm 10x8 root bending with the blade-offset strike lever, MS", "P:struct.ms_arm_strike_blade", ["CGE-002-A", "CGE-002-B"], ["A-P13"]),
         ("CL-A-MS-FATIGUE-HUBWALL", "Hub arm-socket wall, 2000 cycles to the cap thrust, MS", "P:struct.ms_fatigue_hub_wall", ["CGE-001"], ["A-P13"]),
         ("CL-A-MS-FATIGUE-ARM", "Arm tube bending amplitude at 4e6 cycles of 1P, MS", "P:struct.ms_fatigue_arm", ["CGE-002-A", "CGE-002-B"], ["A-P13"]),
         ("CL-A-MS-RIB", "Fin rib 25x23 under the landing foot loads (R1, R2), MS", "P:struct.ms_rib_torsion", ["FIN-002-R", "FIN-002-L"], ["A-P13"]),
@@ -158,8 +158,8 @@ kit.claim("CL-A-VIB-LOW", "Highest strongly coupled mode below the rotor bands (
           how="Tap test of the built cage (T-A-TAP): modes within +-20 % of FE or re-tune. Margin is 17 % at the hi corner (81 vs 94 Hz), 43 % at kd (structures_run.md s4). This claim alone does NOT show D-185 (a) met: see CL-A-VIB-IN-BAND.")
 kit.claim("CL-A-VIB-HIGH", "Lowest strongly coupled mode above the rotor bands (kd corner, fin f1)", calc="CALC-A-VIB-HIGH", output="f_hz", unit="Hz",
           limit=(">=", "CL-A-VIB-HIGH-LIMIT"), verifies=["A-P10"], parts=["FIN-001-R", "FIN-001-L"], how="Fin tap test at build (T-A-TAP): lowest strong mode above the band 438-532 Hz in FE (structures_run.md s4).")
-kit.claim("CL-A-VIB-IN-BAND", "Corners (kd / nom / hi) with a strongly coupled mode INSIDE the excluded rotor band (D-185 (a) needs none)",
-          calc=stored_calc_in_band(), output="v", unit="-", limit=("<=", 0), verifies=["A-P10"], parts=["CGE-002-A", "CGE-002-B", "CGE-004", "WNG-002"],
+kit.claim("CL-A-VIB-IN-BAND", "Corners (kd / nom / hi) with a strongly coupled mode inside the rotor band (information only since AM-106 / D-272: vibration is judged on forced response, CL-A-VIB-FC / -GM)",
+          calc=stored_calc_in_band(), output="v", unit="-", verifies=["A-P10"], parts=["CGE-002-A", "CGE-002-B", "CGE-004", "WNG-002"],
           how="CARRIED FAIL (T-066 M-1, T-085, D-236): structures_run.md s4 spar-only model has a strong mode (cy 0.52) at 201 / 215 / 244 Hz inside the 94-321 Hz band; the upgraded model (T085_report.md s3.1) has the governing strong mode at 94.6-108.7 Hz (cx 0.74-0.85, cy 1.12-1.35) at kd / nom / hi, 23 of 24 pad / tray / hub / cell bound groups fail, the one passing group by 0.1 Hz. No limit relaxed, band and 0.5 coupling rule unchanged. TP-10b (T-A-TAP) on the built airframe decides; routes in T085_report.md s7.")
 kit.calc("CALC-A-VIB-FC", inputs={"x": "P:sim.vib_fc_ms2"}, output="a_ms2",
          equation="worst FC acceleration (sum of axes) over 6,000-11,415 rpm, U 1.0 g mm per rotor, zeta 1 % and 0.5 %, kd / nom / hi; T-089: T-085 upgraded model (wing cell, tray, hub joint, 24 bound groups), mechanism/out/T089_data/t089_fvib.py; the spar-only values of structures_run.md s4 were 22.7-26.6")(highest)
@@ -177,30 +177,43 @@ def gm_shifted(lo, hi):
 
 
 # ================================================================ elevon linkage strength, D-212 rev 3 (review r2 C-1, M-1..M-4). Failing claims stay failing.
-LINK_PARTS = ["MEC-003-R", "MEC-003-L", "MEC-004-R", "MEC-004-L", "WNG-006-R", "WNG-006-L"]
+LINK_PARTS = ["MEC-003-R", "MEC-003-L", "MEC-004-R", "MEC-004-L", "MEC-009-R", "MEC-009-L", "WNG-006-R", "WNG-006-L"]
 LINK_EQ = "read from mechanism/out/linkage_loads_check.json (python -I redesign/qp/A/mechanism/linkage_loads_check.py); model, validity and allowable source in that script's header"
 COUPON = ("NOT SHOWN BY ANALYSIS; superseded by the test claims CL-A-HORN-RIB-COUPON, CL-A-HORN-STALL-STEP, CL-A-ELEVON-TORSION-COUPON and CL-A-HORN-STALL-BENCH (test node T-A-HORN-RIB) "
           "once those tests have run and pass (route to A-P13, review r3 M-1). Gate: E1 horn-rib coupon, a 100 mm span of tape-skinned elevon with the printed horn bonded in its slot, both ends clamped 50 mm "
           "either side of the rib; pull the horn hole along the chord with 2.156 x 17.05 = 36.8 N for 30 s (pass: no crack, no slip, < 0.5 deg set; local result only: in flight the elevon continues ~160 mm outboard), "
-          "then the 51 N stall step (pass: no crack, hole elongation <= 0.1 mm). Bench stall test on the aircraft (BUILD D5b): endpoints set to +-20 deg, then drive one servo into the stop for 5 s and inspect "
+          "then the 56.9 N stall step (pass: no crack, hole elongation <= 0.1 mm). Bench stall test on the aircraft (BUILD D5b): endpoints set to +-20 deg, then drive one servo into the stop for 5 s and inspect "
           "horn, rib, elevon and stop. Fallback if these fail: a spanwise CF torsion tube along the hinge line (trade table D-212 rev 3, row J).")
 for cid, title, param, lim, extra, how in [
-        ("CL-A-HORN-RIB-FOAM-HOLD", "Horn rib face shear in the elevon foam at 1.5 x VD hold (x 2.156), beam-on-foundation FE, worst foam case", "P:linkage.rib_foam_hold_kpa", "P:linkage.foam_shear_kpa", ["ASM-A-FOAM-ALLOW"], COUPON),
-        ("CL-A-HORN-RIB-FOAM-STALL", "Horn rib face shear in the foam at the 51 N servo stall force (x 1.4375)", "P:linkage.rib_foam_stall_kpa", "P:linkage.foam_shear_kpa", ["ASM-A-FOAM-ALLOW"], COUPON),
-        ("CL-A-ELEVON-TORSION-FOAM", "Elevon torsion beside the horn, foam only (tape skin not credited), 1.5 x VD hold (x 2.156)", "P:linkage.elevon_torsion_hold_kpa", "P:linkage.foam_shear_kpa", ["ASM-A-FOAM-ALLOW"], COUPON),
+        ("CL-A-HORN-RIB-FOAM-HOLD", "Foam shear beside the horn rib in the glass-skinned elevon at 1.5 x VD hold (x 2.156), rib strapped to the skin cell (D-271; foam-only FE value kept as the superseded record)", "P:linkage.rib_foam_hold_kpa", "P:linkage.foam_shear_kpa", ["ASM-A-FOAM-ALLOW"], COUPON),
+        ("CL-A-HORN-RIB-FOAM-STALL", "Foam shear beside the horn rib in the glass-skinned elevon at the 56.9 N servo stall force (x 1.4375), D-271", "P:linkage.rib_foam_stall_kpa", "P:linkage.foam_shear_kpa", ["ASM-A-FOAM-ALLOW"], COUPON),
+        ("CL-A-ELEVON-TORSION-FOAM", "Elevon foam shear in the glass-skin closed cell (foam share of the torsion beside the horn), 1.5 x VD hold (x 2.156), D-271", "P:linkage.elevon_torsion_hold_kpa", "P:linkage.foam_shear_kpa", ["ASM-A-FOAM-ALLOW"], COUPON),
         ("CL-A-HORN-BLADE-HOLD", "Printed horn blade bending at 1.5 x VD hold (x 2.156), printed lying flat (in-layer)", "P:linkage.blade_root_hold_mpa", "P:linkage.petg_allow_mpa", ["ASM-A-PETG-ALLOW"], COUPON),
-        ("CL-A-HORN-BLADE-STALL", "Printed horn blade bending at the 51 N stall force (x 1.4375)", "P:linkage.blade_root_stall_mpa", "P:linkage.petg_allow_mpa", ["ASM-A-PETG-ALLOW"], COUPON),
-        ("CL-A-HORN-BEARING-HOLD", "Clevis pin bearing in the 2 mm horn at 1.5 x VD hold (x 2.156)", "P:linkage.bearing_hold_mpa", "P:linkage.petg_allow_mpa", ["ASM-A-PETG-ALLOW"], COUPON),
-        ("CL-A-HORN-BEARING-STALL", "Clevis pin bearing in the 2 mm horn at the 51 N stall force (x 1.4375)", "P:linkage.bearing_stall_mpa", "P:linkage.petg_allow_mpa", ["ASM-A-PETG-ALLOW"], COUPON),
-        ("CL-A-ROD-LEG-STALL", "Z-bend leg: yield needed at 1.5 x the 51 N stall force, rod lifted against the keeper (e 1.9 mm), vs the A228 music-wire allowable", "P:linkage.rod_yield_req_mpa", "P:linkage.a228_allow_mpa", ["ASM-A-ROD-GRADE"],
-         "Receipt test of a formed M02 rod at 91 N (1.5 x 51 N x e_hi / e_lo = 1.9 / 1.6, rod lifted against the keeper, review r3 m-3) along the rod, 10 s, no permanent set over 0.2 mm; else A228 1.2 mm wire.")]:
+        ("CL-A-HORN-BLADE-STALL", "Printed horn blade bending at the 56.9 N stall force (x 1.4375)", "P:linkage.blade_root_stall_mpa", "P:linkage.petg_allow_mpa", ["ASM-A-PETG-ALLOW"], COUPON),
+        ("CL-A-HORN-BEARING-HOLD", "Clevis pin bearing on the 0.5 mm CF cheeks of the horn head at 1.5 x VD hold (x 2.156), PETG core ignored (D-271)", "P:linkage.bearing_hold_mpa", "P:linkage.cf_bearing_allow_mpa", ["ASM-A-PETG-ALLOW"], COUPON),
+        ("CL-A-HORN-BEARING-STALL", "Clevis pin bearing on the 0.5 mm CF cheeks of the horn head at the 56.9 N servo stall force (x 1.4375), PETG core ignored (D-271)", "P:linkage.bearing_stall_mpa", "P:linkage.cf_bearing_allow_mpa", ["ASM-A-PETG-ALLOW"], COUPON),
+        ("CL-A-ROD-LEG-STALL", "Z-bend leg: yield needed at 1.5 x the 56.9 N stall force, rod lifted against the keeper (e 2.21 mm), vs the A228 music-wire allowable", "P:linkage.rod_yield_req_mpa", "P:linkage.a228_allow_mpa", ["ASM-A-ROD-GRADE"],
+         "Receipt test of a formed M02 rod (DuBro 2-56, 1.83 mm) at 99 N (1.5 x 56.9 N x e_hi / e_lo = 2.21 / 1.91, rod lifted against the keeper, review r3 m-3) along the rod, 10 s, no permanent set over 0.2 mm; else A228 music wire of the same 1.83 mm diameter (never thinner, D-269).")]:
     stored(cid, title, param, "kPa" if "kpa" in param else "MPa", limit=("<=", lim), verifies=["A-P13"], parts=LINK_PARTS, assumes=extra, how=how, equation=LINK_EQ)
-stored("CL-A-HORN-SHEAROUT-STALL", "Horn hole shear-out (1.65 mm ligament) at the 51 N stall force (x 1.4375); allowable PETG 20 MPa / sqrt(3) EST", "P:linkage.shearout_stall_mpa", "MPa",
+stored("CL-A-ROD-COLUMN-STALL", "Pushrod as a beam-column at 1.5 x the servo stall force, load entering off-axis at the Z-bend (rod lifted against the keeper), vs the A228 music-wire allowable", "P:linkage.rod_column_sigma_mpa", "MPa",
+       limit=("<=", "P:linkage.a228_allow_mpa"), verifies=["A-P13"], parts=LINK_PARTS, assumes=["ASM-A-ROD-GRADE"],
+       how="D-269: replaces the 2026-11-15 Euler-only check (qp5_checks.md s1, 34.8 N, no eccentricity). Bench: the rod receipt test loads a formed rod along its axis at 1.5 x stall x e_hi / e_lo; a rod that buckles or takes a set fails.",
+       equation="sigma = F/A + M_max c / I,  M_max = max_x F e sin(k (L - x)) / sin(k L),  k = sqrt(F / (E I)),  F = 1.5 F_stall")
+stored("CL-A-HORN-SHEAROUT-STALL", "Horn hole shear-out on the CF cheeks (1.97 mm ligament) at the 56.9 N stall force (x 1.4375); allowable CF 30 MPa EST (D-271)", "P:linkage.shearout_stall_mpa", "MPa",
        limit=("<=", "P:linkage.shearout_allow_mpa"), verifies=["A-P13"], parts=LINK_PARTS, assumes=["ASM-A-PETG-ALLOW"],
-       how="Passes by 4 % on an EST allowable (review r3 m-13), so it is no margin: the stall step of the horn-rib coupon (CL-A-HORN-STALL-STEP) and the bench stall test decide it.", equation=LINK_EQ)
-stored("CL-A-KEEPER-BRIDGE-STALL", "Keeper bridge (MEC-008) bending at the 51 N stall force (x 1.4375), rod lifted against the keeper; allowable PETG 20 MPa EST", "P:linkage.keeper_bridge_stall_mpa", "MPa",
+       how="D-271 (T-114): shear-out is checked on the two 0.5 mm CF cheeks only (PETG ignored); the allowable is EST (low end of the CF short-beam shear range), so the stall step of the horn-rib coupon (CL-A-HORN-STALL-STEP) and the bench stall test decide it.", equation=LINK_EQ)
+stored("CL-A-ELEVON-SKIN-HOLD", "Elevon 2-ply glass skin shear (closed cell, q = T / 2A) at 1.5 x VD hold (x 2.156); allowable 25 MPa EST (D-271)", "P:linkage.elevon_skin_hold_mpa", "MPa",
+       limit=("<=", "P:linkage.skin_shear_allow_mpa"), verifies=["A-P13"], parts=LINK_PARTS, assumes=["ASM-A-FOAM-ALLOW"],
+       how="The allowable is EST (no sourced value for a wet-layup 0/90 E-glass in-plane shear): the horn-rib coupon (CL-A-HORN-RIB-COUPON) and the elevon torsion coupon (CL-A-ELEVON-TORSION-COUPON) on the glass-skinned elevon decide it.", equation=LINK_EQ)
+stored("CL-A-ELEVON-SKIN-STALL", "Elevon 2-ply glass skin shear at the 56.9 N servo stall force (whole stall torque into the outboard stop, x 1.4375); allowable 25 MPa EST (D-271)", "P:linkage.elevon_skin_stall_mpa", "MPa",
+       limit=("<=", "P:linkage.skin_shear_allow_mpa"), verifies=["A-P13"], parts=LINK_PARTS, assumes=["ASM-A-FOAM-ALLOW"],
+       how="As CL-A-ELEVON-SKIN-HOLD; the stall step of the coupon (CL-A-HORN-STALL-STEP) and the bench stall test (CL-A-HORN-STALL-BENCH) decide it.", equation=LINK_EQ)
+stored("CL-A-HORN-STRAP-STALL", "Horn rib strap bond (2 laps x 8 mm x 52.7 mm x 2 edges) at the 56.9 N stall force plus the hole-height couple (x 1.4375); allowable 5 MPa EST (D-271)", "P:linkage.strap_stall_mpa", "MPa",
+       limit=("<=", "P:linkage.strap_allow_mpa"), verifies=["A-P13"], parts=LINK_PARTS, assumes=["ASM-A-FOAM-ALLOW"],
+       how="The epoxy / glass lap shear allowable is EST; the coupon stall step (CL-A-HORN-STALL-STEP) and the bench stall test decide it. Inspect the straps for a white line after the stall test.", equation=LINK_EQ)
+stored("CL-A-KEEPER-BRIDGE-STALL", "Keeper bridge (MEC-008) bending at the 56.9 N stall force (x 1.4375), rod lifted against the keeper; allowable PETG 20 MPa EST", "P:linkage.keeper_bridge_stall_mpa", "MPa",
        limit=("<=", "P:linkage.petg_allow_mpa"), verifies=["A-P13"], parts=["MEC-008-R", "MEC-008-L", "MEC-004-R", "MEC-004-L"], assumes=["ASM-A-PETG-ALLOW"],
-       how="Passes by 3 % on an EST allowable (19.5 vs 20 MPa; 9.8 MPa at hold), so it is no margin. Creep and preload loss are '-' (not analysed): retorque and inspect the keeper screw at BUILD D2a, D5b and every preflight; the bench stall test (CL-A-HORN-STALL-BENCH) loads it too, inspect the keeper for a crack afterwards (review r3 m-4).", equation=LINK_EQ)
+       how="Passes with 19 % to spare on an EST allowable (16.2 vs 20 MPa at stall, D-269 rod), a thin margin. Creep and preload loss are '-' (not analysed): retorque and inspect the keeper screw at BUILD D2a, D5b and every preflight; the bench stall test (CL-A-HORN-STALL-BENCH) loads it too, inspect the keeper for a crack afterwards (review r3 m-4).", equation=LINK_EQ)
 stored("CL-A-SERVO-SPEED", "Elevon servo speed margin: loaded rate over the 152 deg/s of the +-11 deg, 2.2 Hz roll sinusoid (AR-005, 6.0 V pair)", "P:linkage.servo_speed_margin_r2", "-",
        limit=(">=", "P:linkage.servo_speed_margin_min"), verifies=["A-P11"], parts=["MEC-001-R", "MEC-001-L", "MEC-002-R", "MEC-002-L", "MEC-004-R", "MEC-004-L"],
        how="Hand calculation (AR-005): linear torque-speed line, gearing 0.909-0.928 from the solved linkage, end-point load. Required rates are EST; 7.2 V speed is not published so the 6 V no-load speed is used. Bench ramp of the built rail at BUILD D5b closes it. The full-throw sinusoid R3 (0.84) is not a required case.",
@@ -208,19 +221,19 @@ stored("CL-A-SERVO-SPEED", "Elevon servo speed margin: loaded rate over the 152 
 
 # ---- test-form claims (review r3 M-1): value "-" until the test is run, so they stay PROPOSED, never FAIL. Pass criteria are numeric. When a test
 # ---- passes, the analysis FAIL claim it supersedes is re-pointed at the test claim by a logged edit (A-P13 then rests on the test).
-TEST_PARTS = ["MEC-004-R", "MEC-004-L", "WNG-006-R", "WNG-006-L"]
+TEST_PARTS = ["MEC-004-R", "MEC-004-L", "MEC-009-R", "MEC-009-L", "WNG-006-R", "WNG-006-L"]
 kit.claim("CL-A-HORN-RIB-COUPON", "Horn-rib coupon: load held 30 s without damage, over the required 36.8 N (2.156 x the 17.05 N hold force)", unit="-", limit=(">=", 1.0), value="-",
           verifies=["A-P13"], parts=TEST_PARTS, assumes=[],
           how="E1 coupon: 100 mm tape-skinned elevon span, horn bonded in the slot, clamps 50 mm each side of the rib; 36.8 N along the chord for 30 s. Value = held load / 36.8 N, pass >= 1.0 with no crack, no slip, set < 0.5 deg. Local result only (clamps 50 mm from the rib, ~160 mm of elevon in flight). Supersedes CL-A-HORN-RIB-FOAM-HOLD once run and passed.")
-kit.claim("CL-A-HORN-STALL-STEP", "Horn-rib coupon, stall step: 51 N held 5 s, hole elongation and cracks", unit="mm", limit=("<=", 0.1), value="-",
+kit.claim("CL-A-HORN-STALL-STEP", "Horn-rib coupon, stall step: 56.9 N held 5 s, hole elongation and cracks", unit="mm", limit=("<=", 0.1), value="-",
           verifies=["A-P13"], parts=TEST_PARTS,
-          how="After the 36.8 N step, 51 N (the servo stall force, 0.397 N m / (8.5 mm x 0.916)) along the chord for 5 s. Value = hole elongation measured with a 1.2 mm pin gauge, pass <= 0.1 mm with no crack and set < 0.5 deg. Record what yields first. Supersedes CL-A-HORN-RIB-FOAM-STALL and CL-A-HORN-BEARING-STALL once run and passed; the 1.4375 scatter factor is not in the coupon (one coupon): run 3 coupons, lowest governs.")
+          how="After the 36.8 N step, 56.9 N (the servo stall force, 0.440 N m at 8 V / (8.5 mm x 0.910)) along the chord for 5 s. Value = hole elongation measured with a 1.2 mm pin gauge, pass <= 0.1 mm with no crack and set < 0.5 deg. Record what yields first. Supersedes CL-A-HORN-RIB-FOAM-STALL and CL-A-HORN-BEARING-STALL once run and passed; the 1.4375 scatter factor is not in the coupon (one coupon): run 3 coupons, lowest governs.")
 kit.claim("CL-A-ELEVON-TORSION-COUPON", "Elevon-section torsion coupon: torque held over the required 0.161 N m (2.156 x the 74.65 N mm outboard hinge moment at VD)", unit="-", limit=(">=", 1.0), value="-",
           verifies=["A-P13"], parts=["WNG-006-R", "WNG-006-L"],
           how="A tape-skinned elevon section about 160 mm long, root clamped, torque applied through the horn hole path (horn force x 9.155 mm) to 0.161 N m held 30 s. Value = held torque / 0.161 N m, pass >= 1.0 with no tape debond or crack and twist set < 0.5 deg at the trailing edge. Supersedes CL-A-ELEVON-TORSION-FOAM (foam only, tape skin not credited) once run and passed. If it fails: the spanwise CF tube (trade row J).")
-kit.claim("CL-A-HORN-STALL-BENCH", "Bench stall test on the built aircraft: 51 N for 5 s into the 21 deg stop, hole elongation", unit="mm", limit=("<=", 0.1), value="-",
+kit.claim("CL-A-HORN-STALL-BENCH", "Bench stall test on the built aircraft: 56.9 N for 5 s into the 21 deg stop, hole elongation", unit="mm", limit=("<=", 0.1), value="-",
           verifies=["A-P13"], parts=TEST_PARTS + ["MEC-001-R", "MEC-001-L"],
-          how="BUILD D5b: endpoints temporarily set past the stop, servo at 8 V driven into the +21 deg stop (smallest arm lever, 51 N) for 5 s, each elevon. Value = hole elongation (1.2 mm pin gauge), pass <= 0.1 mm with no crack in horn, rib, slot tape or stop, and trailing-edge set < 0.5 deg. Then the endpoints go back to +-20 deg.")
+          how="BUILD D5b: endpoints temporarily set past the stop, servo at 8 V driven into the +21 deg stop (smallest arm lever, 56.9 N) for 5 s, each elevon. Value = hole elongation (1.2 mm pin gauge), pass <= 0.1 mm with no crack in horn, rib, slot tape or stop, and trailing-edge set < 0.5 deg. Then the endpoints go back to +-20 deg.")
 
 stored("CL-A-LINKAGE-FREEPLAY", "Elevon linkage free play from the hole clearances and the Z-bend freedom (clevis cheek holes '-')", "P:linkage.free_play_deg", "deg",
        limit=("<=", "P:linkage.free_play_guide_deg"), verifies=["A-P13"], parts=["MEC-002-R", "MEC-002-L", "MEC-003-R", "MEC-003-L", "MEC-004-R", "MEC-004-L", "MEC-008-R", "MEC-008-L"],

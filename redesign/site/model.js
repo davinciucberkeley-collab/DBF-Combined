@@ -111,6 +111,7 @@ function massCG(data) {
   const subs = Object.keys(bySub).sort().map(s => ({ subsystem: s, mass_g: bySub[s],
     alloc_g: b.allocations_g ? b.allocations_g[s] ?? null : null }));
   return { total_g: m, count: flight.length, cg, limit_g: typeof b.limit_g === 'number' ? b.limit_g : null,
+    pred_g: typeof b.pred_g === 'number' ? b.pred_g : null, limit_label: b.limit_label || 'gate',
     cg_range: range, in_range: inRange, margin_m: margin, no_mass: noMass, no_cg: noCG, subsystems: subs };
 }
 

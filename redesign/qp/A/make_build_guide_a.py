@@ -8,6 +8,7 @@ cad/parts_links_a.py MAP + BOM-A.csv; the instructions, checks and EST times fro
 (render_build_a.py) reads the same a_build_steps.py, so guide and film follow one script.
 """
 import csv
+import json
 import os
 import re
 import sys
@@ -21,6 +22,7 @@ import a_assembly_plan as plan      # noqa: E402
 import a_build_steps as bs          # noqa: E402
 import a_model as m                 # noqa: E402
 import parts_links_a as pl          # noqa: E402
+import secure_a                     # noqa: E402  (F11: how each step's parts are secured, from the CAD interface edges)
 
 STAGES = pl.STAGES
 PLAN = {s[0]: s for s in plan.STEPS}
@@ -79,8 +81,10 @@ def main():
     order = [sid for _, ids in STAGES for sid in ids]
     assert sorted(order) == sorted(s[0] for s in plan.STEPS), 'stage list and plan differ'
     steps = {s['id']: s for s in bs.S}
+    global SECURE
+    SECURE = secure_a.compute()
     tot_min = sum(steps[i]['min'] for i in order)
-    placed_total = sum(m.PARTS[p]['mass_g'] for s in plan.STEPS for p in s[2])
+    placed_total = sum(m.PARTS[p]['mass_g'] for p in {p for s in plan.STEPS for p in s[2]})          # a part listed in a bench step and again in its dock step (B0 / B1, A2b-A5 / A2) counts once
     all_total = sum(p['mass_g'] for p in m.PARTS.values())
 
     A('# Concept A build guide (scaled quad tailsitter)')
@@ -147,12 +151,7 @@ def main():
     A('')
     A('Cut square: tape round the cut line, cut through the tape, sand the end flat. Wear a mask or cut wet.')
     A('')
-    A('### Print list (PETG, 0.2 mm layer, 0.4 mm nozzle EST)')
-    A('')
-    A('File names follow `<part id>.stl`. The STL files are exported from the CAD (`a_model.py`) into `redesign/qp/A/drawings/out/stl/` (38 files, each checked to be one piece; print list with piece counts in `redesign/qp/A/drawings/out/DRAWINGS-A.md`). Orientation and settings below are `EST` unless a repo file says so; print times are `EST` at %.0f-%.0f g/h (K09-L `team/G3/PRINT-LIST.md`, rows 8, 13, 18) and are machine time, not hands-on time.' % PRINT_G_PER_H)
-    A('')
-    A('| Part | Qty | Step | Mass each (g) | Print time (EST) | Note |')
-    A('|---|---|---|---|---|---|')
+    # X7: the print list is built first, so the intro counts and every row come from the same generated list
     pr = {}
     for sid in order:
         for pid in PLAN[sid][2]:
@@ -162,24 +161,59 @@ def main():
                 pr.setdefault(kk, []).append((pid, sid))
     notes = {
         'CGE-001': 'walls: 2.0 mm over the outer 12 mm of each arm socket (D-196), 1.2 mm bridge sleeve, 0.8 mm webs; orientation `-`',
-        'CGE-003': 'plate flat on the bed, shaft axis up (ARMS.md: layer plane = plate plane, EST); 4.8 mm lead hole, screw-head pockets (D-197)',
+        'CGE-003': 'sleeve (arm axis) vertical, motor plate standing as a wall (D-272, T115_cup_fea.md: interlayer 0.63 vs 1.06 plate-flat in the S2 strike); 4.8 mm lead hole, screw-head pockets (D-197)',
         'WNG-008': 'single 0.6 mm wall, vase mode (CAD note, EST)', 'AVN-008': '0.6 mm shell (EST)', 'HRN-003': '0.6 mm walls (EST)', 'HRN-004': '0.6 mm walls (EST)',
         'WNG-003': 'tube 9.8 mm outside, 4 mm bore, 20 mm long', 'WNG-004': 'as WNG-003', 'WNG-005': 'as WNG-003',
         'WNG-009': 'plus about 0.6 g silicone fluid each (R12)', 'WNG-010': 'rotor: slide fit in the 0.30 mm gap: test print',
         'AVN-010': '4 hex pockets 4.2 mm across for M2 thin nuts in the FC bosses; bosses 6 x 6 mm to the pad plane', 'CGE-008': '1.5 mm floor with ribs (EST)', 'GER-001': 'plate faces aft'}
+    LINKS = json.load(open(os.path.join(HERE, 'drawings', 'out', 'links.json'), encoding='utf-8'))
+    STL_DIR = os.path.join(HERE, 'drawings', 'out', 'stl')
+
+    def stl_cell(pid):
+        url = LINKS.get(pid, {}).get('stl_url')
+        if not url:
+            raise RuntimeError('print list: links.json has no stl_url for printed part %s' % pid)
+        name = url.rsplit('/', 1)[1]
+        if not os.path.isfile(os.path.join(STL_DIR, name)):
+            raise RuntimeError('print list: linked STL is missing: %s' % name)
+        return name, url
+
+    rows_pl = []
     tp = 0.0
     tm_lo = tm_hi = 0.0
+    used_names = set()
+    n_pieces = 0
     for k, lst in sorted(pr.items()):
         g = m.PARTS[lst[0][0]]['mass_g']
-        n = len(lst)
+        pids = sorted({p for p, _ in lst})
+        n = len(pids)
         t_lo, t_hi = g / PRINT_G_PER_H[1] * 60, g / PRINT_G_PER_H[0] * 60
         tm_lo += n * t_lo
         tm_hi += n * t_hi
         tp += n * g
-        A('| `%s` %s | %d | %s | %.1f | %s | %s |' % (k, NAME_OVR.get(k) or clean_name(m.PARTS[lst[0][0]]['name'])[:42], n, ', '.join(sorted({s for _, s in lst})), g,
-                                                     '%d-%d min' % (max(3, round(t_lo)), max(5, round(t_hi))), notes.get(k, '')))
+        n_pieces += n
+        cells = []
+        for p in pids:
+            name, url = stl_cell(p)
+            used_names.add(name)
+            cells.append('[%s](%s) ([view](%s))' % (name, url.replace('/blob/', '/raw/', 1), url))
+        rows_pl.append('| `%s` %s | %d | %s | %.1f | %s | %s | %s |' % (
+            k, NAME_OVR.get(k) or clean_name(m.PARTS[lst[0][0]]['name'])[:42], n, ', '.join(sorted({s for _, s in lst})), g,
+            '%d-%d min' % (max(3, round(t_lo)), max(5, round(t_hi))), '; '.join(cells), notes.get(k, '')))
+    if len(used_names) != n_pieces:
+        raise RuntimeError('print list: two printed parts share one STL file')
+    unlisted = sorted(f for f in os.listdir(STL_DIR) if f.lower().endswith('.stl') and f not in used_names)
+
+    A('### Print list (PETG, 0.2 mm layer, 0.4 mm nozzle EST)')
     A('')
-    A('Printed mass %.0f g in %d parts; machine time EST %.1f-%.1f h in total (a bed holds many small parts: print them in batches). The 1 kg PETG spool of BOM R03 holds about seven times this mass: there is room for reprints. (The elevon balance tabs, 0.5 g each pair, are CF-reinforced PETG strips cut by hand, not printed.)' % (tp, sum(len(v) for v in pr.values()), tm_lo / 60, tm_hi / 60))
+    A('File names follow `<part id>.stl`. The STL files are exported from the CAD (`a_model.py`) into `redesign/qp/A/drawings/out/stl/`: this list links %d files, one per printed piece, for %d part rows (the File column: download link, then the GitHub 3-D viewer). Files in that folder not in this list: %s. Piece counts per sheet are in `redesign/qp/A/drawings/out/DRAWINGS-A.md`. Orientation and settings below are `EST` unless a repo file says so; print times are `EST` at %.0f-%.0f g/h (K09-L `team/G3/PRINT-LIST.md`, rows 8, 13, 18) and are machine time, not hands-on time.' % (
+        n_pieces, len(pr), ', '.join('`%s`' % f for f in unlisted) or 'none', PRINT_G_PER_H[0], PRINT_G_PER_H[1]))
+    A('')
+    A('| Part | Qty | Step | Mass each (g) | Print time (EST) | STL file | Note |')
+    A('|---|---|---|---|---|---|---|')
+    out.extend(rows_pl)
+    A('')
+    A('Printed mass %.0f g in %d parts; machine time EST %.1f-%.1f h in total (a bed holds many small parts: print them in batches). The 1 kg PETG spool of BOM R03 holds about seven times this mass: there is room for reprints. (The elevon balance tabs, 0.5 g each pair, are CF-reinforced PETG strips cut by hand, not printed.)' % (tp, n_pieces, tm_lo / 60, tm_hi / 60))
     A('')
 
     # ------------------------------------------------------------------ 3 cure plan
@@ -257,6 +291,9 @@ def main():
                     A('- ' + x)
                 if pl_[4]:
                     A('- Motion (CAD, checked by `a_assembly.py`): along %s for %g mm.' % (tuple(int(v) for v in pl_[3]), pl_[4]))
+                A('')
+            if SECURE.get(sid):
+                A('**Secured by** (CAD interface edges, `cad/secure_a.py`): ' + secure_a.banner(SECURE[sid], st.get('cure', '')) + '.')
                 A('')
             if st['checks']:
                 A('**Checkpoint (do not go on until it passes):**')

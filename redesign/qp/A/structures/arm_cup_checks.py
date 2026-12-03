@@ -38,14 +38,14 @@ def mrow(item, load, stress_mpa, allow_mpa, note=""):
 
 
 # ---------------------------------------------------------------- geometry (m)  [wing.py L31-32, L575-584; propulsion.py L28-43]
-ARM_OD, ARM_ID, L_ARM = 0.012, 0.010, 0.246            # wing.py ARM_OD/ID; 12 x 10 tube, thrust lever 0.246 m (task / iter2_margins)
+ARM_OD, ARM_ID, L_ARM = 0.010, 0.008, 0.246            # T-115 / D-272: wing.py ARM_OD/ID; 10 x 8 tube (was 12 x 10), thrust lever 0.246 m (task / iter2_margins)
 # T-073 R3 (D-216 s4 R3, lightened cup) flags.  DEFAULT = the CAD of 2026-11-19 (output identical to the committed arm_cup_checks.md).
 #   --r3      T-070 spec as written: boss plate 5 mm only at the 4 screw bosses, 3 mm web elsewhere (incl. the two +y cantilever tabs), sleeve wall 3.5 -> 2.5 mm (OD 17.2) except at the screw-head pockets.
 #   --r3fix   same, but the +y cantilever region (y 3.5 .. 16.5) keeps the full 5 mm plate (what S2 needs); web 3 mm only outboard of the screw pattern / -y side.
 # Tab geometry of the 3 mm web is a T-073 ASSUMPTION (not drawn): two cantilever tabs 9 mm wide each at |z| 3.5 .. 12.5 reaching the +y bosses.
 R3 = "--r3" in sys.argv or "--r3fix" in sys.argv; R3FIX = "--r3fix" in sys.argv
 PLATE_T, PLATE_W = 0.005, 0.033                        # wing.py L575: prism x -0.012 .. -0.007, _rrect(0.0165, 0.0165, 0.006)
-SLV_RO, SLV_RI, SLV_Y0, SLV_Y1 = 0.0095, 0.006, -0.025, 0.0035
+SLV_RO, SLV_RI, SLV_Y0, SLV_Y1 = 0.0079, 0.0051, -0.025, 0.0035   # T-115: CAD wing.py CUP_RO 7.9 / bore 5.1 (10.2 mm) (was 9.5 / 6.0 in this file, 7.9 / 6.1 in the CAD)
 SLV_RO_POCKET = SLV_RO                                    # screw-head pocket region keeps the full wall in R3
 WEB_T, TAB_W_TOT = PLATE_T, None                          # web thickness (junction / S2 shear) and cantilever tab width (None = full net section)
 if R3:
@@ -100,7 +100,7 @@ P("")
 P("Reproduce: `python -I redesign/qp/A/structures/arm_cup_checks.py`. Limit loads x factors as `structures_a.py` (KF 1.725 on CF/metal, KP 2.156 on printed/bonded). Allowables are the repo's EST values (structures_a.py L16-20; coupons not yet run).")
 P("")
 P("## 0. Inputs")
-P(f"- Arm 12x10 CFRP: I {I_ARM*1e12:.0f} mm4, Z {Z_ARM*1e9:.1f} mm3, EI {EI_NOM:.1f} N m2 (E 70 GPa nom; kd 61 GPa gives {EI_KD:.1f}); lever to the motor axis {L_ARM*1e3:.0f} mm.")
+P(f"- Arm 10x8 CFRP: I {I_ARM*1e12:.0f} mm4, Z {Z_ARM*1e9:.1f} mm3, EI {EI_NOM:.1f} N m2 (E 70 GPa nom; kd 61 GPa gives {EI_KD:.1f}); lever to the motor axis {L_ARM*1e3:.0f} mm.")
 P(f"- Thrust at the 0.94 spin cap {T_CAP:.2f} N / shaft torque {Q_CAP*1e3:.0f} N mm (prop_a.py: APC 9x4.5MR PER3 table, {N_CAP:.0f} rpm, P = {tp(N_CAP)[1]:.0f} W, Q = P/omega); uncapped fault {T_UNC:.2f} N / {Q_UNC*1e3:.0f} N mm at {N_UNC:.0f} rpm (structures_a.py: the 0.153 N m value). Hover {T_HOV:.2f} N per motor (prop_a.py, 1.50 kg).")
 P(f"- 1P unbalance 1 g mm (iter3_run.md EST): force {U_UNB*(N_CAP*2*math.pi/60)**2:.2f} N at the cap rpm, {U_UNB*(7600*2*math.pi/60)**2:.2f} N at cruise 7,600 rpm.")
 P("- Cup (wing.py L575-584): plate 33 x 33 x 5 mm (corner R 6), 4 holes 2.9 mm on 19 x 16; arm sleeve OD 19.2 / ID 12.2 (0.1 mm epoxy gap, D-198) / 28.5 mm long (y -25 .. +3.5) + a 1.0 mm wall lead collar y 3.5 .. 8.8 and a 4.8 mm lead hole through the plate at y 5.5 mm (D-198; net plate section 30.3 x 5 mm at the sleeve end); 25 mm embed, epoxy. **There are no screw bosses and no nut: the screws are M2.5x8 SHCS with heads on the plate REAR face, threading 3 mm into the tapped aluminium motor base** (propulsion.py `_m25_screw`, E-PRP STACK eng 3.0). The motor is pulled away from the plate by thrust, so the head bears on the PETG (pull-through) and the thread is loaded in tension.")
@@ -117,7 +117,7 @@ mrow("Cup screw M2.5 tension (4 screws), thrust 8.8 N x2 prying + 1P", f"{T:.1f}
 mrow("Thread strip in tapped Al motor base, 3.0 mm engagement (2.0 min)", f"{P_op:.1f} N/screw", P_op * KF / (math.pi * 2.2e-3 * ENG_MIN * 0.5) / 1e6, AL_THREAD_TAU / 1e6, "base alloy and thread depth not published (EST); min engagement used")
 mrow("Head pull-through: PETG bearing under the 4.5 mm head (annulus 9.3 mm2)", f"{P_op:.1f} N/screw", P_op * KP / A_HEAD / 1e6, PETG_BEAR / 1e6, "no counterbore, no washer")
 A_PUNCH = math.pi * HEAD_D * PLATE_T
-mrow("Plate punching shear round the head (pi x 4.5 x 5 mm), cross-layer allowable", f"{P_op:.1f} N/screw", P_op * KP / A_PUNCH / 1e6, PETG_ILAY / 1e6, "printed with the shaft axis up: layer plane = plate plane (EST); worst case interlayer allowable used")
+mrow("Plate punching shear round the head (pi x 4.5 x 5 mm), cross-layer allowable", f"{P_op:.1f} N/screw", P_op * KP / A_PUNCH / 1e6, PETG_ILAY / 1e6, "printed sleeve-up (D-272); worst case interlayer allowable used, valid for any print orientation")
 # plate cantilever beyond the sleeve end (y +3.5 .. +9.5): two +y screws, 6 mm lever; section 33 x 5
 M_pl = 2 * P_op * (PAT_Y / 2 - SLV_Y1)
 LEAD_CHORD = 2 * (0.0024 ** 2 - (0.0055 - 0.0035) ** 2) ** 0.5       # D-198: 4.8 mm lead hole at y 5.5 mm; its chord at the sleeve end plane y 3.5 mm = 2.66 mm (wing.py PH_HOLE_R, PH_Y)
@@ -130,7 +130,7 @@ mrow("Hole bearing, motor torque 0.130 N m shared on 2 of 4 screws (hole 2.9 x 5
 tau_T = T * KP / (math.pi * ARM_OD * EMBED)            # transverse shear flux from the thrust (arm end load)
 pair_Q = (Q / 0.025)                                   # shaft torque is a bending moment on the arm axis; pair over the embed (structures iter2 convention)
 tau_Q = pair_Q * KP / (0.5 * math.pi * ARM_OD * EMBED)
-mrow("Cup-to-arm bond (25 mm embed, 12 mm tube), thrust shear + torque couple", f"{T:.1f} N, {Q*1e3:.0f} N mm", math.hypot(tau_T, tau_Q) / 1e6, BOND_TAU / 1e6, "end-loaded sleeve: no thrust couple (thrust line passes through the arm axis); allowable E-FIN-13 EST")
+mrow("Cup-to-arm bond (25 mm embed, 10 mm tube), thrust shear + torque couple", f"{T:.1f} N, {Q*1e3:.0f} N mm", math.hypot(tau_T, tau_Q) / 1e6, BOND_TAU / 1e6, "end-loaded sleeve: no thrust couple (thrust line passes through the arm axis); allowable E-FIN-13 EST")
 # sleeve wall at the mouth under the torque couple (6 mm patch)
 mrow("Sleeve wall hoop at the mouth, torque couple (%.1f mm wall, 6 mm bearing patch)" % ((SLV_RO - SLV_RI) * 1e3), f"{pair_Q:.0f} N", 2 * pair_Q * KP / (math.pi * 0.006) / (SLV_RO - SLV_RI) / 1e6, PETG_BEAR / 1e6, "same ring model as qp5_checks s2")
 # junction plate-sleeve crest
@@ -166,9 +166,9 @@ mrow("Strike S3: sleeve wall hoop at the mouth (couple 96 N, 6 mm patch)", f"{Q_
 mrow("Strike S2: plate-to-sleeve junction, in-plane shear into the crest (20 x %.0f mm)" % (WEB_T * 1e3), "30 N", F_STRIKE * KP / (0.020 * WEB_T) / 1e6, PETG_ILAY / 1e6, "")
 # arm root with blade offset
 M_arm_S3 = F_STRIKE * (L_ARM + R_B)
-mrow("Arm 12x10 root bending, strike force at the blade (lever 0.246 + 0.080 m)", f"{M_arm_S3:.1f} N m", M_arm_S3 * KF / Z_ARM / 1e6, CF_SIG / 1e6, "iter2_margins.md uses 7.4 N m (no blade offset): +1.41; this is the worse case")
+mrow("Arm 10x8 root bending, strike force at the blade (lever 0.246 + 0.080 m)", f"{M_arm_S3:.1f} N m", M_arm_S3 * KF / Z_ARM / 1e6, CF_SIG / 1e6, "iter2_margins.md uses 7.4 N m (no blade offset): +1.41; this is the worse case")
 M_arm_thr = T_CAP * L_ARM
-mrow("Arm 12x10 root bending, thrust at the cap, combined with torque (vector)", f"{math.hypot(M_arm_thr, Q):.2f} N m", math.hypot(M_arm_thr, Q) * KF / Z_ARM / 1e6, CF_SIG / 1e6, "iter2_margins.md 2.17 N m; adds the torque out of plane")
+mrow("Arm 10x8 root bending, thrust at the cap, combined with torque (vector)", f"{math.hypot(M_arm_thr, Q):.2f} N m", math.hypot(M_arm_thr, Q) * KF / Z_ARM / 1e6, CF_SIG / 1e6, "iter2_margins.md 2.17 N m; adds the torque out of plane")
 
 # ---------------------------------------------------------------- (c) tip-over / hard landing on the arm tips
 # Tip-over from the balance point about the narrow-axis foot line (landing_a.py: feet z +-0.18, CG 0.275 above feet, tip angle 33.2 deg)

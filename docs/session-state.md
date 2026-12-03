@@ -12,6 +12,80 @@ the ledger and the spec are.
 7. This file. 8. Active task + unfinished deps. 9. Compare plan vs requirements (`python -I tools/ledger_audit.py`).
 10. Note any lost/changed instruction under "Reconciliation" below. 11. Resume "Next action".
 
+## CHECKPOINT — 2026-12-03 (AM-107 E2 done, AM-109 cup FEA checked, AM-110 sims run, AM-108 film next; supersedes the checkpoints below)
+- Done: D-272 E2 + review M1-M4 fixes; 3-D gates PASS (collide_a, a_assembly 77/134, collide_glb_a) after the I2C corner relief and the E7 text fix; run_all fails 0 (STALL-PRED 17.99, VIB-FC 29.56); full sim round AR-020 (mechanism/out/D272_sims/REPORT.md): flight config (pack aft stop, CG 27.76) passes everything, forward pack fails (aft stop only, TEST-PLAN-O4B.md).
+- Ledger: fresh review (redesign/qp/A/mechanism/out/T114-116_review.md): T-115 and T-116 VERIFIED COMPLETE; T-114 BLOCKED (allowables EST until coupons TP-16/17 after Jacobs reopens); T-113 BLOCKED (DaVinci server); T-111 film. Commit 3310868a is local: push denied to Dalcouffe1 (403), Dillon to push.
+- Next action: commit + push redesign/v1 (as Dillon, no session-log), then `python -I tools/refresh.py --only film` (AM-108), frame-grab check, commit + push; fresh reviewer on T-114..T-116.
+- Open for Dillon (vetoable): pack moved 8 mm not 10 (10 hits the hub conduits); Sorbothane 30 duro, 4 inclined strips, not 50 duro on an X carrier. Explorer landing replays still on the T-098 1.881 kg basis.
+
+## CHECKPOINT — 2026-12-02 night (resumed AM-102 fix pass; supersedes the pause checkpoint below)
+Uncommitted, run_all 2026-12-02: only the 4 vibration claims FAIL (CL-A-VIB-IN-BAND, -FC, -GM, -GM-SHIFT; still on the old model values).
+Done: D-271 elevon (CHANGE-LOG; 35,000 cSt, preload strips removed, all elevon / servo / flutter claims pass); D-273 mass + cruise (CHANGE-LOG; cruise 218.2 s);
+card wording fix. DaVinci: CAD tree rebuilt in one commit (201): one root, 130 geometries; child counts still read 0 right after the commit (re-check).
+Vibration (T115_report.md "Stage 3-4"): C7b (arms 9x7, pack -10 mm, FC mount 30 Hz translation zeta 0.3 / rigid rotation) passes VIB-FC / GM / GM-SHIFT on
+all 72 cases but D-185 (a) fails 30 / 72; asked Dillon how to proceed (rule vs more iteration). Not run yet: CAD export / gates / refresh for D-271
+(MEC-009 cheeks unchecked in collide), mass roll-up (+11.5 g: CL-A-STALL-PRED ~0 % margin), fresh review, commit.
+
+## PAUSE CHECKPOINT — 2026-12-02 evening (AM-100..AM-105: fix the 13 failing claims as design flaws; Dillon paused the run; supersedes the checkpoints below)
+In force: AM-100 (film re-render not now), AM-101 (whole aircraft visible in DaVinci), AM-102 (failing claims are design flaws: fix them), AM-103 (mass is
+not a hard constraint if it flies; carry about 20 kg), AM-104 (subtract / modify before adding mass), AM-105 (no 3-min hover limit; must fly effectively).
+Ledger: T-114 elevon, T-115 vibration, T-116 mass + cruise (all IN PROGRESS). Nothing committed since 71d05f14; all edits below are uncommitted.
+Done (conductor, uncommitted):
+- D-273 mass (T-116): CL-A-MASS-PRED limit -> P:req.mass_carry_kg 20 kg (new param); CL-A-MASS-GATE-ROOM limit -> CL-A-WINDOW-MASS; CL-A-CUTS-REQUIRED
+  retired (claims_a1_flight.py, claims_a0_base.py test list, explain_a.py cards); gate TW / window / stall claims relabelled "1.47 kg reference mass
+  (former gate)"; A-P1 / A-D3 / A-D2 text (claims_a0_base.py REQS, REQUIREMENTS-A.md, MASS-GATE.md head note).
+- D-273 cruise (T-116): hover_s 180 -> 161.7 s re-derived from A.param QLAND descent (Q_WP_SPD_DN 1.2, Q_LAND_FINAL_SPD 0.3, 5 s landing detect;
+  qland-mode.html read 2026-12-02) in gen_params_a.py, MISSION.md s3 note, CRUISE-AVAIL how. Expected cruise about 218 s vs 201.6 (hover 301 W,
+  cruise 219.5 W from graph.json): NOT yet run. Pack upsize rejected (knowledge/pack-upsize-2026-12-02.md: no fitting pack within $7.81).
+- Card text: failing cards now say "limit is NOT met" (explain_a.py STATUS_FAIL_WORDS, render_readable_a.py).
+- Elevon design note redesign/qp/A/mechanism/out/T114_design.md (D-271: 2-ply 1080 glass elevon skin, horn rib straps, CF cheeks on the horn head,
+  #58 / 1.90 mm drilled holes; $0 stock); evidence knowledge/elevon-load-path-2026-12-02.md.
+Running at pause (asked to stop at a clean point and write reports):
+- T-114 builder (sonnet) implementing T114_design.md -> report redesign/qp/A/mechanism/out/T114_report.md (lists done / not done by brief step).
+- T-115 builder (sonnet) FE screen: subtract / modify candidates first (AM-104), then pack / hub mass; FC node s+0.075 -> T115_report.md + T115_data/.
+DaVinci (AM-101): cause found: tree childrenCount = children of the LAST commit touching a package, so earlier uploads are hidden. Fix
+tools/davinci_cad_rebuild_a.py (new ids salt cadgeo-r10/, all packages + whole aircraft + 129 parts, delete old tree, ONE commit). Runs 1-3 stopped
+safely before delete / commit (connection reset; WNG-002 200-but-missing; 503 PROJECT_NOT_READY). New packages and about 129 geometries already sit
+uncommitted on concept-a-snapshot-fc08af93. Resume: rerun the command in redesign/qp/A/mechanism/out/AM099_data (log davinci_cad_rebuild_fc08af93.log,
+args as in that folder's earlier runs) when DaVinci is healthy; check every package childrenCount = actual.
+T-114 builder stopped (report T114_report.md): steps 1, 2, 5 not done, step 4 partly done (electrical.py / wing.py edited, import check only). NEW ISSUE: with the 2-ply glass elevon (12.4 g EST) and the 10.0 g lead, elevon flutter FAILS (hot 50 C kd 27.0 / nom 28.5 m/s, half-filled damper 21.5-24.5 m/s vs 28.8 m/s; mechanism/out/T114_data/flutter_t114.md). Decide on resume (ladder): 1-ply skin plus a horn-station stop so stall torque skips the elevon, or more nose lead / balance, then re-run flutter before re-pointing the claims.
+T-115 builder stopped (report T115_report.md, data + resume commands T115_data/, s4): nominal screen, FC s+0.075, 50 rows: mass alone fails (pack +300 g: 102 Hz in band; hub +300 g: 332 Hz in band). Best subtract / rearrange C2 = arms 9x7 + pack -10 mm (-16.7 g) clears D-185, GM and the operating window, but the sweep is still 51.6 / 72.9 m/s2 vs 30. FC isolator 20 Hz zeta 0.3 fixes the sweep (4.9) but at zeta 0.1 GM drops to 1.0. Next: stage-3 screen C6 = C2 + isolator 20 Hz zeta 0.3 (st3.txt, registered), then the 72-case run; source an isolator with zeta >= 0.3 (EST now); arm 9x7 strength rows and tube price to check.
+Next on resume (in order): 1. read T114_report.md / T115_report.md, finish their open steps (vibration: pick the lowest-rung candidate that passes,
+CHANGE-LOG D-272, claims at the new design); 2. run_all + gates (tools/refresh.py --check first); 3. CHANGE-LOG D-271 / D-272 / D-273;
+4. fresh reviewer on the batch; 5. ledger T-114..T-116, status page, weekly card; 6. DaVinci rebuild; 7. commit (Dillon author) + push, PR #13.
+Flags for Dillon: sims stale (manual, ask first); Edge on port 9333.
+
+## CHECKPOINT - 2026-12-02 05:30 (AM-099 run; supersedes the checkpoints below)
+Done: full refresh (refresh_am099.log; status / bibliography / explorer re-run after transient Errno 22 file-write errors, stamps accepted), gates PASS
+(collide_a 596 bodies, a_assembly 77 / 129 / 0, collide_glb_a 129 + 45 strands), proofs 13 strict FAILs (unchanged list), drawings 67/67, film rendered
+04:49; pose audit 0 visibility problems (audit_film.py now knows bench scenes), FILM-CHECKS 0 wire errors, 4 size FAILs (B4, D5, D5b, E6); F1-F23 marked
+(F16, F20 PARTIAL); T-111 stays IN PROGRESS for the size rule. Next: commit + push + PR, DaVinci combined branch + verification push + read-back
+(T-113), status page, weekly card. Sims stale (+1.9 g, manual: ask Dillon).
+
+## CHECKPOINT — 2026-12-02 late (AM-099 "Do all of that": finish the AM-098 run; supersedes the checkpoints below)
+Done: D-269 / D-270 code, gates PASS (collide_a, a_assembly 77 / 129 / 0, collide_glb_a), drawings 67/67 in frame, Explorer X1-X9 DONE,
+ledger T-110..T-113. Running: full film render (refresh_film_am099.log), fresh reviewer (docs/audits/2026-12-02-review-AM098.md),
+DaVinci read-back of verify-a-78ecff17-8 (tree GET now 1.3 s). Next: frame checks per fixed step, mark F rows, fix review findings,
+commit + push + PR (merge only when Dillon asks), then DaVinci combined branch concept-a-snapshot-<sha> from the CAD snapshot
+(whole aircraft uploaded LAST, verify the CAD geometry children count), verification push onto it, status page, weekly card.
+
+## CHECKPOINT — 2026-12-02 (AM-098 run: all fixes + film rebuild; supersedes the checkpoints below)
+Progress (2026-12-01 23:30 local): D-269 docs + CHANGE-LOG D-269 / D-270 written, BOM docs $1,992.19; plan now 77 steps (A2b-A5 spar-plug bench run
+SPAR_BENCH, B0m, B1a/B1b, C2c, E3e/f/g, E3h, E6a); a_assembly / proxy_collide run SPAR_BENCH; renderer: bench scenes, constant-length feed (feed_state),
+straps threaded (F22), SECURED banner (cad/secure_a.py, F11), audit checks (audit_film.py --checks -> FILM-CHECKS.md); landing plot D-267
+(T109_data/land_t109_plot.py); builders running X2/X3, X4/X5, X7/X8/X9, DaVinci layer. Pending: gate_build re-run on the 77-step plan, film render,
+X1 structures <picture>, make_sims_view + explorer refresh, review, commit.
+Go-ahead given (AM-098). Work list, in order:
+1. D-269 pushrod (AM-097): CAD ROD_D 1.83 mm DuBro 2-56 + Kwik-Link (BOM M02 $3.78, total $1,992.19, margin $7.81), arm hole
+   1.95 mm, new beam-column check (linkage_loads_check rod_column, claim CL-A-ROD-COLUMN-STALL), elevon_dynamics 0.397 filter fixed,
+   51 N -> 56.5 N labels. Gates via `tools/refresh.py --only cad_mass gate_cad ... explorer` (log T109_data/refresh_d269.log).
+   Then CHANGE-LOG D-269, fresh reviewer, commit.
+2. Explorer fixes X1-X9: docs/audits/2026-12-02-explorer-fixes.md (builders by file set; do not run app.html generators in parallel).
+3. Film fixes F1-F23: docs/audits/2026-12-02-film-fixes.md (procedure / CAD changes F2, F5, F7, F15, F18 first, then renderer).
+4. Film render: `tools/refresh.py --only film` (~80 min), frame checks per fixed step.
+5. DaVinci verification layer: docs/integration/davinci-verification-plan.md.
+6. Full refresh, fresh review, commit / PR (merge only when Dillon asks).
+
 ## CHECKPOINT — 2026-12-02 early (Explorer refresh; supersedes the checkpoint below)
 Done on redesign/v1 (not merged to main yet, last main merge PR #10): Explorer part data rebuilt, structures callout, fonts, Back button,
 drawings with feature dimensions (49 drawings / 60 sheets, 7 obsolete removed), text pass (long prose 22,471 -> 5,299 chars, checker

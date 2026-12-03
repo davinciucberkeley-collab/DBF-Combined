@@ -14,8 +14,8 @@
 > below, could not be built new within $2,000 (cheapest workable build about $2,577) and is kept as the record. Concept A O4b:
 > 0.90 m wing, 4 x SunnySky X2216 V3 880KV motors on 4 x APC 9x4.5MR props, 4S 2,800 mAh pack, Kakute H743-Wing flight controller
 > 75 mm left of centre, glass wing skin; **1.918 kg predicted (`EST`, CAD basic 1,674.7 g)**, which misses the 1.47 kg weigh-in gate
-> (-30.5 %), so the physics checks govern; **BOM $1,997.94 of $2,000** (spend $1,650.99 + crash reserve $346.94, margin $2.06;
-> $2,088.84 if unverified prices run 30 % over, information only). Design, reports and status:
+> (-30.5 %), so the physics checks govern; **BOM $1,992.19 of $2,000** (spend $1,645.25 + crash reserve $346.94, margin $7.81, D-269;
+> $2,083.09 if unverified prices run 30 % over, information only). Design, reports and status:
 > [redesign/qp/README.md](redesign/qp/README.md). Decisions D-182 to D-264: [CHANGE-LOG.md](redesign/params/CHANGE-LOG.md).
 > **Status:** designed and checked on paper, in SITL and in the 3-D gates; nothing bought, built or flown. The strict proof build
 > (`python -I redesign/qp/A/proofs/run_all.py`, 2026-12-01) has 14 FAIL claims (mass gate and prediction, hover vibration in band,
@@ -153,7 +153,7 @@ python -I tools/refresh.py --list      # every target, its inputs' owner and tim
 
 As of 2026-11-30 (concept A, O4b; sources: `CLAUDE.md` status line, [`redesign/qp/A/bom_a.py`](redesign/qp/A/bom_a.py), `run_all.py`, [`docs/audits/2026-11-23-T099-final-design-audit.md`](docs/audits/2026-11-23-T099-final-design-audit.md)):
 
-- **Design:** 1.920 kg EST (CAD 1,676.1 g), X2216 motors, 4S 2,800 mAh, CG 22.82 mm as drawn (flown with the pack at the 29 mm aft stop, D-267: 26.87 mm), static margin about 9.9 % as drawn / 8.2 % as flown on NP 47 mm EST (D-265; was 6.31 % on the uncited 38.2 mm); cruise 18 m/s; BOM $1,997.94 of $2,000; Kakute H743-Wing kept (D-259); Lua spin cap dropped (D-256).
+- **Design:** 1.920 kg EST (CAD 1,676.1 g), X2216 motors, 4S 2,800 mAh, CG 22.82 mm as drawn (flown with the pack at the 29 mm aft stop, D-267: 26.87 mm), static margin about 9.9 % as drawn / 8.2 % as flown on NP 47 mm EST (D-265; was 6.31 % on the uncited 38.2 mm); cruise 18 m/s; BOM $1,992.19 of $2,000; Kakute H743-Wing kept (D-259); Lua spin cap dropped (D-256).
   Mass gate 1.47 kg missed; the physics checks govern (AM-011).
 - **Checks:** run_all 13 STRICT FAIL claims (the 12 of D-237, cruise time 193.7 s vs 201.6 s carried as flight test TP-20 (D-263)); elevon pitch use 0.58 vs 0.60 at the cited NP 47 mm (D-267);
   3-D gates on the CAD: collide_a 0 pairs above 0.05 mm, 0 open wire ends, a_assembly 67 steps with 129 of 129 parts placed (D-262).

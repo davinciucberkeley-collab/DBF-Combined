@@ -53,6 +53,7 @@ STATUS_WORDS = [
     ("VERIFIED", "A physical test has been run and passed. No claim has this status yet: nothing is built."),
     ("PROPOSED", "A value with a written basis but no calculation yet."),
 ]
+STATUS_FAIL_WORDS = "The limit is NOT met: the result is on the wrong side of its limit, so this is a failing check whatever the input status. Inputs marked ESTIMATE can move the number, but a fail is a fail until the design or a measured input changes it."  # AM-102: the UNVERIFIED wording said 'limit is met' on failing cards
 NUMBER_RULES = [
     "Results are shown to 5 significant figures and inputs as stored (up to 6), so a calculator should land on the last digit shown give or take 1.",
     "'Stored, not recomputed' means the number comes from a report written by a bigger analysis (finite-element run, simulation, CAD collision check). The card names that report and how to rerun it; this chain does not redo it.",
@@ -144,23 +145,17 @@ C("CL-A-MASS-PRED", "mass",
   "Adds up what the aircraft will really weigh (CAD mass plus growth plus build overrun) and checks it is under the 1.467 kg design target, so the thrust, stall and energy numbers all use a mass we can defend.",
   formula="m = basic x gf + over x gate", sym={**S_MASSG, "m": "predicted take-off mass"},
   steps=[("m", "basic*gf + over*gate", "kg", "predicted take-off mass")],
-  limit_why="1.467 kg is the design target (D-207). It sits 3 g under the 1.47 kg mass gate so that a small overrun is noticed before the gate is hit.",
-  real="Weigh-in test T-A-WEIGH: weigh the foam block, printed parts, epoxy joint and servo as they are built, then the whole aircraft with battery. As-built mass must be at most 1.47 kg. Use a kitchen scale good to 1 g.")
+  limit_why="Mass is not a design target (AM-103, D-273): the aircraft only has to fly at its real mass, which the flight checks test. This check keeps it under the about 20 kg the team can carry.",
+  real="Weigh-in test T-A-WEIGH: weigh the foam block, printed parts, epoxy joint and servo as they are built, then the whole aircraft with battery; the flight checks are re-run at the weighed mass. Use a kitchen scale good to 1 g.")
 C("CL-A-MASS-GATE-ROOM", "mass",
-  "Checks the same predicted mass against the hard gate: if the finished aircraft weighs more than 1.47 kg the team may not fly it without a further review.",
-  formula="m = basic x gf + over x gate  (same as the mass prediction), compared with the gate", sym={**S_MASSG, "m": "predicted take-off mass"},
-  steps=[("m", "basic*gf + over*gate", "kg", "predicted take-off mass")], limit_why="1.47 kg is the mass gate (D-190): above it the transition window and hover margin are no longer proven.",
-  real="Weigh-in (T-A-WEIGH). The margin to 1.47 kg is the room the team has for anything added later.")
+  "Checks the predicted mass against the heaviest mass the motors can still fly through a transition with the required +-5 % throttle window. Above that mass the aircraft cannot be flown safely.",
+  formula="m = basic x gf + over x gate  (same as the mass prediction), compared with the window mass", sym={**S_MASSG, "m": "predicted take-off mass"},
+  steps=[("m", "basic*gf + over*gate", "kg", "predicted take-off mass")], limit_why="The limit is CL-A-WINDOW-MASS, the largest mass with a +-5 % transition window on a sagged pack at the spin cap (AM-103, D-273; the old 1.47 kg gate is retired).",
+  real="Weigh-in (T-A-WEIGH), then the bench thrust test (M1) replaces the 0.93 derate in the window mass. The margin is the room the team has for anything added later.")
 C("CL-A-MASS-USER", "mass",
   "Checks the mass against the project's hard cap of 25 kg for a four-person-portable aircraft. This is a sanity check: the aircraft is about 17 times under it.",
   formula="m = basic x gf + over x gate, compared with 25 kg", sym={**S_MASSG, "m": "predicted take-off mass"},
   steps=[("m", "basic*gf + over*gate", "kg", "predicted take-off mass")], limit_why="25 kg (55 lb) is the user's portability cap in CLAUDE.md.", real="Any scale. The aircraft fits a bathroom scale.")
-C("CL-A-CUTS-REQUIRED", "mass",
-  "The mass target only works if estimated weight cuts (lighter foam, lighter printed parts) are really achieved. This finds how many grams of those cuts must be real, out of the 41.6 g the team is counting on.",
-  formula="X = cuts - (target - m) / gf x 1000", sym={"cuts": "grams of weight cuts the plan assumes (all estimates)", "target": "design target mass", "m": "predicted mass", "gf": S_MASSG["gf"], "X": "grams of cuts that must be real"},
-  steps=[("x_g", "cuts - (target - m)/gf*1000", "g", "cuts that must be real")],
-  limit_why="X may not exceed the cuts available: if it did, even all the cuts would not reach the target.",
-  real="Weigh the foam block, the printed parts and the epoxy joint (T-A-WEIGH): at least 27.2 g of the 41.6 g must be real.")
 C("CL-A-STRUCT-MASS", "mass",
   "Adds the structure groups (wing, fins, feet, hardware, cage) and checks the total against the 494 g ceiling set by the design board, so the structure does not eat the payload budget.",
   formula="structure = wing + fins + feet + hardware + cage", sym={"g": "list of group masses in grams: wing, fins, feet, hardware, cage"},
@@ -232,16 +227,16 @@ def ms(cid, why, ms_, **kw):
 MS_REAL = "Break a small test piece (coupon) on a test stand and use the measured strength instead of the estimated allowable; or load the built part with weights to the design load and check nothing yields."
 ms("CL-A-MS-SPAR", "The carbon spar is the beam that carries the lift of the whole wing to the fuselage. This checks it does not break at the highest expected load (3.4 g).", (118.0, 350.0, "MPa", "root bending 10.3 N m ult x fitting (5.99 N m limit unrelieved at 1.8796 kg, 3.4 g; AM-071)"), real=MS_REAL + " For the spar a three-point bend test of an off-cut tube is the cheapest check.")
 ms("CL-A-MS-BOND", "The fin node (carbon plates, bonds and straps) joins the fin rib to the wing centre. It is the weakest bonded joint in the landing load path (AM-071: the old printed rib saddle no longer exists).", (0.901, 1.0, "x capacity", "landing loads at pad zeta 0.05, x2.23; min RF 1.11 (N1-N6)"), real="Pull-test a glued sleeve on a spare tube (coupon) to find the real glue shear strength; the 2.0 MPa allowable is an estimate.")
-ms("CL-A-MS-ARM", "If a propeller strikes the ground the motor arm takes a sideways bend. This checks the arm tube survives a 30 N strike at its root.", (192.0, 350.0, "MPa", "9.8 N m root bending, 30 N strike at the blade (lever 0.326 m)"), real=MS_REAL + " Drop-test an arm at its root-to-motor lever; the 30 N strike force is an estimate.")
+ms("CL-A-MS-ARM", "If a propeller strikes the ground the motor arm takes a sideways bend. This checks the arm tube survives a 30 N strike at its root.", (291.06, 350.0, "MPa", "arm 10x8 (T-115), 9.8 N m root bending, 30 N strike at the blade (lever 0.326 m)"), real=MS_REAL + " Drop-test an arm at its root-to-motor lever; the 30 N strike force is an estimate.")
 ms("CL-A-MS-CUP-HEADPULL", "Each motor is held on a printed cup by four screws. In normal flight at the highest throttle, this checks the screw heads do not pull through the plastic.", (1.26, 20.0, "MPa", "8.8 N thrust and propeller shake, 5.5 N per screw"), real="Pull a screw through a printed PETG coupon with a spring scale; the 20 MPa bearing allowable is an estimate.")
-ms("CL-A-MS-CUP-STRIKE", "Same screws, now in a 30 N sideways prop strike. The strike levers the motor off its cup; this checks the screw heads hold.", (7.84, 20.0, "MPa", "strike 30 N at 35 mm above the base, 33.8 N per screw"), real="As above, load the cup sideways.")
-ms("CL-A-MS-CUP-PLATE", "The printed cup plate bends where it overhangs the arm sleeve during a strike; this checks the plate does not snap there.", (6.4, 9.5, "MPa", "plate cantilever past the sleeve end, strike"),
-   note="The stored value 0.49 comes from the param note (6.4 vs 9.5 MPa). The current arm_cup_checks.md table prints 6.92 MPa (MS +0.37) for the same row after a later edit, so the stored number is slightly out of date, in the optimistic direction. Reported, not changed.", real=MS_REAL)
+ms("CL-A-MS-CUP-STRIKE", "Same screws, now in a 30 N sideways prop strike. The strike levers the motor off its cup; this checks the screw heads hold.", (7.9, 20.0, "MPa", "strike 30 N at 35 mm above the base, 34.1 N per screw"), real="As above, load the cup sideways.")
+ms("CL-A-MS-CUP-PLATE", "The printed cup plate bends where it overhangs the arm sleeve during a strike; this checks the plate does not snap there.", (6.97, 9.5, "MPa", "plate cantilever past the sleeve end, strike"),
+   note="T-115: stored value and numbers updated to the arm_cup_checks.md re-run (6.97 MPa, MS +0.36).", real=MS_REAL)
 ms("CL-A-MS-CUP-HOLE", "If a prop blade jams, the motor torque loads the screw holes in the cup. This checks the plastic around the holes is not crushed.", (14.37, 20.0, "MPa", "2.4 N m blade-stop torque on two screws"), real="Torque test a printed cup coupon.")
-ms("CL-A-MS-CUP-BOND", "The cup is glued to the arm tube. This checks that glue under a strike torque plus motor torque.", (0.69, 2.0, "MPa", "1.41 N m strike torsion + 2.4 N m torque couple over 25 mm"), real="Pull and twist a bonded cup coupon.")
-ms("CL-A-MS-ARM-BLADE", "A worse version of the prop-strike case: the force acts at the blade, 80 mm further out, so the arm root bends more.", (192.07, 350.0, "MPa", "strike force 30 N x 0.326 m = 9.8 N m"), real=MS_REAL)
-ms("CL-A-MS-FATIGUE-HUBWALL", "Every spin-up pushes the arm sockets in the hub. This checks the printed wall survives 2000 spin-ups without cracking from repeated loading.", (4.6, 10.0, "MPa", "0 to cap thrust cycles, 2000 cycles, 87 N couple on a 6 mm patch"), real="Cycle a printed socket coupon 2000 times with a thrust-sized load.")
-ms("CL-A-MS-FATIGUE-ARM", "The propeller shakes the arm once per turn, millions of times. This checks the carbon tube survives those cycles.", (8.58, 140.0, "MPa", "bending amplitude 0.75 N m at 4.1e6 cycles"), real="Fatigue allowable 140 MPa is 0.40 x 350 MPa (estimated); a tap test and IMU vibration log in the first tethered hover (T-A-TETHER-VIBE) show the real shake.")
+ms("CL-A-MS-CUP-BOND", "The cup is glued to the arm tube. This checks that glue under a strike torque plus motor torque.", (0.94, 2.0, "MPa", "10 mm tube (T-115), 1.41 N m strike torsion + 2.4 N m torque couple over 25 mm"), real="Pull and twist a bonded cup coupon.")
+ms("CL-A-MS-ARM-BLADE", "A worse version of the prop-strike case: the force acts at the blade, 80 mm further out, so the arm root bends more.", (291.06, 350.0, "MPa", "arm 10x8 (T-115), strike force 30 N x 0.326 m = 9.8 N m"), real=MS_REAL)
+ms("CL-A-MS-FATIGUE-HUBWALL", "Every spin-up pushes the arm sockets in the hub. This checks the printed wall survives 2000 spin-ups without cracking from repeated loading.", (6.11, 10.0, "MPa", "0 to cap thrust cycles, 2000 cycles, 115 N couple on a 6 mm patch"), real="Cycle a printed socket coupon 2000 times with a thrust-sized load.")
+ms("CL-A-MS-FATIGUE-ARM", "The propeller shakes the arm once per turn, millions of times. This checks the carbon tube survives those cycles.", (14.18, 140.0, "MPa", "arm 10x8 (T-115), bending amplitude 0.82 N m at 4.1e6 cycles"), real="Fatigue allowable 140 MPa is 0.40 x 350 MPa (estimated); a tap test and IMU vibration log in the first tethered hover (T-A-TETHER-VIBE) show the real shake.")
 ms("CL-A-MS-RIB", "The fin rib carries the fin and foot loads into the wing centre. In a hard landing it bends and twists; this checks it.", (0.943, 1.0, "x capacity", "25x23 rib, landing loads at every pad zeta, x2.23; min RF 1.06 (R1, R2)"), real=MS_REAL)
 ms("CL-A-MS-FIN", "The aircraft stands on its fin tubes. This checks the fin tube against bending when landing or standing on one foot.", (114.5, 350.0, "MPa", "foot load 57 N x 0.1937 m = 11.0 N m (scaled from iteration 2, EST)"), real="Stand a built fin on a scale and press on it with the landing weight.")
 ms("CL-A-MS-PACK-CRASH", "In a hard landing at 12 g the battery (270 g) is the heaviest loose item. This checks the bridge tube and tray hold it so it cannot fly into the electronics.", (56.0, 350.0, "MPa", "16x14 bridge under pack + hub + tray at 12 g, 5.4 N m"), real="Drop test the built bridge and pack from a height giving 12 g on a foam pad.")
@@ -335,7 +330,7 @@ C("CL-A-CNBETA", "flight", "Does the aircraft point into the wind like a weather
   via="sitl/latdir_a.py on the SITL aero model (D-260)", formula="Cn_beta = (dN/dv) V / (q S b), fins + wing from the model, minus a propeller estimate", sym={"v": "Cn_beta, per radian"},
   limit_why="At least 0.03 per radian (A-P15).", real="First cruise sorties: the yaw wobble after a roll doublet (TP-19) shows the Dutch-roll period and damping.")
 C("CL-A-PITCH-USE", "flight", "During the pitch-over transition the elevons deflect part of their travel. This checks the use stays under 60 % of a 15 degree basis (9 degrees), leaving travel for roll and gusts. D-265 moved the neutral-point estimate aft (38.2 to 47 mm, cited propeller data), which raised the use to 0.71. D-267 brings it back: the battery slides 29 mm aft instead of 10 (flying CG 26.87 mm; strap channels cut in the foam core so the strap clears the leading edge), and the autopilot pitches over a little slower (10 instead of 12 deg/s) with a softer pitch-rate demand and less turn pitch-up. Worst transition case 0.58 (five runs), and the cruise gust plus roll reversal no longer reaches the 20 degree stop. Runs scatter by about 0.03 and the neutral point is an estimate, so first-flight logs decide it (TP-11).",
-  via="SITL transition runs T109W10_* (T-109)", formula="use = elevon pitch deflection / 15 degree basis (read from the simulation summary)", sym={"v": "elevon pitch use on the 15 degree basis"},
+  via="SITL transition runs t115_* (T-115 / D-272)", formula="use = elevon pitch deflection / 15 degree basis (read from the simulation summary)", sym={"v": "elevon pitch use on the 15 degree basis"},
   limit_why="At most 0.60 (SITL-FLIGHT.md line 25; D-245 supersedes the QP-4 board 20 degree basis).", real="Log elevon commands during the first transition.")
 C("CL-A-SERVO-FACTOR", "flight", "The elevon servo must be strong enough to hold the elevon against the airflow at top speed with a safety factor of 1.5 on top. This is the 25 C case.",
   formula="factor = servo torque / (load factor x (hinge moment + preload + damper at slew))", sym={"stall_72_nm": "servo stall torque at 8 V", "hinge_vd_nm": "aerodynamic hinge moment at VD", "preload_nm": "hinge friction preload", "damper_slew_nm": "damper drag while moving", "load_factor": "safety factor on load", "damper_slew_cold_nm": "damper drag when cold", "arm_mm": "servo arm length", "horn_mm": "elevon horn length"},
@@ -345,6 +340,18 @@ C("CL-A-SERVO-COLD", "flight", "The same servo check on a cold day (0 C), when t
   steps=[("f", "stall_72_nm/(load_factor*(hinge_vd_nm + preload_nm + damper_slew_cold_nm))*horn_mm/arm_mm", "-", "torque factor at 0 C")], limit_why="At least 1.5.", real="Elevon coupon E1 with the damper in a freezer (T-A-ELEVON-E1).")
 C("CL-A-SERVO-RATIO", "flight", "A looser reading of the same requirement: servo stall torque compared with the hinge moment alone.", formula="ratio = servo torque / hinge moment", sym={"stall_72_nm": "servo stall torque", "hinge_vd_nm": "hinge moment at VD"},
   steps=[("r", "stall_72_nm/hinge_vd_nm", "-", "ratio")], limit_why="At least 1.5 (A-P11 wording).", real="As the previous two.")
+# ---- elevon glass skin and horn strap (D-271, T-114)
+LSYM = {"stress": "design stress in the part under the design load (load x factor of safety)", "allow": "allowable stress, an estimate (no sourced value)"}
+C("CL-A-ELEVON-SKIN-HOLD", "struct", "Each elevon is wrapped in two layers of thin glass cloth, so it is a closed tube that carries the twist from the control horn. This checks the shear stress in that glass skin when the elevon holds the hinge moment at the dive speed, with a 2.156 safety factor on top.",
+  formula="shear stress = factor x T / (2 x A x t)", sym={"T": "twist torque on the elevon (the outboard share of the hinge moment)", "A": "enclosed area of the elevon section", "t": "skin thickness (2 layers x 0.05 mm)", "f": "load factor 2.156"} | {"allow": LSYM["allow"]},
+  limit_why="The glass-cloth shear strength of 25 MPa is an estimate: no source was found for this layup, so the horn coupon and the elevon torsion coupon decide it.",
+  real="E1 horn-rib coupon and elevon torsion coupon on the glass-skinned elevon (T-A-HORN-RIB).")
+C("CL-A-ELEVON-SKIN-STALL", "struct", "The same glass-skin shear check if the servo stalls against the stop: the whole stall torque goes into the outboard end of the elevon, with a 1.4375 factor.",
+  formula="shear stress = factor x (F_stall x horn radius) / (2 x A x t)", sym={"F": "servo stall force on the rod, 56.9 N", "R": "horn hole height above the hinge, 9.155 mm", "A": "enclosed area of the elevon section", "t": "skin thickness (2 layers x 0.05 mm)", "f": "load factor 1.4375"},
+  limit_why="Same estimated 25 MPa glass shear allowable as the hold case.", real="Coupon stall step (CL-A-HORN-STALL-STEP) and the bench stall test at BUILD D5b.")
+C("CL-A-HORN-STRAP-STALL", "struct", "The horn rib is held in the elevon by glass straps over its top and bottom edges. This checks the bond shear in those straps when the servo stalls, including the twisting effect of the horn hole sitting above the rib.",
+  formula="bond shear = factor x (F + F x h / L) / lap area", sym={"F": "servo stall force, 56.9 N", "h": "hole height above the rib mid-depth", "L": "rib length, 52.5 mm", "lap area": "2 laps x 8 mm x rib length x 2 edges", "f": "load factor 1.4375"},
+  limit_why="The epoxy-to-glass lap shear allowable of 5 MPa is an estimate; the coupon stall step decides it.", real="Coupon stall step and bench stall test; look for a white line along the straps afterwards.")
 
 # ---- aeroelastic
 C("CL-A-FLUTTER-LINE", "aeroelastic", "The speed every flutter, divergence and reversal result must beat: 1.2 times the design dive speed.", formula="line = factor x VD", sym={"k": "safety factor 1.2", "vd": "design dive speed"},
@@ -409,10 +416,12 @@ for cid, why, out in [("CL-A-SCHED-SLACK", "How many days of spare time are ther
 # ------------------------------------------------------------------ typeset equations (LaTeX; shown with KaTeX in the Explorer, as $$ blocks in READABLE.md)
 # Only the formula is typeset here; the plain-text `formula` above stays as the fallback.
 TEX = {
+    "CL-A-ELEVON-SKIN-HOLD": r"\tau = k\,\frac{T}{2\,A\,t}",
+    "CL-A-ELEVON-SKIN-STALL": r"\tau = k\,\frac{F_{\mathrm{stall}}\,R_{\mathrm{horn}}}{2\,A\,t}",
+    "CL-A-HORN-STRAP-STALL": r"\tau = k\,\frac{F\,(1 + h/L)}{2\cdot 2\cdot l_{\mathrm{lap}}\,L}",
     "CL-A-MASS-PRED": r"m = m_{\mathrm{basic}}\,g_f + f_{\mathrm{over}}\,m_{\mathrm{gate}}",
     "CL-A-MASS-GATE-ROOM": r"m = m_{\mathrm{basic}}\,g_f + f_{\mathrm{over}}\,m_{\mathrm{gate}}",
     "CL-A-MASS-USER": r"m = m_{\mathrm{basic}}\,g_f + f_{\mathrm{over}}\,m_{\mathrm{gate}}",
-    "CL-A-CUTS-REQUIRED": r"X = X_{\mathrm{cuts}} - \frac{m_{\mathrm{target}} - m}{g_f}\cdot 1000",
     "CL-A-STRUCT-MASS": r"m_{\mathrm{struct}} = m_{\mathrm{wing}} + m_{\mathrm{fins}} + m_{\mathrm{feet}} + m_{\mathrm{hw}} + m_{\mathrm{cage}}",
     "CL-A-CG": r"x_{CG} = \frac{\sum_i m_i\,x_i}{\sum_i m_i}",
     "CL-A-CG-HI": r"x_{CG} = \frac{\sum_i m_i\,x_i}{\sum_i m_i}",
@@ -447,6 +456,44 @@ TEX = {
     "CL-A-VIB-HIGH-LIMIT": r"f_{\mathrm{high}} = 1.2\, f_{2P,\max}",
     "CL-A-BOX-FIT": r"\rho = \max_i \frac{a_i}{b_i}",
 }
+# Typeset forms for the claims that state a formula in words only (X3, 2026-12-02). Presentation only: the
+# calculation itself is the one named on the card; where the repo does not write the closed form the equation
+# says so (f(...) = "computed in the named script"), so no formula is invented here.
+TEX.update({
+    "CL-A-WINDOW-MASS": r"m_{\max} = \frac{0.80\,T_{\mathrm{sag}}}{1.33\,\frac{1+w}{1-w}},\quad w = 5\,\%",
+    "CL-A-MOTOR-I": r"I_{\mathrm{ph}} = I(d = 0.90)",
+    "CL-A-YAW-Q": r"Q = Q_{\mathrm{motor}}(\pm 0.10\ \text{throttle})",
+    "CL-A-WIND-LEAN": r"\theta_{\mathrm{lean}} = \text{tilt angle held in a 5 m/s wind}",
+    "CL-A-WIND-OUTPUT": r"t_{\max} = \max_{\text{run}}\ \mathrm{duration}(\omega \ge 0.85)",
+    "CL-A-WIND-CAP": r"t_{\mathrm{cap}} = \sum_{\text{runs}} \mathrm{duration}(\omega = 0.90)",
+    "CL-A-CNBETA": r"C_{n\beta} = \frac{(\mathrm{d}N/\mathrm{d}v)\,V}{q\,S\,b} - C_{n\beta,\mathrm{prop}}",
+    "CL-A-TIPOVER": r"\theta_{\mathrm{tip}} = \arctan\frac{s/2}{h_{\mathrm{CG}}}",
+    "CL-A-ROLL-141": r"p_{\max} = \max_t\,|p(t)|",
+    "CL-A-ROLL-GATE": r"p_{\max} = \max_t\,|p(t)|",
+    "CL-A-PITCH-USE": r"\mathrm{use} = \frac{\max\,\delta_e}{15\ \mathrm{deg}}",
+    "CL-A-FLUTTER-ELEVON-NOM": r"V_{\mathrm{flutter}} = \min_{\text{corners}}\ \min_{K}\ V_{\mathrm{onset}}(K)",
+    "CL-A-FLUTTER-ELEVON-HOT": r"V_{\mathrm{flutter}} = \min_{\text{corners}}\ \min_{K}\ V_{\mathrm{onset}}(K)",
+    "CL-A-FLUTTER-ELEVON-COLD": r"V_{\mathrm{flutter}} = \min_{\text{corners}}\ \min_{K}\ V_{\mathrm{onset}}(K)",
+    "CL-A-FLUTTER-HALF": r"V_{\mathrm{flutter}}(c/2) = \min_{K}\ V_{\mathrm{onset}}(K)",
+    "CL-A-FLUTTER-WING": r"V_{\mathrm{flutter}} = \min\left(V_{\mathrm{base}},\ V_{\mathrm{fins off}}\right)",
+    "CL-A-DIVERGENCE": r"V_{\mathrm{div}} = f(GJ,\ e_{\mathrm{ac}})",
+    "CL-A-REVERSAL": r"V_{\mathrm{rev}} = f(GJ,\ \eta_{\delta})",
+    "CL-A-GUST-N": r"n = 1 + \frac{\Delta L_{\mathrm{gust}}}{W}",
+    "CL-A-LANDING-STROKE": r"s = \frac{E_{k}}{F_{\mathrm{crush}}},\quad E_{k} = \frac{m\,v^{2}}{2}",
+    "CL-A-VIB-LOW": r"f_{\mathrm{low}} = \max\{\,f_i : \kappa_i \ge 0.5,\ f_i < f_{\mathrm{band}}\,\}",
+    "CL-A-VIB-HIGH": r"f_{\mathrm{high}} = \min\{\,f_i : \kappa_i \ge 0.5,\ f_i > f_{\mathrm{band}}\,\}",
+    "CL-A-VIB-IN-BAND": r"N_{\mathrm{band}} = \#\{\text{corners with a strong mode in the band}\}",
+    "CL-A-VIB-FC": r"a_{\max} = \max_{\text{cases}}\ \sum_{\text{axes}} |a|",
+    "CL-A-VIB-GM": r"\mathrm{GM} = \min_{\text{axis, corner}}\ \mathrm{GM}",
+    "CL-A-VIB-GM-SHIFT": r"\mathrm{GM} = \min_{f_i \to f_i(1 \pm 0.20)}\ \mathrm{GM}",
+    "CL-A-COST-BUDGET": r"C_{+30\%} = \left(1.30\,G_{\mathrm{unv}} + G_{\mathrm{rest}}\right)(1+t) + S + F + R",
+    "CL-A-SCHED-SLACK": r"\mathrm{slack} = t_{\mathrm{deadline}} - t_{\mathrm{end}}(F06)",
+    "CL-A-SCHED-F01": r"\mathrm{slack} = t_{\mathrm{deadline}} - t_{\mathrm{end}}(F06)",
+    "CL-A-SCHED-F01-DATE": r"\mathrm{slack} = t_{\mathrm{deadline}} - t_{\mathrm{end}}(F06)",
+    "CL-A-SCHED-SENS": r"\mathrm{slack} = t_{\mathrm{deadline}} - t_{\mathrm{end}}(F06)",
+    "CL-A-PROP-RPM": r"\mathrm{rpm} = \mathrm{rpm}_{\mathrm{motor}}(d = 0.90)\text{with the other three at hover}",
+    "CL-A-ROD-COLUMN-STALL": r"\sigma = \frac{F}{A} + \frac{M_{\max}\,c}{I},\quad M_{\max} = \max_x \frac{F\,e\,\sin(k(L-x))}{\sin(kL)},\quad k = \sqrt{\frac{F}{E\,I}}",
+})
 _MS_TEX = r"\mathrm{MS} = \frac{\sigma_{\mathrm{allow}}}{\sigma_{\mathrm{design}}} - 1"
 for _k, _v in E.items():
     if "ms" in _v:

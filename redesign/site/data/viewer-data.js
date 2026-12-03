@@ -2,10 +2,10 @@
 window.VIEWER_DATA = {
  "schema": "dbf-viewer/1",
  "dataset": "concept-a",
- "generated": "2026-12-02 03:57 UTC",
+ "generated": "2026-12-03 20:56 UTC",
  "sources": {
-  "glb": "../../../../../AppData/Local/Temp/t109_glb",
-  "interfaces": "../../../../../AppData/Local/Temp/t109_merge/interfaces.json",
+  "glb": "redesign/.refresh_work/glb",
+  "interfaces": "redesign/.refresh_work/merge/interfaces.json",
   "proofs": "redesign/qp/A/proofs/out/graph.json",
   "budget": "redesign/qp/A/cad/model/mass_budget.json",
   "csv": [
@@ -14,9 +14,9 @@ window.VIEWER_DATA = {
  },
  "glb": {
   "file": "assembly.glb",
-  "bytes": 12455148,
+  "bytes": 12523628,
   "js_parts": 2,
-  "sha256": "9193851dc3b9dea08bf8773959886ab853700a6a11961d4e49a7c124e08ccba8"
+  "sha256": "8fab3317261cda069c382eee2797360a8b85eb064185dd7422d6c838a3f4213b"
  },
  "frame": "aircraft frame: metres, x aft, y right, z up. glTF (x, y, z) = aircraft (x, z, -y).",
  "parts": [
@@ -30,13 +30,13 @@ window.VIEWER_DATA = {
    "cg_xyz_m": [
     0.0475,
     -0.0726,
-    0.0181
+    0.0263
    ],
    "make_or_buy": "buy",
    "electrical": "bus",
    "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)",
    "in_model": true,
-   "vendor": "Bought: BOM V03 RMRC (hard-mounted 75 mm off the wing centre, left side (y -75 mm, T-092 / D-239)); fitted in build step E3 \"ESC, foam-tape pads (hard mount), FC on the pads, RX, GPS on their pads; airspeed board into its pocket in the left wing tip\", stage 9 (Avionics: pitot, R2 bosses, ESC, FC, leads)",
+   "vendor": "Bought: BOM V03 RMRC (hard-mounted 75 mm off the wing centre, left side (y -75 mm, T-092 / D-239)); fitted in build step E3e \"FC soft mount (T-115 / D-272 E): printed wedges on the four posts, the four inclined Sorbothane pads on the wedges, the carrier (nuts seated under its plate, wedges bonded under its arm tips) on the pads, the spacers and the FC\", stage 9 (Avionics: pitot, R2 bosses, ESC, FC, leads)",
    "vendor_url": "https://www.readymaderc.com/products/details/87185-holybro-kakute-h743-wing-flight-controller",
    "how_url": "assets/animation/build/a-stage-09.mp4",
    "unit_cost_usd": null,
@@ -53,21 +53,21 @@ window.VIEWER_DATA = {
    "mass_g": 4.6,
    "material": "PCB",
    "cg_xyz_m": [
-    0.1035,
-    -0.046,
-    0.0142
+    0.0965,
+    -0.075,
+    0.0143
    ],
    "make_or_buy": "buy",
    "electrical": "sink",
    "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)",
    "in_model": true,
-   "vendor": "Bought: BOM V02 RMRC; fitted in build step E3 \"ESC, foam-tape pads (hard mount), FC on the pads, RX, GPS on their pads; airspeed board into its pocket in the left wing tip\", stage 9 (Avionics: pitot, R2 bosses, ESC, FC, leads)",
+   "vendor": "Bought: BOM V02 RMRC; fitted in build step E3f \"RX and GPS on their bosses and pads\", stage 9 (Avionics: pitot, R2 bosses, ESC, FC, leads)",
    "vendor_url": "https://www.readymaderc.com/products/details/85670-radiomaster-rp3-expresslrs-2-4ghz-nano-receiver-v2",
    "how_url": "assets/animation/build/a-stage-09.mp4",
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 93",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 96",
    "spec": null
   },
   {
@@ -86,13 +86,13 @@ window.VIEWER_DATA = {
    "electrical": "sink",
    "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)",
    "in_model": true,
-   "vendor": "Bought: BOM V04 RMRC; fitted in build step E3 \"ESC, foam-tape pads (hard mount), FC on the pads, RX, GPS on their pads; airspeed board into its pocket in the left wing tip\", stage 9 (Avionics: pitot, R2 bosses, ESC, FC, leads)",
+   "vendor": "Bought: BOM V04 RMRC; fitted in build step E3f \"RX and GPS on their bosses and pads\", stage 9 (Avionics: pitot, R2 bosses, ESC, FC, leads)",
    "vendor_url": "https://www.readymaderc.com/products/details/86501-tbs-m10q-gps-receiver-with-glonass",
    "how_url": "assets/animation/build/a-stage-09.mp4",
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 94",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 97",
    "spec": null
   },
   {
@@ -111,13 +111,13 @@ window.VIEWER_DATA = {
    "electrical": "sink",
    "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)",
    "in_model": true,
-   "vendor": "Bought: BOM V05 RMRC; fitted in build step E3 \"ESC, foam-tape pads (hard mount), FC on the pads, RX, GPS on their pads; airspeed board into its pocket in the left wing tip\", stage 9 (Avionics: pitot, R2 bosses, ESC, FC, leads)",
+   "vendor": "Bought: BOM V05 RMRC; fitted in build step E3g \"Airspeed board into its pocket in the left wing tip (seated dry: lifted again for the pitot lines in E3d)\", stage 9 (Avionics: pitot, R2 bosses, ESC, FC, leads)",
    "vendor_url": "https://www.readymaderc.com/products/details/rmrc-digital-air-speed-sensor-pixhawk-ii-2",
    "how_url": "assets/animation/build/a-stage-09.mp4",
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 95",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 98",
    "spec": null
   },
   {
@@ -141,26 +141,26 @@ window.VIEWER_DATA = {
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 96",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 99",
    "spec": null
   },
   {
    "id": "AVN-007",
-   "name": "Foam-tape pads x4 (FC hard mount, 3.0 mm)",
+   "name": "Sorbothane 30 durometer pads x4 (T-115 / D-272 sub-decisions C, E: FC soft mount; replaces the foam-tape hard mount): 4.0 x 4.0 mm x 6.35 mm each (0.25 in sheet, cut into 4 mm square strips), compression axis inclined 35.26 deg above horizontal pointing toward the pad centroid; dynamic E 0.658 MPa at 40 Hz 15 % strain, G = E / 3 EST, tan delta 0.80 (Sorbothane Data Sheet 101 via knowledge/fc-soft-mount-2026-12-02.md); kc 1,741 / ks 301 N/m per pad EST (t115_mount12.py); density 1.3 g/cm3 EST; vendor part and price: BOM S1",
    "subsystem": "avionics",
    "status": "MODELLED",
-   "mass_g": 1.0,
-   "material": "VHB-class foam tape",
+   "mass_g": 0.528,
+   "material": "Sorbothane 30 (polyurethane)",
    "cg_xyz_m": [
-    0.047,
+    0.067,
     -0.075,
-    0.0154
+    0.0199
    ],
    "make_or_buy": "buy",
    "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)",
    "in_model": true,
-   "vendor": "Bought: BOM R05 Amazon (foam tape from the local fastener / tape line); fitted in build step E3 \"ESC, foam-tape pads (hard mount), FC on the pads, RX, GPS on their pads; airspeed board into its pocket in the left wing tip\", stage 9 (Avionics: pitot, R2 bosses, ESC, FC, leads)",
-   "vendor_url": null,
+   "vendor": "Bought: BOM S1 eBay (Sorbothane 30 duro 0.25 in sheet, cut into four 4 mm square strips x 6.35 mm, mounted inclined 35.26 deg (T-115 / D-272 C, E); the old foam-tape hard mount is A_FC_SOFT=0); fitted in build step E3e \"FC soft mount (T-115 / D-272 E): printed wedges on the four posts, the four inclined Sorbothane pads on the wedges, the carrier (nuts seated under its plate, wedges bonded under its arm tips) on the pads, the spacers and the FC\", stage 9 (Avionics: pitot, R2 bosses, ESC, FC, leads)",
+   "vendor_url": "https://www.ebay.com/itm/115047919336",
    "how_url": "assets/animation/build/a-stage-09.mp4",
    "unit_cost_usd": null,
    "qty": null,
@@ -173,23 +173,23 @@ window.VIEWER_DATA = {
    "name": "Bay cover (D-198, T-022 Q4): 0.6 mm printed PETG hood over the FC (T-092: now at y -75 under the FC annex, x 22.5-72.2, y -99 to -26.5), ESC and the phase-lead runs from the foam ditch to the ESC pads, with a low annex (RX hood) over the receiver enclosing the RX UART lead; bottom-open slots for the GPS lead, the battery tail and the two antennas",
    "subsystem": "avionics",
    "status": "MODELLED",
-   "mass_g": 14.61,
+   "mass_g": 18.27,
    "material": "PETG (printed)",
    "cg_xyz_m": [
-    0.0594,
-    -0.0312,
-    0.0295
+    0.064,
+    -0.0489,
+    0.0312
    ],
    "make_or_buy": "make",
    "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)",
    "in_model": true,
-   "vendor": "Made (printed PETG; includes the FC annex over y -26.5 to -99 mm (T-092 / D-239)) from BOM R03 Amazon; fitted in build step E7 \"Bay cover (with the T-092 FC annex over the FC at y -75 mm) lowered over the FC and ESC onto the skin (the GPS lead and the battery tail drop into the bottom-open slots, the two antennas into the slots of the RX hood aft wall; the RX UART and I2C leads and the phase bundles are already inside), foam tape + two ties\", stage 10 (Pack, XT90, strap, phase leads, bay cover)",
+   "vendor": "Made (printed PETG; includes the FC annex over y -26.5 to -99 mm (T-092 / D-239)) from BOM R03 Amazon; fitted in build step E7 \"Bay cover (with the T-092 FC annex over the FC at y -75 mm) lowered over the FC and ESC onto the skin (the GPS lead and the battery tail drop into the bottom-open slots, the two antennas into the slots of the annex aft wall at x 114.5 (D-272: the RX hood is deleted, the RX sits under the aft annex roof); the RX UART and I2C leads and the phase bundles are already inside), foam tape + two ties\", stage 10 (Pack, XT90, strap, phase leads, bay cover)",
    "vendor_url": "https://www.amazon.com/s?k=PETG+filament+1.75mm+1kg+black",
    "how_url": "assets/animation/build/a-stage-10.mp4",
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 99",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 102",
    "spec": null,
    "drawing_url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/drawings/out/AVN-008.pdf",
    "stl_url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/drawings/out/stl/AVN-008.stl"
@@ -215,7 +215,7 @@ window.VIEWER_DATA = {
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 98",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 101",
    "spec": null
   },
   {
@@ -239,7 +239,7 @@ window.VIEWER_DATA = {
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 97",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 100",
    "spec": null
   },
   {
@@ -247,17 +247,17 @@ window.VIEWER_DATA = {
    "name": "R2 mounting bosses (T-073 R2, T-077 p5): 4 FC bosses 6 x 6 mm on the 25 x 25 pattern with M2 hex-nut pockets, 4 ESC bosses 6 x 6 on the 20 x 20 pattern, 4 GPS corner pads 6 x 6 and 2 RX strip pads 5 x 11 mm (T-073 s.R2 Phase 2: GPS / RX pads), each up to the pad plane ZP (heights from the skin), bonded to the skin, printed PETG 6 x 6 x h (T-070); mass = drawn volume x T-067 basis",
    "subsystem": "avionics",
    "status": "MODELLED",
-   "mass_g": 1.63,
+   "mass_g": 1.27,
    "material": "PETG (printed)",
    "cg_xyz_m": [
-    0.0629,
-    -0.0187,
-    0.0125
+    0.0643,
+    -0.0304,
+    0.0122
    ],
    "make_or_buy": "make",
    "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)",
    "in_model": true,
-   "vendor": "Made (printed PETG bosses and pads (T-073 R2, T-077 p5)) from BOM R03 Amazon; fitted in build step E2 \"R2 bosses and pads on the skin with the four M2 thin nuts already seated in the FC boss hex pockets (no plate, T-073 R2)\", stage 9 (Avionics: pitot, R2 bosses, ESC, FC, leads)",
+   "vendor": "Made (printed PETG bosses and pads (T-073 R2, T-077 p5)) from BOM R03 Amazon; fitted in build step E2 \"R2 bosses and pads on the skin (the four FC posts carry no nuts now: the thin nuts sit under the FC carrier, T-115 / D-272; no plate, T-073 R2)\", stage 9 (Avionics: pitot, R2 bosses, ESC, FC, leads)",
    "vendor_url": "https://www.amazon.com/s?k=PETG+filament+1.75mm+1kg+black",
    "how_url": "assets/animation/build/a-stage-09.mp4",
    "unit_cost_usd": null,
@@ -266,7 +266,82 @@ window.VIEWER_DATA = {
    "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 90",
    "spec": null,
    "drawing_url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/drawings/out/AVN-010.pdf",
-   "stl_url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/drawings/out/stl/AVN-010.stl"
+   "stl_url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/drawings/out/stl/AVN-010-carriers.stl"
+  },
+  {
+   "id": "AVN-011",
+   "name": "FC carrier (T-115 / D-272 sub-decisions D, E): BOM T2 0.5 mm CF sheet, all parts cut from the same sheet: central 37 x 37 mm plate under the FC and four 12 mm arms to the pad tips (cap), each with a T-section web strip (6 mm deep, 0.5 mm, stops 3 mm before the tip) bonded on edge under the cap; 4 M2 holes 2.2 mm on the FC 25 x 25 pattern; first plate mode 381 Hz (E 50 GPa EST, t115_inc12.py); mass = (cap raster area 3076 mm2 + web side area 703 mm2) x 0.5 mm x 1.6 g/cm3",
+   "subsystem": "avionics",
+   "status": "MODELLED",
+   "mass_g": 3.02,
+   "material": "CFRP sheet",
+   "cg_xyz_m": [
+    0.0613,
+    -0.075,
+    0.0222
+   ],
+   "make_or_buy": "make",
+   "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)",
+   "in_model": true,
+   "vendor": "Made (FC carrier cut from the 0.5 mm T2 CF sheet: plate, four cap arms and four web strips (T-115 / D-272 D, E)) from BOM T2 Amazon; fitted in build step E3e \"FC soft mount (T-115 / D-272 E): printed wedges on the four posts, the four inclined Sorbothane pads on the wedges, the carrier (nuts seated under its plate, wedges bonded under its arm tips) on the pads, the spacers and the FC\", stage 9 (Avionics: pitot, R2 bosses, ESC, FC, leads)",
+   "vendor_url": "https://www.amazon.com/cncarbonfiber-200x300mm-Carbon-Laminate-Finish/dp/B07GCXX45Y",
+   "how_url": "assets/animation/build/a-stage-09.mp4",
+   "unit_cost_usd": null,
+   "qty": null,
+   "process": null,
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 93",
+   "spec": null,
+   "drawing_url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/drawings/out/AVN-011.pdf"
+  },
+  {
+   "id": "AVN-012",
+   "name": "M2 spacers x4 (T-115 / D-272): nylon, OD 4.0 x ID 2.2 x 2.0 mm between the carrier and the FC board (Stage 5: 2 mm standoff); dimensions EST, vendor part and price \"-\"",
+   "subsystem": "avionics",
+   "status": "MODELLED",
+   "mass_g": 0.08,
+   "material": "PA66 (nylon)",
+   "cg_xyz_m": [
+    0.047,
+    -0.075,
+    0.0241
+   ],
+   "make_or_buy": "buy",
+   "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)",
+   "in_model": true,
+   "vendor": "Bought: BOM S1 eBay (M2 nylon spacers 2 mm (T-115)); fitted in build step E3e \"FC soft mount (T-115 / D-272 E): printed wedges on the four posts, the four inclined Sorbothane pads on the wedges, the carrier (nuts seated under its plate, wedges bonded under its arm tips) on the pads, the spacers and the FC\", stage 9 (Avionics: pitot, R2 bosses, ESC, FC, leads)",
+   "vendor_url": "https://www.ebay.com/itm/115047919336",
+   "how_url": "assets/animation/build/a-stage-09.mp4",
+   "unit_cost_usd": null,
+   "qty": null,
+   "process": null,
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 95",
+   "spec": null
+  },
+  {
+   "id": "AVN-013",
+   "name": "Pad wedges x8 (T-115 / D-272 sub-decision E): printed PETG, four on the FC posts and four under the carrier arm tips, each a trapezoid prism 5.5 mm wide whose face (normal tilted 35.26 deg above horizontal) carries the pad end; mass = drawn volume x 1.27 g/cm3 (EST)",
+   "subsystem": "avionics",
+   "status": "MODELLED",
+   "mass_g": 0.35,
+   "material": "PETG (printed)",
+   "cg_xyz_m": [
+    0.067,
+    -0.075,
+    0.0193
+   ],
+   "make_or_buy": "make",
+   "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)",
+   "in_model": true,
+   "vendor": "Made (eight printed PETG pad wedges (T-115 / D-272 E)) from BOM R03 Amazon; fitted in build step E3e \"FC soft mount (T-115 / D-272 E): printed wedges on the four posts, the four inclined Sorbothane pads on the wedges, the carrier (nuts seated under its plate, wedges bonded under its arm tips) on the pads, the spacers and the FC\", stage 9 (Avionics: pitot, R2 bosses, ESC, FC, leads)",
+   "vendor_url": "https://www.amazon.com/s?k=PETG+filament+1.75mm+1kg+black",
+   "how_url": "assets/animation/build/a-stage-09.mp4",
+   "unit_cost_usd": null,
+   "qty": null,
+   "process": null,
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 94",
+   "spec": null,
+   "drawing_url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/drawings/out/AVN-013.pdf",
+   "stl_url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/drawings/out/stl/AVN-013.stl"
   },
   {
    "id": "CGE-001",
@@ -276,14 +351,14 @@ window.VIEWER_DATA = {
    "mass_g": 43.3,
    "material": "Al 6061-T6 (machined)",
    "cg_xyz_m": [
-    -0.071,
+    -0.07,
     0.0,
-    -0.0007
+    -0.0008
    ],
    "make_or_buy": "make",
    "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)",
    "in_model": true,
-   "vendor": "Made (machined 6061-T6 on the knee mill + Tormach (D-220..D-222; PLA print CGE-001.stl is the fit check only). Drawing bbox 59.5 x 107.8 x 49.3 mm from the T1 bar 2.00 x 2.50 in (50.8 x 63.5 mm; 0.89 mm over the hub thickness at minimum tolerance, T-087)) from BOM T1 Zoro; fitted in build step B0b \"Bench: the machined hub stands on the bench, aft face down\", stage 2 (Cage frame on the bench (D-202), centre node, motor leads threaded, motors, props, dock; then the spar and plugs)",
+   "vendor": "Made (machined 6061-T6 on the knee mill + Tormach (D-220..D-222; PLA print CGE-001.stl is the fit check only). Drawing bbox 59.5 x 107.8 x 49.3 mm from the T1 bar 2.00 x 2.50 in (50.8 x 63.5 mm; 0.89 mm over the hub thickness at minimum tolerance, T-087)) from BOM T1 Zoro; fitted in build step B0b \"Bench: the machined hub stands on the bench, aft face down\", stage 2 (Cage frame on the bench (D-202), motors on their mounts, leads threaded, props, dock; then the spar plugs on the bench and the spar)",
    "vendor_url": "https://www.zoro.com/zoro-select-flat-bar-stock-aluminum-25-in-over-w-61f2x25-12/i/G0529051/",
    "how_url": "assets/animation/build/a-stage-02.mp4",
    "unit_cost_usd": null,
@@ -295,20 +370,20 @@ window.VIEWER_DATA = {
   },
   {
    "id": "CGE-002-A",
-   "name": "Arm tube A 12x10 x 0.5525 m, ONE continuous tube from motor cup to motor cup through the hub (D-202; UR + LL)",
+   "name": "Arm tube A 10x8 x 0.5525 m, ONE continuous tube from motor cup to motor cup through the hub (D-202; UR + LL)",
    "subsystem": "cage",
    "status": "MODELLED",
-   "mass_g": 30.6,
+   "mass_g": 25.0,
    "material": "CFRP tube",
    "cg_xyz_m": [
     -0.0845,
-    -0.0,
-    -0.0
+    0.0,
+    0.0
    ],
    "make_or_buy": "make",
    "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)",
    "in_model": true,
-   "vendor": "Made (cut from the 12x10 tube) from BOM R08 RMRC; fitted in build step B0e \"Arm tube A slid through its sleeve and the centre block (from the LL side, along its axis)\", stage 2 (Cage frame on the bench (D-202), centre node, motor leads threaded, motors, props, dock; then the spar and plugs)",
+   "vendor": "Made (cut from the 12x10 tube) from BOM R08 RMRC; fitted in build step B0e \"Arm tube A slid through its sleeve and the centre block (from the LL side, along its axis)\", stage 2 (Cage frame on the bench (D-202), motors on their mounts, leads threaded, props, dock; then the spar plugs on the bench and the spar)",
    "vendor_url": "https://www.readymaderc.com/products/details/carbon-fiber-tube-12mm-x-10mm-1m-long",
    "how_url": "assets/animation/build/a-stage-02.mp4",
    "unit_cost_usd": null,
@@ -320,20 +395,20 @@ window.VIEWER_DATA = {
   },
   {
    "id": "CGE-002-B",
-   "name": "Arm tube B 12x10 x 0.5525 m, ONE continuous tube from motor cup to motor cup through the hub (D-202; LR + UL)",
+   "name": "Arm tube B 10x8 x 0.5525 m, ONE continuous tube from motor cup to motor cup through the hub (D-202; LR + UL)",
    "subsystem": "cage",
    "status": "MODELLED",
-   "mass_g": 30.6,
+   "mass_g": 25.0,
    "material": "CFRP tube",
    "cg_xyz_m": [
     -0.0715,
-    -0.0,
-    0.0
+    0.0,
+    -0.0
    ],
    "make_or_buy": "make",
    "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)",
    "in_model": true,
-   "vendor": "Made (cut from the 12x10 tube) from BOM R08 RMRC; fitted in build step B0c \"Arm tube B slid through its sleeve and the centre block (from the LL side, along its axis)\", stage 2 (Cage frame on the bench (D-202), centre node, motor leads threaded, motors, props, dock; then the spar and plugs)",
+   "vendor": "Made (cut from the 12x10 tube) from BOM R08 RMRC; fitted in build step B0c \"Arm tube B slid through its sleeve and the centre block (from the LL side, along its axis)\", stage 2 (Cage frame on the bench (D-202), motors on their mounts, leads threaded, props, dock; then the spar plugs on the bench and the spar)",
    "vendor_url": "https://www.readymaderc.com/products/details/carbon-fiber-tube-12mm-x-10mm-1m-long",
    "how_url": "assets/animation/build/a-stage-02.mp4",
    "unit_cost_usd": null,
@@ -348,17 +423,17 @@ window.VIEWER_DATA = {
    "name": "Motor cup (LL; QP-4 FIXES 5 -> 4 g, EST, +0.3 g lead collar and hole D-198)",
    "subsystem": "cage",
    "status": "MODELLED",
-   "mass_g": 8.96,
+   "mass_g": 10.48,
    "material": "PETG (printed)",
    "cg_xyz_m": [
-    -0.0906,
-    -0.2277,
-    -0.1581
+    -0.0897,
+    -0.2275,
+    -0.1576
    ],
    "make_or_buy": "make",
    "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)",
    "in_model": true,
-   "vendor": "Made (printed PETG) from BOM R03 Amazon; fitted in build step B0i2 \"Motor cup LL slid onto the tube A end\", stage 2 (Cage frame on the bench (D-202), centre node, motor leads threaded, motors, props, dock; then the spar and plugs)",
+   "vendor": "Made (printed PETG) from BOM R03 Amazon; fitted in build step B0i2 \"Motor cup LL slid onto the tube A end\", stage 2 (Cage frame on the bench (D-202), motors on their mounts, leads threaded, props, dock; then the spar plugs on the bench and the spar)",
    "vendor_url": "https://www.amazon.com/s?k=PETG+filament+1.75mm+1kg+black",
    "how_url": "assets/animation/build/a-stage-02.mp4",
    "unit_cost_usd": null,
@@ -374,17 +449,17 @@ window.VIEWER_DATA = {
    "name": "Motor cup (LR; QP-4 FIXES 5 -> 4 g, EST, +0.3 g lead collar and hole D-198)",
    "subsystem": "cage",
    "status": "MODELLED",
-   "mass_g": 8.96,
+   "mass_g": 10.48,
    "material": "PETG (printed)",
    "cg_xyz_m": [
-    -0.0776,
-    0.2298,
+    -0.0767,
+    0.2293,
     -0.155
    ],
    "make_or_buy": "make",
    "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)",
    "in_model": true,
-   "vendor": "Made (printed PETG) from BOM R03 Amazon; fitted in build step B0i3 \"Motor cup LR slid onto the tube B end\", stage 2 (Cage frame on the bench (D-202), centre node, motor leads threaded, motors, props, dock; then the spar and plugs)",
+   "vendor": "Made (printed PETG) from BOM R03 Amazon; fitted in build step B0i3 \"Motor cup LR slid onto the tube B end\", stage 2 (Cage frame on the bench (D-202), motors on their mounts, leads threaded, props, dock; then the spar plugs on the bench and the spar)",
    "vendor_url": "https://www.amazon.com/s?k=PETG+filament+1.75mm+1kg+black",
    "how_url": "assets/animation/build/a-stage-02.mp4",
    "unit_cost_usd": null,
@@ -400,17 +475,17 @@ window.VIEWER_DATA = {
    "name": "Motor cup (UL; QP-4 FIXES 5 -> 4 g, EST, +0.3 g lead collar and hole D-198)",
    "subsystem": "cage",
    "status": "MODELLED",
-   "mass_g": 8.96,
+   "mass_g": 10.48,
    "material": "PETG (printed)",
    "cg_xyz_m": [
-    -0.0776,
-    -0.2298,
+    -0.0767,
+    -0.2293,
     0.155
    ],
    "make_or_buy": "make",
    "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)",
    "in_model": true,
-   "vendor": "Made (printed PETG) from BOM R03 Amazon; fitted in build step B0i4 \"Motor cup UL slid onto the tube B end\", stage 2 (Cage frame on the bench (D-202), centre node, motor leads threaded, motors, props, dock; then the spar and plugs)",
+   "vendor": "Made (printed PETG) from BOM R03 Amazon; fitted in build step B0i4 \"Motor cup UL slid onto the tube B end\", stage 2 (Cage frame on the bench (D-202), motors on their mounts, leads threaded, props, dock; then the spar plugs on the bench and the spar)",
    "vendor_url": "https://www.amazon.com/s?k=PETG+filament+1.75mm+1kg+black",
    "how_url": "assets/animation/build/a-stage-02.mp4",
    "unit_cost_usd": null,
@@ -426,17 +501,17 @@ window.VIEWER_DATA = {
    "name": "Motor cup (UR; QP-4 FIXES 5 -> 4 g, EST, +0.3 g lead collar and hole D-198)",
    "subsystem": "cage",
    "status": "MODELLED",
-   "mass_g": 8.96,
+   "mass_g": 10.48,
    "material": "PETG (printed)",
    "cg_xyz_m": [
-    -0.0906,
-    0.2277,
-    0.1581
+    -0.0897,
+    0.2275,
+    0.1576
    ],
    "make_or_buy": "make",
    "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)",
    "in_model": true,
-   "vendor": "Made (printed PETG) from BOM R03 Amazon; fitted in build step B0i1 \"Motor cup UR slid onto the tube A end\", stage 2 (Cage frame on the bench (D-202), centre node, motor leads threaded, motors, props, dock; then the spar and plugs)",
+   "vendor": "Made (printed PETG) from BOM R03 Amazon; fitted in build step B0i1 \"Motor cup UR slid onto the tube A end\", stage 2 (Cage frame on the bench (D-202), motors on their mounts, leads threaded, props, dock; then the spar plugs on the bench and the spar)",
    "vendor_url": "https://www.amazon.com/s?k=PETG+filament+1.75mm+1kg+black",
    "how_url": "assets/animation/build/a-stage-02.mp4",
    "unit_cost_usd": null,
@@ -462,7 +537,7 @@ window.VIEWER_DATA = {
    "make_or_buy": "make",
    "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)",
    "in_model": true,
-   "vendor": "Made (cut from the 16x14 fin-tube offcut (D-206)) from BOM R02 RMRC; fitted in build step B0h \"Bridge tube pushed forward into the hub bore from aft, seated on the conical floor\", stage 2 (Cage frame on the bench (D-202), centre node, motor leads threaded, motors, props, dock; then the spar and plugs)",
+   "vendor": "Made (cut from the 16x14 fin-tube offcut (D-206)) from BOM R02 RMRC; fitted in build step B0h \"Bridge tube pushed forward into the hub bore from aft, seated on the conical floor\", stage 2 (Cage frame on the bench (D-202), motors on their mounts, leads threaded, props, dock; then the spar plugs on the bench and the spar)",
    "vendor_url": "https://www.readymaderc.com/products/details/86475-carbon-fiber-tube-16mm-x-14mm-1m-long",
    "how_url": "assets/animation/build/a-stage-02.mp4",
    "unit_cost_usd": null,
@@ -487,7 +562,7 @@ window.VIEWER_DATA = {
    "make_or_buy": "make",
    "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)",
    "in_model": true,
-   "vendor": "Made (cut from the R10 8x6 CF tube (T-077 p7, D-225 resize)) from BOM R10 RMRC; fitted in build step B0j2 \"Left strut pushed into its hub socket along its own axis\", stage 2 (Cage frame on the bench (D-202), centre node, motor leads threaded, motors, props, dock; then the spar and plugs)",
+   "vendor": "Made (cut from the R10 8x6 CF tube (T-077 p7, D-225 resize)) from BOM R10 RMRC; fitted in build step B0j2 \"Left strut pushed into its hub socket along its own axis\", stage 2 (Cage frame on the bench (D-202), motors on their mounts, leads threaded, props, dock; then the spar plugs on the bench and the spar)",
    "vendor_url": "https://www.readymaderc.com/collections/airplanes/build-and-repair-parts/carbon-fiber-strips-tubes-spars/carbon-fiber-tubes",
    "how_url": "assets/animation/build/a-stage-02.mp4",
    "unit_cost_usd": null,
@@ -512,7 +587,7 @@ window.VIEWER_DATA = {
    "make_or_buy": "make",
    "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)",
    "in_model": true,
-   "vendor": "Made (cut from the R10 8x6 CF tube (T-077 p7, D-225 resize)) from BOM R10 RMRC; fitted in build step B0j1 \"Right strut pushed into its hub socket along its own axis\", stage 2 (Cage frame on the bench (D-202), centre node, motor leads threaded, motors, props, dock; then the spar and plugs)",
+   "vendor": "Made (cut from the R10 8x6 CF tube (T-077 p7, D-225 resize)) from BOM R10 RMRC; fitted in build step B0j1 \"Right strut pushed into its hub socket along its own axis\", stage 2 (Cage frame on the bench (D-202), motors on their mounts, leads threaded, props, dock; then the spar plugs on the bench and the spar)",
    "vendor_url": "https://www.readymaderc.com/collections/airplanes/build-and-repair-parts/carbon-fiber-strips-tubes-spars/carbon-fiber-tubes",
    "how_url": "assets/animation/build/a-stage-02.mp4",
    "unit_cost_usd": null,
@@ -537,7 +612,7 @@ window.VIEWER_DATA = {
    "make_or_buy": "make",
    "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)",
    "in_model": true,
-   "vendor": "Made (machined 6061-T6 on the Tormach (T-077 p8, D-226 centre node; bar 1 x 4 x 12 in)) from BOM T11 Zoro; fitted in build step B1 \"Cage unit (hub, arms, cups, bridge with the machined centre node CGE-006 bonded on it, struts, strut clamps, motors, props) built on the bench, docked from below BEFORE the spar (T-077 p8, D-226: the centre node sleeve is a closed bore): sleeve, socket boss and end flanges rise into their open-below core channels, the flanges beside the centre bulkheads\", stage 2 (Cage frame on the bench (D-202), centre node, motor leads threaded, motors, props, dock; then the spar and plugs)",
+   "vendor": "Made (machined 6061-T6 on the Tormach (T-077 p8, D-226 centre node; bar 1 x 4 x 12 in)) from BOM T11 Zoro; fitted in build step B1 \"Cage unit (hub, arms, cups, bridge with the machined centre node CGE-006 bonded on it, struts, strut clamps, motors, props) built on the bench, docked from below BEFORE the spar (T-077 p8, D-226: the centre node sleeve is a closed bore): sleeve, socket boss and end flanges rise into their open-below core channels, the flanges beside the centre bulkheads\", stage 2 (Cage frame on the bench (D-202), motors on their mounts, leads threaded, props, dock; then the spar plugs on the bench and the spar)",
    "vendor_url": "https://www.zoro.com/zoro-select-flat-bar-stock-aluminum-4-in-over-w-61f1x4-12/i/G0792933/",
    "how_url": "assets/animation/build/a-stage-02.mp4",
    "unit_cost_usd": null,
@@ -562,7 +637,7 @@ window.VIEWER_DATA = {
    "make_or_buy": "make",
    "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)",
    "in_model": true,
-   "vendor": "Made (printed PETG) from BOM R03 Amazon; fitted in build step B1 \"Cage unit (hub, arms, cups, bridge with the machined centre node CGE-006 bonded on it, struts, strut clamps, motors, props) built on the bench, docked from below BEFORE the spar (T-077 p8, D-226: the centre node sleeve is a closed bore): sleeve, socket boss and end flanges rise into their open-below core channels, the flanges beside the centre bulkheads\", stage 2 (Cage frame on the bench (D-202), centre node, motor leads threaded, motors, props, dock; then the spar and plugs)",
+   "vendor": "Made (printed PETG) from BOM R03 Amazon; fitted in build step B1 \"Cage unit (hub, arms, cups, bridge with the machined centre node CGE-006 bonded on it, struts, strut clamps, motors, props) built on the bench, docked from below BEFORE the spar (T-077 p8, D-226: the centre node sleeve is a closed bore): sleeve, socket boss and end flanges rise into their open-below core channels, the flanges beside the centre bulkheads\", stage 2 (Cage frame on the bench (D-202), motors on their mounts, leads threaded, props, dock; then the spar plugs on the bench and the spar)",
    "vendor_url": "https://www.amazon.com/s?k=PETG+filament+1.75mm+1kg+black",
    "how_url": "assets/animation/build/a-stage-02.mp4",
    "unit_cost_usd": null,
@@ -588,7 +663,7 @@ window.VIEWER_DATA = {
    "make_or_buy": "make",
    "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)",
    "in_model": true,
-   "vendor": "Made (printed PETG) from BOM R03 Amazon; fitted in build step B1 \"Cage unit (hub, arms, cups, bridge with the machined centre node CGE-006 bonded on it, struts, strut clamps, motors, props) built on the bench, docked from below BEFORE the spar (T-077 p8, D-226: the centre node sleeve is a closed bore): sleeve, socket boss and end flanges rise into their open-below core channels, the flanges beside the centre bulkheads\", stage 2 (Cage frame on the bench (D-202), centre node, motor leads threaded, motors, props, dock; then the spar and plugs)",
+   "vendor": "Made (printed PETG) from BOM R03 Amazon; fitted in build step B1 \"Cage unit (hub, arms, cups, bridge with the machined centre node CGE-006 bonded on it, struts, strut clamps, motors, props) built on the bench, docked from below BEFORE the spar (T-077 p8, D-226: the centre node sleeve is a closed bore): sleeve, socket boss and end flanges rise into their open-below core channels, the flanges beside the centre bulkheads\", stage 2 (Cage frame on the bench (D-202), motors on their mounts, leads threaded, props, dock; then the spar plugs on the bench and the spar)",
    "vendor_url": "https://www.amazon.com/s?k=PETG+filament+1.75mm+1kg+black",
    "how_url": "assets/animation/build/a-stage-02.mp4",
    "unit_cost_usd": null,
@@ -607,9 +682,9 @@ window.VIEWER_DATA = {
    "mass_g": 13.3,
    "material": "PETG (printed)",
    "cg_xyz_m": [
-    -0.0287,
-    -0.0,
-    0.0117
+    -0.0202,
+    0.0,
+    0.0115
    ],
    "make_or_buy": "make",
    "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)",
@@ -627,10 +702,10 @@ window.VIEWER_DATA = {
   },
   {
    "id": "CGE-009-LL",
-   "name": "Doubler 14x12 x 36 mm (LL), carbon tube sleeve bonded over the arm tube at s 11..47 mm 15 mm past the sleeve end, outer 5 mm tapered (D-202, D-222 P1); mass = revolved volume x 1.6 g/cm3 (STRUCTURES CF basis)",
+   "name": "Doubler 12x10 x 36 mm (LL), carbon tube sleeve (R08 offcut, T-115) bonded over the arm tube at s 11..47 mm 15 mm past the sleeve end, outer 5 mm tapered (D-202, D-222 P1); mass = revolved volume x 1.6 g/cm3 (STRUCTURES CF basis)",
    "subsystem": "cage",
    "status": "MODELLED",
-   "mass_g": 2.01,
+   "mass_g": 1.71,
    "material": "CFRP tube",
    "cg_xyz_m": [
     -0.0845,
@@ -640,8 +715,8 @@ window.VIEWER_DATA = {
    "make_or_buy": "make",
    "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)",
    "in_model": true,
-   "vendor": "Made (cut from the 14x12 tube) from BOM R09 RMRC; fitted in build step B0g2 \"Doubler LL slid over the tube A end (LL side) into the sleeve counterbore\", stage 2 (Cage frame on the bench (D-202), centre node, motor leads threaded, motors, props, dock; then the spar and plugs)",
-   "vendor_url": "https://www.readymaderc.com/products/details/carbon-fiber-tube-14mm-x-12mm-1m-long",
+   "vendor": "Made (cut from the 12x10 tube (T-115: the offcut of the second R08 tube)) from BOM R08 RMRC; fitted in build step B0g2 \"Doubler LL slid over the tube A end (LL side) into the sleeve counterbore\", stage 2 (Cage frame on the bench (D-202), motors on their mounts, leads threaded, props, dock; then the spar plugs on the bench and the spar)",
+   "vendor_url": "https://www.readymaderc.com/products/details/carbon-fiber-tube-12mm-x-10mm-1m-long",
    "how_url": "assets/animation/build/a-stage-02.mp4",
    "unit_cost_usd": null,
    "qty": null,
@@ -652,10 +727,10 @@ window.VIEWER_DATA = {
   },
   {
    "id": "CGE-009-LR",
-   "name": "Doubler 14x12 x 36 mm (LR), carbon tube sleeve bonded over the arm tube at s 11..47 mm 15 mm past the sleeve end, outer 5 mm tapered (D-202, D-222 P1); mass = revolved volume x 1.6 g/cm3 (STRUCTURES CF basis)",
+   "name": "Doubler 12x10 x 36 mm (LR), carbon tube sleeve (R08 offcut, T-115) bonded over the arm tube at s 11..47 mm 15 mm past the sleeve end, outer 5 mm tapered (D-202, D-222 P1); mass = revolved volume x 1.6 g/cm3 (STRUCTURES CF basis)",
    "subsystem": "cage",
    "status": "MODELLED",
-   "mass_g": 2.01,
+   "mass_g": 1.71,
    "material": "CFRP tube",
    "cg_xyz_m": [
     -0.0715,
@@ -665,8 +740,8 @@ window.VIEWER_DATA = {
    "make_or_buy": "make",
    "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)",
    "in_model": true,
-   "vendor": "Made (cut from the 14x12 tube) from BOM R09 RMRC; fitted in build step B0g3 \"Doubler LR slid over the tube B end (LR side) into the sleeve counterbore\", stage 2 (Cage frame on the bench (D-202), centre node, motor leads threaded, motors, props, dock; then the spar and plugs)",
-   "vendor_url": "https://www.readymaderc.com/products/details/carbon-fiber-tube-14mm-x-12mm-1m-long",
+   "vendor": "Made (cut from the 12x10 tube (T-115: the offcut of the second R08 tube)) from BOM R08 RMRC; fitted in build step B0g3 \"Doubler LR slid over the tube B end (LR side) into the sleeve counterbore\", stage 2 (Cage frame on the bench (D-202), motors on their mounts, leads threaded, props, dock; then the spar plugs on the bench and the spar)",
+   "vendor_url": "https://www.readymaderc.com/products/details/carbon-fiber-tube-12mm-x-10mm-1m-long",
    "how_url": "assets/animation/build/a-stage-02.mp4",
    "unit_cost_usd": null,
    "qty": null,
@@ -677,10 +752,10 @@ window.VIEWER_DATA = {
   },
   {
    "id": "CGE-009-UL",
-   "name": "Doubler 14x12 x 36 mm (UL), carbon tube sleeve bonded over the arm tube at s 11..47 mm 15 mm past the sleeve end, outer 5 mm tapered (D-202, D-222 P1); mass = revolved volume x 1.6 g/cm3 (STRUCTURES CF basis)",
+   "name": "Doubler 12x10 x 36 mm (UL), carbon tube sleeve (R08 offcut, T-115) bonded over the arm tube at s 11..47 mm 15 mm past the sleeve end, outer 5 mm tapered (D-202, D-222 P1); mass = revolved volume x 1.6 g/cm3 (STRUCTURES CF basis)",
    "subsystem": "cage",
    "status": "MODELLED",
-   "mass_g": 2.01,
+   "mass_g": 1.71,
    "material": "CFRP tube",
    "cg_xyz_m": [
     -0.0715,
@@ -690,8 +765,8 @@ window.VIEWER_DATA = {
    "make_or_buy": "make",
    "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)",
    "in_model": true,
-   "vendor": "Made (cut from the 14x12 tube) from BOM R09 RMRC; fitted in build step B0g4 \"Doubler UL slid over the tube B end (UL side) into the sleeve counterbore\", stage 2 (Cage frame on the bench (D-202), centre node, motor leads threaded, motors, props, dock; then the spar and plugs)",
-   "vendor_url": "https://www.readymaderc.com/products/details/carbon-fiber-tube-14mm-x-12mm-1m-long",
+   "vendor": "Made (cut from the 12x10 tube (T-115: the offcut of the second R08 tube)) from BOM R08 RMRC; fitted in build step B0g4 \"Doubler UL slid over the tube B end (UL side) into the sleeve counterbore\", stage 2 (Cage frame on the bench (D-202), motors on their mounts, leads threaded, props, dock; then the spar plugs on the bench and the spar)",
+   "vendor_url": "https://www.readymaderc.com/products/details/carbon-fiber-tube-12mm-x-10mm-1m-long",
    "how_url": "assets/animation/build/a-stage-02.mp4",
    "unit_cost_usd": null,
    "qty": null,
@@ -702,10 +777,10 @@ window.VIEWER_DATA = {
   },
   {
    "id": "CGE-009-UR",
-   "name": "Doubler 14x12 x 36 mm (UR), carbon tube sleeve bonded over the arm tube at s 11..47 mm 15 mm past the sleeve end, outer 5 mm tapered (D-202, D-222 P1); mass = revolved volume x 1.6 g/cm3 (STRUCTURES CF basis)",
+   "name": "Doubler 12x10 x 36 mm (UR), carbon tube sleeve (R08 offcut, T-115) bonded over the arm tube at s 11..47 mm 15 mm past the sleeve end, outer 5 mm tapered (D-202, D-222 P1); mass = revolved volume x 1.6 g/cm3 (STRUCTURES CF basis)",
    "subsystem": "cage",
    "status": "MODELLED",
-   "mass_g": 2.01,
+   "mass_g": 1.71,
    "material": "CFRP tube",
    "cg_xyz_m": [
     -0.0845,
@@ -715,8 +790,8 @@ window.VIEWER_DATA = {
    "make_or_buy": "make",
    "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)",
    "in_model": true,
-   "vendor": "Made (cut from the 14x12 tube) from BOM R09 RMRC; fitted in build step B0g1 \"Doubler UR slid over the tube A end (UR side) into the sleeve counterbore\", stage 2 (Cage frame on the bench (D-202), centre node, motor leads threaded, motors, props, dock; then the spar and plugs)",
-   "vendor_url": "https://www.readymaderc.com/products/details/carbon-fiber-tube-14mm-x-12mm-1m-long",
+   "vendor": "Made (cut from the 12x10 tube (T-115: the offcut of the second R08 tube)) from BOM R08 RMRC; fitted in build step B0g1 \"Doubler UR slid over the tube A end (UR side) into the sleeve counterbore\", stage 2 (Cage frame on the bench (D-202), motors on their mounts, leads threaded, props, dock; then the spar plugs on the bench and the spar)",
+   "vendor_url": "https://www.readymaderc.com/products/details/carbon-fiber-tube-12mm-x-10mm-1m-long",
    "how_url": "assets/animation/build/a-stage-02.mp4",
    "unit_cost_usd": null,
    "qty": null,
@@ -727,20 +802,20 @@ window.VIEWER_DATA = {
   },
   {
    "id": "CGE-010-C",
-   "name": "Crossing pin 3 mm carbon rod x 39 mm through both arm tubes and the hub block (D-202)",
+   "name": "Crossing pin 3 mm carbon rod x 38 mm through both arm tubes and the hub block (D-202)",
    "subsystem": "cage",
    "status": "MODELLED",
-   "mass_g": 0.44,
+   "mass_g": 0.42,
    "material": "CFRP rod",
    "cg_xyz_m": [
-    -0.0733,
+    -0.0728,
     0.0,
     0.0
    ],
    "make_or_buy": "make",
    "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)",
    "in_model": true,
-   "vendor": "Made (cut from the 3 mm carbon rod (price not found)) from BOM R14 RMRC; fitted in build step B0f \"The crossing pin and the two tube A pins (UR, LL) pushed in along x from the nose side\", stage 2 (Cage frame on the bench (D-202), centre node, motor leads threaded, motors, props, dock; then the spar and plugs)",
+   "vendor": "Made (cut from the 3 mm carbon rod (price not found)) from BOM R14 RMRC; fitted in build step B0f \"The crossing pin and the two tube A pins (UR, LL) pushed in along x from the nose side\", stage 2 (Cage frame on the bench (D-202), motors on their mounts, leads threaded, props, dock; then the spar plugs on the bench and the spar)",
    "vendor_url": "https://www.readymaderc.com/collections/hardware/build-hardware/carbon-fiber-strips-tubes-spars/carbon-fiber-tubes",
    "how_url": "assets/animation/build/a-stage-02.mp4",
    "unit_cost_usd": null,
@@ -752,10 +827,10 @@ window.VIEWER_DATA = {
   },
   {
    "id": "CGE-010-LL",
-   "name": "Pin 3 mm carbon rod x 15 mm (LL) through the arm tube and its sleeve at s -8 mm (D-202)",
+   "name": "Pin 3 mm carbon rod x 13 mm (LL) through the arm tube and its sleeve at s -8 mm (D-202)",
    "subsystem": "cage",
    "status": "MODELLED",
-   "mass_g": 0.17,
+   "mass_g": 0.15,
    "material": "CFRP rod",
    "cg_xyz_m": [
     -0.085,
@@ -765,7 +840,7 @@ window.VIEWER_DATA = {
    "make_or_buy": "make",
    "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)",
    "in_model": true,
-   "vendor": "Made (cut from the 3 mm carbon rod (price not found)) from BOM R14 RMRC; fitted in build step B0f \"The crossing pin and the two tube A pins (UR, LL) pushed in along x from the nose side\", stage 2 (Cage frame on the bench (D-202), centre node, motor leads threaded, motors, props, dock; then the spar and plugs)",
+   "vendor": "Made (cut from the 3 mm carbon rod (price not found)) from BOM R14 RMRC; fitted in build step B0f \"The crossing pin and the two tube A pins (UR, LL) pushed in along x from the nose side\", stage 2 (Cage frame on the bench (D-202), motors on their mounts, leads threaded, props, dock; then the spar plugs on the bench and the spar)",
    "vendor_url": "https://www.readymaderc.com/collections/hardware/build-hardware/carbon-fiber-strips-tubes-spars/carbon-fiber-tubes",
    "how_url": "assets/animation/build/a-stage-02.mp4",
    "unit_cost_usd": null,
@@ -777,10 +852,10 @@ window.VIEWER_DATA = {
   },
   {
    "id": "CGE-010-LR",
-   "name": "Pin 3 mm carbon rod x 15 mm (LR) through the arm tube and its sleeve at s +8 mm (D-202)",
+   "name": "Pin 3 mm carbon rod x 13 mm (LR) through the arm tube and its sleeve at s +8 mm (D-202)",
    "subsystem": "cage",
    "status": "MODELLED",
-   "mass_g": 0.16,
+   "mass_g": 0.14,
    "material": "CFRP rod",
    "cg_xyz_m": [
     -0.0718,
@@ -790,7 +865,7 @@ window.VIEWER_DATA = {
    "make_or_buy": "make",
    "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)",
    "in_model": true,
-   "vendor": "Made (cut from the 3 mm carbon rod (price not found)) from BOM R14 RMRC; fitted in build step B0d \"Two 3 mm pins (LR, UL) pushed in along x from the nose side through the block access holes, the sleeve and tube B\", stage 2 (Cage frame on the bench (D-202), centre node, motor leads threaded, motors, props, dock; then the spar and plugs)",
+   "vendor": "Made (cut from the 3 mm carbon rod (price not found)) from BOM R14 RMRC; fitted in build step B0d \"Two 3 mm pins (LR, UL) pushed in along x from the nose side through the block access holes, the sleeve and tube B\", stage 2 (Cage frame on the bench (D-202), motors on their mounts, leads threaded, props, dock; then the spar plugs on the bench and the spar)",
    "vendor_url": "https://www.readymaderc.com/collections/hardware/build-hardware/carbon-fiber-strips-tubes-spars/carbon-fiber-tubes",
    "how_url": "assets/animation/build/a-stage-02.mp4",
    "unit_cost_usd": null,
@@ -802,10 +877,10 @@ window.VIEWER_DATA = {
   },
   {
    "id": "CGE-010-UL",
-   "name": "Pin 3 mm carbon rod x 15 mm (UL) through the arm tube and its sleeve at s -8 mm (D-202)",
+   "name": "Pin 3 mm carbon rod x 13 mm (UL) through the arm tube and its sleeve at s -8 mm (D-202)",
    "subsystem": "cage",
    "status": "MODELLED",
-   "mass_g": 0.16,
+   "mass_g": 0.14,
    "material": "CFRP rod",
    "cg_xyz_m": [
     -0.0718,
@@ -815,7 +890,7 @@ window.VIEWER_DATA = {
    "make_or_buy": "make",
    "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)",
    "in_model": true,
-   "vendor": "Made (cut from the 3 mm carbon rod (price not found)) from BOM R14 RMRC; fitted in build step B0d \"Two 3 mm pins (LR, UL) pushed in along x from the nose side through the block access holes, the sleeve and tube B\", stage 2 (Cage frame on the bench (D-202), centre node, motor leads threaded, motors, props, dock; then the spar and plugs)",
+   "vendor": "Made (cut from the 3 mm carbon rod (price not found)) from BOM R14 RMRC; fitted in build step B0d \"Two 3 mm pins (LR, UL) pushed in along x from the nose side through the block access holes, the sleeve and tube B\", stage 2 (Cage frame on the bench (D-202), motors on their mounts, leads threaded, props, dock; then the spar plugs on the bench and the spar)",
    "vendor_url": "https://www.readymaderc.com/collections/hardware/build-hardware/carbon-fiber-strips-tubes-spars/carbon-fiber-tubes",
    "how_url": "assets/animation/build/a-stage-02.mp4",
    "unit_cost_usd": null,
@@ -827,10 +902,10 @@ window.VIEWER_DATA = {
   },
   {
    "id": "CGE-010-UR",
-   "name": "Pin 3 mm carbon rod x 15 mm (UR) through the arm tube and its sleeve at s +8 mm (D-202)",
+   "name": "Pin 3 mm carbon rod x 13 mm (UR) through the arm tube and its sleeve at s +8 mm (D-202)",
    "subsystem": "cage",
    "status": "MODELLED",
-   "mass_g": 0.17,
+   "mass_g": 0.15,
    "material": "CFRP rod",
    "cg_xyz_m": [
     -0.085,
@@ -840,7 +915,7 @@ window.VIEWER_DATA = {
    "make_or_buy": "make",
    "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)",
    "in_model": true,
-   "vendor": "Made (cut from the 3 mm carbon rod (price not found)) from BOM R14 RMRC; fitted in build step B0f \"The crossing pin and the two tube A pins (UR, LL) pushed in along x from the nose side\", stage 2 (Cage frame on the bench (D-202), centre node, motor leads threaded, motors, props, dock; then the spar and plugs)",
+   "vendor": "Made (cut from the 3 mm carbon rod (price not found)) from BOM R14 RMRC; fitted in build step B0f \"The crossing pin and the two tube A pins (UR, LL) pushed in along x from the nose side\", stage 2 (Cage frame on the bench (D-202), motors on their mounts, leads threaded, props, dock; then the spar plugs on the bench and the spar)",
    "vendor_url": "https://www.readymaderc.com/collections/hardware/build-hardware/carbon-fiber-strips-tubes-spars/carbon-fiber-tubes",
    "how_url": "assets/animation/build/a-stage-02.mp4",
    "unit_cost_usd": null,
@@ -1271,7 +1346,7 @@ window.VIEWER_DATA = {
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 128",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 133",
    "spec": null,
    "drawing_url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/drawings/out/GER-001.pdf",
    "stl_url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/drawings/out/stl/GER-001-LL.stl"
@@ -1297,7 +1372,7 @@ window.VIEWER_DATA = {
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 126",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 131",
    "spec": null,
    "drawing_url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/drawings/out/GER-001.pdf",
    "stl_url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/drawings/out/stl/GER-001-LR.stl"
@@ -1323,7 +1398,7 @@ window.VIEWER_DATA = {
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 124",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 129",
    "spec": null,
    "drawing_url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/drawings/out/GER-001.pdf",
    "stl_url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/drawings/out/stl/GER-001-UL.stl"
@@ -1349,7 +1424,7 @@ window.VIEWER_DATA = {
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 122",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 127",
    "spec": null,
    "drawing_url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/drawings/out/GER-001.pdf",
    "stl_url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/drawings/out/stl/GER-001-UR.stl"
@@ -1375,7 +1450,7 @@ window.VIEWER_DATA = {
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 129",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 134",
    "spec": null,
    "drawing_url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/drawings/out/GER-002.pdf"
   },
@@ -1400,7 +1475,7 @@ window.VIEWER_DATA = {
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 127",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 132",
    "spec": null,
    "drawing_url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/drawings/out/GER-002.pdf"
   },
@@ -1425,7 +1500,7 @@ window.VIEWER_DATA = {
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 125",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 130",
    "spec": null,
    "drawing_url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/drawings/out/GER-002.pdf"
   },
@@ -1450,7 +1525,7 @@ window.VIEWER_DATA = {
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 123",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 128",
    "spec": null,
    "drawing_url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/drawings/out/GER-002.pdf"
   },
@@ -1459,7 +1534,7 @@ window.VIEWER_DATA = {
    "name": "Hardware: screws, nuts, epoxy fillets, paint (MASS-GATE 40 g less rib saddles) - lumped, less modelled sets",
    "subsystem": "assembly",
    "status": "MODELLED",
-   "mass_g": 27.77,
+   "mass_g": 27.87,
    "material": "steel / epoxy",
    "cg_xyz_m": [
     0.1,
@@ -1477,7 +1552,7 @@ window.VIEWER_DATA = {
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 132",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 137",
    "spec": null
   },
   {
@@ -1485,7 +1560,7 @@ window.VIEWER_DATA = {
    "name": "Harness remainder, bottom-up (D-198): phase-lead extensions, splices, ESC ribbon, sensor leads, servo ties, sleeves / ties / tape / solder - lumped",
    "subsystem": "harness",
    "status": "MODELLED",
-   "mass_g": 87.8,
+   "mass_g": 88.2,
    "material": "copper / silicone",
    "cg_xyz_m": [
     0.03,
@@ -1503,7 +1578,7 @@ window.VIEWER_DATA = {
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 131",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 136",
    "spec": null
   },
   {
@@ -1529,7 +1604,7 @@ window.VIEWER_DATA = {
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 130",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 135",
    "spec": null
   },
   {
@@ -1553,7 +1628,7 @@ window.VIEWER_DATA = {
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 117",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 122",
    "spec": null,
    "drawing_url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/drawings/out/HRN-003.pdf",
    "stl_url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/drawings/out/stl/HRN-003-L.stl"
@@ -1579,7 +1654,7 @@ window.VIEWER_DATA = {
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 116",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 121",
    "spec": null,
    "drawing_url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/drawings/out/HRN-003.pdf",
    "stl_url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/drawings/out/stl/HRN-003-R.stl"
@@ -1605,7 +1680,7 @@ window.VIEWER_DATA = {
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 121",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 126",
    "spec": null,
    "drawing_url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/drawings/out/HRN-004-LL.pdf",
    "stl_url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/drawings/out/stl/HRN-004-LL.stl"
@@ -1631,7 +1706,7 @@ window.VIEWER_DATA = {
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 120",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 125",
    "spec": null,
    "drawing_url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/drawings/out/HRN-004-LR.pdf",
    "stl_url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/drawings/out/stl/HRN-004-LR.stl"
@@ -1657,7 +1732,7 @@ window.VIEWER_DATA = {
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 119",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 124",
    "spec": null,
    "drawing_url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/drawings/out/HRN-004-UL.pdf",
    "stl_url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/drawings/out/stl/HRN-004-UL.stl"
@@ -1683,7 +1758,7 @@ window.VIEWER_DATA = {
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 118",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 123",
    "spec": null,
    "drawing_url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/drawings/out/HRN-004-UR.pdf",
    "stl_url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/drawings/out/stl/HRN-004-UR.stl"
@@ -1693,12 +1768,12 @@ window.VIEWER_DATA = {
    "name": "FC mounting screws: 4 x M2 pan screw (stock, length per hole 8-10 mm, T-077 p5)",
    "subsystem": "avionics",
    "status": "MODELLED",
-   "mass_g": 1.18,
+   "mass_g": 1.08,
    "material": "A2 stainless",
    "cg_xyz_m": [
-    0.0459,
+    0.047,
     -0.075,
-    0.0167
+    0.0253
    ],
    "make_or_buy": "buy",
    "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)",
@@ -1709,7 +1784,7 @@ window.VIEWER_DATA = {
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 100",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 103",
    "spec": null
   },
   {
@@ -1722,7 +1797,7 @@ window.VIEWER_DATA = {
    "cg_xyz_m": [
     0.1405,
     -0.2,
-    0.009
+    0.0096
    ],
    "make_or_buy": "buy",
    "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)",
@@ -1733,7 +1808,7 @@ window.VIEWER_DATA = {
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 115",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 120",
    "spec": null
   },
   {
@@ -1746,7 +1821,7 @@ window.VIEWER_DATA = {
    "cg_xyz_m": [
     0.1405,
     0.2,
-    0.009
+    0.0096
    ],
    "make_or_buy": "buy",
    "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)",
@@ -1757,7 +1832,7 @@ window.VIEWER_DATA = {
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 108",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 112",
    "spec": null
   },
   {
@@ -1770,18 +1845,18 @@ window.VIEWER_DATA = {
    "cg_xyz_m": [
     0.047,
     -0.075,
-    0.0121
+    0.022
    ],
    "make_or_buy": "buy",
    "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)",
    "in_model": true,
-   "vendor": "Bought: BOM R05 Amazon (stock screws / nuts, local); fitted in build step E2 \"R2 bosses and pads on the skin with the four M2 thin nuts already seated in the FC boss hex pockets (no plate, T-073 R2)\", stage 9 (Avionics: pitot, R2 bosses, ESC, FC, leads)",
+   "vendor": "Bought: BOM R05 Amazon (stock screws / nuts, local); fitted in build step E3e \"FC soft mount (T-115 / D-272 E): printed wedges on the four posts, the four inclined Sorbothane pads on the wedges, the carrier (nuts seated under its plate, wedges bonded under its arm tips) on the pads, the spacers and the FC\", stage 9 (Avionics: pitot, R2 bosses, ESC, FC, leads)",
    "vendor_url": null,
    "how_url": "assets/animation/build/a-stage-09.mp4",
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 101",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 104",
    "spec": null
   },
   {
@@ -1806,7 +1881,7 @@ window.VIEWER_DATA = {
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 109",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 113",
    "spec": null
   },
   {
@@ -1831,7 +1906,7 @@ window.VIEWER_DATA = {
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 102",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 105",
    "spec": null
   },
   {
@@ -1843,7 +1918,7 @@ window.VIEWER_DATA = {
    "material": "nylon",
    "cg_xyz_m": [
     0.1405,
-    -0.1974,
+    -0.1975,
     0.0077
    ],
    "make_or_buy": "buy",
@@ -1855,7 +1930,7 @@ window.VIEWER_DATA = {
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 110",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 114",
    "spec": null
   },
   {
@@ -1867,7 +1942,7 @@ window.VIEWER_DATA = {
    "material": "nylon",
    "cg_xyz_m": [
     0.1405,
-    0.1974,
+    0.1975,
     0.0077
    ],
    "make_or_buy": "buy",
@@ -1879,112 +1954,112 @@ window.VIEWER_DATA = {
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 103",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 106",
    "spec": null
   },
   {
    "id": "MEC-003-L",
-   "name": "Pushrod 1.2 mm with Z-bend and clevis (L)",
+   "name": "Pushrod DuBro 2-56 rod 1.83 mm with Z-bend and spring-steel Kwik-Link clevis (L, D-269; link 1 g per DuBro #109 page, rod 45 mm x 1.83 mm steel 0.94 g, CALC; link dimensions not published: clevis drawn EST)",
    "subsystem": "mechanisms",
    "status": "MODELLED",
-   "mass_g": 0.97,
+   "mass_g": 1.94,
    "material": "steel",
    "cg_xyz_m": [
-    0.1688,
+    0.1639,
     -0.1915,
-    0.0094
+    0.0097
    ],
    "make_or_buy": "buy",
    "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)",
    "in_model": true,
    "vendor": "Bought: BOM M02 RMRC; fitted in build step D4 \"Pushrods into arm hole (Z-bend) and over the horn blade (clevis cheeks straddle it; pin follows in D5)\", stage 8 (Servos, pushrods, horns, lead threading)",
-   "vendor_url": "https://www.readymaderc.com/products/details/rmrc-10pc-pushrod-linkage-set-control-horn",
+   "vendor_url": "https://www.readymaderc.com/products/details/dubro-kwik-link-on-12-2-56-rod-1-pkg-",
    "how_url": "assets/animation/build/a-stage-08.mp4",
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 111",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 115",
    "spec": null
   },
   {
    "id": "MEC-003-R",
-   "name": "Pushrod 1.2 mm with Z-bend and clevis (R)",
+   "name": "Pushrod DuBro 2-56 rod 1.83 mm with Z-bend and spring-steel Kwik-Link clevis (R, D-269; link 1 g per DuBro #109 page, rod 45 mm x 1.83 mm steel 0.94 g, CALC; link dimensions not published: clevis drawn EST)",
    "subsystem": "mechanisms",
    "status": "MODELLED",
-   "mass_g": 0.97,
+   "mass_g": 1.94,
    "material": "steel",
    "cg_xyz_m": [
-    0.1688,
+    0.1639,
     0.1915,
-    0.0094
+    0.0097
    ],
    "make_or_buy": "buy",
    "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)",
    "in_model": true,
    "vendor": "Bought: BOM M02 RMRC; fitted in build step D4 \"Pushrods into arm hole (Z-bend) and over the horn blade (clevis cheeks straddle it; pin follows in D5)\", stage 8 (Servos, pushrods, horns, lead threading)",
-   "vendor_url": "https://www.readymaderc.com/products/details/rmrc-10pc-pushrod-linkage-set-control-horn",
+   "vendor_url": "https://www.readymaderc.com/products/details/dubro-kwik-link-on-12-2-56-rod-1-pkg-",
    "how_url": "assets/animation/build/a-stage-08.mp4",
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 104",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 107",
    "spec": null
   },
   {
    "id": "MEC-004-L",
-   "name": "Control horn (L), printed PETG 2 mm flat profile: blade with the 1.1 mm reamed hole over the hinge line + rib through a slot in the elevon, 2.5-55 mm aft of the hinge (D-212 rev 3; mass CALC from the drawn volume)",
+   "name": "Control horn core (L), printed PETG: head and blade 1.0 mm thick (between the two CF cheeks MEC-009) + 2.0 mm rib through a slot in the elevon, 2.5-55 mm aft of the hinge; hole #58 drilled 1.067 mm through core and cheeks (D-271 T-114; was a 2 mm all-PETG profile, hole reamed 1.1 mm, D-212 rev 3; mass CALC from the drawn volume)",
    "subsystem": "mechanisms",
    "status": "MODELLED",
-   "mass_g": 0.95,
+   "mass_g": 0.73,
    "material": "PETG (printed)",
    "cg_xyz_m": [
-    0.1985,
+    0.2004,
     -0.1915,
-    -0.0005
+    -0.0019
    ],
    "make_or_buy": "make",
    "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)",
    "in_model": true,
-   "vendor": "Made (printed PETG horn + rib, 2 mm flat profile (D-212 rev 3); M02 horns unused) from BOM R03 Amazon; fitted in build step D3 \"Horns on the elevons: each printed horn rib pushed down into its slot through the elevon, bonded (D-212 rev 3)\", stage 8 (Servos, pushrods, horns, lead threading)",
+   "vendor": "Made (printed PETG horn core: 1.0 mm head and blade + 2.0 mm rib (D-271 T-114; was a 2 mm all-PETG profile, D-212 rev 3); M02 horns unused) from BOM R03 Amazon; fitted in build step D3 \"Horns on the elevons: each printed horn rib pushed down into its slot through the elevon, bonded (D-212 rev 3)\", stage 8 (Servos, pushrods, horns, lead threading)",
    "vendor_url": "https://www.amazon.com/s?k=PETG+filament+1.75mm+1kg+black",
    "how_url": "assets/animation/build/a-stage-08.mp4",
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 113",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 117",
    "spec": null,
    "drawing_url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/drawings/out/MEC-004.pdf",
    "stl_url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/drawings/out/stl/MEC-004-L.stl"
   },
   {
    "id": "MEC-004-R",
-   "name": "Control horn (R), printed PETG 2 mm flat profile: blade with the 1.1 mm reamed hole over the hinge line + rib through a slot in the elevon, 2.5-55 mm aft of the hinge (D-212 rev 3; mass CALC from the drawn volume)",
+   "name": "Control horn core (R), printed PETG: head and blade 1.0 mm thick (between the two CF cheeks MEC-009) + 2.0 mm rib through a slot in the elevon, 2.5-55 mm aft of the hinge; hole #58 drilled 1.067 mm through core and cheeks (D-271 T-114; was a 2 mm all-PETG profile, hole reamed 1.1 mm, D-212 rev 3; mass CALC from the drawn volume)",
    "subsystem": "mechanisms",
    "status": "MODELLED",
-   "mass_g": 0.95,
+   "mass_g": 0.73,
    "material": "PETG (printed)",
    "cg_xyz_m": [
-    0.1985,
+    0.2004,
     0.1915,
-    -0.0005
+    -0.0019
    ],
    "make_or_buy": "make",
    "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)",
    "in_model": true,
-   "vendor": "Made (printed PETG horn + rib, 2 mm flat profile (D-212 rev 3); M02 horns unused) from BOM R03 Amazon; fitted in build step D3 \"Horns on the elevons: each printed horn rib pushed down into its slot through the elevon, bonded (D-212 rev 3)\", stage 8 (Servos, pushrods, horns, lead threading)",
+   "vendor": "Made (printed PETG horn core: 1.0 mm head and blade + 2.0 mm rib (D-271 T-114; was a 2 mm all-PETG profile, D-212 rev 3); M02 horns unused) from BOM R03 Amazon; fitted in build step D3 \"Horns on the elevons: each printed horn rib pushed down into its slot through the elevon, bonded (D-212 rev 3)\", stage 8 (Servos, pushrods, horns, lead threading)",
    "vendor_url": "https://www.amazon.com/s?k=PETG+filament+1.75mm+1kg+black",
    "how_url": "assets/animation/build/a-stage-08.mp4",
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 106",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 109",
    "spec": null,
    "drawing_url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/drawings/out/MEC-004.pdf",
    "stl_url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/drawings/out/stl/MEC-004-R.stl"
   },
   {
    "id": "MEC-005-L",
-   "name": "Clevis pin 1.0 x 4.4 mm (L); mass CALC steel, carried inside the 1.0 g rod before D-194",
+   "name": "Clevis pin of the Kwik-Link, drawn 1.0 x 4.4 mm EST (L; D-269: DuBro publishes no pin diameter, caliper on arrival); mass CALC steel",
    "subsystem": "mechanisms",
    "status": "MODELLED",
    "mass_g": 0.03,
@@ -1992,23 +2067,23 @@ window.VIEWER_DATA = {
    "cg_xyz_m": [
     0.1837,
     -0.1915,
-    0.0095
+    0.0098
    ],
    "make_or_buy": "buy",
    "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)",
    "in_model": true,
    "vendor": "Bought: BOM M02 RMRC (clevis pin from the M02 linkage set); fitted in build step D5b \"Clevis pin L pressed in along y (from outboard)\", stage 8 (Servos, pushrods, horns, lead threading)",
-   "vendor_url": "https://www.readymaderc.com/products/details/rmrc-10pc-pushrod-linkage-set-control-horn",
+   "vendor_url": "https://www.readymaderc.com/products/details/dubro-kwik-link-on-12-2-56-rod-1-pkg-",
    "how_url": "assets/animation/build/a-stage-08.mp4",
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 112",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 116",
    "spec": null
   },
   {
    "id": "MEC-005-R",
-   "name": "Clevis pin 1.0 x 4.4 mm (R); mass CALC steel, carried inside the 1.0 g rod before D-194",
+   "name": "Clevis pin of the Kwik-Link, drawn 1.0 x 4.4 mm EST (R; D-269: DuBro publishes no pin diameter, caliper on arrival); mass CALC steel",
    "subsystem": "mechanisms",
    "status": "MODELLED",
    "mass_g": 0.03,
@@ -2016,18 +2091,18 @@ window.VIEWER_DATA = {
    "cg_xyz_m": [
     0.1837,
     0.1915,
-    0.0095
+    0.0098
    ],
    "make_or_buy": "buy",
    "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)",
    "in_model": true,
    "vendor": "Bought: BOM M02 RMRC (clevis pin from the M02 linkage set); fitted in build step D5 \"Clevis pin R pressed in along y through the cheeks and the horn hole (from outboard)\", stage 8 (Servos, pushrods, horns, lead threading)",
-   "vendor_url": "https://www.readymaderc.com/products/details/rmrc-10pc-pushrod-linkage-set-control-horn",
+   "vendor_url": "https://www.readymaderc.com/products/details/dubro-kwik-link-on-12-2-56-rod-1-pkg-",
    "how_url": "assets/animation/build/a-stage-08.mp4",
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 105",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 108",
    "spec": null
   },
   {
@@ -2039,8 +2114,8 @@ window.VIEWER_DATA = {
    "material": "PETG (printed)",
    "cg_xyz_m": [
     0.1405,
-    -0.1964,
-    0.0101
+    -0.1966,
+    0.0104
    ],
    "make_or_buy": "make",
    "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)",
@@ -2051,7 +2126,7 @@ window.VIEWER_DATA = {
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 114",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 119",
    "spec": null,
    "drawing_url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/drawings/out/MEC-008.pdf",
    "stl_url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/drawings/out/stl/MEC-008-L.stl"
@@ -2065,8 +2140,8 @@ window.VIEWER_DATA = {
    "material": "PETG (printed)",
    "cg_xyz_m": [
     0.1405,
-    0.1964,
-    0.0101
+    0.1966,
+    0.0104
    ],
    "make_or_buy": "make",
    "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)",
@@ -2077,10 +2152,60 @@ window.VIEWER_DATA = {
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 107",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 111",
    "spec": null,
    "drawing_url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/drawings/out/MEC-008.pdf",
    "stl_url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/drawings/out/stl/MEC-008-R.stl"
+  },
+  {
+   "id": "MEC-009-L",
+   "name": "Horn CF cheeks x2 (L, D-271 T-114): two 0.5 mm CF plates (BOM T2 sheet, waterjet or saw cut), one on each face of the horn head and blade down to the skin line, bonded with epoxy (T4); the bearing and shear-out of the clevis pin hole are carried by the CF, the PETG core is ignored; hole #58 drilled 1.067 mm through the stack; mass CALC from the drawn outline x 1.6 g/cm3",
+   "subsystem": "mechanisms",
+   "status": "MODELLED",
+   "mass_g": 0.29,
+   "material": "CF fabric laminate (cut sheet)",
+   "cg_xyz_m": [
+    0.192,
+    -0.1915,
+    0.0044
+   ],
+   "make_or_buy": "make",
+   "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)",
+   "in_model": true,
+   "vendor": "Made (two 0.5 mm CF cheeks per horn cut from the 0.5 mm CF sheet (T2), bonded with epoxy (T4) (D-271 T-114; stock already in the BOM, $0)) from BOM T2 Amazon, T4 USComposites; fitted in build step D3 \"Horns on the elevons: each printed horn rib pushed down into its slot through the elevon, bonded (D-212 rev 3)\", stage 8 (Servos, pushrods, horns, lead threading)",
+   "vendor_url": "https://www.amazon.com/cncarbonfiber-200x300mm-Carbon-Laminate-Finish/dp/B07GCXX45Y",
+   "how_url": "assets/animation/build/a-stage-08.mp4",
+   "unit_cost_usd": null,
+   "qty": null,
+   "process": null,
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 118",
+   "spec": null,
+   "drawing_url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/drawings/out/MEC-009.pdf"
+  },
+  {
+   "id": "MEC-009-R",
+   "name": "Horn CF cheeks x2 (R, D-271 T-114): two 0.5 mm CF plates (BOM T2 sheet, waterjet or saw cut), one on each face of the horn head and blade down to the skin line, bonded with epoxy (T4); the bearing and shear-out of the clevis pin hole are carried by the CF, the PETG core is ignored; hole #58 drilled 1.067 mm through the stack; mass CALC from the drawn outline x 1.6 g/cm3",
+   "subsystem": "mechanisms",
+   "status": "MODELLED",
+   "mass_g": 0.29,
+   "material": "CF fabric laminate (cut sheet)",
+   "cg_xyz_m": [
+    0.192,
+    0.1915,
+    0.0044
+   ],
+   "make_or_buy": "make",
+   "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)",
+   "in_model": true,
+   "vendor": "Made (two 0.5 mm CF cheeks per horn cut from the 0.5 mm CF sheet (T2), bonded with epoxy (T4) (D-271 T-114; stock already in the BOM, $0)) from BOM T2 Amazon, T4 USComposites; fitted in build step D3 \"Horns on the elevons: each printed horn rib pushed down into its slot through the elevon, bonded (D-212 rev 3)\", stage 8 (Servos, pushrods, horns, lead threading)",
+   "vendor_url": "https://www.amazon.com/cncarbonfiber-200x300mm-Carbon-Laminate-Finish/dp/B07GCXX45Y",
+   "how_url": "assets/animation/build/a-stage-08.mp4",
+   "unit_cost_usd": null,
+   "qty": null,
+   "process": null,
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 110",
+   "spec": null,
+   "drawing_url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/drawings/out/MEC-009.pdf"
   },
   {
    "id": "PRP-001-LL",
@@ -2098,7 +2223,7 @@ window.VIEWER_DATA = {
    "electrical": "sink",
    "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)",
    "in_model": true,
-   "vendor": "Bought: BOM P01 RMRC; fitted in build step B1 \"Cage unit (hub, arms, cups, bridge with the machined centre node CGE-006 bonded on it, struts, strut clamps, motors, props) built on the bench, docked from below BEFORE the spar (T-077 p8, D-226: the centre node sleeve is a closed bore): sleeve, socket boss and end flanges rise into their open-below core channels, the flanges beside the centre bulkheads\", stage 2 (Cage frame on the bench (D-202), centre node, motor leads threaded, motors, props, dock; then the spar and plugs)",
+   "vendor": "Bought: BOM P01 RMRC; fitted in build step B1 \"Cage unit (hub, arms, cups, bridge with the machined centre node CGE-006 bonded on it, struts, strut clamps, motors, props) built on the bench, docked from below BEFORE the spar (T-077 p8, D-226: the centre node sleeve is a closed bore): sleeve, socket boss and end flanges rise into their open-below core channels, the flanges beside the centre bulkheads\", stage 2 (Cage frame on the bench (D-202), motors on their mounts, leads threaded, props, dock; then the spar plugs on the bench and the spar)",
    "vendor_url": "https://www.readymaderc.com/products/details/sunny-sky-x2216-brushless-motor-short-shaft-880kv",
    "how_url": "assets/animation/build/a-stage-02.mp4",
    "unit_cost_usd": null,
@@ -2123,7 +2248,7 @@ window.VIEWER_DATA = {
    "electrical": "sink",
    "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)",
    "in_model": true,
-   "vendor": "Bought: BOM P01 RMRC; fitted in build step B1 \"Cage unit (hub, arms, cups, bridge with the machined centre node CGE-006 bonded on it, struts, strut clamps, motors, props) built on the bench, docked from below BEFORE the spar (T-077 p8, D-226: the centre node sleeve is a closed bore): sleeve, socket boss and end flanges rise into their open-below core channels, the flanges beside the centre bulkheads\", stage 2 (Cage frame on the bench (D-202), centre node, motor leads threaded, motors, props, dock; then the spar and plugs)",
+   "vendor": "Bought: BOM P01 RMRC; fitted in build step B1 \"Cage unit (hub, arms, cups, bridge with the machined centre node CGE-006 bonded on it, struts, strut clamps, motors, props) built on the bench, docked from below BEFORE the spar (T-077 p8, D-226: the centre node sleeve is a closed bore): sleeve, socket boss and end flanges rise into their open-below core channels, the flanges beside the centre bulkheads\", stage 2 (Cage frame on the bench (D-202), motors on their mounts, leads threaded, props, dock; then the spar plugs on the bench and the spar)",
    "vendor_url": "https://www.readymaderc.com/products/details/sunny-sky-x2216-brushless-motor-short-shaft-880kv",
    "how_url": "assets/animation/build/a-stage-02.mp4",
    "unit_cost_usd": null,
@@ -2148,7 +2273,7 @@ window.VIEWER_DATA = {
    "electrical": "sink",
    "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)",
    "in_model": true,
-   "vendor": "Bought: BOM P01 RMRC; fitted in build step B1 \"Cage unit (hub, arms, cups, bridge with the machined centre node CGE-006 bonded on it, struts, strut clamps, motors, props) built on the bench, docked from below BEFORE the spar (T-077 p8, D-226: the centre node sleeve is a closed bore): sleeve, socket boss and end flanges rise into their open-below core channels, the flanges beside the centre bulkheads\", stage 2 (Cage frame on the bench (D-202), centre node, motor leads threaded, motors, props, dock; then the spar and plugs)",
+   "vendor": "Bought: BOM P01 RMRC; fitted in build step B1 \"Cage unit (hub, arms, cups, bridge with the machined centre node CGE-006 bonded on it, struts, strut clamps, motors, props) built on the bench, docked from below BEFORE the spar (T-077 p8, D-226: the centre node sleeve is a closed bore): sleeve, socket boss and end flanges rise into their open-below core channels, the flanges beside the centre bulkheads\", stage 2 (Cage frame on the bench (D-202), motors on their mounts, leads threaded, props, dock; then the spar plugs on the bench and the spar)",
    "vendor_url": "https://www.readymaderc.com/products/details/sunny-sky-x2216-brushless-motor-short-shaft-880kv",
    "how_url": "assets/animation/build/a-stage-02.mp4",
    "unit_cost_usd": null,
@@ -2173,7 +2298,7 @@ window.VIEWER_DATA = {
    "electrical": "sink",
    "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)",
    "in_model": true,
-   "vendor": "Bought: BOM P01 RMRC; fitted in build step B1 \"Cage unit (hub, arms, cups, bridge with the machined centre node CGE-006 bonded on it, struts, strut clamps, motors, props) built on the bench, docked from below BEFORE the spar (T-077 p8, D-226: the centre node sleeve is a closed bore): sleeve, socket boss and end flanges rise into their open-below core channels, the flanges beside the centre bulkheads\", stage 2 (Cage frame on the bench (D-202), centre node, motor leads threaded, motors, props, dock; then the spar and plugs)",
+   "vendor": "Bought: BOM P01 RMRC; fitted in build step B1 \"Cage unit (hub, arms, cups, bridge with the machined centre node CGE-006 bonded on it, struts, strut clamps, motors, props) built on the bench, docked from below BEFORE the spar (T-077 p8, D-226: the centre node sleeve is a closed bore): sleeve, socket boss and end flanges rise into their open-below core channels, the flanges beside the centre bulkheads\", stage 2 (Cage frame on the bench (D-202), motors on their mounts, leads threaded, props, dock; then the spar plugs on the bench and the spar)",
    "vendor_url": "https://www.readymaderc.com/products/details/sunny-sky-x2216-brushless-motor-short-shaft-880kv",
    "how_url": "assets/animation/build/a-stage-02.mp4",
    "unit_cost_usd": null,
@@ -2197,7 +2322,7 @@ window.VIEWER_DATA = {
    "make_or_buy": "buy",
    "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)",
    "in_model": true,
-   "vendor": "Bought: BOM P02 RMRC; fitted in build step B1 \"Cage unit (hub, arms, cups, bridge with the machined centre node CGE-006 bonded on it, struts, strut clamps, motors, props) built on the bench, docked from below BEFORE the spar (T-077 p8, D-226: the centre node sleeve is a closed bore): sleeve, socket boss and end flanges rise into their open-below core channels, the flanges beside the centre bulkheads\", stage 2 (Cage frame on the bench (D-202), centre node, motor leads threaded, motors, props, dock; then the spar and plugs)",
+   "vendor": "Bought: BOM P02 RMRC; fitted in build step B1 \"Cage unit (hub, arms, cups, bridge with the machined centre node CGE-006 bonded on it, struts, strut clamps, motors, props) built on the bench, docked from below BEFORE the spar (T-077 p8, D-226: the centre node sleeve is a closed bore): sleeve, socket boss and end flanges rise into their open-below core channels, the flanges beside the centre bulkheads\", stage 2 (Cage frame on the bench (D-202), motors on their mounts, leads threaded, props, dock; then the spar plugs on the bench and the spar)",
    "vendor_url": "https://www.readymaderc.com/products/details/86771-apc-multirotor-9x4-5-2-blade-4-pack-with-adapter-rings",
    "how_url": "assets/animation/build/a-stage-02.mp4",
    "unit_cost_usd": null,
@@ -2221,7 +2346,7 @@ window.VIEWER_DATA = {
    "make_or_buy": "buy",
    "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)",
    "in_model": true,
-   "vendor": "Bought: BOM P02 RMRC; fitted in build step B1 \"Cage unit (hub, arms, cups, bridge with the machined centre node CGE-006 bonded on it, struts, strut clamps, motors, props) built on the bench, docked from below BEFORE the spar (T-077 p8, D-226: the centre node sleeve is a closed bore): sleeve, socket boss and end flanges rise into their open-below core channels, the flanges beside the centre bulkheads\", stage 2 (Cage frame on the bench (D-202), centre node, motor leads threaded, motors, props, dock; then the spar and plugs)",
+   "vendor": "Bought: BOM P02 RMRC; fitted in build step B1 \"Cage unit (hub, arms, cups, bridge with the machined centre node CGE-006 bonded on it, struts, strut clamps, motors, props) built on the bench, docked from below BEFORE the spar (T-077 p8, D-226: the centre node sleeve is a closed bore): sleeve, socket boss and end flanges rise into their open-below core channels, the flanges beside the centre bulkheads\", stage 2 (Cage frame on the bench (D-202), motors on their mounts, leads threaded, props, dock; then the spar plugs on the bench and the spar)",
    "vendor_url": "https://www.readymaderc.com/products/details/86771-apc-multirotor-9x4-5-2-blade-4-pack-with-adapter-rings",
    "how_url": "assets/animation/build/a-stage-02.mp4",
    "unit_cost_usd": null,
@@ -2245,7 +2370,7 @@ window.VIEWER_DATA = {
    "make_or_buy": "buy",
    "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)",
    "in_model": true,
-   "vendor": "Bought: BOM P02 RMRC; fitted in build step B1 \"Cage unit (hub, arms, cups, bridge with the machined centre node CGE-006 bonded on it, struts, strut clamps, motors, props) built on the bench, docked from below BEFORE the spar (T-077 p8, D-226: the centre node sleeve is a closed bore): sleeve, socket boss and end flanges rise into their open-below core channels, the flanges beside the centre bulkheads\", stage 2 (Cage frame on the bench (D-202), centre node, motor leads threaded, motors, props, dock; then the spar and plugs)",
+   "vendor": "Bought: BOM P02 RMRC; fitted in build step B1 \"Cage unit (hub, arms, cups, bridge with the machined centre node CGE-006 bonded on it, struts, strut clamps, motors, props) built on the bench, docked from below BEFORE the spar (T-077 p8, D-226: the centre node sleeve is a closed bore): sleeve, socket boss and end flanges rise into their open-below core channels, the flanges beside the centre bulkheads\", stage 2 (Cage frame on the bench (D-202), motors on their mounts, leads threaded, props, dock; then the spar plugs on the bench and the spar)",
    "vendor_url": "https://www.readymaderc.com/products/details/86771-apc-multirotor-9x4-5-2-blade-4-pack-with-adapter-rings",
    "how_url": "assets/animation/build/a-stage-02.mp4",
    "unit_cost_usd": null,
@@ -2269,7 +2394,7 @@ window.VIEWER_DATA = {
    "make_or_buy": "buy",
    "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)",
    "in_model": true,
-   "vendor": "Bought: BOM P02 RMRC; fitted in build step B1 \"Cage unit (hub, arms, cups, bridge with the machined centre node CGE-006 bonded on it, struts, strut clamps, motors, props) built on the bench, docked from below BEFORE the spar (T-077 p8, D-226: the centre node sleeve is a closed bore): sleeve, socket boss and end flanges rise into their open-below core channels, the flanges beside the centre bulkheads\", stage 2 (Cage frame on the bench (D-202), centre node, motor leads threaded, motors, props, dock; then the spar and plugs)",
+   "vendor": "Bought: BOM P02 RMRC; fitted in build step B1 \"Cage unit (hub, arms, cups, bridge with the machined centre node CGE-006 bonded on it, struts, strut clamps, motors, props) built on the bench, docked from below BEFORE the spar (T-077 p8, D-226: the centre node sleeve is a closed bore): sleeve, socket boss and end flanges rise into their open-below core channels, the flanges beside the centre bulkheads\", stage 2 (Cage frame on the bench (D-202), motors on their mounts, leads threaded, props, dock; then the spar plugs on the bench and the spar)",
    "vendor_url": "https://www.readymaderc.com/products/details/86771-apc-multirotor-9x4-5-2-blade-4-pack-with-adapter-rings",
    "how_url": "assets/animation/build/a-stage-02.mp4",
    "unit_cost_usd": null,
@@ -2294,7 +2419,7 @@ window.VIEWER_DATA = {
    "electrical": "bus",
    "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)",
    "in_model": true,
-   "vendor": "Bought: BOM P04 RMRC; fitted in build step E3 \"ESC, foam-tape pads (hard mount), FC on the pads, RX, GPS on their pads; airspeed board into its pocket in the left wing tip\", stage 9 (Avionics: pitot, R2 bosses, ESC, FC, leads)",
+   "vendor": "Bought: BOM P04 RMRC; fitted in build step E3 \"ESC on its bosses and pads (F17 split: one board per step)\", stage 9 (Avionics: pitot, R2 bosses, ESC, FC, leads)",
    "vendor_url": "https://www.readymaderc.com/products/details/86873-speedybee-bls-35a-mini-v2-20x20-4-in-1-esc",
    "how_url": "assets/animation/build/a-stage-09.mp4",
    "unit_cost_usd": null,
@@ -2318,7 +2443,7 @@ window.VIEWER_DATA = {
    "make_or_buy": "buy",
    "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)",
    "in_model": true,
-   "vendor": "Bought: BOM P01 RMRC (SunnySky prop adapter + washer: ship with the X2216 (SunnySky page: same prop adapter and motor mount with both versions; no own BOM line)); fitted in build step B1 \"Cage unit (hub, arms, cups, bridge with the machined centre node CGE-006 bonded on it, struts, strut clamps, motors, props) built on the bench, docked from below BEFORE the spar (T-077 p8, D-226: the centre node sleeve is a closed bore): sleeve, socket boss and end flanges rise into their open-below core channels, the flanges beside the centre bulkheads\", stage 2 (Cage frame on the bench (D-202), centre node, motor leads threaded, motors, props, dock; then the spar and plugs)",
+   "vendor": "Bought: BOM P01 RMRC (SunnySky prop adapter + washer: ship with the X2216 (SunnySky page: same prop adapter and motor mount with both versions; no own BOM line)); fitted in build step B1 \"Cage unit (hub, arms, cups, bridge with the machined centre node CGE-006 bonded on it, struts, strut clamps, motors, props) built on the bench, docked from below BEFORE the spar (T-077 p8, D-226: the centre node sleeve is a closed bore): sleeve, socket boss and end flanges rise into their open-below core channels, the flanges beside the centre bulkheads\", stage 2 (Cage frame on the bench (D-202), motors on their mounts, leads threaded, props, dock; then the spar plugs on the bench and the spar)",
    "vendor_url": "https://www.readymaderc.com/products/details/sunny-sky-x2216-brushless-motor-short-shaft-880kv",
    "how_url": "assets/animation/build/a-stage-02.mp4",
    "unit_cost_usd": null,
@@ -2342,7 +2467,7 @@ window.VIEWER_DATA = {
    "make_or_buy": "buy",
    "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)",
    "in_model": true,
-   "vendor": "Bought: BOM P01 RMRC (SunnySky prop adapter + washer: ship with the X2216 (SunnySky page: same prop adapter and motor mount with both versions; no own BOM line)); fitted in build step B1 \"Cage unit (hub, arms, cups, bridge with the machined centre node CGE-006 bonded on it, struts, strut clamps, motors, props) built on the bench, docked from below BEFORE the spar (T-077 p8, D-226: the centre node sleeve is a closed bore): sleeve, socket boss and end flanges rise into their open-below core channels, the flanges beside the centre bulkheads\", stage 2 (Cage frame on the bench (D-202), centre node, motor leads threaded, motors, props, dock; then the spar and plugs)",
+   "vendor": "Bought: BOM P01 RMRC (SunnySky prop adapter + washer: ship with the X2216 (SunnySky page: same prop adapter and motor mount with both versions; no own BOM line)); fitted in build step B1 \"Cage unit (hub, arms, cups, bridge with the machined centre node CGE-006 bonded on it, struts, strut clamps, motors, props) built on the bench, docked from below BEFORE the spar (T-077 p8, D-226: the centre node sleeve is a closed bore): sleeve, socket boss and end flanges rise into their open-below core channels, the flanges beside the centre bulkheads\", stage 2 (Cage frame on the bench (D-202), motors on their mounts, leads threaded, props, dock; then the spar plugs on the bench and the spar)",
    "vendor_url": "https://www.readymaderc.com/products/details/sunny-sky-x2216-brushless-motor-short-shaft-880kv",
    "how_url": "assets/animation/build/a-stage-02.mp4",
    "unit_cost_usd": null,
@@ -2366,7 +2491,7 @@ window.VIEWER_DATA = {
    "make_or_buy": "buy",
    "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)",
    "in_model": true,
-   "vendor": "Bought: BOM P01 RMRC (SunnySky prop adapter + washer: ship with the X2216 (SunnySky page: same prop adapter and motor mount with both versions; no own BOM line)); fitted in build step B1 \"Cage unit (hub, arms, cups, bridge with the machined centre node CGE-006 bonded on it, struts, strut clamps, motors, props) built on the bench, docked from below BEFORE the spar (T-077 p8, D-226: the centre node sleeve is a closed bore): sleeve, socket boss and end flanges rise into their open-below core channels, the flanges beside the centre bulkheads\", stage 2 (Cage frame on the bench (D-202), centre node, motor leads threaded, motors, props, dock; then the spar and plugs)",
+   "vendor": "Bought: BOM P01 RMRC (SunnySky prop adapter + washer: ship with the X2216 (SunnySky page: same prop adapter and motor mount with both versions; no own BOM line)); fitted in build step B1 \"Cage unit (hub, arms, cups, bridge with the machined centre node CGE-006 bonded on it, struts, strut clamps, motors, props) built on the bench, docked from below BEFORE the spar (T-077 p8, D-226: the centre node sleeve is a closed bore): sleeve, socket boss and end flanges rise into their open-below core channels, the flanges beside the centre bulkheads\", stage 2 (Cage frame on the bench (D-202), motors on their mounts, leads threaded, props, dock; then the spar plugs on the bench and the spar)",
    "vendor_url": "https://www.readymaderc.com/products/details/sunny-sky-x2216-brushless-motor-short-shaft-880kv",
    "how_url": "assets/animation/build/a-stage-02.mp4",
    "unit_cost_usd": null,
@@ -2390,7 +2515,7 @@ window.VIEWER_DATA = {
    "make_or_buy": "buy",
    "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)",
    "in_model": true,
-   "vendor": "Bought: BOM P01 RMRC (SunnySky prop adapter + washer: ship with the X2216 (SunnySky page: same prop adapter and motor mount with both versions; no own BOM line)); fitted in build step B1 \"Cage unit (hub, arms, cups, bridge with the machined centre node CGE-006 bonded on it, struts, strut clamps, motors, props) built on the bench, docked from below BEFORE the spar (T-077 p8, D-226: the centre node sleeve is a closed bore): sleeve, socket boss and end flanges rise into their open-below core channels, the flanges beside the centre bulkheads\", stage 2 (Cage frame on the bench (D-202), centre node, motor leads threaded, motors, props, dock; then the spar and plugs)",
+   "vendor": "Bought: BOM P01 RMRC (SunnySky prop adapter + washer: ship with the X2216 (SunnySky page: same prop adapter and motor mount with both versions; no own BOM line)); fitted in build step B1 \"Cage unit (hub, arms, cups, bridge with the machined centre node CGE-006 bonded on it, struts, strut clamps, motors, props) built on the bench, docked from below BEFORE the spar (T-077 p8, D-226: the centre node sleeve is a closed bore): sleeve, socket boss and end flanges rise into their open-below core channels, the flanges beside the centre bulkheads\", stage 2 (Cage frame on the bench (D-202), motors on their mounts, leads threaded, props, dock; then the spar plugs on the bench and the spar)",
    "vendor_url": "https://www.readymaderc.com/products/details/sunny-sky-x2216-brushless-motor-short-shaft-880kv",
    "how_url": "assets/animation/build/a-stage-02.mp4",
    "unit_cost_usd": null,
@@ -2414,7 +2539,7 @@ window.VIEWER_DATA = {
    "make_or_buy": "buy",
    "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)",
    "in_model": true,
-   "vendor": "Bought: BOM R05 Amazon (M5 nyloc ISO 10511 from the fastener lump R05 (the supplied bullet nut is not used: size not published)); fitted in build step B1 \"Cage unit (hub, arms, cups, bridge with the machined centre node CGE-006 bonded on it, struts, strut clamps, motors, props) built on the bench, docked from below BEFORE the spar (T-077 p8, D-226: the centre node sleeve is a closed bore): sleeve, socket boss and end flanges rise into their open-below core channels, the flanges beside the centre bulkheads\", stage 2 (Cage frame on the bench (D-202), centre node, motor leads threaded, motors, props, dock; then the spar and plugs)",
+   "vendor": "Bought: BOM R05 Amazon (M5 nyloc ISO 10511 from the fastener lump R05 (the supplied bullet nut is not used: size not published)); fitted in build step B1 \"Cage unit (hub, arms, cups, bridge with the machined centre node CGE-006 bonded on it, struts, strut clamps, motors, props) built on the bench, docked from below BEFORE the spar (T-077 p8, D-226: the centre node sleeve is a closed bore): sleeve, socket boss and end flanges rise into their open-below core channels, the flanges beside the centre bulkheads\", stage 2 (Cage frame on the bench (D-202), motors on their mounts, leads threaded, props, dock; then the spar plugs on the bench and the spar)",
    "vendor_url": null,
    "how_url": "assets/animation/build/a-stage-02.mp4",
    "unit_cost_usd": null,
@@ -2438,7 +2563,7 @@ window.VIEWER_DATA = {
    "make_or_buy": "buy",
    "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)",
    "in_model": true,
-   "vendor": "Bought: BOM R05 Amazon (M5 nyloc ISO 10511 from the fastener lump R05 (the supplied bullet nut is not used: size not published)); fitted in build step B1 \"Cage unit (hub, arms, cups, bridge with the machined centre node CGE-006 bonded on it, struts, strut clamps, motors, props) built on the bench, docked from below BEFORE the spar (T-077 p8, D-226: the centre node sleeve is a closed bore): sleeve, socket boss and end flanges rise into their open-below core channels, the flanges beside the centre bulkheads\", stage 2 (Cage frame on the bench (D-202), centre node, motor leads threaded, motors, props, dock; then the spar and plugs)",
+   "vendor": "Bought: BOM R05 Amazon (M5 nyloc ISO 10511 from the fastener lump R05 (the supplied bullet nut is not used: size not published)); fitted in build step B1 \"Cage unit (hub, arms, cups, bridge with the machined centre node CGE-006 bonded on it, struts, strut clamps, motors, props) built on the bench, docked from below BEFORE the spar (T-077 p8, D-226: the centre node sleeve is a closed bore): sleeve, socket boss and end flanges rise into their open-below core channels, the flanges beside the centre bulkheads\", stage 2 (Cage frame on the bench (D-202), motors on their mounts, leads threaded, props, dock; then the spar plugs on the bench and the spar)",
    "vendor_url": null,
    "how_url": "assets/animation/build/a-stage-02.mp4",
    "unit_cost_usd": null,
@@ -2462,7 +2587,7 @@ window.VIEWER_DATA = {
    "make_or_buy": "buy",
    "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)",
    "in_model": true,
-   "vendor": "Bought: BOM R05 Amazon (M5 nyloc ISO 10511 from the fastener lump R05 (the supplied bullet nut is not used: size not published)); fitted in build step B1 \"Cage unit (hub, arms, cups, bridge with the machined centre node CGE-006 bonded on it, struts, strut clamps, motors, props) built on the bench, docked from below BEFORE the spar (T-077 p8, D-226: the centre node sleeve is a closed bore): sleeve, socket boss and end flanges rise into their open-below core channels, the flanges beside the centre bulkheads\", stage 2 (Cage frame on the bench (D-202), centre node, motor leads threaded, motors, props, dock; then the spar and plugs)",
+   "vendor": "Bought: BOM R05 Amazon (M5 nyloc ISO 10511 from the fastener lump R05 (the supplied bullet nut is not used: size not published)); fitted in build step B1 \"Cage unit (hub, arms, cups, bridge with the machined centre node CGE-006 bonded on it, struts, strut clamps, motors, props) built on the bench, docked from below BEFORE the spar (T-077 p8, D-226: the centre node sleeve is a closed bore): sleeve, socket boss and end flanges rise into their open-below core channels, the flanges beside the centre bulkheads\", stage 2 (Cage frame on the bench (D-202), motors on their mounts, leads threaded, props, dock; then the spar plugs on the bench and the spar)",
    "vendor_url": null,
    "how_url": "assets/animation/build/a-stage-02.mp4",
    "unit_cost_usd": null,
@@ -2486,7 +2611,7 @@ window.VIEWER_DATA = {
    "make_or_buy": "buy",
    "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)",
    "in_model": true,
-   "vendor": "Bought: BOM R05 Amazon (M5 nyloc ISO 10511 from the fastener lump R05 (the supplied bullet nut is not used: size not published)); fitted in build step B1 \"Cage unit (hub, arms, cups, bridge with the machined centre node CGE-006 bonded on it, struts, strut clamps, motors, props) built on the bench, docked from below BEFORE the spar (T-077 p8, D-226: the centre node sleeve is a closed bore): sleeve, socket boss and end flanges rise into their open-below core channels, the flanges beside the centre bulkheads\", stage 2 (Cage frame on the bench (D-202), centre node, motor leads threaded, motors, props, dock; then the spar and plugs)",
+   "vendor": "Bought: BOM R05 Amazon (M5 nyloc ISO 10511 from the fastener lump R05 (the supplied bullet nut is not used: size not published)); fitted in build step B1 \"Cage unit (hub, arms, cups, bridge with the machined centre node CGE-006 bonded on it, struts, strut clamps, motors, props) built on the bench, docked from below BEFORE the spar (T-077 p8, D-226: the centre node sleeve is a closed bore): sleeve, socket boss and end flanges rise into their open-below core channels, the flanges beside the centre bulkheads\", stage 2 (Cage frame on the bench (D-202), motors on their mounts, leads threaded, props, dock; then the spar plugs on the bench and the spar)",
    "vendor_url": null,
    "how_url": "assets/animation/build/a-stage-02.mp4",
    "unit_cost_usd": null,
@@ -2510,7 +2635,7 @@ window.VIEWER_DATA = {
    "make_or_buy": "buy",
    "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)",
    "in_model": true,
-   "vendor": "Bought: BOM P01 RMRC, R05 Amazon (SunnySky X-mount + 4 countersunk M3 ship with the X2216 (RMRC: X Mount Bracket with screws); 4 x M3x14 SHCS + 4 x M3 nyloc per motor from R05); fitted in build step B1 \"Cage unit (hub, arms, cups, bridge with the machined centre node CGE-006 bonded on it, struts, strut clamps, motors, props) built on the bench, docked from below BEFORE the spar (T-077 p8, D-226: the centre node sleeve is a closed bore): sleeve, socket boss and end flanges rise into their open-below core channels, the flanges beside the centre bulkheads\", stage 2 (Cage frame on the bench (D-202), centre node, motor leads threaded, motors, props, dock; then the spar and plugs)",
+   "vendor": "Bought: BOM P01 RMRC, R05 Amazon (SunnySky X-mount + 4 countersunk M3 ship with the X2216 (RMRC: X Mount Bracket with screws); 4 x M3x14 SHCS + 4 x M3 nyloc per motor from R05); fitted in build step B1 \"Cage unit (hub, arms, cups, bridge with the machined centre node CGE-006 bonded on it, struts, strut clamps, motors, props) built on the bench, docked from below BEFORE the spar (T-077 p8, D-226: the centre node sleeve is a closed bore): sleeve, socket boss and end flanges rise into their open-below core channels, the flanges beside the centre bulkheads\", stage 2 (Cage frame on the bench (D-202), motors on their mounts, leads threaded, props, dock; then the spar plugs on the bench and the spar)",
    "vendor_url": "https://www.readymaderc.com/products/details/sunny-sky-x2216-brushless-motor-short-shaft-880kv",
    "how_url": "assets/animation/build/a-stage-02.mp4",
    "unit_cost_usd": null,
@@ -2534,7 +2659,7 @@ window.VIEWER_DATA = {
    "make_or_buy": "buy",
    "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)",
    "in_model": true,
-   "vendor": "Bought: BOM P01 RMRC, R05 Amazon (SunnySky X-mount + 4 countersunk M3 ship with the X2216 (RMRC: X Mount Bracket with screws); 4 x M3x14 SHCS + 4 x M3 nyloc per motor from R05); fitted in build step B1 \"Cage unit (hub, arms, cups, bridge with the machined centre node CGE-006 bonded on it, struts, strut clamps, motors, props) built on the bench, docked from below BEFORE the spar (T-077 p8, D-226: the centre node sleeve is a closed bore): sleeve, socket boss and end flanges rise into their open-below core channels, the flanges beside the centre bulkheads\", stage 2 (Cage frame on the bench (D-202), centre node, motor leads threaded, motors, props, dock; then the spar and plugs)",
+   "vendor": "Bought: BOM P01 RMRC, R05 Amazon (SunnySky X-mount + 4 countersunk M3 ship with the X2216 (RMRC: X Mount Bracket with screws); 4 x M3x14 SHCS + 4 x M3 nyloc per motor from R05); fitted in build step B1 \"Cage unit (hub, arms, cups, bridge with the machined centre node CGE-006 bonded on it, struts, strut clamps, motors, props) built on the bench, docked from below BEFORE the spar (T-077 p8, D-226: the centre node sleeve is a closed bore): sleeve, socket boss and end flanges rise into their open-below core channels, the flanges beside the centre bulkheads\", stage 2 (Cage frame on the bench (D-202), motors on their mounts, leads threaded, props, dock; then the spar plugs on the bench and the spar)",
    "vendor_url": "https://www.readymaderc.com/products/details/sunny-sky-x2216-brushless-motor-short-shaft-880kv",
    "how_url": "assets/animation/build/a-stage-02.mp4",
    "unit_cost_usd": null,
@@ -2558,7 +2683,7 @@ window.VIEWER_DATA = {
    "make_or_buy": "buy",
    "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)",
    "in_model": true,
-   "vendor": "Bought: BOM P01 RMRC, R05 Amazon (SunnySky X-mount + 4 countersunk M3 ship with the X2216 (RMRC: X Mount Bracket with screws); 4 x M3x14 SHCS + 4 x M3 nyloc per motor from R05); fitted in build step B1 \"Cage unit (hub, arms, cups, bridge with the machined centre node CGE-006 bonded on it, struts, strut clamps, motors, props) built on the bench, docked from below BEFORE the spar (T-077 p8, D-226: the centre node sleeve is a closed bore): sleeve, socket boss and end flanges rise into their open-below core channels, the flanges beside the centre bulkheads\", stage 2 (Cage frame on the bench (D-202), centre node, motor leads threaded, motors, props, dock; then the spar and plugs)",
+   "vendor": "Bought: BOM P01 RMRC, R05 Amazon (SunnySky X-mount + 4 countersunk M3 ship with the X2216 (RMRC: X Mount Bracket with screws); 4 x M3x14 SHCS + 4 x M3 nyloc per motor from R05); fitted in build step B1 \"Cage unit (hub, arms, cups, bridge with the machined centre node CGE-006 bonded on it, struts, strut clamps, motors, props) built on the bench, docked from below BEFORE the spar (T-077 p8, D-226: the centre node sleeve is a closed bore): sleeve, socket boss and end flanges rise into their open-below core channels, the flanges beside the centre bulkheads\", stage 2 (Cage frame on the bench (D-202), motors on their mounts, leads threaded, props, dock; then the spar plugs on the bench and the spar)",
    "vendor_url": "https://www.readymaderc.com/products/details/sunny-sky-x2216-brushless-motor-short-shaft-880kv",
    "how_url": "assets/animation/build/a-stage-02.mp4",
    "unit_cost_usd": null,
@@ -2582,7 +2707,7 @@ window.VIEWER_DATA = {
    "make_or_buy": "buy",
    "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)",
    "in_model": true,
-   "vendor": "Bought: BOM P01 RMRC, R05 Amazon (SunnySky X-mount + 4 countersunk M3 ship with the X2216 (RMRC: X Mount Bracket with screws); 4 x M3x14 SHCS + 4 x M3 nyloc per motor from R05); fitted in build step B1 \"Cage unit (hub, arms, cups, bridge with the machined centre node CGE-006 bonded on it, struts, strut clamps, motors, props) built on the bench, docked from below BEFORE the spar (T-077 p8, D-226: the centre node sleeve is a closed bore): sleeve, socket boss and end flanges rise into their open-below core channels, the flanges beside the centre bulkheads\", stage 2 (Cage frame on the bench (D-202), centre node, motor leads threaded, motors, props, dock; then the spar and plugs)",
+   "vendor": "Bought: BOM P01 RMRC, R05 Amazon (SunnySky X-mount + 4 countersunk M3 ship with the X2216 (RMRC: X Mount Bracket with screws); 4 x M3x14 SHCS + 4 x M3 nyloc per motor from R05); fitted in build step B1 \"Cage unit (hub, arms, cups, bridge with the machined centre node CGE-006 bonded on it, struts, strut clamps, motors, props) built on the bench, docked from below BEFORE the spar (T-077 p8, D-226: the centre node sleeve is a closed bore): sleeve, socket boss and end flanges rise into their open-below core channels, the flanges beside the centre bulkheads\", stage 2 (Cage frame on the bench (D-202), motors on their mounts, leads threaded, props, dock; then the spar plugs on the bench and the spar)",
    "vendor_url": "https://www.readymaderc.com/products/details/sunny-sky-x2216-brushless-motor-short-shaft-880kv",
    "how_url": "assets/animation/build/a-stage-02.mp4",
    "unit_cost_usd": null,
@@ -2593,13 +2718,13 @@ window.VIEWER_DATA = {
   },
   {
    "id": "PWR-001",
-   "name": "Pack RDQ Series 2800 mAh 4S 100C, XT60 as sold re-terminated to XT90 male (107 x 33 x 46 mm, 270 g, T-077; the XT90 male swap mass is not added: EST < 1 g)",
+   "name": "Pack RDQ Series 2800 mAh 4S 100C, XT60 as sold re-terminated to an XT90 male (BOM W10 pigtail cut to 25 mm and lap-spliced, AM-071 review N-6) (107 x 33 x 46 mm, 270 g, T-077; + 3.4 g EST: XT90 male 4.5 g - XT60 3.0 g + 2 x 25 mm of 12 AWG at 38 g/m)",
    "subsystem": "power",
    "status": "MODELLED",
-   "mass_g": 270.0,
+   "mass_g": 273.4,
    "material": "LiPo",
    "cg_xyz_m": [
-    -0.027,
+    -0.0349,
     0.0013,
     0.0318
    ],
@@ -2618,13 +2743,13 @@ window.VIEWER_DATA = {
   },
   {
    "id": "PWR-002",
-   "name": "Pack straps x2: 20 mm webbing with buckle, each about 244 mm (inner loop 214 mm + 30 mm overlap, EST), at y +-35 mm, each a closed loop round the tray plate (front and aft edges) and the pack; BOM W08 STRIX 20 x 300 mm covers each loop (second strap price \"-\"); mass scaled 5.5 g x length / 300 mm per strap, EST (11 g if both are used uncut)",
+   "name": "Pack straps x2: 20 mm webbing with buckle, each about 266 mm (inner loop 236 mm + 30 mm overlap, EST), at y +-35 mm, each a closed loop round the tray plate (front and aft edges) and the pack; BOM W08 STRIX 20 x 300 mm covers each loop (second strap price \"-\"); mass scaled 5.5 g x length / 300 mm per strap, EST (11 g if both are used uncut)",
    "subsystem": "power",
    "status": "MODELLED",
-   "mass_g": 8.9,
+   "mass_g": 9.7,
    "material": "nylon webbing + plastic buckle",
    "cg_xyz_m": [
-    -0.0269,
+    -0.0214,
     0.0,
     0.032
    ],
@@ -2648,7 +2773,7 @@ window.VIEWER_DATA = {
    "mass_g": 3.5,
    "material": "silicone rubber",
    "cg_xyz_m": [
-    -0.028,
+    -0.036,
     0.0,
     0.0085
    ],
@@ -2672,7 +2797,7 @@ window.VIEWER_DATA = {
    "mass_g": 100.1,
    "material": "XPS foam 25 kg/m3 + packing tape",
    "cg_xyz_m": [
-    0.0869,
+    0.0868,
     0.0,
     -0.0008
    ],
@@ -2704,7 +2829,7 @@ window.VIEWER_DATA = {
    "make_or_buy": "make",
    "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)",
    "in_model": true,
-   "vendor": "Made (cut from the 12x10 tube) from BOM R08 RMRC; fitted in build step A2 \"Spar through the core bore from the right tip (T-077 p8: after the cage dock, through the fin-node and centre bulkhead holes, the strut clamps and the centre node sleeve)\", stage 2 (Cage frame on the bench (D-202), centre node, motor leads threaded, motors, props, dock; then the spar and plugs)",
+   "vendor": "Made (cut from the 12x10 tube) from BOM R08 RMRC; fitted in build step A2b \"Bench: the cut spar lies on the bench, centre line and plug marks drawn on the outside (SPAR_BENCH start)\", stage 2 (Cage frame on the bench (D-202), motors on their mounts, leads threaded, props, dock; then the spar plugs on the bench and the spar)",
    "vendor_url": "https://www.readymaderc.com/products/details/carbon-fiber-tube-12mm-x-10mm-1m-long",
    "how_url": "assets/animation/build/a-stage-02.mp4",
    "unit_cost_usd": null,
@@ -2729,7 +2854,7 @@ window.VIEWER_DATA = {
    "make_or_buy": "make",
    "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)",
    "in_model": true,
-   "vendor": "Made (printed PETG) from BOM R03 Amazon; fitted in build step A3 \"Centre plug up the bore\", stage 2 (Cage frame on the bench (D-202), centre node, motor leads threaded, motors, props, dock; then the spar and plugs)",
+   "vendor": "Made (printed PETG) from BOM R03 Amazon; fitted in build step A3 \"Bench: centre plug pushed into the bare spar from the right end to the centre mark (pusher with a tape stop at 440 mm)\", stage 2 (Cage frame on the bench (D-202), motors on their mounts, leads threaded, props, dock; then the spar plugs on the bench and the spar)",
    "vendor_url": "https://www.amazon.com/s?k=PETG+filament+1.75mm+1kg+black",
    "how_url": "assets/animation/build/a-stage-02.mp4",
    "unit_cost_usd": null,
@@ -2755,7 +2880,7 @@ window.VIEWER_DATA = {
    "make_or_buy": "make",
    "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)",
    "in_model": true,
-   "vendor": "Made (printed PETG) from BOM R03 Amazon; fitted in build step A5 \"Left plugs up the bore from the left tip\", stage 2 (Cage frame on the bench (D-202), centre node, motor leads threaded, motors, props, dock; then the spar and plugs)",
+   "vendor": "Made (printed PETG) from BOM R03 Amazon; fitted in build step A5 \"Bench: left plugs pushed in from the left end (tape stops at 140 and 60 mm)\", stage 2 (Cage frame on the bench (D-202), motors on their mounts, leads threaded, props, dock; then the spar plugs on the bench and the spar)",
    "vendor_url": "https://www.amazon.com/s?k=PETG+filament+1.75mm+1kg+black",
    "how_url": "assets/animation/build/a-stage-02.mp4",
    "unit_cost_usd": null,
@@ -2781,7 +2906,7 @@ window.VIEWER_DATA = {
    "make_or_buy": "make",
    "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)",
    "in_model": true,
-   "vendor": "Made (printed PETG) from BOM R03 Amazon; fitted in build step A4 \"Right plugs up the bore\", stage 2 (Cage frame on the bench (D-202), centre node, motor leads threaded, motors, props, dock; then the spar and plugs)",
+   "vendor": "Made (printed PETG) from BOM R03 Amazon; fitted in build step A4 \"Bench: right plugs pushed in from the right end (tape stops at 140 and 60 mm)\", stage 2 (Cage frame on the bench (D-202), motors on their mounts, leads threaded, props, dock; then the spar plugs on the bench and the spar)",
    "vendor_url": "https://www.amazon.com/s?k=PETG+filament+1.75mm+1kg+black",
    "how_url": "assets/animation/build/a-stage-02.mp4",
    "unit_cost_usd": null,
@@ -2807,7 +2932,7 @@ window.VIEWER_DATA = {
    "make_or_buy": "make",
    "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)",
    "in_model": true,
-   "vendor": "Made (printed PETG) from BOM R03 Amazon; fitted in build step A5 \"Left plugs up the bore from the left tip\", stage 2 (Cage frame on the bench (D-202), centre node, motor leads threaded, motors, props, dock; then the spar and plugs)",
+   "vendor": "Made (printed PETG) from BOM R03 Amazon; fitted in build step A5 \"Bench: left plugs pushed in from the left end (tape stops at 140 and 60 mm)\", stage 2 (Cage frame on the bench (D-202), motors on their mounts, leads threaded, props, dock; then the spar plugs on the bench and the spar)",
    "vendor_url": "https://www.amazon.com/s?k=PETG+filament+1.75mm+1kg+black",
    "how_url": "assets/animation/build/a-stage-02.mp4",
    "unit_cost_usd": null,
@@ -2833,7 +2958,7 @@ window.VIEWER_DATA = {
    "make_or_buy": "make",
    "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)",
    "in_model": true,
-   "vendor": "Made (printed PETG) from BOM R03 Amazon; fitted in build step A4 \"Right plugs up the bore\", stage 2 (Cage frame on the bench (D-202), centre node, motor leads threaded, motors, props, dock; then the spar and plugs)",
+   "vendor": "Made (printed PETG) from BOM R03 Amazon; fitted in build step A4 \"Bench: right plugs pushed in from the right end (tape stops at 140 and 60 mm)\", stage 2 (Cage frame on the bench (D-202), motors on their mounts, leads threaded, props, dock; then the spar plugs on the bench and the spar)",
    "vendor_url": "https://www.amazon.com/s?k=PETG+filament+1.75mm+1kg+black",
    "how_url": "assets/animation/build/a-stage-02.mp4",
    "unit_cost_usd": null,
@@ -2846,11 +2971,11 @@ window.VIEWER_DATA = {
   },
   {
    "id": "WNG-006-L",
-   "name": "Elevon left",
+   "name": "Elevon left (D-271: glass skin as the right elevon)",
    "subsystem": "wing",
    "status": "MODELLED",
-   "mass_g": 6.7,
-   "material": "XPS foam + tape",
+   "mass_g": 12.4,
+   "material": "XPS foam + 1080 glass / epoxy skin",
    "cg_xyz_m": [
     0.2042,
     -0.195,
@@ -2859,8 +2984,8 @@ window.VIEWER_DATA = {
    "make_or_buy": "make",
    "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)",
    "in_model": true,
-   "vendor": "Made (XPS + tape) from BOM R01 Local; fitted in build step C2 \"Elevons with their balance horns on from aft (horn and lead enter the core pocket; tape hinge after)\", stage 5 (Elevons, balance strips, lens caps)",
-   "vendor_url": null,
+   "vendor": "Made (XPS strip + glass skin: 2 plies 1080 (T3) + epoxy (T4) on both faces and the nose face, tape hinge on the upper surface (D-271 T-114)) from BOM R01 Local, T3 Wicks, T4 USComposites; fitted in build step C2c \"Left elevon with its balance horn on from aft (F12 split: one elevon per step)\", stage 5 (Elevons, balance strips, lens caps)",
+   "vendor_url": "https://www.wicksaircraft.com/shop/deck-cloth-1080/",
    "how_url": "assets/animation/build/a-stage-05.mp4",
    "unit_cost_usd": null,
    "qty": null,
@@ -2871,11 +2996,11 @@ window.VIEWER_DATA = {
   },
   {
    "id": "WNG-006-R",
-   "name": "Elevon right",
+   "name": "Elevon right (D-271: 2 plies 1080 glass + epoxy wet-layup skin on both faces and the nose face, a closed torsion cell; tape hinge on the upper surface only; mass 6.7 g foam + tape + 5.7 g EST glass net of the tape)",
    "subsystem": "wing",
    "status": "MODELLED",
-   "mass_g": 6.7,
-   "material": "XPS foam + tape",
+   "mass_g": 12.4,
+   "material": "XPS foam + 1080 glass / epoxy skin",
    "cg_xyz_m": [
     0.2042,
     0.195,
@@ -2884,8 +3009,8 @@ window.VIEWER_DATA = {
    "make_or_buy": "make",
    "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)",
    "in_model": true,
-   "vendor": "Made (XPS + tape) from BOM R01 Local; fitted in build step C2 \"Elevons with their balance horns on from aft (horn and lead enter the core pocket; tape hinge after)\", stage 5 (Elevons, balance strips, lens caps)",
-   "vendor_url": null,
+   "vendor": "Made (XPS strip + glass skin: 2 plies 1080 (T3) + epoxy (T4) on both faces and the nose face, tape hinge on the upper surface (D-271 T-114)) from BOM R01 Local, T3 Wicks, T4 USComposites; fitted in build step C2 \"Right elevon with its balance horn on from aft (horn and lead enter the core pocket; tape hinge after)\", stage 5 (Elevons, balance strips, lens caps)",
+   "vendor_url": "https://www.wicksaircraft.com/shop/deck-cloth-1080/",
    "how_url": "assets/animation/build/a-stage-05.mp4",
    "unit_cost_usd": null,
    "qty": null,
@@ -2909,7 +3034,7 @@ window.VIEWER_DATA = {
    "make_or_buy": "make",
    "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)",
    "in_model": true,
-   "vendor": "Made (lead strip) from BOM R11 Local; fitted in build step C2 \"Elevons with their balance horns on from aft (horn and lead enter the core pocket; tape hinge after)\", stage 5 (Elevons, balance strips, lens caps)",
+   "vendor": "Made (lead strip) from BOM R11 Local; fitted in build step C2c \"Left elevon with its balance horn on from aft (F12 split: one elevon per step)\", stage 5 (Elevons, balance strips, lens caps)",
    "vendor_url": null,
    "how_url": "assets/animation/build/a-stage-05.mp4",
    "unit_cost_usd": null,
@@ -2934,7 +3059,7 @@ window.VIEWER_DATA = {
    "make_or_buy": "make",
    "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)",
    "in_model": true,
-   "vendor": "Made (lead strip) from BOM R11 Local; fitted in build step C2 \"Elevons with their balance horns on from aft (horn and lead enter the core pocket; tape hinge after)\", stage 5 (Elevons, balance strips, lens caps)",
+   "vendor": "Made (lead strip) from BOM R11 Local; fitted in build step C2 \"Right elevon with its balance horn on from aft (horn and lead enter the core pocket; tape hinge after)\", stage 5 (Elevons, balance strips, lens caps)",
    "vendor_url": null,
    "how_url": "assets/animation/build/a-stage-05.mp4",
    "unit_cost_usd": null,
@@ -3050,7 +3175,7 @@ window.VIEWER_DATA = {
   },
   {
    "id": "WNG-009-L",
-   "name": "Hinge damper stator (L): printed housing + pin, 12,500 cSt silicone fluid, 2 silicone preload strips",
+   "name": "Hinge damper stator (L): printed housing + pin, 35,000 cSt silicone fluid (D-271; preload strips removed)",
    "subsystem": "wing",
    "status": "MODELLED",
    "mass_g": 2.0,
@@ -3076,7 +3201,7 @@ window.VIEWER_DATA = {
   },
   {
    "id": "WNG-009-R",
-   "name": "Hinge damper stator (R): printed housing + pin, 12,500 cSt silicone fluid, 2 silicone preload strips",
+   "name": "Hinge damper stator (R): printed housing + pin, 35,000 cSt silicone fluid (D-271; preload strips removed)",
    "subsystem": "wing",
    "status": "MODELLED",
    "mass_g": 2.0,
@@ -3328,20 +3453,56 @@ window.VIEWER_DATA = {
    "part_b": "AVN-010",
    "via": "CT-GEL-PAD",
    "owner": "avionics",
-   "notes": "four thin foam-tape pads on the FC bosses (FC on the wing, 75 mm left of centre (D-239 / D-240), not on the cage hub: SITL-FLIGHT follow-up 2; hard mount, BOARD D-186)",
+   "notes": "four Sorbothane pads glued on the four corner posts at the 80 mm square (FC on the wing, 75 mm left of centre (D-239 / D-240), not on the cage hub; T-115 soft mount)",
    "declared_in": "avionics"
   },
   {
    "id": "E-AVN-03",
-   "part_a": "AVN-002",
+   "part_a": "AVN-011",
    "part_b": "AVN-007",
    "via": "CT-GEL-PAD",
    "owner": "avionics",
-   "notes": "FC on the tape pads, M2 screws (hard mount; gel only if its frequency is measured at 40-70 Hz)",
+   "notes": "carrier plate bonded on the four pads (T-115 soft mount)",
    "declared_in": "avionics"
   },
   {
    "id": "E-AVN-04",
+   "part_a": "AVN-013",
+   "part_b": "AVN-010",
+   "via": "CT-GEL-PAD",
+   "owner": "avionics",
+   "notes": "four printed wedges bonded on the FC posts, one under each pad (T-115 sub-decision E)",
+   "declared_in": "avionics"
+  },
+  {
+   "id": "E-AVN-05",
+   "part_a": "AVN-011",
+   "part_b": "AVN-013",
+   "via": "CT-GEL-PAD",
+   "owner": "avionics",
+   "notes": "four printed wedges bonded under the carrier arm tips, facing the pads (T-115 sub-decision E)",
+   "declared_in": "avionics"
+  },
+  {
+   "id": "E-AVN-06",
+   "part_a": "AVN-012",
+   "part_b": "AVN-011",
+   "via": "CT-GEL-PAD",
+   "owner": "avionics",
+   "notes": "spacers between the carrier and the board, held by the M2 screws (T-115)",
+   "declared_in": "avionics"
+  },
+  {
+   "id": "E-AVN-07",
+   "part_a": "AVN-002",
+   "part_b": "AVN-012",
+   "via": "CT-GEL-PAD",
+   "owner": "avionics",
+   "notes": "FC on the spacers and the carrier plate, M2 screws and thin nuts under the plate (T-115 soft mount, translation 40 Hz EST)",
+   "declared_in": "avionics"
+  },
+  {
+   "id": "E-AVN-08",
    "part_a": "AVN-005",
    "part_b": "WNG-001",
    "via": "CT-TAPE-FOAM",
@@ -3354,7 +3515,7 @@ window.VIEWER_DATA = {
    "declared_in": "avionics"
   },
   {
-   "id": "E-AVN-05",
+   "id": "E-AVN-09",
    "part_a": "AVN-003",
    "part_b": "AVN-010",
    "via": "CT-TAPE-FOAM",
@@ -3367,7 +3528,7 @@ window.VIEWER_DATA = {
    "declared_in": "avionics"
   },
   {
-   "id": "E-AVN-06",
+   "id": "E-AVN-10",
    "part_a": "AVN-004",
    "part_b": "AVN-010",
    "via": "CT-TAPE-FOAM",
@@ -3380,7 +3541,7 @@ window.VIEWER_DATA = {
    "declared_in": "avionics"
   },
   {
-   "id": "E-AVN-07",
+   "id": "E-AVN-11",
    "part_a": "AVN-006",
    "part_b": "WNG-001",
    "via": "CT-EPOXY",
@@ -3389,7 +3550,7 @@ window.VIEWER_DATA = {
    "declared_in": "avionics"
   },
   {
-   "id": "E-AVN-08",
+   "id": "E-AVN-12",
    "part_a": "AVN-009-T",
    "part_b": "AVN-006",
    "via": "CT-PITOT-TUBING",
@@ -3404,7 +3565,7 @@ window.VIEWER_DATA = {
    "declared_in": "avionics"
   },
   {
-   "id": "E-AVN-09",
+   "id": "E-AVN-13",
    "part_a": "AVN-009-T",
    "part_b": "AVN-005",
    "via": "CT-PITOT-TUBING",
@@ -3419,7 +3580,7 @@ window.VIEWER_DATA = {
    "declared_in": "avionics"
   },
   {
-   "id": "E-AVN-10",
+   "id": "E-AVN-14",
    "part_a": "AVN-009-T",
    "part_b": "WNG-001",
    "via": "CT-TAPE-FOAM",
@@ -3428,7 +3589,7 @@ window.VIEWER_DATA = {
    "declared_in": "avionics"
   },
   {
-   "id": "E-AVN-11",
+   "id": "E-AVN-15",
    "part_a": "AVN-009-S",
    "part_b": "AVN-006",
    "via": "CT-PITOT-TUBING",
@@ -3443,7 +3604,7 @@ window.VIEWER_DATA = {
    "declared_in": "avionics"
   },
   {
-   "id": "E-AVN-12",
+   "id": "E-AVN-16",
    "part_a": "AVN-009-S",
    "part_b": "AVN-005",
    "via": "CT-PITOT-TUBING",
@@ -3458,7 +3619,7 @@ window.VIEWER_DATA = {
    "declared_in": "avionics"
   },
   {
-   "id": "E-AVN-13",
+   "id": "E-AVN-17",
    "part_a": "AVN-009-S",
    "part_b": "WNG-001",
    "via": "CT-TAPE-FOAM",
@@ -3467,7 +3628,7 @@ window.VIEWER_DATA = {
    "declared_in": "avionics"
   },
   {
-   "id": "E-AVN-14",
+   "id": "E-AVN-18",
    "part_a": "AVN-008",
    "part_b": "WNG-001",
    "via": "CT-TAPE-FOAM",
@@ -3480,13 +3641,13 @@ window.VIEWER_DATA = {
    "declared_in": "avionics"
   },
   {
-   "id": "E-AVN-15",
+   "id": "E-AVN-19",
    "part_a": "HWC-001",
    "part_b": "AVN-002",
    "via": "CT-HW-SEATED",
    "owner": "avionics",
    "hardware": true,
-   "notes": "four M2 screws through the board, the tape pads and the bosses (hardware of E-AVN-03)",
+   "notes": "four M2 screws through the board, the spacers and the carrier plate (hardware of E-AVN-03; T-115)",
    "joint_stack": {
     "fastener": "M2 pan screw (stock 6..25 mm, per hole)",
     "count": 4,
@@ -3505,7 +3666,7 @@ window.VIEWER_DATA = {
    "declared_in": "avionics"
   },
   {
-   "id": "E-AVN-16",
+   "id": "E-AVN-20",
    "part_a": "HWC-001",
    "part_b": "HWC-003",
    "via": "CT-HW-SEATED",
@@ -3530,13 +3691,13 @@ window.VIEWER_DATA = {
    "declared_in": "avionics"
   },
   {
-   "id": "E-AVN-17",
+   "id": "E-AVN-21",
    "part_a": "HWC-003",
-   "part_b": "AVN-010",
+   "part_b": "AVN-011",
    "via": "CT-HW-SEATED",
    "owner": "avionics",
    "hardware": true,
-   "notes": "four M2 thin nuts trapped in hex pockets in the FC bosses (seated before the bosses go on the skin)",
+   "notes": "four M2 thin nuts under the carrier central plate, clamped by the screws and the spacers (T-115 soft mount)",
    "joint_stack": {
     "fastener": "M2 pan screw + M2 thin nut (DIN 439, 1.2 mm)",
     "count": 4,
@@ -4768,6 +4929,15 @@ window.VIEWER_DATA = {
   },
   {
    "id": "E-MEC-05",
+   "part_a": "MEC-009-R",
+   "part_b": "MEC-004-R",
+   "via": "CT-EPOXY",
+   "owner": "mechanisms",
+   "notes": "two 0.5 mm CF cheeks bonded with epoxy on both faces of the horn head and blade (D-271, T-114); drilled together with the core",
+   "declared_in": "mechanisms"
+  },
+  {
+   "id": "E-MEC-06",
    "part_a": "MEC-004-R",
    "part_b": "WNG-006-R",
    "via": "CT-EPOXY",
@@ -4776,7 +4946,7 @@ window.VIEWER_DATA = {
    "declared_in": "mechanisms"
   },
   {
-   "id": "E-MEC-06",
+   "id": "E-MEC-07",
    "part_a": "MEC-008-R",
    "part_b": "MEC-002-R",
    "via": "CT-HW-SEATED",
@@ -4800,7 +4970,7 @@ window.VIEWER_DATA = {
    "declared_in": "mechanisms"
   },
   {
-   "id": "E-MEC-07",
+   "id": "E-MEC-08",
    "part_a": "MEC-001-L",
    "part_b": "WNG-001",
    "via": "CT-EPOXY",
@@ -4809,7 +4979,7 @@ window.VIEWER_DATA = {
    "declared_in": "mechanisms"
   },
   {
-   "id": "E-MEC-08",
+   "id": "E-MEC-09",
    "part_a": "MEC-002-L",
    "part_b": "MEC-001-L",
    "via": "CT-SERVO-SPLINE",
@@ -4833,7 +5003,7 @@ window.VIEWER_DATA = {
    "declared_in": "mechanisms"
   },
   {
-   "id": "E-MEC-09",
+   "id": "E-MEC-10",
    "part_a": "MEC-003-L",
    "part_b": "MEC-002-L",
    "via": "CT-CLEVIS",
@@ -4849,7 +5019,7 @@ window.VIEWER_DATA = {
    "declared_in": "mechanisms"
   },
   {
-   "id": "E-MEC-10",
+   "id": "E-MEC-11",
    "part_a": "MEC-003-L",
    "part_b": "MEC-004-L",
    "via": "CT-CLEVIS",
@@ -4865,7 +5035,16 @@ window.VIEWER_DATA = {
    "declared_in": "mechanisms"
   },
   {
-   "id": "E-MEC-11",
+   "id": "E-MEC-12",
+   "part_a": "MEC-009-L",
+   "part_b": "MEC-004-L",
+   "via": "CT-EPOXY",
+   "owner": "mechanisms",
+   "notes": "two 0.5 mm CF cheeks bonded with epoxy on both faces of the horn head and blade (D-271, T-114); drilled together with the core",
+   "declared_in": "mechanisms"
+  },
+  {
+   "id": "E-MEC-13",
    "part_a": "MEC-004-L",
    "part_b": "WNG-006-L",
    "via": "CT-EPOXY",
@@ -4874,7 +5053,7 @@ window.VIEWER_DATA = {
    "declared_in": "mechanisms"
   },
   {
-   "id": "E-MEC-12",
+   "id": "E-MEC-14",
    "part_a": "MEC-008-L",
    "part_b": "MEC-002-L",
    "via": "CT-HW-SEATED",
@@ -5025,7 +5204,7 @@ window.VIEWER_DATA = {
     "fastener": "1.0 mm clevis pin",
     "count": 1,
     "grade": "A2-70",
-    "hole": "horn hole 1.1 mm reamed",
+    "hole": "horn hole #58 drilled 1.067 mm through the CF cheeks and the core (D-271)",
     "insert": "none",
     "engagement_mm": 2.0,
     "min_engagement_mm": 2.0,
@@ -5066,7 +5245,7 @@ window.VIEWER_DATA = {
     "fastener": "1.0 mm clevis pin",
     "count": 1,
     "grade": "A2-70",
-    "hole": "horn hole 1.1 mm reamed",
+    "hole": "horn hole #58 drilled 1.067 mm through the CF cheeks and the core (D-271)",
     "insert": "none",
     "engagement_mm": 2.0,
     "min_engagement_mm": 2.0,
@@ -6210,17 +6389,17 @@ window.VIEWER_DATA = {
  "claims": [
   {
    "id": "CL-A-MASS-PRED",
-   "title": "Predicted take-off mass (CAD basic x growth + overrun)",
-   "value": 1.9198917919999998,
+   "title": "Predicted take-off mass against the 20 kg team carry figure (AM-103)",
+   "value": 1.9341587551999997,
    "unit": "kg",
    "limit": {
     "op": "<=",
-    "ref": "P:req.mass_target_kg",
-    "resolved": 1.47
+    "ref": "P:req.mass_carry_kg",
+    "resolved": 20.0
    },
    "status": "UNVERIFIED",
-   "how": "Weigh-in (T-A-WEIGH): weigh foam, printed parts and epoxy first, then the aircraft with pack; predicted 1.881 kg EST at D-240 (CAD basic 1,641.0 g x growth + overrun, MASS-GATE.md; 1,423.9 g was the MASS-GATE s7 value at D-195).",
-   "margin": -0.306048838095238,
+   "how": "Weigh-in (T-A-WEIGH): weigh foam, printed parts and epoxy first, then the aircraft with pack. AM-103 / D-273: mass is not a design target; the aircraft must fly at its real mass (CL-A-MASS-GATE-ROOM, CL-A-TW-*-PRED, CL-A-STALL-PRED, CL-A-CRUISE-AVAIL) and stay carryable (team figure about 20 kg, user cap 25 kg).",
+   "margin": 0.90329206224,
    "parts": [
     "WNG-001",
     "WNG-002",
@@ -6233,7 +6412,7 @@ window.VIEWER_DATA = {
   {
    "id": "CL-A-CG",
    "title": "CG aft of the leading edge, CAD as drawn",
-   "value": 22.81632201326905,
+   "value": 23.119727174973708,
    "unit": "mm",
    "limit": {
     "op": ">=",
@@ -6242,7 +6421,7 @@ window.VIEWER_DATA = {
    },
    "status": "CHECKED",
    "how": "CG breadboard (M5): hang the built aircraft, weigh on two knife edges; trim the pack 6 mm forward to 29 mm aft (D-267).",
-   "margin": 0.20085905332995005,
+   "margin": 0.21682774605124777,
    "parts": [
     "PWR-001",
     "CGE-008",
@@ -6253,7 +6432,7 @@ window.VIEWER_DATA = {
   {
    "id": "CL-A-CG-HI",
    "title": "CG aft limit of the design band",
-   "value": 22.81632201326905,
+   "value": 23.119727174973708,
    "unit": "mm",
    "limit": {
     "op": "<=",
@@ -6262,7 +6441,7 @@ window.VIEWER_DATA = {
    },
    "status": "CHECKED",
    "how": "CG breadboard (M5); band 19-31.35 mm, hard aft limit 31.75 mm = NP 44 - 5 % chord (D-265: 44 = the lowest cited NP estimate 46.2 less an EST 2 mm allowance for the arms, pods and hub ahead, not modelled; was 19-25.5 / 25.9 with NP 38.2). The NP is unmeasured: TP-11 trim gradient.",
-   "margin": 0.27220663434548487,
+   "margin": 0.2625286387568196,
    "parts": [
     "PWR-001",
     "CGE-008"
@@ -6271,7 +6450,7 @@ window.VIEWER_DATA = {
   {
    "id": "CL-A-CG-TRIM-AFT",
    "title": "CG at the aft end of the pack trim travel",
-   "value": 27.487936733330145,
+   "value": 27.75602363267742,
    "unit": "mm",
    "limit": {
     "op": "<=",
@@ -6280,7 +6459,7 @@ window.VIEWER_DATA = {
    },
    "status": "CHECKED",
    "how": "Slide the pack to the aft slot stop and re-measure CG (M5).",
-   "margin": 0.13423821312346002,
+   "margin": 0.12579453125425452,
    "parts": [
     "PWR-001",
     "CGE-008"
@@ -6289,7 +6468,7 @@ window.VIEWER_DATA = {
   {
    "id": "CL-A-CG-TRIM-FWD",
    "title": "CG at the forward end of the pack trim travel",
-   "value": 21.849781036704687,
+   "value": 23.119727174973708,
    "unit": "mm",
    "limit": {
     "op": ">=",
@@ -6298,7 +6477,7 @@ window.VIEWER_DATA = {
    },
    "status": "CHECKED",
    "how": "Slide the pack to the forward slot stop and re-measure CG (M5).",
-   "margin": 0.14998847561603618,
+   "margin": 0.21682774605124777,
    "parts": [
     "PWR-001",
     "CGE-008"
@@ -6307,7 +6486,7 @@ window.VIEWER_DATA = {
   {
    "id": "CL-A-SM",
    "title": "Static margin at the CAD CG",
-   "value": 9.870888974175898,
+   "value": 9.747050132663793,
    "unit": "% chord",
    "limit": {
     "op": ">=",
@@ -6316,14 +6495,14 @@ window.VIEWER_DATA = {
    },
    "status": "UNVERIFIED",
    "how": "Measure NP on the built aircraft (M5, M6); SM >= 5 % chord.",
-   "margin": 0.9741777948351796,
+   "margin": 0.9494100265327585,
    "parts": [
     "WNG-001"
    ]
   },
   {
    "id": "CL-A-TW-FRESH-GATE",
-   "title": "Hover T/W fresh at the 1.47 kg gate (spin cap)",
+   "title": "Hover T/W fresh at the 1.47 kg reference mass (former gate, D-273) (spin cap)",
    "value": 3.105232424021187,
    "unit": "-",
    "limit": {
@@ -6347,7 +6526,7 @@ window.VIEWER_DATA = {
   },
   {
    "id": "CL-A-TW-SAG-GATE",
-   "title": "Hover T/W sagged pack at the 1.47 kg gate (spin cap)",
+   "title": "Hover T/W sagged pack at the 1.47 kg reference mass (former gate, D-273) (spin cap)",
    "value": 2.463135584003131,
    "unit": "-",
    "limit": {
@@ -6369,7 +6548,7 @@ window.VIEWER_DATA = {
   {
    "id": "CL-A-TW-FRESH-PRED",
    "title": "Hover T/W fresh at the predicted mass (spin cap)",
-   "value": 2.377577570950491,
+   "value": 2.3600398111266405,
    "unit": "-",
    "limit": {
     "op": ">=",
@@ -6378,7 +6557,7 @@ window.VIEWER_DATA = {
    },
    "status": "UNVERIFIED",
    "how": "Bench thrust stand (M1): per-motor thrust at the 0.94 spin cap on a fresh and a sagged pack (bench_analysis.py); model uses APC static data x 0.93 derate (a guess until M1).",
-   "margin": 0.18878878547524547,
+   "margin": 0.18001990556332026,
    "parts": [
     "PRP-001-UR",
     "PRP-001-UL",
@@ -6389,7 +6568,7 @@ window.VIEWER_DATA = {
   {
    "id": "CL-A-TW-SAG-PRED",
    "title": "Hover T/W sagged pack at the predicted mass (spin cap)",
-   "value": 1.8859444701894965,
+   "value": 1.87203315071735,
    "unit": "-",
    "limit": {
     "op": ">=",
@@ -6398,7 +6577,7 @@ window.VIEWER_DATA = {
    },
    "status": "UNVERIFIED",
    "how": "Bench thrust stand (M1): per-motor thrust at the 0.94 spin cap on a fresh and a sagged pack (bench_analysis.py); model uses APC static data x 0.93 derate (a guess until M1).",
-   "margin": 0.17871529386843527,
+   "margin": 0.1700207191983437,
    "parts": [
     "PRP-001-UR",
     "PRP-001-UL",
@@ -6410,7 +6589,7 @@ window.VIEWER_DATA = {
   {
    "id": "CL-A-WINDOW-PRED",
    "title": "Transition entry window at the predicted mass (spin cap)",
-   "value": 6.296969617719961,
+   "value": 5.928170476342097,
    "unit": "%",
    "limit": {
     "op": ">=",
@@ -6419,7 +6598,7 @@ window.VIEWER_DATA = {
    },
    "status": "UNVERIFIED",
    "how": "C3 time-domain pitch-over run at the as-weighed mass (T-A-C3-PITCHOVER); the window uses 1.33 W low and 0.80 x T/W sag high.",
-   "margin": 0.25939392354399227,
+   "margin": 0.1856340952684194,
    "parts": [
     "PRP-001-UR",
     "PRP-001-UL",
@@ -6429,7 +6608,7 @@ window.VIEWER_DATA = {
   },
   {
    "id": "CL-A-WINDOW-GATE",
-   "title": "Transition entry window at the 1.47 kg gate (spin cap)",
+   "title": "Transition entry window at the 1.47 kg reference mass (former gate, D-273) (spin cap)",
    "value": 19.406357340612935,
    "unit": "%",
    "limit": {
@@ -6508,7 +6687,7 @@ window.VIEWER_DATA = {
   {
    "id": "CL-A-CRUISE-AVAIL",
    "title": "Cruise time to BATT_LOW at the predicted mass",
-   "value": 193.72720311351242,
+   "value": 214.87893531464113,
    "unit": "s",
    "limit": {
     "op": ">=",
@@ -6516,8 +6695,8 @@ window.VIEWER_DATA = {
     "resolved": 201.57756293265368
    },
    "status": "UNVERIFIED",
-   "how": "AM-075 / D-263: carried as a FAIL decided in flight: TP-1 bench derate (the model uses 0.93 EST), then a logged full-mission flight (FC current sensor, D-262): cruise to BATT_LOW >= 201.6 s on the 300 m reference lap (the flown 150 m course needs about 143 s); BATT_LOW at 790 mAh left of 2800; MISSION.md s4 energy table; power constants are EST (eta_p 0.26 x 0.76).",
-   "margin": -0.03894461122026779,
+   "how": "D-273 (AM-102 / AM-105): hover budget re-derived from the A.param QLAND descent (161.7 s, was 180 s). Then TP-1 bench derate (the model uses 0.93 EST), then a logged full-mission flight (FC current sensor, D-262): cruise to BATT_LOW >= 201.6 s on the 300 m reference lap (the flown 150 m course needs about 143 s); BATT_LOW at 790 mAh left of 2800; MISSION.md s4 energy table; power constants are EST (eta_p 0.26 x 0.76).",
+   "margin": 0.06598637362448612,
    "parts": [
     "PWR-001",
     "PRP-003"
@@ -6525,7 +6704,7 @@ window.VIEWER_DATA = {
   },
   {
    "id": "CL-A-STALL",
-   "title": "1.3 x clean stall speed at the 1.47 kg gate",
+   "title": "1.3 x clean stall speed at the 1.47 kg reference mass (former gate, D-273)",
    "value": 15.687455613845213,
    "unit": "m/s",
    "limit": {
@@ -6543,7 +6722,7 @@ window.VIEWER_DATA = {
   {
    "id": "CL-A-STALL-PRED",
    "title": "1.3 x clean stall speed at the predicted take-off mass",
-   "value": 17.92801548364604,
+   "value": 17.99450488559609,
    "unit": "m/s",
    "limit": {
     "op": "<=",
@@ -6552,7 +6731,7 @@ window.VIEWER_DATA = {
    },
    "status": "UNVERIFIED",
    "how": "FAIL on the estimate (AM-011: physics checks apply at the predicted mass). Gated by TP-11 (TEST-PLAN-O4B): the measured stall (T-A-FIRST-CRUISE) must give CLmax >= 0.81 at this mass; D-255: cruise raised to 18 m/s for the elevon trim (T-101), so 17.74 m/s now passes with 0.26 m/s (1.4 %) on CLmax 0.75 EST; the measured stall (TP-11, CLmax >= 0.81 at this mass for a 17 m/s basis) still decides it (A-P6).",
-   "margin": 0.003999139797442276,
+   "margin": 0.0003052841335505639,
    "parts": [
     "WNG-001"
    ]
@@ -6716,7 +6895,7 @@ window.VIEWER_DATA = {
   {
    "id": "CL-A-PITCH-USE",
    "title": "Elevon pitch use in transition (share of the 15 deg basis; the 0.60 line is 9 deg)",
-   "value": 0.58,
+   "value": 0.54,
    "unit": "-",
    "limit": {
     "op": "<=",
@@ -6724,8 +6903,8 @@ window.VIEWER_DATA = {
     "resolved": 0.6
    },
    "status": "UNVERIFIED",
-   "how": "D-267 (T-109): at NP 47 mm EST the pack flies at its new 29 mm aft stop (flying CG 26.87 mm) with A.param PTCH2SRV_RMAX_UP 26, PTCH2SRV_TCONST 0.8, PTCH2SRV_RLL 0.6 and Q_TAILSIT_RAT_FW 10; worst transition 0.58 (T074 x3, Z5 x2), cruise gust RQ4 0 s at the 20 deg stop. Margin 0.02 is inside the SITL repeat scatter (about 0.03) and the NP is an estimate (band 44-51): TP-11 measures the trim gradient on the first cruise and the D-267 NP plan sets ballast or a flight restriction if the NP is aft of 47. First transition flight logs the elevon commands.",
-   "margin": 0.03333333333333337,
+   "how": "D-272 (T-115) re-run of D-267 (T-109): at NP 47 mm EST the pack flies at its 29 mm aft stop (flying CG 28.15 mm, 1.935 kg; T-109 26.87 mm: 0.58) with A.param PTCH2SRV_RMAX_UP 26, PTCH2SRV_TCONST 0.8, PTCH2SRV_RLL 0.6 and Q_TAILSIT_RAT_FW 10; worst transition 0.54 (T074 x3, Z5 x2), cruise gust RQ4 0 s at the 20 deg stop. Margin 0.06 is about two SITL repeat-scatter bands (about 0.03) and the NP is an estimate (band 44-51): TP-11 measures the trim gradient on the first cruise and the D-267 NP plan sets ballast or a flight restriction if the NP is aft of 47. First transition flight logs the elevon commands.",
+   "margin": 0.09999999999999991,
    "parts": [
     "WNG-006-R",
     "WNG-006-L"
@@ -6734,7 +6913,7 @@ window.VIEWER_DATA = {
   {
    "id": "CL-A-FLUTTER-ELEVON-NOM",
    "title": "Elevon flutter onset with the hinge damper, nominal 25 C (lowest of kd / nom / hi)",
-   "value": 39.5,
+   "value": 42.5,
    "unit": "m/s",
    "limit": {
     "op": ">=",
@@ -6743,7 +6922,7 @@ window.VIEWER_DATA = {
    },
    "status": "UNVERIFIED",
    "how": "E1 coupon (FIXES2 s8): ring-down damping c >= 7.1e-4 N m s/rad at 25 C, c(50 C) >= 4.0e-4; the model holds for every K from 0.01 to 20 N m/rad, so free play does not matter while the damper is filled and sealed (O-rings BOM R13, fill checked every preflight).",
-   "margin": 0.3715277777777779,
+   "margin": 0.4756944444444446,
    "parts": [
     "WNG-006-R",
     "WNG-006-L",
@@ -6758,7 +6937,7 @@ window.VIEWER_DATA = {
   {
    "id": "CL-A-FLUTTER-ELEVON-HOT",
    "title": "Elevon flutter onset with the hinge damper, hot 50 C (lowest of kd / nom / hi)",
-   "value": 35.5,
+   "value": 38.0,
    "unit": "m/s",
    "limit": {
     "op": ">=",
@@ -6767,7 +6946,7 @@ window.VIEWER_DATA = {
    },
    "status": "UNVERIFIED",
    "how": "E1 coupon (FIXES2 s8): ring-down damping c >= 7.1e-4 N m s/rad at 25 C, c(50 C) >= 4.0e-4; the model holds for every K from 0.01 to 20 N m/rad, so free play does not matter while the damper is filled and sealed (O-rings BOM R13, fill checked every preflight).",
-   "margin": 0.232638888888889,
+   "margin": 0.3194444444444446,
    "parts": [
     "WNG-006-R",
     "WNG-006-L",
@@ -6782,7 +6961,7 @@ window.VIEWER_DATA = {
   {
    "id": "CL-A-FLUTTER-ELEVON-COLD",
    "title": "Elevon flutter onset with the hinge damper, cold 0 C (lowest of kd / nom / hi)",
-   "value": 43.0,
+   "value": 45.5,
    "unit": "m/s",
    "limit": {
     "op": ">=",
@@ -6791,7 +6970,7 @@ window.VIEWER_DATA = {
    },
    "status": "UNVERIFIED",
    "how": "E1 coupon (FIXES2 s8): ring-down damping c >= 7.1e-4 N m s/rad at 25 C, c(50 C) >= 4.0e-4; the model holds for every K from 0.01 to 20 N m/rad, so free play does not matter while the damper is filled and sealed (O-rings BOM R13, fill checked every preflight).",
-   "margin": 0.4930555555555557,
+   "margin": 0.5798611111111113,
    "parts": [
     "WNG-006-R",
     "WNG-006-L",
@@ -6806,7 +6985,7 @@ window.VIEWER_DATA = {
   {
    "id": "CL-A-FLUTTER-HALF",
    "title": "Elevon flutter onset with a half-filled (leaking) damper, kd corner",
-   "value": 29.5,
+   "value": 30.0,
    "unit": "m/s",
    "limit": null,
    "status": "UNVERIFIED",
@@ -6934,8 +7113,8 @@ window.VIEWER_DATA = {
   },
   {
    "id": "CL-A-MS-ARM",
-   "title": "Motor arm 12x10 under a 30 N prop strike, MS",
-   "value": 0.82,
+   "title": "Motor arm 10x8 under a 30 N prop strike, MS",
+   "value": 0.2,
    "unit": "-",
    "limit": {
     "op": ">=",
@@ -6944,7 +7123,7 @@ window.VIEWER_DATA = {
    },
    "status": "UNVERIFIED",
    "how": "Re-run qp/A/structures/iter2_run.py or arm_cup_checks.py (1.5 x limit, CF corner values kd / nom / hi); coupon test of the thinnest bond and of the motor cup before the wing is cut.",
-   "margin": 0.82,
+   "margin": 0.2,
    "parts": [
     "CGE-002-A",
     "CGE-002-B"
@@ -6973,7 +7152,7 @@ window.VIEWER_DATA = {
   {
    "id": "CL-A-MS-CUP-STRIKE",
    "title": "Motor cup head pull-through under the 30 N transverse prop strike, MS",
-   "value": 1.55,
+   "value": 1.53,
    "unit": "-",
    "limit": {
     "op": ">=",
@@ -6982,7 +7161,7 @@ window.VIEWER_DATA = {
    },
    "status": "UNVERIFIED",
    "how": "Re-run qp/A/structures/iter2_run.py or arm_cup_checks.py (1.5 x limit, CF corner values kd / nom / hi); coupon test of the thinnest bond and of the motor cup before the wing is cut.",
-   "margin": 1.55,
+   "margin": 1.53,
    "parts": [
     "CGE-003-UR",
     "CGE-003-UL",
@@ -6993,7 +7172,7 @@ window.VIEWER_DATA = {
   {
    "id": "CL-A-MS-CUP-PLATE",
    "title": "Motor cup plate bending past the sleeve end under the strike, MS",
-   "value": 0.49,
+   "value": 0.36,
    "unit": "-",
    "limit": {
     "op": ">=",
@@ -7002,7 +7181,7 @@ window.VIEWER_DATA = {
    },
    "status": "UNVERIFIED",
    "how": "Re-run qp/A/structures/iter2_run.py or arm_cup_checks.py (1.5 x limit, CF corner values kd / nom / hi); coupon test of the thinnest bond and of the motor cup before the wing is cut.",
-   "margin": 0.49,
+   "margin": 0.36,
    "parts": [
     "CGE-003-UR",
     "CGE-003-UL",
@@ -7033,7 +7212,7 @@ window.VIEWER_DATA = {
   {
    "id": "CL-A-MS-CUP-BOND",
    "title": "Motor cup to arm bond under strike torsion + torque, MS",
-   "value": 1.88,
+   "value": 1.14,
    "unit": "-",
    "limit": {
     "op": ">=",
@@ -7042,7 +7221,7 @@ window.VIEWER_DATA = {
    },
    "status": "UNVERIFIED",
    "how": "Re-run qp/A/structures/iter2_run.py or arm_cup_checks.py (1.5 x limit, CF corner values kd / nom / hi); coupon test of the thinnest bond and of the motor cup before the wing is cut.",
-   "margin": 1.88,
+   "margin": 1.14,
    "parts": [
     "CGE-003-UR",
     "CGE-003-UL",
@@ -7054,8 +7233,8 @@ window.VIEWER_DATA = {
   },
   {
    "id": "CL-A-MS-ARM-BLADE",
-   "title": "Motor arm 12x10 root bending with the blade-offset strike lever, MS",
-   "value": 0.82,
+   "title": "Motor arm 10x8 root bending with the blade-offset strike lever, MS",
+   "value": 0.2,
    "unit": "-",
    "limit": {
     "op": ">=",
@@ -7064,7 +7243,7 @@ window.VIEWER_DATA = {
    },
    "status": "UNVERIFIED",
    "how": "Re-run qp/A/structures/iter2_run.py or arm_cup_checks.py (1.5 x limit, CF corner values kd / nom / hi); coupon test of the thinnest bond and of the motor cup before the wing is cut.",
-   "margin": 0.82,
+   "margin": 0.2,
    "parts": [
     "CGE-002-A",
     "CGE-002-B"
@@ -7073,7 +7252,7 @@ window.VIEWER_DATA = {
   {
    "id": "CL-A-MS-FATIGUE-HUBWALL",
    "title": "Hub arm-socket wall, 2000 cycles to the cap thrust, MS",
-   "value": 1.17,
+   "value": 0.64,
    "unit": "-",
    "limit": {
     "op": ">=",
@@ -7082,7 +7261,7 @@ window.VIEWER_DATA = {
    },
    "status": "UNVERIFIED",
    "how": "Re-run qp/A/structures/iter2_run.py or arm_cup_checks.py (1.5 x limit, CF corner values kd / nom / hi); coupon test of the thinnest bond and of the motor cup before the wing is cut.",
-   "margin": 1.17,
+   "margin": 0.64,
    "parts": [
     "CGE-001"
    ]
@@ -7090,7 +7269,7 @@ window.VIEWER_DATA = {
   {
    "id": "CL-A-MS-FATIGUE-ARM",
    "title": "Arm tube bending amplitude at 4e6 cycles of 1P, MS",
-   "value": 15.32,
+   "value": 8.87,
    "unit": "-",
    "limit": {
     "op": ">=",
@@ -7099,7 +7278,7 @@ window.VIEWER_DATA = {
    },
    "status": "UNVERIFIED",
    "how": "Re-run qp/A/structures/iter2_run.py or arm_cup_checks.py (1.5 x limit, CF corner values kd / nom / hi); coupon test of the thinnest bond and of the motor cup before the wing is cut.",
-   "margin": 15.32,
+   "margin": 8.87,
    "parts": [
     "CGE-002-A",
     "CGE-002-B"
@@ -7357,17 +7536,13 @@ window.VIEWER_DATA = {
   },
   {
    "id": "CL-A-VIB-IN-BAND",
-   "title": "Corners (kd / nom / hi) with a strongly coupled mode INSIDE the excluded rotor band (D-185 (a) needs none)",
+   "title": "Corners (kd / nom / hi) with a strongly coupled mode inside the rotor band (information only since AM-106 / D-272: vibration is judged on forced response, CL-A-VIB-FC / -GM)",
    "value": 3,
    "unit": "-",
-   "limit": {
-    "op": "<=",
-    "value": 0,
-    "resolved": 0
-   },
+   "limit": null,
    "status": "UNVERIFIED",
    "how": "CARRIED FAIL (T-066 M-1, T-085, D-236): structures_run.md s4 spar-only model has a strong mode (cy 0.52) at 201 / 215 / 244 Hz inside the 94-321 Hz band; the upgraded model (T085_report.md s3.1) has the governing strong mode at 94.6-108.7 Hz (cx 0.74-0.85, cy 1.12-1.35) at kd / nom / hi, 23 of 24 pad / tray / hub / cell bound groups fail, the one passing group by 0.1 Hz. No limit relaxed, band and 0.5 coupling rule unchanged. TP-10b (T-A-TAP) on the built airframe decides; routes in T085_report.md s7.",
-   "margin": -3.0,
+   "margin": null,
    "parts": [
     "CGE-002-A",
     "CGE-002-B",
@@ -7378,7 +7553,7 @@ window.VIEWER_DATA = {
   {
    "id": "CL-A-VIB-FC",
    "title": "Flight-controller vibration, worst of the forced-response sweep",
-   "value": 187.2,
+   "value": 29.56,
    "unit": "m/s2",
    "limit": {
     "op": "<=",
@@ -7387,7 +7562,7 @@ window.VIEWER_DATA = {
    },
    "status": "UNVERIFIED",
    "how": "T-089 (D-237 proposed): FAILS on the upgraded model. The governing 94.6-108.7 Hz wing-flap / cage-bounce mode (T-085) is excited at its 1P resonance 5,676-6,521 rpm, below the lowest operating rpm 6,789, so the sweep (6,000-11,415 rpm) catches its flank: 82.7-97.9 m/s2 at zeta 1 %, 157-187 at 0.5 %; inside the operating window 6,789-8,028 rpm the same runs read 19.3-32.9 m/s2 (T089_report.md s3). Spar-only model (structures_run.md s4, no mode there): 22.7-26.6. IMU VIBE < 30 m/s2 in the first tethered hover (T-A-TETHER-VIBE) and the tap test (T-A-TAP) decide. Conservative method (modes summed in absolute value, sum of axes, four rotors in worst phase, zeta a guess); limit unchanged.",
-   "margin": -5.239999999999999,
+   "margin": 0.01466666666666671,
    "parts": [
     "AVN-002",
     "AVN-010",
@@ -7397,7 +7572,7 @@ window.VIEWER_DATA = {
   {
    "id": "CL-A-VIB-GM",
    "title": "Rate-loop gain margin, minimum over axes and corners (nominal modes)",
-   "value": 1.1,
+   "value": 2.41,
    "unit": "-",
    "limit": {
     "op": ">=",
@@ -7406,7 +7581,7 @@ window.VIEWER_DATA = {
    },
    "status": "UNVERIFIED",
    "how": "T-092 (D-239 proposed): the design now has the FC hard-mounted 75 mm off the wing centre along the spar (-y side); the beam-FE model with the IMU there gives pitch GM 2.52-4.00 (modes x1.0 / 0.8 / 1.2, all 24 bound groups x kd / nom / hi, T091_report.md s0, s2), but this claim still evaluates the FC-at-centre model (P:sim.gm_nominal) and stays FAIL: the FC benefit is credited only after T-A-TAP / the tether hover confirm the 27-30 Hz mode shape (D-239). T-089 (D-237 proposed): FAILS on the rebuilt model (pitch 1.13-1.36, roll 2.68-2.81, yaw 2.44-2.48; limit 2.0, D-191 method unchanged). The pitch loop at P 0.12 / D 0.0012 / FLTD 60 has too little margin against the first symmetric wing-flap / cage mode (26.7-29.6 Hz at kd / nom / hi, pitch gain 0.23-0.25 of the rigid gain; the limiting closed-loop pole is at 27-33 Hz, T089_report.md s2) with the X2216 thrust (TFULL 14.17 N per motor) and the heavier 1.88 kg airframe; the 94-109 Hz mode is not the limit. Re-run with the built-cage tap-test frequencies (T-A-TAP) and, if the built mode is as modelled, re-tune the pitch rate gains or add a notch before flight (T089_report.md s2, illustrative sensitivities only); hard-mounted FC.",
-   "margin": -0.44999999999999996,
+   "margin": 0.20500000000000007,
    "parts": [
     "AVN-002",
     "CGE-004",
@@ -7415,8 +7590,8 @@ window.VIEWER_DATA = {
   },
   {
    "id": "CL-A-HORN-RIB-FOAM-HOLD",
-   "title": "Horn rib face shear in the elevon foam at 1.5 x VD hold (x 2.156), beam-on-foundation FE, worst foam case",
-   "value": 446.6,
+   "title": "Foam shear beside the horn rib in the glass-skinned elevon at 1.5 x VD hold (x 2.156), rib strapped to the skin cell (D-271; foam-only FE value kept as the superseded record)",
+   "value": 11.57,
    "unit": "kPa",
    "limit": {
     "op": "<=",
@@ -7424,21 +7599,23 @@ window.VIEWER_DATA = {
     "resolved": 85.8
    },
    "status": "UNVERIFIED",
-   "how": "NOT SHOWN BY ANALYSIS; superseded by the test claims CL-A-HORN-RIB-COUPON, CL-A-HORN-STALL-STEP, CL-A-ELEVON-TORSION-COUPON and CL-A-HORN-STALL-BENCH (test node T-A-HORN-RIB) once those tests have run and pass (route to A-P13, review r3 M-1). Gate: E1 horn-rib coupon, a 100 mm span of tape-skinned elevon with the printed horn bonded in its slot, both ends clamped 50 mm either side of the rib; pull the horn hole along the chord with 2.156 x 17.05 = 36.8 N for 30 s (pass: no crack, no slip, < 0.5 deg set; local result only: in flight the elevon continues ~160 mm outboard), then the 51 N stall step (pass: no crack, hole elongation <= 0.1 mm). Bench stall test on the aircraft (BUILD D5b): endpoints set to +-20 deg, then drive one servo into the stop for 5 s and inspect horn, rib, elevon and stop. Fallback if these fail: a spanwise CF torsion tube along the hinge line (trade table D-212 rev 3, row J).",
-   "margin": -4.205128205128205,
+   "how": "NOT SHOWN BY ANALYSIS; superseded by the test claims CL-A-HORN-RIB-COUPON, CL-A-HORN-STALL-STEP, CL-A-ELEVON-TORSION-COUPON and CL-A-HORN-STALL-BENCH (test node T-A-HORN-RIB) once those tests have run and pass (route to A-P13, review r3 M-1). Gate: E1 horn-rib coupon, a 100 mm span of tape-skinned elevon with the printed horn bonded in its slot, both ends clamped 50 mm either side of the rib; pull the horn hole along the chord with 2.156 x 17.05 = 36.8 N for 30 s (pass: no crack, no slip, < 0.5 deg set; local result only: in flight the elevon continues ~160 mm outboard), then the 56.9 N stall step (pass: no crack, hole elongation <= 0.1 mm). Bench stall test on the aircraft (BUILD D5b): endpoints set to +-20 deg, then drive one servo into the stop for 5 s and inspect horn, rib, elevon and stop. Fallback if these fail: a spanwise CF torsion tube along the hinge line (trade table D-212 rev 3, row J).",
+   "margin": 0.8651515151515151,
    "parts": [
     "MEC-003-R",
     "MEC-003-L",
     "MEC-004-R",
     "MEC-004-L",
+    "MEC-009-R",
+    "MEC-009-L",
     "WNG-006-R",
     "WNG-006-L"
    ]
   },
   {
    "id": "CL-A-HORN-RIB-FOAM-STALL",
-   "title": "Horn rib face shear in the foam at the 51 N servo stall force (x 1.4375)",
-   "value": 954.1,
+   "title": "Foam shear beside the horn rib in the glass-skinned elevon at the 56.9 N servo stall force (x 1.4375), D-271",
+   "value": 53.82,
    "unit": "kPa",
    "limit": {
     "op": "<=",
@@ -7446,21 +7623,23 @@ window.VIEWER_DATA = {
     "resolved": 85.8
    },
    "status": "UNVERIFIED",
-   "how": "NOT SHOWN BY ANALYSIS; superseded by the test claims CL-A-HORN-RIB-COUPON, CL-A-HORN-STALL-STEP, CL-A-ELEVON-TORSION-COUPON and CL-A-HORN-STALL-BENCH (test node T-A-HORN-RIB) once those tests have run and pass (route to A-P13, review r3 M-1). Gate: E1 horn-rib coupon, a 100 mm span of tape-skinned elevon with the printed horn bonded in its slot, both ends clamped 50 mm either side of the rib; pull the horn hole along the chord with 2.156 x 17.05 = 36.8 N for 30 s (pass: no crack, no slip, < 0.5 deg set; local result only: in flight the elevon continues ~160 mm outboard), then the 51 N stall step (pass: no crack, hole elongation <= 0.1 mm). Bench stall test on the aircraft (BUILD D5b): endpoints set to +-20 deg, then drive one servo into the stop for 5 s and inspect horn, rib, elevon and stop. Fallback if these fail: a spanwise CF torsion tube along the hinge line (trade table D-212 rev 3, row J).",
-   "margin": -10.12004662004662,
+   "how": "NOT SHOWN BY ANALYSIS; superseded by the test claims CL-A-HORN-RIB-COUPON, CL-A-HORN-STALL-STEP, CL-A-ELEVON-TORSION-COUPON and CL-A-HORN-STALL-BENCH (test node T-A-HORN-RIB) once those tests have run and pass (route to A-P13, review r3 M-1). Gate: E1 horn-rib coupon, a 100 mm span of tape-skinned elevon with the printed horn bonded in its slot, both ends clamped 50 mm either side of the rib; pull the horn hole along the chord with 2.156 x 17.05 = 36.8 N for 30 s (pass: no crack, no slip, < 0.5 deg set; local result only: in flight the elevon continues ~160 mm outboard), then the 56.9 N stall step (pass: no crack, hole elongation <= 0.1 mm). Bench stall test on the aircraft (BUILD D5b): endpoints set to +-20 deg, then drive one servo into the stop for 5 s and inspect horn, rib, elevon and stop. Fallback if these fail: a spanwise CF torsion tube along the hinge line (trade table D-212 rev 3, row J).",
+   "margin": 0.3727272727272727,
    "parts": [
     "MEC-003-R",
     "MEC-003-L",
     "MEC-004-R",
     "MEC-004-L",
+    "MEC-009-R",
+    "MEC-009-L",
     "WNG-006-R",
     "WNG-006-L"
    ]
   },
   {
    "id": "CL-A-ELEVON-TORSION-FOAM",
-   "title": "Elevon torsion beside the horn, foam only (tape skin not credited), 1.5 x VD hold (x 2.156)",
-   "value": 521.5,
+   "title": "Elevon foam shear in the glass-skin closed cell (foam share of the torsion beside the horn), 1.5 x VD hold (x 2.156), D-271",
+   "value": 11.57,
    "unit": "kPa",
    "limit": {
     "op": "<=",
@@ -7468,13 +7647,15 @@ window.VIEWER_DATA = {
     "resolved": 85.8
    },
    "status": "UNVERIFIED",
-   "how": "NOT SHOWN BY ANALYSIS; superseded by the test claims CL-A-HORN-RIB-COUPON, CL-A-HORN-STALL-STEP, CL-A-ELEVON-TORSION-COUPON and CL-A-HORN-STALL-BENCH (test node T-A-HORN-RIB) once those tests have run and pass (route to A-P13, review r3 M-1). Gate: E1 horn-rib coupon, a 100 mm span of tape-skinned elevon with the printed horn bonded in its slot, both ends clamped 50 mm either side of the rib; pull the horn hole along the chord with 2.156 x 17.05 = 36.8 N for 30 s (pass: no crack, no slip, < 0.5 deg set; local result only: in flight the elevon continues ~160 mm outboard), then the 51 N stall step (pass: no crack, hole elongation <= 0.1 mm). Bench stall test on the aircraft (BUILD D5b): endpoints set to +-20 deg, then drive one servo into the stop for 5 s and inspect horn, rib, elevon and stop. Fallback if these fail: a spanwise CF torsion tube along the hinge line (trade table D-212 rev 3, row J).",
-   "margin": -5.078088578088578,
+   "how": "NOT SHOWN BY ANALYSIS; superseded by the test claims CL-A-HORN-RIB-COUPON, CL-A-HORN-STALL-STEP, CL-A-ELEVON-TORSION-COUPON and CL-A-HORN-STALL-BENCH (test node T-A-HORN-RIB) once those tests have run and pass (route to A-P13, review r3 M-1). Gate: E1 horn-rib coupon, a 100 mm span of tape-skinned elevon with the printed horn bonded in its slot, both ends clamped 50 mm either side of the rib; pull the horn hole along the chord with 2.156 x 17.05 = 36.8 N for 30 s (pass: no crack, no slip, < 0.5 deg set; local result only: in flight the elevon continues ~160 mm outboard), then the 56.9 N stall step (pass: no crack, hole elongation <= 0.1 mm). Bench stall test on the aircraft (BUILD D5b): endpoints set to +-20 deg, then drive one servo into the stop for 5 s and inspect horn, rib, elevon and stop. Fallback if these fail: a spanwise CF torsion tube along the hinge line (trade table D-212 rev 3, row J).",
+   "margin": 0.8651515151515151,
    "parts": [
     "MEC-003-R",
     "MEC-003-L",
     "MEC-004-R",
     "MEC-004-L",
+    "MEC-009-R",
+    "MEC-009-L",
     "WNG-006-R",
     "WNG-006-L"
    ]
@@ -7482,7 +7663,7 @@ window.VIEWER_DATA = {
   {
    "id": "CL-A-HORN-BLADE-HOLD",
    "title": "Printed horn blade bending at 1.5 x VD hold (x 2.156), printed lying flat (in-layer)",
-   "value": 3.4,
+   "value": 6.74,
    "unit": "MPa",
    "limit": {
     "op": "<=",
@@ -7490,21 +7671,23 @@ window.VIEWER_DATA = {
     "resolved": 20.0
    },
    "status": "UNVERIFIED",
-   "how": "NOT SHOWN BY ANALYSIS; superseded by the test claims CL-A-HORN-RIB-COUPON, CL-A-HORN-STALL-STEP, CL-A-ELEVON-TORSION-COUPON and CL-A-HORN-STALL-BENCH (test node T-A-HORN-RIB) once those tests have run and pass (route to A-P13, review r3 M-1). Gate: E1 horn-rib coupon, a 100 mm span of tape-skinned elevon with the printed horn bonded in its slot, both ends clamped 50 mm either side of the rib; pull the horn hole along the chord with 2.156 x 17.05 = 36.8 N for 30 s (pass: no crack, no slip, < 0.5 deg set; local result only: in flight the elevon continues ~160 mm outboard), then the 51 N stall step (pass: no crack, hole elongation <= 0.1 mm). Bench stall test on the aircraft (BUILD D5b): endpoints set to +-20 deg, then drive one servo into the stop for 5 s and inspect horn, rib, elevon and stop. Fallback if these fail: a spanwise CF torsion tube along the hinge line (trade table D-212 rev 3, row J).",
-   "margin": 0.8300000000000001,
+   "how": "NOT SHOWN BY ANALYSIS; superseded by the test claims CL-A-HORN-RIB-COUPON, CL-A-HORN-STALL-STEP, CL-A-ELEVON-TORSION-COUPON and CL-A-HORN-STALL-BENCH (test node T-A-HORN-RIB) once those tests have run and pass (route to A-P13, review r3 M-1). Gate: E1 horn-rib coupon, a 100 mm span of tape-skinned elevon with the printed horn bonded in its slot, both ends clamped 50 mm either side of the rib; pull the horn hole along the chord with 2.156 x 17.05 = 36.8 N for 30 s (pass: no crack, no slip, < 0.5 deg set; local result only: in flight the elevon continues ~160 mm outboard), then the 56.9 N stall step (pass: no crack, hole elongation <= 0.1 mm). Bench stall test on the aircraft (BUILD D5b): endpoints set to +-20 deg, then drive one servo into the stop for 5 s and inspect horn, rib, elevon and stop. Fallback if these fail: a spanwise CF torsion tube along the hinge line (trade table D-212 rev 3, row J).",
+   "margin": 0.663,
    "parts": [
     "MEC-003-R",
     "MEC-003-L",
     "MEC-004-R",
     "MEC-004-L",
+    "MEC-009-R",
+    "MEC-009-L",
     "WNG-006-R",
     "WNG-006-L"
    ]
   },
   {
    "id": "CL-A-HORN-BLADE-STALL",
-   "title": "Printed horn blade bending at the 51 N stall force (x 1.4375)",
-   "value": 7.27,
+   "title": "Printed horn blade bending at the 56.9 N stall force (x 1.4375)",
+   "value": 14.99,
    "unit": "MPa",
    "limit": {
     "op": "<=",
@@ -7512,109 +7695,215 @@ window.VIEWER_DATA = {
     "resolved": 20.0
    },
    "status": "UNVERIFIED",
-   "how": "NOT SHOWN BY ANALYSIS; superseded by the test claims CL-A-HORN-RIB-COUPON, CL-A-HORN-STALL-STEP, CL-A-ELEVON-TORSION-COUPON and CL-A-HORN-STALL-BENCH (test node T-A-HORN-RIB) once those tests have run and pass (route to A-P13, review r3 M-1). Gate: E1 horn-rib coupon, a 100 mm span of tape-skinned elevon with the printed horn bonded in its slot, both ends clamped 50 mm either side of the rib; pull the horn hole along the chord with 2.156 x 17.05 = 36.8 N for 30 s (pass: no crack, no slip, < 0.5 deg set; local result only: in flight the elevon continues ~160 mm outboard), then the 51 N stall step (pass: no crack, hole elongation <= 0.1 mm). Bench stall test on the aircraft (BUILD D5b): endpoints set to +-20 deg, then drive one servo into the stop for 5 s and inspect horn, rib, elevon and stop. Fallback if these fail: a spanwise CF torsion tube along the hinge line (trade table D-212 rev 3, row J).",
-   "margin": 0.6365000000000001,
+   "how": "NOT SHOWN BY ANALYSIS; superseded by the test claims CL-A-HORN-RIB-COUPON, CL-A-HORN-STALL-STEP, CL-A-ELEVON-TORSION-COUPON and CL-A-HORN-STALL-BENCH (test node T-A-HORN-RIB) once those tests have run and pass (route to A-P13, review r3 M-1). Gate: E1 horn-rib coupon, a 100 mm span of tape-skinned elevon with the printed horn bonded in its slot, both ends clamped 50 mm either side of the rib; pull the horn hole along the chord with 2.156 x 17.05 = 36.8 N for 30 s (pass: no crack, no slip, < 0.5 deg set; local result only: in flight the elevon continues ~160 mm outboard), then the 56.9 N stall step (pass: no crack, hole elongation <= 0.1 mm). Bench stall test on the aircraft (BUILD D5b): endpoints set to +-20 deg, then drive one servo into the stop for 5 s and inspect horn, rib, elevon and stop. Fallback if these fail: a spanwise CF torsion tube along the hinge line (trade table D-212 rev 3, row J).",
+   "margin": 0.2505,
    "parts": [
     "MEC-003-R",
     "MEC-003-L",
     "MEC-004-R",
     "MEC-004-L",
+    "MEC-009-R",
+    "MEC-009-L",
     "WNG-006-R",
     "WNG-006-L"
    ]
   },
   {
    "id": "CL-A-HORN-BEARING-HOLD",
-   "title": "Clevis pin bearing in the 2 mm horn at 1.5 x VD hold (x 2.156)",
-   "value": 19.02,
+   "title": "Clevis pin bearing on the 0.5 mm CF cheeks of the horn head at 1.5 x VD hold (x 2.156), PETG core ignored (D-271)",
+   "value": 36.77,
    "unit": "MPa",
    "limit": {
     "op": "<=",
-    "ref": "P:linkage.petg_allow_mpa",
-    "resolved": 20.0
+    "ref": "P:linkage.cf_bearing_allow_mpa",
+    "resolved": 220.0
    },
    "status": "UNVERIFIED",
-   "how": "NOT SHOWN BY ANALYSIS; superseded by the test claims CL-A-HORN-RIB-COUPON, CL-A-HORN-STALL-STEP, CL-A-ELEVON-TORSION-COUPON and CL-A-HORN-STALL-BENCH (test node T-A-HORN-RIB) once those tests have run and pass (route to A-P13, review r3 M-1). Gate: E1 horn-rib coupon, a 100 mm span of tape-skinned elevon with the printed horn bonded in its slot, both ends clamped 50 mm either side of the rib; pull the horn hole along the chord with 2.156 x 17.05 = 36.8 N for 30 s (pass: no crack, no slip, < 0.5 deg set; local result only: in flight the elevon continues ~160 mm outboard), then the 51 N stall step (pass: no crack, hole elongation <= 0.1 mm). Bench stall test on the aircraft (BUILD D5b): endpoints set to +-20 deg, then drive one servo into the stop for 5 s and inspect horn, rib, elevon and stop. Fallback if these fail: a spanwise CF torsion tube along the hinge line (trade table D-212 rev 3, row J).",
-   "margin": 0.04900000000000002,
+   "how": "NOT SHOWN BY ANALYSIS; superseded by the test claims CL-A-HORN-RIB-COUPON, CL-A-HORN-STALL-STEP, CL-A-ELEVON-TORSION-COUPON and CL-A-HORN-STALL-BENCH (test node T-A-HORN-RIB) once those tests have run and pass (route to A-P13, review r3 M-1). Gate: E1 horn-rib coupon, a 100 mm span of tape-skinned elevon with the printed horn bonded in its slot, both ends clamped 50 mm either side of the rib; pull the horn hole along the chord with 2.156 x 17.05 = 36.8 N for 30 s (pass: no crack, no slip, < 0.5 deg set; local result only: in flight the elevon continues ~160 mm outboard), then the 56.9 N stall step (pass: no crack, hole elongation <= 0.1 mm). Bench stall test on the aircraft (BUILD D5b): endpoints set to +-20 deg, then drive one servo into the stop for 5 s and inspect horn, rib, elevon and stop. Fallback if these fail: a spanwise CF torsion tube along the hinge line (trade table D-212 rev 3, row J).",
+   "margin": 0.8328636363636364,
    "parts": [
     "MEC-003-R",
     "MEC-003-L",
     "MEC-004-R",
     "MEC-004-L",
+    "MEC-009-R",
+    "MEC-009-L",
     "WNG-006-R",
     "WNG-006-L"
    ]
   },
   {
    "id": "CL-A-HORN-BEARING-STALL",
-   "title": "Clevis pin bearing in the 2 mm horn at the 51 N stall force (x 1.4375)",
-   "value": 40.62,
+   "title": "Clevis pin bearing on the 0.5 mm CF cheeks of the horn head at the 56.9 N servo stall force (x 1.4375), PETG core ignored (D-271)",
+   "value": 81.82,
    "unit": "MPa",
    "limit": {
     "op": "<=",
-    "ref": "P:linkage.petg_allow_mpa",
-    "resolved": 20.0
+    "ref": "P:linkage.cf_bearing_allow_mpa",
+    "resolved": 220.0
    },
    "status": "UNVERIFIED",
-   "how": "NOT SHOWN BY ANALYSIS; superseded by the test claims CL-A-HORN-RIB-COUPON, CL-A-HORN-STALL-STEP, CL-A-ELEVON-TORSION-COUPON and CL-A-HORN-STALL-BENCH (test node T-A-HORN-RIB) once those tests have run and pass (route to A-P13, review r3 M-1). Gate: E1 horn-rib coupon, a 100 mm span of tape-skinned elevon with the printed horn bonded in its slot, both ends clamped 50 mm either side of the rib; pull the horn hole along the chord with 2.156 x 17.05 = 36.8 N for 30 s (pass: no crack, no slip, < 0.5 deg set; local result only: in flight the elevon continues ~160 mm outboard), then the 51 N stall step (pass: no crack, hole elongation <= 0.1 mm). Bench stall test on the aircraft (BUILD D5b): endpoints set to +-20 deg, then drive one servo into the stop for 5 s and inspect horn, rib, elevon and stop. Fallback if these fail: a spanwise CF torsion tube along the hinge line (trade table D-212 rev 3, row J).",
-   "margin": -1.031,
+   "how": "NOT SHOWN BY ANALYSIS; superseded by the test claims CL-A-HORN-RIB-COUPON, CL-A-HORN-STALL-STEP, CL-A-ELEVON-TORSION-COUPON and CL-A-HORN-STALL-BENCH (test node T-A-HORN-RIB) once those tests have run and pass (route to A-P13, review r3 M-1). Gate: E1 horn-rib coupon, a 100 mm span of tape-skinned elevon with the printed horn bonded in its slot, both ends clamped 50 mm either side of the rib; pull the horn hole along the chord with 2.156 x 17.05 = 36.8 N for 30 s (pass: no crack, no slip, < 0.5 deg set; local result only: in flight the elevon continues ~160 mm outboard), then the 56.9 N stall step (pass: no crack, hole elongation <= 0.1 mm). Bench stall test on the aircraft (BUILD D5b): endpoints set to +-20 deg, then drive one servo into the stop for 5 s and inspect horn, rib, elevon and stop. Fallback if these fail: a spanwise CF torsion tube along the hinge line (trade table D-212 rev 3, row J).",
+   "margin": 0.6280909090909091,
    "parts": [
     "MEC-003-R",
     "MEC-003-L",
     "MEC-004-R",
     "MEC-004-L",
+    "MEC-009-R",
+    "MEC-009-L",
     "WNG-006-R",
     "WNG-006-L"
    ]
   },
   {
    "id": "CL-A-ROD-LEG-STALL",
-   "title": "Z-bend leg: yield needed at 1.5 x the 51 N stall force, rod lifted against the keeper (e 1.9 mm), vs the A228 music-wire allowable",
-   "value": 1543.0,
+   "title": "Z-bend leg: yield needed at 1.5 x the 56.9 N stall force, rod lifted against the keeper (e 2.21 mm), vs the A228 music-wire allowable",
+   "value": 512.0,
    "unit": "MPa",
    "limit": {
     "op": "<=",
     "ref": "P:linkage.a228_allow_mpa",
-    "resolved": 1680.0
+    "resolved": 1580.0
    },
    "status": "UNVERIFIED",
-   "how": "Receipt test of a formed M02 rod at 91 N (1.5 x 51 N x e_hi / e_lo = 1.9 / 1.6, rod lifted against the keeper, review r3 m-3) along the rod, 10 s, no permanent set over 0.2 mm; else A228 1.2 mm wire.",
-   "margin": 0.08154761904761905,
+   "how": "Receipt test of a formed M02 rod (DuBro 2-56, 1.83 mm) at 99 N (1.5 x 56.9 N x e_hi / e_lo = 2.21 / 1.91, rod lifted against the keeper, review r3 m-3) along the rod, 10 s, no permanent set over 0.2 mm; else A228 music wire of the same 1.83 mm diameter (never thinner, D-269).",
+   "margin": 0.6759493670886076,
    "parts": [
     "MEC-003-R",
     "MEC-003-L",
     "MEC-004-R",
     "MEC-004-L",
+    "MEC-009-R",
+    "MEC-009-L",
+    "WNG-006-R",
+    "WNG-006-L"
+   ]
+  },
+  {
+   "id": "CL-A-ROD-COLUMN-STALL",
+   "title": "Pushrod as a beam-column at 1.5 x the servo stall force, load entering off-axis at the Z-bend (rod lifted against the keeper), vs the A228 music-wire allowable",
+   "value": 347.0,
+   "unit": "MPa",
+   "limit": {
+    "op": "<=",
+    "ref": "P:linkage.a228_allow_mpa",
+    "resolved": 1580.0
+   },
+   "status": "UNVERIFIED",
+   "how": "D-269: replaces the 2026-11-15 Euler-only check (qp5_checks.md s1, 34.8 N, no eccentricity). Bench: the rod receipt test loads a formed rod along its axis at 1.5 x stall x e_hi / e_lo; a rod that buckles or takes a set fails.",
+   "margin": 0.7803797468354431,
+   "parts": [
+    "MEC-003-R",
+    "MEC-003-L",
+    "MEC-004-R",
+    "MEC-004-L",
+    "MEC-009-R",
+    "MEC-009-L",
     "WNG-006-R",
     "WNG-006-L"
    ]
   },
   {
    "id": "CL-A-HORN-SHEAROUT-STALL",
-   "title": "Horn hole shear-out (1.65 mm ligament) at the 51 N stall force (x 1.4375); allowable PETG 20 MPa / sqrt(3) EST",
-   "value": 10.42,
+   "title": "Horn hole shear-out on the CF cheeks (1.97 mm ligament) at the 56.9 N stall force (x 1.4375); allowable CF 30 MPa EST (D-271)",
+   "value": 20.8,
    "unit": "MPa",
    "limit": {
     "op": "<=",
     "ref": "P:linkage.shearout_allow_mpa",
-    "resolved": 11.55
+    "resolved": 30.0
    },
    "status": "UNVERIFIED",
-   "how": "Passes by 4 % on an EST allowable (review r3 m-13), so it is no margin: the stall step of the horn-rib coupon (CL-A-HORN-STALL-STEP) and the bench stall test decide it.",
-   "margin": 0.0978354978354979,
+   "how": "D-271 (T-114): shear-out is checked on the two 0.5 mm CF cheeks only (PETG ignored); the allowable is EST (low end of the CF short-beam shear range), so the stall step of the horn-rib coupon (CL-A-HORN-STALL-STEP) and the bench stall test decide it.",
+   "margin": 0.30666666666666664,
    "parts": [
     "MEC-003-R",
     "MEC-003-L",
     "MEC-004-R",
     "MEC-004-L",
+    "MEC-009-R",
+    "MEC-009-L",
+    "WNG-006-R",
+    "WNG-006-L"
+   ]
+  },
+  {
+   "id": "CL-A-ELEVON-SKIN-HOLD",
+   "title": "Elevon 2-ply glass skin shear (closed cell, q = T / 2A) at 1.5 x VD hold (x 2.156); allowable 25 MPa EST (D-271)",
+   "value": 3.38,
+   "unit": "MPa",
+   "limit": {
+    "op": "<=",
+    "ref": "P:linkage.skin_shear_allow_mpa",
+    "resolved": 25.0
+   },
+   "status": "UNVERIFIED",
+   "how": "The allowable is EST (no sourced value for a wet-layup 0/90 E-glass in-plane shear): the horn-rib coupon (CL-A-HORN-RIB-COUPON) and the elevon torsion coupon (CL-A-ELEVON-TORSION-COUPON) on the glass-skinned elevon decide it.",
+   "margin": 0.8648,
+   "parts": [
+    "MEC-003-R",
+    "MEC-003-L",
+    "MEC-004-R",
+    "MEC-004-L",
+    "MEC-009-R",
+    "MEC-009-L",
+    "WNG-006-R",
+    "WNG-006-L"
+   ]
+  },
+  {
+   "id": "CL-A-ELEVON-SKIN-STALL",
+   "title": "Elevon 2-ply glass skin shear at the 56.9 N servo stall force (whole stall torque into the outboard stop, x 1.4375); allowable 25 MPa EST (D-271)",
+   "value": 15.74,
+   "unit": "MPa",
+   "limit": {
+    "op": "<=",
+    "ref": "P:linkage.skin_shear_allow_mpa",
+    "resolved": 25.0
+   },
+   "status": "UNVERIFIED",
+   "how": "As CL-A-ELEVON-SKIN-HOLD; the stall step of the coupon (CL-A-HORN-STALL-STEP) and the bench stall test (CL-A-HORN-STALL-BENCH) decide it.",
+   "margin": 0.3704,
+   "parts": [
+    "MEC-003-R",
+    "MEC-003-L",
+    "MEC-004-R",
+    "MEC-004-L",
+    "MEC-009-R",
+    "MEC-009-L",
+    "WNG-006-R",
+    "WNG-006-L"
+   ]
+  },
+  {
+   "id": "CL-A-HORN-STRAP-STALL",
+   "title": "Horn rib strap bond (2 laps x 8 mm x 52.7 mm x 2 edges) at the 56.9 N stall force plus the hole-height couple (x 1.4375); allowable 5 MPa EST (D-271)",
+   "value": 0.06,
+   "unit": "MPa",
+   "limit": {
+    "op": "<=",
+    "ref": "P:linkage.strap_allow_mpa",
+    "resolved": 5.0
+   },
+   "status": "UNVERIFIED",
+   "how": "The epoxy / glass lap shear allowable is EST; the coupon stall step (CL-A-HORN-STALL-STEP) and the bench stall test decide it. Inspect the straps for a white line after the stall test.",
+   "margin": 0.9880000000000001,
+   "parts": [
+    "MEC-003-R",
+    "MEC-003-L",
+    "MEC-004-R",
+    "MEC-004-L",
+    "MEC-009-R",
+    "MEC-009-L",
     "WNG-006-R",
     "WNG-006-L"
    ]
   },
   {
    "id": "CL-A-KEEPER-BRIDGE-STALL",
-   "title": "Keeper bridge (MEC-008) bending at the 51 N stall force (x 1.4375), rod lifted against the keeper; allowable PETG 20 MPa EST",
-   "value": 13.82,
+   "title": "Keeper bridge (MEC-008) bending at the 56.9 N stall force (x 1.4375), rod lifted against the keeper; allowable PETG 20 MPa EST",
+   "value": 16.22,
    "unit": "MPa",
    "limit": {
     "op": "<=",
@@ -7622,8 +7911,8 @@ window.VIEWER_DATA = {
     "resolved": 20.0
    },
    "status": "UNVERIFIED",
-   "how": "Passes by 3 % on an EST allowable (19.5 vs 20 MPa; 9.8 MPa at hold), so it is no margin. Creep and preload loss are '-' (not analysed): retorque and inspect the keeper screw at BUILD D2a, D5b and every preflight; the bench stall test (CL-A-HORN-STALL-BENCH) loads it too, inspect the keeper for a crack afterwards (review r3 m-4).",
-   "margin": 0.309,
+   "how": "Passes with 19 % to spare on an EST allowable (16.2 vs 20 MPa at stall, D-269 rod), a thin margin. Creep and preload loss are '-' (not analysed): retorque and inspect the keeper screw at BUILD D2a, D5b and every preflight; the bench stall test (CL-A-HORN-STALL-BENCH) loads it too, inspect the keeper for a crack afterwards (review r3 m-4).",
+   "margin": 0.18900000000000006,
    "parts": [
     "MEC-008-R",
     "MEC-008-L",
@@ -7634,7 +7923,7 @@ window.VIEWER_DATA = {
   {
    "id": "CL-A-SERVO-SPEED",
    "title": "Elevon servo speed margin: loaded rate over the 152 deg/s of the +-11 deg, 2.2 Hz roll sinusoid (AR-005, 6.0 V pair)",
-   "value": 1.482,
+   "value": 1.414,
    "unit": "-",
    "limit": {
     "op": ">=",
@@ -7643,7 +7932,7 @@ window.VIEWER_DATA = {
    },
    "status": "UNVERIFIED",
    "how": "Hand calculation (AR-005): linear torque-speed line, gearing 0.909-0.928 from the solved linkage, end-point load. Required rates are EST; 7.2 V speed is not published so the 6 V no-load speed is used. Bench ramp of the built rail at BUILD D5b closes it. The full-throw sinusoid R3 (0.84) is not a required case.",
-   "margin": 0.482,
+   "margin": 0.4139999999999999,
    "parts": [
     "MEC-001-R",
     "MEC-001-L",
@@ -7669,13 +7958,15 @@ window.VIEWER_DATA = {
    "parts": [
     "MEC-004-R",
     "MEC-004-L",
+    "MEC-009-R",
+    "MEC-009-L",
     "WNG-006-R",
     "WNG-006-L"
    ]
   },
   {
    "id": "CL-A-HORN-STALL-STEP",
-   "title": "Horn-rib coupon, stall step: 51 N held 5 s, hole elongation and cracks",
+   "title": "Horn-rib coupon, stall step: 56.9 N held 5 s, hole elongation and cracks",
    "value": "-",
    "unit": "mm",
    "limit": {
@@ -7684,11 +7975,13 @@ window.VIEWER_DATA = {
     "resolved": 0.1
    },
    "status": "PROPOSED",
-   "how": "After the 36.8 N step, 51 N (the servo stall force, 0.397 N m / (8.5 mm x 0.916)) along the chord for 5 s. Value = hole elongation measured with a 1.2 mm pin gauge, pass <= 0.1 mm with no crack and set < 0.5 deg. Record what yields first. Supersedes CL-A-HORN-RIB-FOAM-STALL and CL-A-HORN-BEARING-STALL once run and passed; the 1.4375 scatter factor is not in the coupon (one coupon): run 3 coupons, lowest governs.",
+   "how": "After the 36.8 N step, 56.9 N (the servo stall force, 0.440 N m at 8 V / (8.5 mm x 0.910)) along the chord for 5 s. Value = hole elongation measured with a 1.2 mm pin gauge, pass <= 0.1 mm with no crack and set < 0.5 deg. Record what yields first. Supersedes CL-A-HORN-RIB-FOAM-STALL and CL-A-HORN-BEARING-STALL once run and passed; the 1.4375 scatter factor is not in the coupon (one coupon): run 3 coupons, lowest governs.",
    "margin": null,
    "parts": [
     "MEC-004-R",
     "MEC-004-L",
+    "MEC-009-R",
+    "MEC-009-L",
     "WNG-006-R",
     "WNG-006-L"
    ]
@@ -7713,7 +8006,7 @@ window.VIEWER_DATA = {
   },
   {
    "id": "CL-A-HORN-STALL-BENCH",
-   "title": "Bench stall test on the built aircraft: 51 N for 5 s into the 21 deg stop, hole elongation",
+   "title": "Bench stall test on the built aircraft: 56.9 N for 5 s into the 21 deg stop, hole elongation",
    "value": "-",
    "unit": "mm",
    "limit": {
@@ -7722,11 +8015,13 @@ window.VIEWER_DATA = {
     "resolved": 0.1
    },
    "status": "PROPOSED",
-   "how": "BUILD D5b: endpoints temporarily set past the stop, servo at 8 V driven into the +21 deg stop (smallest arm lever, 51 N) for 5 s, each elevon. Value = hole elongation (1.2 mm pin gauge), pass <= 0.1 mm with no crack in horn, rib, slot tape or stop, and trailing-edge set < 0.5 deg. Then the endpoints go back to +-20 deg.",
+   "how": "BUILD D5b: endpoints temporarily set past the stop, servo at 8 V driven into the +21 deg stop (smallest arm lever, 56.9 N) for 5 s, each elevon. Value = hole elongation (1.2 mm pin gauge), pass <= 0.1 mm with no crack in horn, rib, slot tape or stop, and trailing-edge set < 0.5 deg. Then the endpoints go back to +-20 deg.",
    "margin": null,
    "parts": [
     "MEC-004-R",
     "MEC-004-L",
+    "MEC-009-R",
+    "MEC-009-L",
     "WNG-006-R",
     "WNG-006-L",
     "MEC-001-R",
@@ -7736,7 +8031,7 @@ window.VIEWER_DATA = {
   {
    "id": "CL-A-LINKAGE-FREEPLAY",
    "title": "Elevon linkage free play from the hole clearances and the Z-bend freedom (clevis cheek holes '-')",
-   "value": 1.28,
+   "value": 0.863,
    "unit": "deg",
    "limit": {
     "op": "<=",
@@ -7745,7 +8040,7 @@ window.VIEWER_DATA = {
    },
    "status": "UNVERIFIED",
    "how": "BASIS = FLUTTER (review r3 m-7): the 1 deg limit is the SERVO.md s4 flutter guide, the only sourced number; a control-precision limit has none. BUILD D5b / E1: measure the BUILT trailing-edge free play with the servo powered at neutral (dial gauge, +-0.05 mm); the budget excludes servo gear backlash and the clevis cheek holes (both '-'). The hinge damper (FIXES2 s1) removes the linear flutter dependence on K, but a free-play limit cycle is nonlinear and not covered, so a measured value above 1 deg stays a FAIL; the +-20 deg endpoints (1 deg short of the 21 deg stop) prevent a servo-driven stall only.",
-   "margin": -0.28,
+   "margin": 0.137,
    "parts": [
     "MEC-002-R",
     "MEC-002-L",
@@ -7760,7 +8055,7 @@ window.VIEWER_DATA = {
   {
    "id": "CL-A-VIB-GM-SHIFT",
    "title": "Rate-loop gain margin with the cage modes shifted +-20 %",
-   "value": 1.02,
+   "value": 2.37,
    "unit": "-",
    "limit": {
     "op": ">=",
@@ -7769,7 +8064,7 @@ window.VIEWER_DATA = {
    },
    "status": "UNVERIFIED",
    "how": "T-092 (D-239 proposed): the design now has the FC hard-mounted 75 mm off the wing centre along the spar (-y side); the beam-FE model with the IMU there gives pitch GM 2.52-4.00 (modes x1.0 / 0.8 / 1.2, all 24 bound groups x kd / nom / hi, T091_report.md s0, s2), but this claim still evaluates the FC-at-centre model (P:sim.gm_nominal) and stays FAIL: the FC benefit is credited only after T-A-TAP / the tether hover confirm the 27-30 Hz mode shape (D-239). T-089 (D-237 proposed): FAILS on the rebuilt model with the modes shifted -20 % and +20 % (min 1.05, pitch +20 %); the 9-17 Hz / 21-43 Hz window of iter3_run.md belonged to the iteration-2 cage and is superseded. Tap test of the built cage (T-A-TAP) gives the real frequencies; re-tune the rate loop if the built mode is in the modelled range (T089_report.md s2).",
-   "margin": -0.49,
+   "margin": 0.18500000000000005,
    "parts": [
     "AVN-002",
     "CGE-004",
@@ -7779,7 +8074,7 @@ window.VIEWER_DATA = {
   {
    "id": "CL-A-SERVO-FACTOR",
    "title": "Servo torque factor at 8 V, 25 C (ES3054HV)",
-   "value": 1.7244757985498727,
+   "value": 1.6438765598146903,
    "unit": "-",
    "limit": {
     "op": ">=",
@@ -7788,7 +8083,7 @@ window.VIEWER_DATA = {
    },
    "status": "UNVERIFIED",
    "how": "M12: measure the rail under two-servo load (8 V jumper set (AM-071); at 6.0 V the factor is 1.30 and fails); E1 measures the hinge and damper torque.",
-   "margin": 0.14965053236658177,
+   "margin": 0.09591770654312685,
    "parts": [
     "MEC-001-R",
     "MEC-001-L",
@@ -7801,7 +8096,7 @@ window.VIEWER_DATA = {
   {
    "id": "CL-A-SERVO-COLD",
    "title": "Servo torque factor at 8 V, damper at 0 C, real arm ratio",
-   "value": 1.7561826286935005,
+   "value": 1.5962876662386865,
    "unit": "-",
    "limit": {
     "op": ">=",
@@ -7810,7 +8105,7 @@ window.VIEWER_DATA = {
    },
    "status": "UNVERIFIED",
    "how": "E1 step 6: ring-down at 0 C; confirm the slew + VD hinge-moment bounding case on the bench.",
-   "margin": 0.17078841912900034,
+   "margin": 0.06419177749245764,
    "parts": [
     "MEC-001-R",
     "MEC-001-L",
@@ -7889,13 +8184,15 @@ window.VIEWER_DATA = {
  ],
  "proofs_viewer": "../proofs/viewer/index.html?data=redesign#node={id}",
  "budget": {
-  "_note": "concept A: weigh-in mass gate 1.47 kg (A-P1, D-190; the earlier 1.50 kg CAD gate of MASS-GATE s1 is superseded); predicted 1.920 kg EST misses it, allowed by AM-011 / D-219, physics checks govern; CG band 19.0..31.35 mm aft of the LE (A-P4, D-265; hard aft 31.75 mm), pack travel 6 mm fwd / 29 mm aft (D-267)",
-  "limit_g": 1470,
+  "_note": "D-273: predicted flying mass (CL-A-MASS-PRED) against the flying limit (CL-A-WINDOW-MASS, +-5 % transition window); the 1.47 kg gate (D-190) is retired. CG band 19.0..31.35 mm aft of the LE (A-P4, D-265).",
+  "limit_g": 1971,
   "allocations_g": {},
   "cg_x_m": [
    0.019,
    0.03135
-  ]
+  ],
+  "pred_g": 1934,
+  "limit_label": "flying limit"
  },
  "warnings": []
 };

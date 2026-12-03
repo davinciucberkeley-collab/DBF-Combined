@@ -12,7 +12,7 @@ Crash reserve = one bad crash BEYOND the spares in the BOM: 1 flight pack + 1 mo
 it (a bad crash that also kills them is not covered); stated in MASS-GATE / BASELINE."""
 import csv, os, math
 TAX, FAA, BUDGET, BUMP = 0.1025, 5.0, 2000.0, 0.30
-SHIP = {"RMRC": 0.0, "TMotor": 0.0, "Amazon": 0.0, "Prusa": 10.71, "SparkFun": 8.00, "Local": 0.0, "RDQ": 10.71, "Alcobra": 10.71, "Zoro": 5.99, "Wicks": 10.71, "USComposites": 10.71, "Carbonwebshop": 25.00, "Wiremasters": 10.71}   # AM-071: Wiremasters (W07 ETFE) shipping EST as the other small vendors
+SHIP = {"RMRC": 0.0, "TMotor": 0.0, "Amazon": 0.0, "Prusa": 10.71, "SparkFun": 8.00, "Local": 0.0, "RDQ": 10.71, "Alcobra": 10.71, "Zoro": 5.99, "Wicks": 10.71, "USComposites": 10.71, "Carbonwebshop": 25.00, "Wiremasters": 10.71, "eBay": 8.95}   # D-272: eBay (S1 Sorbothane) shipping $8.95 from the listing snippet 2026-12-02. AM-071: Wiremasters (W07 ETFE) shipping EST as the other small vendors
 rows = list(csv.DictReader(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "BOM-A.csv"), encoding="utf-8")))
 for r in rows:
     r["qty"] = float(r["qty"]); r["u"] = float(r["unit_usd"]); r["spares"] = float(r["spares"])
@@ -24,7 +24,7 @@ def line(i): return next(r["u"] for r in rows if r["id"] == i)
 def ship(): return sum(SHIP[g] for g in {r["ship_group"] for r in rows})
 def reserve(bump=0.0):
     f = 1 + bump
-    tubes = sum(r["qty"]*r["u"] for r in rows if r["id"] in ("R02", "R08", "R09", "R10", "R15"))   # QP-4: full carbon-tube set (16x14, 3 x 12x10, 14x12, 6x4.5); R04 removed
+    tubes = sum(r["qty"]*r["u"] for r in rows if r["id"] in ("R02", "R08", "R09", "R10", "R15", "R16"))   # QP-4: full carbon-tube set (16x14, 3 x 12x10, 14x12, 6x4.5); R04 removed
     airset = line("R01")*f + tubes + 0.5*line("R03")*f
     return (line("W01") + line("P01") + line("M01") + airset)*(1+TAX) + 10.71 + 15.0 + 10.71   # T-082: reserve keeps its 3 shipments at the original EST (definition unchanged)
 def totals(bump=0.0):

@@ -61,42 +61,43 @@ def margin_chart(tag):
             ('Arm tube, shear', 30 / tb(F2, 'shear') / KF, 30 / tb(S2, 'shear'), 30 / 33.5 / KF),
             ('Arm tube, hoop', 40 / tb(F2, 'hoop') / KF, 40 / tb(S2, 'hoop'), None),
             ('Arm tube, axial', 350 / tb(F2, 'axial') / KF, 350 / tb(S2, 'axial'), None)]
-    plt.rcParams.update({'font.family': 'DejaVu Sans', 'font.size': 10})
-    fig = plt.figure(figsize=(10, 6.2), dpi=150); ax = fig.add_axes([0.27, 0.13, 0.66, 0.62])
-    fig.patch.set_facecolor('#fcfcfb'); ax.set_facecolor('#fcfcfb')
-    series = [('New hub (D-207), motor runaway in flight (F2, worst flight case, full factors)', '#2a78d6', 1),
-              ('Old D-193 hub, full-power flight (F1; FEA-ARM.md, the design it replaced)', '#eb6834', 3),
-              ('New hub (D-207), prop strike, blade hit sideways (S2, damage case, factor 1.0)', '#1baf7a', 2)]
-    h = 0.26
-    for j, (lab, col, k) in enumerate(series):
-        for i, row in enumerate(rows):
-            v = row[k]
-            if v is None:
-                if k == 3:
-                    ax.text(0.0105, i + (j - 1) * (h + 0.03), 'D-193: not reported', va='center', fontsize=8, color='#52514e')
-                continue
-            y = i + (j - 1) * (h + 0.03)
-            ax.barh(y, v, height=h, color=col, edgecolor='#fcfcfb', linewidth=2, label=lab if i == 0 else None)
-            ax.text(v * 1.04, y, '%.2f' % v, va='center', ha='left', fontsize=8.5, color='#0b0b0b')
-    ax.axvline(1.0, color='#0b0b0b', lw=1.2)
-    ax.text(1.0, -0.62, '1.0 = required factor', fontsize=8.5, color='#52514e', va='bottom', ha='center')
-    ax.set_xscale('log'); ax.set_xlim(0.01, 8)
-    ax.set_xticks([0.01, 0.03, 0.1, 0.3, 1, 3]); ax.set_xticklabels(['0.01', '0.03', '0.1', '0.3', '1', '3'])
-    ax.set_yticks(range(len(rows))); ax.set_yticklabels([r_[0] for r_ in rows])
-    ax.set_xlabel('margin ratio = factor of safety / required factor (log scale; >= 1 passes)', color='#52514e')
-    for s in ('top', 'right', 'left'):
-        ax.spines[s].set_visible(False)
-    ax.spines['bottom'].set_color('#9a9993'); ax.tick_params(colors='#52514e', length=0)
-    ax.grid(axis='x', color='#e6e5e0', lw=0.8); ax.set_axisbelow(True)
-    ax.set_ylim(len(rows) - 0.5, -0.75)
-    fig.text(0.02, 0.955, 'Hub FEA: each check against its required factor', fontsize=12.5, color='#0b0b0b', weight='bold')
-    fig.text(0.02, 0.92, 'New hub (D-202 to D-207) in flight and in a prop strike, and the hub it replaced (D-193) in flight', fontsize=9.5, color='#52514e')
-    fig.legend(loc='upper left', bbox_to_anchor=(0.02, 0.905), frameon=False, fontsize=8.5, ncol=1)
-    fig.text(0.02, 0.025, 'Limit loads: fea_hub.py run %s (structures/out_fea/hub_result_L0_%s.json); D-193 values from FEA-ARM.md s4.\nAllowables EST: PETG 20, CFRP axial 350 / hoop 40 / shear 30, glue 2.0 MPa (coupon COUPON-BOND-D202.md pending).' % (tag, tag),
-             fontsize=7.5, color='#52514e')
-    os.makedirs(FIG, exist_ok=True)
-    fig.savefig(os.path.join(FIG, 'fea-hub-margin.png'), facecolor=fig.get_facecolor())
-    print('fig/fea-hub-margin.png')
+    import sys; sys.path.insert(0, os.path.join(HERE, '..', '..', '..', 'site')); import plotstyle   # X1: Explorer plot style
+    def draw():
+        T = plotstyle.tok()
+        fig = plt.figure(figsize=(10, 6.2), dpi=150); ax = fig.add_axes([0.27, 0.13, 0.66, 0.62])
+        series = [('New hub (D-207), motor runaway in flight (F2, worst flight case, full factors)', plotstyle.SERIES[0], 1),
+                  ('Old D-193 hub, full-power flight (F1; FEA-ARM.md, the design it replaced)', plotstyle.SERIES[1], 3),
+                  ('New hub (D-207), prop strike, blade hit sideways (S2, damage case, factor 1.0)', plotstyle.SERIES[2], 2)]
+        h = 0.26
+        for j, (lab, col, k) in enumerate(series):
+            for i, row in enumerate(rows):
+                v = row[k]
+                if v is None:
+                    if k == 3:
+                        ax.text(0.0105, i + (j - 1) * (h + 0.03), 'D-193: not reported', va='center', fontsize=8, color=T['fg2'])
+                    continue
+                y = i + (j - 1) * (h + 0.03)
+                ax.barh(y, v, height=h, color=col, edgecolor='none', linewidth=2, label=lab if i == 0 else None)
+                ax.text(v * 1.04, y, '%.2f' % v, va='center', ha='left', fontsize=8.5, color=T['fg'])
+        ax.axvline(1.0, color=T['fg'], lw=1.2)
+        ax.text(1.0, -0.62, '1.0 = required factor', fontsize=8.5, color=T['fg2'], va='bottom', ha='center')
+        ax.set_xscale('log'); ax.set_xlim(0.01, 8)
+        ax.set_xticks([0.01, 0.03, 0.1, 0.3, 1, 3]); ax.set_xticklabels(['0.01', '0.03', '0.1', '0.3', '1', '3'])
+        ax.set_yticks(range(len(rows))); ax.set_yticklabels([r_[0] for r_ in rows])
+        ax.set_xlabel('margin ratio = factor of safety / required factor (log scale; >= 1 passes)', color=T['fg2'])
+        for s in ('top', 'right', 'left'):
+            ax.spines[s].set_visible(False)
+        ax.spines['bottom'].set_color(T['line3']); ax.tick_params(colors=T['fg2'], length=0)
+        ax.grid(axis='x', color=T['line2'], lw=0.8); ax.set_axisbelow(True)
+        ax.set_ylim(len(rows) - 0.5, -0.75)
+        fig.text(0.02, 0.955, 'Hub FEA: each check against its required factor', fontsize=12.5, color=T['fg'], weight='bold')
+        fig.text(0.02, 0.92, 'New hub (D-202 to D-207) in flight and in a prop strike, and the hub it replaced (D-193) in flight', fontsize=9.5, color=T['fg2'])
+        fig.legend(loc='upper left', bbox_to_anchor=(0.02, 0.905), frameon=False, fontsize=8.5, ncol=1)
+        fig.text(0.02, 0.025, 'Limit loads: fea_hub.py run %s (structures/out_fea/hub_result_L0_%s.json); D-193 values from FEA-ARM.md s4.\nAllowables EST: PETG 20, CFRP axial 350 / hoop 40 / shear 30, glue 2.0 MPa (coupon COUPON-BOND-D202.md pending).' % (tag, tag),
+                 fontsize=7.5, color=T['fg2'])
+        return fig
+    plotstyle.save(draw, os.path.join(FIG, 'fea-hub-margin'), dpi=150)
+    print('fig/fea-hub-margin-dark.png, -light.png')
     return rows
 
 

@@ -14,6 +14,9 @@ those names, so moving the ESC pads moves the routes. IMPORT ORDER MATTERS: amod
 electrical in that order.
 """
 import math
+import os
+
+import numpy as np
 
 from .common import *   # noqa: F401,F403
 from .wing import CN_Y, CN_I2C, CN_I2C_D, FNB_T, FNB_GAP, RIB_Y, RIB_OD, BR_Z, BR_RO, HINGE_Z, RHO_PETG, TUBE_RO, TUBE_RI, TUBE_HL, SLV_L, SLV_R, DBL_S0, DBL_S1, DBL_RO, HOLE_S, HOLE_R, STN_S   # noqa: F401  (read only: hinge axis height for the horn hole radius; D-202 tube / hub geometry)
@@ -163,7 +166,7 @@ def _smooth(P, R=0.006, step=0.003, sag=None):
     return out, reff
 
 
-def _strands_s(P, d, offs, lay=None, th0=0.0):
+def _strands_s(P, d, offs, lay=None, th0=0.0, thfun=None):
     """Strands of diameter d along the smooth dense line P (parallel-transport frame, no mitring). offs = [(a, b)] constant offsets (side, up) m;
     lay = lay length (m) of a light twist: the offsets rotate once per lay length (phase-lead triples as tied / heat-shrunk). -> [(polyline, d)]"""
     n = len(P)
@@ -186,7 +189,7 @@ def _strands_s(P, d, offs, lay=None, th0=0.0):
     for a_, b_ in offs:
         line = []
         for i in range(n):
-            th = th0 + (2 * math.pi * sacc[i] / lay if lay else 0.0)
+            th = th0 + (2 * math.pi * sacc[i] / lay if lay else 0.0) + (thfun(i, P) if thfun else 0.0)
             ca, sa = math.cos(th), math.sin(th)
             aa, bb = a_ * ca - b_ * sa, a_ * sa + b_ * ca
             line.append(_add(P[i], _add(_mul(fr[i][0], aa), _mul(fr[i][1], bb))))
@@ -264,11 +267,19 @@ def _g_nut(af, m, d, rho=RHO_STEEL):
 # ------------------------------------------------------------------ D-198 bay cover (AVN-008) and servo-lead grooves
 COV_X0, COV_X1 = 0.0225, 0.1265 + AV_DX + 0.003             # cover roof from the tray end to just ahead of the plate end (plate x 40.8..127.0)
 COV_Y = 0.0265                              # half width: clear of the GPS board (y >= 27.5) with a 0.6 mm wall
-COV_T = 0.0005                              # T-077 (D-221, T-080): vacuum-formed 0.5 mm PETG sheet over a printed PLA buck (was printed single wall 0.6 mm); wall thickness is the sheet thickness, thinning at the draw is not modelled (EST)
+COV_T = 0.0004                              # D-272 (T115_mass_options.md O2): 0.5 -> 0.4 mm, -3.65 g, offsets the E2 annex growth (14.61 -> 18.27 g) to restore CL-A-STALL-PRED; non-structural enclosure, spare printable. Was: T-077 (D-221, T-080): vacuum-formed 0.5 mm PETG sheet over a printed PLA buck (was printed single wall 0.6 mm); wall thickness is the sheet thickness, thinning at the draw is not modelled (EST)
 COV_ZH1, COV_ZH2 = 0.0450, 0.0325           # roof heights: over the FC stack (screw heads to 38.5, sensor leads at 40.5 +- 0.5) and over the ESC with the phase bundles (z 29)
 SRV_YD = 0.024                              # servo leads drop through the plate window (x 80..122, y 21..40) at |y| 24 mm
 SRV_XD = 0.064                              # T-077 p5: the drop moved from x 83 to 64 (the 5 mm gap between the FC aft edge x 62 and the ESC front x 67 carries the leads out)
 SRV_XD_OLD = 0.083
+SRV_THD = math.pi / 2 + 0.3                  # T-115 / D-272: ribbon twist of the -y lead in its drop (+90 deg + 0.3 rad trim, set by trial so the ribbon stands on its edge in y beside the plate)
+SRV_YD8 = -0.0785                           # T-115 / D-272: y of the -y lead's drop column (was -80.0): the ribbon (y -80.3..-76.7) clears the carrier arm corner at (67.1, -80.8) by 0.5 mm, inside the 8 mm slit (-84..-76)
+SRV_XC8 = 0.0663                            # T-115 / D-272: x of the -y (S6) lead drop column, beside the FC carrier plate (edge x 65.5)
+SRV_XC7 = 0.0629                            # T-115 / D-272: x of the +y (S5) lead across the bay (was 64.0); groove 61..67 holds the strand edge at 61.1
+SRV_ZC7 = 0.0265                            # T-115 / D-272: its crossing height (was 27.3, the pad-height lead)
+SRV_YB = -0.050                             # y where the +y lead leaves the FC / carrier side line x 64.0 (the carrier plate AVN-011 ends at y -56.5)
+SRV_DY = 0.006                              # y length of the 1.0 mm step to SRV_XC7
+BAT_Z_X = 0.0238                            # T-115 / D-272: height of the E-HRN-15 pair across the bay, x 43..72 (was 25.5): top 25.6, 0.4 mm under the S5 lead (bottom 26.0); bottom 22.0 over the phase pad mounds (21.8)
 SRV_YG = 0.190                              # groove end: 10 mm inboard of the servo centre line
 RHO_PETG_ = 1.27
 # T-022 Q4 (opus decision 2026-11-19, docs/audits/2026-11-19-T022-decisions.md): RX hood = low annex of the cover AVN-008 over the receiver on the -y side, so that
@@ -293,23 +304,32 @@ COV_RAMP_X, COV_STEP_X = 0.0280, 0.0722              # T-077 p5: the cover front
 
 
 AN_X1 = COV_STEP_X                          # T-092 (D-239): FC annex of the cover (-y side, over the FC at y -52.5..-97.5): aft wall at the main roof step x 72.2; flat roof 45 mm (same ramp as the cover)
-AN_YI = 0.0990                              # annex inner half width (outer end wall face 99.6 mm): 1.5 mm clear of the FC edge (y -97.5), EST design value
+PA_ZR = ZP + 0.0160                         # D-272: low roof (outer) of the pad annex aft of the tall annex: over the carrier arms (cap top ZP + 9.2), the RX and the UART lane (z 26); inner face ZP + 15.5 = 29.3 mm
+_SOFT_ENV = os.environ.get('A_FC_SOFT', '1') == '1'     # T-115 / D-272: soft mount is the default (fin13 passed); A_FC_SOFT=0 = the old foam-tape hard mount
+AN_XE = COV_X1 if _SOFT_ENV else COV_STEP_X                 # annex aft wall: soft mount = the main cover aft wall (x 114.5, antenna slots in it)
+AN_YI = 0.1230 if _SOFT_ENV else 0.0990                              # annex inner half width (outer end wall face 99.6 mm): 1.5 mm clear of the FC edge (y -97.5), EST design value
 
 
 def an_outer():
     """Annex roof outer profile (x, z): front on the skin, ramp, flat roof, aft wall down to the skin."""
+    if _SOFT_ENV:       # T-115 / D-272: vertical front wall at x 22.5; tall (45 mm) over the FC to the roof step x 72.2, then the low roof PA_ZR over the carrier arms, pads and RX to the cover aft wall
+        return [(COV_X0, zu(COV_X0)), (COV_X0, COV_ZH1), (AN_X1, COV_ZH1), (AN_X1, PA_ZR), (AN_XE, PA_ZR), (AN_XE, zu(AN_XE))]
     return [(COV_X0, zu(COV_X0)), (COV_RAMP_X, COV_ZH1), (AN_X1, COV_ZH1), (AN_X1, zu(AN_X1))]
 
 
 def an_loops():
     o = an_outer()
+    if _SOFT_ENV:
+        i = [(COV_X0 + COV_T, zu(COV_X0 + COV_T)), (COV_X0 + COV_T, COV_ZH1 - COV_T), (AN_X1 - COV_T, COV_ZH1 - COV_T), (AN_X1 - COV_T, PA_ZR - COV_T), (AN_XE - COV_T, PA_ZR - COV_T), (AN_XE - COV_T, zu(AN_XE - COV_T))]
+        return o + i[::-1]
     i = [(o[0][0] + 0.0012, zu(COV_X0 + 0.0012))] + [(x, z - COV_T) for x, z in o[1:-2]] + [(o[-2][0] - COV_T, o[-2][1] - COV_T), (AN_X1 - COV_T, zu(AN_X1 - COV_T))]
     return o + i[::-1]
 
 
+
 def an_side_loop():
     o = an_outer()
-    return o + skin_pts(COV_X0, AN_X1)[-2:0:-1]
+    return o + skin_pts(COV_X0, AN_XE)[-2:0:-1]
 
 
 def cov_outer():
@@ -342,6 +362,9 @@ def cov_side_loops_neg():
     """-y end wall (T-022 Q4): the original end wall without the part that the RX hood replaces (x HOOD_X0 + T .. HOOD_X1 - T, below the hood roof underside).
     Three polygons (x, z): front part, the strip above the hood roof, the aft strip."""
     o = cov_outer()
+    if _SOFT_ENV:       # D-272: no RX hood; the -y wall of the main cover is open under the low annex roof (x 72.2 .. 114.5): only the strip above it remains
+        zi_ = PA_ZR - COV_T
+        return [[(AN_X1, zi_), (AN_X1, COV_ZH1), (COV_STEP_X + 0.0033, COV_ZH2), (COV_X1, COV_ZH2), (COV_X1, zi_)]]
     xc, xd = HOOD_X0 + COV_T, HOOD_X1 - COV_T
     zi = HOOD_ZR - COV_T
     sk = skin_pts(COV_X0, COV_X1)
@@ -361,17 +384,19 @@ def cov_interior(p):
             if x0 <= x <= x1 and x1 > x0:
                 return z < z0 + (z1 - z0) * (x - x0) / (x1 - x0)
         return False
-    if COV_X0 < x < AN_X1 and -AN_YI < y <= -COV_Y:      # T-092 FC annex
+    if COV_X0 < x < AN_XE and -AN_YI < y <= -COV_Y:      # T-092 FC annex (D-272: extended aft to the cover aft wall)
         o = an_outer()
         for (x0, z0), (x1, z1) in zip(o, o[1:]):
             if x0 <= x <= x1 and x1 > x0:
                 return z < z0 + (z1 - z0) * (x - x0) / (x1 - x0)
         return False
-    return HOOD_X0 < x < HOOD_X1 and -HOOD_Y1 < y <= -COV_Y and zu(x) - 0.0003 < z < HOOD_ZR
+    return (not _SOFT_ENV) and HOOD_X0 < x < HOOD_X1 and -HOOD_Y1 < y <= -COV_Y and zu(x) - 0.0003 < z < HOOD_ZR
 
 
 def hood_volume_m3():
     """Drawn volume of the RX hood walls (box sum; the 0.6 mm corner overlaps and the slot cuts are inside the EST)."""
+    if _SOFT_ENV:
+        return 0.0
     wy = HOOD_Y1 - COV_Y
     hz = HOOD_ZR - ZP
     L = HOOD_X1 - HOOD_X0
@@ -595,15 +620,157 @@ STRAP_XI = (TRAY_X0 - 0.0003, TRAY_X1 + 0.0003)      # inner faces of the fore a
 STRAP_ZB = 0.0059                           # inner face of the bottom run: 0.1 mm under the root pad underside (z 6.0), 0.9 mm under the plate (6.8)
 STRAP_ZT = 0.0580                           # inner face of the top run: pack top (z 55.0) + 3.0 mm so the balance lead (drawn up to z 56.8 at the pack top edge) passes under it (first try 56.5 gave 0.27 mm overlap)
 X_GROUND = 0.3375                           # EST: pad aft face (pad 30 mm DOC)
-FC_X0 = 0.032                                                          # T-077 p5 (R2, D-224 3b): Kakute H743-Wing board front edge. The vendor gives only 45 x 30 x 13.5 mm and the 25 x 25 mm M2 pattern: the orientation (45 mm along y, 30 along x, centre x 47 = 13 mm forward of the old stack centre) is my choice, so that the pack-side phase bundles can pass over it and the x room is that of the old 30 mm stack
-GEL = 0.0030                                                           # EST foam tape 3.0 mm: FC HARD-MOUNTED (BOARD s3 D-186, s1 item 5) on four R2 bosses
+FC_DX = float(os.environ.get('A_FC_DX', '0.0'))                     # T-115 sub-decision B2: FC (and carrier) shift aft, m (trial)
+FC_X0 = 0.032 + FC_DX                                                  # T-077 p5 (R2, D-224 3b): Kakute H743-Wing board front edge. The vendor gives only 45 x 30 x 13.5 mm and the 25 x 25 mm M2 pattern: the orientation (45 mm along y, 30 along x, centre x 47 = 13 mm forward of the old stack centre) is my choice, so that the pack-side phase bundles can pass over it and the x room is that of the old 30 mm stack
+GEL = 0.0030                                                           # (T-115: the foam-tape hard mount is replaced by the soft mount below; GEL kept for history)
 T_PCB = 1.6 * MM                                                       # EST PCB thickness (not published): measure
 FC_LX, FC_LY = 0.030, 0.045                                            # V docs.holybro.com kakute-h743-wing 2026-11-20: 45 x 30 mm board (orientation mine)
 FC_CX = FC_X0 + FC_LX / 2
 FC_YC = -0.075                                                         # T-092 (D-239): board centre 75 mm off the wing centre along the spar, on the LEFT (-y) side (CAD +y = right wing, servo R). Reasons (T092_report.md s1): the pitch-gain benefit is the T-091 node s+-0.075 (beam FE symmetric in y); one enclosed annex of the bay cover instead of a tunnel past the GPS (GPS board y +27.5..52.5 is on +y); the RX UART and airspeed I2C leads go to -y anyway; cost: CG y moves from -1.66 mm by 28 g x 75 mm / total (about -1.3 mm, limit 5 mm, A-P4); FC hard mount unchanged (D-186)
 FC_HOLES = [(FC_CX + sx * 0.0125, FC_YC + sy * 0.0125) for sx in (-1, 1) for sy in (-1, 1)]   # V 25 x 25 mm M2 pattern (docs.holybro.com kakute-h743-wing 2026-11-20); hole diameter -, drawn 2.2 mm clearance
-GEL_XY = FC_HOLES                           # tape pads sit under the four M2 holes
-FC_ZB = ZP + GEL                            # board underside
+# ---- T-115 / D-272 (AM-107): FC SOFT MOUNT, design mechanism/out/T115_design.md (Stage 5 s5.3 model): the board on four 2 mm spacers on an X-shaped 0.8 mm CF carrier plate on four Sorbothane 50 pads at the corners of an 80 mm square centred on the FC
+SB_DX, SB_DY = 0.080, 0.080                       # D-272 sub-decisions D / E: pad rectangle 80 x 80 mm; pad centroid (FC_CX + 20 mm, FC_YC): the inboard row at x 27 (core tray slot to x 22.5 + 6 mm post + front wall), the outboard row at x 107; the FC stays at x 47 (the ESC front is at x 67), so its CG is 20 mm forward of the pad centroid (in the model, T115_impl.md E)
+SB_L = 6.35 * MM                            # Sorbothane 30 duro, 0.25 in sheet (sorbothane.com stock thickness); pad length along its inclined axis (D-272 sub-decision E)
+SB_PHI = math.radians(35.26)                # compression axis tilt above horizontal, pointing in toward the pad centroid (tan^2 phi = 1/2: x = y = z translation stiffness for the +-45 deg radii)
+SB_RUN, SB_RISE = SB_L * math.cos(SB_PHI), SB_L * math.sin(SB_PHI)
+SB_Z0 = 2.5 * MM                            # lower pad end centre above the post top (pad plane ZP)
+WG_HALF, WG_W = 2.5 * MM, 5.5 * MM           # wedge face half length (5 mm slope for a 4 mm pad) and wedge width (inside the 6 x 6 post, 45 deg turned)
+CAR_HW, CAR_WSTOP = 6.0 * MM, 3.0 * MM       # carrier T-section web depth under the cap and the web stop before the tip (T115_impl.md: first plate mode 381 Hz, E 50 GPa EST)
+SB_E, SB_FT, SB_ZETA = 0.658e6, 40.0, 0.40       # Pa dynamic E of Sorbothane 30 at 40 Hz 15 % strain (95.5 psi, Data Sheet 101, linear 30-50 Hz), design frequency 40 Hz (x, y, z), zeta = tan delta 0.80 / 2
+CAR_T, CAR_W, CAR_RHO = 0.0005, 0.012, 1.6  # carrier: BOM T2 0.5 mm CF sheet, 12 mm wide T-section arms (cap + web of the same sheet), 1.6 g/cm3
+CAR_PL = 0.037                              # central plate 37 x 37 mm under the FC (covers the 25 x 25 M2 pattern with 6 mm margin)
+CAR_S0 = 0.020                              # strip start (distance from the FC centre along the strip axis, inside the central plate)
+SPC_H, SPC_OD, SPC_ID = 0.002, 0.004, 0.0022   # four M2 spacers between the carrier and the board (Stage 5: 2 mm standoff); OD 4.0 / ID 2.2 mm drawn, nylon, vendor part "-"
+SB_ZC = ZP + SB_Z0 + SB_RISE + WG_HALF * math.cos(SB_PHI) + 0.0005     # carrier cap underside (the carrier wedge top is 0.5 mm under it at its face)
+FC_MASS_G = 28.0                            # AVN-002 (28 g with USB extender)
+SB_CX = FC_CX + 0.020                        # pad centroid x
+SB_XY = [(FC_CX + dx_, FC_YC + sy * SB_DY / 2) for dx_ in (-0.020, 0.060) for sy in (-1, 1)]   # T-115: pad (post) centres (27 / 107, -35 / -115)
+SB_SZC_ = None
+
+
+def pad_dir(px, py):
+    """unit vector (plan) from a pad toward the pad centroid"""
+    vx, vy = SB_CX - px, FC_YC - py
+    n_ = math.hypot(vx, vy)
+    return vx / n_, vy / n_
+
+
+def car_tips():
+    """carrier tip = pad upper end centre in plan (post centre + run toward the centroid)"""
+    out = []
+    for (px, py) in SB_XY:
+        ux_, uy_ = pad_dir(px, py)
+        out.append((px + SB_RUN * ux_, py + SB_RUN * uy_))
+    return out
+
+
+def _car_pieces():
+    """Carrier cap pieces (x, y polygons, m): central plate and four 12 mm arms from inside it to the pad upper-end tips (+ 4 mm past the tip over the pad end)."""
+    c = [(FC_CX - CAR_PL / 2, FC_YC - CAR_PL / 2), (FC_CX + CAR_PL / 2, FC_YC - CAR_PL / 2), (FC_CX + CAR_PL / 2, FC_YC + CAR_PL / 2), (FC_CX - CAR_PL / 2, FC_YC + CAR_PL / 2)]
+    out = [c]
+    for (px, py) in car_tips():
+        vx, vy = px - FC_CX, py - FC_YC
+        L = math.hypot(vx, vy)
+        ux, uy = vx / L, vy / L
+        nx, ny = -uy, ux
+        w = CAR_W / 2
+        a0, a1 = CAR_S0, L + 0.004
+        out.append([(FC_CX + ux * a0 + nx * w, FC_YC + uy * a0 + ny * w), (FC_CX + ux * a1 + nx * w, FC_YC + uy * a1 + ny * w),
+                    (FC_CX + ux * a1 - nx * w, FC_YC + uy * a1 - ny * w), (FC_CX + ux * a0 - nx * w, FC_YC + uy * a0 - ny * w)])
+    return out
+
+
+def car_webs():
+    """T-section webs (x, y polygon of the 0.5 mm web footprint, along the arm axis) from the plate edge to CAR_WSTOP before the tip; returns list of (polygon, length m)."""
+    out = []
+    for (px, py) in car_tips():
+        vx, vy = px - FC_CX, py - FC_YC
+        Lf = math.hypot(vx, vy)
+        ux, uy = vx / Lf, vy / Lf
+        nx, ny = -uy, ux
+        s_ = max(abs(vx), abs(vy)) / (CAR_PL / 2)
+        L0 = Lf / s_ if s_ > 1 else 0.0
+        L1 = Lf - CAR_WSTOP
+        w = CAR_T / 2
+        out.append(([(FC_CX + ux * L0 + nx * w, FC_YC + uy * L0 + ny * w), (FC_CX + ux * L1 + nx * w, FC_YC + uy * L1 + ny * w),
+                     (FC_CX + ux * L1 - nx * w, FC_YC + uy * L1 - ny * w), (FC_CX + ux * L0 - nx * w, FC_YC + uy * L0 - ny * w)], L1 - L0))
+    return out
+
+
+
+def pad_sz_polys():
+    """(s, z) polygons in the vertical radial plane of a pad (s along the plan direction toward the pad centroid, origin at the post centre; z absolute): pad, lower wedge (on the post), upper wedge (under the carrier tip)."""
+    sp_, cp_ = math.sin(SB_PHI), math.cos(SB_PHI)
+    z0 = ZP + SB_Z0
+    a = WG_HALF * sp_
+    pad = []
+    for A_, b_ in ((0.0, -SB_S / 2), (SB_L, -SB_S / 2), (SB_L, SB_S / 2), (0.0, SB_S / 2)):
+        pad.append((A_ * cp_ - b_ * sp_, z0 + A_ * sp_ + b_ * cp_))
+    lo = [(a, z0 - WG_HALF * cp_), (a, ZP), (-a, ZP), (-a, z0 + WG_HALF * cp_)]
+    z1 = z0 + SB_RISE
+    up = [(SB_RUN + a, z1 - WG_HALF * cp_), (SB_RUN - a, z1 + WG_HALF * cp_), (SB_RUN - a, SB_ZC), (SB_RUN + a, SB_ZC)]
+    return pad, lo, up
+
+
+def wedge_mass_g():
+    _p, lo, up = pad_sz_polys()
+    return 4 * (abs(_poly_area_(lo)) + abs(_poly_area_(up))) * WG_W * 1e6 * RHO_PETG_
+
+
+def sz_prism_mesh(poly, px, py, halfw):
+    """closed convex prism: polygon in the (s, z) radial plane of the pad at (px, py), extruded +-halfw across it; outward-wound triangles"""
+    ux, uy = pad_dir(px, py)
+    vx, vy = -uy, ux
+    V = []
+    for sgn in (-1, 1):
+        for (s_, z_) in poly:
+            V.append((px + s_ * ux + sgn * halfw * vx, py + s_ * uy + sgn * halfw * vy, z_))
+    n = len(poly)
+    F = []
+    for k in range(1, n - 1):
+        F.append((0, k, k + 1)); F.append((n, n + k + 1, n + k))
+    for k in range(n):
+        k2 = (k + 1) % n
+        F.append((k, k2, n + k2)); F.append((k, n + k2, n + k))
+    # orient by signed volume
+    vol = 0.0
+    for (a, b, c) in F:
+        pa, pb, pc = V[a], V[b], V[c]
+        vol += (pa[0] * (pb[1] * pc[2] - pb[2] * pc[1]) - pa[1] * (pb[0] * pc[2] - pb[2] * pc[0]) + pa[2] * (pb[0] * pc[1] - pb[1] * pc[0])) / 6.0
+    if vol < 0:
+        F = [(a, c, b) for (a, b, c) in F]
+    return V, F
+
+
+
+def car_raster(h=0.0002):
+    """Area (m2) and second moments of area about the FC centre (Ixx = int y^2, Iyy = int x^2 dA) of the union of the carrier pieces, by raster at h, with the 4 M2 holes removed."""
+    ps = _car_pieces()
+    xs = [q[0] for pc in ps for q in pc]
+    ys = [q[1] for pc in ps for q in pc]
+    X, Y = np.meshgrid(np.arange(min(xs) + h / 2, max(xs), h), np.arange(min(ys) + h / 2, max(ys), h), indexing='ij')
+    m = np.zeros(X.shape, dtype=bool)
+    for pc in ps:
+        ins = np.ones(X.shape, dtype=bool)
+        sgn = 1.0 if sum(pc[k][0] * pc[(k + 1) % 4][1] - pc[(k + 1) % 4][0] * pc[k][1] for k in range(4)) > 0 else -1.0
+        for k in range(4):
+            (x0, y0), (x1, y1) = pc[k], pc[(k + 1) % 4]
+            ins &= ((x1 - x0) * (Y - y0) - (y1 - y0) * (X - x0)) * sgn >= 0
+        m |= ins
+    for (hx, hy) in FC_HOLES:
+        m &= ((X - hx) ** 2 + (Y - hy) ** 2) > (1.1 * MM) ** 2
+    dA = h * h
+    return float(m.sum() * dA), float(((Y[m] - FC_YC) ** 2).sum() * dA), float(((X[m] - FC_CX) ** 2).sum() * dA)
+
+
+CAR_AREA, CAR_IXX, CAR_IYY = car_raster()
+CAR_WEB_AREA = sum(l_ for _p, l_ in car_webs()) * CAR_HW        # m2 of web side face
+CAR_G = (CAR_AREA * CAR_T + CAR_WEB_AREA * CAR_T) * 1e6 * CAR_RHO       # g: cap + central plate + webs, all cut from the 0.5 mm T2 sheet
+SB_MTOT_KG = (FC_MASS_G + CAR_G) * 1e-3        # isolated mass (FC + carrier), kg
+SB_S = 4.0 * MM                            # square pad side (T115_impl.md E: x / y / z translation 39.1 / 39.7 / 39.1 Hz at phi 35.26, kc 1,741 / ks 301 N/m per pad, EST)
+SB_RHO = 1.3                                # g/cm3 Sorbothane density: EST (not read from the data sheet)
+FC_SOFT = _SOFT_ENV
+FC_ZB = (SB_ZC + CAR_T + SPC_H) if FC_SOFT else (ZP + GEL)           # board underside: carrier cap underside SB_ZC, cap, spacers (hard mount was ZP + 3 mm tape)
 FC_ZB_TOP = FC_ZB + T_PCB                   # board top: ALL solder pads are on this one board
 FC_TOP = FC_ZB_TOP
 FC_B = ((FC_X0, FC_YC - FC_LY / 2, FC_ZB), (FC_X0 + FC_LX, FC_YC + FC_LY / 2, FC_ZB_TOP))   # PCB only; the 13.5 mm overall height (connector and header envelope) is NOT drawn: shape -
@@ -623,7 +790,7 @@ FC_PWR_Y = FC_YC + FC_LY / 2 - 0.0025       # inboard edge row of the four power
 FC_PWR_XI, FC_PWR_XO = FC_X0 + 0.023, FC_X0 + 0.013      # pair centres: IN x 55, OUT x 45
 FC_PADS.update({'BI': (FC_PWR_XI + WIRE12_P, FC_PWR_Y, FC_ZB_TOP), 'GI': (FC_PWR_XI - WIRE12_P, FC_PWR_Y, FC_ZB_TOP),
                 'BO': (FC_PWR_XO + WIRE12_P, FC_PWR_Y, FC_ZB_TOP), 'GO': (FC_PWR_XO - WIRE12_P, FC_PWR_Y, FC_ZB_TOP)})
-RX_B = ((0.102 + AV_DX, -0.0525), (0.124 + AV_DX, -0.0395))  # V RadioMaster RP3 V2 22 x 13 x 4 mm (readymaderc 85670, 2026-11-15): 22 along x, 13 along y
+RX_B = (((0.080, FC_YC - 0.0065), (0.102, FC_YC + 0.0065)) if FC_SOFT else ((0.102 + AV_DX, -0.0525), (0.124 + AV_DX, -0.0395)))   # V RadioMaster RP3 V2 22 x 13 x 4 mm (readymaderc 85670, 2026-11-15): 22 along x, 13 along y. D-272 sub-decision D: moved out of the pad row to x 80..102, y -81.5..-68.5 (the corridor between the two aft carrier arms, behind the FC)
 RX_T = 4.0 * MM
 GPS_B = ((0.045 + AV_DX, 0.0275), (0.070 + AV_DX, 0.0525))   # V TBS M10Q 25 x 25 x 7.7 mm (readymaderc 86501)
 GPS_T = 7.7 * MM
@@ -657,11 +824,11 @@ I2C_ZH = 0.0220                             # T-022 Q4: height of the I2C lead i
 UART_ZH, UART_ZL = 0.0250, 0.0195           # T-022 Q4: UART lane height under the roof step (aft of x 83), and inside the RX hood (roof inner face 21.3 mm)
 SV_X0, SV_X1, SV_DY, SV_Z0 = 0.1270, 0.1554, 0.01335, -0.0013 - WING_DZ    # SERVO.md: EMAX ES3054HV 28.4 x 13.0 x 26.7 (servodatabase / getfpv, 2026-11-15); ears, output boss: "-" (no drawing)
 SV_XS = 0.1405                              # spline axis x (kept; spline axis is vertical, arm turns in the x-y plane)
-ARM_R = 8.5 * MM                            # D-212 rev 2: servo arm hole 8.5 mm from the spline axis (was 12; the ES3054HV arm hole row is not published, "-": drill 1.3 mm at 8.5 mm (rev 3) and measure; window 7.8..8.97 mm, review m-4). Horn / arm = 1.077 keeps the proof claim ratio (was 12.9 / 12 = 1.075)
+ARM_R = 8.5 * MM                            # D-212 rev 2: servo arm hole 8.5 mm from the spline axis (was 12; the ES3054HV arm hole row is not published, "-": drill #48 (1.93 mm, D-269) at 8.5 mm and measure; window 7.8..8.97 mm, review m-4). Horn / arm = 1.077 keeps the proof claim ratio (was 12.9 / 12 = 1.075)
 ARM_Z0 = SV_Z1                              # arm sits on the case top (output boss height "-": measure; a real boss lifts the arm)
 ARM_T = 2.0 * MM                            # EST arm thickness
 ARM_Z1 = ARM_Z0 + ARM_T
-ROD_D = 1.2 * MM                            # V RMRC linkage set 1.2 mm rods
+ROD_D = 0.072 * 25.4 * MM                   # D-269: V DuBro 2-56 rod 0.072 in = 1.83 mm (RMRC page read 2026-12-02); was the RMRC set's 1.2 mm rod, which failed the beam-column check at 1.5 x the 56.9 N stall force
 ROD_KEEP = 0.3 * MM                         # vertical freedom of the Z-bend leg in its hole: from the rod resting on the arm top up to the printed keeper bridge (MEC-008, D-212 rev 3; 0.3 mm is the drawn gap, print tolerance EST). Boss height under the arm "-": if a measured boss lifts the arm, ARM_Z0 and every height above it (rod, horn hole, keeper) follow the measured value before printing
 ROD_Z = ARM_Z1 + ROD_D / 2 + ROD_KEEP / 2   # CALC 9.45 mm: rod axis at the middle of its vertical freedom (9.30 resting on the arm, 9.60 against the keeper); the rod is NOT a fixed-height point, mechanism/linkage_core.py models the arm joint as prismatic in z over [ROD_Z - KEEP/2, ROD_Z + KEEP/2]
 ROD_LEG_GAP = 0.25 * MM                     # T-020 rung 2: the wire's leg end stops 0.25 mm inside the arm hole at the mid joint height (leg length from the rod axis ROD_LEG_L = 2.50 mm, a cut dimension, tolerance EST +-0.2 mm). The leg is rigid with the rod, so at the lo state (rod resting on the arm, 0.15 mm lower) its end is still 0.10 mm above the servo case top (the arm sits on the case, no tail below it); at hi it is 1.60 mm inside the 2 mm arm. Was 0.1 mm: the lo state then put the end 0.05 mm into the case (mesh sweep T-020)
@@ -669,15 +836,18 @@ ROD_LEG_L = ROD_Z - ARM_Z0 - ROD_LEG_GAP    # CALC 2.50 mm, rod axis to leg end
 ROD_GAP = ROD_KEEP / 2                      # rod bottom to arm top at the mid position (0 when the rod rests on the arm)
 HORN_R = ROD_Z - HINGE_Z                    # CALC 9.155 mm: hole DIRECTLY ABOVE the hinge axis at the rod height, so the horn is perpendicular to the rod at neutral (D-212 rev 2; was 12.9 on the 44 deg line)
 HORN_XH = XH                                # D-212: hole x = hinge x (was XH + 9.24 mm, 44 deg up-and-aft of the hinge)
-HORN_T = 2.0 * MM                           # D-212 rev 3: the horn is ONE flat printed PETG profile 2 mm thick (blade above the skin + rib through the elevon), printed lying flat so every bending stress is in the layer plane
+HORN_T = 2.0 * MM                           # TOTAL horn thickness (D-271: head and blade are 0.5 mm CF / 1.0 mm PETG / 0.5 mm CF = 2.0 mm, the rib below the skin is 2.0 mm PETG). D-212 rev 3: the horn is ONE flat printed PETG profile 2 mm thick (blade above the skin + rib through the elevon), printed lying flat so every bending stress is in the layer plane
 HORN_PX0 = XH + 0.0025                      # front edge of the stem and of the rib, 2.5 mm aft of the hinge line (a part from 0.8 mm aft measured 0.41 mm into the coarse 8-sample elevon nose in the mesh gate, D-212)
 HORN_BX1 = XH + 0.0240                      # D-212 rev 3 (review M-3, C-1): blade base aft edge at the skin, 21.5 mm root (was a 5 mm stem on a 1 mm plate); straight aft edge up to the head. 24 rather than 14 mm spreads the horn moment into the rib (foundation peak -25 %, linkage_loads_check.py)
 HORN_RIB_X1 = XH + 0.0550                   # D-212 rev 3 (review C-1): rib aft end 55 mm aft of the hinge line (elevon chord 61.25; depth there 1.1 mm); the rib is let into a slot through the full elevon depth
 HORN_RIB_IN = 0.2 * MM                      # rib top / bottom edges 0.2 mm inside the skin lines zu / zl (epoxy and the re-taped skin cover them)
 HORN_SLOT_W = HORN_T + 0.2 * MM             # slot through the elevon 2.2 mm wide (0.1 mm epoxy each side), cut with a 2 mm saw / hot wire guide
 HORN_SLOT_X = (HORN_PX0 - 0.0001, HORN_RIB_X1 + 0.0001)
-HORN_HOLE_D = 1.1 * MM                      # D-212 rev 3 (review M-4): horn hole printed at 0.9 mm and reamed with a 1.1 mm drill (0.1 mm on the 1.0 mm clevis pin; K5 needs >= 0.06 mm)
-ARM_HOLE_D = 1.3 * MM                       # D-212 rev 3 (review M-4): arm hole drilled 1.3 mm for the 1.2 mm rod (0.1 mm; K5 needs >= 0.07 mm for the 1.0 deg leg tilt); was 1.5 mm
+HORN_HOLE_D = 0.042 * 25.4 * MM          # D-271 (T-114): horn hole drilled with a #58 drill (0.0420 in = 1.067 mm; 0.067 mm on the 1.0 mm clevis pin; K5 needs >= 0.06 mm). Was 1.1 mm reamed (0.1 mm, D-212 rev 3 review M-4): the free play was 1.239 deg against 1 deg. Drilled through the CF cheeks and the PETG core together. Drilled clearance is measured at E1
+ARM_HOLE_D = 1.90 * MM                      # D-271 (T-114): arm hole drilled 1.90 mm metric (0.071 mm on the 1.83 mm rod; K5 needs >= 0.07 mm for the 1.0 deg leg tilt). Was rod + 0.1 mm = 1.93 mm (#48, D-269); a metric 1.90 mm drill is stock
+HORN_CF_T = 0.5 * MM                        # D-271 (T-114): CF cheek plate thickness, BOM T2 0.5 mm CF sheet (waterjet / saw cut), one on each face of the horn head and blade
+HORN_CORE_T = HORN_T - 2 * HORN_CF_T        # D-271: PETG core 1.0 mm over the head and blade (the same 2.0 mm total, so the clevis fits as before)
+RHO_CF_SHEET_ = 1.6                         # g/cm3, CF sheet (ACP PDS, as wing.py RHO_CF_SHEET)
 ROD_Y = lambda sy: sy * (SERVO_Y - ARM_R)   # arm tip (neutral) and horn hole share this y: the rod runs parallel to x
 HORN_HR = 2.5 * MM                          # EST head radius round the hole: 1.95 mm of PETG round the 1.1 mm hole (AM-071 M-2: was 2.2 mm / 1.65 mm; the servo rail is the Kakute's 8 V jumper setting, 8 V stall torque 0.440 N m EST, so the stall-load shear-out ligament grows with the load)
 HORN_TOP = ROD_Z + HORN_HR                  # EST blade top
@@ -719,14 +889,48 @@ def horn_blade_loop(zb=None, n=10):
     return horn_profile(n)
 
 
+def horn_skin_line(n=10):
+    """Skin line (upper surface zu) from the stem front to the blade base aft edge, front to aft."""
+    xs = [HORN_PX0 + (HORN_BX1 - HORN_PX0) * i / n for i in range(n + 1)]
+    return [(x, zu(x)) for x in xs]
+
+
+def horn_cheek_profile(n=10):
+    """D-271 (T-114): outline of one CF cheek = the horn head and blade down to the skin line (the part of horn_profile() above the upper skin). Same outline for the PETG core above the skin."""
+    zlo = ROD_Z - HORN_HR
+    pts = [(HORN_XH + 0.0050, HORN_TOP), (HORN_XH, HORN_TOP)]
+    pts += [(HORN_XH + HORN_HR * math.cos(math.radians(90 + 180 * i / n)), ROD_Z + HORN_HR * math.sin(math.radians(90 + 180 * i / n))) for i in range(1, n)]
+    pts += [(HORN_XH, zlo)]
+    pts += horn_skin_line(n)                                          # head bottom -> stem front on the skin -> along the skin to the blade base aft edge (neck front edge is the first segment)
+    return pts
+
+
+def horn_rib_profile(ns=24):
+    """D-271 (T-114): the 2.0 mm PETG rib below the skin line (what horn_profile() has under the upper skin): front edge at the stem front, bottom edge, top edge 0.2 mm inside the skin aft of the blade base, then the skin line back to the front."""
+    xs = [HORN_PX0 + (HORN_RIB_X1 - HORN_PX0) * i / ns for i in range(ns + 1)]
+    pts = [(HORN_PX0, zu(HORN_PX0))]
+    pts += [(x, zl(x) + HORN_RIB_IN) for x in xs]
+    xt = [x for x in reversed(xs) if x > HORN_BX1] + [HORN_BX1]
+    pts += [(x, zu(x) - HORN_RIB_IN) for x in xt]
+    pts += [(x, zu(x)) for x, _ in reversed(horn_skin_line())]       # up the 0.2 mm step at the blade base, then the skin line back to the front
+    return pts
+
+
 def poly_area(pl):
     return abs(sum(pl[i][0] * pl[(i + 1) % len(pl)][1] - pl[(i + 1) % len(pl)][0] * pl[i][1] for i in range(len(pl)))) / 2
 
 
 def horn_mass_g():
-    """CALC mass of the printed PETG horn from the drawn volume: profile area (shoelace) - hole, x 2 mm."""
-    area = poly_area(horn_profile()) - math.pi * (HORN_HOLE_D / 2) ** 2
-    return area * HORN_T * 1e6 * RHO_PETG
+    """CALC mass of the printed PETG horn core from the drawn volume (D-271): head and blade outline x 1.0 mm + rib outline x 2.0 mm - the hole (1.0 mm core)."""
+    hole = math.pi * (HORN_HOLE_D / 2) ** 2
+    vol = (poly_area(horn_cheek_profile()) - hole) * HORN_CORE_T + poly_area(horn_rib_profile()) * HORN_T
+    return vol * 1e6 * RHO_PETG
+
+
+def horn_cheeks_mass_g():
+    """CALC mass of the two CF cheeks of one horn (D-271): outline - hole, x 0.5 mm, x 2, CF sheet 1.6 g/cm3."""
+    hole = math.pi * (HORN_HOLE_D / 2) ** 2
+    return (poly_area(horn_cheek_profile()) - hole) * HORN_CF_T * 2 * 1e6 * RHO_CF_SHEET_
 
 
 def keeper_loops(sy, theta=0.0):
@@ -755,7 +959,9 @@ _NUT_M = 1.2 * MM
 
 
 def _nut_bottom(x):
-    return max(zu(x + dx) for dx in (-2.4 * MM, 0.0, 2.4 * MM)) + 0.0001
+    if not FC_SOFT:
+        return max(zu(x + dx) for dx in (-2.4 * MM, 0.0, 2.4 * MM)) + 0.0001
+    return SB_ZC - _NUT_M                 # T-115: the thin nut sits under the carrier central plate (plate bottom z SB_ZC)
 
 
 FCS_STOCK_LEN = (0.006, 0.008, 0.010, 0.012, 0.016, 0.020, 0.025)   # stock M2 pan-screw lengths (T-077 p5: the stack is one 1.6 mm board + 3.0 mm tape + a boss, so the 25 mm screws of the old 20 mm stack are replaced by the shortest stock length that reaches the nut: engagement full, tip into the core relief hole)
@@ -778,7 +984,13 @@ PAD_M = round(0.100 * 0.030 * PAD_T * 1.15 * 1e6, 1)     # g: 100 x 30 x 1 mm, s
 P('PWR-003', 'Anti-slip pad 100 x 30 x 1.0 mm silicone rubber sheet on the tray floor (BOM W09; thickness, size and density EST)', 'power', PAD_M, 'silicone rubber', 'buy')
 P('AVN-010', 'R2 mounting bosses (T-073 R2, T-077 p5): 4 FC bosses 6 x 6 mm on the 25 x 25 pattern with M2 hex-nut pockets, 4 ESC bosses 6 x 6 on the 20 x 20 pattern, 4 GPS corner pads 6 x 6 and 2 RX strip pads 5 x 11 mm (T-073 s.R2 Phase 2: GPS / RX pads), each up to the pad plane ZP (heights from the skin), bonded to the skin, printed PETG 6 x 6 x h (T-070); mass = drawn volume x T-067 basis', 'avionics', 4.0, 'PETG (printed)')   # replaces AVN-001 (plate 17.91 g)
 P('AVN-002', 'Flight controller Holybro Kakute H743-Wing, 45 x 30 x 13.5 mm (V docs.holybro.com kakute-h743-wing, read 2026-11-20), M2 25 x 25 mm, 28 g with USB extender; drawn: PCB 45 x 30 x 1.6 mm (PCB thickness EST, vendor -), corner radius -, hole diameter - (2.2 mm drawn), connector and header outlines and heights - (not drawn; the 13.5 mm overall height is a wiring keep-out), orientation 45 mm along y is my choice; position (T-092, D-239): board centre x 47 mm, y -75 mm (75 mm off the wing centre, left side, hard-mounted); IMU chip position on the board "-" (not published)', 'avionics', 28.0, 'PCB', 'buy', 'bus')
-P('AVN-007', 'Foam-tape pads x4 (FC hard mount, 3.0 mm)', 'avionics', 1.0, 'VHB-class foam tape', 'buy')
+if FC_SOFT:
+    P('AVN-007', 'Sorbothane 30 durometer pads x4 (T-115 / D-272 sub-decisions C, E: FC soft mount; replaces the foam-tape hard mount): %.1f x %.1f mm x %.2f mm each (0.25 in sheet, cut into 4 mm square strips), compression axis inclined %.2f deg above horizontal pointing toward the pad centroid; dynamic E 0.658 MPa at 40 Hz 15 %% strain, G = E / 3 EST, tan delta 0.80 (Sorbothane Data Sheet 101 via knowledge/fc-soft-mount-2026-12-02.md); kc 1,741 / ks 301 N/m per pad EST (t115_mount12.py); density %.1f g/cm3 EST; vendor part and price: BOM S1' % (SB_S * 1e3, SB_S * 1e3, SB_L * 1e3, math.degrees(SB_PHI), SB_RHO), 'avionics', round(4 * SB_S * SB_S * SB_L * 1e6 * SB_RHO, 3), 'Sorbothane 30 (polyurethane)', 'buy')
+    P('AVN-011', 'FC carrier (T-115 / D-272 sub-decisions D, E): BOM T2 0.5 mm CF sheet, all parts cut from the same sheet: central 37 x 37 mm plate under the FC and four 12 mm arms to the pad tips (cap), each with a T-section web strip (%.0f mm deep, 0.5 mm, stops %.0f mm before the tip) bonded on edge under the cap; 4 M2 holes 2.2 mm on the FC 25 x 25 pattern; first plate mode 381 Hz (E 50 GPa EST, t115_inc12.py); mass = (cap raster area %.0f mm2 + web side area %.0f mm2) x 0.5 mm x 1.6 g/cm3' % (CAR_HW * 1e3, CAR_WSTOP * 1e3, CAR_AREA * 1e6, CAR_WEB_AREA * 1e6), 'avionics', round(CAR_G, 2), 'CFRP sheet', 'make')
+    P('AVN-013', 'Pad wedges x8 (T-115 / D-272 sub-decision E): printed PETG, four on the FC posts and four under the carrier arm tips, each a trapezoid prism %.1f mm wide whose face (normal tilted %.2f deg above horizontal) carries the pad end; mass = drawn volume x 1.27 g/cm3 (EST)' % (WG_W * 1e3, math.degrees(SB_PHI)), 'avionics', round(wedge_mass_g(), 3), 'PETG (printed)', 'make')
+    P('AVN-012', 'M2 spacers x4 (T-115 / D-272): nylon, OD 4.0 x ID 2.2 x 2.0 mm between the carrier and the FC board (Stage 5: 2 mm standoff); dimensions EST, vendor part and price "-"', 'avionics', round(4 * math.pi / 4 * (SPC_OD ** 2 - SPC_ID ** 2) * SPC_H * 1e6 * 1.14, 3), 'PA66 (nylon)', 'buy')
+else:
+    P('AVN-007', 'Foam-tape pads x4 (FC hard mount, 3.0 mm)', 'avionics', 1.0, 'VHB-class foam tape', 'buy')
 P('AVN-003', 'Receiver RP3 V2 ELRS', 'avionics', 4.6, 'PCB', 'buy', 'sink')       # V 4.6 g with antennas (readymaderc 85670)
 P('AVN-004', 'GPS TBS M10Q + compass', 'avionics', 13.5, 'PCB', 'buy', 'sink')
 P('AVN-005', 'Airspeed sensor MS4525 board', 'avionics', 3.0, 'PCB', 'buy', 'sink')
@@ -792,9 +1004,10 @@ P('HWC-003', 'FC mounting nuts: 4 x M2 thin nut (DIN 439 1.2 mm) in the boss hex
 for s in 'RL':
     P('MEC-001-' + s, 'Servo EMAX ES3054HV (%s)' % s, 'mechanisms', 20.5, 'plastic / metal gear', 'buy', 'sink')
     P('MEC-002-' + s, 'Servo arm (%s)' % s, 'mechanisms', 1.0, 'nylon', 'buy')
-    P('MEC-003-' + s, 'Pushrod 1.2 mm with Z-bend and clevis (%s)' % s, 'mechanisms', 0.97, 'steel', 'buy')
-    P('MEC-005-' + s, 'Clevis pin 1.0 x 4.4 mm (%s); mass CALC steel, carried inside the 1.0 g rod before D-194' % s, 'mechanisms', 0.03, 'steel', 'buy')
-    P('MEC-004-' + s, 'Control horn (%s), printed PETG 2 mm flat profile: blade with the 1.1 mm reamed hole over the hinge line + rib through a slot in the elevon, 2.5-55 mm aft of the hinge (D-212 rev 3; mass CALC from the drawn volume)' % s, 'mechanisms', round(horn_mass_g(), 2), 'PETG (printed)', 'make')
+    P('MEC-003-' + s, 'Pushrod DuBro 2-56 rod 1.83 mm with Z-bend and spring-steel Kwik-Link clevis (%s, D-269; link 1 g per DuBro #109 page, rod 45 mm x 1.83 mm steel 0.94 g, CALC; link dimensions not published: clevis drawn EST)' % s, 'mechanisms', 1.94, 'steel', 'buy')
+    P('MEC-005-' + s, 'Clevis pin of the Kwik-Link, drawn 1.0 x 4.4 mm EST (%s; D-269: DuBro publishes no pin diameter, caliper on arrival); mass CALC steel' % s, 'mechanisms', 0.03, 'steel', 'buy')
+    P('MEC-004-' + s, 'Control horn core (%s), printed PETG: head and blade 1.0 mm thick (between the two CF cheeks MEC-009) + 2.0 mm rib through a slot in the elevon, 2.5-55 mm aft of the hinge; hole #58 drilled 1.067 mm through core and cheeks (D-271 T-114; was a 2 mm all-PETG profile, hole reamed 1.1 mm, D-212 rev 3; mass CALC from the drawn volume)' % s, 'mechanisms', round(horn_mass_g(), 2), 'PETG (printed)', 'make')
+    P('MEC-009-' + s, 'Horn CF cheeks x2 (%s, D-271 T-114): two 0.5 mm CF plates (BOM T2 sheet, waterjet or saw cut), one on each face of the horn head and blade down to the skin line, bonded with epoxy (T4); the bearing and shear-out of the clevis pin hole are carried by the CF, the PETG core is ignored; hole #58 drilled 1.067 mm through the stack; mass CALC from the drawn outline x 1.6 g/cm3' % s, 'mechanisms', round(horn_cheeks_mass_g(), 2), 'CF fabric laminate (cut sheet)', 'make')
     P('MEC-008-' + s, 'Z-bend keeper (%s), printed PETG: 1.5 mm spacer + 1.0 mm bridge (AM-071 M-2) over the Z-bend, clamped under the arm screw (D-212 rev 3; mass CALC)' % s, 'mechanisms', round(keeper_mass_g(), 2), 'PETG (printed)', 'make')
     P('HWC-002-' + s, 'Servo arm screw M2 x 8 pan (%s)' % s, 'mechanisms', M_ARM_SCREW, 'A2 stainless', 'buy')
 # D-199 phase-lead raceway: printed, mass = drawn wall volume x 1.27 (walls 0.6 mm, EST basis as AVN-008)
@@ -828,8 +1041,16 @@ E(en('PWR'), 'PWR-003', 'CGE-008', 'CT-TAPE-FOAM', 'power', 'pad stuck on the tr
 E(en('PWR'), 'PWR-002', 'PWR-001', 'CT-STRAP-VELCRO', 'power', 'strap bears on the pack top face')
 # avionics
 E(en('AVN'), 'AVN-010', 'WNG-001', CA, 'avionics', 'R2 bosses and pads: bases follow the upper skin (same vertices as the core), bonded with CA / epoxy; no plate (T-073 R2)')
-E(en('AVN'), 'AVN-007', 'AVN-010', 'CT-GEL-PAD', 'avionics', 'four thin foam-tape pads on the FC bosses (FC on the wing, 75 mm left of centre (D-239 / D-240), not on the cage hub: SITL-FLIGHT follow-up 2; hard mount, BOARD D-186)')
-E(en('AVN'), 'AVN-002', 'AVN-007', 'CT-GEL-PAD', 'avionics', 'FC on the tape pads, M2 screws (hard mount; gel only if its frequency is measured at 40-70 Hz)')
+if FC_SOFT:
+    E(en('AVN'), 'AVN-007', 'AVN-010', 'CT-GEL-PAD', 'avionics', 'four Sorbothane pads glued on the four corner posts at the 80 mm square (FC on the wing, 75 mm left of centre (D-239 / D-240), not on the cage hub; T-115 soft mount)')
+    E(en('AVN'), 'AVN-011', 'AVN-007', 'CT-GEL-PAD', 'avionics', 'carrier plate bonded on the four pads (T-115 soft mount)')
+    E(en('AVN'), 'AVN-013', 'AVN-010', 'CT-GEL-PAD', 'avionics', 'four printed wedges bonded on the FC posts, one under each pad (T-115 sub-decision E)')
+    E(en('AVN'), 'AVN-011', 'AVN-013', 'CT-GEL-PAD', 'avionics', 'four printed wedges bonded under the carrier arm tips, facing the pads (T-115 sub-decision E)')
+    E(en('AVN'), 'AVN-012', 'AVN-011', 'CT-GEL-PAD', 'avionics', 'spacers between the carrier and the board, held by the M2 screws (T-115)')
+    E(en('AVN'), 'AVN-002', 'AVN-012', 'CT-GEL-PAD', 'avionics', 'FC on the spacers and the carrier plate, M2 screws and thin nuts under the plate (T-115 soft mount, translation 40 Hz EST)')
+else:
+    E(en('AVN'), 'AVN-007', 'AVN-010', 'CT-GEL-PAD', 'avionics', 'four thin foam-tape pads on the FC bosses (FC on the wing, 75 mm left of centre (D-239 / D-240), not on the cage hub: SITL-FLIGHT follow-up 2; hard mount, BOARD D-186)')
+    E(en('AVN'), 'AVN-002', 'AVN-007', 'CT-GEL-PAD', 'avionics', 'FC on the tape pads, M2 screws (hard mount; gel only if its frequency is measured at 40-70 Hz)')
 E(en('AVN'), 'AVN-005', 'WNG-001', TAPEF, 'avionics', 'airspeed board in its pocket in the left wing core next to the pitot, foam tape; pocket taped over (D-208)', retention=dict(item='VHB-class tape', count=1))
 for pid in ('AVN-003', 'AVN-004'):
     E(en('AVN'), pid, 'AVN-010', TAPEF, 'avionics', 'foam tape + tie on the R2 pads', retention=dict(item='VHB-class tape', count=1))
@@ -842,7 +1063,7 @@ for _k, _n, _p in (('T', 'total', 'P1'), ('S', 'static', 'P2')):
 E(en('AVN'), 'AVN-008', 'WNG-001', TAPEF, 'avionics', 'cover walls stand on the skin (T-077 p5: no plate), foam tape + two ties; removable for FC access (D-198)', retention=dict(item='VHB-class tape + ties', count=1))
 _e_fc = en('AVN')
 EDGES.append(dict(id=_e_fc, part_a='HWC-001', part_b='AVN-002', via='CT-HW-SEATED', owner='avionics', hardware=True,
-                  notes='four M2 screws through the board, the tape pads and the bosses (hardware of E-AVN-03)',
+                  notes='four M2 screws through the board, the spacers and the carrier plate (hardware of E-AVN-03; T-115)',
                   joint_stack=STACK('M2 pan screw (stock 6..25 mm, per hole)', 4, 'board hole 2.2 mm clearance (EST)', 30,
                                     eng=1.2, mineng=1.0)))
 _e_fs = en('AVN')
@@ -850,8 +1071,8 @@ EDGES.append(dict(id=_e_fs, part_a='HWC-001', part_b='HWC-003', via='CT-HW-SEATE
                   notes='screw threads into the nut (shortest stock length that reaches the nut bottom)',
                   joint_stack=STACK('M2 x 25 pan screw into M2 thin nut', 4, 'nut thread', 31, eng=1.1, mineng=1.0)))
 _e_fp = en('AVN')
-EDGES.append(dict(id=_e_fp, part_a='HWC-003', part_b='AVN-010', via='CT-HW-SEATED', owner='avionics', hardware=True,
-                  notes='four M2 thin nuts trapped in hex pockets in the FC bosses (seated before the bosses go on the skin)',
+EDGES.append(dict(id=_e_fp, part_a='HWC-003', part_b='AVN-011' if FC_SOFT else 'AVN-010', via='CT-HW-SEATED', owner='avionics', hardware=True,
+                  notes=('four M2 thin nuts under the carrier central plate, clamped by the screws and the spacers (T-115 soft mount)' if FC_SOFT else 'four M2 thin nuts trapped in hex pockets in the FC bosses (seated before the bosses go on the skin)'),
                   joint_stack=STACK('M2 pan screw + M2 thin nut (DIN 439, 1.2 mm)', 4, '2.2 mm hole + hex pocket in the boss (boss 1.6-3.0 mm over the skin)', 30,
                                     eng=1.2, mineng=1.0)))
 # mechanisms
@@ -863,12 +1084,13 @@ for s in 'RL':
       motion=dict(axis='Z', range_deg=[-30, 30]))
     E(en('MEC'), 'MEC-003-' + s, 'MEC-004-' + s, 'CT-CLEVIS', 'mechanisms', 'rod clevis on the horn hole (horizontal pin)',
       motion=dict(axis='Y', range_deg=[-ELEV_POSE, ELEV_POSE]))
+    E(en('MEC'), 'MEC-009-' + s, 'MEC-004-' + s, EPX, 'mechanisms', 'two 0.5 mm CF cheeks bonded with epoxy on both faces of the horn head and blade (D-271, T-114); drilled together with the core')
     E(en('MEC'), 'MEC-004-' + s, 'WNG-006-' + s, EPX, 'mechanisms', 'horn rib bonded in its slot through the elevon (D-212 rev 3); slot taped over top and bottom')
     E(en('MEC'), 'MEC-008-' + s, 'MEC-002-' + s, 'CT-HW-SEATED', 'mechanisms', 'Z-bend keeper clamped on the arm top by the arm screw (D-212 rev 3)',
       joint_stack=STACK('M2x8 arm screw (shared with the arm-on-spline joint)', 1, 'keeper hole 2.2 mm over the arm hub', 20, eng=3.7, mineng=3.0))
     EDGES.append(dict(id='E-MEC-PIN-%s4' % s, part_a='MEC-005-' + s, part_b='MEC-004-' + s, via='CT-HW-SEATED', owner='mechanisms', hardware=True,
                       notes='clevis pin through the horn hole (pressed in along y after the clevis is lowered onto the blade); moves with the horn',
-                      joint_stack=STACK('1.0 mm clevis pin', 1, 'horn hole 1.1 mm reamed', 40, eng=2.0, mineng=2.0)))
+                      joint_stack=STACK('1.0 mm clevis pin', 1, 'horn hole #58 drilled 1.067 mm through the CF cheeks and the core (D-271)', 40, eng=2.0, mineng=2.0)))
     EDGES.append(dict(id='E-MEC-PIN-%s3' % s, part_a='MEC-005-' + s, part_b='MEC-003-' + s, via='CT-CLEVIS', owner='mechanisms',
                       notes='clevis pin through the cheek holes of the rod (the rod turns on it); linkage path not modelled in the poses',
                       motion=dict(axis='Y', range_deg=[-ELEV_POSE, ELEV_POSE])))
@@ -1061,8 +1283,8 @@ def build_avionics(ctx):
     def post(cx, cy, hx, hy, name):
         x0, x1 = cx - hx / 2, cx + hx / 2
         pl.prism('Y', cy - hy / 2, [skin_pts(x0, x1) + [(x1, ZP), (x0, ZP)]], hy, name=name)
-    for hx_, hy_ in FC_HOLES:
-        post(hx_, hy_, 6 * MM, 6 * MM, 'FC boss 6 x 6 mm (T-070 / T-073 R2), height to the pad plane')
+    for hx_, hy_ in (SB_XY if FC_SOFT else FC_HOLES):
+        post(hx_, hy_, 6 * MM, 6 * MM, 'FC pad post 6 x 6 mm at the 80 mm square corner (T-115)' if FC_SOFT else 'FC boss 6 x 6 mm (T-070 / T-073 R2), height to the pad plane')
     (ex0, ey0, _z0), (ex1, ey1, _z1) = ESC_B
     for sx_ in (1, -1):
         for sy_ in (1, -1):
@@ -1074,15 +1296,40 @@ def build_avionics(ctx):
     (rx0_, ry0_), (rx1_, ry1_) = RX_B
     for rx_ in (rx0_ + 3.5 * MM, rx1_ - 3.5 * MM):
         post(rx_, (ry0_ + ry1_) / 2, 5 * MM, ry1_ - ry0_ - 2 * MM, 'RX strip pad 5 x 11 mm (T-073 Phase 2, EST), foam tape on top')
-    for hx, hy in FC_HOLES:
+    for hx, hy in ([] if FC_SOFT else FC_HOLES):
         pl.cut_cylinder('Z', (hx, hy, -0.05), ZP + 0.05, 1.1 * MM, name='M2 clearance hole')
         nb = _nut_bottom(hx)
         pl.cut_prism('Z', nb - 0.0001, [_hex(hx, hy, 4.2 * MM)], _NUT_M + 0.0003, name='M2 nut pocket')
-    # ---- foam-tape pads (one per M2 hole)
+    # ---- foam-tape pads (one per M2 hole) / T-115 Sorbothane pads (one per square corner)
     gl = ctx.part('AVN-007', rgb=(0.6, 0.8, 0.9))
-    for gx, gy in GEL_XY:
-        gl.prism('Z', ZP, [[(gx - 3 * MM, gy - 3 * MM), (gx + 3 * MM, gy - 3 * MM), (gx + 3 * MM, gy + 3 * MM), (gx - 3 * MM, gy + 3 * MM)],
-                           _ring(gx, gy, 1.1 * MM, 12)], GEL, name='foam tape pad')
+    if not FC_SOFT:
+        for gx, gy in FC_HOLES:
+            gl.prism('Z', ZP, [[(gx - 3 * MM, gy - 3 * MM), (gx + 3 * MM, gy - 3 * MM), (gx + 3 * MM, gy + 3 * MM), (gx - 3 * MM, gy + 3 * MM)],
+                               _ring(gx, gy, 1.1 * MM, 12)], GEL, name='foam tape pad')
+    for gx, gy in (SB_XY if FC_SOFT else []):
+        _pd, _lo, _up = pad_sz_polys()
+        v_, t_ = sz_prism_mesh(_pd, gx, gy, SB_S / 2)
+        gl.mesh(v_, t_, name='Sorbothane 30 pad %.1f x %.1f x %.2f mm, axis %.2f deg above horizontal toward the pad centroid (T-115, sub-decision E)' % (SB_S * 1e3, SB_S * 1e3, SB_L * 1e3, math.degrees(SB_PHI)))
+    # ---- carrier (T-section arms) and spacers, wedges
+    if FC_SOFT:
+        cp = ctx.part('AVN-011', rgb=(0.15, 0.15, 0.15))
+        pcs = _car_pieces()
+        for k_, pc in enumerate(pcs):
+            cp.prism('Z', SB_ZC, [pc], CAR_T, name='carrier ' + ('central plate 37 x 37 mm' if k_ == 0 else 'arm %d cap, 12 mm wide, to the pad tip' % k_) + ' (T-115, 0.5 mm CF, BOM T2)')
+        for k_, (wp, wl) in enumerate(car_webs()):
+            cp.prism('Z', SB_ZC - CAR_HW, [wp], CAR_HW, name='carrier arm %d web 0.5 x %.0f mm x %.1f mm long, bonded on edge under the cap (T-115, same T2 sheet)' % (k_ + 1, CAR_HW * 1e3, wl * 1e3))
+        for hx, hy in FC_HOLES:
+            cp.cut_cylinder('Z', (hx, hy, SB_ZC - 0.0001), CAR_T + 0.0002, 1.1 * MM, name='M2 clearance hole 2.2 mm in the carrier (T-115)')
+        sp = ctx.part('AVN-012', rgb=(0.9, 0.9, 0.8))
+        for hx, hy in FC_HOLES:
+            sp.prism('Z', SB_ZC + CAR_T, [_ring(hx, hy, SPC_OD / 2, 16), _ring(hx, hy, SPC_ID / 2, 16)], SPC_H, name='M2 spacer OD 4.0 x ID 2.2 x 2.0 mm (T-115, EST)')
+        wg = ctx.part('AVN-013', rgb=(0.9, 0.9, 0.9))
+        _pd, _lo, _up = pad_sz_polys()
+        for gx, gy in SB_XY:
+            for nm_, pl_ in (('lower wedge on the post', _lo), ('upper wedge under the carrier tip', _up)):
+                v_, t_ = sz_prism_mesh(pl_, gx, gy, WG_W / 2)
+                wg.mesh(v_, t_, name='pad %s (T-115 sub-decision E, printed PETG)' % nm_)
+
     # ---- FC: Kakute H743-Wing, ONE board (T-077 p5); connector / header envelope not drawn (shape -); solder pads on the board top
     fc = ctx.part('AVN-002', rgb=(0.1, 0.1, 0.5))
     _pcb(fc, FC_X0, FC_YC - FC_LY / 2, FC_X0 + FC_LX, FC_YC + FC_LY / 2, FC_ZB, T_PCB, FC_HOLES, r=1.5 * MM, name='Kakute H743-Wing PCB 45 x 30 mm (thickness EST 1.6 mm, corner radius EST 1.5 mm, M2 holes 25 x 25 drawn 2.2 mm)')
@@ -1133,16 +1380,21 @@ def build_avionics(ctx):
     cv.prism('Y', -AN_YI - COV_T, [an_side_loop()], COV_T, name='FC annex outer end wall (T-092)')
     for k_, lp_ in enumerate(cov_side_loops_neg()):
         cv.prism('Y', -COV_Y - COV_T, [lp_], COV_T, name='cover end wall, -y side (0.6 mm; open under the RX hood, T-022 Q4)' if k_ == 0 else 'cover end wall strip, -y side, over / behind the RX hood (0.6 mm)')
-    # T-022 Q4: RX hood (annex of the cover over the receiver, -y side): roof, outer wall, fore wall, aft wall with two bottom-open antenna exit slots (the cover is lowered over the RX and the laid antennas)
-    hz = HOOD_ZR - ZP
-    cv.box((HOOD_X0, -HOOD_Y1, HOOD_ZR - COV_T), (HOOD_X1, -COV_Y, HOOD_ZR), name='RX hood roof (0.6 mm, EST design value)')
-    cv.prism('Y', -HOOD_Y1, [skin_pts(HOOD_X0, HOOD_X1) + [(HOOD_X1, HOOD_ZR - COV_T), (HOOD_X0, HOOD_ZR - COV_T)]], COV_T, name='RX hood outer wall (stands on the skin, T-077 p5)')
-    cv.box((HOOD_X0, -HOOD_Y1 + COV_T, max(zu(HOOD_X0), zu(HOOD_X0 + COV_T))), (HOOD_X0 + COV_T, -COV_Y, HOOD_ZR - COV_T), name='RX hood fore wall')
-    cv.box((HOOD_X1 - COV_T, -HOOD_Y1 + COV_T, max(zu(HOOD_X1), zu(HOOD_X1 - COV_T))), (HOOD_X1, -COV_Y, HOOD_ZR - COV_T), name='RX hood aft wall')
-    (rxa0, rya0), (rxa1, rya1) = RX_B
-    for ya_ in (rya0 + 2.5 * MM, rya1 - 2.5 * MM):
-        cv.cut_box((HOOD_X1 - COV_T - 0.0001, ya_ - HOOD_SLOT_W / 2, zu(HOOD_X1) - 0.003), (HOOD_X1 + 0.0001, ya_ + HOOD_SLOT_W / 2, ZP + HOOD_SLOT_H),
-                   name='antenna exit slot in the RX hood aft wall, open at the bottom (T-022 Q4)')
+    if FC_SOFT:     # D-272: no RX hood; two bottom-open antenna slots in the annex aft wall (x 114.5) where the antennas cross it
+        for P_ in rx_antenna_paths():
+            yq = min(P_, key=lambda p_: abs(p_[0] - (AN_XE - COV_T / 2)))[1]
+            cv.cut_box((AN_XE - COV_T - 0.0001, yq - HOOD_SLOT_W / 2, zu(AN_XE) - 0.003), (AN_XE + 0.0001, yq + HOOD_SLOT_W / 2, zu(AN_XE) + 0.0045), name='antenna exit slot in the annex aft wall, open at the bottom (D-272)')
+    else:
+        # T-022 Q4: RX hood (annex of the cover over the receiver, -y side): roof, outer wall, fore wall, aft wall with two bottom-open antenna exit slots (the cover is lowered over the RX and the laid antennas)
+        hz = HOOD_ZR - ZP
+        cv.box((HOOD_X0, -HOOD_Y1, HOOD_ZR - COV_T), (HOOD_X1, -COV_Y, HOOD_ZR), name='RX hood roof (0.6 mm, EST design value)')
+        cv.prism('Y', -HOOD_Y1, [skin_pts(HOOD_X0, HOOD_X1) + [(HOOD_X1, HOOD_ZR - COV_T), (HOOD_X0, HOOD_ZR - COV_T)]], COV_T, name='RX hood outer wall (stands on the skin, T-077 p5)')
+        cv.box((HOOD_X0, -HOOD_Y1 + COV_T, max(zu(HOOD_X0), zu(HOOD_X0 + COV_T))), (HOOD_X0 + COV_T, -COV_Y, HOOD_ZR - COV_T), name='RX hood fore wall')
+        cv.box((HOOD_X1 - COV_T, -HOOD_Y1 + COV_T, max(zu(HOOD_X1), zu(HOOD_X1 - COV_T))), (HOOD_X1, -COV_Y, HOOD_ZR - COV_T), name='RX hood aft wall')
+        (rxa0, rya0), (rxa1, rya1) = RX_B
+        for ya_ in (rya0 + 2.5 * MM, rya1 - 2.5 * MM):
+            cv.cut_box((HOOD_X1 - COV_T - 0.0001, ya_ - HOOD_SLOT_W / 2, zu(HOOD_X1) - 0.003), (HOOD_X1 + 0.0001, ya_ + HOOD_SLOT_W / 2, ZP + HOOD_SLOT_H),
+                       name='antenna exit slot in the RX hood aft wall, open at the bottom (T-022 Q4)')
     for sy in (1, -1):
         ya, yb = sorted((sy * (COV_Y - 0.001), sy * (COV_Y + COV_T + 0.001)))
         if sy > 0:      # D-199: GPS lead slot, open at the bottom
@@ -1186,6 +1438,8 @@ def uart_path():
     x, y, z = FC_PADS['RX']
     (rx0, ry0), _ = RX_B
     rpx, rpy = rx0 + 1.2 * MM, ry0 + 2.2 * MM + 1.5 * 2.8 * MM
+    if FC_SOFT:     # D-272: RX behind the FC between the aft carrier arms. FC RX pad -> up to z 31 -> -y to y -86 (clear of the ESC pad column at y -75 and the servo leads at y -70 / -80) -> aft at z 31 to x 70 (under the 45 mm roof) -> down to the low-annex lane z 26 -> aft over the lower arm (cap top z 23.2) -> in to the RX centre line at x 78 -> down onto the CRSF pad row
+        return [(x, y, z + 0.0006), (x, y, 0.031), (x, -0.086, 0.031), (0.070, -0.086, 0.031), (0.070, -0.086, 0.026), (0.078, -0.086, 0.026), (0.078, rpy, 0.026), (0.078, rpy, ZP + 1.2 * MM + 0.0006), (rpx, rpy, ZP + 1.2 * MM + 0.0006)]
     return [(x, y, z + 0.0006), (x, y, _ZF), (x, -UART_Y, _ZF), (x, -UART_Y, UART_ZH), (0.0980 + AV_DX, -UART_Y, UART_ZH), (0.0980 + AV_DX, -UART_Y, UART_ZL),
             (rpx, -UART_Y, UART_ZL), (rpx, rpy, UART_ZL), (rpx, rpy, ZP + 1.2 * MM + 0.0006)]
 
@@ -1261,7 +1515,7 @@ def build_mechanisms(ctx):
         ux, uy = 0.0, -sy
         ar = ctx.part('MEC-002-' + s, rgb=(0.9, 0.9, 0.9))
         loops = [_arm_loop(SV_XS, yc, ux, uy), _ring(SV_XS, yc, 1.1 * MM, 12), _ring(SV_XS, yc + uy * ARM_R, ARM_HOLE_D / 2, 12)]
-        ar.prism('Z', ARM_Z0, loops, ARM_T, name='servo arm (hub bore for the 23T spline; hole 1.3 mm drilled at 8.5 mm, D-212 rev 3; hole row beyond the used hole "-")')
+        ar.prism('Z', ARM_Z0, loops, ARM_T, name='servo arm (hub bore for the 23T spline; hole 1.90 mm drilled at 8.5 mm, D-271 (was 1.93 mm D-269, 1.3 mm D-212 rev 3); hole row beyond the used hole "-")')
         # Z-bend keeper (D-212 rev 3): spacer + bridge, clamped by the arm screw
         kp = ctx.part('MEC-008-' + s, rgb=(0.9, 0.9, 0.9))
         sp_, br_, hl_ = keeper_loops(sy)
@@ -1274,8 +1528,16 @@ def build_mechanisms(ctx):
         # horn: one flat PETG profile, blade above the skin + rib in a slot through the elevon (D-212 rev 3)
         hy = ROD_Y(sy)
         hn = ctx.part('MEC-004-' + s, rgb=(0.9, 0.9, 0.9))
-        hn.prism('Y', hy - HORN_T / 2, [horn_profile(), _ring(HORN_XH, ROD_Z, HORN_HOLE_D / 2, 12)], HORN_T,
-                 name='horn 2 mm profile: blade (hole 9.155 mm directly above the hinge axis, reamed 1.1 mm) + rib 2.5-55 mm aft of the hinge line through the elevon')
+        hole = _ring(HORN_XH, ROD_Z, HORN_HOLE_D / 2, 12)
+        hn.prism('Y', hy - HORN_CORE_T / 2, [horn_cheek_profile(), hole], HORN_CORE_T,
+                 name='horn core 1.0 mm PETG: head and blade (hole 9.155 mm directly above the hinge axis, drilled #58 1.067 mm; D-271)')
+        hn.prism('Y', hy - HORN_T / 2, [horn_rib_profile()], HORN_T,
+                 name='horn rib 2.0 mm PETG through the elevon, 2.5-55 mm aft of the hinge line (D-271: the rib below the skin is the full 2 mm)')
+        hc = ctx.part('MEC-009-' + s, rgb=(0.1, 0.1, 0.12))
+        for sg in (-1, 1):
+            y0 = hy + (HORN_CORE_T / 2 if sg > 0 else -HORN_T / 2)
+            hc.prism('Y', y0, [horn_cheek_profile(), hole], HORN_CF_T,
+                     name='horn CF cheek %s 0.5 mm (BOM T2 sheet): head and blade down to the skin line, hole #58 1.067 mm (D-271)' % ('outboard' if sg * sy > 0 else 'inboard'))
         ctx.components['WNG-006-' + s].cut_box((HORN_SLOT_X[0], hy - HORN_SLOT_W / 2, -0.012), (HORN_SLOT_X[1], hy + HORN_SLOT_W / 2, 0.004),
                                                name='horn rib slot 2.2 mm through the elevon, x 2.4-55.1 mm aft of the hinge line (D-212 rev 3; taped over after bonding)')
         # pushrod: Z-bend pin in the arm hole, rod to the horn, clevis straddling the blade
@@ -1378,6 +1640,23 @@ SRV_HW = {1: 0.0045, -1: 0.0040}            # slit half width in y
 ESC_XH, ESC_ZH = 0.0685, 0.0415             # T-092: lane of the ESC signal bundle along y (x 68.5, z 41.5: under the 44.5 mm roof inner face, over the phase bundles z <= 37.9, 1.9 mm aft of the RX / GPS lanes)
 
 
+def SRV_THF(i, P):
+    """T-115 / D-272 (hit 8): the -y lead's ribbon stands thin in x (width along y) in the drop beside the carrier plate (strand x 65.7..66.9) and turns back flat (width along x) in the
+    core groove. Smooth twist of SRV_THD in over the arc from the pad to z 23.5 (above the plate) and out over z 16 -> 10 (after the lead has stepped back to x SRV_XD)."""
+    def sm(u):
+        u = max(0.0, min(1.0, u))
+        return u * u * (3 - 2 * u)
+    if 'sin' not in SRV_THF.__dict__ or SRV_THF.sin[0] is not P:
+        acc = [0.0]
+        for k in range(1, len(P)):
+            acc.append(acc[-1] + math.dist(P[k], P[k - 1]))
+        k_in = next(k for k in range(len(P)) if P[k][2] < 0.0235)
+        SRV_THF.sin = (P, acc, acc[k_in])
+    _, acc, s_in = SRV_THF.sin
+    z = P[i][2] * 1e3
+    return SRV_THD * (sm(acc[i] / s_in) - sm((16.0 - z) / 6.0))
+
+
 def servo_lead_pts(sg):
     """Waypoints of servo lead sg (+1 R / -1 L): FC pad S5 / S6 -> to the skin slit (+y lead crosses the bay at pad height z0 under the cover, -y lead drops at its own pad) -> groove along y 3 mm under the skin -> along the skin to the servo."""
     x, y, z = FC_PADS['S5' if sg > 0 else 'S6']
@@ -1386,9 +1665,14 @@ def servo_lead_pts(sg):
     zg1 = servo_zc(SRV_XD)
     xs_ = [SRV_XD, 0.083, 0.097, 0.110, 0.1215]
     if sg > 0:
-        pts = [(x, y, z0), (SRV_XD, y, z0), (SRV_XD, yd, z0), (SRV_XD, yd, zg1), (SRV_XD, sg * SRV_YG, zg1)]
+        # T-115 / D-272 wire re-route (hits 5-7): with the FC on its soft-mount pads the S5 pad is at z 26.69 and the old crossing (x 64.0, z 27.3) met the descending phase bundles
+        # (E-HRN-02 / -03: strand bottom 27.3 at x 64.9) and the BAT-OUT pair E-HRN-15 (z 23.7..27.3 at y 2.7..10.3). The lead keeps x 64.0 beside the FC / carrier to y SRV_YB, then
+        # steps 1.1 mm forward to x SRV_XC7 (strand edge x 64.7, where the phase bundles are higher) and crosses the bay and drops at |y| 24 there, 0.8 mm lower (z SRV_ZC7, min gap to the phase strands 0.15 mm in the wire-wire check);
+        # E-HRN-15 is lowered to z BAT_Z_X over x 43..72 in bat_out_route (back to 25.5 by x 78) so that the lead passes over it.
+        pts = [(x, y, z0), (SRV_XD, y, z0), (SRV_XD, SRV_YB, z0), (SRV_XC7, SRV_YB + SRV_DY, SRV_ZC7), (SRV_XC7, yd, SRV_ZC7), (SRV_XC7, yd, zg1), (SRV_XD, sg * SRV_YG, zg1)]
     else:
-        pts = [(x, y, z0), (SRV_XD, y, z0), (SRV_XD, yd, zg1), (SRV_XD, sg * SRV_YG, zg1)]
+        # T-115 / D-272 wire re-route (hit 8): the -y lead drops at x SRV_XC8 = 66.3, y SRV_YD8 (was x 64.0, y -80, inside the carrier plate AVN-011 footprint x 28.5..65.5, y -93.5..-56.5 at z 22.6) with its ribbon turned thin in x (SRV_THF) down to z 20.5, then steps back to x 64.0 (z 20.5 -> 16.5) before it turns flat into the groove (the slot / groove are 61..67.5)
+        pts = [(x, y, z0), (SRV_XC8, SRV_YD8, z0), (SRV_XC8, SRV_YD8, 0.0205), (SRV_XD, SRV_YD8, 0.0165), (SRV_XD, SRV_YD8, zg1), (SRV_XD, sg * SRV_YG, zg1)]
     pts += [(xx, sg * SRV_YG, servo_zc(xx)) for xx in xs_[1:]]
     pts += [(0.1265, sg * SRV_YG, 0.0083), (0.1305, sg * SERVO_Y, SV_Z1 + 0.003)]
     return pts
@@ -1439,8 +1723,8 @@ def bat_out_route():
     UR pad bundle edge at y 11.1) -> diagonal down onto the ESC BAT pad (x 89.5, y 12)."""
     bx_, by_ = ESC_PADS['BAT']
     z_p = ESC_TOP + 0.002
-    pts = [(FC_PWR_XO, FC_PWR_Y, BAT_Z_PAD_FC), (FC_PWR_XO, -0.0450, BAT_Z_PAD_FC), (FC_PWR_XO, -0.0390, BAT_Z_LOW), (FC_PWR_XO, -0.0140, BAT_Z_LOW), (FC_PWR_XO, -0.0040, 0.0255), (FC_PWR_XO, 0.0065, 0.0255),
-           (0.0800, 0.0065, 0.0255), (0.0850, 0.0099, 0.0255), (bx_, by_, z_p)]      # 30 deg yaw along the pad line, the descent starts aft of the LR pad joint block (x <= 84.1; strand bottom 23.7 clears its top 23.5)
+    pts = [(FC_PWR_XO, FC_PWR_Y, BAT_Z_PAD_FC), (FC_PWR_XO, -0.0450, BAT_Z_PAD_FC), (FC_PWR_XO, -0.0390, BAT_Z_LOW), (FC_PWR_XO, -0.0140, BAT_Z_LOW), (FC_PWR_XO, -0.0040, BAT_Z_X), (FC_PWR_XO, 0.0065, BAT_Z_X),
+           (0.0720, 0.0065, BAT_Z_X), (0.0800, 0.0065, 0.0255), (0.0850, 0.0099, 0.0255), (bx_, by_, z_p)]      # 30 deg yaw along the pad line, the descent starts aft of the LR pad joint block (x <= 84.1; strand bottom 23.7 clears its top 23.5)
     return pts, [0.006] * (len(pts) - 2)
 
 
@@ -1453,12 +1737,12 @@ def gps_path():
 
 
 def hrn_items():
-    ext = 0.0
+    ext = 0.0                                          # D-272 (T-115 O1): splice allowance 30 -> 20 mm per strand, a lap solder splice on 18 AWG under the 15 mm heat-shrink
     for st in ST:
         px, py = ESC_PADS[st]
-        ext += 3 * max(0.0, _plen(phase_path(st, px, py, ESC_TOP + 0.002)[0]) - LEAD_L + 0.030)
+        ext += 3 * max(0.0, _plen(phase_path(st, px, py, ESC_TOP + 0.002)[0]) - LEAD_L + 0.020)
     pin, pout = _plen(bat_in_route()[0]), _plen(bat_out_route()[0])
-    return [('phase-lead extensions: 12 strands of 18 AWG ETFE M22759/32-18, CAD route beyond the 0.10 m X2216 stock lead + 30 mm splice (%.2f m) at 8.6 g/m (EST)' % ext, round(ext * WIRE_G_PER_M[18], 1)),
+    return [('phase-lead extensions: 12 strands of 18 AWG ETFE M22759/32-18, CAD route beyond the 0.10 m X2216 stock lead + 20 mm splice allowance (D-272 O1: a lap solder splice on 18 AWG under the 15 mm heat-shrink; was 30 mm) (%.2f m) at 8.6 g/m (EST)' % ext, round(ext * WIRE_G_PER_M[18], 1)),
             ('12 splices: solder + 15 mm heat-shrink, 0.15 g each (EST)', 1.8),
             ('battery power path through the FC current sensor (AM-071 C-1): 12 AWG pairs E-HRN-12 (%.0f mm, XT90 to FC BAT-IN / GND) + E-HRN-15 (%.0f mm, FC BAT-OUT / GND to the ESC), 4 conductors, CAD centre-line lengths, 38 g/m per conductor (EST); replaces the 5 g tail of the XT60 era'
              % (pin * 1e3, pout * 1e3), round(2 * (pin + pout) * WIRE_G_PER_M[12], 1)),
@@ -1497,10 +1781,10 @@ BAT_PATH_CG = [(_ci[k] * _li + _co[k] * _lo) / (_li + _lo) for k in range(3)]   
 PARTS['HRN-001']['name'] = 'Harness remainder, bottom-up (D-198): phase-lead extensions, splices, ESC ribbon, sensor leads, servo ties, sleeves / ties / tape / solder - lumped'
 
 
-def _wire_s(ctx, eid, wp, R, d, offs, lay=None, sag=None, th0=0.0, extra=None):
+def _wire_s(ctx, eid, wp, R, d, offs, lay=None, sag=None, th0=0.0, extra=None, thfun=None):
     """Register a smooth wire: waypoints wp, radii R, strands of diameter d at offsets offs (optionally lightly twisted). Returns (dense line, r_eff list)."""
     P, reff = _smooth(wp, R, sag=sag)
-    st = _strands_s(P, d, offs, lay, th0)
+    st = _strands_s(P, d, offs, lay, th0, thfun)
     if extra:
         st = st + extra
     ctx.wire(eid, P, dia=ELEC[eid], strands=st)
@@ -1568,7 +1852,7 @@ def build_harness(ctx):
         yd, hw = SRV_DROP[sg], SRV_HW[sg]
         zg1 = servo_zc(SRV_XD)
         xs_ = [SRV_XD, 0.083, 0.097, 0.110, 0.1215]
-        _wire_s(ctx, 'E-HRN-%02d' % (7 + i), servo_lead_pts(sg), 0.003, 1.2 * MM, [(-1.2 * MM, 0.0), (0.0, 0.0), (1.2 * MM, 0.0)], th0=SRV_TH0[sg])
+        _wire_s(ctx, 'E-HRN-%02d' % (7 + i), servo_lead_pts(sg), 0.003, 1.2 * MM, [(-1.2 * MM, 0.0), (0.0, 0.0), (1.2 * MM, 0.0)] if sg > 0 else [(-1.25 * MM, 0.0), (0.0, 0.0), (1.25 * MM, 0.0)], th0=SRV_TH0[sg], thfun=(SRV_THF if sg < 0 else None))
         # grooves in the core (routed, shop cuts): drop slot, y run, x run following the skin
         ya, yb = sorted((yd - hw, yd + hw))
         core.cut_box((SRV_XD - 0.0035, ya, zg1 - 0.0020), (SRV_XD + 0.0035, yb, 0.0150), name='servo lead drop slot through the skin (D-198, T-092: %s lead at y %.0f mm)' % ('+y' if sg > 0 else '-y', yd * 1e3))
@@ -1593,6 +1877,7 @@ def build_harness(ctx):
     core.cut_box((I2C_XD - hw, -UART_Y - hw, I2C_ZD - hw), (I2C_XD + hw, -UART_Y + hw, 0.0150), name='I2C lead drop slot through the skin, inside the cover (D-208, moved by T-022 Q4, T-077 p5; AM-084: hw clearance, the bend fillet put a strand 0.31 mm into the restored core)')
     core.cut_box((I2C_XD - hw, -UART_Y - hw, I2C_ZD - hw), (I2C_X + hg, -UART_Y + hw, I2C_ZD + hw), name='I2C lead groove along x, deep, from the drop to the groove along y (T-077 p5; AM-084: hw clearance at the drop corner)')
     core.cut_box((I2C_X - hg, -0.2300, I2C_ZD - hg), (I2C_X + hg, -UART_Y + hg, I2C_ZD + hg), name='I2C lead groove along y, deep (under the servo-lead groove) (D-208, extended inboard to the drop slot by T-022 Q4)')
+    core.cut_box((I2C_X - hw, -UART_Y - 0.0060, I2C_ZD - hg), (I2C_X + hg, -UART_Y + hg, I2C_ZD + hg), name='I2C lead deep corner relief x->y, 6 mm (D-272 GLB gate: the bend fillet put strand 1 0.07 mm into the inside corner)')
     core.cut_prism('X', I2C_X - hg, [[(-0.2300, I2C_ZD - hg), (-0.2300, I2C_ZD + hg), (-0.2800, I2C_ZS + hg), (-0.2800, I2C_ZS - hg)]], 2 * hg,
                    name='I2C lead groove ramp (D-208)')
     core.cut_box((I2C_X - hw, I2C_YF - hw, I2C_ZS - hg), (I2C_X + hw, -0.2800, I2C_ZS + hg), name='I2C lead groove along y, shallow, to the fin-node lane at |y| 335 (T-077 p8)')

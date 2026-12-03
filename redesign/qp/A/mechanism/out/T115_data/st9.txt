@@ -1,0 +1,4 @@
+Y1 C6 -20 g at the spar tips (+-0.450)
+Y2 C6 -20 g at the fin roots
+Y3 C6 -20 g spread over the outer spar (|y| >= 0.285)
+Y4 C6 -10 g at the spar tips

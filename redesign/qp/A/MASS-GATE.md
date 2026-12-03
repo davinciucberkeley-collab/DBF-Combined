@@ -1,5 +1,7 @@
 # Mass gate, concept A (scaled quad tailsitter), 2026-11-14 (updated D-183 / D-184; QP-4 one-truth fold-in of QP-3 BOARD s1 item 10 and D-185, 2026-11-15)
 
+> **D-273 (AM-103, 2026-12-02): the mass gate is retired.** Mass is not a hard constraint as long as the aircraft flies (user, AM-103; carry figure about 20 kg, cap 25 kg). The governing checks are the flight physics at the predicted mass: CL-A-MASS-GATE-ROOM (predicted mass <= CL-A-WINDOW-MASS), CL-A-TW-*-PRED, CL-A-STALL-PRED, CL-A-CRUISE-AVAIL. CL-A-CUTS-REQUIRED is retired. The sections below are the record.
+
 Reproduce: `python -I mission_gate_a.py`. Labels: `V` vendor page, `EST` estimate, `—` unknown. Inputs: SIZING-A.md, BOARD.md s1 and C5, K09-L A2/A3 closure-round rules (`ASM-A3-MGA` growth by maturity, overrun 84 g of 2.6 kg = 3.2 %).
 
 QP-4 changes (BOARD QP-3 s1 item 10, s3 D-185, s4): structure frozen at **473 g** (wing 191 / fins 119 / cage 122 / hardware 40; any growth needs the board); predicted mass rolls up to **1,396 g** (CAD itemised: 1,392 g, CAD s4; the 4 g is CAD's lower hardware and cage numbers); CG is the CAD's 16.2 mm, not 24.8 mm; the pack moves aft to give 20-24 mm (s5).

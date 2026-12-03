@@ -49,7 +49,7 @@ ISSUES = [
      "structures", "D-243, AR-016, CL-A-LANDING-STROKE, TP-3", B("UNVERIFIED")),
     ("<b>Gusty hover heading</b>: excursion 25.4&deg; in one of seven turbulence seeds (8.5-14.0&deg; in the rest); flown with the pilot holding heading.",
      "flight controls", "A-P8a, " + L("review/QP-5/ANALYSES.md", "QP-5/ANALYSES.md"), B("UNVERIFIED", "MARGINAL")),
-    ("<b>Budget room</b>: spend $1,650.99 plus crash reserve $346.94 = $1,997.94 of $2,000 (margin $2.06, D-262: 12 AWG wire, transmitter cells, microSD and ETFE wire added; stale strut line, one cove strip and the 14 AWG wire removed); the +30 % line on unverified prices reads $2,088.84, information only (AM-013) and over $2,000. The prop adapter is part of BOM line P01 (X-mount, screws, adapter).",
+    ("<b>Budget room</b>: spend $1,645.25 plus crash reserve $346.94 = $1,992.19 of $2,000 (margin $7.81, D-269: pushrod linkage changed to the DuBro 2-56 Kwik-Link; D-262: 12 AWG wire, transmitter cells, microSD and ETFE wire added; stale strut line, one cove strip and the 14 AWG wire removed); the +30 % line on unverified prices reads $2,083.09, information only (AM-013) and over $2,000. The prop adapter is part of BOM line P01 (X-mount, screws, adapter).",
      "procurement", "bom_a.py (D-262, 2026-11-30), BOM-A.csv P01, D-235", B("UNVERIFIED")),
     ("<b>S5010 CLmax and the neutral point</b> are estimates. Independent check (D-265 / D-266, aero_am084.json): NeuralFoil gives a trimmed 3-D CLmax of 0.96-1.02 against the 0.75 used (so the stall margin is conservative); the NP is 47 mm EST (cited estimates 46.2-51.1 mm; static margin about 9-10 % at the flying CG), not measured.",
      "aero", "ASM-A-NP, aero_am084.json, SCOUT-PROP-NORMAL-FORCE*.md, D-265", B("UNVERIFIED", "EST")),

@@ -38,6 +38,8 @@ Bank 30 deg: R = V^2 / (g tan 30) = 289 / (9.807 x 0.5774) = **51.0 m**. **Leg 1
 
 ## 3. Hover-mode time: 3.0 min total (incl. go-around)
 
+> **D-273 (AM-105, 2026-12-02): the hover budget is now 161.7 s**, re-derived from the A.param descent settings (landing in QLAND: 50-6 m at `Q_WP_SPD_DN` 1.2 m/s = 36.7 s, 6-0 m at `Q_LAND_FINAL_SPD` 0.3 m/s = 20 s, plus 5 s landing detection, ardupilot.org qland-mode.html read 2026-12-02); climb, hold and go-around unchanged. The 3.0 min was a derived budget, not a requirement (AM-105). The table below is the record.
+
 | Segment | Basis | s |
 |---|---|---|
 | Climb 0-50 m at 2 m/s | A2 | 25 |

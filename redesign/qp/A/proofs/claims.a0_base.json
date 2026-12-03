@@ -258,6 +258,15 @@
    "where": "s3 strong modes in the band under credible pad / tray / hub / cell bounds; FEA-lite beam FE, EST springs bounded"
   },
   {
+   "id": "SRC-A-T115",
+   "type": "source",
+   "title": "T-115 / D-272 vibration as drawn (sub-decision E): arms 10x8 + pack -8 mm + FC on a T-arm carrier on 4 inclined Sorbothane 30 pads, 72 FE bound cases (T115_impl.md E1)",
+   "kind": "file",
+   "url": "redesign/qp/A/mechanism/out/T115_data/fin13_table.txt",
+   "checked": "2026-11-15",
+   "where": "row F13 as drawn [mnt12 zeta0.4 f_trans 39/40/39 Hz f_rot 95/155/95 Hz@s+0.075]: GM min pitch 5.97 / roll 2.68 / yaw 2.37, FC window 4.4 / 4.5, FC sweep 17.7 / 29.6 m/s2 at zeta 1 / 0.5 % (0.5 % margin 1.3 %); mount model t115_mount12.py / t115_inc12.py; FEA-lite beam FE + linear control + modal forced response, EST inputs"
+  },
+  {
    "id": "SRC-A-T084",
    "type": "source",
    "title": "T-084 static tip-over on the drawn pads (fin ends at FIN_H 0.1937, option T3)",
@@ -269,11 +278,11 @@
   {
    "id": "SRC-A-D195FL",
    "type": "source",
-   "title": "Elevon flutter, lead 10.0 g (T-077 p8; flutter_p8.md, else as flutter_d205.md)",
+   "title": "Elevon flutter, 2-ply glass elevon 12.4 g EST, lead 10.0 g, damper fluid 35,000 cSt, preload strips removed (D-271 final, T-114; flutter_d28full_t114.md)",
    "kind": "file",
-   "url": "redesign/qp/A/mechanism/out/T077p8_data/flutter_p8.md",
+   "url": "redesign/qp/A/mechanism/out/T114_data/flutter_d28full_t114.md",
    "checked": "2026-11-15",
-   "where": "elevon 6.7 g, lead 12.8 g at 20 mm (D-205), damper c 1.03e-3 hot / nominal / cold / half; p-method K sweep"
+   "where": "elevon 12.4 g EST (glass skin), lead 10.0 g at 20 mm, damper c x2.8 (2.88e-3 N m s/rad at 25 C, EST, wing.DMP_C) hot / nominal / cold / half; p-method K sweep, cf 0.25 and 0.35"
   },
   {
    "id": "SRC-A-D195FW",
@@ -431,7 +440,7 @@
    "id": "ASM-A-ROD-GRADE",
    "type": "assumption",
    "title": "The M02 pushrod is music wire (ASTM A228) or as strong",
-   "text": "The 1.2 mm M02 rod has a bending allowable >= the 1172 MPa the Z-bend leg needs at 1.5 x the 51 N stall force",
+   "text": "The 1.83 mm M02 rod (DuBro 2-56, D-269) has a bending allowable >= the stress the Z-bend leg and the beam-column check need at 1.5 x the 56.9 N stall force (CL-A-ROD-LEG-STALL, CL-A-ROD-COLUMN-STALL)",
    "basis": "D-212 rev 3: RMRC publishes 'steel' only; the A228 constants (S_ut = 2211 / d^0.145 MPa, bending 0.78 S_ut, Shigley Tables 10-4 / 10-6) are RECALLED, not re-read. Receipt test: 77 N along the formed rod, 10 s, no permanent set over 0.2 mm, else A228 wire",
    "status": "UNVERIFIED"
   },
@@ -505,22 +514,22 @@
   {
    "id": "A-D2",
    "type": "requirement",
-   "title": "Mission: 3.0 min hover, 3.41 min cruise at 17 m/s",
-   "text": "3.0 min hover mode incl. 40 s go-around, cruise 3.41 min at 17 m/s (requirement 3.5 min), 20 % reserve; cruise to BATT_LOW lasts longer than the mission needs",
+   "title": "Mission: hover phases at the flight settings, cruise 2 laps + go-around at 18 m/s",
+   "text": "D-273 (AM-105): hover phases from A.param (161.7 s incl. 40 s go-around, QLAND descent), cruise settle + 2 laps + 1 go-around + run-in at 18 m/s (<= 3.5 min), 20 % reserve; cruise to BATT_LOW lasts longer than the mission needs",
    "ref": "qp/A/REQUIREMENTS-A.md#a-d2"
   },
   {
    "id": "A-P1",
    "type": "requirement",
-   "title": "Mass gate 1.47 kg and T/W at the gate",
-   "text": "As-built mass <= 1.47 kg; at the gate T/W fresh >= 2.0 and sag >= 1.6 with Q_M_SPIN_MAX 0.90",
+   "title": "Flyable mass: predicted mass within the transition-window mass, T/W at that mass",
+   "text": "D-273 (AM-103): predicted / weighed mass <= CL-A-WINDOW-MASS (largest mass with the +-5 % window, sagged pack, spin cap); T/W fresh >= 2.0 and sag >= 1.6 at the predicted mass with Q_M_SPIN_MAX 0.94. The 1.47 kg gate (D-190) is retired.",
    "ref": "qp/A/REQUIREMENTS-A.md#a-p1"
   },
   {
    "id": "A-D3",
    "type": "requirement",
-   "title": "Design target <= 1.470 kg; structure <= 494 g",
-   "text": "Predicted mass incl. growth and overrun <= 1.470 kg (D-208; D-207 1.467; D-205 1.465; D-195 1.46); structure ceiling 494 g (BOARD QP-4 s1)",
+   "title": "Carryable mass (about 20 kg); structure <= 494 g",
+   "text": "D-273 (AM-103): predicted mass incl. growth and overrun <= the team carry figure about 20 kg (user cap 25 kg); the 1.470 kg target (D-208) is retired; structure ceiling 494 g (BOARD QP-4 s1)",
    "ref": "qp/A/REQUIREMENTS-A.md#a-d3"
   },
   {
@@ -582,8 +591,8 @@
   {
    "id": "A-P10",
    "type": "requirement",
-   "title": "Vibration rule D-185",
-   "text": "(a) strongly coupled modes >= 20 % from every rotor band; (b) forced response FC <= 30 m/s2 over 6,000-10,500 rpm; (c) rate-loop gain margin >= 2 with the cage modes at +-20 %",
+   "title": "Vibration judged on forced response (AM-106, D-272)",
+   "text": "(b) forced response FC <= 30 m/s2 over the operating window and the 6,000-11,415 rpm sweep at zeta 1 / 0.5 %, all 72 FE bound cases; (c) rate-loop gain margin >= 2 with the modes at x0.8 / 1.0 / 1.2; (a) mode placement (strongly coupled modes >= 20 % from the rotor bands, D-185) is information only",
    "ref": "qp/A/REQUIREMENTS-A.md#a-p10"
   },
   {
@@ -686,7 +695,7 @@
     "CL-A-HORN-SHEAROUT-STALL"
    ],
    "state": "planned",
-   "procedure": "(1) horn-rib coupon 36.8 N / 30 s, no crack, no slip, set < 0.5 deg; (2) then 51 N / 5 s, hole elongation <= 0.1 mm, no crack; (3) elevon-section torsion coupon 0.161 N m / 30 s, twist set < 0.5 deg, no debond; (4) bench stall test 51 N / 5 s into the stop (BUILD D5b). >= 3 coupons, lowest governs. A pass replaces the analysis FAIL claims (CL-A-HORN-RIB-FOAM-*, CL-A-ELEVON-TORSION-FOAM, CL-A-HORN-BEARING-STALL) as the basis of A-P13"
+   "procedure": "(1) horn-rib coupon 36.8 N / 30 s, no crack, no slip, set < 0.5 deg; (2) then 56.9 N / 5 s, hole elongation <= 0.1 mm, no crack; (3) elevon-section torsion coupon 0.161 N m / 30 s, twist set < 0.5 deg, no debond; (4) bench stall test 56.9 N / 5 s into the stop (BUILD D5b). >= 3 coupons, lowest governs. A pass replaces the analysis FAIL claims (CL-A-HORN-RIB-FOAM-*, CL-A-ELEVON-TORSION-FOAM, CL-A-HORN-BEARING-STALL) as the basis of A-P13"
   },
   {
    "id": "T-A-FREEPLAY",
@@ -709,12 +718,12 @@
     "CL-A-HORN-BEARING-STALL"
    ],
    "state": "planned",
-   "procedure": "TP-16: 36.8 N / 30 s then 51 N / 5 s along the chord, no crack, no slip, set < 0.5 deg, hole elongation <= 0.1 mm; TP-17: 0.161 N m / 30 s, no debond, twist set < 0.5 deg; lowest of 3 governs"
+   "procedure": "TP-16: 36.8 N / 30 s then 56.9 N / 5 s along the chord, no crack, no slip, set < 0.5 deg, hole elongation <= 0.1 mm; TP-17: 0.161 N m / 30 s, no debond, twist set < 0.5 deg; lowest of 3 governs"
   },
   {
    "id": "T-A-HORN-BENCH-STALL",
    "type": "test",
-   "title": "TP-18 (T-094): bench stall of each built elevon, 51 N / 5 s into the +21 deg stop (BUILD D5b)",
+   "title": "TP-18 (T-094): bench stall of each built elevon, 56.9 N / 5 s into the +21 deg stop (BUILD D5b)",
    "verifies": [
     "CL-A-HORN-RIB-FOAM-STALL",
     "CL-A-HORN-BEARING-STALL"
@@ -738,7 +747,6 @@
    "title": "Weigh-in: foam block, printed parts, epoxy joint, lead strip, one servo, then the aircraft",
    "verifies": [
     "CL-A-MASS-PRED",
-    "CL-A-CUTS-REQUIRED",
     "CL-A-STRUCT-MASS",
     "CL-A-MASS-GATE-ROOM"
    ],

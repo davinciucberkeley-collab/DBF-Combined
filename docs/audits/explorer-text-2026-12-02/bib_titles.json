@@ -1,0 +1,1688 @@
+{
+ "https://repository.tudelft.nl/file/File_b3334c3a-c07d-4dbe-99ee-0313c1d61960": {
+  "title": "Ma, Z., Smeur, E.J.J., de Croon, G.C.H.E., Design and Control of A Tilt-Rotor Tailsitter Aircraft with Pivoting VTOL Capability, IEEE Robotics and Automation Letters, 2025 (DOI 10.1109/LRA.2025.3563821)",
+  "status": "ok",
+  "subsystems": [
+   "flight control",
+   "wing and aero"
+  ],
+  "read": "2026-12-02",
+  "evidence": "opened https://repository.tudelft.nl/file/File_b3334c3a-c07d-4dbe-99ee-0313c1d61960"
+ },
+ "https://cambridge.org/core/journals/design-science/article/optimization-of-load-introduction-points-in-sandwich-structures-with-additively-manufactured-cores/F17A4E995673EFA7F8556E45A69FF90C": {
+  "title": "Optimization of load introduction points in sandwich structures with additively manufactured cores, Design Science (Cambridge University Press), 2020 (Hamburg University of Technology; DOI 10.1017/dsj.2020.10); authors not extracted",
+  "status": "ok",
+  "subsystems": [
+   "structures"
+  ],
+  "read": "2026-12-02",
+  "evidence": "opened https://cambridge.org/core/journals/design-science/article/optimization-of-load-introduction-points-in-sandwich-structures-with-additively-manufactured-cores/F17A4E995673EFA7F8556E45A69FF90C"
+ },
+ "https://aero.us.es/adesign/Slides/Extra/Stability/Design_Control_Surface/Chapter%2012.%20Desig%20of%20Control%20Surfaces%20%28Aileron%29.pdf": {
+  "title": "Sadraey, M., Aircraft Design: A Systems Engineering Approach, Chapter 12 'Design of Control Surfaces' (aileron design), Wiley, 2012 (chapter PDF hosted by Universidad de Sevilla)",
+  "status": "ok",
+  "subsystems": [
+   "flight control",
+   "wing and aero"
+  ],
+  "read": "2026-12-02",
+  "evidence": "opened https://aero.us.es/adesign/Slides/Extra/Stability/Design_Control_Surface/Chapter%2012.%20Desig%20of%20Control%20Surfaces%20%28Aileron%29.pdf"
+ },
+ "AIAA 2019-1331": {
+  "title": "Leng, Y., Yoo, H., Jardin, T., Bronz, M., Moschetta, J.-M., Aerodynamic Modeling of Propeller Forces and Moments at High Angle of Incidence, AIAA SciTech Forum, 2019. NUMBER UNCONFIRMED: the HAL record gives DOI 10.2514/6.2019-1332, one off from the repo's 2019-1331 (title from a search listing, not the paper text)",
+  "status": "ok (number unconfirmed)",
+  "subsystems": [
+   "propulsion",
+   "wing and aero",
+   "flight control"
+  ],
+  "read": "2026-12-02",
+  "evidence": "web search listing of https://hal-enac.archives-ouvertes.fr/hal-01979077v1 (not opened); repo: docs/audits/explorer-text-2026-12-02/bibliography.md"
+ },
+ "https://kitplanes.com/design-process-roll-control": {
+  "title": "KITPLANES: Design Process: Roll Control",
+  "status": "ok",
+  "subsystems": [
+   "flight control",
+   "wing and aero"
+  ],
+  "read": "2026-12-02",
+  "evidence": "opened https://kitplanes.com/design-process-roll-control"
+ },
+ "https://en.wikipedia.org/wiki/6061_aluminium_alloy": {
+  "title": "Wikipedia: 6061 aluminium alloy",
+  "status": "ok",
+  "subsystems": [
+   "structures",
+   "mechanisms (elevon linkage)"
+  ],
+  "read": "2026-12-02",
+  "evidence": "opened https://en.wikipedia.org/wiki/6061_aluminium_alloy"
+ },
+ "https://ar5iv.labs.arxiv.org/html/1905.09954": {
+  "title": "Cole, K., Wickenheiser, A., Spatio-Temporal Wind Modeling for UAV Simulations, arXiv:1905.09954, 2019",
+  "status": "ok",
+  "subsystems": [
+   "mission and site",
+   "flight control"
+  ],
+  "read": "2026-12-02",
+  "evidence": "https://arxiv.org/abs/1905.09954 (title and authors); the ar5iv page itself shows 'Untitled Document'"
+ },
+ "https://saemobilus.sae.org/papers/design-multi-faceted-validation-uav-arm-clamps-landing-gear-motor-mounts-via-generative-design-autodesk-fusion-360-2026-26-0734": {
+  "title": "Bansal, V.K., Design and Multi-Faceted Validation of UAV Arm Clamps, Landing Gear and Motor Mounts via Generative Design in Autodesk Fusion 360, SAE Technical Paper 2026-26-0734, 2026",
+  "status": "ok",
+  "subsystems": [
+   "structures",
+   "landing gear"
+  ],
+  "read": "2026-12-02",
+  "evidence": "opened https://saemobilus.sae.org/papers/design-multi-faceted-validation-uav-arm-clamps-landing-gear-motor-mounts-via-generative-design-autodesk-fusion-360-2026-26-0734"
+ },
+ "https://repository.tudelft.nl/file/File_7fa28bf9-0946-402f-87bc-bd1703234cf6": {
+  "title": "Lavalette, N., Bergsma, O., Zarouchas, D., Benedictus, R., Carbon fiber-reinforced polymer pultrusions adhesively bonded inside aluminum joints: experimental and numerical study, Proc. 18th European Conference on Composite Materials (ECCM18), 2018",
+  "status": "ok",
+  "subsystems": [
+   "structures"
+  ],
+  "read": "2026-12-02",
+  "evidence": "opened https://repository.tudelft.nl/file/File_7fa28bf9-0946-402f-87bc-bd1703234cf6"
+ },
+ "https://degruyterbrill.com/document/doi/10.1515/secm-2020-0037/html": {
+  "title": "Xu et al., Effect of notch on static and fatigue properties of T800 fabric reinforced composites, Science and Engineering of Composite Materials, 2020 (DOI 10.1515/secm-2020-0037)",
+  "status": "ok",
+  "subsystems": [
+   "structures"
+  ],
+  "read": "2026-12-02",
+  "evidence": "https://api.crossref.org/works/10.1515/secm-2020-0037 (the publisher page returned no title)"
+ },
+ "https://pmc.ncbi.nlm.nih.gov/articles/PMC10385341": {
+  "title": "Dynamic Crushing Behavior of Ethylene Vinyl Acetate Copolymer Foam Based on Energy Method, MDPI Polymers, 2023 (PubMed Central copy)",
+  "status": "ok",
+  "subsystems": [
+   "landing gear"
+  ],
+  "read": "2026-12-02",
+  "evidence": "opened https://pmc.ncbi.nlm.nih.gov/articles/PMC10385341"
+ },
+ "https://engineeringtoolbox.com/friction-coefficients-d_778.html": {
+  "title": "The Engineering ToolBox: Friction - Coefficients for Common Materials and Surfaces",
+  "status": "ok",
+  "subsystems": [
+   "landing gear",
+   "structures"
+  ],
+  "read": "2026-12-02",
+  "evidence": "opened https://engineeringtoolbox.com/friction-coefficients-d_778.html"
+ },
+ "https://scinapse.io/papers/3012459098": {
+  "title": "Lap-joint fatigue study with SMC adherends (full title not stated in the repo; scinapse paper id 3012459098)",
+  "status": "not usable: scinapse returned a reCAPTCHA ('Checking your browser') page",
+  "subsystems": [
+   "structures"
+  ],
+  "read": "2026-12-02",
+  "evidence": "repo: redesign/qp/A/structures/arm_cup_checks.md:80; page returned a reCAPTCHA wall"
+ },
+ "https://apps.dtic.mil/sti/pdfs/ADA119421.pdf": {
+  "title": "Background Information and User Guide for MIL-F-8785C, Military Specification - Flying Qualities of Piloted Airplanes (AFWAL-TR-81-3109), US Air Force",
+  "status": "not usable: HTTP 403 from DTIC (title from search listing and repo note)",
+  "subsystems": [
+   "flight control"
+  ],
+  "read": "2026-12-02",
+  "evidence": "repo: docs/audits/2026-11-24-T101-reserve-scout.md:112 (403); title from a web search listing of the same URL (not opened)"
+ },
+ "https://repository.tudelft.nl/file/File_b5b35b1d-36fb-408f-b792-879c810979b5": {
+  "title": "Broer, A.A.R., Fatigue life prediction of carbon fibre-reinforced epoxy laminates using a single S-N curve, MSc thesis, Delft University of Technology, 2018",
+  "status": "ok",
+  "subsystems": [
+   "structures"
+  ],
+  "read": "2026-12-02",
+  "evidence": "opened https://repository.tudelft.nl/file/File_b5b35b1d-36fb-408f-b792-879c810979b5"
+ },
+ "https://ntrs.nasa.gov/api/citations/20040070719/downloads/20040070719.pdf": {
+  "title": "Kilic, B., Madenci, E., Ambur, D.R., Global-Local Finite Element Analysis of Bonded Single-Lap Joints, AIAA / NASA Langley paper, 2004",
+  "status": "ok",
+  "subsystems": [
+   "structures"
+  ],
+  "read": "2026-12-02",
+  "evidence": "opened https://ntrs.nasa.gov/api/citations/20040070719/downloads/20040070719.pdf"
+ },
+ "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/5082204": {
+  "title": "Croston, L.J., All Wing Aircraft, US Patent 5,082,204, granted 1992-01-21",
+  "status": "ok",
+  "subsystems": [
+   "wing and aero",
+   "flight control"
+  ],
+  "read": "2026-12-02",
+  "evidence": "https://patents.google.com/patent/US5082204A/en (title, inventor, dates); the USPTO PDF opened but had no extractable text"
+ },
+ "https://jacobsinstitute.berkeley.edu/our-spaces-at-a-glance/labs-and-equipment": {
+  "title": "Jacobs Institute for Design Innovation (UC Berkeley): Labs & Equipment",
+  "status": "ok",
+  "subsystems": [
+   "build and tools"
+  ],
+  "read": "2026-12-02",
+  "evidence": "opened https://jacobsinstitute.berkeley.edu/our-spaces-at-a-glance/labs-and-equipment"
+ },
+ "Leng et al. (author citation)": {
+  "title": "Leng, Y., Yoo, H., Jardin, T., Bronz, M., Moschetta, J.-M., Aerodynamic Modeling of Propeller Forces and Moments at High Angle of Incidence, AIAA SciTech Forum, 2019 (same work as AIAA 2019-1331; number unconfirmed, see that entry)",
+  "status": "ok (number unconfirmed)",
+  "subsystems": [
+   "propulsion",
+   "wing and aero",
+   "flight control"
+  ],
+  "read": "2026-12-02",
+  "evidence": "web search listing of https://hal-enac.archives-ouvertes.fr/hal-01979077v1 (not opened)"
+ },
+ "https://library.modelaviation.com/article/if-it-flies-200908": {
+  "title": "Model Aviation Library: If It Flies (August 2009 issue)",
+  "status": "ok",
+  "subsystems": [
+   "wing and aero",
+   "general"
+  ],
+  "read": "2026-12-02",
+  "evidence": "opened https://library.modelaviation.com/article/if-it-flies-200908"
+ },
+ "https://m-selig.web.engr.illinois.edu/uiuc_lsat/Low-Speed-Airfoil-Data-V1.pdf": {
+  "title": "Selig, M.S., Guglielmo, J.J., Broeren, A.P., Giguere, P., Summary of Low-Speed Airfoil Data, Volume 1 (UIUC); year not shown on the title page",
+  "status": "ok",
+  "subsystems": [
+   "wing and aero"
+  ],
+  "read": "2026-12-02",
+  "evidence": "opened https://m-selig.web.engr.illinois.edu/uiuc_lsat/Low-Speed-Airfoil-Data-V1.pdf"
+ },
+ "https://m-selig.web.engr.illinois.edu/uiuc_lsat/Low-Speed-Airfoil-Data-V2.pdf": {
+  "title": "Selig, M.S., Lyon, C.A., Giguere, P., Ninham, C.P., Guglielmo, J.J., Summary of Low-Speed Airfoil Data, Volume 2 (UIUC); year not shown on the title page",
+  "status": "ok",
+  "subsystems": [
+   "wing and aero"
+  ],
+  "read": "2026-12-02",
+  "evidence": "opened https://m-selig.web.engr.illinois.edu/uiuc_lsat/Low-Speed-Airfoil-Data-V2.pdf"
+ },
+ "https://mdpi.com/2504-477X/5/3/76": {
+  "title": "S-N Curve Characterisation for Composite Materials and Prediction of Remaining Fatigue Life Using Damage Function, MDPI Journal of Composites Science, vol 5 no 3, art. 76 (the repo calls it the 'PETG S-N paper'; the page title does not mention PETG)",
+  "status": "ok",
+  "subsystems": [
+   "structures"
+  ],
+  "read": "2026-12-02",
+  "evidence": "opened https://mdpi.com/2504-477X/5/3/76"
+ },
+ "https://modelaviation.com/node/1891": {
+  "title": "Model Aviation: Control Linkage Roundup",
+  "status": "ok",
+  "subsystems": [
+   "mechanisms (elevon linkage)"
+  ],
+  "read": "2026-12-02",
+  "evidence": "opened https://modelaviation.com/node/1891"
+ },
+ "https://modelaviation.com/node/145": {
+  "title": "Model Aviation: New Construction Materials For Gliders",
+  "status": "ok",
+  "subsystems": [
+   "structures",
+   "wing and aero"
+  ],
+  "read": "2026-12-02",
+  "evidence": "opened https://modelaviation.com/node/145"
+ },
+ "https://mrsdprojects.ri.cmu.edu/2025teamb/wp-content/uploads/sites/84/2025/05/xt60.pdf": {
+  "title": "Changzhou Amass Electronics: XT60-F product data sheet V1.2 (copy hosted by CMU MRSD 2025 Team B)",
+  "status": "ok",
+  "subsystems": [
+   "avionics and power"
+  ],
+  "read": "2026-12-02",
+  "evidence": "opened https://mrsdprojects.ri.cmu.edu/2025teamb/wp-content/uploads/sites/84/2025/05/xt60.pdf"
+ },
+ "NACA Report 819": {
+  "title": "Ribner, H.S., Formulas for Propellers in Yaw and Charts of the Side-Force Derivative, NACA Report 819, 1945 (published 1948)",
+  "status": "ok",
+  "subsystems": [
+   "propulsion",
+   "wing and aero",
+   "flight control"
+  ],
+  "read": "2026-12-02",
+  "evidence": "web search listing of https://ntrs.nasa.gov/citations/19930091896 (not opened); repo: redesign/params/CHANGE-LOG.md"
+ },
+ "https://nepp.nasa.gov/npsl/wire/22759/22759_18.htm": {
+  "title": "NASA NEPP: AS22759 wire specification sheet (/18)",
+  "status": "ok",
+  "subsystems": [
+   "avionics and power"
+  ],
+  "read": "2026-12-02",
+  "evidence": "opened https://nepp.nasa.gov/npsl/wire/22759/22759_18.htm"
+ },
+ "https://dept.aem.umn.edu/~SeilerControl/Papers/2016/KrauseEtAl_16TR_SingleControlSurfaceUAV.pdf": {
+  "title": "Krause, A., Condron, R., Day, E., Dessens, D., Wagner, P. (advisors Seiler, P., Venkataraman, R.), Single Control Surface UAV Report, University of Minnesota AEM 4331/4333 senior design, 2016",
+  "status": "ok",
+  "subsystems": [
+   "flight control",
+   "wing and aero"
+  ],
+  "read": "2026-12-02",
+  "evidence": "opened https://dept.aem.umn.edu/~SeilerControl/Papers/2016/KrauseEtAl_16TR_SingleControlSurfaceUAV.pdf"
+ },
+ "https://ntrs.nasa.gov/api/citations/19890011628/downloads/19890011628.pdf": {
+  "title": "Ashkenas, I.L., Klyde, D.H., Tailless Aircraft Performance Improvements with Relaxed Static Stability, NASA Contractor Report 181806, March 1989",
+  "status": "ok",
+  "subsystems": [
+   "wing and aero",
+   "flight control"
+  ],
+  "read": "2026-12-02",
+  "evidence": "opened https://ntrs.nasa.gov/api/citations/19890011628/downloads/19890011628.pdf"
+ },
+ "https://repository.tudelft.nl/file/File_b1553ac9-d6db-45e5-8f86-e4a6c34ada3e": {
+  "title": "Ma, Z., Smeur, E.J.J., de Croon, G.C.H.E., Wind tunnel tests of a tilt-rotor tailsitter with coordinated rotor tilt and elevon deflection, Aerospace Science and Technology 180, art. 113614 (DOI 10.1016/j.ast.2026.113614)",
+  "status": "ok",
+  "subsystems": [
+   "flight control",
+   "wing and aero"
+  ],
+  "read": "2026-12-02",
+  "evidence": "opened https://repository.tudelft.nl/file/File_b1553ac9-d6db-45e5-8f86-e4a6c34ada3e"
+ },
+ "Raymer (author citation)": {
+  "title": "Raymer, D.P., Aircraft Design: A Conceptual Approach, AIAA Education Series (edition and year not stated in the repo; no source opened)",
+  "status": "ok (citation only, no page opened)",
+  "subsystems": [
+   "wing and aero",
+   "mass and CG"
+  ],
+  "read": "2026-12-02",
+  "evidence": "repo: docs/audits/2026-11-24-T101-reserve-scout.md (mentions 'Sadraey/Raymer-type method'); a web search returned nothing on the book"
+ },
+ "https://library.modelaviation.com/article/radio-control-scale-aerobatics-201002": {
+  "title": "Model Aviation Library: Radio Control Scale Aerobatics (February 2010 issue)",
+  "status": "ok",
+  "subsystems": [
+   "general"
+  ],
+  "read": "2026-12-02",
+  "evidence": "opened https://library.modelaviation.com/article/radio-control-scale-aerobatics-201002"
+ },
+ "https://reference-global.com/download/article/10.1515/kbo-2017-0165.pdf": {
+  "title": "Szabolcsi, R., Numerical analysis of the low-altitude air turbulence mathematical models used in modelling of the spatial motion of small unmanned aerial vehicles, Int. Conf. Knowledge-Based Organization, vol XXIII no 3, 2017",
+  "status": "ok",
+  "subsystems": [
+   "mission and site",
+   "flight control"
+  ],
+  "read": "2026-12-02",
+  "evidence": "opened https://reference-global.com/download/article/10.1515/kbo-2017-0165.pdf"
+ },
+ "Ribner (author citation)": {
+  "title": "Ribner, H.S., Formulas for Propellers in Yaw and Charts of the Side-Force Derivative, NACA Report 819, 1945 (same work as NACA Report 819)",
+  "status": "ok",
+  "subsystems": [
+   "propulsion",
+   "wing and aero",
+   "flight control"
+  ],
+  "read": "2026-12-02",
+  "evidence": "web search listing of https://ntrs.nasa.gov/citations/19930091896 (not opened)"
+ },
+ "https://arxiv.org/abs/2509.09024v1": {
+  "title": "Khan, M.H.U., Deng, K., Khan, I.M., Fu, K., Rapid Manufacturing of Lightweight Drone Frames Using Single-Tow Architected Composites, arXiv:2509.09024, 2025",
+  "status": "ok",
+  "subsystems": [
+   "structures",
+   "build and tools"
+  ],
+  "read": "2026-12-02",
+  "evidence": "opened https://arxiv.org/abs/2509.09024v1"
+ },
+ "https://repository.tudelft.nl/file/File_5ffe54c7-e211-46e4-94e9-200a3a8e21b1?preview=1": {
+  "title": "Swart, S.T., Autonomous landing of Unmanned Aerial Vehicles: Eliminating tailsitter VTOL tip overs in high wind scenarios, MSc thesis, Delft University of Technology, 26 Nov 2024",
+  "status": "ok",
+  "subsystems": [
+   "landing gear",
+   "flight control"
+  ],
+  "read": "2026-12-02",
+  "evidence": "opened https://repository.tudelft.nl/file/File_5ffe54c7-e211-46e4-94e9-200a3a8e21b1?preview=1"
+ },
+ "https://www2.coe.pku.edu.cn/tpic/2011971042474.pdf": {
+  "title": "MIL-F-8785C, Military Specification: Flying Qualities of Piloted Airplanes, 5 Nov 1980 (11-page excerpt hosted at Peking University; includes 3.3.2.1, 3.3.4, Table IXa)",
+  "status": "not usable: connection timed out in this run (the repo read it on 2026-11-24)",
+  "subsystems": [
+   "flight control"
+  ],
+  "read": "2026-12-02",
+  "evidence": "repo: docs/audits/2026-11-24-T101-reserve-scout.md:16,101; standard title from https://everyspec.com/MIL-SPECS/MIL-SPECS-MIL-F/MIL-F-8785C_5295/ (search listing)"
+ },
+ "https://arxiv.org/abs/2511.04251": {
+  "title": "Liang, J., Guo, H., Lyu, X., et al., Design and Control of a Coaxial Dual-rotor Reconfigurable Tailsitter UAV Based on Swashplateless Mechanism, arXiv:2511.04251, 2025",
+  "status": "ok",
+  "subsystems": [
+   "flight control",
+   "wing and aero"
+  ],
+  "read": "2026-12-02",
+  "evidence": "opened https://arxiv.org/abs/2511.04251"
+ },
+ "https://arxiv.org/abs/2406.17313": {
+  "title": "Sansou, F., Hattenberger, G., Zaccarian, L., Demourant, F., Loquen, T., Modelling and Hovering Stabilisation of a Free-Rotating Wing UAV, arXiv:2406.17313, 2024",
+  "status": "ok",
+  "subsystems": [
+   "flight control",
+   "wing and aero"
+  ],
+  "read": "2026-12-02",
+  "evidence": "opened https://arxiv.org/abs/2406.17313"
+ },
+ "https://archive.aoe.vt.edu/mason/Mason_f/VPI-Aero-200.pdf": {
+  "title": "Kay, J., Mason, W.H., Durham, W., Lutze, F., Benoliel, A., Control Authority Issues in Aircraft Conceptual Design: Critical Conditions, Estimation Methodology, Spreadsheet Assessment, Trim and Bibliography, VPI-Aero-200, Nov 1993",
+  "status": "ok",
+  "subsystems": [
+   "flight control",
+   "wing and aero"
+  ],
+  "read": "2026-12-02",
+  "evidence": "opened https://archive.aoe.vt.edu/mason/Mason_f/VPI-Aero-200.pdf"
+ },
+ "https://en.wikibooks.org/wiki/RC_Airplane/Control_surfaces_and_linkages": {
+  "title": "Wikibooks: RC Airplane/Control surfaces and linkages",
+  "status": "ok",
+  "subsystems": [
+   "mechanisms (elevon linkage)"
+  ],
+  "read": "2026-12-02",
+  "evidence": "opened https://en.wikibooks.org/wiki/RC_Airplane/Control_surfaces_and_linkages"
+ },
+ "https://ndbc.noaa.gov/station_page.php?station=rcmc1": {
+  "title": "NOAA National Data Buoy Center: Station RCMC1 recent data (wind)",
+  "status": "ok",
+  "subsystems": [
+   "mission and site"
+  ],
+  "read": "2026-12-02",
+  "evidence": "opened https://ndbc.noaa.gov/station_page.php?station=rcmc1"
+ },
+ "https://ndbc.noaa.gov/station_page.php?station=aamc1": {
+  "title": "NOAA National Data Buoy Center: Station AAMC1 recent data (wind)",
+  "status": "ok",
+  "subsystems": [
+   "mission and site"
+  ],
+  "read": "2026-12-02",
+  "evidence": "opened https://ndbc.noaa.gov/station_page.php?station=aamc1"
+ },
+ "14 CFR 25.341": {
+  "title": "US FAA, 14 CFR 25.341 Gust and turbulence loads (eCFR)",
+  "status": "ok",
+  "subsystems": [
+   "flight control",
+   "mission and site"
+  ],
+  "read": "2026-12-02",
+  "evidence": "https://www.ecfr.gov/api/versioner/v1/full/2024-12-01/title-14.xml?part=25&section=25.341 (HEAD tag)"
+ },
+ "https://ecfr.gov/api/versioner/v1/full/2024-12-01/title-14.xml?part=25&section=25.341": {
+  "title": "US FAA, 14 CFR 25.341 Gust and turbulence loads (eCFR, 2024-12-01 version; 1-cos discrete gust form)",
+  "status": "ok",
+  "subsystems": [
+   "flight control",
+   "mission and site"
+  ],
+  "read": "2026-12-02",
+  "evidence": "opened with gzip accepted; HEAD '25.341 Gust and turbulence loads.'"
+ },
+ "14 CFR 25.625": {
+  "title": "US FAA, 14 CFR 25.625 Fitting factors (eCFR)",
+  "status": "ok",
+  "subsystems": [
+   "structures"
+  ],
+  "read": "2026-12-02",
+  "evidence": "https://www.law.cornell.edu/cfr/text/14/25.625 (page title)"
+ },
+ "ASTM A228": {
+  "title": "ASTM A228/A228M, Standard Specification for Steel Wire, Music Spring Quality",
+  "status": "ok",
+  "subsystems": [
+   "mechanisms (elevon linkage)"
+  ],
+  "read": "2026-12-02",
+  "evidence": "https://store.astm.org/a0228_a0228m-16.html (search listing, not opened)"
+ },
+ "ASTM B221": {
+  "title": "ASTM B221, Standard Specification for Aluminum and Aluminum-Alloy Extruded Bars, Rods, Wire, Profiles, and Tubes",
+  "status": "ok",
+  "subsystems": [
+   "structures",
+   "mass and CG"
+  ],
+  "read": "2026-12-02",
+  "evidence": "https://store.astm.org/b0221-21.html (search listing, not opened)"
+ },
+ "ASTM B927": {
+  "title": "ASTM B927/B927M, Standard Specification for Brass Rod, Bar, and Shapes",
+  "status": "ok",
+  "subsystems": [
+   "mechanisms (elevon linkage)"
+  ],
+  "read": "2026-12-02",
+  "evidence": "https://store.astm.org/b0927_b0927m-23.html (search listing, not opened)"
+ },
+ "ASTM D1621": {
+  "title": "ASTM D1621, Standard Test Method for Compressive Properties of Rigid Cellular Plastics",
+  "status": "ok",
+  "subsystems": [
+   "landing gear",
+   "structures"
+  ],
+  "read": "2026-12-02",
+  "evidence": "https://store.astm.org/d1621-16.html (search listing, not opened)"
+ },
+ "ASTM F3298": {
+  "title": "ASTM F3298, Standard Specification for Design and Construction of Lightweight Unmanned Aircraft Systems (UAS) (the -19 edition adds 'Verification' to the title)",
+  "status": "ok",
+  "subsystems": [
+   "flight control",
+   "mission and site"
+  ],
+  "read": "2026-12-02",
+  "evidence": "https://store.astm.org/f3298-24.html (search listing, not opened); repo notes the text was never opened"
+ },
+ "https://ecfr.gov/api/versioner/v1/full/2024-12-01/title-14.xml?part=25&amp%3Bsection=25.341": {
+  "title": "US FAA, 14 CFR 25.341 Gust and turbulence loads (eCFR, 2024-12-01 version; HTML-escaped duplicate link of the entry above)",
+  "status": "ok",
+  "subsystems": [
+   "flight control",
+   "mission and site"
+  ],
+  "read": "2026-12-02",
+  "evidence": "same page opened with the '&amp%3B' removed"
+ },
+ "ISO 10511": {
+  "title": "ISO 10511, Fasteners: Prevailing torque hexagon nuts, thin nuts with non-metallic insert (2025; the 2012 edition is titled 'Prevailing torque type hexagon thin nuts (with non-metallic insert)')",
+  "status": "ok",
+  "subsystems": [
+   "build and tools",
+   "structures"
+  ],
+  "read": "2026-12-02",
+  "evidence": "https://www.iso.org/standard/86036.html (search listing, not opened)"
+ },
+ "ISO 1183": {
+  "title": "ISO 1183-1, Plastics: Methods for determining the density of non-cellular plastics, Part 1: Immersion method, liquid pycnometer method and titration method (2019)",
+  "status": "ok",
+  "subsystems": [
+   "mass and CG",
+   "build and tools"
+  ],
+  "read": "2026-12-02",
+  "evidence": "https://www.iso.org/standard/74990.html (search listing, not opened)"
+ },
+ "ISO 178": {
+  "title": "ISO 178, Plastics: Determination of flexural properties (2019)",
+  "status": "ok",
+  "subsystems": [
+   "structures",
+   "build and tools"
+  ],
+  "read": "2026-12-02",
+  "evidence": "https://www.iso.org/standard/70513.html (search listing, not opened)"
+ },
+ "ISO 179": {
+  "title": "ISO 179-1, Plastics: Determination of Charpy impact properties, Part 1: Non-instrumented impact test",
+  "status": "ok",
+  "subsystems": [
+   "structures",
+   "build and tools"
+  ],
+  "read": "2026-12-02",
+  "evidence": "https://www.iso.org/standard/91071.html (search listing, not opened)"
+ },
+ "ISO 21940": {
+  "title": "ISO 21940-11, Mechanical vibration: Rotor balancing, Part 11: Procedures and tolerances for rotors with rigid behaviour (2016)",
+  "status": "ok",
+  "subsystems": [
+   "propulsion"
+  ],
+  "read": "2026-12-02",
+  "evidence": "https://www.iso.org/standard/54074.html (search listing, not opened)"
+ },
+ "ISO 273": {
+  "title": "ISO 273, Fasteners: Clearance holes for bolts and screws (1979)",
+  "status": "ok",
+  "subsystems": [
+   "structures",
+   "build and tools"
+  ],
+  "read": "2026-12-02",
+  "evidence": "https://www.iso.org/standard/4183.html (search listing, not opened)"
+ },
+ "ISO 4035": {
+  "title": "ISO 4035, Fasteners: Hexagon thin nuts, style 0 (2023; the 2012 edition adds '(chamfered)')",
+  "status": "ok",
+  "subsystems": [
+   "build and tools",
+   "avionics and power"
+  ],
+  "read": "2026-12-02",
+  "evidence": "https://www.iso.org/standard/75019.html (search listing, not opened)"
+ },
+ "ISO 4762": {
+  "title": "ISO 4762, Hexagon socket head cap screws (2004)",
+  "status": "ok",
+  "subsystems": [
+   "structures",
+   "propulsion",
+   "build and tools"
+  ],
+  "read": "2026-12-02",
+  "evidence": "https://knowledge.bsigroup.com/products/hexagon-socket-head-cap-screws (search listing, not opened)"
+ },
+ "ISO 527": {
+  "title": "ISO 527-1, Plastics: Determination of tensile properties, Part 1: General principles (2019)",
+  "status": "ok",
+  "subsystems": [
+   "structures",
+   "build and tools"
+  ],
+  "read": "2026-12-02",
+  "evidence": "https://committee.iso.org/standard/527-1 (search listing, not opened)"
+ },
+ "ISO 898": {
+  "title": "ISO 898, Fasteners: Mechanical properties of fasteners made of carbon steel and alloy steel (part not stated in the repo; the ISO 898-1 title was not looked up, only ISO 898-2 'Nuts with specified property classes' appeared in a search listing)",
+  "status": "ok (citation only, part unconfirmed)",
+  "subsystems": [
+   "structures",
+   "build and tools"
+  ],
+  "read": "2026-12-02",
+  "evidence": "search listing mentioning https://www.iso.org/standard/75019.html (not opened)"
+ },
+ "https://law.cornell.edu/cfr/text/14/23.333": {
+  "title": "14 CFR 23.333 (FAA Part 23 flight loads; section title not confirmed because the Cornell LII link is dead)",
+  "status": "not usable: HTTP 404 (the Cornell LII page for 14/23.333 no longer exists)",
+  "subsystems": [
+   "flight control",
+   "mission and site"
+  ],
+  "read": "2026-12-02",
+  "evidence": "repo: docs/audits/2026-11-24-T101-reserve-scout.md:112 (404, reconfirmed 2026-12-02)"
+ },
+ "MIL-F-8785C": {
+  "title": "MIL-F-8785C, Military Specification: Flying Qualities of Piloted Airplanes, 5 Nov 1980",
+  "status": "ok",
+  "subsystems": [
+   "flight control"
+  ],
+  "read": "2026-12-02",
+  "evidence": "https://everyspec.com/MIL-SPECS/MIL-SPECS-MIL-F/MIL-F-8785C_5295/ (search listing, not opened)"
+ },
+ "MIL-HDBK-17": {
+  "title": "MIL-HDBK-17, Composite Materials Handbook (superseded by CMH-17)",
+  "status": "ok",
+  "subsystems": [
+   "structures"
+  ],
+  "read": "2026-12-02",
+  "evidence": "web search listing (NASA NTRS / Wichita State NIAR results), not opened"
+ },
+ "MIL-HDBK-1797": {
+  "title": "MIL-HDBK-1797, Flying Qualities of Piloted Aircraft, 19 Dec 1997 (supersedes MIL-STD-1797A)",
+  "status": "ok",
+  "subsystems": [
+   "flight control"
+  ],
+  "read": "2026-12-02",
+  "evidence": "web search listing (Scribd / DTIC results), not opened"
+ },
+ "https://airfoiltools.com/airfoil/details?airfoil=mh45-il": {
+  "title": "Airfoil Tools: MH 45 airfoil details (mh45-il)",
+  "status": "not usable: connection timed out in this run; title from the URL name",
+  "subsystems": [
+   "wing and aero"
+  ],
+  "read": "2026-12-02",
+  "evidence": "repo: docs/audits/2026-11-24-T101-reflex-scout.md"
+ },
+ "Drela (author citation)": {
+  "title": "Drela, M., XFOIL: An Analysis and Design System for Low Reynolds Number Airfoils, in Low Reynolds Number Aerodynamics (Mueller, T.J., ed.), Lecture Notes in Engineering vol 54, Springer, 1989 (DOI 10.1007/978-3-642-84010-4_1)",
+  "status": "ok",
+  "subsystems": [
+   "wing and aero"
+  ],
+  "read": "2026-12-02",
+  "evidence": "web search listing of https://www.doi.org/10.1007/978-3-642-84010-4_1 (not opened); the repo names Drela only as an author citation"
+ },
+ "https://airfoiltools.com/polar/text?polar=xf-": {
+  "title": "Airfoil Tools: XFOIL polar text download (URL truncated in the repo; the 'xf-' prefix is incomplete)",
+  "status": "not usable: truncated URL, and airfoiltools.com timed out",
+  "subsystems": [
+   "wing and aero"
+  ],
+  "read": "2026-12-02",
+  "evidence": "repo: docs/audits/2026-11-24-T101-reflex-scout.md"
+ },
+ "https://m-selig.ae.illinois.edu/ads/coord": {
+  "title": "UIUC Airfoil Coordinates Database: coordinate-file directory (UIUC Applied Aerodynamics Group, Selig)",
+  "status": "not usable: HTTP 403 on the directory (the individual .dat files open)",
+  "subsystems": [
+   "wing and aero"
+  ],
+  "read": "2026-12-02",
+  "evidence": "repo: docs/audits/2026-11-24-T101-reflex-scout.md"
+ },
+ "https://m-selig.ae.illinois.edu/ads/coord/e182.dat": {
+  "title": "UIUC Airfoil Coordinates Database: Eppler E182 (8.47% thick) airfoil coordinates (e182.dat)",
+  "status": "ok",
+  "subsystems": [
+   "wing and aero"
+  ],
+  "read": "2026-12-02",
+  "evidence": "opened e182.dat; its first line names the airfoil (designer attribution from the airfoil prefix)"
+ },
+ "https://m-selig.ae.illinois.edu/ads/coord/e184.dat": {
+  "title": "UIUC Airfoil Coordinates Database: Eppler E184 (8.33%) airfoil coordinates (e184.dat)",
+  "status": "ok",
+  "subsystems": [
+   "wing and aero"
+  ],
+  "read": "2026-12-02",
+  "evidence": "opened e184.dat; its first line names the airfoil (designer attribution from the airfoil prefix)"
+ },
+ "https://m-selig.ae.illinois.edu/ads/coord/e186.dat": {
+  "title": "UIUC Airfoil Coordinates Database: Eppler E186 (10.27%) airfoil coordinates (e186.dat)",
+  "status": "ok",
+  "subsystems": [
+   "wing and aero"
+  ],
+  "read": "2026-12-02",
+  "evidence": "opened e186.dat; its first line names the airfoil (designer attribution from the airfoil prefix)"
+ },
+ "https://m-selig.ae.illinois.edu/ads/coord/e230.dat": {
+  "title": "UIUC Airfoil Coordinates Database: Eppler E230 (9.96%) airfoil coordinates (e230.dat)",
+  "status": "ok",
+  "subsystems": [
+   "wing and aero"
+  ],
+  "read": "2026-12-02",
+  "evidence": "opened e230.dat; its first line names the airfoil (designer attribution from the airfoil prefix)"
+ },
+ "https://m-selig.ae.illinois.edu/ads/coord/mh45.dat": {
+  "title": "UIUC Airfoil Coordinates Database: Hepperle MH 45 (9.85%) airfoil coordinates (mh45.dat)",
+  "status": "ok",
+  "subsystems": [
+   "wing and aero"
+  ],
+  "read": "2026-12-02",
+  "evidence": "opened mh45.dat; its first line names the airfoil (designer attribution from the airfoil prefix)"
+ },
+ "https://m-selig.ae.illinois.edu/ads/coord/mh60.dat": {
+  "title": "UIUC Airfoil Coordinates Database: Hepperle MH 60 (10.08%) airfoil coordinates (mh60.dat)",
+  "status": "ok",
+  "subsystems": [
+   "wing and aero"
+  ],
+  "read": "2026-12-02",
+  "evidence": "opened mh60.dat; its first line names the airfoil (designer attribution from the airfoil prefix)"
+ },
+ "https://m-selig.ae.illinois.edu/ads/coord/mh61.dat": {
+  "title": "UIUC Airfoil Coordinates Database: Hepperle MH 61 (10.26%) airfoil coordinates (mh61.dat)",
+  "status": "ok",
+  "subsystems": [
+   "wing and aero"
+  ],
+  "read": "2026-12-02",
+  "evidence": "opened mh61.dat; its first line names the airfoil (designer attribution from the airfoil prefix)"
+ },
+ "https://m-selig.ae.illinois.edu/ads/coord/mh62.dat": {
+  "title": "UIUC Airfoil Coordinates Database: Hepperle MH 62 (9.3%) airfoil coordinates (mh62.dat)",
+  "status": "ok",
+  "subsystems": [
+   "wing and aero"
+  ],
+  "read": "2026-12-02",
+  "evidence": "opened mh62.dat; its first line names the airfoil (designer attribution from the airfoil prefix)"
+ },
+ "https://m-selig.ae.illinois.edu/ads/coord/mh64.dat": {
+  "title": "UIUC Airfoil Coordinates Database: Hepperle MH 64 (8.59%) airfoil coordinates (mh64.dat)",
+  "status": "ok",
+  "subsystems": [
+   "wing and aero"
+  ],
+  "read": "2026-12-02",
+  "evidence": "opened mh64.dat; its first line names the airfoil (designer attribution from the airfoil prefix)"
+ },
+ "https://m-selig.ae.illinois.edu/ads/coord/mh81.dat": {
+  "title": "UIUC Airfoil Coordinates Database: Hepperle MH 81 (13%) airfoil coordinates (mh81.dat)",
+  "status": "ok",
+  "subsystems": [
+   "wing and aero"
+  ],
+  "read": "2026-12-02",
+  "evidence": "opened mh81.dat; its first line names the airfoil (designer attribution from the airfoil prefix)"
+ },
+ "https://m-selig.ae.illinois.edu/ads/coord/s5010.dat": {
+  "title": "UIUC Airfoil Coordinates Database: Selig S5010 airfoil coordinates (s5010.dat)",
+  "status": "ok",
+  "subsystems": [
+   "wing and aero"
+  ],
+  "read": "2026-12-02",
+  "evidence": "opened s5010.dat; its first line names the airfoil (designer attribution from the airfoil prefix)"
+ },
+ "https://m-selig.ae.illinois.edu/ads/coord/s5020.dat": {
+  "title": "UIUC Airfoil Coordinates Database: Selig S5020 airfoil coordinates (s5020.dat)",
+  "status": "ok",
+  "subsystems": [
+   "wing and aero"
+  ],
+  "read": "2026-12-02",
+  "evidence": "opened s5020.dat; its first line names the airfoil (designer attribution from the airfoil prefix)"
+ },
+ "https://m-selig.ae.illinois.edu/uiuc_lsat/Low-Speed-Airfoil-Data.html": {
+  "title": "UIUC Low-Speed Airfoil Tests: Summary of Low-Speed Airfoil Data landing page (Selig et al.)",
+  "status": "not usable: HTTP 404 on this path (the V1/V2 PDFs on the m-selig.web host open)",
+  "subsystems": [
+   "wing and aero"
+  ],
+  "read": "2026-12-02",
+  "evidence": "repo: docs/audits/2026-11-24-T101-reflex-scout.md"
+ },
+ "https://mh-aerotools.de/airfoils/foil_flyingwings.htm": {
+  "title": "Martin Hepperle (MH-AeroTools): Airfoils for Flying Wings and Tailless Airplanes",
+  "status": "ok",
+  "subsystems": [
+   "wing and aero"
+  ],
+  "read": "2026-12-02",
+  "evidence": "opened https://mh-aerotools.de/airfoils/foil_flyingwings.htm"
+ },
+ "https://mh-aerotools.de/airfoils/index.htm": {
+  "title": "Martin Hepperle (MH-AeroTools): Airfoil design and selection index (page title shows 'MainFrame')",
+  "status": "ok",
+  "subsystems": [
+   "wing and aero"
+  ],
+  "read": "2026-12-02",
+  "evidence": "opened https://mh-aerotools.de/airfoils/index.htm"
+ },
+ "https://mh-aerotools.de/airfoils/flywing1.htm": {
+  "title": "Martin Hepperle (MH-AeroTools): Basic Design of Flying Wing Models",
+  "status": "ok",
+  "subsystems": [
+   "wing and aero",
+   "flight control"
+  ],
+  "read": "2026-12-02",
+  "evidence": "opened https://mh-aerotools.de/airfoils/flywing1.htm"
+ },
+ "Selig (author citation)": {
+  "title": "Selig, M.S. et al., Summary of Low-Speed Airfoil Data, Volumes 1 and 2, and the UIUC Airfoil Coordinates Database (University of Illinois at Urbana-Champaign)",
+  "status": "ok",
+  "subsystems": [
+   "wing and aero"
+  ],
+  "read": "2026-12-02",
+  "evidence": "https://m-selig.web.engr.illinois.edu/uiuc_lsat/Low-Speed-Airfoil-Data-V1.pdf and -V2.pdf title pages"
+ },
+ "https://ardupilot.org/plane/docs/guide-elevon-plane.html": {
+  "title": "ArduPilot Plane documentation: Elevon Planes",
+  "status": "ok",
+  "subsystems": [
+   "flight control",
+   "mechanisms (elevon linkage)"
+  ],
+  "read": "2026-12-02",
+  "evidence": "opened https://ardupilot.org/plane/docs/guide-elevon-plane.html"
+ },
+ "https://ardupilot.org/copter/docs/common-limited-firmware.html": {
+  "title": "ArduPilot Copter documentation: Firmware Limitations on AutoPilot Hardware",
+  "status": "ok",
+  "subsystems": [
+   "avionics and power"
+  ],
+  "read": "2026-12-02",
+  "evidence": "opened https://ardupilot.org/copter/docs/common-limited-firmware.html"
+ },
+ "https://firmware.ardupilot.org/Copter/latest/KakuteH7-Wing/features.txt": {
+  "title": "ArduPilot firmware server: Copter latest KakuteH7-Wing build feature list (features.txt)",
+  "status": "ok",
+  "subsystems": [
+   "avionics and power"
+  ],
+  "read": "2026-12-02",
+  "evidence": "opened https://firmware.ardupilot.org/Copter/latest/KakuteH7-Wing/features.txt"
+ },
+ "https://ardupilot.org/plane/docs/common-mounting-the-flight-controller.html": {
+  "title": "ArduPilot Plane documentation: Mounting the Autopilot",
+  "status": "ok",
+  "subsystems": [
+   "avionics and power",
+   "mass and CG"
+  ],
+  "read": "2026-12-02",
+  "evidence": "opened https://ardupilot.org/plane/docs/common-mounting-the-flight-controller.html"
+ },
+ "https://ardupilot.org/plane/docs/common-vibration-damping.html": {
+  "title": "ArduPilot Plane documentation: Vibration Damping",
+  "status": "ok",
+  "subsystems": [
+   "avionics and power",
+   "structures"
+  ],
+  "read": "2026-12-02",
+  "evidence": "opened https://ardupilot.org/plane/docs/common-vibration-damping.html"
+ },
+ "https://ardupilot.org/plane/docs/common-lua-scripts.html": {
+  "title": "ArduPilot Plane documentation: Lua Scripts",
+  "status": "ok",
+  "subsystems": [
+   "avionics and power",
+   "flight control"
+  ],
+  "read": "2026-12-02",
+  "evidence": "opened https://ardupilot.org/plane/docs/common-lua-scripts.html"
+ },
+ "https://ardupilot.org/plane/docs/guide-tailsitter.html": {
+  "title": "ArduPilot Plane documentation: Tailsitter Planes",
+  "status": "ok",
+  "subsystems": [
+   "flight control"
+  ],
+  "read": "2026-12-02",
+  "evidence": "opened https://ardupilot.org/plane/docs/guide-tailsitter.html"
+ },
+ "https://ardupilot.org/plane/docs/tailsitter-tuning-guide.html": {
+  "title": "ArduPilot Plane documentation: Tailsitter VTOL Tuning",
+  "status": "ok",
+  "subsystems": [
+   "flight control"
+  ],
+  "read": "2026-12-02",
+  "evidence": "opened https://ardupilot.org/plane/docs/tailsitter-tuning-guide.html"
+ },
+ "https://ardupilot.org/copter/docs/common-kakuteh7wing.html": {
+  "title": "ArduPilot Copter documentation: Holybro KakuteH743-WING",
+  "status": "ok",
+  "subsystems": [
+   "avionics and power"
+  ],
+  "read": "2026-12-02",
+  "evidence": "opened https://ardupilot.org/copter/docs/common-kakuteh7wing.html"
+ },
+ "https://ardupilot.org/copter/docs/common-speedybeef405wing.html": {
+  "title": "ArduPilot Copter documentation: SpeedyBeeF405WING / Wing Mini",
+  "status": "ok",
+  "subsystems": [
+   "avionics and power"
+  ],
+  "read": "2026-12-02",
+  "evidence": "opened https://ardupilot.org/copter/docs/common-speedybeef405wing.html"
+ },
+ "https://ardupilot.org/copter/docs/common-tbs-lucid-h7-wing.html": {
+  "title": "ArduPilot Copter documentation: TBS Lucid H7 Wing",
+  "status": "ok",
+  "subsystems": [
+   "avionics and power"
+  ],
+  "read": "2026-12-02",
+  "evidence": "opened https://ardupilot.org/copter/docs/common-tbs-lucid-h7-wing.html"
+ },
+ "https://ardupilot.org/plane/docs/common-KakuteF4-Wing.html": {
+  "title": "ArduPilot Plane documentation: KakuteF4-Wing Flight Controller",
+  "status": "ok",
+  "subsystems": [
+   "avionics and power"
+  ],
+  "read": "2026-12-02",
+  "evidence": "opened https://ardupilot.org/plane/docs/common-KakuteF4-Wing.html"
+ },
+ "https://ardupilot.org/plane/docs/common-matekf405-wing.html": {
+  "title": "ArduPilot Plane documentation: Mateksys F405-Wing",
+  "status": "ok",
+  "subsystems": [
+   "avionics and power"
+  ],
+  "read": "2026-12-02",
+  "evidence": "opened https://ardupilot.org/plane/docs/common-matekf405-wing.html"
+ },
+ "https://ardupilot.org/plane/docs/common-speedybeef405wing.html": {
+  "title": "ArduPilot Plane documentation: SpeedyBeeF405WING / Wing Mini",
+  "status": "ok",
+  "subsystems": [
+   "avionics and power"
+  ],
+  "read": "2026-12-02",
+  "evidence": "opened https://ardupilot.org/plane/docs/common-speedybeef405wing.html"
+ },
+ "https://ardupilot.org/plane/docs/tecs-total-energy-control-system-for-speed-height-tuning-guide.html": {
+  "title": "ArduPilot Plane documentation: TECS (Total Energy Control System) for Speed and Height Tuning Guide",
+  "status": "ok",
+  "subsystems": [
+   "flight control"
+  ],
+  "read": "2026-12-02",
+  "evidence": "opened https://ardupilot.org/plane/docs/tecs-total-energy-control-system-for-speed-height-tuning-guide.html"
+ },
+ "https://ardupilot.org/plane/docs/quadplane-building.html": {
+  "title": "ArduPilot Plane documentation: Building a QuadPlane",
+  "status": "ok",
+  "subsystems": [
+   "flight control",
+   "general"
+  ],
+  "read": "2026-12-02",
+  "evidence": "opened https://ardupilot.org/plane/docs/quadplane-building.html"
+ },
+ "https://discuss.ardupilot.org/t/box-kite-copter-tailsitter-build-instructions": {
+  "title": "ArduPilot Discourse: 'Box Kite' Copter Tailsitter Build instructions (VTOL Plane forum)",
+  "status": "ok",
+  "subsystems": [
+   "general",
+   "flight control"
+  ],
+  "read": "2026-12-02",
+  "evidence": "opened https://discuss.ardupilot.org/t/box-kite-copter-tailsitter-build-instructions"
+ },
+ "https://discuss.ardupilot.org/t/dual-motor-tailsitters/15302?page=66": {
+  "title": "ArduPilot Discourse: Dual-motor tailsitters, page 66 (Development Team forum)",
+  "status": "ok",
+  "subsystems": [
+   "flight control"
+  ],
+  "read": "2026-12-02",
+  "evidence": "opened https://discuss.ardupilot.org/t/dual-motor-tailsitters/15302?page=66"
+ },
+ "https://firmware.ardupilot.org/Copter/latest/KakuteF4-Wing/features.txt": {
+  "title": "ArduPilot firmware server: Copter latest KakuteF4-Wing build feature list (features.txt)",
+  "status": "ok",
+  "subsystems": [
+   "avionics and power"
+  ],
+  "read": "2026-12-02",
+  "evidence": "opened https://firmware.ardupilot.org/Copter/latest/KakuteF4-Wing/features.txt"
+ },
+ "https://firmware.ardupilot.org/Plane/stable": {
+  "title": "ArduPilot firmware server: /Plane/stable directory",
+  "status": "ok",
+  "subsystems": [
+   "avionics and power"
+  ],
+  "read": "2026-12-02",
+  "evidence": "opened https://firmware.ardupilot.org/Plane/stable"
+ },
+ "https://ardupilot.org/copter/docs/common-measuring-vibration.html": {
+  "title": "ArduPilot Copter documentation: Measuring Vibration",
+  "status": "ok",
+  "subsystems": [
+   "avionics and power",
+   "structures"
+  ],
+  "read": "2026-12-02",
+  "evidence": "opened https://ardupilot.org/copter/docs/common-measuring-vibration.html"
+ },
+ "https://discuss.ardupilot.org/t/quad-x-motor-tailsitter-without-control-surfaces-h-wing/68833": {
+  "title": "ArduPilot Discourse: QUAD X Motor Tailsitter without control surfaces (H-Wing) (VTOL Plane forum)",
+  "status": "ok",
+  "subsystems": [
+   "flight control",
+   "general"
+  ],
+  "read": "2026-12-02",
+  "evidence": "opened https://discuss.ardupilot.org/t/quad-x-motor-tailsitter-without-control-surfaces-h-wing/68833"
+ },
+ "https://discuss.ardupilot.org/t/3d-printed-cygnet-vtol-build-motor-only-no-control-surfaces-petg-version/142979": {
+  "title": "ArduPilot Discourse: 3D printed Cygnet VTOL build (motor-only, no control surfaces, PETG version) (VTOL Plane forum)",
+  "status": "ok",
+  "subsystems": [
+   "flight control",
+   "general"
+  ],
+  "read": "2026-12-02",
+  "evidence": "opened https://discuss.ardupilot.org/t/3d-printed-cygnet-vtol-build-motor-only-no-control-surfaces-petg-version/142979"
+ },
+ "https://discuss.ardupilot.org/t/crash-with-tailsitter-after-transition-handoff/145514": {
+  "title": "ArduPilot Discourse: Crash with Tailsitter after transition handoff (Plane 4.7)",
+  "status": "ok",
+  "subsystems": [
+   "flight control"
+  ],
+  "read": "2026-12-02",
+  "evidence": "opened https://discuss.ardupilot.org/t/crash-with-tailsitter-after-transition-handoff/145514"
+ },
+ "https://ardupilot.org/plane/docs/parameters.html": {
+  "title": "ArduPilot Plane documentation: Complete Parameter List",
+  "status": "ok",
+  "subsystems": [
+   "flight control",
+   "avionics and power"
+  ],
+  "read": "2026-12-02",
+  "evidence": "opened https://ardupilot.org/plane/docs/parameters.html"
+ },
+ "https://ardupilot.org/plane/docs/qland-mode.html": {
+  "title": "ArduPilot Plane documentation: QLAND Mode",
+  "status": "ok",
+  "subsystems": [
+   "flight control",
+   "landing gear"
+  ],
+  "read": "2026-12-02",
+  "evidence": "opened https://ardupilot.org/plane/docs/qland-mode.html"
+ },
+ "https://discuss.ardupilot.org/t/mini-talon-quadplane-conversion/19763": {
+  "title": "ArduPilot Discourse: Mini Talon QuadPlane Conversion (Plane 3.8)",
+  "status": "ok",
+  "subsystems": [
+   "general"
+  ],
+  "read": "2026-12-02",
+  "evidence": "opened https://discuss.ardupilot.org/t/mini-talon-quadplane-conversion/19763"
+ },
+ "https://discuss.ardupilot.org/t/skywalker-x8-quadplane-build-4/42083": {
+  "title": "ArduPilot Discourse: Skywalker X8 Quadplane Build 4 (Blog)",
+  "status": "ok",
+  "subsystems": [
+   "general"
+  ],
+  "read": "2026-12-02",
+  "evidence": "opened https://discuss.ardupilot.org/t/skywalker-x8-quadplane-build-4/42083"
+ },
+ "https://docs.holybro.com/autopilot/kakute-h743-wing/overview": {
+  "title": "Holybro docs: Kakute H743-Wing, Overview",
+  "status": "ok",
+  "subsystems": [
+   "avionics and power"
+  ],
+  "read": "2026-12-02",
+  "evidence": "opened https://docs.holybro.com/autopilot/kakute-h743-wing/overview"
+ },
+ "https://lindinger.at/media/3b/d6/8e/1683097402/9795722_EN_TH_Manual_proXy_v01a_T05.pdf": {
+  "title": "Lindinger: proXy manual (EN), v01a (control-horn product manual; title taken from the file name because the PDF text extracts as garbage)",
+  "status": "ok",
+  "subsystems": [
+   "mechanisms (elevon linkage)"
+  ],
+  "read": "2026-12-02",
+  "evidence": "opened PDF; file name 9795722_EN_TH_Manual_proXy_v01a_T05.pdf"
+ },
+ "https://apcprop.com/technical-information/rpm-limits": {
+  "title": "APC Propellers: RPM Limits",
+  "status": "ok",
+  "subsystems": [
+   "propulsion"
+  ],
+  "read": "2026-12-02",
+  "evidence": "opened https://apcprop.com/technical-information/rpm-limits"
+ },
+ "https://apcprop.com/technical-information/file-downloads": {
+  "title": "APC Propellers: Downloads (technical data and propeller geometry files)",
+  "status": "ok",
+  "subsystems": [
+   "propulsion"
+  ],
+  "read": "2026-12-02",
+  "evidence": "opened https://apcprop.com/technical-information/file-downloads"
+ },
+ "https://apcprop.com/wp-content/uploads/2026/02/PE0-FILES_WEB-202602.zipx": {
+  "title": "APC Propellers: PE0 propeller geometry files archive (PE0-FILES_WEB, 2026-02)",
+  "status": "ok",
+  "subsystems": [
+   "propulsion"
+  ],
+  "read": "2026-12-02",
+  "evidence": "opened https://apcprop.com/wp-content/uploads/2026/02/PE0-FILES_WEB-202602.zipx"
+ },
+ "https://docs.holybro.com/autopilot/kakute-h743-wing/power-monitor-and-scale.md": {
+  "title": "Holybro docs: Kakute H743-Wing, Power Monitor & Scale",
+  "status": "ok",
+  "subsystems": [
+   "avionics and power"
+  ],
+  "read": "2026-12-02",
+  "evidence": "opened https://docs.holybro.com/autopilot/kakute-h743-wing/power-monitor-and-scale.md"
+ },
+ "https://celedon.solutions/pricing": {
+  "title": "Celedon Solutions Inc.: Pricing",
+  "status": "ok",
+  "subsystems": [
+   "build and tools"
+  ],
+  "read": "2026-12-02",
+  "evidence": "opened https://celedon.solutions/pricing"
+ },
+ "https://china-amass.net/uploads/XT90-2+2-F-SPEC.pdf": {
+  "title": "Changzhou Amass Electronics: XT90 2+2 F Product Specification (ver. 2026V0E)",
+  "status": "ok",
+  "subsystems": [
+   "avionics and power"
+  ],
+  "read": "2026-12-02",
+  "evidence": "opened https://china-amass.net/uploads/XT90-2+2-F-SPEC.pdf"
+ },
+ "https://components101.com/connectors/xt90-battery-connector": {
+  "title": "Components101: XT90 Battery Connector Pinout, Features & Datasheet",
+  "status": "ok",
+  "subsystems": [
+   "avionics and power"
+  ],
+  "read": "2026-12-02",
+  "evidence": "opened https://components101.com/connectors/xt90-battery-connector"
+ },
+ "https://cdn.rocketryforum.com/attach/184/184170-635-thin-Epoxy-all-hardeners.pdf": {
+  "title": "US Composites: 635 Thin Epoxy Resin Product Data (all hardeners; copy attached on Rocketry Forum)",
+  "status": "ok",
+  "subsystems": [
+   "structures",
+   "build and tools"
+  ],
+  "read": "2026-12-02",
+  "evidence": "opened https://cdn.rocketryforum.com/attach/184/184170-635-thin-Epoxy-all-hardeners.pdf"
+ },
+ "https://docs.holybro.com/autopilot/kakute-h743-wing/ardupilot-mapping.md": {
+  "title": "Holybro docs: Kakute H743-Wing, Ardupilot Mapping",
+  "status": "ok",
+  "subsystems": [
+   "avionics and power"
+  ],
+  "read": "2026-12-02",
+  "evidence": "opened https://docs.holybro.com/autopilot/kakute-h743-wing/ardupilot-mapping.md"
+ },
+ "https://docs.holybro.com/autopilot/kakute-h743-wing/overview.md": {
+  "title": "Holybro docs: Kakute H743-Wing, Overview (markdown source)",
+  "status": "ok",
+  "subsystems": [
+   "avionics and power"
+  ],
+  "read": "2026-12-02",
+  "evidence": "opened https://docs.holybro.com/autopilot/kakute-h743-wing/overview.md"
+ },
+ "https://docs.holybro.com/autopilot/kakute-h743-wing/pinout.md": {
+  "title": "Holybro docs: Kakute H743-Wing, Pinout (markdown source)",
+  "status": "ok",
+  "subsystems": [
+   "avionics and power"
+  ],
+  "read": "2026-12-02",
+  "evidence": "opened https://docs.holybro.com/autopilot/kakute-h743-wing/pinout.md"
+ },
+ "https://docs.holybro.com/power-module-and-pdb/power-module/connector-and-wire-rating": {
+  "title": "Holybro docs: Power Module, Connector & Wire Rating",
+  "status": "ok",
+  "subsystems": [
+   "avionics and power"
+  ],
+  "read": "2026-12-02",
+  "evidence": "opened https://docs.holybro.com/power-module-and-pdb/power-module/connector-and-wire-rating"
+ },
+ "https://charlesriverrc.org/articles/on-line-plans/albatross-asfwpp/trim-attitude-selection": {
+  "title": "Charles River Radio Controllers: Trim Attitude Selection (Albatross ASFWPP on-line plans)",
+  "status": "ok",
+  "subsystems": [
+   "flight control",
+   "wing and aero"
+  ],
+  "read": "2026-12-02",
+  "evidence": "opened https://charlesriverrc.org/articles/on-line-plans/albatross-asfwpp/trim-attitude-selection"
+ },
+ "https://static.markforged.com/downloads/composites-data-sheet.pdf": {
+  "title": "Markforged: Material Datasheet: Composites, REV 5.0, 08/01/2021",
+  "status": "ok",
+  "subsystems": [
+   "structures",
+   "build and tools"
+  ],
+  "read": "2026-12-02",
+  "evidence": "opened https://static.markforged.com/downloads/composites-data-sheet.pdf"
+ },
+ "https://servodatabase.com/servo/agfrc/a20cls": {
+  "title": "Servo Database: AGFRC A20CLS mini servo specs",
+  "status": "ok",
+  "subsystems": [
+   "mechanisms (elevon linkage)"
+  ],
+  "read": "2026-12-02",
+  "evidence": "opened https://servodatabase.com/servo/agfrc/a20cls"
+ },
+ "https://servodatabase.com/servo/kst/x10-mini": {
+  "title": "Servo Database: KST X10 Mini servo specs",
+  "status": "ok",
+  "subsystems": [
+   "mechanisms (elevon linkage)"
+  ],
+  "read": "2026-12-02",
+  "evidence": "opened https://servodatabase.com/servo/kst/x10-mini"
+ },
+ "https://robu-prod-media.s3.ap-south-1.amazonaws.com/uploads/2024/02/SpeedyBee-f405-mini-stack-Manual-en.pdf": {
+  "title": "SpeedyBee: F405 Mini BLS 35A 20x20 Stack User Manual V1.0",
+  "status": "ok",
+  "subsystems": [
+   "avionics and power"
+  ],
+  "read": "2026-12-02",
+  "evidence": "opened https://robu-prod-media.s3.ap-south-1.amazonaws.com/uploads/2024/02/SpeedyBee-f405-mini-stack-Manual-en.pdf"
+ },
+ "https://servodatabase.com/servo/savox/sv1250mg": {
+  "title": "Servo Database: Savox SV1250MG mini servo specs",
+  "status": "ok",
+  "subsystems": [
+   "mechanisms (elevon linkage)"
+  ],
+  "read": "2026-12-02",
+  "evidence": "opened https://servodatabase.com/servo/savox/sv1250mg"
+ },
+ "https://apcprop.com/files/PER3_9x45MR.dat": {
+  "title": "APC Propellers: PER3 performance data file for the 9x4.5MR propeller (PER3_9x45MR.dat, v2022-0915)",
+  "status": "ok",
+  "subsystems": [
+   "propulsion"
+  ],
+  "read": "2026-12-02",
+  "evidence": "opened https://apcprop.com/files/PER3_9x45MR.dat"
+ },
+ "https://apcprop.com/files/PER3_10x45MR.dat": {
+  "title": "APC Propellers: PER3 performance data file for the 10x4.5MR propeller (PER3_10x45MR.dat, v2022-0915)",
+  "status": "ok",
+  "subsystems": [
+   "propulsion"
+  ],
+  "read": "2026-12-02",
+  "evidence": "opened https://apcprop.com/files/PER3_10x45MR.dat"
+ },
+ "https://docs.holybro.com/autopilot/kakute-h743-wing/pinout": {
+  "title": "Holybro docs: Kakute H743-Wing, Pinout",
+  "status": "ok",
+  "subsystems": [
+   "avionics and power"
+  ],
+  "read": "2026-12-02",
+  "evidence": "opened https://docs.holybro.com/autopilot/kakute-h743-wing/pinout"
+ },
+ "https://docs.holybro.com/autopilot/kakute-f405-wing-mini/overview": {
+  "title": "Holybro docs: Kakute F405 Wing Mini, Overview",
+  "status": "ok",
+  "subsystems": [
+   "avionics and power"
+  ],
+  "read": "2026-12-02",
+  "evidence": "opened https://docs.holybro.com/autopilot/kakute-f405-wing-mini/overview"
+ },
+ "https://davinciucberkeley-collab.github.io/DBF-Combined/redesign/site": {
+  "title": "Concept A Explorer (project GitHub Pages site, davinciucberkeley-collab)",
+  "status": "ok",
+  "subsystems": [
+   "build and tools"
+  ],
+  "read": "2026-12-02",
+  "evidence": "opened https://davinciucberkeley-collab.github.io/DBF-Combined/redesign/site"
+ },
+ "https://docs.davinci-app.com/pages/modeling/common/relationships.md": {
+  "title": "Davinci documentation: Relationships",
+  "status": "ok",
+  "subsystems": [
+   "build and tools"
+  ],
+  "read": "2026-12-02",
+  "evidence": "opened https://docs.davinci-app.com/pages/modeling/common/relationships.md"
+ },
+ "https://davinci-app.com/api/v2": {
+  "title": "Davinci API v2 base URL (an API root, not a page)",
+  "status": "not usable: HTTP 404 at the bare base URL (it is an API root, not a document)",
+  "subsystems": [
+   "build and tools"
+  ],
+  "read": "2026-12-02",
+  "evidence": "repo: docs/integration/davinci-findings.md"
+ },
+ "https://raw.githubusercontent.com/ArduPilot/ardupilot/master/libraries/AP_Scripting/docs/docs.lua": {
+  "title": "ArduPilot source: AP_Scripting/docs/docs.lua (Lua scripting API reference, master)",
+  "status": "ok",
+  "subsystems": [
+   "avionics and power",
+   "flight control"
+  ],
+  "read": "2026-12-02",
+  "evidence": "opened https://raw.githubusercontent.com/ArduPilot/ardupilot/master/libraries/AP_Scripting/docs/docs.lua"
+ },
+ "https://docs.davinci-app.com/pages/editor/pages.md": {
+  "title": "Davinci documentation: Pages",
+  "status": "ok",
+  "subsystems": [
+   "build and tools"
+  ],
+  "read": "2026-12-02",
+  "evidence": "opened https://docs.davinci-app.com/pages/editor/pages.md"
+ },
+ "https://docs.davinci-app.com/pages/getting-started/plans.md": {
+  "title": "Davinci documentation: Individual Plans",
+  "status": "ok",
+  "subsystems": [
+   "build and tools"
+  ],
+  "read": "2026-12-02",
+  "evidence": "opened https://docs.davinci-app.com/pages/getting-started/plans.md"
+ },
+ "https://docs.davinci-app.com/pages/editor/project-settings/mcp.md": {
+  "title": "Davinci documentation: MCP Configuration",
+  "status": "ok",
+  "subsystems": [
+   "build and tools"
+  ],
+  "read": "2026-12-02",
+  "evidence": "opened https://docs.davinci-app.com/pages/editor/project-settings/mcp.md"
+ },
+ "https://docs.davinci-app.com/pages/integrations/overview.md": {
+  "title": "Davinci documentation: Integrations Overview",
+  "status": "ok",
+  "subsystems": [
+   "build and tools"
+  ],
+  "read": "2026-12-02",
+  "evidence": "opened https://docs.davinci-app.com/pages/integrations/overview.md"
+ },
+ "https://davinciucberkeley-collab.github.io/DBF-Combined/redesign/site/assets/animation/build/a-build.mp4?v=20261202a": {
+  "title": "Concept A build animation video (a-build.mp4, Explorer site asset)",
+  "status": "ok",
+  "subsystems": [
+   "build and tools"
+  ],
+  "read": "2026-12-02",
+  "evidence": "opened https://davinciucberkeley-collab.github.io/DBF-Combined/redesign/site/assets/animation/build/a-build.mp4?v=20261202a"
+ },
+ "https://docs.davinci-app.com/api-reference/content/add-objects.md": {
+  "title": "Davinci documentation: Add objects (API reference)",
+  "status": "ok",
+  "subsystems": [
+   "build and tools"
+  ],
+  "read": "2026-12-02",
+  "evidence": "opened https://docs.davinci-app.com/api-reference/content/add-objects.md"
+ },
+ "https://docs.davinci-app.com/llms.txt": {
+  "title": "Davinci documentation: documentation index (llms.txt)",
+  "status": "ok",
+  "subsystems": [
+   "build and tools"
+  ],
+  "read": "2026-12-02",
+  "evidence": "opened https://docs.davinci-app.com/llms.txt"
+ },
+ "https://docs.davinci-app.com/openapi/davinci-public.v2.yaml": {
+  "title": "Davinci Public API v2, OpenAPI 3.1 specification (davinci-public.v2.yaml)",
+  "status": "ok",
+  "subsystems": [
+   "build and tools"
+  ],
+  "read": "2026-12-02",
+  "evidence": "opened https://docs.davinci-app.com/openapi/davinci-public.v2.yaml"
+ },
+ "https://docs.davinci-app.com/pages/api/personal-access-tokens": {
+  "title": "Davinci documentation: Personal Access Tokens",
+  "status": "ok",
+  "subsystems": [
+   "build and tools"
+  ],
+  "read": "2026-12-02",
+  "evidence": "opened https://docs.davinci-app.com/pages/api/personal-access-tokens"
+ },
+ "https://docs.davinci-app.com/pages/api/simulation-results": {
+  "title": "Davinci documentation: Simulation Results",
+  "status": "ok",
+  "subsystems": [
+   "build and tools"
+  ],
+  "read": "2026-12-02",
+  "evidence": "opened https://docs.davinci-app.com/pages/api/simulation-results"
+ },
+ "https://docs.davinci-app.com/pages/browser/usage-plans-billing/overview.md": {
+  "title": "Davinci documentation: Usage, Plans, And Billing",
+  "status": "ok",
+  "subsystems": [
+   "build and tools"
+  ],
+  "read": "2026-12-02",
+  "evidence": "opened https://docs.davinci-app.com/pages/browser/usage-plans-billing/overview.md"
+ },
+ "https://docs.davinci-app.com/pages/modeling/common/units.md": {
+  "title": "Davinci documentation: Units",
+  "status": "ok",
+  "subsystems": [
+   "build and tools"
+  ],
+  "read": "2026-12-02",
+  "evidence": "opened https://docs.davinci-app.com/pages/modeling/common/units.md"
+ },
+ "https://docs.davinci-app.com/pages/modeling/python-database-api.md": {
+  "title": "Davinci documentation: Python Database API",
+  "status": "ok",
+  "subsystems": [
+   "build and tools"
+  ],
+  "read": "2026-12-02",
+  "evidence": "opened https://docs.davinci-app.com/pages/modeling/python-database-api.md"
+ },
+ "https://fonts.googleapis.com": {
+  "title": "Google Fonts API host (font CDN endpoint)",
+  "status": "not usable: bare host has no page (HTTP 404); it is a font CDN endpoint, not a document",
+  "subsystems": [
+   "build and tools"
+  ],
+  "read": "2026-12-02",
+  "evidence": "bare host returned HTTP 404"
+ },
+ "https://fonts.googleapis.com/css2?family=IBM+Plex+Mono%3Awght%40400%3B500&amp%3Bfamily=IBM+Plex+Sans%3Awght%40400%3B500%3B600&amp%3Bfamily=Newsreader%3Aopsz%2Cwght%406..72%2C400%3B6..72%2C500%3B6..72%2C600&amp%3Bdisplay=swap": {
+  "title": "Google Fonts CSS: IBM Plex Mono, IBM Plex Sans and Newsreader web fonts (css2 request used by the Explorer page)",
+  "status": "ok",
+  "subsystems": [
+   "build and tools"
+  ],
+  "read": "2026-12-02",
+  "evidence": "opened; returned @font-face CSS"
+ },
+ "https://fonts.googleapis.com/css2?family=IBM+Plex+Mono%3Awght%40400%3B500&family=IBM+Plex+Sans%3Awght%40400%3B500%3B600&family=Newsreader%3Aopsz%2Cwght%406..72%2C400%3B6..72%2C500%3B6..72%2C600&display=swap": {
+  "title": "Google Fonts CSS: IBM Plex Mono, IBM Plex Sans and Newsreader web fonts (css2 request used by the Explorer page)",
+  "status": "ok",
+  "subsystems": [
+   "build and tools"
+  ],
+  "read": "2026-12-02",
+  "evidence": "opened; returned @font-face CSS"
+ },
+ "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans%3Awght%40400%3B500%3B600&amp%3Bfamily=IBM+Plex+Mono%3Awght%40400%3B500&amp%3Bdisplay=swap": {
+  "title": "Google Fonts CSS: IBM Plex Sans and IBM Plex Mono web fonts (css2 request)",
+  "status": "ok",
+  "subsystems": [
+   "build and tools"
+  ],
+  "read": "2026-12-02",
+  "evidence": "opened; returned @font-face CSS"
+ },
+ "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans%3Awght%40400%3B500%3B600&family=IBM+Plex+Mono%3Awght%40400%3B500&display=swap": {
+  "title": "Google Fonts CSS: IBM Plex Sans and IBM Plex Mono web fonts (css2 request)",
+  "status": "ok",
+  "subsystems": [
+   "build and tools"
+  ],
+  "read": "2026-12-02",
+  "evidence": "opened; returned @font-face CSS"
+ },
+ "https://docs.davinci-app.com/pages/api/introduction": {
+  "title": "Davinci documentation: Introduction (API)",
+  "status": "ok",
+  "subsystems": [
+   "build and tools"
+  ],
+  "read": "2026-12-02",
+  "evidence": "opened https://docs.davinci-app.com/pages/api/introduction"
+ },
+ "https://mathworks.com/help/aeroblks/drydenwindturbulencemodelcontinuous.html": {
+  "title": "MathWorks Aerospace Blockset documentation: Dryden Wind Turbulence Model (Continuous)",
+  "status": "not usable: HTTP 403 (Access Denied) to scripted clients; title from the URL slug and repo note",
+  "subsystems": [
+   "mission and site",
+   "flight control"
+  ],
+  "read": "2026-12-02",
+  "evidence": "repo: docs/audits/2026-11-24-T101-reserve-scout.md:36; title from the URL slug"
+ },
+ "https://github.com/ArduPilot/ardupilot/tree/master/libraries/AP_HAL_ChibiOS/hwdef/KakuteF4-Wing": {
+  "title": "ArduPilot source: AP_HAL_ChibiOS hwdef for KakuteF4-Wing (board definition)",
+  "status": "ok",
+  "subsystems": [
+   "avionics and power"
+  ],
+  "read": "2026-12-02",
+  "evidence": "opened https://github.com/ArduPilot/ardupilot/tree/master/libraries/AP_HAL_ChibiOS/hwdef/KakuteF4-Wing"
+ },
+ "https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_Motors/AP_MotorsMulticopter.cpp": {
+  "title": "ArduPilot source: AP_MotorsMulticopter.cpp (motor-output parameters, master; GitHub view)",
+  "status": "ok",
+  "subsystems": [
+   "avionics and power",
+   "propulsion"
+  ],
+  "read": "2026-12-02",
+  "evidence": "opened https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_Motors/AP_MotorsMulticopter.cpp"
+ },
+ "https://docs.davinci-app.com/api-reference/tools/invoke-one-of-the-agents-tools-directly.md": {
+  "title": "Davinci documentation: Invoke one of the agent's tools directly (API reference)",
+  "status": "ok",
+  "subsystems": [
+   "build and tools"
+  ],
+  "read": "2026-12-02",
+  "evidence": "opened https://docs.davinci-app.com/api-reference/tools/invoke-one-of-the-agents-tools-directly.md"
+ },
+ "https://docs.davinci-app.com/pages/user-guide/views/simulation.md": {
+  "title": "Davinci documentation: Simulation View",
+  "status": "ok",
+  "subsystems": [
+   "build and tools"
+  ],
+  "read": "2026-12-02",
+  "evidence": "opened https://docs.davinci-app.com/pages/user-guide/views/simulation.md"
+ },
+ "https://api.crossref.org/works/10.3390/polym18020302": {
+  "title": "Rodrigues et al., Mechanical, Fatigue, and Thermal Characterization of ASA, Nylon 12, PC, and PC-ABS Manufactured by Fused Filament Fabrication (FFF), Polymers (MDPI), 2026",
+  "status": "ok",
+  "subsystems": [
+   "structures"
+  ],
+  "read": "2026-12-02",
+  "evidence": "opened Crossref JSON for DOI 10.3390/polym18020302"
+ },
+ "https://docs.davinci-app.com/pages/modeling/objects/code.md": {
+  "title": "Davinci documentation: Code (objects)",
+  "status": "ok",
+  "subsystems": [
+   "build and tools"
+  ],
+  "read": "2026-12-02",
+  "evidence": "opened https://docs.davinci-app.com/pages/modeling/objects/code.md"
+ },
+ "https://raw.githubusercontent.com/ArduPilot/ardupilot/master/libraries/AP_Motors/AP_MotorsMulticopter.cpp": {
+  "title": "ArduPilot source: AP_MotorsMulticopter.cpp (motor-output parameters, master; raw file)",
+  "status": "ok",
+  "subsystems": [
+   "avionics and power",
+   "propulsion"
+  ],
+  "read": "2026-12-02",
+  "evidence": "opened https://raw.githubusercontent.com/ArduPilot/ardupilot/master/libraries/AP_Motors/AP_MotorsMulticopter.cpp"
+ },
+ "https://docs.davinci-app.com/pages/modeling/objects/objects.md": {
+  "title": "Davinci documentation: Schema (objects)",
+  "status": "ok",
+  "subsystems": [
+   "build and tools"
+  ],
+  "read": "2026-12-02",
+  "evidence": "opened https://docs.davinci-app.com/pages/modeling/objects/objects.md"
+ },
+ "https://docs.davinci-app.com/pages/admin/usage-and-billing.md": {
+  "title": "Davinci documentation: Usage And Costs",
+  "status": "ok",
+  "subsystems": [
+   "build and tools"
+  ],
+  "read": "2026-12-02",
+  "evidence": "opened https://docs.davinci-app.com/pages/admin/usage-and-billing.md"
+ },
+ "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm": {
+  "title": "three.js r170 add-ons (examples/jsm) on the jsDelivr CDN (directory base used by the Explorer import map)",
+  "status": "not usable: bare directory path returns 404; individual module files are what the page loads",
+  "subsystems": [
+   "build and tools"
+  ],
+  "read": "2026-12-02",
+  "evidence": "opened: HTTP 404 on the bare directory"
+ },
+ "https://docs.davinci-app.com/pages/editor/agent/agent-tools.md": {
+  "title": "Davinci documentation: Agent Tools",
+  "status": "ok",
+  "subsystems": [
+   "build and tools"
+  ],
+  "read": "2026-12-02",
+  "evidence": "opened https://docs.davinci-app.com/pages/editor/agent/agent-tools.md"
+ },
+ "https://uwarg-docs.atlassian.net/wiki/x/GYCCnQ": {
+  "title": "University of Waterloo Aerial Robotics Group (UWARG) documentation, Confluence short link (page title not recoverable)",
+  "status": "not usable: Confluence short link redirects to an empty page",
+  "subsystems": [
+   "flight control",
+   "mission and site"
+  ],
+  "read": "2026-12-02",
+  "evidence": "repo: docs/audits/2026-11-24-T101-reserve-scout.md:112 (empty); redirected to a tinyurl.action page with no title"
+ },
+ "https://raw.githubusercontent.com/ArduPilot/ardupilot/master/libraries/AP_Scripting/AP_Scripting.cpp": {
+  "title": "ArduPilot source: AP_Scripting.cpp (scripting parameters, master)",
+  "status": "ok",
+  "subsystems": [
+   "avionics and power",
+   "flight control"
+  ],
+  "read": "2026-12-02",
+  "evidence": "opened https://raw.githubusercontent.com/ArduPilot/ardupilot/master/libraries/AP_Scripting/AP_Scripting.cpp"
+ },
+ "https://w3.org/1999/xlink": {
+  "title": "W3C: XLink namespace",
+  "status": "ok",
+  "subsystems": [
+   "build and tools"
+  ],
+  "read": "2026-12-02",
+  "evidence": "opened https://w3.org/1999/xlink"
+ },
+ "https://w3.org/2000/svg": {
+  "title": "W3C: SVG namespace",
+  "status": "ok",
+  "subsystems": [
+   "build and tools"
+  ],
+  "read": "2026-12-02",
+  "evidence": "opened https://w3.org/2000/svg"
+ },
+ "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js": {
+  "title": "three.js r170 module build (three.module.js, jsDelivr CDN)",
+  "status": "ok",
+  "subsystems": [
+   "build and tools"
+  ],
+  "read": "2026-12-02",
+  "evidence": "opened https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
+ }
+}

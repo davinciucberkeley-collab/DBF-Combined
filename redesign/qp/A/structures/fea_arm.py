@@ -1,4 +1,4 @@
-"""fea_arm.py - 3-D solid FEA of one concept A arm: hub bridge sleeve, radial web, arm socket, 12x10 CFRP arm, motor cup.
+"""fea_arm.py - 3-D solid FEA of one concept A arm: hub bridge sleeve, radial web, arm socket, 10x8 CFRP arm, motor cup.
 
     python -I redesign/qp/A/structures/fea_arm.py [--level 0|1|2|all] [--cases]
 
@@ -16,6 +16,7 @@ Geometry from cad/amodel/wing.py and common.py (constants read below, not retype
   - motor cup in the motor frame (rotated CANT = 17 deg about the arm axis): plate 33 x 33 x 5 mm (R 6 corners) at 7..12 mm
     from the arm axis, sleeve OD 19.2 / bore 12.0 (the 0.1 mm epoxy gap is not meshed: tied), y -25 .. +3.5 about the station,
     4 holes 2.9 mm on 19 x 16, the two screw-head pockets 5.3 mm in the sleeve wall, the 8 mm rear relief.
+  Cup (variant current, T-115 / D-272): drawn as wing.py draws it, fillets from wing.CUP_FIL, X-mount M3 holes at r 17, X-mount bar load path.
   Not modelled (listed in FEA-ARM.md): phase-lead holes in the socket floor and plate, the lead collar, the hub conduits, fillets (variant current models the collar, the plate lead hole and the D-210 cup fillets and web).
 Bonds (tube in socket, tube in cup) are tied: perfect epoxy bond; the interface tractions are reported against the bond allowable.
 Support: the sleeve bore is fixed (the 12 x 10 bridge tube bonded in it is 30x stiffer than the PETG; the hub also has the tray
@@ -63,14 +64,17 @@ WEB_Y0, WEB_Y1 = (W.HUB_RS - 0.0006) * mm, (W.HUB_ARM_R0 + 0.0006) * mm
 B_R0, B_R1, B_MOUTH = W.HUB_ARM_R0 * mm, W.HUB_ARM_R1 * mm, W.HUB_MOUTH * mm
 B_RI, B_RO = W.HUB_RBI * mm, W.HUB_RB * mm
 TUBE_RO, TUBE_RI = W.ARM_OD / 2 * mm, W.ARM_ID / 2 * mm
+if os.environ.get('T115_ARM_OVERRIDE'):       # T-115 isolation run: 'od,id' in mm (e.g. 12,10) to compare the 12x10 tube with the CAD cup of T-077 p6; the doubler OD follows (+2 mm)
+    TUBE_RO, TUBE_RI = (float(v) / 2 for v in os.environ['T115_ARM_OVERRIDE'].split(','))
 CANT = C.CANT
 PAT_Y, PAT_Z = W.CUP_PAT[0] / 2 * mm, W.CUP_PAT[1] / 2 * mm
 CUP_PL = (-12.0, -7.0)            # plate x range in the motor frame (wing.py: prism X from -0.012, 0.005 thick)
-CUP_HALF, CUP_RC = 16.5, W.CUP_R * mm
+CUP_HALF, CUP_RC = 16.5, W.CUP_R * mm              # CUP_RC: +y cantilever corners (D-272 O7: 9 mm)
+CUP_RC_WEB = W.CUP_R_WEB * mm                      # web -y corners (6 mm)
 CUP_FIL = W.CUP_FIL * mm            # D-210 sleeve-to-plate fillet radius (wing.py)
-COL_L, COL_RO, COL_CAP = 4.5, 7.0, 0.8   # D-198 lead collar y 3.5..8.0 past the station, OD 14, end cap 0.8 mm (wing.py cup.tube / cylinder)
+COL_L, COL_RO, COL_CAP = 4.5, W.CUP_COL_RO * mm, 0.8   # D-198 lead collar y 3.5..8.0 past the station, OD 14, end cap 0.8 mm (wing.py cup.tube / cylinder)
 PH_X, PH_Y_MM, PH_R = (-12.8, -4.3), C.PH_Y * mm, C.PH_HOLE_R * mm   # phase-lead hole along x through plate and sleeve wall (wing.py)
-CUP_SLV = (-25.0, 3.5, 9.6)       # sleeve y range about the station and outer radius (wing.py cup.tube)
+CUP_SLV = (-25.0, 3.5, W.CUP_RO * mm)       # T-115 / D-272: outer radius read from the CAD (7.2 mm; was 9.6 typed, 7.9 in the CAD before T-115); the 12.0 -> 10.2 bore follows TUBE_RO. Earlier: sleeve y range about the station and outer radius (wing.py cup.tube)
 HOLE_R, HEAD_R = 1.45, 2.25       # M2.5 clearance 2.9 mm; ISO 4762 M2.5 head 4.5 mm
 POCKET_R, POCKET_X = 2.65, (-7.2, -3.8)
 RELIEF_R, RELIEF_X = 4.0, (-12.7, -6.4)
@@ -81,7 +85,7 @@ BOX = [11.0, 7.0, 1.6, 10.0]        # box spoke half-depth x, half-width z, wall
 SPK_RO, SPK_RI = 6.8, 5.2           # fix candidate (FEA-ARM.md): hollow spoke OD 13.6 = the boss OD, 1.6 mm wall (4 perimeters)
 X_PROP = 47.0                     # prop mid-plane from the arm axis (arm_cup_checks.py X_PROP, EST)
 CUR_SLV = W.SLV_L * mm            # current hub sleeve covers s 0..24 mm of each tube (wing.py SLV_L)
-CUR_DBL = (W.DBL_S0 * mm, W.DBL_S1 * mm, W.DBL_RO * mm)   # doubler s range and outer radius (14 x 12)
+CUR_DBL = (W.DBL_S0 * mm, W.DBL_S1 * mm, (TUBE_RO + W.DBL_T * mm))   # doubler s range and outer radius (14 x 12)
 CUR_PIN = (W.PIN_S * mm, W.PIN_D / 2 * mm)                # pin hole position and radius
 CUR_HOLE = (W.HOLE_S * mm, W.HOLE_R * mm)                 # phase-lead exit position and radius
 CUR_NJ = CUR_SLV + 2 * TUBE_RO     # tube and doubler judged only from one tube diameter past the clamped sleeve edge (St-Venant;
@@ -256,38 +260,63 @@ def _occ_prism(occ, axis, offset, loop, depth):
     return [e for e in ex if e[0] == 3][0]
 
 
+# T-115 / D-272 (cup FEA study): the cup is drawn as wing.py draws it (web x -12..CUP_WEB_X over y -16.5..+3.5, cantilever x -12..-7 over
+# y +3.5..CUP_Y1, sleeve r CUP_RO, lead collar r 7.0 to CUP_COL_Y1 + 0.8 cap, fillet prisms from wing.py with CUP_FIL), with the X-mount M3
+# pattern (4 holes 3.4 mm at r 17 on the diagonals; the pockets and the centre relief of the old M2.5 pattern are gone in the CAD).
+XB_R, XB_HOLE, XB_NUT = 17.0, 1.7, 2.75       # X-mount hole circle radius, M3 clearance radius (3.4 mm), nyloc nut bearing radius (5.5 mm A/F, EST)
+XB_BAR_W, XB_BAR_L = 7.0, 41.0                # X-mount bars (PRP-006): 7 mm wide, 41 mm overall, on the diagonals (propulsion.py)
+HSC = None                                    # extra fine boxes: list of (x, y_rel_R_M, z, half) mm, set by --hsc
+HSV = 0.0                                     # mesh size in that box, mm (--hsv)
+XW_MM = W.CUP_WEB_X * mm                      # web front face, mm (CAD -7.8)
+CUPW_Y0 = getattr(W, 'CUP_WEB_Y0', -0.0165) * mm   # web -y end (wing.py CUP_WEB_Y0; --web-y0 overrides for trials)
+
+
+def _xbolt_yz():
+    a = [math.radians(45.0 + 90 * k) for k in range(4)]
+    return [(XB_R * math.cos(t), XB_R * math.sin(t)) for t in a]
+
+
 def _cup(occ, gmsh):
-    """The motor cup (motor frame, plate normal x), rotated by CANT about the arm axis: same geometry as the as-drawn variant."""
-    y0, y1, ro = CUP_SLV
-    cs = occ.addCylinder(0, R_M + y0, 0, 0, y1 - y0, 0, ro)
-    pl = occ.addBox(CUP_PL[0], R_M - CUP_HALF, -CUP_HALF, CUP_PL[1] - CUP_PL[0], 2 * CUP_HALF, 2 * CUP_HALF)
-    cup, _ = occ.fuse([(3, cs)], [(3, pl)])
+    """The motor cup (motor frame, plate normal x), rotated by CANT about the arm axis, as wing.py draws it."""
+    rho = W.CUP_FIL
+    xw = XW_MM
+    ro = W.CUP_RO * mm
+    ycol = W.CUP_COL_Y1 * mm
+    cs = occ.addCylinder(0, R_M - 25.0, 0, 0, 28.5, 0, ro)
+    web = occ.addBox(CUP_PL[0], R_M + CUPW_Y0, -CUP_HALF, xw - CUP_PL[0], 3.55 - CUPW_Y0, 2 * CUP_HALF)
+    cant = occ.addBox(CUP_PL[0], R_M + 3.5, -CUP_HALF, CUP_PL[1] - CUP_PL[0], W.CUP_Y1 * mm - 3.5, 2 * CUP_HALF)
+    col = occ.addCylinder(0, R_M + 3.5, 0, 0, ycol - 3.5, 0, COL_RO)
+    cap = occ.addCylinder(0, R_M + ycol, 0, 0, 0.8, 0, COL_RO)
+    wires = []                                 # D-272 review M1: sleeve-to-collar transition loft (wing.cup_step_loft_sections)
+    for ys, loop in W.cup_step_loft_sections():
+        pts = [occ.addPoint(u * 1e3, ys * 1e3 + R_M, v * 1e3) for u, v in loop]
+        wires.append(occ.addWire([occ.addLine(pts[i], pts[(i + 1) % len(pts)]) for i in range(len(pts))]))
+    sf = [e for e in occ.addThruSections(wires, makeSolid=True, makeRuled=True) if e[0] == 3]
+    sf.append((3, occ.addCone(0, R_M + 3.5 - 0.05, 0, 0, W.CUP_STEP_L * mm + 0.05, 0, ro - 0.05, COL_RO)))   # cone ring under the loft (wing.cup_step_cone_profile)
+    cup, _ = occ.fuse([(3, cs)], [(3, web), (3, cant), (3, col), (3, cap)] + sf)
     occ.synchronize()
-    eds = []
+    eds, eds_w = [], []
     for d, e in gmsh.model.getEntities(1):
         bb = gmsh.model.getBoundingBox(d, e)
-        if abs(bb[3] - bb[0] - (CUP_PL[1] - CUP_PL[0])) < 1e-6 and abs(abs(bb[1] - R_M) - CUP_HALF) < 1e-6 and abs(abs(bb[2]) - CUP_HALF) < 1e-6:
-            eds.append(e)
-    if eds:
-        cup = occ.fillet([t for d, t in cup], eds, [CUP_RC], removeVolume=True)
-    # D-198 lead collar and end cap (as wing.py)
-    col = occ.addCylinder(0, R_M + y1, 0, 0, COL_L, 0, COL_RO)
-    cap = occ.addCylinder(0, R_M + y1 + COL_L, 0, 0, COL_CAP, 0, COL_RO)
-    extra = [(3, col), (3, cap)]
-    if CUP_FIL > 0:                                   # D-210 fillets and collar web: the SAME loops wing.py draws (cup_fillet_loops etc.)
-        up, dn, ch, zc = W.cup_fillet_loops()
-        web, wzc = W.cup_web_loop()
-        extra += [_occ_prism(occ, 'Y', -0.0165, up, 0.0200), _occ_prism(occ, 'Y', -0.0165, dn, 0.0200),
-                  _occ_prism(occ, 'Z', -zc, ch, 2 * zc), _occ_prism(occ, 'Y', 0.0035 - 0.00005, web, 0.0053 + 0.00005),
-                  _occ_prism(occ, 'Z', -wzc, W.cup_chord_loop(ys=0.0088), 2 * wzc)]
+        dx = bb[3] - bb[0]
+        if abs(abs(bb[2]) - CUP_HALF) < 1e-6 and abs(bb[5] - bb[2]) < 1e-6 and 4.1 < dx < 5.1 and abs(bb[4] - bb[1]) < 1e-6:
+            if abs(bb[1] - (R_M + CUPW_Y0)) < 1e-6:
+                eds_w.append(e)
+            elif abs(bb[1] - (R_M + W.CUP_Y1 * mm)) < 1e-6:
+                eds.append(e)
+    if eds or eds_w:
+        cup = occ.fillet([t for d, t in cup], eds + eds_w, [CUP_RC] * len(eds) + [CUP_RC_WEB] * len(eds_w), removeVolume=True)   # D-272: 9 mm +y, 6 mm web -y
+    up, dn, ch, zc = W.cup_fillet_loops(xf=xw * 1e-3, ro=W.CUP_RO, rho=rho)
+    ch = W.cup_chord_loop(xf=-0.007, rho=rho)
+    zc = math.sqrt(W.CUP_RO ** 2 - 0.007 ** 2)
+    wl, wzc = W.cup_web_loop(rho=rho)
+    extra = [_occ_prism(occ, 'Y', CUPW_Y0 * 1e-3, up, 0.0035 - CUPW_Y0 * 1e-3), _occ_prism(occ, 'Y', CUPW_Y0 * 1e-3, dn, 0.0035 - CUPW_Y0 * 1e-3), _occ_prism(occ, 'Z', -zc, ch, 2 * zc),
+             _occ_prism(occ, 'Y', 0.0035 - 0.00005, wl, W.CUP_COL_Y1 + 0.0008 - 0.0035 + 0.00005),
+             _occ_prism(occ, 'Z', -wzc, W.cup_chord_loop(ys=W.CUP_COL_Y1 + 0.0008, rho=rho), 2 * wzc)]
     cup, _ = occ.fuse(cup, extra)
-    cuts = [occ.addCylinder(0, R_M + y0 - 1, 0, 0, y1 - y0 + 1 + COL_L, 0, TUBE_RO)]
-    for sy in (1, -1):
-        for sz in (1, -1):
-            cuts.append(occ.addCylinder(CUP_PL[0] - 0.6, R_M + sy * PAT_Y, sz * PAT_Z, 5.6, 0, 0, HOLE_R))
-    for sz in (1, -1):
-        cuts.append(occ.addCylinder(POCKET_X[0], R_M - PAT_Y, sz * PAT_Z, POCKET_X[1] - POCKET_X[0], 0, 0, POCKET_R))
-    cuts.append(occ.addCylinder(RELIEF_X[0], R_M, 0, RELIEF_X[1] - RELIEF_X[0], 0, 0, RELIEF_R))
+    cuts = [occ.addCylinder(0, R_M - 26.0, 0, 0, ycol + 26.0, 0, TUBE_RO)]
+    for yb, zb in _xbolt_yz():
+        cuts.append(occ.addCylinder(CUP_PL[0] - 0.6, R_M + yb, zb, 6.0, 0, 0, XB_HOLE))
     cuts.append(occ.addCylinder(PH_X[0], R_M + PH_Y_MM, 0, PH_X[1] - PH_X[0], 0, 0, PH_R))
     cup, _ = occ.cut(cup, [(3, c) for c in cuts])
     occ.rotate(cup, 0, 0, 0, 0, 1, 0, math.radians(CANT))
@@ -325,6 +354,9 @@ def build_mesh_current(level, path, occ, gmsh):
              (1.1, (-21, 21, R_M - 27, R_M + 18, -21, 21)),                              # cup
              (0.45, (-10, -2, R_M + 1, R_M + 7, -10, 10)),                               # D-210: sleeve end / plate fillet (the old hotspot)
              (0.7, (-11, -2, R_M - 18, R_M + 1, -12, 12))]                               # D-210: sleeve / plate fillets along the arm
+    if HSC and HSV > 0:                                     # --hsc / --hsv: converged-mesh cell at the cup neck hot spot (T-115 / D-272)
+        for cx_, cy_, cz_, hh_ in HSC:
+            boxes.append((HSV / sc, (cx_ - hh_, cx_ + hh_, R_M + cy_ - hh_, R_M + cy_ + hh_, cz_ - hh_, cz_ + hh_)))
     fl = []
     for v0, bx in boxes:
         b = f.add('Box'); f.setNumber(b, 'VIn', v0 * sc); f.setNumber(b, 'VOut', 4.0)
@@ -443,6 +475,16 @@ def rbe3_nodes(X):
     c, s = math.cos(math.radians(-CANT)), math.sin(math.radians(-CANT))
     xl = X[:, 0] * c + X[:, 2] * s; zl = -X[:, 0] * s + X[:, 2] * c; yl = X[:, 1] - R_M      # back to the motor frame
     tol = 0.02
+    if VARIANT == 'current':        # X-mount (PRP-006): two 7 x 41 mm bars on the diagonals bear on the front face; nyloc nuts at the 4 M3 holes behind
+        u = (yl + zl) / math.sqrt(2.0); v = (yl - zl) / math.sqrt(2.0)
+        bar = ((np.abs(v) <= XB_BAR_W / 2) & (np.abs(u) <= XB_BAR_L / 2)) | ((np.abs(u) <= XB_BAR_W / 2) & (np.abs(v) <= XB_BAR_L / 2))
+        front = (np.abs(xl - CUP_PL[0]) < tol) & bar & (np.hypot(yl, zl) > XB_HOLE - 1e-6)
+        rear = np.zeros(len(X), bool)
+        for yb, zb in _xbolt_yz():
+            r = np.hypot(yl - yb, zl - zb)
+            xr = np.where(yl < 3.5, XW_MM, CUP_PL[1])        # rear face: web (CUP_WEB_X) on the sleeve side, cantilever face (-7) beyond y +3.5
+            rear |= (np.abs(xl - xr) < tol) & (r <= XB_NUT + 1e-6) & (r >= XB_HOLE - 1e-6)
+        return np.where(front | rear)[0]
     front = (np.abs(xl - CUP_PL[0]) < tol) & (np.hypot(yl, zl) <= BASE_R)
     rear = np.zeros(len(X), bool)
     for sy in (1, -1):
@@ -822,7 +864,15 @@ if __name__ == '__main__':
     ap.add_argument('--mesh-only', action='store_true', help='build and save the mesh, print its size, stop (no solve)')
     ap.add_argument('--box', default=None, help='hx,hz,wall,core_r in mm')
     ap.add_argument('--tag', default='')
+    ap.add_argument('--hsc', default=None, help='x,y_rel_R_M,z,half mm (several boxes separated by ;): extra fine box at the cup neck hot spot (current variant)')
+    ap.add_argument('--web-y0', type=float, default=None, help='trial: web -y end, mm (CAD value: wing.CUP_WEB_Y0)')
+    ap.add_argument('--hsv', type=float, default=0.0, help='mesh size in the --hsc box, mm (0.12 = converged, T-115)')
     a = ap.parse_args()
+    if a.hsc:
+        HSC = [tuple(float(v) for v in bx.split(',')) for bx in a.hsc.split(';')]
+    HSV = a.hsv
+    if a.web_y0 is not None:
+        CUPW_Y0 = a.web_y0
     levels = [0, 1, 2] if a.level == 'all' else [int(a.level)]
     for lv in levels:
         if a.box:

@@ -33,12 +33,15 @@ t98 = json.load(open(t98p, encoding='utf-8')) if os.path.exists(t98p) else None
 # plots
 dst = os.path.join(HERE, 'assets', 'sims'); os.makedirs(dst, exist_ok=True)
 plots = []
-for sub in ('T097_plots', 'T098_plots'):
+for sub in ('T109_plots', 'T097_plots', 'T098_plots'):      # T109_plots: the current landing basis (D-267, X1)
     d = os.path.join(OUT, sub)
     if os.path.isdir(d):
         for f in sorted(os.listdir(d)):
             if f.lower().endswith(('.png', '.svg')):
-                shutil.copyfile(os.path.join(d, f), os.path.join(dst, f)); plots.append((sub, f))
+                shutil.copyfile(os.path.join(d, f), os.path.join(dst, f))
+                if f.lower().endswith(('-dark.png', '-light.png')):
+                    if f.lower().endswith('-dark.png'): plots.append((sub, f[:-9] + '.png'))      # X1: themed pair, listed once by its base name
+                elif not os.path.exists(os.path.join(d, f[:-4] + '-dark.png')): plots.append((sub, f))   # old single PNG, only when no themed pair exists
 
 LIM = dict(stroke_mm=('<=', 20.0), n_g=('<=', 12.0), tilt_deg=('<=', 3.0), rib_rf=('>=', 1.0))
 def ok(k, v):
@@ -85,6 +88,15 @@ sitl = ''.join([
 ])
 
 def fig(sub, f, alt, cap):
+    """Figure card: border, caption under it. Themed pair (X1): <picture> follows the system theme, and site.js swaps
+    the <img> src when the site's own theme toggle (data-theme on <html>) changes. Falls back to the single PNG."""
+    base = f[:-4]
+    srcpath = '<span class="ds-source">' + e('qp/A/mechanism/out/%s/%s' % (sub, base)) + '-dark|light.png</span>'
+    if os.path.exists(os.path.join(dst, base + '-dark.png')) and os.path.exists(os.path.join(dst, base + '-light.png')):
+        img = ('<picture><source srcset="assets/sims/%s-dark.png" media="(prefers-color-scheme: dark)">'
+               '<img class="themed-plot" src="assets/sims/%s-light.png" data-dark="assets/sims/%s-dark.png" data-light="assets/sims/%s-light.png" '
+               'style="background:transparent" alt="%s" loading="lazy"></picture>') % (base, base, base, base, e(alt))
+        return '<figure class="fea-fig">%s<figcaption>%s %s</figcaption></figure>' % (img, cap, srcpath)
     return '<figure class="fea-fig"><img src="assets/sims/%s" alt="%s" loading="lazy"><figcaption>%s %s</figcaption></figure>' % (
         f, e(alt), cap, '<span class="ds-source">' + e('qp/A/mechanism/out/%s/%s' % (sub, f)) + '</span>')
 
@@ -159,7 +171,9 @@ else:
                'on the current 25 &times; 23 fin-rib tube to pick a landing-pad setting that passes every case. The rib strength ratios above were '
                'computed on the older 14 &times; 12 rib tube that the landing script still assumed; the CAD has used 25 &times; 23 since D-226.</p>')
 
-landplots = ''.join(fig(s, f, 'Landing simulation time history, %s' % f, '<b>Landing, soft foam (30 N).</b> Contact force on each foot over the first 0.6 s. Top: the hard level landing (passes). Bottom: the hard narrow lean with drift, where one foot hits the stop at about 170 N (fails).') for s, f in plots if f.startswith('landing'))
+LAND_CUR = '<b>Landing, current basis (D-267): 1.918 kg, flying CG 26.87 mm, foam plateau 37.5 N, zeta 0.02.</b> Contact force on each foot over the first 0.6 s. Top: hard level landing, stroke 9.8 mm. Bottom: hard narrow lean with drift, stroke 19.8 mm against the 20 mm limit: both pass (all eight foam corners: T109_data/land_t109.txt).'
+landplots = ''.join(fig(s, f, 'Landing simulation time history, %s' % f, LAND_CUR) for s, f in plots if f.startswith('landing_d267'))
+landplots += ''.join(fig(s, f, 'Landing simulation time history, %s' % f, '<b>Record (T-097): soft foam (30 N), 1.881 kg, before D-262.</b> Contact force on each foot over the first 0.6 s. Top: the hard level landing (passes). Bottom: the hard narrow lean with drift, where one foot hits the stop at about 170 N (fails).') for s, f in plots if f.startswith('landing_30N'))
 sitlplots = ''.join(fig(s, f, 'SITL transition time history, %s' % f, '<b>Transition flight, without Lua.</b> Altitude, airspeed, pitch and mean elevon over the first 60 s: pitch-over, cruise, then back-transition to hover. Red dashed lines: 0.60 &times; 15&deg;. The pitch-use line is judged from the start of the transition to the end of cruise (about 26 s); the flat &minus;13&deg; stretch after that is the back-transition, which has no elevon line.') for s, f in plots if f.startswith('sitl'))
 
 landsum = ('<b>Landing passes only inside a narrow foam window</b> (crush force 37.5&ndash;39 N per pad and damping 0.02&ndash;0.05; T-098, below), which the foam bench test decides; a longer-pad fallback widens it. The first rerun (30 N and 45 N foam) failed %d and %d of 10 cases.' % (10 - n30, 10 - n45)) if t98 else ('<b>Landing does not yet pass:</b> on the soft foam (30 N per pad) %d of 10 touchdown cases pass, and on the stiff foam (45 N) %d of 10.' % (n30, n45))

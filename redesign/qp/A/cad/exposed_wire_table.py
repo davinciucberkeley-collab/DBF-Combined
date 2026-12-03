@@ -23,7 +23,7 @@ NAME = {
     "E-HRN-06": ("ESC signal ribbon, ESC to FC", "-"),
     "E-HRN-07": ("Servo lead R, FC pad S5 to servo", "last run from the groove to the servo boot: the servo pocket stays open for the +-20 deg arm sweep (D-199.2 #8)"),
     "E-HRN-08": ("Servo lead L, FC pad S6 to servo", "same as E-HRN-07"),
-    "E-HRN-09": ("RX CRSF / UART lead", "-  (enclosed under the bay cover and the RX hood; D-199.2 #5 counted the notch exit, the D-240 routing has no exposed run)"),
+    "E-HRN-09": ("RX CRSF / UART lead", "-  (enclosed under the bay cover and its aft annex roof (D-272, RX hood deleted); D-199.2 #5 counted the notch exit, the D-240 routing has no exposed run)"),
     "E-HRN-10": ("GPS lead", "leaves the plug inboard through a low bottom-open slot (D-199.2 #7)"),
     "E-HRN-11": ("Airspeed I2C lead, FC to MS4525 board", "-  (cover, window drop and core groove)"),
     "E-HRN-12": ("Battery tail, XT90 female to FC BAT-IN / GND (12 AWG, D-262)", "the XT90 pair must stay outboard of the pack end (field disconnect); the tail lies on the plate and enters the cover through a bottom-open slot (D-199.2 #2)"),

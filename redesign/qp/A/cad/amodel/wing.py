@@ -30,14 +30,32 @@ HUB_SPOKE_D = 0.022                         # radial web depth along x (sleeve t
 HUB_STRUT_S = (-0.017, 0.032)               # strut socket: from 17 mm behind the strut end (web to the bridge sleeve) to 32 mm ahead (30 mm socket)
 PACK_XL_, PACK_ZL_ = PACK_X[1] - 0.0050, 0.009 + 0.0230   # lead exit x and z (= electrical.PACK_XL, PACK_ZL; keep equal)
 CUP_PAT = (0.019, 0.016)                    # T-083: no longer drilled (the X2216 sits on its X-mount PRP-006, bolted at r 17 on the diagonals; see propulsion.py). Was: MN2212 mounting pattern 19 mm (along the arm, y) x 16 mm (z): retailers list 16x19 and 19x25 (getfpv MN2212 V2.0 page, search 2026-11-15; T-Motor drawing: 4-M2.5 on 19 x 16 (read 2026-11-15); cup holes M2.5 clearance 2.9 mm, D-194)
-CUP_R = 0.006                               # plate corner radius (EST)
+CUP_R = 0.006                               # cantilever plate +y corner radius (D-272: O7 9 mm trial reverted with O3; T115_cup_fea.md "mass subtraction")
+CUP_R_WEB = 0.006                           # web -y corner radius (unchanged 6 mm: those corners sit on the 4.2 mm web)
+CUP_COL_RO = 0.0070                         # lead-collar outer radius 7.0 mm (D-272: O3 6.2 mm trial raised the S2 strike peak at the sleeve-to-collar step to util 1.29, reverted; T115_cup_fea.md)
 CUP_Y1 = 0.0225                             # T-083: plate +y edge (was 16.5): lead hole PH_Y 18.0 + 2.4 + 2.1 mm ligament
 CUP_COL_Y1 = PH_Y + 0.0025                  # T-083: lead collar end (was 8.0 = 5.5 + 2.5)
-CUP_RO = 0.0079                             # T-077 p6 (strength check, strike S3 sleeve-hoop row RF 2.37 at 2.6 mm): arm sleeve OD 15.8 mm, wall 1.8 mm (p5: OD 17.2, wall 2.6; T-073 R3fix 2.5), except the screw-head pocket bosses below
-CUP_WEB_X = -0.0078 # T-077 p6: web 4.2 mm (x -12..-7.8) so that it still meets the sleeve crest at -7.9 (0.1 mm overlap); p5: 3.5 mm to -8.5 with the crest at -8.6
+CUP_RO = 0.0079                             # T-077 p6 value KEPT in T-115 / D-272 (arm sleeve OD 15.8 mm; with the 10.2 mm bore the wall is 2.8 mm, was 1.8 round the 12 mm arm). A trial at 7.2 mm (wall 2.1) left the sleeve only 0.2 mm into the plate web and the arm FEA cup stress rose 3.9 -> 25 MPa (PETG limit 20 / 9.5): rejected. Earlier: strength check strike S3 sleeve-hoop row RF 2.37 at 2.6 mm wall, p5: OD 17.2, wall 2.6; T-073 R3fix 2.5
+CUP_WEB_X = -0.0078 # T-077 p6: web 4.2 mm (x -12..-7.8) so that it still meets the sleeve crest at -7.9 (0.1 mm overlap); p5: 3.5 mm to -8.5 with the crest at -8.6 (T-115 keeps it)
 _CUP_WEB_X_P5 = -0.0085                         # T-077 p5 (R3fix): the plate is a 3.5 mm web (x -12..-8.5; T-073 says 3.0 and notes 3.4 mm is needed to reach the sleeve crest at -8.6: 3.5 gives 0.1 mm overlap) over the sleeve side y < +3.5 mm, and keeps the full 5.0 mm (x -12..-7) over the +y 13 mm cantilever (the S2 strike row, T-073 s R3)
 CUP_BOSS_R, CUP_BOSS_X1 = 0.0039, -0.0034   # T-077 p5: local boss round each screw-head pocket (pocket r 2.65 mm + 1.25 mm wall; EST, T-073 'local pocket bosses'), from the web to the pocket floor
-CUP_FIL = 0.001                             # D-210: fillet on the cup's sleeve-to-plate junction (the FEA's S2 / S3 hotspot was the sharp corner)
+CUP_FIL = 0.002                             # D-272 (T-115 cup FEA, T115_cup_fea.md): 1 -> 2 mm; with the real cup geometry the 1 mm fillet fails (F1 1.5 / S2 2.9 utilisation, mesh-converged); 2 mm gives 0.35 / 0.65. D-210: fillet on the sleeve-to-plate junction
+CUP_WEB_Y0 = -0.025                           # D-272 (T115_cup_fea.md): web -y end flush with the sleeve mouth (y -25); it was -16.5, whose sharp web-end inside corner at the sleeve was a singular FEA peak (S3 12.9 -> 33.6 MPa under refinement)
+CUP_STEP_L = 0.0015                          # D-272 review M1: 1.5 mm ruled transition (loft) at y 3.5 from the sleeve-side section (sleeve r CUP_RO + 2 mm fillets to the web face CUP_WEB_X) to the collar-side web section (collar r CUP_COL_RO + 2 mm fillets to the plate face x -7.0). The abrupt change there left a 90 deg re-entrant edge (end face of the sleeve fillet prisms against the collar web fillet) whose FEA peak grew as h^-0.5 (S2 11.0 -> 13.2 MPa at 0.12 -> 0.08 mm, T115_review.md M1, T115_cup_fea.md); the loft (web / fillet region) and a cone ring (r 7.9 -> 7.0, rest of the annulus) turn it into a 31 deg slope
+
+
+def cup_step_loft_sections():
+    """[(y, loop)] for the Y loft of the sleeve-to-collar transition (cup frame, (x, z) loops with equal point counts)."""
+    a, _ = cup_web_loop(xf=CUP_WEB_X, rc=CUP_RO)
+    b, _ = cup_web_loop(xf=-0.007, rc=CUP_COL_RO)
+    return [(0.0035 - 0.00005, a), (0.0035 + CUP_STEP_L, b)]
+
+
+def cup_step_cone_profile():
+    """(a, r) profile from y 3.5 of the solid cone ring under the loft: sleeve r CUP_RO down to collar r CUP_COL_RO over CUP_STEP_L (revolved about y),
+    so the loft's inner face sits on material (no void between the cone and the collar)."""
+    r_in = CUP_COL_RO - 0.0002
+    return [(-0.00005, r_in), (-0.00005, CUP_RO - 0.00005), (CUP_STEP_L, CUP_COL_RO), (CUP_STEP_L + 0.00005, r_in)]
 
 
 def cup_fillet_loops(xf=-0.007, ro=0.0096, rho=CUP_FIL, ys=0.0035, e=0.00005, n=12):
@@ -61,13 +79,13 @@ def cup_fillet_loops(xf=-0.007, ro=0.0096, rho=CUP_FIL, ys=0.0035, e=0.00005, n=
 
 
 def cup_chord_loop(xf=-0.007, ys=0.0035, rho=CUP_FIL, e=0.00005, n=12):
-    """(x, y) loop of a 1 mm fillet between an end face y = ys (material below, x > xf) and the plate rear face x = xf (extrude along z)."""
+    """(x, y) loop of a CUP_FIL (2 mm) fillet between an end face y = ys (material below, x > xf) and the plate rear face x = xf (extrude along z)."""
     cx = xf + rho
     return [(xf - e, ys - e), (cx, ys - e)] + [(cx + rho * math.cos(-math.pi / 2 - (math.pi / 2) * k / n),
                                                ys + rho + rho * math.sin(-math.pi / 2 - (math.pi / 2) * k / n)) for k in range(n + 1)] + [(xf - e, ys + rho)]
 
 
-def cup_web_loop(xf=-0.007, rc=0.0070, rho=CUP_FIL, e=0.00005, n=12):
+def cup_web_loop(xf=-0.007, rc=CUP_COL_RO, rho=CUP_FIL, e=0.00005, n=12):
     """D-210: (x, z) loop of the web that joins the lead collar (r rc, tangent to the plate face x = xf) to the plate: the cusp between
     them filled, with a fillet of radius rho on each side (the bare tangent line was a knife-edge joint; FEA d210 peak). Extrude along y
     over the collar and its end cap. Returns (loop, z of the web edge at x = xf + rho / 2)."""
@@ -80,7 +98,7 @@ def cup_web_loop(xf=-0.007, rc=0.0070, rho=CUP_FIL, e=0.00005, n=12):
     low = [(x, -z) for x, z in reversed(arc)]
     loop = [(xf - e, cz)] + arc + circ[1:-1] + low + [(xf - e, -cz)]
     return loop, cz - math.sqrt(rho ** 2 - (rho / 2) ** 2)
-ARM_OD, ARM_ID = 0.012, 0.010               # DOC iteration 2: arms 12x10
+ARM_OD, ARM_ID = 0.010, 0.008               # T-115 / D-272 (AM-107): arms 10x8 CF (RMRC stock; was 12x10, DOC iteration 2; the spar stays 12x10, common.SPAR_OD / SPAR_ID)
 BR_OD, BR_ID, BR_X1 = 0.016, 0.014, 0.0515      # D-206: bridge 16x14 (was 12x10): torsion (structures/bridge_torsion_d206.md); cut from the R02 16x14 fin-tube offcut. T-077 p8 (D-226): aft end 54.0 -> 51.5 mm, 0.6 mm ahead of the centre node sleeve bore wall (sleeve flat at x 52.1)
 BR_RO, BR_RI = BR_OD / 2, BR_ID / 2
 BR_Z = -0.002                               # D-206: bridge axis 2 mm below the hub axis, so the 16 mm tube top stays tangent to the tray plate underside (z 6.0)
@@ -559,13 +577,13 @@ def cap_mass_g(side):
     return vol * 1e6 * RHO_PETG
 
 
-# hinge viscous damper (coaxial shear drum on the hinge axis, in the 22 mm gap between the elevon tip and the fin, fluid 12,500 cSt, mu 12.2 Pa s)
+# hinge viscous damper (coaxial shear drum on the hinge axis, in the 22 mm gap between the elevon tip and the fin, fluid 35,000 cSt, mu 34.09 Pa s, D-271)
 DMP_YE = ELEV_Y1 - GAP_Y                    # elevon tip face y
 DMP_R_OUT, DMP_R_BORE, DMP_R_SLV, DMP_T_SLV, DMP_R_PIN, DMP_R_PIN_I = 0.00635, 0.00555, 0.00500, 0.0005, 0.00445, 0.0032
 DMP_FLANGE = (DMP_YE, DMP_YE + 0.0010)      # rotor flange disc bonded on the elevon tip face
 DMP_SLV = (DMP_YE + 0.0010, DMP_YE + 0.0180)    # rotor sleeve 17 mm
 DMP_H0, DMP_H1 = DMP_YE + 0.0012, DMP_YE + 0.0195   # housing tube y range; fin-side end disc is the last 0.8 mm
-DMP_MU = 12.2                               # Pa s: 12,500 cSt x 0.974 (Dow PMX-200 / Clearco PSF-12500 data sheets, read 2026-11-15)
+DMP_MU = 34.09                              # Pa s: D-271 (T-114, conductor final): fluid 35,000 cSt (a stock RC diff-oil grade) in place of 12,500 cSt (mu 12.2 Pa s = 12,500 cSt x 0.974, Dow PMX-200 / Clearco PSF data sheets, read 2026-11-15): 35,000 x 0.974e-3 = 34.09 Pa s, DMP_C x2.8 (c proportional to viscosity, EST). x4 (50,000 cSt) passed flutter but failed the servo torque factor; x2.8 passes both (mechanism/out/T114_data/flutter_d28full_t114.md)
 DMP_GAP = DMP_R_BORE - (DMP_R_SLV + DMP_T_SLV / 2)
 DMP_L_ACT = 0.0160                          # sleeve length inside both gaps (overlap with the pin and bore)
 DMP_STATOR_G = round(((math.pi * (DMP_R_OUT ** 2 - DMP_R_BORE ** 2) * (DMP_H1 - DMP_H0) + math.pi * DMP_R_OUT ** 2 * 0.0008 + math.pi * (DMP_R_PIN ** 2 - DMP_R_PIN_I ** 2) * 0.0165) * 1e6 * RHO_PETG)
@@ -619,14 +637,14 @@ HUB_PAD = ((HUB_X1 - 0.0012, -(PADN_Y[0] - 0.0002), 0.003), (HUB_X1, PADN_Y[0] -
 # ------------------------------------------------------------------ D-202 hub (CGE-001), continuous arm tubes (CGE-002-A/B), doublers (CGE-009), pins (CGE-010)
 # All from qp/A/structures/fea_hub.py GEO (the FEA that decided D-202) unless marked. Tube frame: origin on the tube axis at the hub plane (x = TUBE_X[T]), local Y = u (tube axis, +s
 # toward UR for tube A, toward LR for tube B), local Z = t = x_hat cross u (tangential face), local X = world x.
-TUBE_RO, TUBE_RI = ARM_OD / 2, ARM_ID / 2   # 12 x 10 carbon tube
+TUBE_RO, TUBE_RI = ARM_OD / 2, ARM_ID / 2   # 10 x 8 carbon tube (T-115 / D-272)
 TUBE_HL = R_M                               # tube half length: from the hub axis to the motor cup end (DOC radius 0.2762): each tube is 2 x R_M = 0.5524 m (CALC)
 SLV_L = 0.032                               # D-222 P2 (T-077 p3): sleeve length L 24 -> 32 mm, s = -32..+32 mm (landing-demand root-cause audit, sleeve bond; was FEA L_SLV 24)
 SLV_WALL = 0.0015                           # sleeve wall 1.5 mm (FEA SLV_W of the it3 / pins runs)
-DBL_T = 0.001                               # doubler wall (14 x 12 carbon tube over the 12 mm tube)
-DBL_RO, DBL_RI = TUBE_RO + DBL_T, TUBE_RO + 0.0001   # doubler 14 mm OD; bore 12.2 mm: 0.1 mm epoxy gap round the 12 mm tube (as the cup sleeve, D-198: no coincident cylinder faces)
+DBL_T = 0.001                               # doubler wall (T-115: 12 x 10 carbon tube, R08 stock, over the 10 mm tube; was 14 x 12 over 12)
+DBL_RO, DBL_RI = TUBE_RO + DBL_T, TUBE_RO + 0.0001   # doubler 12 mm OD (T-115); bore 10.2 mm drawn: 0.1 mm epoxy gap round the 10 mm tube (the 12x10 stock ID is 10.0 nominal, vendor tolerance "-": the doubler ID is sanded / honed to about 10.2 mm to slide on the 10 mm arm, wall 1.0 -> about 0.9 mm (EST), stop at 0.85 mm; stock ID and arm OD measured on arrival, build step B0g1; D-272 review M4. The doubler sits inside the hub sleeve, whose stresses are fea_hub.py's; fea_arm.py does not judge it) (as the cup sleeve, D-198: no coincident cylinder faces)
 DBL_S0, DBL_S1 = 0.011, 0.032 + 0.015       # doubler s range per side: from 11 mm to 15 mm (DBL_STAG) past the sleeve end (D-222 P1; was FEA 11..25)
-SLV_R = TUBE_RO + DBL_T + 0.001               # D-220 / D-221 s7.1.1 (T-077 p3): machined 6061 octagonal sleeve, APOTHEM 8.0 mm (16 mm across flats = 14 mm doubler OD + 2 x 1.0 mm minimum wall at the flats; circumradius 8.66 mm); flats face +-x and +-t; bore = tube OD for |s| < 11, doubler OD for 11..32
+SLV_R = TUBE_RO + DBL_T + 0.001               # T-115 / D-272: apothem 7.0 mm (14 mm across flats = 12 mm doubler OD + 2 x 1.0 mm minimum wall at the flats, the same D-220 rule; was 8.0 / 16 mm with the 14 mm doubler). Earlier note: D-220 / D-221 s7.1.1 (T-077 p3): machined 6061 octagonal sleeve, flats face +-x and +-t; bore = tube OD for |s| < 11, doubler OD for 11..32
 HUB_FIL, HUB_FIL_A = 1.0, 0.9               # mm: internal corner radius at the sleeve B / sleeve A to block junction. T-080 s7.1.2 asks R >= the end-mill radius (R 3.0 for a 6 mm cutter, EST): the OpenCASCADE fillet of the octagonal prisms fails above 1.0 mm (B) / 0.9 mm (A) (probe in T077_cad.md Part 3), so the drawn corners need a 2 mm end mill (cutter list "-")
 RHO_AL = 2.70                               # g/cm3, 6061-T6 (T-080 s1, en.wikipedia.org/wiki/6061_aluminium_alloy read 2026-11-20; D-220 / D-221)
 MOUTH_CH = 0.0005                           # D-222 P1: sleeve-mouth internal chamfer 0.5 mm x 45 deg (size EST: D-222 gives none; = T-080 s7.1.5 exit chamfer)
@@ -884,7 +902,7 @@ def _tray_solids():
         for xc in TRAY_WN_X:
             cut.append(((xc - TRAY_WN_W / 2, lo - 0.0001, TRAY_WN_Z[0]), (xc + TRAY_WN_W / 2, hi + 0.0001, TRAY_WN_Z[1]), 'end wall window'))
     # lips: two tabs 40 x 2.0 mm per lip
-    for (xa, xb, zh, nm) in ((wx0 - 0.002, wx0, 0.020, 'front'), (wx1, wx1 + 0.002, 0.018, 'rear')):
+    for (xa, xb, zh, nm) in ((wx1, wx1 + 0.002, 0.018, 'rear'),):   # T-115 / D-272 sub-decision A: the front lip tabs are dropped: the pack front (x -53.5) is 0.8 mm behind the strap front legs (inner face -54.3), which wrap the plate front and are the forward stop, and the tabs would sit in the upper hub conduits (|y| <= 20.2, rear face -54.1) and the strap legs (x -55.9..-54.3). Was ((wx0 - 0.002, wx0, 0.020, 'front'), (wx1, wx1 + 0.002, 0.018, 'rear'))
         for sy in (1, -1):
             lo, hi = sorted((sy * 0.007, sy * 0.047))
             add.append(((xa, lo, zt), (xb, hi, zh), 'tray %s lip tab' % nm))
@@ -927,14 +945,21 @@ P('WNG-002', 'Spar, CF tube 12x10 x 0.90 m', 'wing', round(tube_g(0.90, SPAR_OD,
 for pid, nm in (('WNG-003-C', 'centre'), ('WNG-004-R', 'right strut'), ('WNG-004-L', 'left strut'),
                 ('WNG-005-R', 'right rib'), ('WNG-005-L', 'left rib')):
     P(pid, 'Spar plug (%s clamp)' % nm, 'wing', 1.2, 'PETG (printed)')   # QP-4 FIXES 1.65 -> 1.2 g (1.2 mm wall, EST)
-P('WNG-006-R', 'Elevon right', 'wing', 6.7, 'XPS foam + tape')   # 8.5 - 0.73 (foam 4.4 g x 5/30) + 0.26 (10 mm more span); D-193 S5010: aft-section area 410 -> 247 mm2 (CALC) x 0.309 m x 25 kg/m3 = -1.26 g per elevon
-P('WNG-006-L', 'Elevon left', 'wing', 6.7, 'XPS foam + tape')
+# D-271 (T-114, AM-102): elevon skin = 2 plies 1080 glass + 635 epoxy wet layup (the same stock and method as the wing skin WNG-011) on both faces and the nose face, replacing the tape skin, so each
+# elevon is a closed torsion cell (the tape hinge on the upper surface stays). Mass: 1080 cloth 1.45 oz/yd2 = 49.2 g/m2 (BOM T3) x 2 plies, resin about 1:1 by weight (EST) -> 197 g/m2 x wetted area
+# (2 x 61.25 x 310 + 8.6 x 310 mm2 = 0.0407 m2) = 8.0 g, less the tape it replaces (EST 2.3 g) = +5.7 g EST per elevon (mechanism/out/T114_design.md). Horn straps (2 plies 1080 over the rib edges) are undrawn,
+# as the wing rib straps (STRAP_PLY): their mass is inside the 8.0 g skin lump (EST).
+ELEV_SKIN_PLY = 2                            # D-271: plies of 1080 per face
+ELEV_GLASS_DM_G = 5.7                        # D-271 EST: net mass change of the glass skin per elevon
+ELEV_MASS_G = round(6.7 + ELEV_GLASS_DM_G, 1)   # 12.4 g EST
+P('WNG-006-R', 'Elevon right (D-271: 2 plies 1080 glass + epoxy wet-layup skin on both faces and the nose face, a closed torsion cell; tape hinge on the upper surface only; mass 6.7 g foam + tape + 5.7 g EST glass net of the tape)', 'wing', ELEV_MASS_G, 'XPS foam + 1080 glass / epoxy skin')   # 8.5 - 0.73 (foam 4.4 g x 5/30) + 0.26 (10 mm more span); D-193 S5010: aft-section area 410 -> 247 mm2 (CALC) x 0.309 m x 25 kg/m3 = -1.26 g per elevon
+P('WNG-006-L', 'Elevon left (D-271: glass skin as the right elevon)', 'wing', ELEV_MASS_G, 'XPS foam + 1080 glass / epoxy skin')
 for s_ in 'RL':
     P('WNG-007-' + s_, 'Elevon balance (D-187 v2, D-205, T-077 p8 %s): 10.0 g lead strip 20 mm ahead of the hinge (10 x %.2f mm x 106 mm; T-077 p8 flutter re-run) + 2 PETG/CF tabs 0.5 g (caps are separate parts WNG-008)' % (s_, BAL_T * 1e3), 'wing', 10.5, 'lead + PETG/CF')
     for sd in 'UL':      # FIXES2: lens caps with the mechanical stop bosses (mass from the drawn volume, PETG 1.27 g/cm3)
         P('WNG-008-%s%s' % (s_, sd), 'Lens cap + stop bosses (%s, %s skin): wall %.1f mm, >= %.1f mm clearance to the lead at the +-%.0f deg stop' % (s_, 'upper' if sd == 'U' else 'lower', CAP_WALL * 1e3, CAP_CLR * 1e3, ELEV_STOP),
           'wing', round(cap_mass_g(sd), 1), 'PETG (printed)')
-    P('WNG-009-' + s_, 'Hinge damper stator (%s): printed housing + pin, 12,500 cSt silicone fluid, 2 silicone preload strips' % s_, 'wing', DMP_STATOR_G, 'PETG + silicone')
+    P('WNG-009-' + s_, 'Hinge damper stator (%s): printed housing + pin, 35,000 cSt silicone fluid (D-271; preload strips removed)' % s_, 'wing', DMP_STATOR_G, 'PETG + silicone')
     P('WNG-010-' + s_, 'Hinge damper rotor (%s): sleeve + flange bonded on the elevon tip' % s_, 'wing', DMP_ROTOR_G, 'PETG (printed)')
 # fins (allocation 70 g; STRUCTURES iteration 2: 119 g)
 for s in 'RL':
@@ -960,10 +985,10 @@ for s in 'RL':
 # cage (allocation 135; STRUCTURES iteration 2: 122 g)
 P('CGE-001', 'Hub (machined 6061-T6, D-220 / D-221 / D-222: two OCTAGONAL sleeves 16 mm across flats, 1.0 mm wall at the flats, over s +-32 mm of both arm tubes, 38.5 x 20 x 20 mm centre block on the bridge axis to the tray face, 3 mm edge radii, internal radii %.1f / %.1f mm at the junctions (OCC mesh, hub_body.py), 0.5 mm sleeve-mouth and lead-exit chamfers, 2 strut sockets, tray flange; hub pockets T-077 p4: block aft of x +15.5 and the 30 mm bond collar (D-220) turned to a cylinder R %.2f mm about the bridge axis (wall %.2f mm round the 16 mm bore); mass = drawn volume x 2.70 g/cm3)' % (HUB_FIL, HUB_FIL_A, POCKET_R * 1e3, POCKET_R * 1e3 - BR_RO * 1e3), 'cage', round(hub_mass_g(), 1), 'Al 6061-T6 (machined)')
 for t_ in 'AB':
-    P('CGE-002-' + t_, 'Arm tube %s 12x10 x %.4f m, ONE continuous tube from motor cup to motor cup through the hub (D-202; %s)' % (t_, 2 * TUBE_HL, 'UR + LL' if t_ == 'A' else 'LR + UL'), 'cage', round(tube_g(2 * TUBE_HL, ARM_OD, ARM_ID), 1), 'CFRP tube')
+    P('CGE-002-' + t_, 'Arm tube %s 10x8 x %.4f m, ONE continuous tube from motor cup to motor cup through the hub (D-202; %s)' % (t_, 2 * TUBE_HL, 'UR + LL' if t_ == 'A' else 'LR + UL'), 'cage', round(tube_g(2 * TUBE_HL, ARM_OD, ARM_ID), 1), 'CFRP tube')
 for s in ST:
     P('CGE-003-' + s, 'Motor cup (%s; QP-4 FIXES 5 -> 4 g, EST, +0.3 g lead collar and hole D-198)' % s, 'cage', 4.3, 'PETG (printed)')
-    P('CGE-009-' + s, 'Doubler 14x12 x %.0f mm (%s), carbon tube sleeve bonded over the arm tube at s %.0f..%.0f mm 15 mm past the sleeve end, outer 5 mm tapered (D-202, D-222 P1); mass = revolved volume x 1.6 g/cm3 (STRUCTURES CF basis)' % ((DBL_S1 - DBL_S0) * 1e3, s, DBL_S0 * 1e3, DBL_S1 * 1e3), 'cage', round(dbl_volume_m3() * 1e6 * 1.6, 2), 'CFRP tube')
+    P('CGE-009-' + s, 'Doubler 12x10 x %.0f mm (%s), carbon tube sleeve (R08 offcut, T-115) bonded over the arm tube at s %.0f..%.0f mm 15 mm past the sleeve end, outer 5 mm tapered (D-202, D-222 P1); mass = revolved volume x 1.6 g/cm3 (STRUCTURES CF basis)' % ((DBL_S1 - DBL_S0) * 1e3, s, DBL_S0 * 1e3, DBL_S1 * 1e3), 'cage', round(dbl_volume_m3() * 1e6 * 1.6, 2), 'CFRP tube')
     P('CGE-010-' + s, 'Pin 3 mm carbon rod x %.0f mm (%s) through the arm tube and its sleeve at s %+.0f mm (D-202)' % (PIN_L[s] * 1e3, s, STN_S[s] * PIN_S * 1e3), 'cage', round(math.pi / 4 * PIN_D ** 2 * PIN_L[s] * 1600 * 1000, 2), 'CFRP rod')
 P('CGE-010-C', 'Crossing pin 3 mm carbon rod x %.0f mm through both arm tubes and the hub block (D-202)' % ((HUB[0] + BLK_X[1] - PINC_X0) * 1e3), 'cage', round(math.pi / 4 * PIN_D ** 2 * (HUB[0] + BLK_X[1] - PINC_X0) * 1600 * 1000, 2), 'CFRP rod')
 P('CGE-004', 'Bridge 16x14 (D-206, torsion; axis z -2 mm; D-202: starts 15 mm aft of the hub axis, bored into the boss)', 'cage', round(tube_g(BR_X1 - BR_X0, BR_OD, BR_ID), 1), 'CFRP tube')
@@ -1328,10 +1353,10 @@ def build_cage(ctx):
         tube.cut(_tube_cyl('Z', (0.0, hs, 0.0), z0, z1, HOLE_R), None, 'phase-lead exit hole 4.8 mm through the tube wall (D-202)')
         db = ctx.part('CGE-009-' + st, at=(TUBE_X[T], 0.0, 0.0), rotate=('X', TUBE_PHI[T]), rgb=(0.15, 0.15, 0.15))
         ys0 = DBL_S0 if sg > 0 else -DBL_S1
-        db.revolve('Y', (0.0, ys0, 0.0), dbl_profile(sg), name='doubler 14x12 CF tube, s %.0f..%.0f mm, outer end tapered over %.0f mm (D-222 P1: staggered %.0f mm past the sleeve end)' % (DBL_S0 * 1e3, DBL_S1 * 1e3, DBL_TAPER * 1e3, DBL_STAG * 1e3))
-        z0, z1 = sorted((sig * 0.0050, sig * 0.0075))
+        db.revolve('Y', (0.0, ys0, 0.0), dbl_profile(sg), name='doubler 12x10 CF tube, s %.0f..%.0f mm, outer end tapered over %.0f mm (D-222 P1: staggered %.0f mm past the sleeve end)' % (DBL_S0 * 1e3, DBL_S1 * 1e3, DBL_TAPER * 1e3, DBL_STAG * 1e3))
+        z0, z1 = sorted((sig * 0.0040, sig * 0.0075))       # D-272: starts 1.1 mm inside the 5.1 mm doubler bore (from 5.0: with the 10 mm arm the flat hole floor left a doubler sliver across the hole at |x| > 1.0, which clipped the phase strands by 0.4-0.5 mm; same rule as the tube 3.5 and the sleeve T-099 F-2b)
         db.cut(_tube_cyl('Z', (0.0, hs, 0.0), z0, z1, HOLE_R), None, 'phase-lead exit hole 4.8 mm through the doubler (D-202)')
-        z0, z1 = sorted((sig * 0.0060, sig * 0.0095))       # T-099 F-2b (D-247): the hole starts 1.0 mm inside the 7.0 mm bore radius (was 6.9 mm: a flat hole floor 0.1 mm inside a curved bore left a sickle of hub, 0.3-0.4 mm thick at the hole edges, across the lead)
+        z0, z1 = sorted((sig * 0.0050, sig * 0.0095))       # D-272: 1.0 mm inside the 6.0 mm bore radius of the 12 mm doubler (was 0.0060 for the 7.0 mm bore: a flat floor at the bore radius left a hub sickle that clipped E-HRN-02..05 by 0.65 mm in collide_glb_a). T-099 F-2b (D-247): the hole starts 1.0 mm inside the 7.0 mm bore radius (was 6.9 mm: a flat hole floor 0.1 mm inside a curved bore left a sickle of hub, 0.3-0.4 mm thick at the hole edges, across the lead)
         ctx.components['CGE-001'].cut(_tube_cyl('Z', (0.0, hs, 0.0), z0, z1, HOLE_R), tube.matrix(), 'phase-lead exit hole 4.8 mm through the sleeve (D-202)')
         hz0 = sig * (SLV_R - HOLE_CH) if sig > 0 else -(SLV_R + 0.001)       # D-221 s7.1.5: 0.5 mm x 45 deg chamfer on the exit where it meets the flat
         hprof = ([(0.0, 0.0), (0.0, HOLE_R), (HOLE_CH, HOLE_R + HOLE_CH), (HOLE_CH + 0.001, HOLE_R + HOLE_CH), (HOLE_CH + 0.001, 0.0)] if sig > 0 else
@@ -1342,26 +1367,28 @@ def build_cage(ctx):
                  [(0.0, 0.0), (0.0, DBL_RO + MOUTH_CH), (0.001, DBL_RO + MOUTH_CH), (0.001 + MOUTH_CH, DBL_RO), (0.001 + MOUTH_CH, 0.0)])
         ctx.components['CGE-001'].cut(fk.Shape('revolve', 'sleeve mouth internal chamfer 0.5 x 45 deg (D-222 P1)', axis='Y', center=(0.0, mz0, 0.0), profile=mprof), tube.matrix(), 'mouth chamfer')
         cup = ctx.part('CGE-003-' + st, at=station(st), rotate=mrot(st), rgb=(0.9, 0.9, 0.9))
-        cup.prism('X', -0.012, [_rrect_part(-0.0165, 0.00355, 0.0165, CUP_R, True, False)], 0.012 + CUP_WEB_X, name='cup plate web 4.2 mm over the sleeve side y -16.5..+3.5 (T-077 p6: reaches the sleeve crest at -7.9 with 0.1 mm overlap; p5 3.5 mm)')
+        cup.prism('X', -0.012, [_rrect_part(CUP_WEB_Y0, 0.00355, 0.0165, CUP_R_WEB, True, False)], 0.012 + CUP_WEB_X, name='cup plate web 4.2 mm over the sleeve side y -25..+3.5 (D-272: to the sleeve mouth; T-077 p6: reaches the sleeve crest at -7.9 with 0.1 mm overlap; T-077 p6 4.2 mm; p5 3.5 mm)')
         cup.prism('X', -0.012, [_rrect_part(0.0035, CUP_Y1, 0.0165, CUP_R, False, True)], 0.005, name='cup plate cantilever 5.0 mm over +y 3.5..22.5 (T-073 R3fix: the strike S2 row; T-083: +6 mm for the X2216 lead hole at y 18)')
-        cup.tube('Y', (0.0, -0.025, 0.0), 0.0285, CUP_RO, ARM_OD / 2 + 0.0001, name='cup arm sleeve OD 15.8 mm, wall 1.8 mm (T-077 p6; p5 OD 17.2, T-073 R3fix 2.5; bore 12.2 mm: 0.1 mm epoxy gap round the 12 mm arm, D-198: no coincident cylinder faces)')
+        cup.tube('Y', (0.0, -0.025, 0.0), 0.0285, CUP_RO, ARM_OD / 2 + 0.0001, name='cup arm sleeve OD 15.8 mm, wall 2.8 mm (T-115: bore 10.2 mm, 0.1 mm epoxy gap round the 10 mm arm; wall was 1.8 round the 12 mm arm; D-198: no coincident cylinder faces)')
         # T-083: the MN2212 screw-head pocket bosses are gone (no motor screws behind the plate)
         f_up, f_dn, f_ch, f_zc = cup_fillet_loops(xf=CUP_WEB_X, ro=CUP_RO)
         f_ch = cup_chord_loop(xf=-0.007)
         f_zc = math.sqrt(CUP_RO ** 2 - 0.007 ** 2)
-        cup.prism('Y', -0.0165, [f_up], 0.0200, name='cup fillet 1 mm, sleeve to plate along the arm (+z side, D-210)')
-        cup.prism('Y', -0.0165, [f_dn], 0.0200, name='cup fillet 1 mm, sleeve to plate along the arm (-z side, D-210)')
-        cup.prism('Z', -f_zc, [f_ch], 2 * f_zc, name='cup fillet 1 mm where the sleeve end meets the plate (D-210)')
+        cup.prism('Y', CUP_WEB_Y0, [f_up], 0.0035 - CUP_WEB_Y0, name='cup fillet 2 mm, sleeve to plate along the arm (+z side, D-210, D-272)')
+        cup.prism('Y', CUP_WEB_Y0, [f_dn], 0.0035 - CUP_WEB_Y0, name='cup fillet 2 mm, sleeve to plate along the arm (-z side, D-210, D-272)')
+        cup.prism('Z', -f_zc, [f_ch], 2 * f_zc, name='cup fillet 2 mm where the sleeve end meets the plate (D-210, D-272)')
         w_loop, w_zc = cup_web_loop()
-        cup.prism('Y', 0.0035 - 0.00005, [w_loop], CUP_COL_Y1 + 0.0008 - 0.0035 + 0.00005, name='collar-to-plate web with 1 mm fillets (D-210: the collar only touched the plate along a line; T-083: to the longer collar)')
-        cup.prism('Z', -w_zc, [cup_chord_loop(ys=CUP_COL_Y1 + 0.0008)], 2 * w_zc, name='cup fillet 1 mm where the web and collar cap end on the plate (D-210)')
+        cup.prism('Y', 0.0035 - 0.00005, [w_loop], CUP_COL_Y1 + 0.0008 - 0.0035 + 0.00005, name='collar-to-plate web with 2 mm fillets (D-272; D-210: the collar only touched the plate along a line; T-083: to the longer collar)')
+        cup.prism('Z', -w_zc, [cup_chord_loop(ys=CUP_COL_Y1 + 0.0008)], 2 * w_zc, name='cup fillet 2 mm where the web and collar cap end on the plate (D-210, D-272)')
         for k_ in range(4):                          # T-083: X-mount bolt holes, r 17 on the diagonals (M3 clearance 3.4 mm, ISO 273 medium)
             a_ = math.radians(45.0 + 90 * k_)
             cup.cut_cylinder('X', (-0.0126, 0.017 * math.cos(a_), 0.017 * math.sin(a_)), 0.0060, 0.0017, name='X-mount bolt hole M3 clearance 3.4 mm (T-083)')
         # D-198: phase-lead conduit. Lead hole through the plate and sleeve wall into a collar bore (the 4 mm bend stays inside), the lead
         # then runs inside the arm bore. The old open slot at z 10.5..17.5 (leads outside the arm) is dropped.
-        cup.tube('Y', (0.0, 0.0035, 0.0), CUP_COL_Y1 - 0.0035, 0.0070, ARM_OD / 2 + 0.0001, name='lead collar (D-198, 1.0 mm wall; T-083: to y 20.5 for the lead hole at y 18)')
-        cup.cylinder('Y', (0.0, CUP_COL_Y1, 0.0), 0.0008, 0.0070, name='lead collar end cap (D-198, 0.8 mm)')
+        cup.tube('Y', (0.0, 0.0035, 0.0), CUP_COL_Y1 - 0.0035, CUP_COL_RO, ARM_OD / 2 + 0.0001, name='lead collar (D-198, 1.9 mm wall since T-115; D-272 O3 1.0 mm trial reverted: bore 10.2 for the 10 mm arm; T-083: to y 20.5 for the lead hole at y 18)')
+        cup.cylinder('Y', (0.0, CUP_COL_Y1, 0.0), 0.0008, CUP_COL_RO, name='lead collar end cap (D-198, 0.8 mm)')
+        cup.loft('Y', cup_step_loft_sections(), name='sleeve-to-collar transition 1.5 mm (D-272 review M1)')
+        cup.revolve('Y', (0.0, 0.0035, 0.0), cup_step_cone_profile(), name='sleeve-to-collar cone 1.5 mm, r 7.9 -> 7.0 (D-272 review M1)')
         cup.cut_cylinder('X', (-0.0128, PH_Y, 0.0), 0.0085, PH_HOLE_R, name='phase-lead hole 4.8 mm (D-198)')
         ctx.seat('CGE-003-' + st, 'CGE-002-' + T, 'arm tube end in the cup sleeve')
         ctx.seat('CGE-001', 'CGE-009-' + st, 'doubler bore in the sleeve (14 mm over s 11..24)')
