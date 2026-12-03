@@ -1,7 +1,7 @@
 {
  "bibliography": {
-  "at": "2026-12-03 05:35",
-  "hash": "0e7aa7639d7dea70",
+  "at": "2026-12-03 09:27",
+  "hash": "3db7ad878551f77f",
   "how": "built 4 s"
  },
  "build_guide": {
@@ -20,19 +20,19 @@
   "how": "built 400 s"
  },
  "explorer": {
-  "at": "2026-12-03 05:36",
-  "hash": "a16ea07b9455d541",
+  "at": "2026-12-03 07:38",
+  "hash": "add1d8770a21a0e6",
   "how": "built 45 s"
  },
  "film": {
-  "at": "2026-12-02 04:50",
-  "hash": "6f1bfe8c74a88e8b",
-  "how": "accepted (built by hand)"
+  "at": "2026-12-03 09:27",
+  "hash": "78b6c3249a37df02",
+  "how": "built 6468 s"
  },
  "ga_sheet": {
-  "at": "2026-12-03 05:33",
-  "hash": "410d01d78b3003be",
-  "how": "built 323 s"
+  "at": "2026-12-03 07:37",
+  "hash": "6e113fe9cee03e56",
+  "how": "built 308 s"
  },
  "gate_build": {
   "at": "2026-12-03 05:00",
@@ -55,9 +55,9 @@
   "how": "built 354 s"
  },
  "proofs": {
-  "at": "2026-12-03 05:20",
-  "hash": "268a1c8a41d322c7",
-  "how": "built 6 s"
+  "at": "2026-12-03 07:32",
+  "hash": "56375acca2a24e0c",
+  "how": "built 3 s"
  },
  "replays": {
   "at": "2026-12-03 05:34",
@@ -70,8 +70,8 @@
   "how": "accepted (built by hand)"
  },
  "status": {
-  "at": "2026-12-03 05:35",
-  "hash": "8db9fe3e1a4eb1ec",
+  "at": "2026-12-03 07:37",
+  "hash": "dd6fd922ff059527",
   "how": "built 0 s"
  },
  "step": {
@@ -80,9 +80,9 @@
   "how": "built 148 s"
  },
  "viewer_data": {
-  "at": "2026-12-03 05:20",
-  "hash": "f4f7603a146eca9f",
-  "how": "built 15 s"
+  "at": "2026-12-03 07:32",
+  "hash": "6dfeff47948e9a95",
+  "how": "built 14 s"
  },
  "wire_table": {
   "at": "2026-12-03 05:20",

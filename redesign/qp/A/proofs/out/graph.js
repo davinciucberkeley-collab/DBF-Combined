@@ -2,7 +2,7 @@
 window.PROOF_GRAPH = {
  "schema": "proofs/1",
  "meta": {
-  "generated": "2026-12-03 11:29 UTC",
+  "generated": "2026-12-03 13:43 UTC",
   "dataset": "concept-a",
   "ok": true,
   "errors": [],
@@ -6639,7 +6639,7 @@ window.PROOF_GRAPH = {
    "value": 1.414,
    "defined_in": "redesign/qp/A/proofs/claims.a2_struct.json",
    "reasons": [
-    "uses P:linkage.servo_speed_margin_r2, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: AR-005: loaded elevon rate (191.6 deg/s, 6.0 V pair, stall 0.333 N m, 0.13 s / 60 deg, linear torque-speed line, end-point load 0.151 N m + preload + damper 0.0392 N m with the 50,000 cSt fluid, D-271; was 231 deg/s, 1.52 with the 12,500 cSt damper) over the 152 deg/s needed for +-11 deg at the 2.2 Hz crossover (EST); the 8 V EST stall case (1.61) is not used (8 V speed unpublished))"
+    "uses P:linkage.servo_speed_margin_r2, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: AR-005: loaded elevon rate (191.6 deg/s, 6.0 V pair, stall 0.333 N m, 0.13 s / 60 deg, linear torque-speed line, end-point load 0.151 N m + preload + damper torque from wing.DMP_C (35,000 cSt, x2.8, D-271 / D-272 review M3); was 231 deg/s, 1.52 with the 12,500 cSt damper) over the 152 deg/s needed for +-11 deg at the 2.2 Hz crossover (EST); the 8 V EST stall case (1.61) is not used (8 V speed unpublished))"
    ],
    "status": "UNVERIFIED",
    "margin": 0.4139999999999999,
@@ -10872,9 +10872,9 @@ window.PROOF_GRAPH = {
    "value": 1.414,
    "unit": "-",
    "source": "SRC-A-LINKLOADS",
-   "note": "AR-005: loaded elevon rate (191.6 deg/s, 6.0 V pair, stall 0.333 N m, 0.13 s / 60 deg, linear torque-speed line, end-point load 0.151 N m + preload + damper 0.0392 N m with the 50,000 cSt fluid, D-271; was 231 deg/s, 1.52 with the 12,500 cSt damper) over the 152 deg/s needed for +-11 deg at the 2.2 Hz crossover (EST); the 8 V EST stall case (1.61) is not used (8 V speed unpublished)",
+   "note": "AR-005: loaded elevon rate (191.6 deg/s, 6.0 V pair, stall 0.333 N m, 0.13 s / 60 deg, linear torque-speed line, end-point load 0.151 N m + preload + damper torque from wing.DMP_C (35,000 cSt, x2.8, D-271 / D-272 review M3); was 231 deg/s, 1.52 with the 12,500 cSt damper) over the 152 deg/s needed for +-11 deg at the 2.2 Hz crossover (EST); the 8 V EST stall case (1.61) is not used (8 V speed unpublished)",
    "reasons": [
-    "marked UNVERIFIED in redesign/qp/A/params-A.json: AR-005: loaded elevon rate (191.6 deg/s, 6.0 V pair, stall 0.333 N m, 0.13 s / 60 deg, linear torque-speed line, end-point load 0.151 N m + preload + damper 0.0392 N m with the 50,000 cSt fluid, D-271; was 231 deg/s, 1.52 with the 12,500 cSt damper) over the 152 deg/s needed for +-11 deg at the 2.2 Hz crossover (EST); the 8 V EST stall case (1.61) is not used (8 V speed unpublished)"
+    "marked UNVERIFIED in redesign/qp/A/params-A.json: AR-005: loaded elevon rate (191.6 deg/s, 6.0 V pair, stall 0.333 N m, 0.13 s / 60 deg, linear torque-speed line, end-point load 0.151 N m + preload + damper torque from wing.DMP_C (35,000 cSt, x2.8, D-271 / D-272 review M3); was 231 deg/s, 1.52 with the 12,500 cSt damper) over the 152 deg/s needed for +-11 deg at the 2.2 Hz crossover (EST); the 8 V EST stall case (1.61) is not used (8 V speed unpublished)"
    ],
    "status": "UNVERIFIED",
    "importance": 1

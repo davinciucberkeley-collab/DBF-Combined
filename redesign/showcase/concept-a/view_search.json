@@ -17,12 +17,12 @@
    -40,
    -22
   ],
-  "vis_start": 0.892,
+  "vis_start": 0.919,
   "chosen": [
    -40,
    -22
   ],
-  "vis": 0.892,
+  "vis": 0.919,
   "kept": true
  },
  "A2": {
@@ -69,13 +69,13 @@
    38,
    30
   ],
-  "vis_start": 0.763,
+  "vis_start": 0.892,
   "chosen": [
-   30,
-   70
+   38,
+   30
   ],
-  "vis": 1.0,
-  "kept": false
+  "vis": 0.892,
+  "kept": true
  },
  "B2b3": {
   "start": [
@@ -95,7 +95,7 @@
    38,
    30
   ],
-  "vis_start": 0.351,
+  "vis_start": 0.486,
   "chosen": [
    90,
    -45
@@ -108,7 +108,7 @@
    38,
    30
   ],
-  "vis_start": 0.622,
+  "vis_start": 0.676,
   "chosen": [
    120,
    12
@@ -121,10 +121,10 @@
    38,
    30
   ],
-  "vis_start": 0.474,
+  "vis_start": 0.553,
   "chosen": [
    120,
-   12
+   30
   ],
   "vis": 1.0,
   "kept": false
@@ -368,13 +368,13 @@
    140,
    38
   ],
-  "vis_start": 0.75,
+  "vis_start": 0.921,
   "chosen": [
-   -180,
-   30
+   140,
+   38
   ],
-  "vis": 1.0,
-  "kept": false
+  "vis": 0.921,
+  "kept": true
  },
  "D4": {
   "start": [
@@ -446,7 +446,7 @@
    38,
    30
   ],
-  "vis_start": 0.432,
+  "vis_start": 0.83,
   "chosen": [
    -180,
    50
@@ -472,7 +472,7 @@
    38,
    30
   ],
-  "vis_start": 0.282,
+  "vis_start": 0.486,
   "chosen": [
    60,
    30
@@ -485,12 +485,12 @@
    38,
    30
   ],
-  "vis_start": 1.0,
+  "vis_start": 0.946,
   "chosen": [
    38,
    30
   ],
-  "vis": 1.0,
+  "vis": 0.946,
   "kept": true
  },
  "E3g": {
@@ -511,12 +511,12 @@
    38,
    30
   ],
-  "vis_start": 0.211,
+  "vis_start": 0.632,
   "chosen": [
-   60,
-   12
+   0,
+   50
   ],
-  "vis": 0.921,
+  "vis": 0.868,
   "kept": false
  },
  "E3d": {
@@ -526,8 +526,8 @@
   ],
   "vis_start": 0.405,
   "chosen": [
-   30,
-   70
+   0,
+   50
   ],
   "vis": 0.973,
   "kept": false
@@ -537,23 +537,23 @@
    38,
    30
   ],
-  "vis_start": 0.541,
+  "vis_start": 0.946,
   "chosen": [
-   30,
-   70
+   38,
+   30
   ],
-  "vis": 1.0,
-  "kept": false
+  "vis": 0.946,
+  "kept": true
  },
  "E3h": {
   "start": [
    38,
    30
   ],
-  "vis_start": 0.622,
+  "vis_start": 0.541,
   "chosen": [
-   30,
-   70
+   60,
+   50
   ],
   "vis": 1.0,
   "kept": false
@@ -563,25 +563,25 @@
    38,
    30
   ],
-  "vis_start": 0.25,
+  "vis_start": 0.875,
   "chosen": [
-   30,
-   70
+   38,
+   30
   ],
-  "vis": 1.0,
-  "kept": false
+  "vis": 0.875,
+  "kept": true
  },
  "E4": {
   "start": [
    38,
    30
   ],
-  "vis_start": 0.891,
+  "vis_start": 0.957,
   "chosen": [
    38,
    30
   ],
-  "vis": 0.891,
+  "vis": 0.957,
   "kept": true
  },
  "E4a": {
@@ -602,12 +602,12 @@
    38,
    30
   ],
-  "vis_start": 0.526,
+  "vis_start": 0.514,
   "chosen": [
-   90,
+   60,
    70
   ],
-  "vis": 1.0,
+  "vis": 0.919,
   "kept": false
  },
  "E5": {
@@ -617,10 +617,10 @@
   ],
   "vis_start": 0.625,
   "chosen": [
-   90,
+   30,
    70
   ],
-  "vis": 0.9,
+  "vis": 0.75,
   "kept": false
  },
  "E6a": {
@@ -628,36 +628,36 @@
    38,
    30
   ],
-  "vis_start": 0.73,
+  "vis_start": 0.973,
   "chosen": [
-   60,
-   70
+   38,
+   30
   ],
-  "vis": 1.0,
-  "kept": false
+  "vis": 0.973,
+  "kept": true
  },
  "E6": {
   "start": [
    38,
    30
   ],
-  "vis_start": 0.811,
+  "vis_start": 0.973,
   "chosen": [
-   60,
-   70
+   38,
+   30
   ],
-  "vis": 1.0,
-  "kept": false
+  "vis": 0.973,
+  "kept": true
  },
  "E7": {
   "start": [
    38,
    30
   ],
-  "vis_start": 0.795,
+  "vis_start": 0.514,
   "chosen": [
    60,
-   70
+   50
   ],
   "vis": 1.0,
   "kept": false

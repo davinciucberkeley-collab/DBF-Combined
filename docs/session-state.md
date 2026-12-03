@@ -14,7 +14,7 @@ the ledger and the spec are.
 
 ## CHECKPOINT — 2026-12-03 (AM-107 E2 done, AM-109 cup FEA checked, AM-110 sims run, AM-108 film next; supersedes the checkpoints below)
 - Done: D-272 E2 + review M1-M4 fixes; 3-D gates PASS (collide_a, a_assembly 77/134, collide_glb_a) after the I2C corner relief and the E7 text fix; run_all fails 0 (STALL-PRED 17.99, VIB-FC 29.56); full sim round AR-020 (mechanism/out/D272_sims/REPORT.md): flight config (pack aft stop, CG 27.76) passes everything, forward pack fails (aft stop only, TEST-PLAN-O4B.md).
-- Ledger: T-114 / T-115 / T-116 READY FOR REVIEW (a fresh reviewer must check them before VERIFIED COMPLETE); T-113 BLOCKED (DaVinci server); T-111 film.
+- Ledger: fresh review (redesign/qp/A/mechanism/out/T114-116_review.md): T-115 and T-116 VERIFIED COMPLETE; T-114 BLOCKED (allowables EST until coupons TP-16/17 after Jacobs reopens); T-113 BLOCKED (DaVinci server); T-111 film. Commit 3310868a is local: push denied to Dalcouffe1 (403), Dillon to push.
 - Next action: commit + push redesign/v1 (as Dillon, no session-log), then `python -I tools/refresh.py --only film` (AM-108), frame-grab check, commit + push; fresh reviewer on T-114..T-116.
 - Open for Dillon (vetoable): pack moved 8 mm not 10 (10 hits the hub conduits); Sorbothane 30 duro, 4 inclined strips, not 50 duro on an X carrier. Explorer landing replays still on the T-098 1.881 kg basis.
 

@@ -19,7 +19,7 @@
   };
   const REPO = EMBED ? EMBED.repo : '../../../';                          // viewer/ -> proofs/ -> redesign/ -> repo root
   const BASE = EMBED ? EMBED.base : '';                // folder of the viewer files, relative to the page that loads them
-  const SOURCES = { redesign: BASE + 'data/graph.js?v=704533bd23', examples: BASE + 'data/graph.js?v=704533bd23' };
+  const SOURCES = { redesign: BASE + 'data/graph.js?v=7dfc37acd6', examples: BASE + 'data/graph.js?v=7dfc37acd6' };
   const LIBS = { '3d': BASE + 'vendor/3d-force-graph.min.js', '2d': BASE + 'vendor/force-graph.min.js' }, libLoaded = {};
   const T0 = performance.now();
 
@@ -1073,7 +1073,7 @@
     if (qs.get('mode') === '3d' && webglOK()) { ovMode = '3d'; $$('[data-mode]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mode === '3d'))); }
     const data = await loadData();
     if (data.error) { $('#statusline').innerHTML = `<span class="sdot"></span><span>${data.error}</span>`; return; }
-    R = await loadReadable(BASE + 'data/readable.js?v=59d710faf1');
+    R = await loadReadable(BASE + 'data/readable.js?v=716dba8b6f');
     model = M.build(data.g);
     issues = M.buildIssues(model.meta);
     $('#dataset').textContent = data.name === 'examples' ? 'demo aircraft (examples/)' : (data.g && data.g.meta && data.g.meta.dataset === 'concept-a' ? 'concept A, scaled quad tailsitter (D-182)' : data.name);
