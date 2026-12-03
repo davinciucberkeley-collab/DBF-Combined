@@ -1,7 +1,7 @@
 {
  "bibliography": {
-  "at": "2026-12-03 09:27",
-  "hash": "3db7ad878551f77f",
+  "at": "2026-12-03 12:56",
+  "hash": "99f8626c8352c507",
   "how": "built 4 s"
  },
  "build_guide": {
@@ -20,9 +20,9 @@
   "how": "built 400 s"
  },
  "explorer": {
-  "at": "2026-12-03 12:52",
-  "hash": "c32c206b68340ad5",
-  "how": "built 1 s"
+  "at": "2026-12-03 12:57",
+  "hash": "818fa968eb72a939",
+  "how": "built 45 s"
  },
  "film": {
   "at": "2026-12-03 09:27",
@@ -80,9 +80,9 @@
   "how": "built 148 s"
  },
  "viewer_data": {
-  "at": "2026-12-03 07:32",
+  "at": "2026-12-03 12:56",
   "hash": "6dfeff47948e9a95",
-  "how": "built 14 s"
+  "how": "built 18 s"
  },
  "wire_table": {
   "at": "2026-12-03 05:20",

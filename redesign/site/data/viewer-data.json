@@ -1,7 +1,7 @@
 {
  "schema": "dbf-viewer/1",
  "dataset": "concept-a",
- "generated": "2026-12-03 15:32 UTC",
+ "generated": "2026-12-03 20:56 UTC",
  "sources": {
   "glb": "redesign/.refresh_work/glb",
   "interfaces": "redesign/.refresh_work/merge/interfaces.json",
@@ -8183,13 +8183,15 @@
  ],
  "proofs_viewer": "../proofs/viewer/index.html?data=redesign#node={id}",
  "budget": {
-  "_note": "concept A: weigh-in mass gate 1.47 kg (A-P1, D-190; the earlier 1.50 kg CAD gate of MASS-GATE s1 is superseded); predicted 1.920 kg EST misses it, allowed by AM-011 / D-219, physics checks govern; CG band 19.0..31.35 mm aft of the LE (A-P4, D-265; hard aft 31.75 mm), pack travel 6 mm fwd / 29 mm aft (D-267)",
-  "limit_g": 1470,
+  "_note": "D-273: predicted flying mass (CL-A-MASS-PRED) against the flying limit (CL-A-WINDOW-MASS, +-5 % transition window); the 1.47 kg gate (D-190) is retired. CG band 19.0..31.35 mm aft of the LE (A-P4, D-265).",
+  "limit_g": 1971,
   "allocations_g": {},
   "cg_x_m": [
    0.019,
    0.03135
-  ]
+  ],
+  "pred_g": 1934,
+  "limit_label": "flying limit"
  },
  "warnings": []
 }
