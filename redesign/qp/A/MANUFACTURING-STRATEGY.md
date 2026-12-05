@@ -6,37 +6,37 @@ Status: PLAN only, nothing bought. Every figure comes from the repo: `BOM-A.csv`
 
 | Item | $ | Source |
 |---|---|---|
-| Goods, 57 BOM lines | 1,411.45 | `BOM-A.csv` (check script sums it) |
-| Tax 10.25 % | 144.67 | `bom_a.py` |
+| Goods, 58 BOM lines | 1,418.83 | `BOM-A.csv` (check script sums it) |
+| Tax 10.25 % | 145.43 | `bom_a.py` |
 | Shipping EST | 73.83 | `bom_a.py` SHIP |
 | FAA | 5.00 | `bom_a.py` |
-| Spend | 1,634.95 | `python -I bom_a.py` |
+| Spend | 1,643.09 | `python -I bom_a.py` |
 | Crash reserve (A-D5 rule) | 348.47 | `bom_a.reserve()`; = (pack 54.99 + motor 22.99 + servo 13.99 + R01 45.00 + tubes 139.57 + half R03 6.50) x 1.1025 + 3 shipments (10.71 + 15.00 + 10.71) |
-| Total / margin | 1,983.42 / 16.58 | `bom_a.py` |
+| Total / margin | 1,991.56 / 8.44 | `bom_a.py` |
 
-Caution: at +30 % on the 18 unverified lines the total is 2,094.33 (margin -94.33, `bom_a.py`). 283.83 of the goods are unverified (20 %).
+Caution: at +30 % on the 19 unverified lines the total is 2,104.91 (margin -104.91, `bom_a.py`). 291.21 of the goods are unverified (21 %). Line S2 (Permatex 80050 RTV, $7.38 goods, $8.14 with tax, T-135) is included.
 
 ## (b) Minimum viable prototype (tethered hover)
 
-Scope (EST judgement, not a repo-defined list): all airframe lines, motors, props, ESC, 1 pack, power wiring, radio, RX, FC, SD card, FC isolation pads, servos and linkage. Left out: GPS V04 and pitot V05 (not needed by TP-1 / TP-2, `ORDER-1.csv` O1-18 note; cruise only), second pack, no spares.
+Scope (EST judgement, not a repo-defined list): all airframe lines, motors, props, ESC, 1 pack, power wiring, radio, RX, FC, SD card, FC isolation pads (S1) and their RTV bond (S2), servos and linkage. Left out: GPS V04 and pitot V05 (not needed by TP-1 / TP-2, `ORDER-1.csv` O1-18 note; cruise only), second pack, no spares.
 
 | | Goods | With tax and ship | Source |
 |---|---|---|---|
-| MVP aircraft + avionics | 947.88 | **1,118.87** | `out/mfg_strategy.json` scenario `mvp_tethered_hover` |
+| MVP aircraft + avionics | 955.26 | **1,127.00** | `out/mfg_strategy.json` scenario `mvp_tethered_hover` |
 | Shared ground gear (listed apart): W02 W03 W04 G01 G02 G03 G04 G05 B03 B04 T6 T7 T8 T9 T10 | 328.83 | **362.54** | scenario `shared_ground_gear` |
-| MVP + ground gear | 1,276.71 | 1,481.41 | sum |
+| MVP + ground gear | 1,284.09 | 1,489.54 | sum (955.26 + 328.83; 1,127.00 + 362.54) |
 
-The MVP saves only about $153.54 against the full spend (1,634.95 - 1,481.41) because the airframe and ground gear dominate. FAA $5 is not in the MVP row.
+The MVP saves only about $153.55 against the full spend (1,643.09 - 1,489.54) because the airframe and ground gear dominate. FAA $5 is not in the MVP row.
 
 ## (c) Second airframe reusing motors, ESCs, FC, GPS, receiver, servos, packs, radio, charger
 
-Re-bought: all airframe lines (R01 R02 R08 R10 R14 R15 R16 R03 R05 R07 R11 R12 R13 T1 T2 T3 T4 T5 T11 T12), new props P02, splice wire W07, XT90 / harness wire W10 W11, tray pad W09, linkage M02, FC silicone 30A pads S1 (D-274).
+Re-bought: all airframe lines (R01 R02 R08 R10 R14 R15 R16 R03 R05 R07 R11 R12 R13 T1 T2 T3 T4 T5 T11 T12), new props P02, splice wire W07, XT90 / harness wire W10 W11, tray pad W09, linkage M02, FC silicone 30A pads S1 (D-274) and pad RTV S2 (T-135).
 
 | | Goods | With tax and ship | Source |
 |---|---|---|---|
-| Second airframe increment (upper bound) | 447.44 | **556.42** (of which shipping EST 63.12: Carbonwebshop 25.00, Wicks, US Composites, Wiremasters 10.71 each, Zoro 5.99) | scenario `second_airframe_increment` |
+| Second airframe increment (upper bound) | 454.82 | **564.56** (of which shipping EST 63.12: Carbonwebshop 25.00, Wicks, US Composites, Wiremasters 10.71 each, Zoro 5.99) | scenario `second_airframe_increment` |
 
-Lower bound: not in the repo (leftover foam, glass, epoxy, tube offcuts "—"). Even the bare airframe subsystem is 434.72 with tax (`bom_a.py` table), so the second airframe fits in the 365.05 left only if at least about 16 % of that stock is already left over (365.05 / 434.72 = 0.84, arithmetic).
+Lower bound: not in the repo (leftover foam, glass, epoxy, tube offcuts "—"). Even the bare airframe subsystem is 434.72 with tax (`bom_a.py` table), so the second airframe fits in the 356.91 left only if at least about 18 % of that stock is already left over (356.91 / 434.72 = 0.82, arithmetic).
 
 ## (d) Cost per common crash event (replacement, goods; with tax and ship in brackets)
 
@@ -74,7 +74,7 @@ The BOM carries 0 spares on every line (`bom_a.py` "Spares:" list is empty). The
 | 1 x P02 prop pack | 10.36 | first thing to break; not in the reserve rule |
 | 1 x R16 arm tube (already in the reserve tube set) | 15.99 | arm crack in a strike |
 | PETG R03 spool (already in the order) | 0 extra | cups, mounts, pads reprint |
-| Do not stock: FC, ESC | — | 129.01 / 45.66; reserve margin too small (16.58 of 1,983.42) |
+| Do not stock: FC, ESC | — | 129.01 / 45.66; reserve margin too small (8.44 of 1,991.56) |
 
 ## (g) Initial test prints and coupons, about $0 of stock at Jacobs
 
@@ -97,19 +97,19 @@ PETG stock is $0.013 per g (R03 $12.99 per kg, EST). Print policy, bed booking a
 |---|---|---|---|
 | Ready to order | P02 P04 W01 W02 W03 W04 W05 W06 W07 W10 W11 W08 W09 V01 V02 V03 V04 V07 M01 M02 R01 R02 R08 R03 R05 R07 G01 G02 G03 G05 B03 T2 T3 T4 T5 T9 T12 | 949.98 | Order 1 (SCHEDULE-A O1) then Order 1b (Dec, config-independent lines) |
 | Long lead | P01 (RMRC backorder to Nov 2026, lead after restock "—"), V06 (RMRC backorder; fallback Molicel P28A), R15 (Carbonwebshop, stock and lead "—", T-088) | 157.04 | order first; P01 gates TP-1 |
-| Needs validation first | R14, R10, T1, T11 (after 29 Jan, TP-4 coupons); T6 (TP-9), T7, T8 (TP-3); R16 (D-272, TP-10b) and S1 (D-274), prices EST | 190.44 | R16 and S1 are needed for the first airframe: buy after the tap-test plan is agreed |
+| Needs validation first | R14, R10, T1, T11 (after 29 Jan, TP-4 coupons); T6 (TP-9), T7, T8 (TP-3); R16 (D-272, TP-10b), S1 (D-274) and S2 (T-135), prices EST | 197.82 | R16, S1 and S2 are needed for the first airframe: buy after the tap-test plan is agreed |
 | Do not buy yet | V05 (cruise only), B04, T10, R11 (after CG known), R12, R13 (after TP-15), R09 (qty 0) | 113.99 | none needed before the TP-1 / TP-2 go / no-go on 29 Jan 2027 |
 | Test-print candidates | G04 (foam planform), printed parts of (g) | 0.00 | $0 stock |
 
-Reconciliation: Order 1 lines at `BOM-A.csv` prices are 824.75 goods, 930.71 with tax and ship. `ORDER-1.csv` shows 953.76: it still lists V07 as SparkFun $34.95 (BOM since D-272 is Amazon $21.30), a 23.05 difference (stale file, not edited here). Lines after Order 1: 586.70 goods (699.25 with tax and ship). Schedule split B+ in `SCHEDULE-A.md` (1,478.94 bought in Dec, 113.29 after 29 Jan) predates D-262 / D-272 prices.
+Reconciliation: Order 1 lines at `BOM-A.csv` prices are 824.75 goods, 930.71 with tax and ship. `ORDER-1.csv` shows 953.76: it still lists V07 as SparkFun $34.95 (BOM since D-272 is Amazon $21.30), a 23.05 difference (stale file, not edited here). Lines after Order 1: 594.08 goods (707.38 with tax and ship). Schedule split B+ in `SCHEDULE-A.md` (1,478.94 bought in Dec, 113.29 after 29 Jan) predates D-262 / D-272 prices.
 
 ## (i) Crash reserve left of the $2,000
 
 | Plan | Spend | Left as reserve | Source |
 |---|---|---|---|
-| One aircraft (full BOM) | 1,634.95 | **365.05** (rule value 348.47 plus margin 16.58) | `bom_a.py` |
-| MVP + ground gear first | 1,481.41 | 518.59 at that stage | scenarios `mvp_tethered_hover`, `shared_ground_gear` |
-| MVP then finish | 1,634.95 | **365.05** after finishing (same lines, same groups) | `bom_a.py` |
-| Two airframes | 1,634.95 + 556.42 = 2,191.37 | **-191.37** | scenario `second_airframe_increment` |
+| One aircraft (full BOM) | 1,643.09 | **356.91** (2,000 - 1,643.09; rule value 348.47 plus margin 8.44) | `bom_a.py` |
+| MVP + ground gear first | 1,489.54 | 510.46 at that stage (2,000 - 1,489.54) | scenarios `mvp_tethered_hover`, `shared_ground_gear` |
+| MVP then finish | 1,643.09 | **356.91** after finishing (same lines, same groups) | `bom_a.py` |
+| Two airframes | 1,643.09 + 564.56 = 2,207.65 | **-207.65** | scenario `second_airframe_increment` |
 
-**Two airframes do not fit in $2,000.** The second airframe adds up to 556.42 against 365.05 left, over by 191.37, with no reserve at all. The repo has no figure for leftover stock, so the real overshoot could be smaller, but the airframe subsystem alone (434.72) already exceeds the 365.05 margin. A second airframe is only affordable as a repair loop from the reserve, event by event (section d), not as a parallel build.
+**Two airframes do not fit in $2,000.** The second airframe adds up to 564.56 against 356.91 left, over by 207.65, with no reserve at all. The repo has no figure for leftover stock, so the real overshoot could be smaller, but the airframe subsystem alone (434.72) already exceeds the 356.91 left. A second airframe is only affordable as a repair loop from the reserve, event by event (section d), not as a parallel build.

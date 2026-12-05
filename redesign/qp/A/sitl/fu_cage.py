@@ -37,7 +37,23 @@ def ap_notch_q(f, bw):
 
 
 NOTCH_D274 = (120.0, ap_notch_q(120.0, 40.0), 10 ** (-30.0 / 20.0))   # D-274 (T-133 F14): A.param INS_HNTC2_* fixed gyro notch FREQ 120 Hz, BW 40 Hz (firmware Q 2.73; T-133 phase 2 p2 used q = FREQ / BW = 3.0, corrected in the review fixes, p3), ATT 30 dB (depth 10^(-ATT/20)); filters every gyro axis
-# D-274: the model parameter set now matches A.param after T-133: fixed notch on all three axes (notch2) and Q_A_RAT_RLL_FLTD 32 -> 20. The throttle-tracking INS_HNTCH bank (A.param INS_HNTCH_*) is still NOT modelled.
+
+
+def hntch_bank(throttle, freq=115.0, ref=0.42, bw=30.0, att=40.0, harmonics=(1, 2), fm_rat=1.0):
+    """T-135 (N-M4): A.param INS_HNTCH (MODE 1 throttle tracking) as a list of (f, q, depth) notches.
+    Tracking law AP_Vehicle::update_throttle_notch: f = FREQ * sqrt(max(0, throttle_out) / REF) (libraries/AP_Vehicle/AP_Vehicle.cpp, ArduPilot master,
+    https://raw.githubusercontent.com/ArduPilot/ardupilot/master/libraries/AP_Vehicle/AP_Vehicle.cpp, read 2026-12-05).
+    HarmonicNotchFilter::set_center_frequency (libraries/Filter/HarmonicNotchFilter.cpp, same date): harmonic n at n f; minimum n x FREQ x FM_RAT
+    (FM_RAT default 1.0); below the minimum the centre is held at the minimum and A fades linearly to 1 (no notch) at 0.25 x minimum.
+    Q and A from NotchFilter::calculate_A_and_Q at FREQ / BW (same Q for every harmonic); ATT default 40 dB (INS_HNTCH_ATT not set in A.param)."""
+    f0 = freq * math.sqrt(max(0.0, throttle) / ref); q = ap_notch_q(freq, bw); A = 10 ** (-att / 40.0); out = []
+    for n in harmonics:
+        fn, fmin = n * f0, n * freq * fm_rat
+        if fn < 0.25 * fmin: continue
+        a = A if fn >= fmin else A + (1.0 - A) * (fmin - fn) / (fmin - 0.25 * fmin)
+        out.append((max(fn, fmin), q, a * a))
+    return out
+# D-274: the model parameter set now matches A.param after T-133: fixed notch on all three axes (notch2) and Q_A_RAT_RLL_FLTD 32 -> 20. The throttle-tracking INS_HNTCH bank (A.param INS_HNTCH_*) IS modelled since T-135 (hntch_bank above, BW 30, throttle 0.42-1.00; not run below 0.42, down to Q_M_SPIN_MIN 0.23, where the notch fades).
 A_PARAM_D191 = {"pit": dict(gyro_lpf=60, fltd=60, P=0.12, D=0.0012, notch2=NOTCH_D274), "rll": dict(gyro_lpf=60, fltd=20, P=0.20, D=0.003, notch2=NOTCH_D274), "yaw": dict(gyro_lpf=60, fltd=32, P=0.37, notch2=NOTCH_D274)}
 A_PARAM_D274 = A_PARAM_D191   # name for the D-274 flight set; A_PARAM_D191_ORIG is the D-191 record (T-091 / T-115 / T-089 scripts read it)
 
@@ -103,7 +119,7 @@ def plant(modes, zeta):
     return sysm
 
 
-def loop(modes, ax, zeta=0.01, notch=None, tfull_scale=1.0, kscale=1.0, gyro_lpf=GYRO_LPF, fltd=FLTD, P=None, D=None, notch2=None):
+def loop(modes, ax, zeta=0.01, notch=None, tfull_scale=1.0, kscale=1.0, gyro_lpf=GYRO_LPF, fltd=FLTD, P=None, D=None, notch2=None, notches=()):
     r = RATE[ax]; kt = 2 * TFULL * tfull_scale * r["arm"] * kscale      # N m per unit controller output (mixer factors +-0.5, four motors)
     A, B, C, Dm = plant(modes, zeta); sysl = (A, B * kt, C, Dm)
     p = r["P"] if P is None else P; d_ = r["D"] if D is None else D
@@ -113,7 +129,7 @@ def loop(modes, ax, zeta=0.01, notch=None, tfull_scale=1.0, kscale=1.0, gyro_lpf
     ctrl = tfss(cn, np.polymul([1, 0], [1 / wd, 1]))
     wg = 2 * math.pi * gyro_lpf
     chain = [ctrl, tfss([wg * wg], [1, math.sqrt(2) * wg, wg * wg]), tfss([1.0], [TAU_M, 1.0]), tfss([-DELAY / 2, 1.0], [DELAY / 2, 1.0])]
-    for nt in (notch, notch2):
+    for nt in (notch, notch2) + tuple(notches):      # notches: extra (f, q, depth) list, e.g. the INS_HNTCH harmonic bank (hntch_bank)
         if nt:
             fn, q, depth = nt; wn = 2 * math.pi * fn                      # notch: (s^2 + depth (wn/q) s + wn^2) / (s^2 + (wn/q) s + wn^2)
             chain.append(tfss([1, depth * wn / q, wn * wn], [1, wn / q, wn * wn]))

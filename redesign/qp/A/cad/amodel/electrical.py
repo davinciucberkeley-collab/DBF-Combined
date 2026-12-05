@@ -999,7 +999,7 @@ for _k, _n in (('T', 'total'), ('S', 'static')):    # D-208: mass and length set
     P('AVN-009-' + _k, 'Pitot line, %s pressure: silicone tubing 2 / 4 mm (V RMRC)' % _n, 'avionics', 0.0, 'silicone rubber', 'buy')
 P('AVN-008', 'Bay cover (D-198, T-022 Q4): 0.6 mm printed PETG hood over the FC (T-092: now at y -75 under the FC annex, x 22.5-72.2, y -99 to -26.5), ESC and the phase-lead runs from the foam ditch to the ESC pads, with a low annex (RX hood) over the receiver enclosing the RX UART lead; bottom-open slots for the GPS lead, the battery tail and the two antennas', 'avionics', cover_mass_g(), 'PETG (printed)')
 P('HWC-001', 'FC mounting screws: 4 x M2 pan screw (stock, length per hole 8-10 mm, T-077 p5)', 'avionics', M_FC_SCREWS, 'A2 stainless', 'buy')
-P('HWC-003', 'FC mounting nuts: 4 x M2 thin nut (DIN 439 1.2 mm) in the boss hex pockets', 'avionics', M_FC_NUTS, 'A2 stainless', 'buy')
+P('HWC-003', ('FC mounting nuts: 4 x M2 thin nut (DIN 439 1.2 mm) under the carrier central plate (soft mount: the screws never reach the wing bosses, T-135)' if FC_SOFT else 'FC mounting nuts: 4 x M2 thin nut (DIN 439 1.2 mm) in the boss hex pockets'), 'avionics', M_FC_NUTS, 'A2 stainless', 'buy')
 # mechanisms (30 g with linkage)
 for s in 'RL':
     P('MEC-001-' + s, 'Servo EMAX ES3054HV (%s)' % s, 'mechanisms', 20.5, 'plastic / metal gear', 'buy', 'sink')
@@ -1042,8 +1042,8 @@ E(en('PWR'), 'PWR-002', 'PWR-001', 'CT-STRAP-VELCRO', 'power', 'strap bears on t
 # avionics
 E(en('AVN'), 'AVN-010', 'WNG-001', CA, 'avionics', 'R2 bosses and pads: bases follow the upper skin (same vertices as the core), bonded with CA / epoxy; no plate (T-073 R2)')
 if FC_SOFT:
-    E(en('AVN'), 'AVN-007', 'AVN-010', 'CT-GEL-PAD', 'avionics', 'four silicone 30A pads (D-274) glued on the four corner posts at the 80 mm square (FC on the wing, 75 mm left of centre (D-239 / D-240), not on the cage hub; T-115 soft mount)')
-    E(en('AVN'), 'AVN-011', 'AVN-007', 'CT-GEL-PAD', 'avionics', 'carrier plate bonded on the four pads (T-115 soft mount)')
+    E(en('AVN'), 'AVN-007', 'AVN-010', 'CT-GEL-PAD', 'avionics', 'four silicone 30A pads (D-274) on the four corner post wedges at the 80 mm square, trimmed on temporary tape then bonded with RTV silicone (BOM S2, 24 h cure, 3 mm displacement proof, T-135) (FC on the wing, 75 mm left of centre (D-239 / D-240), not on the cage hub; T-115 soft mount)')
+    E(en('AVN'), 'AVN-011', 'AVN-007', 'CT-GEL-PAD', 'avionics', 'carrier wedges bonded on the four pads with RTV silicone (BOM S2, T-135); fail-safe: 2 slack glass-yarn loops (8 yarns of T3 style 1080 cloth each, epoxy-spliced, about 0.07 g EST, slack 10 mm, non-conductive, not drawn) round 2 diagonal arms and posts (T-115 soft mount)', retention=dict(item='RTV silicone bond + 2 slack glass-yarn safety loops', count=2, load_n='3 mm displacement proof along x, y, z, 60 s each (about 4 x the quiet-flight travel 0.8 mm; pad strain about 29 % axial / 41 % shear, EST)', inspection='each flight day: 8 bond lines, loops slack and unfrayed; 7b re-tap every 5 flights and after a hard landing'))
     E(en('AVN'), 'AVN-013', 'AVN-010', 'CT-GEL-PAD', 'avionics', 'four printed wedges bonded on the FC posts, one under each pad (T-115 sub-decision E)')
     E(en('AVN'), 'AVN-011', 'AVN-013', 'CT-GEL-PAD', 'avionics', 'four printed wedges bonded under the carrier arm tips, facing the pads (T-115 sub-decision E)')
     E(en('AVN'), 'AVN-012', 'AVN-011', 'CT-GEL-PAD', 'avionics', 'spacers between the carrier and the board, held by the M2 screws (T-115)')

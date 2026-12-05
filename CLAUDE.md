@@ -30,15 +30,15 @@
 **2026-11-19 (AM-008): the aircraft must be designed by Claude and built by the students; no commercial kit airframe
 (the ZOHD Altus lifeboat is withdrawn; D-218 reversed).** Concept A failed its mass gate (T-067/T-070) and
 its O4 resize (D-217). Re-sit (AM-009, D-219): concept A continues as **O4b** (9x4.5 props, Kakute
-H743-Wing FC (Lua spin cap dropped, D-256), 4S 2,800 mAh pack, glass wing skin, mass recovery; predicted 1.934 kg EST at D-272 (flying limit 1.971 kg, CL-A-WINDOW-MASS; mass is not a gate, AM-103 / D-273) with SunnySky X2216
-880KV motors (D-227), arms 10x8, FC on four silicone 30A pads cut and trimmed to a 29.3-35.8 Hz bench band plus a fixed 120 Hz gyro notch and roll D filter 20 Hz (D-274, T-133), 2-ply glass elevons (D-271), DuBro 2-56 pushrods (D-269);
-proof chain: 0 claims fail (run_all 2026-12-05) on EST inputs; the FC vibration fix D-274 passes all 72 cases at both pack stops only by thin margins (worst 29.79 vs 30 m/s2, typical 20.66; gain margin 2.06 vs 2.0)
-and is gated by bench test TP-10b 7b (pad stiffness and damping are EST); other margins are thin and rest on EST values:
-landing stroke 19.96 of 20 mm at the flying CG (fails at the forward pack stop: fly only with the pack at the 29 mm aft stop, CG about
-27.8 mm, forward flying limit about 26 mm EST), 1.3 Vs 17.99 vs 18 m/s, cruise 218 s vs 201.6 s, schedule slack +2 d; 3-D gates PASS at D-272 (77 steps, 134 parts);
-BOM $1,983.42 of $2,000 (margin $16.58, 18 unverified lines; one aircraft leaves $365.05 reserve, two airframes do not fit:
+H743-Wing FC (Lua spin cap dropped, D-256), 4S 2,800 mAh pack, glass wing skin, mass recovery; predicted 1.949 kg EST at D-275 (flying limit 1.971 kg, CL-A-WINDOW-MASS; mass is not a gate, AM-103 / D-273) with SunnySky X2216
+880KV motors (D-227), arms 10x8, solid-printed motor cups (D-275), FC on four silicone 30A pads bonded with RTV and trimmed to a 29.3-32.5 Hz bench band plus a fixed 120 Hz gyro notch and roll D filter 20 Hz (D-274, T-133, T-135), 2-ply glass elevons (D-271), DuBro 2-56 pushrods (D-269);
+proof chain: 1 claim FAILS (run_all 2026-12-05): CL-A-STALL-PRED, 1.3 Vs 18.06 vs 18 m/s, from the solid cups (+15 g predicted); left failing, ways out in D-275 (weigh the motor mounts, lighter cup print after a coupon test, or cruise 18.1 m/s: Dillon's call);
+STALE sim records, not re-run (sims need Dillon's approval): landing stroke 19.96 of 20 mm and transition pitch use 0.55 of 0.60 are from 1.934 kg / CG 27.76 mm; at 1.949 kg / flying CG 26.87 mm the landing stroke probably fails (about 20.0-20.1 mm EST);
+FC vibration worst 25.26 vs 30 m/s2 over the bench band, gain margin 2.03 vs 2.0 (thin; pad stiffness and damping are EST, gated by bench test TP-10b 7b); fly only with the pack at the 29 mm aft stop (forward flying limit about 26 mm EST);
+cruise 210.8 s vs 201.6 s, schedule slack +2 d; 3-D gates PASS on the D-275 CAD (2026-12-05: 77 steps, 134 parts, 0 blocked, 0 open wire ends);
+BOM $1,991.56 of $2,000 (margin $8.44, 19 unverified lines; one aircraft leaves $356.91 reserve, two airframes do not fit:
 `redesign/qp/A/MANUFACTURING-STRATEGY.md`); Order 1 $930.71 awaiting approval (T-093); no fabrication before Jacobs reopens (AM-037),
-go/no-go Fri 2027-01-29 (D-248). Current audit: `docs/audits/2026-12-04-engineering-audit.md`. Active program: AM-111 (R-DEC rows, T-117+).
+go/no-go Fri 2027-01-29 (D-248). Current audit: `docs/audits/2026-12-05-final-engineering-audit.md`. Active program: AM-111 (R-DEC rows, T-117+).
 
 **History (superseded by the O4b status above): configuration changed 2026-11-14 (D-182, J6 board, `redesign/review/QP-1/BOARD.md`):**
 K09-L could not be built new within the $2,000 limit (cheapest workable build

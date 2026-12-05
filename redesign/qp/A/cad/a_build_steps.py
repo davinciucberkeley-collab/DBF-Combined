@@ -167,7 +167,7 @@ step(id='A2', title='Spar with plugs into the core',
 
 # ============================================================ STAGE 2: cage unit
 step(id='B0a', title='Cut the cage tubes (bench)',
-     line='Cut two 552.4 mm arm tubes, one 114.5 mm bridge and two 291.2 mm struts; sand every end square.',
+     line='Cut two 552.4 mm arm tubes, one 114.5 mm bridge and two 290.0 mm struts; sand every end square.',
      tools='tube cutter or hacksaw, sanding block, caliper, steel rule',
      check='Arm tubes 552.4 mm +-0.5 (25.0 g each); bridge 114.5 mm (8.6 g); struts 290.0 mm; ends square',
      min=30,
@@ -177,7 +177,7 @@ step(id='B0a', title='Cut the cage tubes (bench)',
            'Sand all cut ends wet or with a vacuum (carbon dust). Check each end with a square.'],
      checks=['Weigh the two arm tubes: 50.0 g (CALC from 1.6 g/cm3, EST; 12x10 was 61.2 g).', 'Slide a doubler over a scrap piece of arm tube: it must slide by hand (bore 10.2 mm drawn, the 12x10 stock ID is 10.0 nominal so ream or sand to fit; measure on arrival, EST).'],
      safety=['Carbon dust: mask, wet sanding.'],
-     fab=dict(kind='tube', pid='CGE-002-A', text='CUT  2 arm tubes 552.4 mm, bridge 114.5 mm, 4 doublers 21 mm, 5 pins, 2 struts 291 mm', dims=[('CGE-002-A', 'cut 552.4 mm'), ('CGE-004', 'cut 114.5 mm')]),
+     fab=dict(kind='tube', pid='CGE-002-A', text='CUT  2 arm tubes 552.4 mm, bridge 114.5 mm, 4 doublers 21 mm, 5 pins, 2 struts 290.0 mm', dims=[('CGE-002-A', 'cut 552.4 mm'), ('CGE-004', 'cut 114.5 mm')]),
      callouts=[('CGE-002-A', 'Arm tube: one 552.4 mm tube per diagonal, 25.0 g'), ('CGE-004', 'Bridge: 114.5 mm, 8.6 g, chamfered end')])
 
 step(id='B0b', title='Machine the hub',
@@ -252,17 +252,17 @@ step(id='B0h', title='Bridge into the boss',
 for _k, (_st, _tb) in enumerate((('UR', 'A'), ('LL', 'A'), ('LR', 'B'), ('UL', 'B')), 1):
     step(id='B0i%d' % _k, title='Motor cup %s' % _st,
          line='Print the cup; slide it onto the tube %s end (25 mm); bond it, motor axis canted 17 deg.' % _tb,
-         tools='printer (PETG), epoxy, protractor', check='Cup 11.6 g (printed basis, printed_mass.json); cant 17 deg (D-189) on the cup plate', min=15,
+         tools='printer (PETG), epoxy, protractor', check='Cup 15.0 g (SOLID print, 14.96 g from the CAD volume, printed_mass.json; T-135); cant 17 deg (D-189) on the cup plate', min=15,
          need=['PETG (R03). Print file: CGE-003-UR/UL/LR/LL.stl (qp/A/drawings/out/stl/)'] if _k == 1 else [],
-         make=['Print CGE-003 sleeve (arm axis) vertical, motor plate standing as a wall (D-272, T115_cup_fea.md: interlayer 0.63 in the S2 strike; plate-flat gave 1.06).'] if _k == 1 else [],
+         make=['Print CGE-003 SOLID: 100 % infill (rectilinear), 4 perimeters, 0.2 mm layers, PETG (T-135 N-M2: the D-272 cup FEA, T115_cup_fea.md l.124, models the cup as solid isotropic PETG against the 20 MPa EST allowable, so only a solid print is analysed; a lighter infill is not allowed until it is analysed). Sleeve (arm axis) vertical, motor plate standing as a wall (D-272, T115_cup_fea.md: interlayer 0.63 in the S2 strike; plate-flat gave 1.06). Weigh it: 14.96 g CAD, reject a cup under 14.2 g (under 95 %: not solid).'] if _k == 1 else [],
          fit=['Slide the cup on until the tube end meets the plate. Check the cant with a protractor against the CAD drawing; epoxy. The motors go on in B1.'],
-         fab=dict(kind='print' if _k == 1 else 'fit', pid='CGE-003-' + _st, orient='sleeve (arm axis) vertical, motor plate standing as a wall (D-272)', text='PRINT  PETG  CGE-003-UR/UL/LR/LL.stl x 4 (qp/A/drawings/out/stl/)' if _k == 1 else 'FIT  cup %s on the tube end, epoxy' % _st),
-         callouts=[('CGE-003-' + _st, 'Motor cup %s: 11.6 g' % _st)])
+         fab=dict(kind='print' if _k == 1 else 'fit', pid='CGE-003-' + _st, orient='sleeve (arm axis) vertical, motor plate standing as a wall (D-272)', text='PRINT  PETG SOLID (100 % infill)  CGE-003-UR/UL/LR/LL.stl x 4 (qp/A/drawings/out/stl/)' if _k == 1 else 'FIT  cup %s on the tube end, epoxy' % _st),
+         callouts=[('CGE-003-' + _st, 'Motor cup %s: 15.0 g, solid' % _st)])
 
 for _k, (_s, _n) in enumerate((('R', 'right'), ('L', 'left')), 1):
     step(id='B0j%d' % _k, title='Strut %s' % _n,
          line='Push the %s strut into its hub socket along its own axis; bond.' % _n,
-         tools='epoxy, wipes', check='Strut 32 mm deep in the socket; CAD 10.2 g (8x6 x 291.2 mm x 1.6 g/cm3)', min=10, cure='24 h epoxy cure after the last strut' if _k == 2 else '',
+         tools='epoxy, wipes', check='Strut 32 mm deep in the socket; CAD 10.2 g (8x6 x 290.0 mm x 1.6 g/cm3)', min=10, cure='24 h epoxy cure after the last strut' if _k == 2 else '',
          fit=['Coat the first 30 mm of the strut, push it into the hub strut socket (the socket axis is the strut axis, 64.2 deg to x; 8 mm bore, T-077 p7), wipe. The clamp on the far end goes on in B1.'],
          fab=dict(kind='fit', pid='CGE-005-' + _s, text='FIT  %s strut into the hub socket, epoxy' % _n),
          callouts=[('CGE-005-' + _s, 'Strut %s' % _s)])
@@ -689,7 +689,7 @@ step(id='E2', title='FC / ESC / GPS / RX bosses (R2)',
      check='FC posts on the 80 x 80 mm pad square (x 27 / 107, y -35 / -115), ESC bosses on 20 x 20; CAD mass in printed_mass.json',
      min=25,
      need=['PETG (R03). Print file: AVN-010-carriers.stl (qp/A/drawings/out/stl/; D-268)'],
-     make=['Print AVN-010-carriers.stl: PETG, upside down (the file is already oriented: pad tops on the bed). 14 bosses / pads (4 FC 6 x 6, 4 ESC 6 x 6, 4 GPS corner 6 x 6, 2 RX strips 5 x 11) on 4 breakaway carriers, one per pattern (FC 25 x 25, ESC 20 x 20, GPS 16 x 16, RX pair): 0.8 x 2 mm rails at the pad plane, joined 0.5 mm into the pad sides, clear of the holes and pockets (D-268). Each base follows the skin; 4 hex pockets 4.2 mm across, 2.2 mm clearance holes in the FC bosses (CAD).'],
+     make=['Print AVN-010-carriers.stl: PETG, upside down (the file is already oriented: pad tops on the bed). 14 bosses / pads (4 FC 6 x 6, 4 ESC 6 x 6, 4 GPS corner 6 x 6, 2 RX strips 5 x 11) on 4 breakaway carriers, one per pattern (FC 25 x 25, ESC 20 x 20, GPS 16 x 16, RX pair): 0.8 x 2 mm rails at the pad plane, joined 0.5 mm into the pad sides, clear of the holes and pockets (D-268). Each base follows the skin. The four FC posts have no holes or nut pockets (soft mount: the FC nuts sit under the carrier plate, E3a; T-135 N-M1).'],
      fit=['Bond one carrier at a time: set it on the skin (20 mm from above) at its CAD place (positions on the AVN-010 drawing), the carrier holds that pattern exactly; bond with foam-safe CA; after cure snip each rail flush at the pad side and file smooth, so no rail is left on the aircraft (CAD edge: CA, boss bases follow the upper skin). The FC 25 x 25 mm M2 pattern is centred at x 47 mm and y -75 mm (T-092, D-239: the FC is hard-mounted 75 mm off the wing centre along the spar, on the left, for the pitch-rate gain margin; the avionics group is 13-15 mm further forward than in part 4, D-224 3b); the FC (45 mm along y, y -52.5 to -97.5 mm, orientation chosen in the CAD) sits ahead of the spar axis; its bosses stand on the skin outboard of the left centre bulkhead face at y -60 mm (the bulkhead is under the skin).'],
      checks=['Each boss lies flat on the skin; FC bosses 25.0 x 25.0 mm and ESC bosses 20.0 x 20.0 mm centre to centre; no rail stub left proud of a pad side.'],
      fab=dict(kind='print', pid='AVN-010', orient='upside down, pad tops on the bed (carriers, D-268)', text='PRINT  PETG  AVN-010-carriers.stl (qp/A/drawings/out/stl/)'),
@@ -705,15 +705,25 @@ step(id='E3', title='ESC on its bosses',
      callouts=[('PRP-003', 'ESC 4-in-1, 20.0 g')])
 
 step(id='E3e', title='FC on its soft mount',
-     line='Bond the printed wedges on the four posts, the four inclined silicone 30A pads on them (D-274), then the carrier (nuts under its plate, wedges under its arm tips), the 2 mm spacers and the FC, arrow aft.',
-     tools='CA (foam-safe), tweezers, 0.1 g scale, 35 deg gauge block',
-     check='FC on the carrier on 4 inclined pads (T-115 / D-272 E: pad axis 35.26 deg above horizontal toward the pad centre, 6.35 mm long, 4.0 mm square); FC 28 g (vendor, with USB extender); arrow aft',
-     min=15,
-     need=['Kakute H743-Wing (V03, $129.01)'],
+     line='Bond the wedges; stack the spacers and the FC on the carrier, arrow aft, and fit its four M2 screws (the E3a screws) first; trim the four silicone 30A pads on tape until the 7b tap (FC on) reads about 31 Hz; bond them with RTV silicone, cure 24 h, re-tap (acceptance), do the 3 mm displacement proof, fit the two slack safety loops (D-274, T-135).',
+     tools='CA (foam-safe) for the wedges, Permatex clear RTV silicone 80050 (S2), double-sided foam tape (VHB-class, stock) for the trim, clean dry cloth, sharp blade + steel rule, tweezers, 0.1 g scale, 35 deg gauge block, 3 mm feeler or ruler gauge, 10 mm drill shank or hex key (loop spacer), thin epoxy (T4) for the loop splices',
+     check='FC on the carrier on 4 inclined RTV-bonded pads (pad axis 35.26 deg above horizontal toward the pad centre, 6.35 mm long, section trimmed to the band; drawn 2.87 mm square, EST); post-cure 7b tap: translations 29.3-32.5 Hz (32.5-35.8 Hz only with measured zeta <= 0.07), zeta 0.035-0.14, taken with the FC and its screws on; displacement proof 3 mm along each of x, y, z, 60 s each, no peel or gap; 2 glass-yarn safety loops slack about 10 mm; FC 28 g (vendor, with USB extender); arrow aft',
+     min=60,
+     need=['Kakute H743-Wing (V03, $129.01)', 'Silicone 30A sheet (S1), RTV silicone (S2), a glass cloth offcut (T3) for the safety-loop yarn'],
      make=['Flash and set up in the Electronics Lab first: firmware, parameters (Q_TAILSIT etc.). Parameter file `qp/A/A.param`. Not covered here: `-`.'],
-     fit=['Bond the lower wedges on the posts, set each silicone 30A strip (D-274; 6.35 mm thick, section 2.87 x 2.87 mm drawn, EST: the sheet stiffness is not known until it is measured, so cut the four strips 3.6 mm square first and trim them equally until the TP-10b step 7b bench check reads 29.3-35.8 Hz) on its wedge face, lower the carrier (its upper wedges bonded under the arm tips) onto the strips, stack spacers and FC (FC y -97.5 to -52.5 mm, D-239); the screws follow in E3a.'],
-     checks=['Arrow on the FC points aft (AHRS_ORIENTATION 0, CAD note).'],
-     callouts=[('AVN-002', 'FC Kakute H743-Wing, arrow aft'), ('AVN-007', 'Silicone 30A pads x4, inclined'), ('AVN-011', 'Carrier, 0.5 mm CF T-arms'), ('AVN-013', 'Wedges x8, printed PETG'), ('AVN-012', 'Spacers x4, 2 mm'), ('HWC-003', 'M2 thin nuts under the carrier plate')])
+     fit=['Wedges: bond the lower wedges on the four posts and the upper wedges under the carrier arm tips with foam-safe CA.',
+          'Load the carrier first (T-135 review M1): stack the 2 mm spacers and the FC on the carrier plate, arrow aft (FC y -97.5 to -52.5 mm, D-239), and fit the four M2 screws into the thin nuts under the plate (the E3a screws, snug only; they clamp the FC to the CARRIER only). Every tap below is taken with the FC and its screws on the carrier with its IMU logging (TP-10b 7b): the mount frequency is that of the 31.0 g FC + carrier, not of the bare carrier. These are bench taps: the FC leads are not soldered yet (E3b, E3h), so the bench acceptance tap is repeated as TP-10b 7b on the finished, wired airframe, and that flight acceptance reading governs; the bench tap is not the as-flown reading.',
+          'Trim on tape (temporary and removable; T-135 N-C1): cut the four strips 3.6 mm square from the 6.35 mm sheet (EST: the sheet stiffness is not known until it is measured). Fix each strip on its lower wedge face, and the carrier on the strips, with one layer of the stock double-sided foam tape cut to the pad face. Tap (TEST-PLAN TP-10b step 7b) and trim all four strips equally, on fresh tape each time, until the translations read 29.3-32.5 Hz, aiming at 31 Hz. The tape adds a little compliance, so the bonded mount reads slightly higher: aim at 31 Hz, not at the top of the band.',
+          'Coupon (same tube, same day): bond one offcut strip between two PETG print scraps with the RTV; after 24 h pull it apart by hand. The silicone must tear before the bond peels off the PETG; if the bond peels clean, stop (the RTV does not hold on PETG: conductor decision on the adhesive).',
+          'Bond: peel the tape off, wipe the wedge faces and strip ends clean and dry (no tape residue; Permatex: "Clean and dry all surfaces"), butter both ends of each trimmed strip thinly with the RTV, set the strips on their lower wedges and lower the carrier onto them in the same places; the carrier rests on the pads by its own weight, no clamp. Tack free in 1 h; leave 24 h before any load (Permatex 80050 data).',
+          'Bench acceptance tap (with the FC and the E3a screws on): after the 24 h cure repeat the 7b tap once. This is the acceptance reading: translations 29.3-32.5 Hz (32.5-35.8 Hz only if the measured zeta is <= 0.07), zeta 0.035-0.14, rotations scaled the same way (TP-10b 7b). Outside the band: cut the bond with a blade, trim or re-cut, and repeat from the tape trim.',
+          'Bond proof, displacement-limited (before the safety loops, before first flight; no new equipment, AM-030; T-135 review M2 / review 2 N1): with the FC on, move the FC carrier by hand 3 mm from rest, measured with a 3 mm feeler or ruler gauge, along each of the three axes in turn (x, y, z), and hold it 60 s at each. 3 mm is about 4 x the quiet-flight travel of about 0.8 mm (30 m/s2 at 31 Hz); pad strain at 3 mm is about 29 % axial and 41 % shear (EST, the reviewer estimate); 7 mm would be about 64 % / 90 % strain, outside the linear range, and came from the withdrawn 231 m/s2 case. Larger travel is covered by the two slack safety loops (10 mm), not by the proof. Pass: no peel and no gap at any of the 8 bond faces (look at each) and a repeat tap afterwards still reads in the band. STOP at the first visible peel and never move beyond 3 mm. Do not use a force target.',
+          'Safety loops (fail-safe tether, not a mount; T-135; non-conductive): pull 16 yarns from a style 1080 glass cloth offcut (T3) and make two bundles of 8 yarns, about 100 mm long (about 0.07 g for both with the splice epoxy, EST). At two diagonal corners (inboard-front and outboard-aft post) pass one bundle round the carrier arm just inboard of its wedge and round the post below its pad; overlap the ends 15 mm and wet ONLY the overlap with thin epoxy (T4) so the rest stays dry and limp. Set the slack with the 10 mm spacer held between the arm and the loop while the splice cures, then pull the spacer out: the loop hangs slack and goes taut only when the arm has moved about 10 mm from the post. At rest the loops touch no pad, wedge or wire. Re-tap: within 3 % of the acceptance reading (the loops add no stiffness while slack).',
+          'The FC and the screws are already on (second sub-step); E3a below only re-checks them; the post-cure tap above (screws already in) is the bench acceptance tap, taken before the FC leads are soldered (E3b, E3h), so it is repeated as TP-10b 7b on the finished, wired airframe (flight acceptance, which governs).'],
+     checks=['Arrow on the FC points aft (AHRS_ORIENTATION 0, CAD note).',
+             'Bench acceptance tap, coupon, displacement proof and both loops recorded on the TP-10b 7b sheet before first power-up.',
+             'Inspection: every flight day look at the 8 bond lines and both loops (no peel, no frayed or broken yarn, loops still slack); repeat the 7b tap every 5 flights and after any hard landing or crash; after any re-bond repeat the cure, the tap and the 3 mm displacement proof.'],
+     callouts=[('AVN-002', 'FC Kakute H743-Wing, arrow aft'), ('AVN-007', 'Silicone 30A pads x4, inclined, RTV-bonded'), ('AVN-011', 'Carrier, 0.5 mm CF T-arms'), ('AVN-013', 'Wedges x8, printed PETG'), ('AVN-012', 'Spacers x4, 2 mm'), ('HWC-003', 'M2 thin nuts under the carrier plate')])
 
 step(id='E3f', title='RX and GPS',
      line='Set the RX and the GPS on their bosses and pads (GPS y +27.5 to +52.5 mm, RX y -52.5 to -39.5 mm).',
@@ -730,12 +740,12 @@ step(id='E3g', title='Airspeed board',
      callouts=[('AVN-005', 'Airspeed board, ports forward')])
 
 step(id='E3a', title='FC screws',
-     line='Four M2 screws (stock 8 or 10 mm, per hole) down through the FC board into the boss nuts.',
-     tools='small screwdriver', check='Screws snug; FC does not rock',
+     line='The four M2 screws (stock 8 or 10 mm, per hole) down through the FC board and the spacers into the thin nuts under the carrier plate (never into the wing bosses) were fitted in E3e before the taps; check them here (the bench acceptance tap is the post-cure tap in E3e, taken with these screws in and before the FC leads are soldered in E3b / E3h; the flight acceptance is TP-10b 7b on the finished, wired airframe and governs).',
+     tools='small screwdriver, tweezers (hold the nuts)', check='Screws snug; FC does not rock on the carrier; the carrier still moves freely on its pads',
      min=15,
-     fit=['Four M2 pan screws (8 or 10 mm, CAD FCS_L) through the board, the tape pad and the boss into the nuts (20 mm).'],
-     checks=['Snug only; the foam pads still isolate vibration.'],
-     callouts=[('HWC-001', 'M2 screws 8-10 mm')])
+     fit=['Fitted in E3e before the taps (T-135 review M1); if any is loose or missing, fit or snug it now and repeat the 7b tap (the bench acceptance tap is the one taken with these screws in; before the FC leads are soldered in E3b / E3h, so it is repeated as the flight acceptance, TP-10b 7b, on the finished airframe). Four M2 pan screws (8 or 10 mm, CAD FCS_L) through the board, the 2 mm spacers and the carrier central plate into the M2 thin nuts held under the plate (20 mm). The screws clamp the FC to the CARRIER only: they never reach the wing bosses or posts; only the four pads join the carrier to the wing (T-135 N-M1).'],
+     checks=['Snug only (thin nuts).', 'Carrier moves freely on the pads after the screws are tight: press each carrier corner lightly; it springs back and touches no post, wedge, boss, cover or wire; both safety loops stay slack.'],
+     callouts=[('HWC-001', 'M2 screws 8-10 mm'), ('HWC-003', 'M2 thin nuts under the carrier plate')])
 
 step(id='E3d', title='Pitot lines',
      line='Lay the two lines (on the barbs since E1) up over the spar; lift the board, push them on its ports, re-seat it; tape the pockets.',
@@ -848,10 +858,10 @@ step(id='E7', title='Bay cover',
      need=['PETG (R03). Print file: AVN-008.stl (qp/A/drawings/out/stl/)'],
      make=['AVN-008: 0.4 mm hood (D-272, was 0.5 mm; D-221: vacuum-formed over a printed buck; part-4 text said 0.6 mm printed), x 22.5-114.5 mm, |y| <= 26.5 mm, roof 45 mm over the FC up to x 72 and 32.5 mm over the ESC, plus the FC annex on the -y side (T-092, D-239: x 22.5-72.2 mm, y -26.5 to -99.0 mm, roof 45 mm like the cover, over the FC at y -75 mm and the leads that cross to the main cover) and, since T-115 / D-272, the FC annex continues aft as a low roof (outer 29.9 mm above the skin datum, x 72.2-114.5 mm, y -26.5 to -123.6 mm) over the carrier arms, the four pads and the RX (the old RX hood is deleted; the RX now sits at x 80-102 mm, y -81.5 to -68.5 mm); two bottom-open antenna slots in its aft wall at x 114.5; the walls stand on the skin (no plate, T-077 p5).'],
      fit=['Lower the cover (40 mm) onto the skin, the annex over the FC mount and the receiver; the GPS lead, the battery tail and the two taped antennas drop into the bottom-open slots in the walls (the RX and I2C leads are already inside); tape and tie.'],
-     checks=['Final weigh-in: record the mass; 1.934 kg is predicted (EST, D-272) and the flying limit is 1.971 kg (CL-A-WINDOW-MASS, D-273; the 1.47 kg gate of D-190 is retired); CG 19-31.35 mm aft of the LE (D-265, hard aft limit 31.75 mm); flying position: pack at the 29 mm aft stop, CG about 27.8 mm (CL-A-CG-TRIM-AFT, D-272).', 'First power-up: REMOVE ALL FOUR PROPS, then plug the pack XT90 for the first time; props stay off for every bench power-up.'],
+     checks=['Final weigh-in: record the mass; 1.949 kg is predicted (EST, T-135 solid cups; 1.934 kg at D-272) and the flying limit is 1.971 kg (CL-A-WINDOW-MASS, D-273; the 1.47 kg gate of D-190 is retired); CG 19-31.35 mm aft of the LE (D-265, hard aft limit 31.75 mm); flying position: pack at the 29 mm aft stop, CG about 27.8 mm (CL-A-CG-TRIM-AFT, D-272).', 'First power-up: REMOVE ALL FOUR PROPS, then plug the pack XT90 for the first time; props stay off for every bench power-up.'],
      safety=['Props OFF before the pack is plugged in (first power-up); LiPo on the fire mat, bag within reach.'],
      fab=dict(kind='print', pid='AVN-008', orient='roof up, open side down (EST)', text='PRINT  PETG  AVN-008.stl (qp/A/drawings/out/stl/)'),
      callouts=[('AVN-008', 'Bay cover with FC annex: PETG 0.4 mm, 14.6 g (T-092, D-272)')],
-     hold=True, cp=['Weigh-in: record it (1.934 kg predicted, D-272; flying limit 1.971 kg).', 'CG 19-31.35 mm aft of the leading edge (pack at the 29 mm aft stop for flight, CG about 27.8 mm, D-272).', 'Props OFF, then plug the pack: first power-up.'])
+     hold=True, cp=['Weigh-in: record it (1.949 kg predicted, T-135; flying limit 1.971 kg).', 'CG 19-31.35 mm aft of the leading edge (pack at the 29 mm aft stop for flight, CG about 27.8 mm, D-272).', 'Props OFF, then plug the pack: first power-up.'])
 
 BY_ID = {s['id']: s for s in S}

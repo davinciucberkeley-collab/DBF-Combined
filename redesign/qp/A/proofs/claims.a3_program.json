@@ -23,10 +23,10 @@
     "budget": "P:req.budget_usd"
    },
    "outputs": {
-    "total_usd": 1983.4197125,
-    "total_30_usd": 2094.32845625,
-    "margin_usd": 16.58028749999994,
-    "margin_30_usd": -94.32845624999982,
+    "total_usd": 1991.5561624999998,
+    "total_30_usd": 2104.90584125,
+    "margin_usd": 8.4438375000002,
+    "margin_30_usd": -104.90584124999987,
     "reserve_usd": 348.4660875,
     "shipping_usd": 73.83
    },
@@ -487,6 +487,14 @@
       1.0,
       10.19,
       true
+     ],
+     [
+      "S2",
+      "avionics",
+      "Amazon",
+      1.0,
+      7.38,
+      true
      ]
     ],
     "tax": 0.1025,
@@ -581,7 +589,7 @@
     "A-U1"
    ],
    "how": "python -I qp/A/bom_a.py (reads BOM-A.csv): $1,999.12, margin +$0.88 (2026-11-22). AM-013: the only budget gate is the total incl. crash reserve <= $2,000.",
-   "value": 1983.4197125
+   "value": 1991.5561624999998
   },
   {
    "id": "CL-A-COST-MARGIN30",
@@ -594,7 +602,7 @@
     "A-U1"
    ],
    "how": "python -I qp/A/bom_a.py; the board G7 rule (margin >= $100 at +30 %) is information only since AM-013.",
-   "value": -94.32845624999982
+   "value": -104.90584124999987
   },
   {
    "id": "CL-A-COST-BUDGET",
@@ -607,7 +615,7 @@
     "A-U1"
    ],
    "how": "python -I qp/A/bom_a.py; information only since AM-013; Makers Pass outside the budget (user, memory).",
-   "value": 2094.32845625
+   "value": 2104.90584125
   },
   {
    "id": "CALC-A-SCHED",

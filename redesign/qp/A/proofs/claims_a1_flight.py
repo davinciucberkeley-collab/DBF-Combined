@@ -295,7 +295,7 @@ def stall_pred(m, g, rho, s, cl, k):
 
 kit.claim("CL-A-STALL-PRED", "1.3 x clean stall speed at the predicted take-off mass", calc="CALC-A-STALL-PRED", output="k_vs_ms", unit="m/s",
           limit=("<=", "P:mission.cruise_ms"), verifies=["A-P6"], assumes=["ASM-A-CLMAX"], parts=["WNG-001"],
-          how="PASSES on the estimate (T-123c, audit M8, 2026-12-04; the old text began \"FAIL on the estimate\"): 1.3 Vs 17.99 m/s at the predicted 1.934 kg against the 18 m/s cruise (D-255), margin 0.006 m/s (0.03 %), CLmax 0.75 EST. Gated by TP-11 (TEST-PLAN-O4B): the measured stall (T-A-FIRST-CRUISE) must give CLmax >= 0.75 at this mass to keep 1.3 Vs <= 18 m/s (an independent VLM estimate is 0.96-1.02, D-266); cruise was raised from 17 to 18 m/s for the elevon trim (T-101), not as a stall re-derivation (A-P6).")
+          how="FAILS on the estimate since T-135 (2026-12-05): 1.3 Vs 18.06 m/s at the predicted 1.949 kg with CLmax 0.75 EST and solid motor cups (D-275), against the 18 m/s cruise (D-255); it was 17.99 m/s at 1.934 kg (T-123c). Left failing, not tuned. Gated by TP-11 (TEST-PLAN-O4B): the measured stall (T-A-FIRST-CRUISE) must give CLmax >= 0.75 at this mass to keep 1.3 Vs <= 18 m/s (an independent VLM estimate is 0.96-1.02, D-266); cruise was raised from 17 to 18 m/s for the elevon trim (T-101), not as a stall re-derivation (A-P6).")
 
 
 # ================================================================ hover yaw authority

@@ -66,7 +66,15 @@ Q_M_BAT_CURR_TC,1
 Q_M_BAT_VOLT_MAX,16.8
 Q_M_BAT_VOLT_MIN,13.2
 # spin-min 0.15 (K09-L); A hover thrust 396 gf/motor at the 1.47 kg gate (cant 17, was 402 at 1.50 kg and cant 16) = 0.35 of the 1138 gf APC table maximum (prop_a.py, x0.93 derate)
-Q_M_SPIN_MIN,0.15
+# T-135 (N-M5, 2026-12-05): 0.15 -> 0.23. At 0.15 the minimum-flight rpm is 1,861-2,112 (14.8-16.8 V, EST motor model, T133_data/t135_lowrpm.txt), whose 1P (31-35 Hz) sits on the
+#   D-274 FC mount translation band 29.3-35.8 Hz and a 36 Hz structural mode: FC response up to 231 m/s2 steady state (t135_env2.txt, corrected 2P thrust). At 0.23 it is
+#   2,842-3,217 rpm, inside the quiet 2,700-4,800 rpm window (max 7.7 m/s2 over the bench-band rows); 4-motor thrust there 3.2-4.1 N = 17-22 % of the 19.0 N weight
+#   (below hover, so the QuadPlane land detector's motors-at-lower-limit test still applies: ArduPlane quadplane.cpp land_detector / motor_at_lower_limit, read 2026-12-05).
+#   Doc range 0.0-0.25 and 'should be higher than MOT_SPIN_ARM' (https://ardupilot.org/plane/docs/parameters.html Q_M_SPIN_MIN, read 2026-12-05); the copter guide notes a high
+#   SPIN_MIN 'reduces the lower range of the motors' (https://ardupilot.org/copter/docs/set-motor-range.html, read 2026-12-05): range left 22 % to hover (about 100 %) of weight.
+#   SITL runs after D-274 used 0.15 and are not re-run here (conductor). Q_M_SPIN_ARM stays at the 0.10 default: 1,236-1,406 rpm, max 8.0 m/s2 there (t135_env2.txt).
+Q_M_SPIN_MIN,0.23
+Q_M_SPIN_ARM,0.10
 # A: expo 0.55, a fit of the maker's table (u 0.5 / 0.65 / 0.75 / 0.85 -> 0.32 / 0.52 / 0.66 / 0.81 of full thrust gives expo 0.72 / 0.58 / 0.49 / 0.33); K09-L 0.65. EST
 Q_M_THST_EXPO,0.55
 # A: hover in thrust space is 0.36 fresh (0.46 on the sagged pack); start in between, learned in flight
@@ -214,19 +222,21 @@ INS_GYRO_RATE,0
 # QP-3 follow-up 2: 60 Hz (was 40): the 2-pole gyro filter lag at 12-15 Hz was what turned the cage pitch mode unstable (fu_cage.py)
 INS_GYRO_FILTER,60
 # QP-4 / D-186: hover 1P is 100-119 Hz (prop_a.py 6,018-7,151 rpm for 1.38 kg to 8 m/s lean; the 71-76 Hz and the 70 Hz here were the 9545-era figures). Mode 1 = throttle reference (fallback, bidirectional DShot NOT confirmed);
-#   MODE 3 only after M4 confirms rpm on the Kakute (then also SERVO_BLH_BDMASK 15). Base 105 Hz at hover throttle (6,272 rpm at the 1.50 kg gate) with REF 0.42 = Q_M_THST_HOVER, BW 40, harmonics 1st + 2nd; final values from the first IMU FFT. Cruise 1P is 122-127 Hz (7,300-7,600 rpm)
+#   MODE 3 only after M4 confirms rpm on the Kakute (then also SERVO_BLH_BDMASK 15). Base 105 Hz at hover throttle (6,272 rpm at the 1.50 kg gate) with REF 0.42 = Q_M_THST_HOVER, BW 30 (was 40; T-135, see below), harmonics 1st + 2nd; final values from the first IMU FFT. Cruise 1P is 122-127 Hz (7,300-7,600 rpm)
 INS_HNTCH_ENABLE,1
 INS_HNTCH_MODE,1
 INS_HNTCH_REF,0.42
 # AM-071 (m-7): hover 1P at 1.881 kg is 7,050 rpm = 117.5 Hz (prop_a.py, derate 0.93); base 115 Hz (was 105 Hz at the 1.50 kg gate); the throttle reference tracks it
 INS_HNTCH_FREQ,115
-INS_HNTCH_BW,40
+# T-135 (N-M4, 2026-12-05): BW 40 -> 30. With the throttle-tracking law modelled (AP_Vehicle::update_throttle_notch, HarmonicNotchFilter, read 2026-12-05; sitl/fu_cage.py hntch_bank)
+#   BW 40 gave roll GM 1.97 (modes -20 %, throttle 0.42) over the TP-10b 7b band rows; BW 30 gives min GM 2.03 nominal / 2.06 at -20 % / 2.09 at +20 % (T133_data/t135_gm_bw30.json, t135_table_bw30.txt). Gains unchanged.
+INS_HNTCH_BW,30
 INS_HNTCH_HMNCS,3
 # D-274 (T-133 phase 1d, F14): second harmonic-notch bank as a FIXED gyro notch at the FC-mount / cage-pitch coincidence (mount pitch rotation 124-151 Hz over the bench band against the +20 % shifted hub-pitch mode 106-121 Hz).
 #   Pitch GM 1.00 -> 2.30 at the soft / low-damping corner (T133_screen.md 1d.2-1d.4). Source for every line: https://ardupilot.org/plane/docs/parameters.html (INS_HNTC2_* section), read 2026-12-05. Reboot after HMNCS / OPTS ("Reboot required after change").
 #   ENABLE 1 = Enabled; MODE 0 = Fixed (values 0 Fixed, 1 Throttle, 2 RPM Sensor, 3 ESC Telemetry, 4 Dynamic FFT, 5 Second RPM Sensor); FREQ = "center frequency for static notches", range 10-495 Hz;
 #   BW range 5-250 Hz (firmware Q = sqrt(2^oct) / (2^oct - 1), oct = 2 log2(FREQ / (FREQ - BW/2)): Q 2.73 for 120 / 40; libraries/Filter/NotchFilter.cpp calculate_A_and_Q, ArduPilot master on GitHub, read 2026-12-05); ATT range 5-50 dB (> 40 dB "hard notch"); HMNCS bitmask bit 0 = 1st harmonic only; OPTS 0 = single notch (no double / triple, no multi-source).
-#   The GM model (sitl/fu_cage.py A_PARAM_D191 "notch2", t133_filt.nt: firmware Q (fu_cage.ap_notch_q), depth = 10^(-ATT/20); T-133 p3) carries this notch; on hardware read the INS_HNTC2_* values back after loading (the sub-parameters appear after ENABLE 1, so load the file twice and reboot; the SITL defaults load accepted all seven, T133_sitl.md); the throttle-tracking INS_HNTCH bank above is still NOT in the GM model.
+#   The GM model (sitl/fu_cage.py A_PARAM_D191 "notch2", t133_filt.nt: firmware Q (fu_cage.ap_notch_q), depth = 10^(-ATT/20); T-133 p3) carries this notch; on hardware read the INS_HNTC2_* values back after loading (the sub-parameters appear after ENABLE 1, so load the file twice and reboot; the SITL defaults load accepted all seven, T133_sitl.md); the throttle-tracking INS_HNTCH bank above IS in the GM model since T-135 (sitl/fu_cage.py hntch_bank, BW 30, throttle points 0.42-1.00; below 0.42 down to Q_M_SPIN_MIN 0.23, where the notch fades, is not run).
 INS_HNTC2_ENABLE,1
 INS_HNTC2_MODE,0
 INS_HNTC2_FREQ,120

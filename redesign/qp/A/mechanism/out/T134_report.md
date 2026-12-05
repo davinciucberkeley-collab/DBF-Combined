@@ -40,3 +40,30 @@ Mass in the model is unchanged (`wing.py:990` still 4.3 g EST; the build step te
 
 ## 6. Refresh targets for the conductor
 Source changed: `redesign/qp/A/cad/amodel/wing.py`. Per `python -I tools/refresh.py --check` everything downstream is STALE. Needed for this defect: `fingerprint`, `glb` (new concept-a.glb), `viewer_data`, `step` (new step_check.csv, expect `CGE-003-* ... 1,1,1` closed), `drawings` (new print STLs); the 3-D gates (`gate_cad`, `gate_build`, `gate_glb`) re-run on the same sources by policy (geometry is volume-identical so no new interference is expected, but the D-272 pass must be re-confirmed by the conductor); `cad_mass` / `proofs` only because the fingerprint changes. `sims` and `film` are not needed for this fix. Then re-run `python -I redesign/qp/A/mechanism/out/T134_data/glb_printed.py` to confirm the cups read closed in the new GLB, and re-import in dbf-hangar.
+
+## Follow-up (importer rejects the part: fixed)
+
+### What the importer consumes
+`dbf-hangar/core/hangar/importers/_dbf_dump.py` runs OUR headless build (stub backend, `build_all.build`) and dumps every component's body list (prism / revolve / loft, metres) plus cuts as JSON. `dbf_geometry.part_mesh` rebuilds each BODY itself (`_prism` via manifold3d extrude; `_revolve` and `_loft` as trimesh meshes with its own cap triangulation, SEG 48), checks each body with manifold3d (`_boolean`, line 177: "input is not manifold" when any body's `Manifold.status()` is not NoError), unions the bodies, subtracts the cuts. It does NOT read the GLB for this; the GLB (`_glb_fallback`, dbf.py:194, merge_vertices + fill_holes) is only used after a rebuild failure and is fragile: it also fails for CGE-008 (a closed part in the GLB) and for the cups with the GLB closed under a 1e-4 mm weld, because glTF float32 vertices do not merge at trimesh's default tolerance. Not a defect of ours; once the rebuild works it is never used.
+Reproduced read-only with the hangar venv, outputs in a temp dir outside both repos: `T134_data/hangar_check.py` on a dump made by `_dbf_dump.py`.
+
+### Cause
+Body 10 of every cup, the loft `sleeve-to-collar transition 1.5 mm` (D-272 review M1), is not a manifold input: its start cap has 3 open edges at (x -7.85, y 3.5, z 0 / +-4.012). Section a, `cup_web_loop(xf=CUP_WEB_X, rc=CUP_RO)`, has a circle of radius rc - e = 7.85 mm and a closing line at x = xf - e = -7.85 mm: the circle touches the line at one point (-7.85, 0), so the outline is self-touching, and the importer's cap triangulation of it leaves open edges. All four cups fail identically (LL is only the first the importer reports; LR / UL / UR fail the same way; the face-count difference in step_check is the mirror / merge order, not a different defect). The Blender backend passed because its cap is a single n-gon tessellated by Blender, and `_unite` tests parity (odd-face edges) only, and the self-touch is hidden by the union. The 3.45 -> 3.5 change of the first follow-up was a separate real defect (coincident fillet faces, 2-2 edges) and stays; this one was present since 3310868a and is the importer-only failure. No sliver, no mirror winding issue (LL/UR and LR/UL differ only by 2 mm3 from placement of the cuts).
+
+### Fix
+`redesign/qp/A/cad/amodel/wing.py`: `cup_web_loop` gains an optional `e_circ` (default = e, so every other caller, incl. the FEA, is unchanged; ~line 87-100); `cup_step_loft_sections` (line ~51) calls it with `e_circ=0.0001` for section a, so the circle is inset 0.1 mm (r 7.80, was 7.85) and the outline is simple. Shape effect: the loft's start section circle moves 0.05 mm inward inside the sleeve / cone ring (cone r 7.82-7.85 at y 3.5 already covers it); volume change < 0.05 mm3; bounding box unchanged; no constant changed. `structures/fea_arm.py` reads the same loft sections (0.05 mm inward, negligible; FEA not re-run).
+
+### Verification, both paths (no gates, no refresh)
+| Part | Importer path: `part_mesh` (hangar venv, fresh `_dbf_dump`) | vol mm3 | Blender-backend path (`cup_build.py`, after2) |
+|---|---|---|---|
+| CGE-003-LL | OK, watertight, all 12 bodies manifold | 11782.29 | 0 open, 0 non-manifold, bbox (-12,-25,-16.5)..(7.9,23.3,16.5), vol 11782.28 |
+| CGE-003-LR | OK | 11780.37 | 0 / 0, same bbox, 11782.28 |
+| CGE-003-UL | OK | 11780.37 | 0 / 0, same bbox, 11782.29 |
+| CGE-003-UR | OK | 11782.29 | 0 / 0, same bbox, 11782.28 |
+Importer volumes differ from the Blender ones by 2 mm3 (SEG / cut tessellation); both are the D-272 solid (before: importer could not build it). Importer bounding boxes: LL (-100.8,-252.04,-182.295)..(-76.605,-198.759,-133.071), LR (-87.8,202.03,-177.71)..(-63.605,255.18,-128.293), UL, UR mirrored. Cup local bbox from the Blender path is identical to before the follow-up (0.001 mm).
+Other known-open parts through the importer function as they are: WNG-008-LU OK (vol 2913.31), WNG-008-RU OK (2913.31), CGE-006 OK (13660.53). All three are accepted; not changed.
+GLB timestamp: `concept-a.glb` is 2026-12-05 06:56, after the first fix (06:10) and closed for the cups in a numpy check, so the failing path was never the GLB, only the fallback after the rebuild error.
+dbf-hangar: untouched (git status clean there); `plane import dbf` not run; the dump went to a temp folder.
+
+### Refresh targets
+Source changed again (wing.py). Conductor: `fingerprint`, `glb`, `viewer_data`, `step`, `drawings`, the 3-D gates (`gate_cad`, `gate_build`, `gate_glb`, same policy), `cad_mass`/`proofs` as downstream; then retry `plane import dbf`. Quick pre-check without refresh: `T134_data/hangar_check.py` on a fresh dump.

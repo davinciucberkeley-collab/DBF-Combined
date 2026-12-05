@@ -1,0 +1,60 @@
+done ('lower', 'petg', 'rigid+rot', 'hi') fly
+done ('lower', 'petg', 'rigid+rot', 'hi') fwd
+done ('nominal', 'al6061', 'pad stiff', 'hi') fly
+done ('nominal', 'al6061', 'pad stiff', 'hi') fwd
+done ('nominal', 'petg', 'rigid+rot', 'kd') fly
+done ('nominal', 'petg', 'rigid+rot', 'kd') fwd
+done ('nominal', 'al6061', 'pad nom', 'nom') fly
+done ('nominal', 'al6061', 'pad nom', 'nom') fwd
+ 1000 rpm   124.6 m/s2  nominal/petg/rigid+rot/kd fly z0.035 x1.00 D30
+ 1100 rpm   414.3 m/s2  nominal/al6061/pad nom/nom fly z0.035 x1.10 D30
+ 1200 rpm   145.8 m/s2  nominal/al6061/pad stiff/hi fly z0.035 x1.10 D30
+ 1300 rpm    18.0 m/s2  nominal/al6061/pad stiff/hi fly z0.035 x1.10 D30
+ 1400 rpm     7.2 m/s2  nominal/al6061/pad stiff/hi fly z0.035 x1.10 D30
+ 1500 rpm     4.1 m/s2  nominal/al6061/pad stiff/hi fly z0.035 x1.10 D30
+ 1600 rpm    14.3 m/s2  nominal/petg/rigid+rot/kd fly z0.035 x0.90 D30
+ 1700 rpm    16.7 m/s2  nominal/petg/rigid+rot/kd fly z0.035 x0.90 D30
+ 1800 rpm    48.3 m/s2  lower/petg/rigid+rot/hi fwd z0.035 x0.90 D30b
+ 1900 rpm    61.8 m/s2  nominal/al6061/pad nom/nom fly z0.035 x1.00 D30
+ 2000 rpm   161.8 m/s2  nominal/petg/rigid+rot/kd fly z0.035 x1.00 D30
+ 2100 rpm   103.7 m/s2  lower/petg/rigid+rot/hi fly z0.035 x1.10 D30
+ 2200 rpm   210.8 m/s2  nominal/al6061/pad nom/nom fly z0.035 x1.10 D30
+ 2300 rpm    98.7 m/s2  nominal/al6061/pad nom/nom fly z0.035 x1.10 D30
+ 2400 rpm    97.2 m/s2  nominal/al6061/pad stiff/hi fly z0.035 x1.10 D30
+ 2500 rpm    54.8 m/s2  nominal/al6061/pad stiff/hi fly z0.035 x1.10 D30
+ 2600 rpm    13.6 m/s2  nominal/al6061/pad stiff/hi fly z0.035 x1.10 D30
+ 2700 rpm     8.9 m/s2  nominal/al6061/pad stiff/hi fly z0.035 x1.10 D30
+ 2800 rpm     6.2 m/s2  nominal/al6061/pad nom/nom fly z0.070 x1.10 D30
+ 2900 rpm     6.7 m/s2  nominal/al6061/pad nom/nom fly z0.035 x1.10 D30
+ 3000 rpm     6.2 m/s2  nominal/al6061/pad stiff/hi fly z0.070 x1.10 D30
+ 3100 rpm     3.8 m/s2  nominal/al6061/pad stiff/hi fly z0.070 x1.10 D30
+ 3200 rpm     3.1 m/s2  nominal/al6061/pad stiff/hi fly z0.070 x1.10 D30
+ 3300 rpm     2.8 m/s2  nominal/al6061/pad stiff/hi fly z0.070 x1.10 D30
+ 3400 rpm     2.5 m/s2  nominal/al6061/pad stiff/hi fly z0.070 x1.10 D30
+ 3500 rpm     2.3 m/s2  nominal/al6061/pad stiff/hi fly z0.070 x1.10 D30
+ 3600 rpm     3.0 m/s2  nominal/al6061/pad nom/nom fly z0.070 x1.10 D30
+ 3700 rpm     2.2 m/s2  nominal/al6061/pad nom/nom fly z0.070 x1.10 D30
+ 3800 rpm     2.1 m/s2  nominal/al6061/pad nom/nom fly z0.070 x1.10 D30
+ 3900 rpm     2.0 m/s2  nominal/al6061/pad nom/nom fly z0.070 x1.10 D30
+ 4000 rpm     2.3 m/s2  nominal/petg/rigid+rot/kd fwd z0.070 x1.10 D30
+ 4100 rpm     2.7 m/s2  nominal/al6061/pad nom/nom fly z0.070 x1.10 D30
+ 4200 rpm     2.3 m/s2  nominal/al6061/pad stiff/hi fly z0.070 x1.10 D30
+ 4300 rpm     2.0 m/s2  nominal/al6061/pad stiff/hi fly z0.070 x1.10 D30
+ 4400 rpm     1.9 m/s2  nominal/al6061/pad stiff/hi fly z0.070 x1.10 D30
+ 4500 rpm     2.1 m/s2  lower/petg/rigid+rot/hi fwd z0.070 x1.10 D30
+ 4600 rpm     3.6 m/s2  lower/petg/rigid+rot/hi fwd z0.070 x1.10 D30
+ 4700 rpm     2.6 m/s2  nominal/petg/rigid+rot/kd fwd z0.070 x1.10 D30
+ 4800 rpm     3.5 m/s2  nominal/petg/rigid+rot/kd fwd z0.070 x1.10 D30
+ 4900 rpm     5.9 m/s2  nominal/petg/rigid+rot/kd fwd z0.070 x1.10 D30
+ 5000 rpm    22.7 m/s2  nominal/petg/rigid+rot/kd fwd z0.070 x1.10 D30
+ 5100 rpm    19.7 m/s2  lower/petg/rigid+rot/hi fwd z0.070 x1.10 D30
+ 5200 rpm     9.1 m/s2  nominal/petg/rigid+rot/kd fly z0.070 x1.10 D30
+ 5300 rpm    18.8 m/s2  nominal/petg/rigid+rot/kd fly z0.070 x1.10 D30
+ 5400 rpm    10.6 m/s2  lower/petg/rigid+rot/hi fly z0.070 x1.10 D30
+ 5500 rpm    11.7 m/s2  nominal/al6061/pad nom/nom fwd z0.070 x1.10 D30
+ 5600 rpm    12.0 m/s2  nominal/al6061/pad nom/nom fly z0.070 x1.10 D30
+ 5700 rpm    14.5 m/s2  nominal/al6061/pad nom/nom fly z0.070 x1.10 D30
+ 5800 rpm    21.0 m/s2  nominal/al6061/pad stiff/hi fwd z0.070 x1.10 D30
+ 5900 rpm     7.1 m/s2  nominal/al6061/pad stiff/hi fwd z0.070 x1.10 D30
+ 6000 rpm    19.0 m/s2  nominal/al6061/pad stiff/hi fly z0.070 x1.10 D30
+EXIT 0

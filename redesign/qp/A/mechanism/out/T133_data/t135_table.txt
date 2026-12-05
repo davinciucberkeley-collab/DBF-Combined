@@ -1,0 +1,17 @@
+with t135_d30b.json: 144 tasks
+vib_fc band [11.39, 20.06, 12.11, 21.04, 13.21, 25.26]
+worst in band (25.258554420988883, 'C1d D30 | fly [F14 F11 + rll FLTD 20]', 'geo zeta0.07 D30 s1.1', 'nominal/al6061/pad stiff (70A, E 5.52, zm 108), tray 24', 'hi', 6025.0)
+worst all p3 rows 29.79
+band gm_nominal [2.3, 2.23, 2.13, 2.41, 2.19, 2.03, 2.3, 2.09, 2.13]
+band gm_shifted [3.59, 3.03, 2.23, 3.32, 2.52, 1.97, 2.16, 2.3, 2.3]
+band gm_shifted_up [2.68, 2.72, 3.38, 2.52, 2.44, 2.44, 2.09, 2.37, 2.41]
+all p3 rows gm_nominal [2.3, 2.23, 2.13, 2.41, 2.19, 2.03, 2.3, 2.09, 2.13]
+all p3 rows gm_shifted [3.59, 3.03, 2.23, 3.32, 2.52, 1.97, 2.16, 2.3, 2.3]
+all p3 rows gm_shifted_up [2.68, 2.72, 3.38, 2.52, 2.44, 2.44, 2.09, 2.37, 2.41]
+throttle 0.42 min GM in band (1.969, 'rll', '0.8', 'C1d D30 | fly', 'geo zeta0.14 D30 s0.9')
+throttle 0.50 min GM in band (2.0, 'rll', '0.8', 'C1d D30 | fly', 'geo zeta0.14 D30 s0.9')
+throttle 0.75 min GM in band (2.031, 'rll', '1.0', 'C1d D30 | fly', 'geo zeta0.035 D30 s0.9')
+throttle 1.00 min GM in band (2.031, 'rll', '1.0', 'C1d D30 | fly', 'geo zeta0.14 D30 s0.9')
+p3 no-HNTCH band min sc 1.0 2.06
+p3 no-HNTCH band min sc 0.8 2.16
+p3 no-HNTCH band min sc 1.2 2.13

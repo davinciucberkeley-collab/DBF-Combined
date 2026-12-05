@@ -5,7 +5,7 @@
 | Step | What | Parts | Path | Worst mm | Blocking pairs (depth mm at travel mm) | Unsupported |
 |---|---|---|---|---|---|---|
 | A1 | Wing core on the bench (lower surface up), built in segments round the four CF bulkheads (centre WNG-013-R/L at |y| 60, fin node FIN-005-R/L) with the fin-node in-plane plates FIN-009 under the skin, the cove CF strip and the glass skin (ply 1 + plies 2-3 over |y| 52..400) wet-laid on it (T-070, T-077 p8 / D-226; the packing-tape skin, hinge tape and bulkhead tape laps are not drawn) | 11 | ok | 0.00 | - | - |
-| B0a | Bench: cut the two arm tubes (552.4 mm of 10x8), the bridge (117.5 mm, D-206 / T-077 p8, from the 16x14 fin-tube offcut) and the two struts (291.2 mm of 8x6) from the carbon stock; sand the ends square | 0 | ok | 0.00 | - | - |
+| B0a | Bench: cut the two arm tubes (552.4 mm of 10x8), the bridge (114.5 mm, D-206 / T-077 p8, from the 16x14 fin-tube offcut) and the two struts (290.0 mm of 8x6) from the carbon stock; sand the ends square | 0 | ok | 0.00 | - | - |
 | B0b | Bench: the machined hub stands on the bench, aft face down | 1 | ok | 0.00 | - | - |
 | B0c | Arm tube B slid through its sleeve and the centre block (from the LL side, along its axis) | 1 | ok | 0.00 | - | - |
 | B0d | Two 3 mm pins (LR, UL) pushed in along x from the nose side through the block access holes, the sleeve and tube B | 2 | ok | 0.00 | - | - |
@@ -65,10 +65,10 @@
 | D0 | THREAD: each servo 3-wire lead is fed from the servo pocket along its foam groove (3 mm under the skin, aft of the spar) to the slit at x 64 mm (right lead |y| 24 mm, left lead y -80 mm, T-092 / D-239) with a fish wire; the free end stays out of the slit for the FC pads | 0 | ok | 0.00 | - | - |
 | E2 | R2 bosses and pads on the skin (the four FC posts carry no nuts now: the thin nuts sit under the FC carrier, T-115 / D-272; no plate, T-073 R2) | 1 | ok | 0.00 | - | - |
 | E3 | ESC on its bosses and pads (F17 split: one board per step) | 1 | ok | 0.00 | - | - |
-| E3e | FC soft mount (T-115 / D-272 E): printed wedges on the four posts, the four inclined silicone 30A pads (D-274) on the wedges, the carrier (nuts seated under its plate, wedges bonded under its arm tips) on the pads, the spacers and the FC | 6 | ok | 0.00 | - | - |
+| E3e | FC soft mount (T-115 / D-272 E): printed wedges on the four posts, the four inclined silicone 30A pads (D-274) on the wedges, the carrier (nuts seated under its plate, wedges bonded under its arm tips) on the pads, the spacers and the FC (stacked and screwed first, so every tap is with the FC on; T-135 review M1) | 6 | ok | 0.00 | - | - |
 | E3f | RX and GPS on their bosses and pads | 2 | ok | 0.00 | - | - |
 | E3g | Airspeed board into its pocket in the left wing tip (seated dry: lifted again for the pitot lines in E3d) | 1 | ok | 0.00 | - | - |
-| E3a | Four M2 x 25 screws down through the FC stack into the nuts | 1 | ok | 0.00 | - | - |
+| E3a | Four M2 screws down through the FC and spacers into the thin nuts under the carrier plate (not the wing bosses); fitted before the E3e taps, checked here; the bench acceptance tap (after the screws, before the FC leads are soldered) is repeated as TP-10b 7b flight acceptance on the finished airframe | 1 | ok | 0.00 | - | - |
 | E3d | Pitot lines (FLEXIBLE silicone: no rigid insertion path, travel 0, so a_assembly runs no sweep and no pair check for this step; the fitted position is covered only by the static collide_a check of the finished model): each 39 mm line pushed on its probe barb, laid in the pocket over the spar and pushed on its board port; pocket taped | 2 | ok | 0.00 | - | - |
 | E3b | LAY: solder the ESC signal ribbon to the FC (at y -75 mm, T-092 / D-239) and the servo leads to the FC pads S5 / S6 (every lead stays under the cover or in a groove); the RX, GPS and airspeed leads follow in E3h | 0 | ok | 0.00 | - | - |
 | E3h | LAY (F19 split): solder the RX CRSF lead, the GPS lead and the airspeed I2C lead to the FC (JST plugs on the sensor ends) | 0 | ok | 0.00 | - | - |

@@ -26,3 +26,12 @@ Steps 3 (validate, baseline), 4, 5 not run. No PROVENANCE row.
 
 ## Needed decision
 Fix CGE-003-LL in the DBF-Combined CAD (make its union inputs manifold, then refresh GLB), or give the importer a tolerance/repair for it (needs a `migration`-labelled PR touching core/).
+
+## Retry started (HEAD 03dccaaf, T-134)
+
+Retry result: BLOCKED again. Import exit 1 after 22 s, same part:
+`CGE-003-LL: rebuild failed (input is not manifold (Error.NotManifold)); GLB fallback` then
+`hangar.importers.dbf_geometry.GeometryError: CGE-003-LL: GLB mesh cannot be repaired to a watertight solid`.
+So the importer still rejects CGE-003-LL at 03dccaaf (it is not one of the three known-open parts); its rebuild unions the part's placed bodies
+(dbf_geometry.py `_boolean`) and finds a non-manifold input, and the published GLB fallback (redesign/site/assets/concept-a.glb) is not watertight either
+(possibly the GLB was not regenerated after T-134). Partial writes reverted; dbf-hangar clean; no commits. Steps 3-6 not run.

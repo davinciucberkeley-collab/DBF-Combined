@@ -46,7 +46,7 @@ CUP_STEP_L = 0.0015                          # D-272 review M1: 1.5 mm ruled tra
 
 def cup_step_loft_sections():
     """[(y, loop)] for the Y loft of the sleeve-to-collar transition (cup frame, (x, z) loops with equal point counts)."""
-    a, _ = cup_web_loop(xf=CUP_WEB_X, rc=CUP_RO)
+    a, _ = cup_web_loop(xf=CUP_WEB_X, rc=CUP_RO, e_circ=0.0001)   # T-134: circle inset 0.1 mm (7.8): clear of the closing line x -7.85, so the outline is simple
     b, _ = cup_web_loop(xf=-0.007, rc=CUP_COL_RO)
     # T-134: the first section is at y = 3.5 exactly (was 3.45). From 3.45 the loft's fillet-arc side faces lay on the same arcs as the two
     # fillet prisms (cup_fillet_loops, y to 3.5) over 0.05 mm: coincident faces, which the union welded into 2-2 pinch edges (4 faces on one
@@ -89,16 +89,19 @@ def cup_chord_loop(xf=-0.007, ys=0.0035, rho=CUP_FIL, e=0.00005, n=12):
                                                ys + rho + rho * math.sin(-math.pi / 2 - (math.pi / 2) * k / n)) for k in range(n + 1)] + [(xf - e, ys + rho)]
 
 
-def cup_web_loop(xf=-0.007, rc=CUP_COL_RO, rho=CUP_FIL, e=0.00005, n=12):
+def cup_web_loop(xf=-0.007, rc=CUP_COL_RO, rho=CUP_FIL, e=0.00005, n=12, e_circ=None):
     """D-210: (x, z) loop of the web that joins the lead collar (r rc, tangent to the plate face x = xf) to the plate: the cusp between
     them filled, with a fillet of radius rho on each side (the bare tangent line was a knife-edge joint; FEA d210 peak). Extrude along y
-    over the collar and its end cap. Returns (loop, z of the web edge at x = xf + rho / 2)."""
+    over the collar and its end cap. Returns (loop, z of the web edge at x = xf + rho / 2).
+    e_circ (T-134): radial inset of the circle part (default e). With rc - e == |xf - e| (the sleeve section, 7.85 and 7.85) the circle touched the
+    closing line x = xf - e at one point: a self-touching outline, whose loft end cap manifold3d rejects (open edges, 'input is not manifold')."""
+    ec = e if e_circ is None else e_circ
     cx = xf + rho
     cz = math.sqrt((rc + rho) ** 2 - cx ** 2)
     a_t2 = math.atan2(-cz, -cx)                                   # from the fillet centre towards the collar axis
     arc = [(cx + rho * math.cos(math.pi + (a_t2 + 2 * math.pi - math.pi) * k / n), cz + rho * math.sin(math.pi + (a_t2 + 2 * math.pi - math.pi) * k / n)) for k in range(n + 1)]
     th = math.atan2(arc[-1][1], arc[-1][0])
-    circ = [((rc - e) * math.cos(th + (2 * math.pi - 2 * th) * k / (2 * n)), (rc - e) * math.sin(th + (2 * math.pi - 2 * th) * k / (2 * n))) for k in range(2 * n + 1)]
+    circ = [((rc - ec) * math.cos(th + (2 * math.pi - 2 * th) * k / (2 * n)), (rc - ec) * math.sin(th + (2 * math.pi - 2 * th) * k / (2 * n))) for k in range(2 * n + 1)]
     low = [(x, -z) for x, z in reversed(arc)]
     loop = [(xf - e, cz)] + arc + circ[1:-1] + low + [(xf - e, -cz)]
     return loop, cz - math.sqrt(rho ** 2 - (rho / 2) ** 2)
@@ -991,7 +994,7 @@ P('CGE-001', 'Hub (machined 6061-T6, D-220 / D-221 / D-222: two OCTAGONAL sleeve
 for t_ in 'AB':
     P('CGE-002-' + t_, 'Arm tube %s 10x8 x %.4f m, ONE continuous tube from motor cup to motor cup through the hub (D-202; %s)' % (t_, 2 * TUBE_HL, 'UR + LL' if t_ == 'A' else 'LR + UL'), 'cage', round(tube_g(2 * TUBE_HL, ARM_OD, ARM_ID), 1), 'CFRP tube')
 for s in ST:
-    P('CGE-003-' + s, 'Motor cup (%s; QP-4 FIXES 5 -> 4 g, EST, +0.3 g lead collar and hole D-198)' % s, 'cage', 4.3, 'PETG (printed)')
+    P('CGE-003-' + s, 'Motor cup (%s; printed SOLID, 100 %% infill PETG, 14.96 g from the CAD volume, T-135 N-M2; the mass roll-up reads printed_mass.json, not this placeholder)' % s, 'cage', 4.3, 'PETG (printed)')
     P('CGE-009-' + s, 'Doubler 12x10 x %.0f mm (%s), carbon tube sleeve (R08 offcut, T-115) bonded over the arm tube at s %.0f..%.0f mm 15 mm past the sleeve end, outer 5 mm tapered (D-202, D-222 P1); mass = revolved volume x 1.6 g/cm3 (STRUCTURES CF basis)' % ((DBL_S1 - DBL_S0) * 1e3, s, DBL_S0 * 1e3, DBL_S1 * 1e3), 'cage', round(dbl_volume_m3() * 1e6 * 1.6, 2), 'CFRP tube')
     P('CGE-010-' + s, 'Pin 3 mm carbon rod x %.0f mm (%s) through the arm tube and its sleeve at s %+.0f mm (D-202)' % (PIN_L[s] * 1e3, s, STN_S[s] * PIN_S * 1e3), 'cage', round(math.pi / 4 * PIN_D ** 2 * PIN_L[s] * 1600 * 1000, 2), 'CFRP rod')
 P('CGE-010-C', 'Crossing pin 3 mm carbon rod x %.0f mm through both arm tubes and the hub block (D-202)' % ((HUB[0] + BLK_X[1] - PINC_X0) * 1e3), 'cage', round(math.pi / 4 * PIN_D ** 2 * (HUB[0] + BLK_X[1] - PINC_X0) * 1600 * 1000, 2), 'CFRP rod')

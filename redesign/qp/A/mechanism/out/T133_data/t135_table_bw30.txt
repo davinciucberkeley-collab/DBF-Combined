@@ -1,0 +1,11 @@
+432 tasks (BW 30)
+band gm_nominal [2.33, 2.23, 2.13, 2.48, 2.23, 2.03, 2.3, 2.09, 2.13] min (2.031, 'rll', '0.42', 'C1d D30 | fly', 'geo zeta0.035 D30 s0.9', 'lower/petg/pad soft (30A, E 1.', 'hi')
+band gm_shifted [4.39, 3.48, 2.56, 3.65, 2.68, 2.06, 2.19, 2.3, 2.33] min (2.062, 'rll', '0.42', 'C1d D30 | fly', 'geo zeta0.07 D30 s0.9', 'lower/petg/pad nom (50A, E 2.4', 'hi')
+band gm_shifted_up [2.64, 2.64, 3.22, 2.52, 2.44, 2.41, 2.09, 2.37, 2.41] min (2.094, 'yaw', '0.42', 'C1d D30 | fly', 'geo zeta0.035 D30 s0.9', 'lower/al6061/pad nom (50A, E 2', 'kd')
+all rows gm_nominal [2.33, 2.23, 2.13, 2.48, 2.23, 2.03, 2.3, 2.09, 2.13] min (2.031, 'rll', '0.42', 'C1d D30 | fly', 'geo zeta0.035 D30 s0.9', 'lower/petg/pad soft (30A, E 1.', 'hi')
+all rows gm_shifted [4.39, 3.48, 2.56, 3.65, 2.68, 2.06, 2.19, 2.3, 2.33] min (2.062, 'rll', '0.42', 'C1d D30 | fly', 'geo zeta0.07 D30 s0.9', 'lower/petg/pad nom (50A, E 2.4', 'hi')
+all rows gm_shifted_up [2.64, 2.64, 3.22, 2.52, 2.44, 2.41, 2.09, 2.37, 2.41] min (2.094, 'yaw', '0.42', 'C1d D30 | fly', 'geo zeta0.035 D30 s0.9', 'lower/al6061/pad nom (50A, E 2', 'kd')
+throttle 0.42 2.031
+throttle 0.50 2.031
+throttle 0.75 2.062
+throttle 1.00 2.062

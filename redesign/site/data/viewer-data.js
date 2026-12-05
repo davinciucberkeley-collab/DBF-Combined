@@ -2,7 +2,7 @@
 window.VIEWER_DATA = {
  "schema": "dbf-viewer/1",
  "dataset": "concept-a",
- "generated": "2026-12-05 14:56 UTC",
+ "generated": "2026-12-05 20:44 UTC",
  "sources": {
   "glb": "redesign/.refresh_work/glb",
   "interfaces": "redesign/.refresh_work/merge/interfaces.json",
@@ -14,9 +14,9 @@ window.VIEWER_DATA = {
  },
  "glb": {
   "file": "assembly.glb",
-  "bytes": 12479972,
+  "bytes": 12474908,
   "js_parts": 2,
-  "sha256": "282b96fdb316aa2952a360e8a47deaaa3d8710e32d407b8ccf87d9463d3aa2d4"
+  "sha256": "1b3c6f6377723b5e3f572486f7e4a6a271d86ae01076989042bdb0928fc80d48"
  },
  "frame": "aircraft frame: metres, x aft, y right, z up. glTF (x, y, z) = aircraft (x, z, -y).",
  "parts": [
@@ -36,7 +36,7 @@ window.VIEWER_DATA = {
    "electrical": "bus",
    "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)",
    "in_model": true,
-   "vendor": "Bought: BOM V03 RMRC (hard-mounted 75 mm off the wing centre, left side (y -75 mm, T-092 / D-239)); fitted in build step E3e \"FC soft mount (T-115 / D-272 E): printed wedges on the four posts, the four inclined silicone 30A pads (D-274) on the wedges, the carrier (nuts seated under its plate, wedges bonded under its arm tips) on the pads, the spacers and the FC\", stage 9 (Avionics: pitot, R2 bosses, ESC, FC, leads)",
+   "vendor": "Bought: BOM V03 RMRC (hard-mounted 75 mm off the wing centre, left side (y -75 mm, T-092 / D-239)); fitted in build step E3e \"FC soft mount (T-115 / D-272 E): printed wedges on the four posts, the four inclined silicone 30A pads (D-274) on the wedges, the carrier (nuts seated under its plate, wedges bonded under its arm tips) on the pads, the spacers and the FC (stacked and screwed first, so every tap is with the FC on; T-135 review M1)\", stage 9 (Avionics: pitot, R2 bosses, ESC, FC, leads)",
    "vendor_url": "https://www.readymaderc.com/products/details/87185-holybro-kakute-h743-wing-flight-controller",
    "how_url": "assets/animation/build/a-stage-09.mp4",
    "unit_cost_usd": null,
@@ -159,7 +159,7 @@ window.VIEWER_DATA = {
    "make_or_buy": "buy",
    "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)",
    "in_model": true,
-   "vendor": "Bought: BOM S1 Zoro (Solid silicone Shore 30A 0.25 in sheet (Zoro E-James 2830-1/4P; D-274, was Sorbothane 30), cut into four 2.87 mm square strips x 6.35 mm, mounted inclined 35.26 deg (T-115 / D-272 C, E); the old foam-tape hard mount is A_FC_SOFT=0); fitted in build step E3e \"FC soft mount (T-115 / D-272 E): printed wedges on the four posts, the four inclined silicone 30A pads (D-274) on the wedges, the carrier (nuts seated under its plate, wedges bonded under its arm tips) on the pads, the spacers and the FC\", stage 9 (Avionics: pitot, R2 bosses, ESC, FC, leads)",
+   "vendor": "Bought: BOM S1 Zoro (Solid silicone Shore 30A 0.25 in sheet (Zoro E-James 2830-1/4P; D-274, was Sorbothane 30), cut into four 2.87 mm square strips x 6.35 mm, mounted inclined 35.26 deg (T-115 / D-272 C, E); the old foam-tape hard mount is A_FC_SOFT=0); fitted in build step E3e \"FC soft mount (T-115 / D-272 E): printed wedges on the four posts, the four inclined silicone 30A pads (D-274) on the wedges, the carrier (nuts seated under its plate, wedges bonded under its arm tips) on the pads, the spacers and the FC (stacked and screwed first, so every tap is with the FC on; T-135 review M1)\", stage 9 (Avionics: pitot, R2 bosses, ESC, FC, leads)",
    "vendor_url": "https://www.zoro.com/e-james-sheet-rubber-14-6-x-6-silicone-30-2830-14p-2830-14p/i/G7934115/",
    "how_url": "assets/animation/build/a-stage-09.mp4",
    "unit_cost_usd": null,
@@ -283,7 +283,7 @@ window.VIEWER_DATA = {
    "make_or_buy": "make",
    "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)",
    "in_model": true,
-   "vendor": "Made (FC carrier cut from the 0.5 mm T2 CF sheet: plate, four cap arms and four web strips (T-115 / D-272 D, E)) from BOM T2 Amazon; fitted in build step E3e \"FC soft mount (T-115 / D-272 E): printed wedges on the four posts, the four inclined silicone 30A pads (D-274) on the wedges, the carrier (nuts seated under its plate, wedges bonded under its arm tips) on the pads, the spacers and the FC\", stage 9 (Avionics: pitot, R2 bosses, ESC, FC, leads)",
+   "vendor": "Made (FC carrier cut from the 0.5 mm T2 CF sheet: plate, four cap arms and four web strips (T-115 / D-272 D, E)) from BOM T2 Amazon; fitted in build step E3e \"FC soft mount (T-115 / D-272 E): printed wedges on the four posts, the four inclined silicone 30A pads (D-274) on the wedges, the carrier (nuts seated under its plate, wedges bonded under its arm tips) on the pads, the spacers and the FC (stacked and screwed first, so every tap is with the FC on; T-135 review M1)\", stage 9 (Avionics: pitot, R2 bosses, ESC, FC, leads)",
    "vendor_url": "https://www.amazon.com/cncarbonfiber-200x300mm-Carbon-Laminate-Finish/dp/B07GCXX45Y",
    "how_url": "assets/animation/build/a-stage-09.mp4",
    "unit_cost_usd": null,
@@ -308,7 +308,7 @@ window.VIEWER_DATA = {
    "make_or_buy": "buy",
    "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)",
    "in_model": true,
-   "vendor": "Bought: BOM S1 Zoro (M2 nylon spacers 2 mm (T-115)); fitted in build step E3e \"FC soft mount (T-115 / D-272 E): printed wedges on the four posts, the four inclined silicone 30A pads (D-274) on the wedges, the carrier (nuts seated under its plate, wedges bonded under its arm tips) on the pads, the spacers and the FC\", stage 9 (Avionics: pitot, R2 bosses, ESC, FC, leads)",
+   "vendor": "Bought: BOM S1 Zoro (M2 nylon spacers 2 mm (T-115)); fitted in build step E3e \"FC soft mount (T-115 / D-272 E): printed wedges on the four posts, the four inclined silicone 30A pads (D-274) on the wedges, the carrier (nuts seated under its plate, wedges bonded under its arm tips) on the pads, the spacers and the FC (stacked and screwed first, so every tap is with the FC on; T-135 review M1)\", stage 9 (Avionics: pitot, R2 bosses, ESC, FC, leads)",
    "vendor_url": "https://www.zoro.com/e-james-sheet-rubber-14-6-x-6-silicone-30-2830-14p-2830-14p/i/G7934115/",
    "how_url": "assets/animation/build/a-stage-09.mp4",
    "unit_cost_usd": null,
@@ -332,7 +332,7 @@ window.VIEWER_DATA = {
    "make_or_buy": "make",
    "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)",
    "in_model": true,
-   "vendor": "Made (eight printed PETG pad wedges (T-115 / D-272 E)) from BOM R03 Amazon; fitted in build step E3e \"FC soft mount (T-115 / D-272 E): printed wedges on the four posts, the four inclined silicone 30A pads (D-274) on the wedges, the carrier (nuts seated under its plate, wedges bonded under its arm tips) on the pads, the spacers and the FC\", stage 9 (Avionics: pitot, R2 bosses, ESC, FC, leads)",
+   "vendor": "Made (eight printed PETG pad wedges (T-115 / D-272 E)) from BOM R03 Amazon; fitted in build step E3e \"FC soft mount (T-115 / D-272 E): printed wedges on the four posts, the four inclined silicone 30A pads (D-274) on the wedges, the carrier (nuts seated under its plate, wedges bonded under its arm tips) on the pads, the spacers and the FC (stacked and screwed first, so every tap is with the FC on; T-135 review M1)\", stage 9 (Avionics: pitot, R2 bosses, ESC, FC, leads)",
    "vendor_url": "https://www.amazon.com/s?k=PETG+filament+1.75mm+1kg+black",
    "how_url": "assets/animation/build/a-stage-09.mp4",
    "unit_cost_usd": null,
@@ -1778,7 +1778,7 @@ window.VIEWER_DATA = {
    "make_or_buy": "buy",
    "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)",
    "in_model": true,
-   "vendor": "Bought: BOM R05 Amazon (stock screws / nuts, local); fitted in build step E3a \"Four M2 x 25 screws down through the FC stack into the nuts\", stage 9 (Avionics: pitot, R2 bosses, ESC, FC, leads)",
+   "vendor": "Bought: BOM R05 Amazon (stock screws / nuts, local); fitted in build step E3a \"Four M2 screws down through the FC and spacers into the thin nuts under the carrier plate (not the wing bosses); fitted before the E3e taps, checked here; the bench acceptance tap (after the screws, before the FC leads are soldered) is repeated as TP-10b 7b flight acceptance on the finished airframe\", stage 9 (Avionics: pitot, R2 bosses, ESC, FC, leads)",
    "vendor_url": null,
    "how_url": "assets/animation/build/a-stage-09.mp4",
    "unit_cost_usd": null,
@@ -1850,7 +1850,7 @@ window.VIEWER_DATA = {
    "make_or_buy": "buy",
    "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)",
    "in_model": true,
-   "vendor": "Bought: BOM R05 Amazon (stock screws / nuts, local); fitted in build step E3e \"FC soft mount (T-115 / D-272 E): printed wedges on the four posts, the four inclined silicone 30A pads (D-274) on the wedges, the carrier (nuts seated under its plate, wedges bonded under its arm tips) on the pads, the spacers and the FC\", stage 9 (Avionics: pitot, R2 bosses, ESC, FC, leads)",
+   "vendor": "Bought: BOM R05 Amazon (stock screws / nuts, local); fitted in build step E3e \"FC soft mount (T-115 / D-272 E): printed wedges on the four posts, the four inclined silicone 30A pads (D-274) on the wedges, the carrier (nuts seated under its plate, wedges bonded under its arm tips) on the pads, the spacers and the FC (stacked and screwed first, so every tap is with the FC on; T-135 review M1)\", stage 9 (Avionics: pitot, R2 bosses, ESC, FC, leads)",
    "vendor_url": null,
    "how_url": "assets/animation/build/a-stage-09.mp4",
    "unit_cost_usd": null,
@@ -6390,7 +6390,7 @@ window.VIEWER_DATA = {
   {
    "id": "CL-A-MASS-PRED",
    "title": "Predicted take-off mass against the 20 kg team carry figure (AM-103)",
-   "value": 1.9338481179999998,
+   "value": 1.9489553659999999,
    "unit": "kg",
    "limit": {
     "op": "<=",
@@ -6399,7 +6399,7 @@ window.VIEWER_DATA = {
    },
    "status": "UNVERIFIED",
    "how": "Weigh-in (T-A-WEIGH): weigh foam, printed parts and epoxy first, then the aircraft with pack. AM-103 / D-273: mass is not a design target; the aircraft must fly at its real mass (CL-A-MASS-GATE-ROOM, CL-A-TW-*-PRED, CL-A-STALL-PRED, CL-A-CRUISE-AVAIL) and stay carryable (team figure about 20 kg, user cap 25 kg).",
-   "margin": 0.9033075940999999,
+   "margin": 0.9025522317,
    "parts": [
     "WNG-001",
     "WNG-002",
@@ -6412,7 +6412,7 @@ window.VIEWER_DATA = {
   {
    "id": "CL-A-CG",
    "title": "CG aft of the leading edge, CAD as drawn",
-   "value": 23.112502887058277,
+   "value": 22.26486672267624,
    "unit": "mm",
    "limit": {
     "op": ">=",
@@ -6421,7 +6421,7 @@ window.VIEWER_DATA = {
    },
    "status": "CHECKED",
    "how": "CG breadboard (M5): hang the built aircraft, weigh on two knife edges; trim the pack between the forward stop and 29 mm aft (D-272; fly at the aft stop).",
-   "margin": 0.21644752037148826,
+   "margin": 0.17183509066717045,
    "parts": [
     "PWR-001",
     "CGE-008",
@@ -6432,7 +6432,7 @@ window.VIEWER_DATA = {
   {
    "id": "CL-A-CG-HI",
    "title": "CG aft limit of the design band",
-   "value": 23.112502887058277,
+   "value": 22.26486672267624,
    "unit": "mm",
    "limit": {
     "op": "<=",
@@ -6441,7 +6441,7 @@ window.VIEWER_DATA = {
    },
    "status": "CHECKED",
    "how": "CG breadboard (M5); band 19-31.35 mm, hard aft limit 31.75 mm = NP 44 - 5 % chord (D-265: 44 = the lowest cited NP estimate 46.2 less an EST 2 mm allowance for the arms, pods and hub ahead, not modelled; was 19-25.5 / 25.9 with NP 38.2). The NP is unmeasured: TP-11 trim gradient.",
-   "margin": 0.26275907856273445,
+   "margin": 0.28979691474716945,
    "parts": [
     "PWR-001",
     "CGE-008"
@@ -6450,7 +6450,7 @@ window.VIEWER_DATA = {
   {
    "id": "CL-A-CG-TRIM-AFT",
    "title": "CG at the aft end of the pack trim travel",
-   "value": 27.749562647684133,
+   "value": 26.865093502693746,
    "unit": "mm",
    "limit": {
     "op": "<=",
@@ -6459,7 +6459,7 @@ window.VIEWER_DATA = {
    },
    "status": "CHECKED",
    "how": "Slide the pack to the aft slot stop and re-measure CG (M5).",
-   "margin": 0.12599802684459424,
+   "margin": 0.15385532274980326,
    "parts": [
     "PWR-001",
     "CGE-008"
@@ -6468,7 +6468,7 @@ window.VIEWER_DATA = {
   {
    "id": "CL-A-CG-TRIM-FWD",
    "title": "CG at the forward end of the pack trim travel",
-   "value": 23.112502887058277,
+   "value": 22.26486672267624,
    "unit": "mm",
    "limit": {
     "op": ">=",
@@ -6477,7 +6477,7 @@ window.VIEWER_DATA = {
    },
    "status": "CHECKED",
    "how": "Slide the pack to the forward slot stop and re-measure CG (M5).",
-   "margin": 0.21644752037148826,
+   "margin": 0.17183509066717045,
    "parts": [
     "PWR-001",
     "CGE-008"
@@ -6486,7 +6486,7 @@ window.VIEWER_DATA = {
   {
    "id": "CL-A-SM",
    "title": "Static margin at the CAD CG",
-   "value": 9.749998821608868,
+   "value": 10.095972766254595,
    "unit": "% chord",
    "limit": {
     "op": ">=",
@@ -6495,7 +6495,7 @@ window.VIEWER_DATA = {
    },
    "status": "UNVERIFIED",
    "how": "Measure NP on the built aircraft (M5, M6); SM >= 5 % chord.",
-   "margin": 0.9499997643217736,
+   "margin": 1.019194553250919,
    "parts": [
     "WNG-001"
    ]
@@ -6548,7 +6548,7 @@ window.VIEWER_DATA = {
   {
    "id": "CL-A-TW-FRESH-PRED",
    "title": "Hover T/W fresh at the predicted mass (spin cap)",
-   "value": 2.360418908198428,
+   "value": 2.3421222173392477,
    "unit": "-",
    "limit": {
     "op": ">=",
@@ -6557,7 +6557,7 @@ window.VIEWER_DATA = {
    },
    "status": "UNVERIFIED",
    "how": "Bench thrust stand (M1): per-motor thrust at the 0.94 spin cap on a fresh and a sagged pack (bench_analysis.py); model uses APC static data x 0.93 derate (a guess until M1).",
-   "margin": 0.18020945409921407,
+   "margin": 0.17106110866962387,
    "parts": [
     "PRP-001-UR",
     "PRP-001-UL",
@@ -6568,7 +6568,7 @@ window.VIEWER_DATA = {
   {
    "id": "CL-A-TW-SAG-PRED",
    "title": "Hover T/W sagged pack at the predicted mass (spin cap)",
-   "value": 1.8723338584776092,
+   "value": 1.8578205389669262,
    "unit": "-",
    "limit": {
     "op": ">=",
@@ -6577,7 +6577,7 @@ window.VIEWER_DATA = {
    },
    "status": "UNVERIFIED",
    "how": "Bench thrust stand (M1): per-motor thrust at the 0.94 spin cap on a fresh and a sagged pack (bench_analysis.py); model uses APC static data x 0.93 derate (a guess until M1).",
-   "margin": 0.17020866154850572,
+   "margin": 0.16113783685432884,
    "parts": [
     "PRP-001-UR",
     "PRP-001-UL",
@@ -6589,7 +6589,7 @@ window.VIEWER_DATA = {
   {
    "id": "CL-A-WINDOW-PRED",
    "title": "Transition entry window at the predicted mass (spin cap)",
-   "value": 5.936173152080792,
+   "value": 5.548373700772291,
    "unit": "%",
    "limit": {
     "op": ">=",
@@ -6598,7 +6598,7 @@ window.VIEWER_DATA = {
    },
    "status": "UNVERIFIED",
    "how": "C3 time-domain pitch-over run at the as-weighed mass (T-A-C3-PITCHOVER); the window uses 1.33 W low and 0.80 x T/W sag high.",
-   "margin": 0.18723463041615834,
+   "margin": 0.10967474015445813,
    "parts": [
     "PRP-001-UR",
     "PRP-001-UL",
@@ -6687,7 +6687,7 @@ window.VIEWER_DATA = {
   {
    "id": "CL-A-CRUISE-AVAIL",
    "title": "Cruise time to BATT_LOW at the predicted mass",
-   "value": 214.9641468682814,
+   "value": 210.8388824425552,
    "unit": "s",
    "limit": {
     "op": ">=",
@@ -6696,7 +6696,7 @@ window.VIEWER_DATA = {
    },
    "status": "UNVERIFIED",
    "how": "D-273 (AM-102 / AM-105): hover budget re-derived from the A.param QLAND descent (161.7 s, was 180 s). Then TP-1 bench derate (the model uses 0.93 EST), then a logged full-mission flight (FC current sensor, D-262): cruise to BATT_LOW >= 201.6 s on the 300 m reference lap (the flown 150 m course needs about 143 s); BATT_LOW at 790 mAh left of 2800; MISSION.md s4 (energy table there is the Tattu 2300 record; current basis 41.4 Wh, usable 29.84 Wh, 2026-12-04 note); power constants are EST (eta_p 0.26 x 0.76).",
-   "margin": 0.0664090970288203,
+   "margin": 0.04594419822902455,
    "parts": [
     "PWR-001",
     "PRP-003"
@@ -6722,7 +6722,7 @@ window.VIEWER_DATA = {
   {
    "id": "CL-A-STALL-PRED",
    "title": "1.3 x clean stall speed at the predicted take-off mass",
-   "value": 17.993059816246642,
+   "value": 18.063204105649174,
    "unit": "m/s",
    "limit": {
     "op": "<=",
@@ -6730,8 +6730,8 @@ window.VIEWER_DATA = {
     "resolved": 18.0
    },
    "status": "UNVERIFIED",
-   "how": "PASSES on the estimate (T-123c, audit M8, 2026-12-04; the old text began \"FAIL on the estimate\"): 1.3 Vs 17.99 m/s at the predicted 1.934 kg against the 18 m/s cruise (D-255), margin 0.006 m/s (0.03 %), CLmax 0.75 EST. Gated by TP-11 (TEST-PLAN-O4B): the measured stall (T-A-FIRST-CRUISE) must give CLmax >= 0.75 at this mass to keep 1.3 Vs <= 18 m/s (an independent VLM estimate is 0.96-1.02, D-266); cruise was raised from 17 to 18 m/s for the elevon trim (T-101), not as a stall re-derivation (A-P6).",
-   "margin": 0.0003855657640754215,
+   "how": "FAILS on the estimate since T-135 (2026-12-05): 1.3 Vs 18.06 m/s at the predicted 1.949 kg with CLmax 0.75 EST and solid motor cups (D-275), against the 18 m/s cruise (D-255); it was 17.99 m/s at 1.934 kg (T-123c). Left failing, not tuned. Gated by TP-11 (TEST-PLAN-O4B): the measured stall (T-A-FIRST-CRUISE) must give CLmax >= 0.75 at this mass to keep 1.3 Vs <= 18 m/s (an independent VLM estimate is 0.96-1.02, D-266); cruise was raised from 17 to 18 m/s for the elevon trim (T-101), not as a stall re-derivation (A-P6).",
+   "margin": -0.0035113392027318704,
    "parts": [
     "WNG-001"
    ]
@@ -7387,7 +7387,7 @@ window.VIEWER_DATA = {
     "ref": "P:struct.landing_stroke_max_mm",
     "resolved": 20.0
    },
-   "status": "CHECKED",
+   "status": "UNVERIFIED",
    "how": "TP-3 drop test of the feet at 1.2 m/s on the built aircraft, with the foam plateau and damping measured; 20 mm available. T-123c (audit M2, 2026-12-04): value is now the worst corner of the accepted foam region (Fp 37.5-39.0 N, zeta 0.02-0.05) at the flying CG 27.76 mm and 1.934 kg, from the D-272 run: 19.96 mm (Fp 37.5 N, zeta 0.02), margin 0.04 mm (0.2 %); the favourable corner (zeta 0.05) is 17.52 mm. FAIL at the forward pack stop (CG 23.12 mm): 20.07 mm, which is why the forward stop is not a flight configuration. Outside the region the stroke bottoms (20.2-20.6 mm, FAIL). Foam plateau and zeta unmeasured (TP-3): EST.",
    "margin": 0.0019999999999999575,
    "parts": [
@@ -7553,7 +7553,7 @@ window.VIEWER_DATA = {
   {
    "id": "CL-A-VIB-FC",
    "title": "Flight-controller vibration, worst of the forced-response sweep",
-   "value": 29.79,
+   "value": 25.26,
    "unit": "m/s2",
    "limit": {
     "op": "<=",
@@ -7561,8 +7561,8 @@ window.VIEWER_DATA = {
     "resolved": 30.0
    },
    "status": "UNVERIFIED",
-   "how": "D-274 (T-133 phase 2): FC on the drawn T-arm carrier with four inclined silicone Shore 30A pads 2.865 x 2.865 x 6.35 mm (32.5 Hz EST), INS_HNTC2 fixed notch 120 Hz / BW 40 / 30 dB and Q_A_RAT_RLL_FLTD 20 (A.param); 72 FE bound cases x nine bench-band rows (mount zeta 0.035-0.14, frequency x0.9-x1.1) x both pack stops (T133_screen.md Phase 2, T133_data/p3.json). PASSES (run p3, both pad-modulus variants): worst 29.79 m/s2 (mount zeta 0.14 x1.1, flying stop, 6,025 rpm; the only row above the 15 % margin, 6 of 72 cases > 25.5), nominal row 20.66, forward stop worst 12.31. Residual risk: the governing case is family B (hub-pitch / wing-bending mode about 100 Hz) hit by 1P at the sweep start 6,025 rpm (below the lowest hover 1P 6,789 rpm; lower rpm in descent / landing not analysed); spin-up crosses the mount resonance at about 900-1,200 rpm (steady-state 88.9-208 m/s2, information only, T133_data/spinup_d30.txt). Pad modulus and damping are EST: TP-10b step 7b (mount modes 29.3-35.8 Hz, zeta <= 0.14) on the built airframe is the gate, then IMU VIBE < 30 m/s2 in the first tethered hover (T-A-TETHER-VIBE). Was T-123a: 66.34 FAIL (Sorbothane 30, 39 Hz, zeta 0.40, pack at the flying stop). History, T-089 (D-237): FAILS on the upgraded model. The governing 94.6-108.7 Hz wing-flap / cage-bounce mode (T-085) is excited at its 1P resonance 5,676-6,521 rpm, below the lowest operating rpm 6,789, so the sweep (6,000-11,415 rpm) catches its flank: 82.7-97.9 m/s2 at zeta 1 %, 157-187 at 0.5 %; inside the operating window 6,789-8,028 rpm the same runs read 19.3-32.9 m/s2 (T089_report.md s3). Spar-only model (structures_run.md s4, no mode there): 22.7-26.6. IMU VIBE < 30 m/s2 in the first tethered hover (T-A-TETHER-VIBE) and the tap test (T-A-TAP) decide. Conservative method (modes summed in absolute value, sum of axes, four rotors in worst phase, zeta a guess); limit unchanged.",
-   "margin": 0.007000000000000029,
+   "how": "D-274 (T-133 phase 2): FC on the drawn T-arm carrier with four inclined silicone Shore 30A pads 2.865 x 2.865 x 6.35 mm (32.5 Hz EST), INS_HNTC2 fixed notch 120 Hz / BW 40 / 30 dB and Q_A_RAT_RLL_FLTD 20 (A.param); 72 FE bound cases x nine bench-band rows (mount zeta 0.035-0.14, frequency x0.9-x1.1) x both pack stops (T133_screen.md Phase 2, T133_data/p3.json). T-135 (audit N-M6): judged over the TP-10b 7b BENCH BAND only (translations 29.3-32.5 Hz at zeta 0.035-0.14; 32.5-35.8 Hz only at zeta <= 0.07): 32 rows (p3 + T133_data/t135_d30b.json), both variants, both stops: worst 25.26 m/s2 (D30 zeta 0.07 x1.1, flying stop, 6,025 rpm; D30b worst 25.01). The p3 value 29.79 (zeta 0.14 x1.1) lies outside the bench band and is not accepted on the built mount. Was (run p3, all rows): worst 29.79, nominal row 20.66, forward stop worst 12.31. Residual risk: the governing case is family B (hub-pitch / wing-bending mode about 100 Hz) hit by 1P at the sweep start 6,025 rpm (below the lowest hover 1P 6,789 rpm; lower rpm in descent / landing not analysed); T-135 (N-M5): the T-133 spin-up figure (88.9-208 m/s2 at 1,025 rpm) was a 2P artefact (prop_a.prop clamps rpm at the 5,000 rpm row) and is withdrawn; with the corrected thrust law the 1P unbalance on the mount and a 36 Hz structural mode gives up to 231 m/s2 steady state at 1,725-2,600 rpm, so Q_M_SPIN_MIN 0.15 -> 0.23 (A.param) keeps the minimum-flight rpm at 2,842-3,217 (at most 6.6 m/s2) and armed idle at 1,236-1,406 (at most 8.0 m/s2); the band is crossed in spin-up only (information, T133_data/t135_env2.txt, T135_report.md s4). Pad modulus and damping are EST: TP-10b step 7b (mount modes 29.3-35.8 Hz, zeta <= 0.14) on the built airframe is the gate, then IMU VIBE < 30 m/s2 in the first tethered hover (T-A-TETHER-VIBE). Was T-123a: 66.34 FAIL (Sorbothane 30, 39 Hz, zeta 0.40, pack at the flying stop). History, T-089 (D-237): FAILS on the upgraded model. The governing 94.6-108.7 Hz wing-flap / cage-bounce mode (T-085) is excited at its 1P resonance 5,676-6,521 rpm, below the lowest operating rpm 6,789, so the sweep (6,000-11,415 rpm) catches its flank: 82.7-97.9 m/s2 at zeta 1 %, 157-187 at 0.5 %; inside the operating window 6,789-8,028 rpm the same runs read 19.3-32.9 m/s2 (T089_report.md s3). Spar-only model (structures_run.md s4, no mode there): 22.7-26.6. IMU VIBE < 30 m/s2 in the first tethered hover (T-A-TETHER-VIBE) and the tap test (T-A-TAP) decide. Conservative method (modes summed in absolute value, sum of axes, four rotors in worst phase, zeta a guess); limit unchanged.",
+   "margin": 0.15799999999999995,
    "parts": [
     "AVN-002",
     "AVN-010",
@@ -7572,7 +7572,7 @@ window.VIEWER_DATA = {
   {
    "id": "CL-A-VIB-GM",
    "title": "Rate-loop gain margin, minimum over axes and corners (nominal modes)",
-   "value": 2.06,
+   "value": 2.03,
    "unit": "-",
    "limit": {
     "op": ">=",
@@ -7580,8 +7580,8 @@ window.VIEWER_DATA = {
     "resolved": 2.0
    },
    "status": "UNVERIFIED",
-   "how": "D-274 (T-133 phase 2): FC on the drawn T-arm carrier with four inclined silicone Shore 30A pads 2.865 x 2.865 x 6.35 mm (32.5 Hz EST), INS_HNTC2 fixed notch 120 Hz / BW 40 / 30 dB and Q_A_RAT_RLL_FLTD 20 (A.param); 72 FE bound cases x nine bench-band rows (mount zeta 0.035-0.14, frequency x0.9-x1.1) x both pack stops (T133_screen.md Phase 2, T133_data/p3.json). PASSES (run p3, firmware notch Q 2.73, both pad-modulus variants Gent 1.142 / BS 903 0.731 MPa): minimum 2.06 (roll, Gent variant, mount frequency x0.9, zeta 0.14), pitch 2.30, yaw 2.09 (fu_cage.py A_PARAM_D274; INS_HNTCH not modelled; p2 with notch q 3.0 gave 2.09). The fixed notch removes the pitch cliff where the hub-pitch mode meets the mount pitch-rotation resonance; roll FLTD 20 lifts the 35 Hz roll mode margin. Re-run with the TP-10b 7b measured mount frequencies. History: T-092 (D-239): FC hard-mounted 75 mm off the wing centre gave pitch GM 2.52-4.00 on the beam FE (T091_report.md). T-089 (D-237 proposed): FAILS on the rebuilt model (pitch 1.13-1.36, roll 2.68-2.81, yaw 2.44-2.48; limit 2.0, D-191 method unchanged). The pitch loop at P 0.12 / D 0.0012 / FLTD 60 has too little margin against the first symmetric wing-flap / cage mode (26.7-29.6 Hz at kd / nom / hi, pitch gain 0.23-0.25 of the rigid gain; the limiting closed-loop pole is at 27-33 Hz, T089_report.md s2) with the X2216 thrust (TFULL 14.17 N per motor) and the heavier 1.88 kg airframe; the 94-109 Hz mode is not the limit. Re-run with the built-cage tap-test frequencies (T-A-TAP) and, if the built mode is as modelled, re-tune the pitch rate gains or add a notch before flight (T089_report.md s2, illustrative sensitivities only); hard-mounted FC.",
-   "margin": 0.030000000000000027,
+   "how": "D-274 (T-133 phase 2): FC on the drawn T-arm carrier with four inclined silicone Shore 30A pads 2.865 x 2.865 x 6.35 mm (32.5 Hz EST), INS_HNTC2 fixed notch 120 Hz / BW 40 / 30 dB and Q_A_RAT_RLL_FLTD 20 (A.param); 72 FE bound cases x nine bench-band rows (mount zeta 0.035-0.14, frequency x0.9-x1.1) x both pack stops (T133_screen.md Phase 2, T133_data/p3.json). T-135 (audit N-M4 / N-M6): re-judged over the TP-10b 7b bench band rows (p3 band rows + six D30b rows) WITH the throttle-tracking INS_HNTCH modelled (fu_cage.hntch_bank, throttle points 0.42-1.00; below 0.42 (down to Q_M_SPIN_MIN 0.23), where the notch fades, is not run): BW 40 failed (roll 1.97 at modes -20 %, throttle 0.42), so INS_HNTCH_BW 40 -> 30 (filters only, gains unchanged): PASSES, minimum 2.03 nominal (roll, D30 x0.9, throttle 0.42), 2.06 at -20 %, 2.09 at +20 % (T133_data/t135_gm_bw30.json). Was (run p3, INS_HNTCH not modelled): minimum 2.06 (roll, Gent variant, mount frequency x0.9, zeta 0.14), pitch 2.30, yaw 2.09. The fixed notch removes the pitch cliff where the hub-pitch mode meets the mount pitch-rotation resonance; roll FLTD 20 lifts the 35 Hz roll mode margin. Re-run with the TP-10b 7b measured mount frequencies. History: T-092 (D-239): FC hard-mounted 75 mm off the wing centre gave pitch GM 2.52-4.00 on the beam FE (T091_report.md). T-089 (D-237 proposed): FAILS on the rebuilt model (pitch 1.13-1.36, roll 2.68-2.81, yaw 2.44-2.48; limit 2.0, D-191 method unchanged). The pitch loop at P 0.12 / D 0.0012 / FLTD 60 has too little margin against the first symmetric wing-flap / cage mode (26.7-29.6 Hz at kd / nom / hi, pitch gain 0.23-0.25 of the rigid gain; the limiting closed-loop pole is at 27-33 Hz, T089_report.md s2) with the X2216 thrust (TFULL 14.17 N per motor) and the heavier 1.88 kg airframe; the 94-109 Hz mode is not the limit. Re-run with the built-cage tap-test frequencies (T-A-TAP) and, if the built mode is as modelled, re-tune the pitch rate gains or add a notch before flight (T089_report.md s2, illustrative sensitivities only); hard-mounted FC.",
+   "margin": 0.014999999999999902,
    "parts": [
     "AVN-002",
     "CGE-004",
@@ -8055,7 +8055,7 @@ window.VIEWER_DATA = {
   {
    "id": "CL-A-VIB-GM-SHIFT",
    "title": "Rate-loop gain margin with the cage modes shifted +-20 %",
-   "value": 2.13,
+   "value": 2.06,
    "unit": "-",
    "limit": {
     "op": ">=",
@@ -8064,7 +8064,7 @@ window.VIEWER_DATA = {
    },
    "status": "UNVERIFIED",
    "how": "D-274 (T-133 phase 2): FC on the drawn T-arm carrier with four inclined silicone Shore 30A pads 2.865 x 2.865 x 6.35 mm (32.5 Hz EST), INS_HNTC2 fixed notch 120 Hz / BW 40 / 30 dB and Q_A_RAT_RLL_FLTD 20 (A.param); 72 FE bound cases x nine bench-band rows (mount zeta 0.035-0.14, frequency x0.9-x1.1) x both pack stops (T133_screen.md Phase 2, T133_data/p3.json). PASSES with every flexible mode shifted -20 % / +20 % (run p3, firmware notch Q, both pad-modulus variants): minimum 2.13 (yaw +20 %; -20 % minimum 2.16). History: T-092 (D-239) FC hard-mounted off-centre (T091_report.md). T-089 (D-237 proposed): FAILS on the rebuilt model with the modes shifted -20 % and +20 % (min 1.05, pitch +20 %); the 9-17 Hz / 21-43 Hz window of iter3_run.md belonged to the iteration-2 cage and is superseded. Tap test of the built cage (T-A-TAP) gives the real frequencies; re-tune the rate loop if the built mode is in the modelled range (T089_report.md s2).",
-   "margin": 0.06499999999999995,
+   "margin": 0.030000000000000027,
    "parts": [
     "AVN-002",
     "CGE-004",
@@ -8191,7 +8191,7 @@ window.VIEWER_DATA = {
    0.019,
    0.03135
   ],
-  "pred_g": 1934,
+  "pred_g": 1949,
   "limit_label": "flying limit"
  },
  "warnings": []

@@ -3,12 +3,12 @@
  "tax_rate": 0.1025,
  "faa": 5.0,
  "budget": 2000.0,
- "goods_total": 1411.45,
+ "goods_total": 1418.83,
  "overheads": [
   {
    "id": "TAX",
    "class": "shipping-tax",
-   "total_cost": 144.67
+   "total_cost": 145.43
   },
   {
    "id": "SHIP",
@@ -26,7 +26,7 @@
    "total_cost": 348.47
   }
  ],
- "spend": 1634.95,
+ "spend": 1643.09,
  "reserve": 348.47,
  "lines": [
   {
@@ -1156,24 +1156,44 @@
    "spec": "Solid silicone sheet rubber, Shore 30A, 1/4 in (6.35 mm) x 6 x 6 in, E-James 2830-1/4P (Zoro item G7934115) + 4 M2 nylon spacers 2 mm (D-274 / T-133: FC soft mo",
    "unit_cost": 10.19,
    "total_cost": 10.19,
-   "supplier_or_method": "eBay (shipping from snippet; page 403)",
+   "supplier_or_method": "Zoro (price from a search snippet; page 403)",
    "class": "purchased",
    "lead_time": "—",
    "reusable_after_crash": "no: FC isolation pads, 4 pads",
    "replacement_cost": 10.19,
-   "design_dependencies": "D-272, TP-10b",
+   "design_dependencies": "D-274, TP-10b",
    "readiness": "NEEDS-VALIDATION",
    "order": "later",
-   "order_note": "Order 1b; price EST",
+   "order_note": "Order 1b; price U",
    "price_status": "unverified",
    "ship_group": "Zoro",
+   "subsystem": "avionics"
+  },
+  {
+   "id": "S2",
+   "name": "Permatex Clear RTV Silicone Adhesive Sealant 80050, 3 oz tube",
+   "qty": 1.0,
+   "spec": "Permatex Clear RTV Silicone Adhesive Sealant 80050, 3 oz tube (T-135 / N-C1: bonds the four silicone 30A pads to the PETG wedges and the carrier wedges after th",
+   "unit_cost": 7.38,
+   "total_cost": 7.38,
+   "supplier_or_method": "Amazon group (price read on SkyGeek; Amazon / Zoro pages 404 / 403)",
+   "class": "purchased",
+   "lead_time": "—",
+   "reusable_after_crash": "no: FC pad bond (RTV silicone)",
+   "replacement_cost": 7.38,
+   "design_dependencies": "T-135 N-C1, E3e, TP-10b 7b",
+   "readiness": "NEEDS-VALIDATION",
+   "order": "later",
+   "order_note": "Order 1b; price U",
+   "price_status": "unverified",
+   "ship_group": "Amazon",
    "subsystem": "avionics"
   }
  ],
  "scenarios": {
   "full_aircraft": {
    "note": "every BOM line, qty as BOM",
-   "total": 1411.45,
+   "total": 1418.83,
    "members": {
     "P01": 91.96,
     "P02": 9.4,
@@ -1231,15 +1251,16 @@
     "W10": 12.99,
     "W11": 8.58,
     "R16": 29.0,
-    "S1": 10.19
+    "S1": 10.19,
+    "S2": 7.38
    },
-   "tax": 144.67,
+   "tax": 145.43,
    "shipping_est": 73.83,
-   "with_tax_ship": 1629.95
+   "with_tax_ship": 1638.09
   },
   "mvp_tethered_hover": {
    "note": "airframe + propulsion + minimal power/avionics, 1 pack, no GPS/pitot (EST: not needed for tethered hover), no ground gear",
-   "total": 947.88,
+   "total": 955.26,
    "members": {
     "R01": 45.0,
     "R02": 27.46,
@@ -1280,11 +1301,12 @@
     "M01": 27.98,
     "M02": 3.78,
     "S1": 10.19,
+    "S2": 7.38,
     "W01": 54.99
    },
-   "tax": 97.16,
+   "tax": 97.91,
    "shipping_est": 73.83,
-   "with_tax_ship": 1118.87
+   "with_tax_ship": 1127.0
   },
   "shared_ground_gear": {
    "note": "charger, bags, meters, stand, test rigs, pad candidates",
@@ -1312,7 +1334,7 @@
   },
   "second_airframe_increment": {
    "note": "airframe + new props, splice wire, harness, linkage, FC pads; motors/ESC/FC/GPS/RX/servos/packs/radio/charger reused; whole-stock upper bound",
-   "total": 447.44,
+   "total": 454.82,
    "members": {
     "R01": 45.0,
     "R02": 27.46,
@@ -1341,11 +1363,12 @@
     "W10": 12.99,
     "W11": 8.58,
     "M02": 3.78,
-    "S1": 10.19
+    "S1": 10.19,
+    "S2": 7.38
    },
-   "tax": 45.86,
+   "tax": 46.62,
    "shipping_est": 63.12,
-   "with_tax_ship": 556.42
+   "with_tax_ship": 564.56
   },
   "order_1_bom_prices": {
    "note": "lines tagged Order 1 at BOM-A.csv prices (ORDER-1.csv lists V07 SparkFun $34.95, BOM now Amazon $21.30)",
@@ -1382,7 +1405,7 @@
   },
   "later_lines": {
    "note": "lines not in Order 1 (Order 1b Dec and after 29 Jan, SCHEDULE-A)",
-   "total": 586.7,
+   "total": 594.08,
    "members": {
     "W08": 1.99,
     "W09": 2.0,
@@ -1414,11 +1437,12 @@
     "T11": 33.69,
     "T12": 4.9,
     "R16": 29.0,
-    "S1": 10.19
+    "S1": 10.19,
+    "S2": 7.38
    },
-   "tax": 60.14,
+   "tax": 60.89,
    "shipping_est": 52.41,
-   "with_tax_ship": 699.25
+   "with_tax_ship": 707.38
   },
   "event_props": {
    "note": "one 4-pack, no BOM spare",

@@ -66,7 +66,8 @@ m = {
 "W10": (C, "RMRC", RM, "no", "pigtails cut per use", "AM-071, D-262, TP-2", "READY", O1, "Order 1"),
 "W11": (C, "RMRC", RM, "no", "harness wire per airframe", "AM-071, TP-2", "READY", O1, "Order 1"),
 "R16": (M, "RMRC tube, cut at Jacobs", RM, "no", "arm tube cracks in strike; 1 m gives 1 arm", "D-272, T-115, TP-10b (price EST)", "NEEDS-VALIDATION", LT, "Order 1b after tap-test plan"),
-"S1": (P, "eBay (shipping from snippet; page 403)", "—", "no", "FC isolation pads, 4 pads", "D-272, TP-10b", "NEEDS-VALIDATION", LT, "Order 1b; price EST"),
+"S1": (P, "Zoro (price from a search snippet; page 403)", "—", "no", "FC isolation pads, 4 pads", "D-274, TP-10b", "NEEDS-VALIDATION", LT, "Order 1b; price U"),
+"S2": (P, "Amazon group (price read on SkyGeek; Amazon / Zoro pages 404 / 403)", "—", "no", "FC pad bond (RTV silicone)", "T-135 N-C1, E3e, TP-10b 7b", "NEEDS-VALIDATION", LT, "Order 1b; price U"),
 }
 lines = []
 for r in rows:
@@ -82,9 +83,9 @@ def sc(mem, note):
 full = {l["id"]: l["total_cost"] for l in lines}
 AF = ["R01", "R02", "R08", "R09", "R10", "R14", "R15", "R16", "R03", "R05", "R07", "R11", "R12", "R13", "T1", "T2", "T3", "T4", "T5", "T11", "T12"]
 GROUND = ["W02", "W03", "W04", "G01", "G02", "G03", "G04", "G05", "B03", "B04", "T6", "T7", "T8", "T9", "T10"]
-mvp = {i: full[i] for i in AF + ["P01", "P02", "P04", "W05", "W06", "W07", "W08", "W09", "W10", "W11", "V01", "V02", "V03", "V06", "V07", "M01", "M02", "S1"]}
+mvp = {i: full[i] for i in AF + ["P01", "P02", "P04", "W05", "W06", "W07", "W08", "W09", "W10", "W11", "V01", "V02", "V03", "V06", "V07", "M01", "M02", "S1", "S2"]}
 mvp["W01"] = L["W01"]["unit_cost"]
-second = {i: full[i] for i in AF + ["P02", "W07", "W09", "W10", "W11", "M02", "S1"]}
+second = {i: full[i] for i in AF + ["P02", "W07", "W09", "W10", "W11", "M02", "S1", "S2"]}
 ev = {  # replacement per crash event: whole stock unit bought again unless noted
  "event_props": {"P02": 9.40},
  "event_arm_tube_one": {"R16": 14.50},

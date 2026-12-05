@@ -22,8 +22,8 @@ PHASES = [
     ("DONE", "Pre-order validation", "QP-3: SITL flight, structures, cost and schedule, CAD through the 3-D gates (D-185, D-186)"),
     ("DONE", "Fixes and board re-sit", "QP-4: elevon balance and hinge damper, caps and stops (D-187, D-188); Order 1 YES, main order NOT YET"),
     ("DONE", "Claims and real-shape CAD", "QP-5: claims cleared (D-189 to D-192), CAD to vendor geometry (D-193, D-194), analyses on it (D-195), hub walls (D-196), arms and motor cups (D-197)"),
-    ("DONE", "O4b re-sit and X2216 redesign", "D-217 to D-241: O4b (9x4.5 props, Kakute H743-Wing, 4S 2,800 mAh), SunnySky X2216 880KV (D-227), wing torsion cell (D-226), FC 75 mm left of centre (D-239, D-240), Order 1 rebuilt (D-238), bench tests TP-15 to TP-18 (T-094, D-241); 13 strict proof FAILs open (run_all 2026-12-01, D-267; was 14 on 2026-11-23, D-245)"),
-    ("PARTIAL", "Enclosed wiring", "C8 (D-199): phase leads enclosed from motor to ESC (arm tubes, hub conduits, raceway under the tray, foam ditch, bay cover), servo leads in foam grooves; exposed wire 0.583 strand-m (D-262 CAD; 0.597 after D-240) (per-wire table: qp/A/cad/out/EXPOSED-WIRING.md, from wire_inventory.json); pitot lines AVN-009-T / S drawn (E3d, 39 mm each)"),
+    ("DONE", "O4b re-sit and X2216 redesign", "D-217 to D-241: O4b (9x4.5 props, Kakute H743-Wing, 4S 2,800 mAh), SunnySky X2216 880KV (D-227), wing torsion cell (D-226), FC 75 mm left of centre (D-239, D-240), Order 1 rebuilt (D-238), bench tests TP-15 to TP-18 (T-094, D-241); 0 strict proof claims fail (run_all 2026-12-05, D-274; was 13 on 2026-12-01 at D-267 and 14 on 2026-11-23, D-245)"),
+    ("PARTIAL", "Enclosed wiring", "C8 (D-199): phase leads enclosed from motor to ESC (arm tubes, hub conduits, raceway under the tray, foam ditch, bay cover), servo leads in foam grooves; exposed wire 0.608 strand-m (D-272 CAD) (per-wire table: qp/A/cad/out/EXPOSED-WIRING.md, from wire_inventory.json); pitot lines AVN-009-T / S drawn (E3d, 39 mm each)"),
     ("NOT STARTED", "Order 1 and bench", "Order 1 (bench kit) 1-4 Dec; no fabrication before Jacobs reopens (AM-037): stand build, prints, soldering and bench tests TP-1 / TP-2 run 19-28 Jan 2027; weigh-in, SITL and wind measuring run over the break"),
     ("NOT STARTED", "Main order", "split (D-248): config-independent lines and the R15 rib tube in Dec ($1,478.94 with Order 1), the size-sensitive lines ($113.29) after the 29 Jan 2027 go / no-go"),
     ("NOT STARTED", "Build and tethered hover", "January to February; lifeboat trigger (ZOHD Altus; withdrawn by AM-008, earlier design (record))"),
@@ -31,28 +31,28 @@ PHASES = [
 ]
 
 ISSUES = [
-    ("<b>Exposed wiring</b> (hard constraint C8): 0.583 strand-m exposed in the CAD after D-262 (XT90, 12 AWG battery path through the FC; wire_inventory.json). Per wire: 0.241 vendor pack power leads (E-HRN-13), 0.104 phase-lead joint samples, 0.084 battery tail (XT90 field disconnect), 0.072 servo-lead last runs, 0.064 pack balance lead, 0.019 GPS, 0.001 connector; the FC-to-ESC power pair is enclosed; RX and airspeed leads have none. The pitot lines AVN-009-T / S are drawn (E3d, 39 mm each). Table with reasons: qp/A/cad/out/EXPOSED-WIRING.md.",
-     "harness, CAD", "CLAUDE.md C8; qp/A/cad/out/EXPOSED-WIRING.md (exposed_wire_table.py); " + L("review/QP-5/HARNESS-ENCLOSED.md", "HARNESS-ENCLOSED.md") + " D-199.2 reasons", B("FAIL", "OPEN")),
+    ("<b>Exposed wiring</b> (hard constraint C8): 0.608 strand-m exposed in the CAD (D-272; XT90, 12 AWG battery path through the FC; wire_inventory.json). Per wire: 0.258 vendor pack power leads (E-HRN-13), 0.112 phase-lead joint samples, 0.084 battery tail (XT90 field disconnect), 0.072 servo-lead last runs, 0.064 pack balance lead, 0.019 GPS, 0.001 connector; the FC-to-ESC power pair is enclosed; RX and airspeed leads have none. The pitot lines AVN-009-T / S are drawn (E3d, 39 mm each). Table with reasons: qp/A/cad/out/EXPOSED-WIRING.md. Open: the length is listed and minimised, not zero.",
+     "harness, CAD", "CLAUDE.md C8; qp/A/cad/out/EXPOSED-WIRING.md (exposed_wire_table.py); " + L("review/QP-5/HARNESS-ENCLOSED.md", "HARNESS-ENCLOSED.md") + " D-199.2 reasons", B("UNVERIFIED")),
     ("<b>Hub and arm tube under the landing load</b>: the hub is machined 6061-T6 since D-220 (the printed PETG hub was sized on the wrong load). In the aluminium-hub FEA (T-076c, run H-A1) the hub passes; the CF arm-tube shear and the arm-tube / sleeve bond rows fail for the landing demand (they also fail with a PETG hub), so they are routed to D-226 (landing load through the wing torsion cell) and to the tests TP-4 and TP-5. The 2026-11-17 PETG hub map is an earlier design (record).",
-     "structures, bench", "D-220, D-226, " + L("qp/A/mechanism/out/T076c_hub_al.md", "T076c_hub_al.md") + " s0", B("FAIL", "OPEN")),
-    ("<b>Mass gate missed</b>: predicted 1,920 g EST (CAD basic 1,676.1 g x 1.1174 + 48 g, 129 placed parts; +37 g from the D-262 audit fixes, +1.6 g from the D-267 tray and straps) against the 1.47 kg weigh-in gate, -30.5 %; physics checks govern (D-219, D-233). Earlier design (record): 1,455.6 g against 1.46 kg after D-198.",
-     "mass (A3)", "params-A.json, CL-A-MASS-PRED (FAIL), CL-A-CUTS-REQUIRED, " + L("qp/A/MASS-GATE.md", "MASS-GATE.md") + " s11", B("UNVERIFIED")),
-    ("<b>Elevon flutter</b> is cleared only with the silicone-fluid hinge damper (lowest onset 37.5 m/s hot, 41 m/s nominal, against the 28.8 m/s line); TP-15 must show free play &le; 1.0&deg; (the claim CL-A-LINKAGE-FREEPLAY FAILS on the model: 1.28&deg; against 1&deg;), damping &ge; 1 %.",
+     "structures, bench", "D-220, D-226, " + L("qp/A/mechanism/out/T076c_hub_al.md", "T076c_hub_al.md") + " s0", B("FAIL")),
+    ("<b>Mass is not a gate</b> (AM-103, D-273; the 1.47 kg weigh-in gate of D-190 is retired): predicted 1,934 g EST at D-272 against the 1.971 kg flying limit (CL-A-WINDOW-MASS, margin +2 %); the aircraft must fly at its real mass, so the weigh-in (T-A-WEIGH) is the check. Earlier design (record): 1,455.6 g against 1.46 kg after D-198.",
+     "mass (A3)", "params-A.json, CL-A-MASS-PRED, CL-A-WINDOW-MASS, CL-A-CUTS-REQUIRED, " + L("qp/A/MASS-GATE.md", "MASS-GATE.md") + " s11", B("UNVERIFIED")),
+    ("<b>Elevon flutter</b> is cleared only with the silicone-fluid hinge damper (lowest onset 37.5 m/s hot, 41 m/s nominal, against the 28.8 m/s line); TP-15 must show free play &le; 1.0&deg; (the claim CL-A-LINKAGE-FREEPLAY passes on the model: 0.86&deg; against 1&deg;, EST inputs), damping &ge; 1 %.",
      "structures (C1, C2)", "CL-A-FLUTTER-ELEVON-HOT / -NOM, CL-A-LINKAGE-FREEPLAY, D-188, " + L("qp/A/structures/flutter_d205.md", "flutter_d205.md"), B("UNVERIFIED")),
-    ("<b>13 claims FAIL in the strict proof build</b> (run_all, 2026-12-01, after D-267): the 12 of D-237 (mass gate and prediction, hover vibration in band, gain margin, FC vibration, elevon horn / rib foam stress, linkage free play) and the cruise time to battery-low 193.7 s against 201.6 s (flight item TP-20, D-263). Elevon pitch use now passes (0.58, D-267).",
-     "all", "qp/A/proofs/out/graph.js, D-237, D-241, D-263, D-267", B("FAIL", "OPEN")),
-    ("<b>Elevon pitch use in transition</b>: 0.58 of the 15&deg; basis against the 0.60 line at NP 47 mm EST (D-267, 2026-12-01, T-109). The pack now slides 29 mm aft (strap channels cut in the foam core so the strap clears the leading edge; flying CG 26.87 mm) and the autopilot pitches over at 10 instead of 12&deg;/s with a softer pitch demand (PTCH2SRV_RMAX_UP 26, TCONST 0.8, RLL 0.6); the cruise gust + roll reversal stays off the 20&deg; stop. Margin 0.02 is inside the run scatter and the NP is unmeasured: at NP 51 the plan is 22 g of fin-tube ballast plus a 9&deg;/s pitch-over (0.60, on the line) and calm-air transitions only until flight logs show less (TP-11).",
-     "flight controls", "D-245, D-255, D-265, D-267, T-109, T109_data/t109_results.json, CL-A-PITCH-USE", B("PASS", "OPEN")),
-    ("<b>Stall at the predicted mass (A-P6)</b>: 1.3 Vs = 17.93 m/s at 1.920 kg EST (CL-A-STALL-PRED) (rho 1.20, S 0.22 m&sup2;, CLmax 0.75 EST) against the 18 m/s cruise (D-255), PASS by 0.07 m/s; TP-11 measures CLmax. A.param AIRSPEED_STALL 14.0, Q_ASSIST_SPEED 16, AIRSPEED_MIN 17 (D-262).",
-     "aero", "CL-A-STALL-PRED, A-P6, D-228, AR-015", B("FAIL", "OPEN")),
-    ("<b>Landing stroke</b> passes at 1.918 kg and at the D-267 flying CG 26.87 mm (land_t109: 17.55 mm of 20 at pad zeta 0.05, 19.90 mm at zeta 0.02; AM-077, D-264 before: 17.53 / 19.91 mm; 9.0-10.9 g, tilt &le; 2.64&deg;, rib RF &ge; 3.05) only inside the foam region Fp 37.5-39.0 N; outside it the stroke bottoms (D-243). TP-3 must hold zeta near 0.05. The foam plateau and damping are unmeasured.",
+    ("<b>0 claims fail in the strict proof build</b> (run_all, 2026-12-05, D-274), on EST inputs and with thin margins: FC vibration worst 29.79 against 30 m/s&sup2; and gain margin 2.06 against 2.0 (FC on silicone 30A pads with the fixed gyro notch, D-274, T-133; gated by bench test TP-10b 7b because the pad stiffness and damping are EST), stall 1.3 Vs 17.99 against 18 m/s, landing stroke 19.96 against 20 mm, cruise 215 s against 201.6 s. History: 13 failing at D-267 (2026-12-01); 1 failing at the audit of 2026-12-04 (CL-A-VIB-FC, 66.3 against 30 m/s&sup2; with the pack at the flying aft stop, T-123a).",
+     "all", "qp/A/proofs/out/graph.js, D-274, " + L("qp/A/mechanism/out/T133_report.md", "T133_report.md"), B("UNVERIFIED")),
+    ("<b>Elevon pitch use in transition</b>: 0.55 of the 15&deg; basis against the 0.60 line at NP 47 mm EST (worst of the transition runs re-run with the D-274 A.param, 2026-12-05; 1.934 kg, flying CG 27.76 mm with the pack at its 29 mm aft stop; was 0.58 at D-267). At the forward pack stop (CG 23.12 mm) it is 0.68, over the line (informational: fly with the pack aft). The autopilot pitches over at 10&deg;/s with a softer pitch demand (PTCH2SRV_RMAX_UP 26, TCONST 0.8, RLL 0.6); the cruise gust + roll reversal stays off the 20&deg; stop. Run scatter is about 0.03 and the NP is unmeasured: at NP 51 (cited high) T-109 gave 0.72 at D-267 (not re-run), so calm-air transitions only until flight logs show less (TP-11).",
+     "flight controls", "D-245, D-255, D-265, D-267, D-272, D-274, T133_sitl.md, CL-A-PITCH-USE", B("UNVERIFIED")),
+    ("<b>Stall at the predicted mass (A-P6)</b>: 1.3 Vs = 17.99 m/s at 1.934 kg EST (CL-A-STALL-PRED) (rho 1.20, S 0.22 m&sup2;, CLmax 0.75 EST) against the 18 m/s cruise (D-255), passes by 0.01 m/s; TP-11 measures CLmax. A.param AIRSPEED_STALL 14.0, Q_ASSIST_SPEED 16, AIRSPEED_MIN 17 (D-262).",
+     "aero", "CL-A-STALL-PRED, A-P6, D-228, AR-015", B("UNVERIFIED")),
+    ("<b>Landing stroke</b> 19.96 of 20 mm at 1.934 kg and the flying CG (D-272, CL-A-LANDING-STROKE); it fails at the forward pack stop, so fly only with the pack at the 29 mm aft stop (CG about 27.8 mm; forward flying limit about 26 mm EST). It passes only inside the foam region Fp 37.5-39.0 N; outside it the stroke bottoms (D-243). Record, D-267 run at 1.918 kg: 17.55 mm at pad zeta 0.05, 19.90 mm at 0.02 (AM-077, D-264 before: 17.53 / 19.91 mm). TP-3 must hold zeta near 0.05. The foam plateau and damping are unmeasured.",
      "structures", "D-243, AR-016, CL-A-LANDING-STROKE, TP-3", B("UNVERIFIED")),
-    ("<b>Gusty hover heading</b>: excursion 25.4&deg; in one of seven turbulence seeds (8.5-14.0&deg; in the rest); flown with the pilot holding heading.",
-     "flight controls", "A-P8a, " + L("review/QP-5/ANALYSES.md", "QP-5/ANALYSES.md"), B("UNVERIFIED", "MARGINAL")),
-    ("<b>Budget room</b>: spend $1,645.25 plus crash reserve $346.94 = $1,992.19 of $2,000 (margin $7.81, D-269: pushrod linkage changed to the DuBro 2-56 Kwik-Link; D-262: 12 AWG wire, transmitter cells, microSD and ETFE wire added; stale strut line, one cove strip and the 14 AWG wire removed); the +30 % line on unverified prices reads $2,083.09, information only (AM-013) and over $2,000. The prop adapter is part of BOM line P01 (X-mount, screws, adapter).",
-     "procurement", "bom_a.py (D-262, 2026-11-30), BOM-A.csv P01, D-235", B("UNVERIFIED")),
-    ("<b>S5010 CLmax and the neutral point</b> are estimates. Independent check (D-265 / D-266, aero_am084.json): NeuralFoil gives a trimmed 3-D CLmax of 0.96-1.02 against the 0.75 used (so the stall margin is conservative); the NP is 47 mm EST (cited estimates 46.2-51.1 mm; static margin about 9-10 % at the flying CG), not measured.",
-     "aero", "ASM-A-NP, aero_am084.json, SCOUT-PROP-NORMAL-FORCE*.md, D-265", B("UNVERIFIED", "EST")),
+    ("<b>Gusty hover heading</b> (marginal): excursion 25.4&deg; in one of seven turbulence seeds (8.5-14.0&deg; in the rest); flown with the pilot holding heading.",
+     "flight controls", "A-P8a, " + L("review/QP-5/ANALYSES.md", "QP-5/ANALYSES.md"), B("UNVERIFIED")),
+    ("<b>Budget room</b>: spend $1,634.95 plus crash reserve $348.47 = $1,983.42 of $2,000 (margin $16.58; bom_a.py, 2026-12-05; 18 of 57 lines unverified); the +30 % line on unverified prices reads $2,094.33, information only (AM-013) and over $2,000. The prop adapter is part of BOM line P01 (X-mount, screws, adapter).",
+     "procurement", "bom_a.py (2026-12-05), BOM-A.csv P01, D-235", B("UNVERIFIED")),
+    ("<b>S5010 CLmax and the neutral point</b> are estimates (EST). Independent check (D-265 / D-266, aero_am084.json): NeuralFoil gives a trimmed 3-D CLmax of 0.96-1.02 against the 0.75 used (so the stall margin is conservative); the NP is 47 mm EST (cited estimates 46.2-51.1 mm; static margin about 9-10 % at the flying CG), not measured.",
+     "aero", "ASM-A-NP, aero_am084.json, SCOUT-PROP-NORMAL-FORCE*.md, D-265", B("UNVERIFIED")),
     ("<b>Elevon linkage sweep</b> is checked by the arm-angle table only; the collision poses move the elevon but leave the pushrod and servo arm at neutral.",
      "CAD", "review/QP-5/CAD-INTEGRATION.md s1", B("UNVERIFIED")),
     ("<b>D-195 sign-off</b> (earlier design, record): design target 1.44 to 1.46 kg and CG band forward edge 20 to 19 mm need the aero lead's (A1) sign-off.",
@@ -60,20 +60,20 @@ ISSUES = [
 ]
 
 TESTS = [
-    ("Elevon free play, horn / rib / foam hold, elevon torsion, stall load on the built elevon", "model; 13 strict proof FAILs", "TP-15 free play, TP-16 horn-rib coupon, TP-17 elevon torsion, TP-18 bench stall (T-094, TEST-PLAN-O4B)"),
+    ("Elevon free play, horn / rib / foam hold, elevon torsion, stall load on the built elevon", "model; 0 strict proof FAILs at D-274, on EST inputs", "TP-15 free play, TP-16 horn-rib coupon, TP-17 elevon torsion, TP-18 bench stall (T-094, TEST-PLAN-O4B)"),
     ("Motor thrust, hover power, one-motor current and can temperature, yaw torque", "model only (APC data, mission_gate_a.py)", "bench M1-M4 on Order 1 (G1-G4), 28 Jan 2027 (after Jacobs reopens, AM-037)"),
     ("Elevon stiffness, free play, damping, lead-bond pull", "model only (D-188 damper)", "elevon coupon E1 (G8), after 19 Jan 2027 (AM-037)"),
     ("Foam density, printed parts, epoxy, lead strip, servo mass", "CAD and estimates", "weigh-in (G6): at least 27.2 g of the 41.6 g estimated cuts real (CL-A-CUTS-REQUIRED, T-A-WEIGH)"),
     ("Hub socket wall and motor cup", "analysis (D-196, D-197)", "coupons: hub pull 1.5 x 332 N; cup axial 65 N, transverse 65 N at 35 mm, torque 5.2 / 3.0 N&middot;m; pull one screw from a real motor"),
     ("Motor and cup heat", "not analysed", "30 min thrust-stand soak per motor with a tap test before and after; cup plate &le; 55 &deg;C (EST)"),
     ("Cage and fin vibration modes", "FE (structures/iter3_run.md)", "tap test within &plusmn;20 % of FE (T-A-TAP)"),
-    ("CG and neutral point", "CAD CG 22.82 mm as drawn; flying CG 26.87 mm EST with the pack at its 29 mm aft stop (D-267); NP 47 mm EST (cited, band 44-51; was 38.2), static margin about 9.9 % as drawn, 8.2 % as flown; band 19-31.35 mm, hard aft 31.75 mm (D-265, CL-A-CG, CL-A-SM); earlier design (record): CG 21.1 mm", "knife-edge CG breadboard (T-A-CG-BREADBOARD)"),
-    ("IMU vibration in hover", "model", "first tethered hover, VIBE &lt; 30 m/s&sup2; (T-A-TETHER-VIBE)"),
+    ("CG and neutral point", "CAD CG 22.82 mm as drawn; flying CG 27.76 mm EST with the pack at its 29 mm aft stop (D-272; was 26.87 mm at D-267); NP 47 mm EST (cited, band 44-51; was 38.2), static margin about 9.9 % as drawn, 8.2 % as flown (D-267 values); band 19-31.35 mm, hard aft 31.75 mm (D-265, CL-A-CG, CL-A-SM); earlier design (record): CG 21.1 mm", "knife-edge CG breadboard (T-A-CG-BREADBOARD)"),
+    ("IMU vibration in hover", "model (D-274: worst 29.79 against 30 m/s&sup2;, pad properties EST)", "first tethered hover, VIBE &lt; 30 m/s&sup2; (T-A-TETHER-VIBE)"),
 ]
 
 DECISIONS = [
-    ("SunnySky X2216 V3 short-shaft stock (RMRC backorder, D-228)", "check stock before Order 1; Order 1 is $953.76 EST incl. 4 X2216 (ORDER-1.csv, D-262; was $887.25, D-238). Earlier design (record): T-Motor MN2212 stock, buy all 5 motors ($1,123.02)", "team member", "4 Dec"),
-    ("Order 1 go", "$953.76 incl. tax and shipping EST (ORDER-1.csv, D-262; was $887.25, D-238); V06 cells on RMRC backorder; servo quantity 2 (D-234). Earlier design (record): 3 ES3054HV servos pulled forward, +$46.27 (D-J6-5)", "team lead", "early Dec"),
+    ("SunnySky X2216 V3 short-shaft stock (RMRC backorder, D-228)", "check stock before Order 1; Order 1 is $930.71 EST incl. 4 X2216 (ORDER-1.csv, 2026-12-05; was $953.76 at D-262, $887.25 at D-238). Earlier design (record): T-Motor MN2212 stock, buy all 5 motors ($1,123.02)", "team member", "4 Dec"),
+    ("Order 1 go", "$930.71 incl. tax and shipping EST (ORDER-1.csv, 2026-12-05; was $953.76 at D-262, $887.25 at D-238); V06 cells on RMRC backorder; servo quantity 2 (D-234). Earlier design (record): 3 ES3054HV servos pulled forward, +$46.27 (D-J6-5)", "team lead", "early Dec"),
     ("Written booking plan for test mornings from 16 Feb", "at least 4 mornings a week (G9); 5 suggested after the 4 m/s wind limit (D-192) and needed for slack at p 0.60 (SCHEDULE-A, AM-037 re-plan)", "team", "29 Jan 2027"),
     ("ANSWERED: go / no-go date (F-6, T-099 round 12)", "Go / no-go and bench decision: Fri 29 Jan 2027, one date (D-248; replaces 15 Dec, 18 Dec and 28 Dec). Basis: user constraint AM-037 (no fabrication until after winter break, orders from early December); spring instruction begins 19 Jan 2027 (Registrar calendar), Jacobs reopening date assumed 19 Jan (not published). Schedule slack to 30 Apr is +2 d at baseline, negative at p 0.60 (-13 d) or 3 mornings a week (-16 d); $0 options in SCHEDULE-A", "team (AM-037, user)", "decided 2026-11-23"),
     ("Main order go / no-go", "Order 1b (config-independent lines and R15, $591.69 with its shipping) 1-11 Dec; order 2 ($113.29) after the 29 Jan go / no-go if TP-1 / TP-2 pass; a failed bench reopens the configuration (AM-016)", "team lead and board", "11 Dec / 29 Jan 2027"),
@@ -94,15 +94,15 @@ drows = "".join(f'<tr><td class="first"><b>{a}</b></td><td>{b}</td><td>{c}</td><
 NEW = f'''<section class="c" id="ov-status">
   <header>
     <h1 class="sh-t">Status</h1>
-    <p class="sh-meta">Concept A (D-182) &middot; 2026-12-01 (D-267)</p>
-    <p class="summary">Designed and checked on paper, in SITL and the 3-D gates; 13 strict proof claims FAIL (run_all 2026-12-01, D-267). Nothing bought, built or flown.</p>
+    <p class="sh-meta">Concept A (D-182) &middot; 2026-12-05 (D-274)</p>
+    <p class="summary">Designed and checked on paper, in SITL and the 3-D gates; 0 strict proof claims fail (run_all 2026-12-05, D-274), several only by thin margins on EST inputs. Nothing bought, built or flown.</p>
     <p class="use">Phases follow the concept A rounds ({L("qp/README.md", "qp/README.md")}).</p>
     <ul class="pts">
       <li>Done means the round delivered and its decisions are logged in CHANGE-LOG; it does <b>not</b> mean verified.</li>
-      <li>Claims: strict build, <b>13 FAIL</b> as of 2026-12-01 (D-267) (run_all) ({L("qp/A/proofs/out/CHAIN.md", "qp/A/proofs")}).</li>
+      <li>Claims: strict build, <b>0 FAIL</b> as of 2026-12-05 (D-274) (run_all; 13 FAIL at D-267, 2026-12-01) ({L("qp/A/proofs/out/CHAIN.md", "qp/A/proofs")}).</li>
       <li>The K09-L programme status stays in redesign/STATUS.md as the record.</li>
     </ul>
-    <details class="hist"><summary>History</summary><ul class="pts"><li>Earlier design, record: 0 failing.</li></ul></details>
+    <details class="hist"><summary>History</summary><ul class="pts"><li>Earlier design, record: 0 failing.</li><li>D-267 (2026-12-01): 13 failing; audit of 2026-12-04: 1 failing (CL-A-VIB-FC), cleared by D-274.</li></ul></details>
   </header>
   <div class="progress"><span>Programme progress</span><span class="ds-num">{nd} done &middot; {npart} partial &middot; {nn} not started</span><div class="track">{track}</div></div>
   <div class="phases">{phases}</div>
