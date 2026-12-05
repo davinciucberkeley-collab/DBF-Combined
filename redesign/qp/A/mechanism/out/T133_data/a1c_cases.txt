@@ -1,0 +1,12 @@
+nominal|al6061|pad nom (50A, E 2.456, zm 161), tray 24|kd
+nominal|al6061|pad nom (50A, E 2.456, zm 161), tray 24|nom
+nominal|al6061|pad nom (50A, E 2.456, zm 161), tray 24|hi
+nominal|al6061|pad stiff (70A, E 5.52, zm 108), tray 24|hi
+nominal|al6061|rigid+rot|hi
+nominal|petg|rigid+rot|nom
+nominal|petg|rigid+rot|kd
+lower|petg|rigid+rot|hi
+lower|al6061|pad nom (50A, E 2.456, zm 161), tray 24|hi
+lower|al6061|pad nom (50A, E 2.456, zm 161), tray 24|nom
+lower|al6061|rigid+rot|hi
+nominal|al6061|pad soft (30A, E 1.142, Ec=E), tray 24|kd

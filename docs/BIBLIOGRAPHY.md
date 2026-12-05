@@ -1,8 +1,8 @@
 # Bibliography: external sources used for concept A
 
-Generated 2026-12-05 from commit `b2c4bcc8` by `python -I tools/make_bibliography.py`. Do not edit by hand; regenerate.
+Generated 2026-12-05 from commit `ac26be5c` by `python -I tools/make_bibliography.py`. Do not edit by hand; regenerate.
 
-**321 sources** in two views (by kind, by subsystem). 15 entries whose page could not be used are listed last. Titles and status come from the reviewed table `docs/audits/explorer-text-2026-12-02/bib_titles.json`.
+**322 sources** in two views (by kind, by subsystem). 15 entries whose page could not be used are listed last. Titles and status come from the reviewed table `docs/audits/explorer-text-2026-12-02/bib_titles.json`.
 
 | Kind (By kind view) | Sources |
 |---|---|
@@ -12,8 +12,8 @@ Generated 2026-12-05 from commit `b2c4bcc8` by `python -I tools/make_bibliograph
 | Autopilot and ArduPilot docs | 28 |
 | Component data sheets and vendor specs | 26 |
 | Suppliers and prices | 152 |
-| Tools and services | 35 |
-| **Total** | **321** |
+| Tools and services | 36 |
+| **Total** | **322** |
 
 | Subsystem (By subsystem view) | Source rows |
 |---|---|
@@ -21,8 +21,8 @@ Generated 2026-12-05 from commit `b2c4bcc8` by `python -I tools/make_bibliograph
 | wing / aero | 57 |
 | structures | 112 |
 | landing gear | 17 |
-| flight control | 98 |
-| avionics | 94 |
+| flight control | 99 |
+| avionics | 95 |
 | power | 60 |
 | mechanisms | 66 |
 | general | 33 |
@@ -30,7 +30,7 @@ Generated 2026-12-05 from commit `b2c4bcc8` by `python -I tools/make_bibliograph
 ## How the list was built
 
 - Scanned 547 git-tracked text files: `redesign/qp/A` (no `runs/`, `*_data/`, logs or CSV dumps; JSON only for claims and params), `redesign/params/CHANGE-LOG.md`, `docs/` (not `docs/archive`, not `MASTER_PROJECT_SPEC.md`), `redesign/site/*.py` and `app.html`. `archive/` and K09-L-only folders are not scanned.
-- Found 572 distinct raw http(s) URL strings. Merging http/https/www variants and trailing-slash variants, stripping trailing punctuation, fragments and tracking queries, and dropping links to our own repo, localhost, 127.0.0.1, claude.ai and placeholders (425 occurrences dropped) leaves the URL entries. Formal citations without a URL are added as their own entries: NACA reports and TNs, AIAA papers, MIL standards, ASTM, ISO, FAA, 14 CFR, and the author names Ribner, Leng et al., Raymer, Drela and Selig.
+- Found 573 distinct raw http(s) URL strings. Merging http/https/www variants and trailing-slash variants, stripping trailing punctuation, fragments and tracking queries, and dropping links to our own repo, localhost, 127.0.0.1, claude.ai and placeholders (422 occurrences dropped) leaves the URL entries. Formal citations without a URL are added as their own entries: NACA reports and TNs, AIAA papers, MIL standards, ASTM, ISO, FAA, 14 CFR, and the author names Ribner, Leng et al., Raymer, Drela and Selig.
 - Title: the reviewed title in `docs/audits/explorer-text-2026-12-02/bib_titles.json` (read from the page, or from the vendor / supplier name). Repo wording is not used as a title. Any status note inside a reviewed title (not usable, unconfirmed, read date, repo remarks) moves to the Status column.
 - Status: the read date (2026-12-01 or 2026-12-02 for the reviewed entries) and any qualifier (citation only, number unconfirmed, ...). Entries whose page could not be used are listed in the last section, with the reason.
 - Subsystem: each citing line is matched to the subsystem words it contains (propulsion, wing / aero, structures, landing gear, flight control, avionics, power, mechanisms); if none match, the citing file's subsystem applies, and otherwise `general`. A source is listed under every subsystem that cites it; `general` is dropped when a source has a specific subsystem. Papers and standards are listed first within each subsystem.
@@ -241,8 +241,8 @@ Generated 2026-12-05 from commit `b2c4bcc8` by `python -I tools/make_bibliograph
 | [dragonplate.com: carbon fiber roll wrapped twill tube 1 id x 24 gloss finish](https://dragonplate.com/carbon-fiber-roll-wrapped-twill-tube-1-id-x-24-gloss-finish) | unreviewed: title from the URL path, page not opened | `redesign/qp/A/mechanism/out/T087_report.md` |
 | [easycomposites.co.uk: 6mm pultruded carbon fibre tube](https://easycomposites.co.uk/6mm-pultruded-carbon-fibre-tube) | unreviewed: title from the URL path, page not opened | `redesign/qp/A/mechanism/out/T071_wing_skin.md` |
 | [easycomposites.us: 25mm 23mm woven finish carbon fiber tube](https://easycomposites.us/25mm-23mm-woven-finish-carbon-fiber-tube) | unreviewed: title from the URL path, page not opened | `redesign/qp/A/mechanism/out/T088_stock_2026-11-22.md`, `redesign/qp/A/mechanism/out/T092_report.md` |
+| [ebay.com product page, cited in 2026-12-04-price-check.md](https://ebay.com/itm/115047919336) | unreviewed: page not opened; title from the site and the citing file) | `docs/audits/2026-12-04-price-check.md` |
 | [ebay.com product page, cited in T086_report.md](https://ebay.com/itm/324236157445) | unreviewed: page not opened; title from the site and the citing file) | `redesign/qp/A/mechanism/out/T086_report.md` |
-| [eBay: Sorbothane 30 durometer sheet 0.25 in](https://ebay.com/itm/115047919336) | unreviewed: BOM-A line S1 item name, page not opened | `docs/audits/2026-12-04-price-check.md` |
 | [extremeflightrc.com: savox sv1250mg servo](https://extremeflightrc.com/products/savox-sv1250mg-servo) | unreviewed: title from the URL path, page not opened | `docs/audits/2026-11-24-T101-servo-scout.md`, `redesign/params/CHANGE-LOG.md` |
 | [farnell.com data sheet (PDF), cited in CHANGE-LOG.md](https://farnell.com/datasheets/5438.pdf) | unreviewed: page not opened; title from the site and the citing file) | `redesign/params/CHANGE-LOG.md` |
 | [fiberglasssupply.com: style 1080 1 4 oz x 38in plain weave e glass](https://fiberglasssupply.com/style-1080-1-4-oz-x-38in-plain-weave-e-glass) | unreviewed: title from the URL path, page not opened | `redesign/qp/A/mechanism/out/T086_report.md` |
@@ -354,7 +354,7 @@ Generated 2026-12-05 from commit `b2c4bcc8` by `python -I tools/make_bibliograph
 | [Zoro: zoro select flat stock al 6061 1 x 4 in 1 ft 61f1x4 12](https://zoro.com/zoro-select-flat-stock-al-6061-1-x-4-in-1-ft-61f1x4-12/i/G0792933) | unreviewed: title from the URL path, page not opened | `redesign/qp/A/mechanism/out/T086_report.md` |
 | [Zoro: zoro select foam sheet water resistant closed cell 12 in w 12 in l 12 in thick black zusa](https://zoro.com/zoro-select-foam-sheet-water-resistant-closed-cell-12-in-w-12-in-l-12-in-thick-black-zusa-eva-4/i/G7273578) | unreviewed: title from the URL path, page not opened | `redesign/qp/A/TEST-PLAN-O4B.md` |
 
-### Tools and services (35)
+### Tools and services (36)
 
 | Title | Status | Used in |
 |---|---|---|
@@ -389,6 +389,7 @@ Generated 2026-12-05 from commit `b2c4bcc8` by `python -I tools/make_bibliograph
 | [docs.davinci-app.com: release notes](https://docs.davinci-app.com/pages/release-notes/v5.0.0.md) | unreviewed: title from the URL path, page not opened | `docs/integration/davinci-native-rebuild.md` |
 | [Google Fonts CSS: IBM Plex Mono, IBM Plex Sans and Newsreader web fonts (css2 request used by the Explorer page)](https://fonts.googleapis.com/css2?family=IBM+Plex+Mono%3Awght%40400%3B500&family=IBM+Plex+Sans%3Awght%40400%3B500%3B600&family=Newsreader%3Aopsz%2Cwght%406..72%2C400%3B6..72%2C500%3B6..72%2C600&display=swap) | read 2026-12-02 | `redesign/site/app.html` |
 | [Google Fonts CSS: IBM Plex Sans and IBM Plex Mono web fonts (css2 request)](https://fonts.googleapis.com/css2?family=IBM+Plex+Sans%3Awght%40400%3B500%3B600&family=IBM+Plex+Mono%3Awght%40400%3B500&display=swap) | read 2026-12-02 | `docs/status/weekly-2026-11-23.html` |
+| [raw.githubusercontent.com product page, cited in T133_screen.md](https://raw.githubusercontent.com/ArduPilot/ardupilot/master/libraries/Filter/NotchFilter.cpp) | unreviewed: page not opened; title from the site and the citing file) | `redesign/qp/A/mechanism/out/T133_screen.md`, `redesign/qp/A/sitl/fu_cage.py` |
 | [Rodrigues et al., Mechanical, Fatigue, and Thermal Characterization of ASA, Nylon 12, PC, and PC-ABS Manufactured by Fused Filament Fabrication (FFF), Polymers (MDPI), 2026](https://api.crossref.org/works/10.3390/polym18020302) | read 2026-12-02 | `redesign/qp/A/structures/arm_cup_checks.md`, `redesign/qp/A/structures/arm_cup_checks.py` |
 | [three.js r170 module build (three.module.js, jsDelivr CDN)](https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js) | read 2026-12-02 | `redesign/site/app.html` |
 | [W3C: SVG namespace](https://w3.org/2000/svg) | read 2026-12-02 | `redesign/site/app.html`, `redesign/site/make_index.py` |
@@ -573,8 +574,8 @@ Generated 2026-12-05 from commit `b2c4bcc8` by `python -I tools/make_bibliograph
 | [dragonplate.com: carbon fiber roll wrapped twill tube 1 id x 24 gloss finish](https://dragonplate.com/carbon-fiber-roll-wrapped-twill-tube-1-id-x-24-gloss-finish) | Suppliers and prices | unreviewed: title from the URL path, page not opened | `redesign/qp/A/mechanism/out/T087_report.md` |
 | [easycomposites.co.uk: 6mm pultruded carbon fibre tube](https://easycomposites.co.uk/6mm-pultruded-carbon-fibre-tube) | Suppliers and prices | unreviewed: title from the URL path, page not opened | `redesign/qp/A/mechanism/out/T071_wing_skin.md` |
 | [easycomposites.us: 25mm 23mm woven finish carbon fiber tube](https://easycomposites.us/25mm-23mm-woven-finish-carbon-fiber-tube) | Suppliers and prices | unreviewed: title from the URL path, page not opened | `redesign/qp/A/mechanism/out/T088_stock_2026-11-22.md`, `redesign/qp/A/mechanism/out/T092_report.md` |
+| [ebay.com product page, cited in 2026-12-04-price-check.md](https://ebay.com/itm/115047919336) | Suppliers and prices | unreviewed: page not opened; title from the site and the citing file) | `docs/audits/2026-12-04-price-check.md` |
 | [ebay.com product page, cited in T086_report.md](https://ebay.com/itm/324236157445) | Suppliers and prices | unreviewed: page not opened; title from the site and the citing file) | `redesign/qp/A/mechanism/out/T086_report.md` |
-| [eBay: Sorbothane 30 durometer sheet 0.25 in](https://ebay.com/itm/115047919336) | Suppliers and prices | unreviewed: BOM-A line S1 item name, page not opened | `docs/audits/2026-12-04-price-check.md` |
 | [farnell.com data sheet (PDF), cited in CHANGE-LOG.md](https://farnell.com/datasheets/5438.pdf) | Suppliers and prices | unreviewed: page not opened; title from the site and the citing file) | `redesign/params/CHANGE-LOG.md` |
 | [fiberglasssupply.com: west system kits 105 epoxy with 205 fast hardener](https://fiberglasssupply.com/epoxy/west-system/west-system-105-epoxy-resin/west-system-kits-105-epoxy-with-205-fast-hardener) | Suppliers and prices | unreviewed: title from the URL path, page not opened | `redesign/qp/A/TEST-PLAN-O4B.md` |
 | [flyrc.com product page, cited in 2026-11-23-T101-linkage-scout.md](https://flyrc.com?p=1324) | Suppliers and prices | unreviewed: page not opened; title from the site and the citing file) | `docs/audits/2026-11-23-T101-linkage-scout.md` |
@@ -642,7 +643,7 @@ Generated 2026-12-05 from commit `b2c4bcc8` by `python -I tools/make_bibliograph
 | [trivantage.com: VELCRO Velstick Specifications.pdf](https://trivantage.com/itemfiles/pdfs/tds/VELCRO_Velstick_Specifications.pdf) | Suppliers and prices | unreviewed: title from the URL path, page not opened | `redesign/params/CHANGE-LOG.md` |
 | [W3C: SVG namespace](https://w3.org/2000/svg) | Tools and services | read 2026-12-02 | `redesign/site/app.html` |
 
-### Flight control (98)
+### Flight control (99)
 
 | Title | Kind | Status | Used in |
 |---|---|---|---|
@@ -744,8 +745,9 @@ Generated 2026-12-05 from commit `b2c4bcc8` by `python -I tools/make_bibliograph
 | [ArduPilot source: AP_Scripting.cpp (scripting parameters, master)](https://raw.githubusercontent.com/ArduPilot/ardupilot/master/libraries/AP_Scripting/AP_Scripting.cpp) | Tools and services | read 2026-12-02 | `redesign/qp/A/mechanism/out/T076_o4b_analysis.md` |
 | [ArduPilot source: AP_Scripting/docs/docs.lua (Lua scripting API reference, master)](https://raw.githubusercontent.com/ArduPilot/ardupilot/master/libraries/AP_Scripting/docs/docs.lua) | Tools and services | read 2026-12-02 | `redesign/qp/A/mechanism/out/T076_o4b_analysis.md` |
 | [Davinci documentation: Relationships](https://docs.davinci-app.com/pages/modeling/common/relationships.md) | Tools and services | read 2026-12-02 | `docs/integration/davinci-mapping.md` |
+| [raw.githubusercontent.com product page, cited in T133_screen.md](https://raw.githubusercontent.com/ArduPilot/ardupilot/master/libraries/Filter/NotchFilter.cpp) | Tools and services | unreviewed: page not opened; title from the site and the citing file) | `redesign/qp/A/mechanism/out/T133_screen.md`, `redesign/qp/A/sitl/fu_cage.py` |
 
-### Avionics (94)
+### Avionics (95)
 
 | Title | Kind | Status | Used in |
 |---|---|---|---|
@@ -843,6 +845,7 @@ Generated 2026-12-05 from commit `b2c4bcc8` by `python -I tools/make_bibliograph
 | [ArduPilot source: AP_Scripting/docs/docs.lua (Lua scripting API reference, master)](https://raw.githubusercontent.com/ArduPilot/ardupilot/master/libraries/AP_Scripting/docs/docs.lua) | Tools and services | read 2026-12-02 | `redesign/qp/A/mechanism/out/T076_o4b_analysis.md` |
 | [Davinci documentation: Integrations Overview](https://docs.davinci-app.com/pages/integrations/overview.md) | Tools and services | read 2026-12-02 | `docs/integration/davinci-research.md` |
 | [Davinci documentation: MCP Configuration](https://docs.davinci-app.com/pages/editor/project-settings/mcp.md) | Tools and services | read 2026-12-02 | `docs/integration/davinci-research.md` |
+| [raw.githubusercontent.com product page, cited in T133_screen.md](https://raw.githubusercontent.com/ArduPilot/ardupilot/master/libraries/Filter/NotchFilter.cpp) | Tools and services | unreviewed: page not opened; title from the site and the citing file) | `redesign/qp/A/mechanism/out/T133_screen.md` |
 
 ### Power (60)
 

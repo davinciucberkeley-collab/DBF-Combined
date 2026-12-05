@@ -36,7 +36,7 @@ Mass and cost deltas are EST. "Pass" means the 8-case set at both positions: swe
 | id | rung | change (buildable form) | mass / cost delta (EST) | touches | fwd -37 mm: sweep 1 / 0.5 %, GM pit / rll / yaw | fly -8 mm: sweep 1 / 0.5 %, GM pit / rll / yaw | screen |
 |---|---|---|---|---|---|---|---|
 | K0 | baseline | fin13: Sorbothane 30, 4.0 x 4.0 x 6.35 mm, 39 Hz, zeta 0.40, FC at s+0.075 | 0 | - | 19.22 / 32.46, 6.45 / 2.68 / 2.37 | 37.54 / 66.34, 6.25 / 2.48 / 2.16 | fail |
-| subtract | subtract | No subtract lever exists for the FC path. The mount cannot be removed (hard mount: transmissibility 1, about 5x worse). Earlier subtract rows (T115_report s2-3: R1 / R2 struts / bridge, arms 9x7, C2) failed the sweep at 51.6-72.9 m/s2 even before the pack moved aft. | - | - | not re-run | not re-run | fail (T-115) |
+| subtract | subtract | No subtract lever exists for the FC path. The mount cannot be removed (hard mount: transmissibility 1, against 0.18-0.19 for family A, about 5x worse, and 0.384 for family B, about 2.6x worse; s1). Earlier subtract rows (T115_report s2-3: R1 / R2 struts / bridge, arms 9x7, C2) failed the sweep at 51.6-72.9 m/s2 even before the pack moved aft. | - | - | not re-run | not re-run | fail (T-115) |
 | K1 | rearrange | FC on the spar centre s+0.000 (needs a new FC bay at the hub / bridge root; space not checked) | 0 / about 0 | harness, CAD bay, CG y | 9.82 / 10.09, 2.60 / 2.64 / 2.41 | 33.35 / **64.06**, 2.72 / 2.44 / 2.16 | fail (family B: the hub-pitch mode moves the centre node too) |
 | K2 | rearrange | FC at s+0.150 | 0 / about 0 | harness +75 mm, wing-core bay | 26.48 / 45.69 | 49.98 / **88.37** | fail (worse) |
 | K3 | modify | Sorbothane 30 pads 3.35 mm square (mount x0.8: 31 / 32 / 31 Hz), zeta 0.40 | -0.1 g / 0 | TP-10b 7b band | 15.02 / 25.37, 5.12 / 2.41 / 2.37 | 29.39 / **51.92**, 4.74 / 2.23 / 2.16 | fail |
@@ -243,3 +243,351 @@ What blocks it is family B: the 91-100 Hz hub-bounce / wing-bending mode sits at
 2. pitch inertia (add-mass rung).
 
 Either needs a conductor decision. Otherwise the K6 mount is accepted with a bench-measured damping gate.
+
+# Phase 1c: mount geometry for ordinary low-damping silicone (conductor, 2026-12-05)
+STATUS: done (verdict s1c.4: acceptance not met; widest window s1c.4). The question is whether ordinary silicone pads (zeta 0.035-0.14, the purchasable range per `knowledge/fc-mount-pad-material-2026-12-05.md`) can pass if the mount geometry is changed so that pitch GM no longer limits.
+- Geometry levers on the drawn four-pad inclined mount: post spacing in x, pad inclination, pad section.
+- Mixed set: 2 Sorbothane 30 + 2 silicone pads.
+- Scripts: `T133_data/t133_geo.py` (six mount frequencies from `t115_inc12.model_inc`), `t133_geo_cands.py`, runner `t133_run1c.py`.
+
+## 1c.1 Geometry options (EST moduli: silicone Shore 20A E 0.73 MPa by Gent; pads sized for 31 Hz translation)
+Source: `T133_data/t133_geo.py` and `t133_geo_cands.py` (`model_inc`: rigid FC, carrier beam FE, four inclined pads, FC CG (47, -75) mm).
+- Pad centroid x is 67 mm, pad y rows at -35 / -115 (unchanged), pads 6.35 mm thick.
+- Rotations are scaled to the fin13 layout-json basis: rx, rz x 0.969; ry x 0.935.
+
+| id | post x spacing (posts at x) | inclination | silicone 20A pad section | trans x / y / z Hz | rot rx / ry / rz Hz | carrier g (model) | fits the drawn bay? |
+|---|---|---|---|---|---|---|---|
+| (drawn geometry, 20A) | 80 mm (27 / 107) | 35.26 deg | 3.24 mm | 31.0 / 31.3 / 31.0 | 74.0 / 127.5 / 74.0 | 2.76 | yes (as drawn) |
+| - | 100 mm (17 / 117) | 35.26 | 3.13 | 31.0 / 29.2 / 31.0 | 73.3 / 133.4 / 73.3 | 3.01 | no: forward post inside the core-tray slot limit (x 22.5 + 6 mm post, common / electrical.py line 632); aft post past the cover aft wall x 114.5 |
+| **G1** | **120 mm (7 / 127)** | **35.26** | **3.07** | 31.0 / 27.4 / 31.0 | 73.5 / 137.5 / 73.5 | 3.28 | **no**: needs the forward row moved ahead of the core-tray slot, or the pad centroid moved aft, plus the cover / annex aft wall extended to about x 131. Not CAD-checked |
+| G5 | 120 mm | 42 | 3.16 | 31.0 / 27.0 / 43.7 | 105.2 / 159.1 / 77.7 | 3.30 | as G1 |
+| G3 | 120 mm | 50 | 3.33 | 31.0 / 27.4 / 49.7 | 123.1 / 188.3 / 83.6 | 3.32 | as G1 |
+| G6 | 140 mm (-3 / 137) | 35.26 | 3.04 | 31.0 / 26.0 / 31.0 | 90.5 / 139.1 / 73.7 | 3.67 | no (as G1, worse) |
+| MIX | G3 geometry: 2 Sorbothane 30 at 3.33 x sqrt(0.73 / 0.658) = 3.51 mm + 2 silicone 20A at 3.33 mm, on diagonal posts, equal stiffness | 50 | - | as G3 | as G3 | - | as G1 |
+
+MIX effective damping is the stiffness-weighted loss: zeta = (eta_sor 0.8 + eta_sil) / 4, which gives 0.22 (eta_sil 0.07) or 0.24 (0.15).
+
+Pitch rotation (ry) rises with post spacing only up to about 120 mm: 127 to 137 to 139 Hz at 80 / 120 / 140 mm. Beyond that the carrier arm flexibility limits it. Steeper inclination raises ry and rx much more, but it also raises the z translation (44-50 Hz).
+
+## 1c.2 Fast screen (12 cases x 2 stops)
+Sources: `T133_data/a1c.json`, `a1c_table.txt`, `a1c.log` (96 tasks, 464 s). Values are the worst over the 12 cases.
+
+| id | stop | sweep 0.5 % at zeta 0.035 / 0.07 / 0.10 / 0.14 | min GM (all zeta) | pitch GM at x1.2 | 15 % margin at all four zeta |
+|---|---|---|---|---|---|
+| **G1** dx 120, phi 35 | fly | 17.40 / 18.63 / 20.21 / 22.87 | 2.16 (yaw) | 3.27-3.38 | **YES** |
+| G1 | fwd | 5.51 / 6.64 / 7.93 / 9.92 | 2.19 | 3.82-4.12 | YES |
+| G5 dx 120, phi 42 | fly | 35.11 / 36.44 / 38.19 / 41.23 | 2.16 | 5.28-5.61 | no (f_z 43.7 Hz) |
+| G3 dx 120, phi 50 | fly | 47.54 / 48.90 / 50.69 / 53.81 | 2.16 | 7.18-7.52 | no (f_z 49.7 Hz) |
+| G3 / G5 | fwd | 10.07-18.29 | 2.19 | - | yes |
+| MIX (G3) | fly | 61.76 (zeta 0.22) / 63.96 (0.24) | 2.16 | 7.07 | no |
+| MIX | fwd | 24.33 / 25.94 | 2.19 | - | 0.22 yes, 0.24 no |
+
+**Reading.**
+- The low-damping failure is pitch GM at the x1.2 shift. In phase 1 it set in at ry 124 Hz (K6, 1.97 at zeta 0.10). At ry 137.5 Hz (G1) pitch GM is 3.27-3.38 at every zeta down to 0.035.
+- The sweep falls as damping falls (17.40 at zeta 0.035), as expected for an isolator.
+- The FC sweep is dominated by z, so the z translation must stay near 31 Hz: inclination changes are rejected.
+- The mixed set fails because Sorbothane brings zeta back to about 0.23 and steep pads raise f_z. It was screened on G3 only.
+
+## 1c.3 Full 72 and robustness (G1 dx 120 and G6 dx 140, phi 35.26, silicone 20A, 31 Hz)
+Sources: `T133_data/b1c.json`, `b1c_table.txt`, `b1c.log` (288 tasks, 1,821 s, A_FC_SOFT=0 + lump, XP -0.0370 / X_FLY -0.0080). Values are the worst over 72 cases. GM is the minimum over x1.0 / 0.8 / 1.2. The frequency rows scale all six mount frequencies; x0.9 is run at zeta 0.035 (worst for GM) and x1.1 at zeta 0.14 (worst for the sweep).
+
+| design / row | fly sweep 1 / 0.5 % | fly min GM (limiting) | fwd sweep 1 / 0.5 % | fwd min GM | 15 % margin both stops |
+|---|---|---|---|---|---|
+| G1 zeta 0.035 | 9.08 / 17.40 | 2.16 (yaw) | 3.24 / 5.51 | 2.19 | YES |
+| G1 zeta 0.07 | 9.73 / 18.63 | 2.16 | 3.91 / 6.64 | 2.19 | YES |
+| G1 zeta 0.10 | 10.56 / 20.21 | 2.16 | 4.68 / 7.93 | 2.19 | YES |
+| G1 zeta 0.14 | 11.95 / 22.87 | 2.16 | 5.85 / 9.92 | 2.19 | YES |
+| G1 zeta 0.20 | 15.06 / 27.62 | 2.16 | 7.78 / 13.17 | 2.19 | no (passes 30) |
+| G1 f x0.9, zeta 0.035 | 7.25 / 13.90 | **1.03** (pitch, x1.2 shift) | 2.66 / 4.52 | **1.61** (pitch) | **no (GM)** |
+| G1 f x1.1, zeta 0.14 | 14.17 / 27.12 | 2.16 | 6.65 / 11.27 | 2.19 | no (passes 30) |
+| G6 zeta 0.035 / 0.07 / 0.10 / 0.14 | 17.36 / 18.59 / 20.17 / 22.83 (0.5 %) | 2.16 | 5.46-9.84 | 2.19 | YES |
+| G6 zeta 0.20 | 14.91 / 27.58 | 2.16 | 7.72 / 13.08 | 2.19 | no (passes 30) |
+| G6 f x0.9, zeta 0.035 | 7.23 / 13.87 | **1.18** (pitch) | 2.63 / 4.47 | **1.88** | **no (GM)** |
+| G6 f x1.1, zeta 0.14 | 14.14 / 27.07 | 2.16 | 6.59 / 11.19 | 2.19 | no (passes 30) |
+
+The flying worst case is always nominal / 6061 / pad stiff / hi at 6,025 rpm (family B). The forward stop worst case is nominal / petg / rigid+rot / kd at 10,900 rpm.
+
+**Mount resonance during spin-up (information only; `t133_spinup.py`, `spinup.txt`, 600-6,000 rpm, same formula, 4 cases).** The peak FC response below the sweep is at 825-1,200 rpm:
+
+| design | stop | peak |
+|---|---|---|
+| G1, zeta 0.035 | fly | 56.9-115.5 m/s2 |
+| G1, zeta 0.035 | fwd | 59.6-115.9 m/s2 |
+| G1, zeta 0.14 | fly | 35.9-73.7 m/s2 |
+| G1, zeta 0.14 | fwd | 37.8-73.6 m/s2 |
+| G6, zeta 0.035 | fly / fwd | 85.0-115.7 m/s2 |
+
+These are steady-state values at rpm the motors only pass through during spin-up. They lie outside the prop table's measured range: `thrust_static` is extrapolated (EST). The same metric was not run for the drawn Sorbothane mount, so no comparison is claimed.
+
+## 1c.4 Acceptance verdict (C)
+**Not met.** No design passes sweep <= 25.5 with every GM >= 2.0 across both zeta 0.035-0.14 and mount frequency ± 10 %.
+
+Widest window found: **G1 (or G6) at the nominal frequency (31 Hz translation, ry 137.5 Hz), zeta 0.035-0.14, both stops.** Here the sweep is at most 22.87 (fly) and GM at least 2.16.
+- **+10 % (34 Hz):** the limit passes (27.12) but the 15 % margin does not.
+- **-10 % (28 Hz, ry 124 Hz):** pitch GM collapses at the x1.2 structural shift. At zeta 0.035 it is 1.03 (G1) or 1.18 (G6). The x0.9 row at higher zeta was not run.
+
+The frequency window is therefore about 31-34 Hz (-0 % / +10 %), which needs the pad modulus held to about -0 % / +20 % (EST: f grows as sqrt(E)).
+
+Geometry fit: G1 needs post rows at x 7 and 127 mm, against the drawn 27 / 107.
+- The forward row falls inside the core-tray slot limit.
+- The aft row sits past the cover aft wall at x 114.5 (electrical.py line 632 / AN_XE).
+- So it needs a carrier AVN-011 redraw, an annex / cover extension and a core-tray check, none of them done.
+- Wider than 120 mm (G6) adds nothing: ry saturates at 139 Hz because of carrier arm flexibility.
+
+## 1c.5 Support softening (D, sizing only; `t133_soft.py`, `soft.txt`)
+Bending stiffness (EIy, EIz) of every bridge-group element (bridge tube + V struts) scaled by f, at the flying stop; family-B mode = largest hub-z mode in 60-135 Hz.
+
+| EI factor | family B, nominal 6061 pad stiff hi: f_B / K0 sweep / G1 zeta 0.14 sweep | nominal 6061 rigid+rot hi | lower petg rigid+rot kd (family A, info) |
+|---|---|---|---|
+| 1.00 | 100.4 Hz / 62.1 / 22.8 | 100.3 / 60.8 / 22.3 | 81.8 / 51.8 / 15.5 |
+| 0.70 | 99.0 / 30.6 / 11.2 | 98.9 / 27.2 / 10.0 | 80.5 / 51.8 / 15.6 |
+| 0.50 | 97.7 / 15.4 / 5.6 | 97.5 / 14.0 / 5.1 | 79.2 / 51.6 / 15.6 |
+| 0.35 | 96.1 / 10.4 / 3.8 | 96.0 / 14.5 / 4.3 | 77.8 / 55.0 / 17.0 |
+| 0.25 | 94.6 / 8.0 / 2.9 | 94.4 / 15.7 / 4.7 | 76.4 / 59.1 / 18.2 |
+| 0.15 | 92.1 / 7.6 / 2.2 | 91.9 / 16.4 / 4.9 | 74.3 / 59.1 / 18.3 |
+
+**Reading.**
+- No bridge / strut bending factor reaches the 88 Hz target. Even x0.15 leaves family B at 92 Hz, because most of its stiffness is in the hub joint / arms, not the bridge bending.
+- Softening still pays off steeply, because the mode sits just at the 100 Hz edge. At x0.7 (98.9-99.0 Hz) the K0 family-B sweep halves to 27-31 and the G1 zeta 0.14 row falls to 10-11. That is an edge effect of about 1-1.5 Hz, not a robust separation.
+- Bridge / strut stiffness is a strength item. Any factor needs strength re-runs (D-206 bridge, D-225 strut buckling, landing D-243). None were run.
+- Family A (rigid+rot, not the mount-governed case here) is unaffected.
+
+## 1c.6 Status
+STATUS (1c): done. Acceptance C not met. Best design: G1, ordinary silicone 20A pads 3.07 mm square x 6.35 mm at 35.26 deg, post rows 120 mm apart in x (7 / 127 mm), not CAD-fitted.
+- It passes with 15 % margin at zeta 0.035-0.14 at the nominal 31 Hz at both stops.
+- It fails pitch GM if the mount comes out 10 % soft.
+- Next lever, not run: size the pads for about 34 Hz nominal so that -10 % lands at the passing 31 Hz, and combine with bridge / strut EI x0.7 to keep the +10 % (37 Hz) sweep under 25.5. That needs strength re-runs and a 72-case confirmation.
+
+# Phase 1d: close the pitch gain-margin cliff with flight-controller filters (conductor, 2026-12-05)
+STATUS: done (verdict s1d.5). Steps: diagnose the pitch-GM crossing; screen ArduPilot filter parameters in the GM model; run the full 72 for design (1), drawn posts with silicone at 32.5 Hz, on 9 rows (zeta 0.035 / 0.07 / 0.14 x f x0.9 / 1.0 / 1.1) at both stops. Scripts: `T133_data/t133_filt.py`.
+
+## 1d.1 Diagnosis (A)
+1. The pitch-GM failures are set at the **+20 % structural-mode shift (x1.2)**. The limiting closed-loop pole (`lim`, t115_lib.gm_node) is at 106-121 Hz:
+   - G1 x0.9 zeta 0.035 fly: 120.4 Hz, GM 1.03, nominal / 6061 / rigid+rot / hi;
+   - G1 x0.9 fwd: 116.2 Hz, GM 1.61;
+   - K6 zeta 0.10: 113.3 Hz, GM 1.97, lower / 6061 / pad nom / hi;
+   - K6 x0.9: 106.0 Hz, GM 1.94.
+2. That pole is the family-B hub-pitch / wing-bending structural mode (88-100 Hz nominal, x1.2 = 106-121 Hz) coinciding with the mount's pitch-rotation resonance about y. The resonance is 124 Hz on G1 x0.9, 112-124 Hz on K6, and 119.5 Hz on D1 x0.9. The gyro sees the structural mode amplified by the lightly damped rotational transmissibility (Q = 1 / (2 zeta)).
+3. So the cliff opens when the mount ry falls to the x1.2-shifted structural pitch mode. It closes when ry is well above it (G1 nominal 137.5 Hz: GM 3.3) or when the gyro path is attenuated near 105-125 Hz.
+4. Mount translation does not enter the GM model (only the rotation filter does), and the mount-rotation mode alone is not the pole.
+5. Filters in the GM model now (sitl/fu_cage.py loop() via FC.A_PARAM_D191, "A.param lines 103-113, 189 (D-191)"):
+   - pitch: gyro LPF 60 Hz (A.param line 213 `INS_GYRO_FILTER,60`), D filter 60 Hz (line 112 `Q_A_RAT_PIT_FLTD,60`), P 0.12 (line 109), D 0.0012 (line 111);
+   - roll: FLTD 32 (line 108), P 0.20, D 0.003;
+   - yaw: P 0.37, FLTD 32.
+6. The harmonic notch in A.param (lines 216-222: `INS_HNTCH_ENABLE 1`, MODE 1 throttle-referenced, FREQ 115, BW 40, HMNCS 3) is **not in the GM model** (loop() notch=None). It tracks throttle, so it is not a fixed attenuation at the problem frequency.
+
+## 1d.2 Filter screen (B; GM-only, `t133_filt.py`, `filt_screen.txt` / `filt_screen.json`)
+Design D1: drawn posts 27 / 107 mm, silicone 20A pads 3.35 mm square x 6.35 mm, 35.26 deg, sized for 32.5 Hz (translation 32.5 / 32.9 / 32.5, rotation 77.8 / 132.8 / 77.8 Hz).
+- Flying stop, worst over 4 GM-critical cases (nominal 6061 rigid+rot hi; lower 6061 pad nom hi; lower 6061 rigid+rot nom; nominal 6061 pad soft kd), each over x1.0 / 0.8 / 1.2.
+- Notch model: fu_cage `(f, q = FREQ / BW, depth = 10^(-ATT / 20))` on every axis, i.e. a fixed gyro notch.
+- Rigid-body phase margin and crossover from the rigid loop (nominal thrust).
+
+| set | ArduPilot change | GM pit / rll / yaw at f x0.9, zeta 0.035 | GM pit / rll / yaw at f x1.0, zeta 0.07 | rigid PM pit / rll / yaw (deg), pitch crossover |
+|---|---|---|---|---|
+| F0 | none (current) | **1.00** / 7.88 / 2.16 | 2.64 / 8.00 / 2.16 | 51.5 / 63.8 / 34.9, 2.61 Hz |
+| F1 | INS_HNTC2 fixed notch 120 Hz, BW 50, ATT 40 | 2.33 / 8.12 / 2.13 | 3.08 / 8.25 / 2.13 | 51.0 / 63.5 / 34.6 |
+| **F2** | **INS_HNTC2 fixed notch 120 Hz, BW 80, ATT 30** | **2.76 / 8.25 / 2.09** | 3.54 / 8.38 / 2.09 | 50.7 / 63.2 / 34.5, 2.61 Hz |
+| F3 | INS_HNTC2 fixed notch 115 Hz, BW 60, ATT 40 | 2.68 / 8.25 / 2.13 | 3.43 / 8.25 / 2.13 | 50.8 / 63.3 / 34.5 |
+| F4 | INS_GYRO_FILTER 60 -> 45 | 1.66 / 8.25 / 2.09 | 4.25 / 8.38 / 2.09 | 50.3 / 63.0 / 34.2 |
+| F5 | Q_A_RAT_PIT_FLTD 60 -> 30 | 1.45 / 7.88 / 2.16 | 3.76 / 8.00 / 2.16 | 51.4 / 63.8 / 34.9 |
+| F6 | Q_A_RAT_PIT_P 0.12 -> 0.10, D 0.0012 -> 0.001 | 1.20 / 7.88 / 2.16 | 3.17 / 8.00 / 2.16 | 52.1 / 63.8 / 34.9, 2.26 Hz |
+
+**Pick: F2**, a second fixed gyro notch. It is the only kind of change that lifts the x0.9 / low-damping pitch GM above 2.0. Costs:
+- yaw GM 2.16 to 2.09, still >= 2.0;
+- rigid PM loses 0.3-0.8 deg on every axis;
+- crossover unchanged.
+
+Changes that would alter existing SITL / handling claims:
+- F2 adds about 0.4-0.8 deg of phase at the 2.6 Hz crossover. It does not change gains, so the SITL tuning claims (D-191 PID set) stand. The SITL runner skips INS_HNTCH lines (A.param line 3) and presumably INS_HNTC2 too (not checked), so the SITL record would not see it.
+- F4 / F5 / F6 change the D-191 tuning basis and would need the SITL / handling claims re-run. Not chosen.
+
+## 1d.3 Design (1) with F2: full 72, nine rows (`T133_data/d1d.json`, `d1d_table.txt`, `d1d.log`: 144 tasks, 1,041 s)
+| row (zeta, f) | fly sweep 1 / 0.5 % | fly GM min (pit / rll / yaw) | fwd sweep 0.5 % | fwd GM min | plain pass | 15 % margin |
+|---|---|---|---|---|---|---|
+| 0.035 x0.9 | 8.08 / 15.47 | **rll 1.91** (pit 2.76, yaw 2.09) | 5.09 | 2.06 | no | no |
+| 0.035 x1.0 | 10.15 / 19.41 | 2.03 | 6.22 | 2.16 | yes | yes |
+| 0.035 x1.1 | 12.54 / 23.98 | 2.09 | 7.49 | 2.16 | yes | yes |
+| 0.07 x0.9 | 8.72 / 16.68 | **rll 1.91** | 6.20 | 2.06 | no | no |
+| 0.07 x1.0 | 10.80 / 20.66 | 2.03 | 7.37 | 2.16 | yes | yes |
+| 0.07 x1.1 | 13.21 / 25.27 | 2.09 | 8.68 | 2.16 | yes | yes |
+| 0.14 x0.9 | 10.89 / 20.81 | **rll 1.88** | 9.39 | 2.03 | no | no |
+| 0.14 x1.0 | 13.09 / 25.00 | 2.03 | 10.79 | 2.16 | yes | yes |
+| 0.14 x1.1 | 15.59 / **29.79** | 2.09 | 12.31 | 2.16 | yes | **no** (6 cases > 25.5) |
+
+The notch fixed pitch (worst 2.76), but **roll became the limit**: lim 34.9 Hz, lower / petg / pad * / hi, at x1.0 structural scale. A roll structural mode at about 35 Hz is seen through the mount's roll-rotation filter (rx 70-78 Hz), and the 120 Hz notch's phase lag at 35 Hz cost about 0.15 of roll GM.
+
+Roll-side screen (`t133_filt2.py`, `filt_screen2.txt`, `filt_screen3.txt`; D1, flying stop, f x0.9, zeta 0.035 / 0.14; 5 GM-critical cases incl. lower / petg / pad soft / hi):
+
+| set | change | GM pit / rll / yaw (worst of the two zeta) | rigid PM pit / rll / yaw deg |
+|---|---|---|---|
+| F0 | none | 1.00 / 2.03 / 2.16 | 51.5 / 63.8 / 34.9 |
+| F2 | notch 120/80/30 | 2.76 / 1.88 / 2.09 | 50.7 / 63.2 / 34.5 |
+| F7 | notch 125/60/30 | 2.37 / 1.94 / 2.13 | 51.0 / 63.4 / 34.6 |
+| F8 / F9 | F2 + Q_A_RAT_RLL_FLTD 60 / 45 | 2.76 / 1.80 / 2.09 ; 2.76 / 1.85 / 2.09 | - |
+| F11 | notch 120/40/30 | 2.30 / 1.97 / 2.13 | 51.1 / 63.5 / 34.7 |
+| F12 | notch 118/50/30 | 2.41 / 1.94 / 2.13 | 51.0 / 63.4 / 34.6 |
+| F13 | F2 + Q_A_RAT_RLL_FLTD 32 -> 20 | 2.76 / 2.06 / 2.09 | 50.7 / 63.1 / 34.5 |
+| **F14** | **notch 120/40/30 + Q_A_RAT_RLL_FLTD 32 -> 20** | **2.30 / 2.13 / 2.13** | 51.1 / 63.4 / 34.7 |
+| F15 | notch 120/40/30 + Q_A_RAT_RLL_D 0.003 -> 0.0025 (gain change, last resort) | 2.30 / 2.19 / 2.13 | 51.1 / 61.9 / 34.7 |
+
+F14 is picked: filters only, best minimum.
+
+**Claims note:** Q_A_RAT_RLL_FLTD is part of the D-191 roll tuning basis (A.param line 108). F14 therefore needs the SITL / handling claims re-run before it is adopted. The rigid roll PM moves 63.8 to 63.4 deg and the crossover is unchanged (1.82-1.83 Hz), so a large change is not expected (EST).
+
+**G1, design (2), not run:** its roll rotation is lower than D1's (rx 73.5 vs 77.8 Hz), and in 1c its x0.9 roll GM was already 1.91 without any notch (`b1c_table.txt`). The notch only lowers roll, so G1 cannot do better on the roll side.
+
+The x1.1 / zeta 0.14 sweep row (29.79 on D1, 27.12 on G1 in 1c) depends only on the mount transmissibility, not on filters. **So the 15 % margin cannot be met on all nine rows by any filter set.**
+
+## 1d.4 Design (1) with F14: full 72, nine rows (`T133_data/d1e.json`, `d1e_table.txt`, `d1e.log`: 144 tasks, 1,036 s, A_FC_SOFT=0 + lump)
+F14 = fixed gyro notch INS_HNTC2 120 Hz / BW 40 / ATT 30 dB + Q_A_RAT_RLL_FLTD 32 -> 20. D1 = drawn posts 27 / 107 mm, silicone 20A 3.35 mm square x 6.35 mm at 35.26 deg (32.5 Hz).
+
+| row (zeta, f) | fly sweep 1 / 0.5 % | fly min GM (pit / rll / yaw at limiting scale) | fwd sweep 0.5 % | fwd min GM | plain pass (both stops) | 15 % margin (both stops) |
+|---|---|---|---|---|---|---|
+| 0.035 x0.9 | 8.08 / 15.47 | 2.13 | 5.09 | 2.16 | YES | YES |
+| 0.035 x1.0 | 10.15 / 19.41 | 2.13 | 6.22 | 2.16 | YES | YES |
+| 0.035 x1.1 | 12.54 / 23.98 | 2.13 | 7.49 | 2.16 | YES | YES |
+| 0.07 x0.9 | 8.72 / 16.68 | 2.13 | 6.20 | 2.16 | YES | YES |
+| 0.07 x1.0 | 10.80 / 20.66 | 2.13 | 7.37 | 2.16 | YES | YES |
+| 0.07 x1.1 | 13.21 / 25.27 | 2.13 | 8.68 | 2.16 | YES | YES |
+| 0.14 x0.9 | 10.89 / 20.81 | 2.13 | 9.39 | 2.16 | YES | YES |
+| 0.14 x1.0 | 13.09 / 25.00 | 2.13 | 10.79 | 2.16 | YES | YES |
+| 0.14 x1.1 | 15.59 / **29.79** | 2.13 | 12.31 | 2.16 | YES | **no** (6 of 72 cases > 25.5; worst nominal / 6061 / pad stiff / hi, 6,025 rpm) |
+
+GM detail (flying stop, worst row zeta 0.035 x0.9):
+- pitch 2.30 / 5.70 / 2.44 at x1.0 / 0.8 / 1.2;
+- roll 2.13 / 2.26 / 2.41;
+- yaw 2.13 / 2.33 / 2.13.
+
+The lowest GM anywhere is 2.13 (yaw and roll, flying stop).
+
+## 1d.5 Verdict (E)
+**Acceptance not met on all nine rows.** The widest window found is D1 (drawn posts, silicone 20A 3.35 x 3.35 x 6.35 mm, 32.5 Hz) with F14 (INS_HNTC2 fixed notch 120 Hz / BW 40 / ATT 30 + Q_A_RAT_RLL_FLTD 20):
+- every GM is at least 2.13 and the sweep stays within the 15 % margin (at most 25.27) for zeta 0.035-0.14 at mount frequency x0.9-x1.0, and for zeta 0.035-0.07 at x1.1, at both stops;
+- the single row zeta 0.14 x1.1 passes the 30 m/s2 limit (29.79) but not the margin.
+
+Stopped here per the brief: no further lever started, no phase-2 table written.
+
+STATUS (1d): done. Acceptance C not met: 17 of 18 stop-rows pass the 15 % margin and all 18 plain-pass. F14 changes A.param roll FLTD (D-191 tuning basis, line 108) and adds an INS_HNTC2 notch, so the SITL / handling claims must be re-run before adoption.
+
+# Phase 2: D1 + F14 adopted (D-274 / AM-114), 2026-12-05
+STATUS: done. Re-run p2 (`T133_data/p2.json`, `p2_table.txt`, `p2.log`: 144 tasks, 1,042 s, A_FC_SOFT=0 + lump; extractor `mk_p2.py`).
+
+## 2.1 Pad re-size for Shore 30A (step 1; EST)
+- Modulus by Gent: E = 0.0981 (56 + 7.62336 S) / (0.137505 (254 - 2.54 S)) MPa. This gives 20A 0.73, **30A 1.142**, 40A 1.69 MPa.
+- Pad section for f_trans 32.5 Hz on the drawn posts (27 / 107 mm, 6.35 mm thick, 35.26 deg; `t133_geo_cands.f6`):
+  - 30A: **2.865 mm square**, which meets the 2.5 mm minimum;
+  - references: 20A 3.35 mm (D1), 40A 2.51 mm.
+- Six frequencies, 30A:
+  - translations x / y / z 32.50 / 32.74 / 32.50 Hz;
+  - rotations rx / ry / rz 76.17 / 137.26 / 76.17 Hz (fin13 basis).
+- Against D1 (77.78 / 132.78 Hz) the rotations move -2.07 % / +3.4 %, more than 2 %, so the nine-row 72-case set was re-run as p2.
+- Static sag at 1 g (SDOF): g / (2 pi 32.5)^2 = **0.235 mm** (EST).
+- Cover clearance (CAD constants, `a_model`, A_FC_SOFT default):
+  - from the FC envelope top (board underside + 13.5 mm, ASSUMED height) to the annex roof inner face: **6.01 mm**;
+  - from the carrier cap top to the low roof inner face: **6.40 mm**.
+  - Pad heights and posts are unchanged, so both clearances are unchanged from D-272.
+
+## 2.2 p2 results (D30 = D1 geometry with Shore 30A 2.865 mm pads + F14)
+| row (zeta, f) | fly sweep 1 / 0.5 % | fly min GM | fwd sweep 0.5 % | fwd min GM | plain pass | 15 % margin |
+|---|---|---|---|---|---|---|
+| 0.035 x0.9 | 8.08 / 15.46 | 2.09 | 5.08 | 2.16 | YES | YES |
+| 0.035 x1.0 | 10.14 / 19.41 | 2.13 | 6.21 | 2.16 | YES | YES |
+| 0.035 x1.1 | 12.53 / 23.98 | 2.13 | 7.48 | 2.16 | YES | YES |
+| 0.07 x0.9 | 8.72 / 16.68 | 2.09 | 6.19 | 2.16 | YES | YES |
+| 0.07 x1.0 | 10.80 / 20.66 | 2.13 | 7.36 | 2.16 | YES | YES |
+| 0.07 x1.1 | 13.21 / 25.26 | 2.13 | 8.67 | 2.16 | YES | YES |
+| 0.14 x0.9 | 10.89 / 20.81 | 2.09 | 9.38 | 2.16 | YES | YES |
+| 0.14 x1.0 | 13.08 / 25.00 | 2.13 | 10.78 | 2.16 | YES | YES |
+| 0.14 x1.1 | 15.58 / **29.79** | 2.13 | 12.30 | 2.16 | YES | no (6 of 72 > 25.5) |
+
+- All 18 stop-rows pass A-P10 (b) (<= 30 m/s2) and (c) (GM >= 2.0).
+- Worst case: 29.79 m/s2 (nominal cell / 6061 hub / stiff pack pad, hi, 6,025 rpm, flying stop).
+- Lowest GM: 2.09 (roll, mount f x0.9, 1.0 scale). With 20A it was 2.13: the x0.9 roll-rotation mode moves lower.
+
+## 2.3 Phase 2 specification
+| Item | Value | Source |
+|---|---|---|
+| Pad material | Solid silicone sheet, Shore 30A, 1/4 in (6.35 mm), E-James 2830-1/4P (Zoro G7934115); E uncertain 0.73 MPa (BS 903) to 1.14 MPa (Gent, outside its valid range below 40A), EST (review fixes R.2); zeta 0.07 design, 0.035-0.14 analysed (EST) | BOM-A.csv S1; s2.1 |
+| Pad section | 4 pads, 6.35 mm thick, inclined 35.26 deg (wedges unchanged); **cut 3.6 mm square and trimmed to the bench band**: 2.87 mm at 1.14 MPa, 3.35 mm at 0.73 MPa (review fixes R.2); CAD carries 2.865 mm | `cad/amodel/electrical.py` SB_S, SB_E, SB_FT |
+| Posts | Drawn carrier posts x 27 / 107 mm, y -35 / -115 mm (unchanged from D-272) | `electrical.py` |
+| Mount design frequencies | Translations 32.5 / 32.7 / 32.5 Hz; rotations 76.2 / 137.3 / 76.2 Hz | s2.1 |
+| A.param | `INS_HNTC2_ENABLE 1`, `INS_HNTC2_MODE 0` (Fixed), `INS_HNTC2_FREQ 120`, `INS_HNTC2_BW 40`, `INS_HNTC2_ATT 30`, `INS_HNTC2_HMNCS 1`, `INS_HNTC2_OPTS 0`; `Q_A_RAT_RLL_FLTD 20` (was 32) | ardupilot.org/plane/docs/parameters.html, read 2026-12-05 |
+| TP-10b 7b bench band | Translations **29.3-35.8 Hz**; rotations **68.6-83.8 Hz** about x and z, **123.5-151.0 Hz** about y (x0.9-x1.1); damping **0.035 <= zeta <= 0.14** on every fitted mount mode (rotations: gyro ring-down, or assumed equal to the translational value), log decrement delta = 2 pi zeta / sqrt(1 - zeta^2), **0.22-0.89** (review fixes R.3) | p2 rows |
+| Action if outside the band | Frequency high: trim the pad section (f scales with the side at fixed thickness). Frequency low: re-cut larger pads from the same sheet. Damping > 0.14: use a lower-loss material. Then re-run the nine-row set (`t133_filt.py reg_c`) with the measured values before any flight | TEST-PLAN-O4B.md TP-10b 7b |
+| Claim values (gen_params_a.py, SRC-A-T133) | Superseded by run p3 (review fixes R.4): vib_fc_ms2 [13.03, 22.96, 13.82, 24.02, 15.59, **29.79**]; gm_nominal min **2.06**; gm_shifted min 2.16; gm_shifted_up min 2.13. p2 record: vib_fc [13.01, 22.92, 13.80, 23.98, 15.58, 29.79], gm_nominal min 2.09 | `mk_p3.py` on p3.json (p2: `mk_p2.py`) |
+| Costs | GM yaw 2.16 to 2.09, roll 2.06 at x0.9 (p3); rigid PM -0.4 / -0.4 / -0.2 deg; BOM total $1,983.42, margin $16.58 | CHANGE-LOG D-274 |
+| Not modelled | INS_HNTCH (throttle-tracking notch) in fu_cage.py | `sitl/fu_cage.py` |
+
+# Review fixes (T133_review.md M1-M4), 2026-12-05
+STATUS: done. Run **p3** (`T133_data/p3.json`, `p3_table.txt`, `p3.log`: 288 tasks, 1,797 s, A_FC_SOFT=0 + lump; extractor `mk_p3.py`). p2 is kept as the record.
+
+## R.1 Notch Q (M1)
+- Firmware formula, from `libraries/Filter/NotchFilter.cpp` `calculate_A_and_Q` (https://raw.githubusercontent.com/ArduPilot/ardupilot/master/libraries/Filter/NotchFilter.cpp, read 2026-12-05):
+  - A = 10^(-ATT/40);
+  - octaves = 2 log2(f / (f - BW/2));
+  - Q = sqrt(2^oct) / (2^oct - 1);
+  - filter b0 = 1 + alpha A^2, a0 = 1 + alpha, alpha = sin(omega) / (2Q).
+- For 120 / 40 this gives **Q 2.727**; p2 used 3.0. The centre depth A^2 = 10^(-ATT/20) was already right.
+- Code:
+  - `sitl/fu_cage.py`: `ap_notch_q`, `NOTCH_D274`, and the name `A_PARAM_D274` for the flight set;
+  - `t133_filt.nt` now uses the firmware Q (`T133_NOTCH_Q=fbw` reproduces the p2-and-earlier records).
+- p3 result for the Gent variant: min GM nominal 2.06 (p2 2.09), roll, x0.9, zeta 0.14. Min with modes shifted -20 % / +20 %: 2.16 / 2.13 (unchanged). The sweep values are unchanged: the notch acts only in the loop.
+- Every GM is still >= 2.0, so BW and ATT are unchanged.
+
+## R.2 Pad modulus (M3)
+Shore 30A by three relations (Wikipedia "Shore durometer", read 2026-12-05):
+
+| Relation | E (MPa) | Note |
+|---|---|---|
+| Gent | 1.142 | "departs from experimental data for S < 40" |
+| BS 903, S = 100 erf(3.186e-4 sqrt(E Pa)) | **0.731** | |
+| Qi log-linear | 1.161 | |
+
+A ±5 point durometer tolerance spans 0.92-1.40 MPa (Gent 25A-35A).
+
+Pad side (mm) from `t133_geo.size_for` on the drawn posts:
+
+| E (MPa) | 2.865 mm pad gives f_x (Hz) | side for 32.5 Hz | side for 29.3-35.8 Hz |
+|---|---|---|---|
+| 0.731 (BS 903) | 26.1 | **3.349** | 3.107-3.598 |
+| 0.923 (Gent 25A) | 29.3 | 3.084 | 2.867-3.307 |
+| 1.142 (Gent 30A) | 32.5 | 2.865 | 2.668-3.068 |
+| 1.395 (Gent 35A) | 35.8 | 2.679 | 2.498-2.864 |
+| 1.161 (Qi) | 32.7 | 2.850 | 2.654-3.051 |
+
+- The section at 0.73 MPa is 3.35 mm, not the 3.58 mm of the f ∝ side x sqrt(E) estimate: in this model the pad stiffness does not scale with the side squared. 3.6 mm is the side that puts 0.73 MPa at the 35.8 Hz ceiling (corrected after review 2, n2), so every modulus estimate starts at or above the band.
+- Build rule:
+  - cut 3.6 mm oversize, tap, and trim all four pads equally to the band (2.87 mm at 1.14 MPa, 3.35 mm at 0.73 MPa);
+  - a side under 2.5 mm would be needed only above about 1.40 MPa (harder than 35A): stop and re-source a softer sheet.
+- BS 903 variant D30b (3.349 mm, 0.731 MPa), six frequencies: 32.50 / 32.90 / 32.50 Hz; rotations 77.78 / 132.77 / 77.78 Hz. Against D30 (76.17 / 137.26 Hz) the rotations differ by +2.1 % / -3.3 %, more than 2 %, so D30b was added to p3 on rows zeta 0.035 x0.9, 0.07 x1.0 and 0.14 x1.1 at both stops.
+- D30b results:
+  - worst sweep 29.79 (zeta 0.14 x1.1, fly);
+  - min GM nominal 2.09 (yaw), with pitch 2.30 at x0.9 zeta 0.035;
+  - +20 %: 2.13; -20 %: 2.16.
+- The claims take the worst over both variants (gen_params; values in R.4).
+
+## R.3 Bench band (M2)
+- TP-10b 7b (TEST-PLAN-O4B.md) now passes only if **0.035 <= zeta <= 0.14** on every fitted mount mode. In log decrement that is **0.22 <= delta <= 0.89**, with delta = 2 pi zeta / sqrt(1 - zeta^2).
+- Rotational modes:
+  - excited by a corner tap and fitted from the gyro ring-down in the same batch log;
+  - if a gyro ring-down cannot be fitted, its damping is ASSUMED equal to the translational value, because the same pads carry both and the analysed rows set rotational damping = translational damping.
+- The six modes move together with the one pad cut. A set with translations and rotations at opposite ends of their ranges is outside the analysed rows and gets a re-run before flight.
+- No new equipment (AM-030).
+
+## R.4 Claim values (p3, worst over D30 nine rows + D30b three rows, both stops)
+- vib_fc_ms2: [13.03, 22.96, 13.82, 24.02, 15.59, **29.79**]. Gent nominal row: 20.66.
+- gm_nominal: [3.27, 2.89, 2.30, 2.60, 2.30, **2.06**, 2.33, 2.09, 2.13].
+- gm_shifted: [7.76, 8.91, 4.67, 4.06, 2.89, 2.19, **2.16**, 2.33, 2.33].
+- gm_shifted_up: [2.60, 2.56, 2.81, 2.52, 2.41, 2.37, **2.13**, 2.37, 2.44].
+- Worst case: 29.79 at 6,025 rpm (nominal cell / 6061 hub / stiff pack pad / hi, flying stop). That is family B, the hub-pitch / wing-bending mode at about 100 Hz, at the sweep start.
+
+## R.5 Spin-up through the mount resonance (M4 b; information only, `T133_data/t133_spinup_d30.py`, `spinup_d30.txt`)
+Steady-state FC acceleration below 6,000 rpm (1P + 2P, structural zeta 0.5 %), four cases, both stops:
+
+| Variant | zeta 0.035 | zeta 0.07 | zeta 0.14 |
+|---|---|---|---|
+| D30 | max 208.19 m/s2 at 1,025 rpm (nominal / petg / rigid+rot / kd, fwd) | 148.83 | 88.83 |
+| D30b | 208.49 | 148.92 | 88.85 |
+
+- The peaks sit at 900-1,200 rpm (zeta 0.14 fwd: 2,250-2,375 rpm on two cases).
+- This is a steady-state bound: the motors only pass through on spin-up. It is not judged against the 30 m/s2 limit and is not a claim.

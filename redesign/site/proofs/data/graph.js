@@ -2,13 +2,10 @@
 window.PROOF_GRAPH = {
  "schema": "proofs/1",
  "meta": {
-  "generated": "2026-12-05 07:48 UTC",
+  "generated": "2026-12-05 13:50 UTC",
   "dataset": "concept-a",
-  "ok": false,
-  "errors": [
-   "STRICT A-P10: CL-A-VIB-IN-BAND is UNVERIFIED",
-   "STRICT CL-A-VIB-FC: FAILS: margin -121.1% (66.34 m/s2 vs <= 30 m/s2)"
-  ],
+  "ok": true,
+  "errors": [],
   "warnings": [
    "CL-A-HORN-RIB-COUPON: has a limit, but its value '-' is not a number, so pass / fail is not judged",
    "CL-A-HORN-STALL-STEP: has a limit, but its value '-' is not a number, so pass / fail is not judged",
@@ -17,7 +14,7 @@ window.PROOF_GRAPH = {
   ],
   "counts": {
    "by_type": {
-    "source": 45,
+    "source": 47,
     "assumption": 10,
     "requirement": 23,
     "test": 16,
@@ -27,11 +24,11 @@ window.PROOF_GRAPH = {
     "part": 67
    },
    "by_status": {
-    "CHECKED": 322,
+    "CHECKED": 324,
     "UNVERIFIED": 255,
     "PROPOSED": 20
    },
-   "fails": 2
+   "fails": 0
   },
   "files": [
    "redesign/qp/A/proofs/claims.a0_base.json",
@@ -385,16 +382,40 @@ window.PROOF_GRAPH = {
    "importance": 1
   },
   {
+   "id": "SRC-A-T133SITL",
+   "type": "source",
+   "title": "T-133 / D-274 SITL re-run with the D-274 A.param (INS_HNTC2 120 / 40 / 30, Q_A_RAT_RLL_FLTD 20): 8 hover-wind, 12 transition / gust / forward-CG and the D-255 A1 roll run",
+   "kind": "file",
+   "url": "redesign/qp/A/mechanism/out/T133_sitl.md",
+   "checked": "2026-11-15",
+   "where": "tables s3 (hover) and s5 (forward flight, roll); runs sitl/runs/T133_*; ArduPlane SITL with the JSON plant (EST model); the build loaded all seven INS_HNTC2_* values (dataflash PARM read-back)",
+   "defined_in": "redesign/qp/A/proofs/claims.a0_base.json",
+   "status": "CHECKED",
+   "importance": 1
+  },
+  {
+   "id": "SRC-A-T133",
+   "type": "source",
+   "title": "T-133 / D-274 FC vibration fix: drawn T-arm carrier posts 27 / 107 mm, 4 inclined silicone Shore 30A pads 6.35 mm thick at 35.26 deg, cut and trimmed to 32.5 Hz (2.865 mm square at 1.142 MPa Gent, 3.35 mm at 0.731 MPa BS 903; EST), INS_HNTC2 fixed notch 120 / 40 / 30 dB (firmware Q 2.73) and Q_A_RAT_RLL_FLTD 20 (F14); run p3: Gent variant nine bench-band rows (zeta 0.035 / 0.07 / 0.14 x f x0.9 / 1.0 / 1.1), BS 903 variant three rows, x 72 FE bound cases x both pack stops",
+   "kind": "file",
+   "url": "redesign/qp/A/mechanism/out/T133_screen.md",
+   "checked": "2026-11-15",
+   "where": "Phase 2 specification and review fixes; data T133_data/p3.json, p3_table.txt, mk_p3.py (p2 = history, notch q 3.0); FEA-lite beam FE + linear control + modal forced response, A_FC_SOFT=0 + mount lump; pad modulus and damping EST, TP-10b step 7b is the gate",
+   "defined_in": "redesign/qp/A/proofs/claims.a0_base.json",
+   "status": "CHECKED",
+   "importance": 3
+  },
+  {
    "id": "SRC-A-T115",
    "type": "source",
-   "title": "T-115 / D-272 vibration as drawn (sub-decision E): arms 10x8 + pack -8 mm + FC on a T-arm carrier on 4 inclined Sorbothane 30 pads, 72 FE bound cases (T115_impl.md E1)",
+   "title": "T-115 / D-272 vibration as drawn (sub-decision E, superseded for the FC mount by D-274 / SRC-A-T133): arms 10x8 + pack -8 mm + FC on a T-arm carrier on 4 inclined Sorbothane 30 pads, 72 FE bound cases (T115_impl.md E1)",
    "kind": "file",
    "url": "redesign/qp/A/mechanism/out/T115_data/fin13_table.txt",
    "checked": "2026-11-15",
    "where": "row F13 as drawn [mnt12 zeta0.4 f_trans 39/40/39 Hz f_rot 95/155/95 Hz@s+0.075]: GM min pitch 5.97 / roll 2.68 / yaw 2.37, FC window 4.4 / 4.5, FC sweep 17.7 / 29.6 m/s2 at zeta 1 / 0.5 % (0.5 % margin 1.3 %); mount model t115_mount12.py / t115_inc12.py; FEA-lite beam FE + linear control + modal forced response, EST inputs",
    "defined_in": "redesign/qp/A/proofs/claims.a0_base.json",
    "status": "CHECKED",
-   "importance": 3
+   "importance": 0
   },
   {
    "id": "SRC-A-T084",
@@ -466,7 +487,7 @@ window.PROOF_GRAPH = {
    "where": "AR-017 result: C3 elevon pitch use on the 15 deg basis 0.554 / 0.571 / 0.651 / 0.605 (Z5, Z5 Lua, T-074, T-074 Lua); worst 0.651 (T-074 without Lua)",
    "defined_in": "redesign/qp/A/proofs/claims.a0_base.json",
    "status": "CHECKED",
-   "importance": 1
+   "importance": 0
   },
   {
    "id": "SRC-A-LATDIR",
@@ -976,12 +997,12 @@ window.PROOF_GRAPH = {
    "defined_in": "redesign/qp/A/proofs/claims.a0_base.json",
    "reasons": [
     "CL-A-VIB-IN-BAND is UNVERIFIED",
-    "CL-A-VIB-FC: FAILS: margin -121.1% (66.34 m/s2 vs <= 30 m/s2)",
+    "CL-A-VIB-FC is UNVERIFIED",
     "CL-A-VIB-GM is UNVERIFIED",
     "CL-A-VIB-GM-SHIFT is UNVERIFIED"
    ],
    "status": "UNVERIFIED",
-   "fails": true,
+   "fails": false,
    "importance": 17
   },
   {
@@ -1268,7 +1289,7 @@ window.PROOF_GRAPH = {
     "CL-A-CG-LATERAL"
    ],
    "state": "planned",
-   "procedure": "Measure CG and NP on the built aircraft; trim the pack 6 mm forward to 29 mm aft in the tray (D-267); CG 19-31.35 mm, SM >= 5 %",
+   "procedure": "Measure CG and NP on the built aircraft; trim the pack between the forward stop and 29 mm aft in the tray (D-272; fly at the aft stop); CG 19-31.35 mm, SM >= 5 %",
    "defined_in": "redesign/qp/A/proofs/claims.a0_base.json",
    "status": "PROPOSED",
    "importance": 4
@@ -1363,10 +1384,10 @@ window.PROOF_GRAPH = {
     "gate": "kg"
    },
    "outputs": {
-    "m_kg": 1.9341587551999997
+    "m_kg": 1.9338481179999998
    },
    "input_values": {
-    "basic": 1.688848,
+    "basic": 1.68857,
     "gf": 1.1174,
     "over": 0.032,
     "gate": 1.47
@@ -1396,12 +1417,12 @@ window.PROOF_GRAPH = {
     "ASM-A-CUTS"
    ],
    "outputs": {
-    "x_g": 456.99176230535153
+    "x_g": 456.7137623053516
    },
    "input_values": {
     "cuts": 41.6,
     "target": 1.47,
-    "m": 1.9341587551999997,
+    "m": 1.9338481179999998,
     "gf": 1.1174
    },
    "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
@@ -1459,14 +1480,14 @@ window.PROOF_GRAPH = {
    ],
    "how": "Weigh-in (T-A-WEIGH): weigh foam, printed parts and epoxy first, then the aircraft with pack. AM-103 / D-273: mass is not a design target; the aircraft must fly at its real mass (CL-A-MASS-GATE-ROOM, CL-A-TW-*-PRED, CL-A-STALL-PRED, CL-A-CRUISE-AVAIL) and stay carryable (team figure about 20 kg, user cap 25 kg).",
    "note": "D-273 (AM-103): limit was the 1.470 kg design target (A-D3, D-208), retired with the mass gate. INFORMATIONAL (T-123c, audit m6, 2026-12-04): the 20 kg limit is vacuous (margin +90 %); the mass checks that bind are CL-A-MASS-GATE-ROOM (flyable mass), CL-A-STALL-PRED and CL-A-CRUISE-AVAIL. Kept, not merged, so the predicted mass stays a claim other claims reference.",
-   "value": 1.9341587551999997,
+   "value": 1.9338481179999998,
    "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
    "reasons": [
     "uses P:mass.growth_factor, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: MASS-GATE s7: predicted = basic x 1.1174 + 48 g (growth by maturity, ASM-A3-MGA))",
     "uses P:mass.overrun_frac, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: MASS-GATE s4: build overrun 3.2 % of the gate (K09-L ratio 84 / 2,600), 48 g)"
    ],
    "status": "UNVERIFIED",
-   "margin": 0.90329206224,
+   "margin": 0.9033075940999999,
    "importance": 8
   },
   {
@@ -1486,7 +1507,7 @@ window.PROOF_GRAPH = {
    ],
    "how": "As-built weigh-in against the window mass, then the C3 pitch-over at the as-weighed mass (T-A-C3-PITCHOVER); bench M1 thrust replaces the 0.93 derate.",
    "note": "D-273 (AM-103): the 1.47 kg weigh-in gate (D-190) is retired; the gate is now the physical limit, the largest mass that keeps the +-5 % transition entry window (A-P3).",
-   "value": 1.9341587551999997,
+   "value": 1.9338481179999998,
    "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
    "reasons": [
     "uses P:mass.growth_factor, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: MASS-GATE s7: predicted = basic x 1.1174 + 48 g (growth by maturity, ASM-A3-MGA))",
@@ -1494,7 +1515,7 @@ window.PROOF_GRAPH = {
     "uses CL-A-WINDOW-MASS, which is UNVERIFIED"
    ],
    "status": "UNVERIFIED",
-   "margin": 0.018446869225642135,
+   "margin": 0.018604512394991675,
    "importance": 1
   },
   {
@@ -1513,14 +1534,14 @@ window.PROOF_GRAPH = {
     "A-U5"
    ],
    "how": "Weigh-in.",
-   "value": 1.9341587551999997,
+   "value": 1.9338481179999998,
    "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
    "reasons": [
     "uses P:mass.growth_factor, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: MASS-GATE s7: predicted = basic x 1.1174 + 48 g (growth by maturity, ASM-A3-MGA))",
     "uses P:mass.overrun_frac, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: MASS-GATE s4: build overrun 3.2 % of the gate (K09-L ratio 84 / 2,600), 48 g)"
    ],
    "status": "UNVERIFIED",
-   "margin": 0.922633649792,
+   "margin": 0.92264607528,
    "importance": 1
   },
   {
@@ -1571,16 +1592,16 @@ window.PROOF_GRAPH = {
     "basic": "kg"
    },
    "outputs": {
-    "shift_mm": 4.636296457703713,
-    "fwd_mm": 23.119727174973708,
-    "aft_mm": 27.75602363267742
+    "shift_mm": 4.6370597606258555,
+    "fwd_mm": 23.112502887058277,
+    "aft_mm": 27.749562647684133
    },
    "input_values": {
-    "cg": 23.119727174973708,
+    "cg": 23.112502887058277,
     "pack": 270.0,
     "trim": 29.0,
     "trim_fwd": 0.0,
-    "basic": 1.688848
+    "basic": 1.68857
    },
    "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
    "status": "CHECKED",
@@ -1606,11 +1627,11 @@ window.PROOF_GRAPH = {
     "ASM-A-NP"
    ],
    "outputs": {
-    "sm_pct": 9.747050132663793
+    "sm_pct": 9.749998821608868
    },
    "input_values": {
     "np": 47.0,
-    "cg": 23.119727174973708,
+    "cg": 23.112502887058277,
     "c": 245.0
    },
    "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
@@ -1628,10 +1649,10 @@ window.PROOF_GRAPH = {
     "v": "P:mass.cg_x_mm"
    },
    "outputs": {
-    "v": 23.119727174973708
+    "v": 23.112502887058277
    },
    "input_values": {
-    "v": 23.119727174973708
+    "v": 23.112502887058277
    },
    "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
    "status": "CHECKED",
@@ -1658,11 +1679,11 @@ window.PROOF_GRAPH = {
     "WNG-001",
     "WNG-002"
    ],
-   "how": "CG breadboard (M5): hang the built aircraft, weigh on two knife edges; trim the pack 6 mm forward to 29 mm aft (D-267).",
-   "value": 23.119727174973708,
+   "how": "CG breadboard (M5): hang the built aircraft, weigh on two knife edges; trim the pack between the forward stop and 29 mm aft (D-272; fly at the aft stop).",
+   "value": 23.112502887058277,
    "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
    "status": "CHECKED",
-   "margin": 0.21682774605124777,
+   "margin": 0.21644752037148826,
    "importance": 1
   },
   {
@@ -1676,10 +1697,10 @@ window.PROOF_GRAPH = {
     "v": "P:mass.cg_x_mm"
    },
    "outputs": {
-    "v": 23.119727174973708
+    "v": 23.112502887058277
    },
    "input_values": {
-    "v": 23.119727174973708
+    "v": 23.112502887058277
    },
    "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
    "status": "CHECKED",
@@ -1705,10 +1726,10 @@ window.PROOF_GRAPH = {
     "CGE-008"
    ],
    "how": "CG breadboard (M5); band 19-31.35 mm, hard aft limit 31.75 mm = NP 44 - 5 % chord (D-265: 44 = the lowest cited NP estimate 46.2 less an EST 2 mm allowance for the arms, pods and hub ahead, not modelled; was 19-25.5 / 25.9 with NP 38.2). The NP is unmeasured: TP-11 trim gradient.",
-   "value": 23.119727174973708,
+   "value": 23.112502887058277,
    "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
    "status": "CHECKED",
-   "margin": 0.2625286387568196,
+   "margin": 0.26275907856273445,
    "importance": 1
   },
   {
@@ -1731,10 +1752,10 @@ window.PROOF_GRAPH = {
     "CGE-008"
    ],
    "how": "Slide the pack to the aft slot stop and re-measure CG (M5).",
-   "value": 27.75602363267742,
+   "value": 27.749562647684133,
    "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
    "status": "CHECKED",
-   "margin": 0.12579453125425452,
+   "margin": 0.12599802684459424,
    "importance": 1
   },
   {
@@ -1757,10 +1778,10 @@ window.PROOF_GRAPH = {
     "CGE-008"
    ],
    "how": "Slide the pack to the forward slot stop and re-measure CG (M5).",
-   "value": 23.119727174973708,
+   "value": 23.112502887058277,
    "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
    "status": "CHECKED",
-   "margin": 0.21682774605124777,
+   "margin": 0.21644752037148826,
    "importance": 1
   },
   {
@@ -1785,7 +1806,7 @@ window.PROOF_GRAPH = {
    "assumes": [
     "ASM-A-NP"
    ],
-   "value": 9.747050132663793,
+   "value": 9.749998821608868,
    "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
    "reasons": [
     "uses ASM-A-NP, which is UNVERIFIED (assumption marked UNVERIFIED by its author)",
@@ -1793,7 +1814,7 @@ window.PROOF_GRAPH = {
     "uses ASM-A-NP, which is UNVERIFIED (assumption marked UNVERIFIED by its author)"
    ],
    "status": "UNVERIFIED",
-   "margin": 0.9494100265327585,
+   "margin": 0.9499997643217736,
    "importance": 1
   },
   {
@@ -1807,10 +1828,10 @@ window.PROOF_GRAPH = {
     "v": "P:mass.cg_y_mm"
    },
    "outputs": {
-    "v": 3.639339952440954
+    "v": 3.6275913939013487
    },
    "input_values": {
-    "v": 3.639339952440954
+    "v": 3.6275913939013487
    },
    "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
    "status": "CHECKED",
@@ -1832,10 +1853,10 @@ window.PROOF_GRAPH = {
     "A-P4"
    ],
    "how": "Hang the built aircraft on its spar centre; lateral CG <= 5 mm.",
-   "value": 3.639339952440954,
+   "value": 3.6275913939013487,
    "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
    "status": "CHECKED",
-   "margin": 0.27213200951180916,
+   "margin": 0.27448172121973025,
    "importance": 1
   },
   {
@@ -1977,12 +1998,12 @@ window.PROOF_GRAPH = {
     "m": "kg"
    },
    "outputs": {
-    "fresh_cap": 2.3600398111266405,
-    "sag_cap": 1.87203315071735,
-    "fresh_unc": 2.584907593061756,
-    "sag_unc": 2.0545874639021697,
-    "window_cap_pct": 5.928170476342097,
-    "window_unc_pct": 10.548244229113712,
+    "fresh_cap": 2.360418908198428,
+    "sag_cap": 1.8723338584776092,
+    "fresh_unc": 2.585322811014755,
+    "sag_unc": 2.0549174956616447,
+    "window_cap_pct": 5.936173152080792,
+    "window_unc_pct": 10.556185742376517,
     "sag_cap_gf": 3620.8093084846028
    },
    "input_values": {
@@ -2052,7 +2073,7 @@ window.PROOF_GRAPH = {
     "g": 9.807,
     "lo": 1.33,
     "hi_frac": 0.8,
-    "m": 1.9341587551999997
+    "m": 1.9338481179999998
    },
    "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
    "status": "CHECKED",
@@ -2161,7 +2182,7 @@ window.PROOF_GRAPH = {
     "PRP-001-LL"
    ],
    "how": "Bench thrust stand (M1): per-motor thrust at the 0.94 spin cap on a fresh and a sagged pack (bench_analysis.py); model uses APC static data x 0.93 derate (a guess until M1).",
-   "value": 2.3600398111266405,
+   "value": 2.360418908198428,
    "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
    "reasons": [
     "uses P:prop.apc_table, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: prop_a.py T: APC 9x4.5MR static rows (apcprop.com PER3_9x45MR.dat, read 2026-11-14 per prop_a.py), rho 1.225, V = 0; AM-071 (audit M-3): the 13,000 / 14,000 rows are the 12,000 row extended at constant CT / CP (EST), so the one-motor case no longer clamps at the table edge)",
@@ -2174,7 +2195,7 @@ window.PROOF_GRAPH = {
     "uses CL-A-MASS-PRED, which is UNVERIFIED"
    ],
    "status": "UNVERIFIED",
-   "margin": 0.18001990556332026,
+   "margin": 0.18020945409921407,
    "importance": 1
   },
   {
@@ -2200,7 +2221,7 @@ window.PROOF_GRAPH = {
     "PWR-001"
    ],
    "how": "Bench thrust stand (M1): per-motor thrust at the 0.94 spin cap on a fresh and a sagged pack (bench_analysis.py); model uses APC static data x 0.93 derate (a guess until M1).",
-   "value": 1.87203315071735,
+   "value": 1.8723338584776092,
    "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
    "reasons": [
     "uses P:prop.apc_table, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: prop_a.py T: APC 9x4.5MR static rows (apcprop.com PER3_9x45MR.dat, read 2026-11-14 per prop_a.py), rho 1.225, V = 0; AM-071 (audit M-3): the 13,000 / 14,000 rows are the 12,000 row extended at constant CT / CP (EST), so the one-motor case no longer clamps at the table edge)",
@@ -2213,7 +2234,7 @@ window.PROOF_GRAPH = {
     "uses CL-A-MASS-PRED, which is UNVERIFIED"
    ],
    "status": "UNVERIFIED",
-   "margin": 0.1700207191983437,
+   "margin": 0.17020866154850572,
    "importance": 1
   },
   {
@@ -2238,7 +2259,7 @@ window.PROOF_GRAPH = {
     "PRP-001-LL"
    ],
    "how": "C3 time-domain pitch-over run at the as-weighed mass (T-A-C3-PITCHOVER); the window uses 1.33 W low and 0.80 x T/W sag high.",
-   "value": 5.928170476342097,
+   "value": 5.936173152080792,
    "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
    "reasons": [
     "uses P:prop.apc_table, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: prop_a.py T: APC 9x4.5MR static rows (apcprop.com PER3_9x45MR.dat, read 2026-11-14 per prop_a.py), rho 1.225, V = 0; AM-071 (audit M-3): the 13,000 / 14,000 rows are the 12,000 row extended at constant CT / CP (EST), so the one-motor case no longer clamps at the table edge)",
@@ -2251,7 +2272,7 @@ window.PROOF_GRAPH = {
     "uses CL-A-MASS-PRED, which is UNVERIFIED"
    ],
    "status": "UNVERIFIED",
-   "margin": 0.1856340952684194,
+   "margin": 0.18723463041615834,
    "importance": 1
   },
   {
@@ -2403,7 +2424,7 @@ window.PROOF_GRAPH = {
    "limit": {
     "op": ">=",
     "ref": "CL-A-MASS-PRED",
-    "resolved": 1.9341587551999997
+    "resolved": 1.9338481179999998
    },
    "verifies": [
     "A-P3"
@@ -2422,7 +2443,7 @@ window.PROOF_GRAPH = {
     "uses CL-A-MASS-PRED, which is UNVERIFIED"
    ],
    "status": "UNVERIFIED",
-   "margin": 0.018793551410802592,
+   "margin": 0.018957201892576474,
    "importance": 2
   },
   {
@@ -2803,10 +2824,10 @@ window.PROOF_GRAPH = {
     "m": "kg"
    },
    "outputs": {
-    "cruise_s": 214.87893531464113,
+    "cruise_s": 214.9641468682814,
     "usable_wh": 29.8368,
-    "hover_w": 304.0831750360931,
-    "cruise_w": 220.3454224305628
+    "hover_w": 304.0098452872778,
+    "cruise_w": 220.32489625592316
    },
    "input_values": {
     "apc_table": [
@@ -2870,7 +2891,7 @@ window.PROOF_GRAPH = {
     "esc_eff": 0.98,
     "ctrl_margin": 1.1,
     "g": 9.807,
-    "m": 1.9341587551999997,
+    "m": 1.9338481179999998,
     "pack_ah": 2.8,
     "pack_v": 14.8,
     "floor_frac": 0.9,
@@ -2976,7 +2997,7 @@ window.PROOF_GRAPH = {
     "PRP-003"
    ],
    "how": "D-273 (AM-102 / AM-105): hover budget re-derived from the A.param QLAND descent (161.7 s, was 180 s). Then TP-1 bench derate (the model uses 0.93 EST), then a logged full-mission flight (FC current sensor, D-262): cruise to BATT_LOW >= 201.6 s on the 300 m reference lap (the flown 150 m course needs about 143 s); BATT_LOW at 790 mAh left of 2800; MISSION.md s4 (energy table there is the Tattu 2300 record; current basis 41.4 Wh, usable 29.84 Wh, 2026-12-04 note); power constants are EST (eta_p 0.26 x 0.76).",
-   "value": 214.87893531464113,
+   "value": 214.9641468682814,
    "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
    "reasons": [
     "uses P:prop.apc_table, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: prop_a.py T: APC 9x4.5MR static rows (apcprop.com PER3_9x45MR.dat, read 2026-11-14 per prop_a.py), rho 1.225, V = 0; AM-071 (audit M-3): the 13,000 / 14,000 rows are the 12,000 row extended at constant CT / CP (EST), so the one-motor case no longer clamps at the table edge)",
@@ -2995,7 +3016,7 @@ window.PROOF_GRAPH = {
     "uses CL-A-CRUISE-NEED, which is UNVERIFIED"
    ],
    "status": "UNVERIFIED",
-   "margin": 0.06598637362448612,
+   "margin": 0.0664090970288203,
    "importance": 1
   },
   {
@@ -3120,11 +3141,11 @@ window.PROOF_GRAPH = {
     "ASM-A-CLMAX"
    ],
    "outputs": {
-    "vs_ms": 13.841926835073915,
-    "k_vs_ms": 17.99450488559609
+    "vs_ms": 13.840815243266649,
+    "k_vs_ms": 17.993059816246642
    },
    "input_values": {
-    "m": 1.9341587551999997,
+    "m": 1.9338481179999998,
     "g": 9.807,
     "rho": 1.2,
     "s": 0.22,
@@ -3157,7 +3178,7 @@ window.PROOF_GRAPH = {
    "assumes": [
     "ASM-A-CLMAX"
    ],
-   "value": 17.99450488559609,
+   "value": 17.993059816246642,
    "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
    "reasons": [
     "uses ASM-A-CLMAX, which is UNVERIFIED (assumption marked UNVERIFIED by its author)",
@@ -3166,7 +3187,7 @@ window.PROOF_GRAPH = {
     "uses ASM-A-CLMAX, which is UNVERIFIED (assumption marked UNVERIFIED by its author)"
    ],
    "status": "UNVERIFIED",
-   "margin": 0.0003052841335505639,
+   "margin": 0.0003855657640754215,
    "importance": 1
   },
   {
@@ -3346,7 +3367,7 @@ window.PROOF_GRAPH = {
    "parts": [
     "WNG-001"
    ],
-   "how": "Tethered hover with the wing edge into the wind (M9); the heading rule keeps the belly out of the wind above 3 m/s.",
+   "how": "D-274 (T-133, 2026-12-05): T133_belly5 with the D-274 A.param gives lean 28.1 deg, as D272_belly5 (T133_sitl.md). Tethered hover with the wing edge into the wind (M9); the heading rule keeps the belly out of the wind above 3 m/s.",
    "value": 28.1,
    "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
    "status": "CHECKED",
@@ -3394,7 +3415,7 @@ window.PROOF_GRAPH = {
     "PRP-001-LR",
     "PRP-001-LL"
    ],
-   "how": "Log motor outputs in the tethered turbulence hover (M9) at <= 4 m/s mean: no motor above 0.85 for more than 0.5 s, none at the 0.90 cap.",
+   "how": "D-274 (T-133, 2026-12-05): the eight hover-wind runs with the D-274 A.param give 0 s >= 0.85, peak 0.787, as the D272 runs (T133_sitl.md). Log motor outputs in the tethered turbulence hover (M9) at <= 4 m/s mean: no motor above 0.85 for more than 0.5 s, none at the 0.90 cap.",
    "note": "D-258 (2026-11-24): re-run at 1.881 kg with the X2216 hover model: 0 s >= 0.85 in all seven, peak 0.738-0.761. History: D-192 (CLAIMS-FIX s3): the old claim read the 0.87 peak of the BASE airframe at 1.23 kg; at the 1.47 kg reference mass (former gate, D-273) on the worst pack the 5 m/s peak is 0.89-0.90 (0.5-1.9 s above 0.85, cap touched), so the hover limit is 4 m/s (peak 0.83-0.873, <= 0.20 s above 0.85) and the line is stated as a duration. Peak 0.873 is reported, not a limit.",
    "value": 0.0,
    "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
@@ -3590,7 +3611,7 @@ window.PROOF_GRAPH = {
     "WNG-006-R",
     "WNG-006-L"
    ],
-   "how": "T-123c (audit M3, 2026-12-04): re-pointed from the D-195 run (R5_rt65, 106.9 deg/s at 1.455 kg, RLL2SRV_RMAX 150, kept as a record in P:sim.roll_141_degs) to the D-255 A1 evidence: 62.4 deg/s peak after the gust start, 1.881 kg, CG 23.49 mm, RLL2SRV_RMAX 45 (the flight file value). Not re-run at 1.934 kg / CG 27.76 mm (needs a sim round). Measure the roll rate on the first cruise (T-A-FIRST-CRUISE).",
+   "how": "D-274 (T-133 review fixes M4, 2026-12-05): the D-255 A1 run re-run with the D-274 A.param (T133_TU09_T074, same arguments): peak roll rate 65.5 deg/s (record 62.4, kept as the claimed value, the lower; T133_sitl.md). T-123c (audit M3, 2026-12-04): re-pointed from the D-195 run (R5_rt65, 106.9 deg/s at 1.455 kg, RLL2SRV_RMAX 150, kept as a record in P:sim.roll_141_degs) to the D-255 A1 evidence: 62.4 deg/s peak after the gust start, 1.881 kg, CG 23.49 mm, RLL2SRV_RMAX 45 (the flight file value). Not re-run at 1.934 kg / CG 27.76 mm (needs a sim round). Measure the roll rate on the first cruise (T-A-FIRST-CRUISE).",
    "value": 62.4,
    "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
    "reasons": [
@@ -3639,7 +3660,7 @@ window.PROOF_GRAPH = {
     "WNG-006-R",
     "WNG-006-L"
    ],
-   "how": "T-123c (audit M3, 2026-12-04): re-pointed from the D-195 gate run (R5_rt65g, 106.4 deg/s at 1.47 kg, RMAX 150, kept in P:sim.roll_150_degs) to the D-255 A1 bank-change time, 1.50 s against the 1.7 s Category B line (60 deg change measured from the bank at the commanded reversal, the D-255 definition). Command to command the same run gives 1.81 s, above 1.7 s (review-D255.md): stated here, so the pass rests on the D-255 definition. EST, one sample, not re-run at 1.934 kg. Measure on the first cruise (T-A-FIRST-CRUISE).",
+   "how": "D-274 (T-133 review fixes M4, 2026-12-05): the D-255 A1 run re-run with the D-274 A.param (T133_TU09_T074): 60 deg change 1.37 s by T133_sitl/roll_metric.py, which gives 1.47 s on the record run (the review-D255 reading 1.50 s is kept as the claimed value, the slower; T133_sitl.md). T-123c (audit M3, 2026-12-04): re-pointed from the D-195 gate run (R5_rt65g, 106.4 deg/s at 1.47 kg, RMAX 150, kept in P:sim.roll_150_degs) to the D-255 A1 bank-change time, 1.50 s against the 1.7 s Category B line (60 deg change measured from the bank at the commanded reversal, the D-255 definition). Command to command the same run gives 1.81 s, above 1.7 s (review-D255.md): stated here, so the pass rests on the D-255 definition. EST, one sample, not re-run at 1.934 kg. Measure on the first cruise (T-A-FIRST-CRUISE).",
    "value": 1.5,
    "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
    "reasons": [
@@ -3660,10 +3681,10 @@ window.PROOF_GRAPH = {
     "v": "P:sim.pitch_use_15_worst"
    },
    "outputs": {
-    "v": 0.54
+    "v": 0.55
    },
    "input_values": {
-    "v": 0.54
+    "v": 0.55
    },
    "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
    "status": "CHECKED",
@@ -3688,14 +3709,14 @@ window.PROOF_GRAPH = {
     "WNG-006-R",
     "WNG-006-L"
    ],
-   "how": "D-272 (T-115) re-run of D-267 (T-109): at NP 47 mm EST the pack flies at its 29 mm aft stop (flying CG 27.76 mm, 1.934 kg per CL-A-CG-TRIM-AFT / CL-A-MASS-PRED, the D272_sims run; the T-115 note said 28.15 mm / 1.935 kg, corrected 2026-12-04, T-123c; T-109 26.87 mm: 0.58) with A.param PTCH2SRV_RMAX_UP 26, PTCH2SRV_TCONST 0.8, PTCH2SRV_RLL 0.6 and Q_TAILSIT_RAT_FW 10; worst transition 0.54 (T074 x3, Z5 x2), cruise gust RQ4 0 s at the 20 deg stop. Margin 0.06 is about two SITL repeat-scatter bands (about 0.03) and the NP is an estimate (band 44-51): TP-11 measures the trim gradient on the first cruise and the D-267 NP plan sets ballast or a flight restriction if the NP is aft of 47. First transition flight logs the elevon commands.",
-   "value": 0.54,
+   "how": "D-274 (T-133 review fixes M4, 2026-12-05): the transition runs re-run with the D-274 A.param (INS_HNTC2 notch 120 / 40 / 30, Q_A_RAT_RLL_FLTD 20; T133_sitl.md): T074 / T074b / T074c 0.55 / 0.55 / 0.54, Z5 / Z5b 0.51 / 0.52 (D272 0.52 / 0.54 / 0.54, 0.49 / 0.51), so the claimed worst is 0.55 (was 0.54, inside the 0.03 repeat scatter); forward-CG cases 0.68 / 0.86 informational as before. D-272 (T-115) re-run of D-267 (T-109): at NP 47 mm EST the pack flies at its 29 mm aft stop (flying CG 27.76 mm, 1.934 kg per CL-A-CG-TRIM-AFT / CL-A-MASS-PRED, the D272_sims run; the T-115 note said 28.15 mm / 1.935 kg, corrected 2026-12-04, T-123c; T-109 26.87 mm: 0.58) with A.param PTCH2SRV_RMAX_UP 26, PTCH2SRV_TCONST 0.8, PTCH2SRV_RLL 0.6 and Q_TAILSIT_RAT_FW 10; worst transition 0.54 (T074 x3, Z5 x2), cruise gust RQ4 0 s at the 20 deg stop. Margin 0.06 is about two SITL repeat-scatter bands (about 0.03) and the NP is an estimate (band 44-51): TP-11 measures the trim gradient on the first cruise and the D-267 NP plan sets ballast or a flight restriction if the NP is aft of 47. First transition flight logs the elevon commands.",
+   "value": 0.55,
    "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
    "reasons": [
-    "uses P:sim.pitch_use_15_worst, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: D-272 (T-115): NP 47 mm EST, 1.935 kg (CL-A-MASS-PRED), pack at the 29 mm aft stop (flying CG 28.15 mm = CL-A-CG-TRIM-AFT, cg=28.15 in the SITL); CORRECTION 2026-12-04 (T-123c, audit m4): the proof-chain values are 1.934 kg and CL-A-CG-TRIM-AFT 27.76 mm (the 28.15 / 1.935 carried from T114-116_review.md); the D272_sims run (REPORT.md) at 1.934 kg / 27.76 mm gives 0.54 / 0.54 / 0.53 (T074) and 0.52 / 0.51 (Z5), the same 0.54; at the forward stop (CG 23.12 mm) 0.68, FAIL, informational; A.param PTCH2SRV_RMAX_UP 26 / TCONST 0.8 / RLL 0.6, Q_TAILSIT_RAT_FW 10: T074 0.54 / 0.54 / 0.53, Z5 0.52 / 0.51; cruise gust RQ4 18.8 deg, 0 s at the 20 deg stop (mechanism/out/T115_data/sitl_t115/t115_results.json, t115_*). Repeat scatter about 0.03, so margin 0.06 is about two noise bands: the NP is measured at TP-11. At NP 51.1 (cited high) T-109 gave 0.72 (not re-run at D-272). Was 0.58 at D-267 (T-109, CG 26.87, 1.918 kg))"
+    "uses P:sim.pitch_use_15_worst, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: D-274 (T-133 review fixes M4, 2026-12-05): worst of the transition runs re-run with the D-274 A.param (INS_HNTC2 notch, Q_A_RAT_RLL_FLTD 20; 1.934 kg, CG 27.76 mm, NP 47 mm EST): T133_T074 0.55, T074b 0.55, T074c 0.54, Z5 0.51, Z5b 0.52 (mechanism/out/T133_sitl.md, T133_sitl/compare_fwd.json); the D272 values below gave 0.54. D-272 (T-115): NP 47 mm EST, 1.935 kg (CL-A-MASS-PRED), pack at the 29 mm aft stop (flying CG 28.15 mm = CL-A-CG-TRIM-AFT, cg=28.15 in the SITL); CORRECTION 2026-12-04 (T-123c, audit m4): the proof-chain values are 1.934 kg and CL-A-CG-TRIM-AFT 27.76 mm (the 28.15 / 1.935 carried from T114-116_review.md); the D272_sims run (REPORT.md) at 1.934 kg / 27.76 mm gives 0.54 / 0.54 / 0.53 (T074) and 0.52 / 0.51 (Z5), the same 0.54; at the forward stop (CG 23.12 mm) 0.68, FAIL, informational; A.param PTCH2SRV_RMAX_UP 26 / TCONST 0.8 / RLL 0.6, Q_TAILSIT_RAT_FW 10: T074 0.54 / 0.54 / 0.53, Z5 0.52 / 0.51; cruise gust RQ4 18.8 deg, 0 s at the 20 deg stop (mechanism/out/T115_data/sitl_t115/t115_results.json, t115_*). Repeat scatter about 0.03, so margin 0.06 is about two noise bands: the NP is measured at TP-11. At NP 51.1 (cited high) T-109 gave 0.72 (not re-run at D-272). Was 0.58 at D-267 (T-109, CG 26.87, 1.918 kg))"
    ],
    "status": "UNVERIFIED",
-   "margin": 0.09999999999999991,
+   "margin": 0.08333333333333323,
    "importance": 1
   },
   {
@@ -5587,16 +5608,16 @@ window.PROOF_GRAPH = {
     "x": "P:sim.vib_fc_ms2"
    },
    "outputs": {
-    "a_ms2": 66.34
+    "a_ms2": 29.79
    },
    "input_values": {
     "x": [
-     34.07,
-     59.97,
-     36.53,
-     63.43,
-     37.54,
-     66.34
+     13.03,
+     22.96,
+     13.82,
+     24.02,
+     15.59,
+     29.79
     ]
    },
    "defined_in": "redesign/qp/A/proofs/claims.a2_struct.json",
@@ -5623,16 +5644,14 @@ window.PROOF_GRAPH = {
     "AVN-010",
     "AVN-007"
    ],
-   "how": "T-089 (D-237 proposed): FAILS on the upgraded model. The governing 94.6-108.7 Hz wing-flap / cage-bounce mode (T-085) is excited at its 1P resonance 5,676-6,521 rpm, below the lowest operating rpm 6,789, so the sweep (6,000-11,415 rpm) catches its flank: 82.7-97.9 m/s2 at zeta 1 %, 157-187 at 0.5 %; inside the operating window 6,789-8,028 rpm the same runs read 19.3-32.9 m/s2 (T089_report.md s3). Spar-only model (structures_run.md s4, no mode there): 22.7-26.6. IMU VIBE < 30 m/s2 in the first tethered hover (T-A-TETHER-VIBE) and the tap test (T-A-TAP) decide. Conservative method (modes summed in absolute value, sum of axes, four rotors in worst phase, zeta a guess); limit unchanged.",
-   "value": 66.34,
+   "how": "D-274 (T-133 phase 2): FC on the drawn T-arm carrier with four inclined silicone Shore 30A pads 2.865 x 2.865 x 6.35 mm (32.5 Hz EST), INS_HNTC2 fixed notch 120 Hz / BW 40 / 30 dB and Q_A_RAT_RLL_FLTD 20 (A.param); 72 FE bound cases x nine bench-band rows (mount zeta 0.035-0.14, frequency x0.9-x1.1) x both pack stops (T133_screen.md Phase 2, T133_data/p3.json). PASSES (run p3, both pad-modulus variants): worst 29.79 m/s2 (mount zeta 0.14 x1.1, flying stop, 6,025 rpm; the only row above the 15 % margin, 6 of 72 cases > 25.5), nominal row 20.66, forward stop worst 12.31. Residual risk: the governing case is family B (hub-pitch / wing-bending mode about 100 Hz) hit by 1P at the sweep start 6,025 rpm (below the lowest hover 1P 6,789 rpm; lower rpm in descent / landing not analysed); spin-up crosses the mount resonance at about 900-1,200 rpm (steady-state 88.9-208 m/s2, information only, T133_data/spinup_d30.txt). Pad modulus and damping are EST: TP-10b step 7b (mount modes 29.3-35.8 Hz, zeta <= 0.14) on the built airframe is the gate, then IMU VIBE < 30 m/s2 in the first tethered hover (T-A-TETHER-VIBE). Was T-123a: 66.34 FAIL (Sorbothane 30, 39 Hz, zeta 0.40, pack at the flying stop). History, T-089 (D-237): FAILS on the upgraded model. The governing 94.6-108.7 Hz wing-flap / cage-bounce mode (T-085) is excited at its 1P resonance 5,676-6,521 rpm, below the lowest operating rpm 6,789, so the sweep (6,000-11,415 rpm) catches its flank: 82.7-97.9 m/s2 at zeta 1 %, 157-187 at 0.5 %; inside the operating window 6,789-8,028 rpm the same runs read 19.3-32.9 m/s2 (T089_report.md s3). Spar-only model (structures_run.md s4, no mode there): 22.7-26.6. IMU VIBE < 30 m/s2 in the first tethered hover (T-A-TETHER-VIBE) and the tap test (T-A-TAP) decide. Conservative method (modes summed in absolute value, sum of axes, four rotors in worst phase, zeta a guess); limit unchanged.",
+   "value": 29.79,
    "defined_in": "redesign/qp/A/proofs/claims.a2_struct.json",
    "reasons": [
-    "FAILS: margin -121.1% (66.34 m/s2 vs <= 30 m/s2)",
-    "uses P:sim.vib_fc_ms2, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: Forced response at the FC, worst over the 72 cases and over the two buildable pack positions (CAD forward stop x -37 mm and flying aft stop x -8 mm; the flying position governs every element), order kd 1 % / kd 0.5 % / nom 1 % / nom 0.5 % / hi 1 % / hi 0.5 % (sweep 6,000-11,415 rpm; worst 66.34 at zeta 0.5 %, lower cell / PETG hub / rigid+rot pack, hi, 11,325 rpm; window 6.05 / 6.52 m/s2); forward stop alone 32.46. T-123a (AM-112, audit C1): fin13 re-run at the real pack positions (fin13 itself had the pack at x -45 mm, the -8 mm move counted twice: t115_s13.py XP - 8e-3 with XP already from PACK_X incl. T115_PACK_DX), same mount (inclined Sorbothane 30 pads 4.0 x 4.0 x 6.35 mm, 39 / 40 / 39 Hz, rotations 95 / 155 / 95 Hz, zeta 0.40), FC at s+0.075, arms 10x8, D-271 elevons, cups / doublers, mass 1.931 kg, CAD read with A_FC_SOFT=0 + mount lump (mechanism/out/T123_data/t123_72.json, t123_72_table.txt; T123_vib_flying.md). EST: pad stiffness, zeta, collar patch kept at the drawn x. FAILS the 30 m/s2 limit at both positions)"
+    "uses P:sim.vib_fc_ms2, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: Forced response at the FC, worst over the 72 cases, both modulus variants, all their rows and both pack stops (the flying stop governs every element), order kd 1 % / kd 0.5 % / nom 1 % / nom 0.5 % / hi 1 % / hi 0.5 % (sweep 6,000-11,415 rpm; worst 29.79 at structural zeta 0.5 %, mount zeta 0.14 x1.1, both variants, nominal cell / 6061 hub / stiff pack pad, hi, 6,025 rpm; 6 of the 72 cases of that row above 25.5, none above 30). Gent nominal row (mount zeta 0.07 x1.0): 7.86 / 13.86 / 8.25 / 14.34 / 10.80 / 20.66; forward stop worst 12.31. D-274 / T-133 review fixes, run p3 (AM-114): drawn T-arm carrier posts 27 / 107 mm, four inclined silicone Shore 30A pads 6.35 mm thick at 35.26 deg, cut oversize and trimmed to the TP-10b 7b band; two modulus variants: Gent 1.142 MPa (2.865 mm square; Gent's relation departs from data below 40A) and BS 903 0.731 MPa (3.35 mm square; S = 100 erf(3.186e-4 sqrt(E)), Wikipedia 'Shore durometer' read 2026-12-05); INS_HNTC2 fixed notch 120 Hz / BW 40 / 30 dB with the firmware Q 2.73 (NotchFilter.cpp calculate_A_and_Q; p2 used q = 3.0) and Q_A_RAT_RLL_FLTD 20 (F14, A.param); FC at s+0.075, arms 10x8, A_FC_SOFT=0 + mount lump; Gent variant nine rows (mount zeta 0.035 / 0.07 / 0.14 x frequency x0.9 / 1.0 / 1.1), BS 903 variant three rows (0.035 x0.9, 0.07 x1.0, 0.14 x1.1), x 72 FE bound cases x both pack stops (mechanism/out/T133_data/p3.json, p3_table.txt, mk_p3.py; T133_screen.md Phase 2 and review fixes; p2 kept as history). EST: pad modulus and damping, bound groups; TP-10b step 7b (translations 29.3-35.8 Hz, rotations x0.9-x1.1, 0.035 <= zeta <= 0.14) is the gate. Residual risks (review M4): the governing case is family B (hub-pitch / wing-bending mode about 100 Hz) excited by 1P at 6,025 rpm, the sweep start (6,000 rpm, below the lowest hover 1P 6,789 rpm; lower rpm in descent / landing not analysed); spin-up passes the mount resonance at about 900-1,200 rpm: steady-state peak 208 m/s2 at zeta 0.035, 88.9 at zeta 0.14 (1,025 rpm; T133_data/spinup_d30.txt, information only, not a limit); SITL hover and transition / gust / roll cases were re-run with the D-274 A.param (T133_sitl.md). Was T-123a 66.34 FAIL with Sorbothane 30 at 39 Hz / zeta 0.40)"
    ],
    "status": "UNVERIFIED",
-   "margin": -1.2113333333333334,
-   "fails": true,
+   "margin": 0.007000000000000029,
    "importance": 1
   },
   {
@@ -5646,19 +5665,19 @@ window.PROOF_GRAPH = {
     "x": "P:sim.gm_nominal"
    },
    "outputs": {
-    "gm": 2.16
+    "gm": 2.06
    },
    "input_values": {
     "x": [
-     9.77,
-     8.38,
-     6.16,
-     3.82,
-     3.03,
-     2.44,
-     2.37,
-     2.16,
-     2.16
+     3.27,
+     2.89,
+     2.3,
+     2.6,
+     2.3,
+     2.06,
+     2.33,
+     2.09,
+     2.13
     ]
    },
    "defined_in": "redesign/qp/A/proofs/claims.a2_struct.json",
@@ -5685,14 +5704,14 @@ window.PROOF_GRAPH = {
     "CGE-004",
     "CGE-002-A"
    ],
-   "how": "T-092 (D-239 proposed): the design now has the FC hard-mounted 75 mm off the wing centre along the spar (-y side); the beam-FE model with the IMU there gives pitch GM 2.52-4.00 (modes x1.0 / 0.8 / 1.2, all 24 bound groups x kd / nom / hi, T091_report.md s0, s2), but this claim still evaluates the FC-at-centre model (P:sim.gm_nominal) and stays FAIL: the FC benefit is credited only after T-A-TAP / the tether hover confirm the 27-30 Hz mode shape (D-239). T-089 (D-237 proposed): FAILS on the rebuilt model (pitch 1.13-1.36, roll 2.68-2.81, yaw 2.44-2.48; limit 2.0, D-191 method unchanged). The pitch loop at P 0.12 / D 0.0012 / FLTD 60 has too little margin against the first symmetric wing-flap / cage mode (26.7-29.6 Hz at kd / nom / hi, pitch gain 0.23-0.25 of the rigid gain; the limiting closed-loop pole is at 27-33 Hz, T089_report.md s2) with the X2216 thrust (TFULL 14.17 N per motor) and the heavier 1.88 kg airframe; the 94-109 Hz mode is not the limit. Re-run with the built-cage tap-test frequencies (T-A-TAP) and, if the built mode is as modelled, re-tune the pitch rate gains or add a notch before flight (T089_report.md s2, illustrative sensitivities only); hard-mounted FC.",
-   "value": 2.16,
+   "how": "D-274 (T-133 phase 2): FC on the drawn T-arm carrier with four inclined silicone Shore 30A pads 2.865 x 2.865 x 6.35 mm (32.5 Hz EST), INS_HNTC2 fixed notch 120 Hz / BW 40 / 30 dB and Q_A_RAT_RLL_FLTD 20 (A.param); 72 FE bound cases x nine bench-band rows (mount zeta 0.035-0.14, frequency x0.9-x1.1) x both pack stops (T133_screen.md Phase 2, T133_data/p3.json). PASSES (run p3, firmware notch Q 2.73, both pad-modulus variants Gent 1.142 / BS 903 0.731 MPa): minimum 2.06 (roll, Gent variant, mount frequency x0.9, zeta 0.14), pitch 2.30, yaw 2.09 (fu_cage.py A_PARAM_D274; INS_HNTCH not modelled; p2 with notch q 3.0 gave 2.09). The fixed notch removes the pitch cliff where the hub-pitch mode meets the mount pitch-rotation resonance; roll FLTD 20 lifts the 35 Hz roll mode margin. Re-run with the TP-10b 7b measured mount frequencies. History: T-092 (D-239): FC hard-mounted 75 mm off the wing centre gave pitch GM 2.52-4.00 on the beam FE (T091_report.md). T-089 (D-237 proposed): FAILS on the rebuilt model (pitch 1.13-1.36, roll 2.68-2.81, yaw 2.44-2.48; limit 2.0, D-191 method unchanged). The pitch loop at P 0.12 / D 0.0012 / FLTD 60 has too little margin against the first symmetric wing-flap / cage mode (26.7-29.6 Hz at kd / nom / hi, pitch gain 0.23-0.25 of the rigid gain; the limiting closed-loop pole is at 27-33 Hz, T089_report.md s2) with the X2216 thrust (TFULL 14.17 N per motor) and the heavier 1.88 kg airframe; the 94-109 Hz mode is not the limit. Re-run with the built-cage tap-test frequencies (T-A-TAP) and, if the built mode is as modelled, re-tune the pitch rate gains or add a notch before flight (T089_report.md s2, illustrative sensitivities only); hard-mounted FC.",
+   "value": 2.06,
    "defined_in": "redesign/qp/A/proofs/claims.a2_struct.json",
    "reasons": [
-    "uses P:sim.gm_nominal, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: Minimum gain margin over the 72 cases at the nominal mode frequencies and over the two buildable pack positions (forward stop x -37 mm, flying aft stop x -8 mm; flying governs every element), order pit / rll / yaw x kd, nom, hi (min pit 6.16, roll 2.44, yaw 2.16). T-123a (AM-112): fin13 mount and model at the real pack positions (mechanism/out/T123_data/t123_72.json, t123_72_table.txt; T123_vib_flying.md). EST as fin13)"
+    "uses P:sim.gm_nominal, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: Minimum gain margin over the 72 cases, both modulus variants, all rows and both pack stops at the nominal FE mode frequencies, order pit / rll / yaw x kd, nom, hi (min pitch 2.30, roll 2.06 at Gent x0.9 zeta 0.14, yaw 2.09; p2 with q 3.0 gave 2.09). D-274 / T-133 review fixes, run p3 (AM-114): drawn T-arm carrier posts 27 / 107 mm, four inclined silicone Shore 30A pads 6.35 mm thick at 35.26 deg, cut oversize and trimmed to the TP-10b 7b band; two modulus variants: Gent 1.142 MPa (2.865 mm square; Gent's relation departs from data below 40A) and BS 903 0.731 MPa (3.35 mm square; S = 100 erf(3.186e-4 sqrt(E)), Wikipedia 'Shore durometer' read 2026-12-05); INS_HNTC2 fixed notch 120 Hz / BW 40 / 30 dB with the firmware Q 2.73 (NotchFilter.cpp calculate_A_and_Q; p2 used q = 3.0) and Q_A_RAT_RLL_FLTD 20 (F14, A.param); FC at s+0.075, arms 10x8, A_FC_SOFT=0 + mount lump; Gent variant nine rows (mount zeta 0.035 / 0.07 / 0.14 x frequency x0.9 / 1.0 / 1.1), BS 903 variant three rows (0.035 x0.9, 0.07 x1.0, 0.14 x1.1), x 72 FE bound cases x both pack stops (mechanism/out/T133_data/p3.json, p3_table.txt, mk_p3.py; T133_screen.md Phase 2 and review fixes; p2 kept as history). EST: pad modulus and damping, bound groups; TP-10b step 7b (translations 29.3-35.8 Hz, rotations x0.9-x1.1, 0.035 <= zeta <= 0.14) is the gate. INS_HNTCH (throttle-tracking notch) not modelled)"
    ],
    "status": "UNVERIFIED",
-   "margin": 0.08000000000000007,
+   "margin": 0.030000000000000027,
    "importance": 1
   },
   {
@@ -5707,30 +5726,30 @@ window.PROOF_GRAPH = {
     "hi": "P:sim.gm_shifted_up"
    },
    "outputs": {
-    "gm": 2.16
+    "gm": 2.13
    },
    "input_values": {
     "lo": [
-     6.16,
-     7.29,
-     9.48,
-     5.28,
-     6.06,
-     3.43,
+     7.76,
+     8.91,
+     4.67,
+     4.06,
+     2.89,
      2.19,
-     2.37,
-     2.37
+     2.16,
+     2.33,
+     2.33
     ],
     "hi": [
-     6.25,
-     5.97,
-     5.79,
-     2.98,
-     2.72,
      2.6,
-     2.16,
+     2.56,
+     2.81,
+     2.52,
+     2.41,
      2.37,
-     2.48
+     2.13,
+     2.37,
+     2.44
     ]
    },
    "defined_in": "redesign/qp/A/proofs/claims.a2_struct.json",
@@ -6863,16 +6882,16 @@ window.PROOF_GRAPH = {
     "CGE-004",
     "CGE-002-A"
    ],
-   "how": "T-092 (D-239 proposed): the design now has the FC hard-mounted 75 mm off the wing centre along the spar (-y side); the beam-FE model with the IMU there gives pitch GM 2.52-4.00 (modes x1.0 / 0.8 / 1.2, all 24 bound groups x kd / nom / hi, T091_report.md s0, s2), but this claim still evaluates the FC-at-centre model (P:sim.gm_nominal) and stays FAIL: the FC benefit is credited only after T-A-TAP / the tether hover confirm the 27-30 Hz mode shape (D-239). T-089 (D-237 proposed): FAILS on the rebuilt model with the modes shifted -20 % and +20 % (min 1.05, pitch +20 %); the 9-17 Hz / 21-43 Hz window of iter3_run.md belonged to the iteration-2 cage and is superseded. Tap test of the built cage (T-A-TAP) gives the real frequencies; re-tune the rate loop if the built mode is in the modelled range (T089_report.md s2).",
+   "how": "D-274 (T-133 phase 2): FC on the drawn T-arm carrier with four inclined silicone Shore 30A pads 2.865 x 2.865 x 6.35 mm (32.5 Hz EST), INS_HNTC2 fixed notch 120 Hz / BW 40 / 30 dB and Q_A_RAT_RLL_FLTD 20 (A.param); 72 FE bound cases x nine bench-band rows (mount zeta 0.035-0.14, frequency x0.9-x1.1) x both pack stops (T133_screen.md Phase 2, T133_data/p3.json). PASSES with every flexible mode shifted -20 % / +20 % (run p3, firmware notch Q, both pad-modulus variants): minimum 2.13 (yaw +20 %; -20 % minimum 2.16). History: T-092 (D-239) FC hard-mounted off-centre (T091_report.md). T-089 (D-237 proposed): FAILS on the rebuilt model with the modes shifted -20 % and +20 % (min 1.05, pitch +20 %); the 9-17 Hz / 21-43 Hz window of iter3_run.md belonged to the iteration-2 cage and is superseded. Tap test of the built cage (T-A-TAP) gives the real frequencies; re-tune the rate loop if the built mode is in the modelled range (T089_report.md s2).",
    "note": "History: D-191 (CLAIMS-FIX s4, iteration-2 cage / MN2212, superseded by T-089 above): with the QP-3 gains (pitch P 0.15 / D 0.002 / FLTD 40) the minimum was 1.64 (1.56 at cant 17); pitch P 0.12 / D 0.0012 / FLTD 60 and yaw P 0.37 give 2.03 (roll, kd corner, modes -20 %; pitch 2.33).",
-   "value": 2.16,
+   "value": 2.13,
    "defined_in": "redesign/qp/A/proofs/claims.a2_struct.json",
    "reasons": [
-    "uses P:sim.gm_shifted, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: Same, all flexible modes shifted -20 % (FE scale 0.8), worse of forward stop (x -37 mm) and flying (x -8 mm) per element (yaw kd 2.19 from the forward stop, the rest from the flying position). T-123a (mechanism/out/T123_data/t123_72_table.txt; T123_vib_flying.md))",
-    "uses P:sim.gm_shifted_up, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: Same, all flexible modes shifted +20 % (FE scale 1.2), worse of forward stop (x -37 mm) and flying (x -8 mm) per element (flying governs). T-123a (mechanism/out/T123_data/t123_72_table.txt; T123_vib_flying.md))"
+    "uses P:sim.gm_shifted, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: Same, all flexible modes shifted -20 % (FE scale 0.8), min over both variants, all rows and both stops (yaw kd 2.16 from the forward stop). T-133 review fixes p3 (mechanism/out/T133_data/p3.json, mk_p3.py; T133_screen.md); EST as gm_nominal)",
+    "uses P:sim.gm_shifted_up, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: Same, all flexible modes shifted +20 % (FE scale 1.2), min over both variants, all rows and both stops. T-133 review fixes p3 (mechanism/out/T133_data/p3.json, mk_p3.py; T133_screen.md); EST as gm_nominal)"
    ],
    "status": "UNVERIFIED",
-   "margin": 0.08000000000000007,
+   "margin": 0.06499999999999995,
    "importance": 1
   },
   {
@@ -7049,12 +7068,12 @@ window.PROOF_GRAPH = {
     "budget": "P:req.budget_usd"
    },
    "outputs": {
-    "total_usd": 1997.6506875,
-    "total_30_usd": 2110.14372375,
-    "margin_usd": 2.3493124999999964,
-    "margin_30_usd": -110.14372374999994,
+    "total_usd": 1983.4197125,
+    "total_30_usd": 2094.32845625,
+    "margin_usd": 16.58028749999994,
+    "margin_30_usd": -94.32845624999982,
     "reserve_usd": 348.4660875,
-    "shipping_usd": 82.78
+    "shipping_usd": 73.83
    },
    "input_values": {
     "rows": [
@@ -7509,9 +7528,9 @@ window.PROOF_GRAPH = {
      [
       "S1",
       "avionics",
-      "eBay",
+      "Zoro",
       1.0,
-      14.98,
+      10.19,
       true
      ]
     ],
@@ -7611,14 +7630,14 @@ window.PROOF_GRAPH = {
     "A-U1"
    ],
    "how": "python -I qp/A/bom_a.py (reads BOM-A.csv): $1,999.12, margin +$0.88 (2026-11-22). AM-013: the only budget gate is the total incl. crash reserve <= $2,000.",
-   "value": 1997.6506875,
+   "value": 1983.4197125,
    "defined_in": "redesign/qp/A/proofs/claims.a3_program.json",
    "reasons": [
     "uses P:cost.ship_usd, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: bom_a.py SHIP per distinct ship group, read from bom_a.py (single source, D-230), EST)",
     "uses P:cost.reserve_ship_usd, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: bom_a.py reserve(): 3 shipments at the original EST (definition unchanged, AM-018))"
    ],
    "status": "UNVERIFIED",
-   "margin": 0.0011746562499999982,
+   "margin": 0.00829014374999997,
    "importance": 1
   },
   {
@@ -7632,7 +7651,7 @@ window.PROOF_GRAPH = {
     "A-U1"
    ],
    "how": "python -I qp/A/bom_a.py; the board G7 rule (margin >= $100 at +30 %) is information only since AM-013.",
-   "value": -110.14372374999994,
+   "value": -94.32845624999982,
    "defined_in": "redesign/qp/A/proofs/claims.a3_program.json",
    "reasons": [
     "uses P:cost.ship_usd, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: bom_a.py SHIP per distinct ship group, read from bom_a.py (single source, D-230), EST)",
@@ -7652,7 +7671,7 @@ window.PROOF_GRAPH = {
     "A-U1"
    ],
    "how": "python -I qp/A/bom_a.py; information only since AM-013; Makers Pass outside the budget (user, memory).",
-   "value": 2110.14372375,
+   "value": 2094.32845625,
    "defined_in": "redesign/qp/A/proofs/claims.a3_program.json",
    "reasons": [
     "uses P:cost.ship_usd, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: bom_a.py SHIP per distinct ship group, read from bom_a.py (single source, D-230), EST)",
@@ -8777,7 +8796,7 @@ window.PROOF_GRAPH = {
    "type": "parameter",
    "title": "mass.basic_cad_kg",
    "file": "redesign/qp/A/params-A.json",
-   "value": 1.688848,
+   "value": 1.68857,
    "unit": "kg",
    "source": "SRC-A-CADMASS",
    "note": "cad_mass.json mass_basic_kg (CAD, no growth)",
@@ -8955,7 +8974,7 @@ window.PROOF_GRAPH = {
    "type": "parameter",
    "title": "mass.cg_x_mm",
    "file": "redesign/qp/A/params-A.json",
-   "value": 23.119727174973708,
+   "value": 23.112502887058277,
    "unit": "mm",
    "source": "SRC-A-CADMASS",
    "note": "cad_mass.json cg_x_m, aft of the wing leading edge",
@@ -8967,7 +8986,7 @@ window.PROOF_GRAPH = {
    "type": "parameter",
    "title": "mass.cg_y_mm",
    "file": "redesign/qp/A/params-A.json",
-   "value": 3.639339952440954,
+   "value": 3.6275913939013487,
    "unit": "mm",
    "source": "SRC-A-CADMASS",
    "note": "cad_mass.json cg_y_m (lateral)",
@@ -9720,12 +9739,12 @@ window.PROOF_GRAPH = {
    "type": "parameter",
    "title": "sim.pitch_use_15_worst",
    "file": "redesign/qp/A/params-A.json",
-   "value": 0.54,
+   "value": 0.55,
    "unit": "-",
-   "source": "SRC-A-AR017",
-   "note": "D-272 (T-115): NP 47 mm EST, 1.935 kg (CL-A-MASS-PRED), pack at the 29 mm aft stop (flying CG 28.15 mm = CL-A-CG-TRIM-AFT, cg=28.15 in the SITL); CORRECTION 2026-12-04 (T-123c, audit m4): the proof-chain values are 1.934 kg and CL-A-CG-TRIM-AFT 27.76 mm (the 28.15 / 1.935 carried from T114-116_review.md); the D272_sims run (REPORT.md) at 1.934 kg / 27.76 mm gives 0.54 / 0.54 / 0.53 (T074) and 0.52 / 0.51 (Z5), the same 0.54; at the forward stop (CG 23.12 mm) 0.68, FAIL, informational; A.param PTCH2SRV_RMAX_UP 26 / TCONST 0.8 / RLL 0.6, Q_TAILSIT_RAT_FW 10: T074 0.54 / 0.54 / 0.53, Z5 0.52 / 0.51; cruise gust RQ4 18.8 deg, 0 s at the 20 deg stop (mechanism/out/T115_data/sitl_t115/t115_results.json, t115_*). Repeat scatter about 0.03, so margin 0.06 is about two noise bands: the NP is measured at TP-11. At NP 51.1 (cited high) T-109 gave 0.72 (not re-run at D-272). Was 0.58 at D-267 (T-109, CG 26.87, 1.918 kg)",
+   "source": "SRC-A-T133SITL",
+   "note": "D-274 (T-133 review fixes M4, 2026-12-05): worst of the transition runs re-run with the D-274 A.param (INS_HNTC2 notch, Q_A_RAT_RLL_FLTD 20; 1.934 kg, CG 27.76 mm, NP 47 mm EST): T133_T074 0.55, T074b 0.55, T074c 0.54, Z5 0.51, Z5b 0.52 (mechanism/out/T133_sitl.md, T133_sitl/compare_fwd.json); the D272 values below gave 0.54. D-272 (T-115): NP 47 mm EST, 1.935 kg (CL-A-MASS-PRED), pack at the 29 mm aft stop (flying CG 28.15 mm = CL-A-CG-TRIM-AFT, cg=28.15 in the SITL); CORRECTION 2026-12-04 (T-123c, audit m4): the proof-chain values are 1.934 kg and CL-A-CG-TRIM-AFT 27.76 mm (the 28.15 / 1.935 carried from T114-116_review.md); the D272_sims run (REPORT.md) at 1.934 kg / 27.76 mm gives 0.54 / 0.54 / 0.53 (T074) and 0.52 / 0.51 (Z5), the same 0.54; at the forward stop (CG 23.12 mm) 0.68, FAIL, informational; A.param PTCH2SRV_RMAX_UP 26 / TCONST 0.8 / RLL 0.6, Q_TAILSIT_RAT_FW 10: T074 0.54 / 0.54 / 0.53, Z5 0.52 / 0.51; cruise gust RQ4 18.8 deg, 0 s at the 20 deg stop (mechanism/out/T115_data/sitl_t115/t115_results.json, t115_*). Repeat scatter about 0.03, so margin 0.06 is about two noise bands: the NP is measured at TP-11. At NP 51.1 (cited high) T-109 gave 0.72 (not re-run at D-272). Was 0.58 at D-267 (T-109, CG 26.87, 1.918 kg)",
    "reasons": [
-    "marked UNVERIFIED in redesign/qp/A/params-A.json: D-272 (T-115): NP 47 mm EST, 1.935 kg (CL-A-MASS-PRED), pack at the 29 mm aft stop (flying CG 28.15 mm = CL-A-CG-TRIM-AFT, cg=28.15 in the SITL); CORRECTION 2026-12-04 (T-123c, audit m4): the proof-chain values are 1.934 kg and CL-A-CG-TRIM-AFT 27.76 mm (the 28.15 / 1.935 carried from T114-116_review.md); the D272_sims run (REPORT.md) at 1.934 kg / 27.76 mm gives 0.54 / 0.54 / 0.53 (T074) and 0.52 / 0.51 (Z5), the same 0.54; at the forward stop (CG 23.12 mm) 0.68, FAIL, informational; A.param PTCH2SRV_RMAX_UP 26 / TCONST 0.8 / RLL 0.6, Q_TAILSIT_RAT_FW 10: T074 0.54 / 0.54 / 0.53, Z5 0.52 / 0.51; cruise gust RQ4 18.8 deg, 0 s at the 20 deg stop (mechanism/out/T115_data/sitl_t115/t115_results.json, t115_*). Repeat scatter about 0.03, so margin 0.06 is about two noise bands: the NP is measured at TP-11. At NP 51.1 (cited high) T-109 gave 0.72 (not re-run at D-272). Was 0.58 at D-267 (T-109, CG 26.87, 1.918 kg)"
+    "marked UNVERIFIED in redesign/qp/A/params-A.json: D-274 (T-133 review fixes M4, 2026-12-05): worst of the transition runs re-run with the D-274 A.param (INS_HNTC2 notch, Q_A_RAT_RLL_FLTD 20; 1.934 kg, CG 27.76 mm, NP 47 mm EST): T133_T074 0.55, T074b 0.55, T074c 0.54, Z5 0.51, Z5b 0.52 (mechanism/out/T133_sitl.md, T133_sitl/compare_fwd.json); the D272 values below gave 0.54. D-272 (T-115): NP 47 mm EST, 1.935 kg (CL-A-MASS-PRED), pack at the 29 mm aft stop (flying CG 28.15 mm = CL-A-CG-TRIM-AFT, cg=28.15 in the SITL); CORRECTION 2026-12-04 (T-123c, audit m4): the proof-chain values are 1.934 kg and CL-A-CG-TRIM-AFT 27.76 mm (the 28.15 / 1.935 carried from T114-116_review.md); the D272_sims run (REPORT.md) at 1.934 kg / 27.76 mm gives 0.54 / 0.54 / 0.53 (T074) and 0.52 / 0.51 (Z5), the same 0.54; at the forward stop (CG 23.12 mm) 0.68, FAIL, informational; A.param PTCH2SRV_RMAX_UP 26 / TCONST 0.8 / RLL 0.6, Q_TAILSIT_RAT_FW 10: T074 0.54 / 0.54 / 0.53, Z5 0.52 / 0.51; cruise gust RQ4 18.8 deg, 0 s at the 20 deg stop (mechanism/out/T115_data/sitl_t115/t115_results.json, t115_*). Repeat scatter about 0.03, so margin 0.06 is about two noise bands: the NP is measured at TP-11. At NP 51.1 (cited high) T-109 gave 0.72 (not re-run at D-272). Was 0.58 at D-267 (T-109, CG 26.87, 1.918 kg)"
    ],
    "status": "UNVERIFIED",
    "importance": 1
@@ -10043,18 +10062,18 @@ window.PROOF_GRAPH = {
    "title": "sim.vib_fc_ms2",
    "file": "redesign/qp/A/params-A.json",
    "value": [
-    34.07,
-    59.97,
-    36.53,
-    63.43,
-    37.54,
-    66.34
+    13.03,
+    22.96,
+    13.82,
+    24.02,
+    15.59,
+    29.79
    ],
    "unit": "m/s2",
-   "source": "SRC-A-T115",
-   "note": "Forced response at the FC, worst over the 72 cases and over the two buildable pack positions (CAD forward stop x -37 mm and flying aft stop x -8 mm; the flying position governs every element), order kd 1 % / kd 0.5 % / nom 1 % / nom 0.5 % / hi 1 % / hi 0.5 % (sweep 6,000-11,415 rpm; worst 66.34 at zeta 0.5 %, lower cell / PETG hub / rigid+rot pack, hi, 11,325 rpm; window 6.05 / 6.52 m/s2); forward stop alone 32.46. T-123a (AM-112, audit C1): fin13 re-run at the real pack positions (fin13 itself had the pack at x -45 mm, the -8 mm move counted twice: t115_s13.py XP - 8e-3 with XP already from PACK_X incl. T115_PACK_DX), same mount (inclined Sorbothane 30 pads 4.0 x 4.0 x 6.35 mm, 39 / 40 / 39 Hz, rotations 95 / 155 / 95 Hz, zeta 0.40), FC at s+0.075, arms 10x8, D-271 elevons, cups / doublers, mass 1.931 kg, CAD read with A_FC_SOFT=0 + mount lump (mechanism/out/T123_data/t123_72.json, t123_72_table.txt; T123_vib_flying.md). EST: pad stiffness, zeta, collar patch kept at the drawn x. FAILS the 30 m/s2 limit at both positions",
+   "source": "SRC-A-T133",
+   "note": "Forced response at the FC, worst over the 72 cases, both modulus variants, all their rows and both pack stops (the flying stop governs every element), order kd 1 % / kd 0.5 % / nom 1 % / nom 0.5 % / hi 1 % / hi 0.5 % (sweep 6,000-11,415 rpm; worst 29.79 at structural zeta 0.5 %, mount zeta 0.14 x1.1, both variants, nominal cell / 6061 hub / stiff pack pad, hi, 6,025 rpm; 6 of the 72 cases of that row above 25.5, none above 30). Gent nominal row (mount zeta 0.07 x1.0): 7.86 / 13.86 / 8.25 / 14.34 / 10.80 / 20.66; forward stop worst 12.31. D-274 / T-133 review fixes, run p3 (AM-114): drawn T-arm carrier posts 27 / 107 mm, four inclined silicone Shore 30A pads 6.35 mm thick at 35.26 deg, cut oversize and trimmed to the TP-10b 7b band; two modulus variants: Gent 1.142 MPa (2.865 mm square; Gent's relation departs from data below 40A) and BS 903 0.731 MPa (3.35 mm square; S = 100 erf(3.186e-4 sqrt(E)), Wikipedia 'Shore durometer' read 2026-12-05); INS_HNTC2 fixed notch 120 Hz / BW 40 / 30 dB with the firmware Q 2.73 (NotchFilter.cpp calculate_A_and_Q; p2 used q = 3.0) and Q_A_RAT_RLL_FLTD 20 (F14, A.param); FC at s+0.075, arms 10x8, A_FC_SOFT=0 + mount lump; Gent variant nine rows (mount zeta 0.035 / 0.07 / 0.14 x frequency x0.9 / 1.0 / 1.1), BS 903 variant three rows (0.035 x0.9, 0.07 x1.0, 0.14 x1.1), x 72 FE bound cases x both pack stops (mechanism/out/T133_data/p3.json, p3_table.txt, mk_p3.py; T133_screen.md Phase 2 and review fixes; p2 kept as history). EST: pad modulus and damping, bound groups; TP-10b step 7b (translations 29.3-35.8 Hz, rotations x0.9-x1.1, 0.035 <= zeta <= 0.14) is the gate. Residual risks (review M4): the governing case is family B (hub-pitch / wing-bending mode about 100 Hz) excited by 1P at 6,025 rpm, the sweep start (6,000 rpm, below the lowest hover 1P 6,789 rpm; lower rpm in descent / landing not analysed); spin-up passes the mount resonance at about 900-1,200 rpm: steady-state peak 208 m/s2 at zeta 0.035, 88.9 at zeta 0.14 (1,025 rpm; T133_data/spinup_d30.txt, information only, not a limit); SITL hover and transition / gust / roll cases were re-run with the D-274 A.param (T133_sitl.md). Was T-123a 66.34 FAIL with Sorbothane 30 at 39 Hz / zeta 0.40",
    "reasons": [
-    "marked UNVERIFIED in redesign/qp/A/params-A.json: Forced response at the FC, worst over the 72 cases and over the two buildable pack positions (CAD forward stop x -37 mm and flying aft stop x -8 mm; the flying position governs every element), order kd 1 % / kd 0.5 % / nom 1 % / nom 0.5 % / hi 1 % / hi 0.5 % (sweep 6,000-11,415 rpm; worst 66.34 at zeta 0.5 %, lower cell / PETG hub / rigid+rot pack, hi, 11,325 rpm; window 6.05 / 6.52 m/s2); forward stop alone 32.46. T-123a (AM-112, audit C1): fin13 re-run at the real pack positions (fin13 itself had the pack at x -45 mm, the -8 mm move counted twice: t115_s13.py XP - 8e-3 with XP already from PACK_X incl. T115_PACK_DX), same mount (inclined Sorbothane 30 pads 4.0 x 4.0 x 6.35 mm, 39 / 40 / 39 Hz, rotations 95 / 155 / 95 Hz, zeta 0.40), FC at s+0.075, arms 10x8, D-271 elevons, cups / doublers, mass 1.931 kg, CAD read with A_FC_SOFT=0 + mount lump (mechanism/out/T123_data/t123_72.json, t123_72_table.txt; T123_vib_flying.md). EST: pad stiffness, zeta, collar patch kept at the drawn x. FAILS the 30 m/s2 limit at both positions"
+    "marked UNVERIFIED in redesign/qp/A/params-A.json: Forced response at the FC, worst over the 72 cases, both modulus variants, all their rows and both pack stops (the flying stop governs every element), order kd 1 % / kd 0.5 % / nom 1 % / nom 0.5 % / hi 1 % / hi 0.5 % (sweep 6,000-11,415 rpm; worst 29.79 at structural zeta 0.5 %, mount zeta 0.14 x1.1, both variants, nominal cell / 6061 hub / stiff pack pad, hi, 6,025 rpm; 6 of the 72 cases of that row above 25.5, none above 30). Gent nominal row (mount zeta 0.07 x1.0): 7.86 / 13.86 / 8.25 / 14.34 / 10.80 / 20.66; forward stop worst 12.31. D-274 / T-133 review fixes, run p3 (AM-114): drawn T-arm carrier posts 27 / 107 mm, four inclined silicone Shore 30A pads 6.35 mm thick at 35.26 deg, cut oversize and trimmed to the TP-10b 7b band; two modulus variants: Gent 1.142 MPa (2.865 mm square; Gent's relation departs from data below 40A) and BS 903 0.731 MPa (3.35 mm square; S = 100 erf(3.186e-4 sqrt(E)), Wikipedia 'Shore durometer' read 2026-12-05); INS_HNTC2 fixed notch 120 Hz / BW 40 / 30 dB with the firmware Q 2.73 (NotchFilter.cpp calculate_A_and_Q; p2 used q = 3.0) and Q_A_RAT_RLL_FLTD 20 (F14, A.param); FC at s+0.075, arms 10x8, A_FC_SOFT=0 + mount lump; Gent variant nine rows (mount zeta 0.035 / 0.07 / 0.14 x frequency x0.9 / 1.0 / 1.1), BS 903 variant three rows (0.035 x0.9, 0.07 x1.0, 0.14 x1.1), x 72 FE bound cases x both pack stops (mechanism/out/T133_data/p3.json, p3_table.txt, mk_p3.py; T133_screen.md Phase 2 and review fixes; p2 kept as history). EST: pad modulus and damping, bound groups; TP-10b step 7b (translations 29.3-35.8 Hz, rotations x0.9-x1.1, 0.035 <= zeta <= 0.14) is the gate. Residual risks (review M4): the governing case is family B (hub-pitch / wing-bending mode about 100 Hz) excited by 1P at 6,025 rpm, the sweep start (6,000 rpm, below the lowest hover 1P 6,789 rpm; lower rpm in descent / landing not analysed); spin-up passes the mount resonance at about 900-1,200 rpm: steady-state peak 208 m/s2 at zeta 0.035, 88.9 at zeta 0.14 (1,025 rpm; T133_data/spinup_d30.txt, information only, not a limit); SITL hover and transition / gust / roll cases were re-run with the D-274 A.param (T133_sitl.md). Was T-123a 66.34 FAIL with Sorbothane 30 at 39 Hz / zeta 0.40"
    ],
    "status": "UNVERIFIED",
    "importance": 1
@@ -10065,21 +10084,21 @@ window.PROOF_GRAPH = {
    "title": "sim.gm_nominal",
    "file": "redesign/qp/A/params-A.json",
    "value": [
-    9.77,
-    8.38,
-    6.16,
-    3.82,
-    3.03,
-    2.44,
-    2.37,
-    2.16,
-    2.16
+    3.27,
+    2.89,
+    2.3,
+    2.6,
+    2.3,
+    2.06,
+    2.33,
+    2.09,
+    2.13
    ],
    "unit": "-",
-   "source": "SRC-A-T115",
-   "note": "Minimum gain margin over the 72 cases at the nominal mode frequencies and over the two buildable pack positions (forward stop x -37 mm, flying aft stop x -8 mm; flying governs every element), order pit / rll / yaw x kd, nom, hi (min pit 6.16, roll 2.44, yaw 2.16). T-123a (AM-112): fin13 mount and model at the real pack positions (mechanism/out/T123_data/t123_72.json, t123_72_table.txt; T123_vib_flying.md). EST as fin13",
+   "source": "SRC-A-T133",
+   "note": "Minimum gain margin over the 72 cases, both modulus variants, all rows and both pack stops at the nominal FE mode frequencies, order pit / rll / yaw x kd, nom, hi (min pitch 2.30, roll 2.06 at Gent x0.9 zeta 0.14, yaw 2.09; p2 with q 3.0 gave 2.09). D-274 / T-133 review fixes, run p3 (AM-114): drawn T-arm carrier posts 27 / 107 mm, four inclined silicone Shore 30A pads 6.35 mm thick at 35.26 deg, cut oversize and trimmed to the TP-10b 7b band; two modulus variants: Gent 1.142 MPa (2.865 mm square; Gent's relation departs from data below 40A) and BS 903 0.731 MPa (3.35 mm square; S = 100 erf(3.186e-4 sqrt(E)), Wikipedia 'Shore durometer' read 2026-12-05); INS_HNTC2 fixed notch 120 Hz / BW 40 / 30 dB with the firmware Q 2.73 (NotchFilter.cpp calculate_A_and_Q; p2 used q = 3.0) and Q_A_RAT_RLL_FLTD 20 (F14, A.param); FC at s+0.075, arms 10x8, A_FC_SOFT=0 + mount lump; Gent variant nine rows (mount zeta 0.035 / 0.07 / 0.14 x frequency x0.9 / 1.0 / 1.1), BS 903 variant three rows (0.035 x0.9, 0.07 x1.0, 0.14 x1.1), x 72 FE bound cases x both pack stops (mechanism/out/T133_data/p3.json, p3_table.txt, mk_p3.py; T133_screen.md Phase 2 and review fixes; p2 kept as history). EST: pad modulus and damping, bound groups; TP-10b step 7b (translations 29.3-35.8 Hz, rotations x0.9-x1.1, 0.035 <= zeta <= 0.14) is the gate. INS_HNTCH (throttle-tracking notch) not modelled",
    "reasons": [
-    "marked UNVERIFIED in redesign/qp/A/params-A.json: Minimum gain margin over the 72 cases at the nominal mode frequencies and over the two buildable pack positions (forward stop x -37 mm, flying aft stop x -8 mm; flying governs every element), order pit / rll / yaw x kd, nom, hi (min pit 6.16, roll 2.44, yaw 2.16). T-123a (AM-112): fin13 mount and model at the real pack positions (mechanism/out/T123_data/t123_72.json, t123_72_table.txt; T123_vib_flying.md). EST as fin13"
+    "marked UNVERIFIED in redesign/qp/A/params-A.json: Minimum gain margin over the 72 cases, both modulus variants, all rows and both pack stops at the nominal FE mode frequencies, order pit / rll / yaw x kd, nom, hi (min pitch 2.30, roll 2.06 at Gent x0.9 zeta 0.14, yaw 2.09; p2 with q 3.0 gave 2.09). D-274 / T-133 review fixes, run p3 (AM-114): drawn T-arm carrier posts 27 / 107 mm, four inclined silicone Shore 30A pads 6.35 mm thick at 35.26 deg, cut oversize and trimmed to the TP-10b 7b band; two modulus variants: Gent 1.142 MPa (2.865 mm square; Gent's relation departs from data below 40A) and BS 903 0.731 MPa (3.35 mm square; S = 100 erf(3.186e-4 sqrt(E)), Wikipedia 'Shore durometer' read 2026-12-05); INS_HNTC2 fixed notch 120 Hz / BW 40 / 30 dB with the firmware Q 2.73 (NotchFilter.cpp calculate_A_and_Q; p2 used q = 3.0) and Q_A_RAT_RLL_FLTD 20 (F14, A.param); FC at s+0.075, arms 10x8, A_FC_SOFT=0 + mount lump; Gent variant nine rows (mount zeta 0.035 / 0.07 / 0.14 x frequency x0.9 / 1.0 / 1.1), BS 903 variant three rows (0.035 x0.9, 0.07 x1.0, 0.14 x1.1), x 72 FE bound cases x both pack stops (mechanism/out/T133_data/p3.json, p3_table.txt, mk_p3.py; T133_screen.md Phase 2 and review fixes; p2 kept as history). EST: pad modulus and damping, bound groups; TP-10b step 7b (translations 29.3-35.8 Hz, rotations x0.9-x1.1, 0.035 <= zeta <= 0.14) is the gate. INS_HNTCH (throttle-tracking notch) not modelled"
    ],
    "status": "UNVERIFIED",
    "importance": 1
@@ -10090,21 +10109,21 @@ window.PROOF_GRAPH = {
    "title": "sim.gm_shifted",
    "file": "redesign/qp/A/params-A.json",
    "value": [
-    6.16,
-    7.29,
-    9.48,
-    5.28,
-    6.06,
-    3.43,
+    7.76,
+    8.91,
+    4.67,
+    4.06,
+    2.89,
     2.19,
-    2.37,
-    2.37
+    2.16,
+    2.33,
+    2.33
    ],
    "unit": "-",
-   "source": "SRC-A-T115",
-   "note": "Same, all flexible modes shifted -20 % (FE scale 0.8), worse of forward stop (x -37 mm) and flying (x -8 mm) per element (yaw kd 2.19 from the forward stop, the rest from the flying position). T-123a (mechanism/out/T123_data/t123_72_table.txt; T123_vib_flying.md)",
+   "source": "SRC-A-T133",
+   "note": "Same, all flexible modes shifted -20 % (FE scale 0.8), min over both variants, all rows and both stops (yaw kd 2.16 from the forward stop). T-133 review fixes p3 (mechanism/out/T133_data/p3.json, mk_p3.py; T133_screen.md); EST as gm_nominal",
    "reasons": [
-    "marked UNVERIFIED in redesign/qp/A/params-A.json: Same, all flexible modes shifted -20 % (FE scale 0.8), worse of forward stop (x -37 mm) and flying (x -8 mm) per element (yaw kd 2.19 from the forward stop, the rest from the flying position). T-123a (mechanism/out/T123_data/t123_72_table.txt; T123_vib_flying.md)"
+    "marked UNVERIFIED in redesign/qp/A/params-A.json: Same, all flexible modes shifted -20 % (FE scale 0.8), min over both variants, all rows and both stops (yaw kd 2.16 from the forward stop). T-133 review fixes p3 (mechanism/out/T133_data/p3.json, mk_p3.py; T133_screen.md); EST as gm_nominal"
    ],
    "status": "UNVERIFIED",
    "importance": 1
@@ -10115,21 +10134,21 @@ window.PROOF_GRAPH = {
    "title": "sim.gm_shifted_up",
    "file": "redesign/qp/A/params-A.json",
    "value": [
-    6.25,
-    5.97,
-    5.79,
-    2.98,
-    2.72,
     2.6,
-    2.16,
+    2.56,
+    2.81,
+    2.52,
+    2.41,
     2.37,
-    2.48
+    2.13,
+    2.37,
+    2.44
    ],
    "unit": "-",
-   "source": "SRC-A-T115",
-   "note": "Same, all flexible modes shifted +20 % (FE scale 1.2), worse of forward stop (x -37 mm) and flying (x -8 mm) per element (flying governs). T-123a (mechanism/out/T123_data/t123_72_table.txt; T123_vib_flying.md)",
+   "source": "SRC-A-T133",
+   "note": "Same, all flexible modes shifted +20 % (FE scale 1.2), min over both variants, all rows and both stops. T-133 review fixes p3 (mechanism/out/T133_data/p3.json, mk_p3.py; T133_screen.md); EST as gm_nominal",
    "reasons": [
-    "marked UNVERIFIED in redesign/qp/A/params-A.json: Same, all flexible modes shifted +20 % (FE scale 1.2), worse of forward stop (x -37 mm) and flying (x -8 mm) per element (flying governs). T-123a (mechanism/out/T123_data/t123_72_table.txt; T123_vib_flying.md)"
+    "marked UNVERIFIED in redesign/qp/A/params-A.json: Same, all flexible modes shifted +20 % (FE scale 1.2), min over both variants, all rows and both stops. T-133 review fixes p3 (mechanism/out/T133_data/p3.json, mk_p3.py; T133_screen.md); EST as gm_nominal"
    ],
    "status": "UNVERIFIED",
    "importance": 1
@@ -11488,9 +11507,9 @@ window.PROOF_GRAPH = {
     [
      "S1",
      "avionics",
-     "eBay",
+     "Zoro",
      1.0,
-     14.98,
+     10.19,
      true
     ]
    ],
@@ -18263,7 +18282,7 @@ window.PROOF_GRAPH = {
    "type": "cites"
   },
   {
-   "source": "SRC-A-AR017",
+   "source": "SRC-A-T133SITL",
    "target": "P:sim.pitch_use_15_worst",
    "type": "cites"
   },
@@ -18378,22 +18397,22 @@ window.PROOF_GRAPH = {
    "type": "cites"
   },
   {
-   "source": "SRC-A-T115",
+   "source": "SRC-A-T133",
    "target": "P:sim.vib_fc_ms2",
    "type": "cites"
   },
   {
-   "source": "SRC-A-T115",
+   "source": "SRC-A-T133",
    "target": "P:sim.gm_nominal",
    "type": "cites"
   },
   {
-   "source": "SRC-A-T115",
+   "source": "SRC-A-T133",
    "target": "P:sim.gm_shifted",
    "type": "cites"
   },
   {
-   "source": "SRC-A-T115",
+   "source": "SRC-A-T133",
    "target": "P:sim.gm_shifted_up",
    "type": "cites"
   },

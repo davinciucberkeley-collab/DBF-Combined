@@ -317,8 +317,16 @@ def load():
 
 def save(st):
     with STLOCK:
-        with open(STAMPS, 'w', encoding='utf-8', newline='\n') as f:
-            json.dump(st, f, indent=1, sort_keys=True)
+        txt = json.dumps(st, indent=1, sort_keys=True)
+        for attempt in range(6):   # Windows: the file is at times held by another process (Errno 22 / 13); retry so a long run is not lost
+            try:
+                with open(STAMPS, 'w', encoding='utf-8', newline='\n') as f:
+                    f.write(txt)
+                return
+            except OSError:
+                if attempt == 5:
+                    raise
+                time.sleep(0.5 * (attempt + 1))
 
 
 # ---------------------------------------------------------------- staleness

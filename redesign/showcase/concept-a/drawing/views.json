@@ -931,10 +931,10 @@
     },
     "AVN-007": {
      "bbox_px": [
-      500.9,
-      282.1,
-      619.1,
-      400.3
+      501.8,
+      283.0,
+      618.2,
+      399.5
      ],
      "subsystem": "avionics",
      "name": "Sorbothane 30 durometer pads x4 (T-115 / D-272 sub-decisions C, E: FC soft mount; replaces the foam-tape hard mount): 4.0 x 4.0 mm x 6.35 mm each (0.25 in sheet, cut into 4 mm square strips), compression axis inclined 35.26 deg above horizontal pointing toward the pad centroid; dynamic E 0.658 MPa at 40 Hz 15 % strain, G = E / 3 EST, tan delta 0.80 (Sorbothane Data Sheet 101 via knowledge/fc-soft-mount-2026-12-02.md); kc 1,741 / ks 301 N/m per pad EST (t115_mount12.py); density 1.3 g/cm3 EST; vendor part and price: BOM S1"
@@ -2233,10 +2233,10 @@
     },
     "AVN-007": {
      "bbox_px": [
-      710.9,
-      330.6,
-      829.1,
-      340.4
+      711.8,
+      331.3,
+      828.2,
+      339.7
      ],
      "subsystem": "avionics",
      "name": "Sorbothane 30 durometer pads x4 (T-115 / D-272 sub-decisions C, E: FC soft mount; replaces the foam-tape hard mount): 4.0 x 4.0 mm x 6.35 mm each (0.25 in sheet, cut into 4 mm square strips), compression axis inclined 35.26 deg above horizontal pointing toward the pad centroid; dynamic E 0.658 MPa at 40 Hz 15 % strain, G = E / 3 EST, tan delta 0.80 (Sorbothane Data Sheet 101 via knowledge/fc-soft-mount-2026-12-02.md); kc 1,741 / ks 301 N/m per pad EST (t115_mount12.py); density 1.3 g/cm3 EST; vendor part and price: BOM S1"
@@ -3535,10 +3535,10 @@
     },
     "AVN-007": {
      "bbox_px": [
-      282.1,
-      330.6,
-      400.3,
-      340.4
+      283.0,
+      331.3,
+      399.5,
+      339.7
      ],
      "subsystem": "avionics",
      "name": "Sorbothane 30 durometer pads x4 (T-115 / D-272 sub-decisions C, E: FC soft mount; replaces the foam-tape hard mount): 4.0 x 4.0 mm x 6.35 mm each (0.25 in sheet, cut into 4 mm square strips), compression axis inclined 35.26 deg above horizontal pointing toward the pad centroid; dynamic E 0.658 MPa at 40 Hz 15 % strain, G = E / 3 EST, tan delta 0.80 (Sorbothane Data Sheet 101 via knowledge/fc-soft-mount-2026-12-02.md); kc 1,741 / ks 301 N/m per pad EST (t115_mount12.py); density 1.3 g/cm3 EST; vendor part and price: BOM S1"

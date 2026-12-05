@@ -311,7 +311,7 @@
  },
  "mass": {
   "basic_cad_kg": {
-   "value": 1.688848,
+   "value": 1.68857,
    "unit": "kg",
    "source": "SRC-A-CADMASS",
    "note": "cad_mass.json mass_basic_kg (CAD, no growth)"
@@ -425,13 +425,13 @@
    "note": "D-205: forward pack travel 6 mm (D-202: 1 mm; D-199: 6 mm; D-196: 8 mm) (tray front lip 2 mm aft); cad_mass.json trim_fwd_m"
   },
   "cg_x_mm": {
-   "value": 23.119727174973708,
+   "value": 23.112502887058277,
    "unit": "mm",
    "source": "SRC-A-CADMASS",
    "note": "cad_mass.json cg_x_m, aft of the wing leading edge"
   },
   "cg_y_mm": {
-   "value": 3.639339952440954,
+   "value": 3.6275913939013487,
    "unit": "mm",
    "source": "SRC-A-CADMASS",
    "note": "cad_mass.json cg_y_m (lateral)"
@@ -832,10 +832,10 @@
    "note": "D-195: worst elevon peak in the transition runs at the CAD CG, 1.455 / 1.47 kg (R5_t0, R5_g0 11.5; wind 4 m/s 10.3; CG 19.3 forward trim end 12.0, R5_cgf)"
   },
   "pitch_use_15_worst": {
-   "value": 0.54,
+   "value": 0.55,
    "unit": "-",
-   "source": "SRC-A-AR017",
-   "note": "D-272 (T-115): NP 47 mm EST, 1.935 kg (CL-A-MASS-PRED), pack at the 29 mm aft stop (flying CG 28.15 mm = CL-A-CG-TRIM-AFT, cg=28.15 in the SITL); CORRECTION 2026-12-04 (T-123c, audit m4): the proof-chain values are 1.934 kg and CL-A-CG-TRIM-AFT 27.76 mm (the 28.15 / 1.935 carried from T114-116_review.md); the D272_sims run (REPORT.md) at 1.934 kg / 27.76 mm gives 0.54 / 0.54 / 0.53 (T074) and 0.52 / 0.51 (Z5), the same 0.54; at the forward stop (CG 23.12 mm) 0.68, FAIL, informational; A.param PTCH2SRV_RMAX_UP 26 / TCONST 0.8 / RLL 0.6, Q_TAILSIT_RAT_FW 10: T074 0.54 / 0.54 / 0.53, Z5 0.52 / 0.51; cruise gust RQ4 18.8 deg, 0 s at the 20 deg stop (mechanism/out/T115_data/sitl_t115/t115_results.json, t115_*). Repeat scatter about 0.03, so margin 0.06 is about two noise bands: the NP is measured at TP-11. At NP 51.1 (cited high) T-109 gave 0.72 (not re-run at D-272). Was 0.58 at D-267 (T-109, CG 26.87, 1.918 kg)",
+   "source": "SRC-A-T133SITL",
+   "note": "D-274 (T-133 review fixes M4, 2026-12-05): worst of the transition runs re-run with the D-274 A.param (INS_HNTC2 notch, Q_A_RAT_RLL_FLTD 20; 1.934 kg, CG 27.76 mm, NP 47 mm EST): T133_T074 0.55, T074b 0.55, T074c 0.54, Z5 0.51, Z5b 0.52 (mechanism/out/T133_sitl.md, T133_sitl/compare_fwd.json); the D272 values below gave 0.54. D-272 (T-115): NP 47 mm EST, 1.935 kg (CL-A-MASS-PRED), pack at the 29 mm aft stop (flying CG 28.15 mm = CL-A-CG-TRIM-AFT, cg=28.15 in the SITL); CORRECTION 2026-12-04 (T-123c, audit m4): the proof-chain values are 1.934 kg and CL-A-CG-TRIM-AFT 27.76 mm (the 28.15 / 1.935 carried from T114-116_review.md); the D272_sims run (REPORT.md) at 1.934 kg / 27.76 mm gives 0.54 / 0.54 / 0.53 (T074) and 0.52 / 0.51 (Z5), the same 0.54; at the forward stop (CG 23.12 mm) 0.68, FAIL, informational; A.param PTCH2SRV_RMAX_UP 26 / TCONST 0.8 / RLL 0.6, Q_TAILSIT_RAT_FW 10: T074 0.54 / 0.54 / 0.53, Z5 0.52 / 0.51; cruise gust RQ4 18.8 deg, 0 s at the 20 deg stop (mechanism/out/T115_data/sitl_t115/t115_results.json, t115_*). Repeat scatter about 0.03, so margin 0.06 is about two noise bands: the NP is measured at TP-11. At NP 51.1 (cited high) T-109 gave 0.72 (not re-run at D-272). Was 0.58 at D-267 (T-109, CG 26.87, 1.918 kg)",
    "status": "UNVERIFIED"
   },
   "elevon_stop_deg": {
@@ -1009,67 +1009,67 @@
   },
   "vib_fc_ms2": {
    "value": [
-    34.07,
-    59.97,
-    36.53,
-    63.43,
-    37.54,
-    66.34
+    13.03,
+    22.96,
+    13.82,
+    24.02,
+    15.59,
+    29.79
    ],
    "unit": "m/s2",
-   "source": "SRC-A-T115",
-   "note": "Forced response at the FC, worst over the 72 cases and over the two buildable pack positions (CAD forward stop x -37 mm and flying aft stop x -8 mm; the flying position governs every element), order kd 1 % / kd 0.5 % / nom 1 % / nom 0.5 % / hi 1 % / hi 0.5 % (sweep 6,000-11,415 rpm; worst 66.34 at zeta 0.5 %, lower cell / PETG hub / rigid+rot pack, hi, 11,325 rpm; window 6.05 / 6.52 m/s2); forward stop alone 32.46. T-123a (AM-112, audit C1): fin13 re-run at the real pack positions (fin13 itself had the pack at x -45 mm, the -8 mm move counted twice: t115_s13.py XP - 8e-3 with XP already from PACK_X incl. T115_PACK_DX), same mount (inclined Sorbothane 30 pads 4.0 x 4.0 x 6.35 mm, 39 / 40 / 39 Hz, rotations 95 / 155 / 95 Hz, zeta 0.40), FC at s+0.075, arms 10x8, D-271 elevons, cups / doublers, mass 1.931 kg, CAD read with A_FC_SOFT=0 + mount lump (mechanism/out/T123_data/t123_72.json, t123_72_table.txt; T123_vib_flying.md). EST: pad stiffness, zeta, collar patch kept at the drawn x. FAILS the 30 m/s2 limit at both positions",
+   "source": "SRC-A-T133",
+   "note": "Forced response at the FC, worst over the 72 cases, both modulus variants, all their rows and both pack stops (the flying stop governs every element), order kd 1 % / kd 0.5 % / nom 1 % / nom 0.5 % / hi 1 % / hi 0.5 % (sweep 6,000-11,415 rpm; worst 29.79 at structural zeta 0.5 %, mount zeta 0.14 x1.1, both variants, nominal cell / 6061 hub / stiff pack pad, hi, 6,025 rpm; 6 of the 72 cases of that row above 25.5, none above 30). Gent nominal row (mount zeta 0.07 x1.0): 7.86 / 13.86 / 8.25 / 14.34 / 10.80 / 20.66; forward stop worst 12.31. D-274 / T-133 review fixes, run p3 (AM-114): drawn T-arm carrier posts 27 / 107 mm, four inclined silicone Shore 30A pads 6.35 mm thick at 35.26 deg, cut oversize and trimmed to the TP-10b 7b band; two modulus variants: Gent 1.142 MPa (2.865 mm square; Gent's relation departs from data below 40A) and BS 903 0.731 MPa (3.35 mm square; S = 100 erf(3.186e-4 sqrt(E)), Wikipedia 'Shore durometer' read 2026-12-05); INS_HNTC2 fixed notch 120 Hz / BW 40 / 30 dB with the firmware Q 2.73 (NotchFilter.cpp calculate_A_and_Q; p2 used q = 3.0) and Q_A_RAT_RLL_FLTD 20 (F14, A.param); FC at s+0.075, arms 10x8, A_FC_SOFT=0 + mount lump; Gent variant nine rows (mount zeta 0.035 / 0.07 / 0.14 x frequency x0.9 / 1.0 / 1.1), BS 903 variant three rows (0.035 x0.9, 0.07 x1.0, 0.14 x1.1), x 72 FE bound cases x both pack stops (mechanism/out/T133_data/p3.json, p3_table.txt, mk_p3.py; T133_screen.md Phase 2 and review fixes; p2 kept as history). EST: pad modulus and damping, bound groups; TP-10b step 7b (translations 29.3-35.8 Hz, rotations x0.9-x1.1, 0.035 <= zeta <= 0.14) is the gate. Residual risks (review M4): the governing case is family B (hub-pitch / wing-bending mode about 100 Hz) excited by 1P at 6,025 rpm, the sweep start (6,000 rpm, below the lowest hover 1P 6,789 rpm; lower rpm in descent / landing not analysed); spin-up passes the mount resonance at about 900-1,200 rpm: steady-state peak 208 m/s2 at zeta 0.035, 88.9 at zeta 0.14 (1,025 rpm; T133_data/spinup_d30.txt, information only, not a limit); SITL hover and transition / gust / roll cases were re-run with the D-274 A.param (T133_sitl.md). Was T-123a 66.34 FAIL with Sorbothane 30 at 39 Hz / zeta 0.40",
    "status": "UNVERIFIED"
   },
   "gm_nominal": {
    "value": [
-    9.77,
-    8.38,
-    6.16,
-    3.82,
-    3.03,
-    2.44,
-    2.37,
-    2.16,
-    2.16
+    3.27,
+    2.89,
+    2.3,
+    2.6,
+    2.3,
+    2.06,
+    2.33,
+    2.09,
+    2.13
    ],
    "unit": "-",
-   "source": "SRC-A-T115",
-   "note": "Minimum gain margin over the 72 cases at the nominal mode frequencies and over the two buildable pack positions (forward stop x -37 mm, flying aft stop x -8 mm; flying governs every element), order pit / rll / yaw x kd, nom, hi (min pit 6.16, roll 2.44, yaw 2.16). T-123a (AM-112): fin13 mount and model at the real pack positions (mechanism/out/T123_data/t123_72.json, t123_72_table.txt; T123_vib_flying.md). EST as fin13",
+   "source": "SRC-A-T133",
+   "note": "Minimum gain margin over the 72 cases, both modulus variants, all rows and both pack stops at the nominal FE mode frequencies, order pit / rll / yaw x kd, nom, hi (min pitch 2.30, roll 2.06 at Gent x0.9 zeta 0.14, yaw 2.09; p2 with q 3.0 gave 2.09). D-274 / T-133 review fixes, run p3 (AM-114): drawn T-arm carrier posts 27 / 107 mm, four inclined silicone Shore 30A pads 6.35 mm thick at 35.26 deg, cut oversize and trimmed to the TP-10b 7b band; two modulus variants: Gent 1.142 MPa (2.865 mm square; Gent's relation departs from data below 40A) and BS 903 0.731 MPa (3.35 mm square; S = 100 erf(3.186e-4 sqrt(E)), Wikipedia 'Shore durometer' read 2026-12-05); INS_HNTC2 fixed notch 120 Hz / BW 40 / 30 dB with the firmware Q 2.73 (NotchFilter.cpp calculate_A_and_Q; p2 used q = 3.0) and Q_A_RAT_RLL_FLTD 20 (F14, A.param); FC at s+0.075, arms 10x8, A_FC_SOFT=0 + mount lump; Gent variant nine rows (mount zeta 0.035 / 0.07 / 0.14 x frequency x0.9 / 1.0 / 1.1), BS 903 variant three rows (0.035 x0.9, 0.07 x1.0, 0.14 x1.1), x 72 FE bound cases x both pack stops (mechanism/out/T133_data/p3.json, p3_table.txt, mk_p3.py; T133_screen.md Phase 2 and review fixes; p2 kept as history). EST: pad modulus and damping, bound groups; TP-10b step 7b (translations 29.3-35.8 Hz, rotations x0.9-x1.1, 0.035 <= zeta <= 0.14) is the gate. INS_HNTCH (throttle-tracking notch) not modelled",
    "status": "UNVERIFIED"
   },
   "gm_shifted": {
    "value": [
-    6.16,
-    7.29,
-    9.48,
-    5.28,
-    6.06,
-    3.43,
+    7.76,
+    8.91,
+    4.67,
+    4.06,
+    2.89,
     2.19,
-    2.37,
-    2.37
+    2.16,
+    2.33,
+    2.33
    ],
    "unit": "-",
-   "source": "SRC-A-T115",
-   "note": "Same, all flexible modes shifted -20 % (FE scale 0.8), worse of forward stop (x -37 mm) and flying (x -8 mm) per element (yaw kd 2.19 from the forward stop, the rest from the flying position). T-123a (mechanism/out/T123_data/t123_72_table.txt; T123_vib_flying.md)",
+   "source": "SRC-A-T133",
+   "note": "Same, all flexible modes shifted -20 % (FE scale 0.8), min over both variants, all rows and both stops (yaw kd 2.16 from the forward stop). T-133 review fixes p3 (mechanism/out/T133_data/p3.json, mk_p3.py; T133_screen.md); EST as gm_nominal",
    "status": "UNVERIFIED"
   },
   "gm_shifted_up": {
    "value": [
-    6.25,
-    5.97,
-    5.79,
-    2.98,
-    2.72,
     2.6,
-    2.16,
+    2.56,
+    2.81,
+    2.52,
+    2.41,
     2.37,
-    2.48
+    2.13,
+    2.37,
+    2.44
    ],
    "unit": "-",
-   "source": "SRC-A-T115",
-   "note": "Same, all flexible modes shifted +20 % (FE scale 1.2), worse of forward stop (x -37 mm) and flying (x -8 mm) per element (flying governs). T-123a (mechanism/out/T123_data/t123_72_table.txt; T123_vib_flying.md)",
+   "source": "SRC-A-T133",
+   "note": "Same, all flexible modes shifted +20 % (FE scale 1.2), min over both variants, all rows and both stops. T-133 review fixes p3 (mechanism/out/T133_data/p3.json, mk_p3.py; T133_screen.md); EST as gm_nominal",
    "status": "UNVERIFIED"
   }
  },
@@ -1958,9 +1958,9 @@
     [
      "S1",
      "avionics",
-     "eBay",
+     "Zoro",
      1.0,
-     14.98,
+     10.19,
      true
     ]
    ],

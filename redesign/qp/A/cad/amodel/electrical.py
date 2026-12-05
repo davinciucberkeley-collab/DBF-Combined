@@ -628,15 +628,15 @@ FC_LX, FC_LY = 0.030, 0.045                                            # V docs.
 FC_CX = FC_X0 + FC_LX / 2
 FC_YC = -0.075                                                         # T-092 (D-239): board centre 75 mm off the wing centre along the spar, on the LEFT (-y) side (CAD +y = right wing, servo R). Reasons (T092_report.md s1): the pitch-gain benefit is the T-091 node s+-0.075 (beam FE symmetric in y); one enclosed annex of the bay cover instead of a tunnel past the GPS (GPS board y +27.5..52.5 is on +y); the RX UART and airspeed I2C leads go to -y anyway; cost: CG y moves from -1.66 mm by 28 g x 75 mm / total (about -1.3 mm, limit 5 mm, A-P4); FC hard mount unchanged (D-186)
 FC_HOLES = [(FC_CX + sx * 0.0125, FC_YC + sy * 0.0125) for sx in (-1, 1) for sy in (-1, 1)]   # V 25 x 25 mm M2 pattern (docs.holybro.com kakute-h743-wing 2026-11-20); hole diameter -, drawn 2.2 mm clearance
-# ---- T-115 / D-272 (AM-107): FC SOFT MOUNT, design mechanism/out/T115_design.md (Stage 5 s5.3 model): the board on four 2 mm spacers on an X-shaped 0.8 mm CF carrier plate on four Sorbothane 50 pads at the corners of an 80 mm square centred on the FC
+# ---- T-115 / D-272 (AM-107): FC SOFT MOUNT, design mechanism/out/T115_design.md (Stage 5 s5.3 model): the board on four 2 mm spacers on an X-shaped 0.8 mm CF carrier plate on four pads at the corners of an 80 mm square centred on the FC (D-274: solid silicone Shore 30A, was Sorbothane)
 SB_DX, SB_DY = 0.080, 0.080                       # D-272 sub-decisions D / E: pad rectangle 80 x 80 mm; pad centroid (FC_CX + 20 mm, FC_YC): the inboard row at x 27 (core tray slot to x 22.5 + 6 mm post + front wall), the outboard row at x 107; the FC stays at x 47 (the ESC front is at x 67), so its CG is 20 mm forward of the pad centroid (in the model, T115_impl.md E)
-SB_L = 6.35 * MM                            # Sorbothane 30 duro, 0.25 in sheet (sorbothane.com stock thickness); pad length along its inclined axis (D-272 sub-decision E)
+SB_L = 6.35 * MM                            # D-274: solid silicone Shore 30A, 0.25 in sheet (Zoro E-James 2830-1/4P, BOM S1); was Sorbothane 30 duro 0.25 in (D-272 sub-decision E); pad length along its inclined axis
 SB_PHI = math.radians(35.26)                # compression axis tilt above horizontal, pointing in toward the pad centroid (tan^2 phi = 1/2: x = y = z translation stiffness for the +-45 deg radii)
 SB_RUN, SB_RISE = SB_L * math.cos(SB_PHI), SB_L * math.sin(SB_PHI)
 SB_Z0 = 2.5 * MM                            # lower pad end centre above the post top (pad plane ZP)
 WG_HALF, WG_W = 2.5 * MM, 5.5 * MM           # wedge face half length (5 mm slope for a 4 mm pad) and wedge width (inside the 6 x 6 post, 45 deg turned)
 CAR_HW, CAR_WSTOP = 6.0 * MM, 3.0 * MM       # carrier T-section web depth under the cap and the web stop before the tip (T115_impl.md: first plate mode 381 Hz, E 50 GPa EST)
-SB_E, SB_FT, SB_ZETA = 0.658e6, 40.0, 0.40       # Pa dynamic E of Sorbothane 30 at 40 Hz 15 % strain (95.5 psi, Data Sheet 101, linear 30-50 Hz), design frequency 40 Hz (x, y, z), zeta = tan delta 0.80 / 2
+SB_E, SB_FT, SB_ZETA = 1.142e6, 32.5, 0.14       # D-274 (T-133): Pa E of silicone Shore 30A, uncertain: 1.142 MPa by Gent's relation (departs from data below 40A) to 0.731 MPa by BS 903 (S = 100 erf(3.186e-4 sqrt(E))), Wikipedia 'Shore durometer' read 2026-12-05 (EST, no data sheet value); the model carries the Gent value, design translation 32.5 Hz (x, y, z), zeta: bench gate 0.035-0.14 (silicone tan delta 0.07-0.28 class, EST; TP-10b 7b measures it). Was Sorbothane 30: 0.658e6, 40.0, 0.40 (D-272)
 CAR_T, CAR_W, CAR_RHO = 0.0005, 0.012, 1.6  # carrier: BOM T2 0.5 mm CF sheet, 12 mm wide T-section arms (cap + web of the same sheet), 1.6 g/cm3
 CAR_PL = 0.037                              # central plate 37 x 37 mm under the FC (covers the 25 x 25 M2 pattern with 6 mm margin)
 CAR_S0 = 0.020                              # strip start (distance from the FC centre along the strip axis, inside the central plate)
@@ -767,8 +767,8 @@ CAR_AREA, CAR_IXX, CAR_IYY = car_raster()
 CAR_WEB_AREA = sum(l_ for _p, l_ in car_webs()) * CAR_HW        # m2 of web side face
 CAR_G = (CAR_AREA * CAR_T + CAR_WEB_AREA * CAR_T) * 1e6 * CAR_RHO       # g: cap + central plate + webs, all cut from the 0.5 mm T2 sheet
 SB_MTOT_KG = (FC_MASS_G + CAR_G) * 1e-3        # isolated mass (FC + carrier), kg
-SB_S = 4.0 * MM                            # square pad side (T115_impl.md E: x / y / z translation 39.1 / 39.7 / 39.1 Hz at phi 35.26, kc 1,741 / ks 301 N/m per pad, EST)
-SB_RHO = 1.3                                # g/cm3 Sorbothane density: EST (not read from the data sheet)
+SB_S = 2.865 * MM                          # D-274 (T-133 phase 2): square pad side for 32.5 Hz with silicone 30A E 1.142 MPa EST on the drawn posts (t115_inc12.model_inc: x / y / z 32.5 / 32.7 / 32.5 Hz, rotation 76.2 / 137.3 / 76.2 Hz on the fin13 basis; mechanism/out/T133_screen.md Phase 2). Was 4.0 mm Sorbothane 30 (39.1 / 39.7 / 39.1 Hz). Sits on the unchanged 5 mm wedge faces
+SB_RHO = 1.2                                # g/cm3 solid silicone density: EST (not read from a data sheet; was 1.3 Sorbothane)
 FC_SOFT = _SOFT_ENV
 FC_ZB = (SB_ZC + CAR_T + SPC_H) if FC_SOFT else (ZP + GEL)           # board underside: carrier cap underside SB_ZC, cap, spacers (hard mount was ZP + 3 mm tape)
 FC_ZB_TOP = FC_ZB + T_PCB                   # board top: ALL solder pads are on this one board
@@ -985,7 +985,7 @@ P('PWR-003', 'Anti-slip pad 100 x 30 x 1.0 mm silicone rubber sheet on the tray 
 P('AVN-010', 'R2 mounting bosses (T-073 R2, T-077 p5): 4 FC bosses 6 x 6 mm on the 25 x 25 pattern with M2 hex-nut pockets, 4 ESC bosses 6 x 6 on the 20 x 20 pattern, 4 GPS corner pads 6 x 6 and 2 RX strip pads 5 x 11 mm (T-073 s.R2 Phase 2: GPS / RX pads), each up to the pad plane ZP (heights from the skin), bonded to the skin, printed PETG 6 x 6 x h (T-070); mass = drawn volume x T-067 basis', 'avionics', 4.0, 'PETG (printed)')   # replaces AVN-001 (plate 17.91 g)
 P('AVN-002', 'Flight controller Holybro Kakute H743-Wing, 45 x 30 x 13.5 mm (V docs.holybro.com kakute-h743-wing, read 2026-11-20), M2 25 x 25 mm, 28 g with USB extender; drawn: PCB 45 x 30 x 1.6 mm (PCB thickness EST, vendor -), corner radius -, hole diameter - (2.2 mm drawn), connector and header outlines and heights - (not drawn; the 13.5 mm overall height is a wiring keep-out), orientation 45 mm along y is my choice; position (T-092, D-239): board centre x 47 mm, y -75 mm (75 mm off the wing centre, left side, hard-mounted); IMU chip position on the board "-" (not published)', 'avionics', 28.0, 'PCB', 'buy', 'bus')
 if FC_SOFT:
-    P('AVN-007', 'Sorbothane 30 durometer pads x4 (T-115 / D-272 sub-decisions C, E: FC soft mount; replaces the foam-tape hard mount): %.1f x %.1f mm x %.2f mm each (0.25 in sheet, cut into 4 mm square strips), compression axis inclined %.2f deg above horizontal pointing toward the pad centroid; dynamic E 0.658 MPa at 40 Hz 15 %% strain, G = E / 3 EST, tan delta 0.80 (Sorbothane Data Sheet 101 via knowledge/fc-soft-mount-2026-12-02.md); kc 1,741 / ks 301 N/m per pad EST (t115_mount12.py); density %.1f g/cm3 EST; vendor part and price: BOM S1' % (SB_S * 1e3, SB_S * 1e3, SB_L * 1e3, math.degrees(SB_PHI), SB_RHO), 'avionics', round(4 * SB_S * SB_S * SB_L * 1e6 * SB_RHO, 3), 'Sorbothane 30 (polyurethane)', 'buy')
+    P('AVN-007', 'Solid silicone Shore 30A pads x4 (D-274 / T-133: FC soft mount, replaces the D-272 Sorbothane 30 pads): %.2f x %.2f mm x %.2f mm each (0.25 in sheet, cut into square strips), compression axis inclined %.2f deg above horizontal pointing toward the pad centroid; E 0.73-1.14 MPa (BS 903 / Gent) from Shore 30A, G = E / 3, EST; cut 3.6 mm and trimmed to the TP-10b 7b band (2.87-3.35 mm); design translation 32.5 Hz, damping ratio 0.035-0.14 (bench gate TP-10b 7b); density %.1f g/cm3 EST; vendor part and price: BOM S1 (Zoro E-James 2830-1/4P)' % (SB_S * 1e3, SB_S * 1e3, SB_L * 1e3, math.degrees(SB_PHI), SB_RHO), 'avionics', round(4 * SB_S * SB_S * SB_L * 1e6 * SB_RHO, 3), 'silicone rubber Shore 30A', 'buy')
     P('AVN-011', 'FC carrier (T-115 / D-272 sub-decisions D, E): BOM T2 0.5 mm CF sheet, all parts cut from the same sheet: central 37 x 37 mm plate under the FC and four 12 mm arms to the pad tips (cap), each with a T-section web strip (%.0f mm deep, 0.5 mm, stops %.0f mm before the tip) bonded on edge under the cap; 4 M2 holes 2.2 mm on the FC 25 x 25 pattern; first plate mode 381 Hz (E 50 GPa EST, t115_inc12.py); mass = (cap raster area %.0f mm2 + web side area %.0f mm2) x 0.5 mm x 1.6 g/cm3' % (CAR_HW * 1e3, CAR_WSTOP * 1e3, CAR_AREA * 1e6, CAR_WEB_AREA * 1e6), 'avionics', round(CAR_G, 2), 'CFRP sheet', 'make')
     P('AVN-013', 'Pad wedges x8 (T-115 / D-272 sub-decision E): printed PETG, four on the FC posts and four under the carrier arm tips, each a trapezoid prism %.1f mm wide whose face (normal tilted %.2f deg above horizontal) carries the pad end; mass = drawn volume x 1.27 g/cm3 (EST)' % (WG_W * 1e3, math.degrees(SB_PHI)), 'avionics', round(wedge_mass_g(), 3), 'PETG (printed)', 'make')
     P('AVN-012', 'M2 spacers x4 (T-115 / D-272): nylon, OD 4.0 x ID 2.2 x 2.0 mm between the carrier and the FC board (Stage 5: 2 mm standoff); dimensions EST, vendor part and price "-"', 'avionics', round(4 * math.pi / 4 * (SPC_OD ** 2 - SPC_ID ** 2) * SPC_H * 1e6 * 1.14, 3), 'PA66 (nylon)', 'buy')
@@ -1042,7 +1042,7 @@ E(en('PWR'), 'PWR-002', 'PWR-001', 'CT-STRAP-VELCRO', 'power', 'strap bears on t
 # avionics
 E(en('AVN'), 'AVN-010', 'WNG-001', CA, 'avionics', 'R2 bosses and pads: bases follow the upper skin (same vertices as the core), bonded with CA / epoxy; no plate (T-073 R2)')
 if FC_SOFT:
-    E(en('AVN'), 'AVN-007', 'AVN-010', 'CT-GEL-PAD', 'avionics', 'four Sorbothane pads glued on the four corner posts at the 80 mm square (FC on the wing, 75 mm left of centre (D-239 / D-240), not on the cage hub; T-115 soft mount)')
+    E(en('AVN'), 'AVN-007', 'AVN-010', 'CT-GEL-PAD', 'avionics', 'four silicone 30A pads (D-274) glued on the four corner posts at the 80 mm square (FC on the wing, 75 mm left of centre (D-239 / D-240), not on the cage hub; T-115 soft mount)')
     E(en('AVN'), 'AVN-011', 'AVN-007', 'CT-GEL-PAD', 'avionics', 'carrier plate bonded on the four pads (T-115 soft mount)')
     E(en('AVN'), 'AVN-013', 'AVN-010', 'CT-GEL-PAD', 'avionics', 'four printed wedges bonded on the FC posts, one under each pad (T-115 sub-decision E)')
     E(en('AVN'), 'AVN-011', 'AVN-013', 'CT-GEL-PAD', 'avionics', 'four printed wedges bonded under the carrier arm tips, facing the pads (T-115 sub-decision E)')
@@ -1300,7 +1300,7 @@ def build_avionics(ctx):
         pl.cut_cylinder('Z', (hx, hy, -0.05), ZP + 0.05, 1.1 * MM, name='M2 clearance hole')
         nb = _nut_bottom(hx)
         pl.cut_prism('Z', nb - 0.0001, [_hex(hx, hy, 4.2 * MM)], _NUT_M + 0.0003, name='M2 nut pocket')
-    # ---- foam-tape pads (one per M2 hole) / T-115 Sorbothane pads (one per square corner)
+    # ---- foam-tape pads (one per M2 hole) / T-115 soft-mount pads, silicone 30A since D-274 (one per square corner)
     gl = ctx.part('AVN-007', rgb=(0.6, 0.8, 0.9))
     if not FC_SOFT:
         for gx, gy in FC_HOLES:
@@ -1309,7 +1309,7 @@ def build_avionics(ctx):
     for gx, gy in (SB_XY if FC_SOFT else []):
         _pd, _lo, _up = pad_sz_polys()
         v_, t_ = sz_prism_mesh(_pd, gx, gy, SB_S / 2)
-        gl.mesh(v_, t_, name='Sorbothane 30 pad %.1f x %.1f x %.2f mm, axis %.2f deg above horizontal toward the pad centroid (T-115, sub-decision E)' % (SB_S * 1e3, SB_S * 1e3, SB_L * 1e3, math.degrees(SB_PHI)))
+        gl.mesh(v_, t_, name='Silicone 30A pad %.2f x %.2f x %.2f mm, axis %.2f deg above horizontal toward the pad centroid (D-274; geometry T-115 sub-decision E)' % (SB_S * 1e3, SB_S * 1e3, SB_L * 1e3, math.degrees(SB_PHI)))
     # ---- carrier (T-section arms) and spacers, wedges
     if FC_SOFT:
         cp = ctx.part('AVN-011', rgb=(0.15, 0.15, 0.15))

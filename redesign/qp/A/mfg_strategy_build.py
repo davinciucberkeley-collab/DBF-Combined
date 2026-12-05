@@ -24,7 +24,7 @@ m = {
 "W09": (C, "Amazon", "—", "no", "tray floor pad, cut to size", "D-272", "READY", LT, "Order 1b (Dec)"),
 "V01": (P, "RMRC", RM, "yes", "hand-held radio, not in the aircraft", "—", "READY", O1, "Order 1"),
 "V02": (P, "RMRC", RM, "likely", "tiny, light, in hood", "—", "READY", O1, "Order 1"),
-"V03": (P, "RMRC", RM, "likely", "on Sorbothane pads; loss not in reserve", "D-259, D-256, D-272, TP-2", "READY", O1, "Order 1"),
+"V03": (P, "RMRC", RM, "likely", "on silicone 30A pads (D-274); loss not in reserve", "D-259, D-256, D-272, TP-2", "READY", O1, "Order 1"),
 "V04": (P, "RMRC", RM, "likely", "in wing/fin; not needed by TP-1/TP-2", "—", "READY", O1, "Order 1 (stock risk)"),
 "V05": (P, "RMRC", RM, "likely", "pitot in wing foam, nose strike risk", "TP-11, A-P6 cruise window", "HOLD", LT, "Order 1b (Dec); cruise only"),
 "V06": (P, "RMRC (fallback Molicel P28A, 18650batterystore)", "RMRC backorder, date —", "yes", "cells for the ground radio", "AM-071", "LONG-LEAD", O1, "Order 1"),

@@ -3,17 +3,17 @@
  "tax_rate": 0.1025,
  "faa": 5.0,
  "budget": 2000.0,
- "goods_total": 1416.24,
+ "goods_total": 1411.45,
  "overheads": [
   {
    "id": "TAX",
    "class": "shipping-tax",
-   "total_cost": 145.16
+   "total_cost": 144.67
   },
   {
    "id": "SHIP",
    "class": "shipping-tax",
-   "total_cost": 82.78
+   "total_cost": 73.83
   },
   {
    "id": "FAA",
@@ -26,7 +26,7 @@
    "total_cost": 348.47
   }
  ],
- "spend": 1649.18,
+ "spend": 1634.95,
  "reserve": 348.47,
  "lines": [
   {
@@ -319,7 +319,7 @@
    "supplier_or_method": "RMRC",
    "class": "purchased",
    "lead_time": "RMRC 5-7 d EST (SCHEDULE-A Basis)",
-   "reusable_after_crash": "likely: on Sorbothane pads; loss not in reserve",
+   "reusable_after_crash": "likely: on silicone 30A pads (D-274); loss not in reserve",
    "replacement_cost": 129.01,
    "design_dependencies": "D-259, D-256, D-272, TP-2",
    "readiness": "READY",
@@ -593,7 +593,7 @@
    "id": "R05",
    "name": "Fasteners, epoxy",
    "qty": 1.0,
-   "spec": "Fasteners, epoxy (local), hinge tape, 16 deg cant hardware (D-184); CA moved to R07",
+   "spec": "Fasteners, epoxy (local), hinge tape, 16 deg cant hardware (D-184; T-123c 2026-12-04 correction: the cant is 17 deg, D-189); CA moved to R07",
    "unit_cost": 10.0,
    "total_cost": 10.0,
    "supplier_or_method": "Amazon / local epoxy",
@@ -773,7 +773,7 @@
    "id": "R11",
    "name": "Lead sheet 1.3 mm",
    "qty": 1.0,
-   "spec": "Lead sheet 1.3 mm (D-187 v2 balance strips: 2 x 15.6 g + trim spare, ~80 g) and PETG for 4 lens caps",
+   "spec": "Lead sheet 1.3 mm (D-187 v2 balance strips: 2 x 15.6 g + trim spare, ~80 g; T-123c 2026-12-04 correction: the CAD strips are 10.5 g each, cad_mass.json) and PET",
    "unit_cost": 10.0,
    "total_cost": 10.0,
    "supplier_or_method": "Local lead sheet",
@@ -1033,7 +1033,7 @@
    "id": "R15",
    "name": "CF tube 25x23 mm 1 m, roll-wrapped",
    "qty": 1.0,
-   "spec": "CF tube 25x23 mm 1 m, roll-wrapped (T-077 p8 / D-226 fin ribs FIN-002 2 x 215.5 mm = 0.431 m; replaces the 14x12 rib use of R09, which stays for the 4 hub doubl",
+   "spec": "CF tube 25x23 mm 1 m, roll-wrapped (T-077 p8 / D-226 fin ribs FIN-002 2 x 215.5 mm = 0.431 m; replaces the 14x12 rib use of R09; T-123c 2026-12-04 correction: R",
    "unit_cost": 50.09,
    "total_cost": 50.09,
    "supplier_or_method": "Carbonwebshop tube, cut at Jacobs (+$25 ship EST)",
@@ -1151,29 +1151,29 @@
   },
   {
    "id": "S1",
-   "name": "Sorbothane 30 durometer sheet 0.25 in",
+   "name": "Solid silicone sheet rubber, Shore 30A, 1/4 in",
    "qty": 1.0,
-   "spec": "Sorbothane 30 durometer sheet 0.25 in (6.35 mm), 6 x 6 in or the smallest stock size, + 4 M2 nylon spacers 2 mm (T-115 / D-272 C, E: FC soft mount: 4 strips 4.0",
-   "unit_cost": 14.98,
-   "total_cost": 14.98,
+   "spec": "Solid silicone sheet rubber, Shore 30A, 1/4 in (6.35 mm) x 6 x 6 in, E-James 2830-1/4P (Zoro item G7934115) + 4 M2 nylon spacers 2 mm (D-274 / T-133: FC soft mo",
+   "unit_cost": 10.19,
+   "total_cost": 10.19,
    "supplier_or_method": "eBay (shipping from snippet; page 403)",
    "class": "purchased",
    "lead_time": "—",
    "reusable_after_crash": "no: FC isolation pads, 4 pads",
-   "replacement_cost": 14.98,
+   "replacement_cost": 10.19,
    "design_dependencies": "D-272, TP-10b",
    "readiness": "NEEDS-VALIDATION",
    "order": "later",
    "order_note": "Order 1b; price EST",
    "price_status": "unverified",
-   "ship_group": "eBay",
+   "ship_group": "Zoro",
    "subsystem": "avionics"
   }
  ],
  "scenarios": {
   "full_aircraft": {
    "note": "every BOM line, qty as BOM",
-   "total": 1416.24,
+   "total": 1411.45,
    "members": {
     "P01": 91.96,
     "P02": 9.4,
@@ -1231,15 +1231,15 @@
     "W10": 12.99,
     "W11": 8.58,
     "R16": 29.0,
-    "S1": 14.98
+    "S1": 10.19
    },
-   "tax": 145.16,
-   "shipping_est": 82.78,
-   "with_tax_ship": 1644.18
+   "tax": 144.67,
+   "shipping_est": 73.83,
+   "with_tax_ship": 1629.95
   },
   "mvp_tethered_hover": {
    "note": "airframe + propulsion + minimal power/avionics, 1 pack, no GPS/pitot (EST: not needed for tethered hover), no ground gear",
-   "total": 952.67,
+   "total": 947.88,
    "members": {
     "R01": 45.0,
     "R02": 27.46,
@@ -1279,12 +1279,12 @@
     "V07": 21.3,
     "M01": 27.98,
     "M02": 3.78,
-    "S1": 14.98,
+    "S1": 10.19,
     "W01": 54.99
    },
-   "tax": 97.65,
-   "shipping_est": 82.78,
-   "with_tax_ship": 1133.1
+   "tax": 97.16,
+   "shipping_est": 73.83,
+   "with_tax_ship": 1118.87
   },
   "shared_ground_gear": {
    "note": "charger, bags, meters, stand, test rigs, pad candidates",
@@ -1312,7 +1312,7 @@
   },
   "second_airframe_increment": {
    "note": "airframe + new props, splice wire, harness, linkage, FC pads; motors/ESC/FC/GPS/RX/servos/packs/radio/charger reused; whole-stock upper bound",
-   "total": 452.23,
+   "total": 447.44,
    "members": {
     "R01": 45.0,
     "R02": 27.46,
@@ -1341,11 +1341,11 @@
     "W10": 12.99,
     "W11": 8.58,
     "M02": 3.78,
-    "S1": 14.98
+    "S1": 10.19
    },
-   "tax": 46.35,
-   "shipping_est": 72.07,
-   "with_tax_ship": 570.65
+   "tax": 45.86,
+   "shipping_est": 63.12,
+   "with_tax_ship": 556.42
   },
   "order_1_bom_prices": {
    "note": "lines tagged Order 1 at BOM-A.csv prices (ORDER-1.csv lists V07 SparkFun $34.95, BOM now Amazon $21.30)",
@@ -1382,7 +1382,7 @@
   },
   "later_lines": {
    "note": "lines not in Order 1 (Order 1b Dec and after 29 Jan, SCHEDULE-A)",
-   "total": 591.49,
+   "total": 586.7,
    "members": {
     "W08": 1.99,
     "W09": 2.0,
@@ -1414,11 +1414,11 @@
     "T11": 33.69,
     "T12": 4.9,
     "R16": 29.0,
-    "S1": 14.98
+    "S1": 10.19
    },
-   "tax": 60.63,
-   "shipping_est": 61.36,
-   "with_tax_ship": 713.48
+   "tax": 60.14,
+   "shipping_est": 52.41,
+   "with_tax_ship": 699.25
   },
   "event_props": {
    "note": "one 4-pack, no BOM spare",

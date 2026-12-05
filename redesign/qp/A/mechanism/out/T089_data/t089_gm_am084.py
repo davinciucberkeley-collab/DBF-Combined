@@ -66,7 +66,7 @@ def run_group(args):
                     gm = 99.0; arg = None
                     for z in ZETAS:
                         for ts in TSCALES:
-                            L = FC.loop(modes, ax, z, tfull_scale=ts, kscale=ks, **FC.A_PARAM_D191[ax])
+                            L = FC.loop(modes, ax, z, tfull_scale=ts, kscale=ks, **FC.A_PARAM_D191_ORIG[ax])
                             if FC.maxre(L) >= -1e-6: g = 1.0
                             else: g = gm_scan(L)
                             if g < gm: gm = g; arg = (z, ts)

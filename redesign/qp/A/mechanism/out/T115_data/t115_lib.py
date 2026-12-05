@@ -116,7 +116,7 @@ def gm_node(F, node, base_I, fiso=None, ks_mult=1.0, ziso=0.1, zpad=None, res=No
     for ax in ('pit', 'rll', 'yaw'):
         c = L.axis_case(F, node, ax); I_fe = 1.0/c['inv_I']; I_t = L._cad[GM.AX_IAXIS[ax]]*GM.M_PRED/GM.M_BASIC + (I_fe-base_I[ax]); ks = I_fe/I_t*ks_mult; r = {}; lm = {}
         fr = fr0.get(ax) if isinstance(fr0, dict) else fr0     # stage 5: frot may be a dict {axis: Hz} (per-axis rotational mount frequency)
-        gs = (gscale or {}).get(ax, 1.0); r0 = dict(FC.RATE[ax]); prm = dict(FC.A_PARAM_D191[ax])
+        gs = (gscale or {}).get(ax, 1.0); r0 = dict(FC.RATE[ax]); prm = dict(getattr(FC, 'A_PARAM_GM', FC.A_PARAM_D191_ORIG)[ax])   # T-133 review m3: the D-191 record by default; T-133 scripts set FC.A_PARAM_GM to their filter set
         if gs != 1.0:
             FC.RATE[ax] = dict(r0, I=r0['I']*gs); prm = dict(prm, P=prm.get('P', r0['P'])*gs, D=prm.get('D', r0['D'])*gs)
         try:

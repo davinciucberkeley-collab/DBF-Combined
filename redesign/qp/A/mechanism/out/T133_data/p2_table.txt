@@ -1,0 +1,20 @@
+| candidate | cfg | sweep 1 / 0.5 % | window 0.5 % | worst case (0.5 %) | n > 30 | n > 25.5 | GM x1.0 pit/rll/yaw | GM x0.8 | GM x1.2 | min GM | pass (30 / 2.0) | 15 % margin |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| C1d D30 | fly [F14 F11 + rll FLTD 20] | geo zeta0.035 D30 s0.9 | 8.08 / 15.46 | 1.32 | nominal al6061 pad stiff hi 6025 rpm | 0 | 0 | 2.56/2.09/2.13 | 6.06/2.26/2.33 | 2.89/2.37/2.13 | 2.09 | YES | YES |
+| C1d D30 | fly [F14 F11 + rll FLTD 20] | geo zeta0.035 D30 s1.0 | 10.14 / 19.41 | 1.64 | nominal al6061 pad stiff hi 6025 rpm | 0 | 0 | 3.32/2.23/2.13 | 7.18/2.33/2.33 | 4.12/2.64/2.13 | 2.13 | YES | YES |
+| C1d D30 | fly [F14 F11 + rll FLTD 20] | geo zeta0.035 D30 s1.1 | 12.53 / 23.98 | 2.01 | nominal al6061 pad stiff hi 6025 rpm | 0 | 0 | 3.88/2.33/2.13 | 7.64/2.41/2.33 | 5.12/2.81/2.13 | 2.13 | YES | YES |
+| C1d D30 | fly [F14 F11 + rll FLTD 20] | geo zeta0.07 D30 s0.9 | 8.72 / 16.68 | 1.49 | nominal al6061 pad stiff hi 6025 rpm | 0 | 0 | 2.48/2.09/2.13 | 5.61/2.23/2.33 | 2.98/2.37/2.13 | 2.09 | YES | YES |
+| C1d D30 | fly [F14 F11 + rll FLTD 20] | geo zeta0.07 D30 s1.0 | 10.80 / 20.66 | 1.81 | nominal al6061 pad stiff hi 6025 rpm | 0 | 0 | 3.27/2.23/2.13 | 6.86/2.33/2.33 | 4.19/2.64/2.13 | 2.13 | YES | YES |
+| C1d D30 | fly [F14 F11 + rll FLTD 20] | geo zeta0.07 D30 s1.1 | 13.21 / 25.26 | 2.18 | nominal al6061 pad stiff hi 6025 rpm | 0 | 0 | 3.82/2.33/2.13 | 7.64/2.41/2.33 | 5.04/2.81/2.13 | 2.13 | YES | YES |
+| C1d D30 | fly [F14 F11 + rll FLTD 20] | geo zeta0.14 D30 s0.9 | 10.89 / 20.81 | 2.02 | nominal al6061 pad stiff hi 6025 rpm | 0 | 0 | 2.52/2.09/2.13 | 4.96/2.19/2.33 | 3.38/2.41/2.13 | 2.09 | YES | YES |
+| C1d D30 | fly [F14 F11 + rll FLTD 20] | geo zeta0.14 D30 s1.0 | 13.08 / 25.00 | 2.38 | nominal al6061 pad stiff hi 6025 rpm | 0 | 0 | 3.22/2.23/2.13 | 6.16/2.30/2.33 | 4.32/2.64/2.13 | 2.13 | YES | YES |
+| C1d D30 | fly [F14 F11 + rll FLTD 20] | geo zeta0.14 D30 s1.1 | 15.58 / 29.79 | 2.77 | nominal al6061 pad stiff hi 6025 rpm | 0 | 6 | 3.76/2.33/2.13 | 7.18/2.37/2.33 | 5.12/2.76/2.13 | 2.13 | YES | no |
+| C1d D30 | fwd [F14 F11 + rll FLTD 20] | geo zeta0.035 D30 s0.9 | 3.00 / 5.08 | 0.92 | nominal petg rigid+rot kd 10900 rpm | 0 | 0 | 2.94/2.26/2.41 | 7.88/2.44/2.16 | 2.89/2.52/2.41 | 2.16 | YES | YES |
+| C1d D30 | fwd [F14 F11 + rll FLTD 20] | geo zeta0.035 D30 s1.0 | 3.66 / 6.21 | 1.14 | nominal petg rigid+rot kd 10900 rpm | 0 | 0 | 3.70/2.41/2.41 | 7.88/2.56/2.16 | 4.00/2.81/2.41 | 2.16 | YES | YES |
+| C1d D30 | fwd [F14 F11 + rll FLTD 20] | geo zeta0.035 D30 s1.1 | 4.41 / 7.48 | 1.39 | nominal petg rigid+rot kd 10900 rpm | 0 | 0 | 4.25/2.52/2.41 | 8.00/2.64/2.16 | 4.81/2.98/2.41 | 2.16 | YES | YES |
+| C1d D30 | fwd [F14 F11 + rll FLTD 20] | geo zeta0.07 D30 s0.9 | 3.65 / 6.19 | 1.06 | nominal petg rigid+rot kd 10900 rpm | 0 | 0 | 2.85/2.26/2.41 | 7.88/2.44/2.16 | 2.89/2.52/2.41 | 2.16 | YES | YES |
+| C1d D30 | fwd [F14 F11 + rll FLTD 20] | geo zeta0.07 D30 s1.0 | 4.35 / 7.36 | 1.27 | nominal petg rigid+rot kd 10900 rpm | 0 | 0 | 3.59/2.41/2.41 | 7.88/2.56/2.16 | 4.00/2.81/2.41 | 2.16 | YES | YES |
+| C1d D30 | fwd [F14 F11 + rll FLTD 20] | geo zeta0.07 D30 s1.1 | 5.12 / 8.67 | 1.52 | nominal petg rigid+rot kd 10900 rpm | 0 | 0 | 4.19/2.52/2.41 | 8.00/2.64/2.16 | 4.74/2.98/2.41 | 2.16 | YES | YES |
+| C1d D30 | fwd [F14 F11 + rll FLTD 20] | geo zeta0.14 D30 s0.9 | 5.55 / 9.38 | 1.52 | nominal petg rigid+rot kd 10900 rpm | 0 | 0 | 2.76/2.23/2.41 | 7.18/2.41/2.16 | 3.13/2.56/2.41 | 2.16 | YES | YES |
+| C1d D30 | fwd [F14 F11 + rll FLTD 20] | geo zeta0.14 D30 s1.0 | 6.38 / 10.78 | 1.77 | nominal petg rigid+rot kd 10900 rpm | 0 | 0 | 3.48/2.41/2.41 | 8.00/2.52/2.16 | 4.00/2.81/2.41 | 2.16 | YES | YES |
+| C1d D30 | fwd [F14 F11 + rll FLTD 20] | geo zeta0.14 D30 s1.1 | 7.27 / 12.30 | 2.04 | nominal petg rigid+rot kd 10900 rpm | 0 | 0 | 4.06/2.52/2.41 | 8.00/2.60/2.16 | 4.74/2.98/2.41 | 2.16 | YES | YES |

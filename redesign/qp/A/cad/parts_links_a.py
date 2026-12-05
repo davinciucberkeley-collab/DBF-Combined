@@ -31,7 +31,7 @@ MAP = [
     ('AVN-002', 'buy', ['V03'], 'hard-mounted 75 mm off the wing centre, left side (y -75 mm, T-092 / D-239)'), ('AVN-003', 'buy', ['V02'], ''), ('AVN-004', 'buy', ['V04'], ''),
     ('AVN-005', 'buy', ['V05'], ''), ('AVN-006', 'buy', ['V05'], 'pitot probe comes in the V05 airspeed kit'),
     ('AVN-009-T', 'buy', ['V05'], 'cut from the 2 / 4 mm tubing in the V05 kit (D-208)'), ('AVN-009-S', 'buy', ['V05'], 'cut from the 2 / 4 mm tubing in the V05 kit (D-208)'),
-    ('AVN-007', 'buy', ['S1'], 'Sorbothane 30 duro 0.25 in sheet, cut into four 4 mm square strips x 6.35 mm, mounted inclined 35.26 deg (T-115 / D-272 C, E); the old foam-tape hard mount is A_FC_SOFT=0'),
+    ('AVN-007', 'buy', ['S1'], 'Solid silicone Shore 30A 0.25 in sheet (Zoro E-James 2830-1/4P; D-274, was Sorbothane 30), cut into four 2.87 mm square strips x 6.35 mm, mounted inclined 35.26 deg (T-115 / D-272 C, E); the old foam-tape hard mount is A_FC_SOFT=0'),
     ('AVN-011', 'make', ['T2'], 'FC carrier cut from the 0.5 mm T2 CF sheet: plate, four cap arms and four web strips (T-115 / D-272 D, E)'), ('AVN-012', 'buy', ['S1'], 'M2 nylon spacers 2 mm (T-115)'),
     ('AVN-013', 'make', ['R03'], 'eight printed PETG pad wedges (T-115 / D-272 E)'),
     ('AVN-010', 'make', ['R03'], 'printed PETG bosses and pads (T-073 R2, T-077 p5)'), ('AVN-008', 'make', ['R03'], 'printed PETG; includes the FC annex over y -26.5 to -99 mm (T-092 / D-239)'),

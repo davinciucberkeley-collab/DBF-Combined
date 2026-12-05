@@ -105,3 +105,71 @@ Plain conclusion: silicone and EPDM/CR families sit at roughly 0.07-0.28 per the
 - Zoro silicone sheet 40A 1/4 x 6 x 6 in, $15.39 (zoro.com, item G2416296); 20A 1/4 x 12 x 12 in, about $110.99; 20A 1/8 x 24 x 12 in, $76.39 (zoro.com, RS-S20-38); 30A 1/4 in, $205.99. Used only to show price range; re-read before any order.
 - Smooth-On comparison pages (100 % modulus 8 psi for Ecoflex 00-20): snippet text, but the Smooth-On technical data bullet is seen in the search summary, not on an opened page.
 - PMC2840407 (Sylgard 527 G', G'' figures), OSTI 1365535 PDF (unreadable), DTIC ADA183520 (EPDM), DTIC ADA248757 (NAVSWC neoprene-NR DMA), Rogers PORON datasheet search summary (electrical dissipation factor 0.04-0.05).
+
+## Round 2: plain silicone sheet (2026-12-05)
+
+Status: complete for the scout pass (no option picked; see the round 2 result summary and candidate table below).
+
+Scope change: damping is no longer a constraint. Needed: a purchasable SOLID silicone rubber sheet (not foam, not sponge), 1/4 in (6.35 mm) thick (6 mm acceptable), Shore A 20 preferred, 30 acceptable, 40 last resort, smallest sheet (about 1 cm2 used), adhesive-backed usable (flag it).
+
+Budget rule (decided by the conductor): S1 (eBay Sorbothane, `redesign/qp/A/BOM-A.csv`) is $25.47 delivered (14.98 x 1.1025 = 16.52 goods+tax, + eBay $8.95). Replacement cap = $27.82 delivered = 1.1025 x price + shipping.
+Ship groups in `redesign/qp/A/bom_a.py` (SHIP dict, line 15): Amazon $0.00, Zoro $5.99, RMRC $0.00, RDQ $10.71, Wiremasters $10.71, Local $0.00, eBay $8.95, plus Prusa, SparkFun, Alcobra, Wicks, USComposites, Carbonwebshop, TMotor. No free-shipping threshold is recorded in bom_a.py for any group (checked 2026-12-05).
+- Existing group (Amazon, Zoro, RMRC, RDQ, Wiremasters, Local): price cap = 27.82 / 1.1025 = $25.23 (shipping already counted once in the BOM).
+- New group with $0 shipping: $25.23. New group with $8.95 shipping: (27.82 - 8.95) / 1.1025 = $17.12. New group with $10.71 shipping: (27.82 - 10.71) / 1.1025 = $15.52.
+
+### Round 2 result (summary)
+- Best fit found: Zoro, E-James 2830-1/4P, 1/4 in x 6 x 6 in, Shore 30 (title), $10.19 (snippet, page 403). Delivered in the existing Zoro group: $10.19 x 1.1025 = $11.23 (within the $25.23 price cap). Not opened: adhesive, stock and solid/foam are not confirmed.
+- No 1/4 in, Shore 20 solid silicone sheet at 6 x 6 in was found at any vendor. The only 1/4 in 20A sheet found is Zoro Select 12 x 12 in at $110.99 (round 1 snippet), which fails cost.
+- 40A is available at 1/4 in x 6 x 6 in (Zoro, $15.39 snippet, $16.97 delivered), the last-resort option.
+- Amazon, Grainger, Rubber-Cal, Rubber Sheet Warehouse and eBay: no qualifying listing found (blocked or no results). McMaster-Carr: no listings rendered; the filter panel has no 1/4 in thickness option.
+
+Verdict is left to the conductor. Candidate table and sources below.
+
+### Round 2 candidates (all checked 2026-12-05; no orders, sign-ups or carts)
+
+Columns: product (vendor, part no.) | URL, opened or snippet | thickness | Shore A | size | solid/foam | adhesive | colour | price | delivered by rule (price x 1.1025 + shipping if the group is new) | stock | unknowns.
+
+| # | Product (vendor, part no.) | URL, date, opened? | Thickness | Shore A | Size | Solid/foam | Adhesive | Colour | Price | Delivered (rule) | Stock | Unknown |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| A | Sheet Rubber, 1/4 x 6 x 6 in, Silicone 30, E-James 2830-1/4P (Zoro, item G7934115) | https://www.zoro.com/e-james-sheet-rubber-14-6-x-6-silicone-30-2830-14p-2830-14p/i/G7934115/ NOT opened (HTTP 403). Snippet 2026-12-05. Also https://www.zoro.com/i/G7934115 (403) | 1/4 in (6.35 mm), per title | 30 (title) | 6 x 6 in | solid sheet rubber (title; not confirmed on a page) | not stated | Red/Orange | $10.19 each (snippet, unverified) | Zoro group already in BOM ($5.99 counted once). $10.19 x 1.1025 = $11.23, no shipping added. Price cap $25.23: PASS (price headroom $15.04) | not shown in snippet | Adhesive, stock, hardness test data. Snippet: tensile 550 psi, temp -60 to 350 F |
+| B | Silicone Rubber Sheet No Adhesive, 40A, 1/4 T x 6 W x 6 L, Zoro Select RS-S40-222 (G2416296) | https://www.zoro.com/zoro-select-silicone-rubber-sheet-no-adhesive-40a-14t-x-6w-x-6l-bulk-rs-s40-222/i/G2416296/ NOT opened (403). Snippet | 1/4 in | 40 (title) | 6 x 6 in | solid (title: no adhesive, sheet) | No (title) | red (round 1 snippet) | $15.39 each (snippet, unverified) | Zoro group: $15.39 x 1.1025 = $16.97. PASS | not shown | Stock. Last-resort hardness |
+| C | Silicone Rubber Sheet, Zoro Select, 40A, with adhesive (G2416287, RS-S40-229) | https://www.zoro.com/zoro-select-silicone-rubber-sheet-w-adhesive-40a-14t-x-6w-x-6l-bulk-rs-s40-229/i/G2416287 listed in search, NOT opened | 1/4 in (per URL slug) | 40 | 6 x 6 in | — | Yes (PSA, per title) | — | — (no price in snippet) | — | — | Price, stock. PSA-backed option, flagged |
+| D | Rubber, Silicone, 1/4 in x 24 x 12, 30A, Zoro Select RS-S30-22 (G0499676) | https://www.zoro.com/zoro-select-rubber-silicone-14thick-24x12-30a-bulk-rs-s30-22/i/G0499676/ NOT opened (403). Snippet | 1/4 in | 30 | 24 x 12 in | solid (title) | — | red | $104.99 (snippet, unverified) | $104.99 x 1.1025 = $115.76. FAIL (cost) | — | Larger than needed |
+| E | Rubber, Silicone, 1/4 in x 36 x 12 in, 30A, Zoro Select (G6260764) and 1/4 x 12 x 36 in 30A at $144.99 (snippet) | search snippet only | 1/4 in | 30 | 12 x 36 in | solid (title) | — | red | $144.99 (snippet, unverified) | $144.99 x 1.1025 = $159.85. FAIL (cost) | — | — |
+| F | E-James 2830 1/4 in x 6 in x 4 ft roll, 30A, plain backing (Walmart 489916153) | search snippet 2026-12-05; Walmart page is a bot check, NOT opened | 0.25 in | 30 | 6 in x 4 ft roll | solid (roll, snippet) | Plain (snippet) | red | $81.27 (snippet; out of stock per snippet) | FAIL (cost, stock, roll form) | out of stock (snippet) | Not a 6 x 6 sheet |
+| G | Silicone Rubber Pad 6 x 6 x 1/4 in, Jets Inc (SKU 0304-2906064, UPC 028841195952) | https://jetsinc.com/bench-and-accessories/silicone-rubber-pad-6-x-6-square-1-4-thick-high-temperature-insulation-mat/ OPENED 2026-12-05 | 1/4 in (6.3 mm) per page | 60 per page ("Durometer is 60"; Shore A not stated) | 6 x 6 in (page depth field "1.00 in" conflicts with 1/4 in thickness) | solid (page) | not stated | not stated | $12.75 "Now" (opened) | Page headline "Free Shipping"; no fee stated. If $0 and a new group: $12.75 x 1.1025 = $14.06. Cost passes | not stated | FAILS stiffness: 60, about 2x harder than 30 (EST). Reject unless hardness is waived |
+| H | Silicone commercial grade 60A translucent, Rubber-Cal 1/4 x 6 x 6 in (Home Depot 304275042; Zoro G3212152) | https://www.homedepot.com/p/Rubber-Cal-Silicone-1-4-in-x-6-in-x-6-in-Translucent-Commercial-Grade-60A-Rubber-Sheet-20-119-0250-06-006/304275042 NOT opened (403). Snippet | 1/4 in | 60 | 6 x 6 in | solid (snippet) | — | translucent | $13.24 (Home Depot, snippet, unverified) | $13.24 x 1.1025 = $14.60 (new group, $0 shipping). FAIL (hardness 60) | — | — |
+| I | Silicone sheet 1/4 in x 12 x 12 in, 50A, Zoro G3215144 (Rubber-Cal) $19.99; 40A 12 x 12 in G3310203 $41.05 | search snippets only | 1/4 in | 50 / 40 | 12 x 12 in | solid (title) | no backing (title, 50A) | white | $19.99 (50A, snippet); $41.05 (40A, snippet) | 50A: $19.99 x 1.1025 = $22.04 (Zoro group): under cap but 50A. 40A: $41.05 x 1.1025 = $45.26. FAIL (cost) | — | Stock |
+| J | 1/4 in, 20A, Zoro Select 12 x 12 in (RS-S20-35) | round 1 search snippet (2026-12-05); NOT opened | 1/4 in (per round 1 snippet) | 20 | 12 x 12 in | solid (not stated) | — | — | $110.99 (round 1 snippet) | $110.99 x 1.1025 = $122.36. FAIL (cost, about 4x cap; size) | — | Only 1/4 in 20A sheet found in any source |
+| K | 20A sheets at other thicknesses, Zoro Select: 1/16 in 24 x 12 (BULK-RS-S20-37) $59.35; 1/8 in 24 x 12 (RS-S20-38) $76.39; 3/16 in 12 x 12 (RS-S20-34) $132.99 (snippets, 24x12 unless stated) | search snippets only | 1/16, 1/8, 3/16 in | 20 | 12 or 24 x 12 in | solid (title) | no (title) | — | $59.35 / $76.39 / $132.99 (snippets) | All FAIL cost and thickness | — | Thickness wrong |
+| L | Sheet Rubber, 3/16 x 6 x 6 in, Silicone 40, E-James 2840-3/16P (Zoro G7933038) | search snippet | 3/16 in (4.76 mm) | 40 | 6 x 6 in | solid (title) | — | — | $7.49 (snippet) | $7.49 x 1.1025 = $8.26. FAIL thickness (4.76 mm vs 6 mm) | — | — |
+| M | Sheet Rubber, 1/32 x 6 x 6 in, Silicone 30, 2830-1/32P (Zoro G7934133) | search snippet | 1/32 in | 30 | 6 x 6 in | solid | — | — | $1.39 (snippet) | FAIL thickness | — | Shown only to mark it is not the 1/4 in part |
+
+### Vendor status (checked 2026-12-05)
+- McMaster-Carr: https://www.mcmaster.com/products/silicone-sheets/ and https://www.mcmaster.com/silicone-rubber-film opened: no listings rendered (filter panel and category counts only). Filter panel on the silicone sheets page: thickness options run from 0.001 in to 5/64 in (no 1/4 in option); Shore A 10A, 20A, 30A, 35A, 40A, 50A through 90A; backing Adhesive or Plain; width includes 6 in and 12 in. Category counts: High-Purity 16, Extreme-Temperature 39, Flame-Retardant 6. Part numbers and prices for 1/4 in silicone sheets: NOT FOUND. Filter URLs /thickness~1-4/ and /durometer~20a/ returned empty content. A search snippet (not opened) mentions 1/4 in cream silicone sheets at 40A on McMaster.
+- Zoro (zoro.com): all product pages returned HTTP 403 to WebFetch. All Zoro figures above are search snippets, not evidence.
+- Amazon: search page HTTP 503 (not reached). Two searches found no Amazon silicone sheet listing for 1/4 in 20A. NOT FOUND (no ASIN, no price).
+- Grainger: category page returned an error page; search returned only Zoro listings. NOT FOUND.
+- Rubber-Cal (rubber-cal.com): connection refused. Rubber-Cal sheets appear only through Zoro and Home Depot snippets (50A, 60A). NOT FOUND for 20A or 30A at 1/4 in.
+- Rubber Sheet Warehouse: no listing found in search (all results Zoro). NOT FOUND.
+- eBay: item pages HTTP 403. Snippets show 1/8 in 60A pads only. NOT FOUND for 1/4 in 20A or 30A (eBay page not opened).
+- Walmart and Home Depot: bot check or 403; snippet only (rows F, H).
+
+### Budget check (rule as decided)
+- S1 today: $14.98 x 1.1025 + $8.95 = $25.47. Cap for replacement: $27.82.
+- Existing Zoro group ($5.99 already in BOM): price cap $25.23. Row A: $10.19 x 1.1025 = $11.23.
+- New group with $0 shipping: cap $25.23. Row G (if free shipping): $14.06 (passes on cost; 60A fails).
+- New group with $8.95 shipping: price cap $17.12. Row A still passes at that shipping: $11.23 + $8.95 = $20.18.
+- Observation (not a decision): S1 is the only eBay line. If S1 moves to Zoro, the eBay group ($8.95) also leaves the BOM, which the rule does not count. Row A would then save $25.47 - $11.23 = $14.24 in total. The conductor decides whether to count this.
+
+### Sources opened in this run (2026-12-05)
+- https://www.mcmaster.com/products/silicone-sheets/ : opened; filter panel only, no listings.
+- https://www.mcmaster.com/silicone-rubber-film : opened; category counts only, no listings.
+- https://www.mcmaster.com/products/silicone-sheets/thickness~1-4/ : opened; empty content.
+- https://www.mcmaster.com/products/silicone-sheets/durometer~20a/ : opened; empty content.
+- https://jetsinc.com/bench-and-accessories/silicone-rubber-pad-6-x-6-square-1-4-thick-high-temperature-insulation-mat/ : opened; row G (60, $12.75).
+- Blocked (HTTP 403 or error, not opened): https://www.zoro.com/i/G7934115 and the Zoro slug URLs for G7934115, G0499676, G2416296; https://www.carolina.com/ssftc-components/rubber-synthetic-sheet-6-x-6-pack-of-20/516339.pr ; https://www.homedepot.com/p/Rubber-Cal-Silicone-1-4-in-x-6-in-x-6-in-Translucent-Commercial-Grade-60A-Rubber-Sheet-20-119-0250-06-006/304275042 ; https://www.ebay.com/itm/201212827921 ; https://www.grainger.com/category/rubber-and-plastic-sheets-and-strips/rubber-sheets/silicone-rubber-sheets (error page) .
+- Blocked (bot check, not opened): https://www.walmart.com/ip/756045052 and https://www.walmart.com/ip/489916153 .
+- Blocked (503 or refused): https://www.amazon.com/s?k=silicone+rubber+sheet+1%2F4+inch+20A ; https://www.rubber-cal.com/ .
+- Search results only (titles and snippets, not opened): the Zoro, Home Depot, Walmart and eBay URLs named in the table rows above.
+- Repo files read: `redesign/qp/A/BOM-A.csv` (row S1; ship-group column), `redesign/qp/A/bom_a.py` (SHIP dict line 15; ship() line 24). No free-shipping threshold is recorded for any group.

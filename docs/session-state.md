@@ -12,6 +12,14 @@ the ledger and the spec are.
 7. This file. 8. Active task + unfinished deps. 9. Compare plan vs requirements (`python -I tools/ledger_audit.py`).
 10. Note any lost/changed instruction under "Reconciliation" below. 11. Resume "Next action".
 
+## CHECKPOINT — 2026-12-05 (T-133 vibration fix D-274 verified; AM-114 in force; supersedes the checkpoints below)
+- AM-113 (start the fix) and AM-114 (Dillon away up to 9 h from about 2026-12-05 02:00: design decisions stay with the conductor; purchases, merges, pushes, film re-render and sim rounds still wait for him).
+- T-133 VERIFIED COMPLETE: D-274 = four silicone 30A pads cut 3.6 mm and trimmed to 29.3-35.8 Hz (TP-10b 7b), INS_HNTC2 fixed notch 120 / 40 / 30, Q_A_RAT_RLL_FLTD 20. run_all 0 FAIL (VIB-FC 29.79 vs 30, GM 2.06 vs 2.0, thin); 3-D gates PASS; BOM $1,983.42 (margin $16.58). Evidence: redesign/qp/A/mechanism/out/T133_report.md, T133_review.md, T133_review2.md.
+- Also done: T-123d stale build-step strings fixed at source; STEP README at D-272; MANUFACTURING-STRATEGY.md re-based (reserve $365.05); refresh.py stamp write retries on Errno 22.
+- Stale on purpose: film (needs Dillon's go; on-screen text now correct at source), sims / replays (landing round not affected by D-274; manual).
+- Waiting on Dillon: DaVinci CAD Language reference (T-124); film re-render go; hangar push + PR and who sends Tristan the 8 questions (T-126); M6 bank limit / AIRSPEED_MIN; cleanup CHECK items; Order 1 $930.71; push of redesign/v1 (403 for the session account).
+- Next action: T-126 local re-import into ../dbf-hangar on a new local branch (no push); README status rows; T-131 final audits with fresh reviewers; classify every R-DEC row; final six-part report (AM-111).
+
 ## CHECKPOINT — 2026-12-04 (AM-111 December 2 execution plan started; supersedes the checkpoints below)
 - Program: AM-111 (full text in spec-amendments.md; read it after any compaction). Objectives R-DEC-01..13, tasks T-117..T-132, plan phase 10. Deadline for major deliverables 2026-12-16.
 - Rules: no merge to main, no orders, no fabrication, hangar is Tristan's (data-only on our PR branch), Explorer kept until its replacement is verified.

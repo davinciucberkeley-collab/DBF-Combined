@@ -85,7 +85,7 @@ STEPS = [
     ('D0', 'THREAD: each servo 3-wire lead is fed from the servo pocket along its foam groove (3 mm under the skin, aft of the spar) to the slit at x 64 mm (right lead |y| 24 mm, left lead y -80 mm, T-092 / D-239) with a fish wire; the free end stays out of the slit for the FC pads', [], None, 0, 0),
     ('E2', 'R2 bosses and pads on the skin (the four FC posts carry no nuts now: the thin nuts sit under the FC carrier, T-115 / D-272; no plate, T-073 R2)', ['AVN-010'], (0, 0, -1), 20, 5),
     ('E3', 'ESC on its bosses and pads (F17 split: one board per step)', ['PRP-003'], (0, 0, -1), 30, 5),
-    ('E3e', 'FC soft mount (T-115 / D-272 E): printed wedges on the four posts, the four inclined Sorbothane pads on the wedges, the carrier (nuts seated under its plate, wedges bonded under its arm tips) on the pads, the spacers and the FC', ['AVN-013', 'AVN-007', 'HWC-003', 'AVN-011', 'AVN-012', 'AVN-002'], (0, 0, -1), 30, 5),
+    ('E3e', 'FC soft mount (T-115 / D-272 E): printed wedges on the four posts, the four inclined silicone 30A pads (D-274) on the wedges, the carrier (nuts seated under its plate, wedges bonded under its arm tips) on the pads, the spacers and the FC', ['AVN-013', 'AVN-007', 'HWC-003', 'AVN-011', 'AVN-012', 'AVN-002'], (0, 0, -1), 30, 5),
     ('E3f', 'RX and GPS on their bosses and pads', ['AVN-003', 'AVN-004'], (0, 0, -1), 30, 5),
     ('E3g', 'Airspeed board into its pocket in the left wing tip (seated dry: lifted again for the pitot lines in E3d)', ['AVN-005'], (0, 0, -1), 30, 5),
     ('E3a', 'Four M2 x 25 screws down through the FC stack into the nuts', ['HWC-001'], (0, 0, -1), 20, 5),

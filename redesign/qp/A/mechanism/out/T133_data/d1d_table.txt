@@ -1,0 +1,20 @@
+| candidate | cfg | sweep 1 / 0.5 % | window 0.5 % | worst case (0.5 %) | n > 30 | n > 25.5 | GM x1.0 pit/rll/yaw | GM x0.8 | GM x1.2 | min GM | pass (30 / 2.0) | 15 % margin |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| C1d D1 | fly [F2 notch 120/80/30] | geo zeta0.035 D1 s0.9 | 8.08 / 15.47 | 1.32 | nominal al6061 pad stiff hi 6025 rpm | 0 | 0 | 2.76/1.91/2.09 | 3.82/2.41/2.30 | 3.88/2.03/2.09 | 1.91 | no | no |
+| C1d D1 | fly [F2 notch 120/80/30] | geo zeta0.035 D1 s1.0 | 10.15 / 19.41 | 1.64 | nominal al6061 pad stiff hi 6025 rpm | 0 | 0 | 3.59/2.03/2.09 | 4.52/2.48/2.30 | 5.44/2.23/2.09 | 2.03 | YES | YES |
+| C1d D1 | fly [F2 notch 120/80/30] | geo zeta0.035 D1 s1.1 | 12.54 / 23.98 | 2.01 | nominal al6061 pad stiff hi 6025 rpm | 0 | 0 | 4.12/2.13/2.09 | 5.04/2.56/2.30 | 6.55/2.41/2.09 | 2.09 | YES | YES |
+| C1d D1 | fly [F2 notch 120/80/30] | geo zeta0.07 D1 s0.9 | 8.72 / 16.68 | 1.49 | nominal al6061 pad stiff hi 6025 rpm | 0 | 0 | 2.76/1.91/2.09 | 3.65/2.37/2.30 | 4.00/2.03/2.09 | 1.91 | no | no |
+| C1d D1 | fly [F2 notch 120/80/30] | geo zeta0.07 D1 s1.0 | 10.80 / 20.66 | 1.81 | nominal al6061 pad stiff hi 6025 rpm | 0 | 0 | 3.54/2.03/2.09 | 4.32/2.48/2.30 | 5.44/2.23/2.09 | 2.03 | YES | YES |
+| C1d D1 | fly [F2 notch 120/80/30] | geo zeta0.07 D1 s1.1 | 13.21 / 25.27 | 2.18 | nominal al6061 pad stiff hi 6025 rpm | 0 | 0 | 4.06/2.13/2.09 | 4.89/2.56/2.30 | 6.55/2.41/2.09 | 2.09 | YES | YES |
+| C1d D1 | fly [F2 notch 120/80/30] | geo zeta0.14 D1 s0.9 | 10.89 / 20.81 | 2.02 | nominal al6061 pad stiff hi 6025 rpm | 0 | 0 | 2.81/1.88/2.09 | 3.43/2.33/2.30 | 4.59/2.06/2.09 | 1.88 | no | no |
+| C1d D1 | fly [F2 notch 120/80/30] | geo zeta0.14 D1 s1.0 | 13.09 / 25.00 | 2.38 | nominal al6061 pad stiff hi 6025 rpm | 0 | 0 | 3.48/2.03/2.09 | 4.12/2.44/2.30 | 5.70/2.26/2.09 | 2.03 | YES | YES |
+| C1d D1 | fly [F2 notch 120/80/30] | geo zeta0.14 D1 s1.1 | 15.59 / 29.79 | 2.77 | nominal al6061 pad stiff hi 6025 rpm | 0 | 6 | 4.00/2.13/2.09 | 4.74/2.52/2.30 | 6.75/2.41/2.09 | 2.09 | YES | no |
+| C1d D1 | fwd [F2 notch 120/80/30] | geo zeta0.035 D1 s0.9 | 3.00 / 5.09 | 0.92 | nominal petg rigid+rot kd 10900 rpm | 0 | 0 | 2.85/2.06/2.37 | 4.74/2.64/2.16 | 3.54/2.16/2.41 | 2.06 | YES | YES |
+| C1d D1 | fwd [F2 notch 120/80/30] | geo zeta0.035 D1 s1.0 | 3.67 / 6.22 | 1.14 | nominal petg rigid+rot kd 10900 rpm | 0 | 0 | 3.65/2.19/2.37 | 5.53/2.72/2.16 | 4.89/2.41/2.41 | 2.16 | YES | YES |
+| C1d D1 | fwd [F2 notch 120/80/30] | geo zeta0.035 D1 s1.1 | 4.42 / 7.49 | 1.39 | nominal petg rigid+rot kd 10900 rpm | 0 | 0 | 4.19/2.30/2.37 | 6.16/2.81/2.16 | 5.88/2.56/2.41 | 2.16 | YES | YES |
+| C1d D1 | fwd [F2 notch 120/80/30] | geo zeta0.07 D1 s0.9 | 3.66 / 6.20 | 1.06 | nominal petg rigid+rot kd 10900 rpm | 0 | 0 | 2.81/2.06/2.37 | 4.45/2.60/2.16 | 3.65/2.16/2.41 | 2.06 | YES | YES |
+| C1d D1 | fwd [F2 notch 120/80/30] | geo zeta0.07 D1 s1.0 | 4.35 / 7.37 | 1.27 | nominal petg rigid+rot kd 10900 rpm | 0 | 0 | 3.59/2.19/2.37 | 5.36/2.72/2.16 | 4.89/2.41/2.41 | 2.16 | YES | YES |
+| C1d D1 | fwd [F2 notch 120/80/30] | geo zeta0.07 D1 s1.1 | 5.12 / 8.68 | 1.52 | nominal petg rigid+rot kd 10900 rpm | 0 | 0 | 4.12/2.30/2.37 | 5.97/2.81/2.16 | 5.88/2.56/2.41 | 2.16 | YES | YES |
+| C1d D1 | fwd [F2 notch 120/80/30] | geo zeta0.14 D1 s0.9 | 5.56 / 9.39 | 1.53 | nominal petg rigid+rot kd 10900 rpm | 0 | 0 | 2.85/2.03/2.37 | 4.12/2.56/2.16 | 4.00/2.19/2.41 | 2.03 | YES | YES |
+| C1d D1 | fwd [F2 notch 120/80/30] | geo zeta0.14 D1 s1.0 | 6.38 / 10.79 | 1.77 | nominal petg rigid+rot kd 10900 rpm | 0 | 0 | 3.54/2.19/2.37 | 5.04/2.68/2.16 | 5.04/2.41/2.41 | 2.16 | YES | YES |
+| C1d D1 | fwd [F2 notch 120/80/30] | geo zeta0.14 D1 s1.1 | 7.28 / 12.31 | 2.04 | nominal petg rigid+rot kd 10900 rpm | 0 | 0 | 4.12/2.30/2.37 | 5.70/2.76/2.16 | 5.88/2.56/2.41 | 2.16 | YES | YES |

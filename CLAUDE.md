@@ -31,13 +31,12 @@
 (the ZOHD Altus lifeboat is withdrawn; D-218 reversed).** Concept A failed its mass gate (T-067/T-070) and
 its O4 resize (D-217). Re-sit (AM-009, D-219): concept A continues as **O4b** (9x4.5 props, Kakute
 H743-Wing FC (Lua spin cap dropped, D-256), 4S 2,800 mAh pack, glass wing skin, mass recovery; predicted 1.934 kg EST at D-272 (flying limit 1.971 kg, CL-A-WINDOW-MASS; mass is not a gate, AM-103 / D-273) with SunnySky X2216
-880KV motors (D-227), arms 10x8, FC on Sorbothane 30 duro strips (D-272 E2), 2-ply glass elevons (D-271), DuBro 2-56 pushrods (D-269);
-proof chain: 1 claim FAILS (run_all 2026-12-04): CL-A-VIB-FC, FC vibration 66.3 vs 30 m/s2 with the pack at the flying aft stop and 32.5 at the
-forward stop (T-123a, `redesign/qp/A/mechanism/out/T123_vib_flying.md`; the D-272 pass 29.56 had the pack 8 mm forward of its real stop);
-A-P4 (aft pack for pitch use and landing) and A-P10 (b) conflict, design fix open (T-133); other margins are thin and rest on EST values:
+880KV motors (D-227), arms 10x8, FC on four silicone 30A pads cut and trimmed to a 29.3-35.8 Hz bench band plus a fixed 120 Hz gyro notch and roll D filter 20 Hz (D-274, T-133), 2-ply glass elevons (D-271), DuBro 2-56 pushrods (D-269);
+proof chain: 0 claims fail (run_all 2026-12-05) on EST inputs; the FC vibration fix D-274 passes all 72 cases at both pack stops only by thin margins (worst 29.79 vs 30 m/s2, typical 20.66; gain margin 2.06 vs 2.0)
+and is gated by bench test TP-10b 7b (pad stiffness and damping are EST); other margins are thin and rest on EST values:
 landing stroke 19.96 of 20 mm at the flying CG (fails at the forward pack stop: fly only with the pack at the 29 mm aft stop, CG about
-27.8 mm, forward flying limit about 26 mm EST), 1.3 Vs 17.99 vs 18 m/s, gain margin 2.16 vs 2.0, cruise 218 s vs 201.6 s, schedule slack +2 d; 3-D gates PASS at D-272 (77 steps, 134 parts);
-BOM $1,997.65 of $2,000 (margin $2.35, 18 unverified lines; one aircraft leaves $350.82 reserve, two airframes do not fit:
+27.8 mm, forward flying limit about 26 mm EST), 1.3 Vs 17.99 vs 18 m/s, cruise 218 s vs 201.6 s, schedule slack +2 d; 3-D gates PASS at D-272 (77 steps, 134 parts);
+BOM $1,983.42 of $2,000 (margin $16.58, 18 unverified lines; one aircraft leaves $365.05 reserve, two airframes do not fit:
 `redesign/qp/A/MANUFACTURING-STRATEGY.md`); Order 1 $930.71 awaiting approval (T-093); no fabrication before Jacobs reopens (AM-037),
 go/no-go Fri 2027-01-29 (D-248). Current audit: `docs/audits/2026-12-04-engineering-audit.md`. Active program: AM-111 (R-DEC rows, T-117+).
 

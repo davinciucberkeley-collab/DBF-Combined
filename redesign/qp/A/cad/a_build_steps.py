@@ -705,15 +705,15 @@ step(id='E3', title='ESC on its bosses',
      callouts=[('PRP-003', 'ESC 4-in-1, 20.0 g')])
 
 step(id='E3e', title='FC on its soft mount',
-     line='Bond the printed wedges on the four posts, the four inclined Sorbothane pads on them, then the carrier (nuts under its plate, wedges under its arm tips), the 2 mm spacers and the FC, arrow aft.',
+     line='Bond the printed wedges on the four posts, the four inclined silicone 30A pads on them (D-274), then the carrier (nuts under its plate, wedges under its arm tips), the 2 mm spacers and the FC, arrow aft.',
      tools='CA (foam-safe), tweezers, 0.1 g scale, 35 deg gauge block',
      check='FC on the carrier on 4 inclined pads (T-115 / D-272 E: pad axis 35.26 deg above horizontal toward the pad centre, 6.35 mm long, 4.0 mm square); FC 28 g (vendor, with USB extender); arrow aft',
      min=15,
      need=['Kakute H743-Wing (V03, $129.01)'],
      make=['Flash and set up in the Electronics Lab first: firmware, parameters (Q_TAILSIT etc.). Parameter file `qp/A/A.param`. Not covered here: `-`.'],
-     fit=['Bond the lower wedges on the posts, set each 4.0 x 4.0 x 6.35 mm Sorbothane strip on its wedge face, lower the carrier (its upper wedges bonded under the arm tips) onto the strips, stack spacers and FC (FC y -97.5 to -52.5 mm, D-239); the screws follow in E3a.'],
+     fit=['Bond the lower wedges on the posts, set each silicone 30A strip (D-274; 6.35 mm thick, section 2.87 x 2.87 mm drawn, EST: the sheet stiffness is not known until it is measured, so cut the four strips 3.6 mm square first and trim them equally until the TP-10b step 7b bench check reads 29.3-35.8 Hz) on its wedge face, lower the carrier (its upper wedges bonded under the arm tips) onto the strips, stack spacers and FC (FC y -97.5 to -52.5 mm, D-239); the screws follow in E3a.'],
      checks=['Arrow on the FC points aft (AHRS_ORIENTATION 0, CAD note).'],
-     callouts=[('AVN-002', 'FC Kakute H743-Wing, arrow aft'), ('AVN-007', 'Sorbothane 30 pads x4, inclined'), ('AVN-011', 'Carrier, 0.5 mm CF T-arms'), ('AVN-013', 'Wedges x8, printed PETG'), ('AVN-012', 'Spacers x4, 2 mm'), ('HWC-003', 'M2 thin nuts under the carrier plate')])
+     callouts=[('AVN-002', 'FC Kakute H743-Wing, arrow aft'), ('AVN-007', 'Silicone 30A pads x4, inclined'), ('AVN-011', 'Carrier, 0.5 mm CF T-arms'), ('AVN-013', 'Wedges x8, printed PETG'), ('AVN-012', 'Spacers x4, 2 mm'), ('HWC-003', 'M2 thin nuts under the carrier plate')])
 
 step(id='E3f', title='RX and GPS',
      line='Set the RX and the GPS on their bosses and pads (GPS y +27.5 to +52.5 mm, RX y -52.5 to -39.5 mm).',
