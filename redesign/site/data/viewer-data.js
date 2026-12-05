@@ -2,7 +2,7 @@
 window.VIEWER_DATA = {
  "schema": "dbf-viewer/1",
  "dataset": "concept-a",
- "generated": "2026-12-05 13:54 UTC",
+ "generated": "2026-12-05 14:56 UTC",
  "sources": {
   "glb": "redesign/.refresh_work/glb",
   "interfaces": "redesign/.refresh_work/merge/interfaces.json",
@@ -14,9 +14,9 @@ window.VIEWER_DATA = {
  },
  "glb": {
   "file": "assembly.glb",
-  "bytes": 12523628,
+  "bytes": 12479972,
   "js_parts": 2,
-  "sha256": "432e5dc25ecbafd383fb615fb6cf4e9db319aeacc980dcbe5148591ba5911435"
+  "sha256": "282b96fdb316aa2952a360e8a47deaaa3d8710e32d407b8ccf87d9463d3aa2d4"
  },
  "frame": "aircraft frame: metres, x aft, y right, z up. glTF (x, y, z) = aircraft (x, z, -y).",
  "parts": [

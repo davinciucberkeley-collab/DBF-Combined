@@ -1,6 +1,6 @@
 """Tests for tools/refresh.py (T-125). Toy targets in a temp directory; no real target is built.
 
-    python -I -m unittest tools/test_refresh.py -v       (from the repo root; under 30 s)
+    python -I -m unittest discover -s tools -p test_refresh.py -v       (from the repo root; under 30 s)
 
 refresh.ROOT / STAMPS / WORK / FINGERPRINT / TARGETS / GROUPS / LOCKS are monkeypatched per test."""
 import contextlib
@@ -13,6 +13,7 @@ import sys
 import tempfile
 import time
 import unittest
+from unittest import mock
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 _spec = importlib.util.spec_from_file_location('refresh_under_test', os.path.join(HERE, 'refresh.py'))
@@ -394,6 +395,232 @@ class TestFingerprintTokens(Base):
         rc, out, _ = self.run_main()                                 # real run: fingerprint, then film only
         self.assertEqual(rc, 0, out)
         self.assertEqual(refresh.stale(refresh.load()), {})
+
+
+class TestT125b(Base):
+    """T-125b: fixes for the T-131b audit findings C1, C2, M1-M7 and the minors."""
+
+    def crash(self):
+        return cmd("raise SystemExit(1)")
+
+    # ---- C1
+    def test_c1_exit_one_is_accepted_only_for_the_named_command(self):
+        refresh.TARGETS = {'t': T([], cmds=[self.crash(), cmd('pass')], ok_codes={0: (0, 1)})}
+        rc, out, _ = self.run_main()
+        self.assertEqual(rc, 0, out)
+        self.assertIn('t', refresh.load())
+
+    def test_c1_a_crash_in_a_later_command_is_not_stamped(self):
+        refresh.TARGETS = {'t': T([], cmds=[cmd('pass'), self.crash()], ok_codes={0: (0, 1)})}
+        rc, out, _ = self.run_main()
+        self.assertEqual(rc, 2, out)
+        self.assertNotIn('t', refresh.load())
+
+    def test_c1_real_targets_accept_exit_one_only_from_the_reporting_command(self):
+        T_ = self.saved['TARGETS']
+        self.assertEqual(T_['proofs']['ok_codes'], {0: (0, 1)})
+        self.assertIn('run_all', T_['proofs']['cmds'][0][2])
+        self.assertEqual(T_['viewer_data']['ok_codes'], {1: (0, 1)})
+        self.assertIn('merge_check', T_['viewer_data']['cmds'][1][2])
+
+    # ---- C2
+    def test_c2_input_edited_during_the_run_is_not_stamped(self):
+        self.put('in.txt', 'v1')
+        refresh.TARGETS = {'t': T(['in.txt'], cmds=[cmd("open('in.txt','w').write('v2')")]),
+                           'd': T([], cmds=[tracer('d')], after=['t'])}
+        rc, out, _ = self.run_main()
+        self.assertEqual(rc, 2, out)
+        self.assertIn('inputs changed during the run: stale', out)
+        self.assertNotIn('t', refresh.load())
+        self.assertEqual(self.trace(), [])                          # the dependent did not treat t as fresh
+        self.assertIn('t', refresh.stale(refresh.load()))
+
+    def test_c2_the_stamp_is_the_hash_of_the_inputs_the_run_saw(self):
+        self.put('in.txt', 'v1')
+        refresh.TARGETS = {'t': T(['in.txt'])}
+        self.run_main()
+        self.assertEqual(refresh.stale(refresh.load()), {})
+        self.put('in.txt', 'v2')
+        self.assertIn('t', refresh.stale(refresh.load()))
+
+    def test_c2_own_outputs_are_not_inputs(self):
+        refresh.TARGETS = {'t': T(['o/*.txt'], cmds=[writer('o/a.txt', 'x')], outs=['o/*.txt'])}
+        rc, out, _ = self.run_main()
+        self.assertEqual(rc, 0, out)
+        self.assertEqual(refresh.stale(refresh.load()), {})
+        rc, out, _ = self.run_main()
+        self.assertEqual(rc, 0, out)
+
+    def test_c2_an_input_the_target_rewrites_itself_settles(self):
+        self.put('app.txt', 'v1')
+        refresh.TARGETS = {'t': T(['app.txt'], cmds=[writer('app.txt', 'tagged')], rewrites=['app.txt'])}
+        rc, out, _ = self.run_main()
+        self.assertEqual(rc, 0, out)
+        self.assertEqual(refresh.stale(refresh.load()), {})
+        self.put('app.txt', 'hand edit')
+        self.assertIn('t', refresh.stale(refresh.load()))
+
+    # ---- M1
+    def test_m1_every_target_whose_scripts_mention_app_html_holds_the_lock(self):
+        real = self.saved['ROOT']
+        for n, t in self.saved['TARGETS'].items():
+            for c in t.get('cmds', []):
+                for a in c:
+                    if isinstance(a, str) and a.endswith('.py') and os.path.isfile(os.path.join(real, a)):
+                        with open(os.path.join(real, a), encoding='utf-8') as f:
+                            if 'app.html' in f.read():
+                                self.assertIn('app_html', t.get('locks', []), '%s runs %s' % (n, a))
+        self.assertIn('app_html', self.saved['TARGETS']['replays'].get('locks', []))
+
+    # ---- M2
+    def test_m2_film_is_manual_and_never_run_by_default_force_or_only(self):
+        T_ = self.saved['TARGETS']
+        self.assertTrue(T_['film'].get('manual'))
+        self.assertNotIn('film', self.saved['GROUPS']['full'])
+        refresh.TARGETS = {'f': T([], manual=True, cmds=[tracer('f')])}
+        for argv in ((), ('--force',), ('--only', 'f')):
+            rc, out, _ = self.run_main(*argv)
+            self.assertEqual(self.trace(), [], argv)
+        self.assertIn('SKIP', out)
+        self.run_main('--accept', 'f')
+        self.assertIn('f', refresh.load())
+
+    def test_m2_docs_say_what_force_does_with_manual_targets(self):
+        self.assertIn('film', refresh.__doc__)
+        self.assertIn('manual', refresh.__doc__.lower())
+        self.assertIn('NON-MANUAL', refresh.__doc__)
+
+    # ---- M3 / M4
+    def test_m3_film_guide_and_bibliography_declare_what_their_generators_read(self):
+        T_ = self.saved['TARGETS']
+        for f in ('redesign/qp/A/params-A.json', 'redesign/qp/A/sitl/cad_mass.json', 'redesign/qp/A/cad/out/wire_inventory.json',
+                  'redesign/qp/A/mechanism/out/linkage_kinematics.csv', 'redesign/qp/A/mechanism/out/T101_results.json',
+                  'redesign/qp/A/structures/fea_arm.py', 'redesign/qp/A/cad/secure_a.py'):
+            self.assertIn(f, T_['film']['inputs'], f)
+        self.assertTrue(any('T097_data' in i for i in T_['film']['inputs']))
+        for f in ('redesign/qp/A/BOM-A.csv', 'redesign/qp/A/drawings/out/links.json'):
+            self.assertIn(f, T_['build_guide']['inputs'], f)
+
+    def test_m4_raw_target_hashes_comments(self):
+        self.put('f.py', "x = 1\n")
+        refresh.TARGETS = {'raw': T(['f.py'], raw=True), 'norm': T(['f.py'])}
+        r0, n0 = refresh.digest('raw'), refresh.digest('norm')
+        self.put('f.py', "x = 1  # https://vendor/datasheet\n")
+        self.assertNotEqual(r0, refresh.digest('raw'))
+        self.assertEqual(n0, refresh.digest('norm'))
+
+    def test_m4_bibliography_is_raw_and_declares_its_other_inputs(self):
+        b = self.saved['TARGETS']['bibliography']
+        self.assertTrue(b.get('raw'))
+        ins = ' '.join(b['inputs'])
+        for w in ('claims', 'params', 'redesign/site/*.py', 'docs/'):
+            self.assertIn(w, ins)
+
+    # ---- M5
+    def _portable_cmds(self):
+        return [[refresh.PY, '-I', 'x.py'], [refresh.BLENDER, '-b'], ['p', os.path.join(refresh.ROOT, 'r', 's')],
+                ['p', refresh.WORK.replace('\\', '/') + '/glb']]
+
+    def test_m5_digest_has_no_machine_paths(self):
+        self.put('a.txt', '1')
+        refresh.TARGETS = {'t': T(['a.txt'], cmds=self._portable_cmds())}
+        d0 = refresh.digest('t')
+        other = tempfile.mkdtemp(prefix='refresh_toy2_')
+        self.addCleanup(shutil.rmtree, other, True)
+        os.makedirs(os.path.join(other, 'tools'))
+        shutil.copy(os.path.join(self.tmp, 'a.txt'), other)
+        old = (refresh.PY, refresh.BLENDER, refresh.ROOT, refresh.WORK)
+        self.addCleanup(lambda: [setattr(refresh, k, v) for k, v in zip(('PY', 'BLENDER', 'ROOT', 'WORK'), old)])
+        refresh.PY, refresh.BLENDER, refresh.ROOT, refresh.WORK = '/elsewhere/python', '/elsewhere/blender', other, os.path.join(other, 'work')
+        refresh.TARGETS = {'t': T(['a.txt'], cmds=self._portable_cmds())}
+        refresh.FILES_CACHE.clear()
+        self.assertEqual(d0, refresh.digest('t'))
+
+    def test_m5_stamps_from_the_old_digest_still_count_as_current(self):
+        self.put('a.txt', '1')
+        refresh.TARGETS = {'t': T(['a.txt'], cmds=[[refresh.PY, '-I', 'x.py']])}
+        legacy = refresh.digest('t', legacy=True)
+        self.assertNotEqual(legacy, refresh.digest('t'))
+        refresh.save({'t': dict(hash=legacy, at='old')})
+        self.assertEqual(refresh.stale(refresh.load()), {})
+        self.put('a.txt', '2')
+        self.assertIn('t', refresh.stale(refresh.load()))
+
+    # ---- M6
+    def test_m6_stale_manual_upstream_does_not_block_a_target_with_its_own_change(self):
+        self.put('s.txt', '1')
+        self.put('e.txt', '1')
+        refresh.TARGETS = {'sims': T(['s.txt'], manual=True), 'replays': T([], cmds=[tracer('replays')], after=['sims']),
+                           'explorer': T(['e.txt'], cmds=[tracer('explorer')], after=['replays'])}
+        self.run_main('--accept', 'all')
+        self.run_main('--accept', 'sims')
+        self.put('s.txt', '2')
+        self.put('e.txt', '2')
+        rc, out, _ = self.run_main()
+        self.assertEqual([t[0] for t in self.trace()], ['explorer'], out)   # replays only waits for sims; explorer has its own change
+        self.assertIn('sims', out)
+        self.assertIn('inputs changed', out)                                # the message says what is stale and why
+        self.assertNotEqual(rc, 0)
+
+    def test_m6_manual_blocker_message_names_target_and_reason(self):
+        self.put('s.txt', '1')
+        refresh.TARGETS = {'sims': T(['s.txt'], manual=True), 'r': T([], cmds=[tracer('r')], after=['sims'])}
+        self.run_main('--accept', 'all')
+        self.run_main('--accept', 'sims')
+        self.put('s.txt', '2')
+        rc, out, _ = self.run_main()
+        self.assertEqual(self.trace(), [])
+        self.assertIn('manual target sims', out)
+        self.assertIn('inputs changed', out)
+
+    # ---- M7
+    def test_m7_failed_write_leaves_the_old_stamps_intact(self):
+        refresh.save({'a': dict(hash='1')})
+        with mock.patch.object(refresh.os, 'replace', side_effect=OSError(22, 'sharing')), mock.patch.object(refresh.time, 'sleep'):
+            with self.assertRaises(OSError):
+                refresh.save({'a': dict(hash='2'), 'b': dict(hash='3')})
+        self.assertEqual(refresh.load(), {'a': dict(hash='1')})
+        self.assertEqual([f for f in os.listdir(os.path.dirname(refresh.STAMPS)) if f.endswith('.tmp')], [])
+
+    def test_m7_write_error_is_retried_then_succeeds(self):
+        real = os.replace
+        calls = []
+
+        def flaky(a, b):
+            calls.append(1)
+            if len(calls) < 3:
+                raise OSError(22, 'sharing')
+            return real(a, b)
+        with mock.patch.object(refresh.os, 'replace', side_effect=flaky), mock.patch.object(refresh.time, 'sleep'):
+            refresh.save({'a': dict(hash='9')})
+        self.assertEqual(refresh.load(), {'a': dict(hash='9')})
+
+    def test_m7_empty_or_corrupt_stamps_file_is_a_clear_error(self):
+        for body in ('', '{"a": '):
+            with open(refresh.STAMPS, 'w') as f:
+                f.write(body)
+            rc, out, err = self.run_main('--check')
+            self.assertNotEqual(rc, 0)
+            self.assertIn('refresh_stamps.json', out + err)
+            self.assertNotIn('Traceback', out + err)
+
+    def test_m7_a_failing_save_in_a_worker_is_reported_as_a_failure(self):
+        refresh.TARGETS = {'t': T([])}
+        with mock.patch.object(refresh, 'save', side_effect=OSError(22, 'sharing')):
+            rc, out, _ = self.run_main()
+        self.assertEqual(rc, 2, out)
+        self.assertIn('FAIL', out)
+
+    # ---- minors
+    def test_m1_minor_docstring_command_is_the_working_one(self):
+        self.assertIn('unittest discover -s tools -p test_refresh.py', __doc__)
+
+    def test_m2_minor_git_failure_is_an_error_not_an_empty_file_list(self):
+        os.makedirs(os.path.join(self.tmp, '.git'))
+        bad = mock.Mock(returncode=128, stdout='', stderr='fatal: detected dubious ownership')
+        with mock.patch.object(refresh.subprocess, 'run', return_value=bad):
+            with self.assertRaises(RuntimeError):
+                refresh._all_files()
 
 
 if __name__ == '__main__':

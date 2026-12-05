@@ -48,7 +48,11 @@ def cup_step_loft_sections():
     """[(y, loop)] for the Y loft of the sleeve-to-collar transition (cup frame, (x, z) loops with equal point counts)."""
     a, _ = cup_web_loop(xf=CUP_WEB_X, rc=CUP_RO)
     b, _ = cup_web_loop(xf=-0.007, rc=CUP_COL_RO)
-    return [(0.0035 - 0.00005, a), (0.0035 + CUP_STEP_L, b)]
+    # T-134: the first section is at y = 3.5 exactly (was 3.45). From 3.45 the loft's fillet-arc side faces lay on the same arcs as the two
+    # fillet prisms (cup_fillet_loops, y to 3.5) over 0.05 mm: coincident faces, which the union welded into 2-2 pinch edges (4 faces on one
+    # edge) at y 3.45 and made the cup not a manifold solid. At y 3.5 the loft abuts the fillet prisms end to end and the 0.05 mm sliver it
+    # dropped was inside the fillet prisms, the sleeve and the web already (no change of shape).
+    return [(0.0035, a), (0.0035 + CUP_STEP_L, b)]
 
 
 def cup_step_cone_profile():

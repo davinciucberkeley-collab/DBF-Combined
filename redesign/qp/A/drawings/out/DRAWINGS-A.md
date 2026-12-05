@@ -1,6 +1,6 @@
 # Concept A engineering drawings
 
-Generated from the CAD by `drawings/make_drawings_a.py` (commit ac26be5c, 2026-12-05). One sheet per distinct made part; mirror pairs and identical parts share a sheet. Every dimension is the CAD value; feature names that say EST are estimates. Re-run after any CAD change. All sheets: [DRAWINGS-A.pdf](DRAWINGS-A.pdf).
+Generated from the CAD by `drawings/make_drawings_a.py` (commit 31fb9fc6, 2026-12-05). One sheet per distinct made part; mirror pairs and identical parts share a sheet. Every dimension is the CAD value; feature names that say EST are estimates. Re-run after any CAD change. All sheets: [DRAWINGS-A.pdf](DRAWINGS-A.pdf).
 
 | Drawing | Parts (qty) | Material | Size mm (design frame) | Sheets |
 |---|---|---|---|---|
@@ -66,10 +66,10 @@ One STL per printed part (mirror images have their own file), in mm, in the part
 | AVN-008 | [AVN-008.stl](stl/AVN-008.stl) | [AVN-008](AVN-008.pdf) | PETG (printed) | 18.27 | 92.0 x 150.3 x 37.1 | 1 | 0 |
 | AVN-010 | [AVN-010-carriers.stl](stl/AVN-010-carriers.stl) | [AVN-010](AVN-010.pdf) | PETG (printed) | 1.27 | 86.0 x 169.0 x 5.6 | **13: CHECK (a body is not attached)** | 0 |
 | AVN-013 | [AVN-013.stl](stl/AVN-013.stl) | [AVN-013](AVN-013.pdf) | PETG (printed) | 0.35 | 85.9 x 85.9 x 8.7 | **8: CHECK (a body is not attached)** | 0 |
-| CGE-003-LL | [CGE-003-LL.stl](stl/CGE-003-LL.stl) | [CGE-003](CGE-003.pdf) | PETG (printed) | 10.48 | 19.9 x 48.3 x 33.0 | 1 | 10 |
-| CGE-003-LR | [CGE-003-LR.stl](stl/CGE-003-LR.stl) | [CGE-003](CGE-003.pdf) | PETG (printed) | 10.48 | 19.9 x 48.3 x 33.0 | 1 | 9 |
-| CGE-003-UL | [CGE-003-UL.stl](stl/CGE-003-UL.stl) | [CGE-003](CGE-003.pdf) | PETG (printed) | 10.48 | 19.9 x 48.3 x 33.0 | 1 | 3 |
-| CGE-003-UR | [CGE-003-UR.stl](stl/CGE-003-UR.stl) | [CGE-003](CGE-003.pdf) | PETG (printed) | 10.48 | 19.9 x 48.3 x 33.0 | 1 | 16 |
+| CGE-003-LL | [CGE-003-LL.stl](stl/CGE-003-LL.stl) | [CGE-003](CGE-003.pdf) | PETG (printed) | 10.48 | 19.9 x 48.3 x 33.0 | 1 | 7 |
+| CGE-003-LR | [CGE-003-LR.stl](stl/CGE-003-LR.stl) | [CGE-003](CGE-003.pdf) | PETG (printed) | 10.48 | 19.9 x 48.3 x 33.0 | 1 | 19 |
+| CGE-003-UL | [CGE-003-UL.stl](stl/CGE-003-UL.stl) | [CGE-003](CGE-003.pdf) | PETG (printed) | 10.48 | 19.9 x 48.3 x 33.0 | 1 | 19 |
+| CGE-003-UR | [CGE-003-UR.stl](stl/CGE-003-UR.stl) | [CGE-003](CGE-003.pdf) | PETG (printed) | 10.48 | 19.9 x 48.3 x 33.0 | 1 | 19 |
 | CGE-007-L | [CGE-007-L.stl](stl/CGE-007-L.stl) | [CGE-007](CGE-007.pdf) | PETG (printed) | 6.34 | 37.7 x 52.6 x 18.7 | 1 | 6 |
 | CGE-007-R | [CGE-007-R.stl](stl/CGE-007-R.stl) | [CGE-007](CGE-007.pdf) | PETG (printed) | 6.34 | 37.7 x 52.6 x 18.7 | 1 | 7 |
 | CGE-008 | [CGE-008.stl](stl/CGE-008.stl) | [CGE-008](CGE-008.pdf) | PETG (printed) | 13.3 | 65.2 x 112.0 x 23.5 | 1 | 0 |

@@ -2,25 +2,29 @@
 drawings, videos, build instructions, simulations, etc. auto update"). Dependency-aware since T-125 (2026-12-04).
 
     python -I tools/refresh.py --check          # seconds: list every output that is out of date and why (exit 1 if any)
-    python -I tools/refresh.py                  # FULL VALIDATION: rebuild everything out of date, gates and film included, in dependency order
+    python -I tools/refresh.py                  # FULL VALIDATION: rebuild everything out of date, gates included, in dependency order; the MANUAL targets (sims, film) are reported, never run
     python -I tools/refresh.py --quick          # CHEAP ONLY: the 'quick' group (fingerprint, proofs, cad_mass, wire_table, status, bibliography,
-                                                #   viewer_data, build_guide, replays, explorer); never the gates, the film, Blender or STEP targets
-    python -I tools/refresh.py --force          # full regeneration: every non-manual target, stale or not (with --quick: the quick group only)
-    python -I tools/refresh.py --only drawings  # target names and/or named groups (gates, heavy, quick, full); forced; unknown names are an error
+                                                #   viewer_data, build_guide, replays, explorer); never the gates, Blender or STEP targets (and, as always, never the manual sims / film)
+    python -I tools/refresh.py --force          # full regeneration: every NON-MANUAL target, stale or not; manual targets (sims, film) are still not run (with --quick: the quick group only)
+    python -I tools/refresh.py --only drawings  # target names and/or named groups (gates, heavy, quick, full); forced (a manual one is only reported, SKIP); unknown names are an error;
+                                                #   runs ONLY those targets: the gates they follow are NOT run first
     python -I tools/refresh.py --jobs 2         # run independent targets concurrently (default 1: serial, stop at the first failure)
     python -I tools/refresh.py --dry-run        # what would run, with predicted times (measured durations from the stamps; est if never built)
     python -I tools/refresh.py --bench          # est against the measured / last-5 durations per target, and the predicted time of the stale set
-    python -I tools/refresh.py --accept T [T..] # record T as current without running it (after a manual run; 'all' = every NON-manual target)
+    python -I tools/refresh.py --accept T [T..] # record T as current without running it (after a manual run; 'all' = every NON-manual target; --accept sims / film for a manual one run by hand)
     python -I tools/refresh.py --list           # the target table
 
 How it works. Each TARGET names its input files (globs), the commands that rebuild it and the targets it must follow. A target
-is stale when (1) the hash of its inputs differs from the hash recorded in tools/refresh_stamps.json at its last successful build,
+is stale when (1) the hash of its inputs differs from the hash recorded in tools/refresh_stamps.json at its last successful build
+(the inputs are hashed before the run and again after it; if they changed during the run the target is NOT stamped: 'inputs changed during
+the run: stale'; a target's own `outs` are never part of its inputs; `rewrites` names an input the target itself rewrites idempotently),
 (2) it declares `outs` (output globs) and one matches nothing, or (3) a target it follows (`after`) is stale: one CAD edit marks
 everything downstream stale and one run brings it all back. A dependency listed in `soft` only orders the run (and stops it on a
 failure) without propagating: used for the 3-D gates and the fingerprint, which validate or describe the design but whose outputs the
 later targets do not read (hard constraint, CLAUDE.md: a failing gate stops the run, so nothing is published from a design that fails it).
 Staleness is re-evaluated target by target during a run (no start-of-run snapshot); the run exits non-zero if a non-manual target is
-left stale. A target stale because a MANUAL target (sims) is stale is reported and not run: run the manual target, then --accept it.
+left stale. A target stale ONLY because a MANUAL target (sims, film) is stale is reported and not run: run the manual target, then --accept it. A target whose own
+inputs also changed is run anyway (the stale manual upstream stays reported).
 
 Hashing. Files are hashed by content: CRLF is normalised; for .py files comments, blank lines and spacing are ignored (tokenize; raw bytes
 if tokenize fails). Input globs may also be fingerprint tokens: '@geometry', '@appearance', '@properties', '@constants' stand for the
@@ -28,19 +32,20 @@ digests written by tools/cad_fingerprint.py (target 'fingerprint', about 15 s). 
 appearance is colour / material, so a colour-only edit leaves the gates current. When the CAD sources changed and the fingerprint is not
 rebuilt yet, --check / --dry-run compute it live (read only) so the answer is exact.
 
-Groups (GROUPS): quick, gates (gate_cad, gate_build, gate_glb), heavy (gates, glb, drawings, ga_sheet, film, step), full (all non-manual).
+Groups (GROUPS): quick, gates (gate_cad, gate_build, gate_glb), heavy (gates, glb, drawings, ga_sheet, film, step; film is manual and only reported), full (all non-manual).
 --quick / --only restrict the run to their scope: stale targets outside it are listed and not run, and propagation from outside the scope is
 ignored, so a quick run exits 0 when its own targets are current.
 
 Concurrency (--jobs N). A target starts when everything it follows has finished; one lock ('app_html') serialises every target that writes
-site/app.html (proofs, drawings, ga_sheet, build_guide, status, bibliography, explorer) and one ('blender') serialises glb, ga_sheet, film
+site/app.html (proofs, drawings, ga_sheet, build_guide, replays, status, bibliography, explorer) and one ('blender') serialises glb, ga_sheet, film
 and step. A failure stops its downstream targets only; with --jobs 1 the whole run stops at the first failure (exit 2).
 
-What does NOT run by itself: the SITL / landing simulation rounds (target 'sims', manual=True). The standing rule is to ask
-Dillon before a simulation round (memory: no-sims-until-final), and a round takes hours; --check still reports it stale when
-A.param, the plant / aero models or the mass properties change, and --accept sims records a round that was run by hand.
+What does NOT run by itself (manual=True): the SITL / landing simulation rounds (target 'sims': the standing rule is to ask Dillon before a
+simulation round, and a round takes hours) and the build film (target 'film', about 108 min: standing rule, no film re-render until Dillon
+says go). --check still reports them stale when their inputs change; --only / --force never run them (SKIP line); run the film by hand
+(`python redesign/showcase/concept-a/render_build_a.py`, then `python -I redesign/showcase/concept-a/publish_assets.py`) and then --accept film.
 
-Heavy targets run on this PC (Blender, about 108 min for the film): they are not for GitHub Actions. The pre-push hook
+Heavy targets run on this PC (Blender): they are not for GitHub Actions. The pre-push hook
 (.githooks/pre-push, enabled with `git config core.hooksPath .githooks`) runs --check and warns before a push with stale outputs.
 """
 import argparse
@@ -122,7 +127,8 @@ TARGETS = {
                         cmds=[py(A + '/cad/parts_links_a.py'),
                               py('redesign/interfaces/merge_check.py', '--root', A + '/cad/model', '--out', W + '/merge', '--budget', A + '/cad/model/mass_budget.json'),
                               py(A + '/cad/viewer_data_a.py', '--glb', W + '/glb', '--interfaces', W + '/merge/interfaces.json', '--out', SITE + '/data')],
-                        ok_codes=(0, 1)),          # merge_check exits 1 on the known mass-gate miss (physics checks govern, D-219)
+                        ok_codes={1: (0, 1)}),     # command 1 only: merge_check exits 1 when its merge report has errors (reported, not fatal). Python also exits 1 on a crash,
+                                                   # so parts_links_a.py / viewer_data_a.py (commands 0 and 2) must exit 0 (T-125b C1)
     'step':       dict(inputs=[GEO, SITE + '/data/viewer-data.json', 'tools/davinci_export_meshes.py', 'tools/davinci_step_build.py',
                                'tools/blender_decimate_whole.py', 'tools/mesh_to_step.py'] + GLB_SRC,
                        after=['gate_glb', 'glb', 'viewer_data', 'fingerprint'], soft=['gate_glb', 'glb', 'viewer_data', 'fingerprint'],
@@ -140,12 +146,15 @@ TARGETS = {
                                A + '/BOM-A.csv', A + '/mechanism/out/T109_data/t109_results.json'],
                        after=['cad_mass'], outs=[A + '/proofs/out/graph.json'], est=2,
                        what='proof chain + plain-English cards (run_all; strict FAILs are reported, not fatal)',
-                       cmds=[py(A + '/proofs/run_all.py'), py(A + '/proofs/render_readable_a.py'), py(SITE + '/make_proof_embed.py')], ok_codes=(0, 1)),
+                       cmds=[py(A + '/proofs/run_all.py'), py(A + '/proofs/render_readable_a.py'), py(SITE + '/make_proof_embed.py')],
+                       ok_codes={0: (0, 1)}),     # command 0 only: run_all.py exits 1 on a reported strict FAIL; render / embed (1, 2) must exit 0. Route chosen: per-command codes,
+                                                  # because run_all.py passes a child's code through and build_graph.py (not editable here) also exits 1 on both a FAIL and a crash
     'drawings':   dict(inputs=[GEO, PRO, CON, A + '/drawings/*.py'] + FUSION_CORE, after=['gate_build', 'fingerprint'], soft=['gate_build', 'fingerprint'],
                        outs=[A + '/drawings/out/DRAWINGS-A.md'], est=12, what='engineering drawings, STL print files, carriers',
                        cmds=[[PY, '-B', A + '/drawings/make_drawings_a.py'], py(SITE + '/make_drawing_gallery.py')]),
     'build_guide': dict(inputs=[GEO, PRO, CON, A + '/cad/a_assembly_plan.py', A + '/cad/a_build_steps.py', A + '/make_build_guide_a.py', A + '/cad/parts_links_a.py',
-                                A + '/cad/secure_a.py', A + '/sitl/cad_mass.json', A + '/drawings/out/DRAWINGS-A.md'],
+                                A + '/cad/secure_a.py', A + '/sitl/cad_mass.json', A + '/drawings/out/DRAWINGS-A.md',
+                                A + '/BOM-A.csv', A + '/drawings/out/links.json'],        # make_build_guide_a.py reads BOM-A.csv (:29) and links.json (:197)
                         after=['drawings', 'cad_mass', 'fingerprint'], soft=['fingerprint'], outs=[A + '/BUILD-GUIDE-A.md'], est=1,
                         what='written build guide (BUILD-GUIDE-A.md and the Explorer page)',
                         cmds=[py(A + '/make_build_guide_a.py'), py(SITE + '/make_build_guide.py')]),
@@ -157,9 +166,14 @@ TARGETS = {
                                      '--out', os.path.join(ROOT, 'redesign', 'showcase', 'concept-a', 'drawing')),
                              py('redesign/showcase/concept-a/make_sheet_a.py')]),
     'film':       dict(inputs=[GEO, APP, PRO, CON, A + '/cad/a_build_steps.py', A + '/cad/a_assembly_plan.py', 'redesign/showcase/concept-a/render_build_a.py',
-                               'redesign/showcase/concept-a/publish_assets.py', 'redesign/blender/*.py'],
+                               'redesign/showcase/concept-a/publish_assets.py', 'redesign/blender/*.py',
+                               # what render_build_a.py reads (T-125b M3): params, mass, wires, linkage table, T097 / T098 / T101 records, claims, fea_arm.py as text, secure_a.py
+                               A + '/params-A.json', A + '/sitl/cad_mass.json', A + '/cad/out/wire_inventory.json', A + '/cad/secure_a.py',
+                               A + '/mechanism/out/linkage_kinematics.csv', A + '/mechanism/out/linkage_kinematics.json', A + '/mechanism/out/T101_results.json', A + '/mechanism/out/T098_results.json',
+                               A + '/mechanism/out/T097_data/**', A + '/structures/fea_arm.py', A + '/proofs/claims.a*.json'],
                        after=['gate_build', 'fingerprint'], soft=['gate_build', 'fingerprint'], outs=['redesign/showcase/concept-a/animation/a-build.mp4'], est=80,
-                       what='build film (15.5 min) and stage clips, published to the Explorer',
+                       manual=True,           # standing rule (Dillon): no film re-render until he says go; run by hand, then --accept film (T-125b M2)
+                       what='build film (15.5 min) and stage clips (MANUAL: no re-render until Dillon says go; then --accept film)',
                        cmds=[[PY, 'redesign/showcase/concept-a/render_build_a.py'], py('redesign/showcase/concept-a/publish_assets.py')]),
     'sims':       dict(inputs=[A + '/A.param', A + '/sitl/a_plant.py', A + '/sitl/a_aero.py', A + '/sitl/run_fwd.py', A + '/sitl/cad_mass.json',
                                A + '/structures/landing_a.py'], manual=True, est=240,
@@ -168,12 +182,17 @@ TARGETS = {
                        after=['sims'], est=1, what='Simulations page and 3-D replays', cmds=[py(SITE + '/make_sims_view.py')]),
     'status':     dict(inputs=[SITE + '/sync_status_a.py', 'docs/task-ledger.md', 'redesign/params/CHANGE-LOG.md'], est=1,
                        what='Status page', cmds=[py(SITE + '/sync_status_a.py')]),
-    'bibliography': dict(inputs=['tools/make_bibliography.py', 'redesign/params/CHANGE-LOG.md', A + '/**/*.md', A + '/**/*.py', 'docs/**/*.md'],
+    # raw=True: make_bibliography.py scans text line by line, so a citation in a comment is an input (T-125b M4). Declared from its in_scope(): the
+    # claims / params json, site/*.py and every text file under docs/. site/app.html is NOT declared: other targets rewrite it (cache tags, status,
+    # guide) and would make this one stale in a loop; see docs/audits/2026-12-05-refresh-fixes.md.
+    'bibliography': dict(inputs=['tools/make_bibliography.py', 'redesign/params/CHANGE-LOG.md', A + '/**/*.md', A + '/**/*.py', A + '/**/claims*.json', A + '/**/params*.json',
+                                 SITE + '/*.py'] + ['docs/**/*' + e for e in ('.md', '.py', '.txt', '.html', '.yml', '.yaml', '.json', '.csv', '.js')],
+                         raw=True, after=['wire_table', 'proofs', 'build_guide', 'drawings'], soft=['wire_table', 'proofs', 'build_guide', 'drawings'],   # orders only: they write its inputs
                          outs=['docs/BIBLIOGRAPHY.md'], est=1, what='bibliography (docs/BIBLIOGRAPHY.md and the Docs page)',
                          cmds=[py('tools/make_bibliography.py', '--site')]),
     'explorer':   dict(inputs=[SITE + '/app.html', SITE + '/*.css', SITE + '/*.js', SITE + '/data/viewer-data.json'],
                        after=['viewer_data', 'proofs', 'build_guide', 'ga_sheet', 'film', 'replays', 'status', 'bibliography', 'drawings'],
-                       outs=[SITE + '/index.html'], est=1,
+                       outs=[SITE + '/index.html'], est=1, rewrites=[SITE + '/app.html'],      # cache_tags.py rewrites app.html (idempotent): hashed after the run
                        what='Explorer page (cache tags from file content, then index.html from app.html)', cmds=[py('tools/cache_tags.py'), py(SITE + '/make_index.py')]),
 }
 
@@ -186,7 +205,7 @@ GROUPS = {
 GROUPS['full'] = [n for n in TARGETS if not TARGETS[n].get('manual')]
 # one lock per shared resource: lock name -> targets holding it while they run (copied into each target's `locks`)
 LOCKS = {
-    'app_html': ['proofs', 'drawings', 'ga_sheet', 'build_guide', 'status', 'bibliography', 'explorer'],   # all write site/app.html (docs/session-state.md:83)
+    'app_html': ['proofs', 'drawings', 'ga_sheet', 'build_guide', 'replays', 'status', 'bibliography', 'explorer'],   # all write site/app.html (docs/session-state.md:83; replays: make_sims_view.py:288)
     'blender': ['glb', 'ga_sheet', 'film', 'step'],
 }
 for _lock, _names in LOCKS.items():
@@ -200,17 +219,20 @@ STLOCK = threading.Lock()
 
 # ---------------------------------------------------------------- files and hashing
 def _all_files():
-    if 'files' not in FILES_CACHE:
+    fl = FILES_CACHE.get('files')
+    if fl is None:
         if os.path.exists(os.path.join(ROOT, '.git')):
             r = subprocess.run(['git', 'ls-files', '-co', '--exclude-standard'], cwd=ROOT, capture_output=True, text=True, encoding='utf-8')
-            FILES_CACHE['files'] = [f for f in r.stdout.split('\n') if f]
+            if r.returncode != 0:               # an empty list would make every digest cover no files (T-125b m2)
+                raise RuntimeError('refresh: git ls-files failed (exit %s): %s' % (r.returncode, (r.stderr or '').strip()[:200]))
+            fl = [f for f in r.stdout.split('\n') if f]
         else:                                   # not a git checkout (the unit tests): walk the tree
             fl = []
             for d, _dirs, names in os.walk(ROOT):
                 for n in names:
                     fl.append(os.path.relpath(os.path.join(d, n), ROOT).replace('\\', '/'))
-            FILES_CACHE['files'] = fl
-    return FILES_CACHE['files']
+        FILES_CACHE['files'] = fl               # local variable returned: another thread may clear the cache meanwhile
+    return fl
 
 
 def files_for(globs):
@@ -239,28 +261,31 @@ def normalise_py(data):
     return '\n'.join('%d:%s' % (t.type, '' if t.type in keep_empty else t.string) for t in toks if t.type not in skip).encode('utf-8')
 
 
-def file_hash(f):
-    key = ('h', f)
-    if key not in FILES_CACHE:
+def file_hash(f, raw=False):
+    """raw=True: comments count (for consumers that read comments as data, e.g. the bibliography)."""
+    key = ('h', f, raw)
+    v = FILES_CACHE.get(key)
+    if v is None:
         with open(os.path.join(ROOT, f), 'rb') as fh:
             data = fh.read()
-        if f.endswith(('.py', '.md', '.html', '.css', '.js', '.json', '.param', '.csv', '.txt')):
+        if f.endswith(('.py', '.md', '.html', '.css', '.js', '.json', '.param', '.csv', '.txt', '.yml', '.yaml')):
             data = data.replace(b'\r\n', b'\n')                          # line endings are not a design change
-        if f.endswith('.py'):
+        if f.endswith('.py') and not raw:
             n = normalise_py(data)
             data = data if n is None else b'N' + n
-        FILES_CACHE[key] = hashlib.sha256(data).digest()
-    return FILES_CACHE[key]
+        v = FILES_CACHE[key] = hashlib.sha256(data).digest()
+    return v
 
 
 def fp_digests(st):
     """Digests of tools/cad_fingerprint.py: from the file when the fingerprint target is current, else computed live into a temp file
     (read only: no stamp, no change to the work directory). None if unavailable."""
-    if 'd' in FP_CACHE:
-        return FP_CACHE['d']
+    cached = FP_CACHE.get('d', '__none__')       # .get: another thread may clear the cache between a membership test and the read
+    if cached != '__none__':
+        return cached
     d = None
     rec = (st or {}).get(FP_TARGET)
-    trusted = os.path.isfile(FINGERPRINT) and (FP_TARGET not in TARGETS or (rec and rec.get('hash') == digest(FP_TARGET, st)))
+    trusted = os.path.isfile(FINGERPRINT) and (FP_TARGET not in TARGETS or (rec and rec.get('hash') in (digest(FP_TARGET, st), digest(FP_TARGET, st, legacy=True))))
     try:
         if trusted:
             with open(FINGERPRINT, encoding='utf-8') as f:
@@ -268,28 +293,70 @@ def fp_digests(st):
         elif FP_CMD is not None and FP_TARGET in TARGETS:
             with tempfile.TemporaryDirectory() as td:
                 out = os.path.join(td, 'fingerprint.json')
-                if subprocess.run(FP_CMD(out), cwd=ROOT, capture_output=True).returncode == 0:
+                r = subprocess.run(FP_CMD(out), cwd=ROOT, capture_output=True, text=True, encoding='utf-8', errors='replace')
+                if r.returncode == 0:
                     with open(out, encoding='utf-8') as f:
                         d = json.load(f)['digests']
+                else:                           # T-125b m4: say why the fingerprint is unavailable
+                    last = [l for l in (r.stderr or '').strip().splitlines() if l.strip()]
+                    print('refresh: live fingerprint failed (exit %d): %s' % (r.returncode, last[-1] if last else 'no message'), file=sys.stderr)
     except (OSError, ValueError, KeyError):
         d = None
     FP_CACHE['d'] = d
     return d
 
 
-def digest(name, st=None):
+def portable(cmds):
+    """The commands with machine-specific paths replaced by names (interpreter, Blender, repo, work dir), so a digest means the same on every
+    checkout (T-125b M5). Backslashes become slashes first."""
+    reps = [(PY, 'python'), (BLENDER, 'blender'), (WORK, '$WORK'), (ROOT, '$ROOT')]       # WORK is inside ROOT: replace it first
+    out = []
+    for c in cmds:
+        row = []
+        for x in c:
+            s = str(x).replace('\\', '/')
+            for src, name in reps:
+                s = s.replace(str(src).replace('\\', '/'), name)
+            row.append(s)
+        out.append(row)
+    return out
+
+
+def _rel_globs(globs):
+    """Repo-relative form of globs (absolute ones under ROOT are made relative; others dropped)."""
+    root = ROOT.replace('\\', '/').rstrip('/') + '/'
+    out = []
+    for g in globs:
+        g = g.replace('\\', '/')
+        if os.path.isabs(g) or (len(g) > 1 and g[1] == ':'):
+            if not g.startswith(root):
+                continue
+            g = g[len(root):]
+        out.append(g)
+    return out
+
+
+def digest(name, st=None, legacy=False, skip=()):
+    """Hash of target `name`: its commands, input globs, fingerprint tokens and input files. A target's own `outs` are never inputs, and neither are
+    the globs in `skip`. legacy=True reproduces the digest recorded by refresh.py before T-125b (absolute paths in the commands, outs not excluded)
+    so that old stamps still match."""
     h = hashlib.sha256()
     t = TARGETS[name]
-    h.update(json.dumps([t.get('cmds', []), t['inputs']], default=str).encode())
+    h.update(json.dumps([t.get('cmds', []) if legacy else portable(t.get('cmds', [])), t['inputs']], default=str).encode())
     tokens = [i for i in t['inputs'] if i.startswith('@')]
     if tokens:
         d = fp_digests(st if st is not None else load())
         for tok in tokens:
             h.update(('%s=%s' % (tok, (d or {}).get(tok[1:], 'unavailable'))).encode())
-    for f in files_for(t['inputs']):
+    files = files_for(t['inputs'])
+    if not legacy:
+        excl = set(files_for(_rel_globs(list(t.get('outs', [])) + list(skip))))
+        files = [f for f in files if f not in excl]
+    raw = bool(t.get('raw'))
+    for f in files:
         if os.path.isfile(os.path.join(ROOT, f)):
             h.update(f.encode())
-            h.update(file_hash(f))
+            h.update(file_hash(f, raw))
     return h.hexdigest()[:16]
 
 
@@ -311,20 +378,34 @@ def order():
 def load():
     if not os.path.exists(STAMPS):
         return {}
-    with open(STAMPS, encoding='utf-8') as f:
-        return json.load(f)
+    try:
+        with open(STAMPS, encoding='utf-8') as f:
+            st = json.load(f)
+        if not isinstance(st, dict):
+            raise ValueError('not a JSON object')
+        return st
+    except ValueError as e:                       # empty or corrupt (json.JSONDecodeError is a ValueError): one clear line, no traceback (T-125b M7)
+        raise SystemExit('refresh: %s is empty or corrupt (%s). Restore it with `git checkout -- tools/refresh_stamps.json`, or delete it to treat '
+                         'every target as never built.' % (os.path.relpath(STAMPS, ROOT).replace('\\', '/'), e))
 
 
 def save(st):
+    """Atomic: write a temp file in the same directory, then os.replace it over the stamps (a failed write leaves the old file intact)."""
     with STLOCK:
         txt = json.dumps(st, indent=1, sort_keys=True)
+        tmp = STAMPS + '.%d.tmp' % os.getpid()
         for attempt in range(6):   # Windows: the file is at times held by another process (Errno 22 / 13); retry so a long run is not lost
             try:
-                with open(STAMPS, 'w', encoding='utf-8', newline='\n') as f:
+                with open(tmp, 'w', encoding='utf-8', newline='\n') as f:
                     f.write(txt)
+                os.replace(tmp, STAMPS)
                 return
             except OSError:
                 if attempt == 5:
+                    try:
+                        os.remove(tmp)
+                    except OSError:
+                        pass
                     raise
                 time.sleep(0.5 * (attempt + 1))
 
@@ -337,7 +418,7 @@ def own_reason(n, st):
     rec = st.get(n)
     if not rec:
         return dg, 'never built by refresh.py'
-    if rec['hash'] != dg:
+    if rec['hash'] != dg and rec['hash'] != digest(n, st, legacy=True):     # a stamp written before T-125b (absolute paths) still counts when nothing changed
         return dg, 'inputs changed since %s' % rec.get('at', '?')
     for pat in t.get('outs', []):
         if not globmod.glob(os.path.join(ROOT, pat), recursive=True):
@@ -405,7 +486,7 @@ def predict(names, jobs, st):
     """Predicted wall seconds for running `names` with `jobs` workers (list scheduling in order(): dependencies inside the set, one lock at a time per
     name, measured durations). Prediction only; CPU sharing between concurrent targets is not modelled."""
     todo = [n for n in order() if n in set(names)]
-    done, running, t, held = set(), [], 0.0, set()
+    running, t, held = [], 0.0, set()
     while todo or running:
         started = True
         while started and len(running) < max(1, jobs):
@@ -429,7 +510,6 @@ def predict(names, jobs, st):
         held -= set(TARGETS[n].get('locks', []))
         for e, m in running:                       # locks still held by other running targets
             held |= set(TARGETS[m].get('locks', []))
-        done.add(n)
     return t
 
 
@@ -439,30 +519,41 @@ def fmt_s(s):
 
 # ---------------------------------------------------------------- run
 def run_target(n, st, locks_rt):
-    """Run the commands of n under its locks; stamp it on success. Returns (ok, seconds, message)."""
+    """Run the commands of n under its locks; stamp it on success. Returns (ok, seconds, message).
+    The inputs are hashed before the commands run and again after them (T-125b C2): if they changed during the run the target is not stamped
+    (and counts as failed, so nothing downstream is built from it). Any exception is a reported FAIL, not a crash of the whole run."""
     t = TARGETS[n]
     names = sorted(t.get('locks', []))
     for ln in names:
         locks_rt[ln].acquire()
+    t0 = time.time()
     try:
-        t0 = time.time()
         logp = os.path.join(WORK, 'log_%s.txt' % n)
+        rw = list(t.get('rewrites', []))            # inputs the target itself rewrites (idempotently): left out of the before / after comparison
+        FILES_CACHE.clear()
+        FP_CACHE.clear()
+        pre = digest(n, st, skip=rw)
+        ok_codes = t.get('ok_codes', {})            # {command index: accepted exit codes}; every other command must exit 0 (T-125b C1)
         cmd_secs = []
         with open(logp, 'w', encoding='utf-8') as log:
-            for c in t['cmds']:
+            for i, c in enumerate(t['cmds']):
                 c0 = time.time()
                 r = subprocess.run(c, cwd=ROOT, stdout=log, stderr=subprocess.STDOUT)
                 cmd_secs.append(round(time.time() - c0, 1))
-                if r.returncode not in t.get('ok_codes', (0,)):
+                if r.returncode not in ok_codes.get(i, (0,)):
                     return False, time.time() - t0, 'FAIL  %-13s exit %d in %s (log %s)' % (n, r.returncode, ' '.join(str(x) for x in c[:4]), logp)
         secs = time.time() - t0
         FILES_CACHE.clear()
         FP_CACHE.clear()
+        if digest(n, st, skip=rw) != pre:
+            return False, secs, 'STALE %-13s inputs changed during the run: stale (not stamped; its dependents are not built; run it again)' % n
         old = st.get(n) or {}
         hist = (list(old.get('history', [])) + [round(secs, 1)])[-5:]
         st[n] = dict(hash=digest(n, st), at=time.strftime('%Y-%m-%d %H:%M'), how='built %.0f s' % secs, secs=round(secs, 1), cmd_secs=cmd_secs, history=hist)
         save(st)
         return True, secs, ''
+    except Exception as e:                           # includes a failed stamps write after retries
+        return False, time.time() - t0, 'FAIL  %-13s %s: %s' % (n, type(e).__name__, str(e)[:200])
     finally:
         for ln in reversed(names):
             locks_rt[ln].release()
@@ -497,7 +588,7 @@ def execute(sel, forced, jobs, st, ignore):
                     pending.remove(n)
                     state[n] = 'manual'
                     if n in forced or stale_one(n, st, ignore):
-                        print('SKIP  %-13s manual target: %s' % (n, t['what']), flush=True)
+                        print('SKIP  %-13s manual target, never run by refresh.py: %s' % (n, t['what']), flush=True)
                     progressed = True
                     continue
                 if n not in forced:
@@ -509,12 +600,15 @@ def execute(sel, forced, jobs, st, ignore):
                         continue
                     b = manual_blocker(n, st, ignore)
                     if b:
-                        pending.remove(n)
-                        state[n] = 'blocked'
-                        blocked.append(n)
-                        print('NOT RUN %-12s waits for manual target %s (run it by hand, then --accept %s)' % (n, b, b), flush=True)
-                        progressed = True
-                        continue
+                        why = stale_one(b, st, ignore)[1]
+                        if own_reason(n, st) is None:                 # stale only because of the manual target: report, do not run
+                            pending.remove(n)
+                            state[n] = 'waiting'
+                            blocked.append(n)
+                            print('NOT RUN %-12s waits for stale manual target %s (%s); run it by hand, then --accept %s' % (n, b, why, b), flush=True)
+                            progressed = True
+                            continue
+                        print('NOTE  %-13s runs although manual target %s is stale (%s): its own inputs changed' % (n, b, why), flush=True)
                 if len(running) >= max(1, jobs) or held & set(t.get('locks', [])):
                     continue
                 pending.remove(n)

@@ -2,9 +2,7 @@
 
 **Concept A (O4b) is the current design** (D-182, re-sit D-219; status in the root `CLAUDE.md`). It is a scaled quad
 tailsitter VTOL: 0.90 m wing, four motors and APC 9x4.5MR props, one 4S 2,800 mAh pack, Kakute H743-Wing flight
-controller, glass wing skin. Predicted mass 1.918 kg `EST` (CAD basic 1,675 g, D-262); the mass gate is missed, so the physics
-checks govern. BOM $1,992.19 of $2,000 (`qp/A/bom_a.py`). As of 2026-12-01 (D-267) the strict proof build has 13 claims
-that FAIL (the list is in `CLAUDE.md` and `qp/A/proofs/run_all.py`); the AM-077 simulations passed at the old neutral point; at the cited NP 47 mm the elevon pitch use was 0.71 vs 0.60 (D-265) and is 0.58 after D-267 (T-109: pack 29 mm aft, pitch settings; NP 51 plan in D-267). Nothing is bought, built or flown yet.
+controller, glass wing skin. Predicted mass 1.934 kg `EST` (CAD basic 1,688.6 g, `qp/A/sitl/cad_mass.json`) against a 1.971 kg flying limit; mass is not a gate (AM-103 / D-273, the 1.47 kg gate is retired), so the flying checks govern. BOM $1,983.42 of $2,000, margin $16.58 (`qp/A/bom_a.py`, D-274). As of 2026-12-05 (D-274) the strict proof build (`qp/A/proofs/run_all.py`) has 0 FAIL claims; the FC vibration fix (silicone Shore 30A pads, fixed gyro notch, roll D filter 20 Hz) passes at 29.79 vs 30 m/s2 on estimated pad values, so it is thin and TP-10b step 7b decides. 3-D gates PASS at 77 steps and 134 of 134 parts. History: at D-267 (2026-12-01) 13 claims failed and the DaVinci project "Concept A" still holds that D-267 snapshot (129 parts). The build film and simulation replays are not re-rendered for D-274. Nothing is bought, built or flown yet.
 
 STEP files of the whole aircraft and every part: [qp/A/cad/step/](qp/A/cad/step/README.md).
 

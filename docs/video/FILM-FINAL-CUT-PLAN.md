@@ -80,7 +80,7 @@ Pending render item from the film-fixes file: E2 card wording for the AVN-010 ca
 | 6 | Connections and function | h03 pins, h07 linkage; secured-joint banners | 0:30 |
 | 7 | Operating modes | h01, h02 (ILLUSTRATIVE) | 0:30 |
 | 8 | Simulated results | s10, s11, s09 cards and h10; "SIMULATED, no physical test yet"; audit line: 0 FAIL, thin margins, vibration open | 0:50 |
-| 9 | Budget and status | BOM card ($1,997.65, margin $2.35, 20 % of goods unverified), what is not done | 0:30 |
+| 9 | Budget and status | BOM card (D-274 values: $1,983.42, margin $16.58, 20 % of goods unverified; `bom_a.py` 2026-12-05; the card must show these, not the D-272 $1,997.65 / $2.35), what is not done | 0:30 |
 | 10 | Final aircraft | h09, closing card | 0:20 |
 | | Total | | about 6:05 |
 

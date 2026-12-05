@@ -2,7 +2,7 @@
 // the decision page's morphological chart and concept table (logic from redesign/config-study/web/index.html),
 // the render / plot lightbox, and the 3-D explorer (viewer.js). Everything is relative: works on GitHub Pages and as an artifact.
 import { DIMS, C } from './data/concepts.js?v=0ea74783db';
-import { start as startViewer, viewer } from './viewer.js?v=65c0ebde4f';
+import { start as startViewer, viewer } from './viewer.js?v=c6f28d199c';
 
 const ROUTES = ['aircraft', 'decision', 'team', 'subsystems', 'build', 'proof', 'structures', 'sims', 'status', 'bom', 'docs'];
 const TITLES = { aircraft: 'Aircraft', decision: 'Decision', team: 'Team', subsystems: 'Subsystems', build: 'Build guide', proof: 'Proof chain', structures: 'Structures', sims: 'Simulations', status: 'Status', bom: 'BOM', docs: 'Docs' };
@@ -96,7 +96,7 @@ function route() {
   if (name === 'aircraft') { viewer.resize(); if (focusPartId) focusPart(focusPartId); focusPartId = null; }
   if (name === 'decision') redrawMorph();
   if (name === 'structures') import('./fea-view.js?v=67b9b52976').then(m => m.mountFea());
-  if (name === 'sims') import('./replay.js?v=a5cbfb9184').then(m => m.mountReplays()).catch(e => console.error('replay.js: ' + e.message));   // T-105: lazy, first visit only
+  if (name === 'sims') import('./replay.js?v=3624a6bc4a').then(m => m.mountReplays()).catch(e => console.error('replay.js: ' + e.message));   // T-105: lazy, first visit only
   closeNav(false); buildRail(name);
   const pb = document.querySelector('.phead-back');      // Back only when there is a step inside the proof chain to return to (else it equals Close)
   if (pb) pb.hidden = !(name === 'proof' && hops > 1);

@@ -2,7 +2,7 @@
 
 All assets are cut or copied from existing rendered footage and images. Nothing was rendered, no full film was re-encoded. Clips: ffmpeg `-ss/-t`, libx264 crf 27, no audio, 1280x720 (source size; h10 scaled down from 1080p). Folder about 9.5 MB.
 Labels: ILLUSTRATIVE ANIMATION = authored CAD render, not a simulation. VALIDATED RESULT = replays or plots a stored simulation run (named).
-The build-film clips carry the build-guide text of the render of 2026-12-03 09:27 (design D-272). Some on-screen part strings are stale (arm tube, fin rib naming), see `docs/video/FILM-FINAL-CUT-PLAN.md` section 4. Frames of each clip were checked on contact sheets; the on-screen text was not checked line by line.
+The build-film clips carry the build-guide text of the render of 2026-12-03 09:27 (design D-272). Some on-screen part strings are stale (arm tube, fin rib naming), see `docs/video/FILM-FINAL-CUT-PLAN.md` section 4. All build-film clips show the design before D-274 (2026-12-05); h06 is the one whose on-screen content changed (silicone 30A pads replace Sorbothane). Frames of each clip were checked on contact sheets; the on-screen text was not checked line by line.
 
 ## Clips (mp4)
 
@@ -15,7 +15,7 @@ Source A = `redesign/showcase/concept-a/animation/a-build.mp4` (976.8 s, 1280x72
 | h03-arm-tube-pins-into-hub.mp4 | A 64-78 | Mechanical connection: arm tube B slid through the machined hub sleeve, two 3 mm pins pushed in (steps B0c, B0d) | ILLUSTRATIVE ANIMATION |
 | h04-spar-plugs-onto-spar.mp4 | A 285-299 | Spar plugs pushed into the bare spar on the bench with the pusher and tape stops (steps A3, A4) | ILLUSTRATIVE ANIMATION |
 | h05-wiring-through-conduit-raceway.mp4 | A 392-404 | Wiring into channels: 12 phase strands fished through hub conduits, raceway and foam ditch (B2c), then pack tray (B3) | ILLUSTRATIVE ANIMATION |
-| h06-xray-fc-softmount-avionics.mp4 | A 776-790 | Internal placement: FC soft mount, wedges, Sorbothane pads, carrier, RX, GPS (steps E3e, E3f); wing shown see-through | ILLUSTRATIVE ANIMATION |
+| h06-xray-fc-softmount-avionics.mp4 | A 776-790 | Internal placement: FC soft mount, wedges, Sorbothane pads, carrier, RX, GPS (steps E3e, E3f); wing shown see-through. **Shows the D-272 mount (Sorbothane); D-274 (2026-12-05) changed the pad material to silicone 30A.** Clip kept, not re-rendered | ILLUSTRATIVE ANIMATION (pre-D-274 design) |
 | h07-elevon-linkage-keeper-clevis.mp4 | A 705-719 | Elevon linkage: servo arm, Z-bend keeper and M2 screw, clevis pin (steps D2a, D5). The clevis pin is 1.0 x 4.4 mm and about 39 px wide here (open item F16) | ILLUSTRATIVE ANIMATION |
 | h08-bay-cover-over-fc.mp4 | A 945-957 | Bay cover with FC annex lowered over the FC and ESC; weigh-in checkpoint card (step E7) | ILLUSTRATIVE ANIMATION |
 | h09-final-aircraft-build-complete.mp4 | A 964.8-976.8 | Final assembled aircraft, BUILD COMPLETE card (134 plan parts, 77 steps, 1.934 kg EST) | ILLUSTRATIVE ANIMATION |

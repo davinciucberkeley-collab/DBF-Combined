@@ -1,7 +1,7 @@
-# Demo index: concept A (O4b) for the advisors, 2026-12-04
+# Demo index: concept A (O4b) for the advisors, 2026-12-04, brought to the D-274 state 2026-12-05
 
 One page. Visual first. Labels: EST = estimate; "not done" = not done. Nothing is built or flown: no physical test has been run, no claim is VERIFIED (0 of 113).
-Project status in one line: 0 proof claims FAIL; the thin margins are mass (1.934 kg predicted, the old 1.47 kg gate retired by D-273), BOM $1,997.65 of $2,000 (margin $2.35), and a 1.3 % vibration margin on estimated pad properties (`docs/audits/2026-12-04-engineering-audit.md`).
+Project status in one line (D-274, 2026-12-05): mass 1.934 kg predicted EST (the old 1.47 kg gate retired by D-273; CLAUDE.md status paragraph); BOM $1,983.42 of $2,000, margin $16.58 (`python -I redesign/qp/A/bom_a.py`, run 2026-12-05; the CLAUDE.md paragraph still shows the older $1,997.65 / $2.35); FC vibration worst case 29.79 vs 30 m/s2 (typical 20.66) with silicone 30A pads, a fixed gyro notch and a roll D filter, gain margin 2.06 vs 2.0 (`redesign/qp/A/mechanism/out/T133_report.md`). Pad properties are estimates, so the vibration margin is thin. The earlier line (0 claims FAIL at the audit of 2026-12-04; vibration 66.3 vs 30 m/s2 at the flying pack stop, T-123a) is history; the audit is `docs/audits/2026-12-04-engineering-audit.md`. The proof chain was not re-run for this edit.
 Reusable clips, GIFs and stills: `redesign/showcase/concept-a/highlights/README.md` (each labelled ILLUSTRATIVE ANIMATION or VALIDATED RESULT).
 
 ## 1. Design evolution
@@ -22,14 +22,14 @@ Reusable clips, GIFs and stills: `redesign/showcase/concept-a/highlights/README.
 - **Achieved.** Concept A is in DaVinci project "Concept A" as STEP upload (whole aircraft and per-part), with parts, attributes, requirements and live equations created through the API.
 - **Why it matters.** Puts the design into the team's shared tool.
 - **Evidence.** `docs/integration/davinci-native-rebuild.md`; `davinci-capability-index.md`; `davinci-mapping.md`.
-- **Best visual.** None in the repo for this topic (DaVinci web view not captured here).
+- **Best visual.** No visual yet. The repo holds only JSON probe outputs (`docs/integration/davinci-probe-2026-11-23.json`, `davinci-native-probe.json`), no image. The one asset to make is a screenshot of the DaVinci project page showing the uploaded STEP and part list; it is not made now because it needs a logged-in browser session and nothing may be captured while the refresh and gates are running.
 - **Status.** **Native geometry does NOT compile yet.** A probe with 40 sketch-plane spellings was refused; no native solid exists, so no volume was measured. What works is STEP import (faceted). Phase 2 (parametric link, part set) not run.
 
 ## 4. Automated regeneration
 - **Achieved.** `tools/refresh.py` rebuilds every output from the design, now dependency-aware; `tools/cad_fingerprint.py` classifies a change. Colour change: predicted 213 min before, 120 min now (film 108 min of it). 33 unit tests pass (5 consecutive runs).
 - **Why it matters.** A design change cannot leave the drawings, proofs, guide or site silently out of date.
 - **Evidence.** `docs/audits/2026-12-04-regen-profile.md` section "T-125 benchmark"; `tools/test_refresh.py`. `refresh.py --check` today: 4 stale (ga_sheet, status, bibliography, explorer), step current.
-- **Best visual.** None (text tables). Could use the before / after table.
+- **Best visual.** No image or clip exists. Closest: the text before / after table in `docs/audits/2026-12-04-regen-profile.md`, section "Before / after, four changes" (line 181). The one asset to make is a bar chart of predicted re-run minutes per change kind from that table; it is not made now because the times are PREDICTED, not run, so a chart would present estimates as measurements.
 - **Status.** Times are PREDICTED, not run. `--jobs 2` not run on real targets. Not done: incremental film (Part C). A gap: the fingerprint does not see build-guide text corrections, so the film is not flagged stale after them.
 
 ## 5. Engineering simulations
@@ -37,32 +37,32 @@ Reusable clips, GIFs and stills: `redesign/showcase/concept-a/highlights/README.
 - **Why it matters.** Gives the limits the first flights will be compared against.
 - **Evidence.** Explorer Simulations and Structures pages; `redesign/site/assets/sims3d/manifest.json`; `redesign/qp/A/mechanism/out/D272_sims/REPORT.md`; `docs/analysis-records.md`.
 - **Best visual.** `redesign/showcase/concept-a/highlights/s10-landing-d267-1918kg.png`, `s11-sitl-Z5-1881kg.png`, `h10-sitl-takeoff-climb-T097Z5-stored-run.mp4`.
-- **Status.** Simulation only, plant aero is EST. Several stills are at older masses (1.881 / 1.918 kg). The vibration check was run with the pack at the forward stop, while flight is allowed only at the aft stop: **critical finding C1, open**.
+- **Status.** Simulation only, plant aero is EST. Several stills are at older masses (1.881 / 1.918 kg). Critical finding C1 (vibration at the flying pack position, 66.3 vs 30 m/s2, T-123a) was addressed by T-133 / D-274 on 2026-12-05: worst case 29.79 vs 30 m/s2, gain margin 2.06 vs 2.0 (`redesign/qp/A/mechanism/out/T133_report.md`); the margin is thin and rests on estimated pad properties, and the claims chain was not re-run for this edit.
 
 ## 6. Requirements validation
 - **Achieved.** 23 requirements, 113 claims, 93 calculations, 230 parameters in one traceable graph; `run_all` fails 0 and every stored number recomputes; ledger audit 0 errors.
 - **Why it matters.** Each number can be followed back to a source or a formula.
 - **Evidence.** `redesign/qp/A/proofs/out/graph.json`, `READABLE.md`; Explorer Proofs page; `docs/audits/2026-12-04-engineering-audit.md`.
 - **Best visual.** Explorer Proofs graph (`redesign/site/proofs/`); `redesign/showcase/pages/` has older page captures.
-- **Status.** 80 claims UNVERIFIED, 29 CHECKED, 4 PROPOSED, 0 VERIFIED. 0 FAIL. Two critical findings in the audit of 2026-12-04: C2 (build-guide tube stock) is **fixed** (T-123b, check script passes); C1 (vibration at the flying pack position) is **open**. Nine major findings, most on stale text; their status not re-checked here.
+- **Status.** 80 claims UNVERIFIED, 29 CHECKED, 4 PROPOSED, 0 VERIFIED. 0 FAIL. Two critical findings in the audit of 2026-12-04: C2 (build-guide tube stock) is **fixed** (T-123b, check script passes); C1 (vibration at the flying pack position) was **addressed on 2026-12-05** by T-133 (D-274, see section 5), pending the independent re-check and the refresh. Nine major findings, most on stale text; their status not re-checked here.
 
 ## 7. Assembly and manufacturing
 - **Achieved.** 77 gated build steps in 10 stages, a 16-minute build film, a written guide, drawings and a manufacturing strategy (full aircraft, a tethered-hover MVP at $1,133.10, a second airframe, crash costs).
 - **Why it matters.** Students can build it from the guide; every step is checked against the 3-D model.
 - **Evidence.** `redesign/qp/A/BUILD-GUIDE-A.md`; `redesign/qp/A/MANUFACTURING-STRATEGY.md`; `redesign/showcase/concept-a/animation/a-build.mp4`; `redesign/qp/A/cad/out/ASSEMBLY.md`.
-- **Best visual.** `redesign/showcase/concept-a/highlights/h03-arm-tube-pins-into-hub.mp4`, `h05-wiring-through-conduit-raceway.mp4`, `s03-exploded.webp`.
-- **Status.** Audit verdict: not manufacturing-ready (C1 open; documentation items). Film audit F1-F24: 22 done, F16 and F20 PARTIAL. Film was rendered before today's guide corrections and shows a few stale part strings. No fabrication before the Jacobs shop reopens; go / no-go 2027-01-29.
+- **Best visual.** `redesign/showcase/concept-a/highlights/h03-arm-tube-pins-into-hub.mp4`, `h05-wiring-through-conduit-raceway.mp4`, `s03-exploded.webp` (clips are D-272 renders; h06 shows the D-272 Sorbothane mount, not the D-274 silicone pads).
+- **Status.** Audit verdict of 2026-12-04: not manufacturing-ready (C1 then open, now addressed by T-133; documentation items). Film audit F1-F24: 22 done, F16 and F20 PARTIAL. **The film and its clips show the pre-D-274 design**: rendered at D-272 (2026-12-03), they still show Sorbothane FC pads and a few stale part strings; the film is not re-rendered until Dillon says go. No fabrication before the Jacobs shop reopens; go / no-go 2027-01-29.
 
 ## 8. BOM and budget
-- **Achieved.** 57 priced lines: goods $1,416.24, tax $145.16, shipping EST $82.78, FAA $5, crash reserve $348.47; total $1,997.65, margin $2.35 of $2,000.
+- **Achieved.** 57 priced lines: goods $1,411.45, spend $1,634.95 (goods, tax $144.67, shipping EST $73.83, FAA $5), crash reserve $348.47; total $1,983.42, margin $16.58 of $2,000 (values: `redesign/qp/A/out/mfg_strategy.json` and `python -I redesign/qp/A/bom_a.py`, run 2026-12-05; `redesign/qp/A/MANUFACTURING-STRATEGY.md` section (a)). Replaces $1,416.24 / $1,997.65 / $2.35 of the 2026-12-04 version.
 - **Why it matters.** The hard $2,000 constraint is met on paper, including a crash reserve.
-- **Evidence.** `redesign/qp/A/BOM-A.csv`, `bom_a.py`, `ORDER-1.csv`, `redesign/qp/A/out/mfg_strategy.json`.
+- **Evidence.** `redesign/qp/A/BOM-A.csv`, `bom_a.py`, `ORDER-1.csv` (stale: lists V07 at the pre-D-272 price), `redesign/qp/A/out/mfg_strategy.json`.
 - **Best visual.** Explorer BOM page.
-- **Status.** Thin: 18 of 57 lines (20 % of goods, $288.62) are unverified prices or EST; at +30 % on those the total is $2,110.14 (margin -$110.14); the audit's G7 rule FAILS. Nothing is bought; Order 1 awaits approval.
+- **Status.** Thin: 18 of 57 lines (20 % of goods, $283.83) are unverified prices or EST; at +30 % on those the total is $2,094.33 (margin -$94.33); the G7 rule FAILS (`bom_a.py`, 2026-12-05). One aircraft leaves $365.05 of the $2,000 as crash reserve (rule value $348.47 plus the $16.58 margin); two airframes do not fit (`MANUFACTURING-STRATEGY.md` section (i)). Order 1 is $930.71 with tax and shipping at BOM prices (`MANUFACTURING-STRATEGY.md` section (h)), awaiting approval (T-093). Nothing is bought.
 
 ## 9. DBF Hangar integration
-- **Achieved.** PR #15 (design `concept-a-reborn`: 129 components, 111 claims) merged 2026-12-01 (merge commit 9fa7147, content from DBF-Combined 990bce6e). A migration matrix and 8 questions for the owner exist.
+- **Achieved.** PR #15 (design `concept-a-reborn`: 129 components, 111 claims) is merged on hangar main (merge commit 9fa7147), carrying the DBF-Combined be7a25b5 import; Tristan then re-imported 559a54f8 on main (47064c4, T178). Our 990bce6e re-import (2f30072) is only on an unmerged branch (read-only git in `../dbf-hangar`, 2026-12-05; details in `docs/audits/2026-12-04-hangar-migration.md`). A migration matrix and 8 questions for the owner exist.
 - **Why it matters.** One shared studio for the team instead of a competing interface.
 - **Evidence.** `docs/audits/2026-12-04-hangar-migration.md`; `docs/integration/team-handoffs.md`; `docs/integration/davinci-step-parts.csv`.
-- **Best visual.** None captured of the Hangar viewer here (not checked).
-- **Status.** **Re-import pending**: the Hangar copy is behind by D-272 / D-273. Ledger import, viewer pages for media and replays, and a cost column need the owner. The Hangar validate showed 18 FAIL / 186 WARN at import, including a hub landing factor of 0.37 that disagrees with the team's margin; not resolved.
+- **Best visual.** No visual yet. No Hangar viewer screenshot exists in the repo. The one asset to make is a screenshot of the Hangar viewer (Designs mode) on `concept-a-reborn`; it is not made now because the design in Hangar is stale and the re-import is pending the 3-D gates.
+- **Status.** **Re-import pending**: the Hangar copy is behind by D-272 to D-274. A local re-import attempt on 2026-12-05 failed on non-manifold motor cups (`docs/audits/2026-12-05-hangar-reimport.md`); fixed at source as T-134, retry pending the gates. Ledger import, viewer pages for media and replays, and a cost column need the owner. The Hangar validate showed 18 FAIL / 186 WARN at import, including a hub landing factor of 0.37 that disagrees with the team's margin; not resolved.

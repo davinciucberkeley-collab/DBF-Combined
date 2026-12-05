@@ -10,24 +10,22 @@
   &middot; <a href="https://davinciucberkeley-collab.github.io/DBF-Combined/redesign/site/#build">Build guide</a>
 </p>
 
-> **Current design (2026-11-24): concept A, a scaled quad tailsitter, re-sit as O4b (D-182, D-219, D-227, D-240).** K09-L, described
+> **Current design (2026-12-05): concept A, a scaled quad tailsitter, re-sit as O4b (D-182, D-219, D-227, D-240, D-272, D-274).** K09-L, described
 > below, could not be built new within $2,000 (cheapest workable build about $2,577) and is kept as the record. Concept A O4b:
 > 0.90 m wing, 4 x SunnySky X2216 V3 880KV motors on 4 x APC 9x4.5MR props, 4S 2,800 mAh pack, Kakute H743-Wing flight controller
-> 75 mm left of centre, glass wing skin; **1.918 kg predicted (`EST`, CAD basic 1,674.7 g)**, which misses the 1.47 kg weigh-in gate
-> (-30.5 %), so the physics checks govern; **BOM $1,992.19 of $2,000** (spend $1,645.25 + crash reserve $346.94, margin $7.81, D-269;
-> $2,083.09 if unverified prices run 30 % over, information only). Design, reports and status:
-> [redesign/qp/README.md](redesign/qp/README.md). Decisions D-182 to D-264: [CHANGE-LOG.md](redesign/params/CHANGE-LOG.md).
+> on four inclined silicone Shore 30A pads (D-274), glass wing skin; **1.934 kg predicted (`EST`, CAD basic 1,688.6 g, `redesign/qp/A/sitl/cad_mass.json`)** against
+> a flying limit of 1.971 kg (CL-A-WINDOW-MASS). Mass is not a gate any more (AM-103 / D-273; the 1.47 kg gate is retired), so the flying checks govern.
+> **BOM $1,983.42 of $2,000** (spend $1,634.95 + crash reserve $348.47, margin $16.58, D-274, `python -I redesign/qp/A/bom_a.py`;
+> $2,094.33 if unverified prices run 30 % over, information only). Design, reports and status:
+> [redesign/qp/README.md](redesign/qp/README.md). Decisions D-182 to D-274: [CHANGE-LOG.md](redesign/params/CHANGE-LOG.md).
 > **Status:** designed and checked on paper, in SITL and in the 3-D gates; nothing bought, built or flown. The strict proof build
-> (`python -I redesign/qp/A/proofs/run_all.py`, 2026-12-01) has 14 FAIL claims (mass gate and prediction, hover vibration in band,
-> gain margin, FC vibration, elevon horn / rib foam stress, linkage free play, to be decided by bench and tap tests; and, since the D-262
-> audit fixes, cruise time to battery-low 194.2 s against 201.6 s, carried as flight test TP-20, D-263). An independent audit (AM-070, 2026-11-29) found 1 critical and 9 major
-> defects, all fixed in D-262: battery current now passes the FC sensor, XT90 connectors, 8 V servo rail, prop rpm cap, motor-lead loss modelled, neutral point corrected. Since D-265 (2026-12-01) the elevon
-> pitch use passes at 0.58 against 0.60 at the neutral point re-based on cited propeller data (38.2 -> 47 mm EST, D-265; closed by D-267 / T-109: pack aft travel 29 mm with core strap channels, flying CG 26.87 mm, softer pitch settings, pitch-over 10 deg/s; NP 51 plan: fin ballast + calm-air transitions, TP-11; 0.43 at the old NP, AM-077; fix of D-255: battery at the aft end of its slot, cruise 18 m/s, roll-rate cap 45 deg/s; roll / gust requirement
-> re-derived, D-254) and 1.3 Vs 17.92 m/s (at 1.918 kg) sits under the 18 m/s cruise: thin, the first cruise flights decide (TP-11 / TP-19). Hover in wind
-> (A-P8) passes (peak output 0.783 of 0.85 at 1.918 kg, D-264); directional stability Cn_beta 0.21 /rad passes, the bare-airframe spiral diverges and is held
-> by the autopilot in every selectable mode (D-260). DaVinci: design data and all 129 parts in the team project "Concept A" (T-037 verified,
-> [docs/integration/DAVINCI.md](docs/integration/DAVINCI.md)). Requirements: 103 of 113 verified; tasks 95 of 107. Order 1 ($953.76 EST, D-262) awaits approval 1-4 Dec; go/no-go 2027-01-29 (AM-037, D-248).
-> The Explorer's renders, films and drawings show concept A as of D-264 (build film audited and re-rendered, AM-078; the K09-L ones are kept as the record).
+> (`python -I redesign/qp/A/proofs/run_all.py`, 2026-12-05) has 0 FAIL claims (status counts: UNVERIFIED 255, PROPOSED 20, CHECKED 324, VERIFIED 0; fails 0).
+> The last failing claim, FC vibration (CL-A-VIB-FC 66.3 vs 30 m/s2 with the pack at its real aft stop, T-123a), is fixed by D-274 (T-133): silicone Shore 30A pads, fixed gyro notch
+> INS_HNTC2 120 Hz and roll D filter 20 Hz; worst case 29.79 m/s2, 0.7 % under the limit, on estimated pad modulus and damping, so the margin is thin and TP-10b step 7b on the built airframe must confirm it before flight. Other margins are also thin and rest on EST values:
+> flying CG about 27.8 mm with the pack at the 29 mm aft stop (CAD as drawn 23.11 mm; fly only with the pack at the aft stop, the forward stop fails landing and pitch use), landing stroke 19.96 of 20 mm, 1.3 Vs 17.99 vs 18 m/s, gain margin 2.06 to 2.16 vs 2.0, cruise 218 s vs 201.6 s (CLAUDE.md status paragraph). Earlier audit history: an independent audit (AM-070, 2026-11-29) found 1 critical and 9 major
+> defects, all fixed in D-262; the neutral point was re-based to 47 mm EST in D-265 and the elevon pitch use closed by D-267 / T-109; D-273 (2026-12-02) retired the mass gate. DaVinci: the team project "Concept A" still holds the D-267 snapshot (129 parts, branch `concept-a-snapshot-990bce6e`; see
+> [redesign/qp/A/cad/step/README.md](redesign/qp/A/cad/step/README.md)), not the current 134 parts ([docs/integration/DAVINCI.md](docs/integration/DAVINCI.md)). Tasks: 101 of 133 verified complete, 126 requirements tracked (`python -I tools/ledger_audit.py`, 2026-12-05). Order 1 ($930.71 EST) awaits approval (T-093); no fabrication before Jacobs reopens (AM-037); go/no-go 2027-01-29 (D-248).
+> The Explorer's build film and simulation replays have **not** been re-rendered for D-274 (the film is the D-267 one, AM-078; the landing replays are on the T-098 basis); the K09-L ones are kept as the record.
 
 **Whole-aircraft STEP of the current design (D-266):** [`redesign/qp/A/cad/step/concept-a-whole.step`](redesign/qp/A/cad/step/concept-a-whole.step) (lite version and one STEP per part in the same [folder](redesign/qp/A/cad/step/)).
 
@@ -45,7 +43,7 @@
 
 *Concept A in cruise attitude (current design), rendered in Blender from the CAD model in `redesign/qp/A/cad`
 (real APC 9x4.5MR props, motors, cage, wing, fins, linkage). Films: [how it flies](redesign/showcase/concept-a/animation/a-how-it-flies.mp4),
-[whole build](redesign/showcase/concept-a/animation/a-build.mp4) (45 steps in 10 stages with step cards, callouts and checkpoints, one clip each in the same folder; written guide: [redesign/qp/A/BUILD-GUIDE-A.md](redesign/qp/A/BUILD-GUIDE-A.md)).
+[whole build](redesign/showcase/concept-a/animation/a-build.mp4) (the D-267 film, not re-rendered for D-274; 45 steps in 10 stages with step cards, callouts and checkpoints, one clip each in the same folder; written guide: [redesign/qp/A/BUILD-GUIDE-A.md](redesign/qp/A/BUILD-GUIDE-A.md)).
 More renders: [redesign/SHOWCASE.md](redesign/SHOWCASE.md). Status: design on paper, nothing bought, built or flown yet.*
 
 **K09-L (previous design, kept as the record).** K09-L is the VTOL demonstrator a four-person UC Berkeley MEng capstone team will build and fly. It is a quad
@@ -151,19 +149,19 @@ python -I tools/refresh.py --list      # every target, its inputs' owner and tim
 
 ## Status and next steps
 
-As of 2026-11-30 (concept A, O4b; sources: `CLAUDE.md` status line, [`redesign/qp/A/bom_a.py`](redesign/qp/A/bom_a.py), `run_all.py`, [`docs/audits/2026-11-23-T099-final-design-audit.md`](docs/audits/2026-11-23-T099-final-design-audit.md)):
+As of 2026-12-05 (concept A, O4b, D-274; sources: `CLAUDE.md` status paragraph, [`redesign/qp/A/bom_a.py`](redesign/qp/A/bom_a.py), `run_all.py`, [`redesign/qp/A/sitl/cad_mass.json`](redesign/qp/A/sitl/cad_mass.json), [`docs/audits/2026-12-05-readme-status.md`](docs/audits/2026-12-05-readme-status.md)):
 
-- **Design:** 1.920 kg EST (CAD 1,676.1 g), X2216 motors, 4S 2,800 mAh, CG 22.82 mm as drawn (flown with the pack at the 29 mm aft stop, D-267: 26.87 mm), static margin about 9.9 % as drawn / 8.2 % as flown on NP 47 mm EST (D-265; was 6.31 % on the uncited 38.2 mm); cruise 18 m/s; BOM $1,992.19 of $2,000; Kakute H743-Wing kept (D-259); Lua spin cap dropped (D-256).
-  Mass gate 1.47 kg missed; the physics checks govern (AM-011).
-- **Checks:** run_all 13 STRICT FAIL claims (the 12 of D-237, cruise time 193.7 s vs 201.6 s carried as flight test TP-20 (D-263)); elevon pitch use 0.58 vs 0.60 at the cited NP 47 mm (D-267);
-  3-D gates on the CAD: collide_a 0 pairs above 0.05 mm, 0 open wire ends, a_assembly 67 steps with 129 of 129 parts placed (D-262).
-  AM-077 sims at 1.918 kg passed at the old NP 38.2 (elevon pitch use 0.43 / 0.60; at the cited NP 47: 0.71 at D-265, 0.58 after D-267), gust elevon peak 16.3 / 20 deg, hover-wind peak output 0.783 / 0.85, landing stroke 17.53 mm (19.91 mm at zeta 0.02) / 20 mm (D-264).
-  Build film audited (AM-078) and re-rendered (2026-12-02, D-267, shorter holds): 67 steps, 13.5 min, safety line on every card, 0 visibility problems on 6,864 poses.
+- **Design:** 1.934 kg EST (CAD basic 1,688.6 g), flying limit 1.971 kg (CL-A-WINDOW-MASS); X2216 motors, 4S 2,800 mAh, CG 23.11 mm as drawn (flown with the pack at the 29 mm aft stop: about 27.8 mm, CL-A-CG-TRIM-AFT); FC on four inclined silicone Shore 30A pads with a fixed gyro notch and roll D filter 20 Hz (D-274); cruise 18 m/s; BOM $1,983.42 of $2,000 (margin $16.58); Kakute H743-Wing kept (D-259); Lua spin cap dropped (D-256).
+  The mass gate is retired (AM-103 / D-273); the flying checks govern.
+- **Checks:** run_all 2026-12-05: 0 STRICT FAIL claims (fails 0; CHECKED 324, UNVERIFIED 255, PROPOSED 20, VERIFIED 0); FC vibration 29.79 vs 30 m/s2 worst case on EST pad values (D-274, thin; TP-10b step 7b decides);
+  3-D gates on the CAD: PASS (`redesign/qp/A/cad/out/REPORT.md`, 623 bodies in 134 parts, 0 wire ends unseated), a_assembly 77 steps with 134 of 134 parts placed (`redesign/qp/A/cad/out/ASSEMBLY.md`), exported GLB: 0 hits above 0.05 mm, 0 open wire ends (`redesign/qp/A/cad/out/glb/glb_report.json`).
+  History (D-264, 2026-11-30, at 1.918 kg, not re-run for D-274): AM-077 sims passed at the old NP 38.2 (elevon pitch use 0.43 / 0.60; at the cited NP 47: 0.71 at D-265, 0.58 after D-267), gust elevon peak 16.3 / 20 deg, hover-wind peak output 0.783 / 0.85, landing stroke 17.53 mm (19.91 mm at zeta 0.02) / 20 mm. The D-272 / D-274 sim rounds (AR-020, T133_sitl.md) are in the CHANGE-LOG.
+  Build film audited (AM-078) and rendered 2026-12-02 at D-267 (67 steps, 13.5 min, 0 visibility problems on 6,864 poses); it and the simulation replays are NOT re-rendered for D-274.
   Everything is modelled; nothing is VERIFIED by hardware.
-- **Open:** stall margin (1.3 Vs 17.9 m/s under the 18 m/s cruise) is thin on the model (TP-11 / TP-19 decide); cruise time to battery-low 194 s vs 202 s (TP-20); the bare-airframe spiral mode diverges (2.77 s doubling EST, D-260 / D-264; flown only in roll-stabilized modes);
-  landing stroke passes only inside the foam region Fp 37.5-39.0 N, zeta 0.02-0.05 (TP-3); the X2216 is on RMRC backorder (T-088);
-  the exported-model gate for `concept-a.glb` passes: 0 part pairs above 0.05 mm, 0 unseated wire ends, 0 bad wire entries, all 15 wires in the model (`collide_glb_a.py`, D-247 / D-264; the published GLB is the gated export).
-- **Next:** Order 1 approval 1-4 Dec (T-093; order 1b with the config-independent lines and R15 by 11 Dec, D-248); no fabrication before Jacobs reopens (AM-037); bench stand, TP-1 / TP-2 19-28 Jan 2027, go/no-go Fri 29 Jan 2027 (F-6 answered by AM-037; schedule slack +2 d, SCHEDULE-A; Explorer Status), build January to February 2027,
+- **Open:** FC vibration margin is thin (29.79 vs 30 m/s2, EST pad modulus; TP-10b step 7b on the built airframe); stall margin (1.3 Vs 17.99 m/s against the 18 m/s cruise) is thin on the model (TP-11 / TP-19 decide); the bare-airframe spiral mode diverges (D-260; flown only in roll-stabilized modes);
+  landing stroke 19.96 of 20 mm at the flying CG, fails at the forward pack stop (fly only with the pack at the aft stop); the X2216 is on RMRC backorder (T-088); DaVinci still holds the D-267 snapshot (129 parts);
+  the exported-model gate for `concept-a.glb` passes (D-247; the published GLB is the gated export).
+- **Next:** Order 1 ($930.71 EST) approval (T-093); no fabrication before Jacobs reopens (AM-037); bench stand, TP-1 / TP-2 19-28 Jan 2027, go/no-go Fri 29 Jan 2027 (D-248; schedule slack +2 d, SCHEDULE-A; Explorer Status), build January to February 2027,
   flight test, done by 2027-04-30. Human decisions and dates: Explorer Status tab.
 
 The K09-L status of 2026-11-10 (`redesign/STATUS.md`, `redesign/HANDOFF.md`) is kept as the record.

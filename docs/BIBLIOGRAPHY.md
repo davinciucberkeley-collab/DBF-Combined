@@ -1,19 +1,19 @@
 # Bibliography: external sources used for concept A
 
-Generated 2026-12-05 from commit `ac26be5c` by `python -I tools/make_bibliography.py`. Do not edit by hand; regenerate.
+Generated 2026-12-05 from commit `31fb9fc6` by `python -I tools/make_bibliography.py`. Do not edit by hand; regenerate.
 
-**322 sources** in two views (by kind, by subsystem). 15 entries whose page could not be used are listed last. Titles and status come from the reviewed table `docs/audits/explorer-text-2026-12-02/bib_titles.json`.
+**328 sources** in two views (by kind, by subsystem). 15 entries whose page could not be used are listed last. Titles and status come from the reviewed table `docs/audits/explorer-text-2026-12-02/bib_titles.json`.
 
 | Kind (By kind view) | Sources |
 |---|---|
-| Research papers and reports | 42 |
+| Research papers and reports | 43 |
 | Standards and regulations | 21 |
 | Airfoil and aero data | 17 |
 | Autopilot and ArduPilot docs | 28 |
 | Component data sheets and vendor specs | 26 |
 | Suppliers and prices | 152 |
-| Tools and services | 36 |
-| **Total** | **322** |
+| Tools and services | 41 |
+| **Total** | **328** |
 
 | Subsystem (By subsystem view) | Source rows |
 |---|---|
@@ -21,16 +21,16 @@ Generated 2026-12-05 from commit `ac26be5c` by `python -I tools/make_bibliograph
 | wing / aero | 57 |
 | structures | 112 |
 | landing gear | 17 |
-| flight control | 99 |
+| flight control | 104 |
 | avionics | 95 |
 | power | 60 |
-| mechanisms | 66 |
+| mechanisms | 67 |
 | general | 33 |
 
 ## How the list was built
 
-- Scanned 547 git-tracked text files: `redesign/qp/A` (no `runs/`, `*_data/`, logs or CSV dumps; JSON only for claims and params), `redesign/params/CHANGE-LOG.md`, `docs/` (not `docs/archive`, not `MASTER_PROJECT_SPEC.md`), `redesign/site/*.py` and `app.html`. `archive/` and K09-L-only folders are not scanned.
-- Found 573 distinct raw http(s) URL strings. Merging http/https/www variants and trailing-slash variants, stripping trailing punctuation, fragments and tracking queries, and dropping links to our own repo, localhost, 127.0.0.1, claude.ai and placeholders (422 occurrences dropped) leaves the URL entries. Formal citations without a URL are added as their own entries: NACA reports and TNs, AIAA papers, MIL standards, ASTM, ISO, FAA, 14 CFR, and the author names Ribner, Leng et al., Raymer, Drela and Selig.
+- Scanned 554 git-tracked text files: `redesign/qp/A` (no `runs/`, `*_data/`, logs or CSV dumps; JSON only for claims and params), `redesign/params/CHANGE-LOG.md`, `docs/` (not `docs/archive`, not `MASTER_PROJECT_SPEC.md`), `redesign/site/*.py` and `app.html`. `archive/` and K09-L-only folders are not scanned.
+- Found 579 distinct raw http(s) URL strings. Merging http/https/www variants and trailing-slash variants, stripping trailing punctuation, fragments and tracking queries, and dropping links to our own repo, localhost, 127.0.0.1, claude.ai and placeholders (422 occurrences dropped) leaves the URL entries. Formal citations without a URL are added as their own entries: NACA reports and TNs, AIAA papers, MIL standards, ASTM, ISO, FAA, 14 CFR, and the author names Ribner, Leng et al., Raymer, Drela and Selig.
 - Title: the reviewed title in `docs/audits/explorer-text-2026-12-02/bib_titles.json` (read from the page, or from the vendor / supplier name). Repo wording is not used as a title. Any status note inside a reviewed title (not usable, unconfirmed, read date, repo remarks) moves to the Status column.
 - Status: the read date (2026-12-01 or 2026-12-02 for the reviewed entries) and any qualifier (citation only, number unconfirmed, ...). Entries whose page could not be used are listed in the last section, with the reason.
 - Subsystem: each citing line is matched to the subsystem words it contains (propulsion, wing / aero, structures, landing gear, flight control, avionics, power, mechanisms); if none match, the citing file's subsystem applies, and otherwise `general`. A source is listed under every subsystem that cites it; `general` is dropped when a source has a specific subsystem. Papers and standards are listed first within each subsystem.
@@ -38,7 +38,7 @@ Generated 2026-12-05 from commit `ac26be5c` by `python -I tools/make_bibliograph
 
 ## By kind
 
-### Research papers and reports (42)
+### Research papers and reports (43)
 
 | Title | Status | Used in |
 |---|---|---|
@@ -50,6 +50,7 @@ Generated 2026-12-05 from commit `ac26be5c` by `python -I tools/make_bibliograph
 | [Croston, L.J., All Wing Aircraft, US Patent 5,082,204, granted 1992-01-21](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/5082204) | read 2026-12-02 | `docs/audits/2026-11-23-T101-scout-trim.md` |
 | [Dynamic Crushing Behavior of Ethylene Vinyl Acetate Copolymer Foam Based on Energy Method, MDPI Polymers, 2023 (PubMed Central copy)](https://pmc.ncbi.nlm.nih.gov/articles/PMC10385341) | read 2026-12-02 | `docs/audits/2026-11-23-T098-landing-ladder.md`, `docs/engineering-decisions.md`, `redesign/params/CHANGE-LOG.md` |
 | [en.wikipedia.org: Drill bit sizes](https://en.wikipedia.org/wiki/Drill_bit_sizes) | unreviewed: title from the URL path, page not opened | `docs/audits/2026-12-02-review-AM098.md` |
+| [en.wikipedia.org: Shore durometer](https://en.wikipedia.org/wiki/Shore_durometer) | unreviewed: title from the URL path, page not opened | `redesign/qp/A/mechanism/out/T133_review.md` |
 | [Jacobs Institute for Design Innovation (UC Berkeley): Labs & Equipment](https://jacobsinstitute.berkeley.edu/our-spaces-at-a-glance/labs-and-equipment) | read 2026-12-02 | `docs/reference/jacobs-equipment.md` |
 | [Kay, J., Mason, W.H., Durham, W., Lutze, F., Benoliel, A., Control Authority Issues in Aircraft Conceptual Design: Critical Conditions, Estimation Methodology, Spreadsheet Assessment, Trim and Bibliography, VPI-Aero-200, Nov 1993](https://archive.aoe.vt.edu/mason/Mason_f/VPI-Aero-200.pdf) | read 2026-12-02 | `docs/audits/2026-11-24-T101-reserve-scout.md`, `redesign/params/CHANGE-LOG.md` |
 | [Khan, M.H.U., Deng, K., Khan, I.M., Fu, K., Rapid Manufacturing of Lightweight Drone Frames Using Single-Tow Architected Composites, arXiv:2509.09024, 2025](https://arxiv.org/abs/2509.09024v1) | read 2026-12-02 | `docs/audits/2026-11-23-T050-benchmarks.md` |
@@ -153,7 +154,7 @@ Generated 2026-12-05 from commit `ac26be5c` by `python -I tools/make_bibliograph
 | [ArduPilot firmware server: Copter latest KakuteF4-Wing build feature list (features.txt)](https://firmware.ardupilot.org/Copter/latest/KakuteF4-Wing/features.txt) | read 2026-12-02 | `redesign/qp/A/mechanism/out/T074_checks12.md` |
 | [ArduPilot firmware server: Copter latest KakuteH7-Wing build feature list (features.txt)](https://firmware.ardupilot.org/Copter/latest/KakuteH7-Wing/features.txt) | read 2026-12-02 | `redesign/qp/A/mechanism/out/T079_cost_closure.md` |
 | [ArduPilot Plane documentation: Building a QuadPlane](https://ardupilot.org/plane/docs/quadplane-building.html) | read 2026-12-02 | `redesign/site/app.html` |
-| [ArduPilot Plane documentation: Complete Parameter List](https://ardupilot.org/plane/docs/parameters.html) | read 2026-12-02 | `docs/audits/2026-11-23-T101-scout-trim.md`, `docs/audits/2026-11-24-T101-reserve-scout.md`, `docs/audits/2026-11-21-config-study.md`, `redesign/params/CHANGE-LOG.md` |
+| [ArduPilot Plane documentation: Complete Parameter List](https://ardupilot.org/plane/docs/parameters.html) | read 2026-12-02 | `docs/audits/2026-11-23-T101-scout-trim.md`, `docs/audits/2026-11-24-T101-reserve-scout.md`, `docs/audits/2026-11-21-config-study.md`, `redesign/params/CHANGE-LOG.md`, `redesign/qp/A/mechanism/out/T133_report.md` (+1 more) |
 | [ArduPilot Plane documentation: Elevon Planes](https://ardupilot.org/plane/docs/guide-elevon-plane.html) | read 2026-12-02 | `docs/audits/2026-11-24-T101-reserve-scout.md`, `redesign/params/CHANGE-LOG.md` |
 | [ArduPilot Plane documentation: KakuteF4-Wing Flight Controller](https://ardupilot.org/plane/docs/common-KakuteF4-Wing.html) | read 2026-12-02 | `docs/audits/2026-11-24-fc-scout.md` |
 | [ArduPilot Plane documentation: Lua Scripts](https://ardupilot.org/plane/docs/common-lua-scripts.html) | read 2026-12-02 | `redesign/qp/A/mechanism/out/T074_checks12.md` |
@@ -354,7 +355,7 @@ Generated 2026-12-05 from commit `ac26be5c` by `python -I tools/make_bibliograph
 | [Zoro: zoro select flat stock al 6061 1 x 4 in 1 ft 61f1x4 12](https://zoro.com/zoro-select-flat-stock-al-6061-1-x-4-in-1-ft-61f1x4-12/i/G0792933) | unreviewed: title from the URL path, page not opened | `redesign/qp/A/mechanism/out/T086_report.md` |
 | [Zoro: zoro select foam sheet water resistant closed cell 12 in w 12 in l 12 in thick black zusa](https://zoro.com/zoro-select-foam-sheet-water-resistant-closed-cell-12-in-w-12-in-l-12-in-thick-black-zusa-eva-4/i/G7273578) | unreviewed: title from the URL path, page not opened | `redesign/qp/A/TEST-PLAN-O4B.md` |
 
-### Tools and services (36)
+### Tools and services (41)
 
 | Title | Status | Used in |
 |---|---|---|
@@ -389,7 +390,12 @@ Generated 2026-12-05 from commit `ac26be5c` by `python -I tools/make_bibliograph
 | [docs.davinci-app.com: release notes](https://docs.davinci-app.com/pages/release-notes/v5.0.0.md) | unreviewed: title from the URL path, page not opened | `docs/integration/davinci-native-rebuild.md` |
 | [Google Fonts CSS: IBM Plex Mono, IBM Plex Sans and Newsreader web fonts (css2 request used by the Explorer page)](https://fonts.googleapis.com/css2?family=IBM+Plex+Mono%3Awght%40400%3B500&family=IBM+Plex+Sans%3Awght%40400%3B500%3B600&family=Newsreader%3Aopsz%2Cwght%406..72%2C400%3B6..72%2C500%3B6..72%2C600&display=swap) | read 2026-12-02 | `redesign/site/app.html` |
 | [Google Fonts CSS: IBM Plex Sans and IBM Plex Mono web fonts (css2 request)](https://fonts.googleapis.com/css2?family=IBM+Plex+Sans%3Awght%40400%3B500%3B600&family=IBM+Plex+Mono%3Awght%40400%3B500&display=swap) | read 2026-12-02 | `docs/status/weekly-2026-11-23.html` |
-| [raw.githubusercontent.com product page, cited in T133_screen.md](https://raw.githubusercontent.com/ArduPilot/ardupilot/master/libraries/Filter/NotchFilter.cpp) | unreviewed: page not opened; title from the site and the citing file) | `redesign/qp/A/mechanism/out/T133_screen.md`, `redesign/qp/A/sitl/fu_cage.py` |
+| [raw.githubusercontent.com product page, cited in T133_review.md](https://raw.githubusercontent.com/ArduPilot/ardupilot/master/ArduPlane/Parameters.cpp) | unreviewed: page not opened; title from the site and the citing file) | `redesign/qp/A/mechanism/out/T133_review.md` |
+| [raw.githubusercontent.com product page, cited in T133_review.md](https://raw.githubusercontent.com/ArduPilot/ardupilot/master/libraries/Filter/HarmonicNotchFilter.cpp) | unreviewed: page not opened; title from the site and the citing file) | `redesign/qp/A/mechanism/out/T133_review.md` |
+| [raw.githubusercontent.com product page, cited in T133_review2.md](https://raw.githubusercontent.com/ArduPilot/ardupilot/master/libraries/Filter/NotchFilter.cpp) | unreviewed: page not opened; title from the site and the citing file) | `redesign/qp/A/mechanism/out/T133_review2.md`, `redesign/qp/A/mechanism/out/T133_report.md`, `redesign/qp/A/mechanism/out/T133_review.md`, `redesign/qp/A/mechanism/out/T133_screen.md`, `redesign/qp/A/sitl/fu_cage.py` |
+| [raw.githubusercontent.com: AC AttitudeControl Multi.cpp](https://raw.githubusercontent.com/ArduPilot/ardupilot/master/libraries/AC_AttitudeControl/AC_AttitudeControl_Multi.cpp) | unreviewed: title from the URL path, page not opened | `redesign/qp/A/mechanism/out/T133_review.md` |
+| [raw.githubusercontent.com: AP Scheduler.cpp](https://raw.githubusercontent.com/ArduPilot/ardupilot/master/libraries/AP_Scheduler/AP_Scheduler.cpp) | unreviewed: title from the URL path, page not opened | `redesign/qp/A/mechanism/out/T133_review.md` |
+| [raw.githubusercontent.com: AP Vehicle.cpp](https://raw.githubusercontent.com/ArduPilot/ardupilot/master/libraries/AP_Vehicle/AP_Vehicle.cpp) | unreviewed: title from the URL path, page not opened | `redesign/qp/A/mechanism/out/T133_review.md` |
 | [Rodrigues et al., Mechanical, Fatigue, and Thermal Characterization of ASA, Nylon 12, PC, and PC-ABS Manufactured by Fused Filament Fabrication (FFF), Polymers (MDPI), 2026](https://api.crossref.org/works/10.3390/polym18020302) | read 2026-12-02 | `redesign/qp/A/structures/arm_cup_checks.md`, `redesign/qp/A/structures/arm_cup_checks.py` |
 | [three.js r170 module build (three.module.js, jsDelivr CDN)](https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js) | read 2026-12-02 | `redesign/site/app.html` |
 | [W3C: SVG namespace](https://w3.org/2000/svg) | read 2026-12-02 | `redesign/site/app.html`, `redesign/site/make_index.py` |
@@ -643,7 +649,7 @@ Generated 2026-12-05 from commit `ac26be5c` by `python -I tools/make_bibliograph
 | [trivantage.com: VELCRO Velstick Specifications.pdf](https://trivantage.com/itemfiles/pdfs/tds/VELCRO_Velstick_Specifications.pdf) | Suppliers and prices | unreviewed: title from the URL path, page not opened | `redesign/params/CHANGE-LOG.md` |
 | [W3C: SVG namespace](https://w3.org/2000/svg) | Tools and services | read 2026-12-02 | `redesign/site/app.html` |
 
-### Flight control (99)
+### Flight control (104)
 
 | Title | Kind | Status | Used in |
 |---|---|---|---|
@@ -690,7 +696,7 @@ Generated 2026-12-05 from commit `ac26be5c` by `python -I tools/make_bibliograph
 | [ArduPilot firmware server: Copter latest KakuteF4-Wing build feature list (features.txt)](https://firmware.ardupilot.org/Copter/latest/KakuteF4-Wing/features.txt) | Autopilot and ArduPilot docs | read 2026-12-02 | `redesign/qp/A/mechanism/out/T074_checks12.md` |
 | [ArduPilot firmware server: Copter latest KakuteH7-Wing build feature list (features.txt)](https://firmware.ardupilot.org/Copter/latest/KakuteH7-Wing/features.txt) | Autopilot and ArduPilot docs | read 2026-12-02 | `redesign/qp/A/mechanism/out/T079_cost_closure.md` |
 | [ArduPilot Plane documentation: Building a QuadPlane](https://ardupilot.org/plane/docs/quadplane-building.html) | Autopilot and ArduPilot docs | read 2026-12-02 | `redesign/site/app.html` |
-| [ArduPilot Plane documentation: Complete Parameter List](https://ardupilot.org/plane/docs/parameters.html) | Autopilot and ArduPilot docs | read 2026-12-02 | `docs/audits/2026-11-23-T101-scout-trim.md`, `docs/audits/2026-11-24-T101-reserve-scout.md`, `docs/audits/2026-11-21-config-study.md`, `redesign/params/CHANGE-LOG.md` |
+| [ArduPilot Plane documentation: Complete Parameter List](https://ardupilot.org/plane/docs/parameters.html) | Autopilot and ArduPilot docs | read 2026-12-02 | `docs/audits/2026-11-23-T101-scout-trim.md`, `docs/audits/2026-11-24-T101-reserve-scout.md`, `docs/audits/2026-11-21-config-study.md`, `redesign/params/CHANGE-LOG.md`, `redesign/qp/A/mechanism/out/T133_report.md` (+1 more) |
 | [ArduPilot Plane documentation: Elevon Planes](https://ardupilot.org/plane/docs/guide-elevon-plane.html) | Autopilot and ArduPilot docs | read 2026-12-02 | `docs/audits/2026-11-24-T101-reserve-scout.md`, `redesign/params/CHANGE-LOG.md` |
 | [ArduPilot Plane documentation: KakuteF4-Wing Flight Controller](https://ardupilot.org/plane/docs/common-KakuteF4-Wing.html) | Autopilot and ArduPilot docs | read 2026-12-02 | `docs/audits/2026-11-24-fc-scout.md` |
 | [ArduPilot Plane documentation: Lua Scripts](https://ardupilot.org/plane/docs/common-lua-scripts.html) | Autopilot and ArduPilot docs | read 2026-12-02 | `redesign/qp/A/mechanism/out/T074_checks12.md` |
@@ -745,7 +751,12 @@ Generated 2026-12-05 from commit `ac26be5c` by `python -I tools/make_bibliograph
 | [ArduPilot source: AP_Scripting.cpp (scripting parameters, master)](https://raw.githubusercontent.com/ArduPilot/ardupilot/master/libraries/AP_Scripting/AP_Scripting.cpp) | Tools and services | read 2026-12-02 | `redesign/qp/A/mechanism/out/T076_o4b_analysis.md` |
 | [ArduPilot source: AP_Scripting/docs/docs.lua (Lua scripting API reference, master)](https://raw.githubusercontent.com/ArduPilot/ardupilot/master/libraries/AP_Scripting/docs/docs.lua) | Tools and services | read 2026-12-02 | `redesign/qp/A/mechanism/out/T076_o4b_analysis.md` |
 | [Davinci documentation: Relationships](https://docs.davinci-app.com/pages/modeling/common/relationships.md) | Tools and services | read 2026-12-02 | `docs/integration/davinci-mapping.md` |
-| [raw.githubusercontent.com product page, cited in T133_screen.md](https://raw.githubusercontent.com/ArduPilot/ardupilot/master/libraries/Filter/NotchFilter.cpp) | Tools and services | unreviewed: page not opened; title from the site and the citing file) | `redesign/qp/A/mechanism/out/T133_screen.md`, `redesign/qp/A/sitl/fu_cage.py` |
+| [raw.githubusercontent.com product page, cited in T133_review.md](https://raw.githubusercontent.com/ArduPilot/ardupilot/master/ArduPlane/Parameters.cpp) | Tools and services | unreviewed: page not opened; title from the site and the citing file) | `redesign/qp/A/mechanism/out/T133_review.md` |
+| [raw.githubusercontent.com product page, cited in T133_review.md](https://raw.githubusercontent.com/ArduPilot/ardupilot/master/libraries/Filter/HarmonicNotchFilter.cpp) | Tools and services | unreviewed: page not opened; title from the site and the citing file) | `redesign/qp/A/mechanism/out/T133_review.md` |
+| [raw.githubusercontent.com product page, cited in T133_review2.md](https://raw.githubusercontent.com/ArduPilot/ardupilot/master/libraries/Filter/NotchFilter.cpp) | Tools and services | unreviewed: page not opened; title from the site and the citing file) | `redesign/qp/A/mechanism/out/T133_review2.md`, `redesign/qp/A/mechanism/out/T133_report.md`, `redesign/qp/A/mechanism/out/T133_review.md`, `redesign/qp/A/mechanism/out/T133_screen.md`, `redesign/qp/A/sitl/fu_cage.py` |
+| [raw.githubusercontent.com: AC AttitudeControl Multi.cpp](https://raw.githubusercontent.com/ArduPilot/ardupilot/master/libraries/AC_AttitudeControl/AC_AttitudeControl_Multi.cpp) | Tools and services | unreviewed: title from the URL path, page not opened | `redesign/qp/A/mechanism/out/T133_review.md` |
+| [raw.githubusercontent.com: AP Scheduler.cpp](https://raw.githubusercontent.com/ArduPilot/ardupilot/master/libraries/AP_Scheduler/AP_Scheduler.cpp) | Tools and services | unreviewed: title from the URL path, page not opened | `redesign/qp/A/mechanism/out/T133_review.md` |
+| [raw.githubusercontent.com: AP Vehicle.cpp](https://raw.githubusercontent.com/ArduPilot/ardupilot/master/libraries/AP_Vehicle/AP_Vehicle.cpp) | Tools and services | unreviewed: title from the URL path, page not opened | `redesign/qp/A/mechanism/out/T133_review.md` |
 
 ### Avionics (95)
 
@@ -845,7 +856,7 @@ Generated 2026-12-05 from commit `ac26be5c` by `python -I tools/make_bibliograph
 | [ArduPilot source: AP_Scripting/docs/docs.lua (Lua scripting API reference, master)](https://raw.githubusercontent.com/ArduPilot/ardupilot/master/libraries/AP_Scripting/docs/docs.lua) | Tools and services | read 2026-12-02 | `redesign/qp/A/mechanism/out/T076_o4b_analysis.md` |
 | [Davinci documentation: Integrations Overview](https://docs.davinci-app.com/pages/integrations/overview.md) | Tools and services | read 2026-12-02 | `docs/integration/davinci-research.md` |
 | [Davinci documentation: MCP Configuration](https://docs.davinci-app.com/pages/editor/project-settings/mcp.md) | Tools and services | read 2026-12-02 | `docs/integration/davinci-research.md` |
-| [raw.githubusercontent.com product page, cited in T133_screen.md](https://raw.githubusercontent.com/ArduPilot/ardupilot/master/libraries/Filter/NotchFilter.cpp) | Tools and services | unreviewed: page not opened; title from the site and the citing file) | `redesign/qp/A/mechanism/out/T133_screen.md` |
+| [raw.githubusercontent.com product page, cited in T133_review2.md](https://raw.githubusercontent.com/ArduPilot/ardupilot/master/libraries/Filter/NotchFilter.cpp) | Tools and services | unreviewed: page not opened; title from the site and the citing file) | `redesign/qp/A/mechanism/out/T133_screen.md` |
 
 ### Power (60)
 
@@ -912,10 +923,11 @@ Generated 2026-12-05 from commit `ac26be5c` by `python -I tools/make_bibliograph
 | [Davinci documentation: Relationships](https://docs.davinci-app.com/pages/modeling/common/relationships.md) | Tools and services | read 2026-12-02 | `docs/integration/davinci-mapping.md` |
 | [Davinci documentation: Usage And Costs](https://docs.davinci-app.com/pages/admin/usage-and-billing.md) | Tools and services | read 2026-12-02 | `docs/integration/davinci-research.md` |
 
-### Mechanisms (66)
+### Mechanisms (67)
 
 | Title | Kind | Status | Used in |
 |---|---|---|---|
+| [en.wikipedia.org: Shore durometer](https://en.wikipedia.org/wiki/Shore_durometer) | Research papers and reports | unreviewed: title from the URL path, page not opened | `redesign/qp/A/mechanism/out/T133_review.md` |
 | [Kay, J., Mason, W.H., Durham, W., Lutze, F., Benoliel, A., Control Authority Issues in Aircraft Conceptual Design: Critical Conditions, Estimation Methodology, Spreadsheet Assessment, Trim and Bibliography, VPI-Aero-200, Nov 1993](https://archive.aoe.vt.edu/mason/Mason_f/VPI-Aero-200.pdf) | Research papers and reports | read 2026-12-02 | `redesign/params/CHANGE-LOG.md` |
 | Leng et al., Experimental Analysis of Propeller Forces and Moments at High Angle of Incidence, AIAA SciTech Forum, 2019 (DOI 10.2514/6.2019-1331) | Research papers and reports | read 2026-12-01; HAL record hal-01979061; doi.org page blocked to scripted clients | `redesign/qp/A/proofs/out/graph.js`, `redesign/qp/A/proofs/claims.a0_base.json`, `redesign/qp/A/proofs/claims_a0_base.py`, `redesign/qp/A/proofs/out/CHAIN.md`, `redesign/qp/A/proofs/out/readable.js` (+2 more) |
 | Leng et al., Experimental Analysis of Propeller Forces and Moments at High Angle of Incidence, AIAA SciTech Forum, 2019 (DOI 10.2514/6.2019-1331) | Research papers and reports | read 2026-12-01; HAL record hal-01979061; doi.org page blocked to scripted clients | `redesign/qp/A/proofs/out/graph.js`, `redesign/qp/A/proofs/claims.a0_base.json`, `redesign/qp/A/proofs/claims_a0_base.py`, `redesign/qp/A/proofs/out/CHAIN.md`, `redesign/qp/A/proofs/out/readable.js` (+2 more) |
