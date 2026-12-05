@@ -1600,3 +1600,11 @@ Requirement IDs: R-DEC-13, R-GEN-01.
 ```text
 I'm going to be a way for up to 9 hours so bring any design decisions back to the conductor without going to me unless it is absolutely necessary
 ```
+
+## AM-115 — 2026-12-05 — Sim round approved: landing and flight at the D-275 state
+Relation: answer to the conductor's question "Approve the landing and flight simulation re-run (about 4 hours)?" (D-275 stale records: landing stroke, transition pitch use, SITL wind / roll claims). One round only; does not lift the rules on purchases, merges, pushes or the film re-render.
+Requirement IDs: R-DEC-03, R-PHY-10.
+
+```text
+Yes, run sims
+```
