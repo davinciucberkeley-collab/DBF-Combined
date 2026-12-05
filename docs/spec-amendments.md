@@ -1616,3 +1616,11 @@ Requirement IDs: R-DEC-03, R-PHY-10.
 ```text
 Weigh mounts first
 ```
+
+## AM-117 — 2026-12-05 — Keep verifying without physical parts; one shot at ordering
+Relation: follows D-276 (AM-116, weigh the motors on arrival). New constraint on the approach: the design and the order must be verified as far as possible before anything is bought, because a wrong order cannot be repeated (budget margin $8.44). Does not approve any purchase.
+Requirement IDs: R-DEC-03, R-DEC-08, R-PHY-10, R-OPT-02.
+
+```text
+Is there not a way to continue to verify thy the design without needing the physical parts, we only really have one shot so ordering things and having them be wrong is not really in the cards
+```
