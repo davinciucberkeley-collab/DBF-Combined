@@ -1583,3 +1583,11 @@ Requirement IDs: R-DEC-03, R-PHY-10.
 ```text
 Yes, run it
 ```
+
+## AM-113 — 2026-12-04 — Start the vibration design fix
+Relation: answer to "Start the vibration design fix, with the analysis runs it needs?" (T-133: CL-A-VIB-FC fails at both buildable pack positions, T123_vib_flying.md); approves the FE runs that fix needs.
+Requirement IDs: R-DEC-03, R-PHY-10.
+
+```text
+Yes, start it
+```

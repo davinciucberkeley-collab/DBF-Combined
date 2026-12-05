@@ -1,0 +1,20 @@
+K0 baseline fin13 (Sorbothane 30, zeta 0.40) | fwd
+K0 baseline fin13 (Sorbothane 30, zeta 0.40) | fly
+K1 FC at spar centre s+0.000 | fwd
+K1 FC at spar centre s+0.000 | fly
+K2 FC at s+0.150 | fwd
+K2 FC at s+0.150 | fly
+K3 mount f x0.8, zeta 0.40 | fwd
+K3 mount f x0.8, zeta 0.40 | fly
+K4 mount f x0.7, zeta 0.40 | fwd
+K4 mount f x0.7, zeta 0.40 | fly
+K5 mount f x1.0, zeta 0.15 | fwd
+K5 mount f x1.0, zeta 0.15 | fly
+K6 mount f x0.8, zeta 0.15 | fwd
+K6 mount f x0.8, zeta 0.15 | fly
+K7 mount f x0.8, zeta 0.20 | fwd
+K7 mount f x0.8, zeta 0.20 | fly
+K8 mount f x0.7, zeta 0.20 | fwd
+K8 mount f x0.7, zeta 0.20 | fly
+K9 mount f x0.9, zeta 0.15 | fwd
+K9 mount f x0.9, zeta 0.15 | fly
