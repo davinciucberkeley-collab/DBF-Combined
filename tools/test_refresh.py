@@ -327,7 +327,7 @@ class TestJobs(Base):
 
     def test_real_targets_declare_the_app_html_and_blender_locks(self):
         T_ = self.saved['TARGETS']
-        for n in ('proofs', 'drawings', 'ga_sheet', 'build_guide', 'status', 'bibliography', 'explorer'):
+        for n in ('proofs', 'drawings', 'ga_sheet', 'build_guide', 'status', 'bom', 'bibliography', 'explorer'):
             self.assertIn('app_html', T_[n].get('locks', []), n)
         for n in ('glb', 'ga_sheet', 'film', 'step'):
             self.assertIn('blender', T_[n].get('locks', []), n)
@@ -471,6 +471,14 @@ class TestT125b(Base):
                             if 'app.html' in f.read():
                                 self.assertIn('app_html', t.get('locks', []), '%s runs %s' % (n, a))
         self.assertIn('app_html', self.saved['TARGETS']['replays'].get('locks', []))
+
+    def test_t125c_bom_target_declares_what_sync_bom_a_reads_and_feeds_explorer(self):
+        T_ = self.saved['TARGETS']
+        ins = ' '.join(T_['bom']['inputs'])
+        for need in ('BOM-A.csv', 'ORDER-1.csv', 'bom_a.py', 'sync_bom_a.py'):
+            self.assertIn(need, ins)
+        self.assertIn('bom', T_['explorer']['after'])
+        self.assertIn('bom', self.saved['GROUPS']['quick'])
 
     # ---- M2
     def test_m2_film_is_manual_and_never_run_by_default_force_or_only(self):

@@ -1,40 +1,40 @@
 # Bibliography: external sources used for concept A
 
-Generated 2026-12-05 from commit `03dccaaf` by `python -I tools/make_bibliography.py`. Do not edit by hand; regenerate.
+Generated 2026-12-05 from commit `392e0638` by `python -I tools/make_bibliography.py`. Do not edit by hand; regenerate.
 
-**328 sources** in two views (by kind, by subsystem). 15 entries whose page could not be used are listed last. Titles and status come from the reviewed table `docs/audits/explorer-text-2026-12-02/bib_titles.json`.
+**333 sources** in two views (by kind, by subsystem). 15 entries whose page could not be used are listed last. Titles and status come from the reviewed table `docs/audits/explorer-text-2026-12-02/bib_titles.json`.
 
 | Kind (By kind view) | Sources |
 |---|---|
 | Research papers and reports | 43 |
 | Standards and regulations | 21 |
 | Airfoil and aero data | 17 |
-| Autopilot and ArduPilot docs | 28 |
-| Component data sheets and vendor specs | 26 |
+| Autopilot and ArduPilot docs | 29 |
+| Component data sheets and vendor specs | 29 |
 | Suppliers and prices | 152 |
-| Tools and services | 41 |
-| **Total** | **328** |
+| Tools and services | 42 |
+| **Total** | **333** |
 
 | Subsystem (By subsystem view) | Source rows |
 |---|---|
-| propulsion | 40 |
+| propulsion | 42 |
 | wing / aero | 57 |
-| structures | 113 |
-| landing gear | 17 |
-| flight control | 104 |
-| avionics | 96 |
+| structures | 115 |
+| landing gear | 18 |
+| flight control | 106 |
+| avionics | 98 |
 | power | 60 |
-| mechanisms | 68 |
+| mechanisms | 69 |
 | general | 33 |
 
 ## How the list was built
 
-- Scanned 562 git-tracked text files: `redesign/qp/A` (no `runs/`, `*_data/`, logs or CSV dumps; JSON only for claims and params), `redesign/params/CHANGE-LOG.md`, `docs/` (not `docs/archive`, not `MASTER_PROJECT_SPEC.md`), `redesign/site/*.py` and `app.html`. `archive/` and K09-L-only folders are not scanned.
-- Found 581 distinct raw http(s) URL strings. Merging http/https/www variants and trailing-slash variants, stripping trailing punctuation, fragments and tracking queries, and dropping links to our own repo, localhost, 127.0.0.1, claude.ai and placeholders (424 occurrences dropped) leaves the URL entries. Formal citations without a URL are added as their own entries: NACA reports and TNs, AIAA papers, MIL standards, ASTM, ISO, FAA, 14 CFR, and the author names Ribner, Leng et al., Raymer, Drela and Selig.
+- Scanned 568 git-tracked text files: `redesign/qp/A` (no `runs/`, `*_data/`, logs or CSV dumps; JSON only for claims and params), `redesign/params/CHANGE-LOG.md`, `docs/` (not `docs/archive`, not `MASTER_PROJECT_SPEC.md`), `redesign/site/*.py` and `app.html`. `archive/` and K09-L-only folders are not scanned.
+- Found 586 distinct raw http(s) URL strings. Merging http/https/www variants and trailing-slash variants, stripping trailing punctuation, fragments and tracking queries, and dropping links to our own repo, localhost, 127.0.0.1, claude.ai and placeholders (424 occurrences dropped) leaves the URL entries. Formal citations without a URL are added as their own entries: NACA reports and TNs, AIAA papers, MIL standards, ASTM, ISO, FAA, 14 CFR, and the author names Ribner, Leng et al., Raymer, Drela and Selig.
 - Title: the reviewed title in `docs/audits/explorer-text-2026-12-02/bib_titles.json` (read from the page, or from the vendor / supplier name). Repo wording is not used as a title. Any status note inside a reviewed title (not usable, unconfirmed, read date, repo remarks) moves to the Status column.
 - Status: the read date (2026-12-01 or 2026-12-02 for the reviewed entries) and any qualifier (citation only, number unconfirmed, ...). Entries whose page could not be used are listed in the last section, with the reason.
 - Subsystem: each citing line is matched to the subsystem words it contains (propulsion, wing / aero, structures, landing gear, flight control, avionics, power, mechanisms); if none match, the citing file's subsystem applies, and otherwise `general`. A source is listed under every subsystem that cites it; `general` is dropped when a source has a specific subsystem. Papers and standards are listed first within each subsystem.
-- Kind: from the domain and context. A domain not on the known lists defaults to component data sheets and vendor specs (12 such domains).
+- Kind: from the domain and context. A domain not on the known lists defaults to component data sheets and vendor specs (14 such domains).
 
 ## By kind
 
@@ -134,7 +134,7 @@ Generated 2026-12-05 from commit `03dccaaf` by `python -I tools/make_bibliograph
 | [UIUC Airfoil Coordinates Database: Selig S5010 airfoil coordinates (s5010.dat)](https://m-selig.ae.illinois.edu/ads/coord/s5010.dat) | read 2026-12-02 | `docs/audits/2026-11-24-T101-reflex-scout.md` |
 | [UIUC Airfoil Coordinates Database: Selig S5020 airfoil coordinates (s5020.dat)](https://m-selig.ae.illinois.edu/ads/coord/s5020.dat) | read 2026-12-02 | `docs/audits/2026-11-24-T101-reflex-scout.md` |
 
-### Autopilot and ArduPilot docs (28)
+### Autopilot and ArduPilot docs (29)
 
 | Title | Status | Used in |
 |---|---|---|
@@ -150,11 +150,12 @@ Generated 2026-12-05 from commit `03dccaaf` by `python -I tools/make_bibliograph
 | [ArduPilot Discourse: Mini Talon QuadPlane Conversion (Plane 3.8)](https://discuss.ardupilot.org/t/mini-talon-quadplane-conversion/19763) | read 2026-12-02 | `redesign/site/app.html` |
 | [ArduPilot Discourse: QUAD X Motor Tailsitter without control surfaces (H-Wing) (VTOL Plane forum)](https://discuss.ardupilot.org/t/quad-x-motor-tailsitter-without-control-surfaces-h-wing/68833) | read 2026-12-02 | `redesign/site/app.html` |
 | [ArduPilot Discourse: Skywalker X8 Quadplane Build 4 (Blog)](https://discuss.ardupilot.org/t/skywalker-x8-quadplane-build-4/42083) | read 2026-12-02 | `redesign/site/app.html` |
+| [ArduPilot docs: set motor range](https://ardupilot.org/copter/docs/set-motor-range.html) | unreviewed: title from the URL path, page not opened | `redesign/qp/A/mechanism/out/T135_report.md` |
 | [ArduPilot firmware server: /Plane/stable directory](https://firmware.ardupilot.org/Plane/stable) | read 2026-12-02 | `docs/audits/2026-11-24-fc-scout.md` |
 | [ArduPilot firmware server: Copter latest KakuteF4-Wing build feature list (features.txt)](https://firmware.ardupilot.org/Copter/latest/KakuteF4-Wing/features.txt) | read 2026-12-02 | `redesign/qp/A/mechanism/out/T074_checks12.md` |
 | [ArduPilot firmware server: Copter latest KakuteH7-Wing build feature list (features.txt)](https://firmware.ardupilot.org/Copter/latest/KakuteH7-Wing/features.txt) | read 2026-12-02 | `redesign/qp/A/mechanism/out/T079_cost_closure.md` |
 | [ArduPilot Plane documentation: Building a QuadPlane](https://ardupilot.org/plane/docs/quadplane-building.html) | read 2026-12-02 | `redesign/site/app.html` |
-| [ArduPilot Plane documentation: Complete Parameter List](https://ardupilot.org/plane/docs/parameters.html) | read 2026-12-02 | `docs/audits/2026-11-23-T101-scout-trim.md`, `docs/audits/2026-11-24-T101-reserve-scout.md`, `docs/audits/2026-11-21-config-study.md`, `redesign/params/CHANGE-LOG.md`, `redesign/qp/A/mechanism/out/T133_report.md` (+1 more) |
+| [ArduPilot Plane documentation: Complete Parameter List](https://ardupilot.org/plane/docs/parameters.html) | read 2026-12-02 | `docs/audits/2026-11-23-T101-scout-trim.md`, `docs/audits/2026-11-24-T101-reserve-scout.md`, `docs/audits/2026-11-21-config-study.md`, `redesign/params/CHANGE-LOG.md`, `redesign/qp/A/mechanism/out/T133_report.md` (+2 more) |
 | [ArduPilot Plane documentation: Elevon Planes](https://ardupilot.org/plane/docs/guide-elevon-plane.html) | read 2026-12-02 | `docs/audits/2026-11-24-T101-reserve-scout.md`, `redesign/params/CHANGE-LOG.md` |
 | [ArduPilot Plane documentation: KakuteF4-Wing Flight Controller](https://ardupilot.org/plane/docs/common-KakuteF4-Wing.html) | read 2026-12-02 | `docs/audits/2026-11-24-fc-scout.md` |
 | [ArduPilot Plane documentation: Lua Scripts](https://ardupilot.org/plane/docs/common-lua-scripts.html) | read 2026-12-02 | `redesign/qp/A/mechanism/out/T074_checks12.md` |
@@ -167,11 +168,12 @@ Generated 2026-12-05 from commit `03dccaaf` by `python -I tools/make_bibliograph
 | [ArduPilot Plane documentation: TECS (Total Energy Control System) for Speed and Height Tuning Guide](https://ardupilot.org/plane/docs/tecs-total-energy-control-system-for-speed-height-tuning-guide.html) | read 2026-12-02 | `redesign/params/CHANGE-LOG.md`, `docs/audits/explorer-text-2026-12-02/bibliography.md` |
 | [ArduPilot Plane documentation: Vibration Damping](https://ardupilot.org/plane/docs/common-vibration-damping.html) | read 2026-12-02 | `docs/audits/2026-11-23-T050-benchmarks.md` |
 
-### Component data sheets and vendor specs (26)
+### Component data sheets and vendor specs (29)
 
 | Title | Status | Used in |
 |---|---|---|
 | [Amazon: microSD card SanDisk Ultra 32 GB microSDHC UHS-I A1 C10](https://camelcamelcamel.com/product/B08GY9NYRM) | unreviewed: BOM-A line V07 item name, page not opened | `docs/audits/2026-12-04-price-check.md`, `redesign/site/app.html` |
+| [Amazon: Permatex Clear RTV Silicone Adhesive Sealant 80050, 3 oz tube](https://skygeek.com/permatex-clear-rtv-silicone-adhesive-sealant.html) | unreviewed: BOM-A line S2 item name, page not opened | `redesign/qp/A/mechanism/out/T135_report.md`, `redesign/site/app.html` |
 | [APC Propellers: Downloads (technical data and propeller geometry files)](https://apcprop.com/technical-information/file-downloads) | read 2026-12-02 | `redesign/qp/A/cad/vendor/apc/SOURCE.md` |
 | [APC Propellers: PE0 propeller geometry files archive (PE0-FILES_WEB, 2026-02)](https://apcprop.com/wp-content/uploads/2026/02/PE0-FILES_WEB-202602.zipx) | read 2026-12-02 | `redesign/qp/A/cad/vendor/apc/SOURCE.md` |
 | [APC Propellers: PER3 performance data file for the 10x4.5MR propeller (PER3_10x45MR.dat, v2022-0915)](https://apcprop.com/files/PER3_10x45MR.dat) | read 2026-12-02 | `redesign/qp/A/mechanism/out/T073_o4_checks.md` |
@@ -192,6 +194,8 @@ Generated 2026-12-05 from commit `03dccaaf` by `python -I tools/make_bibliograph
 | [Holybro docs: Power Module, Connector & Wire Rating](https://docs.holybro.com/power-module-and-pdb/power-module/connector-and-wire-rating) | read 2026-12-02 | `docs/audits/2026-11-29-AM071-vendor-scout.md` |
 | [Lindinger: proXy manual (EN), v01a](https://lindinger.at/media/3b/d6/8e/1683097402/9795722_EN_TH_Manual_proXy_v01a_T05.pdf) | read 2026-12-02; control-horn product manual; title taken from the file name because the PDF text extracts as garbage | `docs/engineering-decisions.md` |
 | [Markforged: Material Datasheet: Composites, REV 5.0, 08/01/2021](https://static.markforged.com/downloads/composites-data-sheet.pdf) | read 2026-12-02 | `docs/audits/2026-11-20-T080-manufacturing.md` |
+| [permatex.com: 80855 07.pdf](https://permatex.com/wp-content/uploads/sds/EU%20English/80855_07.pdf) | unreviewed: title from the URL path, page not opened | `redesign/qp/A/mechanism/out/T135_report.md` |
+| [permatex.com: permatex clear rtv silicone adhesive sealant](https://permatex.com/products/gasketing/gasket-makers/permatex-clear-rtv-silicone-adhesive-sealant) | unreviewed: title from the URL path, page not opened | `redesign/qp/A/mechanism/out/T135_report.md` |
 | [Servo Database: AGFRC A20CLS mini servo specs](https://servodatabase.com/servo/agfrc/a20cls) | read 2026-12-02 | `redesign/params/CHANGE-LOG.md`, `docs/audits/2026-11-24-T101-servo-scout.md` |
 | [Servo Database: KST X10 Mini servo specs](https://servodatabase.com/servo/kst/x10-mini) | read 2026-12-02 | `redesign/params/CHANGE-LOG.md`, `docs/audits/2026-11-24-T101-servo-scout.md` |
 | [Servo Database: Savox SV1250MG mini servo specs](https://servodatabase.com/servo/savox/sv1250mg) | read 2026-12-02 | `docs/audits/2026-11-24-T101-servo-scout.md` |
@@ -355,7 +359,7 @@ Generated 2026-12-05 from commit `03dccaaf` by `python -I tools/make_bibliograph
 | [Zoro: zoro select flat stock al 6061 1 x 4 in 1 ft 61f1x4 12](https://zoro.com/zoro-select-flat-stock-al-6061-1-x-4-in-1-ft-61f1x4-12/i/G0792933) | unreviewed: title from the URL path, page not opened | `redesign/qp/A/mechanism/out/T086_report.md` |
 | [Zoro: zoro select foam sheet water resistant closed cell 12 in w 12 in l 12 in thick black zusa](https://zoro.com/zoro-select-foam-sheet-water-resistant-closed-cell-12-in-w-12-in-l-12-in-thick-black-zusa-eva-4/i/G7273578) | unreviewed: title from the URL path, page not opened | `redesign/qp/A/TEST-PLAN-O4B.md` |
 
-### Tools and services (41)
+### Tools and services (42)
 
 | Title | Status | Used in |
 |---|---|---|
@@ -393,6 +397,7 @@ Generated 2026-12-05 from commit `03dccaaf` by `python -I tools/make_bibliograph
 | [raw.githubusercontent.com product page, cited in T133_review.md](https://raw.githubusercontent.com/ArduPilot/ardupilot/master/ArduPlane/Parameters.cpp) | unreviewed: page not opened; title from the site and the citing file) | `redesign/qp/A/mechanism/out/T133_review.md` |
 | [raw.githubusercontent.com product page, cited in T133_review.md](https://raw.githubusercontent.com/ArduPilot/ardupilot/master/libraries/Filter/HarmonicNotchFilter.cpp) | unreviewed: page not opened; title from the site and the citing file) | `redesign/qp/A/mechanism/out/T133_review.md` |
 | [raw.githubusercontent.com product page, cited in T133_review2.md](https://raw.githubusercontent.com/ArduPilot/ardupilot/master/libraries/Filter/NotchFilter.cpp) | unreviewed: page not opened; title from the site and the citing file) | `redesign/qp/A/mechanism/out/T133_review2.md`, `redesign/qp/A/mechanism/out/T133_report.md`, `redesign/qp/A/mechanism/out/T133_review.md`, `redesign/qp/A/mechanism/out/T133_screen.md`, `redesign/qp/A/sitl/fu_cage.py` |
+| [raw.githubusercontent.com product page, cited in T135_report.md](https://raw.githubusercontent.com/ArduPilot/ardupilot/master/ArduPlane/quadplane.cpp) | unreviewed: page not opened; title from the site and the citing file) | `redesign/qp/A/mechanism/out/T135_report.md` |
 | [raw.githubusercontent.com: AC AttitudeControl Multi.cpp](https://raw.githubusercontent.com/ArduPilot/ardupilot/master/libraries/AC_AttitudeControl/AC_AttitudeControl_Multi.cpp) | unreviewed: title from the URL path, page not opened | `redesign/qp/A/mechanism/out/T133_review.md` |
 | [raw.githubusercontent.com: AP Scheduler.cpp](https://raw.githubusercontent.com/ArduPilot/ardupilot/master/libraries/AP_Scheduler/AP_Scheduler.cpp) | unreviewed: title from the URL path, page not opened | `redesign/qp/A/mechanism/out/T133_review.md` |
 | [raw.githubusercontent.com: AP Vehicle.cpp](https://raw.githubusercontent.com/ArduPilot/ardupilot/master/libraries/AP_Vehicle/AP_Vehicle.cpp) | unreviewed: title from the URL path, page not opened | `redesign/qp/A/mechanism/out/T133_review.md`, `redesign/qp/A/sitl/fu_cage.py` |
@@ -403,7 +408,7 @@ Generated 2026-12-05 from commit `03dccaaf` by `python -I tools/make_bibliograph
 
 ## By subsystem
 
-### Propulsion (40)
+### Propulsion (42)
 
 | Title | Kind | Status | Used in |
 |---|---|---|---|
@@ -422,6 +427,7 @@ Generated 2026-12-05 from commit `03dccaaf` by `python -I tools/make_bibliograph
 | [ArduPilot Discourse: Crash with Tailsitter after transition handoff (Plane 4.7)](https://discuss.ardupilot.org/t/crash-with-tailsitter-after-transition-handoff/145514) | Autopilot and ArduPilot docs | read 2026-12-02 | `redesign/site/app.html` |
 | [ArduPilot Discourse: Dual-motor tailsitters, page 66 (Development Team forum)](https://discuss.ardupilot.org/t/dual-motor-tailsitters/15302?page=66) | Autopilot and ArduPilot docs | read 2026-12-02 | `docs/audits/2026-11-23-T101-scout-trim.md`, `redesign/params/CHANGE-LOG.md` |
 | [ArduPilot Discourse: QUAD X Motor Tailsitter without control surfaces (H-Wing) (VTOL Plane forum)](https://discuss.ardupilot.org/t/quad-x-motor-tailsitter-without-control-surfaces-h-wing/68833) | Autopilot and ArduPilot docs | read 2026-12-02 | `redesign/site/app.html` |
+| [ArduPilot docs: set motor range](https://ardupilot.org/copter/docs/set-motor-range.html) | Autopilot and ArduPilot docs | unreviewed: title from the URL path, page not opened | `redesign/qp/A/mechanism/out/T135_report.md` |
 | [ArduPilot Plane documentation: Complete Parameter List](https://ardupilot.org/plane/docs/parameters.html) | Autopilot and ArduPilot docs | read 2026-12-02 | `docs/audits/2026-11-23-T101-scout-trim.md`, `redesign/params/CHANGE-LOG.md` |
 | [ArduPilot Plane documentation: QLAND Mode](https://ardupilot.org/plane/docs/qland-mode.html) | Autopilot and ArduPilot docs | read 2026-12-02 | `docs/audits/2026-11-21-config-study.md` |
 | [ArduPilot Plane documentation: Tailsitter Planes](https://ardupilot.org/plane/docs/guide-tailsitter.html) | Autopilot and ArduPilot docs | read 2026-12-02 | `docs/audits/2026-11-23-T101-scout-trim.md`, `docs/audits/2026-11-24-T101-reserve-scout.md` |
@@ -447,6 +453,7 @@ Generated 2026-12-05 from commit `03dccaaf` by `python -I tools/make_bibliograph
 | [store.tmotor.com: polish carbon fiber 12x4 prop](https://store.tmotor.com/product/polish-carbon-fiber-12x4-prop.html) | Suppliers and prices | unreviewed: title from the URL path, page not opened | `docs/audits/2026-11-21-config-study.md` |
 | [sunnyskyusa.com: sunnysky x2216](https://sunnyskyusa.com/products/sunnysky-x2216) | Suppliers and prices | unreviewed: title from the URL path, page not opened | `redesign/qp/A/cad/amodel/propulsion.py`, `redesign/qp/A/mechanism/out/T083_report.md`, `redesign/qp/A/prop_a.py` |
 | [ArduPilot source: AP_MotorsMulticopter.cpp (motor-output parameters, master; GitHub view)](https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_Motors/AP_MotorsMulticopter.cpp) | Tools and services | read 2026-12-02 | `redesign/qp/A/mechanism/out/T074_checks12.md` |
+| [raw.githubusercontent.com product page, cited in T135_report.md](https://raw.githubusercontent.com/ArduPilot/ardupilot/master/ArduPlane/quadplane.cpp) | Tools and services | unreviewed: page not opened; title from the site and the citing file) | `redesign/qp/A/mechanism/out/T135_report.md` |
 
 ### Wing / aero (57)
 
@@ -510,7 +517,7 @@ Generated 2026-12-05 from commit `03dccaaf` by `python -I tools/make_bibliograph
 | [tapplastics.com: Pultruded Carbon Rods Tubes.pdf](https://tapplastics.com/image/pdf/Pultruded_Carbon_Rods__Tubes.pdf) | Suppliers and prices | unreviewed: title from the URL path, page not opened | `docs/engineering-decisions.md` |
 | [USComposites: US Composites 635 thin epoxy + 556 hardener 2:1, 16 + 8 oz](https://uscomposites.com/prices.html) | Suppliers and prices | unreviewed: BOM-A line T4 item name, page not opened | `redesign/site/app.html` |
 
-### Structures (113)
+### Structures (115)
 
 | Title | Kind | Status | Used in |
 |---|---|---|---|
@@ -554,8 +561,10 @@ Generated 2026-12-05 from commit `03dccaaf` by `python -I tools/make_bibliograph
 | [ArduPilot Plane documentation: Building a QuadPlane](https://ardupilot.org/plane/docs/quadplane-building.html) | Autopilot and ArduPilot docs | read 2026-12-02 | `redesign/site/app.html` |
 | [ArduPilot Plane documentation: Mounting the Autopilot](https://ardupilot.org/plane/docs/common-mounting-the-flight-controller.html) | Autopilot and ArduPilot docs | read 2026-12-02 | `docs/audits/2026-11-23-T050-benchmarks.md` |
 | [Amazon: microSD card SanDisk Ultra 32 GB microSDHC UHS-I A1 C10](https://camelcamelcamel.com/product/B08GY9NYRM) | Component data sheets and vendor specs | unreviewed: BOM-A line V07 item name, page not opened | `docs/audits/2026-12-04-price-check.md` |
+| [Amazon: Permatex Clear RTV Silicone Adhesive Sealant 80050, 3 oz tube](https://skygeek.com/permatex-clear-rtv-silicone-adhesive-sealant.html) | Component data sheets and vendor specs | unreviewed: BOM-A line S2 item name, page not opened | `redesign/qp/A/mechanism/out/T135_report.md`, `redesign/site/app.html` |
 | [Lindinger: proXy manual (EN), v01a](https://lindinger.at/media/3b/d6/8e/1683097402/9795722_EN_TH_Manual_proXy_v01a_T05.pdf) | Component data sheets and vendor specs | read 2026-12-02; control-horn product manual; title taken from the file name because the PDF text extracts as garbage | `docs/engineering-decisions.md` |
 | [Markforged: Material Datasheet: Composites, REV 5.0, 08/01/2021](https://static.markforged.com/downloads/composites-data-sheet.pdf) | Component data sheets and vendor specs | read 2026-12-02 | `docs/audits/2026-11-20-T080-manufacturing.md` |
+| [permatex.com: permatex clear rtv silicone adhesive sealant](https://permatex.com/products/gasketing/gasket-makers/permatex-clear-rtv-silicone-adhesive-sealant) | Component data sheets and vendor specs | unreviewed: title from the URL path, page not opened | `redesign/qp/A/mechanism/out/T135_report.md` |
 | [US Composites: 635 Thin Epoxy Resin Product Data (all hardeners; copy attached on Rocketry Forum)](https://cdn.rocketryforum.com/attach/184/184170-635-thin-Epoxy-all-hardeners.pdf) | Component data sheets and vendor specs | read 2026-12-02 | `docs/audits/2026-11-20-T082-budget.md` |
 | [3dprintergear.com.au: technical data sheet (1).pdf](https://3dprintergear.com.au/assets/files/technical-data-sheet%20(1).pdf) | Suppliers and prices | unreviewed: title from the URL path, page not opened | `docs/audits/2026-11-23-T101-linkage-scout.md` |
 | [acpcomposites.com: Mechanical Properties of Carbon Fiber Composite Materials.pdf](https://acpcomposites.com/wp-content/uploads/2024/05/Mechanical-Properties-of-Carbon-Fiber-Composite-Materials.pdf) | Suppliers and prices | unreviewed: title from the URL path, page not opened | `redesign/qp/A/mechanism/out/T071_wing_skin.md`, `redesign/qp/A/mechanism/out/T071b_centre_nodes.md`, `redesign/qp/A/structures/landing_path_a.py` |
@@ -628,7 +637,7 @@ Generated 2026-12-05 from commit `03dccaaf` by `python -I tools/make_bibliograph
 | [docs.davinci-app.com: release notes](https://docs.davinci-app.com/pages/release-notes/v5.0.0.md) | Tools and services | unreviewed: title from the URL path, page not opened | `docs/integration/davinci-native-rebuild.md` |
 | [Rodrigues et al., Mechanical, Fatigue, and Thermal Characterization of ASA, Nylon 12, PC, and PC-ABS Manufactured by Fused Filament Fabrication (FFF), Polymers (MDPI), 2026](https://api.crossref.org/works/10.3390/polym18020302) | Tools and services | read 2026-12-02 | `redesign/qp/A/structures/arm_cup_checks.md`, `redesign/qp/A/structures/arm_cup_checks.py` |
 
-### Landing gear (17)
+### Landing gear (18)
 
 | Title | Kind | Status | Used in |
 |---|---|---|---|
@@ -648,9 +657,10 @@ Generated 2026-12-05 from commit `03dccaaf` by `python -I tools/make_bibliograph
 | [digikey.it: te connectivity aerospace defense and marine](https://digikey.it/en/products/detail/te-connectivity-aerospace-defense-and-marine/22759-32-18-9/2399870) | Suppliers and prices | unreviewed: title from the URL path, page not opened | `docs/audits/2026-11-29-AM071-vendor-scout.md` |
 | [ReadyMadeRC: rmrc 10pc pushrod linkage set control horn](https://readymaderc.com/products/details/rmrc-10pc-pushrod-linkage-set-control-horn) | Suppliers and prices | unreviewed: title from the URL path, page not opened | `docs/engineering-decisions.md` |
 | [trivantage.com: VELCRO Velstick Specifications.pdf](https://trivantage.com/itemfiles/pdfs/tds/VELCRO_Velstick_Specifications.pdf) | Suppliers and prices | unreviewed: title from the URL path, page not opened | `redesign/params/CHANGE-LOG.md` |
+| [raw.githubusercontent.com product page, cited in T135_report.md](https://raw.githubusercontent.com/ArduPilot/ardupilot/master/ArduPlane/quadplane.cpp) | Tools and services | unreviewed: page not opened; title from the site and the citing file) | `redesign/qp/A/mechanism/out/T135_report.md` |
 | [W3C: SVG namespace](https://w3.org/2000/svg) | Tools and services | read 2026-12-02 | `redesign/site/app.html` |
 
-### Flight control (104)
+### Flight control (106)
 
 | Title | Kind | Status | Used in |
 |---|---|---|---|
@@ -693,11 +703,12 @@ Generated 2026-12-05 from commit `03dccaaf` by `python -I tools/make_bibliograph
 | [ArduPilot Discourse: Mini Talon QuadPlane Conversion (Plane 3.8)](https://discuss.ardupilot.org/t/mini-talon-quadplane-conversion/19763) | Autopilot and ArduPilot docs | read 2026-12-02 | `redesign/site/app.html` |
 | [ArduPilot Discourse: QUAD X Motor Tailsitter without control surfaces (H-Wing) (VTOL Plane forum)](https://discuss.ardupilot.org/t/quad-x-motor-tailsitter-without-control-surfaces-h-wing/68833) | Autopilot and ArduPilot docs | read 2026-12-02 | `redesign/site/app.html` |
 | [ArduPilot Discourse: Skywalker X8 Quadplane Build 4 (Blog)](https://discuss.ardupilot.org/t/skywalker-x8-quadplane-build-4/42083) | Autopilot and ArduPilot docs | read 2026-12-02 | `redesign/site/app.html` |
+| [ArduPilot docs: set motor range](https://ardupilot.org/copter/docs/set-motor-range.html) | Autopilot and ArduPilot docs | unreviewed: title from the URL path, page not opened | `redesign/qp/A/mechanism/out/T135_report.md` |
 | [ArduPilot firmware server: /Plane/stable directory](https://firmware.ardupilot.org/Plane/stable) | Autopilot and ArduPilot docs | read 2026-12-02 | `docs/audits/2026-11-24-fc-scout.md` |
 | [ArduPilot firmware server: Copter latest KakuteF4-Wing build feature list (features.txt)](https://firmware.ardupilot.org/Copter/latest/KakuteF4-Wing/features.txt) | Autopilot and ArduPilot docs | read 2026-12-02 | `redesign/qp/A/mechanism/out/T074_checks12.md` |
 | [ArduPilot firmware server: Copter latest KakuteH7-Wing build feature list (features.txt)](https://firmware.ardupilot.org/Copter/latest/KakuteH7-Wing/features.txt) | Autopilot and ArduPilot docs | read 2026-12-02 | `redesign/qp/A/mechanism/out/T079_cost_closure.md` |
 | [ArduPilot Plane documentation: Building a QuadPlane](https://ardupilot.org/plane/docs/quadplane-building.html) | Autopilot and ArduPilot docs | read 2026-12-02 | `redesign/site/app.html` |
-| [ArduPilot Plane documentation: Complete Parameter List](https://ardupilot.org/plane/docs/parameters.html) | Autopilot and ArduPilot docs | read 2026-12-02 | `docs/audits/2026-11-23-T101-scout-trim.md`, `docs/audits/2026-11-24-T101-reserve-scout.md`, `docs/audits/2026-11-21-config-study.md`, `redesign/params/CHANGE-LOG.md`, `redesign/qp/A/mechanism/out/T133_report.md` (+1 more) |
+| [ArduPilot Plane documentation: Complete Parameter List](https://ardupilot.org/plane/docs/parameters.html) | Autopilot and ArduPilot docs | read 2026-12-02 | `docs/audits/2026-11-23-T101-scout-trim.md`, `docs/audits/2026-11-24-T101-reserve-scout.md`, `docs/audits/2026-11-21-config-study.md`, `redesign/params/CHANGE-LOG.md`, `redesign/qp/A/mechanism/out/T133_report.md` (+2 more) |
 | [ArduPilot Plane documentation: Elevon Planes](https://ardupilot.org/plane/docs/guide-elevon-plane.html) | Autopilot and ArduPilot docs | read 2026-12-02 | `docs/audits/2026-11-24-T101-reserve-scout.md`, `redesign/params/CHANGE-LOG.md` |
 | [ArduPilot Plane documentation: KakuteF4-Wing Flight Controller](https://ardupilot.org/plane/docs/common-KakuteF4-Wing.html) | Autopilot and ArduPilot docs | read 2026-12-02 | `docs/audits/2026-11-24-fc-scout.md` |
 | [ArduPilot Plane documentation: Lua Scripts](https://ardupilot.org/plane/docs/common-lua-scripts.html) | Autopilot and ArduPilot docs | read 2026-12-02 | `redesign/qp/A/mechanism/out/T074_checks12.md` |
@@ -755,11 +766,12 @@ Generated 2026-12-05 from commit `03dccaaf` by `python -I tools/make_bibliograph
 | [raw.githubusercontent.com product page, cited in T133_review.md](https://raw.githubusercontent.com/ArduPilot/ardupilot/master/ArduPlane/Parameters.cpp) | Tools and services | unreviewed: page not opened; title from the site and the citing file) | `redesign/qp/A/mechanism/out/T133_review.md` |
 | [raw.githubusercontent.com product page, cited in T133_review.md](https://raw.githubusercontent.com/ArduPilot/ardupilot/master/libraries/Filter/HarmonicNotchFilter.cpp) | Tools and services | unreviewed: page not opened; title from the site and the citing file) | `redesign/qp/A/mechanism/out/T133_review.md` |
 | [raw.githubusercontent.com product page, cited in T133_review2.md](https://raw.githubusercontent.com/ArduPilot/ardupilot/master/libraries/Filter/NotchFilter.cpp) | Tools and services | unreviewed: page not opened; title from the site and the citing file) | `redesign/qp/A/mechanism/out/T133_review2.md`, `redesign/qp/A/mechanism/out/T133_report.md`, `redesign/qp/A/mechanism/out/T133_review.md`, `redesign/qp/A/mechanism/out/T133_screen.md`, `redesign/qp/A/sitl/fu_cage.py` |
+| [raw.githubusercontent.com product page, cited in T135_report.md](https://raw.githubusercontent.com/ArduPilot/ardupilot/master/ArduPlane/quadplane.cpp) | Tools and services | unreviewed: page not opened; title from the site and the citing file) | `redesign/qp/A/mechanism/out/T135_report.md` |
 | [raw.githubusercontent.com: AC AttitudeControl Multi.cpp](https://raw.githubusercontent.com/ArduPilot/ardupilot/master/libraries/AC_AttitudeControl/AC_AttitudeControl_Multi.cpp) | Tools and services | unreviewed: title from the URL path, page not opened | `redesign/qp/A/mechanism/out/T133_review.md` |
 | [raw.githubusercontent.com: AP Scheduler.cpp](https://raw.githubusercontent.com/ArduPilot/ardupilot/master/libraries/AP_Scheduler/AP_Scheduler.cpp) | Tools and services | unreviewed: title from the URL path, page not opened | `redesign/qp/A/mechanism/out/T133_review.md` |
 | [raw.githubusercontent.com: AP Vehicle.cpp](https://raw.githubusercontent.com/ArduPilot/ardupilot/master/libraries/AP_Vehicle/AP_Vehicle.cpp) | Tools and services | unreviewed: title from the URL path, page not opened | `redesign/qp/A/mechanism/out/T133_review.md`, `redesign/qp/A/sitl/fu_cage.py` |
 
-### Avionics (96)
+### Avionics (98)
 
 | Title | Kind | Status | Used in |
 |---|---|---|---|
@@ -793,6 +805,7 @@ Generated 2026-12-05 from commit `03dccaaf` by `python -I tools/make_bibliograph
 | [ArduPilot Plane documentation: Tailsitter VTOL Tuning](https://ardupilot.org/plane/docs/tailsitter-tuning-guide.html) | Autopilot and ArduPilot docs | read 2026-12-02 | `redesign/params/CHANGE-LOG.md` |
 | [ArduPilot Plane documentation: TECS (Total Energy Control System) for Speed and Height Tuning Guide](https://ardupilot.org/plane/docs/tecs-total-energy-control-system-for-speed-height-tuning-guide.html) | Autopilot and ArduPilot docs | read 2026-12-02 | `redesign/params/CHANGE-LOG.md` |
 | [Amazon: microSD card SanDisk Ultra 32 GB microSDHC UHS-I A1 C10](https://camelcamelcamel.com/product/B08GY9NYRM) | Component data sheets and vendor specs | unreviewed: BOM-A line V07 item name, page not opened | `redesign/site/app.html` |
+| [Amazon: Permatex Clear RTV Silicone Adhesive Sealant 80050, 3 oz tube](https://skygeek.com/permatex-clear-rtv-silicone-adhesive-sealant.html) | Component data sheets and vendor specs | unreviewed: BOM-A line S2 item name, page not opened | `redesign/site/app.html` |
 | [Charles River Radio Controllers: Trim Attitude Selection (Albatross ASFWPP on-line plans)](https://charlesriverrc.org/articles/on-line-plans/albatross-asfwpp/trim-attitude-selection) | Component data sheets and vendor specs | read 2026-12-02 | `redesign/params/CHANGE-LOG.md` |
 | [Components101: XT90 Battery Connector Pinout, Features & Datasheet](https://components101.com/connectors/xt90-battery-connector) | Component data sheets and vendor specs | read 2026-12-02 | `docs/audits/2026-11-29-AM071-vendor-scout.md` |
 | [Holybro docs: Kakute F405 Wing Mini, Overview](https://docs.holybro.com/autopilot/kakute-f405-wing-mini/overview) | Component data sheets and vendor specs | read 2026-12-02 | `redesign/qp/A/mechanism/out/T074_checks12.md` |
@@ -859,6 +872,7 @@ Generated 2026-12-05 from commit `03dccaaf` by `python -I tools/make_bibliograph
 | [Davinci documentation: Integrations Overview](https://docs.davinci-app.com/pages/integrations/overview.md) | Tools and services | read 2026-12-02 | `docs/integration/davinci-research.md` |
 | [Davinci documentation: MCP Configuration](https://docs.davinci-app.com/pages/editor/project-settings/mcp.md) | Tools and services | read 2026-12-02 | `docs/integration/davinci-research.md` |
 | [raw.githubusercontent.com product page, cited in T133_review2.md](https://raw.githubusercontent.com/ArduPilot/ardupilot/master/libraries/Filter/NotchFilter.cpp) | Tools and services | unreviewed: page not opened; title from the site and the citing file) | `redesign/qp/A/mechanism/out/T133_screen.md` |
+| [raw.githubusercontent.com product page, cited in T135_report.md](https://raw.githubusercontent.com/ArduPilot/ardupilot/master/ArduPlane/quadplane.cpp) | Tools and services | unreviewed: page not opened; title from the site and the citing file) | `redesign/qp/A/mechanism/out/T135_report.md` |
 
 ### Power (60)
 
@@ -925,7 +939,7 @@ Generated 2026-12-05 from commit `03dccaaf` by `python -I tools/make_bibliograph
 | [Davinci documentation: Relationships](https://docs.davinci-app.com/pages/modeling/common/relationships.md) | Tools and services | read 2026-12-02 | `docs/integration/davinci-mapping.md` |
 | [Davinci documentation: Usage And Costs](https://docs.davinci-app.com/pages/admin/usage-and-billing.md) | Tools and services | read 2026-12-02 | `docs/integration/davinci-research.md` |
 
-### Mechanisms (68)
+### Mechanisms (69)
 
 | Title | Kind | Status | Used in |
 |---|---|---|---|
@@ -958,6 +972,7 @@ Generated 2026-12-05 from commit `03dccaaf` by `python -I tools/make_bibliograph
 | [Holybro docs: Kakute H743-Wing, Power Monitor & Scale](https://docs.holybro.com/autopilot/kakute-h743-wing/power-monitor-and-scale.md) | Component data sheets and vendor specs | read 2026-12-02 | `redesign/params/CHANGE-LOG.md` |
 | [Lindinger: proXy manual (EN), v01a](https://lindinger.at/media/3b/d6/8e/1683097402/9795722_EN_TH_Manual_proXy_v01a_T05.pdf) | Component data sheets and vendor specs | read 2026-12-02; control-horn product manual; title taken from the file name because the PDF text extracts as garbage | `docs/engineering-decisions.md` |
 | [Markforged: Material Datasheet: Composites, REV 5.0, 08/01/2021](https://static.markforged.com/downloads/composites-data-sheet.pdf) | Component data sheets and vendor specs | read 2026-12-02 | `docs/audits/2026-11-20-T080-manufacturing.md` |
+| [permatex.com: 80855 07.pdf](https://permatex.com/wp-content/uploads/sds/EU%20English/80855_07.pdf) | Component data sheets and vendor specs | unreviewed: title from the URL path, page not opened | `redesign/qp/A/mechanism/out/T135_report.md` |
 | [Servo Database: AGFRC A20CLS mini servo specs](https://servodatabase.com/servo/agfrc/a20cls) | Component data sheets and vendor specs | read 2026-12-02 | `redesign/params/CHANGE-LOG.md`, `docs/audits/2026-11-24-T101-servo-scout.md` |
 | [Servo Database: KST X10 Mini servo specs](https://servodatabase.com/servo/kst/x10-mini) | Component data sheets and vendor specs | read 2026-12-02 | `redesign/params/CHANGE-LOG.md`, `docs/audits/2026-11-24-T101-servo-scout.md` |
 | [Servo Database: Savox SV1250MG mini servo specs](https://servodatabase.com/servo/savox/sv1250mg) | Component data sheets and vendor specs | read 2026-12-02 | `docs/audits/2026-11-24-T101-servo-scout.md` |

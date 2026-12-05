@@ -180,8 +180,11 @@ TARGETS = {
                        what='SITL flight / hover / landing rounds (MANUAL: ask Dillon first; then --accept sims)'),
     'replays':    dict(inputs=[A + '/sims3d/out/*.json', SITE + '/make_replays_view.py', SITE + '/make_sims_view.py', A + '/mechanism/out/T097_results.json'],
                        after=['sims'], est=1, what='Simulations page and 3-D replays', cmds=[py(SITE + '/make_sims_view.py')]),
-    'status':     dict(inputs=[SITE + '/sync_status_a.py', 'docs/task-ledger.md', 'redesign/params/CHANGE-LOG.md'], est=1,
+    'status':     dict(inputs=[SITE + '/sync_status_a.py', 'docs/task-ledger.md', 'redesign/params/CHANGE-LOG.md', A + '/bom_a.py', A + '/BOM-A.csv'], est=1,
                        what='Status page', cmds=[py(SITE + '/sync_status_a.py')]),
+    # bom: sync_bom_a.py rewrites the BOM tab of site/app.html and the hand-written BOM figures elsewhere on the page (T-125c); like status, app.html is not declared as an out (see the app_html lock)
+    'bom':        dict(inputs=[A + '/BOM-A.csv', A + '/ORDER-1.csv', A + '/bom_a.py', SITE + '/sync_bom_a.py'], est=1,
+                       what='BOM tab and BOM figures on the Explorer page', cmds=[py(SITE + '/sync_bom_a.py')]),
     # raw=True: make_bibliography.py scans text line by line, so a citation in a comment is an input (T-125b M4). Declared from its in_scope(): the
     # claims / params json, site/*.py and every text file under docs/. site/app.html is NOT declared: other targets rewrite it (cache tags, status,
     # guide) and would make this one stale in a loop; see docs/audits/2026-12-05-refresh-fixes.md.
@@ -191,21 +194,21 @@ TARGETS = {
                          outs=['docs/BIBLIOGRAPHY.md'], est=1, what='bibliography (docs/BIBLIOGRAPHY.md and the Docs page)',
                          cmds=[py('tools/make_bibliography.py', '--site')]),
     'explorer':   dict(inputs=[SITE + '/app.html', SITE + '/*.css', SITE + '/*.js', SITE + '/data/viewer-data.json'],
-                       after=['viewer_data', 'proofs', 'build_guide', 'ga_sheet', 'film', 'replays', 'status', 'bibliography', 'drawings'],
+                       after=['viewer_data', 'proofs', 'build_guide', 'ga_sheet', 'film', 'replays', 'status', 'bom', 'bibliography', 'drawings'],
                        outs=[SITE + '/index.html'], est=1, rewrites=[SITE + '/app.html'],      # cache_tags.py rewrites app.html (idempotent): hashed after the run
                        what='Explorer page (cache tags from file content, then index.html from app.html)', cmds=[py('tools/cache_tags.py'), py(SITE + '/make_index.py')]),
 }
 
 # groups usable with --only; 'quick' is also what --quick runs
 GROUPS = {
-    'quick': ['fingerprint', 'proofs', 'cad_mass', 'wire_table', 'status', 'bibliography', 'viewer_data', 'build_guide', 'replays', 'explorer'],
+    'quick': ['fingerprint', 'proofs', 'cad_mass', 'wire_table', 'status', 'bom', 'bibliography', 'viewer_data', 'build_guide', 'replays', 'explorer'],
     'gates': ['gate_cad', 'gate_build', 'gate_glb'],
     'heavy': ['gate_cad', 'gate_build', 'gate_glb', 'glb', 'drawings', 'ga_sheet', 'film', 'step'],
 }
 GROUPS['full'] = [n for n in TARGETS if not TARGETS[n].get('manual')]
 # one lock per shared resource: lock name -> targets holding it while they run (copied into each target's `locks`)
 LOCKS = {
-    'app_html': ['proofs', 'drawings', 'ga_sheet', 'build_guide', 'replays', 'status', 'bibliography', 'explorer'],   # all write site/app.html (docs/session-state.md:83; replays: make_sims_view.py:288)
+    'app_html': ['proofs', 'drawings', 'ga_sheet', 'build_guide', 'replays', 'status', 'bom', 'bibliography', 'explorer'],   # all write site/app.html (docs/session-state.md:83; replays: make_sims_view.py:288)
     'blender': ['glb', 'ga_sheet', 'film', 'step'],
 }
 for _lock, _names in LOCKS.items():
