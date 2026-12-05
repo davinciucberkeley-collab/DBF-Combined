@@ -2,10 +2,13 @@
 window.PROOF_GRAPH = {
  "schema": "proofs/1",
  "meta": {
-  "generated": "2026-12-05 07:04 UTC",
+  "generated": "2026-12-05 07:48 UTC",
   "dataset": "concept-a",
-  "ok": true,
-  "errors": [],
+  "ok": false,
+  "errors": [
+   "STRICT A-P10: CL-A-VIB-IN-BAND is UNVERIFIED",
+   "STRICT CL-A-VIB-FC: FAILS: margin -121.1% (66.34 m/s2 vs <= 30 m/s2)"
+  ],
   "warnings": [
    "CL-A-HORN-RIB-COUPON: has a limit, but its value '-' is not a number, so pass / fail is not judged",
    "CL-A-HORN-STALL-STEP: has a limit, but its value '-' is not a number, so pass / fail is not judged",
@@ -28,7 +31,7 @@ window.PROOF_GRAPH = {
     "UNVERIFIED": 255,
     "PROPOSED": 20
    },
-   "fails": 0
+   "fails": 2
   },
   "files": [
    "redesign/qp/A/proofs/claims.a0_base.json",
@@ -973,12 +976,12 @@ window.PROOF_GRAPH = {
    "defined_in": "redesign/qp/A/proofs/claims.a0_base.json",
    "reasons": [
     "CL-A-VIB-IN-BAND is UNVERIFIED",
-    "CL-A-VIB-FC is UNVERIFIED",
+    "CL-A-VIB-FC: FAILS: margin -121.1% (66.34 m/s2 vs <= 30 m/s2)",
     "CL-A-VIB-GM is UNVERIFIED",
     "CL-A-VIB-GM-SHIFT is UNVERIFIED"
    ],
    "status": "UNVERIFIED",
-   "fails": false,
+   "fails": true,
    "importance": 17
   },
   {
@@ -5584,16 +5587,16 @@ window.PROOF_GRAPH = {
     "x": "P:sim.vib_fc_ms2"
    },
    "outputs": {
-    "a_ms2": 29.56
+    "a_ms2": 66.34
    },
    "input_values": {
     "x": [
-     17.71,
-     29.56,
-     17.63,
-     29.42,
-     12.73,
-     13.5
+     34.07,
+     59.97,
+     36.53,
+     63.43,
+     37.54,
+     66.34
     ]
    },
    "defined_in": "redesign/qp/A/proofs/claims.a2_struct.json",
@@ -5621,13 +5624,15 @@ window.PROOF_GRAPH = {
     "AVN-007"
    ],
    "how": "T-089 (D-237 proposed): FAILS on the upgraded model. The governing 94.6-108.7 Hz wing-flap / cage-bounce mode (T-085) is excited at its 1P resonance 5,676-6,521 rpm, below the lowest operating rpm 6,789, so the sweep (6,000-11,415 rpm) catches its flank: 82.7-97.9 m/s2 at zeta 1 %, 157-187 at 0.5 %; inside the operating window 6,789-8,028 rpm the same runs read 19.3-32.9 m/s2 (T089_report.md s3). Spar-only model (structures_run.md s4, no mode there): 22.7-26.6. IMU VIBE < 30 m/s2 in the first tethered hover (T-A-TETHER-VIBE) and the tap test (T-A-TAP) decide. Conservative method (modes summed in absolute value, sum of axes, four rotors in worst phase, zeta a guess); limit unchanged.",
-   "value": 29.56,
+   "value": 66.34,
    "defined_in": "redesign/qp/A/proofs/claims.a2_struct.json",
    "reasons": [
-    "uses P:sim.vib_fc_ms2, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: Forced response at the FC, worst over the 72 cases, order kd 1 % / kd 0.5 % / nom 1 % / nom 0.5 % / hi 1 % / hi 0.5 % (sweep 6,000-11,415 rpm; worst 29.56 at zeta 0.5 %, window 4.44 / 4.48 m/s2); was [82.7 .. 187.2] (T-089). T-115 / D-272 sub-decision E (AM-106 forced-response rule, AM-107): AS-DRAWN design = arms 10x8 + pack 8 mm toward the hub + FC on a T-arm 0.5 mm CF carrier on 4 inclined (35.26 deg) Sorbothane 30 pads 4.0 x 4.0 x 6.35 mm, mount modes x / y / z 39 / 40 / 39 Hz, rotations 95 / 155 / 95 Hz, zeta 0.40 (tan delta 0.80 / 2), FC CG 20 mm forward of the pad centroid, at s+0.075 + D-271 elevons + cups / doublers, 72 FE bound cases, mass 1.931 kg (mechanism/out/T115_data/fin13.json, fin13_table.txt; mount model t115_inc12.py, T115_impl.md E1). EST: pad stiffness (G = E/3, E_c = E(1+2S^2), tall-block bending), zeta, carrier E 50 GPa, arm / hub / pad bounds. The 0.5 % sweep margin is 1.3 %)"
+    "FAILS: margin -121.1% (66.34 m/s2 vs <= 30 m/s2)",
+    "uses P:sim.vib_fc_ms2, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: Forced response at the FC, worst over the 72 cases and over the two buildable pack positions (CAD forward stop x -37 mm and flying aft stop x -8 mm; the flying position governs every element), order kd 1 % / kd 0.5 % / nom 1 % / nom 0.5 % / hi 1 % / hi 0.5 % (sweep 6,000-11,415 rpm; worst 66.34 at zeta 0.5 %, lower cell / PETG hub / rigid+rot pack, hi, 11,325 rpm; window 6.05 / 6.52 m/s2); forward stop alone 32.46. T-123a (AM-112, audit C1): fin13 re-run at the real pack positions (fin13 itself had the pack at x -45 mm, the -8 mm move counted twice: t115_s13.py XP - 8e-3 with XP already from PACK_X incl. T115_PACK_DX), same mount (inclined Sorbothane 30 pads 4.0 x 4.0 x 6.35 mm, 39 / 40 / 39 Hz, rotations 95 / 155 / 95 Hz, zeta 0.40), FC at s+0.075, arms 10x8, D-271 elevons, cups / doublers, mass 1.931 kg, CAD read with A_FC_SOFT=0 + mount lump (mechanism/out/T123_data/t123_72.json, t123_72_table.txt; T123_vib_flying.md). EST: pad stiffness, zeta, collar patch kept at the drawn x. FAILS the 30 m/s2 limit at both positions)"
    ],
    "status": "UNVERIFIED",
-   "margin": 0.01466666666666671,
+   "margin": -1.2113333333333334,
+   "fails": true,
    "importance": 1
   },
   {
@@ -5641,19 +5646,19 @@ window.PROOF_GRAPH = {
     "x": "P:sim.gm_nominal"
    },
    "outputs": {
-    "gm": 2.41
+    "gm": 2.16
    },
    "input_values": {
     "x": [
-     8.12,
-     8.25,
-     7.18,
-     4.39,
-     3.38,
-     2.68,
-     2.41,
+     9.77,
+     8.38,
+     6.16,
+     3.82,
+     3.03,
      2.44,
-     2.44
+     2.37,
+     2.16,
+     2.16
     ]
    },
    "defined_in": "redesign/qp/A/proofs/claims.a2_struct.json",
@@ -5681,13 +5686,13 @@ window.PROOF_GRAPH = {
     "CGE-002-A"
    ],
    "how": "T-092 (D-239 proposed): the design now has the FC hard-mounted 75 mm off the wing centre along the spar (-y side); the beam-FE model with the IMU there gives pitch GM 2.52-4.00 (modes x1.0 / 0.8 / 1.2, all 24 bound groups x kd / nom / hi, T091_report.md s0, s2), but this claim still evaluates the FC-at-centre model (P:sim.gm_nominal) and stays FAIL: the FC benefit is credited only after T-A-TAP / the tether hover confirm the 27-30 Hz mode shape (D-239). T-089 (D-237 proposed): FAILS on the rebuilt model (pitch 1.13-1.36, roll 2.68-2.81, yaw 2.44-2.48; limit 2.0, D-191 method unchanged). The pitch loop at P 0.12 / D 0.0012 / FLTD 60 has too little margin against the first symmetric wing-flap / cage mode (26.7-29.6 Hz at kd / nom / hi, pitch gain 0.23-0.25 of the rigid gain; the limiting closed-loop pole is at 27-33 Hz, T089_report.md s2) with the X2216 thrust (TFULL 14.17 N per motor) and the heavier 1.88 kg airframe; the 94-109 Hz mode is not the limit. Re-run with the built-cage tap-test frequencies (T-A-TAP) and, if the built mode is as modelled, re-tune the pitch rate gains or add a notch before flight (T089_report.md s2, illustrative sensitivities only); hard-mounted FC.",
-   "value": 2.41,
+   "value": 2.16,
    "defined_in": "redesign/qp/A/proofs/claims.a2_struct.json",
    "reasons": [
-    "uses P:sim.gm_nominal, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: Minimum gain margin over the 72 cases at the nominal mode frequencies, order pit / rll / yaw x kd, nom, hi (min pit 7.18, roll 2.68, yaw 2.41); was [1.32 .. 2.41] (AM-084). T-115 / D-272 sub-decision E (AM-106 forced-response rule, AM-107): AS-DRAWN design = arms 10x8 + pack 8 mm toward the hub + FC on a T-arm 0.5 mm CF carrier on 4 inclined (35.26 deg) Sorbothane 30 pads 4.0 x 4.0 x 6.35 mm, mount modes x / y / z 39 / 40 / 39 Hz, rotations 95 / 155 / 95 Hz, zeta 0.40 (tan delta 0.80 / 2), FC CG 20 mm forward of the pad centroid, at s+0.075 + D-271 elevons + cups / doublers, 72 FE bound cases, mass 1.931 kg (mechanism/out/T115_data/fin13.json, fin13_table.txt; mount model t115_inc12.py, T115_impl.md E1). EST: pad stiffness (G = E/3, E_c = E(1+2S^2), tall-block bending), zeta, carrier E 50 GPa, arm / hub / pad bounds. The 0.5 % sweep margin is 1.3 %)"
+    "uses P:sim.gm_nominal, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: Minimum gain margin over the 72 cases at the nominal mode frequencies and over the two buildable pack positions (forward stop x -37 mm, flying aft stop x -8 mm; flying governs every element), order pit / rll / yaw x kd, nom, hi (min pit 6.16, roll 2.44, yaw 2.16). T-123a (AM-112): fin13 mount and model at the real pack positions (mechanism/out/T123_data/t123_72.json, t123_72_table.txt; T123_vib_flying.md). EST as fin13)"
    ],
    "status": "UNVERIFIED",
-   "margin": 0.20500000000000007,
+   "margin": 0.08000000000000007,
    "importance": 1
   },
   {
@@ -5702,30 +5707,30 @@ window.PROOF_GRAPH = {
     "hi": "P:sim.gm_shifted_up"
    },
    "outputs": {
-    "gm": 2.37
+    "gm": 2.16
    },
    "input_values": {
     "lo": [
-     6.55,
-     7.88,
-     9.77,
-     5.44,
      6.16,
-     3.76,
+     7.29,
+     9.48,
+     5.28,
+     6.06,
+     3.43,
+     2.19,
      2.37,
-     2.41,
-     2.41
+     2.37
     ],
     "hi": [
-     6.65,
      6.25,
      5.97,
-     3.32,
+     5.79,
      2.98,
-     2.81,
-     2.44,
-     2.44,
-     2.44
+     2.72,
+     2.6,
+     2.16,
+     2.37,
+     2.48
     ]
    },
    "defined_in": "redesign/qp/A/proofs/claims.a2_struct.json",
@@ -6860,14 +6865,14 @@ window.PROOF_GRAPH = {
    ],
    "how": "T-092 (D-239 proposed): the design now has the FC hard-mounted 75 mm off the wing centre along the spar (-y side); the beam-FE model with the IMU there gives pitch GM 2.52-4.00 (modes x1.0 / 0.8 / 1.2, all 24 bound groups x kd / nom / hi, T091_report.md s0, s2), but this claim still evaluates the FC-at-centre model (P:sim.gm_nominal) and stays FAIL: the FC benefit is credited only after T-A-TAP / the tether hover confirm the 27-30 Hz mode shape (D-239). T-089 (D-237 proposed): FAILS on the rebuilt model with the modes shifted -20 % and +20 % (min 1.05, pitch +20 %); the 9-17 Hz / 21-43 Hz window of iter3_run.md belonged to the iteration-2 cage and is superseded. Tap test of the built cage (T-A-TAP) gives the real frequencies; re-tune the rate loop if the built mode is in the modelled range (T089_report.md s2).",
    "note": "History: D-191 (CLAIMS-FIX s4, iteration-2 cage / MN2212, superseded by T-089 above): with the QP-3 gains (pitch P 0.15 / D 0.002 / FLTD 40) the minimum was 1.64 (1.56 at cant 17); pitch P 0.12 / D 0.0012 / FLTD 60 and yaw P 0.37 give 2.03 (roll, kd corner, modes -20 %; pitch 2.33).",
-   "value": 2.37,
+   "value": 2.16,
    "defined_in": "redesign/qp/A/proofs/claims.a2_struct.json",
    "reasons": [
-    "uses P:sim.gm_shifted, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: Same, all flexible modes shifted -20 % (FE scale 0.8); the three-axis minimum over both shifts is pit 5.97 / roll 2.81 / yaw 2.37; was [2.37 .. 2.13] (AM-084). T-115 / D-272 sub-decision E (AM-106 forced-response rule, AM-107): AS-DRAWN design = arms 10x8 + pack 8 mm toward the hub + FC on a T-arm 0.5 mm CF carrier on 4 inclined (35.26 deg) Sorbothane 30 pads 4.0 x 4.0 x 6.35 mm, mount modes x / y / z 39 / 40 / 39 Hz, rotations 95 / 155 / 95 Hz, zeta 0.40 (tan delta 0.80 / 2), FC CG 20 mm forward of the pad centroid, at s+0.075 + D-271 elevons + cups / doublers, 72 FE bound cases, mass 1.931 kg (mechanism/out/T115_data/fin13.json, fin13_table.txt; mount model t115_inc12.py, T115_impl.md E1). EST: pad stiffness (G = E/3, E_c = E(1+2S^2), tall-block bending), zeta, carrier E 50 GPa, arm / hub / pad bounds. The 0.5 % sweep margin is 1.3 %)",
-    "uses P:sim.gm_shifted_up, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: Same, all flexible modes shifted +20 % (FE scale 1.2); was [1.1 .. 2.41] (AM-084). T-115 / D-272 sub-decision E (AM-106 forced-response rule, AM-107): AS-DRAWN design = arms 10x8 + pack 8 mm toward the hub + FC on a T-arm 0.5 mm CF carrier on 4 inclined (35.26 deg) Sorbothane 30 pads 4.0 x 4.0 x 6.35 mm, mount modes x / y / z 39 / 40 / 39 Hz, rotations 95 / 155 / 95 Hz, zeta 0.40 (tan delta 0.80 / 2), FC CG 20 mm forward of the pad centroid, at s+0.075 + D-271 elevons + cups / doublers, 72 FE bound cases, mass 1.931 kg (mechanism/out/T115_data/fin13.json, fin13_table.txt; mount model t115_inc12.py, T115_impl.md E1). EST: pad stiffness (G = E/3, E_c = E(1+2S^2), tall-block bending), zeta, carrier E 50 GPa, arm / hub / pad bounds. The 0.5 % sweep margin is 1.3 %)"
+    "uses P:sim.gm_shifted, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: Same, all flexible modes shifted -20 % (FE scale 0.8), worse of forward stop (x -37 mm) and flying (x -8 mm) per element (yaw kd 2.19 from the forward stop, the rest from the flying position). T-123a (mechanism/out/T123_data/t123_72_table.txt; T123_vib_flying.md))",
+    "uses P:sim.gm_shifted_up, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: Same, all flexible modes shifted +20 % (FE scale 1.2), worse of forward stop (x -37 mm) and flying (x -8 mm) per element (flying governs). T-123a (mechanism/out/T123_data/t123_72_table.txt; T123_vib_flying.md))"
    ],
    "status": "UNVERIFIED",
-   "margin": 0.18500000000000005,
+   "margin": 0.08000000000000007,
    "importance": 1
   },
   {
@@ -10038,18 +10043,18 @@ window.PROOF_GRAPH = {
    "title": "sim.vib_fc_ms2",
    "file": "redesign/qp/A/params-A.json",
    "value": [
-    17.71,
-    29.56,
-    17.63,
-    29.42,
-    12.73,
-    13.5
+    34.07,
+    59.97,
+    36.53,
+    63.43,
+    37.54,
+    66.34
    ],
    "unit": "m/s2",
    "source": "SRC-A-T115",
-   "note": "Forced response at the FC, worst over the 72 cases, order kd 1 % / kd 0.5 % / nom 1 % / nom 0.5 % / hi 1 % / hi 0.5 % (sweep 6,000-11,415 rpm; worst 29.56 at zeta 0.5 %, window 4.44 / 4.48 m/s2); was [82.7 .. 187.2] (T-089). T-115 / D-272 sub-decision E (AM-106 forced-response rule, AM-107): AS-DRAWN design = arms 10x8 + pack 8 mm toward the hub + FC on a T-arm 0.5 mm CF carrier on 4 inclined (35.26 deg) Sorbothane 30 pads 4.0 x 4.0 x 6.35 mm, mount modes x / y / z 39 / 40 / 39 Hz, rotations 95 / 155 / 95 Hz, zeta 0.40 (tan delta 0.80 / 2), FC CG 20 mm forward of the pad centroid, at s+0.075 + D-271 elevons + cups / doublers, 72 FE bound cases, mass 1.931 kg (mechanism/out/T115_data/fin13.json, fin13_table.txt; mount model t115_inc12.py, T115_impl.md E1). EST: pad stiffness (G = E/3, E_c = E(1+2S^2), tall-block bending), zeta, carrier E 50 GPa, arm / hub / pad bounds. The 0.5 % sweep margin is 1.3 %",
+   "note": "Forced response at the FC, worst over the 72 cases and over the two buildable pack positions (CAD forward stop x -37 mm and flying aft stop x -8 mm; the flying position governs every element), order kd 1 % / kd 0.5 % / nom 1 % / nom 0.5 % / hi 1 % / hi 0.5 % (sweep 6,000-11,415 rpm; worst 66.34 at zeta 0.5 %, lower cell / PETG hub / rigid+rot pack, hi, 11,325 rpm; window 6.05 / 6.52 m/s2); forward stop alone 32.46. T-123a (AM-112, audit C1): fin13 re-run at the real pack positions (fin13 itself had the pack at x -45 mm, the -8 mm move counted twice: t115_s13.py XP - 8e-3 with XP already from PACK_X incl. T115_PACK_DX), same mount (inclined Sorbothane 30 pads 4.0 x 4.0 x 6.35 mm, 39 / 40 / 39 Hz, rotations 95 / 155 / 95 Hz, zeta 0.40), FC at s+0.075, arms 10x8, D-271 elevons, cups / doublers, mass 1.931 kg, CAD read with A_FC_SOFT=0 + mount lump (mechanism/out/T123_data/t123_72.json, t123_72_table.txt; T123_vib_flying.md). EST: pad stiffness, zeta, collar patch kept at the drawn x. FAILS the 30 m/s2 limit at both positions",
    "reasons": [
-    "marked UNVERIFIED in redesign/qp/A/params-A.json: Forced response at the FC, worst over the 72 cases, order kd 1 % / kd 0.5 % / nom 1 % / nom 0.5 % / hi 1 % / hi 0.5 % (sweep 6,000-11,415 rpm; worst 29.56 at zeta 0.5 %, window 4.44 / 4.48 m/s2); was [82.7 .. 187.2] (T-089). T-115 / D-272 sub-decision E (AM-106 forced-response rule, AM-107): AS-DRAWN design = arms 10x8 + pack 8 mm toward the hub + FC on a T-arm 0.5 mm CF carrier on 4 inclined (35.26 deg) Sorbothane 30 pads 4.0 x 4.0 x 6.35 mm, mount modes x / y / z 39 / 40 / 39 Hz, rotations 95 / 155 / 95 Hz, zeta 0.40 (tan delta 0.80 / 2), FC CG 20 mm forward of the pad centroid, at s+0.075 + D-271 elevons + cups / doublers, 72 FE bound cases, mass 1.931 kg (mechanism/out/T115_data/fin13.json, fin13_table.txt; mount model t115_inc12.py, T115_impl.md E1). EST: pad stiffness (G = E/3, E_c = E(1+2S^2), tall-block bending), zeta, carrier E 50 GPa, arm / hub / pad bounds. The 0.5 % sweep margin is 1.3 %"
+    "marked UNVERIFIED in redesign/qp/A/params-A.json: Forced response at the FC, worst over the 72 cases and over the two buildable pack positions (CAD forward stop x -37 mm and flying aft stop x -8 mm; the flying position governs every element), order kd 1 % / kd 0.5 % / nom 1 % / nom 0.5 % / hi 1 % / hi 0.5 % (sweep 6,000-11,415 rpm; worst 66.34 at zeta 0.5 %, lower cell / PETG hub / rigid+rot pack, hi, 11,325 rpm; window 6.05 / 6.52 m/s2); forward stop alone 32.46. T-123a (AM-112, audit C1): fin13 re-run at the real pack positions (fin13 itself had the pack at x -45 mm, the -8 mm move counted twice: t115_s13.py XP - 8e-3 with XP already from PACK_X incl. T115_PACK_DX), same mount (inclined Sorbothane 30 pads 4.0 x 4.0 x 6.35 mm, 39 / 40 / 39 Hz, rotations 95 / 155 / 95 Hz, zeta 0.40), FC at s+0.075, arms 10x8, D-271 elevons, cups / doublers, mass 1.931 kg, CAD read with A_FC_SOFT=0 + mount lump (mechanism/out/T123_data/t123_72.json, t123_72_table.txt; T123_vib_flying.md). EST: pad stiffness, zeta, collar patch kept at the drawn x. FAILS the 30 m/s2 limit at both positions"
    ],
    "status": "UNVERIFIED",
    "importance": 1
@@ -10060,21 +10065,21 @@ window.PROOF_GRAPH = {
    "title": "sim.gm_nominal",
    "file": "redesign/qp/A/params-A.json",
    "value": [
-    8.12,
-    8.25,
-    7.18,
-    4.39,
-    3.38,
-    2.68,
-    2.41,
+    9.77,
+    8.38,
+    6.16,
+    3.82,
+    3.03,
     2.44,
-    2.44
+    2.37,
+    2.16,
+    2.16
    ],
    "unit": "-",
    "source": "SRC-A-T115",
-   "note": "Minimum gain margin over the 72 cases at the nominal mode frequencies, order pit / rll / yaw x kd, nom, hi (min pit 7.18, roll 2.68, yaw 2.41); was [1.32 .. 2.41] (AM-084). T-115 / D-272 sub-decision E (AM-106 forced-response rule, AM-107): AS-DRAWN design = arms 10x8 + pack 8 mm toward the hub + FC on a T-arm 0.5 mm CF carrier on 4 inclined (35.26 deg) Sorbothane 30 pads 4.0 x 4.0 x 6.35 mm, mount modes x / y / z 39 / 40 / 39 Hz, rotations 95 / 155 / 95 Hz, zeta 0.40 (tan delta 0.80 / 2), FC CG 20 mm forward of the pad centroid, at s+0.075 + D-271 elevons + cups / doublers, 72 FE bound cases, mass 1.931 kg (mechanism/out/T115_data/fin13.json, fin13_table.txt; mount model t115_inc12.py, T115_impl.md E1). EST: pad stiffness (G = E/3, E_c = E(1+2S^2), tall-block bending), zeta, carrier E 50 GPa, arm / hub / pad bounds. The 0.5 % sweep margin is 1.3 %",
+   "note": "Minimum gain margin over the 72 cases at the nominal mode frequencies and over the two buildable pack positions (forward stop x -37 mm, flying aft stop x -8 mm; flying governs every element), order pit / rll / yaw x kd, nom, hi (min pit 6.16, roll 2.44, yaw 2.16). T-123a (AM-112): fin13 mount and model at the real pack positions (mechanism/out/T123_data/t123_72.json, t123_72_table.txt; T123_vib_flying.md). EST as fin13",
    "reasons": [
-    "marked UNVERIFIED in redesign/qp/A/params-A.json: Minimum gain margin over the 72 cases at the nominal mode frequencies, order pit / rll / yaw x kd, nom, hi (min pit 7.18, roll 2.68, yaw 2.41); was [1.32 .. 2.41] (AM-084). T-115 / D-272 sub-decision E (AM-106 forced-response rule, AM-107): AS-DRAWN design = arms 10x8 + pack 8 mm toward the hub + FC on a T-arm 0.5 mm CF carrier on 4 inclined (35.26 deg) Sorbothane 30 pads 4.0 x 4.0 x 6.35 mm, mount modes x / y / z 39 / 40 / 39 Hz, rotations 95 / 155 / 95 Hz, zeta 0.40 (tan delta 0.80 / 2), FC CG 20 mm forward of the pad centroid, at s+0.075 + D-271 elevons + cups / doublers, 72 FE bound cases, mass 1.931 kg (mechanism/out/T115_data/fin13.json, fin13_table.txt; mount model t115_inc12.py, T115_impl.md E1). EST: pad stiffness (G = E/3, E_c = E(1+2S^2), tall-block bending), zeta, carrier E 50 GPa, arm / hub / pad bounds. The 0.5 % sweep margin is 1.3 %"
+    "marked UNVERIFIED in redesign/qp/A/params-A.json: Minimum gain margin over the 72 cases at the nominal mode frequencies and over the two buildable pack positions (forward stop x -37 mm, flying aft stop x -8 mm; flying governs every element), order pit / rll / yaw x kd, nom, hi (min pit 6.16, roll 2.44, yaw 2.16). T-123a (AM-112): fin13 mount and model at the real pack positions (mechanism/out/T123_data/t123_72.json, t123_72_table.txt; T123_vib_flying.md). EST as fin13"
    ],
    "status": "UNVERIFIED",
    "importance": 1
@@ -10085,21 +10090,21 @@ window.PROOF_GRAPH = {
    "title": "sim.gm_shifted",
    "file": "redesign/qp/A/params-A.json",
    "value": [
-    6.55,
-    7.88,
-    9.77,
-    5.44,
     6.16,
-    3.76,
+    7.29,
+    9.48,
+    5.28,
+    6.06,
+    3.43,
+    2.19,
     2.37,
-    2.41,
-    2.41
+    2.37
    ],
    "unit": "-",
    "source": "SRC-A-T115",
-   "note": "Same, all flexible modes shifted -20 % (FE scale 0.8); the three-axis minimum over both shifts is pit 5.97 / roll 2.81 / yaw 2.37; was [2.37 .. 2.13] (AM-084). T-115 / D-272 sub-decision E (AM-106 forced-response rule, AM-107): AS-DRAWN design = arms 10x8 + pack 8 mm toward the hub + FC on a T-arm 0.5 mm CF carrier on 4 inclined (35.26 deg) Sorbothane 30 pads 4.0 x 4.0 x 6.35 mm, mount modes x / y / z 39 / 40 / 39 Hz, rotations 95 / 155 / 95 Hz, zeta 0.40 (tan delta 0.80 / 2), FC CG 20 mm forward of the pad centroid, at s+0.075 + D-271 elevons + cups / doublers, 72 FE bound cases, mass 1.931 kg (mechanism/out/T115_data/fin13.json, fin13_table.txt; mount model t115_inc12.py, T115_impl.md E1). EST: pad stiffness (G = E/3, E_c = E(1+2S^2), tall-block bending), zeta, carrier E 50 GPa, arm / hub / pad bounds. The 0.5 % sweep margin is 1.3 %",
+   "note": "Same, all flexible modes shifted -20 % (FE scale 0.8), worse of forward stop (x -37 mm) and flying (x -8 mm) per element (yaw kd 2.19 from the forward stop, the rest from the flying position). T-123a (mechanism/out/T123_data/t123_72_table.txt; T123_vib_flying.md)",
    "reasons": [
-    "marked UNVERIFIED in redesign/qp/A/params-A.json: Same, all flexible modes shifted -20 % (FE scale 0.8); the three-axis minimum over both shifts is pit 5.97 / roll 2.81 / yaw 2.37; was [2.37 .. 2.13] (AM-084). T-115 / D-272 sub-decision E (AM-106 forced-response rule, AM-107): AS-DRAWN design = arms 10x8 + pack 8 mm toward the hub + FC on a T-arm 0.5 mm CF carrier on 4 inclined (35.26 deg) Sorbothane 30 pads 4.0 x 4.0 x 6.35 mm, mount modes x / y / z 39 / 40 / 39 Hz, rotations 95 / 155 / 95 Hz, zeta 0.40 (tan delta 0.80 / 2), FC CG 20 mm forward of the pad centroid, at s+0.075 + D-271 elevons + cups / doublers, 72 FE bound cases, mass 1.931 kg (mechanism/out/T115_data/fin13.json, fin13_table.txt; mount model t115_inc12.py, T115_impl.md E1). EST: pad stiffness (G = E/3, E_c = E(1+2S^2), tall-block bending), zeta, carrier E 50 GPa, arm / hub / pad bounds. The 0.5 % sweep margin is 1.3 %"
+    "marked UNVERIFIED in redesign/qp/A/params-A.json: Same, all flexible modes shifted -20 % (FE scale 0.8), worse of forward stop (x -37 mm) and flying (x -8 mm) per element (yaw kd 2.19 from the forward stop, the rest from the flying position). T-123a (mechanism/out/T123_data/t123_72_table.txt; T123_vib_flying.md)"
    ],
    "status": "UNVERIFIED",
    "importance": 1
@@ -10110,21 +10115,21 @@ window.PROOF_GRAPH = {
    "title": "sim.gm_shifted_up",
    "file": "redesign/qp/A/params-A.json",
    "value": [
-    6.65,
     6.25,
     5.97,
-    3.32,
+    5.79,
     2.98,
-    2.81,
-    2.44,
-    2.44,
-    2.44
+    2.72,
+    2.6,
+    2.16,
+    2.37,
+    2.48
    ],
    "unit": "-",
    "source": "SRC-A-T115",
-   "note": "Same, all flexible modes shifted +20 % (FE scale 1.2); was [1.1 .. 2.41] (AM-084). T-115 / D-272 sub-decision E (AM-106 forced-response rule, AM-107): AS-DRAWN design = arms 10x8 + pack 8 mm toward the hub + FC on a T-arm 0.5 mm CF carrier on 4 inclined (35.26 deg) Sorbothane 30 pads 4.0 x 4.0 x 6.35 mm, mount modes x / y / z 39 / 40 / 39 Hz, rotations 95 / 155 / 95 Hz, zeta 0.40 (tan delta 0.80 / 2), FC CG 20 mm forward of the pad centroid, at s+0.075 + D-271 elevons + cups / doublers, 72 FE bound cases, mass 1.931 kg (mechanism/out/T115_data/fin13.json, fin13_table.txt; mount model t115_inc12.py, T115_impl.md E1). EST: pad stiffness (G = E/3, E_c = E(1+2S^2), tall-block bending), zeta, carrier E 50 GPa, arm / hub / pad bounds. The 0.5 % sweep margin is 1.3 %",
+   "note": "Same, all flexible modes shifted +20 % (FE scale 1.2), worse of forward stop (x -37 mm) and flying (x -8 mm) per element (flying governs). T-123a (mechanism/out/T123_data/t123_72_table.txt; T123_vib_flying.md)",
    "reasons": [
-    "marked UNVERIFIED in redesign/qp/A/params-A.json: Same, all flexible modes shifted +20 % (FE scale 1.2); was [1.1 .. 2.41] (AM-084). T-115 / D-272 sub-decision E (AM-106 forced-response rule, AM-107): AS-DRAWN design = arms 10x8 + pack 8 mm toward the hub + FC on a T-arm 0.5 mm CF carrier on 4 inclined (35.26 deg) Sorbothane 30 pads 4.0 x 4.0 x 6.35 mm, mount modes x / y / z 39 / 40 / 39 Hz, rotations 95 / 155 / 95 Hz, zeta 0.40 (tan delta 0.80 / 2), FC CG 20 mm forward of the pad centroid, at s+0.075 + D-271 elevons + cups / doublers, 72 FE bound cases, mass 1.931 kg (mechanism/out/T115_data/fin13.json, fin13_table.txt; mount model t115_inc12.py, T115_impl.md E1). EST: pad stiffness (G = E/3, E_c = E(1+2S^2), tall-block bending), zeta, carrier E 50 GPa, arm / hub / pad bounds. The 0.5 % sweep margin is 1.3 %"
+    "marked UNVERIFIED in redesign/qp/A/params-A.json: Same, all flexible modes shifted +20 % (FE scale 1.2), worse of forward stop (x -37 mm) and flying (x -8 mm) per element (flying governs). T-123a (mechanism/out/T123_data/t123_72_table.txt; T123_vib_flying.md)"
    ],
    "status": "UNVERIFIED",
    "importance": 1

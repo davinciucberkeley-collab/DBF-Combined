@@ -1516,16 +1516,16 @@
     "x": "P:sim.vib_fc_ms2"
    },
    "outputs": {
-    "a_ms2": 29.56
+    "a_ms2": 66.34
    },
    "input_values": {
     "x": [
-     17.71,
-     29.56,
-     17.63,
-     29.42,
-     12.73,
-     13.5
+     34.07,
+     59.97,
+     36.53,
+     63.43,
+     37.54,
+     66.34
     ]
    }
   },
@@ -1549,7 +1549,7 @@
     "AVN-007"
    ],
    "how": "T-089 (D-237 proposed): FAILS on the upgraded model. The governing 94.6-108.7 Hz wing-flap / cage-bounce mode (T-085) is excited at its 1P resonance 5,676-6,521 rpm, below the lowest operating rpm 6,789, so the sweep (6,000-11,415 rpm) catches its flank: 82.7-97.9 m/s2 at zeta 1 %, 157-187 at 0.5 %; inside the operating window 6,789-8,028 rpm the same runs read 19.3-32.9 m/s2 (T089_report.md s3). Spar-only model (structures_run.md s4, no mode there): 22.7-26.6. IMU VIBE < 30 m/s2 in the first tethered hover (T-A-TETHER-VIBE) and the tap test (T-A-TAP) decide. Conservative method (modes summed in absolute value, sum of axes, four rotors in worst phase, zeta a guess); limit unchanged.",
-   "value": 29.56
+   "value": 66.34
   },
   {
    "id": "CALC-A-VIB-GM",
@@ -1562,19 +1562,19 @@
     "x": "P:sim.gm_nominal"
    },
    "outputs": {
-    "gm": 2.41
+    "gm": 2.16
    },
    "input_values": {
     "x": [
-     8.12,
-     8.25,
-     7.18,
-     4.39,
-     3.38,
-     2.68,
-     2.41,
+     9.77,
+     8.38,
+     6.16,
+     3.82,
+     3.03,
      2.44,
-     2.44
+     2.37,
+     2.16,
+     2.16
     ]
    }
   },
@@ -1598,7 +1598,7 @@
     "CGE-002-A"
    ],
    "how": "T-092 (D-239 proposed): the design now has the FC hard-mounted 75 mm off the wing centre along the spar (-y side); the beam-FE model with the IMU there gives pitch GM 2.52-4.00 (modes x1.0 / 0.8 / 1.2, all 24 bound groups x kd / nom / hi, T091_report.md s0, s2), but this claim still evaluates the FC-at-centre model (P:sim.gm_nominal) and stays FAIL: the FC benefit is credited only after T-A-TAP / the tether hover confirm the 27-30 Hz mode shape (D-239). T-089 (D-237 proposed): FAILS on the rebuilt model (pitch 1.13-1.36, roll 2.68-2.81, yaw 2.44-2.48; limit 2.0, D-191 method unchanged). The pitch loop at P 0.12 / D 0.0012 / FLTD 60 has too little margin against the first symmetric wing-flap / cage mode (26.7-29.6 Hz at kd / nom / hi, pitch gain 0.23-0.25 of the rigid gain; the limiting closed-loop pole is at 27-33 Hz, T089_report.md s2) with the X2216 thrust (TFULL 14.17 N per motor) and the heavier 1.88 kg airframe; the 94-109 Hz mode is not the limit. Re-run with the built-cage tap-test frequencies (T-A-TAP) and, if the built mode is as modelled, re-tune the pitch rate gains or add a notch before flight (T089_report.md s2, illustrative sensitivities only); hard-mounted FC.",
-   "value": 2.41
+   "value": 2.16
   },
   {
    "id": "CALC-A-VIB-GM-SHIFT",
@@ -1612,30 +1612,30 @@
     "hi": "P:sim.gm_shifted_up"
    },
    "outputs": {
-    "gm": 2.37
+    "gm": 2.16
    },
    "input_values": {
     "lo": [
-     6.55,
-     7.88,
-     9.77,
-     5.44,
      6.16,
-     3.76,
+     7.29,
+     9.48,
+     5.28,
+     6.06,
+     3.43,
+     2.19,
      2.37,
-     2.41,
-     2.41
+     2.37
     ],
     "hi": [
-     6.65,
      6.25,
      5.97,
-     3.32,
+     5.79,
      2.98,
-     2.81,
-     2.44,
-     2.44,
-     2.44
+     2.72,
+     2.6,
+     2.16,
+     2.37,
+     2.48
     ]
    }
   },
@@ -2532,7 +2532,7 @@
    ],
    "how": "T-092 (D-239 proposed): the design now has the FC hard-mounted 75 mm off the wing centre along the spar (-y side); the beam-FE model with the IMU there gives pitch GM 2.52-4.00 (modes x1.0 / 0.8 / 1.2, all 24 bound groups x kd / nom / hi, T091_report.md s0, s2), but this claim still evaluates the FC-at-centre model (P:sim.gm_nominal) and stays FAIL: the FC benefit is credited only after T-A-TAP / the tether hover confirm the 27-30 Hz mode shape (D-239). T-089 (D-237 proposed): FAILS on the rebuilt model with the modes shifted -20 % and +20 % (min 1.05, pitch +20 %); the 9-17 Hz / 21-43 Hz window of iter3_run.md belonged to the iteration-2 cage and is superseded. Tap test of the built cage (T-A-TAP) gives the real frequencies; re-tune the rate loop if the built mode is in the modelled range (T089_report.md s2).",
    "note": "History: D-191 (CLAIMS-FIX s4, iteration-2 cage / MN2212, superseded by T-089 above): with the QP-3 gains (pitch P 0.15 / D 0.002 / FLTD 40) the minimum was 1.64 (1.56 at cant 17); pitch P 0.12 / D 0.0012 / FLTD 60 and yaw P 0.37 give 2.03 (roll, kd corner, modes -20 %; pitch 2.33).",
-   "value": 2.37
+   "value": 2.16
   },
   {
    "id": "CALC-A-SERVO",

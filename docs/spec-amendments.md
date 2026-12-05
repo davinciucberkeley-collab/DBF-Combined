@@ -1575,3 +1575,11 @@ Do not stop after completing the first phase. Continue through all feasible obje
 
 The final result should be a simpler, more reliable, better-integrated aircraft engineering workflow that is ready to demonstrate and approaching physical manufacturing.
 ```
+
+## AM-112 — 2026-12-04 — Run the vibration analysis at the flying pack position
+Relation: answer to "Run the 72-case vibration analysis with the pack at the flying (aft) position?" (audit 2026-12-04 finding C1, T-123); an approved exception to the ask-before-sims rule for this FE run only.
+Requirement IDs: R-DEC-03, R-PHY-10.
+
+```text
+Yes, run it
+```

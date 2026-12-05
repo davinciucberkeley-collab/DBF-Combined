@@ -1,13 +1,14 @@
 {
  "bibliography": {
-  "at": "2026-12-04 23:18",
+  "at": "2026-12-04 23:49",
   "cmd_secs": [
    2.2
   ],
-  "hash": "f7e6c5e3ae680274",
+  "hash": "c7c76eee47586069",
   "history": [
    2.1,
    2.4,
+   2.2,
    2.2
   ],
   "how": "built 2 s",
@@ -37,17 +38,18 @@
   "how": "built 400 s"
  },
  "explorer": {
-  "at": "2026-12-04 23:15",
+  "at": "2026-12-04 23:49",
   "cmd_secs": [
-   43.6,
-   0.3
+   43.4,
+   0.2
   ],
-  "hash": "4d52a7de5505e96c",
+  "hash": "0737b6afac74f563",
   "history": [
-   43.8
+   43.8,
+   43.6
   ],
   "how": "built 44 s",
-  "secs": 43.8
+  "secs": 43.6
  },
  "film": {
   "at": "2026-12-03 09:27",
@@ -100,18 +102,19 @@
   "how": "built 354 s"
  },
  "proofs": {
-  "at": "2026-12-04 23:09",
+  "at": "2026-12-04 23:48",
   "cmd_secs": [
-   1.6,
+   1.5,
    0.1,
    0.5
   ],
-  "hash": "9f4bfa6f1fe51b9b",
+  "hash": "ddabcbf6d1fb7a55",
   "history": [
-   2.2
+   2.2,
+   2.1
   ],
   "how": "built 2 s",
-  "secs": 2.2
+  "secs": 2.1
  },
  "replays": {
   "at": "2026-12-03 05:34",
@@ -124,13 +127,14 @@
   "how": "accepted (built by hand)"
  },
  "status": {
-  "at": "2026-12-04 23:18",
+  "at": "2026-12-04 23:48",
   "cmd_secs": [
-   0.1
+   0.0
   ],
-  "hash": "901e1f05ba19ce3a",
+  "hash": "8a6b4adf004804f7",
   "history": [
    0.3,
+   0.1,
    0.1
   ],
   "how": "built 0 s",
@@ -155,18 +159,19 @@
   "secs": 98.8
  },
  "viewer_data": {
-  "at": "2026-12-04 23:09",
+  "at": "2026-12-04 23:48",
   "cmd_secs": [
-   3.9,
+   3.8,
    0.1,
-   25.0
+   5.6
   ],
-  "hash": "f03c5c6d43b021dc",
+  "hash": "b39fbcd1e76c40eb",
   "history": [
-   29.1
+   29.1,
+   9.5
   ],
-  "how": "built 29 s",
-  "secs": 29.1
+  "how": "built 9 s",
+  "secs": 9.5
  },
  "wire_table": {
   "at": "2026-12-04 23:09",

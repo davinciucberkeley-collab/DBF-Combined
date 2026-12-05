@@ -1,8 +1,8 @@
 # Bibliography: external sources used for concept A
 
-Generated 2026-12-04 from commit `3fdc4c1b` by `python -I tools/make_bibliography.py`. Do not edit by hand; regenerate.
+Generated 2026-12-04 from commit `22d1b3a8` by `python -I tools/make_bibliography.py`. Do not edit by hand; regenerate.
 
-**312 sources** in two views (by kind, by subsystem). 15 entries whose page could not be used are listed last. Titles and status come from the reviewed table `docs/audits/explorer-text-2026-12-02/bib_titles.json`.
+**321 sources** in two views (by kind, by subsystem). 15 entries whose page could not be used are listed last. Titles and status come from the reviewed table `docs/audits/explorer-text-2026-12-02/bib_titles.json`.
 
 | Kind (By kind view) | Sources |
 |---|---|
@@ -10,31 +10,31 @@ Generated 2026-12-04 from commit `3fdc4c1b` by `python -I tools/make_bibliograph
 | Standards and regulations | 21 |
 | Airfoil and aero data | 17 |
 | Autopilot and ArduPilot docs | 28 |
-| Component data sheets and vendor specs | 24 |
-| Suppliers and prices | 147 |
-| Tools and services | 33 |
-| **Total** | **312** |
+| Component data sheets and vendor specs | 26 |
+| Suppliers and prices | 152 |
+| Tools and services | 35 |
+| **Total** | **321** |
 
 | Subsystem (By subsystem view) | Source rows |
 |---|---|
 | propulsion | 40 |
 | wing / aero | 57 |
-| structures | 105 |
+| structures | 112 |
 | landing gear | 17 |
 | flight control | 98 |
 | avionics | 94 |
-| power | 59 |
+| power | 60 |
 | mechanisms | 66 |
-| general | 31 |
+| general | 33 |
 
 ## How the list was built
 
-- Scanned 532 git-tracked text files: `redesign/qp/A` (no `runs/`, `*_data/`, logs or CSV dumps; JSON only for claims and params), `redesign/params/CHANGE-LOG.md`, `docs/` (not `docs/archive`, not `MASTER_PROJECT_SPEC.md`), `redesign/site/*.py` and `app.html`. `archive/` and K09-L-only folders are not scanned.
-- Found 563 distinct raw http(s) URL strings. Merging http/https/www variants and trailing-slash variants, stripping trailing punctuation, fragments and tracking queries, and dropping links to our own repo, localhost, 127.0.0.1, claude.ai and placeholders (425 occurrences dropped) leaves the URL entries. Formal citations without a URL are added as their own entries: NACA reports and TNs, AIAA papers, MIL standards, ASTM, ISO, FAA, 14 CFR, and the author names Ribner, Leng et al., Raymer, Drela and Selig.
+- Scanned 545 git-tracked text files: `redesign/qp/A` (no `runs/`, `*_data/`, logs or CSV dumps; JSON only for claims and params), `redesign/params/CHANGE-LOG.md`, `docs/` (not `docs/archive`, not `MASTER_PROJECT_SPEC.md`), `redesign/site/*.py` and `app.html`. `archive/` and K09-L-only folders are not scanned.
+- Found 572 distinct raw http(s) URL strings. Merging http/https/www variants and trailing-slash variants, stripping trailing punctuation, fragments and tracking queries, and dropping links to our own repo, localhost, 127.0.0.1, claude.ai and placeholders (425 occurrences dropped) leaves the URL entries. Formal citations without a URL are added as their own entries: NACA reports and TNs, AIAA papers, MIL standards, ASTM, ISO, FAA, 14 CFR, and the author names Ribner, Leng et al., Raymer, Drela and Selig.
 - Title: the reviewed title in `docs/audits/explorer-text-2026-12-02/bib_titles.json` (read from the page, or from the vendor / supplier name). Repo wording is not used as a title. Any status note inside a reviewed title (not usable, unconfirmed, read date, repo remarks) moves to the Status column.
 - Status: the read date (2026-12-01 or 2026-12-02 for the reviewed entries) and any qualifier (citation only, number unconfirmed, ...). Entries whose page could not be used are listed in the last section, with the reason.
 - Subsystem: each citing line is matched to the subsystem words it contains (propulsion, wing / aero, structures, landing gear, flight control, avionics, power, mechanisms); if none match, the citing file's subsystem applies, and otherwise `general`. A source is listed under every subsystem that cites it; `general` is dropped when a source has a specific subsystem. Papers and standards are listed first within each subsystem.
-- Kind: from the domain and context. A domain not on the known lists defaults to component data sheets and vendor specs (10 such domains).
+- Kind: from the domain and context. A domain not on the known lists defaults to component data sheets and vendor specs (12 such domains).
 
 ## By kind
 
@@ -166,22 +166,24 @@ Generated 2026-12-04 from commit `3fdc4c1b` by `python -I tools/make_bibliograph
 | [ArduPilot Plane documentation: TECS (Total Energy Control System) for Speed and Height Tuning Guide](https://ardupilot.org/plane/docs/tecs-total-energy-control-system-for-speed-height-tuning-guide.html) | read 2026-12-02 | `redesign/params/CHANGE-LOG.md`, `docs/audits/explorer-text-2026-12-02/bibliography.md` |
 | [ArduPilot Plane documentation: Vibration Damping](https://ardupilot.org/plane/docs/common-vibration-damping.html) | read 2026-12-02 | `docs/audits/2026-11-23-T050-benchmarks.md` |
 
-### Component data sheets and vendor specs (24)
+### Component data sheets and vendor specs (26)
 
 | Title | Status | Used in |
 |---|---|---|
+| [Amazon: microSD card SanDisk Ultra 32 GB microSDHC UHS-I A1 C10](https://camelcamelcamel.com/product/B08GY9NYRM) | unreviewed: BOM-A line V07 item name, page not opened | `docs/audits/2026-12-04-price-check.md` |
 | [APC Propellers: Downloads (technical data and propeller geometry files)](https://apcprop.com/technical-information/file-downloads) | read 2026-12-02 | `redesign/qp/A/cad/vendor/apc/SOURCE.md` |
 | [APC Propellers: PE0 propeller geometry files archive (PE0-FILES_WEB, 2026-02)](https://apcprop.com/wp-content/uploads/2026/02/PE0-FILES_WEB-202602.zipx) | read 2026-12-02 | `redesign/qp/A/cad/vendor/apc/SOURCE.md` |
 | [APC Propellers: PER3 performance data file for the 10x4.5MR propeller (PER3_10x45MR.dat, v2022-0915)](https://apcprop.com/files/PER3_10x45MR.dat) | read 2026-12-02 | `redesign/qp/A/mechanism/out/T073_o4_checks.md` |
-| [APC Propellers: PER3 performance data file for the 9x4.5MR propeller (PER3_9x45MR.dat, v2022-0915)](https://apcprop.com/files/PER3_9x45MR.dat) | read 2026-12-02 | `redesign/qp/A/bench/bench_analysis.py`, `redesign/qp/A/prop_a.py`, `redesign/qp/A/sitl/a_apc_data.py` |
+| [APC Propellers: PER3 performance data file for the 9x4.5MR propeller (PER3_9x45MR.dat, v2022-0915)](https://apcprop.com/files/PER3_9x45MR.dat) | read 2026-12-02 | `docs/audits/2026-12-04-engineering-audit.md`, `redesign/qp/A/bench/bench_analysis.py`, `redesign/qp/A/prop_a.py`, `redesign/qp/A/sitl/a_apc_data.py` |
 | [APC Propellers: RPM Limits](https://apcprop.com/technical-information/rpm-limits) | read 2026-12-02 | `docs/audits/2026-11-29-fable-design-audit.md`, `redesign/qp/A/mechanism/out/T083_report.md` |
 | [Celedon Solutions Inc.: Pricing](https://celedon.solutions/pricing) | read 2026-12-02 | `docs/integration/davinci-research.md` |
 | [Changzhou Amass Electronics: XT90 2+2 F Product Specification (ver. 2026V0E)](https://china-amass.net/uploads/XT90-2+2-F-SPEC.pdf) | read 2026-12-02 | `docs/audits/2026-11-29-AM071-vendor-scout.md` |
 | [Charles River Radio Controllers: Trim Attitude Selection (Albatross ASFWPP on-line plans)](https://charlesriverrc.org/articles/on-line-plans/albatross-asfwpp/trim-attitude-selection) | read 2026-12-02 | `docs/audits/2026-11-23-T101-scout-trim.md`, `redesign/params/CHANGE-LOG.md` |
 | [Components101: XT90 Battery Connector Pinout, Features & Datasheet](https://components101.com/connectors/xt90-battery-connector) | read 2026-12-02 | `docs/audits/2026-11-29-AM071-vendor-scout.md` |
+| [ecb.europa.eu: euro reference exchange rates](https://ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-usd.en.html) | unreviewed: title from the URL path, page not opened | `docs/audits/2026-12-04-price-check.md` |
 | [Holybro docs: Kakute F405 Wing Mini, Overview](https://docs.holybro.com/autopilot/kakute-f405-wing-mini/overview) | read 2026-12-02 | `redesign/qp/A/mechanism/out/T074_checks12.md` |
 | [Holybro docs: Kakute H743-Wing, Ardupilot Mapping](https://docs.holybro.com/autopilot/kakute-h743-wing/ardupilot-mapping.md) | read 2026-12-02 | `docs/audits/2026-11-24-fc-scout.md` |
-| [Holybro docs: Kakute H743-Wing, Overview](https://docs.holybro.com/autopilot/kakute-h743-wing/overview) | read 2026-12-02 | `docs/audits/2026-11-29-fable-design-audit.md`, `redesign/qp/A/mechanism/out/T074_checks12.md` |
+| [Holybro docs: Kakute H743-Wing, Overview](https://docs.holybro.com/autopilot/kakute-h743-wing/overview) | read 2026-12-02 | `docs/audits/2026-11-29-fable-design-audit.md`, `docs/audits/2026-12-04-engineering-audit.md`, `redesign/qp/A/mechanism/out/T074_checks12.md` |
 | [Holybro docs: Kakute H743-Wing, Overview (markdown source)](https://docs.holybro.com/autopilot/kakute-h743-wing/overview.md) | read 2026-12-02 | `docs/audits/2026-11-29-AM071-vendor-scout.md`, `docs/audits/2026-11-24-fc-scout.md`, `docs/audits/explorer-text-2026-12-02/bibliography.md` |
 | [Holybro docs: Kakute H743-Wing, Pinout](https://docs.holybro.com/autopilot/kakute-h743-wing/pinout) | read 2026-12-02 | `docs/audits/2026-11-29-fable-design-audit.md` |
 | [Holybro docs: Kakute H743-Wing, Pinout (markdown source)](https://docs.holybro.com/autopilot/kakute-h743-wing/pinout.md) | read 2026-12-02 | `docs/audits/2026-11-29-AM071-vendor-scout.md` |
@@ -195,7 +197,7 @@ Generated 2026-12-04 from commit `3fdc4c1b` by `python -I tools/make_bibliograph
 | [SpeedyBee: F405 Mini BLS 35A 20x20 Stack User Manual V1.0](https://robu-prod-media.s3.ap-south-1.amazonaws.com/uploads/2024/02/SpeedyBee-f405-mini-stack-Manual-en.pdf) | read 2026-12-02 | `docs/audits/2026-11-29-AM071-vendor-scout.md` |
 | [US Composites: 635 Thin Epoxy Resin Product Data (all hardeners; copy attached on Rocketry Forum)](https://cdn.rocketryforum.com/attach/184/184170-635-thin-Epoxy-all-hardeners.pdf) | read 2026-12-02 | `docs/audits/2026-11-20-T082-budget.md` |
 
-### Suppliers and prices (147)
+### Suppliers and prices (152)
 
 | Title | Status | Used in |
 |---|---|---|
@@ -215,16 +217,17 @@ Generated 2026-12-04 from commit `3fdc4c1b` by `python -I tools/make_bibliograph
 | [amainhobbies.com: kst ds215mg v3 micro digital metal gear servo kstds215mgv3](https://amainhobbies.com/kst-ds215mg-v3-micro-digital-metal-gear-servo-kstds215mgv3/p486910) | unreviewed: title from the URL path, page not opened | `docs/audits/2026-11-24-T101-servo-scout.md` |
 | [amainhobbies.com: kst x10 micro digital metal gear glider servo kstx10](https://amainhobbies.com/kst-x10-micro-digital-metal-gear-glider-servo-kstx10/p700410) | unreviewed: title from the URL path, page not opened | `docs/audits/2026-11-24-T101-servo-scout.md`, `redesign/params/CHANGE-LOG.md` |
 | [amainhobbies.com: sullivan pushrods 36 cable 1 16 w clevis sul515](https://amainhobbies.com/sullivan-pushrods-36-cable-1-16-w-clevis-sul515/p105741) | unreviewed: title from the URL path, page not opened | `docs/audits/2026-11-23-T101-linkage-scout.md` |
-| [Amazon: 1 kgf bar cell + HX711](https://amazon.com/dp/B0F52QCK3T) | unreviewed: BOM-A line B03 item name, page not opened | `redesign/site/app.html` |
+| [Amazon: 1 kgf bar cell + HX711](https://amazon.com/dp/B0F52QCK3T) | unreviewed: BOM-A line B03 item name, page not opened | `docs/audits/2026-12-04-price-check.md`, `redesign/site/app.html` |
 | [Amazon: 500kg Type Load Cell Applications](https://amazon.com/500kg-Type-Load-Cell-Applications/dp/B0GLF8HRLB) | unreviewed: title from the URL path, page not opened | `docs/audits/2026-11-20-T082-budget.md` |
 | [Amazon: APT UHMW tape 1 in x 5 yd 10 mil](https://amazon.com/s?k=APT+UHMW+tape+1+inch+5+yds+10+mil) | unreviewed: BOM-A line T6 item name, page not opened | `redesign/site/app.html` |
 | [Amazon: CF sheet 0.5 mm 200 x 300 twill](https://amazon.com/cncarbonfiber-200x300mm-Carbon-Laminate-Finish/dp/B07GCXX45Y) | unreviewed: BOM-A line T2 item name, page not opened | `docs/audits/2026-11-20-T082-budget.md`, `redesign/site/app.html` |
 | [Amazon: EVA foam sheet 1/2 in adhesive-backed](https://amazon.com/s?k=EVA+foam+sheet+12x12+1%2F2+inch+high+density) | unreviewed: BOM-A line T7 item name, page not opened | `redesign/site/app.html` |
 | [Amazon: Nano V3 clone ATmega328P USB-C](https://amazon.com/s?k=arduino+nano+clone+atmega328p+usb-c) | unreviewed: BOM-A line T9 item name, page not opened | `redesign/site/app.html` |
 | [Amazon: PETG 1.75 mm 1 kg](https://amazon.com/s?k=PETG+filament+1.75mm+1kg+black) | unreviewed: BOM-A line R03 item name, page not opened | `redesign/site/app.html` |
+| [Amazon: SanDisk Ultra microSDHC Memory Adapter](https://amazon.com/SanDisk-Ultra-microSDHC-Memory-Adapter/dp/B08GY9NYRM) | unreviewed: title from the URL path, page not opened | `docs/audits/2026-12-04-price-check.md` |
 | [awcwire.com: m22759 16 18](https://awcwire.com/product/m22759_16-18) | unreviewed: title from the URL path, page not opened | `docs/audits/2026-11-29-AM071-vendor-scout.md` |
 | [awcwire.com: m22759 32 18](https://awcwire.com/product/m22759_32-18) | unreviewed: title from the URL path, page not opened | `docs/audits/2026-11-29-AM071-vendor-scout.md` |
-| [Carbonwebshop: CF tube 25x23 mm 1 m, roll-wrapped](https://carbonwebshop.com/carbon-fiber-tubes/high-performance-tubes/high-performance-tube-25x23x1000mm) | unreviewed: BOM-A line R15 item name, page not opened | `redesign/qp/A/mechanism/out/T088_stock_2026-11-22.md`, `redesign/site/app.html` |
+| [Carbonwebshop: CF tube 25x23 mm 1 m, roll-wrapped](https://carbonwebshop.com/carbon-fiber-tubes/high-performance-tubes/high-performance-tube-25x23x1000mm) | unreviewed: BOM-A line R15 item name, page not opened | `docs/audits/2026-12-04-price-check.md`, `redesign/qp/A/mechanism/out/T088_stock_2026-11-22.md`, `redesign/site/app.html` |
 | [cdn.shopify.com image, cited in propulsion.py](https://cdn.shopify.com/s/files/1/2024/0305/files/X2216.jpg) | unreviewed: page not opened; title from the site and the citing file) | `redesign/qp/A/cad/amodel/propulsion.py`, `redesign/qp/A/mechanism/out/T083_report.md` |
 | [clcboats.com: fiberglass cloth 2oz 39](https://clcboats.com/products/fiberglass-cloth-2oz-39) | unreviewed: title from the URL path, page not opened | `redesign/qp/A/TEST-PLAN-O4B.md` |
 | [concast.com data sheet (PDF), cited in 2026-11-23-T101-linkage-scout.md](https://concast.com/files/C26000.pdf) | unreviewed: page not opened; title from the site and the citing file) | `docs/audits/2026-11-23-T101-linkage-scout.md` |
@@ -239,6 +242,7 @@ Generated 2026-12-04 from commit `3fdc4c1b` by `python -I tools/make_bibliograph
 | [easycomposites.co.uk: 6mm pultruded carbon fibre tube](https://easycomposites.co.uk/6mm-pultruded-carbon-fibre-tube) | unreviewed: title from the URL path, page not opened | `redesign/qp/A/mechanism/out/T071_wing_skin.md` |
 | [easycomposites.us: 25mm 23mm woven finish carbon fiber tube](https://easycomposites.us/25mm-23mm-woven-finish-carbon-fiber-tube) | unreviewed: title from the URL path, page not opened | `redesign/qp/A/mechanism/out/T088_stock_2026-11-22.md`, `redesign/qp/A/mechanism/out/T092_report.md` |
 | [ebay.com product page, cited in T086_report.md](https://ebay.com/itm/324236157445) | unreviewed: page not opened; title from the site and the citing file) | `redesign/qp/A/mechanism/out/T086_report.md` |
+| [eBay: Sorbothane 30 durometer sheet 0.25 in](https://ebay.com/itm/115047919336) | unreviewed: BOM-A line S1 item name, page not opened | `docs/audits/2026-12-04-price-check.md` |
 | [extremeflightrc.com: savox sv1250mg servo](https://extremeflightrc.com/products/savox-sv1250mg-servo) | unreviewed: title from the URL path, page not opened | `docs/audits/2026-11-24-T101-servo-scout.md`, `redesign/params/CHANGE-LOG.md` |
 | [farnell.com data sheet (PDF), cited in CHANGE-LOG.md](https://farnell.com/datasheets/5438.pdf) | unreviewed: page not opened; title from the site and the citing file) | `redesign/params/CHANGE-LOG.md` |
 | [fiberglasssupply.com: style 1080 1 4 oz x 38in plain weave e glass](https://fiberglasssupply.com/style-1080-1-4-oz-x-38in-plain-weave-e-glass) | unreviewed: title from the URL path, page not opened | `redesign/qp/A/mechanism/out/T086_report.md` |
@@ -269,11 +273,13 @@ Generated 2026-12-04 from commit `3fdc4c1b` by `python -I tools/make_bibliograph
 | [ReadyMadeRC: 85973 emax es08ma ii hv high voltage 12g metal gear servo](https://readymaderc.com/products/details/85973-emax-es08ma-ii-hv-high-voltage-12g-metal-gear-servo) | unreviewed: title from the URL path, page not opened | `docs/audits/2026-11-24-T101-servo-scout.md` |
 | [ReadyMadeRC: 86401 gens ace 3300mah 4s 45c 14 8v g tech lipo battery pack with ec3](https://readymaderc.com/products/details/86401-gens-ace-3300mah-4s-45c-14-8v-g-tech-lipo-battery-pack-with-ec3) | unreviewed: title from the URL path, page not opened | `redesign/qp/A/mechanism/out/T086_report.md` |
 | [ReadyMadeRC: 86458 tbs lucid h7 wing flight controller](https://readymaderc.com/products/details/86458-tbs-lucid-h7-wing-flight-controller) | unreviewed: title from the URL path, page not opened | `docs/audits/2026-11-24-fc-scout.md` |
+| [ReadyMadeRC: 86694 3k carbon fiber tube 10mm x 8mm 1m long matte](https://readymaderc.com/products/details/86694-3k-carbon-fiber-tube-10mm-x-8mm-1m-long-matte) | unreviewed: title from the URL path, page not opened | `docs/audits/2026-12-04-price-check.md` |
 | [ReadyMadeRC: 86772 du bro mini nylon kwik link on 12 2 56 rod rc pushrod assembly](https://readymaderc.com/products/details/86772-du-bro-mini-nylon-kwik-link-on-12-2-56-rod-rc-pushrod-assembly) | unreviewed: title from the URL path, page not opened | `docs/audits/2026-12-02-pushrod-scout.md` |
 | [ReadyMadeRC: 86830 xt60 power connectors 5 pair](https://readymaderc.com/products/details/86830-xt60-power-connectors-5-pair) | unreviewed: title from the URL path, page not opened | `docs/audits/2026-11-29-AM071-vendor-scout.md` |
 | [ReadyMadeRC: 87174 corewing f405 wing mini fixed wing flight controller](https://readymaderc.com/products/details/87174-corewing-f405-wing-mini-fixed-wing-flight-controller) | unreviewed: title from the URL path, page not opened | `docs/audits/2026-11-24-fc-scout.md` |
 | [ReadyMadeRC: 87184 holybro kakute f405 wing mini flight controller](https://readymaderc.com/products/details/87184-holybro-kakute-f405-wing-mini-flight-controller) | unreviewed: title from the URL path, page not opened | `docs/audits/2026-11-24-fc-scout.md` |
 | [ReadyMadeRC: carbon fiber solid rod 3mm 1m long](https://readymaderc.com/products/details/carbon-fiber-solid-rod-3mm-1m-long) | unreviewed: title from the URL path, page not opened | `docs/audits/2026-11-20-T082-budget.md` |
+| [ReadyMadeRC: carbon fiber tube 10mm x 8mm 1m long](https://readymaderc.com/products/details/carbon-fiber-tube-10mm-x-8mm-1m-long) | unreviewed: title from the URL path, page not opened | `docs/audits/2026-12-04-price-check.md` |
 | [ReadyMadeRC: control horns hinges linkages](https://readymaderc.com/collections/airplanes/build-and-repair-parts/control-horns-hinges-linkages) | unreviewed: title from the URL path, page not opened | `docs/audits/2026-11-23-T101-linkage-scout.md`, `docs/audits/2026-12-02-pushrod-scout.md` |
 | [ReadyMadeRC: dubro 2 56 spring steel kwik link clevis 109](https://readymaderc.com/products/details/dubro-2-56-spring-steel-kwik-link-clevis-109) | unreviewed: title from the URL path, page not opened | `docs/audits/2026-12-02-pushrod-scout.md` |
 | [ReadyMadeRC: dubro 2 56 spring steel kwik link clevis 112](https://readymaderc.com/products/details/dubro-2-56-spring-steel-kwik-link-clevis-112) | unreviewed: title from the URL path, page not opened | `docs/audits/2026-12-02-pushrod-scout.md` |
@@ -291,6 +297,7 @@ Generated 2026-12-04 from commit `3fdc4c1b` by `python -I tools/make_bibliograph
 | [ReadyMadeRC: search for silicone wire](https://readymaderc.com/search?q=silicone+wire) | unreviewed: title from the URL path, page not opened | `docs/audits/2026-11-29-AM071-vendor-scout.md` |
 | [ReadyMadeRC: search for xt90](https://readymaderc.com/search?q=xt90) | unreviewed: title from the URL path, page not opened | `docs/audits/2026-11-29-AM071-vendor-scout.md` |
 | [ReadyMadeRC: shipping returns](https://readymaderc.com/pages/shipping-returns) | unreviewed: title from the URL path, page not opened | `docs/audits/2026-11-20-T082-budget.md` |
+| [ReadyMadeRC: sony vtc6 18650 3000mah 30a 10c 2pcs](https://readymaderc.com/products/details/sony-vtc6-18650-3000mah-30a-10c-2pcs) | unreviewed: title from the URL path, page not opened | `docs/audits/2026-12-04-price-check.md` |
 | [RMRC: APC 9x4.5MR 4-pack](https://readymaderc.com/products/details/86771-apc-multirotor-9x4-5-2-blade-4-pack-with-adapter-rings) | unreviewed: BOM-A line P02 item name, page not opened | `redesign/site/app.html` |
 | [RMRC: Battery strap 20 x 300 mm](https://readymaderc.com/products/details/strix-battery-strap-20-300-mm-2pcs) | unreviewed: BOM-A line W08 item name, page not opened | `redesign/site/app.html` |
 | [RMRC: Carbon fibre rod 3 mm solid, 1 m](https://readymaderc.com/collections/hardware/build-hardware/carbon-fiber-strips-tubes-spars/carbon-fiber-tubes) | unreviewed: BOM-A line R14 item name, page not opened | `redesign/site/app.html` |
@@ -305,10 +312,10 @@ Generated 2026-12-04 from commit `3fdc4c1b` by `python -I tools/make_bibliograph
 | [RMRC: RMRC carbon tube 12x10 mm 1 m](https://readymaderc.com/products/details/carbon-fiber-tube-12mm-x-10mm-1m-long) | unreviewed: BOM-A line R08 item name, page not opened | `redesign/site/app.html` |
 | [RMRC: RMRC carbon tube 14x12 mm 1 m](https://readymaderc.com/products/details/carbon-fiber-tube-14mm-x-12mm-1m-long) | unreviewed: BOM-A line R09 item name, page not opened | `redesign/site/app.html` |
 | [RMRC: RMRC carbon tube 16x14 mm 1 m](https://readymaderc.com/products/details/86475-carbon-fiber-tube-16mm-x-14mm-1m-long) | unreviewed: BOM-A line R02 item name, page not opened | `redesign/qp/A/mechanism/out/T084_report.md`, `redesign/site/app.html` |
-| [RMRC: RMRC carbon tube 8x6 mm 1 m](https://readymaderc.com/collections/airplanes/build-and-repair-parts/carbon-fiber-strips-tubes-spars/carbon-fiber-tubes) | unreviewed: BOM-A line R10 item name, page not opened | `redesign/site/app.html` |
+| [RMRC: RMRC carbon tube 8x6 mm 1 m](https://readymaderc.com/collections/airplanes/build-and-repair-parts/carbon-fiber-strips-tubes-spars/carbon-fiber-tubes) | unreviewed: BOM-A line R10 item name, page not opened | `docs/audits/2026-12-04-price-check.md`, `redesign/site/app.html` |
 | [RMRC: RMRC MS4525 airspeed + pitot](https://readymaderc.com/products/details/rmrc-digital-air-speed-sensor-pixhawk-ii-2) | unreviewed: BOM-A line V05 item name, page not opened | `redesign/site/app.html` |
 | [RMRC: SpeedyBee BLS 35A Mini V2 4-in-1 ESC 20x20](https://readymaderc.com/products/details/86873-speedybee-bls-35a-mini-v2-20x20-4-in-1-esc) | unreviewed: BOM-A line P04 item name, page not opened | `docs/audits/2026-11-29-AM071-vendor-scout.md`, `docs/audits/explorer-text-2026-12-02/bibliography.md`, `redesign/site/app.html` |
-| [RMRC: SunnySky X2216 V3 880KV SHORT shaft](https://readymaderc.com/products/details/sunny-sky-x2216-brushless-motor-short-shaft-880kv) | unreviewed: BOM-A line P01 item name, page not opened | `redesign/qp/A/mechanism/out/T083_report.md`, `redesign/qp/A/mechanism/out/T088_stock_2026-11-22.md`, `redesign/qp/A/prop_a.py`, `redesign/site/app.html` |
+| [RMRC: SunnySky X2216 V3 880KV SHORT shaft](https://readymaderc.com/products/details/sunny-sky-x2216-brushless-motor-short-shaft-880kv) | unreviewed: BOM-A line P01 item name, page not opened | `docs/audits/2026-12-04-price-check.md`, `redesign/qp/A/mechanism/out/T083_report.md`, `redesign/qp/A/mechanism/out/T088_stock_2026-11-22.md`, `redesign/qp/A/prop_a.py`, `redesign/site/app.html` |
 | [RMRC: TBS LiPo bag](https://readymaderc.com/products/details/tbs-lipo-battery-bag) | unreviewed: BOM-A line W03 item name, page not opened | `redesign/site/app.html` |
 | [RMRC: TBS M10Q GPS + QMC5883 compass](https://readymaderc.com/products/details/86501-tbs-m10q-gps-receiver-with-glonass) | unreviewed: BOM-A line V04 item name, page not opened | `redesign/site/app.html` |
 | [RMRC: ToolkitRC M6AC charger](https://readymaderc.com/products/details/86179-toolkitrc-m6ac-charger) | unreviewed: BOM-A line W02 item name, page not opened | `redesign/site/app.html` |
@@ -340,14 +347,14 @@ Generated 2026-12-04 from commit `3fdc4c1b` by `python -I tools/make_bibliograph
 | [USComposites: US Composites 635 thin epoxy + 556 hardener 2:1, 16 + 8 oz](https://uscomposites.com/prices.html) | unreviewed: BOM-A line T4 item name, page not opened | `redesign/qp/A/mechanism/out/T086_report.md`, `redesign/site/app.html`, `docs/audits/2026-11-20-T082-budget.md` |
 | [usplastic.com product page, cited in TEST-PLAN-O4B.md](https://usplastic.com/catalog/item.aspx?itemid=26497) | unreviewed: page not opened; title from the site and the citing file) | `redesign/qp/A/TEST-PLAN-O4B.md` |
 | [Wicks: Glass cloth style 1080 1.45 oz/yd2 50 in, 3 yd](https://wicksaircraft.com/shop/deck-cloth-1080) | unreviewed: BOM-A line T3 item name, page not opened | `docs/audits/2026-11-20-T082-budget.md`, `redesign/site/app.html` |
-| [Wiremasters: ETFE wire M22759/32-18](https://wiremasters.com/m22759-32-18-4) | unreviewed: BOM-A line W07 item name, page not opened | `redesign/site/app.html` |
-| [Zoro: 6061-T6511 bar 2.00 x 2.50 in x 12 in](https://zoro.com/zoro-select-flat-bar-stock-aluminum-25-in-over-w-61f2x25-12/i/G0529051) | unreviewed: BOM-A line T1 item name, page not opened | `redesign/qp/A/mechanism/out/T087_report.md`, `redesign/qp/A/mechanism/out/T088_stock_2026-11-22.md`, `redesign/site/app.html` |
-| [Zoro: 6061-T6511 flat bar 1.00 x 4.00 in x 12 in](https://zoro.com/zoro-select-flat-bar-stock-aluminum-4-in-over-w-61f1x4-12/i/G0792933) | unreviewed: BOM-A line T11 item name, page not opened | `redesign/qp/A/mechanism/out/T087_report.md`, `redesign/qp/A/mechanism/out/T088_stock_2026-11-22.md`, `redesign/site/app.html` |
+| [Wiremasters: ETFE wire M22759/32-18](https://wiremasters.com/m22759-32-18-4) | unreviewed: BOM-A line W07 item name, page not opened | `docs/audits/2026-12-04-price-check.md`, `redesign/site/app.html` |
+| [Zoro: 6061-T6511 bar 2.00 x 2.50 in x 12 in](https://zoro.com/zoro-select-flat-bar-stock-aluminum-25-in-over-w-61f2x25-12/i/G0529051) | unreviewed: BOM-A line T1 item name, page not opened | `docs/audits/2026-12-04-price-check.md`, `redesign/qp/A/mechanism/out/T087_report.md`, `redesign/qp/A/mechanism/out/T088_stock_2026-11-22.md`, `redesign/site/app.html` |
+| [Zoro: 6061-T6511 flat bar 1.00 x 4.00 in x 12 in](https://zoro.com/zoro-select-flat-bar-stock-aluminum-4-in-over-w-61f1x4-12/i/G0792933) | unreviewed: BOM-A line T11 item name, page not opened | `docs/audits/2026-12-04-price-check.md`, `redesign/qp/A/mechanism/out/T087_report.md`, `redesign/qp/A/mechanism/out/T088_stock_2026-11-22.md`, `redesign/site/app.html` |
 | [Zoro: zoro select flat al 6061 2 x 2 12 in 1 ft 61f2x25 12](https://zoro.com/zoro-select-flat-al-6061-2-x-2-12-in-1-ft-61f2x25-12/i/G0529051) | unreviewed: title from the URL path, page not opened | `redesign/qp/A/mechanism/out/T086_report.md` |
 | [Zoro: zoro select flat stock al 6061 1 x 4 in 1 ft 61f1x4 12](https://zoro.com/zoro-select-flat-stock-al-6061-1-x-4-in-1-ft-61f1x4-12/i/G0792933) | unreviewed: title from the URL path, page not opened | `redesign/qp/A/mechanism/out/T086_report.md` |
 | [Zoro: zoro select foam sheet water resistant closed cell 12 in w 12 in l 12 in thick black zusa](https://zoro.com/zoro-select-foam-sheet-water-resistant-closed-cell-12-in-w-12-in-l-12-in-thick-black-zusa-eva-4/i/G7273578) | unreviewed: title from the URL path, page not opened | `redesign/qp/A/TEST-PLAN-O4B.md` |
 
-### Tools and services (33)
+### Tools and services (35)
 
 | Title | Status | Used in |
 |---|---|---|
@@ -378,6 +385,8 @@ Generated 2026-12-04 from commit `3fdc4c1b` by `python -I tools/make_bibliograph
 | [Davinci documentation: Usage And Costs](https://docs.davinci-app.com/pages/admin/usage-and-billing.md) | read 2026-12-02 | `docs/integration/davinci-research.md` |
 | [Davinci documentation: Usage, Plans, And Billing](https://docs.davinci-app.com/pages/browser/usage-plans-billing/overview.md) | read 2026-12-02 | `docs/integration/davinci-research.md` |
 | [Davinci Public API v2, OpenAPI 3.1 specification (davinci-public.v2.yaml)](https://docs.davinci-app.com/openapi/davinci-public.v2.yaml) | read 2026-12-02 | `docs/integration/davinci-research.md` |
+| [docs.davinci-app.com product page, cited in davinci-native-rebuild.md](https://docs.davinci-app.com/pages/modeling/objects/geometry.md) | unreviewed: page not opened; title from the site and the citing file) | `docs/integration/davinci-native-rebuild.md` |
+| [docs.davinci-app.com: release notes](https://docs.davinci-app.com/pages/release-notes/v5.0.0.md) | unreviewed: title from the URL path, page not opened | `docs/integration/davinci-native-rebuild.md` |
 | [Google Fonts CSS: IBM Plex Mono, IBM Plex Sans and Newsreader web fonts (css2 request used by the Explorer page)](https://fonts.googleapis.com/css2?family=IBM+Plex+Mono%3Awght%40400%3B500&family=IBM+Plex+Sans%3Awght%40400%3B500%3B600&family=Newsreader%3Aopsz%2Cwght%406..72%2C400%3B6..72%2C500%3B6..72%2C600&display=swap) | read 2026-12-02 | `redesign/site/app.html` |
 | [Google Fonts CSS: IBM Plex Sans and IBM Plex Mono web fonts (css2 request)](https://fonts.googleapis.com/css2?family=IBM+Plex+Sans%3Awght%40400%3B500%3B600&family=IBM+Plex+Mono%3Awght%40400%3B500&display=swap) | read 2026-12-02 | `docs/status/weekly-2026-11-23.html` |
 | [Rodrigues et al., Mechanical, Fatigue, and Thermal Characterization of ASA, Nylon 12, PC, and PC-ABS Manufactured by Fused Filament Fabrication (FFF), Polymers (MDPI), 2026](https://api.crossref.org/works/10.3390/polym18020302) | read 2026-12-02 | `redesign/qp/A/structures/arm_cup_checks.md`, `redesign/qp/A/structures/arm_cup_checks.py` |
@@ -413,7 +422,7 @@ Generated 2026-12-04 from commit `3fdc4c1b` by `python -I tools/make_bibliograph
 | [APC Propellers: Downloads (technical data and propeller geometry files)](https://apcprop.com/technical-information/file-downloads) | Component data sheets and vendor specs | read 2026-12-02 | `redesign/qp/A/cad/vendor/apc/SOURCE.md` |
 | [APC Propellers: PE0 propeller geometry files archive (PE0-FILES_WEB, 2026-02)](https://apcprop.com/wp-content/uploads/2026/02/PE0-FILES_WEB-202602.zipx) | Component data sheets and vendor specs | read 2026-12-02 | `redesign/qp/A/cad/vendor/apc/SOURCE.md` |
 | [APC Propellers: PER3 performance data file for the 10x4.5MR propeller (PER3_10x45MR.dat, v2022-0915)](https://apcprop.com/files/PER3_10x45MR.dat) | Component data sheets and vendor specs | read 2026-12-02 | `redesign/qp/A/mechanism/out/T073_o4_checks.md` |
-| [APC Propellers: PER3 performance data file for the 9x4.5MR propeller (PER3_9x45MR.dat, v2022-0915)](https://apcprop.com/files/PER3_9x45MR.dat) | Component data sheets and vendor specs | read 2026-12-02 | `redesign/qp/A/bench/bench_analysis.py`, `redesign/qp/A/prop_a.py`, `redesign/qp/A/sitl/a_apc_data.py` |
+| [APC Propellers: PER3 performance data file for the 9x4.5MR propeller (PER3_9x45MR.dat, v2022-0915)](https://apcprop.com/files/PER3_9x45MR.dat) | Component data sheets and vendor specs | read 2026-12-02 | `docs/audits/2026-12-04-engineering-audit.md`, `redesign/qp/A/bench/bench_analysis.py`, `redesign/qp/A/prop_a.py`, `redesign/qp/A/sitl/a_apc_data.py` |
 | [APC Propellers: RPM Limits](https://apcprop.com/technical-information/rpm-limits) | Component data sheets and vendor specs | read 2026-12-02 | `docs/audits/2026-11-29-fable-design-audit.md`, `redesign/qp/A/mechanism/out/T083_report.md` |
 | [Charles River Radio Controllers: Trim Attitude Selection (Albatross ASFWPP on-line plans)](https://charlesriverrc.org/articles/on-line-plans/albatross-asfwpp/trim-attitude-selection) | Component data sheets and vendor specs | read 2026-12-02 | `docs/audits/2026-11-23-T101-scout-trim.md` |
 | [Holybro docs: Kakute H743-Wing, Pinout](https://docs.holybro.com/autopilot/kakute-h743-wing/pinout) | Component data sheets and vendor specs | read 2026-12-02 | `docs/audits/2026-11-29-fable-design-audit.md` |
@@ -423,7 +432,7 @@ Generated 2026-12-04 from commit `3fdc4c1b` by `python -I tools/make_bibliograph
 | [ReadyMadeRC: 85810 sunnysky x2216 brushless motors long shaft version 880kv](https://readymaderc.com/products/details/85810-sunnysky-x2216-brushless-motors-long-shaft-version-880kv) | Suppliers and prices | unreviewed: title from the URL path, page not opened | `docs/audits/2026-11-21-config-study.md`, `redesign/qp/A/mechanism/out/T083_report.md` |
 | [RMRC: APC 9x4.5MR 4-pack](https://readymaderc.com/products/details/86771-apc-multirotor-9x4-5-2-blade-4-pack-with-adapter-rings) | Suppliers and prices | unreviewed: BOM-A line P02 item name, page not opened | `redesign/site/app.html` |
 | [RMRC: SpeedyBee BLS 35A Mini V2 4-in-1 ESC 20x20](https://readymaderc.com/products/details/86873-speedybee-bls-35a-mini-v2-20x20-4-in-1-esc) | Suppliers and prices | unreviewed: BOM-A line P04 item name, page not opened | `docs/audits/2026-11-29-AM071-vendor-scout.md`, `docs/audits/explorer-text-2026-12-02/bibliography.md`, `redesign/site/app.html` |
-| [RMRC: SunnySky X2216 V3 880KV SHORT shaft](https://readymaderc.com/products/details/sunny-sky-x2216-brushless-motor-short-shaft-880kv) | Suppliers and prices | unreviewed: BOM-A line P01 item name, page not opened | `redesign/qp/A/mechanism/out/T083_report.md`, `redesign/qp/A/mechanism/out/T088_stock_2026-11-22.md`, `redesign/qp/A/prop_a.py`, `redesign/site/app.html` |
+| [RMRC: SunnySky X2216 V3 880KV SHORT shaft](https://readymaderc.com/products/details/sunny-sky-x2216-brushless-motor-short-shaft-880kv) | Suppliers and prices | unreviewed: BOM-A line P01 item name, page not opened | `docs/audits/2026-12-04-price-check.md`, `redesign/qp/A/mechanism/out/T083_report.md`, `redesign/qp/A/mechanism/out/T088_stock_2026-11-22.md`, `redesign/qp/A/prop_a.py`, `redesign/site/app.html` |
 | [RMRC: Wire 12 AWG silicone, 1 m red + 1 m black](https://readymaderc.com/products/details/premium-silicone-wire-12ga-red-1m) | Suppliers and prices | unreviewed: BOM-A line W11 item name, page not opened | `redesign/site/app.html` |
 | [store.tmotor.com product page, cited in 2026-11-21-config-study.md](https://store.tmotor.com/goods.php?id=334) | Suppliers and prices | unreviewed: page not opened; title from the site and the citing file) | `docs/audits/2026-11-21-config-study.md` |
 | [store.tmotor.com product page, cited in 2026-11-21-config-study.md](https://store.tmotor.com/goods.php?id=388) | Suppliers and prices | unreviewed: page not opened; title from the site and the citing file) | `docs/audits/2026-11-21-config-study.md` |
@@ -494,7 +503,7 @@ Generated 2026-12-04 from commit `3fdc4c1b` by `python -I tools/make_bibliograph
 | [tapplastics.com: Pultruded Carbon Rods Tubes.pdf](https://tapplastics.com/image/pdf/Pultruded_Carbon_Rods__Tubes.pdf) | Suppliers and prices | unreviewed: title from the URL path, page not opened | `docs/engineering-decisions.md` |
 | [USComposites: US Composites 635 thin epoxy + 556 hardener 2:1, 16 + 8 oz](https://uscomposites.com/prices.html) | Suppliers and prices | unreviewed: BOM-A line T4 item name, page not opened | `redesign/site/app.html` |
 
-### Structures (105)
+### Structures (112)
 
 | Title | Kind | Status | Used in |
 |---|---|---|---|
@@ -537,6 +546,7 @@ Generated 2026-12-04 from commit `3fdc4c1b` by `python -I tools/make_bibliograph
 | [ArduPilot Discourse: QUAD X Motor Tailsitter without control surfaces (H-Wing) (VTOL Plane forum)](https://discuss.ardupilot.org/t/quad-x-motor-tailsitter-without-control-surfaces-h-wing/68833) | Autopilot and ArduPilot docs | read 2026-12-02 | `redesign/site/app.html` |
 | [ArduPilot Plane documentation: Building a QuadPlane](https://ardupilot.org/plane/docs/quadplane-building.html) | Autopilot and ArduPilot docs | read 2026-12-02 | `redesign/site/app.html` |
 | [ArduPilot Plane documentation: Mounting the Autopilot](https://ardupilot.org/plane/docs/common-mounting-the-flight-controller.html) | Autopilot and ArduPilot docs | read 2026-12-02 | `docs/audits/2026-11-23-T050-benchmarks.md` |
+| [Amazon: microSD card SanDisk Ultra 32 GB microSDHC UHS-I A1 C10](https://camelcamelcamel.com/product/B08GY9NYRM) | Component data sheets and vendor specs | unreviewed: BOM-A line V07 item name, page not opened | `docs/audits/2026-12-04-price-check.md` |
 | [Lindinger: proXy manual (EN), v01a](https://lindinger.at/media/3b/d6/8e/1683097402/9795722_EN_TH_Manual_proXy_v01a_T05.pdf) | Component data sheets and vendor specs | read 2026-12-02; control-horn product manual; title taken from the file name because the PDF text extracts as garbage | `docs/engineering-decisions.md` |
 | [Markforged: Material Datasheet: Composites, REV 5.0, 08/01/2021](https://static.markforged.com/downloads/composites-data-sheet.pdf) | Component data sheets and vendor specs | read 2026-12-02 | `docs/audits/2026-11-20-T080-manufacturing.md` |
 | [US Composites: 635 Thin Epoxy Resin Product Data (all hardeners; copy attached on Rocketry Forum)](https://cdn.rocketryforum.com/attach/184/184170-635-thin-Epoxy-all-hardeners.pdf) | Component data sheets and vendor specs | read 2026-12-02 | `docs/audits/2026-11-20-T082-budget.md` |
@@ -550,10 +560,12 @@ Generated 2026-12-04 from commit `3fdc4c1b` by `python -I tools/make_bibliograph
 | [Alcobra Metals: 1 x 4 6061t6511](https://alcobrametals.com/product/1-x-4-6061t6511) | Suppliers and prices | unreviewed: title from the URL path, page not opened | `redesign/qp/A/mechanism/out/T087_report.md` |
 | [Alcobra Metals: 2 x 2 1 2 6061t6511](https://alcobrametals.com/product/2-x-2-1-2-6061t6511) | Suppliers and prices | unreviewed: title from the URL path, page not opened | `redesign/qp/A/mechanism/out/T087_report.md` |
 | [Alcobra Metals: shipping policy](https://alcobrametals.com/shipping-policy) | Suppliers and prices | unreviewed: title from the URL path, page not opened | `redesign/qp/A/mechanism/out/T086_report.md` |
+| [Amazon: 1 kgf bar cell + HX711](https://amazon.com/dp/B0F52QCK3T) | Suppliers and prices | unreviewed: BOM-A line B03 item name, page not opened | `docs/audits/2026-12-04-price-check.md` |
 | [Amazon: CF sheet 0.5 mm 200 x 300 twill](https://amazon.com/cncarbonfiber-200x300mm-Carbon-Laminate-Finish/dp/B07GCXX45Y) | Suppliers and prices | unreviewed: BOM-A line T2 item name, page not opened | `docs/audits/2026-11-20-T082-budget.md`, `redesign/site/app.html` |
 | [Amazon: EVA foam sheet 1/2 in adhesive-backed](https://amazon.com/s?k=EVA+foam+sheet+12x12+1%2F2+inch+high+density) | Suppliers and prices | unreviewed: BOM-A line T7 item name, page not opened | `redesign/site/app.html` |
 | [Amazon: PETG 1.75 mm 1 kg](https://amazon.com/s?k=PETG+filament+1.75mm+1kg+black) | Suppliers and prices | unreviewed: BOM-A line R03 item name, page not opened | `redesign/site/app.html` |
-| [Carbonwebshop: CF tube 25x23 mm 1 m, roll-wrapped](https://carbonwebshop.com/carbon-fiber-tubes/high-performance-tubes/high-performance-tube-25x23x1000mm) | Suppliers and prices | unreviewed: BOM-A line R15 item name, page not opened | `redesign/qp/A/mechanism/out/T088_stock_2026-11-22.md`, `redesign/site/app.html` |
+| [Amazon: SanDisk Ultra microSDHC Memory Adapter](https://amazon.com/SanDisk-Ultra-microSDHC-Memory-Adapter/dp/B08GY9NYRM) | Suppliers and prices | unreviewed: title from the URL path, page not opened | `docs/audits/2026-12-04-price-check.md` |
+| [Carbonwebshop: CF tube 25x23 mm 1 m, roll-wrapped](https://carbonwebshop.com/carbon-fiber-tubes/high-performance-tubes/high-performance-tube-25x23x1000mm) | Suppliers and prices | unreviewed: BOM-A line R15 item name, page not opened | `docs/audits/2026-12-04-price-check.md`, `redesign/qp/A/mechanism/out/T088_stock_2026-11-22.md`, `redesign/site/app.html` |
 | [concast.com data sheet (PDF), cited in 2026-11-23-T101-linkage-scout.md](https://concast.com/files/C26000.pdf) | Suppliers and prices | unreviewed: page not opened; title from the site and the citing file) | `docs/audits/2026-11-23-T101-linkage-scout.md` |
 | [docs.rs-online.com data sheet (PDF), cited in 2026-11-23-T101-linkage-scout.md](https://docs.rs-online.com/d240/A700000009631396.pdf) | Suppliers and prices | unreviewed: page not opened; title from the site and the citing file) | `docs/audits/2026-11-23-T101-linkage-scout.md`, `redesign/params/CHANGE-LOG.md` |
 | [dragonplate.com: carbon fiber roll wrapped twill tube 0875 id x 24 gloss finish](https://dragonplate.com/carbon-fiber-roll-wrapped-twill-tube-0875-id-x-24-gloss-finish) | Suppliers and prices | unreviewed: title from the URL path, page not opened | `redesign/qp/A/mechanism/out/T087_report.md` |
@@ -562,6 +574,7 @@ Generated 2026-12-04 from commit `3fdc4c1b` by `python -I tools/make_bibliograph
 | [easycomposites.co.uk: 6mm pultruded carbon fibre tube](https://easycomposites.co.uk/6mm-pultruded-carbon-fibre-tube) | Suppliers and prices | unreviewed: title from the URL path, page not opened | `redesign/qp/A/mechanism/out/T071_wing_skin.md` |
 | [easycomposites.us: 25mm 23mm woven finish carbon fiber tube](https://easycomposites.us/25mm-23mm-woven-finish-carbon-fiber-tube) | Suppliers and prices | unreviewed: title from the URL path, page not opened | `redesign/qp/A/mechanism/out/T088_stock_2026-11-22.md`, `redesign/qp/A/mechanism/out/T092_report.md` |
 | [ebay.com product page, cited in T086_report.md](https://ebay.com/itm/324236157445) | Suppliers and prices | unreviewed: page not opened; title from the site and the citing file) | `redesign/qp/A/mechanism/out/T086_report.md` |
+| [eBay: Sorbothane 30 durometer sheet 0.25 in](https://ebay.com/itm/115047919336) | Suppliers and prices | unreviewed: BOM-A line S1 item name, page not opened | `docs/audits/2026-12-04-price-check.md` |
 | [farnell.com data sheet (PDF), cited in CHANGE-LOG.md](https://farnell.com/datasheets/5438.pdf) | Suppliers and prices | unreviewed: page not opened; title from the site and the citing file) | `redesign/params/CHANGE-LOG.md` |
 | [fiberglasssupply.com: west system kits 105 epoxy with 205 fast hardener](https://fiberglasssupply.com/epoxy/west-system/west-system-105-epoxy-resin/west-system-kits-105-epoxy-with-205-fast-hardener) | Suppliers and prices | unreviewed: title from the URL path, page not opened | `redesign/qp/A/TEST-PLAN-O4B.md` |
 | [flyrc.com product page, cited in 2026-11-23-T101-linkage-scout.md](https://flyrc.com?p=1324) | Suppliers and prices | unreviewed: page not opened; title from the site and the citing file) | `docs/audits/2026-11-23-T101-linkage-scout.md` |
@@ -571,8 +584,10 @@ Generated 2026-12-04 from commit `3fdc4c1b` by `python -I tools/make_bibliograph
 | [printedsolid.com: 37036739 3d printing design tips part 1 stress concentrations](https://printedsolid.com/blogs/news/37036739-3d-printing-design-tips-part-1-stress-concentrations) | Suppliers and prices | unreviewed: title from the URL path, page not opened | `docs/audits/2026-11-23-T050-benchmarks.md` |
 | [rcuniverse.com: 9089570 how does one determine control horn location](https://rcuniverse.com/forum/questions-answers-154/9089570-how-does-one-determine-control-horn-location.html) | Suppliers and prices | unreviewed: title from the URL path, page not opened | `redesign/params/CHANGE-LOG.md` |
 | [ReadyMadeRC: 059 piano wire 6 pcs with z bends](https://readymaderc.com/products/details/-059-piano-wire-6-pcs-with-z-bends) | Suppliers and prices | unreviewed: title from the URL path, page not opened | `redesign/params/CHANGE-LOG.md` |
+| [ReadyMadeRC: 86694 3k carbon fiber tube 10mm x 8mm 1m long matte](https://readymaderc.com/products/details/86694-3k-carbon-fiber-tube-10mm-x-8mm-1m-long-matte) | Suppliers and prices | unreviewed: title from the URL path, page not opened | `docs/audits/2026-12-04-price-check.md` |
 | [ReadyMadeRC: 86772 du bro mini nylon kwik link on 12 2 56 rod rc pushrod assembly](https://readymaderc.com/products/details/86772-du-bro-mini-nylon-kwik-link-on-12-2-56-rod-rc-pushrod-assembly) | Suppliers and prices | unreviewed: title from the URL path, page not opened | `docs/audits/2026-12-02-pushrod-scout.md` |
 | [ReadyMadeRC: carbon fiber solid rod 3mm 1m long](https://readymaderc.com/products/details/carbon-fiber-solid-rod-3mm-1m-long) | Suppliers and prices | unreviewed: title from the URL path, page not opened | `docs/audits/2026-11-20-T082-budget.md` |
+| [ReadyMadeRC: carbon fiber tube 10mm x 8mm 1m long](https://readymaderc.com/products/details/carbon-fiber-tube-10mm-x-8mm-1m-long) | Suppliers and prices | unreviewed: title from the URL path, page not opened | `docs/audits/2026-12-04-price-check.md` |
 | [ReadyMadeRC: dubro micro2 e z link for 062 number 940 4pcs](https://readymaderc.com/products/details/dubro-micro2-e-z-link-for-062-number-940-4pcs) | Suppliers and prices | unreviewed: title from the URL path, page not opened | `docs/audits/2026-12-02-pushrod-scout.md` |
 | [ReadyMadeRC: dubro nylon kwik link on 12 2 56 rod 1 pkg](https://readymaderc.com/products/details/dubro-nylon-kwik-link-on-12-2-56-rod-1-pkg-) | Suppliers and prices | unreviewed: title from the URL path, page not opened | `docs/audits/2026-12-02-pushrod-scout.md` |
 | [ReadyMadeRC: rmrc 10pc pushrod linkage set control horn](https://readymaderc.com/products/details/rmrc-10pc-pushrod-linkage-set-control-horn) | Suppliers and prices | unreviewed: title from the URL path, page not opened | `docs/engineering-decisions.md` |
@@ -583,7 +598,7 @@ Generated 2026-12-04 from commit `3fdc4c1b` by `python -I tools/make_bibliograph
 | [RMRC: RMRC carbon tube 12x10 mm 1 m](https://readymaderc.com/products/details/carbon-fiber-tube-12mm-x-10mm-1m-long) | Suppliers and prices | unreviewed: BOM-A line R08 item name, page not opened | `redesign/site/app.html` |
 | [RMRC: RMRC carbon tube 14x12 mm 1 m](https://readymaderc.com/products/details/carbon-fiber-tube-14mm-x-12mm-1m-long) | Suppliers and prices | unreviewed: BOM-A line R09 item name, page not opened | `redesign/site/app.html` |
 | [RMRC: RMRC carbon tube 16x14 mm 1 m](https://readymaderc.com/products/details/86475-carbon-fiber-tube-16mm-x-14mm-1m-long) | Suppliers and prices | unreviewed: BOM-A line R02 item name, page not opened | `redesign/qp/A/mechanism/out/T084_report.md`, `redesign/site/app.html` |
-| [RMRC: RMRC carbon tube 8x6 mm 1 m](https://readymaderc.com/collections/airplanes/build-and-repair-parts/carbon-fiber-strips-tubes-spars/carbon-fiber-tubes) | Suppliers and prices | unreviewed: BOM-A line R10 item name, page not opened | `redesign/site/app.html` |
+| [RMRC: RMRC carbon tube 8x6 mm 1 m](https://readymaderc.com/collections/airplanes/build-and-repair-parts/carbon-fiber-strips-tubes-spars/carbon-fiber-tubes) | Suppliers and prices | unreviewed: BOM-A line R10 item name, page not opened | `docs/audits/2026-12-04-price-check.md`, `redesign/site/app.html` |
 | [rockwestcomposites.com product page, cited in T087_report.md](https://rockwestcomposites.com/45355.html) | Suppliers and prices | unreviewed: page not opened; title from the site and the citing file) | `redesign/qp/A/mechanism/out/T087_report.md` |
 | [rockwestcomposites.com product page, cited in TEST-PLAN-O4B.md](https://rockwestcomposites.com/121709762.html) | Suppliers and prices | unreviewed: page not opened; title from the site and the citing file) | `redesign/qp/A/TEST-PLAN-O4B.md` |
 | [rockwestcomposites.com: t rnd 197 l12](https://rockwestcomposites.com/t-rnd-197-l12.html) | Suppliers and prices | unreviewed: title from the URL path, page not opened | `docs/engineering-decisions.md` |
@@ -597,11 +612,12 @@ Generated 2026-12-04 from commit `3fdc4c1b` by `python -I tools/make_bibliograph
 | [USComposites: US Composites 635 thin epoxy + 556 hardener 2:1, 16 + 8 oz](https://uscomposites.com/prices.html) | Suppliers and prices | unreviewed: BOM-A line T4 item name, page not opened | `redesign/qp/A/mechanism/out/T086_report.md`, `redesign/site/app.html`, `docs/audits/2026-11-20-T082-budget.md` |
 | [usplastic.com product page, cited in TEST-PLAN-O4B.md](https://usplastic.com/catalog/item.aspx?itemid=26497) | Suppliers and prices | unreviewed: page not opened; title from the site and the citing file) | `redesign/qp/A/TEST-PLAN-O4B.md` |
 | [Wicks: Glass cloth style 1080 1.45 oz/yd2 50 in, 3 yd](https://wicksaircraft.com/shop/deck-cloth-1080) | Suppliers and prices | unreviewed: BOM-A line T3 item name, page not opened | `docs/audits/2026-11-20-T082-budget.md` |
-| [Zoro: 6061-T6511 bar 2.00 x 2.50 in x 12 in](https://zoro.com/zoro-select-flat-bar-stock-aluminum-25-in-over-w-61f2x25-12/i/G0529051) | Suppliers and prices | unreviewed: BOM-A line T1 item name, page not opened | `redesign/qp/A/mechanism/out/T087_report.md`, `redesign/qp/A/mechanism/out/T088_stock_2026-11-22.md`, `redesign/site/app.html` |
-| [Zoro: 6061-T6511 flat bar 1.00 x 4.00 in x 12 in](https://zoro.com/zoro-select-flat-bar-stock-aluminum-4-in-over-w-61f1x4-12/i/G0792933) | Suppliers and prices | unreviewed: BOM-A line T11 item name, page not opened | `redesign/qp/A/mechanism/out/T087_report.md`, `redesign/qp/A/mechanism/out/T088_stock_2026-11-22.md`, `redesign/site/app.html` |
+| [Zoro: 6061-T6511 bar 2.00 x 2.50 in x 12 in](https://zoro.com/zoro-select-flat-bar-stock-aluminum-25-in-over-w-61f2x25-12/i/G0529051) | Suppliers and prices | unreviewed: BOM-A line T1 item name, page not opened | `docs/audits/2026-12-04-price-check.md`, `redesign/qp/A/mechanism/out/T087_report.md`, `redesign/qp/A/mechanism/out/T088_stock_2026-11-22.md`, `redesign/site/app.html` |
+| [Zoro: 6061-T6511 flat bar 1.00 x 4.00 in x 12 in](https://zoro.com/zoro-select-flat-bar-stock-aluminum-4-in-over-w-61f1x4-12/i/G0792933) | Suppliers and prices | unreviewed: BOM-A line T11 item name, page not opened | `docs/audits/2026-12-04-price-check.md`, `redesign/qp/A/mechanism/out/T087_report.md`, `redesign/qp/A/mechanism/out/T088_stock_2026-11-22.md`, `redesign/site/app.html` |
 | [Zoro: zoro select flat al 6061 2 x 2 12 in 1 ft 61f2x25 12](https://zoro.com/zoro-select-flat-al-6061-2-x-2-12-in-1-ft-61f2x25-12/i/G0529051) | Suppliers and prices | unreviewed: title from the URL path, page not opened | `redesign/qp/A/mechanism/out/T086_report.md` |
 | [Zoro: zoro select flat stock al 6061 1 x 4 in 1 ft 61f1x4 12](https://zoro.com/zoro-select-flat-stock-al-6061-1-x-4-in-1-ft-61f1x4-12/i/G0792933) | Suppliers and prices | unreviewed: title from the URL path, page not opened | `redesign/qp/A/mechanism/out/T086_report.md` |
 | [Zoro: zoro select foam sheet water resistant closed cell 12 in w 12 in l 12 in thick black zusa](https://zoro.com/zoro-select-foam-sheet-water-resistant-closed-cell-12-in-w-12-in-l-12-in-thick-black-zusa-eva-4/i/G7273578) | Suppliers and prices | unreviewed: title from the URL path, page not opened | `redesign/qp/A/TEST-PLAN-O4B.md` |
+| [docs.davinci-app.com: release notes](https://docs.davinci-app.com/pages/release-notes/v5.0.0.md) | Tools and services | unreviewed: title from the URL path, page not opened | `docs/integration/davinci-native-rebuild.md` |
 | [Rodrigues et al., Mechanical, Fatigue, and Thermal Characterization of ASA, Nylon 12, PC, and PC-ABS Manufactured by Fused Filament Fabrication (FFF), Polymers (MDPI), 2026](https://api.crossref.org/works/10.3390/polym18020302) | Tools and services | read 2026-12-02 | `redesign/qp/A/structures/arm_cup_checks.md`, `redesign/qp/A/structures/arm_cup_checks.py` |
 
 ### Landing gear (17)
@@ -689,7 +705,7 @@ Generated 2026-12-04 from commit `3fdc4c1b` by `python -I tools/make_bibliograph
 | [Charles River Radio Controllers: Trim Attitude Selection (Albatross ASFWPP on-line plans)](https://charlesriverrc.org/articles/on-line-plans/albatross-asfwpp/trim-attitude-selection) | Component data sheets and vendor specs | read 2026-12-02 | `docs/audits/2026-11-23-T101-scout-trim.md`, `redesign/params/CHANGE-LOG.md` |
 | [Holybro docs: Kakute F405 Wing Mini, Overview](https://docs.holybro.com/autopilot/kakute-f405-wing-mini/overview) | Component data sheets and vendor specs | read 2026-12-02 | `redesign/qp/A/mechanism/out/T074_checks12.md` |
 | [Holybro docs: Kakute H743-Wing, Ardupilot Mapping](https://docs.holybro.com/autopilot/kakute-h743-wing/ardupilot-mapping.md) | Component data sheets and vendor specs | read 2026-12-02 | `docs/audits/2026-11-24-fc-scout.md` |
-| [Holybro docs: Kakute H743-Wing, Overview](https://docs.holybro.com/autopilot/kakute-h743-wing/overview) | Component data sheets and vendor specs | read 2026-12-02 | `docs/audits/2026-11-29-fable-design-audit.md`, `redesign/qp/A/mechanism/out/T074_checks12.md` |
+| [Holybro docs: Kakute H743-Wing, Overview](https://docs.holybro.com/autopilot/kakute-h743-wing/overview) | Component data sheets and vendor specs | read 2026-12-02 | `docs/audits/2026-11-29-fable-design-audit.md`, `docs/audits/2026-12-04-engineering-audit.md`, `redesign/qp/A/mechanism/out/T074_checks12.md` |
 | [Holybro docs: Kakute H743-Wing, Overview (markdown source)](https://docs.holybro.com/autopilot/kakute-h743-wing/overview.md) | Component data sheets and vendor specs | read 2026-12-02 | `docs/audits/2026-11-29-AM071-vendor-scout.md`, `docs/audits/2026-11-24-fc-scout.md`, `docs/audits/explorer-text-2026-12-02/bibliography.md` |
 | [Holybro docs: Kakute H743-Wing, Pinout](https://docs.holybro.com/autopilot/kakute-h743-wing/pinout) | Component data sheets and vendor specs | read 2026-12-02 | `docs/audits/2026-11-29-fable-design-audit.md` |
 | [Holybro docs: Kakute H743-Wing, Pinout (markdown source)](https://docs.holybro.com/autopilot/kakute-h743-wing/pinout.md) | Component data sheets and vendor specs | read 2026-12-02 | `docs/audits/2026-11-29-AM071-vendor-scout.md` |
@@ -766,7 +782,7 @@ Generated 2026-12-04 from commit `3fdc4c1b` by `python -I tools/make_bibliograph
 | [Components101: XT90 Battery Connector Pinout, Features & Datasheet](https://components101.com/connectors/xt90-battery-connector) | Component data sheets and vendor specs | read 2026-12-02 | `docs/audits/2026-11-29-AM071-vendor-scout.md` |
 | [Holybro docs: Kakute F405 Wing Mini, Overview](https://docs.holybro.com/autopilot/kakute-f405-wing-mini/overview) | Component data sheets and vendor specs | read 2026-12-02 | `redesign/qp/A/mechanism/out/T074_checks12.md` |
 | [Holybro docs: Kakute H743-Wing, Ardupilot Mapping](https://docs.holybro.com/autopilot/kakute-h743-wing/ardupilot-mapping.md) | Component data sheets and vendor specs | read 2026-12-02 | `docs/audits/2026-11-24-fc-scout.md` |
-| [Holybro docs: Kakute H743-Wing, Overview](https://docs.holybro.com/autopilot/kakute-h743-wing/overview) | Component data sheets and vendor specs | read 2026-12-02 | `docs/audits/2026-11-29-fable-design-audit.md`, `redesign/qp/A/mechanism/out/T074_checks12.md` |
+| [Holybro docs: Kakute H743-Wing, Overview](https://docs.holybro.com/autopilot/kakute-h743-wing/overview) | Component data sheets and vendor specs | read 2026-12-02 | `docs/audits/2026-11-29-fable-design-audit.md`, `docs/audits/2026-12-04-engineering-audit.md`, `redesign/qp/A/mechanism/out/T074_checks12.md` |
 | [Holybro docs: Kakute H743-Wing, Overview (markdown source)](https://docs.holybro.com/autopilot/kakute-h743-wing/overview.md) | Component data sheets and vendor specs | read 2026-12-02 | `docs/audits/2026-11-29-AM071-vendor-scout.md`, `docs/audits/2026-11-24-fc-scout.md`, `docs/audits/explorer-text-2026-12-02/bibliography.md` |
 | [Holybro docs: Kakute H743-Wing, Pinout](https://docs.holybro.com/autopilot/kakute-h743-wing/pinout) | Component data sheets and vendor specs | read 2026-12-02 | `docs/audits/2026-11-29-fable-design-audit.md` |
 | [Holybro docs: Kakute H743-Wing, Pinout (markdown source)](https://docs.holybro.com/autopilot/kakute-h743-wing/pinout.md) | Component data sheets and vendor specs | read 2026-12-02 | `docs/audits/2026-11-29-AM071-vendor-scout.md` |
@@ -821,14 +837,14 @@ Generated 2026-12-04 from commit `3fdc4c1b` by `python -I tools/make_bibliograph
 | [store.hobbyetc.com product page, cited in 2026-11-23-T101-linkage-scout.md](https://store.hobbyetc.com/parts/view/172747) | Suppliers and prices | unreviewed: page not opened; title from the site and the citing file) | `docs/audits/2026-11-23-T101-linkage-scout.md` |
 | [sunwardhobbies.ca: 055 pack of 3 music wire 36 long ks engineering 503](https://sunwardhobbies.ca/055-pack-of-3-music-wire-36-long-ks-engineering-503) | Suppliers and prices | unreviewed: title from the URL path, page not opened | `docs/audits/2026-11-23-T101-linkage-scout.md` |
 | [sunwardhobbies.ca: 062 pack of 3 music wire 36 long ks engineering 504](https://sunwardhobbies.ca/062-pack-of-3-music-wire-36-long-ks-engineering-504) | Suppliers and prices | unreviewed: title from the URL path, page not opened | `docs/audits/2026-11-23-T101-linkage-scout.md` |
-| [Wiremasters: ETFE wire M22759/32-18](https://wiremasters.com/m22759-32-18-4) | Suppliers and prices | unreviewed: BOM-A line W07 item name, page not opened | `redesign/site/app.html` |
+| [Wiremasters: ETFE wire M22759/32-18](https://wiremasters.com/m22759-32-18-4) | Suppliers and prices | unreviewed: BOM-A line W07 item name, page not opened | `docs/audits/2026-12-04-price-check.md`, `redesign/site/app.html` |
 | [ArduPilot source: AP_HAL_ChibiOS hwdef for KakuteF4-Wing (board definition)](https://github.com/ArduPilot/ardupilot/tree/master/libraries/AP_HAL_ChibiOS/hwdef/KakuteF4-Wing) | Tools and services | read 2026-12-02 | `redesign/qp/A/mechanism/out/T074_checks12.md` |
 | [ArduPilot source: AP_MotorsMulticopter.cpp (motor-output parameters, master; raw file)](https://raw.githubusercontent.com/ArduPilot/ardupilot/master/libraries/AP_Motors/AP_MotorsMulticopter.cpp) | Tools and services | read 2026-12-02 | `redesign/qp/A/mechanism/out/T076_o4b_analysis.md` |
 | [ArduPilot source: AP_Scripting/docs/docs.lua (Lua scripting API reference, master)](https://raw.githubusercontent.com/ArduPilot/ardupilot/master/libraries/AP_Scripting/docs/docs.lua) | Tools and services | read 2026-12-02 | `redesign/qp/A/mechanism/out/T076_o4b_analysis.md` |
 | [Davinci documentation: Integrations Overview](https://docs.davinci-app.com/pages/integrations/overview.md) | Tools and services | read 2026-12-02 | `docs/integration/davinci-research.md` |
 | [Davinci documentation: MCP Configuration](https://docs.davinci-app.com/pages/editor/project-settings/mcp.md) | Tools and services | read 2026-12-02 | `docs/integration/davinci-research.md` |
 
-### Power (59)
+### Power (60)
 
 | Title | Kind | Status | Used in |
 |---|---|---|---|
@@ -846,7 +862,7 @@ Generated 2026-12-04 from commit `3fdc4c1b` by `python -I tools/make_bibliograph
 | [SpeedyBee: F405 Mini BLS 35A 20x20 Stack User Manual V1.0](https://robu-prod-media.s3.ap-south-1.amazonaws.com/uploads/2024/02/SpeedyBee-f405-mini-stack-Manual-en.pdf) | Component data sheets and vendor specs | read 2026-12-02 | `docs/audits/2026-11-29-AM071-vendor-scout.md` |
 | [18650batterystore.com: molicel p28a](https://18650batterystore.com/products/molicel-p28a) | Suppliers and prices | unreviewed: title from the URL path, page not opened | `docs/audits/2026-11-29-AM071-vendor-scout.md` |
 | [Alcobra Metals: shipping policy](https://alcobrametals.com/shipping-policy) | Suppliers and prices | unreviewed: title from the URL path, page not opened | `redesign/qp/A/mechanism/out/T086_report.md`, `redesign/qp/A/mechanism/out/T087_report.md` |
-| [Amazon: 1 kgf bar cell + HX711](https://amazon.com/dp/B0F52QCK3T) | Suppliers and prices | unreviewed: BOM-A line B03 item name, page not opened | `redesign/site/app.html` |
+| [Amazon: 1 kgf bar cell + HX711](https://amazon.com/dp/B0F52QCK3T) | Suppliers and prices | unreviewed: BOM-A line B03 item name, page not opened | `docs/audits/2026-12-04-price-check.md`, `redesign/site/app.html` |
 | [Amazon: 500kg Type Load Cell Applications](https://amazon.com/500kg-Type-Load-Cell-Applications/dp/B0GLF8HRLB) | Suppliers and prices | unreviewed: title from the URL path, page not opened | `docs/audits/2026-11-20-T082-budget.md` |
 | [Amazon: EVA foam sheet 1/2 in adhesive-backed](https://amazon.com/s?k=EVA+foam+sheet+12x12+1%2F2+inch+high+density) | Suppliers and prices | unreviewed: BOM-A line T7 item name, page not opened | `redesign/site/app.html` |
 | [easycomposites.us: 25mm 23mm woven finish carbon fiber tube](https://easycomposites.us/25mm-23mm-woven-finish-carbon-fiber-tube) | Suppliers and prices | unreviewed: title from the URL path, page not opened | `redesign/qp/A/mechanism/out/T092_report.md` |
@@ -866,6 +882,7 @@ Generated 2026-12-04 from commit `3fdc4c1b` by `python -I tools/make_bibliograph
 | [ReadyMadeRC: rmrc 10pc pushrod linkage set control horn](https://readymaderc.com/products/details/rmrc-10pc-pushrod-linkage-set-control-horn) | Suppliers and prices | unreviewed: title from the URL path, page not opened | `redesign/params/CHANGE-LOG.md` |
 | [ReadyMadeRC: search for 18650](https://readymaderc.com/search?q=18650) | Suppliers and prices | unreviewed: title from the URL path, page not opened | `docs/audits/2026-11-29-AM071-vendor-scout.md` |
 | [ReadyMadeRC: search for xt90](https://readymaderc.com/search?q=xt90) | Suppliers and prices | unreviewed: title from the URL path, page not opened | `docs/audits/2026-11-29-AM071-vendor-scout.md` |
+| [ReadyMadeRC: sony vtc6 18650 3000mah 30a 10c 2pcs](https://readymaderc.com/products/details/sony-vtc6-18650-3000mah-30a-10c-2pcs) | Suppliers and prices | unreviewed: title from the URL path, page not opened | `docs/audits/2026-12-04-price-check.md` |
 | [RMRC: APC 9x4.5MR 4-pack](https://readymaderc.com/products/details/86771-apc-multirotor-9x4-5-2-blade-4-pack-with-adapter-rings) | Suppliers and prices | unreviewed: BOM-A line P02 item name, page not opened | `redesign/site/app.html` |
 | [RMRC: Battery strap 20 x 300 mm](https://readymaderc.com/products/details/strix-battery-strap-20-300-mm-2pcs) | Suppliers and prices | unreviewed: BOM-A line W08 item name, page not opened | `redesign/site/app.html` |
 | [RMRC: EMAX ES3054HV servo](https://readymaderc.com/products/details/85975-emax-es3054-hv-high-voltage-17g-metal-gear-digital-servo) | Suppliers and prices | unreviewed: BOM-A line M01 item name, page not opened | `docs/audits/2026-11-29-AM071-vendor-scout.md`, `redesign/qp/A/mechanism/out/T086_report.md`, `redesign/site/app.html` |
@@ -963,7 +980,7 @@ Generated 2026-12-04 from commit `3fdc4c1b` by `python -I tools/make_bibliograph
 | [Davinci documentation: Schema (objects)](https://docs.davinci-app.com/pages/modeling/objects/objects.md) | Tools and services | read 2026-12-02 | `docs/integration/davinci-research.md` |
 | [Rodrigues et al., Mechanical, Fatigue, and Thermal Characterization of ASA, Nylon 12, PC, and PC-ABS Manufactured by Fused Filament Fabrication (FFF), Polymers (MDPI), 2026](https://api.crossref.org/works/10.3390/polym18020302) | Tools and services | read 2026-12-02 | `redesign/qp/A/structures/arm_cup_checks.md`, `redesign/qp/A/structures/arm_cup_checks.py` |
 
-### General (31)
+### General (33)
 
 | Title | Kind | Status | Used in |
 |---|---|---|---|
@@ -972,6 +989,7 @@ Generated 2026-12-04 from commit `3fdc4c1b` by `python -I tools/make_bibliograph
 | [NOAA National Data Buoy Center: Station AAMC1 recent data (wind)](https://ndbc.noaa.gov/station_page.php?station=aamc1) | Research papers and reports | read 2026-12-02 | `redesign/site/app.html` |
 | [NOAA National Data Buoy Center: Station RCMC1 recent data (wind)](https://ndbc.noaa.gov/station_page.php?station=rcmc1) | Research papers and reports | read 2026-12-02 | `redesign/site/app.html` |
 | [Celedon Solutions Inc.: Pricing](https://celedon.solutions/pricing) | Component data sheets and vendor specs | read 2026-12-02 | `docs/integration/davinci-research.md` |
+| [ecb.europa.eu: euro reference exchange rates](https://ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-usd.en.html) | Component data sheets and vendor specs | unreviewed: title from the URL path, page not opened | `docs/audits/2026-12-04-price-check.md` |
 | [adafruit.com product page, cited in TEST-PLAN-O4B.md](https://adafruit.com/product/5374) | Suppliers and prices | unreviewed: page not opened; title from the site and the citing file) | `redesign/qp/A/TEST-PLAN-O4B.md` |
 | [Amazon: APT UHMW tape 1 in x 5 yd 10 mil](https://amazon.com/s?k=APT+UHMW+tape+1+inch+5+yds+10+mil) | Suppliers and prices | unreviewed: BOM-A line T6 item name, page not opened | `redesign/site/app.html` |
 | [Amazon: Nano V3 clone ATmega328P USB-C](https://amazon.com/s?k=arduino+nano+clone+atmega328p+usb-c) | Suppliers and prices | unreviewed: BOM-A line T9 item name, page not opened | `redesign/site/app.html` |
@@ -994,6 +1012,7 @@ Generated 2026-12-04 from commit `3fdc4c1b` by `python -I tools/make_bibliograph
 | [Davinci documentation: Units](https://docs.davinci-app.com/pages/modeling/common/units.md) | Tools and services | read 2026-12-02 | `docs/integration/davinci-research.md` |
 | [Davinci documentation: Usage, Plans, And Billing](https://docs.davinci-app.com/pages/browser/usage-plans-billing/overview.md) | Tools and services | read 2026-12-02 | `docs/integration/davinci-research.md` |
 | [Davinci Public API v2, OpenAPI 3.1 specification (davinci-public.v2.yaml)](https://docs.davinci-app.com/openapi/davinci-public.v2.yaml) | Tools and services | read 2026-12-02 | `docs/integration/davinci-research.md` |
+| [docs.davinci-app.com product page, cited in davinci-native-rebuild.md](https://docs.davinci-app.com/pages/modeling/objects/geometry.md) | Tools and services | unreviewed: page not opened; title from the site and the citing file) | `docs/integration/davinci-native-rebuild.md` |
 | [Google Fonts CSS: IBM Plex Mono, IBM Plex Sans and Newsreader web fonts (css2 request used by the Explorer page)](https://fonts.googleapis.com/css2?family=IBM+Plex+Mono%3Awght%40400%3B500&family=IBM+Plex+Sans%3Awght%40400%3B500%3B600&family=Newsreader%3Aopsz%2Cwght%406..72%2C400%3B6..72%2C500%3B6..72%2C600&display=swap) | Tools and services | read 2026-12-02 | `redesign/site/app.html` |
 | [Google Fonts CSS: IBM Plex Sans and IBM Plex Mono web fonts (css2 request)](https://fonts.googleapis.com/css2?family=IBM+Plex+Sans%3Awght%40400%3B500%3B600&family=IBM+Plex+Mono%3Awght%40400%3B500&display=swap) | Tools and services | read 2026-12-02 | `docs/status/weekly-2026-11-23.html` |
 | [three.js r170 module build (three.module.js, jsDelivr CDN)](https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js) | Tools and services | read 2026-12-02 | `redesign/site/app.html` |
