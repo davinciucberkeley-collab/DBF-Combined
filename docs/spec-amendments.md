@@ -1608,3 +1608,11 @@ Requirement IDs: R-DEC-03, R-PHY-10.
 ```text
 Yes, run sims
 ```
+
+## AM-116 — 2026-12-05 — Way out for the two failing claims: weigh the motor mounts first
+Relation: answer to the conductor's question "Which way out for the two failing claims?" (D-275; CL-A-STALL-PRED and CL-A-LANDING-STROKE after the T-136 sim round). Options offered: weigh the mounts first (recommended, lighter cup print as fallback), or go straight to the lighter cup print.
+Requirement IDs: R-DEC-03, R-PHY-10.
+
+```text
+Weigh mounts first
+```

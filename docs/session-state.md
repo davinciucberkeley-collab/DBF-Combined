@@ -14,7 +14,7 @@ the ledger and the spec are.
 
 ## CHECKPOINT — 2026-12-05 evening (AM-115 sim round T-136 done; supersedes the checkpoints below)
 - Sims are current at 1.949 kg / flying CG 26.87 mm (redesign/qp/A/mechanism/out/D275_sims/REPORT.md, REVIEW.md). run_all: 2 claims FAIL: CL-A-STALL-PRED 18.06 vs 18 m/s and CL-A-LANDING-STROKE 20.08 vs 20 mm (A-P6 and A-P13 strict errors follow). Pitch use 0.57 of 0.60. Nothing tuned.
-- Open for Dillon: way out for both failures (D-275: weigh the motor mounts on arrival; lighter cup print after a coupon test; cruise 18.1 m/s fixes only the stall margin). Other waiting items as in the afternoon checkpoint below, minus the sim approval.
+- Way out decided by Dillon (AM-116, D-276): weigh the motors and X-mounts on arrival (TEST-PLAN-O4B.md W-1, T-137; pass line 73.8 g per motor + mount), fallback lighter cup print after a coupon test. Both claims stay failing until then. Other waiting items as in the afternoon checkpoint below, minus the sim approval.
 - Carried: SITL runner skips INS_HNTCH_*; Simulations page replays are still the D-272 tracks (labelled); film stale.
 
 ## CHECKPOINT — 2026-12-05 afternoon (AM-111 classified; T-135 / D-275 done and committed 392e0638; supersedes the checkpoints below)
