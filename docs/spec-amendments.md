@@ -1032,3 +1032,546 @@ Requirement IDs: R-PHY-10, R-PHY-09.
 ```text
 Also the flight sims
 ```
+
+## AM-111 — 2026-12-04 — December 2 meeting execution plan (Douglas): consolidate, simplify, validate, demonstrate, prepare to manufacture
+Relation: new program of work on top of the master spec; pasted by Dillon as the whole message. Sets the model defaults (Fable low conductor, Opus advisor / engineering builder / reviewer, Sonnet software builder / maintenance, Haiku scout), which override the Agent Standard tier defaults where they differ (the role names of the standard stay). Target: major deliverables before 2026-12-16. Objectives are rows R-DEC-01..R-DEC-13; tasks T-117 onward; plan phase 10.
+Requirement IDs: R-DEC-01..R-DEC-13.
+
+```text
+# DBF Aircraft Development — December 2 Meeting Execution Plan
+
+Act as the lead engineering conductor responsible for executing my individual responsibilities (Dillon) for the UC Berkeley Design-Build-Fly capstone project following our December 2 meeting with Douglas.
+
+Our objective over the next two weeks is to transition from independent development and design exploration toward a consolidated, validated, manufacturing-ready aircraft.
+
+The overarching philosophy is **consolidate, simplify, validate, demonstrate, and prepare to manufacture**.
+
+## 1. Operating Instructions
+
+Before making changes, inspect the existing repository, agent standards, project documentation, design history, requirements, simulation results, DaVinci documentation, and DBF Hangar integration.
+
+Understand what already exists before developing anything new.
+
+Follow these principles throughout execution:
+
+- Before adding something, determine whether existing functionality can be modified, reused, consolidated, or removed.
+- Avoid creating redundant interfaces, scripts, tests, documentation, and data sources.
+- Favor engineering accuracy, simplicity, maintainability, computational efficiency, and usability.
+- Use Superpowers where applicable for planning, implementation, debugging, and verification.
+- Use Impeccable for interface and visual design audits where applicable.
+- Follow James's latest agent standards unless they conflict with explicit project objectives. Surface significant conflicts.
+- Do not unnecessarily modify work belonging to other team members.
+- Do not merge changes into the shared main branch without authorization.
+- Do not fabricate engineering results, simulation outputs, or claims.
+- Do not place orders or incur substantial external expenses without my approval.
+
+## 2. Multi-Agent Architecture
+
+Use Fable with low reasoning as the primary conductor.
+
+The conductor is responsible for maintaining the overall plan, delegating tasks, resolving conflicts, reviewing results, coordinating agents, and integrating completed work.
+
+Use the following model assignments as defaults:
+
+| Role | Model | Application |
+|---|---|---|
+| Conductor | Fable Low | Strategic coordination, integration, simplification, and long-running work |
+| Engineering advisor | Opus High | Difficult engineering decisions, initial diagnosis, research strategy, and troubleshooting |
+| Engineering builder | Opus Medium | Aircraft design, DaVinci development, and engineering calculations |
+| Software builder | Sonnet Medium | Implementation, scripting, interfaces, and integration |
+| Scout | Haiku | Simple searches, repository exploration, and information extraction |
+| Reviewer | Opus High | Critical engineering verification and independent audits |
+| Maintenance agent | Sonnet Low | Routine cleanup, documentation, and straightforward optimization |
+
+Do not use expensive models simply because they are available. However, do not delegate complex engineering decisions to weaker models merely to minimize token costs.
+
+Consider total task cost, execution time, retries, and reliability rather than token pricing alone.
+
+Allow the conductor to implement small changes directly when delegation would introduce unnecessary overhead.
+
+All significant agent changes should be reviewed by the conductor before being integrated.
+
+Where supported, parallelize independent tasks without allowing agents to modify overlapping files simultaneously.
+
+Evaluate available caching strategies and determine which is most economical for our actual usage patterns.
+
+## 3. Persistent Execution and Context Management
+
+Create or reuse a single persistent project execution ledger.
+
+Store the following information:
+
+- All objectives from this prompt.
+- Individual tasks and acceptance criteria.
+- Task dependencies.
+- Assigned agents.
+- Current status.
+- Completed work and verification evidence.
+- Outstanding issues.
+- Engineering decisions and their rationale.
+- Relevant file locations.
+- Next actions.
+- Blockers requiring human intervention.
+
+Ensure the complete objectives of this prompt remain accessible following context compaction, session restarts, model changes, or usage limits.
+
+Reference the execution ledger from the appropriate persistent agent instructions.
+
+Following context compaction or a new session, reload the ledger and resume from the first appropriate incomplete task.
+
+Do not restart completed work unnecessarily.
+
+Do not consider the project complete merely because one major objective has been achieved.
+
+Every objective must ultimately be classified as:
+
+- Completed and verified.
+- Blocked, with a specific explanation.
+- Deferred, with explicit justification.
+
+Maintain the ledger as a working source of truth, not another unnecessary standalone interface.
+
+## 4. Finalize and Audit Concept A
+
+Conduct a comprehensive engineering audit of the current aircraft design.
+
+Review:
+
+- Aircraft geometry and configuration.
+- Aerodynamic performance.
+- Structural integrity.
+- Aircraft mass and mass distribution.
+- Center of gravity and stability.
+- Propulsion and power requirements.
+- Battery performance.
+- VTOL and forward-flight functionality, where applicable.
+- Component compatibility.
+- Mechanical clearances and interference.
+- Assembly feasibility.
+- Manufacturing feasibility.
+- Existing requirements and engineering claims.
+
+Verify that engineering claims are supported by calculations, simulations, or credible technical evidence.
+
+Identify inconsistencies between the CAD, simulations, BOM, build guide, and stated specifications.
+
+Resolve issues that can be addressed with existing information.
+
+Clearly distinguish verified results, estimates, assumptions, and unvalidated claims.
+
+Avoid unnecessary redesign of systems that already satisfy their requirements.
+
+The objective is to converge toward a reliable, manufacturable aircraft rather than endlessly explore new concepts.
+
+## 5. Transition to a DaVinci-First Design Workflow
+
+This is a major priority from the December 2 meeting.
+
+Douglas explicitly recommended building everything in DaVinci unless it cannot reasonably be accomplished there.
+
+Use the existing Concept A design as the engineering baseline, but transition toward a native DaVinci implementation.
+
+### 5.1 — Understand DaVinci capabilities
+
+Review all available DaVinci API documentation, examples, existing integrations, previous benchmark results, and known limitations.
+
+Determine:
+
+- What can be created natively.
+- What can be imported.
+- What can be edited parametrically.
+- Which simulations can be performed.
+- Which functions are unreliable or unsupported.
+- How geometry and results can be exported.
+- How DaVinci can interact with DBF Hangar.
+
+Do not repeatedly load the entire API documentation into every agent's context.
+
+Implement a lightweight mechanism that surfaces the relevant documentation at the appropriate stage of a task.
+
+### 5.2 — Rebuild the aircraft
+
+Recreate or migrate the current aircraft into DaVinci, preserving validated engineering intent and critical specifications.
+
+Prioritize native DaVinci geometry and design operations.
+
+Only use external Claude-generated geometry when DaVinci cannot reliably accomplish the task.
+
+Document exceptions and explain why they were necessary.
+
+Use the rebuilding process as an opportunity to simplify unnecessary geometry, design complexity, and redundant workflows.
+
+### 5.3 — Validate the DaVinci design
+
+Compare the resulting DaVinci aircraft against the existing validated Concept A baseline.
+
+Verify consistency in geometry, dimensions, mass properties where available, component placement, assembly interfaces, and relevant engineering requirements.
+
+Investigate existing import and simulation problems.
+
+Do not classify an import as successful solely because geometry appears in the viewer.
+
+Verify that the geometry is usable for downstream design, simulation, and manufacturing.
+
+Provide an honest assessment of remaining DaVinci limitations.
+
+## 6. Consolidate Concept A Explorer into DBF Hangar
+
+DBF Hangar should become the team's shared engineering studio.
+
+The Concept A Explorer should no longer be developed as an independent long-term product.
+
+Inspect the existing DBF Hangar architecture and coordinate with Tristan's work before implementing integration.
+
+Identify functionality in Concept A Explorer that should be:
+
+- Migrated into DBF Hangar.
+- Connected to existing DBF Hangar functionality.
+- Consolidated with another implementation.
+- Preserved temporarily during migration.
+- Removed after successful replacement.
+
+Integrate or prepare integration of the following capabilities:
+
+- Aircraft geometry and CAD.
+- Design specifications.
+- Physics simulation results.
+- Aerodynamic and structural results.
+- Aircraft design status.
+- BOM and budget.
+- Build guide.
+- Assembly animations.
+- Build film.
+- DaVinci integration.
+- Design version history.
+- Automatic regeneration.
+
+Reuse existing DBF Hangar components and design conventions wherever possible.
+
+Avoid creating another independent viewer or duplicating functionality already being developed by Tristan or Vaibhav.
+
+Support the team's intended architecture of separate branches and responsibilities, with one centralized engineering studio and shared data.
+
+Preserve the existing Concept A workspace until its replacement has been verified.
+
+## 7. Optimize Automatic Regeneration and Simulation Runtime
+
+The current regeneration process takes approximately 80 minutes because it reruns computationally expensive simulations and build-film generation.
+
+Investigate the actual sources of runtime before making changes.
+
+Profile:
+
+- Physics simulations.
+- Aerodynamic and structural analysis.
+- Geometry generation.
+- Build-film rendering.
+- Visualization generation.
+- Validation tests.
+- File operations.
+- Repeated calculations.
+
+Record baseline runtimes.
+
+Develop a dependency-aware regeneration system that determines which outputs are affected by a particular design change.
+
+The conceptual dependency structure should be:
+
+Human intent → Requirements → Specifications → Components → Tests and simulations → Results and visualizations.
+
+For example:
+
+- Changing a component's color should not rerun physics simulations.
+- Changing a BOM price should not regenerate CAD geometry.
+- Changing a wing dimension should trigger relevant aerodynamic and structural validation, along with any other genuinely affected systems.
+- Updating documentation should not regenerate the build film.
+- Unchanged simulation inputs should reuse valid cached results.
+
+Implement appropriate dependency tracking, input hashing, caching, incremental generation, and parallel execution where technically justified.
+
+Separate quick development checks from full engineering validation.
+
+Maintain the ability to perform a complete regeneration when necessary.
+
+Never reuse stale simulation results when relevant inputs have changed.
+
+Benchmark the optimized workflow against the original workflow using representative design changes.
+
+Prioritize meaningful runtime improvements without sacrificing engineering validity.
+
+Coordinate with James and Tristan so this mechanism can eventually share the centralized requirements and testing infrastructure.
+
+## 8. Repository Simplification and Cleanup
+
+Conduct a systematic audit of the aircraft development repository.
+
+Identify:
+
+- Duplicate scripts.
+- Unused dependencies.
+- Obsolete design files.
+- Redundant interfaces.
+- Repeated tests.
+- Outdated documentation.
+- Unnecessary generated artifacts.
+- Excessive agent instructions.
+- Overcomplicated scripts.
+- Conflicting requirements.
+- Multiple implementations of the same functionality.
+
+Where appropriate, consolidate these into simpler implementations.
+
+Reduce code and infrastructure complexity without sacrificing useful capabilities or reproducibility.
+
+Do not delete historical engineering evidence, validated design versions, or files required by another team member.
+
+Preserve recoverability through version control.
+
+Verify that functionality remains intact following cleanup.
+
+Report measurable improvements where practical, including runtime, repository size, test count, and code complexity.
+
+Do not add an elaborate cleanup framework that itself introduces unnecessary complexity.
+
+## 9. Finalize the BOM and Manufacturing Strategy
+
+Prepare the aircraft for physical manufacturing shortly after winter break.
+
+Audit the existing BOM and ensure it accurately reflects the latest validated aircraft design.
+
+For each relevant component, identify:
+
+- Component name.
+- Quantity.
+- Specifications.
+- Estimated unit cost.
+- Total cost.
+- Supplier or manufacturing method.
+- Estimated lead time.
+- Reusability.
+- Replacement cost.
+- Design dependencies.
+- Readiness for purchasing.
+
+Distinguish purchased components, manufactured components, and 3D-printed components.
+
+### Budget optimization
+
+The current project budget is approximately $2,000.
+
+Douglas emphasized that spending the entire budget on one aircraft would leave us with limited ability to recover from manufacturing errors or crashes.
+
+Evaluate:
+
+1. Full aircraft manufacturing cost.
+2. Minimum viable prototype cost.
+3. Cost of a second build using reusable components.
+4. Cost of replacing common failure components.
+5. Potential design changes that reduce manufacturing cost.
+6. Recommended spare components.
+7. Cost and feasibility of initial test prints.
+
+Investigate whether expensive components can be reused while lower-cost structural components can be replaced or reprinted.
+
+Where appropriate, evaluate opportunities to reduce component weight or cost without compromising essential engineering requirements.
+
+Do not blindly optimize for cost at the expense of safety or aircraft functionality.
+
+Prepare an initial purchasing recommendation divided into:
+
+- Components ready to order.
+- Long-lead-time components.
+- Components requiring further validation.
+- Components that should not yet be purchased.
+- Initial test-print candidates.
+
+Do not make purchases without authorization.
+
+Prepare the BOM and budget information for integration into DBF Hangar's interactive aircraft viewer.
+
+## 10. Finalize the Aircraft Build Film
+
+Improve the existing build film rather than unnecessarily creating a new video system.
+
+The final film should be suitable for inclusion in the team's end-of-semester highlight reel and future MEng technical examination.
+
+The film should demonstrate:
+
+- Overall aircraft configuration.
+- Major design iterations.
+- Evolution toward the current design.
+- Individual aircraft components.
+- Step-by-step assembly.
+- Mechanical connections and interfaces.
+- Component motion and functionality.
+- Internal component placement.
+- Relevant aircraft operating modes.
+- Verified engineering results where appropriate.
+- Final assembled aircraft.
+
+Use clear camera motion, appropriate close-ups, smooth transitions, and concise explanations.
+
+Prioritize technical clarity and professional presentation.
+
+Avoid excessive visual effects, lengthy text, unnecessary transitions, or misleading animations.
+
+Ensure that the geometry shown corresponds to the actual aircraft design.
+
+Clearly distinguish illustrative animations from validated simulation results.
+
+Make the build film available through DBF Hangar or prepare it for seamless integration.
+
+Also prepare reusable short clips, GIFs, images, or interactive demonstrations for the team's larger highlight reel.
+
+Coordinate with the other team members rather than independently building a competing team-wide showcase.
+
+## 11. Prepare End-of-Semester Demonstration Material
+
+Prepare my individual contributions for the team's consolidated demonstration.
+
+Create concise, visually compelling demonstrations of:
+
+- Aircraft design evolution.
+- The current aircraft configuration.
+- Native DaVinci design functionality.
+- Automated design regeneration.
+- Engineering simulations.
+- Requirements validation.
+- Assembly and manufacturing.
+- BOM and budget visualization.
+- Integration with DBF Hangar.
+
+Each demonstration should communicate what was achieved, why it matters, and what evidence supports it.
+
+Prioritize visuals over lengthy written explanations.
+
+Reuse existing demonstrations, animations, and results wherever possible.
+
+The objective is to make our semester's accomplishments understandable to Douglas, Kosa, and other lab members without requiring them to navigate numerous disconnected interfaces.
+
+## 12. Cross-Team Coordination
+
+Respect the current division of responsibilities:
+
+- Dillon: Aircraft design, DaVinci, build film, BOM, manufacturing readiness.
+- Tristan: DBF Hangar infrastructure, collaborative workspaces, centralized viewer, and integration.
+- James: Agent standards, requirements, validation tests, and weekly updates.
+- Vaibhav: OpenCA, motion analysis, engineering simulations, and simulation integration.
+
+Prepare and provide the necessary CAD and STEP files for Vaibhav's aircraft simulations.
+
+Coordinate shared requirements, specifications, and validation data with James.
+
+Prepare integration-ready aircraft functionality for Tristan.
+
+Identify dependencies on other team members early.
+
+Do not independently rebuild their systems unless explicitly necessary and authorized.
+
+If another team member's implementation is not locally available, document the integration requirements and continue with independent work rather than creating an unnecessary substitute.
+
+## 13. Execution Priorities
+
+Execute tasks according to the following priority order, adjusting for technical dependencies and parallelization opportunities.
+
+### Priority 1 — Immediate
+
+- Inspect existing systems and create the persistent execution plan.
+- Coordinate DBF Hangar integration.
+- Establish the DaVinci-first workflow.
+- Begin aircraft design migration and validation.
+- Profile regeneration bottlenecks.
+- Identify redundant systems and conflicting requirements.
+
+### Priority 2 — Major Deliverables
+
+- Complete the DaVinci aircraft design as far as technically feasible.
+- Consolidate Concept A Explorer functionality into DBF Hangar.
+- Implement dependency-aware regeneration.
+- Resolve critical engineering design issues.
+- Finalize the build film.
+- Prepare demonstration assets.
+
+### Priority 3 — Manufacturing Readiness
+
+- Finalize and validate the BOM.
+- Evaluate minimum viable prototype costs.
+- Develop initial purchasing recommendations.
+- Identify test-print candidates.
+- Prepare manufacturing and assembly information.
+
+### Priority 4 — Final Verification
+
+- Complete repository cleanup.
+- Perform independent engineering and software audits.
+- Verify integration compatibility.
+- Verify demonstration quality.
+- Confirm that all objectives have been addressed.
+- Update the persistent project ledger.
+
+Aim to complete the major deliverables before December 16.
+
+## 14. Final Audits
+
+Before declaring the work complete, conduct independent audits covering:
+
+**Engineering audit:** Aircraft accuracy, design requirements, simulation validity, component compatibility, and manufacturing readiness.
+
+**Software audit:** Architecture, bugs, redundancy, performance, integration, and maintainability.
+
+**Interface audit:** Visual consistency, usability, clarity, and compatibility with DBF Hangar. Use Impeccable where available.
+
+**Task-completion audit:** Compare the final state against every objective and acceptance criterion in this prompt.
+
+**Simplification audit:** Determine whether anything newly generated can be removed, consolidated, or simplified.
+
+Use an independent capable reviewer for consequential engineering and architectural decisions.
+
+Fix identified problems where feasible and rerun relevant verification.
+
+## 15. Communication and Output Requirements
+
+Minimize conversational text output.
+
+Do not provide lengthy explanations of routine operations, repetitive summaries, or descriptions of every file modification.
+
+Maintain detailed technical information in the appropriate project files and persistent execution ledger instead.
+
+Only interrupt me for:
+
+- Significant engineering decisions requiring my input.
+- Conflicting requirements that cannot be responsibly resolved.
+- External expenditures.
+- Irreversible or consequential changes.
+- Critical blockers.
+- Important findings.
+- Major milestone completion.
+- Direct answers to my questions.
+
+Use concise progress updates when necessary.
+
+Do not ask for approval of routine, reversible implementation decisions.
+
+Continue through independent tasks without repeatedly stopping for confirmation.
+
+At the end of execution, provide only:
+
+1. Completed objectives.
+2. Verification results.
+3. Measurable improvements.
+4. Remaining blockers.
+5. Decisions requiring my attention.
+6. Recommended next actions.
+
+## Begin Execution
+
+Start by inspecting the existing project and reconciling this prompt against current progress.
+
+Build a dependency-aware execution plan, persist it, assign appropriate agents, and begin implementation.
+
+Do not simply return a proposed plan. Execute it.
+
+Do not stop after completing the first phase. Continue through all feasible objectives, preserving progress across context compaction and usage interruptions.
+
+The final result should be a simpler, more reliable, better-integrated aircraft engineering workflow that is ready to demonstrate and approaching physical manufacturing.
+```

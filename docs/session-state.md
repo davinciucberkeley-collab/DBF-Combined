@@ -12,6 +12,13 @@ the ledger and the spec are.
 7. This file. 8. Active task + unfinished deps. 9. Compare plan vs requirements (`python -I tools/ledger_audit.py`).
 10. Note any lost/changed instruction under "Reconciliation" below. 11. Resume "Next action".
 
+## CHECKPOINT — 2026-12-04 (AM-111 December 2 execution plan started; supersedes the checkpoints below)
+- Program: AM-111 (full text in spec-amendments.md; read it after any compaction). Objectives R-DEC-01..13, tasks T-117..T-132, plan phase 10. Deadline for major deliverables 2026-12-16.
+- Rules: no merge to main, no orders, no fabrication, hangar is Tristan's (data-only on our PR branch), Explorer kept until its replacement is verified.
+- Done 2026-12-04 (uncommitted until the commit below): T-117..T-122 reports; T-123 audit fixes except C1 / M5 / M6; T-125 refresh.py (33 tests); T-127 batch B1; highlights, DEMO-INDEX, FILM-FINAL-CUT-PLAN, team-handoffs. Evidence per row in task-ledger.md.
+- Waiting on Dillon: (1) go-ahead for the vibration FE at the flying pack position (audit C1; brief ready: T-123a, outputs to mechanism/out/T123_data/, report T123_vib_flying.md); (2) DaVinci CAD Language reference or a signed-in look at the geometry editor (T-124); (3) film re-render go (stale on-screen text); (4) hangar: push a re-import branch + PR (T-126, not started: re-import after the commit, `plane import dbf` from ../dbf-hangar, new branch from main); (5) M6 bank limit / AIRSPEED_MIN; (6) cleanup CHECK items; (7) Order 1 $930.71.
+- Next action: on answers, run them; otherwise T-126 local re-import (no push), fix stale strings at source (a_build_steps.py etc.; stales gate_build / film), README status rows, STEP README, then T-131 final audits (fresh reviewers) and classify every R-DEC row.
+
 ## CHECKPOINT — 2026-12-03 (AM-107 E2 done, AM-109 cup FEA checked, AM-110 sims run, AM-108 film next; supersedes the checkpoints below)
 - Done: D-272 E2 + review M1-M4 fixes; 3-D gates PASS (collide_a, a_assembly 77/134, collide_glb_a) after the I2C corner relief and the E7 text fix; run_all fails 0 (STALL-PRED 17.99, VIB-FC 29.56); full sim round AR-020 (mechanism/out/D272_sims/REPORT.md): flight config (pack aft stop, CG 27.76) passes everything, forward pack fails (aft stop only, TEST-PLAN-O4B.md).
 - Ledger: fresh review (redesign/qp/A/mechanism/out/T114-116_review.md): T-115 and T-116 VERIFIED COMPLETE; T-114 BLOCKED (allowables EST until coupons TP-16/17 after Jacobs reopens); T-113 BLOCKED (DaVinci server); T-111 film. Commit 3310868a is local: push denied to Dalcouffe1 (403), Dillon to push.

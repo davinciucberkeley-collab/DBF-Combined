@@ -1,0 +1,577 @@
+{
+ "project": "bbb1b6e0-63d1-4a95-8e6d-0e300beed2c9",
+ "snapshot_branch": "concept-a-snapshot-fc08af93",
+ "scratch_branch": "native-probe-2026-12-04",
+ "run_at": "2026-12-04T22:55:29",
+ "read": {
+  "CGE-001": {
+   "id": "948cd448-26b8-4c74-b69d-98e9e61fb2b0",
+   "name": "CGE-001",
+   "type": "geometry",
+   "parent": "09007706-7070-5979-a949-c6356238f2ba",
+   "children": [],
+   "kind": "code",
+   "data": "const base = importShape(external(\"948cd448-26b8-4c74-b69d-98e9e61fb2b0\"));\n",
+   "inputs": {},
+   "outputs": {},
+   "needsRecompile": false,
+   "resolvedValues": {
+    "volume": "0.00001601342429973247",
+    "surfaceArea": "0.02043923588792832",
+    "centroid": {
+     "x": "-0.07236200540082761",
+     "y": "8.698677781876557e-7",
+     "z": "-0.001087381010618481"
+    },
+    "centerOfMass": {
+     "x": "-0.07236200540082761",
+     "y": "8.698677781876557e-7",
+     "z": "-0.001087381010618481"
+    },
+    "boundingBox": {
+     "minX": "-0.092500001",
+     "minY": "-0.053878874000000014",
+     "minZ": "-0.024672342",
+     "maxX": "-0.033",
+     "maxY": "0.053878874000000014",
+     "maxZ": "0.024672342",
+     "dimensions": {
+      "x": "0.059500001",
+      "y": "0.10775774800000003",
+      "z": "0.049344684"
+     }
+    }
+   },
+   "relationship": {
+    "out": {
+     "uses": {
+      "948cd448-26b8-4c74-b69d-98e9e61fb2b0": ""
+     }
+    }
+   },
+   "createdAt": 1796236081229,
+   "createdBy": "ai:39cd031b-0eaf-4506-9ebd-e48dd05858ec",
+   "modifiedAt": 1796236081229,
+   "modifiedBy": "ai:39cd031b-0eaf-4506-9ebd-e48dd05858ec",
+   "approval": {
+    "status": "unreviewed"
+   },
+   "pos": "V",
+   "references": {},
+   "metadata": {
+    "cadSystem": "language",
+    "importedShape": {
+     "format": "step",
+     "anchors": "<list of 36421 face anchors>",
+     "sha256": "b1e9ae8632b1952b380fd92816c8f22ef65ec5c2d08f9f832909a430c8649020",
+     "shapeCount": 1,
+     "selection": null,
+     "fused": false,
+     "scaleWarning": null
+    }
+   },
+   "http": 200
+  },
+  "whole-lite": {
+   "id": "e137e088-e905-4197-acae-58cd7c177378",
+   "name": "concept-a-whole-lite",
+   "type": "geometry",
+   "parent": "a90770c2-9925-51c8-8c0a-75ea85a8ac84",
+   "children": [],
+   "kind": "code",
+   "data": "const base = importShape(external(\"e137e088-e905-4197-acae-58cd7c177378\"));\n",
+   "inputs": {},
+   "outputs": {},
+   "needsRecompile": false,
+   "resolvedValues": {
+    "volume": "0.0036503432907606737",
+    "surfaceArea": "2.528116199737373",
+    "centroid": {
+     "x": "0.089078251808988",
+     "y": "0.0012019344066986888",
+     "z": "0.0010321781201390707"
+    },
+    "centerOfMass": {
+     "x": "0.089078251808988",
+     "y": "0.0012019344066986888",
+     "z": "0.0010321781201390707"
+    },
+    "boundingBox": {
+     "minX": "-0.15168573000000002",
+     "minY": "-0.45",
+     "minZ": "-0.232577286",
+     "maxX": "0.3375",
+     "maxY": "0.45",
+     "maxZ": "0.232577286",
+     "dimensions": {
+      "x": "0.48918573000000004",
+      "y": "0.9",
+      "z": "0.465154572"
+     }
+    }
+   },
+   "relationship": {
+    "out": {
+     "uses": {
+      "e137e088-e905-4197-acae-58cd7c177378": ""
+     }
+    }
+   },
+   "createdAt": 1796235722419,
+   "createdBy": "ai:39cd031b-0eaf-4506-9ebd-e48dd05858ec",
+   "modifiedAt": 1796235722419,
+   "modifiedBy": "ai:39cd031b-0eaf-4506-9ebd-e48dd05858ec",
+   "approval": {
+    "status": "unreviewed"
+   },
+   "pos": "V",
+   "references": {},
+   "metadata": {
+    "cadSystem": "language",
+    "importedShape": {
+     "format": "step",
+     "anchors": "<list of 124117 face anchors>",
+     "sha256": "75522470caba9f7de03ade120e1eca1873801339eae5c548c4e81641d8acaf83",
+     "shapeCount": 1,
+     "selection": null,
+     "fused": false,
+     "scaleWarning": null
+    }
+   },
+   "http": 200
+  }
+ },
+ "log": [
+  {
+   "step": "open_session",
+   "http": 201,
+   "err": ""
+  },
+  {
+   "step": "close_session",
+   "http": 200,
+   "err": ""
+  }
+ ],
+ "build": [
+  {
+   "key": "XY_const",
+   "code": "sketch s(XY_PLANE) {\n  const r = rect(10, 20);\n}\nconst base = new Extrude(s, 30, { operation: \"new\", direction: \"forward\" });\n",
+   "http": 500,
+   "result": "{\"success\":false,\"error\":{\"code\":\"CAD_COMPILE_FAILED\",\"message\":\"L1:1 CAD_UNDEFINED_REFERENCE: s: references undefined \\\"XY_PLANE\\\".\",\"details\":{\"line\":null,\"sourceId\":\"73b3d534-4030-598f-907e-12747c0e44f3\",\"sourceType\":\"geometry\",\"requestedObjectId\":\"73b3d534-4030-598f-907e-12747c0e44f3\",\"type\":\"CadError\",\"trace\":null}}}"
+  },
+  {
+   "key": "planes_XY",
+   "code": "sketch s(planes.XY) {\n  const r = rect(10, 20);\n}\nconst base = new Extrude(s, 30, { operation: \"new\", direction: \"forward\" });\n",
+   "http": 500,
+   "result": "{\"success\":false,\"error\":{\"code\":\"CAD_COMPILE_FAILED\",\"message\":\"L1:1 CAD_UNDEFINED_REFERENCE: s: references undefined \\\"planes\\\".\",\"details\":{\"line\":null,\"sourceId\":\"73b3d534-4030-598f-907e-12747c0e44f3\",\"sourceType\":\"geometry\",\"requestedObjectId\":\"73b3d534-4030-598f-907e-12747c0e44f3\",\"type\":\"CadError\",\"trace\":null}}}"
+  },
+  {
+   "key": "Planes_XY",
+   "code": "sketch s(Planes.XY) {\n  const r = rect(10, 20);\n}\nconst base = new Extrude(s, 30, { operation: \"new\", direction: \"forward\" });\n",
+   "http": 500,
+   "result": "{\"success\":false,\"error\":{\"code\":\"CAD_COMPILE_FAILED\",\"message\":\"L1:1 CAD_UNDEFINED_REFERENCE: s: references undefined \\\"Planes\\\".\",\"details\":{\"line\":null,\"sourceId\":\"73b3d534-4030-598f-907e-12747c0e44f3\",\"sourceType\":\"geometry\",\"requestedObjectId\":\"73b3d534-4030-598f-907e-12747c0e44f3\",\"type\":\"CadError\",\"trace\":null}}}"
+  },
+  {
+   "key": "op_datum",
+   "code": "const p = datum(\"XY\");\nsketch s(p) {\n  const r = rect(10, 20);\n}\nconst base = new Extrude(s, 30, { operation: \"new\", direction: \"forward\" });\n",
+   "http": 500,
+   "result": "{\"success\":false,\"error\":{\"code\":\"CAD_COMPILE_FAILED\",\"message\":\"L1:1 CAD_UNKNOWN_OP: p: unknown operation \\\"datum\\\".\",\"details\":{\"line\":null,\"sourceId\":\"73b3d534-4030-598f-907e-12747c0e44f3\",\"sourceType\":\"geometry\",\"requestedObjectId\":\"73b3d534-4030-598f-907e-12747c0e44f3\",\"type\":\"CadError\",\"trace\":null}}}",
+   "server_fault": false
+  },
+  {
+   "key": "op_workplane",
+   "code": "const p = workplane(\"XY\");\nsketch s(p) {\n  const r = rect(10, 20);\n}\nconst base = new Extrude(s, 30, { operation: \"new\", direction: \"forward\" });\n",
+   "http": 500,
+   "result": "{\"success\":false,\"error\":{\"code\":\"CAD_COMPILE_FAILED\",\"message\":\"L1:1 CAD_UNKNOWN_OP: p: unknown operation \\\"workplane\\\".\",\"details\":{\"line\":null,\"sourceId\":\"73b3d534-4030-598f-907e-12747c0e44f3\",\"sourceType\":\"geometry\",\"requestedObjectId\":\"73b3d534-4030-598f-907e-12747c0e44f3\",\"type\":\"CadError\",\"trace\":null}}}",
+   "server_fault": false
+  },
+  {
+   "key": "op_Workplane",
+   "code": "const p = Workplane(\"XY\");\nsketch s(p) {\n  const r = rect(10, 20);\n}\nconst base = new Extrude(s, 30, { operation: \"new\", direction: \"forward\" });\n",
+   "http": 500,
+   "result": "{\"success\":false,\"error\":{\"code\":\"CAD_COMPILE_FAILED\",\"message\":\"L1:1 CAD_UNKNOWN_OP: p: unknown operation \\\"Workplane\\\".\",\"details\":{\"line\":null,\"sourceId\":\"73b3d534-4030-598f-907e-12747c0e44f3\",\"sourceType\":\"geometry\",\"requestedObjectId\":\"73b3d534-4030-598f-907e-12747c0e44f3\",\"type\":\"CadError\",\"trace\":null}}}",
+   "server_fault": false
+  },
+  {
+   "key": "op_offsetPlane",
+   "code": "const p = offsetPlane(\"XY\");\nsketch s(p) {\n  const r = rect(10, 20);\n}\nconst base = new Extrude(s, 30, { operation: \"new\", direction: \"forward\" });\n",
+   "http": 500,
+   "result": "{\"success\":false,\"error\":{\"code\":\"CAD_COMPILE_FAILED\",\"message\":\"L1:1 CAD_UNKNOWN_OP: p: unknown operation \\\"offsetPlane\\\".\",\"details\":{\"line\":null,\"sourceId\":\"73b3d534-4030-598f-907e-12747c0e44f3\",\"sourceType\":\"geometry\",\"requestedObjectId\":\"73b3d534-4030-598f-907e-12747c0e44f3\",\"type\":\"CadError\",\"trace\":null}}}",
+   "server_fault": false
+  },
+  {
+   "key": "op_planeXY",
+   "code": "const p = planeXY(\"XY\");\nsketch s(p) {\n  const r = rect(10, 20);\n}\nconst base = new Extrude(s, 30, { operation: \"new\", direction: \"forward\" });\n",
+   "http": 500,
+   "result": "{\"success\":false,\"error\":{\"code\":\"CAD_COMPILE_FAILED\",\"message\":\"L1:1 CAD_UNKNOWN_OP: p: unknown operation \\\"planeXY\\\".\",\"details\":{\"line\":null,\"sourceId\":\"73b3d534-4030-598f-907e-12747c0e44f3\",\"sourceType\":\"geometry\",\"requestedObjectId\":\"73b3d534-4030-598f-907e-12747c0e44f3\",\"type\":\"CadError\",\"trace\":null}}}",
+   "server_fault": false
+  },
+  {
+   "key": "op_XY",
+   "code": "const p = XY(\"XY\");\nsketch s(p) {\n  const r = rect(10, 20);\n}\nconst base = new Extrude(s, 30, { operation: \"new\", direction: \"forward\" });\n",
+   "http": 500,
+   "result": "{\"success\":false,\"error\":{\"code\":\"CAD_COMPILE_FAILED\",\"message\":\"L1:1 CAD_UNKNOWN_OP: p: unknown operation \\\"XY\\\".\",\"details\":{\"line\":null,\"sourceId\":\"73b3d534-4030-598f-907e-12747c0e44f3\",\"sourceType\":\"geometry\",\"requestedObjectId\":\"73b3d534-4030-598f-907e-12747c0e44f3\",\"type\":\"CadError\",\"trace\":null}}}",
+   "server_fault": false
+  },
+  {
+   "key": "op_plane3",
+   "code": "const p = plane3(\"XY\");\nsketch s(p) {\n  const r = rect(10, 20);\n}\nconst base = new Extrude(s, 30, { operation: \"new\", direction: \"forward\" });\n",
+   "http": 500,
+   "result": "{\"success\":false,\"error\":{\"code\":\"CAD_COMPILE_FAILED\",\"message\":\"L1:1 CAD_UNKNOWN_OP: p: unknown operation \\\"plane3\\\".\",\"details\":{\"line\":null,\"sourceId\":\"73b3d534-4030-598f-907e-12747c0e44f3\",\"sourceType\":\"geometry\",\"requestedObjectId\":\"73b3d534-4030-598f-907e-12747c0e44f3\",\"type\":\"CadError\",\"trace\":null}}}",
+   "server_fault": false
+  },
+  {
+   "key": "op_construct",
+   "code": "const p = construct(\"XY\");\nsketch s(p) {\n  const r = rect(10, 20);\n}\nconst base = new Extrude(s, 30, { operation: \"new\", direction: \"forward\" });\n",
+   "http": 500,
+   "result": "{\"success\":false,\"error\":{\"code\":\"CAD_COMPILE_FAILED\",\"message\":\"L1:1 CAD_UNKNOWN_OP: p: unknown operation \\\"construct\\\".\",\"details\":{\"line\":null,\"sourceId\":\"73b3d534-4030-598f-907e-12747c0e44f3\",\"sourceType\":\"geometry\",\"requestedObjectId\":\"73b3d534-4030-598f-907e-12747c0e44f3\",\"type\":\"CadError\",\"trace\":null}}}",
+   "server_fault": false
+  },
+  {
+   "key": "op_datumPlane",
+   "code": "const p = datumPlane(\"XY\");\nsketch s(p) {\n  const r = rect(10, 20);\n}\nconst base = new Extrude(s, 30, { operation: \"new\", direction: \"forward\" });\n",
+   "http": 500,
+   "result": "{\"success\":false,\"error\":{\"code\":\"CAD_COMPILE_FAILED\",\"message\":\"L1:1 CAD_UNKNOWN_OP: p: unknown operation \\\"datumPlane\\\".\",\"details\":{\"line\":null,\"sourceId\":\"73b3d534-4030-598f-907e-12747c0e44f3\",\"sourceType\":\"geometry\",\"requestedObjectId\":\"73b3d534-4030-598f-907e-12747c0e44f3\",\"type\":\"CadError\",\"trace\":null}}}",
+   "server_fault": false
+  },
+  {
+   "key": "op_refPlane",
+   "code": "const p = refPlane(\"XY\");\nsketch s(p) {\n  const r = rect(10, 20);\n}\nconst base = new Extrude(s, 30, { operation: \"new\", direction: \"forward\" });\n",
+   "http": 500,
+   "result": "{\"success\":false,\"error\":{\"code\":\"CAD_COMPILE_FAILED\",\"message\":\"L1:1 CAD_UNKNOWN_OP: p: unknown operation \\\"refPlane\\\".\",\"details\":{\"line\":null,\"sourceId\":\"73b3d534-4030-598f-907e-12747c0e44f3\",\"sourceType\":\"geometry\",\"requestedObjectId\":\"73b3d534-4030-598f-907e-12747c0e44f3\",\"type\":\"CadError\",\"trace\":null}}}",
+   "server_fault": false
+  },
+  {
+   "key": "XYcall",
+   "code": "sketch s(XY()) {\n  const r = rect(10, 20);\n}\nconst base = new Extrude(s, 30, { operation: \"new\", direction: \"forward\" });\n",
+   "http": 500,
+   "result": "{\"success\":false,\"error\":{\"code\":\"CAD_COMPILE_FAILED\",\"message\":\"L1:1 CAD_BUILD_ERROR: s: Unknown function \\\"XY\\\".\",\"details\":{\"line\":null,\"sourceId\":\"73b3d534-4030-598f-907e-12747c0e44f3\",\"sourceType\":\"geometry\",\"requestedObjectId\":\"73b3d534-4030-598f-907e-12747c0e44f3\",\"type\":\"CadError\",\"trace\":null}}}",
+   "server_fault": false
+  },
+  {
+   "key": "sk_dot",
+   "code": "sketch s(this.XY) {\n  const r = rect(10, 20);\n}\nconst base = new Extrude(s, 30, { operation: \"new\", direction: \"forward\" });\n",
+   "http": 500,
+   "result": "{\"success\":false,\"error\":{\"code\":\"CAD_COMPILE_FAILED\",\"message\":\"L1:10 CAD_UNSUPPORTED_EXPRESSION: Unsupported expression: PropertyAccessExpression.\",\"details\":{\"line\":null,\"sourceId\":\"73b3d534-4030-598f-907e-12747c0e44f3\",\"sourceType\":\"geometry\",\"requestedObjectId\":\"73b3d534-4030-598f-907e-12747c0e44f3\",\"type\":\"CadError\",\"trace\":null}}}",
+   "server_fault": false
+  },
+  {
+   "key": "new_DatumPlane",
+   "code": "const p = new DatumPlane(\"XY\", 0, {});\nsketch s(p) {\n  const r = rect(10, 20);\n}\nconst base = new Extrude(s, 30, { operation: \"new\", direction: \"forward\" });\n",
+   "http": 500,
+   "result": "{\"success\":false,\"error\":{\"code\":\"CAD_COMPILE_FAILED\",\"message\":\"L1:15 CAD_UNKNOWN_FEATURE_CLASS: Unknown feature class \\\"DatumPlane\\\". Use `sketch name(plane) { ... }` or `new Extrude(...)`.\",\"details\":{\"line\":null,\"sourceId\":\"73b3d534-4030-598f-907e-12747c0e44f3\",\"sourceType\":\"geometry\",\"requestedObjectId\":\"73b3d534-4030-598f-907e-12747c0e44f3\",\"type\":\"CadError\",\"trace\":null}}}",
+   "server_fault": false
+  },
+  {
+   "key": "new_OffsetPlane",
+   "code": "const p = new OffsetPlane(\"XY\", 0, {});\nsketch s(p) {\n  const r = rect(10, 20);\n}\nconst base = new Extrude(s, 30, { operation: \"new\", direction: \"forward\" });\n",
+   "http": 500,
+   "result": "{\"success\":false,\"error\":{\"code\":\"CAD_COMPILE_FAILED\",\"message\":\"L1:15 CAD_UNKNOWN_FEATURE_CLASS: Unknown feature class \\\"OffsetPlane\\\". Use `sketch name(plane) { ... }` or `new Extrude(...)`.\",\"details\":{\"line\":null,\"sourceId\":\"73b3d534-4030-598f-907e-12747c0e44f3\",\"sourceType\":\"geometry\",\"requestedObjectId\":\"73b3d534-4030-598f-907e-12747c0e44f3\",\"type\":\"CadError\",\"trace\":null}}}",
+   "server_fault": false
+  },
+  {
+   "key": "new_Workplane",
+   "code": "const p = new Workplane(\"XY\", 0, {});\nsketch s(p) {\n  const r = rect(10, 20);\n}\nconst base = new Extrude(s, 30, { operation: \"new\", direction: \"forward\" });\n",
+   "http": 500,
+   "result": "{\"success\":false,\"error\":{\"code\":\"CAD_COMPILE_FAILED\",\"message\":\"L1:15 CAD_UNKNOWN_FEATURE_CLASS: Unknown feature class \\\"Workplane\\\". Use `sketch name(plane) { ... }` or `new Extrude(...)`.\",\"details\":{\"line\":null,\"sourceId\":\"73b3d534-4030-598f-907e-12747c0e44f3\",\"sourceType\":\"geometry\",\"requestedObjectId\":\"73b3d534-4030-598f-907e-12747c0e44f3\",\"type\":\"CadError\",\"trace\":null}}}",
+   "server_fault": false
+  },
+  {
+   "key": "new_ReferencePlane",
+   "code": "const p = new ReferencePlane(\"XY\", 0, {});\nsketch s(p) {\n  const r = rect(10, 20);\n}\nconst base = new Extrude(s, 30, { operation: \"new\", direction: \"forward\" });\n",
+   "http": 500,
+   "result": "{\"success\":false,\"error\":{\"code\":\"CAD_COMPILE_FAILED\",\"message\":\"L1:15 CAD_UNKNOWN_FEATURE_CLASS: Unknown feature class \\\"ReferencePlane\\\". Use `sketch name(plane) { ... }` or `new Extrude(...)`.\",\"details\":{\"line\":null,\"sourceId\":\"73b3d534-4030-598f-907e-12747c0e44f3\",\"sourceType\":\"geometry\",\"requestedObjectId\":\"73b3d534-4030-598f-907e-12747c0e44f3\",\"type\":\"CadError\",\"trace\":null}}}",
+   "server_fault": false
+  },
+  {
+   "key": "new_ConstructionPlane",
+   "code": "const p = new ConstructionPlane(\"XY\", 0, {});\nsketch s(p) {\n  const r = rect(10, 20);\n}\nconst base = new Extrude(s, 30, { operation: \"new\", direction: \"forward\" });\n",
+   "http": 500,
+   "result": "{\"success\":false,\"error\":{\"code\":\"CAD_COMPILE_FAILED\",\"message\":\"L1:15 CAD_UNKNOWN_FEATURE_CLASS: Unknown feature class \\\"ConstructionPlane\\\". Use `sketch name(plane) { ... }` or `new Extrude(...)`.\",\"details\":{\"line\":null,\"sourceId\":\"73b3d534-4030-598f-907e-12747c0e44f3\",\"sourceType\":\"geometry\",\"requestedObjectId\":\"73b3d534-4030-598f-907e-12747c0e44f3\",\"type\":\"CadError\",\"trace\":null}}}",
+   "server_fault": false
+  },
+  {
+   "key": "new_PlaneFeature",
+   "code": "const p = new PlaneFeature(\"XY\", 0, {});\nsketch s(p) {\n  const r = rect(10, 20);\n}\nconst base = new Extrude(s, 30, { operation: \"new\", direction: \"forward\" });\n",
+   "http": 500,
+   "result": "{\"success\":false,\"error\":{\"code\":\"CAD_COMPILE_FAILED\",\"message\":\"L1:15 CAD_UNKNOWN_FEATURE_CLASS: Unknown feature class \\\"PlaneFeature\\\". Use `sketch name(plane) { ... }` or `new Extrude(...)`.\",\"details\":{\"line\":null,\"sourceId\":\"73b3d534-4030-598f-907e-12747c0e44f3\",\"sourceType\":\"geometry\",\"requestedObjectId\":\"73b3d534-4030-598f-907e-12747c0e44f3\",\"type\":\"CadError\",\"trace\":null}}}",
+   "server_fault": false
+  },
+  {
+   "key": "new_Datum",
+   "code": "const p = new Datum(\"XY\", 0, {});\nsketch s(p) {\n  const r = rect(10, 20);\n}\nconst base = new Extrude(s, 30, { operation: \"new\", direction: \"forward\" });\n",
+   "http": 500,
+   "result": "{\"success\":false,\"error\":{\"code\":\"CAD_COMPILE_FAILED\",\"message\":\"L1:15 CAD_UNKNOWN_FEATURE_CLASS: Unknown feature class \\\"Datum\\\". Use `sketch name(plane) { ... }` or `new Extrude(...)`.\",\"details\":{\"line\":null,\"sourceId\":\"73b3d534-4030-598f-907e-12747c0e44f3\",\"sourceType\":\"geometry\",\"requestedObjectId\":\"73b3d534-4030-598f-907e-12747c0e44f3\",\"type\":\"CadError\",\"trace\":null}}}",
+   "server_fault": false
+  },
+  {
+   "key": "new_Frame",
+   "code": "const p = new Frame(\"XY\", 0, {});\nsketch s(p) {\n  const r = rect(10, 20);\n}\nconst base = new Extrude(s, 30, { operation: \"new\", direction: \"forward\" });\n",
+   "http": 500,
+   "result": "{\"success\":false,\"error\":{\"code\":\"CAD_COMPILE_FAILED\",\"message\":\"L1:15 CAD_UNKNOWN_FEATURE_CLASS: Unknown feature class \\\"Frame\\\". Use `sketch name(plane) { ... }` or `new Extrude(...)`.\",\"details\":{\"line\":null,\"sourceId\":\"73b3d534-4030-598f-907e-12747c0e44f3\",\"sourceType\":\"geometry\",\"requestedObjectId\":\"73b3d534-4030-598f-907e-12747c0e44f3\",\"type\":\"CadError\",\"trace\":null}}}",
+   "server_fault": false
+  },
+  {
+   "key": "fn_xyPlane",
+   "code": "sketch s(xyPlane()) {\n  const r = rect(10, 20);\n}\nconst base = new Extrude(s, 30, { operation: \"new\", direction: \"forward\" });\n",
+   "http": 500,
+   "result": "{\"success\":false,\"error\":{\"code\":\"CAD_COMPILE_FAILED\",\"message\":\"L1:1 CAD_BUILD_ERROR: s: Unknown function \\\"xyPlane\\\".\",\"details\":{\"line\":null,\"sourceId\":\"73b3d534-4030-598f-907e-12747c0e44f3\",\"sourceType\":\"geometry\",\"requestedObjectId\":\"73b3d534-4030-598f-907e-12747c0e44f3\",\"type\":\"CadError\",\"trace\":null}}}",
+   "server_fault": false
+  },
+  {
+   "key": "fn_planeXY",
+   "code": "sketch s(planeXY()) {\n  const r = rect(10, 20);\n}\nconst base = new Extrude(s, 30, { operation: \"new\", direction: \"forward\" });\n",
+   "http": 500,
+   "result": "{\"success\":false,\"error\":{\"code\":\"CAD_COMPILE_FAILED\",\"message\":\"L1:1 CAD_BUILD_ERROR: s: Unknown function \\\"planeXY\\\".\",\"details\":{\"line\":null,\"sourceId\":\"73b3d534-4030-598f-907e-12747c0e44f3\",\"sourceType\":\"geometry\",\"requestedObjectId\":\"73b3d534-4030-598f-907e-12747c0e44f3\",\"type\":\"CadError\",\"trace\":null}}}",
+   "server_fault": false
+  },
+  {
+   "key": "fn_Plane",
+   "code": "sketch s(Plane()) {\n  const r = rect(10, 20);\n}\nconst base = new Extrude(s, 30, { operation: \"new\", direction: \"forward\" });\n",
+   "http": 500,
+   "result": "{\"success\":false,\"error\":{\"code\":\"CAD_COMPILE_FAILED\",\"message\":\"L1:1 CAD_BUILD_ERROR: s: Unknown function \\\"Plane\\\".\",\"details\":{\"line\":null,\"sourceId\":\"73b3d534-4030-598f-907e-12747c0e44f3\",\"sourceType\":\"geometry\",\"requestedObjectId\":\"73b3d534-4030-598f-907e-12747c0e44f3\",\"type\":\"CadError\",\"trace\":null}}}",
+   "server_fault": false
+  },
+  {
+   "key": "fn_makePlane",
+   "code": "sketch s(makePlane()) {\n  const r = rect(10, 20);\n}\nconst base = new Extrude(s, 30, { operation: \"new\", direction: \"forward\" });\n",
+   "http": 500,
+   "result": "{\"success\":false,\"error\":{\"code\":\"CAD_COMPILE_FAILED\",\"message\":\"L1:1 CAD_BUILD_ERROR: s: Unknown function \\\"makePlane\\\".\",\"details\":{\"line\":null,\"sourceId\":\"73b3d534-4030-598f-907e-12747c0e44f3\",\"sourceType\":\"geometry\",\"requestedObjectId\":\"73b3d534-4030-598f-907e-12747c0e44f3\",\"type\":\"CadError\",\"trace\":null}}}",
+   "server_fault": false
+  },
+  {
+   "key": "fn_plane3d",
+   "code": "sketch s(plane3d()) {\n  const r = rect(10, 20);\n}\nconst base = new Extrude(s, 30, { operation: \"new\", direction: \"forward\" });\n",
+   "http": 500,
+   "result": "{\"success\":false,\"error\":{\"code\":\"CAD_COMPILE_FAILED\",\"message\":\"L1:1 CAD_BUILD_ERROR: s: Unknown function \\\"plane3d\\\".\",\"details\":{\"line\":null,\"sourceId\":\"73b3d534-4030-598f-907e-12747c0e44f3\",\"sourceType\":\"geometry\",\"requestedObjectId\":\"73b3d534-4030-598f-907e-12747c0e44f3\",\"type\":\"CadError\",\"trace\":null}}}",
+   "server_fault": false
+  },
+  {
+   "key": "fn_planeFrom",
+   "code": "sketch s(planeFrom()) {\n  const r = rect(10, 20);\n}\nconst base = new Extrude(s, 30, { operation: \"new\", direction: \"forward\" });\n",
+   "http": 500,
+   "result": "{\"success\":false,\"error\":{\"code\":\"CAD_COMPILE_FAILED\",\"message\":\"L1:1 CAD_BUILD_ERROR: s: Unknown function \\\"planeFrom\\\".\",\"details\":{\"line\":null,\"sourceId\":\"73b3d534-4030-598f-907e-12747c0e44f3\",\"sourceType\":\"geometry\",\"requestedObjectId\":\"73b3d534-4030-598f-907e-12747c0e44f3\",\"type\":\"CadError\",\"trace\":null}}}",
+   "server_fault": false
+  }
+ ],
+ "scratch_rounds": {
+  "r1": {
+   "box_lower": {
+    "id": "9f3b0c7c-fe02-54ce-9741-700792d92127",
+    "compile": "Geometry \"probe r1 box_lower\" (9f3b0c7c-fe02-54ce-9741-700792d92127) failed to compile:\nFailing source UUID: 9f3b0c7c-fe02-54ce-9741-700792d92127\n\nL1:14 CAD_UNSUPPORTED_SOURCE_CALL: \"box(...)\" is not a CAD Language callable. Create a rectangle sketch and use `new Extrude(...)`."
+   },
+   "Box_upper": {
+    "id": "2b972c16-49b9-58fc-be29-886afa2a09fc",
+    "compile": "Geometry \"probe r1 Box_upper\" (2b972c16-49b9-58fc-be29-886afa2a09fc) failed to compile:\nFailing source UUID: 2b972c16-49b9-58fc-be29-886afa2a09fc\n\nL1:1 CAD_UNKNOWN_OP: base: unknown operation \"Box\"."
+   },
+   "new_Box": {
+    "id": "0d14d109-fba9-5d1e-95b5-706317ad39b9",
+    "compile": "Geometry \"probe r1 new_Box\" (0d14d109-fba9-5d1e-95b5-706317ad39b9) failed to compile:\nFailing source UUID: 0d14d109-fba9-5d1e-95b5-706317ad39b9\n\nL1:18 CAD_UNKNOWN_FEATURE_CLASS: Unknown feature class \"Box\". Use `sketch name(plane) { ... }` or `new Extrude(...)`."
+   },
+   "cq_workplane": {
+    "id": "5fa5c6ce-47df-525d-b712-946f8aa91722",
+    "compile": "Geometry \"probe r1 cq_workplane\" (5fa5c6ce-47df-525d-b712-946f8aa91722) failed to compile:\nFailing source UUID: 5fa5c6ce-47df-525d-b712-946f8aa91722\n\nL1:14 CAD_INVALID_CALLEE: Feature \"base\" has an unsupported operation callee."
+   },
+   "replicad_makeBaseBox": {
+    "id": "aef3ec5e-bc5f-5887-a285-c580ceb716dc",
+    "compile": "Geometry \"probe r1 replicad_makeBaseBox\" (aef3ec5e-bc5f-5887-a285-c580ceb716dc) failed to compile:\nFailing source UUID: aef3ec5e-bc5f-5887-a285-c580ceb716dc\n\nL1:1 CAD_UNKNOWN_OP: base: unknown operation \"makeBaseBox\"."
+   },
+   "cube": {
+    "id": "6a39c0ee-8b2a-56be-b3f7-cc1ca6e5044f",
+    "compile": "Geometry \"probe r1 cube\" (6a39c0ee-8b2a-56be-b3f7-cc1ca6e5044f) failed to compile:\nFailing source UUID: 6a39c0ee-8b2a-56be-b3f7-cc1ca6e5044f\n\nL1:1 CAD_UNKNOWN_OP: base: unknown operation \"cube\"."
+   }
+  },
+  "r2": {
+   "A": {
+    "id": "af26a130-de4d-5b05-95a7-ce5f99fe8a55",
+    "code": "sketch s(XY) {\n  rect(10, 20);\n}\nconst base = new Extrude(s, 30);\n",
+    "compile_http": 200,
+    "compile": "Geometry \"probe r2 A\" (af26a130-de4d-5b05-95a7-ce5f99fe8a55) failed to compile:\nFailing source UUID: af26a130-de4d-5b05-95a7-ce5f99fe8a55\n\nL2:3 CAD_NON_CANONICAL_STATEMENT: Sketch body statements must be `const name = call(...)` or `const name = new OnAnchorMate(...)`."
+   },
+   "B": {
+    "id": "86927950-4ab4-5ce0-b306-8c64fd2bd9fa",
+    "code": "sketch s(\"XY\") {\n  rectangle(10, 20);\n}\nconst base = new Extrude(s, 30);\n",
+    "compile_http": 200,
+    "compile": "Geometry \"probe r2 B\" (86927950-4ab4-5ce0-b306-8c64fd2bd9fa) failed to compile:\nFailing source UUID: 86927950-4ab4-5ce0-b306-8c64fd2bd9fa\n\nL2:3 CAD_NON_CANONICAL_STATEMENT: Sketch body statements must be `const name = call(...)` or `const name = new OnAnchorMate(...)`."
+   },
+   "C": {
+    "id": "77204581-0f33-500e-bb49-717bde6fece0",
+    "code": "sketch s(XY) {\n  new Rectangle(10, 20);\n}\nconst base = new Extrude(s, { distance: 30 });\n",
+    "compile_http": 200,
+    "compile": "Geometry \"probe r2 C\" (77204581-0f33-500e-bb49-717bde6fece0) failed to compile:\nFailing source UUID: 77204581-0f33-500e-bb49-717bde6fece0\n\nL2:3 CAD_NON_CANONICAL_STATEMENT: Sketch body statements must be `const name = call(...)` or `const name = new OnAnchorMate(...)`."
+   },
+   "D": {
+    "id": "d02903dc-952c-5266-9db4-257b6797b579",
+    "code": "const base = new Extrude();\n",
+    "compile_http": 200,
+    "compile": "Geometry \"probe r2 D\" (d02903dc-952c-5266-9db4-257b6797b579) failed to compile:\nFailing source UUID: d02903dc-952c-5266-9db4-257b6797b579\n\nL1:1 CAD_INVALID_FEATURE_CONTRACT: base: Extrude requires 3 arguments, including an explicit options object."
+   }
+  },
+  "r3": {
+   "A": {
+    "id": "52f74687-32fa-59bd-84b2-32d83dbe7420",
+    "code": "sketch s(XY) {\n  const r = rect(10, 20);\n}\nconst base = new Extrude(s, 30, {});\n",
+    "compile_http": 200,
+    "compile": "Geometry \"probe r3 A\" (52f74687-32fa-59bd-84b2-32d83dbe7420) failed to compile:\nFailing source UUID: 52f74687-32fa-59bd-84b2-32d83dbe7420\n\nL1:1 CAD_UNDEFINED_REFERENCE: s: references undefined \"XY\"."
+   },
+   "B": {
+    "id": "02e084dd-b932-5c57-b51f-ad2ea023ce33",
+    "code": "sketch s(XY) {\n  const r = rectangle(10, 20);\n}\nconst base = new Extrude(s.r, 30, {});\n",
+    "compile_http": 200,
+    "compile": "Geometry \"probe r3 B\" (02e084dd-b932-5c57-b51f-ad2ea023ce33) failed to compile:\nFailing source UUID: 02e084dd-b932-5c57-b51f-ad2ea023ce33\n\nL1:1 CAD_UNDEFINED_REFERENCE: s: references undefined \"XY\"."
+   },
+   "C": {
+    "id": "229a0242-03fc-586a-bab1-f3ce0ee2b67c",
+    "code": "sketch s(XY) {\n  const r = foo(10, 20);\n}\nconst base = new Extrude(s, 30, {});\n",
+    "compile_http": 200,
+    "compile": "Geometry \"probe r3 C\" (229a0242-03fc-586a-bab1-f3ce0ee2b67c) failed to compile:\nFailing source UUID: 229a0242-03fc-586a-bab1-f3ce0ee2b67c\n\nL1:1 CAD_UNDEFINED_REFERENCE: s: references undefined \"XY\"."
+   },
+   "D": {
+    "id": "98fd3780-1aea-5f4c-8452-72bf451c6192",
+    "code": "sketch s(XY) {\n  const c = circle(5);\n}\nconst base = new Extrude(s, 30, { operation: \"new\" });\n",
+    "compile_http": 200,
+    "compile": "Geometry \"probe r3 D\" (98fd3780-1aea-5f4c-8452-72bf451c6192) failed to compile:\nFailing source UUID: 98fd3780-1aea-5f4c-8452-72bf451c6192\n\nL1:1 CAD_UNDEFINED_REFERENCE: s: references undefined \"XY\"."
+   }
+  },
+  "r4": {
+   "str": {
+    "id": "df1b607d-2013-55f7-9f37-e13074a8ebd6",
+    "code": "sketch s(\"XY\") {\n  const r = rect(10, 20);\n}\nconst base = new Extrude(s, 30, {});\n",
+    "compile_http": 200,
+    "compile": "Geometry \"probe r4 str\" (df1b607d-2013-55f7-9f37-e13074a8ebd6) failed to compile:\nFailing source UUID: df1b607d-2013-55f7-9f37-e13074a8ebd6\n\nL4:1 CAD_INVALID_FEATURE_CONTRACT: base: Extrude operation must be \"new\", \"add\", \"cut\", or \"intersect\"."
+   },
+   "Top": {
+    "id": "70539083-4e6b-5568-849d-b7d0c69366bb",
+    "code": "sketch s(Top) {\n  const r = rect(10, 20);\n}\nconst base = new Extrude(s, 30, {});\n",
+    "compile_http": 200,
+    "compile": "Geometry \"probe r4 Top\" (70539083-4e6b-5568-849d-b7d0c69366bb) failed to compile:\nFailing source UUID: 70539083-4e6b-5568-849d-b7d0c69366bb\n\nL1:1 CAD_UNDEFINED_REFERENCE: s: references undefined \"Top\"."
+   },
+   "planeXY": {
+    "id": "692c114d-c702-5c6f-b780-173e78bc3c36",
+    "code": "sketch s(Plane.XY) {\n  const r = rect(10, 20);\n}\nconst base = new Extrude(s, 30, {});\n",
+    "compile_http": 200,
+    "compile": "Geometry \"probe r4 planeXY\" (692c114d-c702-5c6f-b780-173e78bc3c36) failed to compile:\nFailing source UUID: 692c114d-c702-5c6f-b780-173e78bc3c36\n\nL1:1 CAD_UNDEFINED_REFERENCE: s: references undefined \"Plane\"."
+   },
+   "XYPlane": {
+    "id": "492b187f-6a6a-51ea-ba79-7592ebd945c8",
+    "code": "sketch s(XYPlane) {\n  const r = rect(10, 20);\n}\nconst base = new Extrude(s, 30, {});\n",
+    "compile_http": 200,
+    "compile": "Geometry \"probe r4 XYPlane\" (492b187f-6a6a-51ea-ba79-7592ebd945c8) failed to compile:\nFailing source UUID: 492b187f-6a6a-51ea-ba79-7592ebd945c8\n\nL1:1 CAD_UNDEFINED_REFERENCE: s: references undefined \"XYPlane\"."
+   },
+   "lower": {
+    "id": "1c753b54-be2a-5f01-bb19-cb5f0968265e",
+    "code": "sketch s(xy) {\n  const r = rect(10, 20);\n}\nconst base = new Extrude(s, 30, {});\n",
+    "compile_http": 200,
+    "compile": "Geometry \"probe r4 lower\" (1c753b54-be2a-5f01-bb19-cb5f0968265e) failed to compile:\nFailing source UUID: 1c753b54-be2a-5f01-bb19-cb5f0968265e\n\nL1:1 CAD_UNDEFINED_REFERENCE: s: references undefined \"xy\"."
+   }
+  },
+  "r5": {
+   "rect": {
+    "id": "c84e81f3-8186-5d2a-9a31-0d734e808910",
+    "code": "sketch s(\"XY\") {\n  const r = rect(10, 20);\n}\nconst base = new Extrude(s, 30, { operation: \"new\" });\n",
+    "compile_http": 200,
+    "compile": "Geometry \"probe r5 rect\" (c84e81f3-8186-5d2a-9a31-0d734e808910) failed to compile:\nFailing source UUID: c84e81f3-8186-5d2a-9a31-0d734e808910\n\nL4:1 CAD_INVALID_FEATURE_CONTRACT: base: Extrude direction must be \"forward\", \"reverse\", or \"symmetric\"."
+   },
+   "circle": {
+    "id": "e0d76290-524d-5288-9c13-31c907b4dfb2",
+    "code": "sketch s(\"XY\") {\n  const c = circle(5);\n}\nconst base = new Extrude(s, 30, { operation: \"new\" });\n",
+    "compile_http": 200,
+    "compile": "Geometry \"probe r5 circle\" (e0d76290-524d-5288-9c13-31c907b4dfb2) failed to compile:\nFailing source UUID: e0d76290-524d-5288-9c13-31c907b4dfb2\n\nL4:1 CAD_INVALID_FEATURE_CONTRACT: base: Extrude direction must be \"forward\", \"reverse\", or \"symmetric\"."
+   }
+  },
+  "r6": {
+   "rect": {
+    "id": "73b3d534-4030-598f-907e-12747c0e44f3",
+    "code": "sketch s(\"XY\") {\n  const r = rect(10, 20);\n}\nconst base = new Extrude(s, 30, { operation: \"new\", direction: \"forward\" });\n",
+    "compile_http": 200,
+    "compile": "Geometry \"probe r6 rect\" (73b3d534-4030-598f-907e-12747c0e44f3) failed to compile:\nFailing source UUID: 73b3d534-4030-598f-907e-12747c0e44f3\n\nL1:1 CAD_BUILD_ERROR: s: Expected a plane for sketch plane, got string."
+   },
+   "circle": {
+    "id": "ab495013-336b-5a8b-969c-78214e29ddb0",
+    "code": "sketch s(\"XY\") {\n  const c = circle(5);\n}\nconst base = new Extrude(s, 30, { operation: \"new\", direction: \"forward\" });\n",
+    "compile_http": 200,
+    "compile": "Geometry \"probe r6 circle\" (ab495013-336b-5a8b-969c-78214e29ddb0) failed to compile:\nFailing source UUID: ab495013-336b-5a8b-969c-78214e29ddb0\n\nL1:1 CAD_BUILD_ERROR: s: Expected a plane for sketch plane, got string."
+   }
+  },
+  "r7": {
+   "planecall": {
+    "id": "bbbb14b3-96ee-5d9a-9038-c77344a90e81",
+    "code": "sketch s(plane(\"XY\")) {\n  const r = rect(10, 20);\n}\nconst base = new Extrude(s, 30, { operation: \"new\", direction: \"forward\" });\n",
+    "compile_http": 200,
+    "compile": "Geometry \"probe r7 planecall\" (bbbb14b3-96ee-5d9a-9038-c77344a90e81) failed to compile:\nFailing source UUID: bbbb14b3-96ee-5d9a-9038-c77344a90e81\n\nL1:1 CAD_BUILD_ERROR: s: Unknown function \"plane\"."
+   },
+   "newPlane": {
+    "id": "9f969d6b-aaea-5910-b45b-8e29a948e853",
+    "code": "const p = new Plane(\"XY\");\nsketch s(p) {\n  const r = rect(10, 20);\n}\nconst base = new Extrude(s, 30, { operation: \"new\", direction: \"forward\" });\n",
+    "compile_http": 200,
+    "compile": "Geometry \"probe r7 newPlane\" (9f969d6b-aaea-5910-b45b-8e29a948e853) failed to compile:\nFailing source UUID: 9f969d6b-aaea-5910-b45b-8e29a948e853\n\nL1:15 CAD_UNKNOWN_FEATURE_CLASS: Unknown feature class \"Plane\". Use `sketch name(plane) { ... }` or `new Extrude(...)`."
+   },
+   "planecallconst": {
+    "id": "6e89cd1d-df57-5f64-b334-a32edd4f3c08",
+    "code": "const p = plane(\"XY\");\nsketch s(p) {\n  const r = rect(10, 20);\n}\nconst base = new Extrude(s, 30, { operation: \"new\", direction: \"forward\" });\n",
+    "compile_http": 200,
+    "compile": "Geometry \"probe r7 planecallconst\" (6e89cd1d-df57-5f64-b334-a32edd4f3c08) failed to compile:\nFailing source UUID: 6e89cd1d-df57-5f64-b334-a32edd4f3c08\n\nL1:1 CAD_UNKNOWN_OP: p: unknown operation \"plane\"."
+   },
+   "world": {
+    "id": "5cc6d1b4-980a-5829-991e-34e5c6590bb1",
+    "code": "sketch s(world.XY) {\n  const r = rect(10, 20);\n}\nconst base = new Extrude(s, 30, { operation: \"new\", direction: \"forward\" });\n",
+    "compile_http": 200,
+    "compile": "Geometry \"probe r7 world\" (5cc6d1b4-980a-5829-991e-34e5c6590bb1) failed to compile:\nFailing source UUID: 5cc6d1b4-980a-5829-991e-34e5c6590bb1\n\nL1:1 CAD_UNDEFINED_REFERENCE: s: references undefined \"world\"."
+   },
+   "origin": {
+    "id": "34e9bf21-27d5-56fc-8e92-fa09ea5ec4d2",
+    "code": "sketch s(origin.XY) {\n  const r = rect(10, 20);\n}\nconst base = new Extrude(s, 30, { operation: \"new\", direction: \"forward\" });\n",
+    "compile_http": 200,
+    "compile": "Geometry \"probe r7 origin\" (34e9bf21-27d5-56fc-8e92-fa09ea5ec4d2) failed to compile:\nFailing source UUID: 34e9bf21-27d5-56fc-8e92-fa09ea5ec4d2\n\nL1:1 CAD_UNDEFINED_REFERENCE: s: references undefined \"origin\"."
+   }
+  }
+ },
+ "tool_probe": {
+  "MeasureModel": {
+   "http": 422,
+   "resp": {
+    "success": false,
+    "error": {
+     "code": "TOOL_ERROR",
+     "message": "Invalid parameters for MeasureModel:\n- modelId (required): Geometry or assembly/model ID to measure (live OCCT geometry).\n- measurement (Invalid option: expected one of \"distance\"|\"bounding-box\"|\"volume\"): Measurement type. \"distance\" needs `to` and either `from` (part to part) or `point` (point to part).\nDo not retry this tool until the missing parameters are supplied.",
+     "details": {
+      "tool": {
+       "toolbox": "Geometries",
+       "tool": "MeasureModel"
+      }
+     }
+    }
+   }
+  },
+  "CompileGeometry": {
+   "http": 422,
+   "resp": {
+    "success": false,
+    "error": {
+     "code": "TOOL_ERROR",
+     "message": "Invalid parameters for CompileGeometry:\n- geometryId (required): ID of the geometry, assembly, or circuit CAD object to compile.\nDo not retry this tool until the missing parameters are supplied.",
+     "details": {
+      "tool": {
+       "toolbox": "Geometries",
+       "tool": "CompileGeometry"
+      }
+     }
+    }
+   }
+  },
+  "ReadObject": {
+   "http": 200,
+   "resp": {
+    "sessionId": "cef42f56-7ed0-4906-b8c4-b9e31ae4cdf5",
+    "toolbox": "Core",
+    "tool": "ReadObject",
+    "isError": false,
+    "content": {
+     "text": "Object Details:\nName: probe r1 box_lower\nType: geometry\nCanonical ID: 9f3b0c7c-fe02-54ce-9741-700792d92127\nDocumentation: N/A\nCreated By: ai:7812a928-16da-4079-bb90-47e796290d6a (2026-12-05T06:50:52.871Z)\nModified By: ai:7812a928-16da-4079-bb90-47e796290d6a (2026-12-05T06:50:52.871Z)\nReferences: N/A \nParent: b2ef2599-5805-5846-a51d-0ef0b90c25b6\n\nGeometry Code:\nconst base = box(10, 20, 30);\n\n\n\n",
+     "parts": []
+    }
+   }
+  }
+ }
+}

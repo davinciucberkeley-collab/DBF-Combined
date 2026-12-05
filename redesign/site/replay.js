@@ -8,7 +8,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import M from './model.js?v=3328ffad01';
+import M from './model.js?v=f81c89febb';
 
 const VER = '20261202b', GLB_URL = 'assets/concept-a.opt.glb?v=93d6b7b151', GLB_B64 = 'data/assembly.opt.glb.part1.js?v=203023606e';
 const REDUCE = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);

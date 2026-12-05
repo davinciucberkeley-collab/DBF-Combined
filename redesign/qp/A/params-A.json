@@ -142,6 +142,12 @@
    "source": "SRC-A-REQ",
    "note": "A-P16: connector >= 1.25 x peak"
   },
+  "roll_change_max_s": {
+   "value": 1.7,
+   "unit": "s",
+   "source": "SRC-A-AR015",
+   "note": "D-254 / D-255: Category B, 60 deg bank change in 1.7 s (MIL-F-8785C Class I Level 1; docs/audits/2026-11-24-T101-reserve.md); limit unchanged by T-123c"
+  },
   "roll_min_degs": {
    "value": 44.8,
    "unit": "deg/s",
@@ -793,6 +799,20 @@
   }
  },
  "sim": {
+  "roll_a1_peak_degs": {
+   "value": 62.4,
+   "unit": "deg/s",
+   "source": "SRC-A-D255A1",
+   "note": "T-123c (audit M3), 2026-12-04: D-255 configuration A1 evidence, SITL run T101TU09_T074 (A1 trim, cruise 18 m/s, RLL2SRV_RMAX 45, TCONST 0.9, 1.881 kg, CG 23.49 mm): peak roll rate after the gust start 62.4 deg/s (docs/audits/2026-11-24-review-D255.md row 'A1 peak roll rate 62 deg/s'; A1RQ4 63.0; mechanism/out/T101_data/sitl_T101TU09_T074/case.fwd.csv). EST: the plant aero and elevon effectiveness are estimates; one sample; NOT re-run at the D-272 mass 1.934 kg / CG 27.76 mm (a re-run needs a sim round: Dillon)",
+   "status": "UNVERIFIED"
+  },
+  "roll_a1_bank_change_s": {
+   "value": 1.5,
+   "unit": "s",
+   "source": "SRC-A-D255A1",
+   "note": "T-123c (audit M3), 2026-12-04: same run T101TU09_T074, time for the bank to fall 60 deg from its value at the commanded reversal (definition fixed in D-255 after review-D255 fix 1): 1.50 s against the 1.7 s Category B line. NOTE (review-D255): measured command-to-command (reversal command to bank reaching the commanded -30 deg) the same run gives 1.81 s, which is ABOVE 1.7 s; the claim uses the D-255 definition and the other reading is stated here, not hidden. EST, 1.881 kg, CG 23.49 mm, one sample",
+   "status": "UNVERIFIED"
+  },
   "roll_141_degs": {
    "value": 106.9,
    "unit": "deg/s",
@@ -815,7 +835,7 @@
    "value": 0.54,
    "unit": "-",
    "source": "SRC-A-AR017",
-   "note": "D-272 (T-115): NP 47 mm EST, 1.935 kg (CL-A-MASS-PRED), pack at the 29 mm aft stop (flying CG 28.15 mm = CL-A-CG-TRIM-AFT, cg=28.15 in the SITL), A.param PTCH2SRV_RMAX_UP 26 / TCONST 0.8 / RLL 0.6, Q_TAILSIT_RAT_FW 10: T074 0.54 / 0.54 / 0.53, Z5 0.52 / 0.51; cruise gust RQ4 18.8 deg, 0 s at the 20 deg stop (mechanism/out/T115_data/sitl_t115/t115_results.json, t115_*). Repeat scatter about 0.03, so margin 0.06 is about two noise bands: the NP is measured at TP-11. At NP 51.1 (cited high) T-109 gave 0.72 (not re-run at D-272). Was 0.58 at D-267 (T-109, CG 26.87, 1.918 kg)",
+   "note": "D-272 (T-115): NP 47 mm EST, 1.935 kg (CL-A-MASS-PRED), pack at the 29 mm aft stop (flying CG 28.15 mm = CL-A-CG-TRIM-AFT, cg=28.15 in the SITL); CORRECTION 2026-12-04 (T-123c, audit m4): the proof-chain values are 1.934 kg and CL-A-CG-TRIM-AFT 27.76 mm (the 28.15 / 1.935 carried from T114-116_review.md); the D272_sims run (REPORT.md) at 1.934 kg / 27.76 mm gives 0.54 / 0.54 / 0.53 (T074) and 0.52 / 0.51 (Z5), the same 0.54; at the forward stop (CG 23.12 mm) 0.68, FAIL, informational; A.param PTCH2SRV_RMAX_UP 26 / TCONST 0.8 / RLL 0.6, Q_TAILSIT_RAT_FW 10: T074 0.54 / 0.54 / 0.53, Z5 0.52 / 0.51; cruise gust RQ4 18.8 deg, 0 s at the 20 deg stop (mechanism/out/T115_data/sitl_t115/t115_results.json, t115_*). Repeat scatter about 0.03, so margin 0.06 is about two noise bands: the NP is measured at TP-11. At NP 51.1 (cited high) T-109 gave 0.72 (not re-run at D-272). Was 0.58 at D-267 (T-109, CG 26.87, 1.918 kg)",
    "status": "UNVERIFIED"
   },
   "elevon_stop_deg": {
@@ -825,16 +845,16 @@
    "note": "FIXES2 s3.1: control authority 20 deg (stop 21 deg)"
   },
   "lean_belly_5ms_deg": {
-   "value": 28.2,
+   "value": 28.1,
    "unit": "deg",
-   "source": "SRC-A-D195SITL",
-   "note": "D-267 (T-109): T109F_belly5 at the new flying CG 26.87 mm, 1.918 kg: 28.2 deg (mechanism/out/T109_data/hover_t109_wsum.txt). AM-077: AM077_belly5 at 1.918 kg, CG 24.16 mm: 28.3 deg (unchanged). Before: D-258 (AM-062): belly into wind, 5 m/s mean + 1 m/s turbulence, 1.881 kg, CG 23.49 mm, arm 1.2, cant 17, X2216 hover thrust model on the worst pack (run AP8_belly5, mechanism/out/T101_data/sitl_batch_AP8.txt); was 31.5 (SITL.md s70, MN2212 era)"
+   "source": "SRC-A-D272SIMS",
+   "note": "T-123c (audit m3), 2026-12-04, re-pointed to the D-272 run: D272_belly5 at 1.934 kg, flying CG 27.76 mm: lean 28.1 deg, u max 0.759, 0 s >= 0.85 (mechanism/out/D272_sims/hover_d272_wsum.txt). Before: D-267 (T-109): T109F_belly5 at the new flying CG 26.87 mm, 1.918 kg: 28.2 deg (mechanism/out/T109_data/hover_t109_wsum.txt). AM-077: AM077_belly5 at 1.918 kg, CG 24.16 mm: 28.3 deg (unchanged). Before: D-258 (AM-062): belly into wind, 5 m/s mean + 1 m/s turbulence, 1.881 kg, CG 23.49 mm, arm 1.2, cant 17, X2216 hover thrust model on the worst pack (run AP8_belly5, mechanism/out/T101_data/sitl_batch_AP8.txt); was 31.5 (SITL.md s70, MN2212 era)"
   },
   "wind_ge85_s": {
    "value": 0.0,
    "unit": "s",
-   "source": "SRC-A-D195SITL",
-   "note": "D-267 (T-109): the seven T109F_h* runs at the flying CG 26.87 mm, 1.918 kg: 0 s >= 0.85 in all, peak 0.756-0.782 (mechanism/out/T109_data/hover_t109_wsum.txt). AM-077: the seven AM077_h* runs at 1.918 kg, CG 24.16 mm, Rm 0.106: 0 s >= 0.85 in all, peak 0.757-0.783. Before: D-258 (AM-062): seven D-195 cases re-run (4 m/s mean, turbulence 1.0 m/s, from 60-90 deg, seeds 1-3, arm 1.2, cant 17) at 1.881 kg, CG 23.49 mm, X2216 + APC 9x4.5MR hover thrust (a_plant x2216_hover, prop_a.full at 14.92 V rest x 0.93 derate x 0.97 hot; below duty 0.5 thrust ~ duty^2 EST): longest time >= 0.85 is 0 s in all seven, peak output 0.738-0.761 (runs AP8_h60/h60s2/h60s3/h70/h70s2/h80/h90); was 0.20 s at 1.455 kg with the MN2212 table (D-195)"
+   "source": "SRC-A-D272SIMS",
+   "note": "T-123c (audit m3), 2026-12-04, re-pointed to the D-272 runs: the seven D272_h* runs (4 m/s + 1 m/s turbulence, 1.934 kg, CG 27.76 mm): 0 s >= 0.85 in all, u max 0.760-0.787 (mechanism/out/D272_sims/hover_d272_wsum.txt). Before: D-267 (T-109): the seven T109F_h* runs at the flying CG 26.87 mm, 1.918 kg: 0 s >= 0.85 in all, peak 0.756-0.782 (mechanism/out/T109_data/hover_t109_wsum.txt). AM-077: the seven AM077_h* runs at 1.918 kg, CG 24.16 mm, Rm 0.106: 0 s >= 0.85 in all, peak 0.757-0.783. Before: D-258 (AM-062): seven D-195 cases re-run (4 m/s mean, turbulence 1.0 m/s, from 60-90 deg, seeds 1-3, arm 1.2, cant 17) at 1.881 kg, CG 23.49 mm, X2216 + APC 9x4.5MR hover thrust (a_plant x2216_hover, prop_a.full at 14.92 V rest x 0.93 derate x 0.97 hot; below duty 0.5 thrust ~ duty^2 EST): longest time >= 0.85 is 0 s in all seven, peak output 0.738-0.761 (runs AP8_h60/h60s2/h60s3/h70/h70s2/h80/h90); was 0.20 s at 1.455 kg with the MN2212 table (D-195)"
   },
   "wind_cap_s": {
    "value": 0.0,
@@ -843,17 +863,17 @@
    "note": "AM-077: AM077_h* runs: no sample at the 0.94 cap. Before: D-258: same seven AP8_h* runs: no sample at full output (the 0.90 cap line of D-192; Q_M_SPIN_MAX is 1.0 since T-083)"
   },
   "cn_beta": {
-   "value": 0.204,
+   "value": 0.203,
    "unit": "1/rad",
-   "source": "SRC-A-LATDIR",
-   "note": "D-267 (T-109): latdir_a.py 18 m/s, CG 26.87 mm, 1.918 kg: 0.204 (fins 0.230, props -0.025); spiral time to double 2.74 s; dutch roll wn 9.31 rad/s, zeta 0.150 (mechanism/out/T109_data/latdir_t109.txt). AM-077: latdir_a.py 18 m/s, CG 24.16 mm, 1.918 kg: 0.208 (fins 0.233, props -0.025); spiral time to double 2.77 s (mechanism/out/AM077_data/latdir_am077.txt). Before: D-260 (AM-065): sitl/latdir_a.py at 18 m/s, CG 23.49 mm: fins from a_aero.airframe central differences 0.233 (the model has no wing Cn_beta), propeller estimate -0.024 (kp 0.3 per rad on disc area, 4 discs 0.10 m ahead of the CG; kp 0-0.6 gives 0.233-0.185); output mechanism/out/T101_data/latdir_a_18.json",
+   "source": "SRC-A-D272SIMS",
+   "note": "T-123c (audit m3), 2026-12-04, re-pointed to the D-272 run: latdir_a.py 18 m/s, CG 27.76 mm, 1.934 kg: Cn_beta 0.2032 (model 0.2287, propeller -0.0256); spiral root +0.254 1/s (doubling 2.7 s); Dutch roll wn 9.21 rad/s, zeta 0.150 (mechanism/out/D272_sims/latdir_d272.txt, REPORT.md). Before: D-267 (T-109): latdir_a.py 18 m/s, CG 26.87 mm, 1.918 kg: 0.204 (fins 0.230, props -0.025); spiral time to double 2.74 s; dutch roll wn 9.31 rad/s, zeta 0.150 (mechanism/out/T109_data/latdir_t109.txt). AM-077: latdir_a.py 18 m/s, CG 24.16 mm, 1.918 kg: 0.208 (fins 0.233, props -0.025); spiral time to double 2.77 s (mechanism/out/AM077_data/latdir_am077.txt). Before: D-260 (AM-065): sitl/latdir_a.py at 18 m/s, CG 23.49 mm: fins from a_aero.airframe central differences 0.233 (the model has no wing Cn_beta), propeller estimate -0.024 (kp 0.3 per rad on disc area, 4 discs 0.10 m ahead of the CG; kp 0-0.6 gives 0.233-0.185); output mechanism/out/T101_data/latdir_a_18.json",
    "status": "UNVERIFIED"
   },
   "wind_peak": {
-   "value": 0.783,
+   "value": 0.787,
    "unit": "-",
-   "source": "SRC-A-D195SITL",
-   "note": "AM-077: AM077_h60s3 peak 0.783 (1.918 kg). Before: D-258: seven AP8_h* runs (1.881 kg, X2216 hover model): highest instantaneous output 0.761 (seed 3, from 60 deg); was 0.884 at the R5_h* runs (1.455 kg, MN2212, D-195); reported, not a limit"
+   "source": "SRC-A-D272SIMS",
+   "note": "T-123c (audit m3), 2026-12-04: D272_h60s3 peak 0.787 (1.934 kg, CG 27.76 mm; hover_d272_wsum.txt). Before: AM-077: AM077_h60s3 peak 0.783 (1.918 kg). Before: D-258: seven AP8_h* runs (1.881 kg, X2216 hover model): highest instantaneous output 0.761 (seed 3, from 60 deg); was 0.884 at the R5_h* runs (1.455 kg, MN2212, D-195); reported, not a limit"
   },
   "tipover_deg": {
    "value": 31.0,
@@ -1250,10 +1270,10 @@
    "status": "UNVERIFIED"
   },
   "landing_stroke_mm": {
-   "value": 17.55,
+   "value": 19.96,
    "unit": "mm",
-   "source": "SRC-A-AR015",
-   "note": "D-267 (T-109): land_t109.py at 1.918 kg, Fp 37.5 N, zeta 0.05: worst 17.55 mm (as-drawn CG 22.73 mm; 17.36 at the new flying CG 26.87 mm); at zeta 0.02 19.90 mm of 20; all 8 corners PASS (mechanism/out/T109_data/land_t109.txt). AM-077: land_am077.py at 1.918 kg (T097 part table scaled, EST), Fp 37.5 N, zeta 0.05: worst 17.53 mm (as-drawn CG 22.73 mm; 17.44 at the flying CG 24.16 mm); at zeta 0.02 19.91 mm of 20 (mechanism/out/AM077_data/land_am077.txt). Before: AR-016 record run, 1.881 kg EST, rib 25x23, Fp 37.5 N, zeta 0.05: worst stroke 17.2 mm of 20 (n 10.76 g, tilt 2.3 deg). Holds ONLY inside the accepted foam region Fp 37.5-39.0 N AND zeta 0.02-0.05 (D-243); outside it the stroke reaches 20.2-20.6 mm (FAIL, e.g. zeta 0.01) or 30 / 31.5 N bottom the stroke. Foam plateau and zeta unmeasured: TP-3"
+   "source": "SRC-A-D272SIMS",
+   "note": "T-123c (audit M2), 2026-12-04, re-pointed to the D-272 run (land_d272.py, 80 landing runs, 1.934 kg, rib 25x23; mechanism/out/D272_sims/land_d272.txt, REPORT.md): at the FLYING CG 27.76 mm the worst corner of the accepted foam region (Fp 37.5-39.0 N, zeta 0.02-0.05) is Fp 37.5 N / zeta 0.02: stroke 19.96 mm of 20 (margin 0.04 mm, 0.2 %), n 8.96 g, tilt 2.68 deg; the other three corners 17.52 / 19.19 / 16.89 mm. FAIL at the FORWARD pack stop (CG 23.12 mm): Fp 37.5 N / zeta 0.02 gives 20.07 mm > 20 (the forward stop is not a flight configuration, TEST-PLAN-O4B D-272 paragraph; not a claim). Rigid-body model, foam plateau and zeta unmeasured (TP-3), one model run per corner: EST. Records follow. Before: D-267 (T-109): land_t109.py at 1.918 kg, Fp 37.5 N, zeta 0.05: worst 17.55 mm (as-drawn CG 22.73 mm; 17.36 at the new flying CG 26.87 mm); at zeta 0.02 19.90 mm of 20; all 8 corners PASS (mechanism/out/T109_data/land_t109.txt). AM-077: land_am077.py at 1.918 kg (T097 part table scaled, EST), Fp 37.5 N, zeta 0.05: worst 17.53 mm (as-drawn CG 22.73 mm; 17.44 at the flying CG 24.16 mm); at zeta 0.02 19.91 mm of 20 (mechanism/out/AM077_data/land_am077.txt). Before: AR-016 record run, 1.881 kg EST, rib 25x23, Fp 37.5 N, zeta 0.05: worst stroke 17.2 mm of 20 (n 10.76 g, tilt 2.3 deg). Holds ONLY inside the accepted foam region Fp 37.5-39.0 N AND zeta 0.02-0.05 (D-243); outside it the stroke reaches 20.2-20.6 mm (FAIL, e.g. zeta 0.01) or 30 / 31.5 N bottom the stroke. Foam plateau and zeta unmeasured: TP-3"
   },
   "landing_stroke_max_mm": {
    "value": 20.0,
@@ -2071,10 +2091,11 @@
    "status": "UNVERIFIED"
   },
   "start": {
-   "value": "2027-02-08",
+   "value": "2027-02-16",
    "unit": "date",
    "source": "SRC-A-SCHEDPY",
-   "note": "plan start of F01 (SCHEDULE-A.md)"
+   "note": "T-123c (audit M4), 2026-12-04: plan start of F01 = Tue 16 Feb 2027 (15 Feb holiday), the AM-037 plan (SCHEDULE-A.md AM-037 re-plan, timeline row F01 and END row: slack +2 d; T-103, D-248; Jacobs reopening 19 Jan is ASSUMED). Was 2027-02-08, the pre-AM-037 plan (slack 11 d)",
+   "status": "UNVERIFIED"
   },
   "deadline": {
    "value": "2027-04-30",
@@ -2177,16 +2198,22 @@
    "note": "report.json parts checked"
   },
   "assy_steps": {
-   "value": 60,
+   "value": 77,
    "unit": "-",
    "source": "SRC-A-ASSY",
-   "note": "assembly.json steps + assembly_bench.json steps (D-202 bench run)"
+   "note": "T-123c (audit m2), 2026-12-04: DEFINITION = the plan steps, the number the build guide states it follows (BUILD-GUIDE-A.md header, 'the N steps of qp/A/cad/a_assembly_plan.py'; 77): main run + D-202 bench run + spar-plug bench run, including the steps that place no part. Was the count of assembly.json + assembly_bench.json steps (60: it left out the 4 spar-bench steps and the 13 steps that place no part), and the limit was that same count, so a dropped step could not fail it"
   },
   "assy_steps_ok": {
+   "value": 77,
+   "unit": "-",
+   "source": "SRC-A-ASSY",
+   "note": "T-123c (audit m2): rows of cad/out/ASSEMBLY.md (every plan step) whose path is ok with no blocking pair and nothing unsupported; computed from the generated table. Previously the count of assembly.json + assembly_bench.json steps with no blocking pair (60)"
+  },
+  "assy_steps_json": {
    "value": 60,
    "unit": "-",
    "source": "SRC-A-ASSY",
-   "note": "assembly.json steps with no blocking pair at or above the tolerance (count is computed; current a_assembly run per T-099 gates record: 66 steps, 59 with parts plus 7 marker steps, 0 blocked)"
+   "note": "record: the earlier count, assembly.json steps + assembly_bench.json steps (60); not a claim input since T-123c"
   },
   "assy_parts_placed": {
    "value": 134,

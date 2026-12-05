@@ -330,6 +330,24 @@
    "where": "Cn_beta 0.209 /rad at 18 m/s, CG 23.49 mm (fins 0.233, propellers -0.024); spiral +0.245 /s (time to double 2.8 s), Dutch roll 9.40 rad/s, zeta 0.152; output redesign/qp/A/mechanism/out/T101_data/latdir_a_18.json"
   },
   {
+   "id": "SRC-A-D255A1",
+   "type": "source",
+   "title": "D-255 configuration A1 SITL roll / gust run T101TU09_T074 (review-D255.md)",
+   "kind": "file",
+   "url": "redesign/qp/A/mechanism/out/T101_data/sitl_T101TU09_T074/case.fwd.csv",
+   "checked": "2026-11-15",
+   "where": "A1 trim, cruise 18 m/s, RLL2SRV_RMAX 45 / TCONST 0.9, 1.881 kg, CG 23.49 mm: peak roll rate 62.4 deg/s, 60 deg bank change 1.50 s (D-255 definition; 1.81 s command to command); docs/audits/2026-11-24-review-D255.md"
+  },
+  {
+   "id": "SRC-A-D272SIMS",
+   "type": "source",
+   "title": "D-272 SITL / hover / landing round (D272_sims/REPORT.md, AM-110)",
+   "kind": "file",
+   "url": "redesign/qp/A/mechanism/out/D272_sims/REPORT.md",
+   "checked": "2026-11-15",
+   "where": "1.934 kg, flying CG 27.76 mm (forward stop 23.12 mm): transition, hover wind, latdir, 80 landing runs (land_d272.txt)"
+  },
+  {
    "id": "SRC-A-AR015",
    "type": "source",
    "title": "Analysis records AR-015 / AR-016 (SITL transition pitch use, landing foam region)",

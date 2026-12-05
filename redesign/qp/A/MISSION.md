@@ -53,6 +53,8 @@ The go-around is inside the energy budget of s4, not the reserve. Wind (D-184, W
 
 ## 4. Reserve and energy (record at the Tattu 2300 mAh 4S, 34.0 Wh nameplate, V; superseded by the 2,800 mAh pack, T-083, see the status note at the top; D-183b: the pack stays, the CNHL 3000 is dropped)
 
+**[T-123c, 2026-12-04 (audit m4): the table below is the Tattu 2300 record (34.0 Wh, usable 24.5 Wh). Current basis: 2.8 Ah x 14.8 V = 41.4 Wh, usable 29.84 Wh (x 0.90 x 0.80); hover 304.1 W at 1.934 kg over 161.7 s; cruise available 214.9 s against 201.6 s needed (CL-A-CRUISE-AVAIL, `params-A.json`, run_all 2026-12-04).]**
+
 Reserve 20 % of nameplate and worn-pack floor 0.90 (A2). Usable = 34.0 x 0.90 x 0.80 = **24.5 Wh**. Hover power from `prop_a.py` (APC 9x4.5MR PER3 static data x0.93 derate, cant 16 deg, 3 % download, ESC 0.98, x1.10 control margin); transitions and climb scaled from SIZING-A (1.56 and 0.29 Wh at 1.37 kg, as m^1.5 and m `EST`); cruise 161 W x (m/1.37)^0.58 `EST`. Reproduce: `python -I mission_gate_a.py`.
 
 | Mass | Hover W | Hover Wh (180 s incl 40 s go-around) | Transitions | Climb | Cruise W / Wh (204.6 s) | **Total Wh** | Pack margin = usable / total | Max cruise before BATT_LOW |

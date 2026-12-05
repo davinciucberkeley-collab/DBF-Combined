@@ -629,10 +629,10 @@
     "req_f01": "P:sched.latest_safe_f01"
    },
    "outputs": {
-    "slack_days": 11,
-    "f01_slack_days": 10,
-    "f01_to_req_days": 10,
-    "slack_sens_days": -5
+    "slack_days": 2,
+    "f01_slack_days": 2,
+    "f01_to_req_days": 2,
+    "slack_sens_days": -13
    },
    "input_values": {
     "gates": [
@@ -643,7 +643,7 @@
      5,
      3
     ],
-    "start": "2027-02-08",
+    "start": "2027-02-16",
     "deadline": "2027-04-30",
     "repair": 11,
     "redo": 3,
@@ -671,13 +671,13 @@
    "verifies": [
     "A-U2"
    ],
-   "how": "python -I qp/A/schedule_a.py; baseline 4 booked mornings a week, p 0.72, one crash loop; F06 ends 19 Apr. Flyable fraction is EST (RFS wind unmeasured).",
-   "value": 11
+   "how": "python -I qp/A/schedule_a.py; baseline 4 booked mornings a week, p 0.72, one crash loop; AM-037 plan (T-123c, 2026-12-04): F01 starts Tue 16 Feb 2027, F06 ends 28 Apr, slack +2 d (SCHEDULE-A.md AM-037 table; was 8 Feb start, 19 Apr, 11 d). Flyable fraction is EST (RFS wind unmeasured); Jacobs reopening 19 Jan is ASSUMED.",
+   "value": 2
   },
   {
    "id": "CL-A-SCHED-F01",
    "type": "claim",
-   "title": "Latest-safe F01 start minus the planned start (8 Feb)",
+   "title": "Latest-safe F01 start minus the planned start (16 Feb, AM-037)",
    "calc": "CALC-A-SCHED",
    "output": "f01_slack_days",
    "unit": "d",
@@ -688,13 +688,13 @@
    "verifies": [
     "A-D8"
    ],
-   "how": "schedule_a.py latest_start(): 18 Feb on the baseline; re-plan when the main order is not placed by 28 Dec.",
-   "value": 10
+   "how": "schedule_a.py latest_start(): 18 Feb on the baseline (planned start 16 Feb, AM-037, T-123c 2026-12-04); re-plan when the main order is not placed by 28 Dec.",
+   "value": 2
   },
   {
    "id": "CL-A-SCHED-F01-DATE",
    "type": "claim",
-   "title": "Days from the planned F01 start to the 2027-02-18 trigger",
+   "title": "Days from the planned F01 start (16 Feb) to the 2027-02-18 trigger",
    "calc": "CALC-A-SCHED",
    "output": "f01_to_req_days",
    "unit": "d",
@@ -705,8 +705,8 @@
    "verifies": [
     "A-D8"
    ],
-   "how": "First tethered hover 8-13 Feb; trigger 2027-02-18 (BOARD QP-3 R4).",
-   "value": 10
+   "how": "First tethered hover 16-21 Feb (AM-037 plan; was 8-13 Feb); trigger 2027-02-18 (BOARD QP-3 R4).",
+   "value": 2
   },
   {
    "id": "CL-A-SCHED-SENS",
@@ -716,8 +716,8 @@
    "output": "slack_sens_days",
    "unit": "d",
    "how": "schedule_a.py with p 0.60.",
-   "note": "Sensitivity, no limit stated: SCHEDULE-A.md lists p 0.60 as a sensitivity; it ends 5 days after the deadline with 4 booked mornings and one crash loop (5 booked mornings: +12 d).",
-   "value": -5
+   "note": "Sensitivity, no limit stated: SCHEDULE-A.md lists p 0.60 as a sensitivity; it ends 13 days after the deadline from the AM-037 start (16 Feb) with 4 booked mornings and one crash loop (T-123c, 2026-12-04; was 5 days from the superseded 8 Feb start).",
+   "value": -13
   },
   {
    "id": "CALC-A-BOX",
@@ -925,24 +925,24 @@
   {
    "id": "CALC-A-ASSY-STEPS-READ",
    "type": "calculation",
-   "title": "Stored result: Build steps that pass the assembly sweep",
+   "title": "Stored result: Plan steps (all 77 of a_assembly_plan.py, main + bench + spar-plug runs) that pass the assembly sweep",
    "script": "redesign/qp/A/proofs/claims_a3_program.py",
    "function": "read_value",
-   "equation": "steps with no blocking pair in cad/out/assembly.json; read, not re-run",
+   "equation": "rows of cad/out/ASSEMBLY.md with path ok, no blocking pair, nothing unsupported, against the plan step count stated in BUILD-GUIDE-A.md; read, not re-run",
    "inputs": {
     "v": "P:cad3d.assy_steps_ok"
    },
    "outputs": {
-    "v": 60
+    "v": 77
    },
    "input_values": {
-    "v": 60
+    "v": 77
    }
   },
   {
    "id": "CL-A-ASSY-STEPS",
    "type": "claim",
-   "title": "Build steps that pass the assembly sweep",
+   "title": "Plan steps (all 77 of a_assembly_plan.py, main + bench + spar-plug runs) that pass the assembly sweep",
    "calc": "CALC-A-ASSY-STEPS-READ",
    "output": "v",
    "unit": "-",
@@ -953,8 +953,8 @@
    "verifies": [
     "A-U4"
    ],
-   "how": "python -I qp/A/cad/a_assembly.py: 0 blocked, 0 unsupported, no wire laid before its ends (T-099 gates record 2026-11-23: 66 steps, 59 with parts plus 7 marker steps).",
-   "value": 60
+   "how": "python -I qp/A/cad/a_assembly.py: 0 blocked, 0 unsupported, no wire laid before its ends. Definition (T-123c, audit m2): every plan step, including the steps that place no part, counted from cad/out/ASSEMBLY.md; the limit is the step count the build guide states (77), so a step dropped from the sweep fails the claim. Was 60 against 60 (T-099 gates record: 66 steps).",
+   "value": 77
   },
   {
    "id": "CALC-A-ASSY-PARTS-READ",

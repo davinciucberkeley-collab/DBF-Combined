@@ -2,7 +2,7 @@
 window.VIEWER_DATA = {
  "schema": "dbf-viewer/1",
  "dataset": "concept-a",
- "generated": "2026-12-03 20:56 UTC",
+ "generated": "2026-12-05 07:09 UTC",
  "sources": {
   "glb": "redesign/.refresh_work/glb",
   "interfaces": "redesign/.refresh_work/merge/interfaces.json",
@@ -6695,7 +6695,7 @@ window.VIEWER_DATA = {
     "resolved": 201.57756293265368
    },
    "status": "UNVERIFIED",
-   "how": "D-273 (AM-102 / AM-105): hover budget re-derived from the A.param QLAND descent (161.7 s, was 180 s). Then TP-1 bench derate (the model uses 0.93 EST), then a logged full-mission flight (FC current sensor, D-262): cruise to BATT_LOW >= 201.6 s on the 300 m reference lap (the flown 150 m course needs about 143 s); BATT_LOW at 790 mAh left of 2800; MISSION.md s4 energy table; power constants are EST (eta_p 0.26 x 0.76).",
+   "how": "D-273 (AM-102 / AM-105): hover budget re-derived from the A.param QLAND descent (161.7 s, was 180 s). Then TP-1 bench derate (the model uses 0.93 EST), then a logged full-mission flight (FC current sensor, D-262): cruise to BATT_LOW >= 201.6 s on the 300 m reference lap (the flown 150 m course needs about 143 s); BATT_LOW at 790 mAh left of 2800; MISSION.md s4 (energy table there is the Tattu 2300 record; current basis 41.4 Wh, usable 29.84 Wh, 2026-12-04 note); power constants are EST (eta_p 0.26 x 0.76).",
    "margin": 0.06598637362448612,
    "parts": [
     "PWR-001",
@@ -6730,7 +6730,7 @@ window.VIEWER_DATA = {
     "resolved": 18.0
    },
    "status": "UNVERIFIED",
-   "how": "FAIL on the estimate (AM-011: physics checks apply at the predicted mass). Gated by TP-11 (TEST-PLAN-O4B): the measured stall (T-A-FIRST-CRUISE) must give CLmax >= 0.81 at this mass; D-255: cruise raised to 18 m/s for the elevon trim (T-101), so 17.74 m/s now passes with 0.26 m/s (1.4 %) on CLmax 0.75 EST; the measured stall (TP-11, CLmax >= 0.81 at this mass for a 17 m/s basis) still decides it (A-P6).",
+   "how": "PASSES on the estimate (T-123c, audit M8, 2026-12-04; the old text began \"FAIL on the estimate\"): 1.3 Vs 17.99 m/s at the predicted 1.934 kg against the 18 m/s cruise (D-255), margin 0.006 m/s (0.03 %), CLmax 0.75 EST. Gated by TP-11 (TEST-PLAN-O4B): the measured stall (T-A-FIRST-CRUISE) must give CLmax >= 0.75 at this mass to keep 1.3 Vs <= 18 m/s (an independent VLM estimate is 0.96-1.02, D-266); cruise was raised from 17 to 18 m/s for the elevon trim (T-101), not as a stall re-derivation (A-P6).",
    "margin": 0.0003052841335505639,
    "parts": [
     "WNG-001"
@@ -6761,7 +6761,7 @@ window.VIEWER_DATA = {
   {
    "id": "CL-A-WIND-LEAN",
    "title": "Belly-on hover lean at 5 m/s (SITL max)",
-   "value": 28.2,
+   "value": 28.1,
    "unit": "deg",
    "limit": {
     "op": "<=",
@@ -6770,7 +6770,7 @@ window.VIEWER_DATA = {
    },
    "status": "CHECKED",
    "how": "Tethered hover with the wing edge into the wind (M9); the heading rule keeps the belly out of the wind above 3 m/s.",
-   "margin": 0.29500000000000004,
+   "margin": 0.2975,
    "parts": [
     "WNG-001"
    ]
@@ -6817,8 +6817,8 @@ window.VIEWER_DATA = {
   },
   {
    "id": "CL-A-CNBETA",
-   "title": "Directional stability Cn_beta in cruise (18 m/s, flying CG 26.87 mm; fins + wing + propeller estimate)",
-   "value": 0.204,
+   "title": "Directional stability Cn_beta in cruise (18 m/s, flying CG 27.76 mm, 1.934 kg, D-272; fins + wing + propeller estimate)",
+   "value": 0.203,
    "unit": "1/rad",
    "limit": {
     "op": ">=",
@@ -6827,7 +6827,7 @@ window.VIEWER_DATA = {
    },
    "status": "UNVERIFIED",
    "how": "First cruise sorties: rudderless sideslip is not commanded on a flying wing; read the yaw response to the TP-19 roll doublets (Dutch roll period about 0.67 s, damping 0.15 EST) from the IMU log.",
-   "margin": 5.8,
+   "margin": 5.7666666666666675,
    "parts": [
     "FIN-001-R",
     "FIN-001-L",
@@ -6858,17 +6858,17 @@ window.VIEWER_DATA = {
   },
   {
    "id": "CL-A-ROLL-141",
-   "title": "Peak roll rate in SITL at cruise speed, 1.455 kg (D-195 target mass)",
-   "value": 106.9,
+   "title": "Peak roll rate in SITL at cruise speed, D-255 configuration A1 (RLL2SRV_RMAX 45, 1.881 kg, EST; D-195 106.9 deg/s at 1.455 kg kept as a record)",
+   "value": 62.4,
    "unit": "deg/s",
    "limit": {
     "op": ">=",
     "ref": "P:req.roll_min_degs",
     "resolved": 44.8
    },
-   "status": "CHECKED",
-   "how": "Measure the roll rate on the first cruise (M8 extended); the surface is at its 20 deg stop at the peak, +3-5 % is smaller than the EST aero error.",
-   "margin": 1.3861607142857146,
+   "status": "UNVERIFIED",
+   "how": "T-123c (audit M3, 2026-12-04): re-pointed from the D-195 run (R5_rt65, 106.9 deg/s at 1.455 kg, RLL2SRV_RMAX 150, kept as a record in P:sim.roll_141_degs) to the D-255 A1 evidence: 62.4 deg/s peak after the gust start, 1.881 kg, CG 23.49 mm, RLL2SRV_RMAX 45 (the flight file value). Not re-run at 1.934 kg / CG 27.76 mm (needs a sim round). Measure the roll rate on the first cruise (T-A-FIRST-CRUISE).",
+   "margin": 0.3928571428571429,
    "parts": [
     "WNG-006-R",
     "WNG-006-L"
@@ -6876,17 +6876,17 @@ window.VIEWER_DATA = {
   },
   {
    "id": "CL-A-ROLL-GATE",
-   "title": "Peak roll rate in SITL at cruise speed, 1.47 kg (the gate)",
-   "value": 106.4,
-   "unit": "deg/s",
+   "title": "Category B: time for a 60 deg bank change in SITL at cruise speed, D-255 configuration A1 (D-255 definition, 1.881 kg, EST; D-195 106.4 deg/s at 1.47 kg kept as a record)",
+   "value": 1.5,
+   "unit": "s",
    "limit": {
-    "op": ">=",
-    "ref": "P:req.roll_min_degs",
-    "resolved": 44.8
+    "op": "<=",
+    "ref": "P:req.roll_change_max_s",
+    "resolved": 1.7
    },
-   "status": "CHECKED",
-   "how": "Measure the roll rate on the first cruise (T-A-FIRST-CRUISE).",
-   "margin": 1.3750000000000002,
+   "status": "UNVERIFIED",
+   "how": "T-123c (audit M3, 2026-12-04): re-pointed from the D-195 gate run (R5_rt65g, 106.4 deg/s at 1.47 kg, RMAX 150, kept in P:sim.roll_150_degs) to the D-255 A1 bank-change time, 1.50 s against the 1.7 s Category B line (60 deg change measured from the bank at the commanded reversal, the D-255 definition). Command to command the same run gives 1.81 s, above 1.7 s (review-D255.md): stated here, so the pass rests on the D-255 definition. EST, one sample, not re-run at 1.934 kg. Measure on the first cruise (T-A-FIRST-CRUISE).",
+   "margin": 0.11764705882352938,
    "parts": [
     "WNG-006-R",
     "WNG-006-L"
@@ -6903,7 +6903,7 @@ window.VIEWER_DATA = {
     "resolved": 0.6
    },
    "status": "UNVERIFIED",
-   "how": "D-272 (T-115) re-run of D-267 (T-109): at NP 47 mm EST the pack flies at its 29 mm aft stop (flying CG 28.15 mm, 1.935 kg; T-109 26.87 mm: 0.58) with A.param PTCH2SRV_RMAX_UP 26, PTCH2SRV_TCONST 0.8, PTCH2SRV_RLL 0.6 and Q_TAILSIT_RAT_FW 10; worst transition 0.54 (T074 x3, Z5 x2), cruise gust RQ4 0 s at the 20 deg stop. Margin 0.06 is about two SITL repeat-scatter bands (about 0.03) and the NP is an estimate (band 44-51): TP-11 measures the trim gradient on the first cruise and the D-267 NP plan sets ballast or a flight restriction if the NP is aft of 47. First transition flight logs the elevon commands.",
+   "how": "D-272 (T-115) re-run of D-267 (T-109): at NP 47 mm EST the pack flies at its 29 mm aft stop (flying CG 27.76 mm, 1.934 kg per CL-A-CG-TRIM-AFT / CL-A-MASS-PRED, the D272_sims run; the T-115 note said 28.15 mm / 1.935 kg, corrected 2026-12-04, T-123c; T-109 26.87 mm: 0.58) with A.param PTCH2SRV_RMAX_UP 26, PTCH2SRV_TCONST 0.8, PTCH2SRV_RLL 0.6 and Q_TAILSIT_RAT_FW 10; worst transition 0.54 (T074 x3, Z5 x2), cruise gust RQ4 0 s at the 20 deg stop. Margin 0.06 is about two SITL repeat-scatter bands (about 0.03) and the NP is an estimate (band 44-51): TP-11 measures the trim gradient on the first cruise and the D-267 NP plan sets ballast or a flight restriction if the NP is aft of 47. First transition flight logs the elevon commands.",
    "margin": 0.09999999999999991,
    "parts": [
     "WNG-006-R",
@@ -7380,7 +7380,7 @@ window.VIEWER_DATA = {
   {
    "id": "CL-A-LANDING-STROKE",
    "title": "Landing crush stroke at 1.2 m/s on the fin-tip feet",
-   "value": 17.55,
+   "value": 19.96,
    "unit": "mm",
    "limit": {
     "op": "<=",
@@ -7388,8 +7388,8 @@ window.VIEWER_DATA = {
     "resolved": 20.0
    },
    "status": "CHECKED",
-   "how": "TP-3 drop test of the feet at 1.2 m/s on the built aircraft, with the foam plateau and damping measured; 20 mm available. PASS (17.2 mm) holds only inside the accepted foam region Fp 37.5-39.0 N and zeta 0.02-0.05 (AR-016, D-243); outside it the stroke bottoms (20.2-20.6 mm, FAIL).",
-   "margin": 0.12249999999999997,
+   "how": "TP-3 drop test of the feet at 1.2 m/s on the built aircraft, with the foam plateau and damping measured; 20 mm available. T-123c (audit M2, 2026-12-04): value is now the worst corner of the accepted foam region (Fp 37.5-39.0 N, zeta 0.02-0.05) at the flying CG 27.76 mm and 1.934 kg, from the D-272 run: 19.96 mm (Fp 37.5 N, zeta 0.02), margin 0.04 mm (0.2 %); the favourable corner (zeta 0.05) is 17.52 mm. FAIL at the forward pack stop (CG 23.12 mm): 20.07 mm, which is why the forward stop is not a flight configuration. Outside the region the stroke bottoms (20.2-20.6 mm, FAIL). Foam plateau and zeta unmeasured (TP-3): EST.",
+   "margin": 0.0019999999999999575,
    "parts": [
     "GER-001-UR",
     "GER-001-UL",

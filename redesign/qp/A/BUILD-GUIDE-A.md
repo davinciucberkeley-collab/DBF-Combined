@@ -39,7 +39,7 @@ Status `PROPOSED`, nothing built yet. Written for a team of four students at Jac
 
 **Tools to have on the bench** (BOM G02 lists 0.1 g scale, caliper, IR thermometer, load cell; the rest is `EST`, not in BOM-A): 0.1 g scale (G02), caliper (G02), 1 m steel rule, tube cutter or fine saw, sandpaper, hex keys 1.5 / 2 mm, small screwdrivers, pliers, Z-bend pliers, tweezers, servo tester, multimeter (Jacobs EL), heat gun (Jacobs EL), mixing cups, gloves, IPA, masking and packing tape, 48 mm tape.
 
-**Consumables from BOM-A:** foam, tape, glue R01; CF tubes R02 (16x14), R08 (12x10 x 3), R09 (14x12), R10 (8x6); PETG R03; epoxy (local) and fasteners, hinge tape R05; thin and gap-filling CA R07; threadlocker W06; heat-shrink W05; 18 AWG ETFE wire W07; XT90 pigtails W10; 12 AWG wire W11; silicone sheet W09; lead sheet R11; silicone fluid R12; silicone cord and O-rings R13.
+**Consumables from BOM-A:** foam, tape, glue R01; CF tubes R02 (16x14 x 1), R08 (12x10 x 2: spar and doublers), R16 (10x8 x 2: arms), R15 (25x23 x 1: fin ribs), R10 (8x6 x 1: struts); PETG R03; epoxy (local) and fasteners, hinge tape R05; thin and gap-filling CA R07; threadlocker W06; heat-shrink W05; 18 AWG ETFE wire W07; XT90 pigtails W10; 12 AWG wire W11; silicone sheet W09; lead sheet R11; silicone fluid R12; silicone cord and O-rings R13.
 
 **Safety, for the whole build:**
 
@@ -58,12 +58,12 @@ Status `PROPOSED`, nothing built yet. Written for a team of four students at Jac
 | Part | Tube | Length (mm) | Qty | Step | CAD mass (g) | Source |
 |---|---|---|---|---|---|---|
 | Spar `WNG-002` | 12x10 CF (R08, tube 1) | 900 | 1 | A2 | 49.8 | `common.py` `B` |
-| Arm tubes `CGE-002-A/B` | 12x10 CF (R08, tubes 2 and 3) | 552.5 | 2 | B0a | 25.0 each | `wing.py` `2 x R_M` (D-202) |
+| Arm tubes `CGE-002-A/B` | 10x8 CF (R16, tubes 1 and 2) | 552.5 | 2 | B0a | 25.0 each | `wing.py` `2 x R_M` (D-202) |
 | Bridge `CGE-004` | 16x14 CF (R02, offcut after the two fin tubes; D-206) | 115 | 1 | B0a | 8.6 | `wing.py` `BR_X1 - BR_X0` |
-| Doublers `CGE-009-*` | 14x12 CF (R09) | 36 | 4 | B0a | 1.7 each | `wing.py` `DBL_S0`, `DBL_S1` (D-202) |
-| Pins `CGE-010-*` | 3 mm CF rod (R14, price not found) | 15-16 / 29 | 4 + 1 | B0a | 0.14-0.42 | `wing.py` `PIN_L`, `PINC_X0` (D-202) |
-| V struts `CGE-005-*` | 6x4.5 CF (R10) | 286.2 | 2 | B0 | 10.2 each (CAD part value, EST) | `wing.py` `STRUT_S`, `STRUT_E` |
-| Fin ribs `FIN-002-*` | 14x12 CF (R09) | 215.5 | 2 | C1 | 26.0 each (from the drawn 215.5 mm, D-200) | `wing.py` `RIB_X1 - RIB_X0` |
+| Doublers `CGE-009-*` | 12x10 CF (R08, second tube) | 36 | 4 | B0a | 1.7 each | `wing.py` `DBL_S0`, `DBL_S1` (D-202) |
+| Pins `CGE-010-*` | 3 mm CF rod (R14, price not found) | 12.5-13.0 / 37.5 | 4 + 1 | B0a | 0.14-0.42 | `wing.py` `PIN_L`, `PINC_X0` (D-202) |
+| V struts `CGE-005-*` | 8x6 CF (R10) | 290.0 | 2 | B0 | 10.2 each (CAD part value, EST) | `wing.py` `STRUT_S`, `STRUT_E` |
+| Fin ribs `FIN-002-*` | 25x23 CF (R15) | 215.5 | 2 | C1 | 26.0 each (from the drawn 215.5 mm, D-200) | `wing.py` `RIB_X1 - RIB_X0` |
 | Fin tubes `FIN-001-*` | 16x14 CF (R02) | 387.4 | 2 | C6 | 29.2 each | `common.py` `2 x FIN_H` (T-084) |
 
 Cut square: tape round the cut line, cut through the tape, sand the end flat. Wear a mask or cut wet.
@@ -186,19 +186,19 @@ Film clip: `assets/animation/build/a-stage-02.mp4` (Explorer, "How it's built", 
 
 **You need:**
 
-- 2 x 10x8 tubes of BOM R16 for the arm tubes (T-115 / D-272; one per 1 m tube; the bridge comes from the 16x14 fin-tube offcut, D-206); 2 x 8x6 struts (CF tube 8x6, T-077 p7 / D-225 resize; BOM line, availability and price -: R10 6x4.5 no longer fits); 12x10 tube (R08, second tube: offcut after the spar) for the 4 doublers and 3 mm carbon rod (R14, price not found) for the 5 pins
+- 2 x 10x8 tubes of BOM R16 for the arm tubes (T-115 / D-272; one per 1 m tube; the bridge comes from the 16x14 fin-tube offcut, D-206); 2 x 8x6 struts (CF tube 8x6, T-077 p7 / D-225 resize; BOM R10, $8.50 each, RMRC; the 6x4.5 tube no longer fits); 12x10 tube (R08, second tube: offcut after the spar) for the 4 doublers and 3 mm carbon rod (R14, price not found) for the 5 pins
 
 **Tools:** tube cutter or hacksaw, sanding block, caliper, steel rule.
 
 **Make it:**
 
-- Arm tubes A and B: cut 2 x 552.4 mm (CAD `2 x R_M`; each runs motor cup to motor cup through the hub; 19.4 g each, CALC, 10x8). Bridge: cut 114.5 mm (CAD `BR_X1 - BR_X0` = 51.5 - (-63.0) mm, 8.6 g); sand a 0.8 mm x 45 deg chamfer on the outside of the end that goes into the hub, so it seats on the cone in the bore floor (D-207, hub FEA run d209).
-- Doublers: cut 4 x 36 mm from the 12x10 tube (R08 second tube; 1.7 g each, T-115). Pins: cut 4 x 15-16 mm and 1 x 29 mm from the 3 mm rod (0.17-0.33 g). Struts: cut 2 x 291.2 mm (CAD).
+- Arm tubes A and B: cut 2 x 552.4 mm (CAD `2 x R_M`; each runs motor cup to motor cup through the hub; 25.0 g each, CALC, 10x8). Bridge: cut 114.5 mm (CAD `BR_X1 - BR_X0` = 51.5 - (-63.0) mm, 8.6 g); sand a 0.8 mm x 45 deg chamfer on the outside of the end that goes into the hub, so it seats on the cone in the bore floor (D-207, hub FEA run d209).
+- Doublers: cut 4 x 36 mm from the 12x10 tube (R08 second tube; 1.7 g each, T-115). Pins: cut 4 x 12.5-13.0 mm and 1 x 37.5 mm from the 3 mm rod (0.14-0.42 g). Struts: cut 2 x 290.0 mm (CAD `STRUT_S` to `STRUT_E`).
 - Sand all cut ends wet or with a vacuum (carbon dust). Check each end with a square.
 
 **Checkpoint (do not go on until it passes):**
 
-- [ ] Weigh the two arm tubes: 38.8 g (CALC from 1.6 g/cm3, EST; 12x10 was 61.2 g).
+- [ ] Weigh the two arm tubes: 50.0 g (CALC from 1.6 g/cm3, EST; 12x10 was 61.2 g).
 - [ ] Slide a doubler over a scrap piece of arm tube: it must slide by hand (bore 10.2 mm drawn, the 12x10 stock ID is 10.0 nominal so ream or sand to fit; measure on arrival, EST).
 
 **Safety:**
@@ -249,7 +249,7 @@ Mass placed by this step 43.3 g; running total of placed parts 266.6 g (CAD; the
 
 | CAD id | Part | Made / bought | BOM line | CAD mass (g) |
 |---|---|---|---|---|
-| `CGE-002-B` x1 | Arm tube B 10x8 x 0.5525 m, ONE continuous tube from motor cup to motor cup through the hub | made | R08 RMRC | 25.0 |
+| `CGE-002-B` x1 | Arm tube B 10x8 x 0.5525 m, ONE continuous tube from motor cup to motor cup through the hub | made | R16 RMRC | 25.0 |
 
 Mass placed by this step 25.0 g; running total of placed parts 291.6 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
 
@@ -307,7 +307,7 @@ Mass placed by this step 0.3 g; running total of placed parts 291.9 g (CAD; the 
 
 | CAD id | Part | Made / bought | BOM line | CAD mass (g) |
 |---|---|---|---|---|
-| `CGE-002-A` x1 | Arm tube A 10x8 x 0.5525 m, ONE continuous tube from motor cup to motor cup through the hub | made | R08 RMRC | 25.0 |
+| `CGE-002-A` x1 | Arm tube A 10x8 x 0.5525 m, ONE continuous tube from motor cup to motor cup through the hub | made | R16 RMRC | 25.0 |
 
 Mass placed by this step 25.0 g; running total of placed parts 316.9 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
 
@@ -328,7 +328,7 @@ Mass placed by this step 25.0 g; running total of placed parts 316.9 g (CAD; the
 
 *Step 7 of 77. Plan caption: The crossing pin and the two tube A pins*
 
-**Do this:** Push the 29 mm crossing pin and the two tube A pins (UR, LL) in along x from the nose side.
+**Do this:** Push the 37.5 mm crossing pin and the two tube A pins (UR, LL) in along x from the nose side.
 
 **Time (EST):** 25 min hands-on.
 
@@ -344,7 +344,7 @@ Mass placed by this step 0.7 g; running total of placed parts 317.6 g (CAD; the 
 
 **Fit it:**
 
-- The crossing pin (y = z = 0) goes through tube A, the block and tube B; it is flush with the front of the sleeve and ends in the aft sleeve wall. The UR and LL pins are 16 mm, flush with the front of the sleeve. Coat, push in, wipe.
+- The crossing pin (y = z = 0) goes through tube A, the block and tube B; it is flush with the front of the sleeve and ends in the aft sleeve wall. The UR and LL pins are 13 mm, flush with the front of the sleeve. Coat, push in, wipe.
 - Motion (CAD, checked by `a_assembly.py`): along (1, 0, 0) for 40 mm.
 
 **Secured by** (CAD interface edges, `cad/secure_a.py`): epoxy: Arm tube A 10x8 x 0.5525 m, Arm tube B 10x8 x 0.5525 m, Hub.
@@ -787,8 +787,8 @@ Mass placed by this step 10.2 g; running total of placed parts 399.8 g (CAD; the
 | `CGE-001` x1 | Hub | made | T1 Zoro | 43.3 |
 | `CGE-004` x1 | Bridge 16x14 | made | R02 RMRC | 8.6 |
 | `CGE-006` x1 | Centre node | made | T11 Zoro | 36.3 |
-| `CGE-002-A` x1 | Arm tube A 10x8 x 0.5525 m, ONE continuous tube from motor cup to motor cup through the hub | made | R08 RMRC | 25.0 |
-| `CGE-002-B` x1 | Arm tube B 10x8 x 0.5525 m, ONE continuous tube from motor cup to motor cup through the hub | made | R08 RMRC | 25.0 |
+| `CGE-002-A` x1 | Arm tube A 10x8 x 0.5525 m, ONE continuous tube from motor cup to motor cup through the hub | made | R16 RMRC | 25.0 |
+| `CGE-002-B` x1 | Arm tube B 10x8 x 0.5525 m, ONE continuous tube from motor cup to motor cup through the hub | made | R16 RMRC | 25.0 |
 | `CGE-003` x4 | Motor cup | made | R03 Amazon | 46.3 |
 | `CGE-009` x4 | Doubler 12x10 x 36 mm bonded over the arm tube at s 11..47 mm 15 mm past the sleeve end, outer 5 mm tapered | made | R08 RMRC | 6.8 |
 | `CGE-010` x5 | Pin 3 mm carbon rod x 13 mm | made | R14 RMRC | 1.0 |
@@ -824,7 +824,7 @@ Mass placed by this step 596.5 g; running total of placed parts 996.2 g (CAD; th
 **Checkpoint (do not go on until it passes):**
 
 - [ ] Prop direction check: motor direction is set in the ESC; with props OFF spin each motor once the ESC is soldered (E6) and swap two phase leads if it is wrong (EST).
-- [ ] Weigh the cage unit (CAD sums, D-202): hub 19.0 + 2 arm tubes 61.2 + 4 doublers 5.6 + 5 pins 1.0 + 4 cups 17.2 + bridge 6.3 + 2 struts 13.0 + 2 clamps 3.0 + saddle 2.0 = 128.3 g without motors and props; T-083: motors 270.0 + X-mounts with bolts 36.8 + props 44.2 + adapters 14.4 + M5 nyloc 5.6 add 371.0 g (motor and prop lines from the CAD part table; the frame figure above predates parts 3-8: weigh against cad_mass). Accept +-10 % (EST).
+- [ ] Weigh the cage unit (CAD sums, D-202): hub 43.3 + 2 arm tubes 50.0 + 4 doublers 6.8 + 5 pins 1.0 + 4 cups 46.3 + bridge 8.6 + 2 struts 20.4 + 2 clamps 12.7 + centre node 36.3 = 225.4 g without motors and props; T-083: motors 270.0 + X-mounts with bolts 36.8 + props 44.2 + adapters 14.4 + M5 nyloc 5.6 add 371.0 g (motor and prop lines from the CAD part table; the frame figure above predates parts 3-8: weigh against cad_mass). Accept +-10 % (EST).
 - [ ] Spin each prop by hand: no rub on the arm or the wing.
 
 **Safety:**
@@ -850,7 +850,7 @@ Mass placed by this step 49.8 g; running total of placed parts 1046.0 g (CAD; th
 
 **You need:**
 
-- 1 x 12x10 CF tube, 1 m (BOM R08, 3 tubes in all); masking tape; steel rule
+- 1 x 12x10 CF tube, 1 m (BOM R08, 2 tubes in all); masking tape; steel rule
 
 **Tools:** tube cutter or saw, sandpaper, steel rule, fine marker, masking tape.
 
@@ -1243,7 +1243,7 @@ Mass placed by this step 13.3 g; running total of placed parts 1130.0 g (CAD; th
 
 **Make it:**
 
-- Print CGE-008: one part, 76 x 112 mm plate (x -57 to +19.2 mm, D-267), 1.5 mm floor with ribs, integral lips at the trim ends: the pack can be placed 6 mm forward to 29 mm aft of nominal (CAD `TRIM_FWD`, `TRIM`); floor basis EST (D-194).
+- Print CGE-008: one part, 76 x 112 mm plate (x -57 to +19.2 mm, D-267), 1.5 mm floor with ribs, integral lips at the trim ends: the pack can be placed 0 mm forward (D-272 moved the nominal pack 8 mm forward, CHANGE-LOG D-272; `TRIM_FWD`) to 29 mm aft of nominal (CAD `TRIM_FWD`, `TRIM`); floor basis EST (D-194).
 
 **Fit it:**
 
@@ -1318,13 +1318,13 @@ Film clip: `assets/animation/build/a-stage-04.mp4` (Explorer, "How it's built", 
 
 | CAD id | Part | Made / bought | BOM line | CAD mass (g) |
 |---|---|---|---|---|
-| `FIN-002` x2 | Fin rib tube 14x12 | made | R15 Carbonwebshop | 52.0 |
+| `FIN-002` x2 | Fin rib tube 25x23 | made | R15 Carbonwebshop | 52.0 |
 
 Mass placed by this step 52.0 g; running total of placed parts 1187.0 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
 
 **You need:**
 
-- 1 x 25x23 CF tube, 1 m (proposed BOM line R15, T077p8_data/BOM-P8.csv); cotton flock (T12) + epoxy (T4); 1080 glass tape (T3) for the straps
+- 1 x 25x23 CF tube, 1 m (BOM line R15); cotton flock (T12) + epoxy (T4); 1080 glass tape (T3) for the straps
 
 **Tools:** tube cutter, sandpaper, epoxy, calipers.
 
@@ -1379,7 +1379,7 @@ Mass placed by this step 1.2 g; running total of placed parts 1188.2 g (CAD; the
 - Lower each blister onto the upper skin from above, over the rib; bond with foam-safe CA (CAD edge: CA). T-077 p8: the 25 mm rib also stands 0.9-4 mm proud of the LOWER skin: step C1b.
 - Motion (CAD, checked by `a_assembly.py`): along (0, 0, -1) for 15 mm.
 
-**Secured by** (CAD interface edges, `cad/secure_a.py`): foam-safe CA: Fin rib tube 14x12, Wing core  |  cure: CA: minutes; epoxy: 24 h.
+**Secured by** (CAD interface edges, `cad/secure_a.py`): foam-safe CA: Fin rib tube 25x23, Wing core  |  cure: CA: minutes; epoxy: 24 h.
 
 **Checkpoint (do not go on until it passes):**
 
@@ -1416,7 +1416,7 @@ Mass placed by this step 0.8 g; running total of placed parts 1189.0 g (CAD; the
 - Raise each blister onto the lower skin from below, under the rib and strap; bond with foam-safe CA.
 - Motion (CAD, checked by `a_assembly.py`): along (0, 0, 1) for 15 mm.
 
-**Secured by** (CAD interface edges, `cad/secure_a.py`): foam-safe CA: Fin rib tube 14x12, Wing core  |  cure: CA: minutes.
+**Secured by** (CAD interface edges, `cad/secure_a.py`): foam-safe CA: Fin rib tube 25x23, Wing core  |  cure: CA: minutes.
 
 **Checkpoint (do not go on until it passes):**
 
@@ -1608,7 +1608,7 @@ Mass placed by this step 9.0 g; running total of placed parts 1258.6 g (CAD; the
 - Slide the right fairing on from outboard (40 mm); it sits in the tube slot and round the rib. Bond with foam-safe CA.
 - Motion (CAD, checked by `a_assembly.py`): along (0, -1, 0) for 40 mm.
 
-**Secured by** (CAD interface edges, `cad/secure_a.py`): foam-safe CA: Fin rib tube 14x12.
+**Secured by** (CAD interface edges, `cad/secure_a.py`): foam-safe CA: Fin rib tube 25x23.
 
 **Checkpoint (do not go on until it passes):**
 
@@ -1641,7 +1641,7 @@ Mass placed by this step 9.0 g; running total of placed parts 1267.7 g (CAD; the
 - Slide the left fairing on from outboard (40 mm); bond with foam-safe CA.
 - Motion (CAD, checked by `a_assembly.py`): along (0, 1, 0) for 40 mm.
 
-**Secured by** (CAD interface edges, `cad/secure_a.py`): foam-safe CA: Fin rib tube 14x12.
+**Secured by** (CAD interface edges, `cad/secure_a.py`): foam-safe CA: Fin rib tube 25x23.
 
 **Checkpoint (do not go on until it passes):**
 
@@ -1679,7 +1679,7 @@ Mass placed by this step 24.1 g; running total of placed parts 1291.7 g (CAD; th
 - Abrade the plug OD and the ring bore (Scotch-Brite), wipe with acetone. Epoxy on the plug; push the fitting into the rib end from aft (60 mm path) until the rib end sits on the end plate; ring bore vertical, ring on the fin plane.
 - Motion (CAD, checked by `a_assembly.py`): along (-1, 0, 0) for 60 mm.
 
-**Secured by** (CAD interface edges, `cad/secure_a.py`): epoxy: Fin rib tube 14x12  |  cure: 24 h epoxy cure.
+**Secured by** (CAD interface edges, `cad/secure_a.py`): epoxy: Fin rib tube 25x23  |  cure: 24 h epoxy cure.
 
 **Checkpoint (do not go on until it passes):**
 
@@ -2531,7 +2531,7 @@ Mass placed by this step 273.4 g; running total of placed parts 1778.4 g (CAD; t
 
 **Fit it:**
 
-- Lay the pack on the anti-slip pad, between the tray lips (30 mm from above). The strap (E5) holds it. Fore-aft trim (6 mm forward to 29 mm aft; the flying position is the 29 mm aft stop, D-267) is set later at the CG check.
+- Lay the pack on the anti-slip pad, between the tray lips (30 mm from above). The strap (E5) holds it. Fore-aft trim (0 mm forward (D-272 moved the nominal pack 8 mm forward, CHANGE-LOG D-272; `TRIM_FWD`) to 29 mm aft; the flying position is the 29 mm aft stop, D-267) is set later at the CG check.
 - Motion (CAD, checked by `a_assembly.py`): along (0, 0, -1) for 30 mm.
 
 **Checkpoint (do not go on until it passes):**
@@ -2716,8 +2716,8 @@ Mass placed by this step 14.6 g; running total of placed parts 1807.2 g (CAD; th
 
 ## 14. After the last step
 
-1. **Weigh-in.** Weigh the aircraft with the pack. The gate is **1.47 kg** (`MASS-GATE.md` s8, D-190); the CAD basic mass is 1688.8 g (placed parts 1573.9 g plus the harness lump 18.4 g and the hardware lump 26.1 g) and the prediction including growth is 1.920 kg EST (`params-A.json`, D-267), so the gate is already missed on paper: the aircraft flies on the physics checks (AM-011, D-219), re-run at the as-weighed mass before the first flight (`MASS-GATE.md` s6).
-2. **CG.** Balance the aircraft on a knife edge in the cruise attitude: the band is **19-31.35 mm aft of the wing leading edge**, hard aft limit 31.75 mm, lateral within 5 mm (`params-A.json`, A-P4, D-265). **Flying position (D-267, T-109): the pack at the aft end of the tray, 29 mm aft of nominal**, which moves the CG about 4 mm aft (270 g pack in a 1.934 kg aircraft; predicted flying CG 27.76 mm, EST, CL-A-CG-TRIM-AFT, D-272): this cuts the elevon cruise trim. The tray allows 6 mm forward to 29 mm aft (`common.py` `TRIM`); if the measured CG at the aft end is outside the band, record it and stop (no ballast first). Then load `A.param` (cruise 18 m/s, roll-rate cap 45 deg/s; flight settings in `TEST-PLAN-O4B.md`).
+1. **Weigh-in.** Weigh the aircraft with the pack. Mass is not a gate (AM-103, D-273; the 1.47 kg gate of D-190 is retired): the aircraft must weigh **at most 1.971 kg**, the largest mass that keeps the +-5 % transition window (CL-A-WINDOW-MASS, EST); the CAD basic mass is 1688.8 g (placed parts 1573.9 g plus the harness lump 18.4 g and the hardware lump 26.1 g) and the prediction including growth is 1.934 kg EST (CL-A-MASS-PRED, D-272). Above 1.971 kg, stop: re-run the physics checks at the as-weighed mass before any flight (`MASS-GATE.md` s6).
+2. **CG.** Balance the aircraft on a knife edge in the cruise attitude: the band is **19-31.35 mm aft of the wing leading edge**, hard aft limit 31.75 mm, lateral within 5 mm (`params-A.json`, A-P4, D-265). **Flying position (D-267, T-109): the pack at the aft end of the tray, 29 mm aft of nominal**, which moves the CG about 4.1 mm aft (270 g pack in a 1.918 kg aircraft; predicted CG 26.87 mm, EST): this cuts the elevon cruise trim. The tray allows 0 mm forward (D-272 moved the nominal pack 8 mm forward, CHANGE-LOG D-272; `TRIM_FWD`) to 29 mm aft (`common.py` `TRIM`); **with the pack at the aft stop the CG must be at or aft of about 26 mm** (EST forward flying limit, A-P4, audit 2026-12-04 M1: forward of it the elevon pitch use passes 0.60 and the landing stroke fails); if the measured CG at the aft end is forward of 26 mm or outside the band, record it and stop (fin-tube ballast per the D-267 plan, after a re-check). Then load `A.param` (cruise 18 m/s, roll-rate cap 45 deg/s; flight settings in `TEST-PLAN-O4B.md`).
 3. **Controls.** Each elevon +-20 deg (servo limit), stops at +-21 deg; both surfaces move the right way for the stick (EST: check with the TX, props off).
 4. **Power-up, props OFF.** First power-up with the props removed. Check each motor direction: UR and LL clockwise, UL and LR counter-clockwise, seen from the thrust side (BOM P02, MR and MRP); if one is wrong swap two phase leads (EST). Then fit the props, props-on tests only on the thrust stand (`bench_analysis.py`, `SCHEDULE-A.md` B3).
 5. **Tap test.** Tap each arm: first arm mode 32-50 Hz, four arms within 8 % of each other (`ARMS.md` s5). Below 32 Hz stop: the socket or the bond is soft.
@@ -2748,7 +2748,7 @@ The steps total **56.5 h** hands-on (`EST`; machine time for printing and the 24
 - **Foam on the Jacobs ShopBot (D-203):** assumed, not confirmed. Ask the staff and book the ShopBot training before the first cut (6 Jan). Write the CAM toolpaths (two core halves, fin fairings) from `s5010.dat` and `wing.py`. If foam is refused, the backup is the hot wire at workspace W: buy the K09-L G11 + H05 gear (about $62.55, re-price first), which is not in BOM-A.
 - **STL files, print orientation and slicer settings for every printed part:** not in the repo for concept A (only K09-L G3 PRINT-LIST). The guide gives the CAD wall thicknesses and an `EST` orientation; export the STLs from `a_model.py`.
 - **S5010 gauge and backup hot-wire templates:** not generated for concept A (`redesign/manufacturing/hotwire.py` is K09-L). The airfoil file is `redesign/subsystems/wing/s5010.dat`.
-- **Fin rib length (resolved, D-200):** the CAD draws 215.5 mm (x 70.5-286.0 mm); the part mass (now 14.1 g) and BOM R09 (2 x 0.2155 m) follow the drawing.
+- **Fin rib length (resolved, D-200):** the CAD draws 215.5 mm (x 70.5-286.0 mm); the part mass (now 26.0 g) and BOM R15 (2 x 0.2155 m) follow the drawing.
 - **Motor screws (resolved, T-023 F-8):** the X2216 V3 uses the supplied SunnySky X-mount with 4 countersunk M3 screws; the cup screws are 4 x M3x14 SHCS + 4 x M3 nyloc per motor from BOM R05 (propulsion.py PRP-006). Prop adapters ship with the motor (SunnySky page, BOM P01); the X-mount and adapter contents are to be confirmed on receipt.
 - **Motor direction change:** the ESC configuration steps (BLHeli_S, DShot) are not written for concept A; swapping two phase leads reverses a brushless motor (EST).
 - **Pitot tube route:** the silicone tube from the probe (right) to the sensor board (left, 0.45 m away) is not designed in the CAD (HARNESS-ENCLOSED D-199.2).

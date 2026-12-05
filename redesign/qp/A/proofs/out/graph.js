@@ -2,7 +2,7 @@
 window.PROOF_GRAPH = {
  "schema": "proofs/1",
  "meta": {
-  "generated": "2026-12-03 13:43 UTC",
+  "generated": "2026-12-05 07:04 UTC",
   "dataset": "concept-a",
   "ok": true,
   "errors": [],
@@ -14,18 +14,18 @@ window.PROOF_GRAPH = {
   ],
   "counts": {
    "by_type": {
-    "source": 43,
+    "source": 45,
     "assumption": 10,
     "requirement": 23,
     "test": 16,
     "calculation": 93,
     "claim": 113,
-    "parameter": 226,
+    "parameter": 230,
     "part": 67
    },
    "by_status": {
-    "CHECKED": 321,
-    "UNVERIFIED": 250,
+    "CHECKED": 322,
+    "UNVERIFIED": 255,
     "PROPOSED": 20
    },
    "fails": 0
@@ -451,7 +451,7 @@ window.PROOF_GRAPH = {
    "where": "cant 17, D-191 gains, CAD mass / CG / inertia 2026-11-15, S5010 aero; batch_qp5.sh",
    "defined_in": "redesign/qp/A/proofs/claims.a0_base.json",
    "status": "CHECKED",
-   "importance": 5
+   "importance": 1
   },
   {
    "id": "SRC-A-AR017",
@@ -475,7 +475,31 @@ window.PROOF_GRAPH = {
    "where": "Cn_beta 0.209 /rad at 18 m/s, CG 23.49 mm (fins 0.233, propellers -0.024); spiral +0.245 /s (time to double 2.8 s), Dutch roll 9.40 rad/s, zeta 0.152; output redesign/qp/A/mechanism/out/T101_data/latdir_a_18.json",
    "defined_in": "redesign/qp/A/proofs/claims.a0_base.json",
    "status": "CHECKED",
-   "importance": 1
+   "importance": 0
+  },
+  {
+   "id": "SRC-A-D255A1",
+   "type": "source",
+   "title": "D-255 configuration A1 SITL roll / gust run T101TU09_T074 (review-D255.md)",
+   "kind": "file",
+   "url": "redesign/qp/A/mechanism/out/T101_data/sitl_T101TU09_T074/case.fwd.csv",
+   "checked": "2026-11-15",
+   "where": "A1 trim, cruise 18 m/s, RLL2SRV_RMAX 45 / TCONST 0.9, 1.881 kg, CG 23.49 mm: peak roll rate 62.4 deg/s, 60 deg bank change 1.50 s (D-255 definition; 1.81 s command to command); docs/audits/2026-11-24-review-D255.md",
+   "defined_in": "redesign/qp/A/proofs/claims.a0_base.json",
+   "status": "CHECKED",
+   "importance": 2
+  },
+  {
+   "id": "SRC-A-D272SIMS",
+   "type": "source",
+   "title": "D-272 SITL / hover / landing round (D272_sims/REPORT.md, AM-110)",
+   "kind": "file",
+   "url": "redesign/qp/A/mechanism/out/D272_sims/REPORT.md",
+   "checked": "2026-11-15",
+   "where": "1.934 kg, flying CG 27.76 mm (forward stop 23.12 mm): transition, hover wind, latdir, 80 landing runs (land_d272.txt)",
+   "defined_in": "redesign/qp/A/proofs/claims.a0_base.json",
+   "status": "CHECKED",
+   "importance": 4
   },
   {
    "id": "SRC-A-AR015",
@@ -487,7 +511,7 @@ window.PROOF_GRAPH = {
    "where": "AR-015 result (pitch use 0.69-0.79 of 15 deg, 0.52-0.59 of 20 deg); AR-016 result (landing: record run 17.2 mm at Fp 37.5 N / zeta 0.05; accepted region Fp 37.5-39.0 N, zeta 0.02-0.05)",
    "defined_in": "redesign/qp/A/proofs/claims.a0_base.json",
    "status": "CHECKED",
-   "importance": 4
+   "importance": 3
   },
   {
    "id": "SRC-A-FLUTTER",
@@ -965,6 +989,8 @@ window.PROOF_GRAPH = {
    "ref": "qp/A/REQUIREMENTS-A.md#a-p11",
    "defined_in": "redesign/qp/A/proofs/claims.a0_base.json",
    "reasons": [
+    "CL-A-ROLL-141 is UNVERIFIED",
+    "CL-A-ROLL-GATE is UNVERIFIED",
     "CL-A-PITCH-USE is UNVERIFIED",
     "CL-A-SERVO-SPEED is UNVERIFIED",
     "CL-A-SERVO-FACTOR is UNVERIFIED",
@@ -1429,7 +1455,7 @@ window.PROOF_GRAPH = {
     "FIN-001-L"
    ],
    "how": "Weigh-in (T-A-WEIGH): weigh foam, printed parts and epoxy first, then the aircraft with pack. AM-103 / D-273: mass is not a design target; the aircraft must fly at its real mass (CL-A-MASS-GATE-ROOM, CL-A-TW-*-PRED, CL-A-STALL-PRED, CL-A-CRUISE-AVAIL) and stay carryable (team figure about 20 kg, user cap 25 kg).",
-   "note": "D-273 (AM-103): limit was the 1.470 kg design target (A-D3, D-208), retired with the mass gate.",
+   "note": "D-273 (AM-103): limit was the 1.470 kg design target (A-D3, D-208), retired with the mass gate. INFORMATIONAL (T-123c, audit m6, 2026-12-04): the 20 kg limit is vacuous (margin +90 %); the mass checks that bind are CL-A-MASS-GATE-ROOM (flyable mass), CL-A-STALL-PRED and CL-A-CRUISE-AVAIL. Kept, not merged, so the predicted mass stays a claim other claims reference.",
    "value": 1.9341587551999997,
    "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
    "reasons": [
@@ -2946,7 +2972,7 @@ window.PROOF_GRAPH = {
     "PWR-001",
     "PRP-003"
    ],
-   "how": "D-273 (AM-102 / AM-105): hover budget re-derived from the A.param QLAND descent (161.7 s, was 180 s). Then TP-1 bench derate (the model uses 0.93 EST), then a logged full-mission flight (FC current sensor, D-262): cruise to BATT_LOW >= 201.6 s on the 300 m reference lap (the flown 150 m course needs about 143 s); BATT_LOW at 790 mAh left of 2800; MISSION.md s4 energy table; power constants are EST (eta_p 0.26 x 0.76).",
+   "how": "D-273 (AM-102 / AM-105): hover budget re-derived from the A.param QLAND descent (161.7 s, was 180 s). Then TP-1 bench derate (the model uses 0.93 EST), then a logged full-mission flight (FC current sensor, D-262): cruise to BATT_LOW >= 201.6 s on the 300 m reference lap (the flown 150 m course needs about 143 s); BATT_LOW at 790 mAh left of 2800; MISSION.md s4 (energy table there is the Tattu 2300 record; current basis 41.4 Wh, usable 29.84 Wh, 2026-12-04 note); power constants are EST (eta_p 0.26 x 0.76).",
    "value": 214.87893531464113,
    "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
    "reasons": [
@@ -3124,7 +3150,7 @@ window.PROOF_GRAPH = {
    "parts": [
     "WNG-001"
    ],
-   "how": "FAIL on the estimate (AM-011: physics checks apply at the predicted mass). Gated by TP-11 (TEST-PLAN-O4B): the measured stall (T-A-FIRST-CRUISE) must give CLmax >= 0.81 at this mass; D-255: cruise raised to 18 m/s for the elevon trim (T-101), so 17.74 m/s now passes with 0.26 m/s (1.4 %) on CLmax 0.75 EST; the measured stall (TP-11, CLmax >= 0.81 at this mass for a 17 m/s basis) still decides it (A-P6).",
+   "how": "PASSES on the estimate (T-123c, audit M8, 2026-12-04; the old text began \"FAIL on the estimate\"): 1.3 Vs 17.99 m/s at the predicted 1.934 kg against the 18 m/s cruise (D-255), margin 0.006 m/s (0.03 %), CLmax 0.75 EST. Gated by TP-11 (TEST-PLAN-O4B): the measured stall (T-A-FIRST-CRUISE) must give CLmax >= 0.75 at this mass to keep 1.3 Vs <= 18 m/s (an independent VLM estimate is 0.96-1.02, D-266); cruise was raised from 17 to 18 m/s for the elevon trim (T-101), not as a stall re-derivation (A-P6).",
    "assumes": [
     "ASM-A-CLMAX"
    ],
@@ -3290,10 +3316,10 @@ window.PROOF_GRAPH = {
     "v": "P:sim.lean_belly_5ms_deg"
    },
    "outputs": {
-    "v": 28.2
+    "v": 28.1
    },
    "input_values": {
-    "v": 28.2
+    "v": 28.1
    },
    "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
    "status": "CHECKED",
@@ -3318,10 +3344,10 @@ window.PROOF_GRAPH = {
     "WNG-001"
    ],
    "how": "Tethered hover with the wing edge into the wind (M9); the heading rule keeps the belly out of the wind above 3 m/s.",
-   "value": 28.2,
+   "value": 28.1,
    "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
    "status": "CHECKED",
-   "margin": 0.29500000000000004,
+   "margin": 0.2975,
    "importance": 1
   },
   {
@@ -3425,18 +3451,18 @@ window.PROOF_GRAPH = {
   {
    "id": "CALC-A-CNBETA-READ",
    "type": "calculation",
-   "title": "Stored result: Directional stability Cn_beta in cruise (18 m/s, flying CG 26.87 mm; fins + wing + propeller estimate)",
+   "title": "Stored result: Directional stability Cn_beta in cruise (18 m/s, flying CG 27.76 mm, 1.934 kg, D-272; fins + wing + propeller estimate)",
    "script": "redesign/qp/A/proofs/claims_a1_flight.py",
    "function": "read_value",
-   "equation": "sitl/latdir_a.py (D-260): N_v from a_aero.airframe central differences, Cn_beta = N_v V / (q S b), plus -4 kp A_disc x_p / (S b) for the propellers; read, not re-run",
+   "equation": "D-272 run (mechanism/out/D272_sims/latdir_d272.txt, T-123c): sitl/latdir_a.py (D-260): N_v from a_aero.airframe central differences, Cn_beta = N_v V / (q S b), plus -4 kp A_disc x_p / (S b) for the propellers; read, not re-run",
    "inputs": {
     "v": "P:sim.cn_beta"
    },
    "outputs": {
-    "v": 0.204
+    "v": 0.203
    },
    "input_values": {
-    "v": 0.204
+    "v": 0.203
    },
    "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
    "status": "CHECKED",
@@ -3445,7 +3471,7 @@ window.PROOF_GRAPH = {
   {
    "id": "CL-A-CNBETA",
    "type": "claim",
-   "title": "Directional stability Cn_beta in cruise (18 m/s, flying CG 26.87 mm; fins + wing + propeller estimate)",
+   "title": "Directional stability Cn_beta in cruise (18 m/s, flying CG 27.76 mm, 1.934 kg, D-272; fins + wing + propeller estimate)",
    "calc": "CALC-A-CNBETA-READ",
    "output": "v",
    "unit": "1/rad",
@@ -3463,13 +3489,13 @@ window.PROOF_GRAPH = {
     "WNG-001"
    ],
    "how": "First cruise sorties: rudderless sideslip is not commanded on a flying wing; read the yaw response to the TP-19 roll doublets (Dutch roll period about 0.67 s, damping 0.15 EST) from the IMU log.",
-   "value": 0.204,
+   "value": 0.203,
    "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
    "reasons": [
-    "uses P:sim.cn_beta, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: D-267 (T-109): latdir_a.py 18 m/s, CG 26.87 mm, 1.918 kg: 0.204 (fins 0.230, props -0.025); spiral time to double 2.74 s; dutch roll wn 9.31 rad/s, zeta 0.150 (mechanism/out/T109_data/latdir_t109.txt). AM-077: latdir_a.py 18 m/s, CG 24.16 mm, 1.918 kg: 0.208 (fins 0.233, props -0.025); spiral time to double 2.77 s (mechanism/out/AM077_data/latdir_am077.txt). Before: D-260 (AM-065): sitl/latdir_a.py at 18 m/s, CG 23.49 mm: fins from a_aero.airframe central differences 0.233 (the model has no wing Cn_beta), propeller estimate -0.024 (kp 0.3 per rad on disc area, 4 discs 0.10 m ahead of the CG; kp 0-0.6 gives 0.233-0.185); output mechanism/out/T101_data/latdir_a_18.json)"
+    "uses P:sim.cn_beta, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: T-123c (audit m3), 2026-12-04, re-pointed to the D-272 run: latdir_a.py 18 m/s, CG 27.76 mm, 1.934 kg: Cn_beta 0.2032 (model 0.2287, propeller -0.0256); spiral root +0.254 1/s (doubling 2.7 s); Dutch roll wn 9.21 rad/s, zeta 0.150 (mechanism/out/D272_sims/latdir_d272.txt, REPORT.md). Before: D-267 (T-109): latdir_a.py 18 m/s, CG 26.87 mm, 1.918 kg: 0.204 (fins 0.230, props -0.025); spiral time to double 2.74 s; dutch roll wn 9.31 rad/s, zeta 0.150 (mechanism/out/T109_data/latdir_t109.txt). AM-077: latdir_a.py 18 m/s, CG 24.16 mm, 1.918 kg: 0.208 (fins 0.233, props -0.025); spiral time to double 2.77 s (mechanism/out/AM077_data/latdir_am077.txt). Before: D-260 (AM-065): sitl/latdir_a.py at 18 m/s, CG 23.49 mm: fins from a_aero.airframe central differences 0.233 (the model has no wing Cn_beta), propeller estimate -0.024 (kp 0.3 per rad on disc area, 4 discs 0.10 m ahead of the CG; kp 0-0.6 gives 0.233-0.185); output mechanism/out/T101_data/latdir_a_18.json)"
    ],
    "status": "UNVERIFIED",
-   "margin": 5.8,
+   "margin": 5.7666666666666675,
    "importance": 1
   },
   {
@@ -3525,18 +3551,18 @@ window.PROOF_GRAPH = {
   {
    "id": "CALC-A-ROLL-141-READ",
    "type": "calculation",
-   "title": "Stored result: Peak roll rate in SITL at cruise speed, 1.455 kg (D-195 target mass)",
+   "title": "Stored result: Peak roll rate in SITL at cruise speed, D-255 configuration A1 (RLL2SRV_RMAX 45, 1.881 kg, EST; D-195 106.9 deg/s at 1.455 kg kept as a record)",
    "script": "redesign/qp/A/proofs/claims_a1_flight.py",
    "function": "read_value",
-   "equation": "SITL case=roll, run R5_rt65 (6,126 / 57.3), D-195; read, not re-run",
+   "equation": "SITL run T101TU09_T074 (D-255 A1), peak roll rate after the gust start from case.fwd.csv, docs/audits/2026-11-24-review-D255.md; read, not re-run",
    "inputs": {
-    "v": "P:sim.roll_141_degs"
+    "v": "P:sim.roll_a1_peak_degs"
    },
    "outputs": {
-    "v": 106.9
+    "v": 62.4
    },
    "input_values": {
-    "v": 106.9
+    "v": 62.4
    },
    "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
    "status": "CHECKED",
@@ -3545,7 +3571,7 @@ window.PROOF_GRAPH = {
   {
    "id": "CL-A-ROLL-141",
    "type": "claim",
-   "title": "Peak roll rate in SITL at cruise speed, 1.455 kg (D-195 target mass)",
+   "title": "Peak roll rate in SITL at cruise speed, D-255 configuration A1 (RLL2SRV_RMAX 45, 1.881 kg, EST; D-195 106.9 deg/s at 1.455 kg kept as a record)",
    "calc": "CALC-A-ROLL-141-READ",
    "output": "v",
    "unit": "deg/s",
@@ -3561,28 +3587,31 @@ window.PROOF_GRAPH = {
     "WNG-006-R",
     "WNG-006-L"
    ],
-   "how": "Measure the roll rate on the first cruise (M8 extended); the surface is at its 20 deg stop at the peak, +3-5 % is smaller than the EST aero error.",
-   "value": 106.9,
+   "how": "T-123c (audit M3, 2026-12-04): re-pointed from the D-195 run (R5_rt65, 106.9 deg/s at 1.455 kg, RLL2SRV_RMAX 150, kept as a record in P:sim.roll_141_degs) to the D-255 A1 evidence: 62.4 deg/s peak after the gust start, 1.881 kg, CG 23.49 mm, RLL2SRV_RMAX 45 (the flight file value). Not re-run at 1.934 kg / CG 27.76 mm (needs a sim round). Measure the roll rate on the first cruise (T-A-FIRST-CRUISE).",
+   "value": 62.4,
    "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
-   "status": "CHECKED",
-   "margin": 1.3861607142857146,
+   "reasons": [
+    "uses P:sim.roll_a1_peak_degs, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: T-123c (audit M3), 2026-12-04: D-255 configuration A1 evidence, SITL run T101TU09_T074 (A1 trim, cruise 18 m/s, RLL2SRV_RMAX 45, TCONST 0.9, 1.881 kg, CG 23.49 mm): peak roll rate after the gust start 62.4 deg/s (docs/audits/2026-11-24-review-D255.md row 'A1 peak roll rate 62 deg/s'; A1RQ4 63.0; mechanism/out/T101_data/sitl_T101TU09_T074/case.fwd.csv). EST: the plant aero and elevon effectiveness are estimates; one sample; NOT re-run at the D-272 mass 1.934 kg / CG 27.76 mm (a re-run needs a sim round: Dillon))"
+   ],
+   "status": "UNVERIFIED",
+   "margin": 0.3928571428571429,
    "importance": 1
   },
   {
    "id": "CALC-A-ROLL-GATE-READ",
    "type": "calculation",
-   "title": "Stored result: Peak roll rate in SITL at cruise speed, 1.47 kg (the gate)",
+   "title": "Stored result: Category B: time for a 60 deg bank change in SITL at cruise speed, D-255 configuration A1 (D-255 definition, 1.881 kg, EST; D-195 106.4 deg/s at 1.47 kg kept as a record)",
    "script": "redesign/qp/A/proofs/claims_a1_flight.py",
    "function": "read_value",
-   "equation": "SITL case=roll, run R5_rt65g, D-195; read, not re-run",
+   "equation": "SITL run T101TU09_T074 (D-255 A1), time for the bank to fall 60 deg from its value at the commanded reversal, docs/audits/2026-11-24-review-D255.md; read, not re-run",
    "inputs": {
-    "v": "P:sim.roll_150_degs"
+    "v": "P:sim.roll_a1_bank_change_s"
    },
    "outputs": {
-    "v": 106.4
+    "v": 1.5
    },
    "input_values": {
-    "v": 106.4
+    "v": 1.5
    },
    "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
    "status": "CHECKED",
@@ -3591,14 +3620,14 @@ window.PROOF_GRAPH = {
   {
    "id": "CL-A-ROLL-GATE",
    "type": "claim",
-   "title": "Peak roll rate in SITL at cruise speed, 1.47 kg (the gate)",
+   "title": "Category B: time for a 60 deg bank change in SITL at cruise speed, D-255 configuration A1 (D-255 definition, 1.881 kg, EST; D-195 106.4 deg/s at 1.47 kg kept as a record)",
    "calc": "CALC-A-ROLL-GATE-READ",
    "output": "v",
-   "unit": "deg/s",
+   "unit": "s",
    "limit": {
-    "op": ">=",
-    "ref": "P:req.roll_min_degs",
-    "resolved": 44.8
+    "op": "<=",
+    "ref": "P:req.roll_change_max_s",
+    "resolved": 1.7
    },
    "verifies": [
     "A-P11"
@@ -3607,11 +3636,14 @@ window.PROOF_GRAPH = {
     "WNG-006-R",
     "WNG-006-L"
    ],
-   "how": "Measure the roll rate on the first cruise (T-A-FIRST-CRUISE).",
-   "value": 106.4,
+   "how": "T-123c (audit M3, 2026-12-04): re-pointed from the D-195 gate run (R5_rt65g, 106.4 deg/s at 1.47 kg, RMAX 150, kept in P:sim.roll_150_degs) to the D-255 A1 bank-change time, 1.50 s against the 1.7 s Category B line (60 deg change measured from the bank at the commanded reversal, the D-255 definition). Command to command the same run gives 1.81 s, above 1.7 s (review-D255.md): stated here, so the pass rests on the D-255 definition. EST, one sample, not re-run at 1.934 kg. Measure on the first cruise (T-A-FIRST-CRUISE).",
+   "value": 1.5,
    "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
-   "status": "CHECKED",
-   "margin": 1.3750000000000002,
+   "reasons": [
+    "uses P:sim.roll_a1_bank_change_s, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: T-123c (audit M3), 2026-12-04: same run T101TU09_T074, time for the bank to fall 60 deg from its value at the commanded reversal (definition fixed in D-255 after review-D255 fix 1): 1.50 s against the 1.7 s Category B line. NOTE (review-D255): measured command-to-command (reversal command to bank reaching the commanded -30 deg) the same run gives 1.81 s, which is ABOVE 1.7 s; the claim uses the D-255 definition and the other reading is stated here, not hidden. EST, 1.881 kg, CG 23.49 mm, one sample)"
+   ],
+   "status": "UNVERIFIED",
+   "margin": 0.11764705882352938,
    "importance": 1
   },
   {
@@ -3620,7 +3652,7 @@ window.PROOF_GRAPH = {
    "title": "Stored result: Elevon pitch use in transition (share of the 15 deg basis; the 0.60 line is 9 deg)",
    "script": "redesign/qp/A/proofs/claims_a1_flight.py",
    "function": "read_value",
-   "equation": "SITL (ArduPlane, 6-DOF plant) transition runs t115_* (D-272: CG 28.15 mm at 1.935 kg; fwd_sum.py pitch_use_15 = max mean elevon / 15 deg over t_fbwa..t_cruise_end), mechanism/out/T115_data/sitl_t115/t115_results.json (T-109 runs T109W10_*: 0.58); read, not re-run",
+   "equation": "SITL (ArduPlane, 6-DOF plant) transition runs t115_* (D-272: CG 27.76 mm at 1.934 kg, corrected from 28.15 / 1.935; fwd_sum.py pitch_use_15 = max mean elevon / 15 deg over t_fbwa..t_cruise_end), mechanism/out/T115_data/sitl_t115/t115_results.json (T-109 runs T109W10_*: 0.58); read, not re-run",
    "inputs": {
     "v": "P:sim.pitch_use_15_worst"
    },
@@ -3653,11 +3685,11 @@ window.PROOF_GRAPH = {
     "WNG-006-R",
     "WNG-006-L"
    ],
-   "how": "D-272 (T-115) re-run of D-267 (T-109): at NP 47 mm EST the pack flies at its 29 mm aft stop (flying CG 28.15 mm, 1.935 kg; T-109 26.87 mm: 0.58) with A.param PTCH2SRV_RMAX_UP 26, PTCH2SRV_TCONST 0.8, PTCH2SRV_RLL 0.6 and Q_TAILSIT_RAT_FW 10; worst transition 0.54 (T074 x3, Z5 x2), cruise gust RQ4 0 s at the 20 deg stop. Margin 0.06 is about two SITL repeat-scatter bands (about 0.03) and the NP is an estimate (band 44-51): TP-11 measures the trim gradient on the first cruise and the D-267 NP plan sets ballast or a flight restriction if the NP is aft of 47. First transition flight logs the elevon commands.",
+   "how": "D-272 (T-115) re-run of D-267 (T-109): at NP 47 mm EST the pack flies at its 29 mm aft stop (flying CG 27.76 mm, 1.934 kg per CL-A-CG-TRIM-AFT / CL-A-MASS-PRED, the D272_sims run; the T-115 note said 28.15 mm / 1.935 kg, corrected 2026-12-04, T-123c; T-109 26.87 mm: 0.58) with A.param PTCH2SRV_RMAX_UP 26, PTCH2SRV_TCONST 0.8, PTCH2SRV_RLL 0.6 and Q_TAILSIT_RAT_FW 10; worst transition 0.54 (T074 x3, Z5 x2), cruise gust RQ4 0 s at the 20 deg stop. Margin 0.06 is about two SITL repeat-scatter bands (about 0.03) and the NP is an estimate (band 44-51): TP-11 measures the trim gradient on the first cruise and the D-267 NP plan sets ballast or a flight restriction if the NP is aft of 47. First transition flight logs the elevon commands.",
    "value": 0.54,
    "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
    "reasons": [
-    "uses P:sim.pitch_use_15_worst, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: D-272 (T-115): NP 47 mm EST, 1.935 kg (CL-A-MASS-PRED), pack at the 29 mm aft stop (flying CG 28.15 mm = CL-A-CG-TRIM-AFT, cg=28.15 in the SITL), A.param PTCH2SRV_RMAX_UP 26 / TCONST 0.8 / RLL 0.6, Q_TAILSIT_RAT_FW 10: T074 0.54 / 0.54 / 0.53, Z5 0.52 / 0.51; cruise gust RQ4 18.8 deg, 0 s at the 20 deg stop (mechanism/out/T115_data/sitl_t115/t115_results.json, t115_*). Repeat scatter about 0.03, so margin 0.06 is about two noise bands: the NP is measured at TP-11. At NP 51.1 (cited high) T-109 gave 0.72 (not re-run at D-272). Was 0.58 at D-267 (T-109, CG 26.87, 1.918 kg))"
+    "uses P:sim.pitch_use_15_worst, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: D-272 (T-115): NP 47 mm EST, 1.935 kg (CL-A-MASS-PRED), pack at the 29 mm aft stop (flying CG 28.15 mm = CL-A-CG-TRIM-AFT, cg=28.15 in the SITL); CORRECTION 2026-12-04 (T-123c, audit m4): the proof-chain values are 1.934 kg and CL-A-CG-TRIM-AFT 27.76 mm (the 28.15 / 1.935 carried from T114-116_review.md); the D272_sims run (REPORT.md) at 1.934 kg / 27.76 mm gives 0.54 / 0.54 / 0.53 (T074) and 0.52 / 0.51 (Z5), the same 0.54; at the forward stop (CG 23.12 mm) 0.68, FAIL, informational; A.param PTCH2SRV_RMAX_UP 26 / TCONST 0.8 / RLL 0.6, Q_TAILSIT_RAT_FW 10: T074 0.54 / 0.54 / 0.53, Z5 0.52 / 0.51; cruise gust RQ4 18.8 deg, 0 s at the 20 deg stop (mechanism/out/T115_data/sitl_t115/t115_results.json, t115_*). Repeat scatter about 0.03, so margin 0.06 is about two noise bands: the NP is measured at TP-11. At NP 51.1 (cited high) T-109 gave 0.72 (not re-run at D-272). Was 0.58 at D-267 (T-109, CG 26.87, 1.918 kg))"
    ],
    "status": "UNVERIFIED",
    "margin": 0.09999999999999991,
@@ -4999,15 +5031,15 @@ window.PROOF_GRAPH = {
    "title": "Stored result: Landing crush stroke at 1.2 m/s on the fin-tip feet",
    "script": "redesign/qp/A/proofs/claims_a2_struct.py",
    "function": "read_value",
-   "equation": "landing_a.py 37.5 N record run at 1.881 kg EST, rib 25x23 (AR-016 / T098_results.json); read, not re-run",
+   "equation": "land_d272.py (80 landing runs, 1.934 kg, rib 25x23), mechanism/out/D272_sims/land_d272.txt; read, not re-run",
    "inputs": {
     "v": "P:struct.landing_stroke_mm"
    },
    "outputs": {
-    "v": 17.55
+    "v": 19.96
    },
    "input_values": {
-    "v": 17.55
+    "v": 19.96
    },
    "defined_in": "redesign/qp/A/proofs/claims.a2_struct.json",
    "status": "CHECKED",
@@ -5038,11 +5070,11 @@ window.PROOF_GRAPH = {
     "GER-002-LR",
     "GER-002-LL"
    ],
-   "how": "TP-3 drop test of the feet at 1.2 m/s on the built aircraft, with the foam plateau and damping measured; 20 mm available. PASS (17.2 mm) holds only inside the accepted foam region Fp 37.5-39.0 N and zeta 0.02-0.05 (AR-016, D-243); outside it the stroke bottoms (20.2-20.6 mm, FAIL).",
-   "value": 17.55,
+   "how": "TP-3 drop test of the feet at 1.2 m/s on the built aircraft, with the foam plateau and damping measured; 20 mm available. T-123c (audit M2, 2026-12-04): value is now the worst corner of the accepted foam region (Fp 37.5-39.0 N, zeta 0.02-0.05) at the flying CG 27.76 mm and 1.934 kg, from the D-272 run: 19.96 mm (Fp 37.5 N, zeta 0.02), margin 0.04 mm (0.2 %); the favourable corner (zeta 0.05) is 17.52 mm. FAIL at the forward pack stop (CG 23.12 mm): 20.07 mm, which is why the forward stop is not a flight configuration. Outside the region the stroke bottoms (20.2-20.6 mm, FAIL). Foam plateau and zeta unmeasured (TP-3): EST.",
+   "value": 19.96,
    "defined_in": "redesign/qp/A/proofs/claims.a2_struct.json",
    "status": "CHECKED",
-   "margin": 0.12249999999999997,
+   "margin": 0.0019999999999999575,
    "importance": 1
   },
   {
@@ -7644,10 +7676,10 @@ window.PROOF_GRAPH = {
     "req_f01": "P:sched.latest_safe_f01"
    },
    "outputs": {
-    "slack_days": 11,
-    "f01_slack_days": 10,
-    "f01_to_req_days": 10,
-    "slack_sens_days": -5
+    "slack_days": 2,
+    "f01_slack_days": 2,
+    "f01_to_req_days": 2,
+    "slack_sens_days": -13
    },
    "input_values": {
     "gates": [
@@ -7658,7 +7690,7 @@ window.PROOF_GRAPH = {
      5,
      3
     ],
-    "start": "2027-02-08",
+    "start": "2027-02-16",
     "deadline": "2027-04-30",
     "repair": 11,
     "redo": 3,
@@ -7690,11 +7722,12 @@ window.PROOF_GRAPH = {
    "verifies": [
     "A-U2"
    ],
-   "how": "python -I qp/A/schedule_a.py; baseline 4 booked mornings a week, p 0.72, one crash loop; F06 ends 19 Apr. Flyable fraction is EST (RFS wind unmeasured).",
-   "value": 11,
+   "how": "python -I qp/A/schedule_a.py; baseline 4 booked mornings a week, p 0.72, one crash loop; AM-037 plan (T-123c, 2026-12-04): F01 starts Tue 16 Feb 2027, F06 ends 28 Apr, slack +2 d (SCHEDULE-A.md AM-037 table; was 8 Feb start, 19 Apr, 11 d). Flyable fraction is EST (RFS wind unmeasured); Jacobs reopening 19 Jan is ASSUMED.",
+   "value": 2,
    "defined_in": "redesign/qp/A/proofs/claims.a3_program.json",
    "reasons": [
     "uses P:sched.gates, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: schedule_a.py GATES: F01-F06 = 22 flown mornings (H2 plan numbers))",
+    "uses P:sched.start, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: T-123c (audit M4), 2026-12-04: plan start of F01 = Tue 16 Feb 2027 (15 Feb holiday), the AM-037 plan (SCHEDULE-A.md AM-037 re-plan, timeline row F01 and END row: slack +2 d; T-103, D-248; Jacobs reopening 19 Jan is ASSUMED). Was 2027-02-08, the pre-AM-037 plan (slack 11 d))",
     "uses P:sched.repair_days, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: crash repair loop after F04 (K09-L CR1 10.5 d rounded up))",
     "uses P:sched.redo, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: F04 repeated after the repair)",
     "uses P:sched.recess, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: spring recess books +1 morning (third-party calendar, not confirmed))",
@@ -7702,14 +7735,14 @@ window.PROOF_GRAPH = {
     "uses P:sched.p_fly_sens, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: sensitivity, SCHEDULE-A.md basis table)"
    ],
    "status": "UNVERIFIED",
-   "margin": 11.0,
+   "margin": 2.0,
    "margin_abs": true,
    "importance": 1
   },
   {
    "id": "CL-A-SCHED-F01",
    "type": "claim",
-   "title": "Latest-safe F01 start minus the planned start (8 Feb)",
+   "title": "Latest-safe F01 start minus the planned start (16 Feb, AM-037)",
    "calc": "CALC-A-SCHED",
    "output": "f01_slack_days",
    "unit": "d",
@@ -7721,11 +7754,12 @@ window.PROOF_GRAPH = {
    "verifies": [
     "A-D8"
    ],
-   "how": "schedule_a.py latest_start(): 18 Feb on the baseline; re-plan when the main order is not placed by 28 Dec.",
-   "value": 10,
+   "how": "schedule_a.py latest_start(): 18 Feb on the baseline (planned start 16 Feb, AM-037, T-123c 2026-12-04); re-plan when the main order is not placed by 28 Dec.",
+   "value": 2,
    "defined_in": "redesign/qp/A/proofs/claims.a3_program.json",
    "reasons": [
     "uses P:sched.gates, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: schedule_a.py GATES: F01-F06 = 22 flown mornings (H2 plan numbers))",
+    "uses P:sched.start, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: T-123c (audit M4), 2026-12-04: plan start of F01 = Tue 16 Feb 2027 (15 Feb holiday), the AM-037 plan (SCHEDULE-A.md AM-037 re-plan, timeline row F01 and END row: slack +2 d; T-103, D-248; Jacobs reopening 19 Jan is ASSUMED). Was 2027-02-08, the pre-AM-037 plan (slack 11 d))",
     "uses P:sched.repair_days, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: crash repair loop after F04 (K09-L CR1 10.5 d rounded up))",
     "uses P:sched.redo, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: F04 repeated after the repair)",
     "uses P:sched.recess, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: spring recess books +1 morning (third-party calendar, not confirmed))",
@@ -7733,14 +7767,14 @@ window.PROOF_GRAPH = {
     "uses P:sched.p_fly_sens, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: sensitivity, SCHEDULE-A.md basis table)"
    ],
    "status": "UNVERIFIED",
-   "margin": 10.0,
+   "margin": 2.0,
    "margin_abs": true,
    "importance": 1
   },
   {
    "id": "CL-A-SCHED-F01-DATE",
    "type": "claim",
-   "title": "Days from the planned F01 start to the 2027-02-18 trigger",
+   "title": "Days from the planned F01 start (16 Feb) to the 2027-02-18 trigger",
    "calc": "CALC-A-SCHED",
    "output": "f01_to_req_days",
    "unit": "d",
@@ -7752,11 +7786,12 @@ window.PROOF_GRAPH = {
    "verifies": [
     "A-D8"
    ],
-   "how": "First tethered hover 8-13 Feb; trigger 2027-02-18 (BOARD QP-3 R4).",
-   "value": 10,
+   "how": "First tethered hover 16-21 Feb (AM-037 plan; was 8-13 Feb); trigger 2027-02-18 (BOARD QP-3 R4).",
+   "value": 2,
    "defined_in": "redesign/qp/A/proofs/claims.a3_program.json",
    "reasons": [
     "uses P:sched.gates, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: schedule_a.py GATES: F01-F06 = 22 flown mornings (H2 plan numbers))",
+    "uses P:sched.start, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: T-123c (audit M4), 2026-12-04: plan start of F01 = Tue 16 Feb 2027 (15 Feb holiday), the AM-037 plan (SCHEDULE-A.md AM-037 re-plan, timeline row F01 and END row: slack +2 d; T-103, D-248; Jacobs reopening 19 Jan is ASSUMED). Was 2027-02-08, the pre-AM-037 plan (slack 11 d))",
     "uses P:sched.repair_days, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: crash repair loop after F04 (K09-L CR1 10.5 d rounded up))",
     "uses P:sched.redo, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: F04 repeated after the repair)",
     "uses P:sched.recess, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: spring recess books +1 morning (third-party calendar, not confirmed))",
@@ -7764,7 +7799,7 @@ window.PROOF_GRAPH = {
     "uses P:sched.p_fly_sens, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: sensitivity, SCHEDULE-A.md basis table)"
    ],
    "status": "UNVERIFIED",
-   "margin": 10.0,
+   "margin": 2.0,
    "margin_abs": true,
    "importance": 1
   },
@@ -7776,11 +7811,12 @@ window.PROOF_GRAPH = {
    "output": "slack_sens_days",
    "unit": "d",
    "how": "schedule_a.py with p 0.60.",
-   "note": "Sensitivity, no limit stated: SCHEDULE-A.md lists p 0.60 as a sensitivity; it ends 5 days after the deadline with 4 booked mornings and one crash loop (5 booked mornings: +12 d).",
-   "value": -5,
+   "note": "Sensitivity, no limit stated: SCHEDULE-A.md lists p 0.60 as a sensitivity; it ends 13 days after the deadline from the AM-037 start (16 Feb) with 4 booked mornings and one crash loop (T-123c, 2026-12-04; was 5 days from the superseded 8 Feb start).",
+   "value": -13,
    "defined_in": "redesign/qp/A/proofs/claims.a3_program.json",
    "reasons": [
     "uses P:sched.gates, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: schedule_a.py GATES: F01-F06 = 22 flown mornings (H2 plan numbers))",
+    "uses P:sched.start, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: T-123c (audit M4), 2026-12-04: plan start of F01 = Tue 16 Feb 2027 (15 Feb holiday), the AM-037 plan (SCHEDULE-A.md AM-037 re-plan, timeline row F01 and END row: slack +2 d; T-103, D-248; Jacobs reopening 19 Jan is ASSUMED). Was 2027-02-08, the pre-AM-037 plan (slack 11 d))",
     "uses P:sched.repair_days, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: crash repair loop after F04 (K09-L CR1 10.5 d rounded up))",
     "uses P:sched.redo, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: F04 repeated after the repair)",
     "uses P:sched.recess, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: spring recess books +1 morning (third-party calendar, not confirmed))",
@@ -8043,18 +8079,18 @@ window.PROOF_GRAPH = {
   {
    "id": "CALC-A-ASSY-STEPS-READ",
    "type": "calculation",
-   "title": "Stored result: Build steps that pass the assembly sweep",
+   "title": "Stored result: Plan steps (all 77 of a_assembly_plan.py, main + bench + spar-plug runs) that pass the assembly sweep",
    "script": "redesign/qp/A/proofs/claims_a3_program.py",
    "function": "read_value",
-   "equation": "steps with no blocking pair in cad/out/assembly.json; read, not re-run",
+   "equation": "rows of cad/out/ASSEMBLY.md with path ok, no blocking pair, nothing unsupported, against the plan step count stated in BUILD-GUIDE-A.md; read, not re-run",
    "inputs": {
     "v": "P:cad3d.assy_steps_ok"
    },
    "outputs": {
-    "v": 60
+    "v": 77
    },
    "input_values": {
-    "v": 60
+    "v": 77
    },
    "defined_in": "redesign/qp/A/proofs/claims.a3_program.json",
    "status": "CHECKED",
@@ -8063,20 +8099,20 @@ window.PROOF_GRAPH = {
   {
    "id": "CL-A-ASSY-STEPS",
    "type": "claim",
-   "title": "Build steps that pass the assembly sweep",
+   "title": "Plan steps (all 77 of a_assembly_plan.py, main + bench + spar-plug runs) that pass the assembly sweep",
    "calc": "CALC-A-ASSY-STEPS-READ",
    "output": "v",
    "unit": "-",
    "limit": {
     "op": ">=",
     "ref": "P:cad3d.assy_steps",
-    "resolved": 60
+    "resolved": 77
    },
    "verifies": [
     "A-U4"
    ],
-   "how": "python -I qp/A/cad/a_assembly.py: 0 blocked, 0 unsupported, no wire laid before its ends (T-099 gates record 2026-11-23: 66 steps, 59 with parts plus 7 marker steps).",
-   "value": 60,
+   "how": "python -I qp/A/cad/a_assembly.py: 0 blocked, 0 unsupported, no wire laid before its ends. Definition (T-123c, audit m2): every plan step, including the steps that place no part, counted from cad/out/ASSEMBLY.md; the limit is the step count the build guide states (77), so a step dropped from the sweep fails the claim. Was 60 against 60 (T-099 gates record: 66 steps).",
+   "value": 77,
    "defined_in": "redesign/qp/A/proofs/claims.a3_program.json",
    "status": "CHECKED",
    "margin": 0.0,
@@ -8404,6 +8440,18 @@ window.PROOF_GRAPH = {
    "importance": 1
   },
   {
+   "id": "P:req.roll_change_max_s",
+   "type": "parameter",
+   "title": "req.roll_change_max_s",
+   "file": "redesign/qp/A/params-A.json",
+   "value": 1.7,
+   "unit": "s",
+   "source": "SRC-A-AR015",
+   "note": "D-254 / D-255: Category B, 60 deg bank change in 1.7 s (MIL-F-8785C Class I Level 1; docs/audits/2026-11-24-T101-reserve.md); limit unchanged by T-123c",
+   "status": "CHECKED",
+   "importance": 1
+  },
+  {
    "id": "P:req.roll_min_degs",
    "type": "parameter",
    "title": "req.roll_min_degs",
@@ -8413,7 +8461,7 @@ window.PROOF_GRAPH = {
    "source": "SRC-A-AR015",
    "note": "D-254 / D-255: derived cruise roll requirement, MIL-F-8785C Class I Level 1 Category B (60 deg in 1.7 s; steady 44.8 deg/s, docs/audits/2026-11-24-T101-reserve.md table); replaces the underived 90 deg/s of A-P11 (G5); the D-195 SITL 106.9 / 106.4 deg/s stay as records",
    "status": "CHECKED",
-   "importance": 2
+   "importance": 1
   },
   {
    "id": "P:req.pitch_use_max",
@@ -9597,6 +9645,36 @@ window.PROOF_GRAPH = {
    "importance": 2
   },
   {
+   "id": "P:sim.roll_a1_peak_degs",
+   "type": "parameter",
+   "title": "sim.roll_a1_peak_degs",
+   "file": "redesign/qp/A/params-A.json",
+   "value": 62.4,
+   "unit": "deg/s",
+   "source": "SRC-A-D255A1",
+   "note": "T-123c (audit M3), 2026-12-04: D-255 configuration A1 evidence, SITL run T101TU09_T074 (A1 trim, cruise 18 m/s, RLL2SRV_RMAX 45, TCONST 0.9, 1.881 kg, CG 23.49 mm): peak roll rate after the gust start 62.4 deg/s (docs/audits/2026-11-24-review-D255.md row 'A1 peak roll rate 62 deg/s'; A1RQ4 63.0; mechanism/out/T101_data/sitl_T101TU09_T074/case.fwd.csv). EST: the plant aero and elevon effectiveness are estimates; one sample; NOT re-run at the D-272 mass 1.934 kg / CG 27.76 mm (a re-run needs a sim round: Dillon)",
+   "reasons": [
+    "marked UNVERIFIED in redesign/qp/A/params-A.json: T-123c (audit M3), 2026-12-04: D-255 configuration A1 evidence, SITL run T101TU09_T074 (A1 trim, cruise 18 m/s, RLL2SRV_RMAX 45, TCONST 0.9, 1.881 kg, CG 23.49 mm): peak roll rate after the gust start 62.4 deg/s (docs/audits/2026-11-24-review-D255.md row 'A1 peak roll rate 62 deg/s'; A1RQ4 63.0; mechanism/out/T101_data/sitl_T101TU09_T074/case.fwd.csv). EST: the plant aero and elevon effectiveness are estimates; one sample; NOT re-run at the D-272 mass 1.934 kg / CG 27.76 mm (a re-run needs a sim round: Dillon)"
+   ],
+   "status": "UNVERIFIED",
+   "importance": 1
+  },
+  {
+   "id": "P:sim.roll_a1_bank_change_s",
+   "type": "parameter",
+   "title": "sim.roll_a1_bank_change_s",
+   "file": "redesign/qp/A/params-A.json",
+   "value": 1.5,
+   "unit": "s",
+   "source": "SRC-A-D255A1",
+   "note": "T-123c (audit M3), 2026-12-04: same run T101TU09_T074, time for the bank to fall 60 deg from its value at the commanded reversal (definition fixed in D-255 after review-D255 fix 1): 1.50 s against the 1.7 s Category B line. NOTE (review-D255): measured command-to-command (reversal command to bank reaching the commanded -30 deg) the same run gives 1.81 s, which is ABOVE 1.7 s; the claim uses the D-255 definition and the other reading is stated here, not hidden. EST, 1.881 kg, CG 23.49 mm, one sample",
+   "reasons": [
+    "marked UNVERIFIED in redesign/qp/A/params-A.json: T-123c (audit M3), 2026-12-04: same run T101TU09_T074, time for the bank to fall 60 deg from its value at the commanded reversal (definition fixed in D-255 after review-D255 fix 1): 1.50 s against the 1.7 s Category B line. NOTE (review-D255): measured command-to-command (reversal command to bank reaching the commanded -30 deg) the same run gives 1.81 s, which is ABOVE 1.7 s; the claim uses the D-255 definition and the other reading is stated here, not hidden. EST, 1.881 kg, CG 23.49 mm, one sample"
+   ],
+   "status": "UNVERIFIED",
+   "importance": 1
+  },
+  {
    "id": "P:sim.roll_141_degs",
    "type": "parameter",
    "title": "sim.roll_141_degs",
@@ -9606,7 +9684,7 @@ window.PROOF_GRAPH = {
    "source": "SRC-A-D195SITL",
    "note": "D-195: SITL case=roll, 1.455 kg (target), cant 17, D-191 gains, CAD CG 21.47, S5010 aero, FBWA throttle held (rollthr 1650, 16.3-19 m/s), run R5_rt65: 6,126 / 57.3. Roll steps at the old 1500 stick decelerate to 14.4 m/s and give 86.7 deg/s (R5_roll, elevon at its stop): not a cruise state",
    "status": "CHECKED",
-   "importance": 1
+   "importance": 0
   },
   {
    "id": "P:sim.roll_150_degs",
@@ -9618,7 +9696,7 @@ window.PROOF_GRAPH = {
    "source": "SRC-A-D195SITL",
    "note": "D-195: SITL case=roll, 1.47 kg (the gate), same conditions, run R5_rt65g (106.7 at the forward trim end CG 19.3, R5_rt65f); D-255: with RLL2SRV_RMAX 45 / TCONST 0.9 the commanded rate is capped: A1-trim SITL at 1.881 kg peaked at 62 deg/s and made the 60 deg change in 1.50 s (T101TU09_T074, Category B 1.7 s); these D-195 values (RMAX 150) are records",
    "status": "CHECKED",
-   "importance": 1
+   "importance": 0
   },
   {
    "id": "P:sim.elevon_peak_deg",
@@ -9640,9 +9718,9 @@ window.PROOF_GRAPH = {
    "value": 0.54,
    "unit": "-",
    "source": "SRC-A-AR017",
-   "note": "D-272 (T-115): NP 47 mm EST, 1.935 kg (CL-A-MASS-PRED), pack at the 29 mm aft stop (flying CG 28.15 mm = CL-A-CG-TRIM-AFT, cg=28.15 in the SITL), A.param PTCH2SRV_RMAX_UP 26 / TCONST 0.8 / RLL 0.6, Q_TAILSIT_RAT_FW 10: T074 0.54 / 0.54 / 0.53, Z5 0.52 / 0.51; cruise gust RQ4 18.8 deg, 0 s at the 20 deg stop (mechanism/out/T115_data/sitl_t115/t115_results.json, t115_*). Repeat scatter about 0.03, so margin 0.06 is about two noise bands: the NP is measured at TP-11. At NP 51.1 (cited high) T-109 gave 0.72 (not re-run at D-272). Was 0.58 at D-267 (T-109, CG 26.87, 1.918 kg)",
+   "note": "D-272 (T-115): NP 47 mm EST, 1.935 kg (CL-A-MASS-PRED), pack at the 29 mm aft stop (flying CG 28.15 mm = CL-A-CG-TRIM-AFT, cg=28.15 in the SITL); CORRECTION 2026-12-04 (T-123c, audit m4): the proof-chain values are 1.934 kg and CL-A-CG-TRIM-AFT 27.76 mm (the 28.15 / 1.935 carried from T114-116_review.md); the D272_sims run (REPORT.md) at 1.934 kg / 27.76 mm gives 0.54 / 0.54 / 0.53 (T074) and 0.52 / 0.51 (Z5), the same 0.54; at the forward stop (CG 23.12 mm) 0.68, FAIL, informational; A.param PTCH2SRV_RMAX_UP 26 / TCONST 0.8 / RLL 0.6, Q_TAILSIT_RAT_FW 10: T074 0.54 / 0.54 / 0.53, Z5 0.52 / 0.51; cruise gust RQ4 18.8 deg, 0 s at the 20 deg stop (mechanism/out/T115_data/sitl_t115/t115_results.json, t115_*). Repeat scatter about 0.03, so margin 0.06 is about two noise bands: the NP is measured at TP-11. At NP 51.1 (cited high) T-109 gave 0.72 (not re-run at D-272). Was 0.58 at D-267 (T-109, CG 26.87, 1.918 kg)",
    "reasons": [
-    "marked UNVERIFIED in redesign/qp/A/params-A.json: D-272 (T-115): NP 47 mm EST, 1.935 kg (CL-A-MASS-PRED), pack at the 29 mm aft stop (flying CG 28.15 mm = CL-A-CG-TRIM-AFT, cg=28.15 in the SITL), A.param PTCH2SRV_RMAX_UP 26 / TCONST 0.8 / RLL 0.6, Q_TAILSIT_RAT_FW 10: T074 0.54 / 0.54 / 0.53, Z5 0.52 / 0.51; cruise gust RQ4 18.8 deg, 0 s at the 20 deg stop (mechanism/out/T115_data/sitl_t115/t115_results.json, t115_*). Repeat scatter about 0.03, so margin 0.06 is about two noise bands: the NP is measured at TP-11. At NP 51.1 (cited high) T-109 gave 0.72 (not re-run at D-272). Was 0.58 at D-267 (T-109, CG 26.87, 1.918 kg)"
+    "marked UNVERIFIED in redesign/qp/A/params-A.json: D-272 (T-115): NP 47 mm EST, 1.935 kg (CL-A-MASS-PRED), pack at the 29 mm aft stop (flying CG 28.15 mm = CL-A-CG-TRIM-AFT, cg=28.15 in the SITL); CORRECTION 2026-12-04 (T-123c, audit m4): the proof-chain values are 1.934 kg and CL-A-CG-TRIM-AFT 27.76 mm (the 28.15 / 1.935 carried from T114-116_review.md); the D272_sims run (REPORT.md) at 1.934 kg / 27.76 mm gives 0.54 / 0.54 / 0.53 (T074) and 0.52 / 0.51 (Z5), the same 0.54; at the forward stop (CG 23.12 mm) 0.68, FAIL, informational; A.param PTCH2SRV_RMAX_UP 26 / TCONST 0.8 / RLL 0.6, Q_TAILSIT_RAT_FW 10: T074 0.54 / 0.54 / 0.53, Z5 0.52 / 0.51; cruise gust RQ4 18.8 deg, 0 s at the 20 deg stop (mechanism/out/T115_data/sitl_t115/t115_results.json, t115_*). Repeat scatter about 0.03, so margin 0.06 is about two noise bands: the NP is measured at TP-11. At NP 51.1 (cited high) T-109 gave 0.72 (not re-run at D-272). Was 0.58 at D-267 (T-109, CG 26.87, 1.918 kg)"
    ],
    "status": "UNVERIFIED",
    "importance": 1
@@ -9664,10 +9742,10 @@ window.PROOF_GRAPH = {
    "type": "parameter",
    "title": "sim.lean_belly_5ms_deg",
    "file": "redesign/qp/A/params-A.json",
-   "value": 28.2,
+   "value": 28.1,
    "unit": "deg",
-   "source": "SRC-A-D195SITL",
-   "note": "D-267 (T-109): T109F_belly5 at the new flying CG 26.87 mm, 1.918 kg: 28.2 deg (mechanism/out/T109_data/hover_t109_wsum.txt). AM-077: AM077_belly5 at 1.918 kg, CG 24.16 mm: 28.3 deg (unchanged). Before: D-258 (AM-062): belly into wind, 5 m/s mean + 1 m/s turbulence, 1.881 kg, CG 23.49 mm, arm 1.2, cant 17, X2216 hover thrust model on the worst pack (run AP8_belly5, mechanism/out/T101_data/sitl_batch_AP8.txt); was 31.5 (SITL.md s70, MN2212 era)",
+   "source": "SRC-A-D272SIMS",
+   "note": "T-123c (audit m3), 2026-12-04, re-pointed to the D-272 run: D272_belly5 at 1.934 kg, flying CG 27.76 mm: lean 28.1 deg, u max 0.759, 0 s >= 0.85 (mechanism/out/D272_sims/hover_d272_wsum.txt). Before: D-267 (T-109): T109F_belly5 at the new flying CG 26.87 mm, 1.918 kg: 28.2 deg (mechanism/out/T109_data/hover_t109_wsum.txt). AM-077: AM077_belly5 at 1.918 kg, CG 24.16 mm: 28.3 deg (unchanged). Before: D-258 (AM-062): belly into wind, 5 m/s mean + 1 m/s turbulence, 1.881 kg, CG 23.49 mm, arm 1.2, cant 17, X2216 hover thrust model on the worst pack (run AP8_belly5, mechanism/out/T101_data/sitl_batch_AP8.txt); was 31.5 (SITL.md s70, MN2212 era)",
    "status": "CHECKED",
    "importance": 1
   },
@@ -9678,8 +9756,8 @@ window.PROOF_GRAPH = {
    "file": "redesign/qp/A/params-A.json",
    "value": 0.0,
    "unit": "s",
-   "source": "SRC-A-D195SITL",
-   "note": "D-267 (T-109): the seven T109F_h* runs at the flying CG 26.87 mm, 1.918 kg: 0 s >= 0.85 in all, peak 0.756-0.782 (mechanism/out/T109_data/hover_t109_wsum.txt). AM-077: the seven AM077_h* runs at 1.918 kg, CG 24.16 mm, Rm 0.106: 0 s >= 0.85 in all, peak 0.757-0.783. Before: D-258 (AM-062): seven D-195 cases re-run (4 m/s mean, turbulence 1.0 m/s, from 60-90 deg, seeds 1-3, arm 1.2, cant 17) at 1.881 kg, CG 23.49 mm, X2216 + APC 9x4.5MR hover thrust (a_plant x2216_hover, prop_a.full at 14.92 V rest x 0.93 derate x 0.97 hot; below duty 0.5 thrust ~ duty^2 EST): longest time >= 0.85 is 0 s in all seven, peak output 0.738-0.761 (runs AP8_h60/h60s2/h60s3/h70/h70s2/h80/h90); was 0.20 s at 1.455 kg with the MN2212 table (D-195)",
+   "source": "SRC-A-D272SIMS",
+   "note": "T-123c (audit m3), 2026-12-04, re-pointed to the D-272 runs: the seven D272_h* runs (4 m/s + 1 m/s turbulence, 1.934 kg, CG 27.76 mm): 0 s >= 0.85 in all, u max 0.760-0.787 (mechanism/out/D272_sims/hover_d272_wsum.txt). Before: D-267 (T-109): the seven T109F_h* runs at the flying CG 26.87 mm, 1.918 kg: 0 s >= 0.85 in all, peak 0.756-0.782 (mechanism/out/T109_data/hover_t109_wsum.txt). AM-077: the seven AM077_h* runs at 1.918 kg, CG 24.16 mm, Rm 0.106: 0 s >= 0.85 in all, peak 0.757-0.783. Before: D-258 (AM-062): seven D-195 cases re-run (4 m/s mean, turbulence 1.0 m/s, from 60-90 deg, seeds 1-3, arm 1.2, cant 17) at 1.881 kg, CG 23.49 mm, X2216 + APC 9x4.5MR hover thrust (a_plant x2216_hover, prop_a.full at 14.92 V rest x 0.93 derate x 0.97 hot; below duty 0.5 thrust ~ duty^2 EST): longest time >= 0.85 is 0 s in all seven, peak output 0.738-0.761 (runs AP8_h60/h60s2/h60s3/h70/h70s2/h80/h90); was 0.20 s at 1.455 kg with the MN2212 table (D-195)",
    "status": "CHECKED",
    "importance": 1
   },
@@ -9700,12 +9778,12 @@ window.PROOF_GRAPH = {
    "type": "parameter",
    "title": "sim.cn_beta",
    "file": "redesign/qp/A/params-A.json",
-   "value": 0.204,
+   "value": 0.203,
    "unit": "1/rad",
-   "source": "SRC-A-LATDIR",
-   "note": "D-267 (T-109): latdir_a.py 18 m/s, CG 26.87 mm, 1.918 kg: 0.204 (fins 0.230, props -0.025); spiral time to double 2.74 s; dutch roll wn 9.31 rad/s, zeta 0.150 (mechanism/out/T109_data/latdir_t109.txt). AM-077: latdir_a.py 18 m/s, CG 24.16 mm, 1.918 kg: 0.208 (fins 0.233, props -0.025); spiral time to double 2.77 s (mechanism/out/AM077_data/latdir_am077.txt). Before: D-260 (AM-065): sitl/latdir_a.py at 18 m/s, CG 23.49 mm: fins from a_aero.airframe central differences 0.233 (the model has no wing Cn_beta), propeller estimate -0.024 (kp 0.3 per rad on disc area, 4 discs 0.10 m ahead of the CG; kp 0-0.6 gives 0.233-0.185); output mechanism/out/T101_data/latdir_a_18.json",
+   "source": "SRC-A-D272SIMS",
+   "note": "T-123c (audit m3), 2026-12-04, re-pointed to the D-272 run: latdir_a.py 18 m/s, CG 27.76 mm, 1.934 kg: Cn_beta 0.2032 (model 0.2287, propeller -0.0256); spiral root +0.254 1/s (doubling 2.7 s); Dutch roll wn 9.21 rad/s, zeta 0.150 (mechanism/out/D272_sims/latdir_d272.txt, REPORT.md). Before: D-267 (T-109): latdir_a.py 18 m/s, CG 26.87 mm, 1.918 kg: 0.204 (fins 0.230, props -0.025); spiral time to double 2.74 s; dutch roll wn 9.31 rad/s, zeta 0.150 (mechanism/out/T109_data/latdir_t109.txt). AM-077: latdir_a.py 18 m/s, CG 24.16 mm, 1.918 kg: 0.208 (fins 0.233, props -0.025); spiral time to double 2.77 s (mechanism/out/AM077_data/latdir_am077.txt). Before: D-260 (AM-065): sitl/latdir_a.py at 18 m/s, CG 23.49 mm: fins from a_aero.airframe central differences 0.233 (the model has no wing Cn_beta), propeller estimate -0.024 (kp 0.3 per rad on disc area, 4 discs 0.10 m ahead of the CG; kp 0-0.6 gives 0.233-0.185); output mechanism/out/T101_data/latdir_a_18.json",
    "reasons": [
-    "marked UNVERIFIED in redesign/qp/A/params-A.json: D-267 (T-109): latdir_a.py 18 m/s, CG 26.87 mm, 1.918 kg: 0.204 (fins 0.230, props -0.025); spiral time to double 2.74 s; dutch roll wn 9.31 rad/s, zeta 0.150 (mechanism/out/T109_data/latdir_t109.txt). AM-077: latdir_a.py 18 m/s, CG 24.16 mm, 1.918 kg: 0.208 (fins 0.233, props -0.025); spiral time to double 2.77 s (mechanism/out/AM077_data/latdir_am077.txt). Before: D-260 (AM-065): sitl/latdir_a.py at 18 m/s, CG 23.49 mm: fins from a_aero.airframe central differences 0.233 (the model has no wing Cn_beta), propeller estimate -0.024 (kp 0.3 per rad on disc area, 4 discs 0.10 m ahead of the CG; kp 0-0.6 gives 0.233-0.185); output mechanism/out/T101_data/latdir_a_18.json"
+    "marked UNVERIFIED in redesign/qp/A/params-A.json: T-123c (audit m3), 2026-12-04, re-pointed to the D-272 run: latdir_a.py 18 m/s, CG 27.76 mm, 1.934 kg: Cn_beta 0.2032 (model 0.2287, propeller -0.0256); spiral root +0.254 1/s (doubling 2.7 s); Dutch roll wn 9.21 rad/s, zeta 0.150 (mechanism/out/D272_sims/latdir_d272.txt, REPORT.md). Before: D-267 (T-109): latdir_a.py 18 m/s, CG 26.87 mm, 1.918 kg: 0.204 (fins 0.230, props -0.025); spiral time to double 2.74 s; dutch roll wn 9.31 rad/s, zeta 0.150 (mechanism/out/T109_data/latdir_t109.txt). AM-077: latdir_a.py 18 m/s, CG 24.16 mm, 1.918 kg: 0.208 (fins 0.233, props -0.025); spiral time to double 2.77 s (mechanism/out/AM077_data/latdir_am077.txt). Before: D-260 (AM-065): sitl/latdir_a.py at 18 m/s, CG 23.49 mm: fins from a_aero.airframe central differences 0.233 (the model has no wing Cn_beta), propeller estimate -0.024 (kp 0.3 per rad on disc area, 4 discs 0.10 m ahead of the CG; kp 0-0.6 gives 0.233-0.185); output mechanism/out/T101_data/latdir_a_18.json"
    ],
    "status": "UNVERIFIED",
    "importance": 1
@@ -9715,10 +9793,10 @@ window.PROOF_GRAPH = {
    "type": "parameter",
    "title": "sim.wind_peak",
    "file": "redesign/qp/A/params-A.json",
-   "value": 0.783,
+   "value": 0.787,
    "unit": "-",
-   "source": "SRC-A-D195SITL",
-   "note": "AM-077: AM077_h60s3 peak 0.783 (1.918 kg). Before: D-258: seven AP8_h* runs (1.881 kg, X2216 hover model): highest instantaneous output 0.761 (seed 3, from 60 deg); was 0.884 at the R5_h* runs (1.455 kg, MN2212, D-195); reported, not a limit",
+   "source": "SRC-A-D272SIMS",
+   "note": "T-123c (audit m3), 2026-12-04: D272_h60s3 peak 0.787 (1.934 kg, CG 27.76 mm; hover_d272_wsum.txt). Before: AM-077: AM077_h60s3 peak 0.783 (1.918 kg). Before: D-258: seven AP8_h* runs (1.881 kg, X2216 hover model): highest instantaneous output 0.761 (seed 3, from 60 deg); was 0.884 at the R5_h* runs (1.455 kg, MN2212, D-195); reported, not a limit",
    "status": "CHECKED",
    "importance": 0
   },
@@ -10461,10 +10539,10 @@ window.PROOF_GRAPH = {
    "type": "parameter",
    "title": "struct.landing_stroke_mm",
    "file": "redesign/qp/A/params-A.json",
-   "value": 17.55,
+   "value": 19.96,
    "unit": "mm",
-   "source": "SRC-A-AR015",
-   "note": "D-267 (T-109): land_t109.py at 1.918 kg, Fp 37.5 N, zeta 0.05: worst 17.55 mm (as-drawn CG 22.73 mm; 17.36 at the new flying CG 26.87 mm); at zeta 0.02 19.90 mm of 20; all 8 corners PASS (mechanism/out/T109_data/land_t109.txt). AM-077: land_am077.py at 1.918 kg (T097 part table scaled, EST), Fp 37.5 N, zeta 0.05: worst 17.53 mm (as-drawn CG 22.73 mm; 17.44 at the flying CG 24.16 mm); at zeta 0.02 19.91 mm of 20 (mechanism/out/AM077_data/land_am077.txt). Before: AR-016 record run, 1.881 kg EST, rib 25x23, Fp 37.5 N, zeta 0.05: worst stroke 17.2 mm of 20 (n 10.76 g, tilt 2.3 deg). Holds ONLY inside the accepted foam region Fp 37.5-39.0 N AND zeta 0.02-0.05 (D-243); outside it the stroke reaches 20.2-20.6 mm (FAIL, e.g. zeta 0.01) or 30 / 31.5 N bottom the stroke. Foam plateau and zeta unmeasured: TP-3",
+   "source": "SRC-A-D272SIMS",
+   "note": "T-123c (audit M2), 2026-12-04, re-pointed to the D-272 run (land_d272.py, 80 landing runs, 1.934 kg, rib 25x23; mechanism/out/D272_sims/land_d272.txt, REPORT.md): at the FLYING CG 27.76 mm the worst corner of the accepted foam region (Fp 37.5-39.0 N, zeta 0.02-0.05) is Fp 37.5 N / zeta 0.02: stroke 19.96 mm of 20 (margin 0.04 mm, 0.2 %), n 8.96 g, tilt 2.68 deg; the other three corners 17.52 / 19.19 / 16.89 mm. FAIL at the FORWARD pack stop (CG 23.12 mm): Fp 37.5 N / zeta 0.02 gives 20.07 mm > 20 (the forward stop is not a flight configuration, TEST-PLAN-O4B D-272 paragraph; not a claim). Rigid-body model, foam plateau and zeta unmeasured (TP-3), one model run per corner: EST. Records follow. Before: D-267 (T-109): land_t109.py at 1.918 kg, Fp 37.5 N, zeta 0.05: worst 17.55 mm (as-drawn CG 22.73 mm; 17.36 at the new flying CG 26.87 mm); at zeta 0.02 19.90 mm of 20; all 8 corners PASS (mechanism/out/T109_data/land_t109.txt). AM-077: land_am077.py at 1.918 kg (T097 part table scaled, EST), Fp 37.5 N, zeta 0.05: worst 17.53 mm (as-drawn CG 22.73 mm; 17.44 at the flying CG 24.16 mm); at zeta 0.02 19.91 mm of 20 (mechanism/out/AM077_data/land_am077.txt). Before: AR-016 record run, 1.881 kg EST, rib 25x23, Fp 37.5 N, zeta 0.05: worst stroke 17.2 mm of 20 (n 10.76 g, tilt 2.3 deg). Holds ONLY inside the accepted foam region Fp 37.5-39.0 N AND zeta 0.02-0.05 (D-243); outside it the stroke reaches 20.2-20.6 mm (FAIL, e.g. zeta 0.01) or 30 / 31.5 N bottom the stroke. Foam plateau and zeta unmeasured: TP-3",
    "status": "CHECKED",
    "importance": 1
   },
@@ -11590,11 +11668,14 @@ window.PROOF_GRAPH = {
    "type": "parameter",
    "title": "sched.start",
    "file": "redesign/qp/A/params-A.json",
-   "value": "2027-02-08",
+   "value": "2027-02-16",
    "unit": "date",
    "source": "SRC-A-SCHEDPY",
-   "note": "plan start of F01 (SCHEDULE-A.md)",
-   "status": "CHECKED",
+   "note": "T-123c (audit M4), 2026-12-04: plan start of F01 = Tue 16 Feb 2027 (15 Feb holiday), the AM-037 plan (SCHEDULE-A.md AM-037 re-plan, timeline row F01 and END row: slack +2 d; T-103, D-248; Jacobs reopening 19 Jan is ASSUMED). Was 2027-02-08, the pre-AM-037 plan (slack 11 d)",
+   "reasons": [
+    "marked UNVERIFIED in redesign/qp/A/params-A.json: T-123c (audit M4), 2026-12-04: plan start of F01 = Tue 16 Feb 2027 (15 Feb holiday), the AM-037 plan (SCHEDULE-A.md AM-037 re-plan, timeline row F01 and END row: slack +2 d; T-103, D-248; Jacobs reopening 19 Jan is ASSUMED). Was 2027-02-08, the pre-AM-037 plan (slack 11 d)"
+   ],
+   "status": "UNVERIFIED",
    "importance": 4
   },
   {
@@ -11792,10 +11873,10 @@ window.PROOF_GRAPH = {
    "type": "parameter",
    "title": "cad3d.assy_steps",
    "file": "redesign/qp/A/params-A.json",
-   "value": 60,
+   "value": 77,
    "unit": "-",
    "source": "SRC-A-ASSY",
-   "note": "assembly.json steps + assembly_bench.json steps (D-202 bench run)",
+   "note": "T-123c (audit m2), 2026-12-04: DEFINITION = the plan steps, the number the build guide states it follows (BUILD-GUIDE-A.md header, 'the N steps of qp/A/cad/a_assembly_plan.py'; 77): main run + D-202 bench run + spar-plug bench run, including the steps that place no part. Was the count of assembly.json + assembly_bench.json steps (60: it left out the 4 spar-bench steps and the 13 steps that place no part), and the limit was that same count, so a dropped step could not fail it",
    "status": "CHECKED",
    "importance": 1
   },
@@ -11804,12 +11885,24 @@ window.PROOF_GRAPH = {
    "type": "parameter",
    "title": "cad3d.assy_steps_ok",
    "file": "redesign/qp/A/params-A.json",
+   "value": 77,
+   "unit": "-",
+   "source": "SRC-A-ASSY",
+   "note": "T-123c (audit m2): rows of cad/out/ASSEMBLY.md (every plan step) whose path is ok with no blocking pair and nothing unsupported; computed from the generated table. Previously the count of assembly.json + assembly_bench.json steps with no blocking pair (60)",
+   "status": "CHECKED",
+   "importance": 1
+  },
+  {
+   "id": "P:cad3d.assy_steps_json",
+   "type": "parameter",
+   "title": "cad3d.assy_steps_json",
+   "file": "redesign/qp/A/params-A.json",
    "value": 60,
    "unit": "-",
    "source": "SRC-A-ASSY",
-   "note": "assembly.json steps with no blocking pair at or above the tolerance (count is computed; current a_assembly run per T-099 gates record: 66 steps, 59 with parts plus 7 marker steps, 0 blocked)",
+   "note": "record: the earlier count, assembly.json steps + assembly_bench.json steps (60); not a claim input since T-123c",
    "status": "CHECKED",
-   "importance": 1
+   "importance": 0
   },
   {
    "id": "P:cad3d.assy_parts_placed",
@@ -14230,7 +14323,7 @@ window.PROOF_GRAPH = {
    "type": "about"
   },
   {
-   "source": "P:sim.roll_141_degs",
+   "source": "P:sim.roll_a1_peak_degs",
    "target": "CALC-A-ROLL-141-READ",
    "type": "uses"
   },
@@ -14260,7 +14353,7 @@ window.PROOF_GRAPH = {
    "type": "about"
   },
   {
-   "source": "P:sim.roll_150_degs",
+   "source": "P:sim.roll_a1_bank_change_s",
    "target": "CALC-A-ROLL-GATE-READ",
    "type": "uses"
   },
@@ -14270,7 +14363,7 @@ window.PROOF_GRAPH = {
    "type": "derives-from"
   },
   {
-   "source": "P:req.roll_min_degs",
+   "source": "P:req.roll_change_max_s",
    "target": "CL-A-ROLL-GATE",
    "type": "uses"
   },
@@ -17716,6 +17809,11 @@ window.PROOF_GRAPH = {
   },
   {
    "source": "SRC-A-AR015",
+   "target": "P:req.roll_change_max_s",
+   "type": "cites"
+  },
+  {
+   "source": "SRC-A-AR015",
    "target": "P:req.roll_min_degs",
    "type": "cites"
   },
@@ -18135,6 +18233,16 @@ window.PROOF_GRAPH = {
    "type": "cites"
   },
   {
+   "source": "SRC-A-D255A1",
+   "target": "P:sim.roll_a1_peak_degs",
+   "type": "cites"
+  },
+  {
+   "source": "SRC-A-D255A1",
+   "target": "P:sim.roll_a1_bank_change_s",
+   "type": "cites"
+  },
+  {
    "source": "SRC-A-D195SITL",
    "target": "P:sim.roll_141_degs",
    "type": "cites"
@@ -18160,12 +18268,12 @@ window.PROOF_GRAPH = {
    "type": "cites"
   },
   {
-   "source": "SRC-A-D195SITL",
+   "source": "SRC-A-D272SIMS",
    "target": "P:sim.lean_belly_5ms_deg",
    "type": "cites"
   },
   {
-   "source": "SRC-A-D195SITL",
+   "source": "SRC-A-D272SIMS",
    "target": "P:sim.wind_ge85_s",
    "type": "cites"
   },
@@ -18175,12 +18283,12 @@ window.PROOF_GRAPH = {
    "type": "cites"
   },
   {
-   "source": "SRC-A-LATDIR",
+   "source": "SRC-A-D272SIMS",
    "target": "P:sim.cn_beta",
    "type": "cites"
   },
   {
-   "source": "SRC-A-D195SITL",
+   "source": "SRC-A-D272SIMS",
    "target": "P:sim.wind_peak",
    "type": "cites"
   },
@@ -18430,7 +18538,7 @@ window.PROOF_GRAPH = {
    "type": "cites"
   },
   {
-   "source": "SRC-A-AR015",
+   "source": "SRC-A-D272SIMS",
    "target": "P:struct.landing_stroke_mm",
    "type": "cites"
   },
@@ -18722,6 +18830,11 @@ window.PROOF_GRAPH = {
   {
    "source": "SRC-A-ASSY",
    "target": "P:cad3d.assy_steps_ok",
+   "type": "cites"
+  },
+  {
+   "source": "SRC-A-ASSY",
+   "target": "P:cad3d.assy_steps_json",
    "type": "cites"
   },
   {
