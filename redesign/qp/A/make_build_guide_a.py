@@ -172,7 +172,7 @@ def main():
     A('| Arm tubes `CGE-002-A/B` | %s CF (%s, tubes 1 and 2) | %.1f | 2 | B0a | %.1f each | `wing.py` `2 x R_M` (D-202) |' % (ARM_SZ, ARM_B, 2 * m.R_M * 1e3, m.PARTS['CGE-002-A']['mass_g']))
     A('| Bridge `CGE-004` | 16x14 CF (R02, offcut after the two fin tubes; D-206) | %.0f | 1 | B0a | %.1f | `wing.py` `BR_X1 - BR_X0` |' % ((m.BR_X1 - m.BR_X0) * 1e3, m.PARTS['CGE-004']['mass_g']))
     A('| Doublers `CGE-009-*` | %s CF (%s, second tube) | %.0f | 4 | B0a | %.1f each | `wing.py` `DBL_S0`, `DBL_S1` (D-202) |' % (DBL_SZ, DBL_B, (m.DBL_S1 - m.DBL_S0) * 1e3, m.PARTS['CGE-009-UR']['mass_g']))
-    A('| Pins `CGE-010-*` | 3 mm CF rod (R14, price not found) | 15-16 / 29 | 4 + 1 | B0a | %.2f-%.2f | `wing.py` `PIN_L`, `PINC_X0` (D-202) |' % (m.PARTS['CGE-010-LR']['mass_g'], m.PARTS['CGE-010-C']['mass_g']))
+    A('| Pins `CGE-010-*` | 3 mm CF rod (R14, price not found) | 12.5-13.0 / 37.5 | 4 + 1 | B0a | %.2f-%.2f | `wing.py` `PIN_L`, `PINC_X0` (D-202) |' % (m.PARTS['CGE-010-LR']['mass_g'], m.PARTS['CGE-010-C']['mass_g']))
     A('| V struts `CGE-005-*` | %s CF (%s) | %.1f | 2 | B0 | %.1f each (CAD part value, EST) | `wing.py` `STRUT_S`, `STRUT_E` |' % (STR_SZ, STR_B, STR_L, m.PARTS['CGE-005-R']['mass_g']))
     A('| Fin ribs `FIN-002-*` | %s CF (%s) | 215.5 | 2 | C1 | %.1f each (from the drawn 215.5 mm, D-200) | `wing.py` `RIB_X1 - RIB_X0` |' % (RIB_SZ, RIB_B, m.PARTS['FIN-002-R']['mass_g']))
     A('| Fin tubes `FIN-001-*` | %s CF (%s) | %.1f | 2 | C6 | %.1f each | `common.py` `2 x FIN_H` (T-084) |' % (FIN_SZ, FIN_B, 2 * m.FIN_H * 1e3, m.PARTS['FIN-001-R']['mass_g']))
@@ -339,7 +339,7 @@ def main():
     A('## 14. After the last step')
     A('')
     A('1. **Weigh-in.** Weigh the aircraft with the pack. Mass is not a gate (AM-103, D-273; the 1.47 kg gate of D-190 is retired): the aircraft must weigh **at most 1.971 kg**, the largest mass that keeps the +-5 %% transition window (CL-A-WINDOW-MASS, EST); the CAD basic mass is %.1f g (placed parts %.1f g plus the harness lump 18.4 g and the hardware lump 26.1 g) and the prediction including growth is 1.934 kg EST (CL-A-MASS-PRED, D-272). Above 1.971 kg, stop: re-run the physics checks at the as-weighed mass before any flight (`MASS-GATE.md` s6).' % (all_total, placed_total))
-    A('2. **CG.** Balance the aircraft on a knife edge in the cruise attitude: the band is **19-31.35 mm aft of the wing leading edge**, hard aft limit 31.75 mm, lateral within 5 mm (`params-A.json`, A-P4, D-265). **Flying position (D-267, T-109): the pack at the aft end of the tray, 29 mm aft of nominal**, which moves the CG about 4.1 mm aft (270 g pack in a 1.918 kg aircraft; predicted CG 26.87 mm, EST): this cuts the elevon cruise trim. The tray allows 6 mm forward to 29 mm aft (`common.py` `TRIM`); **with the pack at the aft stop the CG must be at or aft of about 26 mm** (EST forward flying limit, A-P4, audit 2026-12-04 M1: forward of it the elevon pitch use passes 0.60 and the landing stroke fails); if the measured CG at the aft end is forward of 26 mm or outside the band, record it and stop (fin-tube ballast per the D-267 plan, after a re-check). Then load `A.param` (cruise 18 m/s, roll-rate cap 45 deg/s; flight settings in `TEST-PLAN-O4B.md`).')
+    A('2. **CG.** Balance the aircraft on a knife edge in the cruise attitude: the band is **19-31.35 mm aft of the wing leading edge**, hard aft limit 31.75 mm, lateral within 5 mm (`params-A.json`, A-P4, D-265). **Flying position (D-267, T-109): the pack at the aft end of the tray, 29 mm aft of nominal**, which moves the CG about 4.1 mm aft (270 g pack in a 1.918 kg aircraft; predicted CG 26.87 mm, EST): this cuts the elevon cruise trim. The tray allows 0 mm forward (D-272 moved the nominal pack 8 mm forward, CHANGE-LOG D-272; `TRIM_FWD`) to 29 mm aft (`common.py` `TRIM`); **with the pack at the aft stop the CG must be at or aft of about 26 mm** (EST forward flying limit, A-P4, audit 2026-12-04 M1: forward of it the elevon pitch use passes 0.60 and the landing stroke fails); if the measured CG at the aft end is forward of 26 mm or outside the band, record it and stop (fin-tube ballast per the D-267 plan, after a re-check). Then load `A.param` (cruise 18 m/s, roll-rate cap 45 deg/s; flight settings in `TEST-PLAN-O4B.md`).')
     A('3. **Controls.** Each elevon +-20 deg (servo limit), stops at +-21 deg; both surfaces move the right way for the stick (EST: check with the TX, props off).')
     A('4. **Power-up, props OFF.** First power-up with the props removed. Check each motor direction: UR and LL clockwise, UL and LR counter-clockwise, seen from the thrust side (BOM P02, MR and MRP); if one is wrong swap two phase leads (EST). Then fit the props, props-on tests only on the thrust stand (`bench_analysis.py`, `SCHEDULE-A.md` B3).')
     A('5. **Tap test.** Tap each arm: first arm mode 32-50 Hz, four arms within 8 % of each other (`ARMS.md` s5). Below 32 Hz stop: the socket or the bond is soft.')
@@ -372,22 +372,7 @@ def main():
     cm = lambda pre: sum(m.PARTS[k_]['mass_g'] for k_ in cage if k_.startswith(pre))
     cage_txt = ('hub %.1f + 2 arm tubes %.1f + 4 doublers %.1f + 5 pins %.1f + 4 cups %.1f + bridge %.1f + 2 struts %.1f + 2 clamps %.1f + centre node %.1f = %.1f g without motors and props'
                 % (cm('CGE-001'), cm('CGE-002'), cm('CGE-009'), cm('CGE-010'), cm('CGE-003'), cm('CGE-004'), cm('CGE-005'), cm('CGE-007'), cm('CGE-006'), sum(m.PARTS[k_]['mass_g'] for k_ in cage)))
-    FIX = [   # (old, new): strings typed in cad/a_build_steps.py / a_model.py, replaced from the CAD and BOM (T-123b, audit C2 / m4)
-        ('Fin rib tube 14x12', 'Fin rib tube ' + RIB_SZ),
-        ('19.4 g each, CALC, 10x8', '%.1f g each, CALC, %s' % (ARM_G, ARM_SZ)),
-        ('Weigh the two arm tubes: 38.8 g', 'Weigh the two arm tubes: %.1f g' % (2 * ARM_G)),
-        ('BOM line, availability and price -: R10 6x4.5 no longer fits', 'BOM %s, $%.2f each, %s; the 6x4.5 tube no longer fits' % (STR_B, float(BOM[STR_B]['unit_usd']), BOM[STR_B]['ship_group'])),
-        ('Struts: cut 2 x 291.2 mm (CAD)', 'Struts: cut 2 x %.1f mm (CAD `STRUT_S` to `STRUT_E`)' % STR_L),
-        ('(0.17-0.33 g)', '(%.2f-%.2f g)' % (min(pins), max(pins))),
-        ('BOM R08, 3 tubes in all', 'BOM %s, %d tubes in all' % (SPAR_B, QTY[SPAR_B])),
-        ('hub 19.0 + 2 arm tubes 61.2 + 4 doublers 5.6 + 5 pins 1.0 + 4 cups 17.2 + bridge 6.3 + 2 struts 13.0 + 2 clamps 3.0 + saddle 2.0 = 128.3 g without motors and props', cage_txt),
-        ('| 15-16 / 29 |', '| %.1f-%.1f / %.1f |' % (min(m.PIN_L.values()) * 1e3, max(m.PIN_L.values()) * 1e3, PINC_L)),
-        ('cut 4 x 15-16 mm and 1 x 29 mm', 'cut 4 x %.1f-%.1f mm and 1 x %.1f mm' % (min(m.PIN_L.values()) * 1e3, max(m.PIN_L.values()) * 1e3, PINC_L)),
-        ('Push the 29 mm crossing pin', 'Push the %.1f mm crossing pin' % PINC_L),
-        ('The UR and LL pins are 16 mm', 'The UR and LL pins are %.0f mm' % (m.PIN_L['UR'] * 1e3)),
-        ('(proposed BOM line R15, T077p8_data/BOM-P8.csv)', '(BOM line %s)' % RIB_B),
-        ('6 mm forward to 29 mm aft', '%.0f mm forward (D-272 moved the nominal pack %.0f mm forward, CHANGE-LOG D-272; `TRIM_FWD`) to %.0f mm aft' % (m.TRIM_FWD * 1e3, PACK_MOVE, m.TRIM * 1e3)),
-    ]
+    FIX = []   # (old, new) write-time patches; emptied at T-123d, the stale strings were fixed at source (cad/a_build_steps.py, cad/amodel/wing.py); kept so any future stale text warns
     txt = chr(10).join(out)
     for old, new in FIX:
         if old not in txt:

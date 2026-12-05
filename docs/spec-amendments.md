@@ -1591,3 +1591,12 @@ Requirement IDs: R-DEC-03, R-PHY-10.
 ```text
 Yes, start it
 ```
+
+
+## AM-114 — 2026-12-05 — Away up to 9 hours: design decisions go to the conductor
+Relation: standing instruction for the current run (AM-111 program, T-133 and later tasks); does not lift the rules on purchases, merges to main, pushes to shared repositories, film re-render or sim rounds.
+Requirement IDs: R-DEC-13, R-GEN-01.
+
+```text
+I'm going to be a way for up to 9 hours so bring any design decisions back to the conductor without going to me unless it is absolutely necessary
+```

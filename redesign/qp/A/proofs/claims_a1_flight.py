@@ -128,7 +128,7 @@ def static_margin(np, cg, c):
 
 
 stored("CL-A-CG", "CG aft of the leading edge, CAD as drawn", "P:mass.cg_x_mm", "mm", limit=(">=", "P:req.cg_lo_mm"), verifies=["A-P4"],
-       parts=["PWR-001", "CGE-008", "WNG-001", "WNG-002"], how="CG breadboard (M5): hang the built aircraft, weigh on two knife edges; trim the pack 6 mm forward to 29 mm aft (D-267).",
+       parts=["PWR-001", "CGE-008", "WNG-001", "WNG-002"], how="CG breadboard (M5): hang the built aircraft, weigh on two knife edges; trim the pack between the forward stop and 29 mm aft (D-272; fly at the aft stop).",
        equation="CG from sitl/cad_mass.json (CAD centroids of every part); read, not recomputed")
 stored("CL-A-CG-HI", "CG aft limit of the design band", "P:mass.cg_x_mm", "mm", limit=("<=", "P:req.cg_hi_mm"), verifies=["A-P4"], parts=["PWR-001", "CGE-008"],
        how="CG breadboard (M5); band 19-31.35 mm, hard aft limit 31.75 mm = NP 44 - 5 % chord (D-265: 44 = the lowest cited NP estimate 46.2 less an EST 2 mm allowance for the arms, pods and hub ahead, not modelled; was 19-25.5 / 25.9 with NP 38.2). The NP is unmeasured: TP-11 trim gradient.", equation="CG from sitl/cad_mass.json; read, not recomputed")

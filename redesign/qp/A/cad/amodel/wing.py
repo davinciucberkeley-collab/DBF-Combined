@@ -964,7 +964,7 @@ for s_ in 'RL':
 # fins (allocation 70 g; STRUCTURES iteration 2: 119 g)
 for s in 'RL':
     P('FIN-001-' + s, 'Fin tube 16x14 x %.4f m (%s; T-084: 2 x FIN_H, was 0.36 m)' % (2 * FIN_H, s), 'fins', round(tube_g(2 * FIN_H, FIN_OD, FIN_ID), 1), 'CFRP tube')
-    P('FIN-002-' + s, 'Fin rib tube 14x12 (%s)' % s, 'fins', round(tube_g(RIB_X1 - RIB_X0, RIB_OD, RIB_ID), 1), 'CFRP tube')      # D-200: mass from the drawn length (215.5 mm; was 14.8 g for the DOC 0.227 m)
+    P('FIN-002-' + s, 'Fin rib tube 25x23 (%s)' % s, 'fins', round(tube_g(RIB_X1 - RIB_X0, RIB_OD, RIB_ID), 1), 'CFRP tube')      # D-200: mass from the drawn length (215.5 mm; was 14.8 g for the DOC 0.227 m)
     P('FIN-003-' + s, 'Fin root fitting (%s; T-083b, replaces the PETG root block): machined 6061-T6, ring OD %.1f / bore %.1f x %.0f mm on the fin tube, plug OD %.1f / ID %.1f x %.0f mm bonded inside the 25x23 rib end, end plate %.1f mm x %.1f mm diameter notched by the fin tube; mass = drawn volume (voxel 0.2 mm) x 2.70 g/cm3'
       % (s, 2 * (FIN_OD / 2 + FB_GAP + FB_TR) * 1e3, (FIN_OD + 2 * FB_GAP) * 1e3, FB_HR * 1e3, (RIB_ID - 2 * FB_GAP) * 1e3, (RIB_ID - 2 * FB_GAP - 2 * FB_TP) * 1e3, (RIB_X1 - BLK_X0) * 1e3, FB_TE * 1e3, 2 * FB_RD * 1e3),
       'fins', round(fin_block_volume_m3() * 1e6 * RHO_AL, 2), 'Al 6061-T6 (machined)')

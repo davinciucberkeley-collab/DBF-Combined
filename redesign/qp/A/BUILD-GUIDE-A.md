@@ -2707,7 +2707,7 @@ Mass placed by this step 14.6 g; running total of placed parts 1807.2 g (CAD; th
 
 **Checkpoint (do not go on until it passes):**
 
-- [ ] Final weigh-in: record the mass; the 1.47 kg gate (D-190) is already missed on paper (1.920 kg EST, D-267): the physics checks govern, so a reading near 1.93 kg is expected (1.934 kg predicted, D-272); CG 19-31.35 mm aft of the LE (D-265, hard aft limit 31.75 mm); flying position: pack at the 29 mm aft stop, CG about 27.8 mm (CL-A-CG-TRIM-AFT, D-272).
+- [ ] Final weigh-in: record the mass; 1.934 kg is predicted (EST, D-272) and the flying limit is 1.971 kg (CL-A-WINDOW-MASS, D-273; the 1.47 kg gate of D-190 is retired); CG 19-31.35 mm aft of the LE (D-265, hard aft limit 31.75 mm); flying position: pack at the 29 mm aft stop, CG about 27.8 mm (CL-A-CG-TRIM-AFT, D-272).
 - [ ] First power-up: REMOVE ALL FOUR PROPS, then plug the pack XT90 for the first time; props stay off for every bench power-up.
 
 **Safety:**
