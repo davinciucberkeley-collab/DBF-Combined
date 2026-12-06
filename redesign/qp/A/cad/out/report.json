@@ -1,5 +1,5 @@
 {
- "bodies": 623,
+ "bodies": 626,
  "defects": [
   "MEC-004-L body \"horn rib 2.0 mm PETG through the elevon, 2.5-55 mm aft of the hinge line (D-271: the rib below the skin is the full 2 mm)\": zero-width spike / repeated point in a loop (removed in the export)",
   "MEC-004-R body \"horn rib 2.0 mm PETG through the elevon, 2.5-55 mm aft of the hinge line (D-271: the rib below the skin is the full 2 mm)\": zero-width spike / repeated point in a loop (removed in the export)",
@@ -13,7 +13,7 @@
   "WNG-008-RU body \"lens cap end wall\": zero-width spike / repeated point in a loop (removed in the export)"
  ],
  "kinks": [],
- "parts": 134,
+ "parts": 137,
  "poses": [
   {
    "hits": [
@@ -152,7 +152,7 @@
    ]
   }
  ],
- "seconds": 432.1,
+ "seconds": 506.7,
  "skipped": [
   [
    "HRD-001",

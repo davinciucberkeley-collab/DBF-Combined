@@ -801,7 +801,7 @@ AS_T = 8.0 * MM                             # EST
 # board size are NOT published: every such dimension below is EST and must be measured on arrival (BUILD step E1).
 # The board sits next to the probe (user 2026-11-18, "move the sensor board"): 2 x 39 mm of tubing instead of 2 x 388 mm (saves 7.6 g of silicone);
 # the light 4-wire I2C lead runs inboard in a foam-core groove instead.
-PIT_Y = -0.420                              # probe axis: 10 mm outboard of the fin rib saddle ring (|y| 0.35..0.41), 30 mm in from the tip; prop discs end at |y| 0.309
+PIT_Y = -0.420                              # probe axis: 10 mm outboard of the fin rib saddle ring (|y| 0.35..0.41), 55 mm in from the tip (B/2 - 0.420 at B 0.95; was 30 mm at B 0.90, D-278: the pitot station is unchanged); prop discs end at |y| 0.309
 PIT_X0, PIT_X1 = -0.130, 0.030              # EST probe 160 mm, tip 130 mm ahead of the LE; rear end in the plastic attachment block
 PIT_R, PIT_RI = 0.0015, 0.0010              # EST 3 mm brass probe
 PIT_B = (0.030, 0.038, 0.0045, 0.0030)      # EST plastic attachment block: x 30..38, half width 4.5 (y), half height 3.0 (z)

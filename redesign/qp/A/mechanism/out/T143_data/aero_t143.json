@@ -1,0 +1,113 @@
+{
+ "section V14 d+0": {
+  "Re": 228667,
+  "clmax": 1.241,
+  "alpha_stall": 13.75,
+  "cm_at_cl0": -0.0052,
+  "cla_per_rad": 5.891,
+  "CLmax_3d": 1.117,
+  "Vs_mps": 11.39,
+  "V13_mps": 14.8
+ },
+ "section V14 d-5": {
+  "Re": 228667,
+  "clmax": 1.133,
+  "alpha_stall": 15.0,
+  "cm_at_cl0": 0.0331,
+  "cla_per_rad": 7.039,
+  "CLmax_3d": 1.02,
+  "Vs_mps": 11.92,
+  "V13_mps": 15.49
+ },
+ "section V14 d-10": {
+  "Re": 228667,
+  "clmax": 1.064,
+  "alpha_stall": 14.25,
+  "cm_at_cl0": 0.0716,
+  "cla_per_rad": 9.303,
+  "CLmax_3d": 0.958,
+  "Vs_mps": 12.3,
+  "V13_mps": 15.99
+ },
+ "section V18 d+0": {
+  "Re": 294000,
+  "clmax": 1.251,
+  "alpha_stall": 13.25,
+  "cm_at_cl0": -0.0009,
+  "cla_per_rad": 5.986
+ },
+ "section V18 d-5": {
+  "Re": 294000,
+  "clmax": 1.137,
+  "alpha_stall": 14.5,
+  "cm_at_cl0": 0.0398,
+  "cla_per_rad": 7.995
+ },
+ "section V18 d-10": {
+  "Re": 294000,
+  "clmax": 1.071,
+  "alpha_stall": 14.25,
+  "cm_at_cl0": 0.0828,
+  "cla_per_rad": 8.583
+ },
+ "vlm": {
+  "rect_0.90_S0.22": {
+   "S_ref": 0.22,
+   "CLa_per_rad": 3.572,
+   "NP_wing_mm": 56.8,
+   "CLa_res8": 3.648,
+   "NP_wing_res8_mm": 57.0,
+   "CLa_x_S": 0.7858,
+   "NP_with_props_xp85_mm": 37.7,
+   "NP_with_props_xp110_mm": 34.9
+  },
+  "rect_0.95_S_BxC": {
+   "S_ref": 0.23275,
+   "CLa_per_rad": 3.65,
+   "NP_wing_mm": 57.1,
+   "CLa_res8": 3.727,
+   "NP_wing_res8_mm": 57.3,
+   "CLa_x_S": 0.8495,
+   "NP_with_props_xp85_mm": 39.0,
+   "NP_with_props_xp110_mm": 36.4
+  },
+  "drawn_0.90_nostrip_S0.2034": {
+   "S_ref": 0.20335,
+   "CLa_per_rad": 3.617,
+   "NP_wing_mm": 53.1,
+   "CLa_res8": 3.681,
+   "NP_wing_res8_mm": 53.5,
+   "CLa_x_S": 0.7354,
+   "NP_with_props_xp85_mm": 33.5,
+   "NP_with_props_xp110_mm": 30.5
+  },
+  "drawn_0.95_S0.2214": {
+   "S_ref": 0.22136,
+   "CLa_per_rad": 3.567,
+   "NP_wing_mm": 53.3,
+   "CLa_res8": 3.658,
+   "NP_wing_res8_mm": 54.1,
+   "CLa_x_S": 0.7897,
+   "NP_with_props_xp85_mm": 34.7,
+   "NP_with_props_xp110_mm": 31.9
+  }
+ },
+ "np_d265_method": {
+  "rect_0.90_S0.22": {
+   "a_p_0.0027": 51.1,
+   "a_p_0.0084": 46.3
+  },
+  "rect_0.95_S_BxC": {
+   "a_p_0.0027": 51.6,
+   "a_p_0.0084": 47.1
+  },
+  "drawn_0.90_nostrip_S0.2034": {
+   "a_p_0.0027": 47.3,
+   "a_p_0.0084": 42.3
+  },
+  "drawn_0.95_S0.2214": {
+   "a_p_0.0027": 47.7,
+   "a_p_0.0084": 43.0
+  }
+ }
+}

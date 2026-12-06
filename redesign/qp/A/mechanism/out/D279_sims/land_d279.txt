@@ -1,0 +1,9 @@
+CG 22.960 Fp 37.5 zeta 0.02: stroke 20.86 mm, n 8.84 g, tilt 2.74 deg, rib RF 2.73 -> PASS
+CG 22.960 Fp 37.5 zeta 0.05: stroke 17.96 mm, n 10.37 g, tilt 2.45 deg, rib RF 3.34 -> PASS
+CG 22.960 Fp 39.0 zeta 0.02: stroke 20.10 mm, n 9.17 g, tilt 2.62 deg, rib RF 3.26 -> PASS
+CG 22.960 Fp 39.0 zeta 0.05: stroke 17.31 mm, n 10.73 g, tilt 2.35 deg, rib RF 3.23 -> PASS
+CG 27.530 Fp 37.5 zeta 0.02: stroke 20.35 mm, n 8.84 g, tilt 2.70 deg, rib RF 2.63 -> PASS
+CG 27.530 Fp 37.5 zeta 0.05: stroke 18.32 mm, n 10.37 g, tilt 2.38 deg, rib RF 3.35 -> PASS
+CG 27.530 Fp 39.0 zeta 0.02: stroke 19.57 mm, n 9.17 g, tilt 2.60 deg, rib RF 3.25 -> PASS
+CG 27.530 Fp 39.0 zeta 0.05: stroke 17.20 mm, n 10.73 g, tilt 2.23 deg, rib RF 3.23 -> PASS
+LANDDONE 0

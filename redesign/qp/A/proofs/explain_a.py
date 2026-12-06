@@ -62,7 +62,7 @@ NUMBER_RULES = [
 
 GLOSSARY = [
     # (term, meaning, section)
-    ("Concept A", "The aircraft being built: a scaled quad tailsitter. About 1.47 kg, 0.90 m wing, four motors in an X, sits on its fin tips, takes off like a quadcopter, pitches 90 degrees and flies like a plane, then pitches back to land.", "Aircraft"),
+    ("Concept A", "The aircraft being built: a scaled quad tailsitter. About 1.47 kg (design mass now about 1.96 kg predicted), 0.95 m wing (D-278; was 0.90), four motors in an X, sits on its fin tips, takes off like a quadcopter, pitches 90 degrees and flies like a plane, then pitches back to land.", "Aircraft"),
     ("Tailsitter", "An aircraft that takes off and lands standing on its tail. Here the whole aircraft tips forward to change between hover and wing-borne flight.", "Aircraft"),
     ("Hover mode / cruise mode", "Hover: nose up, the motors hold it up like a quadcopter. Cruise: nose forward, the wing makes the lift, as in an ordinary plane.", "Aircraft"),
     ("Transition", "The few seconds in which the aircraft pitches between hover and cruise. Thrust and control are tight here.", "Aircraft"),
@@ -168,13 +168,13 @@ C("CL-A-CG", "cg",
   via="the CAD model: every part's mass and centroid (sitl/cad_mass.json); CG = sum(mass x position) / sum(mass)", formula="CG = sum(m_i x x_i) / sum(m_i)  over every part",
   sym={"v": "CG position aft of the leading edge"}, limit_why="19 mm is the forward end of the design CG band 19 to 26 mm (D-195).",
   real="CG breadboard (T-A-CG-BREADBOARD): balance the built aircraft on a knife edge under the wing and measure the distance from the leading edge.")
-C("CL-A-CG-HI", "cg", "The same CG must not be further aft than 31.35 mm, or the aircraft is too close to unstable in pitch.",
+C("CL-A-CG-HI", "cg", "The same CG must not be further aft than 30.35 mm, or the aircraft is too close to unstable in pitch.",
   via="the CAD mass file (same value as the previous card)", formula="CG as above, compared with the aft limit", sym={"v": "CG position aft of the leading edge"},
-  limit_why="31.35 mm is the aft end of the design band (hard aft limit 31.75 mm = lowest NP estimate 44 mm less 5 % of the chord, D-265).", real="Knife-edge balance (T-A-CG-BREADBOARD).")
+  limit_why="30.35 mm is the aft end of the design band (hard aft limit 30.75 mm = lowest NP estimate 43.0 mm less 5 % of the chord, D-280; was 31.35 / 31.75 mm at D-265).", real="Knife-edge balance (T-A-CG-BREADBOARD).")
 C("CL-A-CG-TRIM-AFT", "cg", "The battery can slide in the tray to correct the CG after the first weigh-in. The slide is 29 mm aft (D-267: the pack flies at this stop so the elevons need less trim). This checks that, at the aft end of that slide, the CG is still inside the hard aft limit.",
   formula="CG_aft = CG + m_pack x trim / m_basic", sym={"cg": "CG from CAD", "pack": "battery mass", "trim": "pack slide aft of the CAD position", "basic": "CAD mass", "trim_fwd": "pack slide forward of the CAD position"},
   steps=[("shift", "pack*trim/(basic*1000)", "mm", "CG shift per trim"), ("aft_mm", "cg + shift", "mm", "CG with the pack at the aft end")],
-  limit_why="31.75 mm is the hard aft CG limit: beyond it the static margin falls to the minimum (5 % of the chord at the lowest NP estimate).", real="Move the real pack in the tray slots (T-A-CG-BREADBOARD) and measure the CG at each end.")
+  limit_why="30.75 mm is the hard aft CG limit: beyond it the static margin falls to the minimum (5 % of the chord at the lowest NP estimate).", real="Move the real pack in the tray slots (T-A-CG-BREADBOARD) and measure the CG at each end.")
 C("CL-A-CG-TRIM-FWD", "cg", "The same slide at the forward end must keep the CG at least 19 mm aft of the leading edge.",
   formula="CG_fwd = CG - m_pack x trim_fwd / m_basic", sym={"cg": "CG from CAD", "pack": "battery mass", "trim": "pack slide aft (not used in this step)", "trim_fwd": "pack slide forward of the CAD position", "basic": "CAD mass"},
   steps=[("fwd", "pack*trim_fwd/(basic*1000)", "mm", "CG shift forward"), ("fwd_mm", "cg - fwd", "mm", "CG with the pack at the forward end")],
@@ -228,7 +228,7 @@ def ms(cid, why, ms_, **kw):
 
 
 MS_REAL = "Break a small test piece (coupon) on a test stand and use the measured strength instead of the estimated allowable; or load the built part with weights to the design load and check nothing yields."
-ms("CL-A-MS-SPAR", "The carbon spar is the beam that carries the lift of the whole wing to the fuselage. This checks it does not break at the highest expected load (3.4 g).", (118.0, 350.0, "MPa", "root bending 10.3 N m ult x fitting (5.99 N m limit unrelieved at 1.8796 kg, 3.4 g; AM-071)"), real=MS_REAL + " For the spar a three-point bend test of an off-cut tube is the cheapest check.")
+ms("CL-A-MS-SPAR", "The carbon spar is the beam that carries the lift of the whole wing to the fuselage. This checks it does not break at the highest expected load (3.4 g).", (129.5, 350.0, "MPa", "root bending 11.4 N m ult x fitting (6.61 N m limit unrelieved at 1.9625 kg, span 0.95 m, 3.4 g; D-280 T-145E)"), real=MS_REAL + " For the spar a three-point bend test of an off-cut tube is the cheapest check.")
 ms("CL-A-MS-BOND", "The fin node (carbon plates, bonds and straps) joins the fin rib to the wing centre. It is the weakest bonded joint in the landing load path (AM-071: the old printed rib saddle no longer exists).", (0.901, 1.0, "x capacity", "landing loads at pad zeta 0.05, x2.23; min RF 1.11 (N1-N6)"), real="Pull-test a glued sleeve on a spare tube (coupon) to find the real glue shear strength; the 2.0 MPa allowable is an estimate.")
 ms("CL-A-MS-ARM", "If a propeller strikes the ground the motor arm takes a sideways bend. This checks the arm tube survives a 30 N strike at its root.", (291.06, 350.0, "MPa", "arm 10x8 (T-115), 9.8 N m root bending, 30 N strike at the blade (lever 0.326 m)"), real=MS_REAL + " Drop-test an arm at its root-to-motor lever; the 30 N strike force is an estimate.")
 ms("CL-A-MS-CUP-HEADPULL", "Each motor is held on a printed cup by four screws. In normal flight at the highest throttle, this checks the screw heads do not pull through the plastic.", (1.26, 20.0, "MPa", "8.8 N thrust and propeller shake, 5.5 N per screw"), real="Pull a screw through a printed PETG coupon with a spring scale; the 20 MPa bearing allowable is an estimate.")
@@ -240,8 +240,8 @@ ms("CL-A-MS-CUP-BOND", "The cup is glued to the arm tube. This checks that glue 
 ms("CL-A-MS-ARM-BLADE", "A worse version of the prop-strike case: the force acts at the blade, 80 mm further out, so the arm root bends more.", (291.06, 350.0, "MPa", "arm 10x8 (T-115), strike force 30 N x 0.326 m = 9.8 N m"), real=MS_REAL)
 ms("CL-A-MS-FATIGUE-HUBWALL", "Every spin-up pushes the arm sockets in the hub. This checks the printed wall survives 2000 spin-ups without cracking from repeated loading.", (6.11, 10.0, "MPa", "0 to cap thrust cycles, 2000 cycles, 115 N couple on a 6 mm patch"), real="Cycle a printed socket coupon 2000 times with a thrust-sized load.")
 ms("CL-A-MS-FATIGUE-ARM", "The propeller shakes the arm once per turn, millions of times. This checks the carbon tube survives those cycles.", (14.18, 140.0, "MPa", "arm 10x8 (T-115), bending amplitude 0.82 N m at 4.1e6 cycles"), real="Fatigue allowable 140 MPa is 0.40 x 350 MPa (estimated); a tap test and IMU vibration log in the first tethered hover (T-A-TETHER-VIBE) show the real shake.")
-ms("CL-A-MS-RIB", "The fin rib carries the fin and foot loads into the wing centre. In a hard landing it bends and twists; this checks it.", (0.962, 1.0, "x capacity", "25x23 rib, landing loads at every pad zeta, x2.23; min RF 1.04 EST (R1, R2; scaled like-for-like for the 33 mm pad, not re-run)"), real=MS_REAL)
-ms("CL-A-MS-FIN", "The aircraft stands on its fin tubes. This checks the fin tube against bending when landing or standing on one foot.", (114.5, 350.0, "MPa", "foot load 57 N x 0.1937 m = 11.0 N m (scaled from iteration 2, EST)"), real="Stand a built fin on a scale and press on it with the landing weight.")
+ms("CL-A-MS-RIB", "The fin rib carries the fin and foot loads into the wing centre. In a hard landing it bends and twists; this checks it.", (0.9756, 1.0, "x capacity", "25x23 rib, landing loads at every pad zeta, x2.23; min RF 1.025 EST (R1, R2 rows re-run on the 33 mm pad at 1.9625 kg, D-279 sim round T-144)"), real=MS_REAL)
+ms("CL-A-MS-FIN", "The aircraft stands on its fin tubes. This checks the fin tube against bending when landing or standing on one foot.", (120.5, 350.0, "MPa", "foot load 60 N x 0.1937 m = 11.6 N m (scaled from iteration 2, EST; D-280 T-145E)"), real="Stand a built fin on a scale and press on it with the landing weight.")
 ms("CL-A-MS-PACK-CRASH", "In a hard landing at 12 g the battery (270 g) is the heaviest loose item. This checks the bridge tube and tray hold it so it cannot fly into the electronics.", (56.0, 350.0, "MPa", "16x14 bridge under pack + hub + tray at 12 g, 5.4 N m"), real="Drop test the built bridge and pack from a height giving 12 g on a foam pad.")
 
 

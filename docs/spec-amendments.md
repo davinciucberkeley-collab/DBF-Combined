@@ -1632,3 +1632,27 @@ Requirement IDs: R-DEC-03, R-PHY-10.
 ```text
 Yes, run sims
 ```
+
+## AM-119 — 2026-12-06 — Stall and cruise-time margin: add 50 mm of span
+Relation: answer to the conductor's question "How do you want to handle the stall and cruise-time margin?" (options: add 50 mm of span; shorten the cruise requirement and fly faster; accept the 0.4 % miss until CLmax is measured). Design change to the wing; the conductor works out how (D-278). No purchase, push, merge, film render or sim round is approved by this answer.
+Requirement IDs: R-DEC-03, R-DEC-08, R-PHY-10.
+
+```text
+Add 50 mm span
+```
+
+## AM-120 — 2026-12-06 — Away 10 hours; queries go to the conductor
+Relation: sent while the span change (AM-119, T-143) was starting. Conductor's reading (as AM-114): for about 10 hours the conductor answers the questions it would otherwise put to Dillon about the design work in hand, logs each decision in the CHANGE-LOG, and reports on his return. That includes whether to run the sim round the span change needs (local compute, reversible). It does not cover purchases, pushes, merges, the film re-render, hangar pushes or messages to other people: those still wait for Dillon.
+Requirement IDs: R-DEC-03, R-GEN-02.
+
+```text
+I'm going to be away for the next 10 hours so send all queries to the conductor
+```
+
+## AM-121 — 2026-12-06 — Put the finalised design and all the work into the hangar
+Relation: follows AM-119 / AM-120. Conductor's reading: once the span change is verified and committed, re-import concept A (design, proofs, sims, documents) into dbf-hangar on a local branch, data only, as in T-126. The hangar is Tristan's repository: no push or pull request without Dillon's explicit word (standing rule), so the import is prepared locally and offered on his return.
+Requirement IDs: R-DEC-10, R-DEC-11.
+
+```text
+Also, when the design is finalized, try to incorporate it and all of the work we have done into the hangar
+```

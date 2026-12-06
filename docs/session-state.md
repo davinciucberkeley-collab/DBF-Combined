@@ -12,6 +12,12 @@ the ledger and the spec are.
 7. This file. 8. Active task + unfinished deps. 9. Compare plan vs requirements (`python -I tools/ledger_audit.py`).
 10. Note any lost/changed instruction under "Reconciliation" below. 11. Resume "Next action".
 
+## CHECKPOINT — 2026-12-06 morning (AM-119 span 0.95 m, AM-120 Dillon away about 10 h, AM-121 hangar; supersedes the checkpoints below)
+- Decisions D-278 (span 0.95 m, tip panels full chord, strips WNG-015), D-279 (centre strip WNG-016), D-280 (NP 45.9 mm on the drawn planform). Evidence: redesign/qp/A/mechanism/out/T143_report.md, D279_sims/, T145_report.md, D280_sims/, T146_report.md; review docs/audits/2026-12-06-T143-T145-review.md (VERIFIED, vibration excluded). 3-D gates PASS on the D-279 CAD (137 parts).
+- run_all: 0 failing claims at predicted mass, but vib_fc_ms2 and gm_* are flagged STALE. T-145D: FE run for the 0.95 m wing writes to the session scratchpad t145d/r095.json (432 tasks, hours; restart: `python -I t145d_run.py <scratch>/r095.json 10` from redesign/qp/A/mechanism/out/T145_data/, it skips finished tasks), then t145d_table.py, then the gen_params vib / gm edits, run_all, fresh review. Caveat: that run uses the old hover rpm schedule (6,789 rpm lower edge; structures run gives 6,945 at 1.9625 kg).
+- After T-145D: refresh pages, ledger T-145 to VERIFIED COMPLETE, local commit, then AM-121 local hangar re-import (branch in ../dbf-hangar, data only, no push).
+- For Dillon on return: stall and cruise time pass at predicted mass only (1.00 m span comparison or CLmax test); the area finding (0.2034 vs 0.22 m2); servo-rail voltage, charger backorder, pack page, trunk measurement, Order 1, film go, hangar push, push of redesign/v1.
+
 ## CHECKPOINT — 2026-12-06 (AM-117 / AM-118: D-277 margin package and sim round T-142 done; supersedes the checkpoints below)
 - D-277 kept levers: 33 mm foot pad / 22 mm usable stroke, voltage-scheduled spin cap Lua (static fallback 0.94). Levers 1-2 (cruise need on the leg, 18.5 m/s) withdrawn after review (docs/audits/2026-12-05-T141-review.md). 3-D gates PASS on the D-277 CAD.
 - Sims current: redesign/qp/A/mechanism/out/D277_sims/REPORT.md, review docs/audits/2026-12-06-T142-review.md (M-1 rib margin fixed: stored +0.04 EST). run_all: 1 claim FAILS, CL-A-STALL-PRED 18.06 vs 18 m/s (A-P6 strict error follows). Landing 20.23 vs 22 mm, pitch use 0.59 of 0.60. Nothing tuned.

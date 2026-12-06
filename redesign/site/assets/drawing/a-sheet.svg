@@ -23,41 +23,41 @@
 .ga-sheet .ga-bar { stroke: var(--fg, #121619); stroke-width: 1; fill: none; }
 </style>
 <defs><marker id="ga0-a" markerWidth="8" markerHeight="6" refX="7.5" refY="3" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path class="ga-arr" d="M0,0 L8,3 L0,6 Z"/></marker></defs>
-<rect width="1200" height="956" fill="#FFFFFF"/><image class="ga-img" x="48.0" y="60.0" width="494.0" height="282.3" href="a-top.webp" preserveAspectRatio="none"/>
-<image class="ga-img" x="48.0" y="446.3" width="494.0" height="268.2" href="a-front.webp" preserveAspectRatio="none"/>
+<rect width="1200" height="956" fill="#FFFFFF"/><image class="ga-img" x="48.0" y="60.0" width="520.0" height="282.3" href="a-top.webp" preserveAspectRatio="none"/>
+<image class="ga-img" x="48.0" y="446.3" width="520.0" height="268.2" href="a-front.webp" preserveAspectRatio="none"/>
 <image class="ga-img" x="790.0" y="540.4" width="282.3" height="268.2" href="a-side.webp" preserveAspectRatio="none"/>
 <image class="ga-img" x="640.0" y="60.0" width="380.0" height="271.4" href="a-iso.webp"/>
 <text class="ga-view" x="48.0" y="24.0" text-anchor="start">TOP · NOSE UP</text>
 <text class="ga-view" x="640.0" y="24.0" text-anchor="start">ISO · NO SCALE</text>
 <text class="ga-view" x="48.0" y="426.3" text-anchor="start">FRONT · FROM THE NOSE</text>
 <text class="ga-view" x="790.0" y="452.4" text-anchor="start">SIDE · NOSE LEFT</text>
-<circle class="ga-hid" cx="176.4" cy="499.3" r="59.4"/>
-<circle class="ga-hid" cx="176.4" cy="661.5" r="59.4"/>
-<line class="ga-hid" x1="354.1" y1="88.3" x2="473.0" y2="88.3"/>
+<circle class="ga-hid" cx="189.4" cy="499.3" r="59.4"/>
+<circle class="ga-hid" cx="189.4" cy="661.5" r="59.4"/>
+<line class="ga-hid" x1="367.1" y1="88.3" x2="486.0" y2="88.3"/>
 <line class="ga-hid" x1="818.3" y1="652.8" x2="818.3" y2="534.0"/>
-<circle class="ga-hid" cx="413.6" cy="499.3" r="59.4"/>
-<circle class="ga-hid" cx="413.6" cy="661.5" r="59.4"/>
-<line class="ga-hid" x1="235.9" y1="88.3" x2="117.0" y2="88.3"/>
+<circle class="ga-hid" cx="426.6" cy="499.3" r="59.4"/>
+<circle class="ga-hid" cx="426.6" cy="661.5" r="59.4"/>
+<line class="ga-hid" x1="248.9" y1="88.3" x2="130.0" y2="88.3"/>
 <line class="ga-hid" x1="818.3" y1="696.2" x2="818.3" y2="815.1"/>
-<line class="ga-hid" x1="61.0" y1="183.2" x2="529.0" y2="183.2"/>
-<g transform="translate(295.0,163.7)"><circle class="ga-cgc" r="6"/><path class="ga-cgf" d="M0,0 L6,0 A6,6 0 0 0 0,-6 Z M0,0 L-6,0 A6,6 0 0 0 0,6 Z"/></g>
-<text class="ga-cgl" x="304.0" y="156.7" text-anchor="start">CG</text>
-<line class="ga-ext" x1="176.4" y1="79.1" x2="176.4" y2="40.0"/>
-<line class="ga-ext" x1="413.6" y1="79.1" x2="413.6" y2="40.0"/>
-<line class="ga-dim" x1="176.4" y1="44.0" x2="413.6" y2="44.0" marker-start="url(#ga0-a)" marker-end="url(#ga0-a)"/>
-<text class="ga-dimt" x="295.0" y="39.0" text-anchor="middle">456 motor axes</text>
-<line class="ga-ext" x1="532.0" y1="152.0" x2="562.0" y2="152.0"/>
-<line class="ga-ext" x1="532.0" y1="279.4" x2="562.0" y2="279.4"/>
-<line class="ga-dim" x1="558.0" y1="152.0" x2="558.0" y2="279.4" marker-start="url(#ga0-a)" marker-end="url(#ga0-a)"/>
-<text class="ga-dimt" x="565.0" y="219.7" text-anchor="start">245</text>
-<line class="ga-ext" x1="61.0" y1="589.6" x2="61.0" y2="770.5"/>
-<line class="ga-ext" x1="529.0" y1="589.6" x2="529.0" y2="770.5"/>
-<line class="ga-dim" x1="61.0" y1="766.5" x2="529.0" y2="766.5" marker-start="url(#ga0-a)" marker-end="url(#ga0-a)"/>
-<text class="ga-dimt" x="295.0" y="780.5" text-anchor="middle">900 span</text>
-<line class="ga-ext" x1="481.2" y1="499.3" x2="562.0" y2="499.3"/>
-<line class="ga-ext" x1="481.2" y1="661.5" x2="562.0" y2="661.5"/>
-<line class="ga-dim" x1="558.0" y1="499.3" x2="558.0" y2="661.5" marker-start="url(#ga0-a)" marker-end="url(#ga0-a)"/>
-<text class="ga-dimt" x="565.0" y="584.4" text-anchor="start">312</text>
+<line class="ga-hid" x1="74.0" y1="183.2" x2="542.0" y2="183.2"/>
+<g transform="translate(308.0,164.0)"><circle class="ga-cgc" r="6"/><path class="ga-cgf" d="M0,0 L6,0 A6,6 0 0 0 0,-6 Z M0,0 L-6,0 A6,6 0 0 0 0,6 Z"/></g>
+<text class="ga-cgl" x="317.0" y="157.0" text-anchor="start">CG</text>
+<line class="ga-ext" x1="189.4" y1="79.1" x2="189.4" y2="40.0"/>
+<line class="ga-ext" x1="426.6" y1="79.1" x2="426.6" y2="40.0"/>
+<line class="ga-dim" x1="189.4" y1="44.0" x2="426.6" y2="44.0" marker-start="url(#ga0-a)" marker-end="url(#ga0-a)"/>
+<text class="ga-dimt" x="308.0" y="39.0" text-anchor="middle">456 motor axes</text>
+<line class="ga-ext" x1="545.0" y1="152.0" x2="588.0" y2="152.0"/>
+<line class="ga-ext" x1="545.0" y1="279.4" x2="588.0" y2="279.4"/>
+<line class="ga-dim" x1="584.0" y1="152.0" x2="584.0" y2="279.4" marker-start="url(#ga0-a)" marker-end="url(#ga0-a)"/>
+<text class="ga-dimt" x="591.0" y="219.7" text-anchor="start">245</text>
+<line class="ga-ext" x1="74.0" y1="589.6" x2="74.0" y2="770.5"/>
+<line class="ga-ext" x1="542.0" y1="589.6" x2="542.0" y2="770.5"/>
+<line class="ga-dim" x1="74.0" y1="766.5" x2="542.0" y2="766.5" marker-start="url(#ga0-a)" marker-end="url(#ga0-a)"/>
+<text class="ga-dimt" x="308.0" y="780.5" text-anchor="middle">900 span</text>
+<line class="ga-ext" x1="494.2" y1="499.3" x2="588.0" y2="499.3"/>
+<line class="ga-ext" x1="494.2" y1="661.5" x2="588.0" y2="661.5"/>
+<line class="ga-dim" x1="584.0" y1="499.3" x2="584.0" y2="661.5" marker-start="url(#ga0-a)" marker-end="url(#ga0-a)"/>
+<text class="ga-dimt" x="591.0" y="584.4" text-anchor="start">312</text>
 <line class="ga-ext" x1="803.2" y1="677.5" x2="803.2" y2="830.6"/>
 <line class="ga-ext" x1="1059.1" y1="677.5" x2="1059.1" y2="830.6"/>
 <line class="ga-dim" x1="803.2" y1="826.6" x2="1059.1" y2="826.6" marker-start="url(#ga0-a)" marker-end="url(#ga0-a)"/>
@@ -66,16 +66,16 @@
 <line class="ga-ext" x1="1062.1" y1="768.1" x2="1092.3" y2="768.1"/>
 <line class="ga-dim" x1="1088.3" y1="580.9" x2="1088.3" y2="768.1" marker-start="url(#ga0-a)" marker-end="url(#ga0-a)"/>
 <text class="ga-dimt" x="1095.3" y="678.5" text-anchor="start">360 fin</text>
-<path class="ga-lead" d="M193.3,264.2 L193.3,372.3"/>
-<circle class="ga-anchor" cx="193.3" cy="264.2" r="2.4"/>
-<text class="ga-call" x="199.3" y="376.3" text-anchor="start">Elevon, 1 per side, 25 % chord, tape hinge</text>
-<path class="ga-lead" d="M284.6,115.6 L67.4,192.8"/>
-<circle class="ga-anchor" cx="284.6" cy="115.6" r="2.4"/>
-<text class="ga-call" x="71.4" y="201.8" text-anchor="start">Cage: hub, 4 CF arms,</text>
-<text class="ga-call" x="71.4" y="216.8" text-anchor="start">bridge tube, V struts</text>
-<path class="ga-lead" d="M450.5,452.7 L464.5,390.3"/>
-<circle class="ga-anchor" cx="450.5" cy="452.7" r="2.4"/>
-<text class="ga-call" x="458.5" y="394.3" text-anchor="end">Ø 229 prop disc × 4 · APC 9×4.5MR on SunnySky X2216</text>
+<path class="ga-lead" d="M206.3,264.2 L206.3,372.3"/>
+<circle class="ga-anchor" cx="206.3" cy="264.2" r="2.4"/>
+<text class="ga-call" x="212.3" y="376.3" text-anchor="start">Elevon, 1 per side, 25 % chord, tape hinge</text>
+<path class="ga-lead" d="M297.6,115.6 L80.4,192.8"/>
+<circle class="ga-anchor" cx="297.6" cy="115.6" r="2.4"/>
+<text class="ga-call" x="84.4" y="201.8" text-anchor="start">Cage: hub, 4 CF arms,</text>
+<text class="ga-call" x="84.4" y="216.8" text-anchor="start">bridge tube, V struts</text>
+<path class="ga-lead" d="M463.5,452.7 L477.5,390.3"/>
+<circle class="ga-anchor" cx="463.5" cy="452.7" r="2.4"/>
+<text class="ga-call" x="471.5" y="394.3" text-anchor="end">Ø 229 prop disc × 4 · APC 9×4.5MR on SunnySky X2216</text>
 <path class="ga-lead" d="M843.0,622.5 L892.4,573.1 L892.4,494.4"/>
 <circle class="ga-anchor" cx="843.0" cy="622.5" r="2.4"/>
 <text class="ga-call" x="886.4" y="498.4" text-anchor="end">Arm CF 12 × 10, 245 mm, canted 17°</text>
@@ -89,7 +89,7 @@
 <text class="ga-note" x="640.0" y="368.4" text-anchor="start">Hover: nose up on the four fin-tip feet; props cant 17°.</text>
 <text class="ga-note" x="640.0" y="383.4" text-anchor="start">Elevon panels at y 41–350 mm each side.</text>
 <text class="ga-note" x="640.0" y="398.4" text-anchor="start">Dashed: prop disc, hidden spar. Blue: dimension, mm.</text>
-<text class="ga-note" x="640.0" y="413.4" text-anchor="start">Geometry: qp/A/cad CAD build, 134 parts.</text>
+<text class="ga-note" x="640.0" y="413.4" text-anchor="start">Geometry: qp/A/cad CAD build, 137 parts.</text>
 <rect class="ga-tb" x="48.0" y="900.6" width="1104.0" height="46.0"/>
 <path class="ga-bar" d="M62.0,926.6 h260.0 M62.0,922.6 v8 M192.0,922.6 v8 M322.0,922.6 v8" />
 <text class="ga-tbv" x="62.0" y="942.6" text-anchor="start">0</text>
@@ -100,7 +100,7 @@
 <text class="ga-tbv" x="350.0" y="936.6" text-anchor="start">General arrangement · three views, one scale</text>
 <line class="ga-tbl" x1="668.0" y1="900.6" x2="668.0" y2="946.6"/>
 <text class="ga-tbk" x="678.0" y="916.6" text-anchor="start">REV</text>
-<text class="ga-tbv" x="678.0" y="934.6" text-anchor="start">D-277</text>
+<text class="ga-tbv" x="678.0" y="934.6" text-anchor="start">D-278</text>
 <line class="ga-tbl" x1="758.0" y1="900.6" x2="758.0" y2="946.6"/>
 <text class="ga-tbk" x="768.0" y="916.6" text-anchor="start">SCALE</text>
 <text class="ga-tbv" x="768.0" y="934.6" text-anchor="start">bar · 520 px/m</text>

@@ -29,7 +29,8 @@ SUBS = ('wing', 'fins', 'cage', 'propulsion', 'power', 'avionics', 'mechanisms',
 ST = {'UR': (1, 1), 'UL': (-1, 1), 'LR': (1, -1), 'LL': (-1, -1)}      # (y sign, z sign)
 
 # ------------------------------------------------------------------ shared dimensions (m)
-C, B = 0.245, 0.90                          # DOC STRUCTURES s1: chord, span
+C = 0.245                                   # DOC STRUCTURES s1: chord
+B = float(os.environ.get('A_SPAN', '0.95'))  # D-278 (T-143b): span 0.95 m (was 0.90, DOC STRUCTURES s1); env A_SPAN=0.90 rebuilds the old wing. Tip |y| = B / 2
 ELEV_FRAC = 0.25                            # EST elevon chord fraction (A documents give none)
 XH = C * (1 - ELEV_FRAC)                    # hinge station
 ELEV_Y0, ELEV_Y1 = 0.04, 0.35               # elevon y range; QP-4 FIXES item 2: outboard end 0.34 -> 0.35 for roll rate (fin plane y 0.372 inner face: 22 mm clear); inboard end EST
@@ -164,6 +165,24 @@ def zl(x):
 
 NST = 32
 XS = [XH * (1 - math.cos(math.pi * i / NST)) / 2 for i in range(NST + 1)]
+SPAN_OLD = 0.90                             # D-278: the span the typed part masses (WNG-001 core 100.1 g) were counted at
+STRIP_Y0 = 0.403                            # D-278: inboard end |y| of the fixed trailing-edge strips WNG-015: SKIN_Y 0.400 (glass skin end, wing.py) + 3 mm (outer fin bulkhead at 396.5, rib flank at 395.5)
+
+
+STRIPC_Y1 = ELEV_Y0 - 0.0005                # D-279 (T-143e): half-length |y| of the centre fixed trailing-edge strip WNG-016 = ELEV_Y0 minus the elevon end clearance GAP_Y (0.0005, wing.py; asserted equal there)
+
+
+def wing_area_drawn(strips=True, span=None):
+    """D-278 (T-143b): planform area DRAWN in the CAD (m2) = span x XH (core, hinge-forward) + 2 elevons (ELEV_Y0..ELEV_Y1, XH..C)
+    + the two fixed trailing-edge strips WNG-015 (|y| STRIP_Y0..span/2, XH..C) and the centre strip WNG-016 (|y| <= STRIPC_Y1) when strips=True. The gaps |y| < ELEV_Y0 and
+    ELEV_Y1..STRIP_Y0 aft of the hinge are NOT drawn and are not counted. span defaults to B (A_SPAN)."""
+    b = B if span is None else span
+    s = b * XH + 2 * (ELEV_Y1 - ELEV_Y0) * (C - XH)
+    if strips:
+        s += 2 * max(0.0, b / 2 - STRIP_Y0) * (C - XH)
+        if b > SPAN_OLD + 1e-9:       # D-279: the centre strip WNG-016 exists with the tip strips (HAS_STRIP16 in wing.py)
+            s += 2 * STRIPC_Y1 * (C - XH)
+    return s
 
 
 

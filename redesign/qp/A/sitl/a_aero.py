@@ -5,8 +5,13 @@ import os, math, bisect
 import a_apc_data as D
 
 RHO = 1.225
-# ---------------- planform (SIZING-A / sizing_a.py: S 0.22, b 0.90, c 0.245; fins 2 x 0.36 x 0.12)
-S_W, B_W, C_W = 0.22, 0.90, 0.245
+# ---------------- planform. D-278 (T-143c): span and chord from the CAD (common.B, common.C) and S = the DRAWN planform common.wing_area_drawn()
+# (0.22136 m2 at 0.95 m); was the typed S 0.22, b 0.90, c 0.245 (SIZING-A / sizing_a.py; 0.22 was the B x C rectangle, the drawn 0.90 m wing was 0.2034 m2). Fins 2 x 0.36 x 0.12.
+# NOTE: CD0 below is still calibrated to a fixed drag of 1.87 N at 17 m/s (MISSION s1), so CD0 x S stays about constant when S changes (kept, not retuned).
+import sys as _sys
+_sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))   # redesign/qp/A (planform_a.py)
+import planform_a as _pf
+S_W, B_W, C_W = _pf.S, _pf.B, _pf.C
 AR = B_W ** 2 / S_W
 CLA = 2 * math.pi * AR / (2 + math.sqrt(4 + AR ** 2))     # finite-wing lift slope per rad (Helmbold), EST: about 3.7
 CLMAX = 0.75                                               # MISSION.md s1 (EST); Vs 12.19 m/s at 1.50 kg
@@ -20,7 +25,7 @@ SM = 0.065                                                 # static margin MASS-
 import json as _json, os as _os
 _cp = _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "cad_mass.json")
 CADM = _json.load(open(_cp)) if _os.path.exists(_cp) else None
-NP_X = float(_os.environ.get('A_NP_X', 0.0470))   # D-265: cited NP 47 mm EST (was 0.0382)             # neutral point aft of the LE, m (SIZING-A, EST; the M5 CG breadboard measures it); AM-084: env A_NP_X for the NP bracket runs
+NP_X = float(_os.environ.get('A_NP_X', 0.0459))   # D-280 (T-145): NP 45.9 mm EST = D-265 method on the drawn 0.95 m planform (was 0.0470 at D-265; 0.0382 before)             # neutral point aft of the LE, m (SIZING-A, EST; the M5 CG breadboard measures it); AM-084: env A_NP_X for the NP bracket runs
 CG_X = CADM["cg_x_m"] if CADM else 0.0246
 if CADM: SM = (NP_X - CG_X) / C_W
 CM0 = 0.008                                                # S5010 section Cm0 about c/4, +0.0080 (aerodesign.de profile_s.htm, read 2026-11-15; own panel check 0.007, aero_s5010.py); D-195

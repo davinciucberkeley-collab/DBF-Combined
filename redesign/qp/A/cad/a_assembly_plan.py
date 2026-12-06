@@ -13,14 +13,17 @@ frame is away from the wing: the bridge slides in from aft along x, where the sp
 props) on the spar as one rigid body, exactly as before. B1 is therefore the PLACEMENT of the CAGE parts in the main run; the bench steps list the same parts for the bench run only.
 D-198/199: enclosed routes (motor leads in the arm bores, hub conduits, raceways and the foam ditch, servo leads in foam grooves) are threaded, then soldered after the boards are on."""
 ST = ('UR', 'UL', 'LR', 'LL')
+import os as _os
+STRIP15 = ['WNG-015-R', 'WNG-015-L'] if float(_os.environ.get('A_SPAN', '0.95')) > 0.90 + 1e-9 else []
+STRIP16 = ['WNG-016'] if STRIP15 else []   # D-279 (T-143e): centre fixed trailing-edge strip between the elevons, same A1 step; D-278: fixed trailing-edge strips exist only at the 0.95 m span (amodel/wing.py HAS_STRIP15); bonded on the core cove face in A1, before the elevons (C2)
 # T-077 p8 (D-226): torsion-cell path. B2 (printed rib saddles) removed, C1b (lower rib fairings) added, A2..A5 (spar and plugs) moved after the cage dock B1.
 # T-077 p7 (D-225): written for wing.py P5_CLAMSHELL = P5_NODE = False (part-4 saddles). If a P5_VARIANT re-draws the clamshell or node, the p5 steps A1b / C1p and the CGE-011..013 CAGE entries (git 428d8368) must be restored.
 CAGE = (['CGE-00%d' % i for i in (1, 4, 6)] + ['CGE-002-A', 'CGE-002-B'] + ['CGE-003-' + s for s in ST] + ['CGE-009-' + s for s in ST] + ['CGE-010-' + s for s in ST] + ['CGE-010-C'] +
         ['CGE-005-R', 'CGE-005-L', 'CGE-007-R', 'CGE-007-L'] + ['PRP-006-' + s for s in ST] + ['PRP-001-' + s for s in ST] + ['PRP-004-' + s for s in ST] + ['PRP-002-' + s for s in ST] + ['PRP-005-' + s for s in ST])
 # (id, caption, parts, dir, travel_mm, step_mm)
 STEPS = [
-    ('A1', 'Wing core on the bench (lower surface up), built in segments round the four CF bulkheads (centre WNG-013-R/L at |y| 60, fin node FIN-005-R/L) with the fin-node in-plane plates FIN-009 under the skin, the cove CF strip and the glass skin (ply 1 + plies 2-3 over |y| 52..400) wet-laid on it (T-070, T-077 p8 / D-226; the packing-tape skin, hinge tape and bulkhead tape laps are not drawn)',
-     ['WNG-001', 'WNG-011', 'WNG-012', 'WNG-014-R', 'WNG-014-L', 'WNG-013-R', 'WNG-013-L', 'FIN-005-R', 'FIN-005-L', 'FIN-009-R', 'FIN-009-L'], None, 0, 0),
+    ('A1', 'Wing core on the bench (lower surface up), built in segments round the four CF bulkheads (centre WNG-013-R/L at |y| 60, fin node FIN-005-R/L) with the fin-node in-plane plates FIN-009 under the skin, the cove CF strip, the two fixed trailing-edge foam strips WNG-015 at the tips (D-278, bonded on the cove face outboard of the fin node) and the centre strip WNG-016 between the two elevons (D-279) and the glass skin (ply 1 + plies 2-3 over |y| 52..400) wet-laid on it (T-070, T-077 p8 / D-226; the packing-tape skin, hinge tape and bulkhead tape laps are not drawn)',
+     ['WNG-001', 'WNG-011', 'WNG-012'] + STRIP15 + STRIP16 + ['WNG-014-R', 'WNG-014-L', 'WNG-013-R', 'WNG-013-L', 'FIN-005-R', 'FIN-005-L', 'FIN-009-R', 'FIN-009-L'], None, 0, 0),
     # ---- D-202 bench build of the cage frame (swept in the bench run, see BENCH; unit vectors from the CAD: u_A = (0, cos 34.38, sin 34.38) along tube A toward UR, u_B = (0, cos 34.38, -sin 34.38) along tube B toward LR)
     ('B0a', 'Bench: cut the two arm tubes (552.4 mm of 10x8), the bridge (114.5 mm, D-206 / T-077 p8, from the 16x14 fin-tube offcut) and the two struts (290.0 mm of 8x6) from the carbon stock; sand the ends square', [], None, 0, 0),
     ('B0b', 'Bench: the machined hub stands on the bench, aft face down', ['CGE-001'], None, 0, 0),

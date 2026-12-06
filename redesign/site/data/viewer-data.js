@@ -2,7 +2,7 @@
 window.VIEWER_DATA = {
  "schema": "dbf-viewer/1",
  "dataset": "concept-a",
- "generated": "2026-12-06 09:53 UTC",
+ "generated": "2026-12-06 12:39 UTC",
  "sources": {
   "glb": "redesign/.refresh_work/glb",
   "interfaces": "redesign/.refresh_work/merge/interfaces.json",
@@ -14,9 +14,9 @@ window.VIEWER_DATA = {
  },
  "glb": {
   "file": "assembly.glb",
-  "bytes": 12474912,
+  "bytes": 12480128,
   "js_parts": 2,
-  "sha256": "37e92a75731e3631cd7d6457cc776b3d4e0da9952a1bfe8276c17efb38f38238"
+  "sha256": "f803c9dfdf0ddcedb9b1e0c37b9d283b826e893abb111cf67e4b3f389ba65faf"
  },
  "frame": "aircraft frame: metres, x aft, y right, z up. glTF (x, y, z) = aircraft (x, z, -y).",
  "parts": [
@@ -42,7 +42,7 @@ window.VIEWER_DATA = {
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 91",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 94",
    "spec": null
   },
   {
@@ -67,7 +67,7 @@ window.VIEWER_DATA = {
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 96",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 99",
    "spec": null
   },
   {
@@ -92,7 +92,7 @@ window.VIEWER_DATA = {
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 97",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 100",
    "spec": null
   },
   {
@@ -117,7 +117,7 @@ window.VIEWER_DATA = {
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 98",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 101",
    "spec": null
   },
   {
@@ -141,7 +141,7 @@ window.VIEWER_DATA = {
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 99",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 102",
    "spec": null
   },
   {
@@ -165,7 +165,7 @@ window.VIEWER_DATA = {
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 92",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 95",
    "spec": null
   },
   {
@@ -189,7 +189,7 @@ window.VIEWER_DATA = {
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 102",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 105",
    "spec": null,
    "drawing_url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/drawings/out/AVN-008.pdf",
    "stl_url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/drawings/out/stl/AVN-008.stl"
@@ -215,7 +215,7 @@ window.VIEWER_DATA = {
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 101",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 104",
    "spec": null
   },
   {
@@ -239,7 +239,7 @@ window.VIEWER_DATA = {
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 100",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 103",
    "spec": null
   },
   {
@@ -263,7 +263,7 @@ window.VIEWER_DATA = {
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 90",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 93",
    "spec": null,
    "drawing_url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/drawings/out/AVN-010.pdf",
    "stl_url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/drawings/out/stl/AVN-010-carriers.stl"
@@ -289,7 +289,7 @@ window.VIEWER_DATA = {
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 93",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 96",
    "spec": null,
    "drawing_url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/drawings/out/AVN-011.pdf"
   },
@@ -314,7 +314,7 @@ window.VIEWER_DATA = {
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 95",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 98",
    "spec": null
   },
   {
@@ -338,7 +338,7 @@ window.VIEWER_DATA = {
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 94",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 97",
    "spec": null,
    "drawing_url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/drawings/out/AVN-013.pdf",
    "stl_url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/drawings/out/stl/AVN-013.stl"
@@ -364,7 +364,7 @@ window.VIEWER_DATA = {
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 43",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 46",
    "spec": null,
    "drawing_url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/drawings/out/CGE-001.pdf"
   },
@@ -389,7 +389,7 @@ window.VIEWER_DATA = {
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 44",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 47",
    "spec": null,
    "drawing_url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/drawings/out/CGE-002-A.pdf"
   },
@@ -414,7 +414,7 @@ window.VIEWER_DATA = {
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 45",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 48",
    "spec": null,
    "drawing_url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/drawings/out/CGE-002-B.pdf"
   },
@@ -439,7 +439,7 @@ window.VIEWER_DATA = {
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 55",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 58",
    "spec": null,
    "drawing_url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/drawings/out/CGE-003.pdf",
    "stl_url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/drawings/out/stl/CGE-003-LL.stl"
@@ -465,7 +465,7 @@ window.VIEWER_DATA = {
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 52",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 55",
    "spec": null,
    "drawing_url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/drawings/out/CGE-003.pdf",
    "stl_url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/drawings/out/stl/CGE-003-LR.stl"
@@ -491,7 +491,7 @@ window.VIEWER_DATA = {
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 49",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 52",
    "spec": null,
    "drawing_url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/drawings/out/CGE-003.pdf",
    "stl_url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/drawings/out/stl/CGE-003-UL.stl"
@@ -517,7 +517,7 @@ window.VIEWER_DATA = {
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 46",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 49",
    "spec": null,
    "drawing_url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/drawings/out/CGE-003.pdf",
    "stl_url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/drawings/out/stl/CGE-003-UR.stl"
@@ -543,7 +543,7 @@ window.VIEWER_DATA = {
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 59",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 62",
    "spec": null,
    "drawing_url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/drawings/out/CGE-004.pdf"
   },
@@ -568,7 +568,7 @@ window.VIEWER_DATA = {
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 62",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 65",
    "spec": null,
    "drawing_url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/drawings/out/CGE-005.pdf"
   },
@@ -593,7 +593,7 @@ window.VIEWER_DATA = {
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 60",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 63",
    "spec": null,
    "drawing_url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/drawings/out/CGE-005.pdf"
   },
@@ -618,7 +618,7 @@ window.VIEWER_DATA = {
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 64",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 67",
    "spec": null,
    "drawing_url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/drawings/out/CGE-006.pdf"
   },
@@ -643,7 +643,7 @@ window.VIEWER_DATA = {
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 63",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 66",
    "spec": null,
    "drawing_url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/drawings/out/CGE-007.pdf",
    "stl_url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/drawings/out/stl/CGE-007-L.stl"
@@ -669,7 +669,7 @@ window.VIEWER_DATA = {
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 61",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 64",
    "spec": null,
    "drawing_url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/drawings/out/CGE-007.pdf",
    "stl_url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/drawings/out/stl/CGE-007-R.stl"
@@ -695,7 +695,7 @@ window.VIEWER_DATA = {
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 65",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 68",
    "spec": null,
    "drawing_url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/drawings/out/CGE-008.pdf",
    "stl_url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/drawings/out/stl/CGE-008.stl"
@@ -721,7 +721,7 @@ window.VIEWER_DATA = {
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 56",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 59",
    "spec": null,
    "drawing_url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/drawings/out/CGE-009.pdf"
   },
@@ -746,7 +746,7 @@ window.VIEWER_DATA = {
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 53",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 56",
    "spec": null,
    "drawing_url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/drawings/out/CGE-009.pdf"
   },
@@ -771,7 +771,7 @@ window.VIEWER_DATA = {
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 50",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 53",
    "spec": null,
    "drawing_url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/drawings/out/CGE-009.pdf"
   },
@@ -796,7 +796,7 @@ window.VIEWER_DATA = {
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 47",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 50",
    "spec": null,
    "drawing_url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/drawings/out/CGE-009.pdf"
   },
@@ -821,7 +821,7 @@ window.VIEWER_DATA = {
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 58",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 61",
    "spec": null,
    "drawing_url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/drawings/out/CGE-010-C.pdf"
   },
@@ -846,7 +846,7 @@ window.VIEWER_DATA = {
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 57",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 60",
    "spec": null,
    "drawing_url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/drawings/out/CGE-010-LL.pdf"
   },
@@ -871,7 +871,7 @@ window.VIEWER_DATA = {
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 54",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 57",
    "spec": null,
    "drawing_url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/drawings/out/CGE-010-LR.pdf"
   },
@@ -896,7 +896,7 @@ window.VIEWER_DATA = {
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 51",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 54",
    "spec": null,
    "drawing_url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/drawings/out/CGE-010-LR.pdf"
   },
@@ -921,7 +921,7 @@ window.VIEWER_DATA = {
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 48",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 51",
    "spec": null,
    "drawing_url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/drawings/out/CGE-010-LL.pdf"
   },
@@ -946,7 +946,7 @@ window.VIEWER_DATA = {
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 35",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 38",
    "spec": null,
    "drawing_url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/drawings/out/FIN-001.pdf"
   },
@@ -971,7 +971,7 @@ window.VIEWER_DATA = {
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 27",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 30",
    "spec": null,
    "drawing_url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/drawings/out/FIN-001.pdf"
   },
@@ -996,7 +996,7 @@ window.VIEWER_DATA = {
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 36",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 39",
    "spec": null,
    "drawing_url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/drawings/out/FIN-002.pdf"
   },
@@ -1021,7 +1021,7 @@ window.VIEWER_DATA = {
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 28",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 31",
    "spec": null,
    "drawing_url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/drawings/out/FIN-002.pdf"
   },
@@ -1046,7 +1046,7 @@ window.VIEWER_DATA = {
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 37",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 40",
    "spec": null,
    "drawing_url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/drawings/out/FIN-003.pdf"
   },
@@ -1071,7 +1071,7 @@ window.VIEWER_DATA = {
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 29",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 32",
    "spec": null,
    "drawing_url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/drawings/out/FIN-003.pdf"
   },
@@ -1096,7 +1096,7 @@ window.VIEWER_DATA = {
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 38",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 41",
    "spec": null,
    "drawing_url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/drawings/out/FIN-004.pdf"
   },
@@ -1121,7 +1121,7 @@ window.VIEWER_DATA = {
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 30",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 33",
    "spec": null,
    "drawing_url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/drawings/out/FIN-004.pdf"
   },
@@ -1140,13 +1140,13 @@ window.VIEWER_DATA = {
    "make_or_buy": "make",
    "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)",
    "in_model": true,
-   "vendor": "Made (waterjet-cut from the 0.5 mm CF sheet (T2) + 1080 glass tape (T3) + cotton flock (T12) (T-077 p8, D-226 fin-node bulkheads)) from BOM T2 Amazon, T3 Wicks, T12 USComposites; fitted in build step A1 \"Wing core on the bench (lower surface up), built in segments round the four CF bulkheads (centre WNG-013-R/L at |y| 60, fin node FIN-005-R/L) with the fin-node in-plane plates FIN-009 under the skin, the cove CF strip and the glass skin (ply 1 + plies 2-3 over |y| 52..400) wet-laid on it (T-070, T-077 p8 / D-226; the packing-tape skin, hinge tape and bulkhead tape laps are not drawn)\", stage 1 (Wing core with bulkheads, plates and skin plies (T-077 p8))",
+   "vendor": "Made (waterjet-cut from the 0.5 mm CF sheet (T2) + 1080 glass tape (T3) + cotton flock (T12) (T-077 p8, D-226 fin-node bulkheads)) from BOM T2 Amazon, T3 Wicks, T12 USComposites; fitted in build step A1 \"Wing core on the bench (lower surface up), built in segments round the four CF bulkheads (centre WNG-013-R/L at |y| 60, fin node FIN-005-R/L) with the fin-node in-plane plates FIN-009 under the skin, the cove CF strip, the two fixed trailing-edge foam strips WNG-015 at the tips (D-278, bonded on the cove face outboard of the fin node) and the centre strip WNG-016 between the two elevons (D-279) and the glass skin (ply 1 + plies 2-3 over |y| 52..400) wet-laid on it (T-070, T-077 p8 / D-226; the packing-tape skin, hinge tape and bulkhead tape laps are not drawn)\", stage 1 (Wing core with bulkheads, plates and skin plies (T-077 p8))",
    "vendor_url": "https://www.amazon.com/cncarbonfiber-200x300mm-Carbon-Laminate-Finish/dp/B07GCXX45Y",
    "how_url": "assets/animation/build/a-stage-01.mp4",
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 39",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 42",
    "spec": null,
    "drawing_url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/drawings/out/FIN-005-L.pdf"
   },
@@ -1165,13 +1165,13 @@ window.VIEWER_DATA = {
    "make_or_buy": "make",
    "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)",
    "in_model": true,
-   "vendor": "Made (waterjet-cut from the 0.5 mm CF sheet (T2) + 1080 glass tape (T3) + cotton flock (T12) (T-077 p8, D-226 fin-node bulkheads)) from BOM T2 Amazon, T3 Wicks, T12 USComposites; fitted in build step A1 \"Wing core on the bench (lower surface up), built in segments round the four CF bulkheads (centre WNG-013-R/L at |y| 60, fin node FIN-005-R/L) with the fin-node in-plane plates FIN-009 under the skin, the cove CF strip and the glass skin (ply 1 + plies 2-3 over |y| 52..400) wet-laid on it (T-070, T-077 p8 / D-226; the packing-tape skin, hinge tape and bulkhead tape laps are not drawn)\", stage 1 (Wing core with bulkheads, plates and skin plies (T-077 p8))",
+   "vendor": "Made (waterjet-cut from the 0.5 mm CF sheet (T2) + 1080 glass tape (T3) + cotton flock (T12) (T-077 p8, D-226 fin-node bulkheads)) from BOM T2 Amazon, T3 Wicks, T12 USComposites; fitted in build step A1 \"Wing core on the bench (lower surface up), built in segments round the four CF bulkheads (centre WNG-013-R/L at |y| 60, fin node FIN-005-R/L) with the fin-node in-plane plates FIN-009 under the skin, the cove CF strip, the two fixed trailing-edge foam strips WNG-015 at the tips (D-278, bonded on the cove face outboard of the fin node) and the centre strip WNG-016 between the two elevons (D-279) and the glass skin (ply 1 + plies 2-3 over |y| 52..400) wet-laid on it (T-070, T-077 p8 / D-226; the packing-tape skin, hinge tape and bulkhead tape laps are not drawn)\", stage 1 (Wing core with bulkheads, plates and skin plies (T-077 p8))",
    "vendor_url": "https://www.amazon.com/cncarbonfiber-200x300mm-Carbon-Laminate-Finish/dp/B07GCXX45Y",
    "how_url": "assets/animation/build/a-stage-01.mp4",
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 31",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 34",
    "spec": null,
    "drawing_url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/drawings/out/FIN-005-R.pdf"
   },
@@ -1196,7 +1196,7 @@ window.VIEWER_DATA = {
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 41",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 44",
    "spec": null,
    "drawing_url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/drawings/out/FIN-006.pdf"
   },
@@ -1221,7 +1221,7 @@ window.VIEWER_DATA = {
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 33",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 36",
    "spec": null,
    "drawing_url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/drawings/out/FIN-006.pdf"
   },
@@ -1240,13 +1240,13 @@ window.VIEWER_DATA = {
    "make_or_buy": "make",
    "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)",
    "in_model": true,
-   "vendor": "Made (waterjet-cut from the 0.5 mm CF sheet (T2) + 1080 glass straps (T3) (T-077 p8, D-226)) from BOM T2 Amazon, T3 Wicks; fitted in build step A1 \"Wing core on the bench (lower surface up), built in segments round the four CF bulkheads (centre WNG-013-R/L at |y| 60, fin node FIN-005-R/L) with the fin-node in-plane plates FIN-009 under the skin, the cove CF strip and the glass skin (ply 1 + plies 2-3 over |y| 52..400) wet-laid on it (T-070, T-077 p8 / D-226; the packing-tape skin, hinge tape and bulkhead tape laps are not drawn)\", stage 1 (Wing core with bulkheads, plates and skin plies (T-077 p8))",
+   "vendor": "Made (waterjet-cut from the 0.5 mm CF sheet (T2) + 1080 glass straps (T3) (T-077 p8, D-226)) from BOM T2 Amazon, T3 Wicks; fitted in build step A1 \"Wing core on the bench (lower surface up), built in segments round the four CF bulkheads (centre WNG-013-R/L at |y| 60, fin node FIN-005-R/L) with the fin-node in-plane plates FIN-009 under the skin, the cove CF strip, the two fixed trailing-edge foam strips WNG-015 at the tips (D-278, bonded on the cove face outboard of the fin node) and the centre strip WNG-016 between the two elevons (D-279) and the glass skin (ply 1 + plies 2-3 over |y| 52..400) wet-laid on it (T-070, T-077 p8 / D-226; the packing-tape skin, hinge tape and bulkhead tape laps are not drawn)\", stage 1 (Wing core with bulkheads, plates and skin plies (T-077 p8))",
    "vendor_url": "https://www.amazon.com/cncarbonfiber-200x300mm-Carbon-Laminate-Finish/dp/B07GCXX45Y",
    "how_url": "assets/animation/build/a-stage-01.mp4",
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 40",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 43",
    "spec": null,
    "drawing_url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/drawings/out/FIN-009.pdf"
   },
@@ -1265,13 +1265,13 @@ window.VIEWER_DATA = {
    "make_or_buy": "make",
    "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)",
    "in_model": true,
-   "vendor": "Made (waterjet-cut from the 0.5 mm CF sheet (T2) + 1080 glass straps (T3) (T-077 p8, D-226)) from BOM T2 Amazon, T3 Wicks; fitted in build step A1 \"Wing core on the bench (lower surface up), built in segments round the four CF bulkheads (centre WNG-013-R/L at |y| 60, fin node FIN-005-R/L) with the fin-node in-plane plates FIN-009 under the skin, the cove CF strip and the glass skin (ply 1 + plies 2-3 over |y| 52..400) wet-laid on it (T-070, T-077 p8 / D-226; the packing-tape skin, hinge tape and bulkhead tape laps are not drawn)\", stage 1 (Wing core with bulkheads, plates and skin plies (T-077 p8))",
+   "vendor": "Made (waterjet-cut from the 0.5 mm CF sheet (T2) + 1080 glass straps (T3) (T-077 p8, D-226)) from BOM T2 Amazon, T3 Wicks; fitted in build step A1 \"Wing core on the bench (lower surface up), built in segments round the four CF bulkheads (centre WNG-013-R/L at |y| 60, fin node FIN-005-R/L) with the fin-node in-plane plates FIN-009 under the skin, the cove CF strip, the two fixed trailing-edge foam strips WNG-015 at the tips (D-278, bonded on the cove face outboard of the fin node) and the centre strip WNG-016 between the two elevons (D-279) and the glass skin (ply 1 + plies 2-3 over |y| 52..400) wet-laid on it (T-070, T-077 p8 / D-226; the packing-tape skin, hinge tape and bulkhead tape laps are not drawn)\", stage 1 (Wing core with bulkheads, plates and skin plies (T-077 p8))",
    "vendor_url": "https://www.amazon.com/cncarbonfiber-200x300mm-Carbon-Laminate-Finish/dp/B07GCXX45Y",
    "how_url": "assets/animation/build/a-stage-01.mp4",
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 32",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 35",
    "spec": null,
    "drawing_url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/drawings/out/FIN-009.pdf"
   },
@@ -1296,7 +1296,7 @@ window.VIEWER_DATA = {
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 42",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 45",
    "spec": null,
    "drawing_url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/drawings/out/FIN-010.pdf"
   },
@@ -1321,7 +1321,7 @@ window.VIEWER_DATA = {
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 34",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 37",
    "spec": null,
    "drawing_url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/drawings/out/FIN-010.pdf"
   },
@@ -1346,7 +1346,7 @@ window.VIEWER_DATA = {
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 133",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 136",
    "spec": null,
    "drawing_url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/drawings/out/GER-001.pdf",
    "stl_url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/drawings/out/stl/GER-001-LL.stl"
@@ -1372,7 +1372,7 @@ window.VIEWER_DATA = {
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 131",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 134",
    "spec": null,
    "drawing_url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/drawings/out/GER-001.pdf",
    "stl_url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/drawings/out/stl/GER-001-LR.stl"
@@ -1398,7 +1398,7 @@ window.VIEWER_DATA = {
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 129",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 132",
    "spec": null,
    "drawing_url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/drawings/out/GER-001.pdf",
    "stl_url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/drawings/out/stl/GER-001-UL.stl"
@@ -1424,7 +1424,7 @@ window.VIEWER_DATA = {
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 127",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 130",
    "spec": null,
    "drawing_url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/drawings/out/GER-001.pdf",
    "stl_url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/drawings/out/stl/GER-001-UR.stl"
@@ -1450,7 +1450,7 @@ window.VIEWER_DATA = {
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 134",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 137",
    "spec": null,
    "drawing_url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/drawings/out/GER-002.pdf"
   },
@@ -1475,7 +1475,7 @@ window.VIEWER_DATA = {
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 132",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 135",
    "spec": null,
    "drawing_url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/drawings/out/GER-002.pdf"
   },
@@ -1500,7 +1500,7 @@ window.VIEWER_DATA = {
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 130",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 133",
    "spec": null,
    "drawing_url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/drawings/out/GER-002.pdf"
   },
@@ -1525,7 +1525,7 @@ window.VIEWER_DATA = {
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 128",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 131",
    "spec": null,
    "drawing_url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/drawings/out/GER-002.pdf"
   },
@@ -1552,7 +1552,7 @@ window.VIEWER_DATA = {
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 137",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 140",
    "spec": null
   },
   {
@@ -1578,7 +1578,7 @@ window.VIEWER_DATA = {
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 136",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 139",
    "spec": null
   },
   {
@@ -1604,7 +1604,7 @@ window.VIEWER_DATA = {
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 135",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 138",
    "spec": null
   },
   {
@@ -1628,7 +1628,7 @@ window.VIEWER_DATA = {
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 122",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 125",
    "spec": null,
    "drawing_url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/drawings/out/HRN-003.pdf",
    "stl_url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/drawings/out/stl/HRN-003-L.stl"
@@ -1654,7 +1654,7 @@ window.VIEWER_DATA = {
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 121",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 124",
    "spec": null,
    "drawing_url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/drawings/out/HRN-003.pdf",
    "stl_url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/drawings/out/stl/HRN-003-R.stl"
@@ -1680,7 +1680,7 @@ window.VIEWER_DATA = {
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 126",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 129",
    "spec": null,
    "drawing_url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/drawings/out/HRN-004-LL.pdf",
    "stl_url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/drawings/out/stl/HRN-004-LL.stl"
@@ -1706,7 +1706,7 @@ window.VIEWER_DATA = {
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 125",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 128",
    "spec": null,
    "drawing_url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/drawings/out/HRN-004-LR.pdf",
    "stl_url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/drawings/out/stl/HRN-004-LR.stl"
@@ -1732,7 +1732,7 @@ window.VIEWER_DATA = {
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 124",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 127",
    "spec": null,
    "drawing_url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/drawings/out/HRN-004-UL.pdf",
    "stl_url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/drawings/out/stl/HRN-004-UL.stl"
@@ -1758,7 +1758,7 @@ window.VIEWER_DATA = {
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 123",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 126",
    "spec": null,
    "drawing_url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/drawings/out/HRN-004-UR.pdf",
    "stl_url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/drawings/out/stl/HRN-004-UR.stl"
@@ -1784,7 +1784,7 @@ window.VIEWER_DATA = {
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 103",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 106",
    "spec": null
   },
   {
@@ -1808,7 +1808,7 @@ window.VIEWER_DATA = {
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 120",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 123",
    "spec": null
   },
   {
@@ -1832,7 +1832,7 @@ window.VIEWER_DATA = {
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 112",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 115",
    "spec": null
   },
   {
@@ -1856,7 +1856,7 @@ window.VIEWER_DATA = {
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 104",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 107",
    "spec": null
   },
   {
@@ -1881,7 +1881,7 @@ window.VIEWER_DATA = {
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 113",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 116",
    "spec": null
   },
   {
@@ -1906,7 +1906,7 @@ window.VIEWER_DATA = {
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 105",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 108",
    "spec": null
   },
   {
@@ -1930,7 +1930,7 @@ window.VIEWER_DATA = {
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 114",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 117",
    "spec": null
   },
   {
@@ -1954,7 +1954,7 @@ window.VIEWER_DATA = {
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 106",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 109",
    "spec": null
   },
   {
@@ -1978,7 +1978,7 @@ window.VIEWER_DATA = {
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 115",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 118",
    "spec": null
   },
   {
@@ -2002,7 +2002,7 @@ window.VIEWER_DATA = {
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 107",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 110",
    "spec": null
   },
   {
@@ -2026,7 +2026,7 @@ window.VIEWER_DATA = {
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 117",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 120",
    "spec": null,
    "drawing_url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/drawings/out/MEC-004.pdf",
    "stl_url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/drawings/out/stl/MEC-004-L.stl"
@@ -2052,7 +2052,7 @@ window.VIEWER_DATA = {
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 109",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 112",
    "spec": null,
    "drawing_url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/drawings/out/MEC-004.pdf",
    "stl_url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/drawings/out/stl/MEC-004-R.stl"
@@ -2078,7 +2078,7 @@ window.VIEWER_DATA = {
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 116",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 119",
    "spec": null
   },
   {
@@ -2102,7 +2102,7 @@ window.VIEWER_DATA = {
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 108",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 111",
    "spec": null
   },
   {
@@ -2126,7 +2126,7 @@ window.VIEWER_DATA = {
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 119",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 122",
    "spec": null,
    "drawing_url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/drawings/out/MEC-008.pdf",
    "stl_url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/drawings/out/stl/MEC-008-L.stl"
@@ -2152,7 +2152,7 @@ window.VIEWER_DATA = {
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 111",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 114",
    "spec": null,
    "drawing_url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/drawings/out/MEC-008.pdf",
    "stl_url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/drawings/out/stl/MEC-008-R.stl"
@@ -2178,7 +2178,7 @@ window.VIEWER_DATA = {
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 118",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 121",
    "spec": null,
    "drawing_url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/drawings/out/MEC-009.pdf"
   },
@@ -2203,7 +2203,7 @@ window.VIEWER_DATA = {
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 110",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 113",
    "spec": null,
    "drawing_url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/drawings/out/MEC-009.pdf"
   },
@@ -2229,7 +2229,7 @@ window.VIEWER_DATA = {
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 72",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 75",
    "spec": null
   },
   {
@@ -2254,7 +2254,7 @@ window.VIEWER_DATA = {
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 70",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 73",
    "spec": null
   },
   {
@@ -2279,7 +2279,7 @@ window.VIEWER_DATA = {
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 68",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 71",
    "spec": null
   },
   {
@@ -2304,7 +2304,7 @@ window.VIEWER_DATA = {
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 66",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 69",
    "spec": null
   },
   {
@@ -2328,7 +2328,7 @@ window.VIEWER_DATA = {
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 73",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 76",
    "spec": null
   },
   {
@@ -2352,7 +2352,7 @@ window.VIEWER_DATA = {
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 71",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 74",
    "spec": null
   },
   {
@@ -2376,7 +2376,7 @@ window.VIEWER_DATA = {
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 69",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 72",
    "spec": null
   },
   {
@@ -2400,7 +2400,7 @@ window.VIEWER_DATA = {
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 67",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 70",
    "spec": null
   },
   {
@@ -2425,7 +2425,7 @@ window.VIEWER_DATA = {
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 74",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 77",
    "spec": null
   },
   {
@@ -2449,7 +2449,7 @@ window.VIEWER_DATA = {
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 84",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 87",
    "spec": null
   },
   {
@@ -2473,7 +2473,7 @@ window.VIEWER_DATA = {
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 81",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 84",
    "spec": null
   },
   {
@@ -2497,7 +2497,7 @@ window.VIEWER_DATA = {
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 78",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 81",
    "spec": null
   },
   {
@@ -2521,7 +2521,7 @@ window.VIEWER_DATA = {
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 75",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 78",
    "spec": null
   },
   {
@@ -2545,7 +2545,7 @@ window.VIEWER_DATA = {
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 85",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 88",
    "spec": null
   },
   {
@@ -2569,7 +2569,7 @@ window.VIEWER_DATA = {
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 82",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 85",
    "spec": null
   },
   {
@@ -2593,7 +2593,7 @@ window.VIEWER_DATA = {
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 79",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 82",
    "spec": null
   },
   {
@@ -2617,7 +2617,7 @@ window.VIEWER_DATA = {
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 76",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 79",
    "spec": null
   },
   {
@@ -2641,7 +2641,7 @@ window.VIEWER_DATA = {
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 86",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 89",
    "spec": null
   },
   {
@@ -2665,7 +2665,7 @@ window.VIEWER_DATA = {
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 83",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 86",
    "spec": null
   },
   {
@@ -2689,7 +2689,7 @@ window.VIEWER_DATA = {
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 80",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 83",
    "spec": null
   },
   {
@@ -2713,7 +2713,7 @@ window.VIEWER_DATA = {
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 77",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 80",
    "spec": null
   },
   {
@@ -2738,7 +2738,7 @@ window.VIEWER_DATA = {
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 87",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 90",
    "spec": null
   },
   {
@@ -2762,7 +2762,7 @@ window.VIEWER_DATA = {
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 88",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 91",
    "spec": null
   },
   {
@@ -2786,7 +2786,7 @@ window.VIEWER_DATA = {
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 89",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 92",
    "spec": null
   },
   {
@@ -2804,7 +2804,7 @@ window.VIEWER_DATA = {
    "make_or_buy": "make",
    "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)",
    "in_model": true,
-   "vendor": "Made (XPS machined on the ShopBot (D-203; hot wire backup), tape skin) from BOM R01 Local; fitted in build step A1 \"Wing core on the bench (lower surface up), built in segments round the four CF bulkheads (centre WNG-013-R/L at |y| 60, fin node FIN-005-R/L) with the fin-node in-plane plates FIN-009 under the skin, the cove CF strip and the glass skin (ply 1 + plies 2-3 over |y| 52..400) wet-laid on it (T-070, T-077 p8 / D-226; the packing-tape skin, hinge tape and bulkhead tape laps are not drawn)\", stage 1 (Wing core with bulkheads, plates and skin plies (T-077 p8))",
+   "vendor": "Made (XPS machined on the ShopBot (D-203; hot wire backup), tape skin) from BOM R01 Local; fitted in build step A1 \"Wing core on the bench (lower surface up), built in segments round the four CF bulkheads (centre WNG-013-R/L at |y| 60, fin node FIN-005-R/L) with the fin-node in-plane plates FIN-009 under the skin, the cove CF strip, the two fixed trailing-edge foam strips WNG-015 at the tips (D-278, bonded on the cove face outboard of the fin node) and the centre strip WNG-016 between the two elevons (D-279) and the glass skin (ply 1 + plies 2-3 over |y| 52..400) wet-laid on it (T-070, T-077 p8 / D-226; the packing-tape skin, hinge tape and bulkhead tape laps are not drawn)\", stage 1 (Wing core with bulkheads, plates and skin plies (T-077 p8))",
    "vendor_url": null,
    "how_url": "assets/animation/build/a-stage-01.mp4",
    "unit_cost_usd": null,
@@ -2835,7 +2835,7 @@ window.VIEWER_DATA = {
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 9",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 12",
    "spec": null,
    "drawing_url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/drawings/out/WNG-002.pdf"
   },
@@ -2860,7 +2860,7 @@ window.VIEWER_DATA = {
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 10",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 13",
    "spec": null,
    "drawing_url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/drawings/out/WNG-003.pdf",
    "stl_url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/drawings/out/stl/WNG-003-C.stl"
@@ -2886,7 +2886,7 @@ window.VIEWER_DATA = {
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 12",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 15",
    "spec": null,
    "drawing_url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/drawings/out/WNG-004.pdf",
    "stl_url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/drawings/out/stl/WNG-004-L.stl"
@@ -2912,7 +2912,7 @@ window.VIEWER_DATA = {
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 11",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 14",
    "spec": null,
    "drawing_url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/drawings/out/WNG-004.pdf",
    "stl_url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/drawings/out/stl/WNG-004-R.stl"
@@ -2938,7 +2938,7 @@ window.VIEWER_DATA = {
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 14",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 17",
    "spec": null,
    "drawing_url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/drawings/out/WNG-005.pdf",
    "stl_url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/drawings/out/stl/WNG-005-L.stl"
@@ -2964,7 +2964,7 @@ window.VIEWER_DATA = {
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 13",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 16",
    "spec": null,
    "drawing_url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/drawings/out/WNG-005.pdf",
    "stl_url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/drawings/out/stl/WNG-005-R.stl"
@@ -2990,7 +2990,7 @@ window.VIEWER_DATA = {
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 16",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 19",
    "spec": null,
    "drawing_url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/drawings/out/WNG-006.pdf"
   },
@@ -3015,7 +3015,7 @@ window.VIEWER_DATA = {
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 15",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 18",
    "spec": null,
    "drawing_url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/drawings/out/WNG-006.pdf"
   },
@@ -3040,7 +3040,7 @@ window.VIEWER_DATA = {
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 22",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 25",
    "spec": null,
    "drawing_url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/drawings/out/WNG-007.pdf"
   },
@@ -3065,7 +3065,7 @@ window.VIEWER_DATA = {
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 17",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 20",
    "spec": null,
    "drawing_url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/drawings/out/WNG-007.pdf"
   },
@@ -3090,7 +3090,7 @@ window.VIEWER_DATA = {
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 24",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 27",
    "spec": null,
    "drawing_url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/drawings/out/WNG-008-LL.pdf",
    "stl_url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/drawings/out/stl/WNG-008-LL.stl"
@@ -3116,7 +3116,7 @@ window.VIEWER_DATA = {
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 23",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 26",
    "spec": null,
    "drawing_url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/drawings/out/WNG-008-LU.pdf",
    "stl_url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/drawings/out/stl/WNG-008-LU.stl"
@@ -3142,7 +3142,7 @@ window.VIEWER_DATA = {
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 19",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 22",
    "spec": null,
    "drawing_url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/drawings/out/WNG-008-LL.pdf",
    "stl_url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/drawings/out/stl/WNG-008-RL.stl"
@@ -3168,7 +3168,7 @@ window.VIEWER_DATA = {
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 18",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 21",
    "spec": null,
    "drawing_url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/drawings/out/WNG-008-LU.pdf",
    "stl_url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/drawings/out/stl/WNG-008-RU.stl"
@@ -3194,7 +3194,7 @@ window.VIEWER_DATA = {
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 25",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 28",
    "spec": null,
    "drawing_url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/drawings/out/WNG-009.pdf",
    "stl_url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/drawings/out/stl/WNG-009-L.stl"
@@ -3220,7 +3220,7 @@ window.VIEWER_DATA = {
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 20",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 23",
    "spec": null,
    "drawing_url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/drawings/out/WNG-009.pdf",
    "stl_url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/drawings/out/stl/WNG-009-R.stl"
@@ -3246,7 +3246,7 @@ window.VIEWER_DATA = {
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 26",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 29",
    "spec": null,
    "drawing_url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/drawings/out/WNG-010.pdf",
    "stl_url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/drawings/out/stl/WNG-010-L.stl"
@@ -3272,7 +3272,7 @@ window.VIEWER_DATA = {
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 21",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 24",
    "spec": null,
    "drawing_url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/drawings/out/WNG-010.pdf",
    "stl_url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/drawings/out/stl/WNG-010-R.stl"
@@ -3292,13 +3292,13 @@ window.VIEWER_DATA = {
    "make_or_buy": "make",
    "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)",
    "in_model": true,
-   "vendor": "Made (wing skin: 1080 glass cloth (T3) + epoxy (T4), plies per D-226) from BOM T3 Wicks, T4 USComposites; fitted in build step A1 \"Wing core on the bench (lower surface up), built in segments round the four CF bulkheads (centre WNG-013-R/L at |y| 60, fin node FIN-005-R/L) with the fin-node in-plane plates FIN-009 under the skin, the cove CF strip and the glass skin (ply 1 + plies 2-3 over |y| 52..400) wet-laid on it (T-070, T-077 p8 / D-226; the packing-tape skin, hinge tape and bulkhead tape laps are not drawn)\", stage 1 (Wing core with bulkheads, plates and skin plies (T-077 p8))",
+   "vendor": "Made (wing skin: 1080 glass cloth (T3) + epoxy (T4), plies per D-226) from BOM T3 Wicks, T4 USComposites; fitted in build step A1 \"Wing core on the bench (lower surface up), built in segments round the four CF bulkheads (centre WNG-013-R/L at |y| 60, fin node FIN-005-R/L) with the fin-node in-plane plates FIN-009 under the skin, the cove CF strip, the two fixed trailing-edge foam strips WNG-015 at the tips (D-278, bonded on the cove face outboard of the fin node) and the centre strip WNG-016 between the two elevons (D-279) and the glass skin (ply 1 + plies 2-3 over |y| 52..400) wet-laid on it (T-070, T-077 p8 / D-226; the packing-tape skin, hinge tape and bulkhead tape laps are not drawn)\", stage 1 (Wing core with bulkheads, plates and skin plies (T-077 p8))",
    "vendor_url": "https://www.wicksaircraft.com/shop/deck-cloth-1080/",
    "how_url": "assets/animation/build/a-stage-01.mp4",
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 3",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 6",
    "spec": null,
    "drawing_url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/drawings/out/WNG-011.pdf"
   },
@@ -3317,13 +3317,13 @@ window.VIEWER_DATA = {
    "make_or_buy": "make",
    "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)",
    "in_model": true,
-   "vendor": "Made (cove strip: CF strip 3 x 1 mm (T5) bonded with epoxy (T4)) from BOM T5 RMRC, T4 USComposites; fitted in build step A1 \"Wing core on the bench (lower surface up), built in segments round the four CF bulkheads (centre WNG-013-R/L at |y| 60, fin node FIN-005-R/L) with the fin-node in-plane plates FIN-009 under the skin, the cove CF strip and the glass skin (ply 1 + plies 2-3 over |y| 52..400) wet-laid on it (T-070, T-077 p8 / D-226; the packing-tape skin, hinge tape and bulkhead tape laps are not drawn)\", stage 1 (Wing core with bulkheads, plates and skin plies (T-077 p8))",
+   "vendor": "Made (cove strip: CF strip 3 x 1 mm (T5) bonded with epoxy (T4)) from BOM T5 RMRC, T4 USComposites; fitted in build step A1 \"Wing core on the bench (lower surface up), built in segments round the four CF bulkheads (centre WNG-013-R/L at |y| 60, fin node FIN-005-R/L) with the fin-node in-plane plates FIN-009 under the skin, the cove CF strip, the two fixed trailing-edge foam strips WNG-015 at the tips (D-278, bonded on the cove face outboard of the fin node) and the centre strip WNG-016 between the two elevons (D-279) and the glass skin (ply 1 + plies 2-3 over |y| 52..400) wet-laid on it (T-070, T-077 p8 / D-226; the packing-tape skin, hinge tape and bulkhead tape laps are not drawn)\", stage 1 (Wing core with bulkheads, plates and skin plies (T-077 p8))",
    "vendor_url": "https://www.readymaderc.com/collections/airplanes/build-and-repair-parts/carbon-fiber-strips-tubes-spars/carbon-fiber-strips",
    "how_url": "assets/animation/build/a-stage-01.mp4",
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 4",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 7",
    "spec": null,
    "drawing_url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/drawings/out/WNG-012.pdf"
   },
@@ -3342,13 +3342,13 @@ window.VIEWER_DATA = {
    "make_or_buy": "make",
    "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)",
    "in_model": true,
-   "vendor": "Made (waterjet-cut from the 0.5 mm CF sheet (T2) + 1080 tape lap (T3) (T-077 p8, D-226 centre bulkheads)) from BOM T2 Amazon, T3 Wicks; fitted in build step A1 \"Wing core on the bench (lower surface up), built in segments round the four CF bulkheads (centre WNG-013-R/L at |y| 60, fin node FIN-005-R/L) with the fin-node in-plane plates FIN-009 under the skin, the cove CF strip and the glass skin (ply 1 + plies 2-3 over |y| 52..400) wet-laid on it (T-070, T-077 p8 / D-226; the packing-tape skin, hinge tape and bulkhead tape laps are not drawn)\", stage 1 (Wing core with bulkheads, plates and skin plies (T-077 p8))",
+   "vendor": "Made (waterjet-cut from the 0.5 mm CF sheet (T2) + 1080 tape lap (T3) (T-077 p8, D-226 centre bulkheads)) from BOM T2 Amazon, T3 Wicks; fitted in build step A1 \"Wing core on the bench (lower surface up), built in segments round the four CF bulkheads (centre WNG-013-R/L at |y| 60, fin node FIN-005-R/L) with the fin-node in-plane plates FIN-009 under the skin, the cove CF strip, the two fixed trailing-edge foam strips WNG-015 at the tips (D-278, bonded on the cove face outboard of the fin node) and the centre strip WNG-016 between the two elevons (D-279) and the glass skin (ply 1 + plies 2-3 over |y| 52..400) wet-laid on it (T-070, T-077 p8 / D-226; the packing-tape skin, hinge tape and bulkhead tape laps are not drawn)\", stage 1 (Wing core with bulkheads, plates and skin plies (T-077 p8))",
    "vendor_url": "https://www.amazon.com/cncarbonfiber-200x300mm-Carbon-Laminate-Finish/dp/B07GCXX45Y",
    "how_url": "assets/animation/build/a-stage-01.mp4",
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 8",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 11",
    "spec": null,
    "drawing_url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/drawings/out/WNG-013-L.pdf"
   },
@@ -3367,13 +3367,13 @@ window.VIEWER_DATA = {
    "make_or_buy": "make",
    "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)",
    "in_model": true,
-   "vendor": "Made (waterjet-cut from the 0.5 mm CF sheet (T2) + 1080 tape lap (T3) (T-077 p8, D-226 centre bulkheads)) from BOM T2 Amazon, T3 Wicks; fitted in build step A1 \"Wing core on the bench (lower surface up), built in segments round the four CF bulkheads (centre WNG-013-R/L at |y| 60, fin node FIN-005-R/L) with the fin-node in-plane plates FIN-009 under the skin, the cove CF strip and the glass skin (ply 1 + plies 2-3 over |y| 52..400) wet-laid on it (T-070, T-077 p8 / D-226; the packing-tape skin, hinge tape and bulkhead tape laps are not drawn)\", stage 1 (Wing core with bulkheads, plates and skin plies (T-077 p8))",
+   "vendor": "Made (waterjet-cut from the 0.5 mm CF sheet (T2) + 1080 tape lap (T3) (T-077 p8, D-226 centre bulkheads)) from BOM T2 Amazon, T3 Wicks; fitted in build step A1 \"Wing core on the bench (lower surface up), built in segments round the four CF bulkheads (centre WNG-013-R/L at |y| 60, fin node FIN-005-R/L) with the fin-node in-plane plates FIN-009 under the skin, the cove CF strip, the two fixed trailing-edge foam strips WNG-015 at the tips (D-278, bonded on the cove face outboard of the fin node) and the centre strip WNG-016 between the two elevons (D-279) and the glass skin (ply 1 + plies 2-3 over |y| 52..400) wet-laid on it (T-070, T-077 p8 / D-226; the packing-tape skin, hinge tape and bulkhead tape laps are not drawn)\", stage 1 (Wing core with bulkheads, plates and skin plies (T-077 p8))",
    "vendor_url": "https://www.amazon.com/cncarbonfiber-200x300mm-Carbon-Laminate-Finish/dp/B07GCXX45Y",
    "how_url": "assets/animation/build/a-stage-01.mp4",
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 6",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 9",
    "spec": null,
    "drawing_url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/drawings/out/WNG-013-R.pdf"
   },
@@ -3392,13 +3392,13 @@ window.VIEWER_DATA = {
    "make_or_buy": "make",
    "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)",
    "in_model": true,
-   "vendor": "Made (1080 glass cloth (T3) + epoxy (T4), skin plies 2-3 (T-077 p8, D-226)) from BOM T3 Wicks, T4 USComposites; fitted in build step A1 \"Wing core on the bench (lower surface up), built in segments round the four CF bulkheads (centre WNG-013-R/L at |y| 60, fin node FIN-005-R/L) with the fin-node in-plane plates FIN-009 under the skin, the cove CF strip and the glass skin (ply 1 + plies 2-3 over |y| 52..400) wet-laid on it (T-070, T-077 p8 / D-226; the packing-tape skin, hinge tape and bulkhead tape laps are not drawn)\", stage 1 (Wing core with bulkheads, plates and skin plies (T-077 p8))",
+   "vendor": "Made (1080 glass cloth (T3) + epoxy (T4), skin plies 2-3 (T-077 p8, D-226)) from BOM T3 Wicks, T4 USComposites; fitted in build step A1 \"Wing core on the bench (lower surface up), built in segments round the four CF bulkheads (centre WNG-013-R/L at |y| 60, fin node FIN-005-R/L) with the fin-node in-plane plates FIN-009 under the skin, the cove CF strip, the two fixed trailing-edge foam strips WNG-015 at the tips (D-278, bonded on the cove face outboard of the fin node) and the centre strip WNG-016 between the two elevons (D-279) and the glass skin (ply 1 + plies 2-3 over |y| 52..400) wet-laid on it (T-070, T-077 p8 / D-226; the packing-tape skin, hinge tape and bulkhead tape laps are not drawn)\", stage 1 (Wing core with bulkheads, plates and skin plies (T-077 p8))",
    "vendor_url": "https://www.wicksaircraft.com/shop/deck-cloth-1080/",
    "how_url": "assets/animation/build/a-stage-01.mp4",
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
-   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 7",
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 10",
    "spec": null,
    "drawing_url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/drawings/out/WNG-014.pdf"
   },
@@ -3417,15 +3417,75 @@ window.VIEWER_DATA = {
    "make_or_buy": "make",
    "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)",
    "in_model": true,
-   "vendor": "Made (1080 glass cloth (T3) + epoxy (T4), skin plies 2-3 (T-077 p8, D-226)) from BOM T3 Wicks, T4 USComposites; fitted in build step A1 \"Wing core on the bench (lower surface up), built in segments round the four CF bulkheads (centre WNG-013-R/L at |y| 60, fin node FIN-005-R/L) with the fin-node in-plane plates FIN-009 under the skin, the cove CF strip and the glass skin (ply 1 + plies 2-3 over |y| 52..400) wet-laid on it (T-070, T-077 p8 / D-226; the packing-tape skin, hinge tape and bulkhead tape laps are not drawn)\", stage 1 (Wing core with bulkheads, plates and skin plies (T-077 p8))",
+   "vendor": "Made (1080 glass cloth (T3) + epoxy (T4), skin plies 2-3 (T-077 p8, D-226)) from BOM T3 Wicks, T4 USComposites; fitted in build step A1 \"Wing core on the bench (lower surface up), built in segments round the four CF bulkheads (centre WNG-013-R/L at |y| 60, fin node FIN-005-R/L) with the fin-node in-plane plates FIN-009 under the skin, the cove CF strip, the two fixed trailing-edge foam strips WNG-015 at the tips (D-278, bonded on the cove face outboard of the fin node) and the centre strip WNG-016 between the two elevons (D-279) and the glass skin (ply 1 + plies 2-3 over |y| 52..400) wet-laid on it (T-070, T-077 p8 / D-226; the packing-tape skin, hinge tape and bulkhead tape laps are not drawn)\", stage 1 (Wing core with bulkheads, plates and skin plies (T-077 p8))",
    "vendor_url": "https://www.wicksaircraft.com/shop/deck-cloth-1080/",
+   "how_url": "assets/animation/build/a-stage-01.mp4",
+   "unit_cost_usd": null,
+   "qty": null,
+   "process": null,
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 8",
+   "spec": null,
+   "drawing_url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/drawings/out/WNG-014.pdf"
+  },
+  {
+   "name": "WNG-015-L",
+   "subsystem": "wing",
+   "status": null,
+   "mass_g": null,
+   "material": null,
+   "make_or_buy": null,
+   "id": "WNG-015-L",
+   "cg_xyz_m": null,
+   "in_model": true,
+   "vendor": "Made (fixed trailing-edge strip (D-278): XPS offcut of the core slab (R01) cut to the aft section, bonded on the core cove face with foam-safe epoxy (R05), tape skin) from BOM R01 Local, R05 Amazon; fitted in build step A1 \"Wing core on the bench (lower surface up), built in segments round the four CF bulkheads (centre WNG-013-R/L at |y| 60, fin node FIN-005-R/L) with the fin-node in-plane plates FIN-009 under the skin, the cove CF strip, the two fixed trailing-edge foam strips WNG-015 at the tips (D-278, bonded on the cove face outboard of the fin node) and the centre strip WNG-016 between the two elevons (D-279) and the glass skin (ply 1 + plies 2-3 over |y| 52..400) wet-laid on it (T-070, T-077 p8 / D-226; the packing-tape skin, hinge tape and bulkhead tape laps are not drawn)\", stage 1 (Wing core with bulkheads, plates and skin plies (T-077 p8))",
+   "vendor_url": null,
+   "how_url": "assets/animation/build/a-stage-01.mp4",
+   "unit_cost_usd": null,
+   "qty": null,
+   "process": null,
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 4",
+   "spec": null,
+   "drawing_url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/drawings/out/WNG-015.pdf"
+  },
+  {
+   "name": "WNG-015-R",
+   "subsystem": "wing",
+   "status": null,
+   "mass_g": null,
+   "material": null,
+   "make_or_buy": null,
+   "id": "WNG-015-R",
+   "cg_xyz_m": null,
+   "in_model": true,
+   "vendor": "Made (fixed trailing-edge strip (D-278): XPS offcut of the core slab (R01) cut to the aft section, bonded on the core cove face with foam-safe epoxy (R05), tape skin) from BOM R01 Local, R05 Amazon; fitted in build step A1 \"Wing core on the bench (lower surface up), built in segments round the four CF bulkheads (centre WNG-013-R/L at |y| 60, fin node FIN-005-R/L) with the fin-node in-plane plates FIN-009 under the skin, the cove CF strip, the two fixed trailing-edge foam strips WNG-015 at the tips (D-278, bonded on the cove face outboard of the fin node) and the centre strip WNG-016 between the two elevons (D-279) and the glass skin (ply 1 + plies 2-3 over |y| 52..400) wet-laid on it (T-070, T-077 p8 / D-226; the packing-tape skin, hinge tape and bulkhead tape laps are not drawn)\", stage 1 (Wing core with bulkheads, plates and skin plies (T-077 p8))",
+   "vendor_url": null,
+   "how_url": "assets/animation/build/a-stage-01.mp4",
+   "unit_cost_usd": null,
+   "qty": null,
+   "process": null,
+   "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 3",
+   "spec": null,
+   "drawing_url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/drawings/out/WNG-015.pdf"
+  },
+  {
+   "name": "WNG-016",
+   "subsystem": "wing",
+   "status": null,
+   "mass_g": null,
+   "material": null,
+   "make_or_buy": null,
+   "id": "WNG-016",
+   "cg_xyz_m": null,
+   "in_model": true,
+   "vendor": "Made (centre fixed trailing-edge strip (D-279): XPS offcut of the core slab (R01) cut to the aft section, bonded on the core cove face between the elevons with foam-safe epoxy (R05), tape skin) from BOM R01 Local, R05 Amazon; fitted in build step A1 \"Wing core on the bench (lower surface up), built in segments round the four CF bulkheads (centre WNG-013-R/L at |y| 60, fin node FIN-005-R/L) with the fin-node in-plane plates FIN-009 under the skin, the cove CF strip, the two fixed trailing-edge foam strips WNG-015 at the tips (D-278, bonded on the cove face outboard of the fin node) and the centre strip WNG-016 between the two elevons (D-279) and the glass skin (ply 1 + plies 2-3 over |y| 52..400) wet-laid on it (T-070, T-077 p8 / D-226; the packing-tape skin, hinge tape and bulkhead tape laps are not drawn)\", stage 1 (Wing core with bulkheads, plates and skin plies (T-077 p8))",
+   "vendor_url": null,
    "how_url": "assets/animation/build/a-stage-01.mp4",
    "unit_cost_usd": null,
    "qty": null,
    "process": null,
    "csv_ref": "redesign/qp/A/cad/out/parts-a.csv row 5",
    "spec": null,
-   "drawing_url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/drawings/out/WNG-014.pdf"
+   "drawing_url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/drawings/out/WNG-016.pdf"
   }
  ],
  "edges": [
@@ -6390,7 +6450,7 @@ window.VIEWER_DATA = {
   {
    "id": "CL-A-MASS-PRED",
    "title": "Predicted take-off mass against the 20 kg team carry figure (AM-103)",
-   "value": 1.9492682379999997,
+   "value": 1.9625317759999998,
    "unit": "kg",
    "limit": {
     "op": "<=",
@@ -6399,7 +6459,7 @@ window.VIEWER_DATA = {
    },
    "status": "UNVERIFIED",
    "how": "Weigh-in (T-A-WEIGH): weigh foam, printed parts and epoxy first, then the aircraft with pack. AM-103 / D-273: mass is not a design target; the aircraft must fly at its real mass (CL-A-MASS-GATE-ROOM, CL-A-TW-*-PRED, CL-A-STALL-PRED, CL-A-CRUISE-AVAIL) and stay carryable (team figure about 20 kg, user cap 25 kg).",
-   "margin": 0.9025365881,
+   "margin": 0.9018734112000001,
    "parts": [
     "WNG-001",
     "WNG-002",
@@ -6412,7 +6472,7 @@ window.VIEWER_DATA = {
   {
    "id": "CL-A-CG",
    "title": "CG aft of the leading edge, CAD as drawn",
-   "value": 22.316962235001792,
+   "value": 22.96220599215979,
    "unit": "mm",
    "limit": {
     "op": ">=",
@@ -6421,7 +6481,7 @@ window.VIEWER_DATA = {
    },
    "status": "CHECKED",
    "how": "CG breadboard (M5): hang the built aircraft, weigh on two knife edges; trim the pack between the forward stop and 29 mm aft (D-272; fly at the aft stop).",
-   "margin": 0.17457695973693643,
+   "margin": 0.2085371574820943,
    "parts": [
     "PWR-001",
     "CGE-008",
@@ -6432,16 +6492,16 @@ window.VIEWER_DATA = {
   {
    "id": "CL-A-CG-HI",
    "title": "CG aft limit of the design band",
-   "value": 22.316962235001792,
+   "value": 22.96220599215979,
    "unit": "mm",
    "limit": {
     "op": "<=",
     "ref": "P:req.cg_hi_mm",
-    "resolved": 31.35
+    "resolved": 30.35
    },
    "status": "CHECKED",
-   "how": "CG breadboard (M5); band 19-31.35 mm, hard aft limit 31.75 mm = NP 44 - 5 % chord (D-265: 44 = the lowest cited NP estimate 46.2 less an EST 2 mm allowance for the arms, pods and hub ahead, not modelled; was 19-25.5 / 25.9 with NP 38.2). The NP is unmeasured: TP-11 trim gradient.",
-   "margin": 0.28813517591700827,
+   "how": "CG breadboard (M5); band 19-30.35 mm, hard aft limit 30.75 mm = NP 43.0 - 5 % chord (D-280, T-145: 43.0 = the lowest cited NP estimate on the drawn 0.95 m planform, 45.2, less the same EST 2.2 mm allowance as D-265 (44 vs 46.2); was 31.75 mm at NP 44 for the arms, pods and hub ahead, not modelled; was 19-25.5 / 25.9 with NP 38.2). The NP is unmeasured: TP-11 trim gradient.",
+   "margin": 0.24341990141153902,
    "parts": [
     "PWR-001",
     "CGE-008"
@@ -6450,16 +6510,16 @@ window.VIEWER_DATA = {
   {
    "id": "CL-A-CG-TRIM-AFT",
    "title": "CG at the aft end of the pack trim travel",
-   "value": 26.916432385439123,
+   "value": 27.52982779540788,
    "unit": "mm",
    "limit": {
     "op": "<=",
     "ref": "P:req.cg_hard_aft_mm",
-    "resolved": 31.75
+    "resolved": 30.75
    },
    "status": "CHECKED",
    "how": "Slide the pack to the aft slot stop and re-measure CG (M5).",
-   "margin": 0.15223835006490952,
+   "margin": 0.10472104730380881,
    "parts": [
     "PWR-001",
     "CGE-008"
@@ -6468,7 +6528,7 @@ window.VIEWER_DATA = {
   {
    "id": "CL-A-CG-TRIM-FWD",
    "title": "CG at the forward end of the pack trim travel",
-   "value": 22.316962235001792,
+   "value": 22.96220599215979,
    "unit": "mm",
    "limit": {
     "op": ">=",
@@ -6477,7 +6537,7 @@ window.VIEWER_DATA = {
    },
    "status": "CHECKED",
    "how": "Slide the pack to the forward slot stop and re-measure CG (M5).",
-   "margin": 0.17457695973693643,
+   "margin": 0.2085371574820943,
    "parts": [
     "PWR-001",
     "CGE-008"
@@ -6486,7 +6546,7 @@ window.VIEWER_DATA = {
   {
    "id": "CL-A-SM",
    "title": "Static margin at the CAD CG",
-   "value": 10.074709291836005,
+   "value": 9.362364901159268,
    "unit": "% chord",
    "limit": {
     "op": ">=",
@@ -6495,7 +6555,7 @@ window.VIEWER_DATA = {
    },
    "status": "UNVERIFIED",
    "how": "Measure NP on the built aircraft (M5, M6); SM >= 5 % chord.",
-   "margin": 1.014941858367201,
+   "margin": 0.8724729802318535,
    "parts": [
     "WNG-001"
    ]
@@ -6548,7 +6608,7 @@ window.VIEWER_DATA = {
   {
    "id": "CL-A-TW-FRESH-PRED",
    "title": "Hover T/W fresh at the predicted mass (spin cap)",
-   "value": 2.3082010899684384,
+   "value": 2.292601386950719,
    "unit": "-",
    "limit": {
     "op": ">=",
@@ -6557,7 +6617,7 @@ window.VIEWER_DATA = {
    },
    "status": "UNVERIFIED",
    "how": "Bench thrust stand (M1): per-motor thrust at the 0.94 spin cap on a fresh and a sagged pack (bench_analysis.py); model uses APC static data x 0.93 derate (a guess until M1).",
-   "margin": 0.1541005449842192,
+   "margin": 0.14630069347535946,
    "parts": [
     "PRP-001-UR",
     "PRP-001-UL",
@@ -6568,7 +6628,7 @@ window.VIEWER_DATA = {
   {
    "id": "CL-A-TW-SAG-PRED",
    "title": "Hover T/W sagged pack at the predicted mass (spin cap)",
-   "value": 2.0386616137078537,
+   "value": 2.0248835612384726,
    "unit": "-",
    "limit": {
     "op": ">=",
@@ -6577,7 +6637,7 @@ window.VIEWER_DATA = {
    },
    "status": "UNVERIFIED",
    "how": "Bench thrust stand (M1): per-motor thrust at the 0.94 spin cap on a fresh and a sagged pack (bench_analysis.py); model uses APC static data x 0.93 derate (a guess until M1).",
-   "margin": 0.2741635085674085,
+   "margin": 0.2655522257740453,
    "parts": [
     "PRP-001-UR",
     "PRP-001-UL",
@@ -6589,7 +6649,7 @@ window.VIEWER_DATA = {
   {
    "id": "CL-A-WINDOW-PRED",
    "title": "Transition entry window at the predicted mass (spin cap)",
-   "value": 10.16333932338102,
+   "value": 9.827661137502053,
    "unit": "%",
    "limit": {
     "op": ">=",
@@ -6598,7 +6658,7 @@ window.VIEWER_DATA = {
    },
    "status": "UNVERIFIED",
    "how": "C3 time-domain pitch-over run at the as-weighed mass (T-A-C3-PITCHOVER); the window uses 1.33 W low and 0.80 x T/W sag high.",
-   "margin": 1.032667864676204,
+   "margin": 0.9655322275004107,
    "parts": [
     "PRP-001-UR",
     "PRP-001-UL",
@@ -6687,7 +6747,7 @@ window.VIEWER_DATA = {
   {
    "id": "CL-A-CRUISE-AVAIL",
    "title": "Cruise time to BATT_LOW at the predicted mass",
-   "value": 210.7538520537736,
+   "value": 207.73985547736297,
    "unit": "s",
    "limit": {
     "op": ">=",
@@ -6696,7 +6756,7 @@ window.VIEWER_DATA = {
    },
    "status": "UNVERIFIED",
    "how": "D-273 (AM-102 / AM-105): hover budget re-derived from the A.param QLAND descent (161.7 s, was 180 s). Then TP-1 bench derate (the model uses 0.93 EST), then a logged full-mission flight (FC current sensor, D-262): cruise to BATT_LOW >= 201.6 s on the 300 m reference lap (the flown 150 m course needs about 143 s); BATT_LOW at 790 mAh left of 2800; MISSION.md s4 (energy table there is the Tattu 2300 record; current basis 41.4 Wh, usable 29.84 Wh, 2026-12-04 note); power constants are EST (eta_p 0.26 x 0.76).",
-   "margin": 0.04552237355992691,
+   "margin": 0.030570329629236004,
    "parts": [
     "PWR-001",
     "PRP-003"
@@ -6705,7 +6765,7 @@ window.VIEWER_DATA = {
   {
    "id": "CL-A-STALL",
    "title": "1.3 x clean stall speed at the 1.47 kg reference mass (former gate, D-273)",
-   "value": 15.687455613845213,
+   "value": 15.47097021974478,
    "unit": "m/s",
    "limit": {
     "op": "<=",
@@ -6714,7 +6774,7 @@ window.VIEWER_DATA = {
    },
    "status": "UNVERIFIED",
    "how": "Measured stall on the first cruise sorties (T-A-FIRST-CRUISE) replaces CLmax 0.75; 12.07 m/s stall, 15.69 m/s at 1.3 Vs at 1.47 kg (12.19 / 15.85 at 1.50 kg, MISSION s1).",
-   "margin": 0.1284746881197104,
+   "margin": 0.14050165445862334,
    "parts": [
     "WNG-001"
    ]
@@ -6722,7 +6782,7 @@ window.VIEWER_DATA = {
   {
    "id": "CL-A-STALL-PRED",
    "title": "1.3 x clean stall speed at the predicted take-off mass",
-   "value": 18.064653919251782,
+   "value": 17.8758718014417,
    "unit": "m/s",
    "limit": {
     "op": "<=",
@@ -6730,8 +6790,8 @@ window.VIEWER_DATA = {
     "resolved": 18.0
    },
    "status": "UNVERIFIED",
-   "how": "FAILS on the estimate since T-135 (2026-12-05): 1.3 Vs 18.06 m/s at the predicted 1.949 kg with CLmax 0.75 EST and solid motor cups (D-275), against the 18 m/s cruise (D-255); it was 17.99 m/s at 1.934 kg (T-123c). Left failing, not tuned. Gated by TP-11 (TEST-PLAN-O4B): the measured stall (T-A-FIRST-CRUISE) must give CLmax >= 0.75 at this mass to keep 1.3 Vs <= 18 m/s (an independent VLM estimate is 0.96-1.02, D-266); cruise was raised from 17 to 18 m/s for the elevon trim (T-101), not as a stall re-derivation (A-P6).",
-   "margin": -0.003591884402876783,
+   "how": "FAILS on the estimate since T-135 (2026-12-05): 1.3 Vs 18.06 m/s at the predicted 1.949 kg (D-278, T-143c: 18.06 m/s at 1.961 kg and the drawn S 0.2214 m2, 0.95 m span: the +0.6 % mass cancels the +0.6 % area against the old typed 0.22) with CLmax 0.75 EST and solid motor cups (D-275), against the 18 m/s cruise (D-255); it was 17.99 m/s at 1.934 kg (T-123c). Left failing, not tuned. Gated by TP-11 (TEST-PLAN-O4B): the measured stall (T-A-FIRST-CRUISE) must give CLmax >= 0.75 at this mass to keep 1.3 Vs <= 18 m/s (an independent VLM estimate is 0.96-1.02, D-266); cruise was raised from 17 to 18 m/s for the elevon trim (T-101), not as a stall re-derivation (A-P6).",
+   "margin": 0.006896011031016632,
    "parts": [
     "WNG-001"
    ]
@@ -6761,7 +6821,7 @@ window.VIEWER_DATA = {
   {
    "id": "CL-A-WIND-LEAN",
    "title": "Belly-on hover lean at 5 m/s (SITL max)",
-   "value": 28.2,
+   "value": 28.6,
    "unit": "deg",
    "limit": {
     "op": "<=",
@@ -6769,8 +6829,8 @@ window.VIEWER_DATA = {
     "resolved": 40.0
    },
    "status": "CHECKED",
-   "how": "D-277 (T-142, 2026-12-05): D277_belly5 at 1.949 kg, CG 26.92 mm, current A.param gives lean 28.2 deg (D277_sims/hover_d277_wsum.txt, REPORT.md). Before: D-275 (T-136): D275_belly5 28.1 deg (D275_sims/hover_d275_wsum.txt). Before: D-274 T133_belly5 28.1 deg, as D272_belly5 (T133_sitl.md). Tethered hover with the wing edge into the wind (M9); the heading rule keeps the belly out of the wind above 3 m/s.",
-   "margin": 0.29500000000000004,
+   "how": "D-279 (T-144, 2026-12-06): D279_belly5 at 1.9625 kg, CG 27.53 mm, S 0.2262, current A.param gives lean 28.6 deg (D279_sims/hover_d279_wsum.txt, REPORT.md s4). Before: D-277 (T-142, 2026-12-05): D277_belly5 at 1.949 kg, CG 26.92 mm, current A.param gives lean 28.2 deg (D277_sims/hover_d277_wsum.txt, REPORT.md). Before: D-275 (T-136): D275_belly5 28.1 deg (D275_sims/hover_d275_wsum.txt). Before: D-274 T133_belly5 28.1 deg, as D272_belly5 (T133_sitl.md). Tethered hover with the wing edge into the wind (M9); the heading rule keeps the belly out of the wind above 3 m/s.",
+   "margin": 0.285,
    "parts": [
     "WNG-001"
    ]
@@ -6786,7 +6846,7 @@ window.VIEWER_DATA = {
     "resolved": 0.5
    },
    "status": "CHECKED",
-   "how": "D-277 (T-142, 2026-12-05): the eight D277 hover-wind runs (1.949 kg, CG 26.92 mm, current A.param) give 0 s >= 0.85, peak 0.791 (D277_sims/hover_d277_wsum.txt). Before: D-275 (T-136): peak 0.792 (D275_sims/hover_d275_wsum.txt). Before: D-274 T133 runs, peak 0.787 (T133_sitl.md). Log motor outputs in the tethered turbulence hover (M9) at <= 4 m/s mean: no motor above 0.85 for more than 0.5 s, none at the 0.90 cap.",
+   "how": "D-279 (T-144, 2026-12-06): the eight D279 hover-wind runs (1.9625 kg, CG 27.53 mm, current A.param) give 0 s >= 0.85, peak 0.800 (D279_sims/hover_d279_wsum.txt). Before: D-277 (T-142, 2026-12-05): the eight D277 hover-wind runs (1.949 kg, CG 26.92 mm, current A.param) give 0 s >= 0.85, peak 0.791 (D277_sims/hover_d277_wsum.txt). Before: D-275 (T-136): peak 0.792 (D275_sims/hover_d275_wsum.txt). Before: D-274 T133 runs, peak 0.787 (T133_sitl.md). Log motor outputs in the tethered turbulence hover (M9) at <= 4 m/s mean: no motor above 0.85 for more than 0.5 s, none at the 0.90 cap.",
    "margin": 1.0,
    "parts": [
     "PRP-001-UR",
@@ -6818,7 +6878,7 @@ window.VIEWER_DATA = {
   {
    "id": "CL-A-CNBETA",
    "title": "Directional stability Cn_beta in cruise (18 m/s, flying CG 26.87 mm, 1.949 kg, D-275; fins + wing + propeller estimate)",
-   "value": 0.204,
+   "value": 0.188,
    "unit": "1/rad",
    "limit": {
     "op": ">=",
@@ -6827,7 +6887,7 @@ window.VIEWER_DATA = {
    },
    "status": "UNVERIFIED",
    "how": "First cruise sorties: rudderless sideslip is not commanded on a flying wing; read the yaw response to the TP-19 roll doublets (Dutch roll period about 0.67 s, damping 0.15 EST) from the IMU log.",
-   "margin": 5.8,
+   "margin": 5.266666666666667,
    "parts": [
     "FIN-001-R",
     "FIN-001-L",
@@ -6859,7 +6919,7 @@ window.VIEWER_DATA = {
   {
    "id": "CL-A-ROLL-141",
    "title": "Peak roll rate in SITL at cruise speed, D-255 configuration A1 (RLL2SRV_RMAX 45, 1.881 kg, EST; D-195 106.9 deg/s at 1.455 kg kept as a record)",
-   "value": 62.4,
+   "value": 61.8,
    "unit": "deg/s",
    "limit": {
     "op": ">=",
@@ -6867,8 +6927,8 @@ window.VIEWER_DATA = {
     "resolved": 44.8
    },
    "status": "UNVERIFIED",
-   "how": "D-277 (T-142, 2026-12-05): D277_TU09_T074 at 1.949 kg, CG 26.92 mm: peak 65.3 deg/s (D277_sims/roll_d277.txt); the claimed value stays the lower record 62.4. Before: D-275 (T-136, 2026-12-05): D275_TU09_T074 at 1.949 kg, CG 26.87 mm, current A.param: peak 65.4 deg/s (D275_sims/roll_d275.txt); the claimed value stays the lower record 62.4. Before: D-274 (T-133 review fixes M4, 2026-12-05): the D-255 A1 run re-run with the D-274 A.param (T133_TU09_T074, same arguments): peak roll rate 65.5 deg/s (record 62.4, kept as the claimed value, the lower; T133_sitl.md). T-123c (audit M3, 2026-12-04): re-pointed from the D-195 run (R5_rt65, 106.9 deg/s at 1.455 kg, RLL2SRV_RMAX 150, kept as a record in P:sim.roll_141_degs) to the D-255 A1 evidence: 62.4 deg/s peak after the gust start, 1.881 kg, CG 23.49 mm, RLL2SRV_RMAX 45 (the flight file value). Not re-run at 1.934 kg / CG 27.76 mm (needs a sim round). Measure the roll rate on the first cruise (T-A-FIRST-CRUISE).",
-   "margin": 0.3928571428571429,
+   "how": "D-279 (T-144, 2026-12-06): D279_TU09_T074 at 1.9625 kg, CG 27.53 mm: peak 61.8 deg/s (D279_sims/roll_d279.txt); below the 62.4 record, so the claimed value becomes 61.8 (lower record kept). Before: D-277 (T-142, 2026-12-05): D277_TU09_T074 at 1.949 kg, CG 26.92 mm: peak 65.3 deg/s (D277_sims/roll_d277.txt); the claimed value stays the lower record 62.4. Before: D-275 (T-136, 2026-12-05): D275_TU09_T074 at 1.949 kg, CG 26.87 mm, current A.param: peak 65.4 deg/s (D275_sims/roll_d275.txt); the claimed value stays the lower record 62.4. Before: D-274 (T-133 review fixes M4, 2026-12-05): the D-255 A1 run re-run with the D-274 A.param (T133_TU09_T074, same arguments): peak roll rate 65.5 deg/s (record 62.4, kept as the claimed value, the lower; T133_sitl.md). T-123c (audit M3, 2026-12-04): re-pointed from the D-195 run (R5_rt65, 106.9 deg/s at 1.455 kg, RLL2SRV_RMAX 150, kept as a record in P:sim.roll_141_degs) to the D-255 A1 evidence: 62.4 deg/s peak after the gust start, 1.881 kg, CG 23.49 mm, RLL2SRV_RMAX 45 (the flight file value). Not re-run at 1.934 kg / CG 27.76 mm (needs a sim round). Measure the roll rate on the first cruise (T-A-FIRST-CRUISE).",
+   "margin": 0.37946428571428575,
    "parts": [
     "WNG-006-R",
     "WNG-006-L"
@@ -6885,7 +6945,7 @@ window.VIEWER_DATA = {
     "resolved": 1.7
    },
    "status": "UNVERIFIED",
-   "how": "D-277 (T-142, 2026-12-05): D277_TU09_T074 at 1.949 kg, CG 26.92 mm: 60 deg change 1.37 s (D277_sims/roll_d277.txt); the claimed 1.50 s record stays. Before: D-275 (T-136, 2026-12-05): D275_TU09_T074 at 1.949 kg, CG 26.87 mm: 60 deg change 1.37 s by roll_metric.py (D275_sims/roll_d275.txt); the claimed 1.50 s record stays. Before: D-274 (T-133 review fixes M4, 2026-12-05): the D-255 A1 run re-run with the D-274 A.param (T133_TU09_T074): 60 deg change 1.37 s by T133_sitl/roll_metric.py, which gives 1.47 s on the record run (the review-D255 reading 1.50 s is kept as the claimed value, the slower; T133_sitl.md). T-123c (audit M3, 2026-12-04): re-pointed from the D-195 gate run (R5_rt65g, 106.4 deg/s at 1.47 kg, RMAX 150, kept in P:sim.roll_150_degs) to the D-255 A1 bank-change time, 1.50 s against the 1.7 s Category B line (60 deg change measured from the bank at the commanded reversal, the D-255 definition). Command to command the same run gives 1.81 s, above 1.7 s (review-D255.md): stated here, so the pass rests on the D-255 definition. EST, one sample, not re-run at 1.934 kg. Measure on the first cruise (T-A-FIRST-CRUISE).",
+   "how": "D-279 (T-144, 2026-12-06): D279_TU09_T074 at 1.9625 kg, CG 27.53 mm: 60 deg change 1.42 s (D279_sims/roll_d279.txt); the claimed slower 1.50 s record stays. Before: D-277 (T-142, 2026-12-05): D277_TU09_T074 at 1.949 kg, CG 26.92 mm: 60 deg change 1.37 s (D277_sims/roll_d277.txt); the claimed 1.50 s record stays. Before: D-275 (T-136, 2026-12-05): D275_TU09_T074 at 1.949 kg, CG 26.87 mm: 60 deg change 1.37 s by roll_metric.py (D275_sims/roll_d275.txt); the claimed 1.50 s record stays. Before: D-274 (T-133 review fixes M4, 2026-12-05): the D-255 A1 run re-run with the D-274 A.param (T133_TU09_T074): 60 deg change 1.37 s by T133_sitl/roll_metric.py, which gives 1.47 s on the record run (the review-D255 reading 1.50 s is kept as the claimed value, the slower; T133_sitl.md). T-123c (audit M3, 2026-12-04): re-pointed from the D-195 gate run (R5_rt65g, 106.4 deg/s at 1.47 kg, RMAX 150, kept in P:sim.roll_150_degs) to the D-255 A1 bank-change time, 1.50 s against the 1.7 s Category B line (60 deg change measured from the bank at the commanded reversal, the D-255 definition). Command to command the same run gives 1.81 s, above 1.7 s (review-D255.md): stated here, so the pass rests on the D-255 definition. EST, one sample, not re-run at 1.934 kg. Measure on the first cruise (T-A-FIRST-CRUISE).",
    "margin": 0.11764705882352938,
    "parts": [
     "WNG-006-R",
@@ -6895,7 +6955,7 @@ window.VIEWER_DATA = {
   {
    "id": "CL-A-PITCH-USE",
    "title": "Elevon pitch use in transition (share of the 15 deg basis; the 0.60 line is 9 deg)",
-   "value": 0.59,
+   "value": 0.51,
    "unit": "-",
    "limit": {
     "op": "<=",
@@ -6903,8 +6963,8 @@ window.VIEWER_DATA = {
     "resolved": 0.6
    },
    "status": "CHECKED",
-   "how": "D-277 (T-142, 2026-12-05): transition runs re-run at 1.949 kg, flying CG 26.92 mm, current A.param (D277_sims/REPORT.md s4, d277_results.json): T074 / T074b / T074c 0.57 / 0.59 / 0.57, Z5 / Z5b 0.53 / 0.51, so the claimed worst is 0.59 (was 0.57; limit 0.60, margin 0.01); RQ4 / RQ4b elevon 19.7 / 19.7 deg, 0.05 / 0.05 s saturation; RQ5 15.3 / 15.5 deg; forward-CG (22.32 mm) T074 0.73 and RQ4 0.87 at the stop FAIL, informational; with the script cap 1.0 at the sag T074_lua 0.48 and Z5_lua 0.52. Before: D-275 (T-136, 2026-12-05): transition runs re-run at 1.949 kg, flying CG 26.87 mm, current A.param (D275_sims/REPORT.md s4, d275_results.json): T074 / T074b / T074c 0.57 / 0.57 / 0.57, Z5 / Z5b 0.51 / 0.53, so the claimed worst is 0.57 (was 0.55); RQ4 elevon 19.7 / 19.6 deg, 0.1 / 0.05 s saturation; forward-CG (22.26 mm) T074 0.72, RQ4 0.87 at the stop, informational FAIL. Before: D-274 (T-133 review fixes M4, 2026-12-05): the transition runs re-run with the D-274 A.param (INS_HNTC2 notch 120 / 40 / 30, Q_A_RAT_RLL_FLTD 20; T133_sitl.md): T074 / T074b / T074c 0.55 / 0.55 / 0.54, Z5 / Z5b 0.51 / 0.52 (D272 0.52 / 0.54 / 0.54, 0.49 / 0.51), so the claimed worst is 0.55 (was 0.54, inside the 0.03 repeat scatter); forward-CG cases 0.68 / 0.86 informational as before. D-272 (T-115) re-run of D-267 (T-109): at NP 47 mm EST the pack flies at its 29 mm aft stop (flying CG 27.76 mm, 1.934 kg per CL-A-CG-TRIM-AFT / CL-A-MASS-PRED, the D272_sims run; the T-115 note said 28.15 mm / 1.935 kg, corrected 2026-12-04, T-123c; T-109 26.87 mm: 0.58) with A.param PTCH2SRV_RMAX_UP 26, PTCH2SRV_TCONST 0.8, PTCH2SRV_RLL 0.6 and Q_TAILSIT_RAT_FW 10; worst transition 0.54 (T074 x3, Z5 x2), cruise gust RQ4 0 s at the 20 deg stop. Margin 0.06 is about two SITL repeat-scatter bands (about 0.03) and the NP is an estimate (band 44-51): TP-11 measures the trim gradient on the first cruise and the D-267 NP plan sets ballast or a flight restriction if the NP is aft of 47. First transition flight logs the elevon commands.",
-   "margin": 0.016666666666666684,
+   "how": "D-279 (T-144, 2026-12-06): transition runs re-run at 1.9625 kg, flying CG 27.53 mm, S 0.2262, current A.param (D279_sims/REPORT.md s4, d279_results.json): T074 / T074b / T074c 0.53 / 0.53 / 0.53, Z5 / Z5b 0.48 / 0.51, so the claimed worst is 0.53 (was 0.59); RQ4 elevon 18.6 deg, no saturation; forward-CG (22.96 mm) T074 0.69, RQ4 0.85 at the stop, informational FAIL; NP 47 mm EST. Before: D-277 (T-142, 2026-12-05): transition runs re-run at 1.949 kg, flying CG 26.92 mm, current A.param (D277_sims/REPORT.md s4, d277_results.json): T074 / T074b / T074c 0.57 / 0.59 / 0.57, Z5 / Z5b 0.53 / 0.51, so the claimed worst is 0.59 (was 0.57; limit 0.60, margin 0.01); RQ4 / RQ4b elevon 19.7 / 19.7 deg, 0.05 / 0.05 s saturation; RQ5 15.3 / 15.5 deg; forward-CG (22.32 mm) T074 0.73 and RQ4 0.87 at the stop FAIL, informational; with the script cap 1.0 at the sag T074_lua 0.48 and Z5_lua 0.52. Before: D-275 (T-136, 2026-12-05): transition runs re-run at 1.949 kg, flying CG 26.87 mm, current A.param (D275_sims/REPORT.md s4, d275_results.json): T074 / T074b / T074c 0.57 / 0.57 / 0.57, Z5 / Z5b 0.51 / 0.53, so the claimed worst is 0.57 (was 0.55); RQ4 elevon 19.7 / 19.6 deg, 0.1 / 0.05 s saturation; forward-CG (22.26 mm) T074 0.72, RQ4 0.87 at the stop, informational FAIL. Before: D-274 (T-133 review fixes M4, 2026-12-05): the transition runs re-run with the D-274 A.param (INS_HNTC2 notch 120 / 40 / 30, Q_A_RAT_RLL_FLTD 20; T133_sitl.md): T074 / T074b / T074c 0.55 / 0.55 / 0.54, Z5 / Z5b 0.51 / 0.52 (D272 0.52 / 0.54 / 0.54, 0.49 / 0.51), so the claimed worst is 0.55 (was 0.54, inside the 0.03 repeat scatter); forward-CG cases 0.68 / 0.86 informational as before. D-272 (T-115) re-run of D-267 (T-109): at NP 47 mm EST the pack flies at its 29 mm aft stop (flying CG 27.76 mm, 1.934 kg per CL-A-CG-TRIM-AFT / CL-A-MASS-PRED, the D272_sims run; the T-115 note said 28.15 mm / 1.935 kg, corrected 2026-12-04, T-123c; T-109 26.87 mm: 0.58) with A.param PTCH2SRV_RMAX_UP 26, PTCH2SRV_TCONST 0.8, PTCH2SRV_RLL 0.6 and Q_TAILSIT_RAT_FW 10; worst transition 0.54 (T074 x3, Z5 x2), cruise gust RQ4 0 s at the 20 deg stop. Margin 0.06 is about two SITL repeat-scatter bands (about 0.03) and the NP is an estimate (band 44-51): TP-11 measures the trim gradient on the first cruise and the D-267 NP plan sets ballast or a flight restriction if the NP is aft of 47. First transition flight logs the elevon commands.",
+   "margin": 0.14999999999999997,
    "parts": [
     "WNG-006-R",
     "WNG-006-L"
@@ -6913,7 +6973,7 @@ window.VIEWER_DATA = {
   {
    "id": "CL-A-FLUTTER-ELEVON-NOM",
    "title": "Elevon flutter onset with the hinge damper, nominal 25 C (lowest of kd / nom / hi)",
-   "value": 42.5,
+   "value": 39.0,
    "unit": "m/s",
    "limit": {
     "op": ">=",
@@ -6922,7 +6982,7 @@ window.VIEWER_DATA = {
    },
    "status": "UNVERIFIED",
    "how": "E1 coupon (FIXES2 s8): ring-down damping c >= 7.1e-4 N m s/rad at 25 C, c(50 C) >= 4.0e-4; the model holds for every K from 0.01 to 20 N m/rad, so free play does not matter while the damper is filled and sealed (O-rings BOM R13, fill checked every preflight).",
-   "margin": 0.4756944444444446,
+   "margin": 0.3541666666666668,
    "parts": [
     "WNG-006-R",
     "WNG-006-L",
@@ -6937,7 +6997,7 @@ window.VIEWER_DATA = {
   {
    "id": "CL-A-FLUTTER-ELEVON-HOT",
    "title": "Elevon flutter onset with the hinge damper, hot 50 C (lowest of kd / nom / hi)",
-   "value": 38.0,
+   "value": 35.5,
    "unit": "m/s",
    "limit": {
     "op": ">=",
@@ -6946,7 +7006,7 @@ window.VIEWER_DATA = {
    },
    "status": "UNVERIFIED",
    "how": "E1 coupon (FIXES2 s8): ring-down damping c >= 7.1e-4 N m s/rad at 25 C, c(50 C) >= 4.0e-4; the model holds for every K from 0.01 to 20 N m/rad, so free play does not matter while the damper is filled and sealed (O-rings BOM R13, fill checked every preflight).",
-   "margin": 0.3194444444444446,
+   "margin": 0.232638888888889,
    "parts": [
     "WNG-006-R",
     "WNG-006-L",
@@ -6961,7 +7021,7 @@ window.VIEWER_DATA = {
   {
    "id": "CL-A-FLUTTER-ELEVON-COLD",
    "title": "Elevon flutter onset with the hinge damper, cold 0 C (lowest of kd / nom / hi)",
-   "value": 45.5,
+   "value": 41.5,
    "unit": "m/s",
    "limit": {
     "op": ">=",
@@ -6970,7 +7030,7 @@ window.VIEWER_DATA = {
    },
    "status": "UNVERIFIED",
    "how": "E1 coupon (FIXES2 s8): ring-down damping c >= 7.1e-4 N m s/rad at 25 C, c(50 C) >= 4.0e-4; the model holds for every K from 0.01 to 20 N m/rad, so free play does not matter while the damper is filled and sealed (O-rings BOM R13, fill checked every preflight).",
-   "margin": 0.5798611111111113,
+   "margin": 0.4409722222222224,
    "parts": [
     "WNG-006-R",
     "WNG-006-L",
@@ -6985,7 +7045,7 @@ window.VIEWER_DATA = {
   {
    "id": "CL-A-FLUTTER-HALF",
    "title": "Elevon flutter onset with a half-filled (leaking) damper, kd corner",
-   "value": 30.0,
+   "value": 28.5,
    "unit": "m/s",
    "limit": null,
    "status": "UNVERIFIED",
@@ -7005,7 +7065,7 @@ window.VIEWER_DATA = {
   {
    "id": "CL-A-FLUTTER-WING",
    "title": "Wing bending-torsion flutter speed, lowest case (fins off, kd corner)",
-   "value": 34.1,
+   "value": 32.5,
    "unit": "m/s",
    "limit": {
     "op": ">=",
@@ -7014,7 +7074,7 @@ window.VIEWER_DATA = {
    },
    "status": "CHECKED",
    "how": "Tap / ground-vibration test with the fin on one tip (12 Hz and 44 Hz modes); FLUTTER.md open item 3.",
-   "margin": 0.18402777777777796,
+   "margin": 0.12847222222222232,
    "parts": [
     "WNG-001",
     "WNG-002",
@@ -7025,7 +7085,7 @@ window.VIEWER_DATA = {
   {
    "id": "CL-A-DIVERGENCE",
    "title": "Torsional divergence speed (kd corner, EA 0.10 c aft)",
-   "value": 128.0,
+   "value": 118.0,
    "unit": "m/s",
    "limit": {
     "op": ">=",
@@ -7034,7 +7094,7 @@ window.VIEWER_DATA = {
    },
    "status": "CHECKED",
    "how": "Torsion coupon (FLUTTER.md): measured GJ >= 2 N m2; divergence needs only > 0.2 N m2.",
-   "margin": 3.444444444444445,
+   "margin": 3.0972222222222228,
    "parts": [
     "WNG-001",
     "WNG-002"
@@ -7043,7 +7103,7 @@ window.VIEWER_DATA = {
   {
    "id": "CL-A-REVERSAL",
    "title": "Control reversal speed, 3-D lift basis (kd corner)",
-   "value": 37.0,
+   "value": 33.8,
    "unit": "m/s",
    "limit": {
     "op": ">=",
@@ -7052,7 +7112,7 @@ window.VIEWER_DATA = {
    },
    "status": "CHECKED",
    "how": "Measure elevon effectiveness vs airspeed on the first cruise sorties.",
-   "margin": 0.2847222222222224,
+   "margin": 0.17361111111111113,
    "parts": [
     "WNG-006-R",
     "WNG-006-L"
@@ -7061,7 +7121,7 @@ window.VIEWER_DATA = {
   {
    "id": "CL-A-GUST-N",
    "title": "Gust load factor at VD 24 (U 4 m/s)",
-   "value": 2.71,
+   "value": 2.74,
    "unit": "g",
    "limit": {
     "op": "<=",
@@ -7070,7 +7130,7 @@ window.VIEWER_DATA = {
    },
    "status": "CHECKED",
    "how": "Airspeed limit VD 24 m/s on the flight card; the wing stalls before n 5.03 (stall line 3.16, structures_run.md s2).",
-   "margin": 0.20294117647058824,
+   "margin": 0.19411764705882345,
    "parts": [
     "WNG-002"
    ]
@@ -7078,7 +7138,7 @@ window.VIEWER_DATA = {
   {
    "id": "CL-A-MS-SPAR",
    "title": "Spar 12x10 root bending, MS at 1.5 x n 3.4",
-   "value": 1.98,
+   "value": 1.7,
    "unit": "-",
    "limit": {
     "op": ">=",
@@ -7087,7 +7147,7 @@ window.VIEWER_DATA = {
    },
    "status": "CHECKED",
    "how": "Re-run qp/A/structures/iter2_run.py or arm_cup_checks.py (1.5 x limit, CF corner values kd / nom / hi); coupon test of the thinnest bond and of the motor cup before the wing is cut.",
-   "margin": 1.98,
+   "margin": 1.7,
    "parts": [
     "WNG-002"
    ]
@@ -7287,7 +7347,7 @@ window.VIEWER_DATA = {
   {
    "id": "CL-A-MS-RIB",
    "title": "Fin rib 25x23 under the landing foot loads (R1, R2), MS",
-   "value": 0.04,
+   "value": 0.025,
    "unit": "-",
    "limit": {
     "op": ">=",
@@ -7296,7 +7356,7 @@ window.VIEWER_DATA = {
    },
    "status": "UNVERIFIED",
    "how": "Re-run qp/A/structures/iter2_run.py or arm_cup_checks.py (1.5 x limit, CF corner values kd / nom / hi); coupon test of the thinnest bond and of the motor cup before the wing is cut.",
-   "margin": 0.04,
+   "margin": 0.025,
    "parts": [
     "FIN-002-R",
     "FIN-002-L"
@@ -7305,7 +7365,7 @@ window.VIEWER_DATA = {
   {
    "id": "CL-A-MS-FIN",
    "title": "Fin tube 16x14 in-plane bending at the foot load, MS",
-   "value": 2.06,
+   "value": 1.9,
    "unit": "-",
    "limit": {
     "op": ">=",
@@ -7314,7 +7374,7 @@ window.VIEWER_DATA = {
    },
    "status": "UNVERIFIED",
    "how": "Re-run qp/A/structures/iter2_run.py or arm_cup_checks.py (1.5 x limit, CF corner values kd / nom / hi); coupon test of the thinnest bond and of the motor cup before the wing is cut.",
-   "margin": 2.06,
+   "margin": 1.9,
    "parts": [
     "FIN-001-R",
     "FIN-001-L"
@@ -7380,7 +7440,7 @@ window.VIEWER_DATA = {
   {
    "id": "CL-A-LANDING-STROKE",
    "title": "Landing crush stroke at 1.2 m/s on the fin-tip feet",
-   "value": 20.23,
+   "value": 20.35,
    "unit": "mm",
    "limit": {
     "op": "<=",
@@ -7388,8 +7448,8 @@ window.VIEWER_DATA = {
     "resolved": 22.0
    },
    "status": "UNVERIFIED",
-   "how": "TP-3 drop test of the feet at 1.2 m/s on the built aircraft, with the foam plateau and damping measured; D-277: 22 mm usable on the 33 mm pad (was 20 mm on the 30 mm pad). D-277 (T-142, 2026-12-05): worst corner of the accepted foam region (Fp 37.5-39.0 N, zeta 0.02-0.05) with the 33 mm pad, 1.949 kg, flying CG 26.92 mm: 20.23 mm (Fp 37.5 N, zeta 0.02) vs 22 mm usable, PASS, margin 1.77 mm (8 %); forward stop (CG 22.32 mm) 20.77 mm; against the old 20 mm both would fail (for information). Before: D-275 (30 mm-pad run) (T-136, 2026-12-05): worst corner of the accepted foam region (Fp 37.5-39.0 N, zeta 0.02-0.05) at the flying CG 26.87 mm and 1.949 kg, from the D-275 run: 20.08 mm (Fp 37.5 N, zeta 0.02), FAILS the 20 mm by 0.08 mm; the zeta 0.05 corner is 17.67 mm; forward stop (CG 22.26 mm) 20.14 mm. Before: T-123c (audit M2, 2026-12-04): worst corner at the flying CG 27.76 mm and 1.934 kg, from the D-272 run: 19.96 mm (Fp 37.5 N, zeta 0.02), margin 0.04 mm (0.2 %); the favourable corner (zeta 0.05) is 17.52 mm. FAIL at the forward pack stop (CG 23.12 mm): 20.07 mm, which is why the forward stop is not a flight configuration. Outside the region the stroke bottoms (20.2-20.6 mm, FAIL). Foam plateau and zeta unmeasured (TP-3): EST.",
-   "margin": 0.08045454545454543,
+   "how": "TP-3 drop test of the feet at 1.2 m/s on the built aircraft, with the foam plateau and damping measured; D-277: 22 mm usable on the 33 mm pad (was 20 mm on the 30 mm pad). D-279 (T-144, 2026-12-06): same 80-run set at 1.9625 kg, flying CG 27.53 mm: 20.35 mm vs 22 mm usable, PASS, margin 1.65 mm (7.5 %); forward stop 20.86 mm (D279_sims/land_d279.txt). Before: D-277 (T-142, 2026-12-05): worst corner of the accepted foam region (Fp 37.5-39.0 N, zeta 0.02-0.05) with the 33 mm pad, 1.949 kg, flying CG 26.92 mm: 20.23 mm (Fp 37.5 N, zeta 0.02) vs 22 mm usable, PASS, margin 1.77 mm (8 %); forward stop (CG 22.32 mm) 20.77 mm; against the old 20 mm both would fail (for information). Before: D-275 (30 mm-pad run) (T-136, 2026-12-05): worst corner of the accepted foam region (Fp 37.5-39.0 N, zeta 0.02-0.05) at the flying CG 26.87 mm and 1.949 kg, from the D-275 run: 20.08 mm (Fp 37.5 N, zeta 0.02), FAILS the 20 mm by 0.08 mm; the zeta 0.05 corner is 17.67 mm; forward stop (CG 22.26 mm) 20.14 mm. Before: T-123c (audit M2, 2026-12-04): worst corner at the flying CG 27.76 mm and 1.934 kg, from the D-272 run: 19.96 mm (Fp 37.5 N, zeta 0.02), margin 0.04 mm (0.2 %); the favourable corner (zeta 0.05) is 17.52 mm. FAIL at the forward pack stop (CG 23.12 mm): 20.07 mm, which is why the forward stop is not a flight configuration. Outside the region the stroke bottoms (20.2-20.6 mm, FAIL). Foam plateau and zeta unmeasured (TP-3): EST.",
+   "margin": 0.07499999999999994,
    "parts": [
     "GER-001-UR",
     "GER-001-UL",
@@ -7499,16 +7559,16 @@ window.VIEWER_DATA = {
   {
    "id": "CL-A-VIB-LOW",
    "title": "Highest strongly coupled mode below the rotor bands (hi corner)",
-   "value": 81.0,
+   "value": 54.0,
    "unit": "Hz",
    "limit": {
     "op": "<=",
     "ref": "CL-A-VIB-LOW-LIMIT",
-    "resolved": 94.29166666666667
+    "resolved": 96.45833333333334
    },
    "status": "CHECKED",
    "how": "Tap test of the built cage (T-A-TAP): modes within +-20 % of FE or re-tune. Margin is 17 % at the hi corner (81 vs 94 Hz), 43 % at kd (structures_run.md s4). This claim alone does NOT show D-185 (a) met: see CL-A-VIB-IN-BAND.",
-   "margin": 0.1409633230225365,
+   "margin": 0.44017278617710587,
    "parts": [
     "CGE-002-A",
     "CGE-002-B",
@@ -7519,16 +7579,16 @@ window.VIEWER_DATA = {
   {
    "id": "CL-A-VIB-HIGH",
    "title": "Lowest strongly coupled mode above the rotor bands (kd corner, fin f1)",
-   "value": 438.0,
+   "value": 404.0,
    "unit": "Hz",
    "limit": {
     "op": ">=",
     "ref": "CL-A-VIB-HIGH-LIMIT",
-    "resolved": 321.12
+    "resolved": 327.72
    },
    "status": "CHECKED",
    "how": "Fin tap test at build (T-A-TAP): lowest strong mode above the band 438-532 Hz in FE (structures_run.md s4).",
-   "margin": 0.3639760837070254,
+   "margin": 0.23275967289149263,
    "parts": [
     "FIN-001-R",
     "FIN-001-L"
@@ -8191,8 +8251,12 @@ window.VIEWER_DATA = {
    0.019,
    0.03135
   ],
-  "pred_g": 1949,
+  "pred_g": 1963,
   "limit_label": "flying limit"
  },
- "warnings": []
+ "warnings": [
+  "WNG-015-R is in the 3-D model but not in interfaces.json",
+  "WNG-015-L is in the 3-D model but not in interfaces.json",
+  "WNG-016 is in the 3-D model but not in interfaces.json"
+ ]
 };

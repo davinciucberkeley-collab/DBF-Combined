@@ -62,6 +62,8 @@ MAP = [
     ('WNG-010', 'make', ['R03'], 'printed PETG'),
     ('WNG-011', 'make', ['T3', 'T4'], 'wing skin: 1080 glass cloth (T3) + epoxy (T4), plies per D-226'),
     ('WNG-012', 'make', ['T5', 'T4'], 'cove strip: CF strip 3 x 1 mm (T5) bonded with epoxy (T4)'),
+    ('WNG-016', 'make', ['R01', 'R05'], 'centre fixed trailing-edge strip (D-279): XPS offcut of the core slab (R01) cut to the aft section, bonded on the core cove face between the elevons with foam-safe epoxy (R05), tape skin'),
+    ('WNG-015', 'make', ['R01', 'R05'], 'fixed trailing-edge strip (D-278): XPS offcut of the core slab (R01) cut to the aft section, bonded on the core cove face with foam-safe epoxy (R05), tape skin'),
 ]
 
 

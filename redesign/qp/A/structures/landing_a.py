@@ -190,7 +190,7 @@ def static():
     out["tip_narrow_ctr_toward_cg"] = d(g_['z_foot']-cg[2]); out["tip_narrow_ctr_away"] = d(g_['z_foot']+cg[2])
     out["tip_narrow_edge_toward_cg"] = d(g_['z_edge']-cg[2]); out["tip_narrow_edge_away"] = d(g_['z_edge']+cg[2])
     out["tip_wide_toward_cg"] = d(g_['y_foot']-cg[1]); out["tip_wide_away"] = d(g_['y_foot']+cg[1])
-    rho = 1.225; S = 0.22; W = m*G; half = 0.18; hcp = xf-0.5*0.245
+    rho = 1.225; sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); import planform_a as _pf; S = _pf.S; W = m*G; half = 0.18; hcp = xf-0.5*0.245
     out["v_tip_parked"] = math.sqrt(W*half/(0.5*rho*S*2.0*hcp))
     f5 = 0.5*rho*25*S*2.0
     out["restore_ratio_5ms"] = W*half/(f5*hcp)

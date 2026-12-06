@@ -1,6 +1,6 @@
 # Concept A engineering drawings
 
-Generated from the CAD by `drawings/make_drawings_a.py` (commit 9014b330, 2026-12-05). One sheet per distinct made part; mirror pairs and identical parts share a sheet. Every dimension is the CAD value; feature names that say EST are estimates. Re-run after any CAD change. All sheets: [DRAWINGS-A.pdf](DRAWINGS-A.pdf).
+Generated from the CAD by `drawings/make_drawings_a.py` (commit e5f24c6c, 2026-12-06). One sheet per distinct made part; mirror pairs and identical parts share a sheet. Every dimension is the CAD value; feature names that say EST are estimates. Re-run after any CAD change. All sheets: [DRAWINGS-A.pdf](DRAWINGS-A.pdf).
 
 | Drawing | Parts (qty) | Material | Size mm (design frame) | Sheets |
 |---|---|---|---|---|
@@ -40,8 +40,8 @@ Generated from the CAD by `drawings/make_drawings_a.py` (commit 9014b330, 2026-1
 | [MEC-004](MEC-004.pdf) | MEC-004-R, MEC-004-L (2) | PETG (printed) | 57.5 x 2.0 x 20.3 | 1 sheet(s), 2 features |
 | [MEC-008](MEC-008.pdf) | MEC-008-R, MEC-008-L (2) | PETG (printed) | 3.1 x 12.1 x 3.1 | 1 sheet(s), 2 features |
 | [MEC-009](MEC-009.pdf) | MEC-009-R, MEC-009-L (2) | CF fabric laminate (cut sheet) | 26.5 x 2.0 x 15.0 | 1 sheet(s), 2 features |
-| [WNG-001](WNG-001.pdf) | WNG-001 (1) | XPS foam 25 kg/m3 + packing tape | 183.8 x 900.0 x 24.0 | 12 sheet(s), hand-cut set: 64 cut lines |
-| [WNG-002](WNG-002.pdf) | WNG-002 (1) | CFRP tube | 12.0 x 900.0 x 12.0 | 1 sheet(s), 1 features |
+| [WNG-001](WNG-001.pdf) | WNG-001 (1) | XPS foam 25 kg/m3 + packing tape | 183.8 x 950.0 x 24.0 | 12 sheet(s), hand-cut set: 64 cut lines |
+| [WNG-002](WNG-002.pdf) | WNG-002 (1) | CFRP tube | 12.0 x 950.0 x 12.0 | 1 sheet(s), 1 features |
 | [WNG-003](WNG-003.pdf) | WNG-003-C (1) | PETG (printed) | 9.8 x 20.0 x 9.8 | 1 sheet(s), 1 features |
 | [WNG-004](WNG-004.pdf) | WNG-004-R, WNG-004-L (2) | PETG (printed) | 9.8 x 20.0 x 9.8 | 1 sheet(s), 1 features |
 | [WNG-005](WNG-005.pdf) | WNG-005-R, WNG-005-L (2) | PETG (printed) | 9.8 x 20.0 x 9.8 | 1 sheet(s), 1 features |
@@ -56,6 +56,8 @@ Generated from the CAD by `drawings/make_drawings_a.py` (commit 9014b330, 2026-1
 | [WNG-013-L](WNG-013-L.pdf) | WNG-013-L (1) | CF fabric laminate (cut sheet) + glass tape | 183.3 x 0.5 x 23.7 | 1 sheet(s), 3 features |
 | [WNG-013-R](WNG-013-R.pdf) | WNG-013-R (1) | CF fabric laminate (cut sheet) + glass tape | 183.3 x 0.5 x 23.7 | 1 sheet(s), 3 features |
 | [WNG-014](WNG-014.pdf) | WNG-014-R, WNG-014-L (2) | glass cloth 48 g/m2 + epoxy | 183.6 x 348.0 x 23.9 | 3 sheet(s), 79 features |
+| [WNG-015](WNG-015.pdf) | WNG-015-R, WNG-015-L (2) | XPS foam 25 kg/m3 + packing tape + epoxy | 65.7 x 72.0 x 8.8 | 1 sheet(s), 1 features |
+| [WNG-016](WNG-016.pdf) | WNG-016 (1) | XPS foam 25 kg/m3 + packing tape + epoxy | 65.7 x 79.0 x 8.8 | 1 sheet(s), 1 features |
 
 ## Print list: every 3-D printed part
 

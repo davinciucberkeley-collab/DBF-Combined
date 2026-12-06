@@ -59,7 +59,7 @@ MIXING_GAIN,0.65
 #   105,000 / 9 in = 11,667 rpm (apcprop.com rpm limits, read by the AM-070 audit 2026-11-29). 0.94 holds 11,667 even with no phase-lead resistance; sag T/W and the transition window stay in limits (claims).
 Q_M_SPIN_MAX,0.94
 # D-277 (T-141, AM-117): the 0.94 above is now the STATIC FALLBACK (script not loaded or stopped before its first write). sitl/lua/spin_cap.lua writes Q_M_SPIN_MAX = clamp(15.64 V / V_rest, 0.90, 1.0) (RAM only): 0.931 on a fresh pack (model 11,433 rpm, 2.0 % under the APC 11,667 rpm suggestion), 1.0 at 15.64 V and below (sag 14.92 V: 10,895 rpm). The static 0.94 stays (11,524 rpm, +1.2 %, AM-071 margin; no voltage estimator in its path); CL-A-PROP-RPM is judged at the worst of script and fallback.
-#   IF THE SCRIPT IS NOT RUNNING (GCS text "spin_cap.lua loaded" / "spin_cap V .. cap .." absent) the thrust-window numbers of the schedule do NOT apply; the static-cap window does (CL-A-WINDOW-MASS-STATIC, 1.971 kg nominal vs predicted 1.949 kg, +1.1 %). Pre-flight go/no-go: script loaded. Bad battery reading while armed: the script HOLDS the last cap.
+#   IF THE SCRIPT IS NOT RUNNING (GCS text "spin_cap.lua loaded" / "spin_cap V .. cap .." absent) the thrust-window numbers of the schedule do NOT apply; the static-cap window does (CL-A-WINDOW-MASS-STATIC, 1.9705 kg nominal vs predicted 1.9625 kg, +0.4 %, D-278 span change). Pre-flight go/no-go: script loaded. Bad battery reading while armed: the script HOLDS the last cap.
 #   Parameters added for the script (copy the file to the SD card APM/scripts/): SCR_ENABLE 1, SCR_HEAP_SIZE 100000 (Kakute H743 has the RAM; check the free heap at the first boot, TP-2), SCR_VM_I_COUNT 10000 (ArduPilot default, explicit).
 SCR_ENABLE,1
 SCR_HEAP_SIZE,100000
@@ -179,7 +179,7 @@ Q_ASSIST_ANGLE,0
 Q_TRANS_FAIL,15
 Q_TRANS_FAIL_ACT,1
 
-# ---------------------------------------------------------------- 5 Fixed wing (O4b: cruise 18 m/s (D-255), Vs 13.77 m/s at the predicted 1.915 kg EST (AM-071; CLmax 0.75, rho 1.20, S 0.22 m2); 1.3 Vs 17.9 m/s)
+# ---------------------------------------------------------------- 5 Fixed wing (O4b: cruise 18 m/s (D-255), Vs 13.75 m/s at the predicted 1.9625 kg EST (D-280; CLmax 0.75, rho 1.20, S 0.2262 m2 drawn planform, was 0.22 m2 at AM-071); 1.3 Vs 17.88 m/s)
 # T-101 D-255 (AM-059): cruise 18 m/s (cuts the elevon cruise trim about 1 deg; with the pack at the aft end of its tray slot, CG 23.49 mm, pitch use 0.59 worst of the four C3 cases).
 #   Margin to the THR_MAX 68 ceiling shrinks: level speed at the ceiling 18.5-18.8 m/s (above); SITL A1 settled at 18.1-18.3 m/s (0.2-0.7 m/s headroom). Checked on the first cruise logs (duty, M8 / TP-11).
 AIRSPEED_CRUISE,18

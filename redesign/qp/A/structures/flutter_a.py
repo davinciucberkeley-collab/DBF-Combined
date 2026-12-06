@@ -8,7 +8,11 @@ from scipy.special import hankel2
 from scipy.linalg import eig
 RHO = 1.225; VD = 24.0; VREQ = 1.2*VD
 FOAM_RHO = 30.0          # kg/m3 XPS; FIXES.md D-187 v2 uses 25 (scales the foam entries of wing_mass / fin_lump)
-CH, S_SEMI = 0.245, 0.45; B = CH/2; X_SPAR = 0.060; X_AC = 0.25*CH
+import os, sys
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); import planform_a as PF   # D-278 (T-143c): span, chord, drawn area from the CAD
+CH, S_SEMI = PF.C, PF.SEMI; B = CH/2;     # chord common.C 0.245; semispan common.B / 2 (was typed 0.45 at 0.90 m)
+B_REF = 0.90                              # span of the TYPED wing_mass() component masses (g); per-unit-length wing density is kept (span-independent)
+X_SPAR = 0.060; X_AC = 0.25*CH
 A_EA = (X_SPAR-B)/B                   # elastic axis (spar) in semichords from midchord
 EL_CF, EL_Y0, EL_Y1 = 0.25, 0.04, 0.34   # BOARD s3 / CAD elevon; chord fraction EST (a_model.py ELEV_FRAC)
 C_H = 1-2*EL_CF*1.0                    # hinge position from midchord in semichords: x = (0.75c - 0.5c)/b -> 0.5
@@ -118,10 +122,10 @@ def first_flutter(tr, gthr=0.0):
 # ---------------------------------------------------------------- wing data (EST; STRUCTURES.md iteration-2 masses, CAD positions)
 def wing_mass():
     """(m' kg/m, S' = m'(xcg-xea), I'_EA kg m, xcg m from LE); components (g, x_cg from LE, extent); EA at the spar."""
-    comp = [(A12*1600*0.9*1e3, X_SPAR, 0.012), (95.3*FOAM_RHO/30.0, 0.098, 0.245), (24.2, 0.122, 0.245), (14.0, 0.15, 0.03), (8.0, 0.08, 0.05)]
-    mt = sum(c[0] for c in comp); m = mt*1e-3/0.9
+    comp = [(A12*1600*B_REF*1e3, X_SPAR, 0.012), (95.3*FOAM_RHO/30.0, 0.098, 0.245), (24.2, 0.122, 0.245), (14.0, 0.15, 0.03), (8.0, 0.08, 0.05)]
+    mt = sum(c[0] for c in comp); m = mt*1e-3/B_REF
     xcg = sum(c[0]*c[1] for c in comp)/mt
-    I = sum(c[0]*1e-3/0.9*(c[2]**2/12+(c[1]-X_SPAR)**2) for c in comp)
+    I = sum(c[0]*1e-3/B_REF*(c[2]**2/12+(c[1]-X_SPAR)**2) for c in comp)
     return m, m*(xcg-X_SPAR), I, xcg
 def fin_lump():
     A16, _ = tube(16e-3, 14e-3); A14, _ = tube(14e-3, 12e-3)
@@ -169,7 +173,8 @@ def wing_flutter(corner="nom", a=A_EA, cl_scale=1.0, GJ=None, **kw):
     tr = track_modes(M, K, N, Amod, np.arange(4, 100.1, 1.0), B)
     return f, first_flutter(tr)
 # ---------------------------------------------------------------- divergence and reversal
-CLA3D = 3.7; CLA2D = 2*math.pi      # a_aero.py Helmbold 3.7 /rad (qp/A/sitl/a_aero.py CLA); 2-D strip 2 pi is the conservative bound
+_AR = PF.B**2/PF.S
+CLA3D = 2*math.pi*_AR/(2+math.sqrt(4+_AR**2)); CLA2D = 2*math.pi      # D-278: Helmbold at AR = common.B^2 / drawn S, as a_aero.py CLA (was the typed 3.7, 3.74 by the formula at AR 3.68); 2-D strip 2 pi is the conservative bound
 def q_div(GJ, e_frac, cla=CLA3D, s=S_SEMI):
     e = e_frac*CH
     return float("inf") if e <= 0 else (math.pi/2)**2*GJ/(CH**2*e*cla*s**2)

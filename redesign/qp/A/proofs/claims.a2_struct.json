@@ -54,13 +54,13 @@
     "ASM-A-RELIABLE"
    ],
    "outputs": {
-    "v_ms": 42.5
+    "v_ms": 39.0
    },
    "input_values": {
     "x": [
-     42.5,
-     45.5,
-     51.0
+     39.0,
+     42.0,
+     47.0
     ]
    }
   },
@@ -92,7 +92,7 @@
    "assumes": [
     "ASM-A-RELIABLE"
    ],
-   "value": 42.5
+   "value": 39.0
   },
   {
    "id": "CALC-A-FLUTTER-ELEVON-HOT",
@@ -109,13 +109,13 @@
     "ASM-A-RELIABLE"
    ],
    "outputs": {
-    "v_ms": 38.0
+    "v_ms": 35.5
    },
    "input_values": {
     "x": [
+     35.5,
      38.0,
-     40.5,
-     44.5
+     41.5
     ]
    }
   },
@@ -148,7 +148,7 @@
     "ASM-A-DAMPER-T",
     "ASM-A-RELIABLE"
    ],
-   "value": 38.0
+   "value": 35.5
   },
   {
    "id": "CALC-A-FLUTTER-ELEVON-COLD",
@@ -165,13 +165,13 @@
     "ASM-A-RELIABLE"
    ],
    "outputs": {
-    "v_ms": 45.5
+    "v_ms": 41.5
    },
    "input_values": {
     "x": [
-     45.5,
-     49.0,
-     55.0
+     41.5,
+     45.0,
+     50.5
     ]
    }
   },
@@ -204,7 +204,7 @@
     "ASM-A-DAMPER-T",
     "ASM-A-RELIABLE"
    ],
-   "value": 45.5
+   "value": 41.5
   },
   {
    "id": "CALC-A-FLUTTER-HALF-READ",
@@ -220,10 +220,10 @@
     "ASM-A-RELIABLE"
    ],
    "outputs": {
-    "v": 30.0
+    "v": 28.5
    },
    "input_values": {
-    "v": 30.0
+    "v": 28.5
    }
   },
   {
@@ -247,8 +247,8 @@
    "assumes": [
     "ASM-A-RELIABLE"
    ],
-   "note": "Fault case, not a requirement. D-195: 33.0 m/s (kd; nom 35.0, hi 39.0), all above the 28.8 line; the lighter 6.7 g elevon removed the old 0.3 m/s shortfall. Recorded without a limit on purpose: the mitigation is the seal and the preflight check.",
-   "value": 30.0
+   "note": "Fault case, not a requirement. D-278 (T-143c): 28.5 m/s at span 0.95 m (onset at K 0.26 N m/rad, T143_data/flutter_d28full_t143.md), BELOW the 28.8 m/s (1.2 VD) line by 1.0 %: reported, not tuned; was 30.0 at 0.90 m. D-195: 33.0 m/s (kd; nom 35.0, hi 39.0), all above the 28.8 line; the lighter 6.7 g elevon removed the old 0.3 m/s shortfall. Recorded without a limit on purpose: the mitigation is the seal and the preflight check.",
+   "value": 28.5
   },
   {
    "id": "CALC-A-FLUTTER-WING",
@@ -262,18 +262,18 @@
     "nofin": "P:sim.wing_flutter_nofin_ms"
    },
    "outputs": {
-    "v_ms": 34.1
+    "v_ms": 32.5
    },
    "input_values": {
     "base": [
-     46.2,
-     49.6,
-     56.3
+     41.5,
+     44.8,
+     51.0
     ],
     "nofin": [
-     34.1,
-     40.6,
-     47.3
+     32.5,
+     39.1,
+     45.7
     ]
    }
   },
@@ -298,7 +298,7 @@
     "FIN-001-L"
    ],
    "how": "Tap / ground-vibration test with the fin on one tip (12 Hz and 44 Hz modes); FLUTTER.md open item 3.",
-   "value": 34.1
+   "value": 32.5
   },
   {
    "id": "CALC-A-DIVERGENCE-READ",
@@ -311,10 +311,10 @@
     "v": "P:sim.divergence_ms"
    },
    "outputs": {
-    "v": 128.0
+    "v": 118.0
    },
    "input_values": {
-    "v": 128.0
+    "v": 118.0
    }
   },
   {
@@ -336,7 +336,7 @@
     "WNG-002"
    ],
    "how": "Torsion coupon (FLUTTER.md): measured GJ >= 2 N m2; divergence needs only > 0.2 N m2.",
-   "value": 128.0
+   "value": 118.0
   },
   {
    "id": "CALC-A-REVERSAL",
@@ -349,12 +349,12 @@
     "x": "P:sim.reversal_3d_ms"
    },
    "outputs": {
-    "v_ms": 37.0
+    "v_ms": 33.8
    },
    "input_values": {
     "x": [
-     37.0,
-     42.0
+     33.8,
+     38.4
     ]
    }
   },
@@ -378,7 +378,7 @@
    ],
    "how": "Measure elevon effectiveness vs airspeed on the first cruise sorties.",
    "note": "The board ruled the 3-D basis (BOARD QP-4 s3). On the 2-D strip bound the same speeds are 28 / 32 m/s (kd / nom), 28 below the 28.8 line: 'marginal on the 2-D bound' (FLUTTER.md, FIXES s1.3).",
-   "value": 37.0
+   "value": 33.8
   },
   {
    "id": "CALC-A-GUST-N-READ",
@@ -391,10 +391,10 @@
     "v": "P:sim.gust_n_vd"
    },
    "outputs": {
-    "v": 2.71
+    "v": 2.74
    },
    "input_values": {
-    "v": 2.71
+    "v": 2.74
    }
   },
   {
@@ -415,7 +415,7 @@
     "WNG-002"
    ],
    "how": "Airspeed limit VD 24 m/s on the flight card; the wing stalls before n 5.03 (stall line 3.16, structures_run.md s2).",
-   "value": 2.71
+   "value": 2.74
   },
   {
    "id": "CALC-A-MS-SPAR-READ",
@@ -428,10 +428,10 @@
     "v": "P:struct.ms_spar"
    },
    "outputs": {
-    "v": 1.98
+    "v": 1.7
    },
    "input_values": {
-    "v": 1.98
+    "v": 1.7
    }
   },
   {
@@ -452,7 +452,7 @@
     "WNG-002"
    ],
    "how": "Re-run qp/A/structures/iter2_run.py or arm_cup_checks.py (1.5 x limit, CF corner values kd / nom / hi); coupon test of the thinnest bond and of the motor cup before the wing is cut.",
-   "value": 1.98
+   "value": 1.7
   },
   {
    "id": "CALC-A-MS-BOND-READ",
@@ -857,10 +857,10 @@
     "v": "P:struct.ms_rib_torsion"
    },
    "outputs": {
-    "v": 0.04
+    "v": 0.025
    },
    "input_values": {
-    "v": 0.04
+    "v": 0.025
    }
   },
   {
@@ -882,7 +882,7 @@
     "FIN-002-L"
    ],
    "how": "Re-run qp/A/structures/iter2_run.py or arm_cup_checks.py (1.5 x limit, CF corner values kd / nom / hi); coupon test of the thinnest bond and of the motor cup before the wing is cut.",
-   "value": 0.04
+   "value": 0.025
   },
   {
    "id": "CALC-A-MS-FIN-READ",
@@ -895,10 +895,10 @@
     "v": "P:struct.ms_fin_inplane"
    },
    "outputs": {
-    "v": 2.06
+    "v": 1.9
    },
    "input_values": {
-    "v": 2.06
+    "v": 1.9
    }
   },
   {
@@ -920,7 +920,7 @@
     "FIN-001-L"
    ],
    "how": "Re-run qp/A/structures/iter2_run.py or arm_cup_checks.py (1.5 x limit, CF corner values kd / nom / hi); coupon test of the thinnest bond and of the motor cup before the wing is cut.",
-   "value": 2.06
+   "value": 1.9
   },
   {
    "id": "CALC-A-MS-PACK-CRASH-READ",
@@ -1073,10 +1073,10 @@
     "v": "P:struct.landing_stroke_mm"
    },
    "outputs": {
-    "v": 20.23
+    "v": 20.35
    },
    "input_values": {
-    "v": 20.23
+    "v": 20.35
    }
   },
   {
@@ -1103,8 +1103,8 @@
     "GER-002-LR",
     "GER-002-LL"
    ],
-   "how": "TP-3 drop test of the feet at 1.2 m/s on the built aircraft, with the foam plateau and damping measured; D-277: 22 mm usable on the 33 mm pad (was 20 mm on the 30 mm pad). D-277 (T-142, 2026-12-05): worst corner of the accepted foam region (Fp 37.5-39.0 N, zeta 0.02-0.05) with the 33 mm pad, 1.949 kg, flying CG 26.92 mm: 20.23 mm (Fp 37.5 N, zeta 0.02) vs 22 mm usable, PASS, margin 1.77 mm (8 %); forward stop (CG 22.32 mm) 20.77 mm; against the old 20 mm both would fail (for information). Before: D-275 (30 mm-pad run) (T-136, 2026-12-05): worst corner of the accepted foam region (Fp 37.5-39.0 N, zeta 0.02-0.05) at the flying CG 26.87 mm and 1.949 kg, from the D-275 run: 20.08 mm (Fp 37.5 N, zeta 0.02), FAILS the 20 mm by 0.08 mm; the zeta 0.05 corner is 17.67 mm; forward stop (CG 22.26 mm) 20.14 mm. Before: T-123c (audit M2, 2026-12-04): worst corner at the flying CG 27.76 mm and 1.934 kg, from the D-272 run: 19.96 mm (Fp 37.5 N, zeta 0.02), margin 0.04 mm (0.2 %); the favourable corner (zeta 0.05) is 17.52 mm. FAIL at the forward pack stop (CG 23.12 mm): 20.07 mm, which is why the forward stop is not a flight configuration. Outside the region the stroke bottoms (20.2-20.6 mm, FAIL). Foam plateau and zeta unmeasured (TP-3): EST.",
-   "value": 20.23
+   "how": "TP-3 drop test of the feet at 1.2 m/s on the built aircraft, with the foam plateau and damping measured; D-277: 22 mm usable on the 33 mm pad (was 20 mm on the 30 mm pad). D-279 (T-144, 2026-12-06): same 80-run set at 1.9625 kg, flying CG 27.53 mm: 20.35 mm vs 22 mm usable, PASS, margin 1.65 mm (7.5 %); forward stop 20.86 mm (D279_sims/land_d279.txt). Before: D-277 (T-142, 2026-12-05): worst corner of the accepted foam region (Fp 37.5-39.0 N, zeta 0.02-0.05) with the 33 mm pad, 1.949 kg, flying CG 26.92 mm: 20.23 mm (Fp 37.5 N, zeta 0.02) vs 22 mm usable, PASS, margin 1.77 mm (8 %); forward stop (CG 22.32 mm) 20.77 mm; against the old 20 mm both would fail (for information). Before: D-275 (30 mm-pad run) (T-136, 2026-12-05): worst corner of the accepted foam region (Fp 37.5-39.0 N, zeta 0.02-0.05) at the flying CG 26.87 mm and 1.949 kg, from the D-275 run: 20.08 mm (Fp 37.5 N, zeta 0.02), FAILS the 20 mm by 0.08 mm; the zeta 0.05 corner is 17.67 mm; forward stop (CG 22.26 mm) 20.14 mm. Before: T-123c (audit M2, 2026-12-04): worst corner at the flying CG 27.76 mm and 1.934 kg, from the D-272 run: 19.96 mm (Fp 37.5 N, zeta 0.02), margin 0.04 mm (0.2 %); the favourable corner (zeta 0.05) is 17.52 mm. FAIL at the forward pack stop (CG 23.12 mm): 20.07 mm, which is why the forward stop is not a flight configuration. Outside the region the stroke bottoms (20.2-20.6 mm, FAIL). Foam plateau and zeta unmeasured (TP-3): EST.",
+   "value": 20.35
   },
   {
    "id": "CALC-A-FOAM-SPAR-BOND-READ",
@@ -1325,16 +1325,16 @@
    "title": "vib low limit",
    "script": "redesign/qp/A/proofs/claims_a2_struct.py",
    "function": "vib_low_limit",
-   "equation": "limit = hover 1P low edge / 1.2 = (6,789 rpm / 60) / 1.2",
+   "equation": "limit = hover 1P low edge / 1.2 = (6,945 rpm / 60) / 1.2",
    "inputs": {
     "rpm": "P:sim.hover_1p_rpm_lo",
     "sep": "P:req.band_sep"
    },
    "outputs": {
-    "f_hz": 94.29166666666667
+    "f_hz": 96.45833333333334
    },
    "input_values": {
-    "rpm": 6789.0,
+    "rpm": 6945.0,
     "sep": 1.2
    }
   },
@@ -1344,16 +1344,16 @@
    "title": "vib high limit",
    "script": "redesign/qp/A/proofs/claims_a2_struct.py",
    "function": "vib_high_limit",
-   "equation": "limit = highest 2P edge x 1.2 = (8,028 rpm hover lean / 60 x 2 = 267.6 Hz) x 1.2",
+   "equation": "limit = highest 2P edge x 1.2 = (8,193 rpm hover lean / 60 x 2 = 273.1 Hz) x 1.2",
    "inputs": {
     "f": "P:sim.hover_lean_2p_hz",
     "sep": "P:req.band_sep"
    },
    "outputs": {
-    "f_hz": 321.12
+    "f_hz": 327.72
    },
    "input_values": {
-    "f": 267.6,
+    "f": 273.1,
     "sep": 1.2
    }
   },
@@ -1368,7 +1368,7 @@
     "A-P10"
    ],
    "how": "Lowest hover 1P 113 Hz (6,789 rpm, X2216, 1.8796 kg; structures_run.md s4), 20 % separation rule (A-P10(a)); band 94-321 Hz.",
-   "value": 94.29166666666667
+   "value": 96.45833333333334
   },
   {
    "id": "CL-A-VIB-HIGH-LIMIT",
@@ -1381,7 +1381,7 @@
     "A-P10"
    ],
    "how": "Highest 2P 268 Hz (hover lean, 8,028 rpm; cruise 2P 248 Hz; structures_run.md s4), 20 % separation rule (A-P10(a)); band 94-321 Hz.",
-   "value": 321.12
+   "value": 327.72
   },
   {
    "id": "CALC-A-VIB-LOW",
@@ -1394,13 +1394,13 @@
     "x": "P:sim.vib_below_hz"
    },
    "outputs": {
-    "f_hz": 81.0
+    "f_hz": 54.0
    },
    "input_values": {
     "x": [
-     66.0,
-     69.0,
-     81.0
+     44.0,
+     47.0,
+     54.0
     ]
    }
   },
@@ -1415,13 +1415,13 @@
     "x": "P:sim.vib_above_hz"
    },
    "outputs": {
-    "f_hz": 438.0
+    "f_hz": 404.0
    },
    "input_values": {
     "x": [
-     438.0,
-     474.0,
-     532.0
+     404.0,
+     432.0,
+     490.0
     ]
    }
   },
@@ -1446,7 +1446,7 @@
     "WNG-002"
    ],
    "how": "Tap test of the built cage (T-A-TAP): modes within +-20 % of FE or re-tune. Margin is 17 % at the hi corner (81 vs 94 Hz), 43 % at kd (structures_run.md s4). This claim alone does NOT show D-185 (a) met: see CL-A-VIB-IN-BAND.",
-   "value": 81.0
+   "value": 54.0
   },
   {
    "id": "CL-A-VIB-HIGH",
@@ -1467,7 +1467,7 @@
     "FIN-001-L"
    ],
    "how": "Fin tap test at build (T-A-TAP): lowest strong mode above the band 438-532 Hz in FE (structures_run.md s4).",
-   "value": 438.0
+   "value": 404.0
   },
   {
    "id": "CALC-A-VIB-IN-BAND-READ",

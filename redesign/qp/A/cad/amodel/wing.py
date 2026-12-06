@@ -231,6 +231,50 @@ def strip_loop():
     return pts if _poly_area(pts) > 0 else pts[::-1]
 
 
+# ---- D-278 (T-143b): fixed trailing-edge strips WNG-015-R/L. The core and skin end at the hinge / cove; aft of it only the elevons (|y| ELEV_Y0..ELEV_Y1) were drawn. With the span 0.95 m the tip
+# panel outboard of the fin node (|y| STRIP_Y0 = 0.403 .. B / 2 = 0.475) gets a fixed XPS strip with the elevon's neutral aft section (upper and lower surface from the hinge x XH to the trailing edge),
+# its nose following the slanted cove face (XL..XH) so it bonds flat to the core; tape skin, no glass (the glass plies end at |y| 0.400).
+STRIP15_Y1 = B / 2                           # tip |y|
+STRIP15_L = STRIP15_Y1 - STRIP_Y0            # m, length of one strip (0.072 m at B 0.95)
+HAS_STRIP15 = B > SPAN_OLD + 1e-9           # the strips belong to the D-278 span; A_SPAN=0.90 rebuilds the old wing without them
+assert abs(STRIP_Y0 - (SKIN_Y + 0.003)) < 1e-9     # STRIP_Y0 (common.py) = glass skin end + 3 mm
+
+
+def strip15_loop():
+    """(x, z) section of the fixed strip, counter-clockwise: upper surface TE -> hinge top, the cove face down to the cove foot (XL), lower surface XL -> TE."""
+    n = 12
+    xu = [C - (C - XH) * i / n for i in range(n + 1)]                       # TE -> XH
+    xl_ = [XL + (C - XL) * i / (2 * n) for i in range(2 * n + 1)]          # XL -> TE
+    return [(x, zu(x)) for x in xu] + [(x, zl(x)) for x in xl_]
+
+
+STRIP15_FOAM_KGM3 = 25.0                     # XPS (as the core, WNG-001)
+STRIP15_TAPE_GM2 = 24.2 / (SPAN_OLD * 0.50)  # EST: the core's tape rate (24.2 g per 0.9 m of span) over an assumed 0.50 m wrapped section perimeter (EST, not measured) = about 54 g/m2
+STRIP15_BOND_T, STRIP15_BOND_RHO = 0.0002, 1.15   # EST: 0.2 mm epoxy line on the cove face, 1.15 g/cm3
+
+
+def strip15_mass_parts(L_=None, n_end=1):
+    """(foam g, tape g, bond g) of ONE strip: section area x length x 25 kg/m3; tape on the wetted perimeter x length (tip end face included, cove face excluded: it is bonded); bond line on the cove face. EST."""
+    lp = strip15_loop()
+    a = abs(_poly_area(lp))
+    per = sum(math.hypot(lp[i][0] - lp[i - 1][0], lp[i][1] - lp[i - 1][1]) for i in range(1, len(lp)))   # open chain: TE -> cove foot -> TE, excludes the closing TE gap
+    cove = math.hypot(XH - XL, zu(XH) - zl(XL))
+    if L_ is None:
+        L_ = STRIP15_L if HAS_STRIP15 else 0.0
+    foam = a * L_ * STRIP15_FOAM_KGM3 * 1000.0
+    tape = ((per - cove) * L_ + n_end * a) * STRIP15_TAPE_GM2 if L_ > 0 else 0.0   # outer surfaces over L plus the end face(s) (area a each; n_end 1 at the tip strips, 2 for the centre strip WNG-016)
+    bond = cove * L_ * STRIP15_BOND_T * STRIP15_BOND_RHO * 1e6 if L_ > 0 else 0.0
+    return foam, tape, bond
+
+
+# ---- D-279 (T-143e): centre fixed trailing-edge strip WNG-016 between the two elevons, |y| <= ELEV_Y0 - GAP_Y (0.0395 m: the elevon's own 0.5 mm end clearance, GAP_Y), same section, material and
+# mass formulas as WNG-015 (strip15_mass_parts with the centre length and both end faces taped). One piece, bonded on the (skinned) core cove face. EST mass.
+STRIP16_Y1 = ELEV_Y0 - GAP_Y                 # |y| end of the centre strip (m)
+STRIP16_L = 2 * STRIP16_Y1                   # m, length of the one centre piece (0.079 m)
+assert abs(STRIP16_Y1 - STRIPC_Y1) < 1e-12   # common.STRIPC_Y1 (used by wing_area_drawn) is the same number
+HAS_STRIP16 = HAS_STRIP15                    # the strips belong to the D-278 / D-279 wing; A_SPAN=0.90 rebuilds the old wing without them
+
+
 def strip_mass_g():
     return abs(_poly_area(strip_loop())) * 2 * SKIN_Y * 1e6 * STRIP_RHO
 
@@ -941,14 +985,26 @@ def tray_stats():
 
 # ------------------------------------------------------------------ wing / fins / cage parts
 # wing (MASS-GATE 220 allocation; STRUCTURES iteration 2: 191 g)
-P('WNG-001', 'Wing core, XPS 25 kg/m3 + tape skin + glue + hinge tape (lumped)', 'wing', 100.1, 'XPS foam 25 kg/m3 + packing tape')   # QP-4 FIXES item 3: 116 - 13.7 (foam 82 g x 5/30) - 0.3 (elevon span moved 10 mm); D-193 S5010: core section area 3457 -> 3372 mm2 (CALC from core_loop, hinge-forward part) = -85 mm2 x 0.90 m x 25 kg/m3 = -1.9 g
+# D-278 (T-143b, EST): core mass follows the span. At B = SPAN_OLD (0.90 m) the typed 100.1 g is kept exactly; every metre of span beyond it adds the foam section
+# (core section 3372 mm2, CALC from core_loop, hinge-forward part) x 25 kg/m3 and the tape skin at the old rate (24.2 g per 0.9 m of span, iter2_run.py:18; knowledge/span-plus-50-2026-12-06.md s2).
+CORE_ADD_FOAM_G = 3372e-6 * (B - SPAN_OLD) * 25.0 * 1000.0          # g: section x added length x 25 kg/m3 (both tips together)
+CORE_ADD_TAPE_G = 24.2 * (B - SPAN_OLD) / SPAN_OLD                   # g: tape at 24.2 g per 0.9 m of span
+CORE_G = 100.1 + CORE_ADD_FOAM_G + CORE_ADD_TAPE_G
+P('WNG-001', 'Wing core, XPS 25 kg/m3 + tape skin + glue + hinge tape (lumped)', 'wing', round(CORE_G, 1), 'XPS foam 25 kg/m3 + packing tape')   # QP-4 FIXES item 3: 116 - 13.7 (foam 82 g x 5/30) - 0.3 (elevon span moved 10 mm); D-193 S5010: core section area 3457 -> 3372 mm2 (CALC from core_loop, hinge-forward part) = -85 mm2 x 0.90 m x 25 kg/m3 = -1.9 g
+for s_ in 'RL':
+    if HAS_STRIP15:      # D-278: no strip is drawn at A_SPAN 0.90 (the old wing has none)
+        _sf = strip15_mass_parts()
+        P('WNG-015-' + s_, 'Fixed trailing-edge strip (%s, D-278 / T-143b): XPS 25 kg/m3, the wing aft section (hinge x %.1f mm to the trailing edge) with its nose on the slanted cove face, bonded to the core cove face, tape skin, no glass; |y| %.0f..%.0f mm; EST mass = section %.0f mm2 x %.0f mm x 25 kg/m3 foam %.2f g + tape %.2f g (%.0f g/m2 EST) + epoxy bond line %.2f g' % (s_, XH * 1e3, STRIP_Y0 * 1e3, STRIP15_Y1 * 1e3, abs(_poly_area(strip15_loop())) * 1e6, STRIP15_L * 1e3, _sf[0], _sf[1], STRIP15_TAPE_GM2, _sf[2]), 'wing', round(sum(_sf), 2), 'XPS foam 25 kg/m3 + packing tape + epoxy')
+if HAS_STRIP16:      # D-279 (T-143e)
+    _sf16 = strip15_mass_parts(STRIP16_L, 2)
+    P('WNG-016', 'Fixed trailing-edge strip, centre (D-279 / T-143e): XPS 25 kg/m3, the wing aft section (hinge x %.1f mm to the trailing edge) with its nose on the slanted cove face, bonded to the (skinned) core cove face between the two elevons, tape skin, no glass; |y| <= %.1f mm (the elevon end clearance %.1f mm inside ELEV_Y0 %.0f mm); EST mass = section %.0f mm2 x %.0f mm x 25 kg/m3 foam %.2f g + tape %.2f g (%.0f g/m2 EST, both end faces) + epoxy bond line %.2f g' % (XH * 1e3, STRIP16_Y1 * 1e3, GAP_Y * 1e3, ELEV_Y0 * 1e3, abs(_poly_area(strip15_loop())) * 1e6, STRIP16_L * 1e3, _sf16[0], _sf16[1], STRIP15_TAPE_GM2, _sf16[2]), 'wing', round(sum(_sf16), 2), 'XPS foam 25 kg/m3 + packing tape + epoxy')
 P('WNG-011', 'Wing torsion skin: 1 ply 48 g/m2 glass at +-45 deg wet-laid on the core, closed over the leading edge and the cove face, y -0.40..+0.40, wet ply 0.054 mm (EST) drawn as a shell inside the core outline; openings as the core (slots, pockets, windows); mass = shell volume x %.2f g/cm3 (88 g/m2 / 0.054 mm, T-071 l.24)' % SKIN_RHO, 'wing', round(skin_mass_g(), 1), 'glass cloth 48 g/m2 + epoxy')
 P('WNG-012', 'Cove CF strip, section %.0f x %.1f mm = 3 mm2 (only the area is given, T-071 l.32; width, thickness and product -), y -0.40..+0.40, under the skin on the cove face; mass = volume x 1.55 g/cm3' % (STRIP_W * 1e3, STRIP_TH * 1e3), 'wing', round(strip_mass_g(), 1), 'CFRP strip')
 for s_ in 'RL':
     P('WNG-014-' + s_, 'Wing torsion skin plies 2-%d (%s, T-077 p8, D-226 / AM-016): %d more plies of 48 g/m2 glass at +-45 deg wet-laid over ply 1, |y| %.3f..%.3f (the torsion bay between the centre and fin bulkheads plus laps), closed over the LE and the cove face; drawn inside ply 1 (core machined smaller by the total); mass = shell volume x %.2f g/cm3' % (SKIN_N, s_, SKIN_N - 1, SKN2_Y[0], SKN2_Y[1], SKIN_RHO), 'wing', round(ply_mass_g(), 1), 'glass cloth 48 g/m2 + epoxy')
     _cb = centre_bulkhead_masses()
     P('WNG-013-' + s_, 'Centre bulkhead (%s, T-077 p8, D-226 s3): 0.5 mm CF sheet (waterjet, BOM T2) cut to the cell inside the %d skin plies (LE to the cove), y %s%.1f..%.1f mm, spar hole 12 mm (flox), servo-lead slot and (left) I2C hole; 2-ply 1080 tape lap 8 mm on the skin round the edge; CGE-006 flange bonded on its inboard face. Mass = plate %.2f g (area x 0.5 mm x 1.6 g/cm3) + tape lap %.2f g + flange bond line %.2f g (EST)' % (s_, SKIN_N, '' if s_ == 'R' else '-', CN_Y * 1e3, (CN_Y + FNB_T) * 1e3, _cb[0], _cb[1], _cb[2]), 'wing', round(sum(_cb), 1), 'CF fabric laminate (cut sheet) + glass tape')
-P('WNG-002', 'Spar, CF tube 12x10 x 0.90 m', 'wing', round(tube_g(0.90, SPAR_OD, SPAR_ID), 1), 'CFRP tube')
+P('WNG-002', 'Spar, CF tube 12x10 x %.2f m (D-278: full span B, tip to tip, flush with the core tips)' % B, 'wing', round(tube_g(B, SPAR_OD, SPAR_ID), 1), 'CFRP tube')
 for pid, nm in (('WNG-003-C', 'centre'), ('WNG-004-R', 'right strut'), ('WNG-004-L', 'left strut'),
                 ('WNG-005-R', 'right rib'), ('WNG-005-L', 'left rib')):
     P(pid, 'Spar plug (%s clamp)' % nm, 'wing', 1.2, 'PETG (printed)')   # QP-4 FIXES 1.65 -> 1.2 g (1.2 mm wall, EST)
@@ -1017,6 +1073,11 @@ P('CGE-008', 'Pack tray R1'' (T-077: 1.2 mm windowed plate on a 2.0 mm root pad 
 E('E-WNG-90', 'WNG-011', 'WNG-001', EPX, 'wing', 'glass skin wet-laid on the foam core (T-070): 1 ply +-45 deg, resin is the bond; vacuum bag or hand roll, practice "-"')
 E('E-WNG-91', 'WNG-012', 'WNG-001', EPX, 'wing', 'cove CF strip bonded on the cove face under the skin (T-070)')
 E('E-WNG-92', 'WNG-012', 'WNG-011', EPX, 'wing', 'cove CF strip wetted into the skin laminate')
+if HAS_STRIP15:
+    for s_ in 'RL':      # D-278
+        E('E-WNG-93' + s_, 'WNG-015-' + s_, 'WNG-001', EPX, 'wing', 'fixed trailing-edge strip bonded on the core cove face at the tip, outboard of the fin node (D-278)')
+if HAS_STRIP16:      # D-279
+    E('E-WNG-94', 'WNG-016', 'WNG-001', EPX, 'wing', 'centre fixed trailing-edge strip bonded on the core cove face between the two elevons (D-279)')
 for s_ in 'RL':     # T-077 p8 (D-226); explicit ids E-WNG-81..84R/L (en('WNG') would shift the plug edges onto the fixed hinge ids E-WNG-10 / 11)
     E('E-WNG-81' + s_, 'WNG-014-' + s_, 'WNG-011', EPX, 'wing', 'skin plies 2-3 wet-laid on ply 1 (D-226)')
     E('E-WNG-82' + s_, 'WNG-014-' + s_, 'WNG-001', EPX, 'wing', 'skin plies over the core (D-226)')
@@ -1096,6 +1157,13 @@ def build_wing(ctx):
     _o = core_loop(); _i1 = _offset_loop(_o, SKIN_T); _i3 = _offset_loop(_o, SKIN_N * SKIN_T)
     for _y0, _y1, _lp in ((-B / 2, -SKIN_Y, _o), (-SKIN_Y, -SKN2_Y[0], _i3), (-SKN2_Y[0], SKN2_Y[0], _i1), (SKN2_Y[0], SKIN_Y, _i3), (SKIN_Y, B / 2, _o)):
         core.loft('Y', [(_y0, _lp), (_y1, _lp)], smooth=False, name='core box')
+    if HAS_STRIP15:      # D-278 (T-143b): fixed trailing-edge strips, right side drawn, left by mirror
+        st15 = ctx.part('WNG-015-R', rgb=(0.80, 0.80, 0.75))
+        st15.loft('Y', [(STRIP_Y0, strip15_loop()), (STRIP15_Y1, strip15_loop())], smooth=False, name='fixed trailing-edge strip (XPS, tape skin)')
+        ctx.mirror('WNG-015-R', 'WNG-015-L', plane='XZ')
+    if HAS_STRIP16:      # D-279 (T-143e): centre fixed trailing-edge strip, one piece |y| <= STRIP16_Y1
+        st16 = ctx.part('WNG-016', rgb=(0.80, 0.80, 0.75))
+        st16.loft('Y', [(-STRIP16_Y1, strip15_loop()), (STRIP16_Y1, strip15_loop())], smooth=False, name='centre fixed trailing-edge strip (XPS, tape skin)')
     spar = ctx.part('WNG-002', rgb=(0.1, 0.1, 0.1))
     spar.tube('Y', (SPAR_X, -B / 2, 0.0), B, SPAR_OD / 2, SPAR_ID / 2, name='spar tube')
     for pid, y in (('WNG-003-C', 0.0), ('WNG-004-R', 0.30), ('WNG-004-L', -0.30), ('WNG-005-R', YFIN), ('WNG-005-L', -YFIN)):

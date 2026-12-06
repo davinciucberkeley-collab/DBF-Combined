@@ -52,7 +52,7 @@ def build_table(path=TABLE):
     for pid, p in m.PARTS.items():
         c = cg.get(pid) or p.get('cg'); own = None
         if pid == 'WNG-001': own = dict(type='plate', u=[0, 1, 0], lu=m.B, v=[1, 0, 0], lv=m.C)
-        elif pid == 'WNG-002': own = dict(type='rod', u=[0, 1, 0], lu=0.9)
+        elif pid == 'WNG-002': own = dict(type='rod', u=[0, 1, 0], lu=m.B)   # T-143 review m1: was typed 0.9
         elif pid.startswith('FIN-001-'): own = dict(type='rod', u=[0, 0, 1], lu=2 * m.FIN_H)
         elif pid.startswith('FIN-004-'): own = dict(type='plate', u=[0, 0, 1], lu=2 * m.FIN_H, v=[1, 0, 0], lv=m.XFIN_T - m.XH)
         elif pid.startswith('CGE-002-'):

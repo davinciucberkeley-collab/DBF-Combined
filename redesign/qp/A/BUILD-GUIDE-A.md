@@ -57,7 +57,7 @@ Status `PROPOSED`, nothing built yet. Written for a team of four students at Jac
 
 | Part | Tube | Length (mm) | Qty | Step | CAD mass (g) | Source |
 |---|---|---|---|---|---|---|
-| Spar `WNG-002` | 12x10 CF (R08, tube 1) | 900 | 1 | A2 | 49.8 | `common.py` `B` |
+| Spar `WNG-002` | 12x10 CF (R08, tube 1) | 900 | 1 | A2 | 52.5 | `common.py` `B` |
 | Arm tubes `CGE-002-A/B` | 10x8 CF (R16, tubes 1 and 2) | 552.5 | 2 | B0a | 25.0 each | `wing.py` `2 x R_M` (D-202) |
 | Bridge `CGE-004` | 16x14 CF (R02, offcut after the two fin tubes; D-206) | 115 | 1 | B0a | 8.6 | `wing.py` `BR_X1 - BR_X0` |
 | Doublers `CGE-009-*` | 12x10 CF (R08, second tube) | 36 | 4 | B0a | 1.7 each | `wing.py` `DBL_S0`, `DBL_S1` (D-202) |
@@ -114,7 +114,7 @@ Film clip: `assets/animation/build/a-stage-01.mp4` (Explorer, "How it's built", 
 
 *Step 1 of 77. Plan caption: Wing core on the bench*
 
-**Do this:** ShopBot the S5010 core (245 x 900 mm) in two halves; bond; CF bulkheads in; wet-lay the glass skin.
+**Do this:** ShopBot the S5010 core (245 x 950 mm) in two halves; bond; CF bulkheads in; wet-lay the glass skin.
 
 **Time (EST):** 10 h 00 min hands-on.
 
@@ -122,15 +122,17 @@ Film clip: `assets/animation/build/a-stage-01.mp4` (Explorer, "How it's built", 
 
 | CAD id | Part | Made / bought | BOM line | CAD mass (g) |
 |---|---|---|---|---|
-| `WNG-001` x1 | Wing core, XPS 25 kg/m3 + tape skin + glue + hinge tape | made | R01 Local | 100.1 |
+| `WNG-001` x1 | Wing core, XPS 25 kg/m3 + tape skin + glue + hinge tape | made | R01 Local | 105.7 |
 | `WNG-011` x1 | Wing torsion skin: 1 ply 48 g/m2 glass at +-45 deg wet-laid on the core, closed over the leading edge and the cove face, y -0.40..+0.40, wet ply 0.054 mm | made | T3 Wicks, T4 USComposites | 26.7 |
 | `WNG-012` x1 | Cove CF strip, section 6 x 0.5 mm = 3 mm2 | made | T5 RMRC, T4 USComposites | 3.7 |
+| `WNG-015` x2 | Fixed trailing-edge strip: XPS 25 kg/m3, the wing aft section | made | R01 Local, R05 Amazon | 2.3 |
+| `WNG-016` x1 | Fixed trailing-edge strip, centre | made | R01 Local, R05 Amazon | 1.3 |
 | `WNG-014` x2 | Wing torsion skin plies 2-3: 2 more plies of 48 g/m2 glass at +-45 deg wet-laid over ply 1, |y| 0.052..0.400 | made | T3 Wicks, T4 USComposites | 46.4 |
 | `WNG-013` x2 | Centre bulkhead: 0.5 mm CF sheet | made | T2 Amazon, T3 Wicks | 8.0 |
 | `FIN-005` x2 | Fin node bulkheads: two 0.5 mm CF sheet bulkheads | made | T2 Amazon, T3 Wicks, T12 USComposites | 20.0 |
 | `FIN-009` x2 | Fin node in-plane plates: two 0.5 mm CF sheet plates | made | T2 Amazon, T3 Wicks | 18.4 |
 
-Mass placed by this step 223.3 g; running total of placed parts 223.3 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
+Mass placed by this step 232.5 g; running total of placed parts 232.5 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
 
 **You need:**
 
@@ -147,23 +149,25 @@ Mass placed by this step 223.3 g; running total of placed parts 223.3 g (CAD; th
 - Each half, side 1 (the flat split face): a 12.7 mm (1/2 in) ball-nose groove 6.35 mm deep along y at x 60 mm, which gives the 12 mm spar 0.35 mm of epoxy clearance (EST). Side 2, after flipping the slab about the two registration pins: the airfoil surface (ball-nose finishing, stepover EST 1 mm so the scallops sand out) and the pockets and slots that open to that skin; hold the part on 2-3 mm tabs at the tips (EST). Cut a scrap half first (EST 1 h) to set feed and speed for XPS.
 - Bond the halves: lay a 12 mm alignment rod wrapped in packing tape (release) in the lower groove, foam-safe epoxy thin on the split faces, close the upper half on the rod and weight it flat on the bench; pull the rod once cured. The bore is then the one the spar slides into in A2. Glue on the split line is lumped in WNG-001 (EST).
 - The core ends at the elevon hinge line: the cove foot is at x 179.25 mm, the hinge at x 183.75 mm (CAD `cove_x`, `XH`), so the elevon (stage 5) is the 61.25 mm aft strip, machined in the same job and cut free along the cove line with a knife (EST).
+- D-278 (T-143b, span 0.95 m): the core is 950 x 245 mm and the spar 950 mm; the tip panels |y| 403..475 mm get a fixed trailing-edge strip each (CAD `WNG-015-R/L`): cut two XPS pieces from the core offcut to the aft section (hinge line x 183.75 mm to the trailing edge, the nose on the slanted cove face down to x 179.25 mm), 72 mm long, bond them on the cove face with foam-safe epoxy outboard of the fin-node bulkhead (3 mm clear of it and of the glass skin end at |y| 400 mm), skin them with tape, no glass. EST mass about 1 g each; they must not touch the fin rib (to |y| 395.5), the damper housing or the elevon (to |y| 350 mm).
+- D-279 (T-143e): one more strip of the same section, the centre strip (CAD `WNG-016`), 79 mm long (|y| <= 39.5 mm), cut from the same offcut and bonded on the cove face between the two elevons, 0.5 mm short of each elevon end line (|y| 40 mm), tape skin on all faces including both end faces, no glass; EST mass about 1 g. Fit it after the glass skin has cured and before the elevons (C2); the elevon inboard faces (|y| 40.5 mm) must stay clear of it.
 - Shop cuts (mark from the CAD; every dimension is in `cad/amodel/wing.py` `build_wing`): spar bore 12 mm along y at x 60 mm, z 0 (the 12 mm tube is bonded in this bore); bridge slot open below x 0-56 mm, |y| <= 6.5 mm; pack tray slot x -10 to 22.5 mm, |y| <= 57 mm, open above; saddle slot x 29.5-71 mm, |y| <= 16.5 mm, open below; strut slots (0.5 mm clear); strut clamp slots y 270.5-309.5 mm; rib saddle slots |y| 349.5-410.5 mm; servo pockets x 124.5-165.5 mm, y 177.5-222.5 mm, open to the upper skin; elevon-tip damper notches at the elevon tip; balance-strip windows y 231-339 mm; phase-lead raceway grooves x 0-22.5 mm, |y| 14-24 mm and the open ditch x 22.5-32 mm; servo-lead drop slot at x 83 mm and a 5 x 3.2 mm groove 3 mm under the upper skin (D-198).
 - Pull cords (F15): before the skin goes on, lay a pull cord (strong thread, EST 0.5 m) in each servo-lead groove, from the servo pocket to the slit at x 64 mm (right slit y +24 mm, left slit y -80 mm), with about 50 mm spare taped down at each end. The groove is 6.0 x 3.2 mm (CAD, D-198) and the lead ribbon 3.6 x 1.2 mm, so the lead pulls through after the skin is on (D0).
-- Tape skin: both surfaces, the doublers and a tip-edge layer (CAD part WNG-001 lumps the foam, skin, glue and hinge tape: 100.1 g). Tape films (skin and hinge: product and thickness "—", BOM R05) and fillets are not drawn (T-022 Q2).
+- Tape skin: both surfaces, the doublers and a tip-edge layer (CAD part WNG-001 lumps the foam, skin, glue and hinge tape: 105.7 g). Tape films (skin and hinge: product and thickness "—", BOM R05) and fillets are not drawn (T-022 Q2).
 
 **Fit it:**
 
 - T-077 p8 (D-226, torsion-cell landing path), BEFORE the skin: waterjet the six 0.5 mm CF bulkheads (BOM T2: centre WNG-013-R/L at y +-60.0..60.5 mm, the cell inside the skin from the LE to the cove; fin node FIN-005-R/L, two per side at |y| 369.5..370.0 and 396.0..396.5 mm, LE to x 176 mm) and the four 110 x 40 mm in-plane plates FIN-009 (drawings in qp/A/drawings/out). Cut the core into segments at the bulkhead stations (a 0.6 mm slot), bond the bulkheads in with flox (BOM T12 cotton flock + T4 epoxy), drill / ream the 12 mm spar holes on the bore line, and the 3 mm I2C holes (left fin bulkheads at x 64 mm, z 8.4 mm) and the servo-lead slots (centre bulkheads, x 61-67, z 7.7-11.0 mm). Lay the plates on the core over each fin node (upper and lower surface, x 58-168 mm, |y - 383| <= 20 mm). Then the skin: ply 1 over |y| <= 400 mm and plies 2 and 3 over |y| 52-400 mm (48 g/m2 glass, +-45 deg, BOM T3), with 2-ply 1080 tape laps 8 mm round every bulkhead edge. The lower openings (centre-node channel, flange slits) stay open for the cage dock (B1) and are taped over after it.
 - Lay the finished core lower surface up on a flat bench, leading edge toward you. Nothing is fitted yet. Never lift a slotted core by its ends: lift with two hands under the root (K09-L SW-07 practice).
 
-**Secured by** (CAD interface edges, `cad/secure_a.py`): epoxy: Centre bulkhead, Cove CF strip, Fin node bulkheads, +4 more.
+**Secured by** (CAD interface edges, `cad/secure_a.py`): epoxy: Centre bulkhead, Cove CF strip, Fin node bulkheads, +5 more.
 
 **Checkpoint (do not go on until it passes):**
 
-- [ ] T-077 p8: weigh the skinned core with its bulkheads and plates and log it against the CAD sum (core 100.1 + skin + plies 2 x 23.2 + centre bulkheads 2 x 4.0 + fin bulkheads 2 x 10.0 + plates and straps 2 x 9.2 g, EST lumps).
+- [ ] T-077 p8: weigh the skinned core with its bulkheads and plates and log it against the CAD sum (core 105.7 + skin + plies 2 x 23.2 + centre bulkheads 2 x 4.0 + fin bulkheads 2 x 10.0 + plates and straps 2 x 9.2 g, EST lumps).
 - [ ] Laser-cut S5010 gauge at three stations: thickness within 0.3 mm of the S5010 (EST tolerance); log the real trailing-edge thickness and the split-line step (sand flush).
 - [ ] Dry-fit the 12 mm spar tube through the bore before taping: it must slide without force. The CAD bore equals the tube OD (12.0 mm); a real foam bore needs a small oversize for the epoxy (EST 0.2 mm): cut a test bore in a scrap first.
-- [ ] Weigh the taped core: CAD 100.1 g (MASS-GATE wing group 191 g EST, D-185). Write the number down; every later step is compared with the CAD mass.
+- [ ] Weigh the taped core: CAD 105.7 g (MASS-GATE wing group 191 g EST, D-185). Write the number down; every later step is compared with the CAD mass.
 
 **Safety:**
 
@@ -219,7 +223,7 @@ Film clip: `assets/animation/build/a-stage-02.mp4` (Explorer, "How it's built", 
 |---|---|---|---|---|
 | `CGE-001` x1 | Hub | made | T1 Zoro | 43.3 |
 
-Mass placed by this step 43.3 g; running total of placed parts 266.6 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
+Mass placed by this step 43.3 g; running total of placed parts 275.8 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
 
 **You need:**
 
@@ -251,7 +255,7 @@ Mass placed by this step 43.3 g; running total of placed parts 266.6 g (CAD; the
 |---|---|---|---|---|
 | `CGE-002-B` x1 | Arm tube B 10x8 x 0.5525 m, ONE continuous tube from motor cup to motor cup through the hub | made | R16 RMRC | 25.0 |
 
-Mass placed by this step 25.0 g; running total of placed parts 291.6 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
+Mass placed by this step 25.0 g; running total of placed parts 300.8 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
 
 **Tools:** epoxy, mixing stick, wipes, caliper.
 
@@ -280,7 +284,7 @@ Mass placed by this step 25.0 g; running total of placed parts 291.6 g (CAD; the
 |---|---|---|---|---|
 | `CGE-010` x2 | Pin 3 mm carbon rod x 13 mm | made | R14 RMRC | 0.3 |
 
-Mass placed by this step 0.3 g; running total of placed parts 291.9 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
+Mass placed by this step 0.3 g; running total of placed parts 301.0 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
 
 **Tools:** epoxy, 3 mm drill bit (clean the holes), wipes.
 
@@ -309,7 +313,7 @@ Mass placed by this step 0.3 g; running total of placed parts 291.9 g (CAD; the 
 |---|---|---|---|---|
 | `CGE-002-A` x1 | Arm tube A 10x8 x 0.5525 m, ONE continuous tube from motor cup to motor cup through the hub | made | R16 RMRC | 25.0 |
 
-Mass placed by this step 25.0 g; running total of placed parts 316.9 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
+Mass placed by this step 25.0 g; running total of placed parts 326.0 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
 
 **Tools:** epoxy, wipes, caliper.
 
@@ -338,7 +342,7 @@ Mass placed by this step 25.0 g; running total of placed parts 316.9 g (CAD; the
 |---|---|---|---|---|
 | `CGE-010` x3 | Crossing pin 3 mm carbon rod x 38 mm through both arm tubes and the hub block | made | R14 RMRC | 0.7 |
 
-Mass placed by this step 0.7 g; running total of placed parts 317.6 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
+Mass placed by this step 0.7 g; running total of placed parts 326.8 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
 
 **Tools:** epoxy, wipes.
 
@@ -363,7 +367,7 @@ Mass placed by this step 0.7 g; running total of placed parts 317.6 g (CAD; the 
 |---|---|---|---|---|
 | `CGE-009-UR` x1 | Doubler 12x10 x 36 mm bonded over the arm tube at s 11..47 mm 15 mm past the sleeve end, outer 5 mm tapered | made | R08 RMRC | 1.7 |
 
-Mass placed by this step 1.7 g; running total of placed parts 319.3 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
+Mass placed by this step 1.7 g; running total of placed parts 328.5 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
 
 **Tools:** epoxy, wipes.
 
@@ -396,7 +400,7 @@ Mass placed by this step 1.7 g; running total of placed parts 319.3 g (CAD; the 
 |---|---|---|---|---|
 | `CGE-009-LL` x1 | Doubler 12x10 x 36 mm bonded over the arm tube at s 11..47 mm 15 mm past the sleeve end, outer 5 mm tapered | made | R08 RMRC | 1.7 |
 
-Mass placed by this step 1.7 g; running total of placed parts 321.0 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
+Mass placed by this step 1.7 g; running total of placed parts 330.2 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
 
 **Tools:** epoxy, wipes.
 
@@ -425,7 +429,7 @@ Mass placed by this step 1.7 g; running total of placed parts 321.0 g (CAD; the 
 |---|---|---|---|---|
 | `CGE-009-LR` x1 | Doubler 12x10 x 36 mm bonded over the arm tube at s 11..47 mm 15 mm past the sleeve end, outer 5 mm tapered | made | R08 RMRC | 1.7 |
 
-Mass placed by this step 1.7 g; running total of placed parts 322.7 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
+Mass placed by this step 1.7 g; running total of placed parts 331.9 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
 
 **Tools:** epoxy, wipes.
 
@@ -454,7 +458,7 @@ Mass placed by this step 1.7 g; running total of placed parts 322.7 g (CAD; the 
 |---|---|---|---|---|
 | `CGE-009-UL` x1 | Doubler 12x10 x 36 mm bonded over the arm tube at s 11..47 mm 15 mm past the sleeve end, outer 5 mm tapered | made | R08 RMRC | 1.7 |
 
-Mass placed by this step 1.7 g; running total of placed parts 324.4 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
+Mass placed by this step 1.7 g; running total of placed parts 333.6 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
 
 **Tools:** epoxy, wipes.
 
@@ -483,7 +487,7 @@ Mass placed by this step 1.7 g; running total of placed parts 324.4 g (CAD; the 
 |---|---|---|---|---|
 | `CGE-004` x1 | Bridge 16x14 | made | R02 RMRC | 8.6 |
 
-Mass placed by this step 8.6 g; running total of placed parts 333.0 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
+Mass placed by this step 8.6 g; running total of placed parts 342.2 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
 
 **Tools:** epoxy, wipes.
 
@@ -508,7 +512,7 @@ Mass placed by this step 8.6 g; running total of placed parts 333.0 g (CAD; the 
 |---|---|---|---|---|
 | `CGE-003-UR` x1 | Motor cup | made | R03 Amazon | 15.0 |
 
-Mass placed by this step 15.0 g; running total of placed parts 348.0 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
+Mass placed by this step 15.0 g; running total of placed parts 357.2 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
 
 **You need:**
 
@@ -541,7 +545,7 @@ Mass placed by this step 15.0 g; running total of placed parts 348.0 g (CAD; the
 |---|---|---|---|---|
 | `CGE-003-LL` x1 | Motor cup | made | R03 Amazon | 15.0 |
 
-Mass placed by this step 15.0 g; running total of placed parts 363.0 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
+Mass placed by this step 15.0 g; running total of placed parts 372.1 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
 
 **Tools:** printer (PETG), epoxy, protractor.
 
@@ -566,7 +570,7 @@ Mass placed by this step 15.0 g; running total of placed parts 363.0 g (CAD; the
 |---|---|---|---|---|
 | `CGE-003-LR` x1 | Motor cup | made | R03 Amazon | 15.0 |
 
-Mass placed by this step 15.0 g; running total of placed parts 377.9 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
+Mass placed by this step 15.0 g; running total of placed parts 387.1 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
 
 **Tools:** printer (PETG), epoxy, protractor.
 
@@ -591,7 +595,7 @@ Mass placed by this step 15.0 g; running total of placed parts 377.9 g (CAD; the
 |---|---|---|---|---|
 | `CGE-003-UL` x1 | Motor cup | made | R03 Amazon | 15.0 |
 
-Mass placed by this step 15.0 g; running total of placed parts 392.9 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
+Mass placed by this step 15.0 g; running total of placed parts 402.0 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
 
 **Tools:** printer (PETG), epoxy, protractor.
 
@@ -616,7 +620,7 @@ Mass placed by this step 15.0 g; running total of placed parts 392.9 g (CAD; the
 |---|---|---|---|---|
 | `CGE-005-R` x1 | V strut 8x6 | made | R10 RMRC | 10.2 |
 
-Mass placed by this step 10.2 g; running total of placed parts 403.1 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
+Mass placed by this step 10.2 g; running total of placed parts 412.2 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
 
 **Tools:** epoxy, wipes.
 
@@ -641,7 +645,7 @@ Mass placed by this step 10.2 g; running total of placed parts 403.1 g (CAD; the
 |---|---|---|---|---|
 | `CGE-005-L` x1 | V strut 8x6 | made | R10 RMRC | 10.2 |
 
-Mass placed by this step 10.2 g; running total of placed parts 413.3 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
+Mass placed by this step 10.2 g; running total of placed parts 422.4 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
 
 **Tools:** epoxy, wipes.
 
@@ -800,7 +804,7 @@ Mass placed by this step 10.2 g; running total of placed parts 413.3 g (CAD; the
 | `PRP-002` x4 | Prop APC 9x4.5MRP | bought | P02 RMRC | 44.2 |
 | `PRP-005` x4 | M5 nyloc nut ISO 10511 | bought | R05 Amazon | 5.6 |
 
-Mass placed by this step 610.0 g; running total of placed parts 1023.3 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
+Mass placed by this step 610.0 g; running total of placed parts 1032.4 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
 
 **You need:**
 
@@ -836,7 +840,7 @@ Mass placed by this step 610.0 g; running total of placed parts 1023.3 g (CAD; t
 
 *Step 24 of 77. Plan caption: Bench: the cut spar lies on the bench, centre line and plug marks drawn on the outside*
 
-**Do this:** Cut the 12x10 spar to 900 mm; on the bench, mark the centre line (450 mm from each end) and the plug marks on the outside.
+**Do this:** Cut the 12x10 spar to 950 mm; on the bench, mark the centre line (475 mm from each end) and the plug marks on the outside.
 
 **Time (EST):** 30 min hands-on.
 
@@ -844,9 +848,9 @@ Mass placed by this step 610.0 g; running total of placed parts 1023.3 g (CAD; t
 
 | CAD id | Part | Made / bought | BOM line | CAD mass (g) |
 |---|---|---|---|---|
-| `WNG-002` x1 | Spar, CF tube 12x10 x 0.90 m | made | R08 RMRC | 49.8 |
+| `WNG-002` x1 | Spar, CF tube 12x10 x 0.95 m | made | R08 RMRC | 52.5 |
 
-Mass placed by this step 49.8 g; running total of placed parts 1073.1 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
+Mass placed by this step 52.5 g; running total of placed parts 1084.9 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
 
 **You need:**
 
@@ -856,9 +860,9 @@ Mass placed by this step 49.8 g; running total of placed parts 1073.1 g (CAD; th
 
 **Make it:**
 
-- Cut the spar to 900 mm (CAD `B`, tube 12x10, part WNG-002, 49.8 g). Cut square (wrap tape round the cut line, cut through the tape, sand the end flat).
-- Positions on the spar (CAD, D-270): the spar is 900 mm long and the wing centre line is half way along it, 450 mm from either end. The plugs sit at the centre line and 300 and 380 mm each side of it, so measured from the nearer spar end: centre plug 450 mm, strut-clamp plugs 150 mm, rib-saddle plugs 70 mm (to the plug centre).
-- Mark on the OUTSIDE of the tube with a fine marker and a steel rule from the right end: 70, 150, 450 mm; then from the left end: 70 and 150 mm. Check that the 450 mm mark is also 450 mm from the left end (the centre line).
+- Cut the spar to 950 mm (CAD `B`, tube 12x10, part WNG-002, 52.5 g). Cut square (wrap tape round the cut line, cut through the tape, sand the end flat).
+- Positions on the spar (CAD, D-270, D-278): the spar is 950 mm long and the wing centre line is half way along it, 475 mm from either end. The plugs sit at the centre line and 300 and 380 mm each side of it, so measured from the nearer spar end: centre plug 475 mm, strut-clamp plugs 175 mm, rib-saddle plugs 95 mm (to the plug centre).
+- Mark on the OUTSIDE of the tube with a fine marker and a steel rule from the right end: 95, 175, 475 mm; then from the left end: 95 and 175 mm. Check that the 475 mm mark is also 475 mm from the left end (the centre line).
 
 **Fit it:**
 
@@ -866,14 +870,14 @@ Mass placed by this step 49.8 g; running total of placed parts 1073.1 g (CAD; th
 
 **Checkpoint (do not go on until it passes):**
 
-- [ ] Spar 900 mm, both ends square.
-- [ ] Centre mark at 450 mm from both ends (+-1 mm).
+- [ ] Spar 950 mm, both ends square.
+- [ ] Centre mark at 475 mm from both ends (+-1 mm).
 
 ### A3. Centre plug into the spar (bench)
 
 *Step 25 of 77. Plan caption: Bench: centre plug pushed into the bare spar from the right end to the centre mark*
 
-**Do this:** Push the centre plug into the bare spar from the right end with the pusher until its tape stop meets the spar end (440 mm).
+**Do this:** Push the centre plug into the bare spar from the right end with the pusher until its tape stop meets the spar end (465 mm).
 
 **Time (EST):** 20 min hands-on.  **Cure / wait:** epoxy: see A5 (cure all five plugs together).
 
@@ -883,12 +887,12 @@ Mass placed by this step 49.8 g; running total of placed parts 1073.1 g (CAD; th
 |---|---|---|---|---|
 | `WNG-003-C` x1 | Spar plug | made | R03 Amazon | 1.4 |
 
-Mass placed by this step 1.4 g; running total of placed parts 1074.5 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
+Mass placed by this step 1.4 g; running total of placed parts 1086.4 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
 
 **You need:**
 
 - PETG (BOM R03). Print files: WNG-003-C.stl, WNG-004-R/L.stl, WNG-005-R/L.stl (qp/A/drawings/out/stl/, drawing WNG-003.pdf)
-- Pusher: any straight 8 mm rod or the offcut of the 8x6 strut tube (B0a), at least 460 mm long (no purchase). Two wraps of masking tape on it are the depth stop.
+- Pusher: any straight 8 mm rod or the offcut of the 8x6 strut tube (B0a), at least 485 mm long (no purchase). Two wraps of masking tape on it are the depth stop.
 
 **Tools:** printer (PETG), pusher (8 mm rod or the 8x6 strut offcut) with a masking-tape stop, epoxy, caliper.
 
@@ -896,11 +900,11 @@ Mass placed by this step 1.4 g; running total of placed parts 1074.5 g (CAD; the
 
 - Print WNG-003-C: PETG, 0.2 mm layer (G3 class A, K09-L PRINT-LIST): a tube 20 mm long, outside 9.8 mm (CAD radius 4.9 mm), bore 4 mm (CAD radius 2 mm). Mass 1.2 g is the CAD value (wall basis EST). Orientation: axis up (EST). Print time EST about 5 min each (1.2 g at the K09-L print rates).
 - All five spar plugs (WNG-003-C, WNG-004-R/L, WNG-005-R/L) are the same 9.8 x 20 mm shape, 1.2 g each.
-- Depth stops (pusher tip to tape stop = spar end to the plug's near face = plug centre depth - 10 mm): 440 mm (centre plug), 140 mm (strut-clamp plugs), 60 mm (rib-saddle plugs).
+- Depth stops (pusher tip to tape stop = spar end to the plug's near face = plug centre depth - 10 mm): 465 mm (centre plug), 165 mm (strut-clamp plugs), 85 mm (rib-saddle plugs).
 
 **Fit it:**
 
-- Thin epoxy round the plug outside, plug on the pusher tip, push it in from the RIGHT end until the tape stop touches the spar end: the plug centre is then on the 450 mm mark (the wing centre line). Pull the pusher straight out.
+- Thin epoxy round the plug outside, plug on the pusher tip, push it in from the RIGHT end until the tape stop touches the spar end: the plug centre is then on the 475 mm mark (the wing centre line). Pull the pusher straight out.
 - Motion (CAD, checked by `a_assembly.py`): along (0, -1, 0) for 600 mm.
 
 **Secured by** (CAD interface edges, `cad/secure_a.py`): epoxy: Spar  |  cure: epoxy: see A5.
@@ -908,13 +912,13 @@ Mass placed by this step 1.4 g; running total of placed parts 1074.5 g (CAD; the
 **Checkpoint (do not go on until it passes):**
 
 - [ ] The tape stop touches the spar end square (the pusher is straight in the tube).
-- [ ] Plug centre on the 450 mm mark: compare the tape-stop length with the outside mark before pulling the pusher out.
+- [ ] Plug centre on the 475 mm mark: compare the tape-stop length with the outside mark before pulling the pusher out.
 
 ### A4. Right plugs into the spar (bench)
 
 *Step 26 of 77. Plan caption: Bench: right plugs pushed in from the right end*
 
-**Do this:** From the right end: the strut-clamp plug to its stop (140 mm), then the rib-saddle plug (60 mm).
+**Do this:** From the right end: the strut-clamp plug to its stop (165 mm), then the rib-saddle plug (85 mm).
 
 **Time (EST):** 20 min hands-on.
 
@@ -925,13 +929,13 @@ Mass placed by this step 1.4 g; running total of placed parts 1074.5 g (CAD; the
 | `WNG-004-R` x1 | Spar plug | made | R03 Amazon | 1.4 |
 | `WNG-005-R` x1 | Spar plug | made | R03 Amazon | 1.4 |
 
-Mass placed by this step 2.8 g; running total of placed parts 1077.3 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
+Mass placed by this step 2.8 g; running total of placed parts 1089.2 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
 
 **You need:**
 
 - 2 printed plugs: WNG-004-R, WNG-005-R
 
-**Tools:** pusher with tape stops at 140 and 60 mm, epoxy.
+**Tools:** pusher with tape stops at 165 and 85 mm, epoxy.
 
 **Make it:**
 
@@ -939,7 +943,7 @@ Mass placed by this step 2.8 g; running total of placed parts 1077.3 g (CAD; the
 
 **Fit it:**
 
-- Move the tape stop to 140 mm, push WNG-004-R in from the right end to the stop: its centre is 150 mm in (the strut clamp, 300 mm right of the centre line). Then the stop to 60 mm and WNG-005-R: centre 70 mm in (the rib saddle, 380 mm right of the centre line). Epoxy as in A3.
+- Move the tape stop to 165 mm, push WNG-004-R in from the right end to the stop: its centre is 175 mm in (the strut clamp, 300 mm right of the centre line). Then the stop to 85 mm and WNG-005-R: centre 95 mm in (the rib saddle, 380 mm right of the centre line). Epoxy as in A3.
 - Motion (CAD, checked by `a_assembly.py`): along (0, -1, 0) for 600 mm.
 
 **Secured by** (CAD interface edges, `cad/secure_a.py`): epoxy: Spar.
@@ -952,7 +956,7 @@ Mass placed by this step 2.8 g; running total of placed parts 1077.3 g (CAD; the
 
 *Step 27 of 77. Plan caption: Bench: left plugs pushed in from the left end*
 
-**Do this:** Same from the left end (stops 140 and 60 mm); check from both ends with a rod; cure 24 h.
+**Do this:** Same from the left end (stops 165 and 85 mm); check from both ends with a rod; cure 24 h.
 
 **Time (EST):** 25 min hands-on.  **Cure / wait:** 24 h epoxy cure (K09-L practice): do not load the spar until cured.
 
@@ -963,7 +967,7 @@ Mass placed by this step 2.8 g; running total of placed parts 1077.3 g (CAD; the
 | `WNG-004-L` x1 | Spar plug | made | R03 Amazon | 1.4 |
 | `WNG-005-L` x1 | Spar plug | made | R03 Amazon | 1.4 |
 
-Mass placed by this step 2.8 g; running total of placed parts 1080.2 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
+Mass placed by this step 2.8 g; running total of placed parts 1092.0 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
 
 **You need:**
 
@@ -977,16 +981,16 @@ Mass placed by this step 2.8 g; running total of placed parts 1080.2 g (CAD; the
 
 **Fit it:**
 
-- Same as A4 from the LEFT end: WNG-004-L to the 140 mm stop (150 mm in), WNG-005-L to the 60 mm stop (70 mm in).
+- Same as A4 from the LEFT end: WNG-004-L to the 165 mm stop (175 mm in), WNG-005-L to the 85 mm stop (95 mm in).
 - Motion (CAD, checked by `a_assembly.py`): along (0, 1, 0) for 600 mm.
 
 **Secured by** (CAD interface edges, `cad/secure_a.py`): epoxy: Spar  |  cure: 24 h epoxy cure.
 
 **Checkpoint (do not go on until it passes):**
 
-- [ ] Depth check from both ends: a rod pushed into each end stops on the outer plug face at 60 mm (+-1 mm). The 4 mm plug bores stay open.
-- [ ] Spar + 5 plugs CAD sum: 49.8 + 5 x 1.2 = 55.8 g. Weigh it before the cure.
-- [ ] Lay the spar on a straight edge: no bow over 900 mm (EST 1 mm).
+- [ ] Depth check from both ends: a rod pushed into each end stops on the outer plug face at 85 mm (+-1 mm). The 4 mm plug bores stay open.
+- [ ] Spar + 5 plugs CAD sum: 52.5 + 5 x 1.2 = 58.5 g. Weigh it before the cure.
+- [ ] Lay the spar on a straight edge: no bow over 950 mm (EST 1 mm).
 
 ### A2. Spar with plugs into the core
 
@@ -1000,12 +1004,12 @@ Mass placed by this step 2.8 g; running total of placed parts 1080.2 g (CAD; the
 
 | CAD id | Part | Made / bought | BOM line | CAD mass (g) |
 |---|---|---|---|---|
-| `WNG-002` x1 | Spar, CF tube 12x10 x 0.90 m | made | R08 RMRC | 49.8 |
+| `WNG-002` x1 | Spar, CF tube 12x10 x 0.95 m | made | R08 RMRC | 52.5 |
 | `WNG-003-C` x1 | Spar plug | made | R03 Amazon | 1.4 |
 | `WNG-004` x2 | Spar plug | made | R03 Amazon | 2.8 |
 | `WNG-005` x2 | Spar plug | made | R03 Amazon | 2.8 |
 
-Mass placed by this step 56.9 g; running total of placed parts 1137.1 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
+Mass placed by this step 59.6 g; running total of placed parts 1151.6 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
 
 **You need:**
 
@@ -1016,7 +1020,7 @@ Mass placed by this step 56.9 g; running total of placed parts 1137.1 g (CAD; th
 **Fit it:**
 
 - T-077 p8 (D-226): the spar goes in after the cage dock (B1): it passes the right fin bulkheads, the right centre bulkhead, the right strut clamp, the centre-node sleeve (12.3 mm bore: slip fit, NO epoxy in the sleeve), the left clamp and the left bulkheads. Flox the spar into the six bulkhead holes.
-- Slide the spar through the bore from the right tip until its ends are flush with both core tips (900 mm spar in a 900 mm span): the plugs, fixed in the spar on the bench, are then under the centre node, the strut clamps and the rib saddles, and the 450 mm mark is on the wing centre line.
+- Slide the spar through the bore from the right tip until its ends are flush with both core tips (950 mm spar in a 950 mm span): the plugs, fixed in the spar on the bench, are then under the centre node, the strut clamps and the rib saddles, and the 475 mm mark is on the wing centre line.
 - Bond rule from the CAD: epoxy over |y| <= 0.20 m only, so the foam shear stays at 58 kPa (FIXES2, MS +0.48). Mix epoxy, wet the bore over the centre 400 mm only, push the spar through, wipe squeeze-out.
 - Motion (CAD, checked by `a_assembly.py`): along (0, -1, 0) for 700 mm.
 
@@ -1024,9 +1028,9 @@ Mass placed by this step 56.9 g; running total of placed parts 1137.1 g (CAD; th
 
 **Checkpoint (do not go on until it passes):**
 
-- [ ] Spar axis parallel to the core leading edge within 1 mm over 900 mm (EST).
+- [ ] Spar axis parallel to the core leading edge within 1 mm over 950 mm (EST).
 - [ ] Spar ends flush with the core tips, within 1 mm (EST).
-- [ ] Wing (core + spar + 5 plugs) CAD sum: 100.1 + 49.8 + 5 x 1.2 = 155.9 g. Weigh it; a difference over 10 g means check the tape or the epoxy amount.
+- [ ] Wing (core + spar + 5 plugs) CAD sum: 105.7 + 52.5 + 5 x 1.2 = 164.2 g. Weigh it; a difference over 10 g means check the tape or the epoxy amount.
 
 **Safety:**
 
@@ -1050,7 +1054,7 @@ Film clip: `assets/animation/build/a-stage-03.mp4` (Explorer, "How it's built", 
 |---|---|---|---|---|
 | `HRN-003` x2 | Phase-lead raceway | made | R03 Amazon | 2.9 |
 
-Mass placed by this step 2.9 g; running total of placed parts 1139.9 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
+Mass placed by this step 2.9 g; running total of placed parts 1154.5 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
 
 **You need:**
 
@@ -1087,7 +1091,7 @@ Mass placed by this step 2.9 g; running total of placed parts 1139.9 g (CAD; the
 |---|---|---|---|---|
 | `HRN-004-UR` x1 | Hub conduit | made | R03 Amazon | 1.0 |
 
-Mass placed by this step 1.0 g; running total of placed parts 1140.9 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
+Mass placed by this step 1.0 g; running total of placed parts 1155.5 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
 
 **You need:**
 
@@ -1124,7 +1128,7 @@ Mass placed by this step 1.0 g; running total of placed parts 1140.9 g (CAD; the
 |---|---|---|---|---|
 | `HRN-004-UL` x1 | Hub conduit | made | R03 Amazon | 0.7 |
 
-Mass placed by this step 0.7 g; running total of placed parts 1141.6 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
+Mass placed by this step 0.7 g; running total of placed parts 1156.2 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
 
 **Tools:** printer (PETG), caliper.
 
@@ -1153,7 +1157,7 @@ Mass placed by this step 0.7 g; running total of placed parts 1141.6 g (CAD; the
 |---|---|---|---|---|
 | `HRN-004-LR` x1 | Hub conduit | made | R03 Amazon | 0.9 |
 
-Mass placed by this step 0.9 g; running total of placed parts 1142.5 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
+Mass placed by this step 0.9 g; running total of placed parts 1157.1 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
 
 **Tools:** printer (PETG), caliper.
 
@@ -1182,7 +1186,7 @@ Mass placed by this step 0.9 g; running total of placed parts 1142.5 g (CAD; the
 |---|---|---|---|---|
 | `HRN-004-LL` x1 | Hub conduit | made | R03 Amazon | 1.2 |
 
-Mass placed by this step 1.2 g; running total of placed parts 1143.8 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
+Mass placed by this step 1.2 g; running total of placed parts 1158.3 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
 
 **Tools:** printer (PETG), caliper.
 
@@ -1233,7 +1237,7 @@ Mass placed by this step 1.2 g; running total of placed parts 1143.8 g (CAD; the
 |---|---|---|---|---|
 | `CGE-008` x1 | Pack tray R1 | made | R03 Amazon | 13.3 |
 
-Mass placed by this step 13.3 g; running total of placed parts 1157.1 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
+Mass placed by this step 13.3 g; running total of placed parts 1171.6 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
 
 **You need:**
 
@@ -1271,7 +1275,7 @@ Mass placed by this step 13.3 g; running total of placed parts 1157.1 g (CAD; th
 | `WNG-009` x2 | Hinge damper stator | made | R03 Amazon, R12 Amazon | 4.0 |
 | `WNG-010` x2 | Hinge damper rotor | made | R03 Amazon | 0.9 |
 
-Mass placed by this step 4.9 g; running total of placed parts 1162.0 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
+Mass placed by this step 4.9 g; running total of placed parts 1176.6 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
 
 **You need:**
 
@@ -1320,7 +1324,7 @@ Film clip: `assets/animation/build/a-stage-04.mp4` (Explorer, "How it's built", 
 |---|---|---|---|---|
 | `FIN-002` x2 | Fin rib tube 25x23 | made | R15 Carbonwebshop | 52.0 |
 
-Mass placed by this step 52.0 g; running total of placed parts 1214.0 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
+Mass placed by this step 52.0 g; running total of placed parts 1228.6 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
 
 **You need:**
 
@@ -1362,7 +1366,7 @@ Mass placed by this step 52.0 g; running total of placed parts 1214.0 g (CAD; th
 |---|---|---|---|---|
 | `FIN-006` x2 | Rib fairing, upper: XPS + tape blister over the 25 mm rib and its strap, half-round R 13.9 mm about the rib axis, x 70.5..176.2 | made | R01 Local | 1.2 |
 
-Mass placed by this step 1.2 g; running total of placed parts 1215.2 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
+Mass placed by this step 1.2 g; running total of placed parts 1229.8 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
 
 **You need:**
 
@@ -1399,7 +1403,7 @@ Mass placed by this step 1.2 g; running total of placed parts 1215.2 g (CAD; the
 |---|---|---|---|---|
 | `FIN-010` x2 | Rib fairing, lower: XPS + tape blister under the 25 mm rib | made | R01 Local | 0.8 |
 
-Mass placed by this step 0.8 g; running total of placed parts 1216.0 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
+Mass placed by this step 0.8 g; running total of placed parts 1230.6 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
 
 **You need:**
 
@@ -1441,7 +1445,7 @@ Film clip: `assets/animation/build/a-stage-05.mp4` (Explorer, "How it's built", 
 | `WNG-006-R` x1 | Elevon right | made | R01 Local, T3 Wicks, T4 USComposites | 12.4 |
 | `WNG-007-R` x1 | Elevon balance | made | R11 Local | 10.5 |
 
-Mass placed by this step 22.9 g; running total of placed parts 1238.9 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
+Mass placed by this step 22.9 g; running total of placed parts 1253.5 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
 
 **You need:**
 
@@ -1488,7 +1492,7 @@ Mass placed by this step 22.9 g; running total of placed parts 1238.9 g (CAD; th
 | `WNG-006-L` x1 | Elevon left | made | R01 Local, T3 Wicks, T4 USComposites | 12.4 |
 | `WNG-007-L` x1 | Elevon balance | made | R11 Local | 10.5 |
 
-Mass placed by this step 22.9 g; running total of placed parts 1261.8 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
+Mass placed by this step 22.9 g; running total of placed parts 1276.4 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
 
 **Tools:** as C2.
 
@@ -1513,7 +1517,7 @@ Mass placed by this step 22.9 g; running total of placed parts 1261.8 g (CAD; th
 |---|---|---|---|---|
 | `WNG-008` x2 | Lens cap + stop bosses: wall 0.6 mm, >= 0.5 mm clearance to the lead at the +-21 deg stop | made | R03 Amazon | 7.4 |
 
-Mass placed by this step 7.4 g; running total of placed parts 1269.2 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
+Mass placed by this step 7.4 g; running total of placed parts 1283.8 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
 
 **You need:**
 
@@ -1550,7 +1554,7 @@ Mass placed by this step 7.4 g; running total of placed parts 1269.2 g (CAD; the
 |---|---|---|---|---|
 | `WNG-008` x2 | Lens cap + stop bosses: wall 0.6 mm, >= 0.5 mm clearance to the lead at the +-21 deg stop | made | R03 Amazon | 7.4 |
 
-Mass placed by this step 7.4 g; running total of placed parts 1276.6 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
+Mass placed by this step 7.4 g; running total of placed parts 1291.2 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
 
 **You need:**
 
@@ -1591,7 +1595,7 @@ Film clip: `assets/animation/build/a-stage-06.mp4` (Explorer, "How it's built", 
 |---|---|---|---|---|
 | `FIN-004-R` x1 | Fin fairing 3 mm XPS + tape | made | R01 Local | 9.0 |
 
-Mass placed by this step 9.0 g; running total of placed parts 1285.7 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
+Mass placed by this step 9.0 g; running total of placed parts 1300.2 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
 
 **You need:**
 
@@ -1628,7 +1632,7 @@ Mass placed by this step 9.0 g; running total of placed parts 1285.7 g (CAD; the
 |---|---|---|---|---|
 | `FIN-004-L` x1 | Fin fairing 3 mm XPS + tape | made | R01 Local | 9.0 |
 
-Mass placed by this step 9.0 g; running total of placed parts 1294.7 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
+Mass placed by this step 9.0 g; running total of placed parts 1309.3 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
 
 **Tools:** as C3.
 
@@ -1661,7 +1665,7 @@ Mass placed by this step 9.0 g; running total of placed parts 1294.7 g (CAD; the
 |---|---|---|---|---|
 | `FIN-003` x2 | Fin root fitting: machined 6061-T6, ring OD 18.2 / bore 16.2 x 38 mm on the fin tube, plug OD 22.8 / ID 20.8 x 31 mm bonded inside the 25x23 rib end, end plate 2.0 mm x 24.6 mm diameter notched by the fin tube | made | T11 Zoro | 24.1 |
 
-Mass placed by this step 24.1 g; running total of placed parts 1318.8 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
+Mass placed by this step 24.1 g; running total of placed parts 1333.3 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
 
 **You need:**
 
@@ -1700,7 +1704,7 @@ Mass placed by this step 24.1 g; running total of placed parts 1318.8 g (CAD; th
 |---|---|---|---|---|
 | `FIN-001` x2 | Fin tube 16x14 x 0.3874 m | made | R02 RMRC | 58.4 |
 
-Mass placed by this step 58.4 g; running total of placed parts 1377.2 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
+Mass placed by this step 58.4 g; running total of placed parts 1391.8 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
 
 **You need:**
 
@@ -1746,7 +1750,7 @@ Film clip: `assets/animation/build/a-stage-07.mp4` (Explorer, "How it's built", 
 |---|---|---|---|---|
 | `GER-001` x2 | Foot shoe | made |  | 8.6 |
 
-Mass placed by this step 8.6 g; running total of placed parts 1385.8 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
+Mass placed by this step 8.6 g; running total of placed parts 1400.3 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
 
 **You need:**
 
@@ -1783,7 +1787,7 @@ Mass placed by this step 8.6 g; running total of placed parts 1385.8 g (CAD; the
 |---|---|---|---|---|
 | `GER-001` x2 | Foot shoe | made |  | 8.6 |
 
-Mass placed by this step 8.6 g; running total of placed parts 1394.4 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
+Mass placed by this step 8.6 g; running total of placed parts 1408.9 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
 
 **Tools:** epoxy.
 
@@ -1816,7 +1820,7 @@ Mass placed by this step 8.6 g; running total of placed parts 1394.4 g (CAD; the
 |---|---|---|---|---|
 | `GER-002` x4 | Foot pad EVA/PE 12x15x33 | made | T7 Amazon, T8 Amazon | 3.1 |
 
-Mass placed by this step 3.1 g; running total of placed parts 1397.5 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
+Mass placed by this step 3.1 g; running total of placed parts 1412.0 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
 
 **You need:**
 
@@ -1857,7 +1861,7 @@ Film clip: `assets/animation/build/a-stage-08.mp4` (Explorer, "How it's built", 
 |---|---|---|---|---|
 | `MEC-001` x2 | Servo EMAX ES3054HV | bought | M01 RMRC | 41.0 |
 
-Mass placed by this step 41.0 g; running total of placed parts 1438.5 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
+Mass placed by this step 41.0 g; running total of placed parts 1453.0 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
 
 **You need:**
 
@@ -1918,7 +1922,7 @@ Mass placed by this step 41.0 g; running total of placed parts 1438.5 g (CAD; th
 |---|---|---|---|---|
 | `MEC-002` x2 | Servo arm | bought | M01 RMRC | 2.0 |
 
-Mass placed by this step 2.0 g; running total of placed parts 1440.5 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
+Mass placed by this step 2.0 g; running total of placed parts 1455.0 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
 
 **Tools:** servo tester, 1.90 mm metric drill, calipers.
 
@@ -1954,7 +1958,7 @@ Mass placed by this step 2.0 g; running total of placed parts 1440.5 g (CAD; the
 | `MEC-004` x2 | Control horn core + 2.0 mm rib through a slot in the elevon, 2.5-55 mm aft of the hinge | made | R03 Amazon | 1.5 |
 | `MEC-009` x2 | Horn CF cheeks x2: two 0.5 mm CF plates | made | T2 Amazon, T4 USComposites | 0.6 |
 
-Mass placed by this step 2.0 g; running total of placed parts 1442.5 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
+Mass placed by this step 2.0 g; running total of placed parts 1457.1 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
 
 **You need:**
 
@@ -1993,7 +1997,7 @@ Mass placed by this step 2.0 g; running total of placed parts 1442.5 g (CAD; the
 |---|---|---|---|---|
 | `MEC-003` x2 | Pushrod DuBro 2-56 rod 1.83 mm with Z-bend and spring-steel Kwik-Link clevis | bought | M02 RMRC | 3.9 |
 
-Mass placed by this step 3.9 g; running total of placed parts 1446.4 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
+Mass placed by this step 3.9 g; running total of placed parts 1460.9 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
 
 **You need:**
 
@@ -2032,7 +2036,7 @@ Mass placed by this step 3.9 g; running total of placed parts 1446.4 g (CAD; the
 | `MEC-008` x2 | Z-bend keeper over the Z-bend, clamped under the arm screw | made | R03 Amazon | 0.1 |
 | `HWC-002` x2 | Servo arm screw M2 x 8 pan | bought | R05 Amazon | 0.6 |
 
-Mass placed by this step 0.8 g; running total of placed parts 1447.2 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
+Mass placed by this step 0.8 g; running total of placed parts 1461.7 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
 
 **You need:**
 
@@ -2071,7 +2075,7 @@ Mass placed by this step 0.8 g; running total of placed parts 1447.2 g (CAD; the
 |---|---|---|---|---|
 | `MEC-005-R` x1 | Clevis pin of the Kwik-Link, drawn 1.0 x 4.4 mm EST | bought | M02 RMRC | 0.0 |
 
-Mass placed by this step 0.0 g; running total of placed parts 1447.2 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
+Mass placed by this step 0.0 g; running total of placed parts 1461.8 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
 
 **Tools:** tweezers, small pliers.
 
@@ -2100,7 +2104,7 @@ Mass placed by this step 0.0 g; running total of placed parts 1447.2 g (CAD; the
 |---|---|---|---|---|
 | `MEC-005-L` x1 | Clevis pin of the Kwik-Link, drawn 1.0 x 4.4 mm EST | bought | M02 RMRC | 0.0 |
 
-Mass placed by this step 0.0 g; running total of placed parts 1447.2 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
+Mass placed by this step 0.0 g; running total of placed parts 1461.8 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
 
 **Tools:** tweezers, servo tester.
 
@@ -2137,7 +2141,7 @@ Film clip: `assets/animation/build/a-stage-09.mp4` (Explorer, "How it's built", 
 |---|---|---|---|---|
 | `AVN-006` x1 | Pitot-static probe | bought | V05 RMRC | 5.0 |
 
-Mass placed by this step 5.0 g; running total of placed parts 1452.2 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
+Mass placed by this step 5.0 g; running total of placed parts 1466.8 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
 
 **You need:**
 
@@ -2176,7 +2180,7 @@ Mass placed by this step 5.0 g; running total of placed parts 1452.2 g (CAD; the
 |---|---|---|---|---|
 | `AVN-010` x1 | R2 mounting bosses | made | R03 Amazon | 1.3 |
 
-Mass placed by this step 1.3 g; running total of placed parts 1453.5 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
+Mass placed by this step 1.3 g; running total of placed parts 1468.1 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
 
 **You need:**
 
@@ -2213,7 +2217,7 @@ Mass placed by this step 1.3 g; running total of placed parts 1453.5 g (CAD; the
 |---|---|---|---|---|
 | `PRP-003` x1 | ESC SpeedyBee BLS 35A Mini V2 4-in-1 with leads | bought | P04 RMRC | 20.0 |
 
-Mass placed by this step 20.0 g; running total of placed parts 1473.5 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
+Mass placed by this step 20.0 g; running total of placed parts 1488.1 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
 
 **You need:**
 
@@ -2247,7 +2251,7 @@ Mass placed by this step 20.0 g; running total of placed parts 1473.5 g (CAD; th
 | `AVN-012` x1 | M2 spacers x4 | bought | S1 Zoro | 0.1 |
 | `AVN-002` x1 | Flight controller Holybro Kakute H743-Wing, 45 x 30 x 13.5 mm | bought | V03 RMRC | 28.0 |
 
-Mass placed by this step 32.1 g; running total of placed parts 1505.6 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
+Mass placed by this step 32.1 g; running total of placed parts 1520.2 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
 
 **You need:**
 
@@ -2296,7 +2300,7 @@ Mass placed by this step 32.1 g; running total of placed parts 1505.6 g (CAD; th
 | `AVN-003` x1 | Receiver RP3 V2 ELRS | bought | V02 RMRC | 4.6 |
 | `AVN-004` x1 | GPS TBS M10Q + compass | bought | V04 RMRC | 13.5 |
 
-Mass placed by this step 18.1 g; running total of placed parts 1523.7 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
+Mass placed by this step 18.1 g; running total of placed parts 1538.3 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
 
 **You need:**
 
@@ -2325,7 +2329,7 @@ Mass placed by this step 18.1 g; running total of placed parts 1523.7 g (CAD; th
 |---|---|---|---|---|
 | `AVN-005` x1 | Airspeed sensor MS4525 board | bought | V05 RMRC | 3.0 |
 
-Mass placed by this step 3.0 g; running total of placed parts 1526.7 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
+Mass placed by this step 3.0 g; running total of placed parts 1541.3 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
 
 **You need:**
 
@@ -2352,7 +2356,7 @@ Mass placed by this step 3.0 g; running total of placed parts 1526.7 g (CAD; the
 |---|---|---|---|---|
 | `HWC-001` x1 | FC mounting screws: 4 x M2 pan screw | bought | R05 Amazon | 1.1 |
 
-Mass placed by this step 1.1 g; running total of placed parts 1527.8 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
+Mass placed by this step 1.1 g; running total of placed parts 1542.3 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
 
 **Tools:** small screwdriver, tweezers (hold the nuts).
 
@@ -2383,7 +2387,7 @@ Mass placed by this step 1.1 g; running total of placed parts 1527.8 g (CAD; the
 | `AVN-009-T` x1 | Pitot line, total pressure: silicone tubing 2 / 4 mm | bought | V05 RMRC | 0.4 |
 | `AVN-009-S` x1 | Pitot line, static pressure: silicone tubing 2 / 4 mm | bought | V05 RMRC | 0.4 |
 
-Mass placed by this step 0.8 g; running total of placed parts 1528.6 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
+Mass placed by this step 0.8 g; running total of placed parts 1543.1 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
 
 **You need:**
 
@@ -2472,7 +2476,7 @@ Film clip: `assets/animation/build/a-stage-10.mp4` (Explorer, "How it's built", 
 |---|---|---|---|---|
 | `PWR-003` x1 | Anti-slip pad 100 x 30 x 1.0 mm silicone rubber sheet on the tray floor | bought | W09 Amazon | 3.5 |
 
-Mass placed by this step 3.5 g; running total of placed parts 1532.1 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
+Mass placed by this step 3.5 g; running total of placed parts 1546.6 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
 
 **You need:**
 
@@ -2533,7 +2537,7 @@ Mass placed by this step 3.5 g; running total of placed parts 1532.1 g (CAD; the
 |---|---|---|---|---|
 | `PWR-001` x1 | Pack RDQ Series 2800 mAh 4S 100C, XT60 as sold re-terminated to an XT90 male | bought | W01 RDQ | 273.4 |
 
-Mass placed by this step 273.4 g; running total of placed parts 1805.5 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
+Mass placed by this step 273.4 g; running total of placed parts 1820.0 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
 
 **You need:**
 
@@ -2568,7 +2572,7 @@ Mass placed by this step 273.4 g; running total of placed parts 1805.5 g (CAD; t
 |---|---|---|---|---|
 | `HRN-002` x1 | XT90 female + 12 AWG tail | bought | W05 RMRC | 4.5 |
 
-Mass placed by this step 4.5 g; running total of placed parts 1810.0 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
+Mass placed by this step 4.5 g; running total of placed parts 1824.5 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
 
 **You need:**
 
@@ -2621,7 +2625,7 @@ Mass placed by this step 4.5 g; running total of placed parts 1810.0 g (CAD; the
 |---|---|---|---|---|
 | `PWR-002` x1 | Pack straps x2: 20 mm webbing with buckle, each about 266 mm | bought | W08 RMRC | 9.7 |
 
-Mass placed by this step 9.7 g; running total of placed parts 1819.7 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
+Mass placed by this step 9.7 g; running total of placed parts 1834.2 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
 
 **Tools:** two pack straps (W08), hands only.
 
@@ -2698,7 +2702,7 @@ Mass placed by this step 9.7 g; running total of placed parts 1819.7 g (CAD; the
 |---|---|---|---|---|
 | `AVN-008` x1 | Bay cover | made | R03 Amazon | 14.6 |
 
-Mass placed by this step 14.6 g; running total of placed parts 1834.3 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
+Mass placed by this step 14.6 g; running total of placed parts 1848.8 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
 
 **You need:**
 
@@ -2728,7 +2732,7 @@ Mass placed by this step 14.6 g; running total of placed parts 1834.3 g (CAD; th
 
 ## 14. After the last step
 
-1. **Weigh-in.** Weigh the aircraft with the pack. Mass is not a gate (AM-103, D-273; the 1.47 kg gate of D-190 is retired): the aircraft must weigh **at most 1.971 kg**, the largest mass that keeps the +-5 % transition window (CL-A-WINDOW-MASS, EST); the CAD basic mass is 1702.4 g (placed parts 1587.4 g plus the harness lump 18.4 g and the hardware lump 26.1 g) and the prediction including growth is 1.949 kg EST (CL-A-MASS-PRED, T-135: solid motor cups; was 1.934 kg at D-272). Above 1.971 kg, stop: re-run the physics checks at the as-weighed mass before any flight (`MASS-GATE.md` s6).
+1. **Weigh-in.** Weigh the aircraft with the pack. Mass is not a gate (AM-103, D-273; the 1.47 kg gate of D-190 is retired): the aircraft must weigh **at most 1.971 kg**, the largest mass that keeps the +-5 % transition window (CL-A-WINDOW-MASS, EST); the CAD basic mass is 1714.2 g (placed parts 1599.3 g plus the harness lump 18.4 g and the hardware lump 26.1 g) and the prediction including growth is 1.949 kg EST (CL-A-MASS-PRED, T-135: solid motor cups; was 1.934 kg at D-272). Above 1.971 kg, stop: re-run the physics checks at the as-weighed mass before any flight (`MASS-GATE.md` s6).
 2. **CG.** Balance the aircraft on a knife edge in the cruise attitude: the band is **19-31.35 mm aft of the wing leading edge**, hard aft limit 31.75 mm, lateral within 5 mm (`params-A.json`, A-P4, D-265). **Flying position (D-267, T-109; D-272): the pack at the aft end of the tray, 29 mm aft of nominal**, which moves the CG about 4.0 mm aft (270 g pack in a 1.949 kg aircraft; predicted flying CG 26.87 mm, CL-A-CG-TRIM-AFT, T-135 solid cups; was 27.76 mm at D-272, EST): this cuts the elevon cruise trim. The tray allows 0 mm forward (D-272 moved the nominal pack 8 mm forward, CHANGE-LOG D-272; `TRIM_FWD`) to 29 mm aft (`common.py` `TRIM`); **with the pack at the aft stop the CG must be at or aft of about 26 mm** (EST forward flying limit, A-P4, audit 2026-12-04 M1: forward of it the elevon pitch use passes 0.60 and the landing stroke fails); if the measured CG at the aft end is forward of 26 mm or outside the band, record it and stop (fin-tube ballast per the D-267 plan, after a re-check). Then load `A.param` (cruise 18 m/s, roll-rate cap 45 deg/s; flight settings in `TEST-PLAN-O4B.md`).
 3. **Controls.** Each elevon +-20 deg (servo limit), stops at +-21 deg; both surfaces move the right way for the stick (EST: check with the TX, props off).
 4. **Power-up, props OFF.** First power-up with the props removed. Check each motor direction: UR and LL clockwise, UL and LR counter-clockwise, seen from the thrust side (BOM P02, MR and MRP); if one is wrong swap two phase leads (EST). Then fit the props, props-on tests only on the thrust stand (`bench_analysis.py`, `SCHEDULE-A.md` B3).
@@ -2753,7 +2757,7 @@ Mass placed by this step 14.6 g; running total of placed parts 1834.3 g (CAD; th
 
 The steps total **57.2 h** hands-on (`EST`; machine time for printing and the 24 h cures are not counted). `SCHEDULE-A.md` plans 53 h of build (range 41-66 h), including 10 h of checks and a 2 h range check (`EST`, K09-L 82 h x 0.65). This guide steps 57.2 h plus those 12 h is 69.2 h, inside that range.
 
-**Mass check at the end:** the CAD basic mass is 1702.37 g (`a_model.py`); the pack is 270 g of that.
+**Mass check at the end:** the CAD basic mass is 1714.24 g (`a_model.py`); the pack is 270 g of that.
 
 ### Open items (not in the repo, or in conflict)
 
