@@ -1,49 +1,76 @@
-# T-147 hangar re-import at acdfe8a1 (D-280), LOCAL ONLY (2026-12-06): BLOCKED, nothing committed
+# T-147 hangar re-import at 48c039a0 (D-280), LOCAL ONLY (2026-12-06)
 
-Result: STOPPED at `plane claim import-dbf` (exit 2). The design import itself succeeded, but the claims import was rejected by the hangar schema, so the claim set could not be refreshed and the re-import is not usable as is. dbf-hangar branch `design/concept-a-reborn/reimport-d280` (from origin/main a2299d3) was reset to clean: no commits, `git status` empty. Nothing pushed, no PR, no network write (only `git fetch origin`). Importer, core/ and DBF-Combined CAD untouched. Old branch `reimport-d274` untouched.
+Result: DONE locally with 10 new hangar-side claim FAILs left visible on purpose. Two commits on `design/concept-a-reborn/reimport-d280` (from origin/main a2299d3). Nothing pushed, no PR, no network write (only `git fetch origin`). Importer and core/ untouched; `plane baseline update` NOT run, baseline.json NOT committed (conductor decision). Branch `reimport-d274` untouched.
+First attempt (at acdfe8a1) failed at `claim import-dbf` (CALC-A-MOTOR-I string outputs); fixed in DBF-Combined 48c039a0 (numeric outputs).
 
 ## Commands (dbf-hangar, `plane` = `.venv/Scripts/plane.exe`)
 | Command | Exit |
 |---|---|
-| `git status` clean; `git fetch origin`; `git switch -c design/concept-a-reborn/reimport-d280 origin/main` (a2299d3) | 0 |
-| `plane import dbf --dbf-root <DBF-Combined> --concept A --id concept-a-reborn` (5 m 27 s) | 0 |
-| `plane design validate designs/concept-a-reborn` | 1: T0.schema `bom/items/24/qty: 0 is less than the minimum of 1` (same r09 deviation as 2026-12-05) |
-| `plane design set ... "bom.items[r09]" --kind remove --why ...` | 0 |
-| `plane claim import-dbf <DBF-Combined> A designs/concept-a-reborn` | 2 (BLOCKER, below) |
+| `git switch -c design/concept-a-reborn/reimport-d280 origin/main` | 0 |
+| `plane import dbf --dbf-root <DBF-Combined> --concept A --id concept-a-reborn` (5 m 13 s; no mesh error on WNG-015-R / -L / WNG-016) | 0 |
+| `plane design set ... "bom.items[r09]" --kind remove --why ...` (zero-qty line, same deviation as 2026-12-05) | 0 |
+| `plane claim import-dbf <DBF-Combined> A designs/concept-a-reborn` (115 claims, 209 parameters, 519 nodes) | 0 |
 | `plane design set` max_thrust_n 11.7 on prp-001-ll/lr/ul/ur; `plane design set description` (D-280 text) | 0, 0 |
-| `plane design validate` (with the stale claims.yaml) | 1, not meaningful |
-| `plane claim check` (with the stale claims.yaml) | 1, not meaningful |
-Baseline update and the three commits were NOT done. The working tree was then reset (`git checkout -- .`, `git clean -fd designs/concept-a-reborn`).
+| `plane design validate designs/concept-a-reborn` | 1: 14 FAIL, 199 WARN, 811 PASS |
+| `plane claim check designs/concept-a-reborn` | 1: 10 FAIL (all TypeError), 3 SKIP |
+| `plane baseline check designs/concept-a-reborn` (baseline.json is main's, not refreshed) | 1 (below) |
 
-## Blocker (exact)
-`plane: nodes/341: {'id': 'CALC-A-MOTOR-I', 'type': 'calculation', 'title': 'motor current capped', 'function': 'motor_current_capped', ... 'outputs': {'i_a': 18.658148032042327, 'rpm': 11523.692087035102, 'v_at_max_i': 'static', 'v_at_max_rpm': 'static'}, ... 'imported_from': {'script': 'redesign/qp/A/proofs/claims_a1_flight.py'}, 'defined_in': 'claims.a1_flight.json'} is not valid under any of the given schemas`
+## The 10 new claim FAILs (hangar recompute, not design failures)
+Each reads `calculation <node> raised TypeError: <fn>() got an unexpected keyword argument 'v_limit'`:
+| Claim | Node | Function |
+|---|---|---|
+| CL-A-TW-FRESH-GATE, CL-A-TW-SAG-GATE, CL-A-WINDOW-GATE | CALC-A-TW-GATE | tw_at() |
+| CL-A-TW-FRESH-PRED, CL-A-TW-SAG-PRED, CL-A-WINDOW-PRED | CALC-A-TW-PRED | tw_at() |
+| CL-A-WINDOW-MASS | CALC-A-WINDOW-MASS | window_mass() |
+| CL-A-MOTOR-I, CL-A-PROP-RPM | CALC-A-MOTOR-I | motor_current_capped() |
+| CL-A-ESC-I | CALC-A-ESC-REQ | esc_required() |
 
-Cause (read, not fixed): the D-277 voltage-scheduled spin-cap calculation node CALC-A-MOTOR-I (new since the D-275 import) emits `v_at_max_i` / `v_at_max_rpm` as the string `static`, and the hangar claims schema accepts only numeric outputs. The fix belongs in either the DBF-Combined claims source (`claims_a1_flight.py` output values) or the hangar schema / importer; both are out of scope for T-147. Note `claim import-dbf` writes nothing on failure, so claims.yaml in the hangar would remain at the D-275 state (114 claims), and a validate / claim check run against it showed mixed-era stale claims (for example CL-A-MASS-PRED 1.918 kg, CL-A-VIB-FC 187.2) that must not be quoted.
+Where core needs the new inputs: `core/hangar/calcs/concept_a.py` lines 107 (`tw_at`), 111 (`window_mass`), 118 (`motor_current_capped`), 122 (`esc_required`), plus the helpers `_tw` and `_one_motor` (line 66). The D-277 voltage-scheduled cap is in DBF-Combined `redesign/qp/A/proofs/claims_a1_flight.py`:
+- PROP pin set now adds `v_limit` (15.64 V) and `v_sag_rest` (14.92 V) next to `spin_cap`, `v_fresh`.
+- `tw_at(apc_table, kv, rm_ohm, i0_a, rp_ohm, derate, cant_deg, download, hot_sag, spin_cap, v_limit, v_fresh, v_sag_rest, g, lo, hi_frac, m)` (source line 168); `window_mass(..., spin_cap, v_limit, v_fresh, v_sag_rest, g, lo, hi_frac, w)` (196); `window_mass_static` (204, new, `static=True` uses the fixed spin_cap).
+- `motor_current_capped(apc_table, kv, rm_ohm, i0_a, rp_ohm, derate, cant_deg, download, spin_cap, v_limit, v_fresh, v_sag_rest, g, m)` (233; no `duty` argument now; loops resting voltage 12.0 V to v_fresh, duty = `sched_cap(v_limit, v)` = max(CAP_FLOOR 0.90, min(1, v_limit / v)); returns i_a, rpm, v_at_max_i, v_at_max_rpm and the numeric flags static_cap_governs_i / _rpm, 48c039a0).
+- `esc_required(..., spin_cap, v_limit, v_fresh, v_sag_rest, g, m, factor)` (248).
+- `_one_motor` keeps its signature (spin_cap unused; v_fresh = resting voltage of the state); `_tw` takes `v_limit, v_fresh, v_sag_rest` and a `static` flag (153; `sched_cap` at 148).
+The hangar versions still use `(... spin_cap, v_fresh, [v_sag_rest,] g, ...)` and `motor_current_capped(..., g, m, duty)`.
 
-## Not measured (because of the stop)
-Part / mesh count, hangar mass and CG, claim count, validate FAIL / WARN counts, BOM figures and baseline results for D-280. The import ran without a mesh error (no non-manifold failure on WNG-015-R / WNG-015-L / WNG-016), but I did not keep the output to count parts. The expected 137 parts is therefore unverified.
+## Validate FAILs (14)
+Known categories (same as 2026-12-05): T1.point_mass_location x2 (hrn-001 87.1 g = 5.1%, limit 3%; total 115.0 g = 6.7%, limit 5%), T3.mass (1714 g vs MTOW 1470 g), T3.static_margin (16.4% vs 5-15%; NP x 59 mm, CG x 22 mm). Plus the 10 above. CL-A-STALL-PRED passes in the hangar now (team value 17.88 vs 18).
+
+## `plane baseline check` as it stands
+`**Result:** FAIL (concept-a-reborn)`; Known 105 (FAIL 14, SKIP 91). Unchanged 72, Regressions 33, Improvements 29. 29 rows read "no longer present" (stale entries in origin/main's baseline.json from a mixed-era state, for example CL-A-MASS-PRED 1.918, CL-A-VIB-FC 187.2, CL-A-PITCH-USE 0.71, which the current claims no longer produce; these are improvements, not new failures). The remaining regressions are the 10 TypeError claims and SKIP rows whose text changed. Baseline intentionally not refreshed.
 
 ## Before / after
-Unchanged from `docs/audits/2026-12-05-hangar-reimport.md` (hangar main plus D-275 local branch); no D-280 column exists.
+| Item | Previous import (392e0638, D-275, local branch reimport-d274) | This import (48c039a0, D-280) |
+|---|---|---|
+| Meshes | 134 | 137 |
+| Hangar mass | 1702.09 g | 1714.24 g (team EST 1.963 kg; hangar roll-up differs by its own method) |
+| CG x (mm) | 21.43 | about 22 |
+| Claims | 114 | 115 |
+| Validate | 5 FAIL, 198 WARN, 807 PASS | 14 FAIL, 199 WARN, 811 PASS |
+| Claim-check FAIL | 1 (CL-A-STALL-PRED 18.063) | 10 (TypeError, hangar calc gap) |
+| BOM (`plane bom cost`) | $1418.83, 57 lines, 19 unverified | $1418.83, 57 lines, 19 unverified |
+| Baseline | 94 known | not refreshed (main's file) |
 
 ## Deviations
-1. r09 zero-qty BOM line: same as 2026-12-05, handled with `plane design set --kind remove` (then discarded with the reset).
-2. Trailers: the previous commits carried `Co-Authored-By: Claude Fable 5.2`; the current session is Claude Sonnet 5.5, so the D-280 commits (when made) should use `Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>` plus the unchanged Tristan `Co-authored-by` line. No commits were made.
+1. r09 zero-qty BOM line removed with `plane design set --kind remove` (importer still emits qty 0).
+2. Trailer: `Co-Authored-By: Claude Sonnet 5.5` instead of Claude Fable 5.2 (current model); Tristan co-author line unchanged.
+3. Two commits, not three (no baseline commit by decision).
 
-## Not carried by the importer (applies once it works)
-STEP files, A.param, drawings (webp/PDF), build film and Explorer page links, simulation replays and sim reports (D275_sims, T-136 / T-142 / T-145D), knowledge files, audits, proofs source (only the claims through `claim import-dbf`), the ledger / requirements / decisions docs. Only design data (plane.yaml, meshes, CHANGELOG, claims, import-report, baseline) and the PROVENANCE row go into dbf-hangar. Also PR #15's hand edits (description, max_thrust_n 11.7) are lost on every import and must be re-applied.
+## Commits on `design/concept-a-reborn/reimport-d280` (author Dillon Alcouffe)
+1. ffd4296 design re-import (CHANGELOG, claims, import-report, plane.yaml, meshes)
+2. d93185f PROVENANCE.md row (source sha 48c039a0)
+`git status` clean. `git diff --stat origin/main..HEAD`: 69 files, +2420 -1473; only `designs/concept-a-reborn/` and `PROVENANCE.md` (64 mesh files changed or added).
 
-## Options to unblock (a decision for Dillon / Tristan)
-A. In DBF-Combined, change the two string outputs in `claims_a1_flight.py` (CALC-A-MOTOR-I) to numbers or omit them, regenerate the claims JSON, then redo T-147 (the import and edits take about 8 minutes).
-B. Ask Tristan to extend the hangar claims schema to allow string outputs.
-C. Leave the hangar at D-275 and report that the D-280 design is not in the hangar yet.
+## Not carried by the importer
+STEP files, A.param, drawings, build film and Explorer links, simulation replays and sim reports (D275_sims etc.), knowledge files, audits, proof sources (only claims via `claim import-dbf`), ledger / requirements / decisions docs. Only design data (plane.yaml, meshes, CHANGELOG, claims, import-report) and the PROVENANCE row go in. PR #15 hand edits are lost on each import and were re-applied by hand.
 
-## For Dillon to run (nothing to push yet)
-There is no commit to push. After the blocker is fixed, redo the steps above and then:
+## For Dillon to run (not run by me)
 ```
 cd C:/Users/dillo/Downloads/Berkeley/Fall/Capstone/dbf-hangar
+git switch design/concept-a-reborn/reimport-d280
 git push -u origin design/concept-a-reborn/reimport-d280
 gh pr create --repo davinciucberkeley-collab/dbf-hangar --base main --head design/concept-a-reborn/reimport-d280 \
-  --title "design(concept-a-reborn): re-import from DBF-Combined <sha> (D-280)" \
-  --body "Data-only re-import via plane import dbf. Touches designs/concept-a-reborn/ and the PROVENANCE row only."
+  --title "design(concept-a-reborn): re-import from DBF-Combined 48c039a0 (D-280)" \
+  --body "Data-only re-import via plane import dbf (137 parts). Touches designs/concept-a-reborn/ and the PROVENANCE row only. baseline.json is intentionally NOT refreshed: 10 claims fail in plane claim check (TypeError, unexpected keyword argument v_limit) because core/hangar/calcs/concept_a.py lacks the D-277 v_limit / v_sag_rest inputs; they stay visible until core is updated. Zero-qty BOM line r09 removed for the schema; PR #15 hand edits re-applied."
 ```
+Mention to Tristan: the importer emits qty 0 for retired BOM lines and max_thrust_n 8.81; core calcs need the D-277 inputs listed above.
