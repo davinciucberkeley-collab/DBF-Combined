@@ -1,7 +1,7 @@
 {
  "schema": "dbf-viewer/1",
  "dataset": "concept-a",
- "generated": "2026-12-06 12:39 UTC",
+ "generated": "2026-12-06 13:45 UTC",
  "sources": {
   "glb": "redesign/.refresh_work/glb",
   "interfaces": "redesign/.refresh_work/merge/interfaces.json",
@@ -7612,7 +7612,7 @@
   {
    "id": "CL-A-VIB-FC",
    "title": "Flight-controller vibration, worst of the forced-response sweep",
-   "value": 25.26,
+   "value": 25.11,
    "unit": "m/s2",
    "limit": {
     "op": "<=",
@@ -7621,7 +7621,7 @@
    },
    "status": "UNVERIFIED",
    "how": "D-274 (T-133 phase 2): FC on the drawn T-arm carrier with four inclined silicone Shore 30A pads 2.865 x 2.865 x 6.35 mm (32.5 Hz EST), INS_HNTC2 fixed notch 120 Hz / BW 40 / 30 dB and Q_A_RAT_RLL_FLTD 20 (A.param); 72 FE bound cases x nine bench-band rows (mount zeta 0.035-0.14, frequency x0.9-x1.1) x both pack stops (T133_screen.md Phase 2, T133_data/p3.json). T-135 (audit N-M6): judged over the TP-10b 7b BENCH BAND only (translations 29.3-32.5 Hz at zeta 0.035-0.14; 32.5-35.8 Hz only at zeta <= 0.07): 32 rows (p3 + T133_data/t135_d30b.json), both variants, both stops: worst 25.26 m/s2 (D30 zeta 0.07 x1.1, flying stop, 6,025 rpm; D30b worst 25.01). The p3 value 29.79 (zeta 0.14 x1.1) lies outside the bench band and is not accepted on the built mount. Was (run p3, all rows): worst 29.79, nominal row 20.66, forward stop worst 12.31. Residual risk: the governing case is family B (hub-pitch / wing-bending mode about 100 Hz) hit by 1P at the sweep start 6,025 rpm (below the lowest hover 1P 6,789 rpm; lower rpm in descent / landing not analysed); T-135 (N-M5): the T-133 spin-up figure (88.9-208 m/s2 at 1,025 rpm) was a 2P artefact (prop_a.prop clamps rpm at the 5,000 rpm row) and is withdrawn; with the corrected thrust law the 1P unbalance on the mount and a 36 Hz structural mode gives up to 231 m/s2 steady state at 1,725-2,600 rpm, so Q_M_SPIN_MIN 0.15 -> 0.23 (A.param) keeps the minimum-flight rpm at 2,842-3,217 (at most 6.6 m/s2) and armed idle at 1,236-1,406 (at most 8.0 m/s2); the band is crossed in spin-up only (information, T133_data/t135_env2.txt, T135_report.md s4). Pad modulus and damping are EST: TP-10b step 7b (mount modes 29.3-35.8 Hz, zeta <= 0.14) on the built airframe is the gate, then IMU VIBE < 30 m/s2 in the first tethered hover (T-A-TETHER-VIBE). Was T-123a: 66.34 FAIL (Sorbothane 30, 39 Hz, zeta 0.40, pack at the flying stop). History, T-089 (D-237): FAILS on the upgraded model. The governing 94.6-108.7 Hz wing-flap / cage-bounce mode (T-085) is excited at its 1P resonance 5,676-6,521 rpm, below the lowest operating rpm 6,789, so the sweep (6,000-11,415 rpm) catches its flank: 82.7-97.9 m/s2 at zeta 1 %, 157-187 at 0.5 %; inside the operating window 6,789-8,028 rpm the same runs read 19.3-32.9 m/s2 (T089_report.md s3). Spar-only model (structures_run.md s4, no mode there): 22.7-26.6. IMU VIBE < 30 m/s2 in the first tethered hover (T-A-TETHER-VIBE) and the tap test (T-A-TAP) decide. Conservative method (modes summed in absolute value, sum of axes, four rotors in worst phase, zeta a guess); limit unchanged.",
-   "margin": 0.15799999999999995,
+   "margin": 0.163,
    "parts": [
     "AVN-002",
     "AVN-010",
@@ -8114,7 +8114,7 @@
   {
    "id": "CL-A-VIB-GM-SHIFT",
    "title": "Rate-loop gain margin with the cage modes shifted +-20 %",
-   "value": 2.06,
+   "value": 2.03,
    "unit": "-",
    "limit": {
     "op": ">=",
@@ -8123,7 +8123,7 @@
    },
    "status": "UNVERIFIED",
    "how": "D-274 (T-133 phase 2): FC on the drawn T-arm carrier with four inclined silicone Shore 30A pads 2.865 x 2.865 x 6.35 mm (32.5 Hz EST), INS_HNTC2 fixed notch 120 Hz / BW 40 / 30 dB and Q_A_RAT_RLL_FLTD 20 (A.param); 72 FE bound cases x nine bench-band rows (mount zeta 0.035-0.14, frequency x0.9-x1.1) x both pack stops (T133_screen.md Phase 2, T133_data/p3.json). PASSES with every flexible mode shifted -20 % / +20 % (run p3, firmware notch Q, both pad-modulus variants): minimum 2.13 (yaw +20 %; -20 % minimum 2.16). History: T-092 (D-239) FC hard-mounted off-centre (T091_report.md). T-089 (D-237 proposed): FAILS on the rebuilt model with the modes shifted -20 % and +20 % (min 1.05, pitch +20 %); the 9-17 Hz / 21-43 Hz window of iter3_run.md belonged to the iteration-2 cage and is superseded. Tap test of the built cage (T-A-TAP) gives the real frequencies; re-tune the rate loop if the built mode is in the modelled range (T089_report.md s2).",
-   "margin": 0.030000000000000027,
+   "margin": 0.014999999999999902,
    "parts": [
     "AVN-002",
     "CGE-004",
