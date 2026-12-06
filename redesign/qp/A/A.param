@@ -58,6 +58,12 @@ MIXING_GAIN,0.65
 # AM-071 (audit M-3): 0.94. One motor saturated on a fresh pack reaches 12,285 rpm (prop_a.py with the APC 12,000 rpm row extended at constant CT / CP, EST; was hidden by the table clamp) against the APC MR limit
 #   105,000 / 9 in = 11,667 rpm (apcprop.com rpm limits, read by the AM-070 audit 2026-11-29). 0.94 holds 11,667 even with no phase-lead resistance; sag T/W and the transition window stay in limits (claims).
 Q_M_SPIN_MAX,0.94
+# D-277 (T-141, AM-117): the 0.94 above is now the STATIC FALLBACK (script not loaded or stopped before its first write). sitl/lua/spin_cap.lua writes Q_M_SPIN_MAX = clamp(15.64 V / V_rest, 0.90, 1.0) (RAM only): 0.931 on a fresh pack (model 11,433 rpm, 2.0 % under the APC 11,667 rpm suggestion), 1.0 at 15.64 V and below (sag 14.92 V: 10,895 rpm). The static 0.94 stays (11,524 rpm, +1.2 %, AM-071 margin; no voltage estimator in its path); CL-A-PROP-RPM is judged at the worst of script and fallback.
+#   IF THE SCRIPT IS NOT RUNNING (GCS text "spin_cap.lua loaded" / "spin_cap V .. cap .." absent) the thrust-window numbers of the schedule do NOT apply; the static-cap window does (CL-A-WINDOW-MASS-STATIC, 1.971 kg nominal vs predicted 1.949 kg, +1.1 %). Pre-flight go/no-go: script loaded. Bad battery reading while armed: the script HOLDS the last cap.
+#   Parameters added for the script (copy the file to the SD card APM/scripts/): SCR_ENABLE 1, SCR_HEAP_SIZE 100000 (Kakute H743 has the RAM; check the free heap at the first boot, TP-2), SCR_VM_I_COUNT 10000 (ArduPilot default, explicit).
+SCR_ENABLE,1
+SCR_HEAP_SIZE,100000
+SCR_VM_I_COUNT,10000
 # A: pack limit. sizing_a.py peak pack current 41 A (4 x 10.3 A table at 100 %); no limiter needed below that - EST
 Q_M_BAT_CURR_MAX,72
 Q_M_BAT_IDX,0

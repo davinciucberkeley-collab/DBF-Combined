@@ -80,7 +80,7 @@ def rot(axis, a):
     return np.eye(3)+math.sin(a)*K+(1-math.cos(a))*K@K
 
 
-def simulate(m=M_GATE, Fp=45.0, s_y=0.0015, s_max=0.020, v_sink=1.2, th_n=0.0, th_w=0.0, drift=0.0, drift_dir=0.0, lam=0.667,
+def simulate(m=M_GATE, Fp=45.0, s_y=0.0015, s_max=0.022, v_sink=1.2, th_n=0.0, th_w=0.0, drift=0.0, drift_dir=0.0, lam=0.667,
              mu=MU, dt=1e-4, T=1.5, y_foot=None, z_foot=None, x_foot=None, zeta=0.05, k_stop=5e5, cgdx=0.0, cg_override=None, trace=False, hist=None):
     g_ = geom(); y_foot = g_['y_foot'] if y_foot is None else y_foot; z_foot = g_['z_foot'] if z_foot is None else z_foot; x_foot = g_['x_foot'] if x_foot is None else x_foot
     mm, cg, I = mass_props(m)
@@ -165,7 +165,7 @@ def write_trace(path, name, Fp, kw, r, hist, dt=1e-4, rate_hz=200.0, extra=None)
                   pads="order = landing_a feet: (sy,sz) = (+1,+1), (+1,-1), (-1,+1), (-1,-1); y = sy*y_foot (+y right wing fin), z_body = sz*z_foot",
                   crush_mm="penetration depth d of the pad (elastic + plastic); capped only by the stop spring beyond s_max", set_mm="permanent (plastic) set of each pad",
                   load_factor_g="sum of pad normal forces / (m g): same definition as n_peak (rotor lift excluded)", rotor_lift_frac="lam ramp: 0.667 until 0.3 s, to 0 at 0.6 s (C1 convention)",
-                  limits=dict(stroke_mm=20.0, tilt_deg=3.0, load_factor_g=12.0)),
+                  limits=dict(stroke_mm=22.0, tilt_deg=3.0, load_factor_g=12.0)),
         peaks=dict(stroke_mm=float(r["dmax_mm"].max()), n_g=float(r["n_peak"]), tilt_end_deg=float(r["tilt_end"]), Fmax_N=float(r["F"].max()), side_N=float(r["side"].max()),
                    rib_rf=float(r["rib_rf"]), drift_end_mm=float(r["drift_end"]*1e3), set_mm_max=float(r["sp_mm"].max()),
                    stroke_mm_fullrate=float(alld.max()*1e3), Fmax_N_fullrate=float(allf.max()), n_g_fullrate=float(nn.max())),
@@ -178,7 +178,7 @@ def write_trace(path, name, Fp, kw, r, hist, dt=1e-4, rate_hz=200.0, extra=None)
 
 
 def static():
-    """Static tip-over.  CAD geometry: ground plane x 0.3375 (electrical.py X_GROUND), CG from cad_mass.json (x, y, z).  narrow axis = tip about a pad in body z
+    """Static tip-over.  CAD geometry: ground plane x 0.3405 (electrical.py X_GROUND, D-277 33 mm pad; was 0.3375), CG from cad_mass.json (x, y, z).  narrow axis = tip about a pad in body z
     (lean about body y); wide axis = tip about the fin in y.  'edge' = outer pad edge (z 0.183), 'ctr' = pad centre (z 0.177); +z / -z = tipping toward the
     side the CG is offset to / away from it."""
     m, cg, I = mass_props(); g_ = geom()
@@ -201,7 +201,7 @@ if __name__ == "__main__":
     print(static())
     sweep = sys.argv[1:] and [float(x) for x in sys.argv[1:]] or [45.0]
     for Fp in sweep:
-        print(f"\n### plateau {Fp} N per foot, usable stroke 20 mm")
+        print(f"\n### plateau {Fp} N per foot, usable stroke 22 mm (D-277: 33 mm pad)")
         cases = [("hard level", dict(v_sink=1.2)), ("hard 10 narrow", dict(v_sink=1.2, th_n=10)), ("hard 10 narrow neg", dict(v_sink=1.2, th_n=-10)),
                  ("hard 10 wide", dict(v_sink=1.2, th_w=10)), ("hard 7/7 combo", dict(v_sink=1.2, th_n=7, th_w=7)),
                  ("hard 10 narrow + drift .5", dict(v_sink=1.2, th_n=10, drift=0.5, drift_dir=0.0)),

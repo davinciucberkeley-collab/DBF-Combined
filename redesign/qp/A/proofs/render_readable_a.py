@@ -115,6 +115,8 @@ def input_row(arg, ref, calc, sym):
             flags.append("ESTIMATE / UNVERIFIED: not yet measured or confirmed")
         meaning = sym.get(arg) or ""
         note = node.get("note", "")
+        if note.lstrip().startswith("STALE since"):
+            flags.append("STALE: re-run pending (value from an earlier design state; see the note)")
     elif node.get("type") == "assumption":
         kind, meaning, note = "assumption", sym.get(arg) or node.get("title", ""), node.get("basis", "")
         flags.append("ASSUMPTION" + (": unverified estimate" if node.get("status") == "UNVERIFIED" else ""))

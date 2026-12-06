@@ -399,7 +399,7 @@ OPEN_ITEMS = [
     '**Hub socket coupon pull test:** still open (ARMS s5, s7): do not fly before it is run.',
     '**Epoxy brand and pot life:** BOM R05 epoxy is `EST` (bought locally). Cure times are K09-L practice, read the label.',
     '**Servo centre pulse, screw torques, shrink-tube sizes, solder temperature:** not in the repo; `EST` or "per vendor sheet".',
-    '**EVA/PE foot-pad foam:** no BOM line (R03 text names "foot pads"); the pad size is the CAD 12 x 15 x 30 mm.',
+    '**EVA/PE foot-pad foam:** no BOM line (R03 text names "foot pads"); the pad size is the CAD 12 x 15 x 33 mm (D-277; was 30 mm).',
     '**Flight card for concept A:** not written (the K09-L card is `team/H3/FLIGHT-CARD.md`).',
 ]
 

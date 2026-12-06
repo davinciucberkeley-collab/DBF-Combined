@@ -555,7 +555,7 @@ step(id='C7', title='Upper shoes',
      need=['Onyx on the Jacobs Markforged X7 (T-077 p8). Print file: GER-001-UR/UL/LR/LL.stl x 4 (qp/A/drawings/out/stl/)'],
      make=['Print GER-001 UR/UL/LR/LL: Onyx, 4.3 g each (CAD voxel x print basis); ring 12 mm tall on the tube, plate 5.5 x 21 x 15 mm facing aft for the pad (CAD).'],
      fit=['Slide the upper shoes on the upper tube ends (30 mm, from above), plate aft; epoxy.'],
-     checks=['The four shoe plates are in one plane, 337.5 mm aft of the wing leading edge (CAD ground plane).'],
+     checks=['The four shoe plates are in one plane, 337.5 mm aft of the wing leading edge, 340.5 mm with the 33 mm pads fitted (CAD ground plane, D-277).'],
      fab=dict(kind='print', pid='GER-001-UR', orient='shoe ring axis up (EST)', text='PRINT  Onyx (Markforged X7, Jacobs)  GER-001-UR/UL/LR/LL.stl x 4 (qp/A/drawings/out/stl/; T-077 p8 recovery)'),
      callouts=[('GER-001-UR', 'Shoe: Onyx 4.3 g')])
 
@@ -568,15 +568,15 @@ step(id='C8', title='Lower shoes',
      callouts=[('GER-001-LR', 'Lower shoe')])
 
 step(id='C9', title='Foot pads',
-     line='Cut four EVA/PE pads 12 x 15 x 30 mm; slide each on from aft onto its shoe plate and press on.',
+     line='Cut four EVA/PE pads 12 x 15 x 33 mm (D-277: was 30 mm); slide each on from aft onto its shoe plate and press on.',
      tools='knife, double-sided tape (CAD: pad PSA)',
-     check='Pad 12 x 15 x 30 mm, flat; weigh: CAD 0.7 g each',
+     check='Pad 12 x 15 x 33 mm, flat; weigh: CAD 0.77 g each',
      min=20, cure='24 h cure (EST)',
      need=['EVA/PE foam, 12 x 15 mm section (BOM R03 line text names "foot pads"; no separate foam line: `-`)'],
-     make=['Cut 4 pads 12 x 15 mm, 30 mm long (CAD `GER-002`), flat ends.'],
-     fit=['Slide each pad on from aft (30 mm travel) onto the shoe plate and press it on: the CAD pad is stuck with its own pressure-sensitive adhesive (edge E-GER: pad PSA on the shoe plate). Use double-sided tape if the foam has no adhesive back (EST).'],
+     make=['Cut 4 pads 12 x 15 mm, 33 mm long (CAD `GER-002`, D-277), flat ends.'],
+     fit=['Slide each pad on from aft (33 mm travel) onto the shoe plate and press it on: the CAD pad is stuck with its own pressure-sensitive adhesive (edge E-GER: pad PSA on the shoe plate). Use double-sided tape if the foam has no adhesive back (EST).'],
      checks=['Standing check: aircraft stands on 4 pads, upright, wing vertical (this is the take-off pose).'],
-     callouts=[('GER-002-UR', 'Foot pad: EVA/PE 12 x 15 x 30 mm')],
+     callouts=[('GER-002-UR', 'Foot pad: EVA/PE 12 x 15 x 33 mm')],
      hold=True, cp=['Aircraft stands on its four pads without rocking.', 'Feet cured before the aircraft is stood up.'])
 
 # ============================================================ STAGE 8: servos, linkage

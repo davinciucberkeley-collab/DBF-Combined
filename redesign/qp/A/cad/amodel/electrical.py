@@ -619,7 +619,7 @@ STRAP_YC = 0.035                            # T-077 p4 (D-224 rung 3a): two stra
 STRAP_XI = (TRAY_X0 - 0.0003, TRAY_X1 + 0.0003)      # inner faces of the fore and aft legs: 0.3 mm outside the tray plate front (hub aft face, x -57) and aft end (x -2.8): each strap is a closed loop round the whole plate + pack, in the x-z plane
 STRAP_ZB = 0.0059                           # inner face of the bottom run: 0.1 mm under the root pad underside (z 6.0), 0.9 mm under the plate (6.8)
 STRAP_ZT = 0.0580                           # inner face of the top run: pack top (z 55.0) + 3.0 mm so the balance lead (drawn up to z 56.8 at the pack top edge) passes under it (first try 56.5 gave 0.27 mm overlap)
-X_GROUND = 0.3375                           # EST: pad aft face (pad 30 mm DOC)
+X_GROUND = 0.3405                           # D-277 (T-141): pad aft face; pad 33 mm DOC (was 30 mm, X_GROUND 0.3375): pad runs from the shoe plate face XFIN_T + 0.0135 = 0.3075 to here; usable crush 22 mm (was 20)
 FC_DX = float(os.environ.get('A_FC_DX', '0.0'))                     # T-115 sub-decision B2: FC (and carrier) shift aft, m (trial)
 FC_X0 = 0.032 + FC_DX                                                  # T-077 p5 (R2, D-224 3b): Kakute H743-Wing board front edge. The vendor gives only 45 x 30 x 13.5 mm and the 25 x 25 mm M2 pattern: the orientation (45 mm along y, 30 along x, centre x 47 = 13 mm forward of the old stack centre) is my choice, so that the pack-side phase bundles can pass over it and the x room is that of the old 30 mm stack
 GEL = 0.0030                                                           # (T-115: the foam-tape hard mount is replaced by the soft mount below; GEL kept for history)
@@ -1018,7 +1018,7 @@ for s_ in ST:
 # landing
 for s in ST:
     P('GER-001-' + s, 'Foot shoe (%s; T-077 p8: Markforged X7 Onyx, the T-080 s3.5 / CG-closure s2 recovery, -1 g; mass from printed_mass.json at Onyx 1.20 g/cm3)' % s, 'landing', 1.4, 'Onyx (Markforged X7, printed)')
-    P('GER-002-' + s, 'Foot pad EVA/PE 12x15x30 (%s)' % s, 'landing', 0.7, 'EVA / PE foam')
+    P('GER-002-' + s, 'Foot pad EVA/PE 12x15x33 (%s)' % s, 'landing', 0.77, 'EVA / PE foam')
 # harness: XT90 female half (modelled), remaining lump
 P('HRN-002', 'XT90 female + 12 AWG tail (modelled housing; the tail wire mass is in HRN-001, AM-071)', 'harness', M_XT90_F, 'copper / silicone / nylon', 'buy', 'bus', carried=True)
 P('HRN-001', 'Harness remainder (wire, connectors, ties, tubing; MASS-GATE avionics 110 g less itemised parts) - lumped',

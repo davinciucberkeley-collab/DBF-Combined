@@ -1,6 +1,6 @@
 # Concept A engineering drawings
 
-Generated from the CAD by `drawings/make_drawings_a.py` (commit 03dccaaf, 2026-12-05). One sheet per distinct made part; mirror pairs and identical parts share a sheet. Every dimension is the CAD value; feature names that say EST are estimates. Re-run after any CAD change. All sheets: [DRAWINGS-A.pdf](DRAWINGS-A.pdf).
+Generated from the CAD by `drawings/make_drawings_a.py` (commit 9014b330, 2026-12-05). One sheet per distinct made part; mirror pairs and identical parts share a sheet. Every dimension is the CAD value; feature names that say EST are estimates. Re-run after any CAD change. All sheets: [DRAWINGS-A.pdf](DRAWINGS-A.pdf).
 
 | Drawing | Parts (qty) | Material | Size mm (design frame) | Sheets |
 |---|---|---|---|---|
@@ -31,7 +31,7 @@ Generated from the CAD by `drawings/make_drawings_a.py` (commit 03dccaaf, 2026-1
 | [FIN-009](FIN-009.pdf) | FIN-009-R, FIN-009-L (2) | CF fabric laminate (cut sheet) + glass tape | 110.0 x 40.0 x 23.7 | 1 sheet(s), 3 features |
 | [FIN-010](FIN-010.pdf) | FIN-010-R, FIN-010-L (2) | XPS foam + tape | 105.8 x 27.8 x 13.4 | 1 sheet(s), 3 features |
 | [GER-001](GER-001.pdf) | GER-001-UR, GER-001-LL, GER-001-LR, GER-001-UL (4) | Onyx (Markforged X7, printed) | 24.0 x 21.0 x 15.0 | 1 sheet(s), 4 features |
-| [GER-002](GER-002.pdf) | GER-002-UR, GER-002-LL, GER-002-LR, GER-002-UL (4) | EVA / PE foam | 30.0 x 15.0 x 12.0 | 1 sheet(s), 1 features |
+| [GER-002](GER-002.pdf) | GER-002-UR, GER-002-LL, GER-002-LR, GER-002-UL (4) | EVA / PE foam | 33.0 x 15.0 x 12.0 | 1 sheet(s), 1 features |
 | [HRN-003](HRN-003.pdf) | HRN-003-R, HRN-003-L (2) | PETG (printed) | 84.3 x 9.6 x 6.6 | 1 sheet(s), 4 features |
 | [HRN-004-LL](HRN-004-LL.pdf) | HRN-004-LL (1) | PETG (printed) | 33.6 x 20.6 x 23.9 | 1 sheet(s), 13 features |
 | [HRN-004-LR](HRN-004-LR.pdf) | HRN-004-LR (1) | PETG (printed) | 20.6 x 20.6 x 23.9 | 1 sheet(s), 13 features |

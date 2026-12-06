@@ -357,6 +357,15 @@
    "where": "A1 trim, cruise 18 m/s, RLL2SRV_RMAX 45 / TCONST 0.9, 1.881 kg, CG 23.49 mm: peak roll rate 62.4 deg/s, 60 deg bank change 1.50 s (D-255 definition; 1.81 s command to command); docs/audits/2026-11-24-review-D255.md"
   },
   {
+   "id": "SRC-A-D277SIMS",
+   "type": "source",
+   "title": "D-277 sim round (D277_sims/REPORT.md, T-142, AM-118)",
+   "kind": "file",
+   "url": "redesign/qp/A/mechanism/out/D277_sims/REPORT.md",
+   "checked": "2026-11-15",
+   "where": "1.949 kg, flying CG 26.92 mm (forward stop 22.32 mm), 33 mm foot pad (usable 22 mm), voltage-scheduled spin cap spin_cap.lua: transition, hover wind, roll, latdir, Lua read-back, 80 landing runs (land_d277.txt), rib envelope (rib_d277.txt), vibration added range 11,400-11,667 rpm (sweep_d277.py)"
+  },
+  {
    "id": "SRC-A-D275SIMS",
    "type": "source",
    "title": "D-275 SITL / hover / landing round (D275_sims/REPORT.md, T-136, AM-115)",

@@ -68,7 +68,7 @@ def _hover(tab, kv, rm, i0, m, der, cant, dl, eff, cm, g):
     return t * der / g * 1000, n, i, vm * i, 4 * pin_, 4 * pin_ / 14.8, vm
 
 
-PROP = pin("prop", "apc_table", "kv", "rm_ohm", "i0_a", "rp_ohm", "derate", "cant_deg", "download", "hot_sag", "spin_cap", "v_fresh", "v_sag_rest")
+PROP = pin("prop", "apc_table", "kv", "rm_ohm", "i0_a", "rp_ohm", "derate", "cant_deg", "download", "hot_sag", "spin_cap", "v_limit", "v_fresh", "v_sag_rest")
 
 
 # ================================================================ mass
@@ -143,21 +143,30 @@ stored("CL-A-CG-LATERAL", "Lateral CG offset (CAD)", "P:mass.cg_y_mm", "mm", lim
 
 
 # ================================================================ thrust-to-weight and the transition window (mission_gate_a.py)
-def _tw(tab, kv, rm, i0, rp, der, cant, hot, spin_cap, v_fresh, v_sag_rest, g, lo, hi_frac, m):
+CAP_FLOOR = 0.90   # Q_M_SPIN_MAX documented range 0.9-1.0 (spin_cap.lua CAP_FLOOR)
+
+def sched_cap(v_limit, v_rest):
+    """D-277: duty cap written by sitl/lua/spin_cap.lua = clamp(V_limit / V_rest, CAP_FLOOR, 1.0), V_rest the resting pack voltage."""
+    return max(CAP_FLOOR, min(1.0, v_limit / v_rest))
+
+
+def _tw(tab, kv, rm, i0, rp, der, cant, hot, spin_cap, v_limit, v_fresh, v_sag_rest, g, lo, hi_frac, m, static=False):
     th = {}
     for tag, vr in (("fresh", v_fresh), ("sag", v_sag_rest)):
-        for duty in (1.0, spin_cap):
+        for duty in (1.0, spin_cap if static else sched_cap(v_limit, vr)):   # D-277: the Lua schedule per pack state (the static spin_cap is only the script-stopped fallback)
             t_ = _full(tab, kv, rm, i0, rp, vr, duty)[2]
             th[(tag, duty)] = 4 * t_ / g * 1000 * (hot if tag == "sag" else 1.0) * der * math.cos(math.radians(cant))
+    cf, cs = sched_cap(v_limit, v_fresh), sched_cap(v_limit, v_sag_rest)
+    if static: cf = cs = spin_cap   # script not running: the static A.param cap at both states
     r = {k: v / (m * 1000) for k, v in th.items()}
     win = lambda tw: 100 * (hi_frac * tw - lo) / (hi_frac * tw + lo)
-    return {"fresh_cap": r[("fresh", spin_cap)], "sag_cap": r[("sag", spin_cap)], "fresh_unc": r[("fresh", 1.0)], "sag_unc": r[("sag", 1.0)],
-            "window_cap_pct": win(r[("sag", spin_cap)]), "window_unc_pct": win(r[("sag", 1.0)]), "sag_cap_gf": th[("sag", spin_cap)]}
+    return {"fresh_cap": r[("fresh", cf)], "sag_cap": r[("sag", cs)], "fresh_unc": r[("fresh", 1.0)], "sag_unc": r[("sag", 1.0)],
+            "window_cap_pct": win(r[("sag", cs)]), "window_unc_pct": win(r[("sag", 1.0)]), "sag_cap_gf": th[("sag", cs)]}
 
 
 TW_IN = dict(**PROP, g="P:env.g_ms2", lo="P:req.entry_low_w", hi_frac="P:req.entry_high_frac")
-def tw_at(apc_table, kv, rm_ohm, i0_a, rp_ohm, derate, cant_deg, download, hot_sag, spin_cap, v_fresh, v_sag_rest, g, lo, hi_frac, m):
-    return _tw(apc_table, kv, rm_ohm, i0_a, rp_ohm, derate, cant_deg, hot_sag, spin_cap, v_fresh, v_sag_rest, g, lo, hi_frac, m)
+def tw_at(apc_table, kv, rm_ohm, i0_a, rp_ohm, derate, cant_deg, download, hot_sag, spin_cap, v_limit, v_fresh, v_sag_rest, g, lo, hi_frac, m):
+    return _tw(apc_table, kv, rm_ohm, i0_a, rp_ohm, derate, cant_deg, hot_sag, spin_cap, v_limit, v_fresh, v_sag_rest, g, lo, hi_frac, m)
 
 
 kit.calc("CALC-A-TW-GATE", equation="T/W = 4 T(duty) cos(cant) x derate x hot / (m g), prop_a.py model; window = (0.80 TWsag - 1.33)/(0.80 TWsag + 1.33)",
@@ -182,20 +191,32 @@ kit.claim("CL-A-WINDOW-GATE", "Transition entry window at the 1.47 kg reference 
           note="D-190 (CLAIMS-FIX s1): the gate was 1.50 kg (window +-4.3 % at cant 17); lowered to 1.47 kg so the window floor holds at the gate. Heavier analyses at 1.50 kg stay conservative.")
 
 
-@kit.calc("CALC-A-WINDOW-MASS", equation="m_max = 0.93-derated sag thrust (spin cap) x 0.80 / (1.33 (1+w)/(1-w)), w = 5 %",
+@kit.calc("CALC-A-WINDOW-MASS", equation="D-277: duty cap per pack state = clamp(V_limit / V_rest, 0.90, 1.0) (Lua spin_cap.lua), 1.0 at the sagged state; m_max = 0.93-derated sag thrust (spin cap) x 0.80 / (1.33 (1+w)/(1-w)), w = 5 %",
           inputs=dict(PROP, g="P:env.g_ms2", lo="P:req.entry_low_w", hi_frac="P:req.entry_high_frac", w="P:req.window_min_pct"), output="m_kg")
-def window_mass(apc_table, kv, rm_ohm, i0_a, rp_ohm, derate, cant_deg, download, hot_sag, spin_cap, v_fresh, v_sag_rest, g, lo, hi_frac, w):
-    th = _tw(apc_table, kv, rm_ohm, i0_a, rp_ohm, derate, cant_deg, hot_sag, spin_cap, v_fresh, v_sag_rest, g, lo, hi_frac, 1.0)["sag_cap_gf"]
+def window_mass(apc_table, kv, rm_ohm, i0_a, rp_ohm, derate, cant_deg, download, hot_sag, spin_cap, v_limit, v_fresh, v_sag_rest, g, lo, hi_frac, w):
+    th = _tw(apc_table, kv, rm_ohm, i0_a, rp_ohm, derate, cant_deg, hot_sag, spin_cap, v_limit, v_fresh, v_sag_rest, g, lo, hi_frac, 1.0)["sag_cap_gf"]
     w = w / 100
     return th * hi_frac / (lo * (1 + w) / (1 - w)) / 1000
 
+
+@kit.calc("CALC-A-WINDOW-MASS-STATIC", equation="same as CALC-A-WINDOW-MASS with the static A.param cap (Q_M_SPIN_MAX 0.94) at both pack states: the state if spin_cap.lua is not running (information)",
+          inputs=dict(PROP, g="P:env.g_ms2", lo="P:req.entry_low_w", hi_frac="P:req.entry_high_frac", w="P:req.window_min_pct"), output="m_kg")
+def window_mass_static(apc_table, kv, rm_ohm, i0_a, rp_ohm, derate, cant_deg, download, hot_sag, spin_cap, v_limit, v_fresh, v_sag_rest, g, lo, hi_frac, w):
+    th = _tw(apc_table, kv, rm_ohm, i0_a, rp_ohm, derate, cant_deg, hot_sag, spin_cap, v_limit, v_fresh, v_sag_rest, g, lo, hi_frac, 1.0, static=True)["sag_cap_gf"]
+    w = w / 100
+    return th * hi_frac / (lo * (1 + w) / (1 - w)) / 1000
+
+
+kit.claim("CL-A-WINDOW-MASS-STATIC", "Largest mass with a +-5 % window with the STATIC cap 0.94 (script not running; information, D-277)", calc="CALC-A-WINDOW-MASS-STATIC", output="m_kg", unit="kg",
+          how="If spin_cap.lua is not running (GCS text absent) the thrust-window numbers of the schedule do not apply and this static-cap window does (1.971 kg nominal against the predicted mass): fly only with the script confirmed loaded, or accept this smaller window.",
+          note="INFORMATIONAL, no limit stated (T-141 review M-4): the fallback state of the Lua schedule; compare CL-A-MASS-PRED.")
 
 kit.claim("CL-A-WINDOW-MASS", "Largest mass with a +-5 % window (spin cap)", calc="CALC-A-WINDOW-MASS", output="m_kg", unit="kg",
           limit=(">=", "CL-A-MASS-PRED"), verifies=["A-P3"], how="MASS-GATE s8: 1.478 kg capped at cant 17; bench M1 thrust replaces the 0.93 derate.")
 
 
 # ================================================================ motor current, ESC
-def _one_motor(apc_table, kv, rm_ohm, i0_a, rp_ohm, derate, cant_deg, download, spin_cap, v_fresh, g, m, duty):
+def _one_motor(apc_table, kv, rm_ohm, i0_a, rp_ohm, derate, cant_deg, download, spin_cap, v_fresh, g, m, duty):   # spin_cap unused (kept for the signature); v_fresh = the resting voltage of the state
     ih = _hover(apc_table, kv, rm_ohm, i0_a, m, 1.0, cant_deg, download, 0.98, 1.10, g)
     vb = v_fresh
     for _ in range(30):
@@ -205,27 +226,34 @@ def _one_motor(apc_table, kv, rm_ohm, i0_a, rp_ohm, derate, cant_deg, download, 
     return i, n
 
 
-MOT_IN = dict(**pin("prop", "apc_table", "kv", "rm_ohm", "i0_a", "rp_ohm", "derate", "cant_deg", "download", "spin_cap", "v_fresh"), g="P:env.g_ms2",
+MOT_IN = dict(**pin("prop", "apc_table", "kv", "rm_ohm", "i0_a", "rp_ohm", "derate", "cant_deg", "download", "spin_cap", "v_limit", "v_fresh", "v_sag_rest"), g="P:env.g_ms2",
               m="P:prop.hover_mass_ref_kg")
-@kit.calc("CALC-A-MOTOR-I", equation="phase current and rpm of one motor at the duty cap with the other three at hover, 1.50 kg, fresh pack (prop_a.py one_motor)",
-          inputs=dict(MOT_IN, duty="P:prop.spin_cap"), units={"m": "kg"})
-def motor_current_capped(apc_table, kv, rm_ohm, i0_a, rp_ohm, derate, cant_deg, download, spin_cap, v_fresh, g, m, duty):
-    i, n = _one_motor(apc_table, kv, rm_ohm, i0_a, rp_ohm, derate, cant_deg, download, spin_cap, v_fresh, g, m, duty)
-    return {"i_a": i, "rpm": n}
+@kit.calc("CALC-A-MOTOR-I", equation="D-277: phase current and rpm of one motor at the scheduled duty cap clamp(V_limit / V_rest, 0.90, 1.0) with the other three at hover, 1.50 kg, MAXIMUM over resting pack voltages 12.0 V to v_fresh in 0.1 V steps (prop_a.py one_motor model)",
+          inputs=dict(MOT_IN), units={"m": "kg"})
+def motor_current_capped(apc_table, kv, rm_ohm, i0_a, rp_ohm, derate, cant_deg, download, spin_cap, v_limit, v_fresh, v_sag_rest, g, m):
+    vs = [v_fresh] + [round(12.0 + 0.1 * k, 1) for k in range(int(round((v_fresh - 12.0) / 0.1)) + 1)]
+    best_i, best_n, at_i, at_n = 0.0, 0.0, None, None
+    ist, nst = _one_motor(apc_table, kv, rm_ohm, i0_a, rp_ohm, derate, cant_deg, download, spin_cap, v_fresh, g, m, spin_cap)   # fallback: script not running, static cap on a fresh pack
+    best_i, best_n, at_i, at_n = ist, nst, "static", "static"
+    for v in vs:
+        i, n = _one_motor(apc_table, kv, rm_ohm, i0_a, rp_ohm, derate, cant_deg, download, spin_cap, v, g, m, sched_cap(v_limit, v))
+        if i > best_i: best_i, at_i = i, v
+        if n > best_n: best_n, at_n = n, v
+    return {"i_a": best_i, "rpm": best_n, "v_at_max_i": at_i, "v_at_max_rpm": at_n}
 
 
 @kit.calc("CALC-A-ESC-REQ", equation="I_req = 1.25 x peak one-motor current with no cap (full duty, three at hover, 1.50 kg, fresh)",
           inputs=dict(MOT_IN, factor="P:req.connector_factor"), units={"m": "kg"}, output="i_a")
-def esc_required(apc_table, kv, rm_ohm, i0_a, rp_ohm, derate, cant_deg, download, spin_cap, v_fresh, g, m, factor):
+def esc_required(apc_table, kv, rm_ohm, i0_a, rp_ohm, derate, cant_deg, download, spin_cap, v_limit, v_fresh, v_sag_rest, g, m, factor):
     return factor * _one_motor(apc_table, kv, rm_ohm, i0_a, rp_ohm, derate, cant_deg, download, spin_cap, v_fresh, g, m, 1.0)[0]
 
 
-kit.claim("CL-A-MOTOR-I", "One motor at the spin cap (Q_M_SPIN_MAX 0.94), winding current", calc="CALC-A-MOTOR-I", output="i_a", unit="A",
+kit.claim("CL-A-MOTOR-I", "One motor at the scheduled spin cap (Lua, D-277; 1.0 on a sagged pack), winding current, worst resting voltage", calc="CALC-A-MOTOR-I", output="i_a", unit="A",
           limit=("<=", "P:req.motor_rating_a"), verifies=["A-P16"], parts=["PRP-001-UR", "PRP-001-UL", "PRP-001-LR", "PRP-001-LL", "PRP-003"],
-          how="TP-1: one motor at duty 0.94 on a fresh pack for 30 s, phase current <= 24.94 A, can <= 80 C (AM-071; the old 0.90 / 13 A MN2212 lines are history).")
-kit.claim("CL-A-PROP-RPM", "One motor at the spin cap (0.94), fresh pack: prop rpm", calc="CALC-A-MOTOR-I", output="rpm", unit="rpm",
+          how="TP-1: one motor at the scheduled duty (0.94 fresh, 1.0 on a sagged pack, D-277) for 30 s, phase current <= 24.94 A, can <= 80 C (AM-071; the old 0.90 / 13 A MN2212 lines are history). The script-stopped fallback is the static 0.94 (lower current).")
+kit.claim("CL-A-PROP-RPM", "One motor at the scheduled spin cap (D-277), worst resting pack voltage: prop rpm", calc="CALC-A-MOTOR-I", output="rpm", unit="rpm",
           limit=("<=", "P:req.prop_rpm_max"), verifies=["A-P16"], parts=["PRP-002-UR", "PRP-002-UL", "PRP-002-LR", "PRP-002-LL"],
-          how="TP-1: rpm at duty 0.94 on a fresh pack by audio FFT <= 11,667 (APC MR limit 105,000 / 9 in).",
+          how="TP-1 / TP-2: rpm by audio FFT at a fresh pack (duty 0.94) and at a sagged pack (scheduled duty 1.0) <= 11,667 (APC MR limit 105,000 / 9 in); the claim is the maximum over resting voltages 12.0-16.8 V in the model (D-277: script 11,433 at 16.8 V with the 2 % margin, static fallback 11,524, judged at the worst of the two).",
           note="AM-071 (AM-070 audit M-3): before the 14,000 rpm table extension the solver clamped at 12,000 and hid the over-speed; uncapped the case is about 12,290 rpm (EST)")
 kit.claim("CL-A-ESC-I", "ESC channel and connector current required (1.25 x uncapped peak)", calc="CALC-A-ESC-REQ", output="i_a", unit="A",
           limit=("<=", "P:req.esc_rating_a"), verifies=["A-P16"], parts=["PRP-003"], how="Compare the SpeedyBee BLS 35A Mini V2 page (35 A continuous per channel) with 1.25 x 14.3 A.")
@@ -318,19 +346,19 @@ stored("CL-A-YAW-Q", "Rotor reaction Q (model)", "P:yaw.q_model_nmm", "N mm", li
 
 # ================================================================ wind, SITL results read from the stored reports
 stored("CL-A-WIND-LEAN", "Belly-on hover lean at 5 m/s (SITL max)", "P:sim.lean_belly_5ms_deg", "deg", limit=("<=", "P:req.lean_max_deg"), verifies=["A-P8"], parts=["WNG-001"],
-       how="D-275 (T-136, 2026-12-05): D275_belly5 at 1.949 kg, CG 26.87 mm, current A.param gives lean 28.1 deg (D275_sims/hover_d275_wsum.txt, REPORT.md). Before: D-274 T133_belly5 28.1 deg, as D272_belly5 (T133_sitl.md). Tethered hover with the wing edge into the wind (M9); the heading rule keeps the belly out of the wind above 3 m/s.",
-       equation="SITL case D275_belly5 (D-275 run_case.py x2216_hover=1, 1.949 kg, CG 26.87 mm, 5 m/s belly-on, 1 m/s turbulence; mechanism/out/D275_sims/hover_d275_wsum.txt); earlier AP8_belly5 (D-258: 5 m/s belly-on, 1 m/s turbulence, 1.881 kg, X2216 hover model, ArduPlane 4.7.3-beta1 JSON backend; mechanism/out/T101_data/sitl_batch_AP8.txt); read, not re-run (was QP-2 SITL.md s70)")
+       how="D-277 (T-142, 2026-12-05): D277_belly5 at 1.949 kg, CG 26.92 mm, current A.param gives lean 28.2 deg (D277_sims/hover_d277_wsum.txt, REPORT.md). Before: D-275 (T-136): D275_belly5 28.1 deg (D275_sims/hover_d275_wsum.txt). Before: D-274 T133_belly5 28.1 deg, as D272_belly5 (T133_sitl.md). Tethered hover with the wing edge into the wind (M9); the heading rule keeps the belly out of the wind above 3 m/s.",
+       equation="SITL case D277_belly5 (D-277 run_case.py x2216_hover=1, 1.949 kg, CG 26.92 mm; mechanism/out/D277_sims/hover_d277_wsum.txt); earlier D275_belly5 (D-275 run_case.py x2216_hover=1, 1.949 kg, CG 26.87 mm, 5 m/s belly-on, 1 m/s turbulence; mechanism/out/D275_sims/hover_d275_wsum.txt); earlier AP8_belly5 (D-258: 5 m/s belly-on, 1 m/s turbulence, 1.881 kg, X2216 hover model, ArduPlane 4.7.3-beta1 JSON backend; mechanism/out/T101_data/sitl_batch_AP8.txt); read, not re-run (was QP-2 SITL.md s70)")
 stored("CL-A-WIND-OUTPUT", "Longest time any motor is at or above 0.85 output, 4 m/s turbulence hover (SITL, 1.881 kg predicted, X2216, worst pack; D-258)", "P:sim.wind_ge85_s", "s",
        limit=("<=", "P:req.motor_ge85_s_max"), verifies=["A-P8"], parts=["PRP-001-UR", "PRP-001-UL", "PRP-001-LR", "PRP-001-LL"],
-       how="D-275 (T-136, 2026-12-05): the eight D275 hover-wind runs (1.949 kg, CG 26.87 mm, current A.param) give 0 s >= 0.85, peak 0.792 (D275_sims/hover_d275_wsum.txt). Before: D-274 T133 runs, peak 0.787 (T133_sitl.md). Log motor outputs in the tethered turbulence hover (M9) at <= 4 m/s mean: no motor above 0.85 for more than 0.5 s, none at the 0.90 cap.",
+       how="D-277 (T-142, 2026-12-05): the eight D277 hover-wind runs (1.949 kg, CG 26.92 mm, current A.param) give 0 s >= 0.85, peak 0.791 (D277_sims/hover_d277_wsum.txt). Before: D-275 (T-136): peak 0.792 (D275_sims/hover_d275_wsum.txt). Before: D-274 T133 runs, peak 0.787 (T133_sitl.md). Log motor outputs in the tethered turbulence hover (M9) at <= 4 m/s mean: no motor above 0.85 for more than 0.5 s, none at the 0.90 cap.",
        note="D-258 (2026-11-24): re-run at 1.881 kg with the X2216 hover model: 0 s >= 0.85 in all seven, peak 0.738-0.761. History: D-192 (CLAIMS-FIX s3): the old claim read the 0.87 peak of the BASE airframe at 1.23 kg; at the 1.47 kg reference mass (former gate, D-273) on the worst pack the 5 m/s peak is 0.89-0.90 (0.5-1.9 s above 0.85, cap touched), so the hover limit is 4 m/s (peak 0.83-0.873, <= 0.20 s above 0.85) and the line is stated as a duration. Peak 0.873 is reported, not a limit.",
-       equation="SITL turbulence cases D275_h* (D-275: run_case.py x2216_hover=1, 1.949 kg, CG 26.87 mm, A.param, arm 1.2, cant 17; mechanism/out/D275_sims/hover_d275_wsum.txt); earlier AP8_h* (D-258: run_case.py x2216_hover=1, 1.881 kg, CG 23.49 mm, A.param, arm 1.2, cant 17; mechanism/out/T101_data/sitl_batch_AP8.txt); read, not re-run (was N4_* / R5_h*)")
+       equation="SITL turbulence cases D277_h* (D-277: run_case.py x2216_hover=1, 1.949 kg, CG 26.92 mm, A.param; mechanism/out/D277_sims/hover_d277_wsum.txt); earlier D275_h* (D-275: run_case.py x2216_hover=1, 1.949 kg, CG 26.87 mm, A.param, arm 1.2, cant 17; mechanism/out/D275_sims/hover_d275_wsum.txt); earlier AP8_h* (D-258: run_case.py x2216_hover=1, 1.881 kg, CG 23.49 mm, A.param, arm 1.2, cant 17; mechanism/out/T101_data/sitl_batch_AP8.txt); read, not re-run (was N4_* / R5_h*)")
 stored("CL-A-WIND-CAP", "Time any motor is at full output (the 0.90 cap line), 4 m/s turbulence hover (SITL, 1.881 kg, X2216, worst pack; D-258)", "P:sim.wind_cap_s", "s",
        limit=("<=", "P:req.motor_cap_s_max"), verifies=["A-P8"], parts=["PRP-001-UR", "PRP-001-UL", "PRP-001-LR", "PRP-001-LL"],
        how="Log motor outputs in the tethered turbulence hover (M9): no sample at the cap.", equation="same seven SITL runs; read, not re-run")
 stored("CL-A-CNBETA", "Directional stability Cn_beta in cruise (18 m/s, flying CG 26.87 mm, 1.949 kg, D-275; fins + wing + propeller estimate)", "P:sim.cn_beta", "1/rad", limit=(">=", "P:req.cn_beta_min"), verifies=["A-P15"], parts=["FIN-001-R", "FIN-001-L", "WNG-001"],
        how="First cruise sorties: rudderless sideslip is not commanded on a flying wing; read the yaw response to the TP-19 roll doublets (Dutch roll period about 0.67 s, damping 0.15 EST) from the IMU log.",
-       equation="D-275 run (mechanism/out/D275_sims/latdir_d275.txt, T-136; D-272 record D272_sims/latdir_d272.txt): sitl/latdir_a.py (D-260): N_v from a_aero.airframe central differences, Cn_beta = N_v V / (q S b), plus -4 kp A_disc x_p / (S b) for the propellers; read, not re-run")
+       equation="D-277 run (mechanism/out/D277_sims/latdir_d277.txt, T-142: latdir_a.py 18 26.92 0.3 1.949, Cn_beta 0.2042; D-275 record D275_sims/latdir_d275.txt, T-136; D-272 record D272_sims/latdir_d272.txt): sitl/latdir_a.py (D-260): N_v from a_aero.airframe central differences, Cn_beta = N_v V / (q S b), plus -4 kp A_disc x_p / (S b) for the propellers; read, not re-run")
 stored("CL-A-TIPOVER", "Static tip-over angle on the fin tips", "P:sim.tipover_deg", "deg", limit=(">=", "P:req.tipover_min_deg"), verifies=["A-P9"],
        parts=["GER-001-UR", "GER-001-UL", "GER-001-LR", "GER-001-LL", "FIN-001-R", "FIN-001-L"], how="Tilt test of the built aircraft on its feet (CG 20-26 mm): tips over at >= 30 deg.",
        equation="SIZING-A s4 geometry (feet 0.36 m apart, CG 0.275 m above); read, not recomputed")
@@ -338,15 +366,15 @@ stored("CL-A-TIPOVER", "Static tip-over angle on the fin tips", "P:sim.tipover_d
 
 # ================================================================ roll, pitch use
 stored("CL-A-ROLL-141", "Peak roll rate in SITL at cruise speed, D-255 configuration A1 (RLL2SRV_RMAX 45, 1.881 kg, EST; D-195 106.9 deg/s at 1.455 kg kept as a record)", "P:sim.roll_a1_peak_degs", "deg/s", limit=(">=", "P:req.roll_min_degs"), verifies=["A-P11"], parts=["WNG-006-R", "WNG-006-L"],
-       how="D-275 (T-136, 2026-12-05): D275_TU09_T074 at 1.949 kg, CG 26.87 mm, current A.param: peak 65.4 deg/s (D275_sims/roll_d275.txt); the claimed value stays the lower record 62.4. Before: D-274 (T-133 review fixes M4, 2026-12-05): the D-255 A1 run re-run with the D-274 A.param (T133_TU09_T074, same arguments): peak roll rate 65.5 deg/s (record 62.4, kept as the claimed value, the lower; T133_sitl.md). T-123c (audit M3, 2026-12-04): re-pointed from the D-195 run (R5_rt65, 106.9 deg/s at 1.455 kg, RLL2SRV_RMAX 150, kept as a record in P:sim.roll_141_degs) to the D-255 A1 evidence: 62.4 deg/s peak after the gust start, 1.881 kg, CG 23.49 mm, RLL2SRV_RMAX 45 (the flight file value). Not re-run at 1.934 kg / CG 27.76 mm (needs a sim round). Measure the roll rate on the first cruise (T-A-FIRST-CRUISE).",
+       how="D-277 (T-142, 2026-12-05): D277_TU09_T074 at 1.949 kg, CG 26.92 mm: peak 65.3 deg/s (D277_sims/roll_d277.txt); the claimed value stays the lower record 62.4. Before: D-275 (T-136, 2026-12-05): D275_TU09_T074 at 1.949 kg, CG 26.87 mm, current A.param: peak 65.4 deg/s (D275_sims/roll_d275.txt); the claimed value stays the lower record 62.4. Before: D-274 (T-133 review fixes M4, 2026-12-05): the D-255 A1 run re-run with the D-274 A.param (T133_TU09_T074, same arguments): peak roll rate 65.5 deg/s (record 62.4, kept as the claimed value, the lower; T133_sitl.md). T-123c (audit M3, 2026-12-04): re-pointed from the D-195 run (R5_rt65, 106.9 deg/s at 1.455 kg, RLL2SRV_RMAX 150, kept as a record in P:sim.roll_141_degs) to the D-255 A1 evidence: 62.4 deg/s peak after the gust start, 1.881 kg, CG 23.49 mm, RLL2SRV_RMAX 45 (the flight file value). Not re-run at 1.934 kg / CG 27.76 mm (needs a sim round). Measure the roll rate on the first cruise (T-A-FIRST-CRUISE).",
        equation="SITL run T101TU09_T074 (D-255 A1), peak roll rate after the gust start from case.fwd.csv, docs/audits/2026-11-24-review-D255.md; read, not re-run")
 stored("CL-A-ROLL-GATE", "Category B: time for a 60 deg bank change in SITL at cruise speed, D-255 configuration A1 (D-255 definition, 1.881 kg, EST; D-195 106.4 deg/s at 1.47 kg kept as a record)", "P:sim.roll_a1_bank_change_s", "s", limit=("<=", "P:req.roll_change_max_s"), verifies=["A-P11"], parts=["WNG-006-R", "WNG-006-L"],
-       how="D-275 (T-136, 2026-12-05): D275_TU09_T074 at 1.949 kg, CG 26.87 mm: 60 deg change 1.37 s by roll_metric.py (D275_sims/roll_d275.txt); the claimed 1.50 s record stays. Before: D-274 (T-133 review fixes M4, 2026-12-05): the D-255 A1 run re-run with the D-274 A.param (T133_TU09_T074): 60 deg change 1.37 s by T133_sitl/roll_metric.py, which gives 1.47 s on the record run (the review-D255 reading 1.50 s is kept as the claimed value, the slower; T133_sitl.md). T-123c (audit M3, 2026-12-04): re-pointed from the D-195 gate run (R5_rt65g, 106.4 deg/s at 1.47 kg, RMAX 150, kept in P:sim.roll_150_degs) to the D-255 A1 bank-change time, 1.50 s against the 1.7 s Category B line (60 deg change measured from the bank at the commanded reversal, the D-255 definition). Command to command the same run gives 1.81 s, above 1.7 s (review-D255.md): stated here, so the pass rests on the D-255 definition. EST, one sample, not re-run at 1.934 kg. Measure on the first cruise (T-A-FIRST-CRUISE).", equation="SITL run T101TU09_T074 (D-255 A1), time for the bank to fall 60 deg from its value at the commanded reversal, docs/audits/2026-11-24-review-D255.md; read, not re-run")
+       how="D-277 (T-142, 2026-12-05): D277_TU09_T074 at 1.949 kg, CG 26.92 mm: 60 deg change 1.37 s (D277_sims/roll_d277.txt); the claimed 1.50 s record stays. Before: D-275 (T-136, 2026-12-05): D275_TU09_T074 at 1.949 kg, CG 26.87 mm: 60 deg change 1.37 s by roll_metric.py (D275_sims/roll_d275.txt); the claimed 1.50 s record stays. Before: D-274 (T-133 review fixes M4, 2026-12-05): the D-255 A1 run re-run with the D-274 A.param (T133_TU09_T074): 60 deg change 1.37 s by T133_sitl/roll_metric.py, which gives 1.47 s on the record run (the review-D255 reading 1.50 s is kept as the claimed value, the slower; T133_sitl.md). T-123c (audit M3, 2026-12-04): re-pointed from the D-195 gate run (R5_rt65g, 106.4 deg/s at 1.47 kg, RMAX 150, kept in P:sim.roll_150_degs) to the D-255 A1 bank-change time, 1.50 s against the 1.7 s Category B line (60 deg change measured from the bank at the commanded reversal, the D-255 definition). Command to command the same run gives 1.81 s, above 1.7 s (review-D255.md): stated here, so the pass rests on the D-255 definition. EST, one sample, not re-run at 1.934 kg. Measure on the first cruise (T-A-FIRST-CRUISE).", equation="SITL run T101TU09_T074 (D-255 A1), time for the bank to fall 60 deg from its value at the commanded reversal, docs/audits/2026-11-24-review-D255.md; read, not re-run")
 
 
 stored("CL-A-PITCH-USE", "Elevon pitch use in transition (share of the 15 deg basis; the 0.60 line is 9 deg)", "P:sim.pitch_use_15_worst", "-", limit=("<=", "P:req.pitch_use_max"), verifies=["A-P11"], parts=["WNG-006-R", "WNG-006-L"],
-       how="D-275 (T-136, 2026-12-05): transition runs re-run at 1.949 kg, flying CG 26.87 mm, current A.param (D275_sims/REPORT.md s4, d275_results.json): T074 / T074b / T074c 0.57 / 0.57 / 0.57, Z5 / Z5b 0.51 / 0.53, so the claimed worst is 0.57 (was 0.55); RQ4 elevon 19.7 / 19.6 deg, 0.1 / 0.05 s saturation; forward-CG (22.26 mm) T074 0.72, RQ4 0.87 at the stop, informational FAIL. Before: D-274 (T-133 review fixes M4, 2026-12-05): the transition runs re-run with the D-274 A.param (INS_HNTC2 notch 120 / 40 / 30, Q_A_RAT_RLL_FLTD 20; T133_sitl.md): T074 / T074b / T074c 0.55 / 0.55 / 0.54, Z5 / Z5b 0.51 / 0.52 (D272 0.52 / 0.54 / 0.54, 0.49 / 0.51), so the claimed worst is 0.55 (was 0.54, inside the 0.03 repeat scatter); forward-CG cases 0.68 / 0.86 informational as before. D-272 (T-115) re-run of D-267 (T-109): at NP 47 mm EST the pack flies at its 29 mm aft stop (flying CG 27.76 mm, 1.934 kg per CL-A-CG-TRIM-AFT / CL-A-MASS-PRED, the D272_sims run; the T-115 note said 28.15 mm / 1.935 kg, corrected 2026-12-04, T-123c; T-109 26.87 mm: 0.58) with A.param PTCH2SRV_RMAX_UP 26, PTCH2SRV_TCONST 0.8, PTCH2SRV_RLL 0.6 and Q_TAILSIT_RAT_FW 10; worst transition 0.54 (T074 x3, Z5 x2), cruise gust RQ4 0 s at the 20 deg stop. Margin 0.06 is about two SITL repeat-scatter bands (about 0.03) and the NP is an estimate (band 44-51): TP-11 measures the trim gradient on the first cruise and the D-267 NP plan sets ballast or a flight restriction if the NP is aft of 47. First transition flight logs the elevon commands.",
-       equation="SITL (ArduPlane, 6-DOF plant) transition runs D275_* (D-275: CG 26.87 mm at 1.949 kg; mechanism/out/D275_sims/d275_results.json); earlier t115_* (D-272: CG 27.76 mm at 1.934 kg, corrected from 28.15 / 1.935; fwd_sum.py pitch_use_15 = max mean elevon / 15 deg over t_fbwa..t_cruise_end), mechanism/out/T115_data/sitl_t115/t115_results.json (T-109 runs T109W10_*: 0.58); read, not re-run")
+       how="D-277 (T-142, 2026-12-05): transition runs re-run at 1.949 kg, flying CG 26.92 mm, current A.param (D277_sims/REPORT.md s4, d277_results.json): T074 / T074b / T074c 0.57 / 0.59 / 0.57, Z5 / Z5b 0.53 / 0.51, so the claimed worst is 0.59 (was 0.57; limit 0.60, margin 0.01); RQ4 / RQ4b elevon 19.7 / 19.7 deg, 0.05 / 0.05 s saturation; RQ5 15.3 / 15.5 deg; forward-CG (22.32 mm) T074 0.73 and RQ4 0.87 at the stop FAIL, informational; with the script cap 1.0 at the sag T074_lua 0.48 and Z5_lua 0.52. Before: D-275 (T-136, 2026-12-05): transition runs re-run at 1.949 kg, flying CG 26.87 mm, current A.param (D275_sims/REPORT.md s4, d275_results.json): T074 / T074b / T074c 0.57 / 0.57 / 0.57, Z5 / Z5b 0.51 / 0.53, so the claimed worst is 0.57 (was 0.55); RQ4 elevon 19.7 / 19.6 deg, 0.1 / 0.05 s saturation; forward-CG (22.26 mm) T074 0.72, RQ4 0.87 at the stop, informational FAIL. Before: D-274 (T-133 review fixes M4, 2026-12-05): the transition runs re-run with the D-274 A.param (INS_HNTC2 notch 120 / 40 / 30, Q_A_RAT_RLL_FLTD 20; T133_sitl.md): T074 / T074b / T074c 0.55 / 0.55 / 0.54, Z5 / Z5b 0.51 / 0.52 (D272 0.52 / 0.54 / 0.54, 0.49 / 0.51), so the claimed worst is 0.55 (was 0.54, inside the 0.03 repeat scatter); forward-CG cases 0.68 / 0.86 informational as before. D-272 (T-115) re-run of D-267 (T-109): at NP 47 mm EST the pack flies at its 29 mm aft stop (flying CG 27.76 mm, 1.934 kg per CL-A-CG-TRIM-AFT / CL-A-MASS-PRED, the D272_sims run; the T-115 note said 28.15 mm / 1.935 kg, corrected 2026-12-04, T-123c; T-109 26.87 mm: 0.58) with A.param PTCH2SRV_RMAX_UP 26, PTCH2SRV_TCONST 0.8, PTCH2SRV_RLL 0.6 and Q_TAILSIT_RAT_FW 10; worst transition 0.54 (T074 x3, Z5 x2), cruise gust RQ4 0 s at the 20 deg stop. Margin 0.06 is about two SITL repeat-scatter bands (about 0.03) and the NP is an estimate (band 44-51): TP-11 measures the trim gradient on the first cruise and the D-267 NP plan sets ballast or a flight restriction if the NP is aft of 47. First transition flight logs the elevon commands.",
+       equation="SITL (ArduPlane, 6-DOF plant) transition runs D277_* (D-277: CG 26.92 mm at 1.949 kg; mechanism/out/D277_sims/d277_results.json); earlier D275_* (D-275: CG 26.87 mm at 1.949 kg; mechanism/out/D275_sims/d275_results.json); earlier t115_* (D-272: CG 27.76 mm at 1.934 kg, corrected from 28.15 / 1.935; fwd_sum.py pitch_use_15 = max mean elevon / 15 deg over t_fbwa..t_cruise_end), mechanism/out/T115_data/sitl_t115/t115_results.json (T-109 runs T109W10_*: 0.58); read, not re-run")
 
 
 if __name__ == "__main__":

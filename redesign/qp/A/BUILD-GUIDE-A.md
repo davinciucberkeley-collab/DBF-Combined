@@ -1767,7 +1767,7 @@ Mass placed by this step 8.6 g; running total of placed parts 1385.8 g (CAD; the
 
 **Checkpoint (do not go on until it passes):**
 
-- [ ] The four shoe plates are in one plane, 337.5 mm aft of the wing leading edge (CAD ground plane).
+- [ ] The four shoe plates are in one plane, 337.5 mm aft of the wing leading edge, 340.5 mm with the 33 mm pads fitted (CAD ground plane, D-277).
 
 ### C8. Lower shoes
 
@@ -1806,7 +1806,7 @@ Mass placed by this step 8.6 g; running total of placed parts 1394.4 g (CAD; the
 
 *Step 50 of 77. Plan caption: Foot pads on the shoe plates*
 
-**Do this:** Cut four EVA/PE pads 12 x 15 x 30 mm; slide each on from aft onto its shoe plate and press on.
+**Do this:** Cut four EVA/PE pads 12 x 15 x 33 mm (D-277: was 30 mm); slide each on from aft onto its shoe plate and press on.
 
 **Time (EST):** 20 min hands-on.  **Cure / wait:** 24 h cure (EST).
 
@@ -1814,9 +1814,9 @@ Mass placed by this step 8.6 g; running total of placed parts 1394.4 g (CAD; the
 
 | CAD id | Part | Made / bought | BOM line | CAD mass (g) |
 |---|---|---|---|---|
-| `GER-002` x4 | Foot pad EVA/PE 12x15x30 | made | T7 Amazon, T8 Amazon | 2.8 |
+| `GER-002` x4 | Foot pad EVA/PE 12x15x33 | made | T7 Amazon, T8 Amazon | 3.1 |
 
-Mass placed by this step 2.8 g; running total of placed parts 1397.2 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
+Mass placed by this step 3.1 g; running total of placed parts 1397.5 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
 
 **You need:**
 
@@ -1826,12 +1826,12 @@ Mass placed by this step 2.8 g; running total of placed parts 1397.2 g (CAD; the
 
 **Make it:**
 
-- Cut 4 pads 12 x 15 mm, 30 mm long (CAD `GER-002`), flat ends.
+- Cut 4 pads 12 x 15 mm, 33 mm long (CAD `GER-002`, D-277), flat ends.
 
 **Fit it:**
 
-- Slide each pad on from aft (30 mm travel) onto the shoe plate and press it on: the CAD pad is stuck with its own pressure-sensitive adhesive (edge E-GER: pad PSA on the shoe plate). Use double-sided tape if the foam has no adhesive back (EST).
-- Motion (CAD, checked by `a_assembly.py`): along (-1, 0, 0) for 30 mm.
+- Slide each pad on from aft (33 mm travel) onto the shoe plate and press it on: the CAD pad is stuck with its own pressure-sensitive adhesive (edge E-GER: pad PSA on the shoe plate). Use double-sided tape if the foam has no adhesive back (EST).
+- Motion (CAD, checked by `a_assembly.py`): along (-1, 0, 0) for 33 mm.
 
 **Secured by** (CAD interface edges, `cad/secure_a.py`): foam tape: Foot shoe.
 
@@ -1857,7 +1857,7 @@ Film clip: `assets/animation/build/a-stage-08.mp4` (Explorer, "How it's built", 
 |---|---|---|---|---|
 | `MEC-001` x2 | Servo EMAX ES3054HV | bought | M01 RMRC | 41.0 |
 
-Mass placed by this step 41.0 g; running total of placed parts 1438.2 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
+Mass placed by this step 41.0 g; running total of placed parts 1438.5 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
 
 **You need:**
 
@@ -1918,7 +1918,7 @@ Mass placed by this step 41.0 g; running total of placed parts 1438.2 g (CAD; th
 |---|---|---|---|---|
 | `MEC-002` x2 | Servo arm | bought | M01 RMRC | 2.0 |
 
-Mass placed by this step 2.0 g; running total of placed parts 1440.2 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
+Mass placed by this step 2.0 g; running total of placed parts 1440.5 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
 
 **Tools:** servo tester, 1.90 mm metric drill, calipers.
 
@@ -1954,7 +1954,7 @@ Mass placed by this step 2.0 g; running total of placed parts 1440.2 g (CAD; the
 | `MEC-004` x2 | Control horn core + 2.0 mm rib through a slot in the elevon, 2.5-55 mm aft of the hinge | made | R03 Amazon | 1.5 |
 | `MEC-009` x2 | Horn CF cheeks x2: two 0.5 mm CF plates | made | T2 Amazon, T4 USComposites | 0.6 |
 
-Mass placed by this step 2.0 g; running total of placed parts 1442.2 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
+Mass placed by this step 2.0 g; running total of placed parts 1442.5 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
 
 **You need:**
 
@@ -1993,7 +1993,7 @@ Mass placed by this step 2.0 g; running total of placed parts 1442.2 g (CAD; the
 |---|---|---|---|---|
 | `MEC-003` x2 | Pushrod DuBro 2-56 rod 1.83 mm with Z-bend and spring-steel Kwik-Link clevis | bought | M02 RMRC | 3.9 |
 
-Mass placed by this step 3.9 g; running total of placed parts 1446.1 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
+Mass placed by this step 3.9 g; running total of placed parts 1446.4 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
 
 **You need:**
 
@@ -2032,7 +2032,7 @@ Mass placed by this step 3.9 g; running total of placed parts 1446.1 g (CAD; the
 | `MEC-008` x2 | Z-bend keeper over the Z-bend, clamped under the arm screw | made | R03 Amazon | 0.1 |
 | `HWC-002` x2 | Servo arm screw M2 x 8 pan | bought | R05 Amazon | 0.6 |
 
-Mass placed by this step 0.8 g; running total of placed parts 1446.9 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
+Mass placed by this step 0.8 g; running total of placed parts 1447.2 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
 
 **You need:**
 
@@ -2071,7 +2071,7 @@ Mass placed by this step 0.8 g; running total of placed parts 1446.9 g (CAD; the
 |---|---|---|---|---|
 | `MEC-005-R` x1 | Clevis pin of the Kwik-Link, drawn 1.0 x 4.4 mm EST | bought | M02 RMRC | 0.0 |
 
-Mass placed by this step 0.0 g; running total of placed parts 1446.9 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
+Mass placed by this step 0.0 g; running total of placed parts 1447.2 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
 
 **Tools:** tweezers, small pliers.
 
@@ -2100,7 +2100,7 @@ Mass placed by this step 0.0 g; running total of placed parts 1446.9 g (CAD; the
 |---|---|---|---|---|
 | `MEC-005-L` x1 | Clevis pin of the Kwik-Link, drawn 1.0 x 4.4 mm EST | bought | M02 RMRC | 0.0 |
 
-Mass placed by this step 0.0 g; running total of placed parts 1446.9 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
+Mass placed by this step 0.0 g; running total of placed parts 1447.2 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
 
 **Tools:** tweezers, servo tester.
 
@@ -2137,7 +2137,7 @@ Film clip: `assets/animation/build/a-stage-09.mp4` (Explorer, "How it's built", 
 |---|---|---|---|---|
 | `AVN-006` x1 | Pitot-static probe | bought | V05 RMRC | 5.0 |
 
-Mass placed by this step 5.0 g; running total of placed parts 1451.9 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
+Mass placed by this step 5.0 g; running total of placed parts 1452.2 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
 
 **You need:**
 
@@ -2176,7 +2176,7 @@ Mass placed by this step 5.0 g; running total of placed parts 1451.9 g (CAD; the
 |---|---|---|---|---|
 | `AVN-010` x1 | R2 mounting bosses | made | R03 Amazon | 1.3 |
 
-Mass placed by this step 1.3 g; running total of placed parts 1453.2 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
+Mass placed by this step 1.3 g; running total of placed parts 1453.5 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
 
 **You need:**
 
@@ -2213,7 +2213,7 @@ Mass placed by this step 1.3 g; running total of placed parts 1453.2 g (CAD; the
 |---|---|---|---|---|
 | `PRP-003` x1 | ESC SpeedyBee BLS 35A Mini V2 4-in-1 with leads | bought | P04 RMRC | 20.0 |
 
-Mass placed by this step 20.0 g; running total of placed parts 1473.2 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
+Mass placed by this step 20.0 g; running total of placed parts 1473.5 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
 
 **You need:**
 
@@ -2247,7 +2247,7 @@ Mass placed by this step 20.0 g; running total of placed parts 1473.2 g (CAD; th
 | `AVN-012` x1 | M2 spacers x4 | bought | S1 Zoro | 0.1 |
 | `AVN-002` x1 | Flight controller Holybro Kakute H743-Wing, 45 x 30 x 13.5 mm | bought | V03 RMRC | 28.0 |
 
-Mass placed by this step 32.1 g; running total of placed parts 1505.3 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
+Mass placed by this step 32.1 g; running total of placed parts 1505.6 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
 
 **You need:**
 
@@ -2296,7 +2296,7 @@ Mass placed by this step 32.1 g; running total of placed parts 1505.3 g (CAD; th
 | `AVN-003` x1 | Receiver RP3 V2 ELRS | bought | V02 RMRC | 4.6 |
 | `AVN-004` x1 | GPS TBS M10Q + compass | bought | V04 RMRC | 13.5 |
 
-Mass placed by this step 18.1 g; running total of placed parts 1523.4 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
+Mass placed by this step 18.1 g; running total of placed parts 1523.7 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
 
 **You need:**
 
@@ -2325,7 +2325,7 @@ Mass placed by this step 18.1 g; running total of placed parts 1523.4 g (CAD; th
 |---|---|---|---|---|
 | `AVN-005` x1 | Airspeed sensor MS4525 board | bought | V05 RMRC | 3.0 |
 
-Mass placed by this step 3.0 g; running total of placed parts 1526.4 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
+Mass placed by this step 3.0 g; running total of placed parts 1526.7 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
 
 **You need:**
 
@@ -2352,7 +2352,7 @@ Mass placed by this step 3.0 g; running total of placed parts 1526.4 g (CAD; the
 |---|---|---|---|---|
 | `HWC-001` x1 | FC mounting screws: 4 x M2 pan screw | bought | R05 Amazon | 1.1 |
 
-Mass placed by this step 1.1 g; running total of placed parts 1527.5 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
+Mass placed by this step 1.1 g; running total of placed parts 1527.8 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
 
 **Tools:** small screwdriver, tweezers (hold the nuts).
 
@@ -2383,7 +2383,7 @@ Mass placed by this step 1.1 g; running total of placed parts 1527.5 g (CAD; the
 | `AVN-009-T` x1 | Pitot line, total pressure: silicone tubing 2 / 4 mm | bought | V05 RMRC | 0.4 |
 | `AVN-009-S` x1 | Pitot line, static pressure: silicone tubing 2 / 4 mm | bought | V05 RMRC | 0.4 |
 
-Mass placed by this step 0.8 g; running total of placed parts 1528.3 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
+Mass placed by this step 0.8 g; running total of placed parts 1528.6 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
 
 **You need:**
 
@@ -2472,7 +2472,7 @@ Film clip: `assets/animation/build/a-stage-10.mp4` (Explorer, "How it's built", 
 |---|---|---|---|---|
 | `PWR-003` x1 | Anti-slip pad 100 x 30 x 1.0 mm silicone rubber sheet on the tray floor | bought | W09 Amazon | 3.5 |
 
-Mass placed by this step 3.5 g; running total of placed parts 1531.8 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
+Mass placed by this step 3.5 g; running total of placed parts 1532.1 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
 
 **You need:**
 
@@ -2533,7 +2533,7 @@ Mass placed by this step 3.5 g; running total of placed parts 1531.8 g (CAD; the
 |---|---|---|---|---|
 | `PWR-001` x1 | Pack RDQ Series 2800 mAh 4S 100C, XT60 as sold re-terminated to an XT90 male | bought | W01 RDQ | 273.4 |
 
-Mass placed by this step 273.4 g; running total of placed parts 1805.2 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
+Mass placed by this step 273.4 g; running total of placed parts 1805.5 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
 
 **You need:**
 
@@ -2568,7 +2568,7 @@ Mass placed by this step 273.4 g; running total of placed parts 1805.2 g (CAD; t
 |---|---|---|---|---|
 | `HRN-002` x1 | XT90 female + 12 AWG tail | bought | W05 RMRC | 4.5 |
 
-Mass placed by this step 4.5 g; running total of placed parts 1809.7 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
+Mass placed by this step 4.5 g; running total of placed parts 1810.0 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
 
 **You need:**
 
@@ -2621,7 +2621,7 @@ Mass placed by this step 4.5 g; running total of placed parts 1809.7 g (CAD; the
 |---|---|---|---|---|
 | `PWR-002` x1 | Pack straps x2: 20 mm webbing with buckle, each about 266 mm | bought | W08 RMRC | 9.7 |
 
-Mass placed by this step 9.7 g; running total of placed parts 1819.4 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
+Mass placed by this step 9.7 g; running total of placed parts 1819.7 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
 
 **Tools:** two pack straps (W08), hands only.
 
@@ -2698,7 +2698,7 @@ Mass placed by this step 9.7 g; running total of placed parts 1819.4 g (CAD; the
 |---|---|---|---|---|
 | `AVN-008` x1 | Bay cover | made | R03 Amazon | 14.6 |
 
-Mass placed by this step 14.6 g; running total of placed parts 1834.0 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
+Mass placed by this step 14.6 g; running total of placed parts 1834.3 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
 
 **You need:**
 
@@ -2728,7 +2728,7 @@ Mass placed by this step 14.6 g; running total of placed parts 1834.0 g (CAD; th
 
 ## 14. After the last step
 
-1. **Weigh-in.** Weigh the aircraft with the pack. Mass is not a gate (AM-103, D-273; the 1.47 kg gate of D-190 is retired): the aircraft must weigh **at most 1.971 kg**, the largest mass that keeps the +-5 % transition window (CL-A-WINDOW-MASS, EST); the CAD basic mass is 1702.1 g (placed parts 1587.1 g plus the harness lump 18.4 g and the hardware lump 26.1 g) and the prediction including growth is 1.949 kg EST (CL-A-MASS-PRED, T-135: solid motor cups; was 1.934 kg at D-272). Above 1.971 kg, stop: re-run the physics checks at the as-weighed mass before any flight (`MASS-GATE.md` s6).
+1. **Weigh-in.** Weigh the aircraft with the pack. Mass is not a gate (AM-103, D-273; the 1.47 kg gate of D-190 is retired): the aircraft must weigh **at most 1.971 kg**, the largest mass that keeps the +-5 % transition window (CL-A-WINDOW-MASS, EST); the CAD basic mass is 1702.4 g (placed parts 1587.4 g plus the harness lump 18.4 g and the hardware lump 26.1 g) and the prediction including growth is 1.949 kg EST (CL-A-MASS-PRED, T-135: solid motor cups; was 1.934 kg at D-272). Above 1.971 kg, stop: re-run the physics checks at the as-weighed mass before any flight (`MASS-GATE.md` s6).
 2. **CG.** Balance the aircraft on a knife edge in the cruise attitude: the band is **19-31.35 mm aft of the wing leading edge**, hard aft limit 31.75 mm, lateral within 5 mm (`params-A.json`, A-P4, D-265). **Flying position (D-267, T-109; D-272): the pack at the aft end of the tray, 29 mm aft of nominal**, which moves the CG about 4.0 mm aft (270 g pack in a 1.949 kg aircraft; predicted flying CG 26.87 mm, CL-A-CG-TRIM-AFT, T-135 solid cups; was 27.76 mm at D-272, EST): this cuts the elevon cruise trim. The tray allows 0 mm forward (D-272 moved the nominal pack 8 mm forward, CHANGE-LOG D-272; `TRIM_FWD`) to 29 mm aft (`common.py` `TRIM`); **with the pack at the aft stop the CG must be at or aft of about 26 mm** (EST forward flying limit, A-P4, audit 2026-12-04 M1: forward of it the elevon pitch use passes 0.60 and the landing stroke fails); if the measured CG at the aft end is forward of 26 mm or outside the band, record it and stop (fin-tube ballast per the D-267 plan, after a re-check). Then load `A.param` (cruise 18 m/s, roll-rate cap 45 deg/s; flight settings in `TEST-PLAN-O4B.md`).
 3. **Controls.** Each elevon +-20 deg (servo limit), stops at +-21 deg; both surfaces move the right way for the stick (EST: check with the TX, props off).
 4. **Power-up, props OFF.** First power-up with the props removed. Check each motor direction: UR and LL clockwise, UL and LR counter-clockwise, seen from the thrust side (BOM P02, MR and MRP); if one is wrong swap two phase leads (EST). Then fit the props, props-on tests only on the thrust stand (`bench_analysis.py`, `SCHEDULE-A.md` B3).
@@ -2753,7 +2753,7 @@ Mass placed by this step 14.6 g; running total of placed parts 1834.0 g (CAD; th
 
 The steps total **57.2 h** hands-on (`EST`; machine time for printing and the 24 h cures are not counted). `SCHEDULE-A.md` plans 53 h of build (range 41-66 h), including 10 h of checks and a 2 h range check (`EST`, K09-L 82 h x 0.65). This guide steps 57.2 h plus those 12 h is 69.2 h, inside that range.
 
-**Mass check at the end:** the CAD basic mass is 1702.09 g (`a_model.py`); the pack is 270 g of that.
+**Mass check at the end:** the CAD basic mass is 1702.37 g (`a_model.py`); the pack is 270 g of that.
 
 ### Open items (not in the repo, or in conflict)
 
@@ -2768,7 +2768,7 @@ The steps total **57.2 h** hands-on (`EST`; machine time for printing and the 24
 - **Hub socket coupon pull test:** still open (ARMS s5, s7): do not fly before it is run.
 - **Epoxy brand and pot life:** BOM R05 epoxy is `EST` (bought locally). Cure times are K09-L practice, read the label.
 - **Servo centre pulse, screw torques, shrink-tube sizes, solder temperature:** not in the repo; `EST` or "per vendor sheet".
-- **EVA/PE foot-pad foam:** no BOM line (R03 text names "foot pads"); the pad size is the CAD 12 x 15 x 30 mm.
+- **EVA/PE foot-pad foam:** no BOM line (R03 text names "foot pads"); the pad size is the CAD 12 x 15 x 33 mm (D-277; was 30 mm).
 - **Flight card for concept A:** not written (the K09-L card is `team/H3/FLIGHT-CARD.md`).
 
 Source files: `cad/a_assembly_plan.py` (motions, checked by `cad/a_assembly.py`, `cad/out/ASSEMBLY.md`), `cad/a_build_steps.py` (this text), `BOM-A.csv`, `MASS-GATE.md`, `SCHEDULE-A.md`, `params-A.json`, `review/QP-5/ARMS.md`, `review/QP-5/HARNESS-ENCLOSED.md`, `review/QP-4/FIXES2.md`, `BUILD-GUIDE.md` (K09-L, process practice only). GitHub: https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/BUILD-GUIDE-A.md

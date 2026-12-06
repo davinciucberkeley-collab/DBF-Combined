@@ -1624,3 +1624,11 @@ Requirement IDs: R-DEC-03, R-DEC-08, R-PHY-10, R-OPT-02.
 ```text
 Is there not a way to continue to verify thy the design without needing the physical parts, we only really have one shot so ordering things and having them be wrong is not really in the cards
 ```
+
+## AM-118 — 2026-12-05 — Sim round approved for the margin package (D-277)
+Relation: answer to the conductor's question "Approve one more simulation round to verify the margin package?" (asked before the T-141 review withdrew the cruise-need and 18.5 m/s levers; the conductor then said the round should wait until the package is settled; the answer came after that message). Applied to the corrected package: taller feet and the voltage-scheduled spin cap at 18 m/s cruise. One round; no purchase, push, merge or film render.
+Requirement IDs: R-DEC-03, R-PHY-10.
+
+```text
+Yes, run sims
+```

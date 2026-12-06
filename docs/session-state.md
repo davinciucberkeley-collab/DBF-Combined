@@ -12,6 +12,12 @@ the ledger and the spec are.
 7. This file. 8. Active task + unfinished deps. 9. Compare plan vs requirements (`python -I tools/ledger_audit.py`).
 10. Note any lost/changed instruction under "Reconciliation" below. 11. Resume "Next action".
 
+## CHECKPOINT — 2026-12-06 (AM-117 / AM-118: D-277 margin package and sim round T-142 done; supersedes the checkpoints below)
+- D-277 kept levers: 33 mm foot pad / 22 mm usable stroke, voltage-scheduled spin cap Lua (static fallback 0.94). Levers 1-2 (cruise need on the leg, 18.5 m/s) withdrawn after review (docs/audits/2026-12-05-T141-review.md). 3-D gates PASS on the D-277 CAD.
+- Sims current: redesign/qp/A/mechanism/out/D277_sims/REPORT.md, review docs/audits/2026-12-06-T142-review.md (M-1 rib margin fixed: stored +0.04 EST). run_all: 1 claim FAILS, CL-A-STALL-PRED 18.06 vs 18 m/s (A-P6 strict error follows). Landing 20.23 vs 22 mm, pitch use 0.59 of 0.60. Nothing tuned.
+- Not robust at mass +3 % / thrust -3 %: stall margin and cruise time. Dillon's choice pending: shorter cruise requirement and faster cruise, +50 mm span, or accept until CLmax is measured. Also pending with Dillon: FC servo-rail voltage question, charger backorder, pack page, trunk measurement, Order 1, film go, hangar push, push of redesign/v1.
+- Carried: SITL runner skips INS_HNTCH_*; Lua bad-reading hold branch not exercised; no dedicated C3 pitch-over script; T-083 R1 / R2 rib rows not re-run on the 33 mm pad; replays still the D-272 tracks (labelled); film stale; T-138 / T-139 / T-140 not second-reviewed.
+
 ## CHECKPOINT — 2026-12-05 evening (AM-115 sim round T-136 done; supersedes the checkpoints below)
 - Sims are current at 1.949 kg / flying CG 26.87 mm (redesign/qp/A/mechanism/out/D275_sims/REPORT.md, REVIEW.md). run_all: 2 claims FAIL: CL-A-STALL-PRED 18.06 vs 18 m/s and CL-A-LANDING-STROKE 20.08 vs 20 mm (A-P6 and A-P13 strict errors follow). Pitch use 0.57 of 0.60. Nothing tuned.
 - Way out decided by Dillon (AM-116, D-276): weigh the motors and X-mounts on arrival (TEST-PLAN-O4B.md W-1, T-137; pass line 73.8 g per motor + mount), fallback lighter cup print after a coupon test. Both claims stay failing until then. Other waiting items as in the afternoon checkpoint below, minus the sim approval.
