@@ -2,7 +2,7 @@
 window.PROOF_GRAPH = {
  "schema": "proofs/1",
  "meta": {
-  "generated": "2026-12-06 13:40 UTC",
+  "generated": "2026-12-06 14:15 UTC",
   "dataset": "concept-a",
   "ok": true,
   "errors": [],
@@ -2663,8 +2663,10 @@ window.PROOF_GRAPH = {
    "outputs": {
     "i_a": 18.658148032042327,
     "rpm": 11523.692087035102,
-    "v_at_max_i": "static",
-    "v_at_max_rpm": "static"
+    "v_at_max_i": 16.8,
+    "v_at_max_rpm": 16.8,
+    "static_cap_governs_i": 1.0,
+    "static_cap_governs_rpm": 1.0
    },
    "input_values": {
     "apc_table": [

@@ -234,12 +234,13 @@ def motor_current_capped(apc_table, kv, rm_ohm, i0_a, rp_ohm, derate, cant_deg, 
     vs = [v_fresh] + [round(12.0 + 0.1 * k, 1) for k in range(int(round((v_fresh - 12.0) / 0.1)) + 1)]
     best_i, best_n, at_i, at_n = 0.0, 0.0, None, None
     ist, nst = _one_motor(apc_table, kv, rm_ohm, i0_a, rp_ohm, derate, cant_deg, download, spin_cap, v_fresh, g, m, spin_cap)   # fallback: script not running, static cap on a fresh pack
-    best_i, best_n, at_i, at_n = ist, nst, "static", "static"
+    best_i, best_n, at_i, at_n = ist, nst, v_fresh, v_fresh   # the static-cap case is on a fresh pack; outputs stay numeric (hangar claims schema, T-147); static_cap_governs_* says whether that case set the maximum
+    st_i = st_n = 1.0
     for v in vs:
         i, n = _one_motor(apc_table, kv, rm_ohm, i0_a, rp_ohm, derate, cant_deg, download, spin_cap, v, g, m, sched_cap(v_limit, v))
-        if i > best_i: best_i, at_i = i, v
-        if n > best_n: best_n, at_n = n, v
-    return {"i_a": best_i, "rpm": best_n, "v_at_max_i": at_i, "v_at_max_rpm": at_n}
+        if i > best_i: best_i, at_i, st_i = i, v, 0.0
+        if n > best_n: best_n, at_n, st_n = n, v, 0.0
+    return {"i_a": best_i, "rpm": best_n, "v_at_max_i": at_i, "v_at_max_rpm": at_n, "static_cap_governs_i": st_i, "static_cap_governs_rpm": st_n}
 
 
 @kit.calc("CALC-A-ESC-REQ", equation="I_req = 1.25 x peak one-motor current with no cap (full duty, three at hover, 1.50 kg, fresh)",
