@@ -1656,3 +1656,11 @@ Requirement IDs: R-DEC-10, R-DEC-11.
 ```text
 Also, when the design is finalized, try to incorporate it and all of the work we have done into the hangar
 ```
+
+## AM-122 — 2026-12-06 — Stall and cruise-time robustness: measure CLmax first
+Relation: answer to the conductor's question "How do you want to handle the stall and cruise-time robustness gap: measure the wing's maximum lift first, or go to a 1.00 m span?" after the span change (D-278 to D-280). The span stays 0.95 m; the 1.00 m option is not taken; the in-flight CLmax test TP-11 decides. No purchase, push, merge, film render or sim round is approved by this answer.
+Requirement IDs: R-DEC-03, R-DEC-08, R-PHY-10.
+
+```text
+Measure CLmax first
+```
