@@ -1672,3 +1672,11 @@ Requirement IDs: R-GEN-02.
 ```text
 Can you put what we have done so far into the weekly updates, same as you did last week. But make sure it is for the updated week
 ```
+
+## AM-124 — 2026-12-08 — Task status tags on the weekly card
+Relation: follows AM-123. Set the status tag of each of the six committed tasks on Dillon's card (week to 2026-12-09) to match the status given in the conversation: tasks 1 to 3 in progress, task 4 not started (waiting on the DaVinci CAD reference), task 5 done, task 6 not started (Order 1 not placed); a one-line note per task. Only Dillon's own card is written.
+Requirement IDs: R-GEN-02.
+
+```text
+Update the status tags on the card to match
+```
