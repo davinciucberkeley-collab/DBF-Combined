@@ -1664,3 +1664,11 @@ Requirement IDs: R-DEC-03, R-DEC-08, R-PHY-10.
 ```text
 Measure CLmax first
 ```
+
+## AM-123 — 2026-12-08 — Weekly update card for the current week
+Relation: standing AM-042 (keep Dillon's card on the team weekly-updates artifact current). Write the card for the week Dec 2 to Dec 9 (meeting 2026-12-09), covering the whole period since 2026-12-02, short bullets in plain words. The artifact is public and owned by a teammate: only Dillon's own card is written.
+Requirement IDs: R-GEN-02.
+
+```text
+Can you put what we have done so far into the weekly updates, same as you did last week. But make sure it is for the updated week
+```
