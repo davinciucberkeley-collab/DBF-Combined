@@ -1,0 +1,11 @@
+browser msedge
+concept-a-reborn lines 57 parts rows 139 summary: Prices, quantities and suppliers are not in the viewer data for this design; only line ids, verified flags and part links are shown.
+Goods total from the T8 budget check: $1408.12 against a limit of $2000.00 (PASS); goods only, no tax, shipping or reserve.
+ selection after line click: mec-001-l | inspector bom: 0
+c172-rc lines 17 parts rows 53 summary: Prices, quantities and suppliers are not in the viewer data for this design; only line ids, verified flags and part links are shown.
+Goods total and budget limit: -
+ selection after line click: aileron-r | inspector bom: 0
+tree rows for prp-001-ll: 1
+inspector: prp-001-ll | bom text: BOM line p01
+bom tab visible: True active line: p01
+page errors []

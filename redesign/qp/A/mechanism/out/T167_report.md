@@ -17,3 +17,8 @@ Usage: GET /usage before and after identical (49.060351 USD, 1093 events, asOf 2
 Not checked: unit of density and mass as documented by DaVinci (inferred); whether a stored (non-preview) build keeps the mass on the geometry; whether the editor "Assign Material" link (as opposed to importMaterial) gives the same; other parts or materials. Deviation to note: the session-open POST and DELETE were outside the literal allowed-call list; they are required to obtain the preview token (same as T-158/T-159/T-161).
 
 Token scan: grep for "dav_ak" in T167_data and this report found 0 matches.
+
+
+## Conductor note, 2026-12-09 (review M-2)
+
+The agreement of 1.4200 g with the repo printed mass 1.42 g is by construction: the effective density 1129.4 kg/m3 was derived as 1.42 g divided by this plug's exact volume. The result shows that the density reaches the build and that mass = volume x density is returned; it is not an independent check of the printed mass. The mass unit (kg) is inferred from that arithmetic, not documented by DaVinci.

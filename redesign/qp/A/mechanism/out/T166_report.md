@@ -1,3 +1,5 @@
+> READ FIRST (conductor, 2026-12-09, review m-1): the volume table below and two sentences in this body are WRONG (they compare the tessellated stored volume with exact volumes; 1.2572654e-06 m3 is the exact volume, and the stored compile equals the preview's tessellated volume, it is not coarser). They are kept as the builder wrote them; the corrected comparison is in the conductor note at the end.
+
 # T-166 read-back after the density entry and editor compiles
 
 GET only, 41 calls plus 2 usage calls, all HTTP 200, no 429, no 5xx. Script `T166_data/run.py`; raw responses `T166_data/material.json`, `plug.json`, `parts_raw.json`, `usage.json`; table `T166_data/table.md`. Token not printed or written (grep of all outputs: 0 hits).

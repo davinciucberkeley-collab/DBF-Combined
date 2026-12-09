@@ -47,3 +47,10 @@ Chosen for distinct shape and because every feature is inside the proven set: HR
 - Sources are in each part's own frame (each file header gives the axis map to the repo frame); placement into the aircraft frame is not done (no translate/rotate in the language, guide 9.7).
 - Printed-mass density cannot be set natively (T-158 note), so no mass is compared.
 - Runner rule: stops at once on any 5xx that is not a `CAD_` compile/build error (T-158 precedent); none occurred.
+
+
+## Conductor notes, 2026-12-09 (review m-6, m-7, m-8)
+
+- "The repo STEP is faceted" is shown for CGE-002-A only (48 points per circle, xcheck.py). For GER-001-UR it is inferred (native equals the analytic volume, the STEP is 0.112 % lower; no facet count was taken).
+- The CGE-002-A difference in cmp.json is +0.556 % (0.5564); +0.557 % above is a rounding slip.
+- posts.txt is empty; the count of 8 preview POSTs rests on build_out_r1.json (8 builds). run.py also opens and closes one data-plane session (one POST, one DELETE), as T-167 did.

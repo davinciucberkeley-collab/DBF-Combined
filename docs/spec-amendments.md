@@ -2039,3 +2039,11 @@ Verbatim (Dillon, 2026-12-09):
 > We have permission to edit the viewer code, while Tristan initially built it, it is still a shared repo for all of us to edit on and I can confirm that the one viewer, added in stages is what Douglas wanted
 
 Reading: (1) the dbf-hangar viewer code is shared; this session may edit it (supersedes "never edit hangar code" for the viewer; importer, core and calc code were not named; push and pull requests stay Dillon's call). (2) Douglas's intent is confirmed: one viewer, modes added in stages. Proposal question 1 is closed; start stage 1 (BOM and budget mode) on a local hangar branch.
+
+## AM-166 — 2026-12-09 — Run other work in parallel to stage 1
+
+Verbatim (Dillon, 2026-12-09):
+
+> Can any of the other work be run in parallel to stage 1?
+
+Reading: yes; start the queued items that do not touch the hangar viewer files: a fresh review of the 2026-12-09 work (T-164 to T-169), the second DaVinci batch of harder parts (preview builds only), and the read-only preparation for stage 2 (67 hangar assembly steps against our 77).
