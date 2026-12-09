@@ -5,3 +5,4 @@ Status log (updated after each step).
 - A: core 14d40c6, viewer 1b2415f committed. fast suite running from detached worktree t199_wtA -> A_fast_suite.txt. temp index build in progress.
 - A: browser check ALL OK (browser_check_A_output.txt, joints_a_1500.png read, joints_b_1500.png). server stopped. waiting for fast suite.
 - A finished (report written); fast suite still running in worktree t199_wtA. B not started (suite time), C dropped (data missing). Tree back on d284.
+- A fast suite finished: 13 failed (identical to known 13), 1978 passed. worktree removed.
