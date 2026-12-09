@@ -1684,5 +1684,14 @@
   ],
   "read": "2026-12-02",
   "evidence": "opened https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
+ },
+ "ASTM D7152": {
+  "title": "ASTM D7152-11(2016)e1, Standard Practice for Calculating Viscosity of a Blend of Petroleum Products",
+  "status": "ok",
+  "subsystems": [
+   "mechanisms (elevon hinge damper)"
+  ],
+  "read": "2026-12-08",
+  "evidence": "https://store.astm.org/d7152-11r16e01.html (product page opened: title and Significance and Use read; listed as Historical; the standard itself not opened. The page names the Wright and ASTM blending methods; the Refutas formula in T151B_report.md was recalled, not read from the standard, and the blend was not adopted, D-283)"
  }
 }

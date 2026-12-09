@@ -36,7 +36,7 @@ User constraint AM-037 (verbatim, `docs/spec-amendments.md`): "Realistically, we
 | ID | Task | Dates | Critical | Fabrication? |
 |---|---|---|---|---|
 | M1 | Compliance (TRUST, UC drone program, FAA, AMA) | by 30 Nov | no | no |
-| O1 | Order 1 (`ORDER-1.csv`, $930.71 EST (T-123c 2026-12-04, rebuilt from `BOM-A.csv`; was $953.76 with V07 at the superseded SparkFun $34.95, $887.25 before D-262), the TP-1 / TP-2 kit, X2216 motors first: RMRC backorder) | 1-4 Dec (approval) | **yes** (motor lead time "-") | no |
+| O1 | Order 1 (`ORDER-1.csv`, $925.54 EST on 2026-12-08, ON HOLD by Dillon (AM-140); $930.71 EST (T-123c 2026-12-04, rebuilt from `BOM-A.csv`; was $953.76 with V07 at the superseded SparkFun $34.95, $887.25 before D-262), the TP-1 / TP-2 kit, X2216 motors first: RMRC backorder) | 1-4 Dec (approval) | **yes** (motor lead time "-") | no |
 | O1b | Order 1b: config-independent main lines + R15 rib tube (see split below) | 1-11 Dec (with or just after O1) | no | no |
 | O2 | Parts arrive; incoming weigh-in against the mass table (scale G02) | 7-22 Dec EST | no | no |
 | S1 | >= 10 h SITL on A with the Pocket TX (A-D9) | 9 Dec - 15 Jan | no | no |

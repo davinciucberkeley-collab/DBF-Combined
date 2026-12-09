@@ -1,25 +1,25 @@
 # Bibliography: external sources used for concept A
 
-Generated 2026-12-08 from commit `5d2b55e3` by `python -I tools/make_bibliography.py`. Do not edit by hand; regenerate.
+Generated 2026-12-08 from commit `a77e7de4` by `python -I tools/make_bibliography.py`. Do not edit by hand; regenerate.
 
-**336 sources** in two views (by kind, by subsystem). 15 entries whose page could not be used are listed last. Titles and status come from the reviewed table `docs/audits/explorer-text-2026-12-02/bib_titles.json`.
+**337 sources** in two views (by kind, by subsystem). 15 entries whose page could not be used are listed last. Titles and status come from the reviewed table `docs/audits/explorer-text-2026-12-02/bib_titles.json`.
 
 | Kind (By kind view) | Sources |
 |---|---|
 | Research papers and reports | 43 |
-| Standards and regulations | 21 |
+| Standards and regulations | 22 |
 | Airfoil and aero data | 17 |
 | Autopilot and ArduPilot docs | 29 |
 | Component data sheets and vendor specs | 29 |
 | Suppliers and prices | 155 |
 | Tools and services | 42 |
-| **Total** | **336** |
+| **Total** | **337** |
 
 | Subsystem (By subsystem view) | Source rows |
 |---|---|
 | propulsion | 42 |
 | wing / aero | 57 |
-| structures | 115 |
+| structures | 116 |
 | landing gear | 18 |
 | flight control | 106 |
 | avionics | 98 |
@@ -29,7 +29,7 @@ Generated 2026-12-08 from commit `5d2b55e3` by `python -I tools/make_bibliograph
 
 ## How the list was built
 
-- Scanned 641 git-tracked text files: `redesign/qp/A` (no `runs/`, `*_data/`, logs or CSV dumps; JSON only for claims and params), `redesign/params/CHANGE-LOG.md`, `docs/` (not `docs/archive`, not `MASTER_PROJECT_SPEC.md`), `redesign/site/*.py` and `app.html`. `archive/` and K09-L-only folders are not scanned.
+- Scanned 668 git-tracked text files: `redesign/qp/A` (no `runs/`, `*_data/`, logs or CSV dumps; JSON only for claims and params), `redesign/params/CHANGE-LOG.md`, `docs/` (not `docs/archive`, not `MASTER_PROJECT_SPEC.md`), `redesign/site/*.py` and `app.html`. `archive/` and K09-L-only folders are not scanned.
 - Found 591 distinct raw http(s) URL strings. Merging http/https/www variants and trailing-slash variants, stripping trailing punctuation, fragments and tracking queries, and dropping links to our own repo, localhost, 127.0.0.1, claude.ai and placeholders (426 occurrences dropped) leaves the URL entries. Formal citations without a URL are added as their own entries: NACA reports and TNs, AIAA papers, MIL standards, ASTM, ISO, FAA, 14 CFR, and the author names Ribner, Leng et al., Raymer, Drela and Selig.
 - Title: the reviewed title in `docs/audits/explorer-text-2026-12-02/bib_titles.json` (read from the page, or from the vendor / supplier name). Repo wording is not used as a title. Any status note inside a reviewed title (not usable, unconfirmed, read date, repo remarks) moves to the Status column.
 - Status: the read date (2026-12-01 or 2026-12-02 for the reviewed entries) and any qualifier (citation only, number unconfirmed, ...). Entries whose page could not be used are listed in the last section, with the reason.
@@ -86,7 +86,7 @@ Generated 2026-12-08 from commit `5d2b55e3` by `python -I tools/make_bibliograph
 | [Wikipedia: 6061 aluminium alloy](https://en.wikipedia.org/wiki/6061_aluminium_alloy) | read 2026-12-02 | `docs/audits/2026-11-20-T080-manufacturing.md`, `redesign/qp/A/mechanism/out/T076c_hub_al.md`, `redesign/qp/A/mechanism/out/T077_cad.md` |
 | [Xu et al., Effect of notch on static and fatigue properties of T800 fabric reinforced composites, Science and Engineering of Composite Materials, 2020 (DOI 10.1515/secm-2020-0037)](https://degruyterbrill.com/document/doi/10.1515/secm-2020-0037/html) | read 2026-12-02 | `redesign/qp/A/structures/arm_cup_checks.md`, `redesign/qp/A/structures/arm_cup_checks.py` |
 
-### Standards and regulations (21)
+### Standards and regulations (22)
 
 | Title | Status | Used in |
 |---|---|---|
@@ -94,6 +94,7 @@ Generated 2026-12-08 from commit `5d2b55e3` by `python -I tools/make_bibliograph
 | ASTM B221, Standard Specification for Aluminum and Aluminum-Alloy Extruded Bars, Rods, Wire, Profiles, and Tubes | read 2026-12-02 | `redesign/qp/A/mechanism/out/T087_report.md` |
 | ASTM B927/B927M, Standard Specification for Brass Rod, Bar, and Shapes | read 2026-12-02 | `docs/audits/2026-11-23-T101-linkage-scout.md` |
 | ASTM D1621, Standard Test Method for Compressive Properties of Rigid Cellular Plastics | read 2026-12-02 | `redesign/qp/A/mechanism/out/T069_phase1.md`, `redesign/qp/A/proofs/claims.a0_base.json`, `redesign/qp/A/proofs/claims_a0_base.py`, `redesign/qp/A/proofs/out/CHAIN.md`, `redesign/qp/A/proofs/out/graph.js` (+2 more) |
+| ASTM D7152-11(2016)e1, Standard Practice for Calculating Viscosity of a Blend of Petroleum Products | read 2026-12-08 | `redesign/qp/A/mechanism/out/T151B_report.md` |
 | ASTM F3298, Standard Specification for Design and Construction of Lightweight Unmanned Aircraft Systems (UAS) (the -19 edition adds 'Verification' to the title) | read 2026-12-02 | `docs/audits/2026-11-24-T101-reserve-scout.md` |
 | ISO 10511, Fasteners: Prevailing torque hexagon nuts, thin nuts with non-metallic insert (2025; the 2012 edition is titled 'Prevailing torque type hexagon thin nuts (with non-metallic insert)') | read 2026-12-02 | `redesign/qp/A/cad/amodel/propulsion.py`, `redesign/qp/A/BUILD-GUIDE-A.md`, `redesign/qp/A/cad/parts_links_a.py`, `redesign/qp/A/mechanism/out/T083_report.md`, `redesign/site/app.html` |
 | ISO 1183-1, Plastics: Methods for determining the density of non-cellular plastics, Part 1: Immersion method, liquid pycnometer method and titration method (2019) | read 2026-12-02 | `redesign/qp/A/mechanism/out/T067_mass_audit.md` |
@@ -326,7 +327,7 @@ Generated 2026-12-08 from commit `5d2b55e3` by `python -I tools/make_bibliograph
 | [RMRC: SunnySky X2216 V3 880KV SHORT shaft](https://readymaderc.com/products/details/sunny-sky-x2216-brushless-motor-short-shaft-880kv) | unreviewed: BOM-A line P01 item name, page not opened | `docs/audits/2026-12-04-price-check.md`, `redesign/qp/A/mechanism/out/T083_report.md`, `redesign/qp/A/mechanism/out/T088_stock_2026-11-22.md`, `redesign/qp/A/prop_a.py`, `redesign/site/app.html` |
 | [RMRC: TBS LiPo bag](https://readymaderc.com/products/details/tbs-lipo-battery-bag) | unreviewed: BOM-A line W03 item name, page not opened | `redesign/site/app.html` |
 | [RMRC: TBS M10Q GPS + QMC5883 compass](https://readymaderc.com/products/details/86501-tbs-m10q-gps-receiver-with-glonass) | unreviewed: BOM-A line V04 item name, page not opened | `redesign/site/app.html` |
-| [RMRC: ToolkitRC M6AC charger](https://readymaderc.com/products/details/86179-toolkitrc-m6ac-charger) | unreviewed: BOM-A line W02 item name, page not opened | `redesign/site/app.html` |
+| [RMRC: ToolkitRC M6AC charger](https://readymaderc.com/products/details/86179-toolkitrc-m6ac-charger) | unreviewed: BOM-A line W02 item name, page not opened | `docs/audits/2026-12-08-ready-for-review-pass.md`, `redesign/site/app.html` |
 | [RMRC: ToolkitRC WM150 watt meter](https://readymaderc.com/products/details/toolkitrc-wm150-watt-meter) | unreviewed: BOM-A line G01 item name, page not opened | `redesign/site/app.html` |
 | [RMRC: Wire 12 AWG silicone, 1 m red + 1 m black](https://readymaderc.com/products/details/premium-silicone-wire-12ga-red-1m) | unreviewed: BOM-A line W11 item name, page not opened | `redesign/site/app.html` |
 | [RMRC: XT90 male + female pigtails, 12 AWG 10 cm, 3 pairs](https://readymaderc.com/products/details/86593-xt90-male-female-adapters-with-12awg-10cm-leads) | unreviewed: BOM-A line W10 item name, page not opened | `redesign/qp/A/mechanism/out/T083_report.md`, `redesign/site/app.html` |
@@ -520,7 +521,7 @@ Generated 2026-12-08 from commit `5d2b55e3` by `python -I tools/make_bibliograph
 | [tapplastics.com: Pultruded Carbon Rods Tubes.pdf](https://tapplastics.com/image/pdf/Pultruded_Carbon_Rods__Tubes.pdf) | Suppliers and prices | unreviewed: title from the URL path, page not opened | `docs/engineering-decisions.md` |
 | [USComposites: US Composites 635 thin epoxy + 556 hardener 2:1, 16 + 8 oz](https://uscomposites.com/prices.html) | Suppliers and prices | unreviewed: BOM-A line T4 item name, page not opened | `redesign/site/app.html` |
 
-### Structures (115)
+### Structures (116)
 
 | Title | Kind | Status | Used in |
 |---|---|---|---|
@@ -541,6 +542,7 @@ Generated 2026-12-08 from commit `5d2b55e3` by `python -I tools/make_bibliograph
 | ASTM B221, Standard Specification for Aluminum and Aluminum-Alloy Extruded Bars, Rods, Wire, Profiles, and Tubes | Standards and regulations | read 2026-12-02 | `redesign/qp/A/mechanism/out/T087_report.md` |
 | ASTM B927/B927M, Standard Specification for Brass Rod, Bar, and Shapes | Standards and regulations | read 2026-12-02 | `docs/audits/2026-11-23-T101-linkage-scout.md` |
 | ASTM D1621, Standard Test Method for Compressive Properties of Rigid Cellular Plastics | Standards and regulations | read 2026-12-02 | `redesign/qp/A/mechanism/out/T069_phase1.md`, `redesign/qp/A/proofs/claims.a0_base.json`, `redesign/qp/A/proofs/claims_a0_base.py`, `redesign/qp/A/proofs/out/CHAIN.md`, `redesign/qp/A/proofs/out/graph.js` (+2 more) |
+| ASTM D7152-11(2016)e1, Standard Practice for Calculating Viscosity of a Blend of Petroleum Products | Standards and regulations | read 2026-12-08 | `redesign/qp/A/mechanism/out/T151B_report.md` |
 | ASTM F3298, Standard Specification for Design and Construction of Lightweight Unmanned Aircraft Systems (UAS) (the -19 edition adds 'Verification' to the title) | Standards and regulations | read 2026-12-02 | `docs/audits/2026-11-24-T101-reserve-scout.md` |
 | ISO 10511, Fasteners: Prevailing torque hexagon nuts, thin nuts with non-metallic insert (2025; the 2012 edition is titled 'Prevailing torque type hexagon thin nuts (with non-metallic insert)') | Standards and regulations | read 2026-12-02 | `redesign/qp/A/cad/amodel/propulsion.py`, `redesign/qp/A/BUILD-GUIDE-A.md`, `redesign/qp/A/cad/parts_links_a.py`, `redesign/qp/A/mechanism/out/T083_report.md`, `redesign/site/app.html` |
 | ISO 1183-1, Plastics: Methods for determining the density of non-cellular plastics, Part 1: Immersion method, liquid pycnometer method and titration method (2019) | Standards and regulations | read 2026-12-02 | `redesign/qp/A/mechanism/out/T067_mass_audit.md` |
@@ -924,7 +926,7 @@ Generated 2026-12-08 from commit `5d2b55e3` by `python -I tools/make_bibliograph
 | [RMRC: Linkage: DuBro Kwik-Link on 12 in 2-56 rod](https://readymaderc.com/products/details/dubro-kwik-link-on-12-2-56-rod-1-pkg-) | Suppliers and prices | unreviewed: BOM-A line M02 item name, page not opened | `docs/audits/2026-12-02-pushrod-scout.md`, `redesign/site/app.html` |
 | [RMRC: SpeedyBee BLS 35A Mini V2 4-in-1 ESC 20x20](https://readymaderc.com/products/details/86873-speedybee-bls-35a-mini-v2-20x20-4-in-1-esc) | Suppliers and prices | unreviewed: BOM-A line P04 item name, page not opened | `docs/audits/2026-11-29-AM071-vendor-scout.md` |
 | [RMRC: TBS LiPo bag](https://readymaderc.com/products/details/tbs-lipo-battery-bag) | Suppliers and prices | unreviewed: BOM-A line W03 item name, page not opened | `redesign/site/app.html` |
-| [RMRC: ToolkitRC M6AC charger](https://readymaderc.com/products/details/86179-toolkitrc-m6ac-charger) | Suppliers and prices | unreviewed: BOM-A line W02 item name, page not opened | `redesign/site/app.html` |
+| [RMRC: ToolkitRC M6AC charger](https://readymaderc.com/products/details/86179-toolkitrc-m6ac-charger) | Suppliers and prices | unreviewed: BOM-A line W02 item name, page not opened | `docs/audits/2026-12-08-ready-for-review-pass.md`, `redesign/site/app.html` |
 | [RMRC: Wire 12 AWG silicone, 1 m red + 1 m black](https://readymaderc.com/products/details/premium-silicone-wire-12ga-red-1m) | Suppliers and prices | unreviewed: BOM-A line W11 item name, page not opened | `redesign/site/app.html` |
 | [RMRC: XT90 male + female pigtails, 12 AWG 10 cm, 3 pairs](https://readymaderc.com/products/details/86593-xt90-male-female-adapters-with-12awg-10cm-leads) | Suppliers and prices | unreviewed: BOM-A line W10 item name, page not opened | `redesign/qp/A/mechanism/out/T083_report.md`, `redesign/site/app.html` |
 | [rotorama.com: gnb 2800mah 4s 100c](https://rotorama.com/product/gnb-2800mah-4s-100c) | Suppliers and prices | unreviewed: title from the URL path, page not opened | `redesign/qp/A/mechanism/out/T074_checks12.md`, `redesign/qp/A/mechanism/out/T079_cost_closure.md` |

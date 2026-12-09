@@ -1849,3 +1849,11 @@ Requirement IDs: R-DEC-04.
 ```text
 [screenshot only]
 ```
+
+## AM-143 — 2026-12-08 — Run the remaining work; Dillon remote; push later
+Relation: answers the push question after commit a77e7de4. Remaining work runs now (fresh review, open finding m-5, phone status page, local hangar re-import, DaVinci follow-ups). No push until Dillon is back. Dillon is remote: keep the phone status page current.
+Requirement IDs: R-DEC-03, R-DEC-04, R-DEC-05.
+
+```text
+Run the remaining work, I am remote right now so we will push later
+```
