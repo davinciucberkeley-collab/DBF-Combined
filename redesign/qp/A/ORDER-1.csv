@@ -20,7 +20,7 @@ O1-18,V04,RMRC,"TBS M10Q GPS + QMC5883 compass (13.5 g; replaces Foxeer M10Q-250
 O1-19,G01,RMRC,ToolkitRC WM150 watt meter,1,35.31,V,verified,2026-11-14,TP-1 bus current and voltage logging,https://www.readymaderc.com/products/details/toolkitrc-wm150-watt-meter
 O1-20,G02,Amazon,"Load cell + HX711, IR thermometer, 0.1 g scale, caliper, knife-edge",1,45.15,EST,unverified,—,"TP-1 thrust cell + HX711, scale, IR thermometer, caliper (Amazon lines, EST)",—
 O1-21,G03,Local,Thrust-stand + hanging yaw-rig parts (wood and hardware),1,25.00,EST,unverified,—,"TP-1 / TP-2 thrust stand (wood and hardware, EST)",—
-O1-22,B03,Amazon,1 kgf load cell + HX711 (two sets ShangHJ; no K-type probes on this line; see note) for the yaw-torque arm,1,9.99,V,verified,2026-12-08,"TP-1 K-type probes for the H-1 motor-base temperature (EST; the 1 kgf cell part is the yaw rig, not needed before 15 Dec)",https://www.amazon.com/s?k=1kg+load+cell+HX711
+O1-22,B03,Amazon,1 kgf load cell + HX711 (two sets ShangHJ; no K-type probes on this line; see note) for the yaw-torque arm,1,9.99,V,verified,2026-12-08,"TP-1 K-type probes for the H-1 motor-base temperature (EST; the 1 kgf cell part is the yaw rig, not needed before 15 Dec)",https://www.amazon.com/dp/B09K7G51KJ
 O1-23,T9,Amazon,Nano V3 clone ATmega328P USB-C (HX711 logger),1,13.99,V,verified,2026-11-20,TP-1 HX711 logger to the laptop,https://www.amazon.com/s?k=arduino+nano+clone+atmega328p+usb-c
 O1-24,R03,Amazon,"PETG 1.75 mm 1 kg (ELEGOO, black; printed cage, mounts, foot pads)",1,12.99,V,verified,2026-11-20,PETG for the stand motor mount prints (TP-1 base temperature is on a PETG base); Jacobs prints before 18 Dec,https://www.amazon.com/s?k=PETG+filament+1.75mm+1kg+black
 TOTAL,,,Goods (qty x unit),,820.06,,,,,

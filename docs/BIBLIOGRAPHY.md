@@ -1,8 +1,8 @@
 # Bibliography: external sources used for concept A
 
-Generated 2026-12-09 from commit `516ec3ba` by `python -I tools/make_bibliography.py`. Do not edit by hand; regenerate.
+Generated 2026-12-09 from commit `e072096f` by `python -I tools/make_bibliography.py`. Do not edit by hand; regenerate.
 
-**337 sources** in two views (by kind, by subsystem). 15 entries whose page could not be used are listed last. Titles and status come from the reviewed table `docs/audits/explorer-text-2026-12-02/bib_titles.json`.
+**340 sources** in two views (by kind, by subsystem). 15 entries whose page could not be used are listed last. Titles and status come from the reviewed table `docs/audits/explorer-text-2026-12-02/bib_titles.json`.
 
 | Kind (By kind view) | Sources |
 |---|---|
@@ -11,26 +11,26 @@ Generated 2026-12-09 from commit `516ec3ba` by `python -I tools/make_bibliograph
 | Airfoil and aero data | 17 |
 | Autopilot and ArduPilot docs | 29 |
 | Component data sheets and vendor specs | 29 |
-| Suppliers and prices | 155 |
+| Suppliers and prices | 158 |
 | Tools and services | 42 |
-| **Total** | **337** |
+| **Total** | **340** |
 
 | Subsystem (By subsystem view) | Source rows |
 |---|---|
 | propulsion | 42 |
 | wing / aero | 57 |
-| structures | 116 |
+| structures | 118 |
 | landing gear | 18 |
 | flight control | 106 |
 | avionics | 98 |
 | power | 61 |
 | mechanisms | 69 |
-| general | 35 |
+| general | 36 |
 
 ## How the list was built
 
 - Scanned 675 git-tracked text files: `redesign/qp/A` (no `runs/`, `*_data/`, logs or CSV dumps; JSON only for claims and params), `redesign/params/CHANGE-LOG.md`, `docs/` (not `docs/archive`, not `MASTER_PROJECT_SPEC.md`), `redesign/site/*.py` and `app.html`. `archive/` and K09-L-only folders are not scanned.
-- Found 591 distinct raw http(s) URL strings. Merging http/https/www variants and trailing-slash variants, stripping trailing punctuation, fragments and tracking queries, and dropping links to our own repo, localhost, 127.0.0.1, claude.ai and placeholders (426 occurrences dropped) leaves the URL entries. Formal citations without a URL are added as their own entries: NACA reports and TNs, AIAA papers, MIL standards, ASTM, ISO, FAA, 14 CFR, and the author names Ribner, Leng et al., Raymer, Drela and Selig.
+- Found 594 distinct raw http(s) URL strings. Merging http/https/www variants and trailing-slash variants, stripping trailing punctuation, fragments and tracking queries, and dropping links to our own repo, localhost, 127.0.0.1, claude.ai and placeholders (426 occurrences dropped) leaves the URL entries. Formal citations without a URL are added as their own entries: NACA reports and TNs, AIAA papers, MIL standards, ASTM, ISO, FAA, 14 CFR, and the author names Ribner, Leng et al., Raymer, Drela and Selig.
 - Title: the reviewed title in `docs/audits/explorer-text-2026-12-02/bib_titles.json` (read from the page, or from the vendor / supplier name). Repo wording is not used as a title. Any status note inside a reviewed title (not usable, unconfirmed, read date, repo remarks) moves to the Status column.
 - Status: the read date (2026-12-01 or 2026-12-02 for the reviewed entries) and any qualifier (citation only, number unconfirmed, ...). Entries whose page could not be used are listed in the last section, with the reason.
 - Subsystem: each citing line is matched to the subsystem words it contains (propulsion, wing / aero, structures, landing gear, flight control, avionics, power, mechanisms); if none match, the citing file's subsystem applies, and otherwise `general`. A source is listed under every subsystem that cites it; `general` is dropped when a source has a specific subsystem. Papers and standards are listed first within each subsystem.
@@ -173,7 +173,6 @@ Generated 2026-12-09 from commit `516ec3ba` by `python -I tools/make_bibliograph
 
 | Title | Status | Used in |
 |---|---|---|
-| [Amazon: Permatex Clear RTV Silicone Adhesive Sealant 80050, 3 oz tube](https://skygeek.com/permatex-clear-rtv-silicone-adhesive-sealant.html) | unreviewed: BOM-A line S2 item name, page not opened | `redesign/qp/A/mechanism/out/T135_report.md`, `redesign/site/app.html` |
 | [APC Propellers: Downloads (technical data and propeller geometry files)](https://apcprop.com/technical-information/file-downloads) | read 2026-12-02 | `redesign/qp/A/cad/vendor/apc/SOURCE.md` |
 | [APC Propellers: PE0 propeller geometry files archive (PE0-FILES_WEB, 2026-02)](https://apcprop.com/wp-content/uploads/2026/02/PE0-FILES_WEB-202602.zipx) | read 2026-12-02 | `redesign/qp/A/cad/vendor/apc/SOURCE.md` |
 | [APC Propellers: PER3 performance data file for the 10x4.5MR propeller (PER3_10x45MR.dat, v2022-0915)](https://apcprop.com/files/PER3_10x45MR.dat) | read 2026-12-02 | `redesign/qp/A/mechanism/out/T073_o4_checks.md` |
@@ -200,10 +199,11 @@ Generated 2026-12-09 from commit `516ec3ba` by `python -I tools/make_bibliograph
 | [Servo Database: AGFRC A20CLS mini servo specs](https://servodatabase.com/servo/agfrc/a20cls) | read 2026-12-02 | `redesign/params/CHANGE-LOG.md`, `docs/audits/2026-11-24-T101-servo-scout.md` |
 | [Servo Database: KST X10 Mini servo specs](https://servodatabase.com/servo/kst/x10-mini) | read 2026-12-02 | `redesign/params/CHANGE-LOG.md`, `docs/audits/2026-11-24-T101-servo-scout.md` |
 | [Servo Database: Savox SV1250MG mini servo specs](https://servodatabase.com/servo/savox/sv1250mg) | read 2026-12-02 | `docs/audits/2026-11-24-T101-servo-scout.md` |
+| [skygeek.com: permatex clear rtv silicone adhesive sealant](https://skygeek.com/permatex-clear-rtv-silicone-adhesive-sealant.html) | unreviewed: title from the URL path, page not opened | `redesign/qp/A/mechanism/out/T135_report.md` |
 | [SpeedyBee: F405 Mini BLS 35A 20x20 Stack User Manual V1.0](https://robu-prod-media.s3.ap-south-1.amazonaws.com/uploads/2024/02/SpeedyBee-f405-mini-stack-Manual-en.pdf) | read 2026-12-02 | `docs/audits/2026-11-29-AM071-vendor-scout.md` |
 | [US Composites: 635 Thin Epoxy Resin Product Data (all hardeners; copy attached on Rocketry Forum)](https://cdn.rocketryforum.com/attach/184/184170-635-thin-Epoxy-all-hardeners.pdf) | read 2026-12-02 | `docs/audits/2026-11-20-T082-budget.md` |
 
-### Suppliers and prices (155)
+### Suppliers and prices (158)
 
 | Title | Status | Used in |
 |---|---|---|
@@ -225,7 +225,7 @@ Generated 2026-12-09 from commit `516ec3ba` by `python -I tools/make_bibliograph
 | [amainhobbies.com: kst x10 micro digital metal gear glider servo kstx10](https://amainhobbies.com/kst-x10-micro-digital-metal-gear-glider-servo-kstx10/p700410) | unreviewed: title from the URL path, page not opened | `docs/audits/2026-11-24-T101-servo-scout.md`, `redesign/params/CHANGE-LOG.md` |
 | [amainhobbies.com: sullivan pushrods 36 cable 1 16 w clevis sul515](https://amainhobbies.com/sullivan-pushrods-36-cable-1-16-w-clevis-sul515/p105741) | unreviewed: title from the URL path, page not opened | `docs/audits/2026-11-23-T101-linkage-scout.md` |
 | [Amazon product page, cited in 2026-12-04-price-check.md](https://amazon.com/dp/B0F52QCK3T) | unreviewed: page not opened; title from the site and the citing file) | `docs/audits/2026-12-04-price-check.md` |
-| [Amazon: 1 kgf load cell + HX711](https://amazon.com/s?k=1kg+load+cell+HX711) | unreviewed: BOM-A line B03 item name, page not opened | `redesign/site/app.html` |
+| [Amazon: 1 kgf load cell + HX711](https://amazon.com/dp/B09K7G51KJ) | unreviewed: BOM-A line B03 item name, page not opened | `redesign/site/app.html` |
 | [Amazon: 500kg Type Load Cell Applications](https://amazon.com/500kg-Type-Load-Cell-Applications/dp/B0GLF8HRLB) | unreviewed: title from the URL path, page not opened | `docs/audits/2026-11-20-T082-budget.md` |
 | [Amazon: APT UHMW tape 1 in x 5 yd 10 mil](https://amazon.com/s?k=APT+UHMW+tape+1+inch+5+yds+10+mil) | unreviewed: BOM-A line T6 item name, page not opened | `redesign/site/app.html` |
 | [Amazon: CF sheet 0.5 mm 200 x 300 twill](https://amazon.com/cncarbonfiber-200x300mm-Carbon-Laminate-Finish/dp/B07GCXX45Y) | unreviewed: BOM-A line T2 item name, page not opened | `docs/audits/2026-11-20-T082-budget.md`, `redesign/site/app.html` |
@@ -233,7 +233,10 @@ Generated 2026-12-09 from commit `516ec3ba` by `python -I tools/make_bibliograph
 | [Amazon: Handheld anemometer + pole](https://amazon.com/s?k=handheld+anemometer) | unreviewed: BOM-A line G05 item name, page not opened | `redesign/site/app.html` |
 | [Amazon: microSD card SanDisk Ultra 32 GB microSDHC UHS-I A1 C10](https://amazon.com/SanDisk-Ultra-microSDHC-Memory-Adapter/dp/B08GY9NYRM) | unreviewed: BOM-A line V07 item name, page not opened | `docs/audits/2026-12-04-price-check.md`, `redesign/site/app.html` |
 | [Amazon: Nano V3 clone ATmega328P USB-C](https://amazon.com/s?k=arduino+nano+clone+atmega328p+usb-c) | unreviewed: BOM-A line T9 item name, page not opened | `redesign/site/app.html` |
+| [Amazon: Permatex 80050 Silicone Adhesive Sealant](https://amazon.com/Permatex-80050-Silicone-Adhesive-Sealant/dp/B0002UEPVI) | unreviewed: title from the URL path, page not opened | `docs/spec-amendments.md` |
+| [Amazon: Permatex Clear RTV Silicone Adhesive Sealant 80050, 3 oz tube](https://amazon.com/dp/B0002UEPVI) | unreviewed: BOM-A line S2 item name, page not opened | `redesign/site/app.html` |
 | [Amazon: PETG 1.75 mm 1 kg](https://amazon.com/s?k=PETG+filament+1.75mm+1kg+black) | unreviewed: BOM-A line R03 item name, page not opened | `redesign/site/app.html` |
+| [Amazon: ShangHJ Digital Weighing Portable Electronic](https://amazon.com/ShangHJ-Digital-Weighing-Portable-Electronic/dp/B09K7G51KJ) | unreviewed: title from the URL path, page not opened | `docs/spec-amendments.md` |
 | [awcwire.com: m22759 16 18](https://awcwire.com/product/m22759_16-18) | unreviewed: title from the URL path, page not opened | `docs/audits/2026-11-29-AM071-vendor-scout.md` |
 | [awcwire.com: m22759 32 18](https://awcwire.com/product/m22759_32-18) | unreviewed: title from the URL path, page not opened | `docs/audits/2026-11-29-AM071-vendor-scout.md` |
 | [Carbonwebshop: CF tube 25x23 mm 1 m, roll-wrapped](https://carbonwebshop.com/carbon-fiber-tubes/high-performance-tubes/high-performance-tube-25x23x1000mm) | unreviewed: BOM-A line R15 item name, page not opened | `docs/audits/2026-12-04-price-check.md`, `redesign/qp/A/mechanism/out/T088_stock_2026-11-22.md`, `redesign/site/app.html` |
@@ -521,7 +524,7 @@ Generated 2026-12-09 from commit `516ec3ba` by `python -I tools/make_bibliograph
 | [tapplastics.com: Pultruded Carbon Rods Tubes.pdf](https://tapplastics.com/image/pdf/Pultruded_Carbon_Rods__Tubes.pdf) | Suppliers and prices | unreviewed: title from the URL path, page not opened | `docs/engineering-decisions.md` |
 | [USComposites: US Composites 635 thin epoxy + 556 hardener 2:1, 16 + 8 oz](https://uscomposites.com/prices.html) | Suppliers and prices | unreviewed: BOM-A line T4 item name, page not opened | `redesign/site/app.html` |
 
-### Structures (116)
+### Structures (118)
 
 | Title | Kind | Status | Used in |
 |---|---|---|---|
@@ -565,11 +568,11 @@ Generated 2026-12-09 from commit `516ec3ba` by `python -I tools/make_bibliograph
 | [ArduPilot Discourse: QUAD X Motor Tailsitter without control surfaces (H-Wing) (VTOL Plane forum)](https://discuss.ardupilot.org/t/quad-x-motor-tailsitter-without-control-surfaces-h-wing/68833) | Autopilot and ArduPilot docs | read 2026-12-02 | `redesign/site/app.html` |
 | [ArduPilot Plane documentation: Building a QuadPlane](https://ardupilot.org/plane/docs/quadplane-building.html) | Autopilot and ArduPilot docs | read 2026-12-02 | `redesign/site/app.html` |
 | [ArduPilot Plane documentation: Mounting the Autopilot](https://ardupilot.org/plane/docs/common-mounting-the-flight-controller.html) | Autopilot and ArduPilot docs | read 2026-12-02 | `docs/audits/2026-11-23-T050-benchmarks.md` |
-| [Amazon: Permatex Clear RTV Silicone Adhesive Sealant 80050, 3 oz tube](https://skygeek.com/permatex-clear-rtv-silicone-adhesive-sealant.html) | Component data sheets and vendor specs | unreviewed: BOM-A line S2 item name, page not opened | `redesign/qp/A/mechanism/out/T135_report.md`, `redesign/site/app.html` |
 | [camelcamelcamel.com product page, cited in 2026-12-04-price-check.md](https://camelcamelcamel.com/product/B08GY9NYRM) | Component data sheets and vendor specs | unreviewed: page not opened; title from the site and the citing file) | `docs/audits/2026-12-04-price-check.md` |
 | [Lindinger: proXy manual (EN), v01a](https://lindinger.at/media/3b/d6/8e/1683097402/9795722_EN_TH_Manual_proXy_v01a_T05.pdf) | Component data sheets and vendor specs | read 2026-12-02; control-horn product manual; title taken from the file name because the PDF text extracts as garbage | `docs/engineering-decisions.md` |
 | [Markforged: Material Datasheet: Composites, REV 5.0, 08/01/2021](https://static.markforged.com/downloads/composites-data-sheet.pdf) | Component data sheets and vendor specs | read 2026-12-02 | `docs/audits/2026-11-20-T080-manufacturing.md` |
 | [permatex.com: permatex clear rtv silicone adhesive sealant](https://permatex.com/products/gasketing/gasket-makers/permatex-clear-rtv-silicone-adhesive-sealant) | Component data sheets and vendor specs | unreviewed: title from the URL path, page not opened | `redesign/qp/A/mechanism/out/T135_report.md` |
+| [skygeek.com: permatex clear rtv silicone adhesive sealant](https://skygeek.com/permatex-clear-rtv-silicone-adhesive-sealant.html) | Component data sheets and vendor specs | unreviewed: title from the URL path, page not opened | `redesign/qp/A/mechanism/out/T135_report.md` |
 | [US Composites: 635 Thin Epoxy Resin Product Data (all hardeners; copy attached on Rocketry Forum)](https://cdn.rocketryforum.com/attach/184/184170-635-thin-Epoxy-all-hardeners.pdf) | Component data sheets and vendor specs | read 2026-12-02 | `docs/audits/2026-11-20-T082-budget.md` |
 | [3dprintergear.com.au: technical data sheet (1).pdf](https://3dprintergear.com.au/assets/files/technical-data-sheet%20(1).pdf) | Suppliers and prices | unreviewed: title from the URL path, page not opened | `docs/audits/2026-11-23-T101-linkage-scout.md` |
 | [acpcomposites.com: Mechanical Properties of Carbon Fiber Composite Materials.pdf](https://acpcomposites.com/wp-content/uploads/2024/05/Mechanical-Properties-of-Carbon-Fiber-Composite-Materials.pdf) | Suppliers and prices | unreviewed: title from the URL path, page not opened | `redesign/qp/A/mechanism/out/T071_wing_skin.md`, `redesign/qp/A/mechanism/out/T071b_centre_nodes.md`, `redesign/qp/A/structures/landing_path_a.py` |
@@ -585,6 +588,8 @@ Generated 2026-12-09 from commit `516ec3ba` by `python -I tools/make_bibliograph
 | [Amazon: CF sheet 0.5 mm 200 x 300 twill](https://amazon.com/cncarbonfiber-200x300mm-Carbon-Laminate-Finish/dp/B07GCXX45Y) | Suppliers and prices | unreviewed: BOM-A line T2 item name, page not opened | `docs/audits/2026-11-20-T082-budget.md`, `redesign/site/app.html` |
 | [Amazon: EVA foam sheet 1/2 in adhesive-backed](https://amazon.com/s?k=EVA+foam+sheet+12x12+1%2F2+inch+high+density) | Suppliers and prices | unreviewed: BOM-A line T7 item name, page not opened | `redesign/site/app.html` |
 | [Amazon: microSD card SanDisk Ultra 32 GB microSDHC UHS-I A1 C10](https://amazon.com/SanDisk-Ultra-microSDHC-Memory-Adapter/dp/B08GY9NYRM) | Suppliers and prices | unreviewed: BOM-A line V07 item name, page not opened | `docs/audits/2026-12-04-price-check.md` |
+| [Amazon: Permatex 80050 Silicone Adhesive Sealant](https://amazon.com/Permatex-80050-Silicone-Adhesive-Sealant/dp/B0002UEPVI) | Suppliers and prices | unreviewed: title from the URL path, page not opened | `docs/spec-amendments.md` |
+| [Amazon: Permatex Clear RTV Silicone Adhesive Sealant 80050, 3 oz tube](https://amazon.com/dp/B0002UEPVI) | Suppliers and prices | unreviewed: BOM-A line S2 item name, page not opened | `redesign/site/app.html` |
 | [Amazon: PETG 1.75 mm 1 kg](https://amazon.com/s?k=PETG+filament+1.75mm+1kg+black) | Suppliers and prices | unreviewed: BOM-A line R03 item name, page not opened | `redesign/site/app.html` |
 | [Carbonwebshop: CF tube 25x23 mm 1 m, roll-wrapped](https://carbonwebshop.com/carbon-fiber-tubes/high-performance-tubes/high-performance-tube-25x23x1000mm) | Suppliers and prices | unreviewed: BOM-A line R15 item name, page not opened | `docs/audits/2026-12-04-price-check.md`, `redesign/qp/A/mechanism/out/T088_stock_2026-11-22.md`, `redesign/site/app.html` |
 | [concast.com data sheet (PDF), cited in 2026-11-23-T101-linkage-scout.md](https://concast.com/files/C26000.pdf) | Suppliers and prices | unreviewed: page not opened; title from the site and the citing file) | `docs/audits/2026-11-23-T101-linkage-scout.md` |
@@ -738,7 +743,7 @@ Generated 2026-12-09 from commit `516ec3ba` by `python -I tools/make_bibliograph
 | [Servo Database: AGFRC A20CLS mini servo specs](https://servodatabase.com/servo/agfrc/a20cls) | Component data sheets and vendor specs | read 2026-12-02 | `redesign/params/CHANGE-LOG.md` |
 | [Servo Database: KST X10 Mini servo specs](https://servodatabase.com/servo/kst/x10-mini) | Component data sheets and vendor specs | read 2026-12-02 | `redesign/params/CHANGE-LOG.md` |
 | [amainhobbies.com: kst x10 micro digital metal gear glider servo kstx10](https://amainhobbies.com/kst-x10-micro-digital-metal-gear-glider-servo-kstx10/p700410) | Suppliers and prices | unreviewed: title from the URL path, page not opened | `redesign/params/CHANGE-LOG.md` |
-| [Amazon: 1 kgf load cell + HX711](https://amazon.com/s?k=1kg+load+cell+HX711) | Suppliers and prices | unreviewed: BOM-A line B03 item name, page not opened | `redesign/site/app.html` |
+| [Amazon: 1 kgf load cell + HX711](https://amazon.com/dp/B09K7G51KJ) | Suppliers and prices | unreviewed: BOM-A line B03 item name, page not opened | `redesign/site/app.html` |
 | [Amazon: EVA foam sheet 1/2 in adhesive-backed](https://amazon.com/s?k=EVA+foam+sheet+12x12+1%2F2+inch+high+density) | Suppliers and prices | unreviewed: BOM-A line T7 item name, page not opened | `redesign/site/app.html` |
 | [Carbonwebshop: CF tube 25x23 mm 1 m, roll-wrapped](https://carbonwebshop.com/carbon-fiber-tubes/high-performance-tubes/high-performance-tube-25x23x1000mm) | Suppliers and prices | unreviewed: BOM-A line R15 item name, page not opened | `redesign/site/app.html` |
 | [docs.rs-online.com data sheet (PDF), cited in 2026-11-23-T101-linkage-scout.md](https://docs.rs-online.com/d240/A700000009631396.pdf) | Suppliers and prices | unreviewed: page not opened; title from the site and the citing file) | `redesign/params/CHANGE-LOG.md` |
@@ -809,7 +814,6 @@ Generated 2026-12-09 from commit `516ec3ba` by `python -I tools/make_bibliograph
 | [ArduPilot Plane documentation: Tailsitter Planes](https://ardupilot.org/plane/docs/guide-tailsitter.html) | Autopilot and ArduPilot docs | read 2026-12-02 | `redesign/params/CHANGE-LOG.md` |
 | [ArduPilot Plane documentation: Tailsitter VTOL Tuning](https://ardupilot.org/plane/docs/tailsitter-tuning-guide.html) | Autopilot and ArduPilot docs | read 2026-12-02 | `redesign/params/CHANGE-LOG.md` |
 | [ArduPilot Plane documentation: TECS (Total Energy Control System) for Speed and Height Tuning Guide](https://ardupilot.org/plane/docs/tecs-total-energy-control-system-for-speed-height-tuning-guide.html) | Autopilot and ArduPilot docs | read 2026-12-02 | `redesign/params/CHANGE-LOG.md` |
-| [Amazon: Permatex Clear RTV Silicone Adhesive Sealant 80050, 3 oz tube](https://skygeek.com/permatex-clear-rtv-silicone-adhesive-sealant.html) | Component data sheets and vendor specs | unreviewed: BOM-A line S2 item name, page not opened | `redesign/site/app.html` |
 | [Charles River Radio Controllers: Trim Attitude Selection (Albatross ASFWPP on-line plans)](https://charlesriverrc.org/articles/on-line-plans/albatross-asfwpp/trim-attitude-selection) | Component data sheets and vendor specs | read 2026-12-02 | `redesign/params/CHANGE-LOG.md` |
 | [Components101: XT90 Battery Connector Pinout, Features & Datasheet](https://components101.com/connectors/xt90-battery-connector) | Component data sheets and vendor specs | read 2026-12-02 | `docs/audits/2026-11-29-AM071-vendor-scout.md` |
 | [Holybro docs: Kakute F405 Wing Mini, Overview](https://docs.holybro.com/autopilot/kakute-f405-wing-mini/overview) | Component data sheets and vendor specs | read 2026-12-02 | `redesign/qp/A/mechanism/out/T074_checks12.md` |
@@ -824,6 +828,7 @@ Generated 2026-12-09 from commit `516ec3ba` by `python -I tools/make_bibliograph
 | [aircraftspruce.com data sheet (PDF), cited in 2026-11-29-AM071-vendor-scout.md](https://aircraftspruce.com/pdf/2026Individual/Cat26640.pdf) | Suppliers and prices | unreviewed: page not opened; title from the site and the citing file) | `docs/audits/2026-11-29-AM071-vendor-scout.md` |
 | [amainhobbies.com: sullivan pushrods 36 cable 1 16 w clevis sul515](https://amainhobbies.com/sullivan-pushrods-36-cable-1-16-w-clevis-sul515/p105741) | Suppliers and prices | unreviewed: title from the URL path, page not opened | `docs/audits/2026-11-23-T101-linkage-scout.md` |
 | [Amazon: microSD card SanDisk Ultra 32 GB microSDHC UHS-I A1 C10](https://amazon.com/SanDisk-Ultra-microSDHC-Memory-Adapter/dp/B08GY9NYRM) | Suppliers and prices | unreviewed: BOM-A line V07 item name, page not opened | `redesign/site/app.html` |
+| [Amazon: Permatex Clear RTV Silicone Adhesive Sealant 80050, 3 oz tube](https://amazon.com/dp/B0002UEPVI) | Suppliers and prices | unreviewed: BOM-A line S2 item name, page not opened | `redesign/site/app.html` |
 | [awcwire.com: m22759 16 18](https://awcwire.com/product/m22759_16-18) | Suppliers and prices | unreviewed: title from the URL path, page not opened | `docs/audits/2026-11-29-AM071-vendor-scout.md` |
 | [awcwire.com: m22759 32 18](https://awcwire.com/product/m22759_32-18) | Suppliers and prices | unreviewed: title from the URL path, page not opened | `docs/audits/2026-11-29-AM071-vendor-scout.md` |
 | [docs.rs-online.com data sheet (PDF), cited in 2026-11-23-T101-linkage-scout.md](https://docs.rs-online.com/d240/A700000009631396.pdf) | Suppliers and prices | unreviewed: page not opened; title from the site and the citing file) | `docs/audits/2026-11-23-T101-linkage-scout.md`, `redesign/params/CHANGE-LOG.md` |
@@ -898,7 +903,7 @@ Generated 2026-12-09 from commit `516ec3ba` by `python -I tools/make_bibliograph
 | [18650batterystore.com: molicel p28a](https://18650batterystore.com/products/molicel-p28a) | Suppliers and prices | unreviewed: title from the URL path, page not opened | `docs/audits/2026-11-29-AM071-vendor-scout.md` |
 | [Alcobra Metals: shipping policy](https://alcobrametals.com/shipping-policy) | Suppliers and prices | unreviewed: title from the URL path, page not opened | `redesign/qp/A/mechanism/out/T086_report.md`, `redesign/qp/A/mechanism/out/T087_report.md` |
 | [Amazon product page, cited in 2026-12-04-price-check.md](https://amazon.com/dp/B0F52QCK3T) | Suppliers and prices | unreviewed: page not opened; title from the site and the citing file) | `docs/audits/2026-12-04-price-check.md` |
-| [Amazon: 1 kgf load cell + HX711](https://amazon.com/s?k=1kg+load+cell+HX711) | Suppliers and prices | unreviewed: BOM-A line B03 item name, page not opened | `redesign/site/app.html` |
+| [Amazon: 1 kgf load cell + HX711](https://amazon.com/dp/B09K7G51KJ) | Suppliers and prices | unreviewed: BOM-A line B03 item name, page not opened | `redesign/site/app.html` |
 | [Amazon: 500kg Type Load Cell Applications](https://amazon.com/500kg-Type-Load-Cell-Applications/dp/B0GLF8HRLB) | Suppliers and prices | unreviewed: title from the URL path, page not opened | `docs/audits/2026-11-20-T082-budget.md` |
 | [Amazon: EVA foam sheet 1/2 in adhesive-backed](https://amazon.com/s?k=EVA+foam+sheet+12x12+1%2F2+inch+high+density) | Suppliers and prices | unreviewed: BOM-A line T7 item name, page not opened | `redesign/site/app.html` |
 | [easycomposites.us: 25mm 23mm woven finish carbon fiber tube](https://easycomposites.us/25mm-23mm-woven-finish-carbon-fiber-tube) | Suppliers and prices | unreviewed: title from the URL path, page not opened | `redesign/qp/A/mechanism/out/T092_report.md` |
@@ -1019,7 +1024,7 @@ Generated 2026-12-09 from commit `516ec3ba` by `python -I tools/make_bibliograph
 | [Davinci documentation: Schema (objects)](https://docs.davinci-app.com/pages/modeling/objects/objects.md) | Tools and services | read 2026-12-02 | `docs/integration/davinci-research.md` |
 | [Rodrigues et al., Mechanical, Fatigue, and Thermal Characterization of ASA, Nylon 12, PC, and PC-ABS Manufactured by Fused Filament Fabrication (FFF), Polymers (MDPI), 2026](https://api.crossref.org/works/10.3390/polym18020302) | Tools and services | read 2026-12-02 | `redesign/qp/A/structures/arm_cup_checks.md`, `redesign/qp/A/structures/arm_cup_checks.py` |
 
-### General (35)
+### General (36)
 
 | Title | Kind | Status | Used in |
 |---|---|---|---|
@@ -1034,6 +1039,7 @@ Generated 2026-12-09 from commit `516ec3ba` by `python -I tools/make_bibliograph
 | [Amazon: APT UHMW tape 1 in x 5 yd 10 mil](https://amazon.com/s?k=APT+UHMW+tape+1+inch+5+yds+10+mil) | Suppliers and prices | unreviewed: BOM-A line T6 item name, page not opened | `redesign/site/app.html` |
 | [Amazon: Handheld anemometer + pole](https://amazon.com/s?k=handheld+anemometer) | Suppliers and prices | unreviewed: BOM-A line G05 item name, page not opened | `redesign/site/app.html` |
 | [Amazon: Nano V3 clone ATmega328P USB-C](https://amazon.com/s?k=arduino+nano+clone+atmega328p+usb-c) | Suppliers and prices | unreviewed: BOM-A line T9 item name, page not opened | `redesign/site/app.html` |
+| [Amazon: ShangHJ Digital Weighing Portable Electronic](https://amazon.com/ShangHJ-Digital-Weighing-Portable-Electronic/dp/B09K7G51KJ) | Suppliers and prices | unreviewed: title from the URL path, page not opened | `docs/spec-amendments.md` |
 | [clcboats.com: fiberglass cloth 2oz 39](https://clcboats.com/products/fiberglass-cloth-2oz-39) | Suppliers and prices | unreviewed: title from the URL path, page not opened | `redesign/qp/A/TEST-PLAN-O4B.md` |
 | [ReadyMadeRC: search for micro sd](https://readymaderc.com/search?q=micro+sd) | Suppliers and prices | unreviewed: title from the URL path, page not opened | `docs/audits/2026-11-29-AM071-vendor-scout.md` |
 | [ReadyMadeRC: shipping returns](https://readymaderc.com/pages/shipping-returns) | Suppliers and prices | unreviewed: title from the URL path, page not opened | `docs/audits/2026-11-20-T082-budget.md` |

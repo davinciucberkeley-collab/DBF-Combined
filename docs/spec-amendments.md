@@ -1953,3 +1953,31 @@ Verbatim (Dillon, 2026-12-09, with a screenshot of the terminal: push as the sha
 > Here's what it said
 
 Reading: the sign-in worked; the repo's own pre-push hook (.githooks/pre-push, the refresh guard) replaced the Git LFS hook, so large files were never uploaded. Fix the hook so it uploads LFS objects, then Dillon pushes again.
+
+## AM-156 — 2026-12-09 — Push went through; BOM links to be pasted in the chat
+
+Verbatim (Dillon, 2026-12-09):
+
+> That went through, can you check it on your end? For the BOM links, can I paste them here and you put them in the BOM
+
+Reading: verify the push from this side (read-only). Dillon will paste the product links for BOM lines B03 and S2 here; put them in the BOM, open each page to read the price and check it against the line.
+
+## AM-157 — 2026-12-09 — B03 product page confirmed and link given
+
+Verbatim (Dillon, 2026-12-09; first message with a screenshot of the Amazon page "ShangHJ 2 Sets Digital Load Cell Weight Sensor + HX711 ADC Module ... (1kg, HX711)", $9.99, colour 1kg, size HX711, only 12 left in stock):
+
+> Is this the B03 item?
+
+> Here is the link: https://www.amazon.com/ShangHJ-Digital-Weighing-Portable-Electronic/dp/B09K7G51KJ/ (tracking parameters after the product id left out here)
+
+Reading: yes, it is the B03 item ($9.99, unchanged). Put the product link (ASIN B09K7G51KJ) in the BOM in place of the search link.
+
+## AM-158 — 2026-12-09 — S2 product link; are both branches pushed
+
+Verbatim (Dillon, 2026-12-09, two messages):
+
+> Here is the link for S2: https://www.amazon.com/Permatex-80050-Silicone-Adhesive-Sealant/dp/B0002UEPVI/ (tracking parameters after the product id left out here)
+
+> Is the redesign/v1 and the hangar branch both already pushed?
+
+Reading: put the product link (ASIN B0002UEPVI) on BOM line S2. Answer the push question from the remotes (read-only).
