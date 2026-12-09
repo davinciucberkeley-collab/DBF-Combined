@@ -76,6 +76,9 @@ Hangar provenance (which import is on hangar main, which is only on an unmerged 
 **What we need from you.** Answers to the 8 questions (questions 1, 2, 3 and 5 decide the demo plan); a yes or no on the data-only PR; the field in `plane.yaml` where a unit cost or order column can live; and which Hangar ids to join `mfg_strategy.json` on.
 
 
+### Draft for Tristan and Douglas, 2026-12-09 (AM-164)
+Explorer into the hangar viewer in stages (BOM and budget mode first): `docs/integration/explorer-merge-proposal.md`. Draft, not sent. Hangar pull request 16 is open (data only).
+
 ### Note for Tristan, 2026-12-09 (AM-147): stall claim and the local re-import
 
 - Local hangar branch `design/concept-a-reborn/reimport-d283` (commit 87f188d, from the T-147 tip d93185f) holds concept A at the D-283 state. Not pushed, no PR. Record: `docs/audits/2026-12-08-hangar-reimport.md` (validate 14 FAIL / 191 WARN / 819 PASS).

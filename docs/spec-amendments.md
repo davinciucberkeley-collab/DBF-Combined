@@ -2005,3 +2005,37 @@ Verbatim (Dillon, 2026-12-09):
 > Open the PR
 
 Reading: authorisation to open the pull request for the pushed hangar branch design/concept-a-reborn/reimport-d283 against main (no merge). Done: https://github.com/davinciucberkeley-collab/dbf-hangar/pull/16
+
+## AM-162 — 2026-12-09 — Update the queue; start the next steps in the queue
+
+Verbatim (Dillon, 2026-12-09, two messages):
+
+> Also, update the queue
+
+> Are you able to start on the next steps in the queue?
+
+Reading: keep the work-queue mod current; start the queued next steps: the interface generator fix (stale note text, retired 1470 g check limit), the first batch of the 44 "native with effort" DaVinci parts (preview builds only), and the scout for the Explorer merge into the hangar repo (T-160; research and options only, nothing changed in the hangar repo).
+
+## AM-163 — 2026-12-09 — Read the Dec 2 meeting transcript and recommend what the "merge" should be
+
+Verbatim (Dillon, 2026-12-09, with the file "2026-12-02 DBF Weekly Check-in (transcript).pdf" from his Downloads folder; `/work-queue` and "How do I view the mod after accidentally x'ing out of it?" came just before and were answered in the session):
+
+> Here is our full meeting transcript, look through it to see what you thing we should do for the "merge"
+
+Reading: read the whole transcript; say what Douglas and Tristan meant by merging the Explorer into the hangar and recommend a route from the options in knowledge/explorer-into-hangar-2026-12-09.md. A recommendation for Dillon, Tristan and Douglas to decide; nothing is changed in the hangar repo.
+
+## AM-164 — 2026-12-09 — Draft the staged merge proposal
+
+Verbatim (Dillon, 2026-12-09, answering "Should I draft the staged route (BOM mode first) as the proposal for Tristan and Douglas, or keep it to the link only for now?"):
+
+> Yes, draft it
+
+Reading: write the proposal for Tristan and Douglas (staged move of the Explorer into the hangar viewer, BOM and budget mode first). A draft for Dillon to send; nothing is sent, and nothing is changed in the hangar repo.
+
+## AM-165 — 2026-12-09 — Viewer code may be edited; Douglas wants one viewer, added in stages
+
+Verbatim (Dillon, 2026-12-09):
+
+> We have permission to edit the viewer code, while Tristan initially built it, it is still a shared repo for all of us to edit on and I can confirm that the one viewer, added in stages is what Douglas wanted
+
+Reading: (1) the dbf-hangar viewer code is shared; this session may edit it (supersedes "never edit hangar code" for the viewer; importer, core and calc code were not named; push and pull requests stay Dillon's call). (2) Douglas's intent is confirmed: one viewer, modes added in stages. Proposal question 1 is closed; start stage 1 (BOM and budget mode) on a local hangar branch.

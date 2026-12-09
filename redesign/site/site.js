@@ -2,7 +2,7 @@
 // the decision page's morphological chart and concept table (logic from redesign/config-study/web/index.html),
 // the render / plot lightbox, and the 3-D explorer (viewer.js). Everything is relative: works on GitHub Pages and as an artifact.
 import { DIMS, C } from './data/concepts.js?v=0ea74783db';
-import { start as startViewer, viewer } from './viewer.js?v=222f0ccfc1';
+import { start as startViewer, viewer } from './viewer.js?v=6d4cb9207e';
 
 const ROUTES = ['aircraft', 'decision', 'team', 'subsystems', 'build', 'proof', 'structures', 'sims', 'status', 'bom', 'docs'];
 const TITLES = { aircraft: 'Aircraft', decision: 'Decision', team: 'Team', subsystems: 'Subsystems', build: 'Build guide', proof: 'Proof chain', structures: 'Structures', sims: 'Simulations', status: 'Status', bom: 'BOM', docs: 'Docs' };

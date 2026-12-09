@@ -1,6 +1,6 @@
 {
- "_note": "concept A: weigh-in 1.934 kg predicted (EST, D-272) against the 1.971 kg flying limit (CL-A-WINDOW-MASS, D-273; the 1.47 kg gate of D-190 is retired, mass is not a gate, AM-103); CG band 19.0..31.35 mm aft of the LE (A-P4, D-265; hard aft 31.75 mm), pack travel forward stop to 29 mm aft (D-272; fly at the aft stop)",
- "limit_g": 1470,
+ "_note": "concept A: predicted mass 1.9625 kg (EST, CL-A-MASS-PRED) against the 2.163 kg flying limit with the D-277 motor spin-cap script (CL-A-WINDOW-MASS); limit_g is that flying limit, not a design gate (the 1.47 kg gate of D-190 is retired, mass is not a gate, AM-103 / D-273); CG band 19.0..31.35 mm aft of the LE (A-P4, D-265; hard aft 31.75 mm), pack travel forward stop to 29 mm aft (D-272; fly at the aft stop)",
+ "limit_g": 2163,
  "allocations_g": {},
  "cg_x_m": [
   0.019,
