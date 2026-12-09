@@ -41,7 +41,11 @@ links:
 It needs the schema PR merged first, and per CLAUDE.md a designs PR must not touch core/.
 
 ## Verification
-See the results section below (filled from the saved files).
+Per branch, outputs in T194_data/:
+- New tests: A `A_core_tests.txt` (test_build_index_design.py + test_claim_detail_js.py: 17 passed); B `B_tests.txt` (test_pdl.py + test_build_index_design.py + test_design_links_js.py: 71 passed). Each new test failed before its change (core: missing key; js: missing export; schema: field refused).
+- Fast suite (`-m "not slow"` is in pytest.ini): A 13 failed, 1972 passed, 17 skipped (`A_fast_suite.txt`); B 13 failed, 1973 passed, 17 skipped (`B_fast_suite.txt`). The failing ids (`A_failing_ids.txt`, `B_failing_ids.txt`) are identical to the 13 pre-existing ids in T190_data/failing_ids_on_origin_main.txt (diff empty); none new.
+- node --check: `A_node_check.txt` (lib.js, inspector.js), `B_node_check.txt` (lib.js, designs.js).
+- Edge: `browser_check_A_output.txt`, `browser_check_B_output.txt`, screenshots `claims_1500.png`, `links_1500.png` (both read). Servers on ports 8794 and 8795 were started by PID and killed; no listener left. B's suite ran from a temporary worktree (now removed) with PYTHONPATH set to its core. Working tree clean on std/dillon-claim-detail.
 
 ## Agree with the repo owner (Tristan) before a PR
 - B adds a schema field. The team guide's full path (item 9 in docs/team-guide.md) says anything touching schema goes through a ledger task, your own tests, a PR, and a fresh reviewer run by Tristan. I did not read of a separate schema-owner sign-off beyond that, but treat it as needing his agreement. Points to settle: top-level name `links`; https only; maxItems 8; no `schema_version` bump; whether generated reference.md belongs in the schema commit.

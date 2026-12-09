@@ -1,0 +1,51 @@
+T1.attachment_contact | FAIL: E-PWR-04: parts are 3.0 mm apart (tolera
+T1.point_mass_location | FAIL: distributed point masses together carry
+T1.point_mass_location | FAIL: hrn-001: 87.8 g is 5.2% of the 1675 g a
+T3.mass | FAIL: 1675 g vs MTOW 1470 g | requirements.mtow_g |
+T3.static_margin | FAIL: 16.4% MAC (NP x=59 mm, CG x=22 mm; target 5%-
+T7.assembly.touch | FAIL: added with nothing already assembled to atta
+T7.transport.packed-airframe | FAIL: group packed-airframe: [438, 489,
+T7.wiring.e-hrn-01 | FAIL: harness e-hrn-01: segment pwr-001 to hrn-00
+T7.wiring.e-hrn-02 | FAIL: harness e-hrn-02: segment prp-003 to prp-00
+T7.wiring.e-hrn-03 | FAIL: harness e-hrn-03: segment prp-003 to prp-00
+T7.wiring.e-hrn-04 | FAIL: harness e-hrn-04: segment prp-003 to prp-00
+T7.wiring.e-hrn-05 | FAIL: harness e-hrn-05: segment prp-003 to prp-00
+T7.wiring.e-hrn-06 | FAIL: harness e-hrn-06: segment prp-003 to avn-00
+T7.wiring.e-hrn-07 | FAIL: harness e-hrn-07: segment avn-002 to mec-00
+T7.wiring.e-hrn-08 | FAIL: harness e-hrn-08: segment avn-002 to mec-00
+T7.wiring.e-hrn-09 | FAIL: harness e-hrn-09: segment avn-002 to avn-00
+T7.wiring.e-hrn-10 | FAIL: harness e-hrn-10: segment avn-002 to avn-00
+T7.wiring.e-hrn-11 | FAIL: harness e-hrn-11: segment avn-002 to avn-00
+T7.wiring.e-hrn-12 | FAIL: harness e-hrn-12: segment hrn-002 to avn-00
+T7.wiring.e-hrn-14 | FAIL: harness e-hrn-14: segment pwr-001 to hrn-00
+T7.wiring.e-hrn-15 | FAIL: harness e-hrn-15: segment avn-002 to prp-00
+T7.wiring.hrn-bat | FAIL: harness hrn-bat: segment pwr-001 to hrn-002 
+T8.bom.verified.b03 | FAIL: b03: not verified | gate-thresholds.yaml#b
+T8.bom.verified.b04 | FAIL: b04: not verified | gate-thresholds.yaml#b
+T8.bom.verified.g02 | FAIL: g02: not verified | gate-thresholds.yaml#b
+T8.bom.verified.g03 | FAIL: g03: not verified | gate-thresholds.yaml#b
+T8.bom.verified.g04 | FAIL: g04: not verified | gate-thresholds.yaml#b
+T8.bom.verified.g05 | FAIL: g05: not verified | gate-thresholds.yaml#b
+T8.bom.verified.r01 | FAIL: r01: not verified | gate-thresholds.yaml#b
+T8.bom.verified.r05 | FAIL: r05: not verified | gate-thresholds.yaml#b
+T8.bom.verified.r11 | FAIL: r11: not verified | gate-thresholds.yaml#b
+T8.bom.verified.r12 | FAIL: r12: not verified | gate-thresholds.yaml#b
+T8.bom.verified.r13 | FAIL: r13: not verified | gate-thresholds.yaml#b
+T8.bom.verified.t10 | FAIL: t10: not verified | gate-thresholds.yaml#b
+T8.bom.verified.w06 | FAIL: w06: not verified | gate-thresholds.yaml#b
+T8.bom.verified.w07 | FAIL: w07: not verified | gate-thresholds.yaml#b
+T8.bom.verified.w09 | FAIL: w09: not verified | gate-thresholds.yaml#b
+T9.claim.CL-A-CRUISE-AVAIL | FAIL: margin -3.7%: 194.17926650590363 ag
+T9.claim.CL-A-CUTS-REQUIRED | FAIL: margin -964.5%: 442.8237623053517 
+T9.claim.CL-A-ELEVON-TORSION-FOAM | FAIL: margin -507.8%: 521.5 agains
+T9.claim.CL-A-HORN-BEARING-STALL | FAIL: margin -103.1%: 40.62 against
+T9.claim.CL-A-HORN-RIB-FOAM-HOLD | FAIL: margin -420.5%: 446.6 against
+T9.claim.CL-A-HORN-RIB-FOAM-STALL | FAIL: margin -1012.0%: 954.1 again
+T9.claim.CL-A-LINKAGE-FREEPLAY | FAIL: margin -28.0%: 1.28 against <= 
+T9.claim.CL-A-MASS-GATE-ROOM | FAIL: margin -30.5%: 1.9183274319999999
+T9.claim.CL-A-MASS-PRED | FAIL: margin -30.5%: 1.9183274319999999 agai
+T9.claim.CL-A-PITCH-USE | FAIL: margin -18.3%: 0.71 against <= 0.6 | c
+T9.claim.CL-A-VIB-FC | FAIL: margin -524.0%: 187.2 against <= 30.0 | c
+T9.claim.CL-A-VIB-GM | FAIL: margin -45.0%: 1.1 against >= 2.0 | claim
+T9.claim.CL-A-VIB-GM-SHIFT | FAIL: margin -49.0%: 1.02 against >= 2.0 
+T9.claim.CL-A-VIB-IN-BAND | FAIL: margin -3 abs: 3 against <= 0 | clai

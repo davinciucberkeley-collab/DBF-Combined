@@ -1,0 +1,10 @@
+PASS one real link
+PASS href https Explorer
+PASS target _blank
+PASS rel noopener
+PASS javascript: shown as text, no anchor
+Explorer (film, drawings, sims) · Bad: javascript:alert(1)
+PASS c172-rc loads, no links row
+PASS 0 page errors
+[]
+ALL OK

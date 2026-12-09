@@ -1,0 +1,37 @@
+== std/dillon-claim-detail
+f597060 Dillon Alcouffe <130024709+Dalcouffe1@users.noreply.github.com>
+viewer: inspector shows each claim's value, limit and margin beside its status
+Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>
+Co-authored-by: Tristan Hottier <185231225+TristanHottier@users.noreply.github.com>
+tests/test_claim_detail_js.py
+viewer/README.md
+viewer/lib.js
+viewer/ui/inspector.js
+a195f35 Dillon Alcouffe <130024709+Dalcouffe1@users.noreply.github.com>
+index: claims.json carries each claim's value, limit, margin, margin_abs and unit from the claims graph
+Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>
+Co-authored-by: Tristan Hottier <185231225+TristanHottier@users.noreply.github.com>
+core/hangar/index.py
+tests/test_build_index_design.py
+== std/dillon-design-links
+a480976 Dillon Alcouffe <130024709+Dalcouffe1@users.noreply.github.com>
+viewer: design header shows the design's links; only http(s) urls become links
+Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>
+Co-authored-by: Tristan Hottier <185231225+TristanHottier@users.noreply.github.com>
+tests/test_design_links_js.py
+viewer/README.md
+viewer/lib.js
+viewer/modes/designs.js
+b46d49d Dillon Alcouffe <130024709+Dalcouffe1@users.noreply.github.com>
+index: entries carry the design's links list unchanged (None when absent)
+Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>
+Co-authored-by: Tristan Hottier <185231225+TristanHottier@users.noreply.github.com>
+core/hangar/index.py
+tests/test_build_index_design.py
+78c3de2 Dillon Alcouffe <130024709+Dalcouffe1@users.noreply.github.com>
+schema: optional links [{label, url}] on a design, https only (T-194)
+Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>
+Co-authored-by: Tristan Hottier <185231225+TristanHottier@users.noreply.github.com>
+docs/pdl/reference.md
+schema/plane.schema.json
+tests/test_pdl.py

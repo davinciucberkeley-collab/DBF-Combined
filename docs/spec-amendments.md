@@ -2489,3 +2489,55 @@ Verbatim (Dillon, 2026-12-10):
 > Yeah, mark it as current
 
 Reading: authorises `python -I tools/refresh.py --accept film` without a render, for the D-284 price change only (no rendered frame reads a price; evidence in docs/overnight-log-2026-12-09.md); then rebuild the pages and commit locally. The push stays Dillon's.
+
+## AM-219 — 2026-12-10 — Push confirmed; no morning message needed
+
+Verbatim (Dillon, 2026-12-10, two messages):
+
+> I pushed redesign/v1, can you check it on your end?
+
+> No need for the morning message anymore
+
+Reading: push checked (origin/redesign/v1 = 62b7f29a = local). The WhatsApp team message (AM-198 to AM-204) is dropped: no further drafts or updates of it.
+
+## AM-220 — 2026-12-10 — Update the queue
+
+Verbatim (Dillon, 2026-12-10):
+
+> Update the queue
+
+Reading: bring the work-queue panel (.claude/work-queue.json) up to date.
+
+## AM-221 — 2026-12-10 — The meeting is over: cross it off the queue
+
+Verbatim (Dillon, 2026-12-10):
+
+> The meeting is over so cross that off of the queue
+
+Reading: remove the "Meeting with Douglas" item from the waiting list in .claude/work-queue.json.
+
+## AM-222 — 2026-12-10 — PR 16: what is needed; which motor thrust value
+
+Verbatim (Dillon, 2026-12-10, two messages):
+
+> Can you explain what you need from me for PR 16?
+
+> So which motor thrust value is it?
+
+Reading: direct questions; the thrust value is traced from the propulsion sources and answered with its source.
+
+## AM-223 — 2026-12-10 — PR 16 update: make it a new PR
+
+Verbatim (Dillon, 2026-12-10):
+
+> Make it a new PR
+
+Reading: authorises pushing the hangar branch design/concept-a-reborn/reimport-d284 and opening a new pull request against dbf-hangar main for it (this one branch and PR only), once the thrust commit and the test run are in; PR 16 gets a pointer comment, it is not closed by this session (closing is Dillon's or Tristan's). Merging stays Tristan's. The three std/ feature branches are not pushed.
+
+## AM-224 — 2026-12-10 — Hold the new PR, ask Tristan
+
+Verbatim (Dillon, 2026-12-10):
+
+> Hold, ask Tristan
+
+Reading: answer to "hold the new PR while you check with Tristan, or open it anyway?". AM-223's push / new-PR authorisation is withdrawn for now: nothing is pushed to the hangar. Dillon asks Tristan (a short draft message is given in the session; this session sends nothing). Meanwhile the two items Tristan logged for Dillon (hangar ledger T207: A2b and A2 both place the spar and plugs; T208: avn-007 and avn-012 have no BOM line) are scouted in our repo, read-only, before any change.

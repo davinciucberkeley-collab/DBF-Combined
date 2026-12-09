@@ -1,0 +1,9 @@
+PASS claims listed == 10
+cells: 10
+PASS every claim row has numbers
+'CL-A-MASS-PRED Predicted take-off mass (CAD basic x growth + overrun)\nvalue 1.918 kg | limit <= 1.47 kg | margin -30.5%'
+PASS first shows value/limit/margin
+PASS c172-rc loads parts
+PASS 0 page errors
+[]
+ALL OK
