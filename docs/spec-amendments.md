@@ -1913,3 +1913,27 @@ Verbatim (Dillon, 2026-12-09):
 > I added the density and compiled some of the parts
 
 Reading: Dillon did the two DaVinci editor steps asked of him (T-159 density on material "T159 PETG print, effective"; compile of stored parts on branch native-parts-2026-12-09). Next: read both back through the API (read-only) and compare with the preview results.
+
+## AM-151 — 2026-12-09 — Dillon ready to push
+
+Verbatim (Dillon, 2026-12-09):
+
+> I'm ready to push
+
+Reading: Dillon pushes redesign/v1 himself (standing rule: the session does not push). Answered with the branch state and the command.
+
+## AM-152 — 2026-12-09 — Push refused for the personal account
+
+Verbatim (Dillon, 2026-12-09):
+
+> It says the permission was denied, should I sign into davinciucberkeley-collab?
+
+Reading: a question; answered yes (git used the account Dalcouffe1, which has no write access; push as the shared account davinciucberkeley-collab; commit authorship is unchanged). Dillon pushes.
+
+## AM-153 — 2026-12-09 — How to make the push go through
+
+Verbatim (Dillon, 2026-12-09):
+
+> What do I need to do to have the push go through sucessfully?
+
+Reading: a question; answered with the steps to push as the shared account. Dillon pushes.
