@@ -1,0 +1,28 @@
+// CGE-008 pack tray (printed), wing.py:1522-1526: boxes TRAY_ADD (7) minus window boxes TRAY_CUT (24) (wing.py:926-963: plate z 6.8..8.0, root pad, centre rib, two end walls y +-(54..56), 2 rear lip tabs, plate windows, end-wall windows). Native frame = repo frame.
+// Every box is y-symmetric or a mirror pair: front_plane (x,z) rectangle, symmetric extrude over the outer |y|; mirror pairs have the middle cut out with the same rectangle. Plate windows (z through the plate) are rectangles on top_plane (x,y) cut symmetric in z (+-8.1, nothing else lies in those windows).
+sketch a1(front_plane) { const r1 = rect(-54.0000, 6.8000, 21.0000, 1.2000); }
+const x1 = new Extrude(a1, 112.0000, { operation: "new", direction: "symmetric" });
+sketch a2(front_plane) { const r2 = rect(-54.0000, 6.0000, 10.0000, 0.8000); }
+const x2 = new Extrude(a2, 112.0000, { operation: "add", direction: "symmetric", target: x1 });
+sketch a3(front_plane) { const r3 = rect(-44.0000, 6.0000, 11.0000, 0.8000); }
+const x3 = new Extrude(a3, 2.0000, { operation: "add", direction: "symmetric", target: x2 });
+// hub collar seat: disc R 9.25 about (y 0, z -2.0) on right_plane (sketch (u,v) -> world (y,z)), cut toward -x from the origin plane over x -54..0 while only the part x <= -33 exists
+sketch rc(right_plane) { const cc = circle(0, -2.0000, 9.2500); }
+const cc2 = new Extrude(rc, 54.5, { operation: "cut", direction: "reverse", target: x3 });
+// the part of the plate and the centre rib aft of the collar mouth (x -33), added after the notch
+sketch a1b(front_plane) { const r1b = rect(-33.0000, 6.8000, 44.2000, 1.2000); }
+const x1b = new Extrude(a1b, 112.0000, { operation: "add", direction: "symmetric", target: cc2 });
+sketch a3b(front_plane) { const r3b = rect(-33.0000, 6.0000, 44.2000, 0.8000); }
+const x3b = new Extrude(a3b, 2.0000, { operation: "add", direction: "symmetric", target: x1b });
+sketch a4(front_plane) { const r4 = rect(-53.5000, 8.0000, 62.0000, 21.5000); }
+const x4 = new Extrude(a4, 112.0000, { operation: "add", direction: "symmetric", target: x3b });
+sketch a5(front_plane) { const r5 = rect(-53.5000, 8.0000, 62.0000, 21.5000); }
+const x5 = new Extrude(a5, 108.0000, { operation: "cut", direction: "symmetric", target: x4 });
+sketch a6(front_plane) { const r6 = rect(8.5000, 8.0000, 2.0000, 10.0000); }
+const x6 = new Extrude(a6, 94.0000, { operation: "add", direction: "symmetric", target: x5 });
+sketch a7(front_plane) { const r7 = rect(8.5000, 8.0000, 2.0000, 10.0000); }
+const x7 = new Extrude(a7, 14.0000, { operation: "cut", direction: "symmetric", target: x6 });
+sketch pw(top_plane) { const w0 = rect(-42.0000, 2.0000, 15.7333, 12.2000); const w1 = rect(-42.0000, 23.8000, 15.7333, 14.6000); const w2 = rect(-42.0000, 40.4000, 15.7333, 13.6000); const w3 = rect(-24.2667, 2.0000, 15.7333, 12.2000); const w4 = rect(-24.2667, 23.8000, 15.7333, 14.6000); const w5 = rect(-24.2667, 40.4000, 15.7333, 13.6000); const w6 = rect(-6.5333, 2.0000, 15.7333, 12.2000); const w7 = rect(-6.5333, 23.8000, 15.7333, 14.6000); const w8 = rect(-6.5333, 40.4000, 15.7333, 13.6000); const w9 = rect(-42.0000, -14.2000, 15.7333, 12.2000); const w10 = rect(-42.0000, -38.4000, 15.7333, 14.6000); const w11 = rect(-42.0000, -54.0000, 15.7333, 13.6000); const w12 = rect(-24.2667, -14.2000, 15.7333, 12.2000); const w13 = rect(-24.2667, -38.4000, 15.7333, 14.6000); const w14 = rect(-24.2667, -54.0000, 15.7333, 13.6000); const w15 = rect(-6.5333, -14.2000, 15.7333, 12.2000); const w16 = rect(-6.5333, -38.4000, 15.7333, 14.6000); const w17 = rect(-6.5333, -54.0000, 15.7333, 13.6000); }
+const cpw = new Extrude(pw, 16.2000, { operation: "cut", direction: "symmetric", target: x7 });
+sketch ew(front_plane) { const e0 = rect(-48.0000, 11.0000, 10.0000, 13.0000); const e1 = rect(-32.0000, 11.0000, 10.0000, 13.0000); const e2 = rect(-16.0000, 11.0000, 10.0000, 13.0000); }
+const cew = new Extrude(ew, 112.2000, { operation: "cut", direction: "symmetric", target: cpw });

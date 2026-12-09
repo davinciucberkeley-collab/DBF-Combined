@@ -1,0 +1,13 @@
+// CGE-002-A 10x8 x 552.5215 arm tube with 2 exit holes (T-169 source) plus 3 pin holes 3.0 mm through both walls along x at s +8 (UR station pin), -8 (LL), 0 (crossing pin CGE-010-C), seats wing.py:1476 and :1483. Native y = s + 276.2607 (start face y 0).
+sketch s(front_plane) { const o = circle(0, 0, 5.0000); const i = circle(0, 0, 4.0000); }
+const body = new Extrude(s, 552.5215, { operation: "new", direction: "reverse" });
+sketch h1(right_plane) { const ch1 = circle(294.2607, 0, 2.4); }
+const kh1 = new Extrude(h1, 7.5, { operation: "cut", direction: "forward", target: body });
+sketch h2(right_plane) { const ch2 = circle(258.2607, 0, 2.4); }
+const kh2 = new Extrude(h2, 7.5, { operation: "cut", direction: "reverse", target: kh1 });
+sketch p1(right_plane) { const cp1 = circle(284.2607, 0, 1.5); }
+const kp1 = new Extrude(p1, 12, { operation: "cut", direction: "symmetric", target: kh2 });
+sketch p2(right_plane) { const cp2 = circle(268.2607, 0, 1.5); }
+const kp2 = new Extrude(p2, 12, { operation: "cut", direction: "symmetric", target: kp1 });
+sketch p3(right_plane) { const cp3 = circle(276.2607, 0, 1.5); }
+const kp3 = new Extrude(p3, 12, { operation: "cut", direction: "symmetric", target: kp2 });

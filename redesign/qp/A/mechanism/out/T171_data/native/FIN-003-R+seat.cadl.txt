@@ -1,0 +1,9 @@
+// FIN-003-R as the repo STEP carries it: constructor (wing.py:1311-1319) trimmed by the seats ctx.seat('FIN-003-R', 'FIN-001-R') and ('FIN-003-R', 'FIN-002-R') (wing.py:1365-1366): the rib tube FIN-002-R filled (r 12.5, x RIB_X0..RIB_X1) removes the whole plug and the part of the ring ahead of x RIB_X1; the fin tube filled (r 8) lies inside the fin bore. Own origin as FIN-003-R.
+sketch pt(right_plane) { const d = circle(0, 0, 12.3000); }
+const plate = new Extrude(pt, 2.0000, { operation: "new", direction: "forward" });
+sketch rg(top_plane) { const o2 = circle(8.0000, -3.0000, 9.1000); const i2 = circle(8.0000, -3.0000, 8.1000); }
+const ring = new Extrude(rg, 38.0000, { operation: "add", direction: "symmetric", target: plate });
+sketch bo(top_plane) { const b = circle(8.0000, -3.0000, 8.1000); }
+const bore = new Extrude(bo, 40.0000, { operation: "cut", direction: "symmetric", target: ring });
+sketch rb(right_plane) { const r1 = circle(0, 0, 12.5000); }
+const rib = new Extrude(rb, 32.0000, { operation: "cut", direction: "reverse", target: bore });

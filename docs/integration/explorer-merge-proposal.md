@@ -7,6 +7,8 @@ Background and evidence: `knowledge/explorer-into-hangar-2026-12-09.md` (options
 
 - **Confirmed by Dillon:** one viewer with modes added in stages is what Douglas wanted.
 - **Confirmed by Dillon:** the hangar is a shared repo and the viewer code may be edited by all of us. So this is a plan we are starting on, not a request for permission. Stage 1 is being built on a local branch; pushes and pull requests go through Dillon.
+- **Stage 1 state (2026-12-09):** built on the local hangar branch `design/concept-a-reborn/bom-budget-mode` (viewer commits 6345bf9, c324da0; core commit a64c583, made with Dillon's permission: the index builder now writes the BOM lines and budget into the viewer data). The BOM tab shows 57 priced lines, flags, part links and the goods total $1,408.12. Not pushed. Open: table width in the side panel; tax, shipping and reserve are not in the hangar data.
+- **Stage 2 state (2026-12-09, AM-169):** Dillon chose our own step file with all 77 steps, bench steps included. Built on the local hangar branch `design/concept-a-reborn/build-sequence-mode` (14bb0bf data file `designs/concept-a-reborn/build-sequence.json`, 984d315 core line that ships it, e1c8195 Build tab). The importer and the check rules are untouched. Not pushed. Open: bench steps are shown in place on the aircraft; no insertion motion; the hangar's own 49-step list still has six duplicated ids (code read, check not run).
 - **Still for Tristan:** the four questions at the end, and a review of each mode before it merges.
 
 ## Why this route

@@ -2047,3 +2047,59 @@ Verbatim (Dillon, 2026-12-09):
 > Can any of the other work be run in parallel to stage 1?
 
 Reading: yes; start the queued items that do not touch the hangar viewer files: a fresh review of the 2026-12-09 work (T-164 to T-169), the second DaVinci batch of harder parts (preview builds only), and the read-only preparation for stage 2 (67 hangar assembly steps against our 77).
+
+## AM-167 — 2026-12-09 — Hangar core change for BOM prices allowed
+
+Verbatim (Dillon, 2026-12-09, answering "May I make the small hangar core change that carries BOM prices to the viewer, on our branch, or should Tristan be asked first?"):
+
+> You may make it
+
+Reading: permission for this one hangar core change (the index builder writes the design's BOM lines and budget into the viewer data) on our local hangar branch. Not a general permission for core, importer or calc code. Push and pull request stay Dillon's call.
+
+## AM-168 — 2026-12-09 — Explain the choices for stage 2
+
+Verbatim (Dillon, 2026-12-09):
+
+> Can you explain more the choices for step 2?
+
+Reading: a question about the stage 2 (build sequence) routes in knowledge/build-steps-67-vs-77-2026-12-09.md; answered in the session with a recommendation. No change made.
+
+## AM-169 — 2026-12-09 — Stage 2 route: option 1, bench steps included
+
+Verbatim (Dillon, 2026-12-09):
+
+> Go with option 1, include the bench steps
+
+Reading: stage 2 (build sequence mode in the hangar viewer) uses our own step file with all 77 steps, bench steps included and flagged, read by a new viewer panel; one small hangar core line may ship the file with the viewer data (same kind of change as AM-167). The importer and the hangar check rules are not touched. Local hangar branch; push and pull request stay Dillon's call.
+
+## AM-170 — 2026-12-09 — Can the BOM tab task and the DaVinci seat-trimmed task run in parallel
+
+Verbatim (Dillon, 2026-12-09):
+
+> Can the Hangar BOM tab task and Davinci: seat-trimmed task be run in parallel?
+
+Reading: a question; answered in the session. The DaVinci task is independent and was started alongside stage 2; the BOM tab layout task edits the same hangar viewer files and working folder as the stage 2 builder, so it follows stage 2.
+
+## AM-171 — 2026-12-09 — Is the hangar-viewer preview stale
+
+Verbatim (Dillon, 2026-12-09, with a screenshot of the running-server row "hangar-viewer localhost:8770 21m 59s"):
+
+> Is this stale?
+
+Reading: a question; answered in the session (no: it is the running local preview server, the time is its uptime). No change made.
+
+## AM-172 — 2026-12-09 — What is the sensitivity study re-run
+
+Verbatim (Dillon, 2026-12-09):
+
+> What is the sensitivity study rerun?
+
+Reading: a question; answered in the session. No change made.
+
+## AM-173 — 2026-12-09 — Agent to research how to make a loft work in DaVinci
+
+Verbatim (Dillon, 2026-12-09):
+
+> Put an agent to research and try to figure out how to get a loft to work in Davinci
+
+Reading: one agent researches the DaVinci documentation and grammar and tries lofts as preview builds (the standing DaVinci rules apply: token from .env only, no AI-agent calls, nothing stored, never main). Started as T-176.

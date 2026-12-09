@@ -1,0 +1,5 @@
+// T-175 stale-solid probe
+sketch u(front_plane) { const p = rect(-12.5, 11.5, 110, 0.5); }
+const up = new Extrude(u, 40, { operation: "new", direction: "symmetric" });
+sketch n1(right_plane) { const r1 = circle(0, 0, 12.5); }
+const cu = new Extrude(n1, 100, { operation: "cut", direction: "forward", target: up });
