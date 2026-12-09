@@ -2199,3 +2199,75 @@ Verbatim (Dillon, 2026-12-09):
 > Can we do the pushes now?
 
 Reading: a question; the session commits the open records so redesign/v1 is ready, and gives the push command (Dillon pushes). The hangar branch waits for the review that Dillon asked for before pushing (AM-174).
+
+## AM-186 — 2026-12-09 — Send the questions for the DaVinci developers
+
+Verbatim (Dillon, 2026-12-09):
+
+> Can you send me the question you have for the DaVinci dev?
+
+Reading: a request for the written-up questions (knowledge/davinci-loft-2026-12-09.md section 5, plus the three items found the same day); given in the session as a message ready to send. Dillon sends it.
+
+## AM-187 — 2026-12-09 — Why the record-the-review task is taking so long
+
+Verbatim (Dillon, 2026-12-09):
+
+> Why is the record the review task taking so long?
+
+Reading: a question; answered in the session (the job rebuilt the pages three times around its commit).
+
+## AM-188 — 2026-12-09 — DaVinci questions queued to send in the morning
+
+Verbatim (Dillon, 2026-12-09):
+
+> I have queued the question to be sent in the morning so feel free to update the queue with that.
+
+Reading: Dillon has scheduled the eight questions to DaVinci's developers to go out on the morning of 2026-12-10; the queue shows it as sent-pending, waiting on their reply.
+
+## AM-189 — 2026-12-09 — redesign/v1 pushed, check it
+
+Verbatim (Dillon, 2026-12-09):
+
+> I pushed redesign/v1, can you check it on your end?
+
+Reading: Dillon pushed; the session fetches and compares the remote branch with the local one.
+
+## AM-190 — 2026-12-09 — Update the weekly update artifact
+
+Verbatim (Dillon, 2026-12-09):
+
+> Can you update the weekly update artifact?
+
+Reading: bring Dillon's card on the team weekly-updates artifact (entry 2026-12-09) up to date with today's work.
+
+## AM-191 — 2026-12-09 — Transcript still available
+
+Verbatim (Dillon, 2026-12-09):
+
+> Do you still have access to the transcript from the meeting I sent you?
+
+Reading: a question; answered (yes, the extracted text of the 2026-12-02 check-in is in the session's temporary folder).
+
+## AM-192 — 2026-12-09 — What Douglas said about the highlight reel
+
+Verbatim (Dillon, 2026-12-09):
+
+> Look through what Douglas said about the highlight reel
+
+Reading: a look-up in the 2026-12-02 transcript (about 46:19 to 53:00, Speaker 1 read as Douglas); summarised in the session. No change made.
+
+## AM-193 — 2026-12-09 — Add the highlight reel to the queue
+
+Verbatim (Dillon, 2026-12-09):
+
+> Add the highlight reel to the queue
+
+Reading: the highlight reel (a concise demonstration of what the team built; may be a slideshow with gifs; due about 2026-12-16) goes on the work queue as a next step. Not started by this message.
+
+## AM-194 — 2026-12-09 — What the hangar item in the queue is
+
+Verbatim (Dillon, 2026-12-09, with a screenshot of the queue line "Hangar: decide what to do with our local BOM and Build tabs now that main has its own (not pushed)"):
+
+> What is this?
+
+Reading: a question about a queue item; explained in the session with the options. No change made.
