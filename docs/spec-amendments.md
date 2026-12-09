@@ -1981,3 +1981,27 @@ Verbatim (Dillon, 2026-12-09, two messages):
 > Is the redesign/v1 and the hangar branch both already pushed?
 
 Reading: put the product link (ASIN B0002UEPVI) on BOM line S2. Answer the push question from the remotes (read-only).
+
+## AM-159 — 2026-12-09 — Hangar push run from the wrong folder
+
+Verbatim (Dillon, 2026-12-09, with a screenshot: the hangar push command run in the DBF-Combined folder, "error: src refspec design/concept-a-reborn/reimport-d283 does not match any"; the line above it shows redesign/v1 pushed e072096f..c53fca0a):
+
+> I got this error
+
+Reading: the hangar branch lives in the dbf-hangar folder; answered with a command that names that folder. Dillon pushes.
+
+## AM-160 — 2026-12-09 — Hangar branch pushed; check asked
+
+Verbatim (Dillon, 2026-12-09):
+
+> That went through, can you check it on your end?
+
+Reading: verify the hangar push from this side (read-only). Result: origin design/concept-a-reborn/reimport-d283 is at 87f188d, equal to the local branch; no pull request exists for it yet.
+
+## AM-161 — 2026-12-09 — Open the hangar pull request
+
+Verbatim (Dillon, 2026-12-09):
+
+> Open the PR
+
+Reading: authorisation to open the pull request for the pushed hangar branch design/concept-a-reborn/reimport-d283 against main (no merge). Done: https://github.com/davinciucberkeley-collab/dbf-hangar/pull/16

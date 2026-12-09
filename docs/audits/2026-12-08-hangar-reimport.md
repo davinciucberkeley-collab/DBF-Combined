@@ -69,3 +69,7 @@ BOM figure: the hangar `plane bom cost` $1408.12 is goods only (57 lines costed;
 - Our side: `redesign/qp/A/proofs/claims_a1_flight.py` registers CALC-A-STALL-PRED on the shared `stall` function. `python -I redesign/qp/A/proofs/run_all.py` on 2026-12-09: fails 0 of 114, CL-A-STALL-PRED 17.88 m/s against 18 m/s (unchanged), export `function: stall` (`redesign/qp/A/mechanism/out/T163_data/run_all_2026-12-09.txt`).
 - Hangar trial, local and not kept: on branch `design/concept-a-reborn/reimport-d283` the one field in `designs/concept-a-reborn/claims.yaml` was changed to `function: stall`, `plane claim check designs/concept-a-reborn` was run, and the file was restored with `git checkout` (working tree clean, nothing committed, nothing pushed). Result: SKIP 6 to 5 (CL-A-STALL-PRED is no longer skipped), 41 PASS recomputed (was 40), the same 10 TypeError FAILs. Output: `redesign/qp/A/mechanism/out/T163_data/hangar_claim_check_stall_2026-12-09.txt`.
 - Not done: the hangar branch still carries `function: stall_pred`; the next re-import brings the new name. CL-A-WINDOW-MASS-STATIC stays skipped (`window_mass_static` needs Tristan's calc table).
+
+## Pushed and pull request opened (AM-160, AM-161, 2026-12-09)
+
+Dillon pushed `design/concept-a-reborn/reimport-d283` (87f188d) as the shared account; on his instruction the pull request was opened against main: https://github.com/davinciucberkeley-collab/dbf-hangar/pull/16 (data only; 10 claim FAILs and the un-refreshed baseline are stated in its description). Not merged; merge is Tristan's / Dillon's.
