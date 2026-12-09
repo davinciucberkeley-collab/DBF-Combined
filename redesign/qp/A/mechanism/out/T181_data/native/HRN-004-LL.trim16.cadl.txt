@@ -1,0 +1,125 @@
+// HRN-004-LL hub conduit: as constructed MINUS the CGE-001 octagonal sleeve (apothem 7.0, tilt 34.38 deg, x axis -0.0845), disjoint slab bodies (T-179 method). Repo frame (x negative: direction reverse).
+sketch s1(right_plane) { const po = polygon([[-4.8793,-23.2680],[-17.8000,-23.2680],[-24.2000,-23.2680],[-24.2000,-16.8680],[-24.2000,-0.6000],[-17.8000,-0.6000],[-17.8000,-16.8680],[-4.8793,-16.8680]]); }
+const b1 = new Extrude(s1, 54.7000, { operation: "new", direction: "reverse" });
+sketch s2(right_plane) { const qo = polygon([[-4.8793,-23.2680],[-17.8000,-23.2680],[-24.2000,-23.2680],[-24.2000,-16.8680],[-24.2000,-0.6000],[-17.8000,-0.6000],[-17.8000,-16.8680],[-4.8793,-16.8680]]); }
+const b2 = new Extrude(s2, 54.1000, { operation: "cut", direction: "reverse", target: b1 });
+sketch s3(right_plane) { const po = polygon([[-4.8793,-23.2680],[-17.8000,-23.2680],[-24.2000,-23.2680],[-24.2000,-16.8680],[-24.2000,-0.6000],[-23.6000,-0.6000],[-23.6000,-17.4680],[-23.6000,-22.6680],[-18.4000,-22.6680],[-5.4793,-22.6680],[-5.4793,-17.4680],[-18.4000,-17.4680],[-18.4000,-0.6000],[-17.8000,-0.6000],[-17.8000,-16.8680],[-4.8793,-16.8680]]); }
+const b3 = new Extrude(s3, 55.2000, { operation: "new", direction: "reverse" });
+sketch s4(right_plane) { const qo = polygon([[-4.8793,-23.2680],[-17.8000,-23.2680],[-24.2000,-23.2680],[-24.2000,-16.8680],[-24.2000,-0.6000],[-23.6000,-0.6000],[-23.6000,-17.4680],[-23.6000,-22.6680],[-18.4000,-22.6680],[-5.4793,-22.6680],[-5.4793,-17.4680],[-18.4000,-17.4680],[-18.4000,-0.6000],[-17.8000,-0.6000],[-17.8000,-16.8680],[-4.8793,-16.8680]]); }
+const b4 = new Extrude(s4, 54.7000, { operation: "cut", direction: "reverse", target: b3 });
+sketch s5(right_plane) { const po = polygon([[-4.8793,-23.2680],[-17.8000,-23.2680],[-24.2000,-23.2680],[-24.2000,-16.8680],[-24.2000,-0.6000],[-23.6000,-0.6000],[-23.6000,-17.4680],[-23.6000,-22.6680],[-18.4000,-22.6680],[-5.4793,-22.6680],[-5.4793,-17.4680],[-18.4000,-17.4680],[-18.4000,-0.6000],[-17.8000,-0.6000],[-17.8000,-16.8680],[-4.8793,-16.8680]]); }
+const b5 = new Extrude(s5, 60.8000, { operation: "new", direction: "reverse" });
+sketch s6(right_plane) { const qo = polygon([[-4.8793,-23.2680],[-17.8000,-23.2680],[-24.2000,-23.2680],[-24.2000,-16.8680],[-24.2000,-0.6000],[-23.6000,-0.6000],[-23.6000,-17.4680],[-23.6000,-22.6680],[-18.4000,-22.6680],[-5.4793,-22.6680],[-5.4793,-17.4680],[-18.4000,-17.4680],[-18.4000,-0.6000],[-17.8000,-0.6000],[-17.8000,-16.8680],[-4.8793,-16.8680]]); }
+const b6 = new Extrude(s6, 55.2000, { operation: "cut", direction: "reverse", target: b5 });
+sketch s7(right_plane) { const po = polygon([[-4.8793,-23.2680],[-17.8000,-23.2680],[-24.2000,-23.2680],[-24.2000,-16.8680],[-24.2000,-0.6000],[-17.8000,-0.6000],[-17.8000,-16.8680],[-4.8793,-16.8680]]); const pi0 = polygon([[-5.4793,-17.4680],[-23.6000,-17.4680],[-23.6000,-22.6680],[-5.4793,-22.6680]]); }
+const b7 = new Extrude(s7, 61.4000, { operation: "new", direction: "reverse" });
+sketch s8(right_plane) { const qo = polygon([[-4.8793,-23.2680],[-17.8000,-23.2680],[-24.2000,-23.2680],[-24.2000,-16.8680],[-24.2000,-0.6000],[-17.8000,-0.6000],[-17.8000,-16.8680],[-4.8793,-16.8680]]); const qi0 = polygon([[-5.4793,-17.4680],[-23.6000,-17.4680],[-23.6000,-22.6680],[-5.4793,-22.6680]]); }
+const b8 = new Extrude(s8, 60.8000, { operation: "cut", direction: "reverse", target: b7 });
+sketch s9(right_plane) { const po = polygon([[-24.2000,-23.2680],[-24.2000,-16.8680],[-4.8793,-16.8680],[-4.8793,-23.2680]]); const pi0 = polygon([[-5.4793,-17.4680],[-23.6000,-17.4680],[-23.6000,-22.6680],[-5.4793,-22.6680]]); }
+const b9 = new Extrude(s9, 61.7000, { operation: "new", direction: "reverse" });
+sketch s10(right_plane) { const qo = polygon([[-24.2000,-23.2680],[-24.2000,-16.8680],[-4.8793,-16.8680],[-4.8793,-23.2680]]); const qi0 = polygon([[-5.4793,-17.4680],[-23.6000,-17.4680],[-23.6000,-22.6680],[-5.4793,-22.6680]]); }
+const b10 = new Extrude(s10, 61.4000, { operation: "cut", direction: "reverse", target: b9 });
+sketch s11(right_plane) { const po = polygon([[-4.8793,-23.2680],[-8.1519,-23.2680],[-7.2750,-22.6680],[-5.4793,-22.6680],[-5.4793,-21.4394],[-4.8793,-21.0289]]); }
+const b11 = new Extrude(s11, 62.7000, { operation: "new", direction: "reverse" });
+sketch s12(right_plane) { const qo = polygon([[-4.8793,-23.2680],[-8.1519,-23.2680],[-7.2750,-22.6680],[-5.4793,-22.6680],[-5.4793,-21.4394],[-4.8793,-21.0289]]); }
+const b12 = new Extrude(s12, 61.7000, { operation: "cut", direction: "reverse", target: b11 });
+sketch s13(right_plane) { const po = polygon([[-4.8793,-16.8680],[-4.8793,-20.1406],[-5.4793,-19.2637],[-5.4793,-17.4680],[-6.7079,-17.4680],[-7.1185,-16.8680]]); }
+const b13 = new Extrude(s13, 62.7000, { operation: "new", direction: "reverse" });
+sketch s14(right_plane) { const qo = polygon([[-4.8793,-16.8680],[-4.8793,-20.1406],[-5.4793,-19.2637],[-5.4793,-17.4680],[-6.7079,-17.4680],[-7.1185,-16.8680]]); }
+const b14 = new Extrude(s14, 61.7000, { operation: "cut", direction: "reverse", target: b13 });
+sketch s15(right_plane) { const po = polygon([[-24.2000,-23.2680],[-24.2000,-16.8680],[-12.2569,-16.8680],[-13.0485,-17.4096],[-13.0086,-17.4680],[-23.6000,-17.4680],[-23.6000,-22.6680],[-9.4507,-22.6680],[-9.0402,-23.2680]]); }
+const b15 = new Extrude(s15, 62.7000, { operation: "new", direction: "reverse" });
+sketch s16(right_plane) { const qo = polygon([[-24.2000,-23.2680],[-24.2000,-16.8680],[-12.2569,-16.8680],[-13.0485,-17.4096],[-13.0086,-17.4680],[-23.6000,-17.4680],[-23.6000,-22.6680],[-9.4507,-22.6680],[-9.0402,-23.2680]]); }
+const b16 = new Extrude(s16, 61.7000, { operation: "cut", direction: "reverse", target: b15 });
+sketch s17(right_plane) { const po = polygon([[-7.0894,-23.2680],[-8.9133,-24.5160],[-9.7672,-23.2680],[-24.2000,-23.2680],[-24.2000,-16.8680],[-13.3195,-16.8680],[-8.6006,-13.6393],[-6.3915,-16.8680],[-4.8793,-16.8680],[-4.8793,-19.0780],[-3.6314,-20.9020],[-4.8793,-21.7559],[-4.8793,-23.2680]]); const pi0 = polygon([[-8.7569,-23.6820],[-4.4653,-20.7456],[-8.7569,-14.4733],[-13.0485,-17.4096]]); }
+const b17 = new Extrude(s17, 63.3000, { operation: "new", direction: "reverse" });
+sketch s18(right_plane) { const qo = polygon([[-7.0894,-23.2680],[-8.9133,-24.5160],[-9.7672,-23.2680],[-24.2000,-23.2680],[-24.2000,-16.8680],[-13.3195,-16.8680],[-8.6006,-13.6393],[-6.3915,-16.8680],[-4.8793,-16.8680],[-4.8793,-19.0780],[-3.6314,-20.9020],[-4.8793,-21.7559],[-4.8793,-23.2680]]); const qi0 = polygon([[-8.7569,-23.6820],[-4.4653,-20.7456],[-8.7569,-14.4733],[-13.0485,-17.4096]]); }
+const b18 = new Extrude(s18, 62.7000, { operation: "cut", direction: "reverse", target: b17 });
+sketch s19(right_plane) { const po = polygon([[-8.6006,-13.6393],[-3.6314,-20.9020],[-8.9133,-24.5160],[-13.8825,-17.2533]]); const pi0 = polygon([[-8.7569,-23.6820],[-4.4653,-20.7456],[-8.7569,-14.4733],[-13.0485,-17.4096]]); }
+const b19 = new Extrude(s19, 77.5000, { operation: "new", direction: "reverse" });
+sketch s20(right_plane) { const qo = polygon([[-8.6006,-13.6393],[-3.6314,-20.9020],[-8.9133,-24.5160],[-13.8825,-17.2533]]); const qi0 = polygon([[-8.7569,-23.6820],[-4.4653,-20.7456],[-8.7569,-14.4733],[-13.0485,-17.4096]]); }
+const b20 = new Extrude(s20, 63.3000, { operation: "cut", direction: "reverse", target: b19 });
+sketch s21(right_plane) { const po = polygon([[-3.6314,-20.9020],[-8.9133,-24.5160],[-13.8825,-17.2533],[-8.6006,-13.6393]]); const pi0 = polygon([[-4.4653,-20.7456],[-8.7569,-14.4733],[-13.0485,-17.4096],[-8.7569,-23.6820]]); }
+const b21 = new Extrude(s21, 77.7563, { operation: "new", direction: "reverse" });
+sketch s22(right_plane) { const qo = polygon([[-3.6314,-20.9020],[-8.9133,-24.5160],[-13.8825,-17.2533],[-8.6006,-13.6393]]); const qi0 = polygon([[-4.4653,-20.7456],[-8.7569,-14.4733],[-13.0485,-17.4096],[-8.7569,-23.6820]]); }
+const b22 = new Extrude(s22, 77.5000, { operation: "cut", direction: "reverse", target: b21 });
+sketch s23(right_plane) { const po = polygon([[-3.6314,-20.9020],[-8.9133,-24.5160],[-13.8825,-17.2533],[-8.6006,-13.6393]]); const pi0 = polygon([[-4.4653,-20.7456],[-8.7569,-14.4733],[-13.0485,-17.4096],[-8.7569,-23.6820]]); }
+const b23 = new Extrude(s23, 78.0126, { operation: "new", direction: "reverse" });
+sketch s24(right_plane) { const qo = polygon([[-3.6314,-20.9020],[-8.9133,-24.5160],[-13.8825,-17.2533],[-8.6006,-13.6393]]); const qi0 = polygon([[-4.4653,-20.7456],[-8.7569,-14.4733],[-13.0485,-17.4096],[-8.7569,-23.6820]]); }
+const b24 = new Extrude(s24, 77.7563, { operation: "cut", direction: "reverse", target: b23 });
+sketch s25(right_plane) { const po = polygon([[-3.6314,-20.9020],[-8.9133,-24.5160],[-13.8825,-17.2533],[-8.6006,-13.6393]]); const pi0 = polygon([[-4.4653,-20.7456],[-8.7569,-14.4733],[-13.0485,-17.4096],[-8.7569,-23.6820]]); }
+const b25 = new Extrude(s25, 78.2688, { operation: "new", direction: "reverse" });
+sketch s26(right_plane) { const qo = polygon([[-3.6314,-20.9020],[-8.9133,-24.5160],[-13.8825,-17.2533],[-8.6006,-13.6393]]); const qi0 = polygon([[-4.4653,-20.7456],[-8.7569,-14.4733],[-13.0485,-17.4096],[-8.7569,-23.6820]]); }
+const b26 = new Extrude(s26, 78.0126, { operation: "cut", direction: "reverse", target: b25 });
+sketch s27(right_plane) { const po = polygon([[-3.6314,-20.9020],[-8.9133,-24.5160],[-13.8825,-17.2533],[-8.6006,-13.6393]]); const pi0 = polygon([[-4.4653,-20.7456],[-8.7569,-14.4733],[-13.0485,-17.4096],[-8.7569,-23.6820]]); }
+const b27 = new Extrude(s27, 78.5251, { operation: "new", direction: "reverse" });
+sketch s28(right_plane) { const qo = polygon([[-3.6314,-20.9020],[-8.9133,-24.5160],[-13.8825,-17.2533],[-8.6006,-13.6393]]); const qi0 = polygon([[-4.4653,-20.7456],[-8.7569,-14.4733],[-13.0485,-17.4096],[-8.7569,-23.6820]]); }
+const b28 = new Extrude(s28, 78.2688, { operation: "cut", direction: "reverse", target: b27 });
+sketch s29(right_plane) { const po = polygon([[-3.6314,-20.9020],[-8.9133,-24.5160],[-13.8825,-17.2533],[-8.6006,-13.6393]]); const pi0 = polygon([[-4.4653,-20.7456],[-8.7569,-14.4733],[-13.0485,-17.4096],[-8.7569,-23.6820]]); }
+const b29 = new Extrude(s29, 78.7814, { operation: "new", direction: "reverse" });
+sketch s30(right_plane) { const qo = polygon([[-3.6314,-20.9020],[-8.9133,-24.5160],[-13.8825,-17.2533],[-8.6006,-13.6393]]); const qi0 = polygon([[-4.4653,-20.7456],[-8.7569,-14.4733],[-13.0485,-17.4096],[-8.7569,-23.6820]]); }
+const b30 = new Extrude(s30, 78.5251, { operation: "cut", direction: "reverse", target: b29 });
+sketch s31(right_plane) { const po = polygon([[-3.6314,-20.9020],[-8.9133,-24.5160],[-13.8825,-17.2533],[-8.6006,-13.6393]]); const pi0 = polygon([[-4.4653,-20.7456],[-8.7569,-14.4733],[-13.0485,-17.4096],[-8.7569,-23.6820]]); }
+const b31 = new Extrude(s31, 79.0377, { operation: "new", direction: "reverse" });
+sketch s32(right_plane) { const qo = polygon([[-3.6314,-20.9020],[-8.9133,-24.5160],[-13.8825,-17.2533],[-8.6006,-13.6393]]); const qi0 = polygon([[-4.4653,-20.7456],[-8.7569,-14.4733],[-13.0485,-17.4096],[-8.7569,-23.6820]]); }
+const b32 = new Extrude(s32, 78.7814, { operation: "cut", direction: "reverse", target: b31 });
+sketch s33(right_plane) { const po = polygon([[-3.6314,-20.9020],[-8.9133,-24.5160],[-13.8825,-17.2533],[-8.6006,-13.6393]]); const pi0 = polygon([[-4.4653,-20.7456],[-8.7569,-14.4733],[-13.0485,-17.4096],[-8.7569,-23.6820]]); }
+const b33 = new Extrude(s33, 79.2940, { operation: "new", direction: "reverse" });
+sketch s34(right_plane) { const qo = polygon([[-3.6314,-20.9020],[-8.9133,-24.5160],[-13.8825,-17.2533],[-8.6006,-13.6393]]); const qi0 = polygon([[-4.4653,-20.7456],[-8.7569,-14.4733],[-13.0485,-17.4096],[-8.7569,-23.6820]]); }
+const b34 = new Extrude(s34, 79.0377, { operation: "cut", direction: "reverse", target: b33 });
+sketch s35(right_plane) { const po = polygon([[-3.6314,-20.9020],[-8.9133,-24.5160],[-13.8825,-17.2533],[-8.6006,-13.6393]]); const pi0 = polygon([[-4.4653,-20.7456],[-8.7569,-14.4733],[-13.0485,-17.4096],[-8.7569,-23.6820]]); }
+const b35 = new Extrude(s35, 79.5503, { operation: "new", direction: "reverse" });
+sketch s36(right_plane) { const qo = polygon([[-3.6314,-20.9020],[-8.9133,-24.5160],[-13.8825,-17.2533],[-8.6006,-13.6393]]); const qi0 = polygon([[-4.4653,-20.7456],[-8.7569,-14.4733],[-13.0485,-17.4096],[-8.7569,-23.6820]]); }
+const b36 = new Extrude(s36, 79.2940, { operation: "cut", direction: "reverse", target: b35 });
+sketch s37(right_plane) { const po = polygon([[-3.6314,-20.9020],[-8.9133,-24.5160],[-13.8825,-17.2533],[-8.6006,-13.6393]]); const pi0 = polygon([[-4.4653,-20.7456],[-8.7569,-14.4733],[-13.0485,-17.4096],[-8.7569,-23.6820]]); }
+const b37 = new Extrude(s37, 79.8065, { operation: "new", direction: "reverse" });
+sketch s38(right_plane) { const qo = polygon([[-3.6314,-20.9020],[-8.9133,-24.5160],[-13.8825,-17.2533],[-8.6006,-13.6393]]); const qi0 = polygon([[-4.4653,-20.7456],[-8.7569,-14.4733],[-13.0485,-17.4096],[-8.7569,-23.6820]]); }
+const b38 = new Extrude(s38, 79.5503, { operation: "cut", direction: "reverse", target: b37 });
+sketch s39(right_plane) { const po = polygon([[-3.6314,-20.9020],[-8.9133,-24.5160],[-13.8825,-17.2533],[-8.6006,-13.6393]]); const pi0 = polygon([[-4.4653,-20.7456],[-8.7569,-14.4733],[-13.0485,-17.4096],[-8.7569,-23.6820]]); }
+const b39 = new Extrude(s39, 80.0628, { operation: "new", direction: "reverse" });
+sketch s40(right_plane) { const qo = polygon([[-3.6314,-20.9020],[-8.9133,-24.5160],[-13.8825,-17.2533],[-8.6006,-13.6393]]); const qi0 = polygon([[-4.4653,-20.7456],[-8.7569,-14.4733],[-13.0485,-17.4096],[-8.7569,-23.6820]]); }
+const b40 = new Extrude(s40, 79.8065, { operation: "cut", direction: "reverse", target: b39 });
+sketch s41(right_plane) { const po = polygon([[-3.6314,-20.9020],[-8.9133,-24.5160],[-13.8825,-17.2533],[-8.6006,-13.6393]]); const pi0 = polygon([[-4.4653,-20.7456],[-8.7569,-14.4733],[-13.0485,-17.4096],[-8.7569,-23.6820]]); }
+const b41 = new Extrude(s41, 80.3191, { operation: "new", direction: "reverse" });
+sketch s42(right_plane) { const qo = polygon([[-3.6314,-20.9020],[-8.9133,-24.5160],[-13.8825,-17.2533],[-8.6006,-13.6393]]); const qi0 = polygon([[-4.4653,-20.7456],[-8.7569,-14.4733],[-13.0485,-17.4096],[-8.7569,-23.6820]]); }
+const b42 = new Extrude(s42, 80.0628, { operation: "cut", direction: "reverse", target: b41 });
+sketch s43(right_plane) { const po = polygon([[-3.6314,-20.9020],[-8.9133,-24.5160],[-13.8825,-17.2533],[-8.6006,-13.6393]]); const pi0 = polygon([[-4.4653,-20.7456],[-8.7569,-14.4733],[-13.0485,-17.4096],[-8.7569,-23.6820]]); }
+const b43 = new Extrude(s43, 80.5754, { operation: "new", direction: "reverse" });
+sketch s44(right_plane) { const qo = polygon([[-3.6314,-20.9020],[-8.9133,-24.5160],[-13.8825,-17.2533],[-8.6006,-13.6393]]); const qi0 = polygon([[-4.4653,-20.7456],[-8.7569,-14.4733],[-13.0485,-17.4096],[-8.7569,-23.6820]]); }
+const b44 = new Extrude(s44, 80.3191, { operation: "cut", direction: "reverse", target: b43 });
+sketch s45(right_plane) { const po = polygon([[-3.6314,-20.9020],[-8.9133,-24.5160],[-13.8825,-17.2533],[-8.6006,-13.6393]]); const pi0 = polygon([[-4.4653,-20.7456],[-8.7569,-14.4733],[-13.0485,-17.4096],[-8.7569,-23.6820]]); }
+const b45 = new Extrude(s45, 80.8317, { operation: "new", direction: "reverse" });
+sketch s46(right_plane) { const qo = polygon([[-3.6314,-20.9020],[-8.9133,-24.5160],[-13.8825,-17.2533],[-8.6006,-13.6393]]); const qi0 = polygon([[-4.4653,-20.7456],[-8.7569,-14.4733],[-13.0485,-17.4096],[-8.7569,-23.6820]]); }
+const b46 = new Extrude(s46, 80.5754, { operation: "cut", direction: "reverse", target: b45 });
+sketch s47(right_plane) { const po = polygon([[-3.6314,-20.9020],[-8.9133,-24.5160],[-13.8825,-17.2533],[-8.6006,-13.6393]]); const pi0 = polygon([[-4.4653,-20.7456],[-8.7569,-14.4733],[-13.0485,-17.4096],[-8.7569,-23.6820]]); }
+const b47 = new Extrude(s47, 81.0879, { operation: "new", direction: "reverse" });
+sketch s48(right_plane) { const qo = polygon([[-3.6314,-20.9020],[-8.9133,-24.5160],[-13.8825,-17.2533],[-8.6006,-13.6393]]); const qi0 = polygon([[-4.4653,-20.7456],[-8.7569,-14.4733],[-13.0485,-17.4096],[-8.7569,-23.6820]]); }
+const b48 = new Extrude(s48, 80.8317, { operation: "cut", direction: "reverse", target: b47 });
+sketch s49(right_plane) { const po = polygon([[-3.6314,-20.9020],[-8.9133,-24.5160],[-13.7608,-17.4312],[-8.4788,-13.8172]]); const pi0 = polygon([[-4.4653,-20.7456],[-8.7569,-14.4733],[-13.0485,-17.4096],[-8.7569,-23.6820]]); }
+const b49 = new Extrude(s49, 81.3442, { operation: "new", direction: "reverse" });
+sketch s50(right_plane) { const qo = polygon([[-3.6314,-20.9020],[-8.9133,-24.5160],[-13.7608,-17.4312],[-8.4788,-13.8172]]); const qi0 = polygon([[-4.4653,-20.7456],[-8.7569,-14.4733],[-13.0485,-17.4096],[-8.7569,-23.6820]]); }
+const b50 = new Extrude(s50, 81.0879, { operation: "cut", direction: "reverse", target: b49 });
+sketch s51(right_plane) { const po = polygon([[-3.6314,-20.9020],[-8.9133,-24.5160],[-13.6161,-17.6427],[-8.3341,-14.0287]]); const pi0 = polygon([[-4.4653,-20.7456],[-8.7569,-14.4733],[-13.0485,-17.4096],[-8.7569,-23.6820]]); }
+const b51 = new Extrude(s51, 81.6005, { operation: "new", direction: "reverse" });
+sketch s52(right_plane) { const qo = polygon([[-3.6314,-20.9020],[-8.9133,-24.5160],[-13.6161,-17.6427],[-8.3341,-14.0287]]); const qi0 = polygon([[-4.4653,-20.7456],[-8.7569,-14.4733],[-13.0485,-17.4096],[-8.7569,-23.6820]]); }
+const b52 = new Extrude(s52, 81.3442, { operation: "cut", direction: "reverse", target: b51 });
+sketch s53(right_plane) { const po = polygon([[-3.6314,-20.9020],[-8.9133,-24.5160],[-13.5437,-17.7484],[-13.0485,-17.4096],[-8.7569,-23.6820],[-4.4653,-20.7456],[-8.7569,-14.4733],[-8.2618,-14.1345]]); }
+const b53 = new Extrude(s53, 84.5000, { operation: "new", direction: "reverse" });
+sketch s54(right_plane) { const qo = polygon([[-3.6314,-20.9020],[-8.9133,-24.5160],[-13.5437,-17.7484],[-13.0485,-17.4096],[-8.7569,-23.6820],[-4.4653,-20.7456],[-8.7569,-14.4733],[-8.2618,-14.1345]]); }
+const b54 = new Extrude(s54, 81.6005, { operation: "cut", direction: "reverse", target: b53 });
+sketch s55(right_plane) { const po = polygon([[-3.6314,-20.9020],[-8.9133,-24.5160],[-13.5437,-17.7484],[-13.0485,-17.4096],[-8.7569,-23.6820],[-4.4653,-20.7456],[-8.7569,-14.4733],[-8.2618,-14.1345]]); }
+const b55 = new Extrude(s55, 87.1000, { operation: "new", direction: "reverse" });
+sketch s56(right_plane) { const qo = polygon([[-3.6314,-20.9020],[-8.9133,-24.5160],[-13.5437,-17.7484],[-13.0485,-17.4096],[-8.7569,-23.6820],[-4.4653,-20.7456],[-8.7569,-14.4733],[-8.2618,-14.1345]]); }
+const b56 = new Extrude(s56, 84.5000, { operation: "cut", direction: "reverse", target: b55 });
+sketch s57(right_plane) { const po = polygon([[-3.6314,-20.9020],[-8.9133,-24.5160],[-13.5437,-17.7484],[-8.2618,-14.1345]]); }
+const b57 = new Extrude(s57, 87.3995, { operation: "new", direction: "reverse" });
+sketch s58(right_plane) { const qo = polygon([[-3.6314,-20.9020],[-8.9133,-24.5160],[-13.5437,-17.7484],[-8.2618,-14.1345]]); }
+const b58 = new Extrude(s58, 87.1000, { operation: "cut", direction: "reverse", target: b57 });
+sketch s59(right_plane) { const po = polygon([[-3.6314,-20.9020],[-8.9133,-24.5160],[-13.6161,-17.6427],[-8.3341,-14.0287]]); }
+const b59 = new Extrude(s59, 87.6558, { operation: "new", direction: "reverse" });
+sketch s60(right_plane) { const qo = polygon([[-3.6314,-20.9020],[-8.9133,-24.5160],[-13.6161,-17.6427],[-8.3341,-14.0287]]); }
+const b60 = new Extrude(s60, 87.3995, { operation: "cut", direction: "reverse", target: b59 });
+sketch s61(right_plane) { const po = polygon([[-3.6314,-20.9020],[-8.9133,-24.5160],[-13.7009,-17.5187],[-8.4190,-13.9047]]); }
+const b61 = new Extrude(s61, 87.7000, { operation: "new", direction: "reverse" });
+sketch s62(right_plane) { const qo = polygon([[-3.6314,-20.9020],[-8.9133,-24.5160],[-13.7009,-17.5187],[-8.4190,-13.9047]]); }
+const b62 = new Extrude(s62, 87.6558, { operation: "cut", direction: "reverse", target: b61 });
