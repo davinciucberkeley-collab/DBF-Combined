@@ -3,7 +3,7 @@
  "tax_rate": 0.1025,
  "faa": 5.0,
  "budget": 2000.0,
- "goods_total": 1408.32,
+ "goods_total": 1408.3,
  "overheads": [
   {
    "id": "TAX",
@@ -26,7 +26,7 @@
    "total_cost": 348.47
   }
  ],
- "spend": 1634.49,
+ "spend": 1634.47,
  "reserve": 348.47,
  "lines": [
   {
@@ -394,8 +394,8 @@
    "name": "microSD card SanDisk Ultra 32 GB microSDHC UHS-I A1 C10",
    "qty": 1.0,
    "spec": "microSD card SanDisk Ultra 32 GB microSDHC UHS-I A1 C10 (SDSQUA4-032G-GN6MA) for the Kakute H743-Wing log (TP-3 1 kHz log)",
-   "unit_cost": 23.99,
-   "total_cost": 23.99,
+   "unit_cost": 23.97,
+   "total_cost": 23.97,
    "supplier_or_method": "Amazon (D-272; ORDER-1.csv still lists SparkFun $34.95)",
    "class": "purchased",
    "lead_time": "—",
@@ -1193,7 +1193,7 @@
  "scenarios": {
   "full_aircraft": {
    "note": "every BOM line, qty as BOM",
-   "total": 1408.32,
+   "total": 1408.3,
    "members": {
     "P01": 91.96,
     "P02": 9.4,
@@ -1213,7 +1213,7 @@
     "V04": 19.76,
     "V05": 59.99,
     "V06": 14.99,
-    "V07": 23.99,
+    "V07": 23.97,
     "M01": 27.98,
     "M02": 3.78,
     "R01": 45.0,
@@ -1256,11 +1256,11 @@
    },
    "tax": 144.35,
    "shipping_est": 76.82,
-   "with_tax_ship": 1629.49
+   "with_tax_ship": 1629.47
   },
   "mvp_tethered_hover": {
    "note": "airframe + propulsion + minimal power/avionics, 1 pack, no GPS/pitot (EST: not needed for tethered hover), no ground gear",
-   "total": 952.13,
+   "total": 952.11,
    "members": {
     "R01": 45.0,
     "R02": 27.46,
@@ -1297,7 +1297,7 @@
     "V02": 22.83,
     "V03": 129.01,
     "V06": 14.99,
-    "V07": 23.99,
+    "V07": 23.97,
     "M01": 27.98,
     "M02": 3.78,
     "S1": 10.19,
@@ -1306,7 +1306,7 @@
    },
    "tax": 97.59,
    "shipping_est": 76.82,
-   "with_tax_ship": 1126.54
+   "with_tax_ship": 1126.52
   },
   "shared_ground_gear": {
    "note": "charger, bags, meters, stand, test rigs, pad candidates",
@@ -1372,7 +1372,7 @@
   },
   "order_1_bom_prices": {
    "note": "lines tagged Order 1 at BOM-A.csv prices (ORDER-1.csv lists V07 SparkFun $34.95, BOM now Amazon $21.30)",
-   "total": 820.26,
+   "total": 820.24,
    "members": {
     "P01": 91.96,
     "P02": 9.4,
@@ -1389,7 +1389,7 @@
     "V03": 129.01,
     "V04": 19.76,
     "V06": 14.99,
-    "V07": 23.99,
+    "V07": 23.97,
     "R03": 12.99,
     "G01": 35.31,
     "G02": 45.15,
@@ -1399,9 +1399,9 @@
     "W10": 12.99,
     "W11": 8.58
    },
-   "tax": 84.08,
+   "tax": 84.07,
    "shipping_est": 21.42,
-   "with_tax_ship": 925.76
+   "with_tax_ship": 925.73
   },
   "later_lines": {
    "note": "lines not in Order 1 (Order 1b Dec and after 29 Jan, SCHEDULE-A)",

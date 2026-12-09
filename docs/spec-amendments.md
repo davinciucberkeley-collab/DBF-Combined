@@ -2551,3 +2551,45 @@ Verbatim (Dillon, 2026-12-10, two messages):
 > Run the next steps in the queue
 
 Reading: push checked (origin/redesign/v1 = 43c5e9fa = local). Run the queue's "Next steps, in order": the fresh review of the overnight work; more Explorer features as local hangar drafts (joints in the inspector, per-wire table, mass by subsystem); the team reel fixes; the DaVinci wording carried into the ledger rows. Same limits: hangar work local only, no push.
+
+## AM-226 — BOM reads by Dillon, mass limit value, reel slides confirmed
+
+Verbatim (Dillon, five messages in order; the first two are questions answered in the session):
+
+> What can I do from the waiting on Dillon section?
+
+> Are the BOM lines in the explorer?
+
+> For B03 it is $9.99 and in stock, for V07 it is $23.97 and is in stock, for S1 it is in stock and $10.19, for S2 it is $5.37 and in stock, for R12 it is $10.99 and still on back order
+
+> Also, use the higher mass limit value, we established that it no longer really a constraint
+
+> The teammates confirmed their reel slides
+
+Reading: (1) the five BOM lines are recorded as read by Dillon on the vendor pages on the date of this entry; V07 changes from 23.99 to 23.97 and the totals are recomputed (new D-id); the others are unchanged; R12 stays on back order. (2) The hangar record's mass limit becomes the flying limit 2,163 g (CL-A-WINDOW-MASS) on the local branch design/concept-a-reborn/reimport-d284; local only, the new PR stays held (AM-224). (3) Tristan, Vaibhav and James confirmed how their work is described in the team reel (reported by Dillon); the reel stays a private, uncommitted draft until Dillon says where it goes.
+
+Date correction (conductor, 2026-12-09): the system date is 2026-12-09. Entries AM-224 and AM-225, the ledger notes of T-196 to T-201, the overnight-log section and the file names `docs/audits/2026-12-10-T186-T197-review.md` and `knowledge/hangar-t207-t208-options-2026-12-10.md` carry 2026-12-10 by mistake; they were written on 2026-12-09. The file names are kept so that references stay valid. AM-226 is dated 2026-12-09.
+
+## AM-227 — 2026-12-09 — Hangar notes and the mass field value
+
+Verbatim (Dillon, four messages in order; the first three are questions or requests answered in the session):
+
+> Could you explain the task "Decide which hangar branches become PRs"
+
+> Is PR 16 finished?
+
+> Draft the note to Tristan for me
+
+> Yes, use 1,963 g for now
+
+Reading: the last message answers "Use 1,963 g on the local branch for now?". The hangar field requirements.mtow_g on the local branch design/concept-a-reborn/reimport-d284 is set to the predicted mass 1,963 g (a new commit after dba200a; local, not pushed), because the hangar recomputes the claims at that field. Splitting the field into a limit and a design mass is asked of Tristan in Dillon's note. This replaces the 2,163 g value of AM-226 for the hangar field only; our own claims and limits do not change.
+
+## AM-228 — 2026-12-09 — Queue update; accept the build film as current
+
+Verbatim (Dillon, two messages):
+
+> Update the queue
+
+> Accept the build film as current
+
+Reading: after the V07 price change (T-202), if the film target shows stale, run `tools/refresh.py --accept film` without rendering (as AM-218). No re-render.
