@@ -27,3 +27,5 @@ python -I tools/refresh.py --accept film
 python -I tools/refresh.py
 python -I tools/refresh.py --check
 ```
+
+Outcome (2026-12-10): Dillon said to mark the film as current (AM-218); `--accept film` run, no render.

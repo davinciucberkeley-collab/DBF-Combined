@@ -2431,3 +2431,61 @@ Verbatim (Dillon, 2026-12-09):
 > I am leaving now, if there is anything that you think needs my input but is not necessary, send it to a high reasoning model
 
 Reading: while Dillon is away, a judgement call I would normally bring to him, but that is not strictly his to make, goes to the advisor role on the top model at high effort; I act on its answer and write the question, the answer and what I did in docs/overnight-log-2026-12-09.md. Unchanged and never delegated: push, pull request, merge, order or purchase, deletion, sim round, film re-render, DaVinci import, anything agreed with Tristan, and the hard constraints.
+
+## AM-212 — 2026-12-10 — The overnight run stopped: what got done?
+
+Verbatim (Dillon, 2026-12-10):
+
+> The run seems to have gotten stopped, what were you able to get done?
+
+Reading: a direct question; answered in the session from the state on disk (docs/overnight-log-2026-12-09.md, git, the hangar branches).
+
+## AM-213 — 2026-12-10 — Resume the stopped work
+
+Verbatim (Dillon, 2026-12-10):
+
+> Yes, resume
+
+Reading: answer to "resume the stopped work now (verify the two hangar branches, then the PR 16 update)?". Same limits: local only, no push.
+
+## AM-214 — 2026-12-10 — Reel: where to view it; add the rest of the team's work
+
+Verbatim (Dillon, 2026-12-10, two messages):
+
+> Where can I view the reel?
+
+> Add the rest of the team's work to the reel
+
+Reading: the reel becomes a team reel (as Douglas asked on 2 Dec): add slides for the other members' work, taken only from their own sources (the weekly-updates cards, the dbf-hangar repo at origin/main, the DaVinci guide), credited by first name, nothing invented; their repos and cards are not modified. Still a private local draft.
+
+## AM-215 — 2026-12-10 — Can the overnight work be pushed?
+
+Verbatim (Dillon, 2026-12-10):
+
+> Can I push what you did overnight?
+
+Reading: a direct question; answered in the session. The push stays Dillon's; the film-current decision is asked of him.
+
+## AM-216 — 2026-12-10 — Update the weekly update artifact
+
+Verbatim (Dillon, 2026-12-10):
+
+> Update the weekly update artifact
+
+Reading: bring Dillon's card on the weekly-updates artifact up to the state after the overnight run.
+
+## AM-217 — 2026-12-10 — What is left on the DaVinci item; is the build film current
+
+Verbatim (Dillon, 2026-12-10, with a screenshot of the DaVinci item on his weekly card; the message ends mid-word):
+
+> What still needs to be done from this. Also is the build film current, why wouldn
+
+Reading: two direct questions (the second read as "why wouldn't it be?"); answered in the session.
+
+## AM-218 — 2026-12-10 — Mark the build film as current
+
+Verbatim (Dillon, 2026-12-10):
+
+> Yeah, mark it as current
+
+Reading: authorises `python -I tools/refresh.py --accept film` without a render, for the D-284 price change only (no rendered frame reads a price; evidence in docs/overnight-log-2026-12-09.md); then rebuild the pages and commit locally. The push stays Dillon's.
