@@ -1,0 +1,28 @@
+{
+ "concept-a-native-parts": {
+  "objects": 51,
+  "different": [],
+  "density": [],
+  "with_resolved_volume": 4,
+  "modified_before": [
+   "71a8c502-1e23-5a3e-8580-4df185ce7290",
+   "2e96df32-04a8-5069-a101-b0ebf785b25e",
+   "efcff0a4-76bf-5529-915e-8c9dd8defafc",
+   "a3fbd211-375e-5804-ac81-416ef0c08488"
+  ],
+  "modified_all_identical": true
+ },
+ "concept-a-materials": {
+  "objects": 42,
+  "different": [],
+  "density": [
+   [
+    "4395d28c-be50-5fbf-aeec-9d76eb608e0f",
+    1129.4
+   ]
+  ],
+  "with_resolved_volume": 2,
+  "modified_before": [],
+  "modified_all_identical": true
+ }
+}

@@ -15,8 +15,9 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import davinci_import_a as A
 
 PID = "bbb1b6e0-63d1-4a95-8e6d-0e300beed2c9"          # "Concept A" project (DAVINCI.md l.12)
-SNAP = "concept-a-snapshot-fc08af93"                    # latest snapshot branch (branch list 2026-12-04)
-BR = "native-probe-2026-12-04"
+SNAP = "concept-a-current"          # copy of concept-a-snapshot-fc08af93, same commit (T-180, 2026-12-09)
+_OLD_SNAP = "concept-a-snapshot-fc08af93"                    # latest snapshot branch (branch list 2026-12-04)
+BR = "concept-a-materials"   # copy of native-probe-2026-12-04 after its commit (T-180, 2026-12-09); same object ids
 EXISTING = {"CGE-001": "948cd448-26b8-4c74-b69d-98e9e61fb2b0", "whole-lite": "e137e088-e905-4197-acae-58cd7c177378"}
 OUT = os.path.join(A.ROOT, "docs", "integration", "davinci-native-probe.json")
 

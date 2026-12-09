@@ -394,3 +394,39 @@ Approved by Dillon (AM-144): new branch only. Branch `native-parts-2026-12-09` c
 - Mass: a preview build of the plug WNG-003-C with `const material = importMaterial(external("<material id>"));` as the first line returns `appliedMaterial.physicalProperties.density` 1129.4, `massProperties.mass` 0.0014199555 kg (1.4200 g = exact volume 1.2572654e-6 m3 x 1129.4) and `resolvedValues.mass` 1.4176 g (tessellated volume). The repo printed mass of the plug is 1.42 g; the agreement is by construction (1129.4 kg/m3 was derived as 1.42 g over this plug's exact volume), so this proves the pipeline, not the printed mass, and the kg unit is inferred. Source: `redesign/qp/A/mechanism/out/T167_report.md`, `T167_data/preview_with_material.json`. One data-plane session open (POST) and close (DELETE) were needed for the build token; nothing was stored.
 - Compiled stored parts: 4 of the 39 objects on `native-parts-2026-12-09` are compiled (WNG-002, CGE-002-A, WNG-003-C, FIN-010-L). A stored object returns only the tessellated `resolvedValues.volume`. WNG-003-C (1255.18 mm3) and FIN-010-L (2191.84 mm3) equal the tessellated volume of their validated preview builds; the two tubes are consistent (same -0.1657 % against the exact formula as the plug), not confirmed. Source: `redesign/qp/A/mechanism/out/T166_report.md` and its conductor note.
 - Not checked: whether a stored (compiled) geometry keeps the mass; the editor "Assign Material" route against `importMaterial`; any other material; the 35 uncompiled objects.
+
+## 9.14 Branch names (2026-12-09, T-180, AM-180 / AM-181)
+
+DaVinci's public API has no branch rename (API reference read 2026-12-09: https://docs.davinci-app.com/llms.txt lists only create, delete, commit, read changes and object history under Branches). So the three branches in use were copied under clear names, and the old ones are left for Dillon to delete in the web app (deletion has no undo and needs `projects:manage`).
+
+| Old name | New name | Holds | Commit copied |
+|---|---|---|---|
+| `concept-a-snapshot-fc08af93` | `concept-a-current` | design data and part geometry, 992 tree objects (the 129-part state; not yet the 137-part design) | 3fca0206 |
+| `native-parts-2026-12-09` | `concept-a-native-parts` | the 39 stored native parts, 4 compiled, 51 tree objects | aa13df13 |
+| `native-probe-2026-12-04` | `concept-a-materials` | the material with density 1129.4 and the probe objects, 42 tree objects | b04a732a |
+
+- Before the copy, the open work on the two native branches was committed (13 and 33 objects; HTTP 201 both).
+- Check, read-only: the tree of each copy has the same object ids, types and names as its source (992 / 51 / 42); for the two native branches every object was read on source and copy and compared as JSON: 0 differences; the density 1129.4 reads back on `concept-a-materials`; no copy has uncommitted changes. Evidence: `redesign/qp/A/mechanism/out/T180_data/` (before.json, commit.json, copy.json, check.json, content.json).
+- Not checked: the 992 objects of `concept-a-current` were compared by id, type and name only (same commit hash as the source), not object by object; a preview build against the copy; what the web app shows.
+- Observed: right after the commit, the changes endpoint of `native-parts-2026-12-09` still reported the old commit hash and 13 open changes, although the commit returned 201 and the copy was made from the new commit. Cause unknown (a stale status is likely).
+- Superseded, for deletion by Dillon: `concept-a-snapshot-2aba012d`, `concept-a-snapshot-be7a25b5`, `concept-a-snapshot-559a54f8`, `concept-a-snapshot-990bce6e`, `verify-a-78ecff17-8`, and, once the copies are accepted, the three old names in the table. Earlier sections and reports cite the old names: they are the same content.
+- Scripts: `tools/davinci_native_probe.py` now points at the new names; `tools/davinci_verify_a.py` accepts `concept-a-current`.
+- Usage: /usage identical before and after (49.060351 USD, 1093 events, stale asOf). One burst of object reads hit HTTP 429; the re-run was paced at 1.2 s and had none.
+
+### Ready-to-delete check (2026-12-09, AM-182; read-only, `T180_data/ready.py`, `ready.json`)
+
+| Old branch | Tree objects | Open changes reported | Compared with the kept branches | Reading |
+|---|---|---|---|---|
+| `concept-a-snapshot-fc08af93` | 992 | 0 | identical to `concept-a-current` (id, type, name) | ready |
+| `native-parts-2026-12-09` | 51 | 13 (status still shows the commit before aa13df13) | identical to `concept-a-native-parts`; content compared object by object, 0 differences | ready; the open-changes figure is taken as a stale status, not confirmed |
+| `native-probe-2026-12-04` | 42 | 0 | identical to `concept-a-materials` | ready |
+| `concept-a-snapshot-990bce6e` | 519 | 0 | 517 ids not in a kept branch (own ids per snapshot): the D-267 data and 130 geometries | superseded state, regenerable from the repo at 990bce6e |
+| `concept-a-snapshot-559a54f8` | 519 | 0 | 517 ids not in a kept branch: the D-266 data and 130 geometries | superseded state, regenerable |
+| `concept-a-snapshot-be7a25b5` | 519 | 517 (all of it reported as uncommitted) | 517 ids not in a kept branch: the D-264 data and 130 geometries | superseded state, regenerable; the uncommitted report is not explained (the import log recorded commit 201) |
+| `concept-a-snapshot-2aba012d` | 651 | 0 | 649 ids not in a kept branch: the first import, 261 geometries, 11 assemblies | superseded state, regenerable |
+| `verify-a-78ecff17-8` | 864 | 0 | 13 objects not in a kept branch: attributes and constraints of older claims (CL-A-SM, CL-A-WINDOW-PRED, CL-A-VIB-LOW-LIMIT, CL-A-CNBETA limit) | superseded; the rest is in `concept-a-current` |
+
+- `main` holds 2 tree objects; nothing was written to it.
+- "Not in a kept branch" means older design states in the older layout, not work that exists nowhere else: every object was generated by our import scripts from the repo at the named commit. Not checked: whether anyone added objects by hand in the web app (the API key cannot read branch history; an object added by hand would count among the ids above without being told apart), comments or chats attached to a branch, and attached files.
+
+**Deleted (2026-12-09, AM-184):** Dillon deleted the eight old branches in the web app. Branch list read afterwards (HTTP 200): `concept-a-current`, `concept-a-materials`, `concept-a-native-parts`, `main`. The old names in the earlier sections and in older reports are records of branches that no longer exist; the table above maps the three that were copied.

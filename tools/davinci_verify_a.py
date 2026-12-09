@@ -24,7 +24,7 @@ PARAMS = os.path.join(ROOT, "redesign", "qp", "A", "params-A.json")
 GRAPH = os.path.join(ROOT, "redesign", "qp", "A", "proofs", "out", "graph.json")
 DOC = os.path.join(ROOT, "docs", "integration", "davinci-verification-run.md")
 NS = uuid.uuid5(uuid.NAMESPACE_URL, "https://github.com/davinciucberkeley-collab/DBF-Combined/verify-a")
-BRANCH_RE = re.compile(r"^(verify-a-[0-9a-f]{8}-[1-9][0-9]*|concept-a-snapshot-[0-9a-f]{8})$")   # AM-099: the combined snapshot branch (data + verification + CAD) is allowed too
+BRANCH_RE = re.compile(r"^(verify-a-[0-9a-f]{8}-[1-9][0-9]*|concept-a-snapshot-[0-9a-f]{8}|concept-a-current)$")   # AM-099: the combined snapshot branch (data + verification + CAD) is allowed too
 TOL = 1e-3
 SHA8 = os.popen("git -C \"%s\" rev-parse --short=8 HEAD" % ROOT).read().strip() or "-"
 KEY = ""

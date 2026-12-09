@@ -2103,3 +2103,99 @@ Verbatim (Dillon, 2026-12-09):
 > Put an agent to research and try to figure out how to get a loft to work in Davinci
 
 Reading: one agent researches the DaVinci documentation and grammar and tries lofts as preview builds (the standing DaVinci rules apply: token from .env only, no AI-agent calls, nothing stored, never main). Started as T-176.
+
+## AM-174 — 2026-12-09 — Review the hangar viewer work
+
+Verbatim (Dillon, 2026-12-09, answering "Should I run a fresh review of the hangar viewer work before you push it — yes, or not now?"):
+
+> Yes, review it
+
+Reading: a fresh reviewer checks the hangar viewer work (T-170, T-174, T-177: BOM tab, Build tab, the two core changes, the step export) before any push. Started as T-178.
+
+## AM-175 — 2026-12-09 — Work on the five DaVinci parts not yet built
+
+Verbatim (Dillon, 2026-12-09):
+
+> Can you now work on the 5 not build DaVinci parts?
+
+Reading: build HRN-004, AVN-008, FIN-004, WNG-012 and CGE-006 as DaVinci preview builds under the standing DaVinci rules. Started as T-179.
+
+## AM-176 — 2026-12-09 — Are both of these still running
+
+Verbatim (Dillon, 2026-12-09, with a screenshot of the background list: "hangar-viewer localhost:8770 41m 17s" and "Build-sequence export and panel" with a wait loop at 17m 19s and a failed http.server line):
+
+> Are both of these still running?
+
+Reading: a question; answered in the session. The leftover wait loop of the finished stage 2 builder was stopped; the preview server stays up for the review.
+
+## AM-177 — 2026-12-09 — What "wire the step file into the refresh script" means
+
+Verbatim (Dillon, 2026-12-09):
+
+> What does the Wire the step file into the refresh script mean?
+
+Reading: a question about a queue item; answered in the session. No change made.
+
+## AM-178 — 2026-12-09 — Which DaVinci branches are in use, which are old
+
+Verbatim (Dillon, 2026-12-09):
+
+> Are all of the davinci branches being used or are there any old ones that we should delete?
+
+Reading: a question; list the branches (read-only) and say which are in use. No branch is deleted without Dillon's say.
+
+## AM-179 — 2026-12-09 — Do you recommend deleting the old DaVinci branches
+
+Verbatim (Dillon, 2026-12-09):
+
+> Do you recommend deleting them?
+
+Reading: a question; answered in the session with a recommendation. Nothing deleted.
+
+## AM-180 — 2026-12-09 — Rename the DaVinci branches so teammates can find them
+
+Verbatim (Dillon, 2026-12-09):
+
+> I just want the branches to be easy to find for my teammates who are not as experienced with davinci, could you rename them to something easier to find and reference?
+
+Reading: give the DaVinci branches (not main) clear names, if the API allows a rename; our records and scripts that cite the old names get a mapping.
+
+## AM-181 — 2026-12-09 — Commit the native branches and make the renamed copies
+
+Verbatim (Dillon, 2026-12-09, answering "Should I commit the uncommitted work on the two native branches and make the three renamed copies, or do you want different names first?"):
+
+> Yes, commit and copy
+
+Reading: commit the uncommitted work on native-parts-2026-12-09 and native-probe-2026-12-04, then create concept-a-current (from concept-a-snapshot-fc08af93), concept-a-native-parts and concept-a-materials as copies, and check them. Old branches are not deleted by this session.
+
+## AM-182 — 2026-12-09 — Check that the old DaVinci branches are ready to delete
+
+Verbatim (Dillon, 2026-12-09):
+
+> Can you look through all the branches for me in Davinci and make sure they are ready to delete?
+
+Reading: read-only check of each old branch: uncommitted work, and anything it holds that the kept branches do not. Nothing deleted by this session.
+
+## AM-183 — 2026-12-09 — Anything else to try for the five-part build
+
+Verbatim (Dillon, 2026-12-09):
+
+> is there anything else you could try for the five-part build?
+
+Reading: a question; answered in the session, and the further attempts that need no new permission were started as T-181 (preview builds only, standing DaVinci rules).
+
+## AM-184 — 2026-12-09 — Old DaVinci branches deleted
+
+Verbatim (Dillon, 2026-12-09):
+
+> I deleted the old branches in DaVinci
+
+Reading: Dillon deleted the superseded branches in the web app; the session checks the branch list and records it.
+
+## AM-185 — 2026-12-09 — Can we do the pushes now
+
+Verbatim (Dillon, 2026-12-09):
+
+> Can we do the pushes now?
+
+Reading: a question; the session commits the open records so redesign/v1 is ready, and gives the push command (Dillon pushes). The hangar branch waits for the review that Dillon asked for before pushing (AM-174).

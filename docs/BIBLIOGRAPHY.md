@@ -1,6 +1,6 @@
 # Bibliography: external sources used for concept A
 
-Generated 2026-12-09 from commit `b90ca2bb` by `python -I tools/make_bibliography.py`. Do not edit by hand; regenerate.
+Generated 2026-12-09 from commit `0930a72d` by `python -I tools/make_bibliography.py`. Do not edit by hand; regenerate.
 
 **340 sources** in two views (by kind, by subsystem). 15 entries whose page could not be used are listed last. Titles and status come from the reviewed table `docs/audits/explorer-text-2026-12-02/bib_titles.json`.
 
@@ -29,7 +29,7 @@ Generated 2026-12-09 from commit `b90ca2bb` by `python -I tools/make_bibliograph
 
 ## How the list was built
 
-- Scanned 680 git-tracked text files: `redesign/qp/A` (no `runs/`, `*_data/`, logs or CSV dumps; JSON only for claims and params), `redesign/params/CHANGE-LOG.md`, `docs/` (not `docs/archive`, not `MASTER_PROJECT_SPEC.md`), `redesign/site/*.py` and `app.html`. `archive/` and K09-L-only folders are not scanned.
+- Scanned 685 git-tracked text files: `redesign/qp/A` (no `runs/`, `*_data/`, logs or CSV dumps; JSON only for claims and params), `redesign/params/CHANGE-LOG.md`, `docs/` (not `docs/archive`, not `MASTER_PROJECT_SPEC.md`), `redesign/site/*.py` and `app.html`. `archive/` and K09-L-only folders are not scanned.
 - Found 595 distinct raw http(s) URL strings. Merging http/https/www variants and trailing-slash variants, stripping trailing punctuation, fragments and tracking queries, and dropping links to our own repo, localhost, 127.0.0.1, claude.ai and placeholders (429 occurrences dropped) leaves the URL entries. Formal citations without a URL are added as their own entries: NACA reports and TNs, AIAA papers, MIL standards, ASTM, ISO, FAA, 14 CFR, and the author names Ribner, Leng et al., Raymer, Drela and Selig.
 - Title: the reviewed title in `docs/audits/explorer-text-2026-12-02/bib_titles.json` (read from the page, or from the vendor / supplier name). Repo wording is not used as a title. Any status note inside a reviewed title (not usable, unconfirmed, read date, repo remarks) moves to the Status column.
 - Status: the read date (2026-12-01 or 2026-12-02 for the reviewed entries) and any qualifier (citation only, number unconfirmed, ...). Entries whose page could not be used are listed in the last section, with the reason.
@@ -380,7 +380,7 @@ Generated 2026-12-09 from commit `b90ca2bb` by `python -I tools/make_bibliograph
 | [Davinci documentation: Add objects (API reference)](https://docs.davinci-app.com/api-reference/content/add-objects.md) | read 2026-12-02 | `docs/integration/davinci-research.md` |
 | [Davinci documentation: Agent Tools](https://docs.davinci-app.com/pages/editor/agent/agent-tools.md) | read 2026-12-02 | `docs/integration/davinci-research.md` |
 | [Davinci documentation: Code (objects)](https://docs.davinci-app.com/pages/modeling/objects/code.md) | read 2026-12-02 | `docs/integration/davinci-research.md` |
-| [Davinci documentation: documentation index (llms.txt)](https://docs.davinci-app.com/llms.txt) | read 2026-12-02 | `docs/integration/davinci-research.md` |
+| [Davinci documentation: documentation index (llms.txt)](https://docs.davinci-app.com/llms.txt) | read 2026-12-02 | `docs/integration/davinci-native-rebuild.md`, `docs/integration/davinci-research.md` |
 | [Davinci documentation: Individual Plans](https://docs.davinci-app.com/pages/getting-started/plans.md) | read 2026-12-02 | `docs/integration/davinci-research.md` |
 | [Davinci documentation: Integrations Overview](https://docs.davinci-app.com/pages/integrations/overview.md) | read 2026-12-02 | `docs/integration/davinci-research.md` |
 | [Davinci documentation: Introduction (API)](https://docs.davinci-app.com/pages/api/introduction) | read 2026-12-02 | `docs/integration/davinci-findings.md`, `docs/integration/davinci-research.md`, `docs/spec-amendments.md` |
@@ -1049,7 +1049,7 @@ Generated 2026-12-09 from commit `b90ca2bb` by `python -I tools/make_bibliograph
 | [Davinci documentation: Add objects (API reference)](https://docs.davinci-app.com/api-reference/content/add-objects.md) | Tools and services | read 2026-12-02 | `docs/integration/davinci-research.md` |
 | [Davinci documentation: Agent Tools](https://docs.davinci-app.com/pages/editor/agent/agent-tools.md) | Tools and services | read 2026-12-02 | `docs/integration/davinci-research.md` |
 | [Davinci documentation: Code (objects)](https://docs.davinci-app.com/pages/modeling/objects/code.md) | Tools and services | read 2026-12-02 | `docs/integration/davinci-research.md` |
-| [Davinci documentation: documentation index (llms.txt)](https://docs.davinci-app.com/llms.txt) | Tools and services | read 2026-12-02 | `docs/integration/davinci-research.md` |
+| [Davinci documentation: documentation index (llms.txt)](https://docs.davinci-app.com/llms.txt) | Tools and services | read 2026-12-02 | `docs/integration/davinci-native-rebuild.md`, `docs/integration/davinci-research.md` |
 | [Davinci documentation: Introduction (API)](https://docs.davinci-app.com/pages/api/introduction) | Tools and services | read 2026-12-02 | `docs/integration/davinci-findings.md`, `docs/integration/davinci-research.md`, `docs/spec-amendments.md` |
 | [Davinci documentation: Pages](https://docs.davinci-app.com/pages/editor/pages.md) | Tools and services | read 2026-12-02 | `docs/integration/davinci-import-2026-11-23.md` |
 | [Davinci documentation: Personal Access Tokens](https://docs.davinci-app.com/pages/api/personal-access-tokens) | Tools and services | read 2026-12-02 | `docs/integration/davinci-findings.md` |
