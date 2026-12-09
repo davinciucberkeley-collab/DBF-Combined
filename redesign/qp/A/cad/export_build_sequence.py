@@ -29,11 +29,16 @@ def load_gate():
     return g
 
 
-def git_describe():
-    try:
-        return subprocess.check_output(['git', '-C', ROOT, 'describe', '--always', '--dirty'], text=True).strip()
-    except Exception:
-        return None
+def inputs_digest(files):
+    """sha256 over the content of the source files (LF-normalised), so the output changes only when a source does (T-186; was git describe, which changed at every commit)"""
+    import hashlib
+    h = hashlib.sha256()
+    for f in files:
+        try:
+            h.update(open(os.path.join(ROOT, f), 'rb').read().replace(b'\r\n', b'\n'))
+        except OSError:
+            h.update(b'<missing>')
+    return h.hexdigest()[:16]
 
 
 def hangar_ids():
@@ -88,12 +93,14 @@ def main():
     doc = {'schema': 'dbf-build-sequence/1', 'design': 'concept-a',
            'source': {'files': ['redesign/qp/A/cad/a_assembly_plan.py', 'redesign/qp/A/cad/a_build_steps.py', 'redesign/qp/A/cad/out/assembly.json',
                                 'redesign/qp/A/cad/out/assembly_bench.json', 'redesign/qp/A/cad/out/assembly_spar.json'],
-                      'git_describe': git_describe()},
+                      },
            'notes': ['kind: marker = no parts; bench = the 16 D-202 cage-frame bench steps; main = the rest (the 4 spar-plug bench steps A2b, A3, A4, A5 are kind main with bench true and run spar-bench).',
                      'run: the swept-path run a step belongs to (main, d202-bench, spar-bench). A part id can be placed in two runs (bench, then docking); show it from its first appearance.',
                      'direction: unit vector in the CAD frame (z up, mm); null if the step has no rigid insertion path.'],
            'counts': counts, 'steps': steps}
+    doc['source']['inputs_sha256_16'] = inputs_digest(doc['source']['files'])
     fails = []
+    warns = []
     for k, v in (('steps', 'steps'), ('bench', 'bench'), ('marker', 'marker'), ('main', 'main'), ('spar_bench', 'spar_bench'), ('unique_parts', 'unique_parts')):
         if counts[k] != EXPECT[v]:
             fails.append('count %s = %d, expected %d' % (k, counts[k], EXPECT[v]))
@@ -105,13 +112,21 @@ def main():
         print('hangar plane.yaml not found at %s: component check skipped' % HANGAR_PLANE)
     else:
         missing = sorted({c for s in steps for c in s['component_ids']} - hid)
-        if missing:
-            fails.append('component ids not in plane.yaml: %s' % missing)
+        if missing:   # the hangar clone is another repo on whatever branch it is on: a failure only with --strict-hangar (T-186)
+            (fails if '--strict-hangar' in sys.argv else warns).append('component ids not in the hangar plane.yaml at %s: %s' % (HANGAR_PLANE, missing))
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     with open(OUT, 'w', newline='\n') as fh:
         json.dump(doc, fh, indent=1)
     print(json.dumps(counts), 'plane.yaml components:', None if hid is None else len(hid), 'missing:', missing)
     print('wrote', OUT)
+    hcopy = os.path.join(os.path.dirname(HANGAR_PLANE), 'build-sequence.json')
+    if os.path.exists(hcopy):
+        same = open(hcopy, 'rb').read().replace(b'\r\n', b'\n') == open(OUT, 'rb').read().replace(b'\r\n', b'\n')
+        print('hangar copy %s: %s' % (hcopy, 'same as this export' if same else 'DIFFERS from this export (copy it across in a hangar commit; this script does not write there)'))
+    else:
+        print('hangar copy: none in the checked-out hangar branch')
+    for f in warns:
+        print('WARN', f)
     for f in fails:
         print('FAIL', f)
     sys.exit(1 if fails else 0)

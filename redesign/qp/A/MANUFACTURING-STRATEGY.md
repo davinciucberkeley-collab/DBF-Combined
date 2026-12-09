@@ -2,7 +2,7 @@
 
 Status: PLAN only, nothing bought. Every figure comes from the repo: `BOM-A.csv` and `bom_a.py` (prices, qty, tax 10.25 %, shipping EST per ship group, reserve rule), `ORDER-1.csv`, `SCHEDULE-A.md`, `drawings/out/DRAWINGS-A.md`, `TEST-PLAN-O4B.md`, `REQUIREMENTS-A.md`, `redesign/params/CHANGE-LOG.md` D-272. Anything not in those files is "—". EST = estimate. Machine-readable per-line data: `out/mfg_strategy.json` (built by `mfg_strategy_build.py`, checked by `tools/check_mfg_strategy.py`). "Goods" = qty x unit price before tax; "with tax and ship" = goods x 1.1025 + shipping of the vendor groups touched (shipping is EST, `bom_a.py` SHIP table). Whole-stock re-buys are upper bounds: leftover stock after a build is "—" in the repo.
 
-**Update 2026-12-08 (T-163): the figures below are the T-122 state (2026-12-04) and are not recomputed. Current values: spend 1,634.27, reserve left 365.73 (2,000 - 1,634.27; `bom_a.py`); airframe subsystem 430.29 with tax (`bom_a.py` table); Order 1 $925.54 (`ORDER-1.csv`, rebuilt 2026-12-08; the 953.76 / 930.71 figures below are superseded), ON HOLD by Dillon (AM-140). Where this file says 356.91 or 1,643.09, read 365.73 or 1,634.27.**
+**Update 2026-12-09 (T-189, supersedes the 2026-12-08 values after the P04 46.11 and V02 22.83 price fix): the figures below are the T-122 state (2026-12-04) and are not recomputed. Current values: spend 1,634.49, reserve left 365.51 (2,000 - 1,634.49; `bom_a.py`); airframe subsystem 430.29 with tax (`bom_a.py` table); Order 1 $925.76 (`ORDER-1.csv`, corrected 2026-12-09; was 925.54; the 953.76 / 930.71 figures below are superseded), ON HOLD by Dillon (AM-140). Where this file says 356.91 or 1,643.09, read 365.51 or 1,634.49.**
 
 ## (a) Full aircraft
 

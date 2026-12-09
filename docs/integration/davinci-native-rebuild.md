@@ -393,6 +393,7 @@ Approved by Dillon (AM-144): new branch only. Branch `native-parts-2026-12-09` c
 - Density key: after Dillon typed 1129.4 in the materials editor, the material object carries top-level `physicalProperties.density` = 1129.4 (no unit string; kg/m3 inferred from the mass below). The earlier API-written `properties.density` is a different key and is not read by the build. Source: `redesign/qp/A/mechanism/out/T166_data/material.json`.
 - Mass: a preview build of the plug WNG-003-C with `const material = importMaterial(external("<material id>"));` as the first line returns `appliedMaterial.physicalProperties.density` 1129.4, `massProperties.mass` 0.0014199555 kg (1.4200 g = exact volume 1.2572654e-6 m3 x 1129.4) and `resolvedValues.mass` 1.4176 g (tessellated volume). The repo printed mass of the plug is 1.42 g; the agreement is by construction (1129.4 kg/m3 was derived as 1.42 g over this plug's exact volume), so this proves the pipeline, not the printed mass, and the kg unit is inferred. Source: `redesign/qp/A/mechanism/out/T167_report.md`, `T167_data/preview_with_material.json`. One data-plane session open (POST) and close (DELETE) were needed for the build token; nothing was stored.
 - Compiled stored parts: 4 of the 39 objects on `native-parts-2026-12-09` are compiled (WNG-002, CGE-002-A, WNG-003-C, FIN-010-L). A stored object returns only the tessellated `resolvedValues.volume`. WNG-003-C (1255.18 mm3) and FIN-010-L (2191.84 mm3) equal the tessellated volume of their validated preview builds; the two tubes are consistent (same -0.1657 % against the exact formula as the plug), not confirmed. Source: `redesign/qp/A/mechanism/out/T166_report.md` and its conductor note.
+- Omitted from the line above (corrected 2026-12-09 after review T-185): T-166's table marks all 4 compiled stored parts FAIL against the 0.1 % line (the stored field is tessellated), and FIN-010-L stored is +0.59 % against its reference, cause not investigated (`T166_data/table.md:37`).
 - Not checked: whether a stored (compiled) geometry keeps the mass; the editor "Assign Material" route against `importMaterial`; any other material; the 35 uncompiled objects.
 
 ## 9.14 Branch names (2026-12-09, T-180, AM-180 / AM-181)
@@ -411,7 +412,7 @@ DaVinci's public API has no branch rename (API reference read 2026-12-09: https:
 - Observed: right after the commit, the changes endpoint of `native-parts-2026-12-09` still reported the old commit hash and 13 open changes, although the commit returned 201 and the copy was made from the new commit. Cause unknown (a stale status is likely).
 - Superseded, for deletion by Dillon: `concept-a-snapshot-2aba012d`, `concept-a-snapshot-be7a25b5`, `concept-a-snapshot-559a54f8`, `concept-a-snapshot-990bce6e`, `verify-a-78ecff17-8`, and, once the copies are accepted, the three old names in the table. Earlier sections and reports cite the old names: they are the same content.
 - Scripts: `tools/davinci_native_probe.py` now points at the new names; `tools/davinci_verify_a.py` accepts `concept-a-current`.
-- Usage: /usage identical before and after (49.060351 USD, 1093 events, stale asOf). One burst of object reads hit HTTP 429; the re-run was paced at 1.2 s and had none.
+- Usage: /usage identical before and after (49.060351 USD, 1093 events, stale asOf). One burst of object reads hit HTTP 429; the re-run was paced at 1.2 s and had none. (corrected 2026-12-09 after review T-185): the 429 burst is not on disk (content_stdout.txt shows 186 x HTTP 200).
 
 ### Ready-to-delete check (2026-12-09, AM-182; read-only, `T180_data/ready.py`, `ready.json`)
 
@@ -420,13 +421,26 @@ DaVinci's public API has no branch rename (API reference read 2026-12-09: https:
 | `concept-a-snapshot-fc08af93` | 992 | 0 | identical to `concept-a-current` (id, type, name) | ready |
 | `native-parts-2026-12-09` | 51 | 13 (status still shows the commit before aa13df13) | identical to `concept-a-native-parts`; content compared object by object, 0 differences | ready; the open-changes figure is taken as a stale status, not confirmed |
 | `native-probe-2026-12-04` | 42 | 0 | identical to `concept-a-materials` | ready |
-| `concept-a-snapshot-990bce6e` | 519 | 0 | 517 ids not in a kept branch (own ids per snapshot): the D-267 data and 130 geometries | superseded state, regenerable from the repo at 990bce6e |
+| `concept-a-snapshot-990bce6e` | 519 | 0 | 517 ids not in a kept branch (own ids per snapshot): the D-267 data and 130 geometries | superseded state, regenerable from the repo at 990bce6e (corrected 2026-12-09 after review T-185): "regenerable from the repo" was not tested; the labels D-264 / D-266 / D-267 are not in ready.json, whose names only say "Concept A (snapshot ...)" |
 | `concept-a-snapshot-559a54f8` | 519 | 0 | 517 ids not in a kept branch: the D-266 data and 130 geometries | superseded state, regenerable |
-| `concept-a-snapshot-be7a25b5` | 519 | 517 (all of it reported as uncommitted) | 517 ids not in a kept branch: the D-264 data and 130 geometries | superseded state, regenerable; the uncommitted report is not explained (the import log recorded commit 201) |
+| `concept-a-snapshot-be7a25b5` | 519 | 517 (all of it reported as uncommitted) | 517 ids not in a kept branch: the D-264 data and 130 geometries | superseded state, regenerable; the uncommitted report is not explained (the import log recorded commit 201) (corrected 2026-12-09 after review T-185): it shares committedHash b3ef3735 with `verify-a-78ecff17-8` in ready.json |
 | `concept-a-snapshot-2aba012d` | 651 | 0 | 649 ids not in a kept branch: the first import, 261 geometries, 11 assemblies | superseded state, regenerable |
-| `verify-a-78ecff17-8` | 864 | 0 | 13 objects not in a kept branch: attributes and constraints of older claims (CL-A-SM, CL-A-WINDOW-PRED, CL-A-VIB-LOW-LIMIT, CL-A-CNBETA limit) | superseded; the rest is in `concept-a-current` |
+| `verify-a-78ecff17-8` | 864 | 0 | 13 objects not in a kept branch: attributes and constraints of older claims (CL-A-SM, CL-A-WINDOW-PRED, CL-A-VIB-LOW-LIMIT, CL-A-CNBETA limit) | superseded; the rest is in `concept-a-current` (corrected 2026-12-09 after review T-185): only 8 example names per branch are stored in ready.json, so the 13-object list, including the CL-A-CNBETA limit, cannot be confirmed from disk |
 
 - `main` holds 2 tree objects; nothing was written to it.
 - "Not in a kept branch" means older design states in the older layout, not work that exists nowhere else: every object was generated by our import scripts from the repo at the named commit. Not checked: whether anyone added objects by hand in the web app (the API key cannot read branch history; an object added by hand would count among the ids above without being told apart), comments or chats attached to a branch, and attached files.
 
 **Deleted (2026-12-09, AM-184):** Dillon deleted the eight old branches in the web app. Branch list read afterwards (HTTP 200): `concept-a-current`, `concept-a-materials`, `concept-a-native-parts`, `main`. The old names in the earlier sections and in older reports are records of branches that no longer exist; the table above maps the three that were copied.
+
+## 9.15 Results T-171 to T-181 and tally (added 2026-12-09 after review T-185)
+
+Reports: `redesign/qp/A/mechanism/out/T171_report.md`, `T175_report.md`, `T179_report.md`, `T181_report.md`, `knowledge/davinci-loft-2026-12-09.md`; review `docs/audits/2026-12-09-T171-T181-davinci-review.md`. The tally below was derived by the review (T-185), not by the reports, using T-163's one-count-per-id rule (`T163_data/native_count.md`). Not re-derived by the author of this section.
+
+- 16 ids built natively in T-171 to T-181: FIN-005-R, AVN-010, WNG-008-RL, WNG-008-RU, FIN-003-R, FIN-009-R, WNG-006-R, CGE-008, CGE-002-A, AVN-008, FIN-004-R, CGE-006, HRN-004-UR / UL / LR / LL. WNG-012 not built (keep STEP).
+- PASS on the pass rule without a facet match: 11 (FIN-005-R, AVN-010, WNG-008-RL, CGE-008, AVN-008, FIN-004-R, CGE-006, HRN-004 x 4). Caveats: HRN-004 passes as 22 solids per station; CGE-006 against a sewn-sheet reference built in T-181; FIN-005-R and WNG-008-RL carry `CAD_MESH_NON_MANIFOLD` warnings and were not export-tested.
+- PASS only when circles are built as the STEP's 48-gons: 3 (FIN-003-R, FIN-009-R, CGE-002-A; true-circle builds miss at +0.183 / -0.169 / +0.279 %). CGE-002-A is already inside T-163's 37, so 2 new ids.
+- MISS: WNG-006-R (-0.874 %). Extents only: WNG-008-RU. Keep as STEP: WNG-012.
+- New ids on top of T-163's 37: 11 + 2 = 13, so 50 ids with a native build that meets the rule (T-169 and T-164 results not recounted by the review).
+- Not built, none claimed: FIN-005-L, FIN-003-L, FIN-009-L, FIN-004-L, WNG-006-L, WNG-008-LL, WNG-008-LU.
+- Limits: `cmp.py` compares bounding-box sizes only, not positions; every PASS is volume and extents; no STEP export of any native part was run.
+- The 137-part classification (35 / 44 / 12 / 46) is a prediction and was not updated; see the note in `davinci-native-classification.md`.

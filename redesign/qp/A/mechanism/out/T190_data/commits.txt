@@ -1,0 +1,3 @@
+7a6adc6 viewer: BOM mode marks each line verified or "-" and shows "n of m lines verified"
+5781a5c budget: carry each BOM line's verified record into bom.json; bad price or qty is unpriced, not an error
+7343caf plan: U20.1 Steps 2 and 3 done (brief 5 Build mode merged c7ff28a; brief 2 not built, D166)

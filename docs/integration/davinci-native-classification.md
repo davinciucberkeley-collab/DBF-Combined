@@ -2,6 +2,8 @@
 
 Date 2026-12-08. Rule: build everything natively unless it cannot be. Read-only analysis: each verdict comes from reading the part's constructor in `redesign/qp/A/cad/amodel/` against the grammar limits in `docs/integration/davinci-native-rebuild.md` section 9 (T-154). No part was built natively for this table. "NATIVE" means every feature is inside the grammar proven by the T-154 builds, "NATIVE-EFFORT" means it should work but needs several steps or a workaround nobody has built yet, "STEP" means a blocker was found. Data and generator: `redesign/qp/A/mechanism/out/T155_data/`.
 
+**Note (corrected 2026-12-09 after review T-185):** this table is the 2026-12-08 prediction and was not updated. Since T-171 to T-181: WNG-012 moves to keep-as-STEP (5 closed bodies and 8 open sheets, cut by about 25 non-native guest parts); HRN-004 (four) and CGE-006 are built natively (HRN-004 as 22 solids per station, the loop shapes were read in T-179 / T-181; CGE-006 against a sewn-sheet reference built in T-181). See `davinci-native-rebuild.md` section 9.15.
+
 **Row-count check:** table rows = 137, STEP files in `redesign/qp/A/cad/step/parts/` = 137 (the folder also holds `step_check.csv`, which is not a part). Missing ids: none; extra ids: none.
 
 ## 1. Summary

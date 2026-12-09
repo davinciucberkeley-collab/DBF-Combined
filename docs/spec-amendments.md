@@ -2271,3 +2271,163 @@ Verbatim (Dillon, 2026-12-09, with a screenshot of the queue line "Hangar: decid
 > What is this?
 
 Reading: a question about a queue item; explained in the session with the options. No change made.
+
+## AM-195 — 2026-12-09 — Explain the hangar item a bit more
+
+Verbatim (Dillon, 2026-12-09):
+
+> Can you explain it a bit more
+
+Reading: a request for a fuller, plainer explanation of the hangar decision (AM-194); given in the session. No change made.
+
+## AM-196 — 2026-12-09 — Our design data is the better-informed source; accuracy first
+
+Verbatim (Dillon, 2026-12-09):
+
+> I did most of the work on the design so what he did likely came with less information, we want it to be as accurate as possible
+
+Reading (conductor's): for concept A in the hangar, the data from DBF-Combined (Dillon's design work) is the better-informed source, and the aim is the most accurate record, not whichever version was merged first. This is not read as "ours wins on every line without looking": where the hangar main and our data disagree (BOM prices, build-step text), each difference is checked against the source (live vendor page, our build plan) and the accurate value is kept. The agreement with Tristan and any push stay Dillon's.
+
+## AM-197 — 2026-12-09 — Away for about six hours: what is needed, and the answers
+
+Verbatim (Dillon, 2026-12-09):
+
+> Okay, I need to go to bed soon so I will be away for a while, what do you need from me to make sure the next 6 or so hours go smoothly?
+
+Answers given by Dillon in the question dialog that followed (his selections, verbatim labels):
+- Highlight reel for the 16 Dec meeting, first draft while away, form: "Slideshow page (Recommended)"
+- Hangar, prepare an updated PR 16 on current main locally without pushing, using the accurate values from the line-by-line check: "Yes, local only (Recommended)"
+- DaVinci, re-import the 137-part design into concept-a-current: "Wait (Recommended)"
+- Other background work: "Review DaVinci batches", "Step file refresh", "Phone status page"
+
+Reading: while Dillon is away the session may build the reel draft (private), prepare the PR 16 update on a local hangar branch (no push; items for Tristan listed, not decided), run a fresh review of the DaVinci batches, wire the step file into refresh.py and update the phone status page. No push, order, deletion, sim round, film re-render or DaVinci import.
+
+## AM-198 — 2026-12-09 — Draft a morning message for Tristan and the team
+
+Verbatim (Dillon, 2026-12-09):
+
+> I want to send a scheduled message for the morning so Tristan and the team know what to look through from what I've been working on before the meeting, can you draft that for me?
+
+Reading: draft a short message in Dillon's voice listing what to look at and the questions for Tristan; Dillon schedules and sends it. Nothing is sent by this session.
+
+## AM-199 — 2026-12-09 — The team message: very brief and informal
+
+Verbatim (Dillon, 2026-12-09):
+
+> I want it to be very brief and informal
+
+Reading: the draft message for Tristan and the team (AM-198) rewritten short and casual; given in the session. Dillon sends it.
+
+## AM-200 — 2026-12-09 — The team message: summarise what we have been doing
+
+Verbatim (Dillon, 2026-12-09, two messages):
+
+> More like summarize what we've been doing
+
+> Like how have we changed the hangar, what have we done for the design
+
+Reading: the draft message (AM-198, AM-199) becomes a brief, informal summary of the work under Design, Hangar and DaVinci; given in the session. Dillon sends it.
+
+## AM-201 — 2026-12-09 — The team message: no links, shorter
+
+Verbatim (Dillon, 2026-12-09, two messages):
+
+> No links
+
+> Still too long, remember brief
+
+Reading: the team message without links, then cut to three short lines (design, hangar, DaVinci); given in the session.
+
+## AM-202 — 2026-12-09 — Try to get the Explorer features into the hangar
+
+Verbatim (Dillon, 2026-12-09):
+
+> What about trying to get the explorer features in the hangar?
+
+Reading: continue the Explorer-into-hangar merge (AM-165), now against the hangar's CURRENT main: map which Explorer features main still lacks, then build the missing ones on local hangar branches on top of main, without duplicating what Tristan has. Local only; push and PR stay Dillon's call.
+
+## AM-203 — 2026-12-09 — The team message: tasks from the artifact, the Explorer into the hangar, the slideshow
+
+Verbatim (Dillon, 2026-12-09, three messages):
+
+> I'm still trying to draft the message
+
+> But like, I want it to explain the tasks from the artifact and how I have incorporated the explorer from my dbf combined folder into the hangar
+
+> and also talk about that we are starting the slideshow draft, this will be sent at 9:30 am tomorrow before our 11:30 am meeting with douglas
+
+Reading: the message lists Dillon's tasks from the weekly-updates card with their status, says how far the Explorer-into-hangar work really is (started: data re-import in PR 16, feature mapping; not yet merged or pushed), and that a first slideshow draft of the highlight reel has been started. It goes out at 09:30 on 2026-12-10, before the 11:30 meeting with Douglas. Dillon sends it. Fact for planning: the next meeting with Douglas is 2026-12-10 11:30.
+
+## AM-204 — 2026-12-09 — The team message: WhatsApp format, overnight work, no bold
+
+Verbatim (Dillon, 2026-12-09, three messages):
+
+> Make it able to paste into whatsapp
+
+> Also, try to account for work that will be completed overnight
+
+> No bolds
+
+Reading: the team message as plain text for WhatsApp with no bold; the overnight items are worded as work set running overnight (PR 16 brought up to date, the Explorer features mapped against the hangar viewer with a first missing piece drafted on main, the first reel draft), which Dillon confirms at the 11:30 meeting. The session's morning report says first which of those lines did not come true.
+
+## AM-205 — 2026-12-09 — Rundown of the work while Dillon is away
+
+Verbatim (Dillon, 2026-12-09):
+
+> Okay, give me the rundown of everything you are doing while I am gone
+
+Reading: a direct question; answered in the session with the list of running and queued work and what will not be done.
+
+## AM-206 — 2026-12-09 — Use the extra overnight time
+
+Verbatim (Dillon, 2026-12-09, two messages):
+
+> How long will this take?
+
+> You will have 6 or so hours, is there anything else you can do to continue to make progress with this extra time?
+
+Reading: after the AM-197 list, continue with further useful work inside the same limits (no push, order, deletion, sim round, film re-render or DaVinci import): fix the wording the DaVinci review found, more local hangar drafts from the T-188 short list, a review pass of the reel, a fresh review of tonight's work, a one-page brief for the 11:30 meeting.
+
+## AM-207 — 2026-12-09 — Overnight: no brief; as many Explorer features into the hangar as possible; iterate the reel; keep the artifact updated
+
+Verbatim (Dillon, 2026-12-09):
+
+> No need for the 1 page brief, try to get as many of the explorer features in the hangar, feel free to continue to run and iterate on the reel, also make sure to update the artifact as you go
+
+Reading: drop the meeting brief. Build as many of the missing Explorer features as fit as local hangar branches on the hangar's current main (hangar rules kept; nothing pushed, AM-197). Keep running review-and-fix rounds on the reel. Keep Dillon's card on the weekly-updates artifact (and the phone status page) current as work lands.
+
+## AM-208 — 2026-12-09 — Questions: what runs while away; why no push or pull requests
+
+Verbatim (Dillon, 2026-12-09, two messages):
+
+> Okay, so now what are you doing while I am away?
+
+> Why no push or pull requests?
+
+Reading: direct questions, answered in the session. No change to the limits unless Dillon says so.
+
+## AM-209 — 2026-12-09 — Push in the morning; then look through the meeting transcript for missed tasks
+
+Verbatim (Dillon, 2026-12-09, two messages):
+
+> Thats fine, is there anything I can push before going to bed?
+
+> Okay, I'll push in the morning, if you finish all the tasks before I am back, look through the meeting transcript to find tasks that we may have missed
+
+Reading: Dillon pushes in the morning (no push by this session). When the overnight list is done, go through the 2 Dec meeting transcript and list tasks, asks and commitments that are not yet covered by the ledger, the weekly card or the work done; report them, do not start large new work on them without him.
+
+## AM-210 — 2026-12-09 — Keep a log of the overnight work to present in the morning
+
+Verbatim (Dillon, 2026-12-09):
+
+> Also, keep a lot of what you did while I was away to present in the morning
+
+Reading ("lot" read as "log"): keep a running log of what was done while Dillon is away, in plain words with results and where to look, ready to present in the morning: docs/overnight-log-2026-12-09.md.
+
+## AM-211 — 2026-12-09 — While away: questions that want input but do not need Dillon go to a high reasoning model
+
+Verbatim (Dillon, 2026-12-09):
+
+> I am leaving now, if there is anything that you think needs my input but is not necessary, send it to a high reasoning model
+
+Reading: while Dillon is away, a judgement call I would normally bring to him, but that is not strictly his to make, goes to the advisor role on the top model at high effort; I act on its answer and write the question, the answer and what I did in docs/overnight-log-2026-12-09.md. Unchanged and never delegated: push, pull request, merge, order or purchase, deletion, sim round, film re-render, DaVinci import, anything agreed with Tristan, and the hard constraints.

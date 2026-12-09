@@ -121,3 +121,6 @@
 - 2026-12-09T02:33:02-08:00 PreCompact trigger=auto session=42ecd903 missing=none
 - 2026-12-09T02:50:24-08:00 SessionStart source=compact session=42ecd903
 - 2026-12-09T02:50:24-08:00 PostCompact trigger=auto session=42ecd903
+- 2026-12-09T04:19:14-08:00 PreCompact trigger=auto session=42ecd903 missing=none
+- 2026-12-09T04:27:44-08:00 SessionStart source=compact session=42ecd903
+- 2026-12-09T04:27:44-08:00 PostCompact trigger=auto session=42ecd903

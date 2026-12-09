@@ -158,6 +158,11 @@ TARGETS = {
                         after=['drawings', 'cad_mass', 'fingerprint'], soft=['fingerprint'], outs=[A + '/BUILD-GUIDE-A.md'], est=1,
                         what='written build guide (BUILD-GUIDE-A.md and the Explorer page)',
                         cmds=[py(A + '/make_build_guide_a.py'), py(SITE + '/make_build_guide.py')]),
+    'build_sequence': dict(inputs=[A + '/cad/a_assembly_plan.py', A + '/cad/a_build_steps.py', A + '/cad/export_build_sequence.py', A + '/cad/out/assembly.json',
+                                   A + '/cad/out/assembly_bench.json', A + '/cad/out/assembly_spar.json'],
+                           after=['gate_build'], soft=['gate_build'], outs=[A + '/cad/out/build-sequence-a.json'], est=1,
+                           what='77-step build sequence file for the hangar viewer (T-174 / T-186; the hangar copy is a separate hangar commit, reported, not written)',
+                           cmds=[py(A + '/cad/export_build_sequence.py')]),
     'ga_sheet':   dict(inputs=[GEO, APP, PRO, CON, 'redesign/showcase/concept-a/make_sheet_a.py', 'redesign/showcase/drawing/*.py', 'redesign/blender/*.py',
                                A + '/params-A.json', 'redesign/params/CHANGE-LOG.md'],
                        after=['gate_build', 'fingerprint'], soft=['gate_build', 'fingerprint'], outs=['redesign/showcase/concept-a/drawing/a-sheet.svg'], est=2,
@@ -201,7 +206,7 @@ TARGETS = {
 
 # groups usable with --only; 'quick' is also what --quick runs
 GROUPS = {
-    'quick': ['fingerprint', 'proofs', 'cad_mass', 'wire_table', 'status', 'bom', 'bibliography', 'viewer_data', 'build_guide', 'replays', 'explorer'],
+    'quick': ['fingerprint', 'proofs', 'cad_mass', 'wire_table', 'status', 'bom', 'bibliography', 'viewer_data', 'build_guide', 'build_sequence', 'replays', 'explorer'],
     'gates': ['gate_cad', 'gate_build', 'gate_glb'],
     'heavy': ['gate_cad', 'gate_build', 'gate_glb', 'glb', 'drawings', 'ga_sheet', 'film', 'step'],
 }
