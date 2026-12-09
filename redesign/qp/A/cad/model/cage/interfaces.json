@@ -49,15 +49,15 @@
   },
   {
    "id": "CGE-003-UR",
-   "name": "Motor cup (UR; QP-4 FIXES 5 -> 4 g, EST, +0.3 g lead collar and hole D-198)",
+   "name": "Motor cup (UR; printed SOLID, 100 % infill PETG, 14.96 g from the CAD volume, T-135 N-M2; the mass roll-up reads printed_mass.json, not this placeholder)",
    "subsystem": "cage",
    "status": "MODELLED",
-   "mass_g": 10.48,
+   "mass_g": 14.96,
    "material": "PETG (printed)",
    "cg_xyz_m": [
-    -0.0897,
-    0.2275,
-    0.1576
+    -0.0901,
+    0.2257,
+    0.1565
    ],
    "make_or_buy": "make",
    "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)"
@@ -94,15 +94,15 @@
   },
   {
    "id": "CGE-003-UL",
-   "name": "Motor cup (UL; QP-4 FIXES 5 -> 4 g, EST, +0.3 g lead collar and hole D-198)",
+   "name": "Motor cup (UL; printed SOLID, 100 % infill PETG, 14.96 g from the CAD volume, T-135 N-M2; the mass roll-up reads printed_mass.json, not this placeholder)",
    "subsystem": "cage",
    "status": "MODELLED",
-   "mass_g": 10.48,
+   "mass_g": 14.96,
    "material": "PETG (printed)",
    "cg_xyz_m": [
-    -0.0767,
-    -0.2293,
-    0.155
+    -0.0771,
+    -0.2276,
+    0.1537
    ],
    "make_or_buy": "make",
    "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)"
@@ -139,15 +139,15 @@
   },
   {
    "id": "CGE-003-LR",
-   "name": "Motor cup (LR; QP-4 FIXES 5 -> 4 g, EST, +0.3 g lead collar and hole D-198)",
+   "name": "Motor cup (LR; printed SOLID, 100 % infill PETG, 14.96 g from the CAD volume, T-135 N-M2; the mass roll-up reads printed_mass.json, not this placeholder)",
    "subsystem": "cage",
    "status": "MODELLED",
-   "mass_g": 10.48,
+   "mass_g": 14.96,
    "material": "PETG (printed)",
    "cg_xyz_m": [
-    -0.0767,
-    0.2293,
-    -0.155
+    -0.0771,
+    0.2276,
+    -0.1537
    ],
    "make_or_buy": "make",
    "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)"
@@ -184,15 +184,15 @@
   },
   {
    "id": "CGE-003-LL",
-   "name": "Motor cup (LL; QP-4 FIXES 5 -> 4 g, EST, +0.3 g lead collar and hole D-198)",
+   "name": "Motor cup (LL; printed SOLID, 100 % infill PETG, 14.96 g from the CAD volume, T-135 N-M2; the mass roll-up reads printed_mass.json, not this placeholder)",
    "subsystem": "cage",
    "status": "MODELLED",
-   "mass_g": 10.48,
+   "mass_g": 14.96,
    "material": "PETG (printed)",
    "cg_xyz_m": [
-    -0.0897,
-    -0.2275,
-    -0.1576
+    -0.0901,
+    -0.2257,
+    -0.1565
    ],
    "make_or_buy": "make",
    "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)"

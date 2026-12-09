@@ -2,7 +2,7 @@
 window.VIEWER_DATA = {
  "schema": "dbf-viewer/1",
  "dataset": "concept-a",
- "generated": "2026-12-09 06:54 UTC",
+ "generated": "2026-12-09 08:54 UTC",
  "sources": {
   "glb": "redesign/.refresh_work/glb",
   "interfaces": "redesign/.refresh_work/merge/interfaces.json",
@@ -14,9 +14,9 @@ window.VIEWER_DATA = {
  },
  "glb": {
   "file": "assembly.glb",
-  "bytes": 12480128,
+  "bytes": 12482092,
   "js_parts": 2,
-  "sha256": "f803c9dfdf0ddcedb9b1e0c37b9d283b826e893abb111cf67e4b3f389ba65faf"
+  "sha256": "f8ee2b0d5e6ad926bae62ee72ac843b2da0cc54cc4cb4fba9208a7dc54c8b42f"
  },
  "frame": "aircraft frame: metres, x aft, y right, z up. glTF (x, y, z) = aircraft (x, z, -y).",
  "parts": [
@@ -146,15 +146,15 @@ window.VIEWER_DATA = {
   },
   {
    "id": "AVN-007",
-   "name": "Sorbothane 30 durometer pads x4 (T-115 / D-272 sub-decisions C, E: FC soft mount; replaces the foam-tape hard mount): 4.0 x 4.0 mm x 6.35 mm each (0.25 in sheet, cut into 4 mm square strips), compression axis inclined 35.26 deg above horizontal pointing toward the pad centroid; dynamic E 0.658 MPa at 40 Hz 15 % strain, G = E / 3 EST, tan delta 0.80 (Sorbothane Data Sheet 101 via knowledge/fc-soft-mount-2026-12-02.md); kc 1,741 / ks 301 N/m per pad EST (t115_mount12.py); density 1.3 g/cm3 EST; vendor part and price: BOM S1",
+   "name": "Solid silicone Shore 30A pads x4 (D-274 / T-133: FC soft mount, replaces the D-272 Sorbothane 30 pads): 2.87 x 2.87 mm x 6.35 mm each (0.25 in sheet, cut into square strips), compression axis inclined 35.26 deg above horizontal pointing toward the pad centroid; E 0.73-1.14 MPa (BS 903 / Gent) from Shore 30A, G = E / 3, EST; cut 3.6 mm and trimmed to the TP-10b 7b band (2.87-3.35 mm); design translation 32.5 Hz, damping ratio 0.035-0.14 (bench gate TP-10b 7b); density 1.2 g/cm3 EST; vendor part and price: BOM S1 (Zoro E-James 2830-1/4P)",
    "subsystem": "avionics",
    "status": "MODELLED",
-   "mass_g": 0.528,
-   "material": "Sorbothane 30 (polyurethane)",
+   "mass_g": 0.25,
+   "material": "silicone rubber Shore 30A",
    "cg_xyz_m": [
     0.067,
     -0.075,
-    0.0199
+    0.0197
    ],
    "make_or_buy": "buy",
    "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)",
@@ -173,12 +173,12 @@ window.VIEWER_DATA = {
    "name": "Bay cover (D-198, T-022 Q4): 0.6 mm printed PETG hood over the FC (T-092: now at y -75 under the FC annex, x 22.5-72.2, y -99 to -26.5), ESC and the phase-lead runs from the foam ditch to the ESC pads, with a low annex (RX hood) over the receiver enclosing the RX UART lead; bottom-open slots for the GPS lead, the battery tail and the two antennas",
    "subsystem": "avionics",
    "status": "MODELLED",
-   "mass_g": 18.27,
+   "mass_g": 14.6,
    "material": "PETG (printed)",
    "cg_xyz_m": [
-    0.064,
-    -0.0489,
-    0.0312
+    0.0633,
+    -0.048,
+    0.031
    ],
    "make_or_buy": "make",
    "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)",
@@ -420,15 +420,15 @@ window.VIEWER_DATA = {
   },
   {
    "id": "CGE-003-LL",
-   "name": "Motor cup (LL; QP-4 FIXES 5 -> 4 g, EST, +0.3 g lead collar and hole D-198)",
+   "name": "Motor cup (LL; printed SOLID, 100 % infill PETG, 14.96 g from the CAD volume, T-135 N-M2; the mass roll-up reads printed_mass.json, not this placeholder)",
    "subsystem": "cage",
    "status": "MODELLED",
-   "mass_g": 10.48,
+   "mass_g": 14.96,
    "material": "PETG (printed)",
    "cg_xyz_m": [
-    -0.0897,
-    -0.2275,
-    -0.1576
+    -0.0901,
+    -0.2257,
+    -0.1565
    ],
    "make_or_buy": "make",
    "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)",
@@ -446,15 +446,15 @@ window.VIEWER_DATA = {
   },
   {
    "id": "CGE-003-LR",
-   "name": "Motor cup (LR; QP-4 FIXES 5 -> 4 g, EST, +0.3 g lead collar and hole D-198)",
+   "name": "Motor cup (LR; printed SOLID, 100 % infill PETG, 14.96 g from the CAD volume, T-135 N-M2; the mass roll-up reads printed_mass.json, not this placeholder)",
    "subsystem": "cage",
    "status": "MODELLED",
-   "mass_g": 10.48,
+   "mass_g": 14.96,
    "material": "PETG (printed)",
    "cg_xyz_m": [
-    -0.0767,
-    0.2293,
-    -0.155
+    -0.0771,
+    0.2276,
+    -0.1537
    ],
    "make_or_buy": "make",
    "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)",
@@ -472,15 +472,15 @@ window.VIEWER_DATA = {
   },
   {
    "id": "CGE-003-UL",
-   "name": "Motor cup (UL; QP-4 FIXES 5 -> 4 g, EST, +0.3 g lead collar and hole D-198)",
+   "name": "Motor cup (UL; printed SOLID, 100 % infill PETG, 14.96 g from the CAD volume, T-135 N-M2; the mass roll-up reads printed_mass.json, not this placeholder)",
    "subsystem": "cage",
    "status": "MODELLED",
-   "mass_g": 10.48,
+   "mass_g": 14.96,
    "material": "PETG (printed)",
    "cg_xyz_m": [
-    -0.0767,
-    -0.2293,
-    0.155
+    -0.0771,
+    -0.2276,
+    0.1537
    ],
    "make_or_buy": "make",
    "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)",
@@ -498,15 +498,15 @@ window.VIEWER_DATA = {
   },
   {
    "id": "CGE-003-UR",
-   "name": "Motor cup (UR; QP-4 FIXES 5 -> 4 g, EST, +0.3 g lead collar and hole D-198)",
+   "name": "Motor cup (UR; printed SOLID, 100 % infill PETG, 14.96 g from the CAD volume, T-135 N-M2; the mass roll-up reads printed_mass.json, not this placeholder)",
    "subsystem": "cage",
    "status": "MODELLED",
-   "mass_g": 10.48,
+   "mass_g": 14.96,
    "material": "PETG (printed)",
    "cg_xyz_m": [
-    -0.0897,
-    0.2275,
-    0.1576
+    -0.0901,
+    0.2257,
+    0.1565
    ],
    "make_or_buy": "make",
    "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)",
@@ -977,7 +977,7 @@ window.VIEWER_DATA = {
   },
   {
    "id": "FIN-002-L",
-   "name": "Fin rib tube 14x12 (L)",
+   "name": "Fin rib tube 25x23 (L)",
    "subsystem": "fins",
    "status": "MODELLED",
    "mass_g": 26.0,
@@ -1002,7 +1002,7 @@ window.VIEWER_DATA = {
   },
   {
    "id": "FIN-002-R",
-   "name": "Fin rib tube 14x12 (R)",
+   "name": "Fin rib tube 25x23 (R)",
    "subsystem": "fins",
    "status": "MODELLED",
    "mass_g": 26.0,
@@ -1431,13 +1431,13 @@ window.VIEWER_DATA = {
   },
   {
    "id": "GER-002-LL",
-   "name": "Foot pad EVA/PE 12x15x30 (LL)",
+   "name": "Foot pad EVA/PE 12x15x33 (LL)",
    "subsystem": "landing",
    "status": "MODELLED",
-   "mass_g": 0.7,
+   "mass_g": 0.77,
    "material": "EVA / PE foam",
    "cg_xyz_m": [
-    0.3225,
+    0.324,
     -0.38,
     -0.1907
    ],
@@ -1456,13 +1456,13 @@ window.VIEWER_DATA = {
   },
   {
    "id": "GER-002-LR",
-   "name": "Foot pad EVA/PE 12x15x30 (LR)",
+   "name": "Foot pad EVA/PE 12x15x33 (LR)",
    "subsystem": "landing",
    "status": "MODELLED",
-   "mass_g": 0.7,
+   "mass_g": 0.77,
    "material": "EVA / PE foam",
    "cg_xyz_m": [
-    0.3225,
+    0.324,
     0.38,
     -0.1907
    ],
@@ -1481,13 +1481,13 @@ window.VIEWER_DATA = {
   },
   {
    "id": "GER-002-UL",
-   "name": "Foot pad EVA/PE 12x15x30 (UL)",
+   "name": "Foot pad EVA/PE 12x15x33 (UL)",
    "subsystem": "landing",
    "status": "MODELLED",
-   "mass_g": 0.7,
+   "mass_g": 0.77,
    "material": "EVA / PE foam",
    "cg_xyz_m": [
-    0.3225,
+    0.324,
     -0.38,
     0.1907
    ],
@@ -1506,13 +1506,13 @@ window.VIEWER_DATA = {
   },
   {
    "id": "GER-002-UR",
-   "name": "Foot pad EVA/PE 12x15x30 (UR)",
+   "name": "Foot pad EVA/PE 12x15x33 (UR)",
    "subsystem": "landing",
    "status": "MODELLED",
-   "mass_g": 0.7,
+   "mass_g": 0.77,
    "material": "EVA / PE foam",
    "cg_xyz_m": [
-    0.3225,
+    0.324,
     0.38,
     0.1907
    ],
@@ -1560,7 +1560,7 @@ window.VIEWER_DATA = {
    "name": "Harness remainder, bottom-up (D-198): phase-lead extensions, splices, ESC ribbon, sensor leads, servo ties, sleeves / ties / tape / solder - lumped",
    "subsystem": "harness",
    "status": "MODELLED",
-   "mass_g": 88.2,
+   "mass_g": 87.1,
    "material": "copper / silicone",
    "cg_xyz_m": [
     0.03,
@@ -1837,7 +1837,7 @@ window.VIEWER_DATA = {
   },
   {
    "id": "HWC-003",
-   "name": "FC mounting nuts: 4 x M2 thin nut (DIN 439 1.2 mm) in the boss hex pockets",
+   "name": "FC mounting nuts: 4 x M2 thin nut (DIN 439 1.2 mm) under the carrier central plate (soft mount: the screws never reach the wing bosses, T-135)",
    "subsystem": "avionics",
    "status": "MODELLED",
    "mass_g": 0.41,
@@ -2794,7 +2794,7 @@ window.VIEWER_DATA = {
    "name": "Wing core, XPS 25 kg/m3 + tape skin + glue + hinge tape (lumped)",
    "subsystem": "wing",
    "status": "MODELLED",
-   "mass_g": 100.1,
+   "mass_g": 105.7,
    "material": "XPS foam 25 kg/m3 + packing tape",
    "cg_xyz_m": [
     0.0868,
@@ -2816,14 +2816,14 @@ window.VIEWER_DATA = {
   },
   {
    "id": "WNG-002",
-   "name": "Spar, CF tube 12x10 x 0.90 m",
+   "name": "Spar, CF tube 12x10 x 0.95 m (D-278: full span B, tip to tip, flush with the core tips)",
    "subsystem": "wing",
    "status": "MODELLED",
-   "mass_g": 49.8,
+   "mass_g": 52.5,
    "material": "CFRP tube",
    "cg_xyz_m": [
     0.06,
-    -0.0,
+    0.0,
     0.0
    ],
    "make_or_buy": "make",
@@ -3175,7 +3175,7 @@ window.VIEWER_DATA = {
   },
   {
    "id": "WNG-009-L",
-   "name": "Hinge damper stator (L): printed housing + pin, 35,000 cSt silicone fluid (D-271; preload strips removed)",
+   "name": "Hinge damper stator (L): printed housing + pin, 40,000 cSt silicone fluid (D-283; preload strips removed)",
    "subsystem": "wing",
    "status": "MODELLED",
    "mass_g": 2.0,
@@ -3201,7 +3201,7 @@ window.VIEWER_DATA = {
   },
   {
    "id": "WNG-009-R",
-   "name": "Hinge damper stator (R): printed housing + pin, 35,000 cSt silicone fluid (D-271; preload strips removed)",
+   "name": "Hinge damper stator (R): printed housing + pin, 40,000 cSt silicone fluid (D-283; preload strips removed)",
    "subsystem": "wing",
    "status": "MODELLED",
    "mass_g": 2.0,
@@ -3428,14 +3428,19 @@ window.VIEWER_DATA = {
    "drawing_url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/drawings/out/WNG-014.pdf"
   },
   {
-   "name": "WNG-015-L",
-   "subsystem": "wing",
-   "status": null,
-   "mass_g": null,
-   "material": null,
-   "make_or_buy": null,
    "id": "WNG-015-L",
-   "cg_xyz_m": null,
+   "name": "Fixed trailing-edge strip (L, D-278 / T-143b): XPS 25 kg/m3, the wing aft section (hinge x 183.8 mm to the trailing edge) with its nose on the slanted cove face, bonded to the core cove face, tape skin, no glass; |y| 403..475 mm; EST mass = section 266 mm2 x 72 mm x 25 kg/m3 foam 0.48 g + tape 0.51 g (54 g/m2 EST) + epoxy bond line 0.16 g",
+   "subsystem": "wing",
+   "status": "MODELLED",
+   "mass_g": 1.15,
+   "material": "XPS foam 25 kg/m3 + packing tape + epoxy",
+   "cg_xyz_m": [
+    0.2025,
+    -0.439,
+    -0.0048
+   ],
+   "make_or_buy": "make",
+   "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)",
    "in_model": true,
    "vendor": "Made (fixed trailing-edge strip (D-278): XPS offcut of the core slab (R01) cut to the aft section, bonded on the core cove face with foam-safe epoxy (R05), tape skin) from BOM R01 Local, R05 Amazon; fitted in build step A1 \"Wing core on the bench (lower surface up), built in segments round the four CF bulkheads (centre WNG-013-R/L at |y| 60, fin node FIN-005-R/L) with the fin-node in-plane plates FIN-009 under the skin, the cove CF strip, the two fixed trailing-edge foam strips WNG-015 at the tips (D-278, bonded on the cove face outboard of the fin node) and the centre strip WNG-016 between the two elevons (D-279) and the glass skin (ply 1 + plies 2-3 over |y| 52..400) wet-laid on it (T-070, T-077 p8 / D-226; the packing-tape skin, hinge tape and bulkhead tape laps are not drawn)\", stage 1 (Wing core with bulkheads, plates and skin plies (T-077 p8))",
    "vendor_url": null,
@@ -3448,14 +3453,19 @@ window.VIEWER_DATA = {
    "drawing_url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/drawings/out/WNG-015.pdf"
   },
   {
-   "name": "WNG-015-R",
-   "subsystem": "wing",
-   "status": null,
-   "mass_g": null,
-   "material": null,
-   "make_or_buy": null,
    "id": "WNG-015-R",
-   "cg_xyz_m": null,
+   "name": "Fixed trailing-edge strip (R, D-278 / T-143b): XPS 25 kg/m3, the wing aft section (hinge x 183.8 mm to the trailing edge) with its nose on the slanted cove face, bonded to the core cove face, tape skin, no glass; |y| 403..475 mm; EST mass = section 266 mm2 x 72 mm x 25 kg/m3 foam 0.48 g + tape 0.51 g (54 g/m2 EST) + epoxy bond line 0.16 g",
+   "subsystem": "wing",
+   "status": "MODELLED",
+   "mass_g": 1.15,
+   "material": "XPS foam 25 kg/m3 + packing tape + epoxy",
+   "cg_xyz_m": [
+    0.2025,
+    0.439,
+    -0.0048
+   ],
+   "make_or_buy": "make",
+   "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)",
    "in_model": true,
    "vendor": "Made (fixed trailing-edge strip (D-278): XPS offcut of the core slab (R01) cut to the aft section, bonded on the core cove face with foam-safe epoxy (R05), tape skin) from BOM R01 Local, R05 Amazon; fitted in build step A1 \"Wing core on the bench (lower surface up), built in segments round the four CF bulkheads (centre WNG-013-R/L at |y| 60, fin node FIN-005-R/L) with the fin-node in-plane plates FIN-009 under the skin, the cove CF strip, the two fixed trailing-edge foam strips WNG-015 at the tips (D-278, bonded on the cove face outboard of the fin node) and the centre strip WNG-016 between the two elevons (D-279) and the glass skin (ply 1 + plies 2-3 over |y| 52..400) wet-laid on it (T-070, T-077 p8 / D-226; the packing-tape skin, hinge tape and bulkhead tape laps are not drawn)\", stage 1 (Wing core with bulkheads, plates and skin plies (T-077 p8))",
    "vendor_url": null,
@@ -3468,14 +3478,19 @@ window.VIEWER_DATA = {
    "drawing_url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/drawings/out/WNG-015.pdf"
   },
   {
-   "name": "WNG-016",
-   "subsystem": "wing",
-   "status": null,
-   "mass_g": null,
-   "material": null,
-   "make_or_buy": null,
    "id": "WNG-016",
-   "cg_xyz_m": null,
+   "name": "Fixed trailing-edge strip, centre (D-279 / T-143e): XPS 25 kg/m3, the wing aft section (hinge x 183.8 mm to the trailing edge) with its nose on the slanted cove face, bonded to the (skinned) core cove face between the two elevons, tape skin, no glass; |y| <= 39.5 mm (the elevon end clearance 0.5 mm inside ELEV_Y0 40 mm); EST mass = section 266 mm2 x 79 mm x 25 kg/m3 foam 0.53 g + tape 0.57 g (54 g/m2 EST, both end faces) + epoxy bond line 0.18 g",
+   "subsystem": "wing",
+   "status": "MODELLED",
+   "mass_g": 1.27,
+   "material": "XPS foam 25 kg/m3 + packing tape + epoxy",
+   "cg_xyz_m": [
+    0.2025,
+    0.0,
+    -0.0048
+   ],
+   "make_or_buy": "make",
+   "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)",
    "in_model": true,
    "vendor": "Made (centre fixed trailing-edge strip (D-279): XPS offcut of the core slab (R01) cut to the aft section, bonded on the core cove face between the elevons with foam-safe epoxy (R05), tape skin) from BOM R01 Local, R05 Amazon; fitted in build step A1 \"Wing core on the bench (lower surface up), built in segments round the four CF bulkheads (centre WNG-013-R/L at |y| 60, fin node FIN-005-R/L) with the fin-node in-plane plates FIN-009 under the skin, the cove CF strip, the two fixed trailing-edge foam strips WNG-015 at the tips (D-278, bonded on the cove face outboard of the fin node) and the centre strip WNG-016 between the two elevons (D-279) and the glass skin (ply 1 + plies 2-3 over |y| 52..400) wet-laid on it (T-070, T-077 p8 / D-226; the packing-tape skin, hinge tape and bulkhead tape laps are not drawn)\", stage 1 (Wing core with bulkheads, plates and skin plies (T-077 p8))",
    "vendor_url": null,
@@ -3513,7 +3528,7 @@ window.VIEWER_DATA = {
    "part_b": "AVN-010",
    "via": "CT-GEL-PAD",
    "owner": "avionics",
-   "notes": "four Sorbothane pads glued on the four corner posts at the 80 mm square (FC on the wing, 75 mm left of centre (D-239 / D-240), not on the cage hub; T-115 soft mount)",
+   "notes": "four silicone 30A pads (D-274) on the four corner post wedges at the 80 mm square, trimmed on temporary tape then bonded with RTV silicone (BOM S2, 24 h cure, 3 mm displacement proof, T-135) (FC on the wing, 75 mm left of centre (D-239 / D-240), not on the cage hub; T-115 soft mount)",
    "declared_in": "avionics"
   },
   {
@@ -3522,7 +3537,13 @@ window.VIEWER_DATA = {
    "part_b": "AVN-007",
    "via": "CT-GEL-PAD",
    "owner": "avionics",
-   "notes": "carrier plate bonded on the four pads (T-115 soft mount)",
+   "notes": "carrier wedges bonded on the four pads with RTV silicone (BOM S2, T-135); fail-safe: 2 slack glass-yarn loops (8 yarns of T3 style 1080 cloth each, epoxy-spliced, about 0.07 g EST, slack 10 mm, non-conductive, not drawn) round 2 diagonal arms and posts (T-115 soft mount)",
+   "retention": {
+    "item": "RTV silicone bond + 2 slack glass-yarn safety loops",
+    "count": 2,
+    "load_n": "3 mm displacement proof along x, y, z, 60 s each (about 4 x the quiet-flight travel 0.8 mm; pad strain about 29 % axial / 41 % shear, EST)",
+    "inspection": "each flight day: 8 bond lines, loops slack and unfrayed; 7b re-tap every 5 flights and after a hard landing"
+   },
    "declared_in": "avionics"
   },
   {
@@ -6162,6 +6183,33 @@ window.VIEWER_DATA = {
    "owner": "wing",
    "notes": "cove CF strip wetted into the skin laminate",
    "declared_in": "wing"
+  },
+  {
+   "id": "E-WNG-93L",
+   "part_a": "WNG-015-L",
+   "part_b": "WNG-001",
+   "via": "CT-EPOXY",
+   "owner": "wing",
+   "notes": "fixed trailing-edge strip bonded on the core cove face at the tip, outboard of the fin node (D-278)",
+   "declared_in": "wing"
+  },
+  {
+   "id": "E-WNG-93R",
+   "part_a": "WNG-015-R",
+   "part_b": "WNG-001",
+   "via": "CT-EPOXY",
+   "owner": "wing",
+   "notes": "fixed trailing-edge strip bonded on the core cove face at the tip, outboard of the fin node (D-278)",
+   "declared_in": "wing"
+  },
+  {
+   "id": "E-WNG-94",
+   "part_a": "WNG-016",
+   "part_b": "WNG-001",
+   "via": "CT-EPOXY",
+   "owner": "wing",
+   "notes": "centre fixed trailing-edge strip bonded on the core cove face between the two elevons (D-279)",
+   "declared_in": "wing"
   }
  ],
  "connection_types": {
@@ -8254,9 +8302,5 @@ window.VIEWER_DATA = {
   "pred_g": 1963,
   "limit_label": "flying limit"
  },
- "warnings": [
-  "WNG-015-R is in the 3-D model but not in interfaces.json",
-  "WNG-015-L is in the 3-D model but not in interfaces.json",
-  "WNG-016 is in the 3-D model but not in interfaces.json"
- ]
+ "warnings": []
 };

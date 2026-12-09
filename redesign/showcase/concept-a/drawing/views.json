@@ -57,7 +57,7 @@
       590.8
      ],
      "subsystem": "wing",
-     "name": ""
+     "name": "Fixed trailing-edge strip (R, D-278 / T-143b): XPS 25 kg/m3, the wing aft section (hinge x 183.8 mm to the trailing edge) with its nose on the slanted cove face, bonded to the core cove face, tape skin, no glass; |y| 403..475 mm; EST mass = section 266 mm2 x 72 mm x 25 kg/m3 foam 0.48 g + tape 0.51 g (54 g/m2 EST) + epoxy bond line 0.16 g"
     },
     "WNG-015-L": {
      "bbox_px": [
@@ -67,7 +67,7 @@
       590.8
      ],
      "subsystem": "wing",
-     "name": ""
+     "name": "Fixed trailing-edge strip (L, D-278 / T-143b): XPS 25 kg/m3, the wing aft section (hinge x 183.8 mm to the trailing edge) with its nose on the slanted cove face, bonded to the core cove face, tape skin, no glass; |y| 403..475 mm; EST mass = section 266 mm2 x 72 mm x 25 kg/m3 foam 0.48 g + tape 0.51 g (54 g/m2 EST) + epoxy bond line 0.16 g"
     },
     "WNG-016": {
      "bbox_px": [
@@ -77,7 +77,7 @@
       590.8
      ],
      "subsystem": "wing",
-     "name": ""
+     "name": "Fixed trailing-edge strip, centre (D-279 / T-143e): XPS 25 kg/m3, the wing aft section (hinge x 183.8 mm to the trailing edge) with its nose on the slanted cove face, bonded to the (skinned) core cove face between the two elevons, tape skin, no glass; |y| <= 39.5 mm (the elevon end clearance 0.5 mm inside ELEV_Y0 40 mm); EST mass = section 266 mm2 x 79 mm x 25 kg/m3 foam 0.53 g + tape 0.57 g (54 g/m2 EST, both end faces) + epoxy bond line 0.18 g"
     },
     "WNG-002": {
      "bbox_px": [
@@ -87,7 +87,7 @@
       340.2
      ],
      "subsystem": "wing",
-     "name": "Spar, CF tube 12x10 x 0.90 m"
+     "name": "Spar, CF tube 12x10 x 0.95 m (D-278: full span B, tip to tip, flush with the core tips)"
     },
     "WNG-003-C": {
      "bbox_px": [
@@ -247,7 +247,7 @@
       514.0
      ],
      "subsystem": "wing",
-     "name": "Hinge damper stator (R): printed housing + pin, 35,000 cSt silicone fluid (D-271; preload strips removed)"
+     "name": "Hinge damper stator (R): printed housing + pin, 40,000 cSt silicone fluid (D-283; preload strips removed)"
     },
     "WNG-009-L": {
      "bbox_px": [
@@ -257,7 +257,7 @@
       514.0
      ],
      "subsystem": "wing",
-     "name": "Hinge damper stator (L): printed housing + pin, 35,000 cSt silicone fluid (D-271; preload strips removed)"
+     "name": "Hinge damper stator (L): printed housing + pin, 40,000 cSt silicone fluid (D-283; preload strips removed)"
     },
     "WNG-011": {
      "bbox_px": [
@@ -347,7 +347,7 @@
       648.2
      ],
      "subsystem": "fins",
-     "name": "Fin rib tube 14x12 (R)"
+     "name": "Fin rib tube 25x23 (R)"
     },
     "FIN-002-L": {
      "bbox_px": [
@@ -357,7 +357,7 @@
       648.2
      ],
      "subsystem": "fins",
-     "name": "Fin rib tube 14x12 (L)"
+     "name": "Fin rib tube 25x23 (L)"
     },
     "FIN-003-R": {
      "bbox_px": [
@@ -527,7 +527,7 @@
       146.9
      ],
      "subsystem": "cage",
-     "name": "Motor cup (UR; QP-4 FIXES 5 -> 4 g, EST, +0.3 g lead collar and hole D-198)"
+     "name": "Motor cup (UR; printed SOLID, 100 % infill PETG, 14.96 g from the CAD volume, T-135 N-M2; the mass roll-up reads printed_mass.json, not this placeholder)"
     },
     "CGE-010-UR": {
      "bbox_px": [
@@ -557,7 +557,7 @@
       165.1
      ],
      "subsystem": "cage",
-     "name": "Motor cup (UL; QP-4 FIXES 5 -> 4 g, EST, +0.3 g lead collar and hole D-198)"
+     "name": "Motor cup (UL; printed SOLID, 100 % infill PETG, 14.96 g from the CAD volume, T-135 N-M2; the mass roll-up reads printed_mass.json, not this placeholder)"
     },
     "CGE-010-UL": {
      "bbox_px": [
@@ -587,7 +587,7 @@
       165.1
      ],
      "subsystem": "cage",
-     "name": "Motor cup (LR; QP-4 FIXES 5 -> 4 g, EST, +0.3 g lead collar and hole D-198)"
+     "name": "Motor cup (LR; printed SOLID, 100 % infill PETG, 14.96 g from the CAD volume, T-135 N-M2; the mass roll-up reads printed_mass.json, not this placeholder)"
     },
     "CGE-010-LR": {
      "bbox_px": [
@@ -617,7 +617,7 @@
       146.9
      ],
      "subsystem": "cage",
-     "name": "Motor cup (LL; QP-4 FIXES 5 -> 4 g, EST, +0.3 g lead collar and hole D-198)"
+     "name": "Motor cup (LL; printed SOLID, 100 % infill PETG, 14.96 g from the CAD volume, T-135 N-M2; the mass roll-up reads printed_mass.json, not this placeholder)"
     },
     "CGE-010-LL": {
      "bbox_px": [
@@ -967,7 +967,7 @@
       399.9
      ],
      "subsystem": "avionics",
-     "name": "Sorbothane 30 durometer pads x4 (T-115 / D-272 sub-decisions C, E: FC soft mount; replaces the foam-tape hard mount): 4.0 x 4.0 mm x 6.35 mm each (0.25 in sheet, cut into 4 mm square strips), compression axis inclined 35.26 deg above horizontal pointing toward the pad centroid; dynamic E 0.658 MPa at 40 Hz 15 % strain, G = E / 3 EST, tan delta 0.80 (Sorbothane Data Sheet 101 via knowledge/fc-soft-mount-2026-12-02.md); kc 1,741 / ks 301 N/m per pad EST (t115_mount12.py); density 1.3 g/cm3 EST; vendor part and price: BOM S1"
+     "name": "Solid silicone Shore 30A pads x4 (D-274 / T-133: FC soft mount, replaces the D-272 Sorbothane 30 pads): 2.87 x 2.87 mm x 6.35 mm each (0.25 in sheet, cut into square strips), compression axis inclined 35.26 deg above horizontal pointing toward the pad centroid; E 0.73-1.14 MPa (BS 903 / Gent) from Shore 30A, G = E / 3, EST; cut 3.6 mm and trimmed to the TP-10b 7b band (2.87-3.35 mm); design translation 32.5 Hz, damping ratio 0.035-0.14 (bench gate TP-10b 7b); density 1.2 g/cm3 EST; vendor part and price: BOM S1 (Zoro E-James 2830-1/4P)"
     },
     "AVN-011": {
      "bbox_px": [
@@ -1027,7 +1027,7 @@
       333.9
      ],
      "subsystem": "avionics",
-     "name": "FC mounting nuts: 4 x M2 thin nut (DIN 439 1.2 mm) in the boss hex pockets"
+     "name": "FC mounting nuts: 4 x M2 thin nut (DIN 439 1.2 mm) under the carrier central plate (soft mount: the screws never reach the wing bosses, T-135)"
     },
     "AVN-003": {
      "bbox_px": [
@@ -1277,7 +1277,7 @@
       724.5
      ],
      "subsystem": "landing",
-     "name": "Foot pad EVA/PE 12x15x30 (UR)"
+     "name": "Foot pad EVA/PE 12x15x33 (UR)"
     },
     "GER-001-UL": {
      "bbox_px": [
@@ -1317,7 +1317,7 @@
       724.5
      ],
      "subsystem": "landing",
-     "name": "Foot pad EVA/PE 12x15x30 (UL)"
+     "name": "Foot pad EVA/PE 12x15x33 (UL)"
     },
     "GER-002-LR": {
      "bbox_px": [
@@ -1327,7 +1327,7 @@
       724.5
      ],
      "subsystem": "landing",
-     "name": "Foot pad EVA/PE 12x15x30 (LR)"
+     "name": "Foot pad EVA/PE 12x15x33 (LR)"
     },
     "GER-002-LL": {
      "bbox_px": [
@@ -1337,7 +1337,7 @@
       724.5
      ],
      "subsystem": "landing",
-     "name": "Foot pad EVA/PE 12x15x30 (LL)"
+     "name": "Foot pad EVA/PE 12x15x33 (LL)"
     },
     "HRN-002": {
      "bbox_px": [
@@ -1389,7 +1389,7 @@
       373.0
      ],
      "subsystem": "wing",
-     "name": ""
+     "name": "Fixed trailing-edge strip (R, D-278 / T-143b): XPS 25 kg/m3, the wing aft section (hinge x 183.8 mm to the trailing edge) with its nose on the slanted cove face, bonded to the core cove face, tape skin, no glass; |y| 403..475 mm; EST mass = section 266 mm2 x 72 mm x 25 kg/m3 foam 0.48 g + tape 0.51 g (54 g/m2 EST) + epoxy bond line 0.16 g"
     },
     "WNG-015-L": {
      "bbox_px": [
@@ -1399,7 +1399,7 @@
       373.0
      ],
      "subsystem": "wing",
-     "name": ""
+     "name": "Fixed trailing-edge strip (L, D-278 / T-143b): XPS 25 kg/m3, the wing aft section (hinge x 183.8 mm to the trailing edge) with its nose on the slanted cove face, bonded to the core cove face, tape skin, no glass; |y| 403..475 mm; EST mass = section 266 mm2 x 72 mm x 25 kg/m3 foam 0.48 g + tape 0.51 g (54 g/m2 EST) + epoxy bond line 0.16 g"
     },
     "WNG-016": {
      "bbox_px": [
@@ -1409,7 +1409,7 @@
       373.0
      ],
      "subsystem": "wing",
-     "name": ""
+     "name": "Fixed trailing-edge strip, centre (D-279 / T-143e): XPS 25 kg/m3, the wing aft section (hinge x 183.8 mm to the trailing edge) with its nose on the slanted cove face, bonded to the (skinned) core cove face between the two elevons, tape skin, no glass; |y| <= 39.5 mm (the elevon end clearance 0.5 mm inside ELEV_Y0 40 mm); EST mass = section 266 mm2 x 79 mm x 25 kg/m3 foam 0.53 g + tape 0.57 g (54 g/m2 EST, both end faces) + epoxy bond line 0.18 g"
     },
     "WNG-002": {
      "bbox_px": [
@@ -1419,7 +1419,7 @@
       369.4
      ],
      "subsystem": "wing",
-     "name": "Spar, CF tube 12x10 x 0.90 m"
+     "name": "Spar, CF tube 12x10 x 0.95 m (D-278: full span B, tip to tip, flush with the core tips)"
     },
     "WNG-003-C": {
      "bbox_px": [
@@ -1579,7 +1579,7 @@
       369.5
      ],
      "subsystem": "wing",
-     "name": "Hinge damper stator (R): printed housing + pin, 35,000 cSt silicone fluid (D-271; preload strips removed)"
+     "name": "Hinge damper stator (R): printed housing + pin, 40,000 cSt silicone fluid (D-283; preload strips removed)"
     },
     "WNG-009-L": {
      "bbox_px": [
@@ -1589,7 +1589,7 @@
       369.5
      ],
      "subsystem": "wing",
-     "name": "Hinge damper stator (L): printed housing + pin, 35,000 cSt silicone fluid (D-271; preload strips removed)"
+     "name": "Hinge damper stator (L): printed housing + pin, 40,000 cSt silicone fluid (D-283; preload strips removed)"
     },
     "WNG-011": {
      "bbox_px": [
@@ -1679,7 +1679,7 @@
       378.5
      ],
      "subsystem": "fins",
-     "name": "Fin rib tube 14x12 (R)"
+     "name": "Fin rib tube 25x23 (R)"
     },
     "FIN-002-L": {
      "bbox_px": [
@@ -1689,7 +1689,7 @@
       378.5
      ],
      "subsystem": "fins",
-     "name": "Fin rib tube 14x12 (L)"
+     "name": "Fin rib tube 25x23 (L)"
     },
     "FIN-003-R": {
      "bbox_px": [
@@ -1859,7 +1859,7 @@
       183.3
      ],
      "subsystem": "cage",
-     "name": "Motor cup (UR; QP-4 FIXES 5 -> 4 g, EST, +0.3 g lead collar and hole D-198)"
+     "name": "Motor cup (UR; printed SOLID, 100 % infill PETG, 14.96 g from the CAD volume, T-135 N-M2; the mass roll-up reads printed_mass.json, not this placeholder)"
     },
     "CGE-010-UR": {
      "bbox_px": [
@@ -1889,7 +1889,7 @@
       184.6
      ],
      "subsystem": "cage",
-     "name": "Motor cup (UL; QP-4 FIXES 5 -> 4 g, EST, +0.3 g lead collar and hole D-198)"
+     "name": "Motor cup (UL; printed SOLID, 100 % infill PETG, 14.96 g from the CAD volume, T-135 N-M2; the mass roll-up reads printed_mass.json, not this placeholder)"
     },
     "CGE-010-UL": {
      "bbox_px": [
@@ -1919,7 +1919,7 @@
       618.7
      ],
      "subsystem": "cage",
-     "name": "Motor cup (LR; QP-4 FIXES 5 -> 4 g, EST, +0.3 g lead collar and hole D-198)"
+     "name": "Motor cup (LR; printed SOLID, 100 % infill PETG, 14.96 g from the CAD volume, T-135 N-M2; the mass roll-up reads printed_mass.json, not this placeholder)"
     },
     "CGE-010-LR": {
      "bbox_px": [
@@ -1949,7 +1949,7 @@
       620.1
      ],
      "subsystem": "cage",
-     "name": "Motor cup (LL; QP-4 FIXES 5 -> 4 g, EST, +0.3 g lead collar and hole D-198)"
+     "name": "Motor cup (LL; printed SOLID, 100 % infill PETG, 14.96 g from the CAD volume, T-135 N-M2; the mass roll-up reads printed_mass.json, not this placeholder)"
     },
     "CGE-010-LL": {
      "bbox_px": [
@@ -2299,7 +2299,7 @@
       339.7
      ],
      "subsystem": "avionics",
-     "name": "Sorbothane 30 durometer pads x4 (T-115 / D-272 sub-decisions C, E: FC soft mount; replaces the foam-tape hard mount): 4.0 x 4.0 mm x 6.35 mm each (0.25 in sheet, cut into 4 mm square strips), compression axis inclined 35.26 deg above horizontal pointing toward the pad centroid; dynamic E 0.658 MPa at 40 Hz 15 % strain, G = E / 3 EST, tan delta 0.80 (Sorbothane Data Sheet 101 via knowledge/fc-soft-mount-2026-12-02.md); kc 1,741 / ks 301 N/m per pad EST (t115_mount12.py); density 1.3 g/cm3 EST; vendor part and price: BOM S1"
+     "name": "Solid silicone Shore 30A pads x4 (D-274 / T-133: FC soft mount, replaces the D-272 Sorbothane 30 pads): 2.87 x 2.87 mm x 6.35 mm each (0.25 in sheet, cut into square strips), compression axis inclined 35.26 deg above horizontal pointing toward the pad centroid; E 0.73-1.14 MPa (BS 903 / Gent) from Shore 30A, G = E / 3, EST; cut 3.6 mm and trimmed to the TP-10b 7b band (2.87-3.35 mm); design translation 32.5 Hz, damping ratio 0.035-0.14 (bench gate TP-10b 7b); density 1.2 g/cm3 EST; vendor part and price: BOM S1 (Zoro E-James 2830-1/4P)"
     },
     "AVN-011": {
      "bbox_px": [
@@ -2359,7 +2359,7 @@
       331.1
      ],
      "subsystem": "avionics",
-     "name": "FC mounting nuts: 4 x M2 thin nut (DIN 439 1.2 mm) in the boss hex pockets"
+     "name": "FC mounting nuts: 4 x M2 thin nut (DIN 439 1.2 mm) under the carrier central plate (soft mount: the screws never reach the wing bosses, T-135)"
     },
     "AVN-003": {
      "bbox_px": [
@@ -2609,7 +2609,7 @@
       102.4
      ],
      "subsystem": "landing",
-     "name": "Foot pad EVA/PE 12x15x30 (UR)"
+     "name": "Foot pad EVA/PE 12x15x33 (UR)"
     },
     "GER-001-UL": {
      "bbox_px": [
@@ -2649,7 +2649,7 @@
       102.4
      ],
      "subsystem": "landing",
-     "name": "Foot pad EVA/PE 12x15x30 (UL)"
+     "name": "Foot pad EVA/PE 12x15x33 (UL)"
     },
     "GER-002-LR": {
      "bbox_px": [
@@ -2659,7 +2659,7 @@
       636.4
      ],
      "subsystem": "landing",
-     "name": "Foot pad EVA/PE 12x15x30 (LR)"
+     "name": "Foot pad EVA/PE 12x15x33 (LR)"
     },
     "GER-002-LL": {
      "bbox_px": [
@@ -2669,7 +2669,7 @@
       636.4
      ],
      "subsystem": "landing",
-     "name": "Foot pad EVA/PE 12x15x30 (LL)"
+     "name": "Foot pad EVA/PE 12x15x33 (LL)"
     },
     "HRN-002": {
      "bbox_px": [
@@ -2721,7 +2721,7 @@
       373.0
      ],
      "subsystem": "wing",
-     "name": ""
+     "name": "Fixed trailing-edge strip (R, D-278 / T-143b): XPS 25 kg/m3, the wing aft section (hinge x 183.8 mm to the trailing edge) with its nose on the slanted cove face, bonded to the core cove face, tape skin, no glass; |y| 403..475 mm; EST mass = section 266 mm2 x 72 mm x 25 kg/m3 foam 0.48 g + tape 0.51 g (54 g/m2 EST) + epoxy bond line 0.16 g"
     },
     "WNG-015-L": {
      "bbox_px": [
@@ -2731,7 +2731,7 @@
       373.0
      ],
      "subsystem": "wing",
-     "name": ""
+     "name": "Fixed trailing-edge strip (L, D-278 / T-143b): XPS 25 kg/m3, the wing aft section (hinge x 183.8 mm to the trailing edge) with its nose on the slanted cove face, bonded to the core cove face, tape skin, no glass; |y| 403..475 mm; EST mass = section 266 mm2 x 72 mm x 25 kg/m3 foam 0.48 g + tape 0.51 g (54 g/m2 EST) + epoxy bond line 0.16 g"
     },
     "WNG-016": {
      "bbox_px": [
@@ -2741,7 +2741,7 @@
       373.0
      ],
      "subsystem": "wing",
-     "name": ""
+     "name": "Fixed trailing-edge strip, centre (D-279 / T-143e): XPS 25 kg/m3, the wing aft section (hinge x 183.8 mm to the trailing edge) with its nose on the slanted cove face, bonded to the (skinned) core cove face between the two elevons, tape skin, no glass; |y| <= 39.5 mm (the elevon end clearance 0.5 mm inside ELEV_Y0 40 mm); EST mass = section 266 mm2 x 79 mm x 25 kg/m3 foam 0.53 g + tape 0.57 g (54 g/m2 EST, both end faces) + epoxy bond line 0.18 g"
     },
     "WNG-002": {
      "bbox_px": [
@@ -2751,7 +2751,7 @@
       369.4
      ],
      "subsystem": "wing",
-     "name": "Spar, CF tube 12x10 x 0.90 m"
+     "name": "Spar, CF tube 12x10 x 0.95 m (D-278: full span B, tip to tip, flush with the core tips)"
     },
     "WNG-003-C": {
      "bbox_px": [
@@ -2911,7 +2911,7 @@
       369.5
      ],
      "subsystem": "wing",
-     "name": "Hinge damper stator (R): printed housing + pin, 35,000 cSt silicone fluid (D-271; preload strips removed)"
+     "name": "Hinge damper stator (R): printed housing + pin, 40,000 cSt silicone fluid (D-283; preload strips removed)"
     },
     "WNG-009-L": {
      "bbox_px": [
@@ -2921,7 +2921,7 @@
       369.5
      ],
      "subsystem": "wing",
-     "name": "Hinge damper stator (L): printed housing + pin, 35,000 cSt silicone fluid (D-271; preload strips removed)"
+     "name": "Hinge damper stator (L): printed housing + pin, 40,000 cSt silicone fluid (D-283; preload strips removed)"
     },
     "WNG-011": {
      "bbox_px": [
@@ -3011,7 +3011,7 @@
       378.5
      ],
      "subsystem": "fins",
-     "name": "Fin rib tube 14x12 (R)"
+     "name": "Fin rib tube 25x23 (R)"
     },
     "FIN-002-L": {
      "bbox_px": [
@@ -3021,7 +3021,7 @@
       378.5
      ],
      "subsystem": "fins",
-     "name": "Fin rib tube 14x12 (L)"
+     "name": "Fin rib tube 25x23 (L)"
     },
     "FIN-003-R": {
      "bbox_px": [
@@ -3191,7 +3191,7 @@
       183.3
      ],
      "subsystem": "cage",
-     "name": "Motor cup (UR; QP-4 FIXES 5 -> 4 g, EST, +0.3 g lead collar and hole D-198)"
+     "name": "Motor cup (UR; printed SOLID, 100 % infill PETG, 14.96 g from the CAD volume, T-135 N-M2; the mass roll-up reads printed_mass.json, not this placeholder)"
     },
     "CGE-010-UR": {
      "bbox_px": [
@@ -3221,7 +3221,7 @@
       184.6
      ],
      "subsystem": "cage",
-     "name": "Motor cup (UL; QP-4 FIXES 5 -> 4 g, EST, +0.3 g lead collar and hole D-198)"
+     "name": "Motor cup (UL; printed SOLID, 100 % infill PETG, 14.96 g from the CAD volume, T-135 N-M2; the mass roll-up reads printed_mass.json, not this placeholder)"
     },
     "CGE-010-UL": {
      "bbox_px": [
@@ -3251,7 +3251,7 @@
       618.7
      ],
      "subsystem": "cage",
-     "name": "Motor cup (LR; QP-4 FIXES 5 -> 4 g, EST, +0.3 g lead collar and hole D-198)"
+     "name": "Motor cup (LR; printed SOLID, 100 % infill PETG, 14.96 g from the CAD volume, T-135 N-M2; the mass roll-up reads printed_mass.json, not this placeholder)"
     },
     "CGE-010-LR": {
      "bbox_px": [
@@ -3281,7 +3281,7 @@
       620.1
      ],
      "subsystem": "cage",
-     "name": "Motor cup (LL; QP-4 FIXES 5 -> 4 g, EST, +0.3 g lead collar and hole D-198)"
+     "name": "Motor cup (LL; printed SOLID, 100 % infill PETG, 14.96 g from the CAD volume, T-135 N-M2; the mass roll-up reads printed_mass.json, not this placeholder)"
     },
     "CGE-010-LL": {
      "bbox_px": [
@@ -3631,7 +3631,7 @@
       339.7
      ],
      "subsystem": "avionics",
-     "name": "Sorbothane 30 durometer pads x4 (T-115 / D-272 sub-decisions C, E: FC soft mount; replaces the foam-tape hard mount): 4.0 x 4.0 mm x 6.35 mm each (0.25 in sheet, cut into 4 mm square strips), compression axis inclined 35.26 deg above horizontal pointing toward the pad centroid; dynamic E 0.658 MPa at 40 Hz 15 % strain, G = E / 3 EST, tan delta 0.80 (Sorbothane Data Sheet 101 via knowledge/fc-soft-mount-2026-12-02.md); kc 1,741 / ks 301 N/m per pad EST (t115_mount12.py); density 1.3 g/cm3 EST; vendor part and price: BOM S1"
+     "name": "Solid silicone Shore 30A pads x4 (D-274 / T-133: FC soft mount, replaces the D-272 Sorbothane 30 pads): 2.87 x 2.87 mm x 6.35 mm each (0.25 in sheet, cut into square strips), compression axis inclined 35.26 deg above horizontal pointing toward the pad centroid; E 0.73-1.14 MPa (BS 903 / Gent) from Shore 30A, G = E / 3, EST; cut 3.6 mm and trimmed to the TP-10b 7b band (2.87-3.35 mm); design translation 32.5 Hz, damping ratio 0.035-0.14 (bench gate TP-10b 7b); density 1.2 g/cm3 EST; vendor part and price: BOM S1 (Zoro E-James 2830-1/4P)"
     },
     "AVN-011": {
      "bbox_px": [
@@ -3691,7 +3691,7 @@
       331.1
      ],
      "subsystem": "avionics",
-     "name": "FC mounting nuts: 4 x M2 thin nut (DIN 439 1.2 mm) in the boss hex pockets"
+     "name": "FC mounting nuts: 4 x M2 thin nut (DIN 439 1.2 mm) under the carrier central plate (soft mount: the screws never reach the wing bosses, T-135)"
     },
     "AVN-003": {
      "bbox_px": [
@@ -3941,7 +3941,7 @@
       102.4
      ],
      "subsystem": "landing",
-     "name": "Foot pad EVA/PE 12x15x30 (UR)"
+     "name": "Foot pad EVA/PE 12x15x33 (UR)"
     },
     "GER-001-UL": {
      "bbox_px": [
@@ -3981,7 +3981,7 @@
       102.4
      ],
      "subsystem": "landing",
-     "name": "Foot pad EVA/PE 12x15x30 (UL)"
+     "name": "Foot pad EVA/PE 12x15x33 (UL)"
     },
     "GER-002-LR": {
      "bbox_px": [
@@ -3991,7 +3991,7 @@
       636.4
      ],
      "subsystem": "landing",
-     "name": "Foot pad EVA/PE 12x15x30 (LR)"
+     "name": "Foot pad EVA/PE 12x15x33 (LR)"
     },
     "GER-002-LL": {
      "bbox_px": [
@@ -4001,7 +4001,7 @@
       636.4
      ],
      "subsystem": "landing",
-     "name": "Foot pad EVA/PE 12x15x30 (LL)"
+     "name": "Foot pad EVA/PE 12x15x33 (LL)"
     },
     "HRN-002": {
      "bbox_px": [

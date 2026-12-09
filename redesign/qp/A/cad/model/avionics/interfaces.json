@@ -35,15 +35,15 @@
   },
   {
    "id": "AVN-007",
-   "name": "Sorbothane 30 durometer pads x4 (T-115 / D-272 sub-decisions C, E: FC soft mount; replaces the foam-tape hard mount): 4.0 x 4.0 mm x 6.35 mm each (0.25 in sheet, cut into 4 mm square strips), compression axis inclined 35.26 deg above horizontal pointing toward the pad centroid; dynamic E 0.658 MPa at 40 Hz 15 % strain, G = E / 3 EST, tan delta 0.80 (Sorbothane Data Sheet 101 via knowledge/fc-soft-mount-2026-12-02.md); kc 1,741 / ks 301 N/m per pad EST (t115_mount12.py); density 1.3 g/cm3 EST; vendor part and price: BOM S1",
+   "name": "Solid silicone Shore 30A pads x4 (D-274 / T-133: FC soft mount, replaces the D-272 Sorbothane 30 pads): 2.87 x 2.87 mm x 6.35 mm each (0.25 in sheet, cut into square strips), compression axis inclined 35.26 deg above horizontal pointing toward the pad centroid; E 0.73-1.14 MPa (BS 903 / Gent) from Shore 30A, G = E / 3, EST; cut 3.6 mm and trimmed to the TP-10b 7b band (2.87-3.35 mm); design translation 32.5 Hz, damping ratio 0.035-0.14 (bench gate TP-10b 7b); density 1.2 g/cm3 EST; vendor part and price: BOM S1 (Zoro E-James 2830-1/4P)",
    "subsystem": "avionics",
    "status": "MODELLED",
-   "mass_g": 0.528,
-   "material": "Sorbothane 30 (polyurethane)",
+   "mass_g": 0.25,
+   "material": "silicone rubber Shore 30A",
    "cg_xyz_m": [
     0.067,
     -0.075,
-    0.0199
+    0.0197
    ],
    "make_or_buy": "buy",
    "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)"
@@ -191,12 +191,12 @@
    "name": "Bay cover (D-198, T-022 Q4): 0.6 mm printed PETG hood over the FC (T-092: now at y -75 under the FC annex, x 22.5-72.2, y -99 to -26.5), ESC and the phase-lead runs from the foam ditch to the ESC pads, with a low annex (RX hood) over the receiver enclosing the RX UART lead; bottom-open slots for the GPS lead, the battery tail and the two antennas",
    "subsystem": "avionics",
    "status": "MODELLED",
-   "mass_g": 18.27,
+   "mass_g": 14.6,
    "material": "PETG (printed)",
    "cg_xyz_m": [
-    0.064,
-    -0.0489,
-    0.0312
+    0.0633,
+    -0.048,
+    0.031
    ],
    "make_or_buy": "make",
    "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)"
@@ -218,7 +218,7 @@
   },
   {
    "id": "HWC-003",
-   "name": "FC mounting nuts: 4 x M2 thin nut (DIN 439 1.2 mm) in the boss hex pockets",
+   "name": "FC mounting nuts: 4 x M2 thin nut (DIN 439 1.2 mm) under the carrier central plate (soft mount: the screws never reach the wing bosses, T-135)",
    "subsystem": "avionics",
    "status": "MODELLED",
    "mass_g": 0.41,
@@ -247,7 +247,7 @@
    "part_b": "AVN-010",
    "via": "CT-GEL-PAD",
    "owner": "avionics",
-   "notes": "four Sorbothane pads glued on the four corner posts at the 80 mm square (FC on the wing, 75 mm left of centre (D-239 / D-240), not on the cage hub; T-115 soft mount)"
+   "notes": "four silicone 30A pads (D-274) on the four corner post wedges at the 80 mm square, trimmed on temporary tape then bonded with RTV silicone (BOM S2, 24 h cure, 3 mm displacement proof, T-135) (FC on the wing, 75 mm left of centre (D-239 / D-240), not on the cage hub; T-115 soft mount)"
   },
   {
    "id": "E-AVN-03",
@@ -255,7 +255,13 @@
    "part_b": "AVN-007",
    "via": "CT-GEL-PAD",
    "owner": "avionics",
-   "notes": "carrier plate bonded on the four pads (T-115 soft mount)"
+   "notes": "carrier wedges bonded on the four pads with RTV silicone (BOM S2, T-135); fail-safe: 2 slack glass-yarn loops (8 yarns of T3 style 1080 cloth each, epoxy-spliced, about 0.07 g EST, slack 10 mm, non-conductive, not drawn) round 2 diagonal arms and posts (T-115 soft mount)",
+   "retention": {
+    "item": "RTV silicone bond + 2 slack glass-yarn safety loops",
+    "count": 2,
+    "load_n": "3 mm displacement proof along x, y, z, 60 s each (about 4 x the quiet-flight travel 0.8 mm; pad strain about 29 % axial / 41 % shear, EST)",
+    "inspection": "each flight day: 8 bond lines, loops slack and unfrayed; 7b re-tap every 5 flights and after a hard landing"
+   }
   },
   {
    "id": "E-AVN-04",

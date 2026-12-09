@@ -2,7 +2,7 @@
 window.PROOF_GRAPH = {
  "schema": "proofs/1",
  "meta": {
-  "generated": "2026-12-09 05:38 UTC",
+  "generated": "2026-12-09 08:53 UTC",
   "dataset": "concept-a",
   "ok": true,
   "errors": [],
@@ -3322,7 +3322,7 @@ window.PROOF_GRAPH = {
    "type": "calculation",
    "title": "stall pred",
    "script": "redesign/qp/A/proofs/claims_a1_flight.py",
-   "function": "stall_pred",
+   "function": "stall",
    "equation": "1.3 Vs = 1.3 sqrt(2 m g / (rho S CLmax)) at the predicted mass; rho 1.20 (MISSION s1), g 9.807, S = the drawn planform common.wing_area_drawn() (0.2214 m2 at 0.95 m, D-278; was the typed 0.22), CLmax 0.75 EST (ISA rho 1.225 gives 17.56 m/s at 1.881 kg, T-084; the project basis is 1.20)",
    "inputs": {
     "m": "CL-A-MASS-PRED",
@@ -12181,7 +12181,7 @@ window.PROOF_GRAPH = {
   {
    "id": "WNG-002",
    "type": "part",
-   "title": "Spar, CF tube 12x10 x 0.90 m",
+   "title": "Spar, CF tube 12x10 x 0.95 m (D-278: full span B, tip to tip, flush with the core tips)",
    "status": "UNVERIFIED",
    "importance": 10
   },
@@ -12356,14 +12356,14 @@ window.PROOF_GRAPH = {
   {
    "id": "WNG-009-R",
    "type": "part",
-   "title": "Hinge damper stator (R): printed housing + pin, 35,000 cSt silicone fluid (D-271; preload strips removed)",
+   "title": "Hinge damper stator (R): printed housing + pin, 40,000 cSt silicone fluid (D-283; preload strips removed)",
    "status": "UNVERIFIED",
    "importance": 4
   },
   {
    "id": "WNG-009-L",
    "type": "part",
-   "title": "Hinge damper stator (L): printed housing + pin, 35,000 cSt silicone fluid (D-271; preload strips removed)",
+   "title": "Hinge damper stator (L): printed housing + pin, 40,000 cSt silicone fluid (D-283; preload strips removed)",
    "status": "UNVERIFIED",
    "importance": 4
   },
@@ -12398,42 +12398,42 @@ window.PROOF_GRAPH = {
   {
    "id": "CGE-003-UR",
    "type": "part",
-   "title": "Motor cup (UR; QP-4 FIXES 5 -> 4 g, EST, +0.3 g lead collar and hole D-198)",
+   "title": "Motor cup (UR; printed SOLID, 100 % infill PETG, 14.96 g from the CAD volume, T-135 N-M2; the mass roll-up reads printed_mass.json, not this placeholder)",
    "status": "UNVERIFIED",
    "importance": 5
   },
   {
    "id": "CGE-003-UL",
    "type": "part",
-   "title": "Motor cup (UL; QP-4 FIXES 5 -> 4 g, EST, +0.3 g lead collar and hole D-198)",
+   "title": "Motor cup (UL; printed SOLID, 100 % infill PETG, 14.96 g from the CAD volume, T-135 N-M2; the mass roll-up reads printed_mass.json, not this placeholder)",
    "status": "UNVERIFIED",
    "importance": 5
   },
   {
    "id": "CGE-003-LR",
    "type": "part",
-   "title": "Motor cup (LR; QP-4 FIXES 5 -> 4 g, EST, +0.3 g lead collar and hole D-198)",
+   "title": "Motor cup (LR; printed SOLID, 100 % infill PETG, 14.96 g from the CAD volume, T-135 N-M2; the mass roll-up reads printed_mass.json, not this placeholder)",
    "status": "UNVERIFIED",
    "importance": 5
   },
   {
    "id": "CGE-003-LL",
    "type": "part",
-   "title": "Motor cup (LL; QP-4 FIXES 5 -> 4 g, EST, +0.3 g lead collar and hole D-198)",
+   "title": "Motor cup (LL; printed SOLID, 100 % infill PETG, 14.96 g from the CAD volume, T-135 N-M2; the mass roll-up reads printed_mass.json, not this placeholder)",
    "status": "UNVERIFIED",
    "importance": 5
   },
   {
    "id": "FIN-002-R",
    "type": "part",
-   "title": "Fin rib tube 14x12 (R)",
+   "title": "Fin rib tube 25x23 (R)",
    "status": "UNVERIFIED",
    "importance": 1
   },
   {
    "id": "FIN-002-L",
    "type": "part",
-   "title": "Fin rib tube 14x12 (L)",
+   "title": "Fin rib tube 25x23 (L)",
    "status": "UNVERIFIED",
    "importance": 1
   },
@@ -12454,28 +12454,28 @@ window.PROOF_GRAPH = {
   {
    "id": "GER-002-UR",
    "type": "part",
-   "title": "Foot pad EVA/PE 12x15x30 (UR)",
+   "title": "Foot pad EVA/PE 12x15x33 (UR)",
    "status": "UNVERIFIED",
    "importance": 1
   },
   {
    "id": "GER-002-UL",
    "type": "part",
-   "title": "Foot pad EVA/PE 12x15x30 (UL)",
+   "title": "Foot pad EVA/PE 12x15x33 (UL)",
    "status": "UNVERIFIED",
    "importance": 1
   },
   {
    "id": "GER-002-LR",
    "type": "part",
-   "title": "Foot pad EVA/PE 12x15x30 (LR)",
+   "title": "Foot pad EVA/PE 12x15x33 (LR)",
    "status": "UNVERIFIED",
    "importance": 1
   },
   {
    "id": "GER-002-LL",
    "type": "part",
-   "title": "Foot pad EVA/PE 12x15x30 (LL)",
+   "title": "Foot pad EVA/PE 12x15x33 (LL)",
    "status": "UNVERIFIED",
    "importance": 1
   },
@@ -12552,7 +12552,7 @@ window.PROOF_GRAPH = {
   {
    "id": "AVN-007",
    "type": "part",
-   "title": "Sorbothane 30 durometer pads x4 (T-115 / D-272 sub-decisions C, E: FC soft mount; replaces the foam-tape hard mount): 4.0 x 4.0 mm x 6.35 mm each (0.25 in sheet, cut into 4 mm square strips), compression axis inclined 35.26 deg above horizontal pointing toward the pad centroid; dynamic E 0.658 MPa at 40 Hz 15 % strain, G = E / 3 EST, tan delta 0.80 (Sorbothane Data Sheet 101 via knowledge/fc-soft-mount-2026-12-02.md); kc 1,741 / ks 301 N/m per pad EST (t115_mount12.py); density 1.3 g/cm3 EST; vendor part and price: BOM S1",
+   "title": "Solid silicone Shore 30A pads x4 (D-274 / T-133: FC soft mount, replaces the D-272 Sorbothane 30 pads): 2.87 x 2.87 mm x 6.35 mm each (0.25 in sheet, cut into square strips), compression axis inclined 35.26 deg above horizontal pointing toward the pad centroid; E 0.73-1.14 MPa (BS 903 / Gent) from Shore 30A, G = E / 3, EST; cut 3.6 mm and trimmed to the TP-10b 7b band (2.87-3.35 mm); design translation 32.5 Hz, damping ratio 0.035-0.14 (bench gate TP-10b 7b); density 1.2 g/cm3 EST; vendor part and price: BOM S1 (Zoro E-James 2830-1/4P)",
    "status": "UNVERIFIED",
    "importance": 1
   },
@@ -12636,7 +12636,7 @@ window.PROOF_GRAPH = {
   {
    "id": "HWC-003",
    "type": "part",
-   "title": "FC mounting nuts: 4 x M2 thin nut (DIN 439 1.2 mm) in the boss hex pockets",
+   "title": "FC mounting nuts: 4 x M2 thin nut (DIN 439 1.2 mm) under the carrier central plate (soft mount: the screws never reach the wing bosses, T-135)",
    "status": "CHECKED",
    "importance": 1
   }

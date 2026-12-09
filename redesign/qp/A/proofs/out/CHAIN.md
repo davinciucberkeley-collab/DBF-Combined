@@ -1581,7 +1581,7 @@ Defined in: qp/A/REQUIREMENTS-A.md#a-p6
   - parts: WNG-001
   - `T-A-FIRST-CRUISE` (see above)
   - `ASM-A-CLMAX` (see above)
-  - calc `CALC-A-STALL-PRED` `redesign/qp/A/proofs/claims_a1_flight.py::stall_pred()`: `1.3 Vs = 1.3 sqrt(2 m g / (rho S CLmax)) at the predicted mass; rho 1.20 (MISSION s1), g 9.807, S = the drawn planform common.wing_area_drawn() (0.2214 m2 at 0.95 m, D-278; was the typed 0.22), CLmax 0.75 EST (ISA rho 1.225 gives 17.56 m/s at 1.881 kg, T-084; the project basis is 1.20)` — **CHECKED**
+  - calc `CALC-A-STALL-PRED` `redesign/qp/A/proofs/claims_a1_flight.py::stall()`: `1.3 Vs = 1.3 sqrt(2 m g / (rho S CLmax)) at the predicted mass; rho 1.20 (MISSION s1), g 9.807, S = the drawn planform common.wing_area_drawn() (0.2214 m2 at 0.95 m, D-278; was the typed 0.22), CLmax 0.75 EST (ISA rho 1.225 gives 17.56 m/s at 1.881 kg, T-084; the project basis is 1.20)` — **CHECKED**
     - `m` ← claim **CL-A-MASS-PRED** Predicted take-off mass against the 20 kg team carry figure (AM-103) = **1.963 kg** (limit <= 20 kg, margin +90%) — **UNVERIFIED** — chain under [A-D3](#a-d3)
     - `g` ← `P:env.g_ms2` (see above)
     - `rho` ← `P:env.rho_kgm3` (see above)

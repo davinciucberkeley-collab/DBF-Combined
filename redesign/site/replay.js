@@ -10,7 +10,7 @@ import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import M from './model.js?v=f81c89febb';
 
-const VER = '20261202b', GLB_URL = 'assets/concept-a.opt.glb?v=e769e60299', GLB_B64 = 'data/assembly.opt.glb.part1.js?v=4767816d1c';
+const VER = '20261202b', GLB_URL = 'assets/concept-a.opt.glb?v=e9f9ecac7a', GLB_B64 = 'data/assembly.opt.glb.part1.js?v=4c101f37fd';
 const REDUCE = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
 const $ = (s, r = document) => r.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));

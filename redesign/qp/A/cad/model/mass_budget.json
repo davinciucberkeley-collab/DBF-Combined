@@ -1,5 +1,5 @@
 {
- "_note": "concept A: weigh-in mass gate 1.47 kg (A-P1, D-190; the earlier 1.50 kg CAD gate of MASS-GATE s1 is superseded); predicted 1.920 kg EST misses it, allowed by AM-011 / D-219, physics checks govern; CG band 19.0..31.35 mm aft of the LE (A-P4, D-265; hard aft 31.75 mm), pack travel 6 mm fwd / 29 mm aft (D-267)",
+ "_note": "concept A: weigh-in 1.934 kg predicted (EST, D-272) against the 1.971 kg flying limit (CL-A-WINDOW-MASS, D-273; the 1.47 kg gate of D-190 is retired, mass is not a gate, AM-103); CG band 19.0..31.35 mm aft of the LE (A-P4, D-265; hard aft 31.75 mm), pack travel forward stop to 29 mm aft (D-272; fly at the aft stop)",
  "limit_g": 1470,
  "allocations_g": {},
  "cg_x_m": [

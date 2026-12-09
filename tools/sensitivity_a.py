@@ -4,7 +4,7 @@
 
 Reads redesign/qp/A/proofs/out/graph.json (structure and baseline values), redesign/qp/A/params-A.json (which inputs are
 est) and imports the calculation functions of claims_a*.py (module-level declarations only; nothing is written there).
-Design state described by the report: the working tree of the commit given by `git describe --always --dirty` at run time (D-277 / T-141 state, see git history, e.g. `git show 9014b330:docs/audits/2026-12-05-sensitivity.md`, for earlier states).
+Design state described by the report: the working tree of the commit given by `git describe --always --dirty` at run time (the report header names the latest CHANGE-LOG decision; see git history, e.g. `git show 9014b330:docs/audits/2026-12-05-sensitivity.md`, for earlier states).
 Perturbs one estimated input at a time in memory, re-evaluates the calculated claims, and writes
 docs/audits/2026-12-05-sensitivity.md and docs/audits/2026-12-05-sensitivity.json. No tracked file is modified.
 Stored claims (value read from a parameter that holds a sim / FE / report result) are not recomputed: they stay at
@@ -43,6 +43,18 @@ for p in (str(ROOT / "redesign" / "proofs"), str(PROOFS)):
 # ------------------------------------------------------------------ load
 G = json.loads(GRAPH.read_text(encoding="utf-8"))
 N = {n["id"]: n for n in G["nodes"]}
+
+
+
+def _last_decision():
+    """Highest D-nnn id that starts a row of redesign/params/CHANGE-LOG.md (for the report header)."""
+    import re as _re
+    try:
+        txt = (Path(__file__).resolve().parent.parent / "redesign" / "params" / "CHANGE-LOG.md").read_text(encoding="utf-8")
+    except OSError:
+        return "not read"
+    ids = [int(x) for x in _re.findall(r"^[|]?[ ]*[*]*D-([0-9]{3})(?![0-9])", txt, flags=_re.M)]
+    return "D-%d" % max(ids) if ids else "not found"
 
 
 def _walk(d, prefix, out):
@@ -552,7 +564,7 @@ def report(R, claim_by_id, drivers, noest):
         desc = subprocess.check_output(["git", "describe", "--always", "--dirty"], cwd=str(ROOT)).decode().strip()
     except Exception:
         desc = "unknown"
-    a(f"Design state: {desc} (working tree with the D-277 / T-141 changes: foot pad 33 mm, Lua spin cap, after the T-141 review; see git history for earlier states, for example `git show 9014b330:docs/audits/2026-12-05-sensitivity.md`).")
+    a(f"Design state: {desc} (the working tree at run time; latest decision in redesign/params/CHANGE-LOG.md: {_last_decision()}; earlier reports are in git history, for example `git show 9014b330:docs/audits/2026-12-05-sensitivity.md`).")
     a("")
     a("## Verdict")
     a("")

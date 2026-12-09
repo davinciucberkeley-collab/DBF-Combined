@@ -314,12 +314,12 @@ kit.claim("CL-A-STALL", "1.3 x clean stall speed at the 1.47 kg reference mass (
           how="Measured stall on the first cruise sorties (T-A-FIRST-CRUISE) replaces CLmax 0.75; 12.07 m/s stall, 15.69 m/s at 1.3 Vs at 1.47 kg (12.19 / 15.85 at 1.50 kg, MISSION s1).")
 
 
-@kit.calc("CALC-A-STALL-PRED", equation="1.3 Vs = 1.3 sqrt(2 m g / (rho S CLmax)) at the predicted mass; rho 1.20 (MISSION s1), g 9.807, S = the drawn planform common.wing_area_drawn() (0.2214 m2 at 0.95 m, D-278; was the typed 0.22), CLmax 0.75 EST (ISA rho 1.225 gives 17.56 m/s at 1.881 kg, T-084; the project basis is 1.20)", assumes=["ASM-A-CLMAX"],
+# AM-147 (2026-12-09): registered on `stall` (same formula, same six inputs; only the mass input differs) so the exported
+# calc names a function the hangar calc table has (`stall`); as a separate `stall_pred` function the hangar skipped the claim
+# ("not registered", docs/audits/2026-12-08-hangar-reimport.md). No number changes.
+stall_pred = kit.calc("CALC-A-STALL-PRED", title="stall pred", equation="1.3 Vs = 1.3 sqrt(2 m g / (rho S CLmax)) at the predicted mass; rho 1.20 (MISSION s1), g 9.807, S = the drawn planform common.wing_area_drawn() (0.2214 m2 at 0.95 m, D-278; was the typed 0.22), CLmax 0.75 EST (ISA rho 1.225 gives 17.56 m/s at 1.881 kg, T-084; the project basis is 1.20)", assumes=["ASM-A-CLMAX"],
           inputs={"m": "CL-A-MASS-PRED", "g": "P:env.g_ms2", "rho": "P:env.rho_kgm3", "s": "P:mission.s_m2", "cl": "ASM-A-CLMAX", "k": "P:req.cruise_ratio"},
-          units={"m": "kg", "rho": "kg/m3", "s": "m2"})
-def stall_pred(m, g, rho, s, cl, k):
-    vs = math.sqrt(2 * m * g / (rho * s * cl))
-    return {"vs_ms": vs, "k_vs_ms": k * vs}
+          units={"m": "kg", "rho": "kg/m3", "s": "m2"})(stall)
 
 
 kit.claim("CL-A-STALL-PRED", "1.3 x clean stall speed at the predicted take-off mass", calc="CALC-A-STALL-PRED", output="k_vs_ms", unit="m/s",

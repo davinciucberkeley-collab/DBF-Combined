@@ -19,13 +19,13 @@
   },
   {
    "id": "GER-002-UR",
-   "name": "Foot pad EVA/PE 12x15x30 (UR)",
+   "name": "Foot pad EVA/PE 12x15x33 (UR)",
    "subsystem": "landing",
    "status": "MODELLED",
-   "mass_g": 0.7,
+   "mass_g": 0.77,
    "material": "EVA / PE foam",
    "cg_xyz_m": [
-    0.3225,
+    0.324,
     0.38,
     0.1907
    ],
@@ -49,13 +49,13 @@
   },
   {
    "id": "GER-002-UL",
-   "name": "Foot pad EVA/PE 12x15x30 (UL)",
+   "name": "Foot pad EVA/PE 12x15x33 (UL)",
    "subsystem": "landing",
    "status": "MODELLED",
-   "mass_g": 0.7,
+   "mass_g": 0.77,
    "material": "EVA / PE foam",
    "cg_xyz_m": [
-    0.3225,
+    0.324,
     -0.38,
     0.1907
    ],
@@ -79,13 +79,13 @@
   },
   {
    "id": "GER-002-LR",
-   "name": "Foot pad EVA/PE 12x15x30 (LR)",
+   "name": "Foot pad EVA/PE 12x15x33 (LR)",
    "subsystem": "landing",
    "status": "MODELLED",
-   "mass_g": 0.7,
+   "mass_g": 0.77,
    "material": "EVA / PE foam",
    "cg_xyz_m": [
-    0.3225,
+    0.324,
     0.38,
     -0.1907
    ],
@@ -109,13 +109,13 @@
   },
   {
    "id": "GER-002-LL",
-   "name": "Foot pad EVA/PE 12x15x30 (LL)",
+   "name": "Foot pad EVA/PE 12x15x33 (LL)",
    "subsystem": "landing",
    "status": "MODELLED",
-   "mass_g": 0.7,
+   "mass_g": 0.77,
    "material": "EVA / PE foam",
    "cg_xyz_m": [
-    0.3225,
+    0.324,
     -0.38,
     -0.1907
    ],
