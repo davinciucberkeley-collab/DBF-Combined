@@ -40,3 +40,7 @@ Also pending for the same render: step E2 card wording for the AVN-010 carriers 
 ## AM-108 re-render check (2026-12-03, Claude)
 - Frame check of the D-272 steps (E3e FC soft mount, E7 bay cover with the FC annex, E7 checkpoint): callouts match the CAD (carrier 0.5 mm CF T-arms, electrical.py CAR_T; Sorbothane 30 pads x4; checkpoint 1.934 kg, CG about 27.8 mm).
 - F24 (found): the BUILD COMPLETE end card still read "1.918 kg EST, CG 19-25.5 mm" (render_build_a.py, hard-coded). Fixed to 1.934 kg (D-272), band 19-31.35 mm, about 27.8 mm at the aft stop. Same stale figures in BUILD-GUIDE-A.md section 14 (1.918 kg, 26.87 mm) corrected to 1.934 kg / 27.76 mm (CL-A-CG-TRIM-AFT). Film re-rendered.
+
+## After the AM-125 re-render (2026-12-08, Claude)
+- Re-render done 2026-12-08 on the 0.95 m wing (T-149): 77 steps, 1024.5 s; frames A1, B0a, E7 and the end card checked.
+- F25 (CLOSED 2026-12-08, AM-134: film re-rendered, render exit 0 and publish exit 0 in redesign/qp/A/mechanism/out/T157_data/film_render.log; frame at 424 s, T157_data/film_B4_t424.png, shows "40,000 cSt silicone (FPR040000)" on the MAKE IT bar, the step text and the tools line; a-build.mp4 28.4 MB). Original entry (found after the earlier render): the damper step (a_build_steps.py lines 393-405) now reads "40,000 cSt silicone (Flash Point FPR040000)" after D-283, but the rendered film still shows 35,000 cSt on that step's card and print callout. Text-only change, one step. Not re-rendered: waits for Dillon's go (the film target shows stale until then).

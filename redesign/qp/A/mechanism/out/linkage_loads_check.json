@@ -162,51 +162,51 @@
     "tau_stall_Nm": 0.333,
     "tau_hold_Nm": 0.13487516964804636,
     "torque_margin_hold": 2.468949628526554,
-    "tau_loaded_Nm": 0.15938493557614164,
-    "torque_margin_loaded": 2.0892815170786245,
+    "tau_loaded_Nm": 0.1628863307087267,
+    "torque_margin_loaded": 2.044370442572437,
     "superseded_damper_12500cSt": {
      "damper_slew_Nm": 0.0098,
      "tau_loaded_Nm": 0.14362865747950895,
      "torque_margin_loaded": 2.318478817832772,
      "elevon_rate_loaded_deg_s": 234.44068372026194
     },
-    "damper_slew_Nm": 0.02744,
-    "servo_speed_loaded_rad_s": 4.199798344086487,
-    "elevon_rate_loaded_deg_s": 214.9344978280568,
+    "damper_slew_Nm": 0.03136,
+    "servo_speed_loaded_rad_s": 4.11509858874773,
+    "elevon_rate_loaded_deg_s": 210.59978985201118,
     "elevon_rate_no_load_deg_s": 412.25217416621393,
-    "speed_margin_R1": 2.68668122285071,
-    "speed_margin_R2": 1.4135490814177472,
-    "speed_margin_R3": 0.7774519947797609,
-    "sine_limit_Hz_at_11deg": 3.1098079791190445,
-    "sine_limit_Hz_at_20deg": 1.7103943885154742,
+    "speed_margin_R1": 2.63249737315014,
+    "speed_margin_R2": 1.3850412218620642,
+    "speed_margin_R3": 0.7617726720241353,
+    "sine_limit_Hz_at_11deg": 3.047090688096542,
+    "sine_limit_Hz_at_20deg": 1.6758998784530978,
     "ok": true
    },
    "8.0V_EST_0.440_speed_at_6V": {
     "tau_stall_Nm": 0.44,
     "tau_hold_Nm": 0.13487516964804636,
     "torque_margin_hold": 3.2622757854404916,
-    "tau_loaded_Nm": 0.15938493557614164,
-    "torque_margin_loaded": 2.7606122147585426,
+    "tau_loaded_Nm": 0.1628863307087267,
+    "torque_margin_loaded": 2.7012702544500673,
     "superseded_damper_12500cSt": {
      "damper_slew_Nm": 0.0098,
      "tau_loaded_Nm": 0.14362865747950895,
      "torque_margin_loaded": 3.063455495034293,
      "elevon_rate_loaded_deg_s": 277.68120526052763
     },
-    "damper_slew_Nm": 0.02744,
-    "servo_speed_loaded_rad_s": 5.137402242894055,
-    "elevon_rate_loaded_deg_s": 262.9185691193814,
+    "damper_slew_Nm": 0.03136,
+    "servo_speed_loaded_rad_s": 5.073299928058132,
+    "elevon_rate_loaded_deg_s": 259.63798331023776,
     "elevon_rate_no_load_deg_s": 412.25217416621393,
-    "speed_margin_R1": 3.2864821139922675,
-    "speed_margin_R2": 1.7291235498346156,
-    "speed_margin_R3": 0.9510179524090385,
-    "sine_limit_Hz_at_11deg": 3.804071809636155,
-    "sine_limit_Hz_at_20deg": 2.092239495299885,
+    "speed_margin_R1": 3.245474791377972,
+    "speed_margin_R2": 1.7075482833981555,
+    "speed_margin_R3": 0.9391515558689855,
+    "sine_limit_Hz_at_11deg": 3.7566062234759423,
+    "sine_limit_Hz_at_20deg": 2.066133422911768,
     "ok": true
    }
   },
   "ok": true,
-  "cross_check": "AR-002 (linkage_dynamics.json): hold_margin 2.93 at 0.397 N m and 2.46 at 0.333 N m for tau = g x 0.146; this adds preload + damper (g x (0.0 preload, strips removed + 0.02744) N m with the 35,000 cSt damper, D-271; was 0.0098) and the speed",
+  "cross_check": "AR-002 (linkage_dynamics.json): hold_margin 2.93 at 0.397 N m and 2.46 at 0.333 N m for tau = g x 0.146; this adds preload + damper (g x (0.0 preload, strips removed + 0.03136) N m with the 40,000 cSt damper = 3.2 x 0.0098, D-283; was 0.02744 at 35,000 cSt, D-271 and 0.0098 at 12,500 cSt) and the speed",
   "not_modelled": "servo rotor / gear inertia, BEC rail sag under load (lowers torque and speed), stall current: all \"-\""
  },
  "motor_mount_evidence_D209": {
@@ -455,7 +455,7 @@
    "model": "slop along the rod = sum of the diametral clearances, elevon free play = slop / horn radius (small angle, rod along the horn tangent at neutral); clevis cheek holes are vendor parts with no published size (\"-\"): measured at E1"
   },
   "basis": "FLUTTER basis (review r3 m-7): the 1 deg guide is the SERVO.md s4 flutter limit, kept as the claim limit because it is the only sourced number (a control-precision limit has none). Not in the budget: servo gear backlash (\"-\") and the clevis cheek holes (\"-\"): measure the BUILT value at BUILD D5b / E1 and compare it with 1 deg.",
-  "mitigation": "hinge viscous damper: flutter has no instability for any K 0.01-20 N m/rad (FIXES2 s1, CL-A-FLUTTER-ELEVON-*, D-271 35,000 cSt fluid); free play now inside the 1 deg guide with the #58 / 1.90 mm drilled holes, so the hinge preload strips are removed (D-271); E1 bench measurement"
+  "mitigation": "hinge viscous damper: flutter has no instability for any K 0.01-20 N m/rad (FIXES2 s1, CL-A-FLUTTER-ELEVON-*, D-283 40,000 cSt fluid); free play now inside the 1 deg guide with the #58 / 1.90 mm drilled holes, so the hinge preload strips are removed (D-271); E1 bench measurement"
  },
  "pass": {
   "rod_leg_music_wire_recalled": true,
@@ -481,5 +481,5 @@
   "keeper_bridge_stall": true,
   "servo_speed_margin_ge_1": true
  },
- "git_head": "71d05f141254602f8de3a721c72ad6ff7c7432e8"
+ "git_head": "5d2b55e39469a2e5f193f86857d08ed15d726d6f"
 }

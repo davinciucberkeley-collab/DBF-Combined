@@ -1938,10 +1938,10 @@
     "v": "P:sim.roll_a1_peak_degs"
    },
    "outputs": {
-    "v": 61.8
+    "v": 61.6
    },
    "input_values": {
-    "v": 61.8
+    "v": 61.6
    }
   },
   {
@@ -1963,7 +1963,7 @@
     "WNG-006-L"
    ],
    "how": "D-279 (T-144, 2026-12-06): D279_TU09_T074 at 1.9625 kg, CG 27.53 mm: peak 61.8 deg/s (D279_sims/roll_d279.txt); below the 62.4 record, so the claimed value becomes 61.8 (lower record kept). Before: D-277 (T-142, 2026-12-05): D277_TU09_T074 at 1.949 kg, CG 26.92 mm: peak 65.3 deg/s (D277_sims/roll_d277.txt); the claimed value stays the lower record 62.4. Before: D-275 (T-136, 2026-12-05): D275_TU09_T074 at 1.949 kg, CG 26.87 mm, current A.param: peak 65.4 deg/s (D275_sims/roll_d275.txt); the claimed value stays the lower record 62.4. Before: D-274 (T-133 review fixes M4, 2026-12-05): the D-255 A1 run re-run with the D-274 A.param (T133_TU09_T074, same arguments): peak roll rate 65.5 deg/s (record 62.4, kept as the claimed value, the lower; T133_sitl.md). T-123c (audit M3, 2026-12-04): re-pointed from the D-195 run (R5_rt65, 106.9 deg/s at 1.455 kg, RLL2SRV_RMAX 150, kept as a record in P:sim.roll_141_degs) to the D-255 A1 evidence: 62.4 deg/s peak after the gust start, 1.881 kg, CG 23.49 mm, RLL2SRV_RMAX 45 (the flight file value). Not re-run at 1.934 kg / CG 27.76 mm (needs a sim round). Measure the roll rate on the first cruise (T-A-FIRST-CRUISE).",
-   "value": 61.8
+   "value": 61.6
   },
   {
    "id": "CALC-A-ROLL-GATE-READ",
@@ -1976,10 +1976,10 @@
     "v": "P:sim.roll_a1_bank_change_s"
    },
    "outputs": {
-    "v": 1.5
+    "v": 1.47
    },
    "input_values": {
-    "v": 1.5
+    "v": 1.47
    }
   },
   {
@@ -2001,7 +2001,7 @@
     "WNG-006-L"
    ],
    "how": "D-279 (T-144, 2026-12-06): D279_TU09_T074 at 1.9625 kg, CG 27.53 mm: 60 deg change 1.42 s (D279_sims/roll_d279.txt); the claimed slower 1.50 s record stays. Before: D-277 (T-142, 2026-12-05): D277_TU09_T074 at 1.949 kg, CG 26.92 mm: 60 deg change 1.37 s (D277_sims/roll_d277.txt); the claimed 1.50 s record stays. Before: D-275 (T-136, 2026-12-05): D275_TU09_T074 at 1.949 kg, CG 26.87 mm: 60 deg change 1.37 s by roll_metric.py (D275_sims/roll_d275.txt); the claimed 1.50 s record stays. Before: D-274 (T-133 review fixes M4, 2026-12-05): the D-255 A1 run re-run with the D-274 A.param (T133_TU09_T074): 60 deg change 1.37 s by T133_sitl/roll_metric.py, which gives 1.47 s on the record run (the review-D255 reading 1.50 s is kept as the claimed value, the slower; T133_sitl.md). T-123c (audit M3, 2026-12-04): re-pointed from the D-195 gate run (R5_rt65g, 106.4 deg/s at 1.47 kg, RMAX 150, kept in P:sim.roll_150_degs) to the D-255 A1 bank-change time, 1.50 s against the 1.7 s Category B line (60 deg change measured from the bank at the commanded reversal, the D-255 definition). Command to command the same run gives 1.81 s, above 1.7 s (review-D255.md): stated here, so the pass rests on the D-255 definition. EST, one sample, not re-run at 1.934 kg. Measure on the first cruise (T-A-FIRST-CRUISE).",
-   "value": 1.5
+   "value": 1.47
   },
   {
    "id": "CALC-A-PITCH-USE-READ",
@@ -2014,10 +2014,10 @@
     "v": "P:sim.pitch_use_15_worst"
    },
    "outputs": {
-    "v": 0.51
+    "v": 0.5
    },
    "input_values": {
-    "v": 0.51
+    "v": 0.5
    }
   },
   {
@@ -2039,7 +2039,7 @@
     "WNG-006-L"
    ],
    "how": "D-279 (T-144, 2026-12-06): transition runs re-run at 1.9625 kg, flying CG 27.53 mm, S 0.2262, current A.param (D279_sims/REPORT.md s4, d279_results.json): T074 / T074b / T074c 0.53 / 0.53 / 0.53, Z5 / Z5b 0.48 / 0.51, so the claimed worst is 0.53 (was 0.59); RQ4 elevon 18.6 deg, no saturation; forward-CG (22.96 mm) T074 0.69, RQ4 0.85 at the stop, informational FAIL; NP 47 mm EST. Before: D-277 (T-142, 2026-12-05): transition runs re-run at 1.949 kg, flying CG 26.92 mm, current A.param (D277_sims/REPORT.md s4, d277_results.json): T074 / T074b / T074c 0.57 / 0.59 / 0.57, Z5 / Z5b 0.53 / 0.51, so the claimed worst is 0.59 (was 0.57; limit 0.60, margin 0.01); RQ4 / RQ4b elevon 19.7 / 19.7 deg, 0.05 / 0.05 s saturation; RQ5 15.3 / 15.5 deg; forward-CG (22.32 mm) T074 0.73 and RQ4 0.87 at the stop FAIL, informational; with the script cap 1.0 at the sag T074_lua 0.48 and Z5_lua 0.52. Before: D-275 (T-136, 2026-12-05): transition runs re-run at 1.949 kg, flying CG 26.87 mm, current A.param (D275_sims/REPORT.md s4, d275_results.json): T074 / T074b / T074c 0.57 / 0.57 / 0.57, Z5 / Z5b 0.51 / 0.53, so the claimed worst is 0.57 (was 0.55); RQ4 elevon 19.7 / 19.6 deg, 0.1 / 0.05 s saturation; forward-CG (22.26 mm) T074 0.72, RQ4 0.87 at the stop, informational FAIL. Before: D-274 (T-133 review fixes M4, 2026-12-05): the transition runs re-run with the D-274 A.param (INS_HNTC2 notch 120 / 40 / 30, Q_A_RAT_RLL_FLTD 20; T133_sitl.md): T074 / T074b / T074c 0.55 / 0.55 / 0.54, Z5 / Z5b 0.51 / 0.52 (D272 0.52 / 0.54 / 0.54, 0.49 / 0.51), so the claimed worst is 0.55 (was 0.54, inside the 0.03 repeat scatter); forward-CG cases 0.68 / 0.86 informational as before. D-272 (T-115) re-run of D-267 (T-109): at NP 47 mm EST the pack flies at its 29 mm aft stop (flying CG 27.76 mm, 1.934 kg per CL-A-CG-TRIM-AFT / CL-A-MASS-PRED, the D272_sims run; the T-115 note said 28.15 mm / 1.935 kg, corrected 2026-12-04, T-123c; T-109 26.87 mm: 0.58) with A.param PTCH2SRV_RMAX_UP 26, PTCH2SRV_TCONST 0.8, PTCH2SRV_RLL 0.6 and Q_TAILSIT_RAT_FW 10; worst transition 0.54 (T074 x3, Z5 x2), cruise gust RQ4 0 s at the 20 deg stop. Margin 0.06 is about two SITL repeat-scatter bands (about 0.03) and the NP is an estimate (band 44-51): TP-11 measures the trim gradient on the first cruise and the D-267 NP plan sets ballast or a flight restriction if the NP is aft of 47. First transition flight logs the elevon commands.",
-   "value": 0.51
+   "value": 0.5
   }
  ]
 }

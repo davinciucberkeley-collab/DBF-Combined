@@ -1,0 +1,906 @@
+{
+ "servo": {
+  "37500": {
+   "damper_slew_nm": 0.0294,
+   "damper_slew_cold_nm": 0.050274,
+   "factor_25c": 1.6260162601626016,
+   "factor_0c_real_arms": 1.5696873659884572,
+   "speed_margin_R2_6V": 1.399295151639906,
+   "speed_margin_R1_6V": 2.659589298000425,
+   "tau_loaded_6V": 0.16113563314243418
+  },
+  "40000": {
+   "damper_slew_nm": 0.03136,
+   "damper_slew_cold_nm": 0.053625599999999995,
+   "factor_25c": 1.60853988447759,
+   "factor_0c_real_arms": 1.543977170510243,
+   "speed_margin_R2_6V": 1.3850412218620642,
+   "speed_margin_R1_6V": 2.63249737315014,
+   "tau_loaded_6V": 0.1628863307087267
+  },
+  "42500": {
+   "damper_slew_nm": 0.03332,
+   "damper_slew_cold_nm": 0.056977200000000006,
+   "factor_25c": 1.5914351851851856,
+   "factor_0c_real_arms": 1.5190956263569313,
+   "speed_margin_R2_6V": 1.3707872920842232,
+   "speed_margin_R1_6V": 2.605405448299855,
+   "tau_loaded_6V": 0.16463702827501922
+  },
+  "44000": {
+   "damper_slew_nm": 0.034496,
+   "damper_slew_cold_nm": 0.05898816,
+   "factor_25c": 1.5813458690933138,
+   "factor_0c_real_arms": 1.504547946426888,
+   "speed_margin_R2_6V": 1.3622349342175182,
+   "speed_margin_R1_6V": 2.5891502933896837,
+   "tau_loaded_6V": 0.16568744681479475
+  }
+ },
+ "flutter": [
+  {
+   "grade": "37500",
+   "name": "B hot cf 0.25",
+   "corner": "kd",
+   "nunst": 0,
+   "band": null,
+   "vmin": 36.0,
+   "kv": 0.01520056564806975
+  },
+  {
+   "grade": "37500",
+   "name": "B hot cf 0.25",
+   "corner": "nom",
+   "nunst": 0,
+   "band": null,
+   "vmin": 38.5,
+   "kv": 0.0981662653938344
+  },
+  {
+   "grade": "37500",
+   "name": "B hot cf 0.25",
+   "corner": "hi",
+   "nunst": 0,
+   "band": null,
+   "vmin": 42.5,
+   "kv": 0.16102281972975765
+  },
+  {
+   "grade": "37500",
+   "name": "C nominal cf 0.25",
+   "corner": "kd",
+   "nunst": 0,
+   "band": null,
+   "vmin": 39.5,
+   "kv": 0.01
+  },
+  {
+   "grade": "37500",
+   "name": "C nominal cf 0.25",
+   "corner": "nom",
+   "nunst": 0,
+   "band": null,
+   "vmin": 42.5,
+   "kv": 0.01
+  },
+  {
+   "grade": "37500",
+   "name": "C nominal cf 0.25",
+   "corner": "hi",
+   "nunst": 0,
+   "band": null,
+   "vmin": 47.5,
+   "kv": 0.01
+  },
+  {
+   "grade": "37500",
+   "name": "D cold cf 0.25",
+   "corner": "kd",
+   "nunst": 0,
+   "band": null,
+   "vmin": 42.0,
+   "kv": 0.01
+  },
+  {
+   "grade": "37500",
+   "name": "D cold cf 0.25",
+   "corner": "nom",
+   "nunst": 0,
+   "band": null,
+   "vmin": 45.5,
+   "kv": 0.01
+  },
+  {
+   "grade": "37500",
+   "name": "D cold cf 0.25",
+   "corner": "hi",
+   "nunst": 0,
+   "band": null,
+   "vmin": 51.0,
+   "kv": 0.01
+  },
+  {
+   "grade": "37500",
+   "name": "E half cf 0.25",
+   "corner": "kd",
+   "nunst": 0,
+   "band": null,
+   "vmin": 29.5,
+   "kv": 0.19478295490101807
+  },
+  {
+   "grade": "37500",
+   "name": "E half cf 0.25",
+   "corner": "nom",
+   "nunst": 0,
+   "band": null,
+   "vmin": 31.0,
+   "kv": 0.34477956483383304
+  },
+  {
+   "grade": "37500",
+   "name": "E half cf 0.25",
+   "corner": "hi",
+   "nunst": 0,
+   "band": null,
+   "vmin": 34.0,
+   "kv": 0.45006003392168314
+  },
+  {
+   "grade": "37500",
+   "name": "B hot cf 0.35",
+   "corner": "kd",
+   "nunst": 0,
+   "band": null,
+   "vmin": 39.5,
+   "kv": 0.01
+  },
+  {
+   "grade": "37500",
+   "name": "B hot cf 0.35",
+   "corner": "nom",
+   "nunst": 0,
+   "band": null,
+   "vmin": 42.5,
+   "kv": 0.01
+  },
+  {
+   "grade": "37500",
+   "name": "B hot cf 0.35",
+   "corner": "hi",
+   "nunst": 0,
+   "band": null,
+   "vmin": 47.5,
+   "kv": 0.01
+  },
+  {
+   "grade": "37500",
+   "name": "C nominal cf 0.35",
+   "corner": "kd",
+   "nunst": 0,
+   "band": null,
+   "vmin": 41.5,
+   "kv": 0.01
+  },
+  {
+   "grade": "37500",
+   "name": "C nominal cf 0.35",
+   "corner": "nom",
+   "nunst": 0,
+   "band": null,
+   "vmin": 45.0,
+   "kv": 0.01
+  },
+  {
+   "grade": "37500",
+   "name": "C nominal cf 0.35",
+   "corner": "hi",
+   "nunst": 0,
+   "band": null,
+   "vmin": 51.0,
+   "kv": 0.01
+  },
+  {
+   "grade": "37500",
+   "name": "D cold cf 0.35",
+   "corner": "kd",
+   "nunst": 0,
+   "band": null,
+   "vmin": 42.5,
+   "kv": 0.01
+  },
+  {
+   "grade": "37500",
+   "name": "D cold cf 0.35",
+   "corner": "nom",
+   "nunst": 0,
+   "band": null,
+   "vmin": 46.5,
+   "kv": 0.01
+  },
+  {
+   "grade": "37500",
+   "name": "D cold cf 0.35",
+   "corner": "hi",
+   "nunst": 0,
+   "band": null,
+   "vmin": 52.5,
+   "kv": 0.01
+  },
+  {
+   "grade": "37500",
+   "name": "E half cf 0.35",
+   "corner": "kd",
+   "nunst": 0,
+   "band": null,
+   "vmin": 33.5,
+   "kv": 0.01
+  },
+  {
+   "grade": "37500",
+   "name": "E half cf 0.35",
+   "corner": "nom",
+   "nunst": 0,
+   "band": null,
+   "vmin": 36.0,
+   "kv": 0.01
+  },
+  {
+   "grade": "37500",
+   "name": "E half cf 0.35",
+   "corner": "hi",
+   "nunst": 0,
+   "band": null,
+   "vmin": 39.5,
+   "kv": 0.01
+  },
+  {
+   "grade": "40000",
+   "name": "B hot cf 0.25",
+   "corner": "kd",
+   "nunst": 0,
+   "band": null,
+   "vmin": 36.5,
+   "kv": 0.01
+  },
+  {
+   "grade": "40000",
+   "name": "B hot cf 0.25",
+   "corner": "nom",
+   "nunst": 0,
+   "band": null,
+   "vmin": 39.5,
+   "kv": 0.01
+  },
+  {
+   "grade": "40000",
+   "name": "B hot cf 0.25",
+   "corner": "hi",
+   "nunst": 0,
+   "band": null,
+   "vmin": 43.5,
+   "kv": 0.04762564647937075
+  },
+  {
+   "grade": "40000",
+   "name": "C nominal cf 0.25",
+   "corner": "kd",
+   "nunst": 0,
+   "band": null,
+   "vmin": 40.0,
+   "kv": 0.01
+  },
+  {
+   "grade": "40000",
+   "name": "C nominal cf 0.25",
+   "corner": "nom",
+   "nunst": 0,
+   "band": null,
+   "vmin": 43.0,
+   "kv": 0.01
+  },
+  {
+   "grade": "40000",
+   "name": "C nominal cf 0.25",
+   "corner": "hi",
+   "nunst": 0,
+   "band": null,
+   "vmin": 48.0,
+   "kv": 0.01
+  },
+  {
+   "grade": "40000",
+   "name": "D cold cf 0.25",
+   "corner": "kd",
+   "nunst": 0,
+   "band": null,
+   "vmin": 42.0,
+   "kv": 0.01
+  },
+  {
+   "grade": "40000",
+   "name": "D cold cf 0.25",
+   "corner": "nom",
+   "nunst": 0,
+   "band": null,
+   "vmin": 45.5,
+   "kv": 0.01
+  },
+  {
+   "grade": "40000",
+   "name": "D cold cf 0.25",
+   "corner": "hi",
+   "nunst": 0,
+   "band": null,
+   "vmin": 51.5,
+   "kv": 0.01
+  },
+  {
+   "grade": "40000",
+   "name": "E half cf 0.25",
+   "corner": "kd",
+   "nunst": 0,
+   "band": null,
+   "vmin": 30.0,
+   "kv": 0.20234088928424027
+  },
+  {
+   "grade": "40000",
+   "name": "E half cf 0.25",
+   "corner": "nom",
+   "nunst": 0,
+   "band": null,
+   "vmin": 32.0,
+   "kv": 0.2641268705669894
+  },
+  {
+   "grade": "40000",
+   "name": "E half cf 0.25",
+   "corner": "hi",
+   "nunst": 0,
+   "band": null,
+   "vmin": 34.5,
+   "kv": 0.5045085863982115
+  },
+  {
+   "grade": "40000",
+   "name": "B hot cf 0.35",
+   "corner": "kd",
+   "nunst": 0,
+   "band": null,
+   "vmin": 39.5,
+   "kv": 0.01
+  },
+  {
+   "grade": "40000",
+   "name": "B hot cf 0.35",
+   "corner": "nom",
+   "nunst": 0,
+   "band": null,
+   "vmin": 43.0,
+   "kv": 0.01
+  },
+  {
+   "grade": "40000",
+   "name": "B hot cf 0.35",
+   "corner": "hi",
+   "nunst": 0,
+   "band": null,
+   "vmin": 48.0,
+   "kv": 0.01
+  },
+  {
+   "grade": "40000",
+   "name": "C nominal cf 0.35",
+   "corner": "kd",
+   "nunst": 0,
+   "band": null,
+   "vmin": 41.5,
+   "kv": 0.01
+  },
+  {
+   "grade": "40000",
+   "name": "C nominal cf 0.35",
+   "corner": "nom",
+   "nunst": 0,
+   "band": null,
+   "vmin": 45.5,
+   "kv": 0.01
+  },
+  {
+   "grade": "40000",
+   "name": "C nominal cf 0.35",
+   "corner": "hi",
+   "nunst": 0,
+   "band": null,
+   "vmin": 51.0,
+   "kv": 0.01
+  },
+  {
+   "grade": "40000",
+   "name": "D cold cf 0.35",
+   "corner": "kd",
+   "nunst": 0,
+   "band": null,
+   "vmin": 43.0,
+   "kv": 0.01
+  },
+  {
+   "grade": "40000",
+   "name": "D cold cf 0.35",
+   "corner": "nom",
+   "nunst": 0,
+   "band": null,
+   "vmin": 46.5,
+   "kv": 0.01
+  },
+  {
+   "grade": "40000",
+   "name": "D cold cf 0.35",
+   "corner": "hi",
+   "nunst": 0,
+   "band": null,
+   "vmin": 53.0,
+   "kv": 0.01
+  },
+  {
+   "grade": "40000",
+   "name": "E half cf 0.35",
+   "corner": "kd",
+   "nunst": 0,
+   "band": null,
+   "vmin": 34.0,
+   "kv": 0.01
+  },
+  {
+   "grade": "40000",
+   "name": "E half cf 0.35",
+   "corner": "nom",
+   "nunst": 0,
+   "band": null,
+   "vmin": 36.5,
+   "kv": 0.01
+  },
+  {
+   "grade": "40000",
+   "name": "E half cf 0.35",
+   "corner": "hi",
+   "nunst": 0,
+   "band": null,
+   "vmin": 40.0,
+   "kv": 0.01
+  },
+  {
+   "grade": "42500",
+   "name": "B hot cf 0.25",
+   "corner": "kd",
+   "nunst": 0,
+   "band": null,
+   "vmin": 37.0,
+   "kv": 0.01
+  },
+  {
+   "grade": "42500",
+   "name": "B hot cf 0.25",
+   "corner": "nom",
+   "nunst": 0,
+   "band": null,
+   "vmin": 40.0,
+   "kv": 0.01
+  },
+  {
+   "grade": "42500",
+   "name": "B hot cf 0.25",
+   "corner": "hi",
+   "nunst": 0,
+   "band": null,
+   "vmin": 44.0,
+   "kv": 0.07239367658414374
+  },
+  {
+   "grade": "42500",
+   "name": "C nominal cf 0.25",
+   "corner": "kd",
+   "nunst": 0,
+   "band": null,
+   "vmin": 40.0,
+   "kv": 0.01
+  },
+  {
+   "grade": "42500",
+   "name": "C nominal cf 0.25",
+   "corner": "nom",
+   "nunst": 0,
+   "band": null,
+   "vmin": 43.5,
+   "kv": 0.01
+  },
+  {
+   "grade": "42500",
+   "name": "C nominal cf 0.25",
+   "corner": "hi",
+   "nunst": 0,
+   "band": null,
+   "vmin": 48.5,
+   "kv": 0.01
+  },
+  {
+   "grade": "42500",
+   "name": "D cold cf 0.25",
+   "corner": "kd",
+   "nunst": 0,
+   "band": null,
+   "vmin": 42.0,
+   "kv": 0.01
+  },
+  {
+   "grade": "42500",
+   "name": "D cold cf 0.25",
+   "corner": "nom",
+   "nunst": 0,
+   "band": null,
+   "vmin": 46.0,
+   "kv": 0.01
+  },
+  {
+   "grade": "42500",
+   "name": "D cold cf 0.25",
+   "corner": "hi",
+   "nunst": 0,
+   "band": null,
+   "vmin": 51.5,
+   "kv": 0.01
+  },
+  {
+   "grade": "42500",
+   "name": "E half cf 0.25",
+   "corner": "kd",
+   "nunst": 0,
+   "band": null,
+   "vmin": 30.5,
+   "kv": 0.20234088928424027
+  },
+  {
+   "grade": "42500",
+   "name": "E half cf 0.25",
+   "corner": "nom",
+   "nunst": 0,
+   "band": null,
+   "vmin": 32.5,
+   "kv": 0.27437547552118347
+  },
+  {
+   "grade": "42500",
+   "name": "E half cf 0.25",
+   "corner": "hi",
+   "nunst": 0,
+   "band": null,
+   "vmin": 35.5,
+   "kv": 0.40148778354727443
+  },
+  {
+   "grade": "42500",
+   "name": "B hot cf 0.35",
+   "corner": "kd",
+   "nunst": 0,
+   "band": null,
+   "vmin": 40.0,
+   "kv": 0.01
+  },
+  {
+   "grade": "42500",
+   "name": "B hot cf 0.35",
+   "corner": "nom",
+   "nunst": 0,
+   "band": null,
+   "vmin": 43.5,
+   "kv": 0.01
+  },
+  {
+   "grade": "42500",
+   "name": "B hot cf 0.35",
+   "corner": "hi",
+   "nunst": 0,
+   "band": null,
+   "vmin": 48.5,
+   "kv": 0.01
+  },
+  {
+   "grade": "42500",
+   "name": "C nominal cf 0.35",
+   "corner": "kd",
+   "nunst": 0,
+   "band": null,
+   "vmin": 42.0,
+   "kv": 0.01
+  },
+  {
+   "grade": "42500",
+   "name": "C nominal cf 0.35",
+   "corner": "nom",
+   "nunst": 0,
+   "band": null,
+   "vmin": 45.5,
+   "kv": 0.01
+  },
+  {
+   "grade": "42500",
+   "name": "C nominal cf 0.35",
+   "corner": "hi",
+   "nunst": 0,
+   "band": null,
+   "vmin": 51.5,
+   "kv": 0.01
+  },
+  {
+   "grade": "42500",
+   "name": "D cold cf 0.35",
+   "corner": "kd",
+   "nunst": 0,
+   "band": null,
+   "vmin": 43.0,
+   "kv": 0.01
+  },
+  {
+   "grade": "42500",
+   "name": "D cold cf 0.35",
+   "corner": "nom",
+   "nunst": 0,
+   "band": null,
+   "vmin": 47.0,
+   "kv": 0.01
+  },
+  {
+   "grade": "42500",
+   "name": "D cold cf 0.35",
+   "corner": "hi",
+   "nunst": 0,
+   "band": null,
+   "vmin": 53.0,
+   "kv": 0.01
+  },
+  {
+   "grade": "42500",
+   "name": "E half cf 0.35",
+   "corner": "kd",
+   "nunst": 0,
+   "band": null,
+   "vmin": 34.5,
+   "kv": 0.01
+  },
+  {
+   "grade": "42500",
+   "name": "E half cf 0.35",
+   "corner": "nom",
+   "nunst": 0,
+   "band": null,
+   "vmin": 37.0,
+   "kv": 0.01
+  },
+  {
+   "grade": "42500",
+   "name": "E half cf 0.35",
+   "corner": "hi",
+   "nunst": 0,
+   "band": null,
+   "vmin": 41.0,
+   "kv": 0.01
+  },
+  {
+   "grade": "44000",
+   "name": "B hot cf 0.25",
+   "corner": "kd",
+   "nunst": 0,
+   "band": null,
+   "vmin": 37.5,
+   "kv": 0.01
+  },
+  {
+   "grade": "44000",
+   "name": "B hot cf 0.25",
+   "corner": "nom",
+   "nunst": 0,
+   "band": null,
+   "vmin": 40.0,
+   "kv": 0.012096605638127539
+  },
+  {
+   "grade": "44000",
+   "name": "B hot cf 0.25",
+   "corner": "hi",
+   "nunst": 0,
+   "band": null,
+   "vmin": 44.5,
+   "kv": 0.01
+  },
+  {
+   "grade": "44000",
+   "name": "C nominal cf 0.25",
+   "corner": "kd",
+   "nunst": 0,
+   "band": null,
+   "vmin": 40.5,
+   "kv": 0.01
+  },
+  {
+   "grade": "44000",
+   "name": "C nominal cf 0.25",
+   "corner": "nom",
+   "nunst": 0,
+   "band": null,
+   "vmin": 43.5,
+   "kv": 0.01
+  },
+  {
+   "grade": "44000",
+   "name": "C nominal cf 0.25",
+   "corner": "hi",
+   "nunst": 0,
+   "band": null,
+   "vmin": 49.0,
+   "kv": 0.01
+  },
+  {
+   "grade": "44000",
+   "name": "D cold cf 0.25",
+   "corner": "kd",
+   "nunst": 0,
+   "band": null,
+   "vmin": 42.5,
+   "kv": 0.01
+  },
+  {
+   "grade": "44000",
+   "name": "D cold cf 0.25",
+   "corner": "nom",
+   "nunst": 0,
+   "band": null,
+   "vmin": 46.0,
+   "kv": 0.01
+  },
+  {
+   "grade": "44000",
+   "name": "D cold cf 0.25",
+   "corner": "hi",
+   "nunst": 0,
+   "band": null,
+   "vmin": 52.0,
+   "kv": 0.01
+  },
+  {
+   "grade": "44000",
+   "name": "E half cf 0.25",
+   "corner": "kd",
+   "nunst": 0,
+   "band": null,
+   "vmin": 31.0,
+   "kv": 0.16727079921203505
+  },
+  {
+   "grade": "44000",
+   "name": "E half cf 0.25",
+   "corner": "nom",
+   "nunst": 0,
+   "band": null,
+   "vmin": 33.0,
+   "kv": 0.23562125904667974
+  },
+  {
+   "grade": "44000",
+   "name": "E half cf 0.25",
+   "corner": "hi",
+   "nunst": 0,
+   "band": null,
+   "vmin": 36.0,
+   "kv": 0.37205481222197545
+  },
+  {
+   "grade": "44000",
+   "name": "B hot cf 0.35",
+   "corner": "kd",
+   "nunst": 0,
+   "band": null,
+   "vmin": 40.0,
+   "kv": 0.01
+  },
+  {
+   "grade": "44000",
+   "name": "B hot cf 0.35",
+   "corner": "nom",
+   "nunst": 0,
+   "band": null,
+   "vmin": 43.5,
+   "kv": 0.01
+  },
+  {
+   "grade": "44000",
+   "name": "B hot cf 0.35",
+   "corner": "hi",
+   "nunst": 0,
+   "band": null,
+   "vmin": 48.5,
+   "kv": 0.01
+  },
+  {
+   "grade": "44000",
+   "name": "C nominal cf 0.35",
+   "corner": "kd",
+   "nunst": 0,
+   "band": null,
+   "vmin": 42.0,
+   "kv": 0.01
+  },
+  {
+   "grade": "44000",
+   "name": "C nominal cf 0.35",
+   "corner": "nom",
+   "nunst": 0,
+   "band": null,
+   "vmin": 45.5,
+   "kv": 0.01
+  },
+  {
+   "grade": "44000",
+   "name": "C nominal cf 0.35",
+   "corner": "hi",
+   "nunst": 0,
+   "band": null,
+   "vmin": 51.5,
+   "kv": 0.01
+  },
+  {
+   "grade": "44000",
+   "name": "D cold cf 0.35",
+   "corner": "kd",
+   "nunst": 0,
+   "band": null,
+   "vmin": 43.0,
+   "kv": 0.01
+  },
+  {
+   "grade": "44000",
+   "name": "D cold cf 0.35",
+   "corner": "nom",
+   "nunst": 0,
+   "band": null,
+   "vmin": 47.0,
+   "kv": 0.01
+  },
+  {
+   "grade": "44000",
+   "name": "D cold cf 0.35",
+   "corner": "hi",
+   "nunst": 0,
+   "band": null,
+   "vmin": 53.0,
+   "kv": 0.01
+  },
+  {
+   "grade": "44000",
+   "name": "E half cf 0.35",
+   "corner": "kd",
+   "nunst": 0,
+   "band": null,
+   "vmin": 35.0,
+   "kv": 0.01
+  },
+  {
+   "grade": "44000",
+   "name": "E half cf 0.35",
+   "corner": "nom",
+   "nunst": 0,
+   "band": null,
+   "vmin": 37.5,
+   "kv": 0.01
+  },
+  {
+   "grade": "44000",
+   "name": "E half cf 0.35",
+   "corner": "hi",
+   "nunst": 0,
+   "band": null,
+   "vmin": 41.0,
+   "kv": 0.01
+  }
+ ]
+}

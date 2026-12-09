@@ -296,7 +296,7 @@
   {
    "id": "SRC-A-D195FL",
    "type": "source",
-   "title": "Elevon flutter, 2-ply glass elevon 12.4 g EST, lead 10.0 g, damper fluid 35,000 cSt, preload strips removed (D-271 final, T-114; flutter_d28full_t114.md)",
+   "title": "Elevon flutter, 2-ply glass elevon 12.4 g EST, lead 10.0 g, damper fluid 40,000 cSt since D-283 (T-156; stored onsets from qp/A/mechanism/out/T151B_data/t151b_mid_raw.json, the method of T143_data/flutter_d28full_t143.md; before that 35,000 cSt), preload strips removed (D-271 final, T-114; flutter_d28full_t114.md)",
    "kind": "file",
    "url": "redesign/qp/A/mechanism/out/T114_data/flutter_d28full_t114.md",
    "checked": "2026-11-15",

@@ -54,13 +54,13 @@
     "ASM-A-RELIABLE"
    ],
    "outputs": {
-    "v_ms": 39.0
+    "v_ms": 40.0
    },
    "input_values": {
     "x": [
-     39.0,
-     42.0,
-     47.0
+     40.0,
+     43.0,
+     48.0
     ]
    }
   },
@@ -92,7 +92,7 @@
    "assumes": [
     "ASM-A-RELIABLE"
    ],
-   "value": 39.0
+   "value": 40.0
   },
   {
    "id": "CALC-A-FLUTTER-ELEVON-HOT",
@@ -109,13 +109,13 @@
     "ASM-A-RELIABLE"
    ],
    "outputs": {
-    "v_ms": 35.5
+    "v_ms": 36.5
    },
    "input_values": {
     "x": [
-     35.5,
-     38.0,
-     41.5
+     36.5,
+     39.5,
+     43.5
     ]
    }
   },
@@ -148,7 +148,7 @@
     "ASM-A-DAMPER-T",
     "ASM-A-RELIABLE"
    ],
-   "value": 35.5
+   "value": 36.5
   },
   {
    "id": "CALC-A-FLUTTER-ELEVON-COLD",
@@ -165,13 +165,13 @@
     "ASM-A-RELIABLE"
    ],
    "outputs": {
-    "v_ms": 41.5
+    "v_ms": 42.0
    },
    "input_values": {
     "x": [
-     41.5,
-     45.0,
-     50.5
+     42.0,
+     45.5,
+     51.5
     ]
    }
   },
@@ -204,7 +204,7 @@
     "ASM-A-DAMPER-T",
     "ASM-A-RELIABLE"
    ],
-   "value": 41.5
+   "value": 42.0
   },
   {
    "id": "CALC-A-FLUTTER-HALF-READ",
@@ -220,10 +220,10 @@
     "ASM-A-RELIABLE"
    ],
    "outputs": {
-    "v": 28.5
+    "v": 30.0
    },
    "input_values": {
-    "v": 28.5
+    "v": 30.0
    }
   },
   {
@@ -248,7 +248,7 @@
     "ASM-A-RELIABLE"
    ],
    "note": "Fault case, not a requirement. D-278 (T-143c): 28.5 m/s at span 0.95 m (onset at K 0.26 N m/rad, T143_data/flutter_d28full_t143.md), BELOW the 28.8 m/s (1.2 VD) line by 1.0 %: reported, not tuned; was 30.0 at 0.90 m. D-195: 33.0 m/s (kd; nom 35.0, hi 39.0), all above the 28.8 line; the lighter 6.7 g elevon removed the old 0.3 m/s shortfall. Recorded without a limit on purpose: the mitigation is the seal and the preflight check.",
-   "value": 28.5
+   "value": 30.0
   },
   {
    "id": "CALC-A-FLUTTER-WING",
@@ -1562,19 +1562,19 @@
     "x": "P:sim.gm_nominal"
    },
    "outputs": {
-    "gm": 2.03
+    "gm": 2.13
    },
    "input_values": {
     "x": [
-     2.37,
+     2.33,
+     2.23,
+     2.13,
+     2.48,
      2.26,
-     2.16,
+     2.13,
      2.37,
      2.16,
-     2.03,
-     2.37,
-     2.16,
-     2.19
+     2.16
     ]
    }
   },
@@ -1598,7 +1598,7 @@
     "CGE-002-A"
    ],
    "how": "D-274 (T-133 phase 2): FC on the drawn T-arm carrier with four inclined silicone Shore 30A pads 2.865 x 2.865 x 6.35 mm (32.5 Hz EST), INS_HNTC2 fixed notch 120 Hz / BW 40 / 30 dB and Q_A_RAT_RLL_FLTD 20 (A.param); 72 FE bound cases x nine bench-band rows (mount zeta 0.035-0.14, frequency x0.9-x1.1) x both pack stops (T133_screen.md Phase 2, T133_data/p3.json). T-135 (audit N-M4 / N-M6): re-judged over the TP-10b 7b bench band rows (p3 band rows + six D30b rows) WITH the throttle-tracking INS_HNTCH modelled (fu_cage.hntch_bank, throttle points 0.42-1.00; below 0.42 (down to Q_M_SPIN_MIN 0.23), where the notch fades, is not run): BW 40 failed (roll 1.97 at modes -20 %, throttle 0.42), so INS_HNTCH_BW 40 -> 30 (filters only, gains unchanged): PASSES, minimum 2.03 nominal (roll, D30 x0.9, throttle 0.42), 2.06 at -20 %, 2.09 at +20 % (T133_data/t135_gm_bw30.json). Was (run p3, INS_HNTCH not modelled): minimum 2.06 (roll, Gent variant, mount frequency x0.9, zeta 0.14), pitch 2.30, yaw 2.09. The fixed notch removes the pitch cliff where the hub-pitch mode meets the mount pitch-rotation resonance; roll FLTD 20 lifts the 35 Hz roll mode margin. Re-run with the TP-10b 7b measured mount frequencies. History: T-092 (D-239): FC hard-mounted 75 mm off the wing centre gave pitch GM 2.52-4.00 on the beam FE (T091_report.md). T-089 (D-237 proposed): FAILS on the rebuilt model (pitch 1.13-1.36, roll 2.68-2.81, yaw 2.44-2.48; limit 2.0, D-191 method unchanged). The pitch loop at P 0.12 / D 0.0012 / FLTD 60 has too little margin against the first symmetric wing-flap / cage mode (26.7-29.6 Hz at kd / nom / hi, pitch gain 0.23-0.25 of the rigid gain; the limiting closed-loop pole is at 27-33 Hz, T089_report.md s2) with the X2216 thrust (TFULL 14.17 N per motor) and the heavier 1.88 kg airframe; the 94-109 Hz mode is not the limit. Re-run with the built-cage tap-test frequencies (T-A-TAP) and, if the built mode is as modelled, re-tune the pitch rate gains or add a notch before flight (T089_report.md s2, illustrative sensitivities only); hard-mounted FC.",
-   "value": 2.03
+   "value": 2.13
   },
   {
    "id": "CALC-A-VIB-GM-SHIFT",
@@ -1612,16 +1612,16 @@
     "hi": "P:sim.gm_shifted_up"
    },
    "outputs": {
-    "gm": 2.03
+    "gm": 2.13
    },
    "input_values": {
     "lo": [
      4.39,
      3.48,
      2.6,
-     3.22,
-     2.52,
-     2.03,
+     3.38,
+     2.64,
+     2.13,
      2.26,
      2.37,
      2.37
@@ -1630,9 +1630,9 @@
      2.68,
      2.68,
      3.22,
-     2.41,
-     2.37,
-     2.41,
+     2.52,
+     2.48,
+     2.52,
      2.16,
      2.44,
      2.48
@@ -2346,10 +2346,10 @@
     "v": "P:linkage.servo_speed_margin_r2"
    },
    "outputs": {
-    "v": 1.414
+    "v": 1.385
    },
    "input_values": {
-    "v": 1.414
+    "v": 1.385
    }
   },
   {
@@ -2375,7 +2375,7 @@
     "MEC-004-L"
    ],
    "how": "Hand calculation (AR-005): linear torque-speed line, gearing 0.909-0.928 from the solved linkage, end-point load. Required rates are EST; 7.2 V speed is not published so the 6 V no-load speed is used. Bench ramp of the built rail at BUILD D5b closes it. The full-throw sinusoid R3 (0.84) is not a required case.",
-   "value": 1.414
+   "value": 1.385
   },
   {
    "id": "CL-A-HORN-RIB-COUPON",
@@ -2532,7 +2532,7 @@
    ],
    "how": "D-274 (T-133 phase 2): FC on the drawn T-arm carrier with four inclined silicone Shore 30A pads 2.865 x 2.865 x 6.35 mm (32.5 Hz EST), INS_HNTC2 fixed notch 120 Hz / BW 40 / 30 dB and Q_A_RAT_RLL_FLTD 20 (A.param); 72 FE bound cases x nine bench-band rows (mount zeta 0.035-0.14, frequency x0.9-x1.1) x both pack stops (T133_screen.md Phase 2, T133_data/p3.json). PASSES with every flexible mode shifted -20 % / +20 % (run p3, firmware notch Q, both pad-modulus variants): minimum 2.13 (yaw +20 %; -20 % minimum 2.16). History: T-092 (D-239) FC hard-mounted off-centre (T091_report.md). T-089 (D-237 proposed): FAILS on the rebuilt model with the modes shifted -20 % and +20 % (min 1.05, pitch +20 %); the 9-17 Hz / 21-43 Hz window of iter3_run.md belonged to the iteration-2 cage and is superseded. Tap test of the built cage (T-A-TAP) gives the real frequencies; re-tune the rate loop if the built mode is in the modelled range (T089_report.md s2).",
    "note": "History: D-191 (CLAIMS-FIX s4, iteration-2 cage / MN2212, superseded by T-089 above): with the QP-3 gains (pitch P 0.15 / D 0.002 / FLTD 40) the minimum was 1.64 (1.56 at cant 17); pitch P 0.12 / D 0.0012 / FLTD 60 and yaw P 0.37 give 2.03 (roll, kd corner, modes -20 %; pitch 2.33).",
-   "value": 2.03
+   "value": 2.13
   },
   {
    "id": "CALC-A-SERVO",
@@ -2552,17 +2552,17 @@
     "horn_mm": "P:servo.horn_mm"
    },
    "outputs": {
-    "factor_25c": 1.6438765598146903,
-    "factor_0c_equal_arms": 1.4820803018054434,
-    "factor_0c_real_arms": 1.5962876662386865,
+    "factor_25c": 1.60853988447759,
+    "factor_0c_equal_arms": 1.4335095898533583,
+    "factor_0c_real_arms": 1.5439741523655879,
     "ratio_to_hinge": 2.913907284768212
    },
    "input_values": {
     "stall_72_nm": 0.44,
     "hinge_vd_nm": 0.151,
     "preload_nm": 0.0,
-    "damper_slew_nm": 0.02744,
-    "damper_slew_cold_nm": 0.04692,
+    "damper_slew_nm": 0.03136,
+    "damper_slew_cold_nm": 0.053626,
     "load_factor": 1.5,
     "arm_mm": 8.5,
     "horn_mm": 9.155
@@ -2591,7 +2591,7 @@
     "MEC-004-L"
    ],
    "how": "M12: measure the rail under two-servo load (8 V jumper set (AM-071); at 6.0 V the factor is 1.30 and fails); E1 measures the hinge and damper torque.",
-   "value": 1.6438765598146903
+   "value": 1.60853988447759
   },
   {
    "id": "CL-A-SERVO-COLD",
@@ -2620,7 +2620,7 @@
     "ASM-A-DAMPER-T"
    ],
    "note": "Equal arms (the SERVO.md convention) give 1.47, 2 % short; FIXES2 s2 reported 1.58 with a 12 mm arm and 12.9 mm horn; D-212 rev 2 (arm hole 8.5 mm, horn hole 9.155 mm over the hinge) gives 1.58 again, and the solved linkage gearing at +-20 deg (0.906 to 0.929) now matches the 8.5 / 9.155 ratio the claim assumes. Bounding case: VD hinge moment, full slew and 0 C together.",
-   "value": 1.5962876662386865
+   "value": 1.5439741523655879
   },
   {
    "id": "CL-A-SERVO-RATIO",

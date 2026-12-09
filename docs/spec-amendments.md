@@ -1680,3 +1680,172 @@ Requirement IDs: R-GEN-02.
 ```text
 Update the status tags on the card to match
 ```
+
+## AM-125 — 2026-12-08 — Go on the film re-render; start the BOM lines
+Relation: lifts the film hold (AM-095, film-fix rule) for one re-render of the build film on the 0.95 m wing (D-278 to D-280), with the stale on-screen text corrected (FILM-FINAL-CUT-PLAN section 3). Starts the price and stock check of the unverified BOM lines; no purchase (Order 1 stays unapproved, T-093).
+Requirement IDs: R-DEC-09, R-VID-02, R-DEC-08.
+
+```text
+Go on the film re-render and start the BOM lines
+```
+
+## AM-126 — 2026-12-08 — Sim round approved (desk verification before physical tests)
+Relation: one sim round (no-sims-until-asked rule, AM-033) covering the three items offered: the two checks still flagged stale (in-band vibration corners, thin bond margin), the SITL gaps (gyro notch not loaded, the Lua hold-on-bad-reading branch not exercised), and the vibration cases at 1.9305 kg instead of 1.9625 kg. Context from Dillon in the same exchange: the card tasks are for this week and no physical testing is possible, so the design is to be audited and verified as far as it can be without physical tests.
+Requirement IDs: R-DEC-03, R-PHY-10.
+
+```text
+All of the tasks are for this week and we cannot do physical testing, is the design audited and as verified as it can be without these physical tests?
+```
+
+```text
+Yes, run the sim round
+```
+
+## AM-127 — 2026-12-08 — Test a reduced roll gain and re-run roll
+Relation: follows AM-126. The vibration re-run at 1.9625 kg (T-151D) gave a gain-margin minimum of 1.99988 against the 2.0 limit (roll, hi corner). Approved: test a reduced roll loop gain in the gain-margin model and re-run the roll flight case (one more sim).
+Requirement IDs: R-DEC-03, R-PHY-10.
+
+```text
+Yes, test the reduced roll gain and re-run roll
+```
+
+## AM-128 — 2026-12-08 — Work on other weekly-card tasks in parallel
+Relation: follows AM-127. While the roll-gain scan runs, work on the other weekly-card tasks that need no physical test and no outside action.
+Requirement IDs: R-DEC-03, R-DEC-08.
+
+```text
+Could you work on any of the other tasks from the weekly updates in parallel?
+```
+
+## AM-129 — 2026-12-08 — DaVinci's own CAD, not Fusion
+Relation: clarifies R-DEC-04 (T-124). Douglas had said to use Fusion; Dillon's decision is to use DaVinci's own CAD (the CAD Language found in the web editor: planes `front_plane` etc.) for the DaVinci-first rebuild.
+Requirement IDs: R-DEC-04.
+
+```text
+Initially we were doing the design in fusion, but since I believe Davinci has its own cad we will use that
+```
+
+## AM-130 — 2026-12-08 — Hover re-run with the reduced roll gains
+Relation: follows AM-127. Approved: one sim round, the 8 hover wind flights of the D281 set with roll rate gains x 0.95.
+Requirement IDs: R-DEC-03, R-PHY-10.
+
+```text
+Run the hover re-run
+```
+
+## AM-131 — 2026-12-08 — Damper fluid: blend; 1 kg load cell listing
+Relation: follows AM-125 (BOM lines) and the T-151B damper fluid result. Dillon's decision: blend the damper fluid (about 40,000 cSt from 30,000 and 50,000 cSt). He also supplied the Amazon listing for the 1 kg load cell (ShangHJ 2 sets, 1 kg + HX711, $9.99).
+Requirement IDs: R-DEC-08, R-DEC-03.
+
+```text
+I would say blend for the damper fluid and here is the digital load sensor
+```
+
+## AM-132 — 2026-12-08 — Douglas's guidance on DaVinci (meeting transcript excerpt supplied by Dillon)
+Relation: context for R-DEC-04 (T-124, T-154) and AM-129. Guidance as quoted: build everything in DaVinci unless you can't, then build with Claude and bring it in; surface the right API information at the right time; simplify while rebuilding; import and rebuild and keep most things in DaVinci; Claude may operate the UI as needed.
+Requirement IDs: R-DEC-04.
+
+```text
+This is what douglas said about using Davinci "
+
+I was just wondering what the next steps would be with DaVinci. Because I
+have the API. I proved that it could import things, but it's kind of still it's not as good with the
+testing. And the import still gets kind of sketchy at times. So I'm still trying to debug it a bit. But
+when we go to the actual build, do we want to use the API to import what we did with Claude, or
+do we want to prompt Claude through DaVinci now to kind of remake it and all in DaVinci?
+[32:33] Speaker 1: Yeah. I think you want to I think now that the API is a thing, a good kind of
+challenge/constraint would be build everything in DaVinci unless you can't. And then you can
+build something with Claude and bring it in. I actually was running a test overnight build of a
+plane for your project. I started it last night, and it's still working. But one thing I noticed is that it
+did lots of planning and did lots of stuff, but it missed yeah, kind of the same thing. Claude will
+forget to read all of the DaVinci docs on how to use the API. So you want to figure out a way to
+surface the right information of the API at the right time. Because basically, yeah, I think that
+kind of context engineering thing will be one challenge. And then, yeah, I think DaVinci, they're
+still figuring out how to make it a CAD tool as well as everything else. So the next steps for
+DaVinci would be and this might be a good discipline for also having Claude simplify things as it
+rebuilds. But yeah, import and rebuild and keep most things in there. And then you can still have
+Claude operate the UI and stuff as needed with DaVinci. I mean, it seems like so I'm looking at
+your artifact, your update artifact.
+
+"
+```
+
+## AM-133 — 2026-12-08 — Work-queue mod
+Relation: session tooling (AM-001 quiet output). A Claude Code mod (pane beside the chat) showing the work queue and the steps to follow; it reads the git-ignored `.claude/work-queue.json`, which Claude keeps current. Not a repo interface (the mod lives in the user's Claude folder).
+Requirement IDs: R-GEN-01.
+
+```text
+Make a mod with your queue and steps to follow
+```
+
+## AM-134 — 2026-12-08 — Film re-render and transition / pitch flight runs with the new roll gains
+Relation: follows AM-127 / AM-130 (D-282) and the film-fix item F25 (D-283 damper text). Approved: one film re-render, and one sim round of the transition and pitch flight runs with the D-282 roll gains.
+Requirement IDs: R-DEC-09, R-VID-02, R-DEC-03, R-PHY-10.
+
+```text
+Do the film re-render and the transition and pitch flight runs
+```
+
+## AM-135 — 2026-12-08 — More weekly-card tasks in parallel
+Relation: repeats AM-128 while the film render runs. Started: native DaVinci parts batch 1 (R-DEC-04) and the sensitivity re-run on the final state (R-DEC-03).
+Requirement IDs: R-DEC-04, R-DEC-03.
+
+```text
+Can you do any of the other tasks in parallel
+```
+
+## AM-136 — 2026-12-08 — Update the work-queue mod
+Relation: follows AM-133 (the work-queue pane). The queue file `.claude/work-queue.json` is brought up to date.
+Requirement IDs: R-DEC-13.
+
+```text
+Update the mod
+```
+
+## AM-137 — 2026-12-08 — CAD Language grammar into the DaVinci API Guide
+Relation: approves the edit asked about under AM-135 / AM-136; source is docs/integration/davinci-native-rebuild.md section 9 (T-154, T-158).
+Requirement IDs: R-DEC-04.
+
+```text
+Add the CAD Language grammar to the API Guide
+```
+
+## AM-138 — 2026-12-08 — DaVinci Material menu screenshot
+Relation: answers the request under AM-136 (material / density route). Screenshot: Material menu shows "MATERIAL, No material assigned, + Assign Material, Color override"; Assign Material opens "Select Material: Select an object by using the search bar" (a material is a separate object).
+Requirement IDs: R-DEC-04.
+
+```text
+here is the material menu
+```
+
+## AM-139 — 2026-12-08 — Explorer to be merged into the hangar repo eventually (Douglas)
+Relation: extends R-DEC-05 / AM-121 (hangar migration) and the hangar-is-the-team-interface rule; no date given ("eventually"). Recorded as a queued task (T-160); not started. dbf-hangar is Tristan's repo: no push or PR without Dillon.
+Requirement IDs: R-DEC-05.
+
+```text
+Also, Douglas wants us to merge the concept A explorer into the hangar repo eventually
+```
+
+## AM-140 — 2026-12-08 — Order 1 on hold
+Relation: decision on T-093 (Order 1, $925.54 at 2026-12-08 prices). Order 1 is held until Dillon says otherwise; nothing is ordered. Schedule effect to be stated from SCHEDULE-A.md, not assumed.
+Requirement IDs: R-DEC-08.
+
+```text
+Hold order 1 for now
+```
+
+## AM-141 — 2026-12-08 — Material assigned in the DaVinci editor
+Relation: Dillon did the step asked after T-159 (screenshot: Select Material for "T159 WNG-003-C plug", search "T159", result "T159 PETG print, effective" highlighted). Next: read both objects back to see how the link is stored.
+Requirement IDs: R-DEC-04.
+
+```text
+It should be added now
+```
+
+## AM-142 — 2026-12-08 — Screenshot: material assigned, editor source shows importMaterial
+Relation: answers the check asked after T-159 part 2. Screenshot of geometry "T159 WNG-003-C plug" on native-probe-2026-12-04: Material menu shows "T159 PETG print, effective" with "+ Change"; CODE line 1 reads `const material = importMaterial( Model.T159 PETG print, effective );` (object chip); FEATURES shows References and body; status bar "Needs Review", "42 Objects, 3 Depth". No text in the message.
+Requirement IDs: R-DEC-04.
+
+```text
+[screenshot only]
+```

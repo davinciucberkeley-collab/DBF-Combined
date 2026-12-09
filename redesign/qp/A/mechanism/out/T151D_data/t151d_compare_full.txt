@@ -1,0 +1,66 @@
+| quantity | stored T-145D (1.9305 kg, 432 tasks) | new (1.9625 kg, subset) | limit | verdict |
+|---|---|---|---|---|
+| vib_fc kd zeta 1 % | 9.48 | 9.48 | 30 m/s2 | PASS |
+| vib_fc kd zeta 0.5 % | 15.72 | 15.72 | 30 m/s2 | PASS |
+| vib_fc nom zeta 1 % | 8.61 | 8.61 | 30 m/s2 | PASS |
+| vib_fc nom zeta 0.5 % | 13.84 | 13.84 | 30 m/s2 | PASS |
+| vib_fc hi zeta 1 % | 13.12 | 13.12 | 30 m/s2 | PASS |
+| vib_fc hi zeta 0.5 % | 25.11 | 25.11 | 30 m/s2 | PASS |
+| vib_fc worst | 25.11 | 25.11 | 30 | PASS |
+| gm_nominal pit kd | 2.37 | 2.33 | >= 2.0 | PASS |
+| gm_nominal pit nom | 2.26 | 2.23 | >= 2.0 | PASS |
+| gm_nominal pit hi | 2.16 | 2.13 | >= 2.0 | PASS |
+| gm_nominal rll kd | 2.37 | 2.33 | >= 2.0 | PASS |
+| gm_nominal rll nom | 2.16 | 2.16 | >= 2.0 | PASS |
+| gm_nominal rll hi | 2.03 | 2.00 | >= 2.0 | PASS |
+| gm_nominal yaw kd | 2.37 | 2.37 | >= 2.0 | PASS |
+| gm_nominal yaw nom | 2.16 | 2.16 | >= 2.0 | PASS |
+| gm_nominal yaw hi | 2.19 | 2.16 | >= 2.0 | PASS |
+| gm_nominal min | 2.03 | 2.00 | >= 2.0 | PASS |
+| gm_shifted pit kd | 4.39 | 4.39 | >= 2.0 | PASS |
+| gm_shifted pit nom | 3.48 | 3.48 | >= 2.0 | PASS |
+| gm_shifted pit hi | 2.60 | 2.60 | >= 2.0 | PASS |
+| gm_shifted rll kd | 3.22 | 3.22 | >= 2.0 | PASS |
+| gm_shifted rll nom | 2.52 | 2.52 | >= 2.0 | PASS |
+| gm_shifted rll hi | 2.03 | 2.00 | >= 2.0 | PASS |
+| gm_shifted yaw kd | 2.26 | 2.26 | >= 2.0 | PASS |
+| gm_shifted yaw nom | 2.37 | 2.37 | >= 2.0 | PASS |
+| gm_shifted yaw hi | 2.37 | 2.37 | >= 2.0 | PASS |
+| gm_shifted min | 2.03 | 2.00 | >= 2.0 | PASS |
+| gm_shifted_up pit kd | 2.68 | 2.68 | >= 2.0 | PASS |
+| gm_shifted_up pit nom | 2.68 | 2.68 | >= 2.0 | PASS |
+| gm_shifted_up pit hi | 3.22 | 3.22 | >= 2.0 | PASS |
+| gm_shifted_up rll kd | 2.41 | 2.41 | >= 2.0 | PASS |
+| gm_shifted_up rll nom | 2.37 | 2.37 | >= 2.0 | PASS |
+| gm_shifted_up rll hi | 2.41 | 2.41 | >= 2.0 | PASS |
+| gm_shifted_up yaw kd | 2.16 | 2.16 | >= 2.0 | PASS |
+| gm_shifted_up yaw nom | 2.44 | 2.44 | >= 2.0 | PASS |
+| gm_shifted_up yaw hi | 2.48 | 2.48 | >= 2.0 | PASS |
+| gm_shifted_up min | 2.16 | 2.16 | >= 2.0 | PASS |
+
+worst new vib cases:
+  [9.482262484567144, 'C1d D30b+ | fly', 'geo zeta0.14 D30b s1.0', 'nominal/petg/rigid+rot', 11400.0]
+  [15.716964164123745, 'C1d D30b+ | fly', 'geo zeta0.14 D30b s1.0', 'nominal/petg/rigid+rot', 11400.0]
+  [6.7598941908308845, 'C1d D30b+ | fly', 'geo zeta0.14 D30b s1.0', 'nominal/petg/rigid+rot', 11275.0]
+  [10.302557156968055, 'C1d D30b+ | fly', 'geo zeta0.14 D30b s1.0', 'lower/petg/rigid+rot', 11050.0]
+  [13.118501316669544, 'C1d D30b+ | fly', 'geo zeta0.07 D30b s1.1', 'nominal/al6061/pad stiff (70A, E 5.52, zm 108), tray 24', 6000.0]
+  [25.111488208413938, 'C1d D30b+ | fly', 'geo zeta0.07 D30b s1.1', 'nominal/al6061/pad stiff (70A, E 5.52, zm 108), tray 24', 6000.0]
+ added [9.482262484567144, 'C1d D30b+ | fly', 'geo zeta0.14 D30b s1.0', 'nominal/petg/rigid+rot', 11400.0]
+ added [15.716964164123745, 'C1d D30b+ | fly', 'geo zeta0.14 D30b s1.0', 'nominal/petg/rigid+rot', 11400.0]
+ added [8.607482019718994, 'C1d D30b+ | fly', 'geo zeta0.14 D30b s1.0', 'nominal/petg/rigid+rot', 11667.0]
+ added [13.841454305786378, 'C1d D30b+ | fly', 'geo zeta0.14 D30b s1.0', 'lower/petg/rigid+rot', 11550.0]
+ added [7.044507215794765, 'C1d D30b+ | fly', 'geo zeta0.14 D30b s1.0', 'lower/petg/rigid+rot', 11650.0]
+ added [10.777981237434414, 'C1d D30b+ | fly', 'geo zeta0.14 D30b s1.0', 'lower/petg/rigid+rot', 11650.0]
+gm_nominal min case new: [1.9998772705352859, 'C1d D30 | fly', 'geo zeta0.14 D30 s0.9', 'lower/petg/pad soft (30A, E 1.142, Ec=E), tray 24', '0.42']
+gm_nominal min case old: [2.0309176209047357, 'C1d D30 | fly', 'geo zeta0.14 D30 s0.9', 'nominal/petg/pad soft (30A, E 1.142, Ec=E), tray 24', '0.42']
+gm_shifted min case new: [1.9998772705352859, 'C1d D30 | fly', 'geo zeta0.14 D30 s0.9', 'lower/petg/pad soft (30A, E 1.142, Ec=E), tray 24', '0.42']
+gm_shifted min case old: [2.0309176209047357, 'C1d D30 | fly', 'geo zeta0.07 D30 s0.9', 'lower/petg/pad soft (30A, E 1.142, Ec=E), tray 24', '0.42']
+gm_shifted_up min case new: [2.159972194782718, 'C1d D30 | fly', 'geo zeta0.035 D30 s0.9', 'nominal/al6061/pad soft (30A, E 1.142, Ec=E), tray 24', '0.42']
+gm_shifted_up min case old: [2.159972194782718, 'C1d D30 | fly', 'geo zeta0.035 D30 s0.9', 'lower/al6061/pad nom (50A, E 2.456, zm 161), tray 24', '0.42']
+mass_kg_min_max old [1.9305, 1.9305] new [1.9305, 1.9305]
+rpm_lo_min_max old [6885.1, 6885.1] new [6945.2, 6945.2]
+rpm_lean_min_max old [8129.7, 8129.7] new [8193.5, 8193.5]
+band_lo_hz_min_max old [95.63, 95.63] new [96.46, 96.46]
+band_hi_hz_min_max old [325.19, 325.19] new [327.74, 327.74]
+d185_fail_count old [134, 288] new [134, 288]
+strong_in_band_hz_min_max old [96.5, 321.2] new [96.5, 321.2]

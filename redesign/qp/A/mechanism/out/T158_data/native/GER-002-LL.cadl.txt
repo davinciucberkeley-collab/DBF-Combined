@@ -1,0 +1,4 @@
+// GER-002-LL foot pad (EVA/PE), box: x XFIN_T+13.5 = 307.5 .. X_GROUND 340.5 = 33.0 mm, |y - YFIN| 7.5 => 15 mm, z 12 mm (FIN_H-9 .. FIN_H+3) (electrical.py:1564 `pd.box`, X_GROUND electrical.py:622; XFIN_T/YFIN/FIN_H common.py:49). L/R and U/L are mirrors (electrical.py:1566-1568), the body is identical.
+// Own origin: centre of the start face; axis (33 mm) along native -y.
+sketch s(front_plane) { const r = rect(15, 12); }
+const body = new Extrude(s, 33.0, { operation: "new", direction: "forward" });

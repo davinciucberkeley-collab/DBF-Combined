@@ -2,7 +2,7 @@
 window.VIEWER_DATA = {
  "schema": "dbf-viewer/1",
  "dataset": "concept-a",
- "generated": "2026-12-06 14:16 UTC",
+ "generated": "2026-12-09 06:54 UTC",
  "sources": {
   "glb": "redesign/.refresh_work/glb",
   "interfaces": "redesign/.refresh_work/merge/interfaces.json",
@@ -3188,7 +3188,7 @@ window.VIEWER_DATA = {
    "make_or_buy": "make",
    "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)",
    "in_model": true,
-   "vendor": "Made (printed PETG + silicone fluid) from BOM R03 Amazon, R12 Amazon; fitted in build step B4 \"Hinge damper units (stator with rotor in its annulus, silicone fluid filled) into the core notches at the elevon tips from aft, before the ribs; the notch is open aft\", stage 3 (Phase-lead raceways, pack tray, hinge dampers)",
+   "vendor": "Made (printed PETG + silicone fluid) from BOM R03 Amazon, R12 AMain; fitted in build step B4 \"Hinge damper units (stator with rotor in its annulus, silicone fluid filled) into the core notches at the elevon tips from aft, before the ribs; the notch is open aft\", stage 3 (Phase-lead raceways, pack tray, hinge dampers)",
    "vendor_url": "https://www.amazon.com/s?k=PETG+filament+1.75mm+1kg+black",
    "how_url": "assets/animation/build/a-stage-03.mp4",
    "unit_cost_usd": null,
@@ -3214,7 +3214,7 @@ window.VIEWER_DATA = {
    "make_or_buy": "make",
    "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)",
    "in_model": true,
-   "vendor": "Made (printed PETG + silicone fluid) from BOM R03 Amazon, R12 Amazon; fitted in build step B4 \"Hinge damper units (stator with rotor in its annulus, silicone fluid filled) into the core notches at the elevon tips from aft, before the ribs; the notch is open aft\", stage 3 (Phase-lead raceways, pack tray, hinge dampers)",
+   "vendor": "Made (printed PETG + silicone fluid) from BOM R03 Amazon, R12 AMain; fitted in build step B4 \"Hinge damper units (stator with rotor in its annulus, silicone fluid filled) into the core notches at the elevon tips from aft, before the ribs; the notch is open aft\", stage 3 (Phase-lead raceways, pack tray, hinge dampers)",
    "vendor_url": "https://www.amazon.com/s?k=PETG+filament+1.75mm+1kg+black",
    "how_url": "assets/animation/build/a-stage-03.mp4",
    "unit_cost_usd": null,
@@ -6919,7 +6919,7 @@ window.VIEWER_DATA = {
   {
    "id": "CL-A-ROLL-141",
    "title": "Peak roll rate in SITL at cruise speed, D-255 configuration A1 (RLL2SRV_RMAX 45, 1.881 kg, EST; D-195 106.9 deg/s at 1.455 kg kept as a record)",
-   "value": 61.8,
+   "value": 61.6,
    "unit": "deg/s",
    "limit": {
     "op": ">=",
@@ -6928,7 +6928,7 @@ window.VIEWER_DATA = {
    },
    "status": "UNVERIFIED",
    "how": "D-279 (T-144, 2026-12-06): D279_TU09_T074 at 1.9625 kg, CG 27.53 mm: peak 61.8 deg/s (D279_sims/roll_d279.txt); below the 62.4 record, so the claimed value becomes 61.8 (lower record kept). Before: D-277 (T-142, 2026-12-05): D277_TU09_T074 at 1.949 kg, CG 26.92 mm: peak 65.3 deg/s (D277_sims/roll_d277.txt); the claimed value stays the lower record 62.4. Before: D-275 (T-136, 2026-12-05): D275_TU09_T074 at 1.949 kg, CG 26.87 mm, current A.param: peak 65.4 deg/s (D275_sims/roll_d275.txt); the claimed value stays the lower record 62.4. Before: D-274 (T-133 review fixes M4, 2026-12-05): the D-255 A1 run re-run with the D-274 A.param (T133_TU09_T074, same arguments): peak roll rate 65.5 deg/s (record 62.4, kept as the claimed value, the lower; T133_sitl.md). T-123c (audit M3, 2026-12-04): re-pointed from the D-195 run (R5_rt65, 106.9 deg/s at 1.455 kg, RLL2SRV_RMAX 150, kept as a record in P:sim.roll_141_degs) to the D-255 A1 evidence: 62.4 deg/s peak after the gust start, 1.881 kg, CG 23.49 mm, RLL2SRV_RMAX 45 (the flight file value). Not re-run at 1.934 kg / CG 27.76 mm (needs a sim round). Measure the roll rate on the first cruise (T-A-FIRST-CRUISE).",
-   "margin": 0.37946428571428575,
+   "margin": 0.3750000000000001,
    "parts": [
     "WNG-006-R",
     "WNG-006-L"
@@ -6937,7 +6937,7 @@ window.VIEWER_DATA = {
   {
    "id": "CL-A-ROLL-GATE",
    "title": "Category B: time for a 60 deg bank change in SITL at cruise speed, D-255 configuration A1 (D-255 definition, 1.881 kg, EST; D-195 106.4 deg/s at 1.47 kg kept as a record)",
-   "value": 1.5,
+   "value": 1.47,
    "unit": "s",
    "limit": {
     "op": "<=",
@@ -6946,7 +6946,7 @@ window.VIEWER_DATA = {
    },
    "status": "UNVERIFIED",
    "how": "D-279 (T-144, 2026-12-06): D279_TU09_T074 at 1.9625 kg, CG 27.53 mm: 60 deg change 1.42 s (D279_sims/roll_d279.txt); the claimed slower 1.50 s record stays. Before: D-277 (T-142, 2026-12-05): D277_TU09_T074 at 1.949 kg, CG 26.92 mm: 60 deg change 1.37 s (D277_sims/roll_d277.txt); the claimed 1.50 s record stays. Before: D-275 (T-136, 2026-12-05): D275_TU09_T074 at 1.949 kg, CG 26.87 mm: 60 deg change 1.37 s by roll_metric.py (D275_sims/roll_d275.txt); the claimed 1.50 s record stays. Before: D-274 (T-133 review fixes M4, 2026-12-05): the D-255 A1 run re-run with the D-274 A.param (T133_TU09_T074): 60 deg change 1.37 s by T133_sitl/roll_metric.py, which gives 1.47 s on the record run (the review-D255 reading 1.50 s is kept as the claimed value, the slower; T133_sitl.md). T-123c (audit M3, 2026-12-04): re-pointed from the D-195 gate run (R5_rt65g, 106.4 deg/s at 1.47 kg, RMAX 150, kept in P:sim.roll_150_degs) to the D-255 A1 bank-change time, 1.50 s against the 1.7 s Category B line (60 deg change measured from the bank at the commanded reversal, the D-255 definition). Command to command the same run gives 1.81 s, above 1.7 s (review-D255.md): stated here, so the pass rests on the D-255 definition. EST, one sample, not re-run at 1.934 kg. Measure on the first cruise (T-A-FIRST-CRUISE).",
-   "margin": 0.11764705882352938,
+   "margin": 0.13529411764705881,
    "parts": [
     "WNG-006-R",
     "WNG-006-L"
@@ -6955,7 +6955,7 @@ window.VIEWER_DATA = {
   {
    "id": "CL-A-PITCH-USE",
    "title": "Elevon pitch use in transition (share of the 15 deg basis; the 0.60 line is 9 deg)",
-   "value": 0.51,
+   "value": 0.5,
    "unit": "-",
    "limit": {
     "op": "<=",
@@ -6964,7 +6964,7 @@ window.VIEWER_DATA = {
    },
    "status": "CHECKED",
    "how": "D-279 (T-144, 2026-12-06): transition runs re-run at 1.9625 kg, flying CG 27.53 mm, S 0.2262, current A.param (D279_sims/REPORT.md s4, d279_results.json): T074 / T074b / T074c 0.53 / 0.53 / 0.53, Z5 / Z5b 0.48 / 0.51, so the claimed worst is 0.53 (was 0.59); RQ4 elevon 18.6 deg, no saturation; forward-CG (22.96 mm) T074 0.69, RQ4 0.85 at the stop, informational FAIL; NP 47 mm EST. Before: D-277 (T-142, 2026-12-05): transition runs re-run at 1.949 kg, flying CG 26.92 mm, current A.param (D277_sims/REPORT.md s4, d277_results.json): T074 / T074b / T074c 0.57 / 0.59 / 0.57, Z5 / Z5b 0.53 / 0.51, so the claimed worst is 0.59 (was 0.57; limit 0.60, margin 0.01); RQ4 / RQ4b elevon 19.7 / 19.7 deg, 0.05 / 0.05 s saturation; RQ5 15.3 / 15.5 deg; forward-CG (22.32 mm) T074 0.73 and RQ4 0.87 at the stop FAIL, informational; with the script cap 1.0 at the sag T074_lua 0.48 and Z5_lua 0.52. Before: D-275 (T-136, 2026-12-05): transition runs re-run at 1.949 kg, flying CG 26.87 mm, current A.param (D275_sims/REPORT.md s4, d275_results.json): T074 / T074b / T074c 0.57 / 0.57 / 0.57, Z5 / Z5b 0.51 / 0.53, so the claimed worst is 0.57 (was 0.55); RQ4 elevon 19.7 / 19.6 deg, 0.1 / 0.05 s saturation; forward-CG (22.26 mm) T074 0.72, RQ4 0.87 at the stop, informational FAIL. Before: D-274 (T-133 review fixes M4, 2026-12-05): the transition runs re-run with the D-274 A.param (INS_HNTC2 notch 120 / 40 / 30, Q_A_RAT_RLL_FLTD 20; T133_sitl.md): T074 / T074b / T074c 0.55 / 0.55 / 0.54, Z5 / Z5b 0.51 / 0.52 (D272 0.52 / 0.54 / 0.54, 0.49 / 0.51), so the claimed worst is 0.55 (was 0.54, inside the 0.03 repeat scatter); forward-CG cases 0.68 / 0.86 informational as before. D-272 (T-115) re-run of D-267 (T-109): at NP 47 mm EST the pack flies at its 29 mm aft stop (flying CG 27.76 mm, 1.934 kg per CL-A-CG-TRIM-AFT / CL-A-MASS-PRED, the D272_sims run; the T-115 note said 28.15 mm / 1.935 kg, corrected 2026-12-04, T-123c; T-109 26.87 mm: 0.58) with A.param PTCH2SRV_RMAX_UP 26, PTCH2SRV_TCONST 0.8, PTCH2SRV_RLL 0.6 and Q_TAILSIT_RAT_FW 10; worst transition 0.54 (T074 x3, Z5 x2), cruise gust RQ4 0 s at the 20 deg stop. Margin 0.06 is about two SITL repeat-scatter bands (about 0.03) and the NP is an estimate (band 44-51): TP-11 measures the trim gradient on the first cruise and the D-267 NP plan sets ballast or a flight restriction if the NP is aft of 47. First transition flight logs the elevon commands.",
-   "margin": 0.14999999999999997,
+   "margin": 0.16666666666666663,
    "parts": [
     "WNG-006-R",
     "WNG-006-L"
@@ -6973,7 +6973,7 @@ window.VIEWER_DATA = {
   {
    "id": "CL-A-FLUTTER-ELEVON-NOM",
    "title": "Elevon flutter onset with the hinge damper, nominal 25 C (lowest of kd / nom / hi)",
-   "value": 39.0,
+   "value": 40.0,
    "unit": "m/s",
    "limit": {
     "op": ">=",
@@ -6982,7 +6982,7 @@ window.VIEWER_DATA = {
    },
    "status": "UNVERIFIED",
    "how": "E1 coupon (FIXES2 s8): ring-down damping c >= 7.1e-4 N m s/rad at 25 C, c(50 C) >= 4.0e-4; the model holds for every K from 0.01 to 20 N m/rad, so free play does not matter while the damper is filled and sealed (O-rings BOM R13, fill checked every preflight).",
-   "margin": 0.3541666666666668,
+   "margin": 0.388888888888889,
    "parts": [
     "WNG-006-R",
     "WNG-006-L",
@@ -6997,7 +6997,7 @@ window.VIEWER_DATA = {
   {
    "id": "CL-A-FLUTTER-ELEVON-HOT",
    "title": "Elevon flutter onset with the hinge damper, hot 50 C (lowest of kd / nom / hi)",
-   "value": 35.5,
+   "value": 36.5,
    "unit": "m/s",
    "limit": {
     "op": ">=",
@@ -7006,7 +7006,7 @@ window.VIEWER_DATA = {
    },
    "status": "UNVERIFIED",
    "how": "E1 coupon (FIXES2 s8): ring-down damping c >= 7.1e-4 N m s/rad at 25 C, c(50 C) >= 4.0e-4; the model holds for every K from 0.01 to 20 N m/rad, so free play does not matter while the damper is filled and sealed (O-rings BOM R13, fill checked every preflight).",
-   "margin": 0.232638888888889,
+   "margin": 0.2673611111111112,
    "parts": [
     "WNG-006-R",
     "WNG-006-L",
@@ -7021,7 +7021,7 @@ window.VIEWER_DATA = {
   {
    "id": "CL-A-FLUTTER-ELEVON-COLD",
    "title": "Elevon flutter onset with the hinge damper, cold 0 C (lowest of kd / nom / hi)",
-   "value": 41.5,
+   "value": 42.0,
    "unit": "m/s",
    "limit": {
     "op": ">=",
@@ -7030,7 +7030,7 @@ window.VIEWER_DATA = {
    },
    "status": "UNVERIFIED",
    "how": "E1 coupon (FIXES2 s8): ring-down damping c >= 7.1e-4 N m s/rad at 25 C, c(50 C) >= 4.0e-4; the model holds for every K from 0.01 to 20 N m/rad, so free play does not matter while the damper is filled and sealed (O-rings BOM R13, fill checked every preflight).",
-   "margin": 0.4409722222222224,
+   "margin": 0.4583333333333335,
    "parts": [
     "WNG-006-R",
     "WNG-006-L",
@@ -7045,7 +7045,7 @@ window.VIEWER_DATA = {
   {
    "id": "CL-A-FLUTTER-HALF",
    "title": "Elevon flutter onset with a half-filled (leaking) damper, kd corner",
-   "value": 28.5,
+   "value": 30.0,
    "unit": "m/s",
    "limit": null,
    "status": "UNVERIFIED",
@@ -7632,7 +7632,7 @@ window.VIEWER_DATA = {
   {
    "id": "CL-A-VIB-GM",
    "title": "Rate-loop gain margin, minimum over axes and corners (nominal modes)",
-   "value": 2.03,
+   "value": 2.13,
    "unit": "-",
    "limit": {
     "op": ">=",
@@ -7641,7 +7641,7 @@ window.VIEWER_DATA = {
    },
    "status": "UNVERIFIED",
    "how": "D-274 (T-133 phase 2): FC on the drawn T-arm carrier with four inclined silicone Shore 30A pads 2.865 x 2.865 x 6.35 mm (32.5 Hz EST), INS_HNTC2 fixed notch 120 Hz / BW 40 / 30 dB and Q_A_RAT_RLL_FLTD 20 (A.param); 72 FE bound cases x nine bench-band rows (mount zeta 0.035-0.14, frequency x0.9-x1.1) x both pack stops (T133_screen.md Phase 2, T133_data/p3.json). T-135 (audit N-M4 / N-M6): re-judged over the TP-10b 7b bench band rows (p3 band rows + six D30b rows) WITH the throttle-tracking INS_HNTCH modelled (fu_cage.hntch_bank, throttle points 0.42-1.00; below 0.42 (down to Q_M_SPIN_MIN 0.23), where the notch fades, is not run): BW 40 failed (roll 1.97 at modes -20 %, throttle 0.42), so INS_HNTCH_BW 40 -> 30 (filters only, gains unchanged): PASSES, minimum 2.03 nominal (roll, D30 x0.9, throttle 0.42), 2.06 at -20 %, 2.09 at +20 % (T133_data/t135_gm_bw30.json). Was (run p3, INS_HNTCH not modelled): minimum 2.06 (roll, Gent variant, mount frequency x0.9, zeta 0.14), pitch 2.30, yaw 2.09. The fixed notch removes the pitch cliff where the hub-pitch mode meets the mount pitch-rotation resonance; roll FLTD 20 lifts the 35 Hz roll mode margin. Re-run with the TP-10b 7b measured mount frequencies. History: T-092 (D-239): FC hard-mounted 75 mm off the wing centre gave pitch GM 2.52-4.00 on the beam FE (T091_report.md). T-089 (D-237 proposed): FAILS on the rebuilt model (pitch 1.13-1.36, roll 2.68-2.81, yaw 2.44-2.48; limit 2.0, D-191 method unchanged). The pitch loop at P 0.12 / D 0.0012 / FLTD 60 has too little margin against the first symmetric wing-flap / cage mode (26.7-29.6 Hz at kd / nom / hi, pitch gain 0.23-0.25 of the rigid gain; the limiting closed-loop pole is at 27-33 Hz, T089_report.md s2) with the X2216 thrust (TFULL 14.17 N per motor) and the heavier 1.88 kg airframe; the 94-109 Hz mode is not the limit. Re-run with the built-cage tap-test frequencies (T-A-TAP) and, if the built mode is as modelled, re-tune the pitch rate gains or add a notch before flight (T089_report.md s2, illustrative sensitivities only); hard-mounted FC.",
-   "margin": 0.014999999999999902,
+   "margin": 0.06499999999999995,
    "parts": [
     "AVN-002",
     "CGE-004",
@@ -7983,7 +7983,7 @@ window.VIEWER_DATA = {
   {
    "id": "CL-A-SERVO-SPEED",
    "title": "Elevon servo speed margin: loaded rate over the 152 deg/s of the +-11 deg, 2.2 Hz roll sinusoid (AR-005, 6.0 V pair)",
-   "value": 1.414,
+   "value": 1.385,
    "unit": "-",
    "limit": {
     "op": ">=",
@@ -7992,7 +7992,7 @@ window.VIEWER_DATA = {
    },
    "status": "UNVERIFIED",
    "how": "Hand calculation (AR-005): linear torque-speed line, gearing 0.909-0.928 from the solved linkage, end-point load. Required rates are EST; 7.2 V speed is not published so the 6 V no-load speed is used. Bench ramp of the built rail at BUILD D5b closes it. The full-throw sinusoid R3 (0.84) is not a required case.",
-   "margin": 0.4139999999999999,
+   "margin": 0.385,
    "parts": [
     "MEC-001-R",
     "MEC-001-L",
@@ -8115,7 +8115,7 @@ window.VIEWER_DATA = {
   {
    "id": "CL-A-VIB-GM-SHIFT",
    "title": "Rate-loop gain margin with the cage modes shifted +-20 %",
-   "value": 2.03,
+   "value": 2.13,
    "unit": "-",
    "limit": {
     "op": ">=",
@@ -8124,7 +8124,7 @@ window.VIEWER_DATA = {
    },
    "status": "UNVERIFIED",
    "how": "D-274 (T-133 phase 2): FC on the drawn T-arm carrier with four inclined silicone Shore 30A pads 2.865 x 2.865 x 6.35 mm (32.5 Hz EST), INS_HNTC2 fixed notch 120 Hz / BW 40 / 30 dB and Q_A_RAT_RLL_FLTD 20 (A.param); 72 FE bound cases x nine bench-band rows (mount zeta 0.035-0.14, frequency x0.9-x1.1) x both pack stops (T133_screen.md Phase 2, T133_data/p3.json). PASSES with every flexible mode shifted -20 % / +20 % (run p3, firmware notch Q, both pad-modulus variants): minimum 2.13 (yaw +20 %; -20 % minimum 2.16). History: T-092 (D-239) FC hard-mounted off-centre (T091_report.md). T-089 (D-237 proposed): FAILS on the rebuilt model with the modes shifted -20 % and +20 % (min 1.05, pitch +20 %); the 9-17 Hz / 21-43 Hz window of iter3_run.md belonged to the iteration-2 cage and is superseded. Tap test of the built cage (T-A-TAP) gives the real frequencies; re-tune the rate loop if the built mode is in the modelled range (T089_report.md s2).",
-   "margin": 0.014999999999999902,
+   "margin": 0.06499999999999995,
    "parts": [
     "AVN-002",
     "CGE-004",
@@ -8134,7 +8134,7 @@ window.VIEWER_DATA = {
   {
    "id": "CL-A-SERVO-FACTOR",
    "title": "Servo torque factor at 8 V, 25 C (ES3054HV)",
-   "value": 1.6438765598146903,
+   "value": 1.60853988447759,
    "unit": "-",
    "limit": {
     "op": ">=",
@@ -8143,7 +8143,7 @@ window.VIEWER_DATA = {
    },
    "status": "UNVERIFIED",
    "how": "M12: measure the rail under two-servo load (8 V jumper set (AM-071); at 6.0 V the factor is 1.30 and fails); E1 measures the hinge and damper torque.",
-   "margin": 0.09591770654312685,
+   "margin": 0.07235992298506,
    "parts": [
     "MEC-001-R",
     "MEC-001-L",
@@ -8156,7 +8156,7 @@ window.VIEWER_DATA = {
   {
    "id": "CL-A-SERVO-COLD",
    "title": "Servo torque factor at 8 V, damper at 0 C, real arm ratio",
-   "value": 1.5962876662386865,
+   "value": 1.5439741523655879,
    "unit": "-",
    "limit": {
     "op": ">=",
@@ -8165,7 +8165,7 @@ window.VIEWER_DATA = {
    },
    "status": "UNVERIFIED",
    "how": "E1 step 6: ring-down at 0 C; confirm the slew + VD hinge-moment bounding case on the bench.",
-   "margin": 0.06419177749245764,
+   "margin": 0.02931610157705859,
    "parts": [
     "MEC-001-R",
     "MEC-001-L",

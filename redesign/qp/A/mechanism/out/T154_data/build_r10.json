@@ -1,0 +1,12 @@
+{
+ "ip_ext": "const a = importPart(external(\"e61661a9-9b3e-5728-8be3-0d6422d10fd9\"));",
+ "ip_str": "const a = importPart(\"e61661a9-9b3e-5728-8be3-0d6422d10fd9\");",
+ "ip_bare": "const a = importPart(e61661a9-9b3e-5728-8be3-0d6422d10fd9);",
+ "import_geom": "const a = importGeometry(external(\"e61661a9-9b3e-5728-8be3-0d6422d10fd9\"));",
+ "import_asm": "const a = importAssembly(external(\"e61661a9-9b3e-5728-8be3-0d6422d10fd9\"));",
+ "inst_a": "const a = importPart(external(\"e61661a9-9b3e-5728-8be3-0d6422d10fd9\"));\na.place({ position: [10, 0, 0] });",
+ "inst_b": "const a = importPart(external(\"e61661a9-9b3e-5728-8be3-0d6422d10fd9\"));\ninstance.place({ position: [10, 0, 0] });",
+ "inst_c": "const a = importPart(external(\"e61661a9-9b3e-5728-8be3-0d6422d10fd9\"));\na.instance.place({ position: [10, 0, 0] });",
+ "inst_d": "const a = importPart(external(\"e61661a9-9b3e-5728-8be3-0d6422d10fd9\"));\nplace(a, { position: [10, 0, 0] });",
+ "inst_fix": "const a = importPart(external(\"e61661a9-9b3e-5728-8be3-0d6422d10fd9\"));\na.fix();"
+}

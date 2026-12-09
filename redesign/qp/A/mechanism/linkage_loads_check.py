@@ -44,7 +44,7 @@ the horn rib is strapped to both skins; the horn head is 0.5 mm CF / 1.0 mm PETG
 tau_f = G_f t_max T / (G_s J_cell + G_f J_foam), J_cell = 4 A^2 t / s, t = 2 plies x 0.05 mm, G_skin 3.0 GPa, G_foam from E 10 MPa (the stiffer foam gives the larger
 share: conservative), allowable 86 kPa; (b) skin shear q = T / (2 A), tau = q / t, allowable 25 MPa; (c) strap bond: (F + F h / L_rib) over 2 laps x 8 mm x 52.7 mm x 2 edges,
 allowable 5 MPa; (d) CF pin bearing F / (d 2 t_cf), allowable 220 MPa (NCAMP 3K plain weave pin bearing 551 MPa x 0.4, EST), CF shear-out F / (2 2 t_cf e) allowable 30 MPa
-(low end of the 30-41 MPa CF short-beam shear; knowledge/elevon-load-path-2026-12-02.md); (e) damper slew torque x2.8 (35,000 cSt fluid, D-271) in section 7.
+(low end of the 30-41 MPa CF short-beam shear; knowledge/elevon-load-path-2026-12-02.md); (e) damper slew torque x3.2 (40,000 cSt fluid = 40,000 / 12,500, D-283; was x2.8 at 35,000 cSt, D-271) in section 7.
 5. Free play budget (M-4): from out/linkage_kinematics.json (hole clearances / horn radius + the Z-bend freedom K7) against the 1 deg guide
    (review/QP-4/SERVO.md s4). Clevis cheek holes "-": measured at E1.
 """
@@ -82,7 +82,7 @@ TAU_STALL_60 = 0.333                                # N m at 6.0 V (SERVO.md s2:
 OMEGA_NL = math.radians(60.0) / 0.13                # rad/s no-load at 6.0 V (SERVO.md s2: 0.13 s / 60 deg; 7.2 V speed "-" (not published): the 6 V value is used, conservative)
 _SERVO = json.load(open(os.path.join(HERE, '..', 'params-A.json'), encoding='utf-8'))['servo']
 PRELOAD_NM = _SERVO['preload_nm']['value']                  # N m at the hinge, EST (FIXES2 s2)
-DAMPER_SLEW_NM = _SERVO['damper_slew_nm']['value']          # N m at the hinge, EST: 0.02744 = 2.8 x 0.0098 (D-271 final: 35,000 cSt fluid, DMP_C x2.8; params-A.json servo.damper_slew_nm from gen_params_a.py)
+DAMPER_SLEW_NM = _SERVO['damper_slew_nm']['value']          # N m at the hinge, EST: 0.03136 = 3.2 x 0.0098 (D-283: 40,000 cSt fluid; was 0.02744 at 35,000 cSt, D-271; params-A.json servo.damper_slew_nm from gen_params_a.py)
 DAMPER_SLEW_NM_OLD = 0.0098                         # N m, 12,500 cSt fluid (FIXES2 s2): superseded record
 # ---- D-271 glass-skin load path (all EST unless a source is named; design note out/T114_design.md)
 SKIN_PLIES, SKIN_PLY_T = 2, 0.05 * MM               # 2 plies 1080; 0.05 mm = low end of the sourced dry thickness 0.05-0.064 mm (knowledge/elevon-load-path-2026-12-02.md): conservative for stress and GJ
@@ -437,7 +437,7 @@ def servo_speed():
                            ok=bool(rate >= req['R1_step_deg_s'] and rate >= req['R2_sine_deg_s']))
     out['cases'] = cases
     out['ok'] = all(c['ok'] for c in cases.values())
-    out['cross_check'] = 'AR-002 (linkage_dynamics.json): hold_margin 2.93 at 0.397 N m and 2.46 at 0.333 N m for tau = g x 0.146; this adds preload + damper (g x (0.0 preload, strips removed + 0.02744) N m with the 35,000 cSt damper, D-271; was 0.0098) and the speed'
+    out['cross_check'] = 'AR-002 (linkage_dynamics.json): hold_margin 2.93 at 0.397 N m and 2.46 at 0.333 N m for tau = g x 0.146; this adds preload + damper (g x (0.0 preload, strips removed + 0.03136) N m with the 40,000 cSt damper = 3.2 x 0.0098, D-283; was 0.02744 at 35,000 cSt, D-271 and 0.0098 at 12,500 cSt) and the speed'
     out['not_modelled'] = 'servo rotor / gear inertia, BEC rail sag under load (lowers torque and speed), stall current: all "-"'
     return out
 
@@ -474,7 +474,7 @@ def main():
     fp = kin['free_play_budget_deg']
     out['free_play'] = dict(total_known_deg=fp['total_known_deg'], guide_deg=1.0, ok=bool(fp['total_known_deg'] <= 1.0), parts=fp,
                             basis='FLUTTER basis (review r3 m-7): the 1 deg guide is the SERVO.md s4 flutter limit, kept as the claim limit because it is the only sourced number (a control-precision limit has none). Not in the budget: servo gear backlash ("-") and the clevis cheek holes ("-"): measure the BUILT value at BUILD D5b / E1 and compare it with 1 deg.',
-                            mitigation='hinge viscous damper: flutter has no instability for any K 0.01-20 N m/rad (FIXES2 s1, CL-A-FLUTTER-ELEVON-*, D-271 35,000 cSt fluid); free play now inside the 1 deg guide with the #58 / 1.90 mm drilled holes, so the hinge preload strips are removed (D-271); E1 bench measurement')
+                            mitigation='hinge viscous damper: flutter has no instability for any K 0.01-20 N m/rad (FIXES2 s1, CL-A-FLUTTER-ELEVON-*, D-283 40,000 cSt fluid); free play now inside the 1 deg guide with the #58 / 1.90 mm drilled holes, so the hinge preload strips are removed (D-271); E1 bench measurement')
     out['pass'] = dict(rod_leg_music_wire_recalled=out['z_bend_leg']['music_wire_ok_recalled'], rod_column_stall=out['rod_column']['ok'],
                        blade_root_hold=out['horn_blade']['hold']['root_ok'], blade_root_stall=out['horn_blade']['stall']['root_ok'],
                        hole_bearing_cf_hold=out['horn_blade']['hold']['cf']['bearing_ok'], hole_bearing_cf_stall=out['horn_blade']['stall']['cf']['bearing_ok'],

@@ -23,12 +23,12 @@
     "budget": "P:req.budget_usd"
    },
    "outputs": {
-    "total_usd": 1991.5561624999998,
-    "total_30_usd": 2104.90584125,
-    "margin_usd": 8.4438375000002,
-    "margin_30_usd": -104.90584124999987,
+    "total_usd": 1982.7383874999998,
+    "total_30_usd": 2056.70897125,
+    "margin_usd": 17.261612500000183,
+    "margin_30_usd": -56.708971250000104,
     "reserve_usd": 348.4660875,
-    "shipping_usd": 73.83
+    "shipping_usd": 76.82000000000001
    },
    "input_values": {
     "rows": [
@@ -69,7 +69,7 @@
       "power",
       "RMRC",
       1.0,
-      63.71,
+      63.34,
       false
      ],
      [
@@ -110,7 +110,7 @@
       "Wiremasters",
       20.0,
       0.31,
-      true
+      false
      ],
      [
       "W08",
@@ -181,8 +181,8 @@
       "avionics",
       "Amazon",
       1.0,
-      21.3,
-      true
+      23.99,
+      false
      ],
      [
       "M01",
@@ -310,15 +310,15 @@
       "Amazon",
       1.0,
       12.99,
-      true
+      false
      ],
      [
       "B03",
       "ground_test",
       "Amazon",
       1.0,
-      17.0,
-      true
+      9.99,
+      false
      ],
      [
       "B04",
@@ -339,10 +339,10 @@
      [
       "R12",
       "airframe",
-      "Amazon",
+      "AMain",
       1.0,
-      15.0,
-      true
+      10.99,
+      false
      ],
      [
       "R13",
@@ -478,7 +478,7 @@
       "RMRC",
       2.0,
       14.5,
-      true
+      false
      ],
      [
       "S1",
@@ -486,20 +486,24 @@
       "Zoro",
       1.0,
       10.19,
-      true
+      false
      ],
      [
       "S2",
       "avionics",
       "Amazon",
       1.0,
-      7.38,
-      true
+      5.37,
+      false
      ]
     ],
     "tax": 0.1025,
     "faa": 5.0,
     "ship": [
+     [
+      "AMain",
+      2.99
+     ],
      [
       "Alcobra",
       10.71
@@ -589,7 +593,7 @@
     "A-U1"
    ],
    "how": "python -I qp/A/bom_a.py (reads BOM-A.csv): $1,999.12, margin +$0.88 (2026-11-22). AM-013: the only budget gate is the total incl. crash reserve <= $2,000.",
-   "value": 1991.5561624999998
+   "value": 1982.7383874999998
   },
   {
    "id": "CL-A-COST-MARGIN30",
@@ -602,7 +606,7 @@
     "A-U1"
    ],
    "how": "python -I qp/A/bom_a.py; the board G7 rule (margin >= $100 at +30 %) is information only since AM-013.",
-   "value": -104.90584124999987
+   "value": -56.708971250000104
   },
   {
    "id": "CL-A-COST-BUDGET",
@@ -615,7 +619,7 @@
     "A-U1"
    ],
    "how": "python -I qp/A/bom_a.py; information only since AM-013; Makers Pass outside the budget (user, memory).",
-   "value": 2104.90584125
+   "value": 2056.70897125
   },
   {
    "id": "CALC-A-SCHED",

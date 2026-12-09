@@ -1,0 +1,1 @@
+{"plate": "sketch s(front_plane) {\n  const r = rect(-20, -20, 40, 40);\n}\nconst body = new Extrude(s, 5, { operation: \"new\", direction: \"forward\" });", "plate2": "sketch s(front_plane) {\n  const r = rect(-20, -20, 40, 40);\n}\nconst body = new Extrude(s, 5, { operation: \"new\", direction: \"forward\" });"}

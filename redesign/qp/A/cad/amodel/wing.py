@@ -628,13 +628,13 @@ def cap_mass_g(side):
     return vol * 1e6 * RHO_PETG
 
 
-# hinge viscous damper (coaxial shear drum on the hinge axis, in the 22 mm gap between the elevon tip and the fin, fluid 35,000 cSt, mu 34.09 Pa s, D-271)
+# hinge viscous damper (coaxial shear drum on the hinge axis, in the 22 mm gap between the elevon tip and the fin, fluid 40,000 cSt, mu 38.96 Pa s, D-283; was 35,000 cSt / 34.09, D-271)
 DMP_YE = ELEV_Y1 - GAP_Y                    # elevon tip face y
 DMP_R_OUT, DMP_R_BORE, DMP_R_SLV, DMP_T_SLV, DMP_R_PIN, DMP_R_PIN_I = 0.00635, 0.00555, 0.00500, 0.0005, 0.00445, 0.0032
 DMP_FLANGE = (DMP_YE, DMP_YE + 0.0010)      # rotor flange disc bonded on the elevon tip face
 DMP_SLV = (DMP_YE + 0.0010, DMP_YE + 0.0180)    # rotor sleeve 17 mm
 DMP_H0, DMP_H1 = DMP_YE + 0.0012, DMP_YE + 0.0195   # housing tube y range; fin-side end disc is the last 0.8 mm
-DMP_MU = 34.09                              # Pa s: D-271 (T-114, conductor final): fluid 35,000 cSt (a stock RC diff-oil grade) in place of 12,500 cSt (mu 12.2 Pa s = 12,500 cSt x 0.974, Dow PMX-200 / Clearco PSF data sheets, read 2026-11-15): 35,000 x 0.974e-3 = 34.09 Pa s, DMP_C x2.8 (c proportional to viscosity, EST). x4 (50,000 cSt) passed flutter but failed the servo torque factor; x2.8 passes both (mechanism/out/T114_data/flutter_d28full_t114.md)
+DMP_MU = 38.96                              # Pa s: D-283 (2026-12-08): 40,000 cSt x 0.974 (same conversion as below), Flash Point FPR040000; 35,000 cSt is not sold and fails the half-fill case (mechanism/out/T151B_report.md). Was 34.09: D-271 (T-114, conductor final): fluid 35,000 cSt (a stock RC diff-oil grade) in place of 12,500 cSt (mu 12.2 Pa s = 12,500 cSt x 0.974, Dow PMX-200 / Clearco PSF data sheets, read 2026-11-15): 35,000 x 0.974e-3 = 34.09 Pa s, DMP_C x2.8 (c proportional to viscosity, EST). x4 (50,000 cSt) passed flutter but failed the servo torque factor; x2.8 passes both (mechanism/out/T114_data/flutter_d28full_t114.md)
 DMP_GAP = DMP_R_BORE - (DMP_R_SLV + DMP_T_SLV / 2)
 DMP_L_ACT = 0.0160                          # sleeve length inside both gaps (overlap with the pin and bore)
 DMP_STATOR_G = round(((math.pi * (DMP_R_OUT ** 2 - DMP_R_BORE ** 2) * (DMP_H1 - DMP_H0) + math.pi * DMP_R_OUT ** 2 * 0.0008 + math.pi * (DMP_R_PIN ** 2 - DMP_R_PIN_I ** 2) * 0.0165) * 1e6 * RHO_PETG)
@@ -1022,7 +1022,7 @@ for s_ in 'RL':
     for sd in 'UL':      # FIXES2: lens caps with the mechanical stop bosses (mass from the drawn volume, PETG 1.27 g/cm3)
         P('WNG-008-%s%s' % (s_, sd), 'Lens cap + stop bosses (%s, %s skin): wall %.1f mm, >= %.1f mm clearance to the lead at the +-%.0f deg stop' % (s_, 'upper' if sd == 'U' else 'lower', CAP_WALL * 1e3, CAP_CLR * 1e3, ELEV_STOP),
           'wing', round(cap_mass_g(sd), 1), 'PETG (printed)')
-    P('WNG-009-' + s_, 'Hinge damper stator (%s): printed housing + pin, 35,000 cSt silicone fluid (D-271; preload strips removed)' % s_, 'wing', DMP_STATOR_G, 'PETG + silicone')
+    P('WNG-009-' + s_, 'Hinge damper stator (%s): printed housing + pin, 40,000 cSt silicone fluid (D-283; preload strips removed)' % s_, 'wing', DMP_STATOR_G, 'PETG + silicone')
     P('WNG-010-' + s_, 'Hinge damper rotor (%s): sleeve + flange bonded on the elevon tip' % s_, 'wing', DMP_ROTOR_G, 'PETG (printed)')
 # fins (allocation 70 g; STRUCTURES iteration 2: 119 g)
 for s in 'RL':

@@ -2380,8 +2380,8 @@ def key_of(pid):
     return re.sub(r'-(UR|UL|LR|LL|RU|RL|LU|[RLCABTS])$', '', pid)      # AM-078 M-4: A/B tubes and T/S pitot lines grouped too
 
 
-SHORT = {'WNG-001': 'Wing core (XPS, glass skin)', 'WNG-002': 'Spar, CF 12x10, 900 mm', 'WNG-003': 'Spar plug (PETG)', 'WNG-004': 'Spar plug (PETG)', 'WNG-005': 'Spar plug (PETG)',
-         'CGE-001': 'Hub (6061-T6, machined)', 'CGE-002': 'Arm tube, CF 12x10, 552.4 mm', 'CGE-003': 'Motor cup (PETG)', 'CGE-004': 'Bridge, CF 16x14, 114.5 mm', 'CGE-005': 'V strut, CF 8x6, 291.2 mm',
+SHORT = {'WNG-001': 'Wing core (XPS, glass skin)', 'WNG-002': 'Spar, CF 12x10, 950 mm', 'WNG-003': 'Spar plug (PETG)', 'WNG-004': 'Spar plug (PETG)', 'WNG-005': 'Spar plug (PETG)',
+         'CGE-001': 'Hub (6061-T6, machined)', 'CGE-002': 'Arm tube, CF 10x8, 552.4 mm', 'CGE-003': 'Motor cup (PETG)', 'CGE-004': 'Bridge, CF 16x14, 114.5 mm', 'CGE-005': 'V strut, CF 8x6, 290.0 mm',
          'CGE-006': 'Centre node (6061, machined)', 'CGE-007': 'Strut clamp', 'CGE-008': 'Pack tray (PETG)', 'PRP-001': 'Motor SunnySky X2216 880KV', 'PRP-002': 'Prop APC 9x4.5 (MR / MRP)',
          'PRP-003': 'ESC SpeedyBee 4-in-1', 'PRP-004': 'Prop adapter', 'PRP-005': 'Spinner nut', 'FIN-005': 'Fin-node bulkheads (CF sheet)', 'HRN-003': 'Phase-lead raceway',
          'HRN-004': 'Hub conduit', 'WNG-009': 'Damper stator + silicone', 'WNG-010': 'Damper rotor', 'FIN-002': 'Fin rib, CF tube', 'FIN-006': 'Rib fairing (XPS)',
@@ -2390,9 +2390,9 @@ SHORT = {'WNG-001': 'Wing core (XPS, glass skin)', 'WNG-002': 'Spar, CF 12x10, 9
          'HWC-002': 'Arm screw M2x8', 'MEC-004': 'Control horn', 'MEC-003': 'Pushrod + clevis', 'MEC-005': 'Clevis pin', 'AVN-006': 'Pitot probe', 'AVN-001': 'Avionics plate (PETG)',
          'HWC-003': 'M2 thin nuts', 'AVN-007': 'Foam-tape pads', 'AVN-002': 'Flight controller Kakute H743-Wing', 'AVN-003': 'Receiver RP3', 'AVN-004': 'GPS + compass',
          'AVN-005': 'Airspeed board', 'HWC-001': 'FC screws M2 (8-10 mm)', 'PWR-003': 'Anti-slip pad', 'PWR-001': 'Pack RDQ 2800 mAh 4S', 'HRN-002': 'XT90 female + 12 AWG tail', 'PWR-002': 'Pack strap',
-         'AVN-008': 'Bay cover (PETG)', 'AVN-009': 'Pitot line (silicone)', 'AVN-010': 'R2 mounting bosses', 'CGE-009': 'Arm doubler, CF 14x12', 'CGE-010': 'Pin, 3 mm CF rod',
+         'AVN-008': 'Bay cover (PETG)', 'AVN-009': 'Pitot line (silicone)', 'AVN-010': 'R2 mounting bosses', 'CGE-009': 'Arm doubler, CF 12x10', 'CGE-010': 'Pin, 3 mm CF rod',
          'FIN-009': 'Fin-node plates (CF sheet)', 'FIN-010': 'Rib fairing, lower (XPS)', 'MEC-008': 'Z-bend keeper (PETG)', 'PRP-006': 'Motor X-mount', 'WNG-011': 'Glass skin, ply 1',
-         'WNG-012': 'Cove CF strip', 'WNG-013': 'Centre bulkhead (CF sheet)', 'WNG-014': 'Glass skin, plies 2-3'}
+         'WNG-012': 'Cove CF strip', 'WNG-013': 'Centre bulkhead (CF sheet)', 'WNG-014': 'Glass skin, plies 2-3', 'WNG-015': 'Trailing-edge strip, outboard (fixed)', 'WNG-016': 'Trailing-edge strip, centre (fixed)'}
 
 
 def stage_parts(si, rows):
@@ -2563,7 +2563,7 @@ def overlay(src, dst, f, fm, sw, sh):
         d.rounded_rectangle((x0_, y0_, x1, y1_), radius=int(8 * k), fill=(255, 255, 255, 245), outline=(203, 210, 219, 255))
         d.text((x0_ + 22 * k, y0_ + 14 * k), 'BUILD COMPLETE', font=F['mono'], fill=ORANGE + (255,))
         d.text((x0_ + 22 * k, y0_ + 38 * k), 'All %d plan parts fitted in %d steps (CAD)' % (len({p for r_ in rows for p in r_['parts']}), nsteps), font=F['h1'], fill=INK + (255,))
-        for i, s in enumerate(['Now: weigh-in (1.934 kg EST, D-272), CG 19-31.35 mm aft of the LE (pack at the aft stop: about 27.8 mm); props OFF, then power-up.',
+        for i, s in enumerate(['Now: weigh-in (1.963 kg EST, D-279), CG 19-30.35 mm aft of the LE (pack at the aft stop: about 27.5 mm); props OFF, then power-up.',
                                'Written guide: qp/A/BUILD-GUIDE-A.md (section 14). Time EST %s hands-on.' % fmt_min(sum(r['info']['min'] for r in rows))]):
             d.text((x0_ + 22 * k, y0_ + 82 * k + i * 30 * k), s, font=F['body'], fill=SUB + (255,))
     else:

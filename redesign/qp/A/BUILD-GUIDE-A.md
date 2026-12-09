@@ -1264,7 +1264,7 @@ Mass placed by this step 13.3 g; running total of placed parts 1171.6 g (CAD; th
 
 *Step 36 of 77. Plan caption: Hinge damper units*
 
-**Do this:** Assemble each damper, fill it with 35,000 cSt silicone, set it in its core notch at the elevon tip.
+**Do this:** Assemble each damper, fill it with 40,000 cSt silicone (Flash Point FPR040000), set it in its core notch at the elevon tip.
 
 **Time (EST):** 1 h 00 min hands-on.
 
@@ -1272,16 +1272,16 @@ Mass placed by this step 13.3 g; running total of placed parts 1171.6 g (CAD; th
 
 | CAD id | Part | Made / bought | BOM line | CAD mass (g) |
 |---|---|---|---|---|
-| `WNG-009` x2 | Hinge damper stator | made | R03 Amazon, R12 Amazon | 4.0 |
+| `WNG-009` x2 | Hinge damper stator | made | R03 Amazon, R12 AMain | 4.0 |
 | `WNG-010` x2 | Hinge damper rotor | made | R03 Amazon | 0.9 |
 
 Mass placed by this step 4.9 g; running total of placed parts 1176.6 g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).
 
 **You need:**
 
-- Silicone damping fluid 35,000 cSt (BOM R12, EST, about 0.6 g per unit), silicone cord and O-rings (R13), PETG (R03), syringe (EST), paper towels
+- Silicone damping fluid 40,000 cSt, Flash Point FPR040000 (BOM R12, EST, about 0.6 g per unit), silicone cord and O-rings (R13), PETG (R03), syringe (EST), paper towels
 
-**Tools:** printer, syringe, 35,000 cSt silicone, silicone O-ring / cord, wipes.
+**Tools:** printer, syringe, 40,000 cSt silicone (Flash Point FPR040000), silicone O-ring / cord, wipes.
 
 **Make it:**
 
@@ -1299,7 +1299,7 @@ Mass placed by this step 4.9 g; running total of placed parts 1176.6 g (CAD; the
 
 **Checkpoint (do not go on until it passes):**
 
-- [ ] Turn the rotor by hand: smooth, with drag, no stick. EST damping c = 2.88e-3 N m s/rad per elevon (D-271: 35,000 cSt fluid, 2.8 x the 1.03e-3 of D-188), not testable by hand. The fluid is thick: fill with the syringe slowly and let the air out before the O-ring seal.
+- [ ] Turn the rotor by hand: smooth, with drag, no stick. EST damping c = 3.29e-3 N m s/rad per elevon (D-283: 40,000 cSt fluid = 2.88e-3 of the 35,000 cSt D-271 value x 40,000 / 35,000, c proportional to viscosity; 3.2 x the 1.03e-3 of D-188 is 3.29e-3 / 1.03e-3 = 3.2), not testable by hand. The fluid is thick: fill with the syringe slowly and let the air out before the O-ring seal.
 - [ ] Leave the damper upright 10 min on a tissue: no fluid mark.
 
 **Safety:**
@@ -2723,7 +2723,7 @@ Mass placed by this step 14.6 g; running total of placed parts 1848.8 g (CAD; th
 
 **Checkpoint (do not go on until it passes):**
 
-- [ ] Final weigh-in: record the mass; 1.949 kg is predicted (EST, T-135 solid cups; 1.934 kg at D-272) and the flying limit is 1.971 kg (CL-A-WINDOW-MASS, D-273; the 1.47 kg gate of D-190 is retired); CG 19-31.35 mm aft of the LE (D-265, hard aft limit 31.75 mm); flying position: pack at the 29 mm aft stop, CG about 27.8 mm (CL-A-CG-TRIM-AFT, D-272).
+- [ ] Final weigh-in: record the mass; 1.963 kg is predicted (EST, D-279: 0.95 m wing with the fixed strips) and the flying limit is 2.163 kg with the spin-cap script (CL-A-WINDOW-MASS, D-277; mass is not a gate, D-273); CG 19-30.35 mm aft of the LE (D-280, hard aft limit 30.75 mm); flying position: pack at the 29 mm aft stop, CG about 27.5 mm (CL-A-CG-TRIM-AFT, D-280).
 - [ ] First power-up: REMOVE ALL FOUR PROPS, then plug the pack XT90 for the first time; props stay off for every bench power-up.
 
 **Safety:**

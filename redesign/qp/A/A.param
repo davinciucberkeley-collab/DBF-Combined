@@ -116,9 +116,13 @@ Q_A_RATE_Y_MAX,90
 #   D-191 (CLAIMS-FIX): with the tap-test tolerance +-20 % on the cage modes the 0.15 / 0.002 / 40 set had pitch GM 1.56-1.64 (< 2). Pitch P 0.12 / D 0.0012 / FLTD 60 (gyro 60 kept): GM 2.33 over every corner, damping, thrust scale and mode shift of 0.8-1.2 (sitl/fu_cage.py; structures/iter3_run.md); rigid crossover 2.2 Hz (was 2.6), PM 54 deg (was 56), Ms 2.2 (was 2.7).
 #   QP-4 / D-186: the FC stays on the wing-centre plate as drawn, HARD-MOUNTED (thin foam tape), NOT on the 5 mm gel pads (their stiffness is unknown; a gel mode could sit in the rate band or on hover 1P). Gel only if its frequency is measured at 40-70 Hz.
 #   REQUIRES the flight controller hard-mounted on the wing spar (C4: spar centre; D-239/D-240: 75 mm left of centre, y -75 mm, to cut the 27-30 Hz wing-flap pickup: model result, T-091; unconfirmed until T-A-TAP / tether), not on the cage hub: with the IMU on the hub the yaw (8-10 Hz) and roll (29-35 Hz) loops are unstable at zeta <= 1 % with any of these settings.
-Q_A_RAT_RLL_P,0.20
-Q_A_RAT_RLL_I,0.25
-Q_A_RAT_RLL_D,0.003
+# D-282 (2026-12-08, AM-127 / AM-130): roll rate gains x 0.95: P 0.20 -> 0.19, I 0.25 -> 0.2375, D 0.003 -> 0.00285 (FLTD 20 unchanged; pitch and yaw unchanged).
+#   Why: the vibration re-run at 1.9625 kg and the current CAD inertia gave a roll-axis, hi-corner gain-margin minimum of 1.99988 (stored 300-point scan; 1.9968 refined) against the limit 2.0 (mechanism/out/T151D_report.md, T151D_data/t151d_compare_full.txt, T151D_data/t152_rollgain_stdout.txt).
+#   With the x 0.95 roll gains over all 432 cases the minimum is 2.127 (T151D_data/t152_rll095.json). SITL: roll case D282_TU09_T074 peak roll rate 61.6 deg/s (limit >= 44.8), 60 deg bank change 1.47 s (limit <= 1.7; was 1.37 s);
+#   8 hover wind runs D282_h*: worst lean 28.6 deg, u max 0.801, 0 s at u >= 0.85 (mechanism/out/D282_sims/sitl_d282_roll.log, sitl_d282_hover.log). The transition / pitch runs (D281_sims) were NOT re-run with these roll gains.
+Q_A_RAT_RLL_P,0.19
+Q_A_RAT_RLL_I,0.2375
+Q_A_RAT_RLL_D,0.00285
 # D-274 (T-133 phase 1d, F14): roll D-term filter 32 -> 20 Hz. With the silicone FC mount (roll rotation 69-84 Hz over the bench band) the roll GM is set by a 35 Hz structural mode (lim 34.9 Hz); FLTD 20 lifts roll GM 1.91 -> 2.13 (mechanism/out/T133_screen.md 1d.3-1d.4). Changes the D-191 roll tuning basis: SITL / handling claims to re-check (T133_report.md s4).
 #   Parameter: "Roll axis rate controller derivative frequency in Hz", range 5-100 Hz (https://ardupilot.org/plane/docs/parameters.html, read 2026-12-05). Was 32.
 Q_A_RAT_RLL_FLTD,20

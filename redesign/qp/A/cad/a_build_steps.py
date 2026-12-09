@@ -179,7 +179,7 @@ step(id='B0a', title='Cut the cage tubes (bench)',
            'Sand all cut ends wet or with a vacuum (carbon dust). Check each end with a square.'],
      checks=['Weigh the two arm tubes: 50.0 g (CALC from 1.6 g/cm3, EST; 12x10 was 61.2 g).', 'Slide a doubler over a scrap piece of arm tube: it must slide by hand (bore 10.2 mm drawn, the 12x10 stock ID is 10.0 nominal so ream or sand to fit; measure on arrival, EST).'],
      safety=['Carbon dust: mask, wet sanding.'],
-     fab=dict(kind='tube', pid='CGE-002-A', text='CUT  2 arm tubes 552.4 mm, bridge 114.5 mm, 4 doublers 21 mm, 5 pins, 2 struts 290.0 mm', dims=[('CGE-002-A', 'cut 552.4 mm'), ('CGE-004', 'cut 114.5 mm')]),
+     fab=dict(kind='tube', pid='CGE-002-A', text='CUT  2 arm tubes 552.4 mm, bridge 114.5 mm, 4 doublers 36 mm, 5 pins, 2 struts 290.0 mm', dims=[('CGE-002-A', 'cut 552.4 mm'), ('CGE-004', 'cut 114.5 mm')]),
      callouts=[('CGE-002-A', 'Arm tube: one 552.4 mm tube per diagonal, 25.0 g'), ('CGE-004', 'Bridge: 114.5 mm, 8.6 g, chamfered end')])
 
 step(id='B0b', title='Machine the hub',
@@ -390,19 +390,19 @@ step(id='B3', title='Pack tray',
      callouts=[('CGE-008', 'Pack tray: one printed part, 3.8 g')])
 
 step(id='B4', title='Hinge damper units',
-     line='Assemble each damper, fill it with 35,000 cSt silicone, set it in its core notch at the elevon tip.',
-     tools='printer, syringe, 35,000 cSt silicone, silicone O-ring / cord, wipes',
+     line='Assemble each damper, fill it with 40,000 cSt silicone (Flash Point FPR040000), set it in its core notch at the elevon tip.',
+     tools='printer, syringe, 40,000 cSt silicone (Flash Point FPR040000), silicone O-ring / cord, wipes',
      check='Rotor turns with a slow, even drag; no fluid leaks after 10 min; CAD 2.0 g + 0.5 g',
      min=60, cure='',
-     need=['Silicone damping fluid 35,000 cSt (BOM R12, EST, about 0.6 g per unit), silicone cord and O-rings (R13), PETG (R03), syringe (EST), paper towels'],
+     need=['Silicone damping fluid 40,000 cSt, Flash Point FPR040000 (BOM R12, EST, about 0.6 g per unit), silicone cord and O-rings (R13), PETG (R03), syringe (EST), paper towels'],
      make=['Print WNG-009-R/L stator (housing OD 12.7 mm, bore 11.1 mm, pin OD 8.9 mm; 2.0 g with fluid) and WNG-010-R/L rotor (sleeve OD 10.0 mm, wall 0.5 mm, 17 mm long, flange 11.2 mm; 0.5 g): PETG (CAD `DMP_*`, FIXES2). The gap each side is 0.30 mm; print fit is the risk: sand the sleeve until it slides.',
            'Fill: put about 0.6 g of silicone fluid (BOM R12) in the housing, push the rotor sleeve in (it displaces the fluid up the gap), seal the end with an O-ring strip.'],
      fit=['Set each damper unit into its core notch at the elevon tip from aft (the notch is open aft; 30 mm travel), before the ribs (C1). The CNC-cut notch sets the axis on the hinge line: the housing (OD 12.7 mm, 18.3 mm long, CAD `DMP_*`) bottoms on the notch floor and its end disc on the outboard notch wall.',
           'Bond: thickened epoxy (epoxy + cotton flock, BOM T12) on the housing OUTSIDE only (about 7.3 cm2, the full housing surface, CAD), pressed into the notch; tape it down while it cures. No epoxy near the open end or the rotor: the rotor must turn. The rotor flange (Phi 11.2 mm, about 1.0 cm2) is bonded on the elevon tip face in C2.',
           'Line-up check before the cure: lay a straight edge along the hinge line (the cove foot / tape hinge line, x 183.75 mm): the rotor flange centre sits on it (EST +-0.5 mm).'],
-     checks=['Turn the rotor by hand: smooth, with drag, no stick. EST damping c = 2.88e-3 N m s/rad per elevon (D-271: 35,000 cSt fluid, 2.8 x the 1.03e-3 of D-188), not testable by hand. The fluid is thick: fill with the syringe slowly and let the air out before the O-ring seal.', 'Leave the damper upright 10 min on a tissue: no fluid mark.'],
+     checks=['Turn the rotor by hand: smooth, with drag, no stick. EST damping c = 3.29e-3 N m s/rad per elevon (D-283: 40,000 cSt fluid = 2.88e-3 of the 35,000 cSt D-271 value x 40,000 / 35,000, c proportional to viscosity; 3.2 x the 1.03e-3 of D-188 is 3.29e-3 / 1.03e-3 = 3.2), not testable by hand. The fluid is thick: fill with the syringe slowly and let the air out before the O-ring seal.', 'Leave the damper upright 10 min on a tissue: no fluid mark.'],
      safety=['Silicone fluid makes floors slippery and ruins epoxy bonds: keep it off bond surfaces (wipe with IPA).'],
-     fab=dict(kind='print', pid='WNG-009-R', orient='axis up (EST)', text='PRINT  PETG  WNG-009-R/L, WNG-010-R/L; FILL 35,000 cSt silicone'),
+     fab=dict(kind='print', pid='WNG-009-R', orient='axis up (EST)', text='PRINT  PETG  WNG-009-R/L, WNG-010-R/L; FILL 40,000 cSt silicone (FPR040000)'),
      callouts=[('WNG-009-R', 'Damper stator, fluid filled, 2.0 g'), ('WNG-010-R', 'Rotor: sleeve + flange, 0.5 g'),
                ('WNG-009-L', 'Left damper')],
      hold=True, cp=['Rotor turns with an even drag.', 'No fluid on the bond faces.', 'Tray bond and raceway must be cured before stage 4.'])
@@ -860,10 +860,10 @@ step(id='E7', title='Bay cover',
      need=['PETG (R03). Print file: AVN-008.stl (qp/A/drawings/out/stl/)'],
      make=['AVN-008: 0.4 mm hood (D-272, was 0.5 mm; D-221: vacuum-formed over a printed buck; part-4 text said 0.6 mm printed), x 22.5-114.5 mm, |y| <= 26.5 mm, roof 45 mm over the FC up to x 72 and 32.5 mm over the ESC, plus the FC annex on the -y side (T-092, D-239: x 22.5-72.2 mm, y -26.5 to -99.0 mm, roof 45 mm like the cover, over the FC at y -75 mm and the leads that cross to the main cover) and, since T-115 / D-272, the FC annex continues aft as a low roof (outer 29.9 mm above the skin datum, x 72.2-114.5 mm, y -26.5 to -123.6 mm) over the carrier arms, the four pads and the RX (the old RX hood is deleted; the RX now sits at x 80-102 mm, y -81.5 to -68.5 mm); two bottom-open antenna slots in its aft wall at x 114.5; the walls stand on the skin (no plate, T-077 p5).'],
      fit=['Lower the cover (40 mm) onto the skin, the annex over the FC mount and the receiver; the GPS lead, the battery tail and the two taped antennas drop into the bottom-open slots in the walls (the RX and I2C leads are already inside); tape and tie.'],
-     checks=['Final weigh-in: record the mass; 1.949 kg is predicted (EST, T-135 solid cups; 1.934 kg at D-272) and the flying limit is 1.971 kg (CL-A-WINDOW-MASS, D-273; the 1.47 kg gate of D-190 is retired); CG 19-31.35 mm aft of the LE (D-265, hard aft limit 31.75 mm); flying position: pack at the 29 mm aft stop, CG about 27.8 mm (CL-A-CG-TRIM-AFT, D-272).', 'First power-up: REMOVE ALL FOUR PROPS, then plug the pack XT90 for the first time; props stay off for every bench power-up.'],
+     checks=['Final weigh-in: record the mass; 1.963 kg is predicted (EST, D-279: 0.95 m wing with the fixed strips) and the flying limit is 2.163 kg with the spin-cap script (CL-A-WINDOW-MASS, D-277; mass is not a gate, D-273); CG 19-30.35 mm aft of the LE (D-280, hard aft limit 30.75 mm); flying position: pack at the 29 mm aft stop, CG about 27.5 mm (CL-A-CG-TRIM-AFT, D-280).', 'First power-up: REMOVE ALL FOUR PROPS, then plug the pack XT90 for the first time; props stay off for every bench power-up.'],
      safety=['Props OFF before the pack is plugged in (first power-up); LiPo on the fire mat, bag within reach.'],
      fab=dict(kind='print', pid='AVN-008', orient='roof up, open side down (EST)', text='PRINT  PETG  AVN-008.stl (qp/A/drawings/out/stl/)'),
      callouts=[('AVN-008', 'Bay cover with FC annex: PETG 0.4 mm, 14.6 g (T-092, D-272)')],
-     hold=True, cp=['Weigh-in: record it (1.949 kg predicted, T-135; flying limit 1.971 kg).', 'CG 19-31.35 mm aft of the leading edge (pack at the 29 mm aft stop for flight, CG about 27.8 mm, D-272).', 'Props OFF, then plug the pack: first power-up.'])
+     hold=True, cp=['Weigh-in: record it (1.963 kg predicted, D-279; flying limit 2.163 kg with the spin-cap script).', 'CG 19-30.35 mm aft of the leading edge (pack at the 29 mm aft stop for flight, CG about 27.5 mm, D-280).', 'Props OFF, then plug the pack: first power-up.'])
 
 BY_ID = {s['id']: s for s in S}

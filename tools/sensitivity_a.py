@@ -23,6 +23,11 @@ GRAPH = PROOFS / "out" / "graph.json"
 PARAMS = ROOT / "redesign" / "qp" / "A" / "params-A.json"
 OUT_MD = ROOT / "docs" / "audits" / "2026-12-05-sensitivity.md"
 OUT_JSON = ROOT / "docs" / "audits" / "2026-12-05-sensitivity.json"
+# --out <stem>: write <stem>.md and <stem>.json instead (does not overwrite the default files). T-153.
+if "--out" in sys.argv:
+    _stem = Path(sys.argv[sys.argv.index("--out") + 1])
+    _stem = _stem if _stem.is_absolute() else ROOT / _stem
+    OUT_MD, OUT_JSON = _stem.with_name(_stem.name + ".md"), _stem.with_name(_stem.name + ".json")
 
 STEP = 0.005          # scan step for break-even (relative change)
 RANGE = 0.50          # scan range, +-50 %

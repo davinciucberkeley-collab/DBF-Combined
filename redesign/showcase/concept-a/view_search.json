@@ -17,12 +17,12 @@
    -40,
    -22
   ],
-  "vis_start": 0.919,
+  "vis_start": 0.973,
   "chosen": [
    -40,
    -22
   ],
-  "vis": 0.919,
+  "vis": 0.973,
   "kept": true
  },
  "A2": {
@@ -186,13 +186,13 @@
    38,
    30
   ],
-  "vis_start": 0.861,
+  "vis_start": 0.833,
   "chosen": [
-   38,
-   30
+   -180,
+   12
   ],
-  "vis": 0.861,
-  "kept": true
+  "vis": 1.0,
+  "kept": false
  },
  "C2c": {
   "start": [
@@ -201,10 +201,10 @@
   ],
   "vis_start": 0.833,
   "chosen": [
-   90,
+   -180,
    30
   ],
-  "vis": 0.972,
+  "vis": 1.0,
   "kept": false
  },
  "C2a": {

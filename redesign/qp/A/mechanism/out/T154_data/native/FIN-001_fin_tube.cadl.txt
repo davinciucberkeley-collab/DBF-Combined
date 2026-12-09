@@ -1,0 +1,10 @@
+// FIN-001 fin tube, CF 16x14: wing.py:1029, common.py:50 FIN_OD/ID, common.py:49 FIN_H 0.1937 => L = 2*FIN_H = 387.4
+// OD 16 mm, ID 14 mm, length 387.4 mm; sketch units mm (T-154). Axis along -y (forward extrude on front_plane).
+const OD = parameter(16, 1, 100, 0.1);
+const ID = parameter(14, 1, 100, 0.1);
+const L = parameter(387.4, 1, 2000, 0.1);
+sketch s(front_plane) {
+  const outer = circle(0, 0, OD / 2);
+  const inner = circle(0, 0, ID / 2);
+}
+const body = new Extrude(s, L, { operation: "new", direction: "forward" });

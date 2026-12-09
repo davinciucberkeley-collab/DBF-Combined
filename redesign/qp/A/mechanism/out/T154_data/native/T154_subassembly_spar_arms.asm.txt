@@ -1,0 +1,9 @@
+// Assembly-object source (type assembly, kind code). spar_s / arm_s are geometry objects on the scratch branch
+// (symmetric-extrude tubes, sources in this folder's build_r13 setup). Positions mm, rotate degrees about x.
+// CAD: spar x 60 (common.py:39); arm tubes x = HUB_x -/+ 6.5 = -84.5 / -71.5 (common.py:45,43-44,85-87), phi = +/-atan2(ZM,YM) = 34.3803 deg (common.py:46,88).
+const spar = importPart(external("6c658919-11cd-50f7-b108-10644b1b98af"));
+const armA = importPart(external("e1f33203-54cf-5df4-b8ab-6dff552a6c66"));
+const armB = importPart(external("e1f33203-54cf-5df4-b8ab-6dff552a6c66"));
+spar.place({ at: [60, 0, 0] });
+armA.place({ at: [-84.5, 0, 0], rotate: [34.3803, 0, 0] });
+armB.place({ at: [-71.5, 0, 0], rotate: [-34.3803, 0, 0] });

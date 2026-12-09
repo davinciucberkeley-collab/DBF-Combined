@@ -1,0 +1,467 @@
+{
+ "vib_fc_main_range": [
+  9.48,
+  15.72,
+  6.76,
+  10.3,
+  13.12,
+  25.11
+ ],
+ "vib_fc_worst_cases": [
+  [
+   9.482262484567144,
+   "C1d D30b+ | fly",
+   "geo zeta0.14 D30b s1.0",
+   "nominal/petg/rigid+rot",
+   11400.0
+  ],
+  [
+   15.716964164123745,
+   "C1d D30b+ | fly",
+   "geo zeta0.14 D30b s1.0",
+   "nominal/petg/rigid+rot",
+   11400.0
+  ],
+  [
+   6.7598941908308845,
+   "C1d D30b+ | fly",
+   "geo zeta0.14 D30b s1.0",
+   "nominal/petg/rigid+rot",
+   11275.0
+  ],
+  [
+   10.302557156968055,
+   "C1d D30b+ | fly",
+   "geo zeta0.14 D30b s1.0",
+   "lower/petg/rigid+rot",
+   11050.0
+  ],
+  [
+   13.118501316669544,
+   "C1d D30b+ | fly",
+   "geo zeta0.07 D30b s1.1",
+   "nominal/al6061/pad stiff (70A, E 5.52, zm 108), tray 24",
+   6000.0
+  ],
+  [
+   25.111488208413938,
+   "C1d D30b+ | fly",
+   "geo zeta0.07 D30b s1.1",
+   "nominal/al6061/pad stiff (70A, E 5.52, zm 108), tray 24",
+   6000.0
+  ]
+ ],
+ "vib_fc_added_range": [
+  9.48,
+  15.72,
+  8.61,
+  13.84,
+  7.04,
+  10.78
+ ],
+ "vib_fc_added_cases": [
+  [
+   9.482262484567144,
+   "C1d D30b+ | fly",
+   "geo zeta0.14 D30b s1.0",
+   "nominal/petg/rigid+rot",
+   11400.0
+  ],
+  [
+   15.716964164123745,
+   "C1d D30b+ | fly",
+   "geo zeta0.14 D30b s1.0",
+   "nominal/petg/rigid+rot",
+   11400.0
+  ],
+  [
+   8.607482019718994,
+   "C1d D30b+ | fly",
+   "geo zeta0.14 D30b s1.0",
+   "nominal/petg/rigid+rot",
+   11667.0
+  ],
+  [
+   13.841454305786378,
+   "C1d D30b+ | fly",
+   "geo zeta0.14 D30b s1.0",
+   "lower/petg/rigid+rot",
+   11550.0
+  ],
+  [
+   7.044507215794765,
+   "C1d D30b+ | fly",
+   "geo zeta0.14 D30b s1.0",
+   "lower/petg/rigid+rot",
+   11650.0
+  ],
+  [
+   10.777981237434414,
+   "C1d D30b+ | fly",
+   "geo zeta0.14 D30b s1.0",
+   "lower/petg/rigid+rot",
+   11650.0
+  ]
+ ],
+ "vib_fc": [
+  9.48,
+  15.72,
+  8.61,
+  13.84,
+  13.12,
+  25.11
+ ],
+ "n_band_rows_x_cases": 2304,
+ "vib_fc_worst_fwd_stop_0.005": 7.5,
+ "gm_nominal": [
+  2.33,
+  2.23,
+  2.13,
+  2.48,
+  2.26,
+  2.13,
+  2.37,
+  2.16,
+  2.16
+ ],
+ "gm_nominal_cases": [
+  [
+   2.332883097864157,
+   "C1d D30b+ | fly",
+   "geo zeta0.07 D30b s0.9",
+   "lower/al6061/pad stiff (70A, E 5.52, zm 108), tray 112",
+   "0.42"
+  ],
+  [
+   2.2275429519995575,
+   "C1d D30b+ | fly",
+   "geo zeta0.07 D30b s0.9",
+   "lower/al6061/rigid+rot",
+   "0.50"
+  ],
+  [
+   2.1269593866686907,
+   "C1d D30b | fly",
+   "geo zeta0.035 D30b s0.9",
+   "lower/al6061/rigid+rot",
+   "0.75"
+  ],
+  [
+   2.481126055137769,
+   "C1d D30 | fly",
+   "geo zeta0.07 D30 s0.9",
+   "lower/petg/pad soft (30A, E 1.142, Ec=E), tray 24",
+   "0.42"
+  ],
+  [
+   2.262116930469025,
+   "C1d D30 | fly",
+   "geo zeta0.14 D30 s0.9",
+   "lower/petg/rigid+rot",
+   "0.42"
+  ],
+  [
+   2.1269593866686907,
+   "C1d D30 | fly",
+   "geo zeta0.14 D30 s0.9",
+   "nominal/petg/pad soft (30A, E 1.142, Ec=E), tray 24",
+   "0.42"
+  ],
+  [
+   2.369092074182633,
+   "C1d D30 | fly",
+   "geo zeta0.035 D30 s0.9",
+   "nominal/al6061/pad nom (50A, E 2.456, zm 161), tray 24",
+   "0.42"
+  ],
+  [
+   2.159972194782718,
+   "C1d D30 | fly",
+   "geo zeta0.035 D30 s0.9",
+   "nominal/al6061/pad nom (50A, E 2.456, zm 161), tray 24",
+   "0.42"
+  ],
+  [
+   2.159972194782718,
+   "C1d D30 | fly",
+   "geo zeta0.035 D30 s0.9",
+   "lower/petg/pad nom (50A, E 2.456, zm 161), tray 24",
+   "0.42"
+  ]
+ ],
+ "gm_shifted": [
+  4.39,
+  3.48,
+  2.6,
+  3.38,
+  2.64,
+  2.13,
+  2.26,
+  2.37,
+  2.37
+ ],
+ "gm_shifted_cases": [
+  [
+   4.386725591048498,
+   "C1d D30b+ | fly",
+   "geo zeta0.14 D30b s0.9",
+   "nominal/al6061/pad stiff (70A, E 5.52, zm 108), tray 112",
+   "0.42"
+  ],
+  [
+   3.4818176306889654,
+   "C1d D30b+ | fly",
+   "geo zeta0.14 D30b s0.9",
+   "nominal/al6061/pad stiff (70A, E 5.52, zm 108), tray 112",
+   "0.42"
+  ],
+  [
+   2.598458104929249,
+   "C1d D30b+ | fly",
+   "geo zeta0.14 D30b s0.9",
+   "nominal/al6061/pad stiff (70A, E 5.52, zm 108), tray 112",
+   "0.42"
+  ],
+  [
+   3.376199441111339,
+   "C1d D30 | fly",
+   "geo zeta0.14 D30 s0.9",
+   "lower/petg/pad soft (30A, E 1.142, Ec=E), tray 24",
+   "0.42"
+  ],
+  [
+   2.6387891048289336,
+   "C1d D30 | fly",
+   "geo zeta0.14 D30 s0.9",
+   "lower/petg/pad soft (30A, E 1.142, Ec=E), tray 24",
+   "0.42"
+  ],
+  [
+   2.1269593866686907,
+   "C1d D30 | fly",
+   "geo zeta0.14 D30 s0.9",
+   "lower/petg/rigid+rot",
+   "0.42"
+  ],
+  [
+   2.262116930469025,
+   "C1d D30 | fwd",
+   "geo zeta0.035 D30 s0.9",
+   "nominal/al6061/pad soft (30A, E 1.142, Ec=E), tray 24",
+   "0.42"
+  ],
+  [
+   2.369092074182633,
+   "C1d D30 | fly",
+   "geo zeta0.035 D30 s0.9",
+   "nominal/al6061/pad nom (50A, E 2.456, zm 161), tray 24",
+   "0.42"
+  ],
+  [
+   2.369092074182633,
+   "C1d D30 | fly",
+   "geo zeta0.035 D30 s0.9",
+   "nominal/al6061/pad nom (50A, E 2.456, zm 161), tray 24",
+   "0.42"
+  ]
+ ],
+ "gm_shifted_up": [
+  2.68,
+  2.68,
+  3.22,
+  2.52,
+  2.48,
+  2.52,
+  2.16,
+  2.44,
+  2.48
+ ],
+ "gm_shifted_up_cases": [
+  [
+   2.6797460873256913,
+   "C1d D30b | fwd",
+   "geo zeta0.035 D30b s0.9",
+   "lower/al6061/pad nom (50A, E 2.456, zm 161), tray 24",
+   "1.00"
+  ],
+  [
+   2.6797460873256913,
+   "C1d D30b | fwd",
+   "geo zeta0.035 D30b s0.9",
+   "lower/al6061/rigid+rot",
+   "1.00"
+  ],
+  [
+   3.2237488781490296,
+   "C1d D30b | fwd",
+   "geo zeta0.035 D30b s0.9",
+   "lower/petg/rigid+rot",
+   "1.00"
+  ],
+  [
+   2.519635929317015,
+   "C1d D30 | fly",
+   "geo zeta0.07 D30 s0.9",
+   "lower/petg/pad soft (30A, E 1.142, Ec=E), tray 24",
+   "0.42"
+  ],
+  [
+   2.481126055137769,
+   "C1d D30 | fly",
+   "geo zeta0.035 D30 s0.9",
+   "lower/petg/rigid+rot",
+   "0.42"
+  ],
+  [
+   2.519635929317015,
+   "C1d D30 | fly",
+   "geo zeta0.035 D30 s0.9",
+   "nominal/petg/pad soft (30A, E 1.142, Ec=E), tray 24",
+   "1.00"
+  ],
+  [
+   2.159972194782718,
+   "C1d D30 | fly",
+   "geo zeta0.035 D30 s0.9",
+   "nominal/al6061/pad soft (30A, E 1.142, Ec=E), tray 24",
+   "0.42"
+  ],
+  [
+   2.4432047621864883,
+   "C1d D30 | fly",
+   "geo zeta0.035 D30 s0.9",
+   "nominal/al6061/pad soft (30A, E 1.142, Ec=E), tray 24",
+   "0.42"
+  ],
+  [
+   2.481126055137769,
+   "C1d D30 | fly",
+   "geo zeta0.035 D30 s0.9",
+   "nominal/al6061/pad nom (50A, E 2.456, zm 161), tray 24",
+   "0.42"
+  ]
+ ],
+ "n_freq_cases": 288,
+ "mass_kg_min_max": [
+  1.9305,
+  1.9305
+ ],
+ "rpm_lo_min_max": [
+  6945.2,
+  6945.2
+ ],
+ "rpm_lean_min_max": [
+  8193.5,
+  8193.5
+ ],
+ "band_lo_hz_min_max": [
+  96.46,
+  96.46
+ ],
+ "band_hi_hz_min_max": [
+  327.74,
+  327.74
+ ],
+ "d185_fail_count": [
+  134,
+  288
+ ],
+ "d185_fail_by_kind": {
+  "kd": [
+   38,
+   96
+  ],
+  "nom": [
+   40,
+   96
+  ],
+  "hi": [
+   56,
+   96
+  ]
+ },
+ "strong_in_band_hz_min_max": [
+  96.5,
+  321.2
+ ],
+ "strong_below_band_max_hz": {
+  "kd": 91.1,
+  "nom": 94.0,
+  "hi": 95.3
+ },
+ "strong_above_band_min_hz": {
+  "kd": 336.7,
+  "nom": 340.2,
+  "hi": 328.2
+ },
+ "modes_10_60_hz_min_max": [
+  10.08,
+  52.25
+ ],
+ "band_row_trans_freq_x_range_hz": {
+  "geo zeta0.035 D30 s0.9 f_trans 29.3/29.5/29.3": [
+   29.3,
+   29.3
+  ],
+  "geo zeta0.035 D30 s1.0 f_trans 32.5/32.7/32.5": [
+   32.5,
+   32.5
+  ],
+  "geo zeta0.035 D30 s1.1 f_trans 35.8/36.0/35.8": [
+   35.8,
+   35.8
+  ],
+  "geo zeta0.035 D30b s0.9 f_trans 29.2/29.6/29.2": [
+   29.2,
+   29.2
+  ],
+  "geo zeta0.035 D30b s1.0 f_trans 32.5/32.9/32.5": [
+   32.5,
+   32.5
+  ],
+  "geo zeta0.035 D30b s1.1 f_trans 35.7/36.2/35.7": [
+   35.7,
+   35.7
+  ],
+  "geo zeta0.07 D30 s0.9 f_trans 29.3/29.5/29.3": [
+   29.3,
+   29.3
+  ],
+  "geo zeta0.07 D30 s1.0 f_trans 32.5/32.7/32.5": [
+   32.5,
+   32.5
+  ],
+  "geo zeta0.07 D30 s1.1 f_trans 35.8/36.0/35.8": [
+   35.8,
+   35.8
+  ],
+  "geo zeta0.07 D30b s0.9 f_trans 29.2/29.6/29.2": [
+   29.2,
+   29.2
+  ],
+  "geo zeta0.07 D30b s1.0 f_trans 32.5/32.9/32.5": [
+   32.5,
+   32.5
+  ],
+  "geo zeta0.07 D30b s1.1 f_trans 35.7/36.2/35.7": [
+   35.7,
+   35.7
+  ],
+  "geo zeta0.14 D30 s0.9 f_trans 29.3/29.5/29.3": [
+   29.3,
+   29.3
+  ],
+  "geo zeta0.14 D30 s1.0 f_trans 32.5/32.7/32.5": [
+   32.5,
+   32.5
+  ],
+  "geo zeta0.14 D30b s0.9 f_trans 29.2/29.6/29.2": [
+   29.2,
+   29.2
+  ],
+  "geo zeta0.14 D30b s1.0 f_trans 32.5/32.9/32.5": [
+   32.5,
+   32.5
+  ]
+ }
+}

@@ -3,17 +3,17 @@
  "tax_rate": 0.1025,
  "faa": 5.0,
  "budget": 2000.0,
- "goods_total": 1418.83,
+ "goods_total": 1408.12,
  "overheads": [
   {
    "id": "TAX",
    "class": "shipping-tax",
-   "total_cost": 145.43
+   "total_cost": 144.33
   },
   {
    "id": "SHIP",
    "class": "shipping-tax",
-   "total_cost": 73.83
+   "total_cost": 76.82
   },
   {
    "id": "FAA",
@@ -26,7 +26,7 @@
    "total_cost": 348.47
   }
  ],
- "spend": 1643.09,
+ "spend": 1634.27,
  "reserve": 348.47,
  "lines": [
   {
@@ -114,8 +114,8 @@
    "name": "ToolkitRC M6AC charger",
    "qty": 1.0,
    "spec": "ToolkitRC M6AC charger",
-   "unit_cost": 63.71,
-   "total_cost": 63.71,
+   "unit_cost": 63.34,
+   "total_cost": 63.34,
    "supplier_or_method": "RMRC",
    "class": "test-gear",
    "lead_time": "RMRC 5-7 d EST (SCHEDULE-A Basis)",
@@ -225,7 +225,7 @@
    "readiness": "READY",
    "order": "Order 1",
    "order_note": "Order 1 (EST price)",
-   "price_status": "unverified",
+   "price_status": "verified",
    "ship_group": "Wiremasters",
    "subsystem": "power"
   },
@@ -394,8 +394,8 @@
    "name": "microSD card SanDisk Ultra 32 GB microSDHC UHS-I A1 C10",
    "qty": 1.0,
    "spec": "microSD card SanDisk Ultra 32 GB microSDHC UHS-I A1 C10 (SDSQUA4-032G-GN6MA) for the Kakute H743-Wing log (TP-3 1 kHz log)",
-   "unit_cost": 21.3,
-   "total_cost": 21.3,
+   "unit_cost": 23.99,
+   "total_cost": 23.99,
    "supplier_or_method": "Amazon (D-272; ORDER-1.csv still lists SparkFun $34.95)",
    "class": "purchased",
    "lead_time": "—",
@@ -405,7 +405,7 @@
    "readiness": "READY",
    "order": "Order 1",
    "order_note": "Order 1 (ORDER-1.csv stale)",
-   "price_status": "unverified",
+   "price_status": "verified",
    "ship_group": "Amazon",
    "subsystem": "avionics"
   },
@@ -493,7 +493,7 @@
    "id": "R08",
    "name": "RMRC carbon tube 12x10 mm 1 m",
    "qty": 2.0,
-   "spec": "RMRC carbon tube 12x10 mm 1 m (T-115 / D-272: 3 -> 2 tubes: spar 0.90 m from one, the 4 hub doublers 4 x 36 mm = 0.144 m from the other; the arms are 10x8 now (",
+   "spec": "RMRC carbon tube 12x10 mm 1 m (T-115 / D-272: 3 -> 2 tubes: spar 0.95 m from one (D-278; was 0.90 m), the 4 hub doublers 4 x 36 mm = 0.144 m from the other; the",
    "unit_cost": 12.26,
    "total_cost": 24.52,
    "supplier_or_method": "RMRC tube, cut at Jacobs",
@@ -725,17 +725,17 @@
    "readiness": "READY",
    "order": "later",
    "order_note": "Order 1b (before 15 Jan)",
-   "price_status": "unverified",
+   "price_status": "verified",
    "ship_group": "Amazon",
    "subsystem": "ground_test"
   },
   {
    "id": "B03",
-   "name": "1 kgf bar cell + HX711",
+   "name": "1 kgf load cell + HX711",
    "qty": 1.0,
-   "spec": "1 kgf bar cell + HX711 (+K-type probes) for the yaw-torque arm",
-   "unit_cost": 17.0,
-   "total_cost": 17.0,
+   "spec": "1 kgf load cell + HX711 (two sets ShangHJ; no K-type probes on this line; see note) for the yaw-torque arm",
+   "unit_cost": 9.99,
+   "total_cost": 9.99,
    "supplier_or_method": "Amazon",
    "class": "test-gear",
    "lead_time": "—",
@@ -745,7 +745,7 @@
    "readiness": "READY",
    "order": "Order 1",
    "order_note": "Order 1 (EST price)",
-   "price_status": "unverified",
+   "price_status": "verified",
    "ship_group": "Amazon",
    "subsystem": "ground_test"
   },
@@ -791,22 +791,22 @@
   },
   {
    "id": "R12",
-   "name": "Silicone damping fluid 35,000 cSt",
+   "name": "Silicone damping fluid 40,000 cSt, Flash Point Silicone Differential Oil 75 ml F",
    "qty": 1.0,
-   "spec": "Silicone damping fluid 35,000 cSt (RC diff-oil grade) (2 hinge dampers, about 0.6 g fill each, plus coupon and refill spare), small bottle",
-   "unit_cost": 15.0,
-   "total_cost": 15.0,
+   "spec": "Silicone damping fluid 40,000 cSt, Flash Point Silicone Differential Oil 75 ml FPR040000 (RC diff-oil grade; was 35,000 cSt, a grade nobody sells) (2 hinge damp",
+   "unit_cost": 10.99,
+   "total_cost": 10.99,
    "supplier_or_method": "Amazon",
    "class": "consumable",
    "lead_time": "—",
    "reusable_after_crash": "no: damper fill, 0.6 g",
-   "replacement_cost": 15.0,
+   "replacement_cost": 10.99,
    "design_dependencies": "D-195, TP-15",
    "readiness": "HOLD",
    "order": "later",
    "order_note": "buy after TP-15",
-   "price_status": "unverified",
-   "ship_group": "Amazon",
+   "price_status": "verified",
+   "ship_group": "AMain",
    "subsystem": "airframe"
   },
   {
@@ -1145,7 +1145,7 @@
    "readiness": "NEEDS-VALIDATION",
    "order": "later",
    "order_note": "Order 1b after tap-test plan",
-   "price_status": "unverified",
+   "price_status": "verified",
    "ship_group": "RMRC",
    "subsystem": "airframe"
   },
@@ -1165,7 +1165,7 @@
    "readiness": "NEEDS-VALIDATION",
    "order": "later",
    "order_note": "Order 1b; price U",
-   "price_status": "unverified",
+   "price_status": "verified",
    "ship_group": "Zoro",
    "subsystem": "avionics"
   },
@@ -1174,18 +1174,18 @@
    "name": "Permatex Clear RTV Silicone Adhesive Sealant 80050, 3 oz tube",
    "qty": 1.0,
    "spec": "Permatex Clear RTV Silicone Adhesive Sealant 80050, 3 oz tube (T-135 / N-C1: bonds the four silicone 30A pads to the PETG wedges and the carrier wedges after th",
-   "unit_cost": 7.38,
-   "total_cost": 7.38,
+   "unit_cost": 5.37,
+   "total_cost": 5.37,
    "supplier_or_method": "Amazon group (price read on SkyGeek; Amazon / Zoro pages 404 / 403)",
    "class": "purchased",
    "lead_time": "—",
    "reusable_after_crash": "no: FC pad bond (RTV silicone)",
-   "replacement_cost": 7.38,
+   "replacement_cost": 5.37,
    "design_dependencies": "T-135 N-C1, E3e, TP-10b 7b",
    "readiness": "NEEDS-VALIDATION",
    "order": "later",
    "order_note": "Order 1b; price U",
-   "price_status": "unverified",
+   "price_status": "verified",
    "ship_group": "Amazon",
    "subsystem": "avionics"
   }
@@ -1193,13 +1193,13 @@
  "scenarios": {
   "full_aircraft": {
    "note": "every BOM line, qty as BOM",
-   "total": 1418.83,
+   "total": 1408.12,
    "members": {
     "P01": 91.96,
     "P02": 9.4,
     "P04": 45.66,
     "W01": 109.98,
-    "W02": 63.71,
+    "W02": 63.34,
     "W03": 15.22,
     "W04": 13.99,
     "W05": 6.49,
@@ -1213,7 +1213,7 @@
     "V04": 19.76,
     "V05": 59.99,
     "V06": 14.99,
-    "V07": 21.3,
+    "V07": 23.99,
     "M01": 27.98,
     "M02": 3.78,
     "R01": 45.0,
@@ -1230,10 +1230,10 @@
     "G03": 25.0,
     "G04": 0.0,
     "G05": 12.99,
-    "B03": 17.0,
+    "B03": 9.99,
     "B04": 15.0,
     "R11": 10.0,
-    "R12": 15.0,
+    "R12": 10.99,
     "R13": 6.0,
     "T1": 43.29,
     "T2": 15.98,
@@ -1252,15 +1252,15 @@
     "W11": 8.58,
     "R16": 29.0,
     "S1": 10.19,
-    "S2": 7.38
+    "S2": 5.37
    },
-   "tax": 145.43,
-   "shipping_est": 73.83,
-   "with_tax_ship": 1638.09
+   "tax": 144.33,
+   "shipping_est": 76.82,
+   "with_tax_ship": 1629.27
   },
   "mvp_tethered_hover": {
    "note": "airframe + propulsion + minimal power/avionics, 1 pack, no GPS/pitot (EST: not needed for tethered hover), no ground gear",
-   "total": 955.26,
+   "total": 951.93,
    "members": {
     "R01": 45.0,
     "R02": 27.46,
@@ -1274,7 +1274,7 @@
     "R05": 10.0,
     "R07": 13.98,
     "R11": 10.0,
-    "R12": 15.0,
+    "R12": 10.99,
     "R13": 6.0,
     "T1": 43.29,
     "T2": 15.98,
@@ -1297,22 +1297,22 @@
     "V02": 23.08,
     "V03": 129.01,
     "V06": 14.99,
-    "V07": 21.3,
+    "V07": 23.99,
     "M01": 27.98,
     "M02": 3.78,
     "S1": 10.19,
-    "S2": 7.38,
+    "S2": 5.37,
     "W01": 54.99
    },
-   "tax": 97.91,
-   "shipping_est": 73.83,
-   "with_tax_ship": 1127.0
+   "tax": 97.57,
+   "shipping_est": 76.82,
+   "with_tax_ship": 1126.32
   },
   "shared_ground_gear": {
    "note": "charger, bags, meters, stand, test rigs, pad candidates",
-   "total": 328.83,
+   "total": 321.45,
    "members": {
-    "W02": 63.71,
+    "W02": 63.34,
     "W03": 15.22,
     "W04": 13.99,
     "G01": 35.31,
@@ -1320,7 +1320,7 @@
     "G03": 25.0,
     "G04": 0.0,
     "G05": 12.99,
-    "B03": 17.0,
+    "B03": 9.99,
     "B04": 15.0,
     "T6": 14.99,
     "T7": 23.79,
@@ -1328,13 +1328,13 @@
     "T9": 13.99,
     "T10": 8.0
    },
-   "tax": 33.71,
+   "tax": 32.95,
    "shipping_est": 0.0,
-   "with_tax_ship": 362.54
+   "with_tax_ship": 354.4
   },
   "second_airframe_increment": {
    "note": "airframe + new props, splice wire, harness, linkage, FC pads; motors/ESC/FC/GPS/RX/servos/packs/radio/charger reused; whole-stock upper bound",
-   "total": 454.82,
+   "total": 448.8,
    "members": {
     "R01": 45.0,
     "R02": 27.46,
@@ -1348,7 +1348,7 @@
     "R05": 10.0,
     "R07": 13.98,
     "R11": 10.0,
-    "R12": 15.0,
+    "R12": 10.99,
     "R13": 6.0,
     "T1": 43.29,
     "T2": 15.98,
@@ -1364,21 +1364,21 @@
     "W11": 8.58,
     "M02": 3.78,
     "S1": 10.19,
-    "S2": 7.38
+    "S2": 5.37
    },
-   "tax": 46.62,
-   "shipping_est": 63.12,
-   "with_tax_ship": 564.56
+   "tax": 46.0,
+   "shipping_est": 66.11,
+   "with_tax_ship": 560.91
   },
   "order_1_bom_prices": {
    "note": "lines tagged Order 1 at BOM-A.csv prices (ORDER-1.csv lists V07 SparkFun $34.95, BOM now Amazon $21.30)",
-   "total": 824.75,
+   "total": 820.06,
    "members": {
     "P01": 91.96,
     "P02": 9.4,
     "P04": 45.66,
     "W01": 109.98,
-    "W02": 63.71,
+    "W02": 63.34,
     "W03": 15.22,
     "W04": 13.99,
     "W05": 6.49,
@@ -1389,23 +1389,23 @@
     "V03": 129.01,
     "V04": 19.76,
     "V06": 14.99,
-    "V07": 21.3,
+    "V07": 23.99,
     "R03": 12.99,
     "G01": 35.31,
     "G02": 45.15,
     "G03": 25.0,
-    "B03": 17.0,
+    "B03": 9.99,
     "T9": 13.99,
     "W10": 12.99,
     "W11": 8.58
    },
-   "tax": 84.54,
+   "tax": 84.06,
    "shipping_est": 21.42,
-   "with_tax_ship": 930.71
+   "with_tax_ship": 925.54
   },
   "later_lines": {
    "note": "lines not in Order 1 (Order 1b Dec and after 29 Jan, SCHEDULE-A)",
-   "total": 594.08,
+   "total": 588.06,
    "members": {
     "W08": 1.99,
     "W09": 2.0,
@@ -1422,7 +1422,7 @@
     "G05": 12.99,
     "B04": 15.0,
     "R11": 10.0,
-    "R12": 15.0,
+    "R12": 10.99,
     "R13": 6.0,
     "T1": 43.29,
     "T2": 15.98,
@@ -1438,11 +1438,11 @@
     "T12": 4.9,
     "R16": 29.0,
     "S1": 10.19,
-    "S2": 7.38
+    "S2": 5.37
    },
-   "tax": 60.89,
-   "shipping_est": 52.41,
-   "with_tax_ship": 707.38
+   "tax": 60.28,
+   "shipping_est": 55.4,
+   "with_tax_ship": 703.74
   },
   "event_props": {
    "note": "one 4-pack, no BOM spare",

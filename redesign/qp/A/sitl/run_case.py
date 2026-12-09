@@ -22,6 +22,8 @@ for f in os.listdir(run):
 PARAM = os.path.join(HERE, "..", "A.param")
 SKIP = ("SERVO_BLH", "SERVO_DSHOT", "SERIAL", "RSSI", "INS_HNTCH", "INS_LOG", "BATT_", "ARSPD_", "COMPASS", "INS_POS", "GPS1_POS",
         "AHRS_ORIENTATION", "RC9_OPTION", "RC5_OPTION", "RC_OPTIONS", "FLTMODE_CH", "FLTMODE", "Q_M_PWM_TYPE", "BRD_", "INITIAL_MODE")
+# T-151A optional: NOTCH1=1 in the environment loads the INS_HNTCH_* bank from A.param (default: skipped, as before)
+if os.environ.get("NOTCH1") == "1": SKIP = tuple(p for p in SKIP if p != "INS_HNTCH")
 lines = []
 for ln in open(PARAM, encoding="utf-8"):
     s = ln.strip()
@@ -58,7 +60,7 @@ m.wait_heartbeat(timeout=60)
 for i in range(13): m.mav.request_data_stream_send(m.target_system, m.target_component, i, 10, 1)
 rc = [1500, 1500, 1000, 1500, 1000, 1167, 1500, 1500, 1000]
 st = dict(alt=0.0, armed=False, mode=None, t=0.0)
-events = []; last = [0.0]
+events = []; last = [0.0]; pvals = []
 def pump(block=0.02):
     if time.time() - last[0] > 0.04:
         m.mav.rc_channels_override_send(m.target_system, m.target_component, *rc[:8], rc[8], *([0] * 9)); last[0] = time.time()
@@ -69,6 +71,7 @@ def pump(block=0.02):
     elif t == "GLOBAL_POSITION_INT": st["alt"] = msg.relative_alt / 1000.0
     elif t == "ATTITUDE": st["t"] = msg.time_boot_ms / 1000.0
     elif t == "STATUSTEXT": events.append([round(st["t"], 1), msg.text])
+    elif t == "PARAM_VALUE": pvals.append([round(st["t"], 2), msg.param_id, msg.param_value])      # T-151A optional poll=NAME (default: unused)
 def run_for(sec, cond=None):
     t0 = st["t"]; w0 = time.time()
     while st["t"] - t0 < sec and time.time() - w0 < 900 and plant.poll() is None:
@@ -97,9 +100,19 @@ try:
     ok = run_for(120, lambda: st["alt"] >= 19.0); res["reached_alt"] = ok
     rc[2] = 1500; run_for(3); rc[5] = int(kv.get("modepwm", 1817)); run_for(2)   # slot 6 = QLOITER
     res["mode_hold"] = st["mode"]
+    # T-151A optional: bat_seq=T:V,T:V sets SIM_BATT_VOLTAGE to V at T s of sim time after the hold starts (default: unused, behaviour unchanged)
+    _seq = [(float(a.split(":")[0]), float(a.split(":")[1])) for a in kv["bat_seq"].split(",")] if "bat_seq" in kv else []
+    _t0 = st["t"]; res["bat_inject"] = []; _lastpoll = [0.0]
     while plant.poll() is None and time.time() < time.time() + 1:
         pump(0.05)
+        if "poll" in kv and st["t"] - _lastpoll[0] >= 0.5:
+            _lastpoll[0] = st["t"]; m.mav.param_request_read_send(m.target_system, m.target_component, kv["poll"].encode(), -1)
+        if _seq and st["t"] - _t0 >= _seq[0][0]:
+            _T, _V = _seq.pop(0)
+            m.mav.param_set_send(m.target_system, m.target_component, b"SIM_BATT_VOLTAGE", _V, 9)
+            res["bat_inject"].append(dict(t_sim_boot_s=round(st["t"], 2), t_after_hold_s=round(st["t"] - _t0, 2), SIM_BATT_VOLTAGE=_V))
 finally:
+    res["polled"] = pvals
     try: plant.wait(timeout=5)
     except Exception: plant.kill()
     try: m.close()
