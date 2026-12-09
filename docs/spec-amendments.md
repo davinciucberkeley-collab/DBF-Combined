@@ -2541,3 +2541,13 @@ Verbatim (Dillon, 2026-12-10):
 > Hold, ask Tristan
 
 Reading: answer to "hold the new PR while you check with Tristan, or open it anyway?". AM-223's push / new-PR authorisation is withdrawn for now: nothing is pushed to the hangar. Dillon asks Tristan (a short draft message is given in the session; this session sends nothing). Meanwhile the two items Tristan logged for Dillon (hangar ledger T207: A2b and A2 both place the spar and plugs; T208: avn-007 and avn-012 have no BOM line) are scouted in our repo, read-only, before any change.
+
+## AM-225 — 2026-12-10 — Push confirmed; run the next steps in the queue
+
+Verbatim (Dillon, 2026-12-10, two messages):
+
+> I pushed redesign/v1, can you check it on your end?
+
+> Run the next steps in the queue
+
+Reading: push checked (origin/redesign/v1 = 43c5e9fa = local). Run the queue's "Next steps, in order": the fresh review of the overnight work; more Explorer features as local hangar drafts (joints in the inspector, per-wire table, mass by subsystem); the team reel fixes; the DaVinci wording carried into the ledger rows. Same limits: hangar work local only, no push.

@@ -3,12 +3,12 @@
  "tax_rate": 0.1025,
  "faa": 5.0,
  "budget": 2000.0,
- "goods_total": 1408.12,
+ "goods_total": 1408.32,
  "overheads": [
   {
    "id": "TAX",
    "class": "shipping-tax",
-   "total_cost": 144.33
+   "total_cost": 144.35
   },
   {
    "id": "SHIP",
@@ -26,7 +26,7 @@
    "total_cost": 348.47
   }
  ],
- "spend": 1634.27,
+ "spend": 1634.49,
  "reserve": 348.47,
  "lines": [
   {
@@ -74,13 +74,13 @@
    "name": "SpeedyBee BLS 35A Mini V2 4-in-1 ESC 20x20",
    "qty": 1.0,
    "spec": "SpeedyBee BLS 35A Mini V2 4-in-1 ESC 20x20 (DShot300/600; 7.2 g board)",
-   "unit_cost": 45.66,
-   "total_cost": 45.66,
+   "unit_cost": 46.11,
+   "total_cost": 46.11,
    "supplier_or_method": "RMRC",
    "class": "purchased",
    "lead_time": "RMRC 5-7 d EST (SCHEDULE-A Basis)",
    "reusable_after_crash": "likely: inside bay; loss not in reserve",
-   "replacement_cost": 45.66,
+   "replacement_cost": 46.11,
    "design_dependencies": "TP-1 (bidirectional DShot UNVERIFIED), TP-2",
    "readiness": "READY",
    "order": "Order 1",
@@ -294,13 +294,13 @@
    "name": "Radiomaster RP3 V2 ELRS RX",
    "qty": 1.0,
    "spec": "Radiomaster RP3 V2 ELRS RX",
-   "unit_cost": 23.08,
-   "total_cost": 23.08,
+   "unit_cost": 22.83,
+   "total_cost": 22.83,
    "supplier_or_method": "RMRC",
    "class": "purchased",
    "lead_time": "RMRC 5-7 d EST (SCHEDULE-A Basis)",
    "reusable_after_crash": "likely: tiny, light, in hood",
-   "replacement_cost": 23.08,
+   "replacement_cost": 22.83,
    "design_dependencies": "—",
    "readiness": "READY",
    "order": "Order 1",
@@ -1193,11 +1193,11 @@
  "scenarios": {
   "full_aircraft": {
    "note": "every BOM line, qty as BOM",
-   "total": 1408.12,
+   "total": 1408.32,
    "members": {
     "P01": 91.96,
     "P02": 9.4,
-    "P04": 45.66,
+    "P04": 46.11,
     "W01": 109.98,
     "W02": 63.34,
     "W03": 15.22,
@@ -1208,7 +1208,7 @@
     "W08": 1.99,
     "W09": 2.0,
     "V01": 76.99,
-    "V02": 23.08,
+    "V02": 22.83,
     "V03": 129.01,
     "V04": 19.76,
     "V05": 59.99,
@@ -1254,13 +1254,13 @@
     "S1": 10.19,
     "S2": 5.37
    },
-   "tax": 144.33,
+   "tax": 144.35,
    "shipping_est": 76.82,
-   "with_tax_ship": 1629.27
+   "with_tax_ship": 1629.49
   },
   "mvp_tethered_hover": {
    "note": "airframe + propulsion + minimal power/avionics, 1 pack, no GPS/pitot (EST: not needed for tethered hover), no ground gear",
-   "total": 951.93,
+   "total": 952.13,
    "members": {
     "R01": 45.0,
     "R02": 27.46,
@@ -1285,7 +1285,7 @@
     "T12": 4.9,
     "P01": 91.96,
     "P02": 9.4,
-    "P04": 45.66,
+    "P04": 46.11,
     "W05": 6.49,
     "W06": 6.0,
     "W07": 6.2,
@@ -1294,7 +1294,7 @@
     "W10": 12.99,
     "W11": 8.58,
     "V01": 76.99,
-    "V02": 23.08,
+    "V02": 22.83,
     "V03": 129.01,
     "V06": 14.99,
     "V07": 23.99,
@@ -1304,9 +1304,9 @@
     "S2": 5.37,
     "W01": 54.99
    },
-   "tax": 97.57,
+   "tax": 97.59,
    "shipping_est": 76.82,
-   "with_tax_ship": 1126.32
+   "with_tax_ship": 1126.54
   },
   "shared_ground_gear": {
    "note": "charger, bags, meters, stand, test rigs, pad candidates",
@@ -1372,11 +1372,11 @@
   },
   "order_1_bom_prices": {
    "note": "lines tagged Order 1 at BOM-A.csv prices (ORDER-1.csv lists V07 SparkFun $34.95, BOM now Amazon $21.30)",
-   "total": 820.06,
+   "total": 820.26,
    "members": {
     "P01": 91.96,
     "P02": 9.4,
-    "P04": 45.66,
+    "P04": 46.11,
     "W01": 109.98,
     "W02": 63.34,
     "W03": 15.22,
@@ -1385,7 +1385,7 @@
     "W06": 6.0,
     "W07": 6.2,
     "V01": 76.99,
-    "V02": 23.08,
+    "V02": 22.83,
     "V03": 129.01,
     "V04": 19.76,
     "V06": 14.99,
@@ -1399,9 +1399,9 @@
     "W10": 12.99,
     "W11": 8.58
    },
-   "tax": 84.06,
+   "tax": 84.08,
    "shipping_est": 21.42,
-   "with_tax_ship": 925.54
+   "with_tax_ship": 925.76
   },
   "later_lines": {
    "note": "lines not in Order 1 (Order 1b Dec and after 29 Jan, SCHEDULE-A)",

@@ -17,7 +17,7 @@ What was done while Dillon was away, in the order it finished. Nothing was pushe
 | 11 | Hangar feature 1: verified marker on BOM lines (T-190) | Local branch `std/dillon-bom-verified` on Tristan's current main, two commits (one core, one viewer), not pushed. Each BOM line shows verified or '-', with '40 of 55 lines verified'; one bad price no longer blanks the view. Totals unchanged ($1,418.57 on main's data). New tests pass; the 13 failures in the fast suite also fail on main. To agree with Tristan before a PR: the '-' wording and the field name `unverified_count`. | `redesign/qp/A/mechanism/out/T190_report.md` |
 | 12 | Hangar features 2 and 3 (T-194) | Local branches on Tristan's main, not pushed: `std/dillon-claim-detail` (the part inspector shows each claim's value, limit and margin) and `std/dillon-design-links` (an optional links list per design, shown in the header). Both: new tests pass, same 13 pre-existing failures as main, browser check clean. To agree with Tristan: the links field adds to the schema; concept A's stored claim status is empty, so the inspector shows numbers but no pass / fail word. | `redesign/qp/A/mechanism/out/T194_report.md` |
 | 13 | Team reel (T-195) | The reel is now 12 slides: Tristan's Hangar, Vaibhav's OpenCAE, James's agent standards, then concept A. Teammates' words come from their own weekly cards. To settle: the Hangar screenshot shows a FAIL beside the '0 failing checks' line; OpenCAE picture is a generic bracket; James's slide has no picture. | `redesign/site/reel/index.html`, `redesign/qp/A/mechanism/out/T195_report.md` |
-| 14 | PR 16 brought up to date, locally (T-196, partial) | Hangar branch `design/concept-a-reborn/reimport-d284` on Tristan's latest main, one data-only commit, not pushed: current design, 139 components, 57 BOM lines, goods $1,408.32. Hangar checks: 46 fail against 51 on main. One pinned test needs Tristan's re-pin (BOM total and counts). Open: the full test suite did not finish; the place-once rule fails on the spar and five plugs; motor thrust value (8.81 or 11.7 N) is Dillon's to choose. | `redesign/qp/A/mechanism/out/T196_report.md` |
+| 14 | PR 16 brought up to date, locally (T-196, partial) | Hangar branch `design/concept-a-reborn/reimport-d284` on Tristan's latest main, one data-only commit, not pushed: current design, 139 components, 57 BOM lines, goods $1,408.32. Hangar checks: 46 fail against 51 on main. One pinned test needs Tristan's re-pin (BOM total and counts). Later the same day: the full test suite finished (15 failed = the 13 that fail on main + the two tests pinned to old data); thrust set to 11.7 N (45 failing checks); the place-once rule still fails on the spar and five plugs. Counts were measured against main at ff6af0f, which has moved since. The new PR is held (AM-224). | `redesign/qp/A/mechanism/out/T196_report.md` |
 
 ## Decisions sent to the advisor (AM-211)
 
@@ -32,3 +32,15 @@ python -I tools/refresh.py --check
 ```
 
 Outcome (2026-12-10): Dillon said to mark the film as current (AM-218); `--accept film` run, no render.
+
+## 2026-12-10, after the push (AM-225)
+
+| # | What | Result | Where |
+|---|---|---|---|
+| 15 | Fresh review of the overnight work (T-198) | 0 critical, 4 major, 9 minor; 7 tasks verified; the 4 major findings fixed (reel slide 2, stale PR 16 update records, claim-detail status) | docs/audits/2026-12-10-T186-T197-review.md |
+| 16 | Tristan's two items for Dillon traced (T-197) | Both are importer-side: the spar bench steps and the one-digit BOM id S1 | knowledge/hangar-t207-t208-options-2026-12-10.md |
+| 17 | Hangar joint detail draft (T-199) | Local branch std/dillon-joint-detail; mass by subsystem and per-wire table not built (owner ruled the first out; the data for the second is not in his format) | redesign/qp/A/mechanism/out/T199_report.md |
+| 18 | Claim-detail fix (T-201) | Two new local commits | redesign/qp/A/mechanism/out/T201_report.md |
+| 19 | Team reel fixes (T-200) | Slides 2, 3, 4; private draft, not committed | redesign/qp/A/mechanism/out/T200_report.md |
+
+The new hangar PR is held (AM-224); nothing is pushed to the hangar.
