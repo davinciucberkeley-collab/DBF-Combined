@@ -1937,3 +1937,19 @@ Verbatim (Dillon, 2026-12-09):
 > What do I need to do to have the push go through sucessfully?
 
 Reading: a question; answered with the steps to push as the shared account. Dillon pushes.
+
+## AM-154 — 2026-12-09 — Shared account signs in with Google
+
+Verbatim (Dillon, 2026-12-09):
+
+> I sign in with google
+
+Reading: information for the push; answered with a route that needs no sign-in (the GitHub CLI already holds the shared account's login). Dillon pushes.
+
+## AM-155 — 2026-12-09 — Push rejected: Git LFS objects missing on the remote
+
+Verbatim (Dillon, 2026-12-09, with a screenshot of the terminal: push as the shared account, remote error GH008 "Your push referenced at least 428 unknown Git LFS objects", pre-receive hook declined):
+
+> Here's what it said
+
+Reading: the sign-in worked; the repo's own pre-push hook (.githooks/pre-push, the refresh guard) replaced the Git LFS hook, so large files were never uploaded. Fix the hook so it uploads LFS objects, then Dillon pushes again.
