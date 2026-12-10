@@ -2703,3 +2703,19 @@ Verbatim (Dillon):
 > Run it
 
 Reading: go for the refined gain-margin scan at 1.9788 kg (the four worst tasks, as in the 1.9625 kg refined run). The result is reported as it comes; no input or limit is changed to make it pass.
+
+## AM-241 — 2026-12-10 — Queue: anything left?
+
+Verbatim (Dillon):
+
+> Is there anything left in the queue to do?
+
+Reading: a question; answered from .claude/work-queue.json and the ledger. No new work is asked for.
+
+## AM-242 — 2026-12-10 — Start the three open items
+
+Verbatim (Dillon):
+
+> Yes, start them
+
+Reading: go for the three items offered: a fresh review of T-207 (after its fixes) and T-210; the reel checks not yet done (reduced motion, phone width with the 3-D shots, no-WebGL fallback, projector size); the weekly card and the phone status page brought to the 1.979 kg state (the weekly card is public; this is the go for that update). The reel stays a private draft, not committed.
