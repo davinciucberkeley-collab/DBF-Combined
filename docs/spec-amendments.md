@@ -2623,3 +2623,31 @@ Verbatim (Dillon):
 > Re-render it, if possible though, can you only rerender the stale parts and not the whole film?
 
 Reading: go for a film re-render after the weigh-in text change (T-205, 1.979 kg). Render only the affected segments if the pipeline allows it and the result is identical to a full render elsewhere; otherwise say so before a full render.
+
+## AM-232 — 2026-12-09 — Re-run the sims
+
+Verbatim (Dillon):
+
+> Re-run the sims
+
+Reading: answer to "accept the stored simulations as current, noted as run at 1.9625 kg, or re-run them?". Approval for one simulation round at the D-286 predicted mass 1.9788 kg: the SITL flight / hover / roll runs and the landing run that the `sims` target covers, then the replays and Explorer pages. Results are reported as they come out; no limit or input is tuned; a failing case is reported, not fixed silently.
+
+## AM-233 — 2026-12-09 — Queue update
+
+Verbatim (Dillon):
+
+> Update the queue
+
+Reading: the work-queue panel is brought up to date; no new work.
+
+## AM-234 — 2026-12-09 — Queue update
+
+Verbatim (Dillon):
+
+> How is it progressing?
+
+> Update the queue
+
+Reading: status question on the gain-margin run (answered: 360 of 432 cases at 19:30), then the work-queue panel is brought up to date; no new work.
+
+Note 2026-12-09 20:00 (AM-232 close-out, not a user instruction): the gain-margin run at 1.9788 kg finished 19:50, minimum 2.127 vs 2.0; `sims` target accepted; T-207 READY FOR REVIEW; D286_sims is the current simulation folder.

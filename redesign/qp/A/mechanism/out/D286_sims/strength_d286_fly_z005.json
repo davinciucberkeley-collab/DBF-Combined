@@ -1,0 +1,660 @@
+{
+ "tag": "z005",
+ "daf": 2.23,
+ "geom": {
+  "rib": [
+   25.0,
+   23.0
+  ],
+  "fil_w": 12.0,
+  "slv_a": 7.3,
+  "A_fin": 3259.0002616944544,
+  "A_cen": 3308.728827831719,
+  "n_ply": 3,
+  "flange": {
+   "A": 1465.5,
+   "J": 1489155.9296875037
+  },
+  "plate": {
+   "A": 1962.4999999999998,
+   "J": 2870187.8906250037
+  },
+  "sleeve": {
+   "t": 1.15,
+   "Am": 149.86453793439765,
+   "Z": 172.77272230501373,
+   "A": 57.837500000000006
+  }
+ },
+ "rows": [
+  {
+   "part": "Bridge CGE-004 16x14 (CF; shortened to x 51.5)",
+   "row": "B3 bridge-in-socket bond, axial + torque (integrity class)",
+   "rb": 2.1090828779478126,
+   "x15": 1.4060552519652083,
+   "x223": 0.9457770753129204,
+   "cls": "integrity",
+   "verdict": "integrity class: < 1",
+   "case": "hard 7/7 combo z0.05 mu0.40"
+  },
+  {
+   "part": "Bridge CGE-004 16x14 (CF; shortened to x 51.5)",
+   "row": "B1 bridge bending at the socket mouth x 27.5 (350 MPa EST, KF)",
+   "rb": 2.5591035101735695,
+   "x15": 1.7060690067823796,
+   "x223": 1.1475800494051882,
+   "cls": "RF",
+   "verdict": "PASS",
+   "case": "hard 10 wide + drift .5 y z0.05 mu0.40"
+  },
+  {
+   "part": "Centre node CGE-006 (one machined 6061-T6 part: octagonal sleeve apothem 7.3 mm, bore 12.3, flanges 1.0 mm, bridge socket boss OD 20.1) + bulkheads WNG-013",
+   "row": "C3p flange bond peel from the out-of-plane share (half the hub Mz, Mx; integrity class)",
+   "rb": 1.2009028270315178,
+   "x15": 0.8006018846876786,
+   "x223": 0.5385214470993354,
+   "cls": "integrity",
+   "verdict": "integrity class: < 1",
+   "case": "hard 7/7 combo z0.05 mu0.40"
+  },
+  {
+   "part": "Centre node CGE-006 (one machined 6061-T6 part: octagonal sleeve apothem 7.3 mm, bore 12.3, flanges 1.0 mm, bridge socket boss OD 20.1) + bulkheads WNG-013",
+   "row": "C3 flange-to-bulkhead bond, polar shear (T_half; flange area 1466 mm2, J 1.49e+06 mm4, r 60.4 mm), epoxy 2.0",
+   "rb": 2.542709278667699,
+   "x15": 1.6951395191117993,
+   "x223": 1.14022837608417,
+   "cls": "RF",
+   "verdict": "PASS",
+   "case": "hard 7/7 combo z0.05 mu0.40"
+  },
+  {
+   "part": "Centre node CGE-006 (one machined 6061-T6 part: octagonal sleeve apothem 7.3 mm, bore 12.3, flanges 1.0 mm, bridge socket boss OD 20.1) + bulkheads WNG-013",
+   "row": "C1 sleeve: torsion (Bredt, wall 1.15 mm at the flats) + bending (half the hub Mx, Mz at the spar axis), von Mises x KF <= 240",
+   "rb": 2.614181842342806,
+   "x15": 1.742787894895204,
+   "x223": 1.1722788530685229,
+   "cls": "RF",
+   "verdict": "PASS",
+   "case": "hard 7/7 combo z0.05 mu0.40"
+  },
+  {
+   "part": "Centre node CGE-006 (one machined 6061-T6 part: octagonal sleeve apothem 7.3 mm, bore 12.3, flanges 1.0 mm, bridge socket boss OD 20.1) + bulkheads WNG-013",
+   "row": "C2 sleeve-to-flange junction (integral, 1.0 mm flange round the sleeve), von Mises x KF",
+   "rb": 2.9900778464333966,
+   "x15": 1.9933852309555977,
+   "x223": 1.34084208360242,
+   "cls": "RF",
+   "verdict": "PASS",
+   "case": "hard 7/7 combo z0.05 mu0.40"
+  },
+  {
+   "part": "Centre node CGE-006 (one machined 6061-T6 part: octagonal sleeve apothem 7.3 mm, bore 12.3, flanges 1.0 mm, bridge socket boss OD 20.1) + bulkheads WNG-013",
+   "row": "C6 socket boss annulus (OD 20.1 / 16.1) at the socket end x 51.5: bending hypot(My, Mz) + axial, von Mises x KF",
+   "rb": 4.679077953214731,
+   "x15": 3.119385302143154,
+   "x223": 2.0982412346254398,
+   "cls": "RF",
+   "verdict": "PASS",
+   "case": "hard 10 wide + drift .5 y z0.05 mu0.40"
+  },
+  {
+   "part": "Centre node CGE-006 (one machined 6061-T6 part: octagonal sleeve apothem 7.3 mm, bore 12.3, flanges 1.0 mm, bridge socket boss OD 20.1) + bulkheads WNG-013",
+   "row": "C4 centre bulkhead-to-skin tape lap (one bulkhead per side, 8 mm lap; outboard lap only below: the flange slit), epoxy 2.0",
+   "rb": 5.4589288385717705,
+   "x15": 3.63928589238118,
+   "x223": 2.447950151825906,
+   "cls": "RF",
+   "verdict": "PASS",
+   "case": "hard 7/7 combo z0.05 mu0.40"
+  },
+  {
+   "part": "Centre node CGE-006 (one machined 6061-T6 part: octagonal sleeve apothem 7.3 mm, bore 12.3, flanges 1.0 mm, bridge socket boss OD 20.1) + bulkheads WNG-013",
+   "row": "C5 centre bulkhead in-plane shear (0.5 mm CF), S 70 MPa lower bound (EST)",
+   "rb": 11.941406834375748,
+   "x15": 7.960937889583832,
+   "x223": 5.35489095711917,
+   "cls": "RF",
+   "verdict": "PASS",
+   "case": "hard 7/7 combo z0.05 mu0.40"
+  },
+  {
+   "part": "Centre node CGE-006 (one machined 6061-T6 part: octagonal sleeve apothem 7.3 mm, bore 12.3, flanges 1.0 mm, bridge socket boss OD 20.1) + bulkheads WNG-013",
+   "row": "C7 6061 socket wall bearing under the bridge (6M/(D L^2) + V/(D L), D 16, L 24), bearing yield 386 MPa (ASM / aerospacemetals.com data sheet, typical, e/D 2.0, read 2026-11-21), KF",
+   "rb": 25.86995075256467,
+   "x15": 17.246633835043113,
+   "x223": 11.600874776934829,
+   "cls": "RF",
+   "verdict": "PASS",
+   "case": "hard 10 wide + drift .5 y z0.05 mu0.40"
+  },
+  {
+   "part": "Fin node FIN-005 (2 CF bulkheads 0.5 mm) + FIN-009 (2 CF in-plane plates 0.5 mm) + rib straps (4-ply 0/90 glass, undrawn laminate)",
+   "row": "N4a rib strap laps on the skin (Mz, Fy; one 8 mm lap per strap, 2 straps), epoxy 2.0",
+   "rb": 2.4711046495885394,
+   "x15": 1.647403099725693,
+   "x223": 1.1081186769455333,
+   "cls": "RF",
+   "verdict": "PASS",
+   "case": "hard 16 wide + drift .5 y z0.05 mu0.40"
+  },
+  {
+   "part": "Fin node FIN-005 (2 CF bulkheads 0.5 mm) + FIN-009 (2 CF in-plane plates 0.5 mm) + rib straps (4-ply 0/90 glass, undrawn laminate)",
+   "row": "N3 rib-to-bulkhead flox fillet, per flank (My, Fz, rib torsion Mx as a z-couple), L 105.5 mm, width 12 mm (EST), epoxy 2.0",
+   "rb": 2.9599288446686884,
+   "x15": 1.9732858964457922,
+   "x223": 1.327322351869367,
+   "cls": "RF",
+   "verdict": "PASS",
+   "case": "SITL Tb_h5 wide (y drift) z0.05 mu0.40"
+  },
+  {
+   "part": "Fin node FIN-005 (2 CF bulkheads 0.5 mm) + FIN-009 (2 CF in-plane plates 0.5 mm) + rib straps (4-ply 0/90 glass, undrawn laminate)",
+   "row": "N5 in-plane plates bonded on the skin, polar group (Mz at the plate centroid; 2 plates, area 1962 mm2 each less the rib notch, J 2.87e+06 mm4)",
+   "rb": 5.590495957920518,
+   "x15": 3.7269973052803453,
+   "x223": 2.506948860054044,
+   "cls": "RF",
+   "verdict": "PASS",
+   "case": "hard 16 wide + drift .5 y z0.05 mu0.40"
+  },
+  {
+   "part": "Fin node FIN-005 (2 CF bulkheads 0.5 mm) + FIN-009 (2 CF in-plane plates 0.5 mm) + rib straps (4-ply 0/90 glass, undrawn laminate)",
+   "row": "N1 bulkhead-to-skin tape lap (2 bulkheads, 8 mm lap each, q / 2 per bulkhead), epoxy 2.0 MPa",
+   "rb": 7.858687152118819,
+   "x15": 5.239124768079212,
+   "x223": 3.5240749561070936,
+   "cls": "RF",
+   "verdict": "PASS",
+   "case": "SITL Z5_b45 narrow (z drift) z0.05 mu0.30"
+  },
+  {
+   "part": "Fin node FIN-005 (2 CF bulkheads 0.5 mm) + FIN-009 (2 CF in-plane plates 0.5 mm) + rib straps (4-ply 0/90 glass, undrawn laminate)",
+   "row": "N4b rib strap tension (4 plies 0/90, X 298 MPa, ACP x 0.70), half of w_y per strap",
+   "rb": 9.865807060425043,
+   "x15": 6.577204706950028,
+   "x223": 4.424128726648001,
+   "cls": "RF",
+   "verdict": "PASS",
+   "case": "hard 16 wide + drift .5 y z0.05 mu0.40"
+  },
+  {
+   "part": "Fin node FIN-005 (2 CF bulkheads 0.5 mm) + FIN-009 (2 CF in-plane plates 0.5 mm) + rib straps (4-ply 0/90 glass, undrawn laminate)",
+   "row": "N6 skin + plate in-plane shear at the strap lap line (w_y spread both ways, 2 surfaces, 3-ply skin + 0.5 mm plate), S 70 MPa lower bound (EST)",
+   "rb": 14.293132392688111,
+   "x15": 9.52875492845874,
+   "x223": 6.40947640927718,
+   "cls": "RF",
+   "verdict": "PASS",
+   "case": "hard 16 wide + drift .5 y z0.05 mu0.40"
+  },
+  {
+   "part": "Fin node FIN-005 (2 CF bulkheads 0.5 mm) + FIN-009 (2 CF in-plane plates 0.5 mm) + rib straps (4-ply 0/90 glass, undrawn laminate)",
+   "row": "N2 bulkhead in-plane shear (2 x 0.5 mm CF), glass +-45 S 70 MPa as the lower bound (EST)",
+   "rb": 17.190878145259916,
+   "x15": 11.460585430173277,
+   "x223": 7.708913966484268,
+   "cls": "RF",
+   "verdict": "PASS",
+   "case": "SITL Z5_b45 narrow (z drift) z0.05 mu0.30"
+  },
+  {
+   "part": "Rib FIN-002 25x23 CF",
+   "row": "R2 rib tube at the root-block mouth x 255, KF",
+   "rb": 2.4703521689574184,
+   "x15": 1.6469014459716123,
+   "x223": 1.107781241684941,
+   "cls": "RF",
+   "verdict": "PASS",
+   "case": "SITL Tb_h5 wide (y drift) z0.05 mu0.40"
+  },
+  {
+   "part": "Rib FIN-002 25x23 CF",
+   "row": "R1 rib tube at the node exit x 176 (axial Fx, torsion Mx, bending hypot(My, Mz)), CF 350 / 30, KF",
+   "rb": 2.470425285297707,
+   "x15": 1.6469501901984713,
+   "x223": 1.1078140292814829,
+   "cls": "RF",
+   "verdict": "PASS",
+   "case": "SITL Tb_h5 wide (y drift) z0.05 mu0.40"
+  },
+  {
+   "part": "Root block FIN-003 (PETG, socket 29 x 29 for the 25 mm rib; drawn block, not the tallied enlargement)",
+   "row": "P6 ring-to-socket junction (16.5 x 29 mm), interlayer 9.5",
+   "rb": 0.8327384411792286,
+   "x15": 0.5551589607861523,
+   "x223": 0.3734253099458424,
+   "cls": "RF",
+   "verdict": "FAIL",
+   "case": "SITL Tb_h5 wide (y drift) z0.05 mu0.40"
+  },
+  {
+   "part": "Root block FIN-003 (PETG, socket 29 x 29 for the 25 mm rib; drawn block, not the tallied enlargement)",
+   "row": "P8 socket wall, PETG box 29 / bore 25, bending + torsion, interlayer 9.5",
+   "rb": 1.152774917379343,
+   "x15": 0.7685166115862286,
+   "x223": 0.5169394248337861,
+   "cls": "RF",
+   "verdict": "FAIL",
+   "case": "SITL Tb_h5 wide (y drift) z0.05 mu0.30"
+  },
+  {
+   "part": "Root block FIN-003 (PETG, socket 29 x 29 for the 25 mm rib; drawn block, not the tallied enlargement)",
+   "row": "P7 socket: rib bearing, compression side (PETG 20)",
+   "rb": 3.797062103520215,
+   "x15": 2.5313747356801435,
+   "x223": 1.7027184320718454,
+   "cls": "RF",
+   "verdict": "PASS",
+   "case": "SITL Tb_h5 wide (y drift) z0.05 mu0.30"
+  },
+  {
+   "part": "Root block FIN-003 (PETG, socket 29 x 29 for the 25 mm rib; drawn block, not the tallied enlargement)",
+   "row": "P7 socket: rib epoxy bond (D25 x 31): shear",
+   "rb": 4.546682148292829,
+   "x15": 3.0311214321952193,
+   "x223": 2.038870918516964,
+   "cls": "RF",
+   "verdict": "PASS",
+   "case": "SITL Tb_h5 wide (y drift) z0.05 mu0.40"
+  },
+  {
+   "part": "Root block FIN-003 (PETG, socket 29 x 29 for the 25 mm rib; drawn block, not the tallied enlargement)",
+   "row": "P5 ring epoxy bond on the fin tube (D16 x 60): shear",
+   "rb": 8.033748476163806,
+   "x15": 5.3558323174425375,
+   "x223": 3.602577792001707,
+   "cls": "RF",
+   "verdict": "PASS",
+   "case": "hard 16 wide + drift .5 y z0.05 mu0.40"
+  },
+  {
+   "part": "Root block FIN-003 (PETG, socket 29 x 29 for the 25 mm rib; drawn block, not the tallied enlargement)",
+   "row": "P5 ring bond: bearing, compression side (PETG 20)",
+   "rb": 8.391056373000202,
+   "x15": 5.5940375820001345,
+   "x223": 3.762805548430584,
+   "cls": "RF",
+   "verdict": "PASS",
+   "case": "SITL Tb_h5 wide (y drift) z0.05 mu0.30"
+  },
+  {
+   "part": "Skin WNG-011 + WNG-014: 3 plies 48 g/m2 glass +-45 over |y| 0.052-0.400",
+   "row": "K1 skin shear at the fin node (T / 2A, all torque in the skin), S 70 MPa",
+   "rb": 2.7845741877586363,
+   "x15": 1.856382791839091,
+   "x223": 1.2486879765733796,
+   "cls": "RF",
+   "verdict": "PASS",
+   "case": "SITL Z5_b45 narrow (z drift) z0.05 mu0.30"
+  },
+  {
+   "part": "Skin WNG-011 + WNG-014: 3 plies 48 g/m2 glass +-45 over |y| 0.052-0.400",
+   "row": "K2 skin wrinkling, torsion (0.5 (E1 Ef Gf)^(1/3) = 80.83 MPa, EST formula)",
+   "rb": 3.1966655749427697,
+   "x15": 2.1311103832951797,
+   "x223": 1.433482320602139,
+   "cls": "RF",
+   "verdict": "PASS",
+   "case": "SITL Z5_b45 narrow (z drift) z0.05 mu0.30"
+  },
+  {
+   "part": "Skin WNG-011 + WNG-014: 3 plies 48 g/m2 glass +-45 over |y| 0.052-0.400",
+   "row": "K3 skin shear at the centre bulkheads (T_half / 2A), S 70 MPa",
+   "rb": 3.868532247806766,
+   "x15": 2.579021498537844,
+   "x223": 1.7347678241285946,
+   "cls": "RF",
+   "verdict": "PASS",
+   "case": "hard 7/7 combo z0.05 mu0.40"
+  },
+  {
+   "part": "Wing section (landing_path_a P15 / P16, 3-ply skin, GJ share; outboard stations unchanged)",
+   "row": "P15 foam shear (cell), y 0.35",
+   "rb": 2.9527293652671083,
+   "x15": 1.9684862435114054,
+   "x223": 1.3240938857700038,
+   "cls": "RF",
+   "verdict": "PASS",
+   "case": "SITL Z5_b45 narrow (z drift) z0.05 mu0.30"
+  },
+  {
+   "part": "Wing section (landing_path_a P15 / P16, 3-ply skin, GJ share; outboard stations unchanged)",
+   "row": "P15 foam shear (cell), y 0.285 (clamp node, outboard side, no truss)",
+   "rb": 2.9527293652671083,
+   "x15": 1.9684862435114054,
+   "x223": 1.3240938857700038,
+   "cls": "RF",
+   "verdict": "PASS",
+   "case": "SITL Z5_b45 narrow (z drift) z0.05 mu0.30"
+  },
+  {
+   "part": "Wing section (landing_path_a P15 / P16, 3-ply skin, GJ share; outboard stations unchanged)",
+   "row": "P15 foam shear (cell), y 0.228",
+   "rb": 2.9527293652671083,
+   "x15": 1.9684862435114054,
+   "x223": 1.3240938857700038,
+   "cls": "RF",
+   "verdict": "PASS",
+   "case": "SITL Z5_b45 narrow (z drift) z0.05 mu0.30"
+  },
+  {
+   "part": "Wing section (landing_path_a P15 / P16, 3-ply skin, GJ share; outboard stations unchanged)",
+   "row": "P15 foam shear (cell), y 0.060",
+   "rb": 2.9527293652671083,
+   "x15": 1.9684862435114054,
+   "x223": 1.3240938857700038,
+   "cls": "RF",
+   "verdict": "PASS",
+   "case": "SITL Z5_b45 narrow (z drift) z0.05 mu0.30"
+  },
+  {
+   "part": "Wing section (landing_path_a P15 / P16, 3-ply skin, GJ share; outboard stations unchanged)",
+   "row": "P15 foam shear (cell), y 0.040",
+   "rb": 2.9527293652671083,
+   "x15": 1.9684862435114054,
+   "x223": 1.3240938857700038,
+   "cls": "RF",
+   "verdict": "PASS",
+   "case": "SITL Z5_b45 narrow (z drift) z0.05 mu0.30"
+  },
+  {
+   "part": "Wing section (landing_path_a P15 / P16, 3-ply skin, GJ share; outboard stations unchanged)",
+   "row": "P15 skin shear+axial interaction, y 0.285 (clamp node, outboard side, no truss)",
+   "rb": 2.9947663411033942,
+   "x15": 1.9965108940689296,
+   "x223": 1.3429445475799975,
+   "cls": "RF",
+   "verdict": "PASS",
+   "case": "hard 7/7 combo z0.05 mu0.40"
+  },
+  {
+   "part": "Wing section (landing_path_a P15 / P16, 3-ply skin, GJ share; outboard stations unchanged)",
+   "row": "P15 skin shear+axial interaction, y 0.228",
+   "rb": 3.009360991583413,
+   "x15": 2.006240661055609,
+   "x223": 1.3494892338939073,
+   "cls": "RF",
+   "verdict": "PASS",
+   "case": "SITL Z5_b45 narrow (z drift) z0.05 mu0.30"
+  },
+  {
+   "part": "Wing section (landing_path_a P15 / P16, 3-ply skin, GJ share; outboard stations unchanged)",
+   "row": "P15 skin shear+axial interaction, y 0.060",
+   "rb": 3.009360991583413,
+   "x15": 2.006240661055609,
+   "x223": 1.3494892338939073,
+   "cls": "RF",
+   "verdict": "PASS",
+   "case": "SITL Z5_b45 narrow (z drift) z0.05 mu0.30"
+  },
+  {
+   "part": "Wing section (landing_path_a P15 / P16, 3-ply skin, GJ share; outboard stations unchanged)",
+   "row": "P15 skin shear+axial interaction, y 0.040",
+   "rb": 3.009360991583413,
+   "x15": 2.006240661055609,
+   "x223": 1.3494892338939073,
+   "cls": "RF",
+   "verdict": "PASS",
+   "case": "SITL Z5_b45 narrow (z drift) z0.05 mu0.30"
+  },
+  {
+   "part": "Wing section (landing_path_a P15 / P16, 3-ply skin, GJ share; outboard stations unchanged)",
+   "row": "P15 skin shear+axial interaction, y 0.35",
+   "rb": 3.0134612294093324,
+   "x15": 2.008974152939555,
+   "x223": 1.3513279055647232,
+   "cls": "RF",
+   "verdict": "PASS",
+   "case": "SITL Z5_b45 narrow (z drift) z0.05 mu0.30"
+  },
+  {
+   "part": "Wing section (landing_path_a P15 / P16, 3-ply skin, GJ share; outboard stations unchanged)",
+   "row": "P16 foam bending + axial, y 0.285 (clamp node, outboard side, no truss)",
+   "rb": 4.638417994884387,
+   "x15": 3.0922786632562578,
+   "x223": 2.080008069454882,
+   "cls": "RF",
+   "verdict": "PASS",
+   "case": "hard 10 wide + drift .5 y z0.05 mu0.40"
+  },
+  {
+   "part": "Wing section (landing_path_a P15 / P16, 3-ply skin, GJ share; outboard stations unchanged)",
+   "row": "P16 cove CF strip, y 0.285 (clamp node, outboard side, no truss)",
+   "rb": 4.925504545538639,
+   "x15": 3.2836696970257595,
+   "x223": 2.208746432976968,
+   "cls": "RF",
+   "verdict": "PASS",
+   "case": "hard 10 wide + drift .5 y z0.05 mu0.40"
+  },
+  {
+   "part": "Wing section (landing_path_a P15 / P16, 3-ply skin, GJ share; outboard stations unchanged)",
+   "row": "P16 foam bending + axial, y 0.228",
+   "rb": 5.1831915550319385,
+   "x15": 3.455461036687959,
+   "x223": 2.3243011457542324,
+   "cls": "RF",
+   "verdict": "PASS",
+   "case": "hard 10 wide + drift .5 y z0.05 mu0.40"
+  },
+  {
+   "part": "Wing section (landing_path_a P15 / P16, 3-ply skin, GJ share; outboard stations unchanged)",
+   "row": "P16 foam bending + axial, y 0.040",
+   "rb": 5.1831915550319385,
+   "x15": 3.455461036687959,
+   "x223": 2.3243011457542324,
+   "cls": "RF",
+   "verdict": "PASS",
+   "case": "hard 10 wide + drift .5 y z0.05 mu0.40"
+  },
+  {
+   "part": "Wing section (landing_path_a P15 / P16, 3-ply skin, GJ share; outboard stations unchanged)",
+   "row": "P16 foam bending + axial, y 0.060",
+   "rb": 5.183191555031939,
+   "x15": 3.4554610366879595,
+   "x223": 2.324301145754233,
+   "cls": "RF",
+   "verdict": "PASS",
+   "case": "hard 10 wide + drift .5 y z0.05 mu0.40"
+  },
+  {
+   "part": "Wing section (landing_path_a P15 / P16, 3-ply skin, GJ share; outboard stations unchanged)",
+   "row": "P16 cove CF strip, y 0.228",
+   "rb": 5.503995886714741,
+   "x15": 3.669330591143161,
+   "x223": 2.468159590455041,
+   "cls": "RF",
+   "verdict": "PASS",
+   "case": "hard 10 wide + drift .5 y z0.05 mu0.40"
+  },
+  {
+   "part": "Wing section (landing_path_a P15 / P16, 3-ply skin, GJ share; outboard stations unchanged)",
+   "row": "P16 cove CF strip, y 0.040",
+   "rb": 5.503995886714741,
+   "x15": 3.669330591143161,
+   "x223": 2.468159590455041,
+   "cls": "RF",
+   "verdict": "PASS",
+   "case": "hard 10 wide + drift .5 y z0.05 mu0.40"
+  },
+  {
+   "part": "Wing section (landing_path_a P15 / P16, 3-ply skin, GJ share; outboard stations unchanged)",
+   "row": "P16 cove CF strip, y 0.060",
+   "rb": 5.503995886714743,
+   "x15": 3.669330591143162,
+   "x223": 2.4681595904550417,
+   "cls": "RF",
+   "verdict": "PASS",
+   "case": "hard 10 wide + drift .5 y z0.05 mu0.40"
+  },
+  {
+   "part": "Wing section (landing_path_a P15 / P16, 3-ply skin, GJ share; outboard stations unchanged)",
+   "row": "P16 foam bending + axial, y 0.35",
+   "rb": 6.864367040477325,
+   "x15": 4.57624469365155,
+   "x223": 3.0781914979718947,
+   "cls": "RF",
+   "verdict": "PASS",
+   "case": "hard 10 wide + drift .5 y z0.05 mu0.40"
+  },
+  {
+   "part": "Wing section (landing_path_a P15 / P16, 3-ply skin, GJ share; outboard stations unchanged)",
+   "row": "P16 cove CF strip, y 0.35",
+   "rb": 7.289224709244734,
+   "x15": 4.859483139496489,
+   "x223": 3.268710631948311,
+   "cls": "RF",
+   "verdict": "PASS",
+   "case": "hard 10 wide + drift .5 y z0.05 mu0.40"
+  },
+  {
+   "part": "Wing section (landing_path_a P15 / P16, 3-ply skin, GJ share; outboard stations unchanged)",
+   "row": "P15 spar torsion, y 0.35",
+   "rb": 12.22397690056057,
+   "x15": 8.149317933707048,
+   "x223": 5.481603991282767,
+   "cls": "RF",
+   "verdict": "PASS",
+   "case": "SITL Z5_b45 narrow (z drift) z0.05 mu0.30"
+  },
+  {
+   "part": "Wing section (landing_path_a P15 / P16, 3-ply skin, GJ share; outboard stations unchanged)",
+   "row": "P15 spar torsion, y 0.285 (clamp node, outboard side, no truss)",
+   "rb": 12.22397690056057,
+   "x15": 8.149317933707048,
+   "x223": 5.481603991282767,
+   "cls": "RF",
+   "verdict": "PASS",
+   "case": "SITL Z5_b45 narrow (z drift) z0.05 mu0.30"
+  },
+  {
+   "part": "Wing section (landing_path_a P15 / P16, 3-ply skin, GJ share; outboard stations unchanged)",
+   "row": "P15 spar torsion, y 0.228",
+   "rb": 12.22397690056057,
+   "x15": 8.149317933707048,
+   "x223": 5.481603991282767,
+   "cls": "RF",
+   "verdict": "PASS",
+   "case": "SITL Z5_b45 narrow (z drift) z0.05 mu0.30"
+  },
+  {
+   "part": "Wing section (landing_path_a P15 / P16, 3-ply skin, GJ share; outboard stations unchanged)",
+   "row": "P15 spar torsion, y 0.060",
+   "rb": 12.22397690056057,
+   "x15": 8.149317933707048,
+   "x223": 5.481603991282767,
+   "cls": "RF",
+   "verdict": "PASS",
+   "case": "SITL Z5_b45 narrow (z drift) z0.05 mu0.30"
+  },
+  {
+   "part": "Wing section (landing_path_a P15 / P16, 3-ply skin, GJ share; outboard stations unchanged)",
+   "row": "P15 spar torsion, y 0.040",
+   "rb": 12.22397690056057,
+   "x15": 8.149317933707048,
+   "x223": 5.481603991282767,
+   "cls": "RF",
+   "verdict": "PASS",
+   "case": "SITL Z5_b45 narrow (z drift) z0.05 mu0.30"
+  },
+  {
+   "part": "Wing section (landing_path_a P15 / P16, 3-ply skin, GJ share; outboard stations unchanged)",
+   "row": "P16 spar bending + axial, y 0.228",
+   "rb": 21.460940127065477,
+   "x15": 14.30729341804365,
+   "x223": 9.623739967293936,
+   "cls": "RF",
+   "verdict": "PASS",
+   "case": "hard 10 wide + drift .5 y z0.05 mu0.40"
+  },
+  {
+   "part": "Wing section (landing_path_a P15 / P16, 3-ply skin, GJ share; outboard stations unchanged)",
+   "row": "P16 spar bending + axial, y 0.040",
+   "rb": 21.460940127065477,
+   "x15": 14.30729341804365,
+   "x223": 9.623739967293936,
+   "cls": "RF",
+   "verdict": "PASS",
+   "case": "hard 10 wide + drift .5 y z0.05 mu0.40"
+  },
+  {
+   "part": "Wing section (landing_path_a P15 / P16, 3-ply skin, GJ share; outboard stations unchanged)",
+   "row": "P16 spar bending + axial, y 0.060",
+   "rb": 21.46094012706548,
+   "x15": 14.307293418043654,
+   "x223": 9.623739967293938,
+   "cls": "RF",
+   "verdict": "PASS",
+   "case": "hard 10 wide + drift .5 y z0.05 mu0.40"
+  },
+  {
+   "part": "Wing section (landing_path_a P15 / P16, 3-ply skin, GJ share; outboard stations unchanged)",
+   "row": "P16 spar bending + axial, y 0.285 (clamp node, outboard side, no truss)",
+   "rb": 31.77238262105382,
+   "x15": 21.18158841403588,
+   "x223": 14.247705211234896,
+   "cls": "RF",
+   "verdict": "PASS",
+   "case": "hard 10 wide + drift .5 y z0.05 mu0.40"
+  },
+  {
+   "part": "Wing section (landing_path_a P15 / P16, 3-ply skin, GJ share; outboard stations unchanged)",
+   "row": "P16 spar bending + axial, y 0.35",
+   "rb": 43.53391686713742,
+   "x15": 29.02261124475828,
+   "x223": 19.52193581485983,
+   "cls": "RF",
+   "verdict": "PASS",
+   "case": "hard 16 wide + drift .5 y z0.05 mu0.40"
+  },
+  {
+   "part": "Bridge CGE-004 16x14 (CF; shortened to x 51.5)",
+   "row": "B2 bridge CF wall bearing stress in the 6061 socket at x2.23 x KF [MPa]; CF bearing allowable \"-\" (TP-4 coupon)",
+   "value": 33.27335286537663,
+   "cls": "record",
+   "case": "hard 10 wide + drift .5 y z0.05 mu0.40"
+  },
+  {
+   "part": "Demand record",
+   "row": "max fin |My| into the cell at the rib axis [N m, RB]",
+   "value": 12.308787008023263,
+   "cls": "record",
+   "case": "SITL Z5_b45 narrow (z drift) z0.05 mu0.30"
+  },
+  {
+   "part": "Demand record",
+   "row": "max half-wing |My| at the spar axis (sleeve / flange torque T_half) [N m, RB]",
+   "value": 8.99507126045227,
+   "cls": "record",
+   "case": "hard 7/7 combo z0.05 mu0.40"
+  },
+  {
+   "part": "Demand record",
+   "row": "max hub |My| at the spar axis [N m, RB]",
+   "value": 12.765264595031738,
+   "cls": "record",
+   "case": "hard 10 narrow neg z0.05 mu0.30"
+  },
+  {
+   "part": "Demand record",
+   "row": "max rib Mx at the node exit x 176 [N m, RB]",
+   "value": 6.119279554271698,
+   "cls": "record",
+   "case": "SITL Tb_h5 wide (y drift) z0.05 mu0.40"
+  },
+  {
+   "part": "Demand record",
+   "row": "max rib My at the node exit x 176 [N m, RB]",
+   "value": 10.565146050190927,
+   "cls": "record",
+   "case": "SITL Z5_b45 narrow (z drift) z0.05 mu0.30"
+  },
+  {
+   "part": "Demand record",
+   "row": "max rib Mz at the node exit x 176 [N m, RB]",
+   "value": 10.087379549026492,
+   "cls": "record",
+   "case": "hard 16 wide + drift .5 y z0.05 mu0.40"
+  }
+ ]
+}
