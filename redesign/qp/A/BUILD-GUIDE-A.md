@@ -2723,7 +2723,7 @@ Mass placed by this step 14.6 g; running total of placed parts 1848.8 g (CAD; th
 
 **Checkpoint (do not go on until it passes):**
 
-- [ ] Final weigh-in: record the mass; 1.963 kg is predicted (EST, D-279: 0.95 m wing with the fixed strips) and the flying limit is 2.163 kg with the spin-cap script (CL-A-WINDOW-MASS, D-277; mass is not a gate, D-273); CG 19-30.35 mm aft of the LE (D-280, hard aft limit 30.75 mm); flying position: pack at the 29 mm aft stop, CG about 27.5 mm (CL-A-CG-TRIM-AFT, D-280).
+- [ ] Final weigh-in: record the mass; 1.979 kg is predicted (EST, D-279: 0.95 m wing with the fixed strips) and the flying limit is 2.163 kg with the spin-cap script (CL-A-WINDOW-MASS, D-277; mass is not a gate, D-273); CG 19-30.35 mm aft of the LE (D-280, hard aft limit 30.75 mm); flying position: pack at the 29 mm aft stop, CG about 27.5 mm (CL-A-CG-TRIM-AFT, D-280).
 - [ ] First power-up: REMOVE ALL FOUR PROPS, then plug the pack XT90 for the first time; props stay off for every bench power-up.
 
 **Safety:**

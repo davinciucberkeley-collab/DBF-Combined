@@ -2563,7 +2563,7 @@ def overlay(src, dst, f, fm, sw, sh):
         d.rounded_rectangle((x0_, y0_, x1, y1_), radius=int(8 * k), fill=(255, 255, 255, 245), outline=(203, 210, 219, 255))
         d.text((x0_ + 22 * k, y0_ + 14 * k), 'BUILD COMPLETE', font=F['mono'], fill=ORANGE + (255,))
         d.text((x0_ + 22 * k, y0_ + 38 * k), 'All %d plan parts fitted in %d steps (CAD)' % (len({p for r_ in rows for p in r_['parts']}), nsteps), font=F['h1'], fill=INK + (255,))
-        for i, s in enumerate(['Now: weigh-in (1.963 kg EST, D-279), CG 19-30.35 mm aft of the LE (pack at the aft stop: about 27.5 mm); props OFF, then power-up.',
+        for i, s in enumerate(['Now: weigh-in (1.979 kg EST, D-279), CG 19-30.35 mm aft of the LE (pack at the aft stop: about 27.5 mm); props OFF, then power-up.',
                                'Written guide: qp/A/BUILD-GUIDE-A.md (section 14). Time EST %s hands-on.' % fmt_min(sum(r['info']['min'] for r in rows))]):
             d.text((x0_ + 22 * k, y0_ + 82 * k + i * 30 * k), s, font=F['body'], fill=SUB + (255,))
     else:

@@ -2,7 +2,7 @@
 window.VIEWER_DATA = {
  "schema": "dbf-viewer/1",
  "dataset": "concept-a",
- "generated": "2026-12-09 22:35 UTC",
+ "generated": "2026-12-09 23:46 UTC",
  "sources": {
   "glb": "redesign/.refresh_work/glb",
   "interfaces": "redesign/.refresh_work/merge/interfaces.json",
@@ -6498,7 +6498,7 @@ window.VIEWER_DATA = {
   {
    "id": "CL-A-MASS-PRED",
    "title": "Predicted take-off mass against the 20 kg team carry figure (AM-103)",
-   "value": 1.9625317759999998,
+   "value": 1.978813818181818,
    "unit": "kg",
    "limit": {
     "op": "<=",
@@ -6507,7 +6507,7 @@ window.VIEWER_DATA = {
    },
    "status": "UNVERIFIED",
    "how": "Weigh-in (T-A-WEIGH): weigh foam, printed parts and epoxy first, then the aircraft with pack. AM-103 / D-273: mass is not a design target; the aircraft must fly at its real mass (CL-A-MASS-GATE-ROOM, CL-A-TW-*-PRED, CL-A-STALL-PRED, CL-A-CRUISE-AVAIL) and stay carryable (team figure about 20 kg, user cap 25 kg).",
-   "margin": 0.9018734112000001,
+   "margin": 0.901059309090909,
    "parts": [
     "WNG-001",
     "WNG-002",
@@ -6656,7 +6656,7 @@ window.VIEWER_DATA = {
   {
    "id": "CL-A-TW-FRESH-PRED",
    "title": "Hover T/W fresh at the predicted mass (spin cap)",
-   "value": 2.292601386950719,
+   "value": 2.2737374432358295,
    "unit": "-",
    "limit": {
     "op": ">=",
@@ -6665,7 +6665,7 @@ window.VIEWER_DATA = {
    },
    "status": "UNVERIFIED",
    "how": "Bench thrust stand (M1): per-motor thrust at the 0.94 spin cap on a fresh and a sagged pack (bench_analysis.py); model uses APC static data x 0.93 derate (a guess until M1).",
-   "margin": 0.14630069347535946,
+   "margin": 0.13686872161791475,
    "parts": [
     "PRP-001-UR",
     "PRP-001-UL",
@@ -6676,7 +6676,7 @@ window.VIEWER_DATA = {
   {
    "id": "CL-A-TW-SAG-PRED",
    "title": "Hover T/W sagged pack at the predicted mass (spin cap)",
-   "value": 2.0248835612384726,
+   "value": 2.0082224487808853,
    "unit": "-",
    "limit": {
     "op": ">=",
@@ -6685,7 +6685,7 @@ window.VIEWER_DATA = {
    },
    "status": "UNVERIFIED",
    "how": "Bench thrust stand (M1): per-motor thrust at the 0.94 spin cap on a fresh and a sagged pack (bench_analysis.py); model uses APC static data x 0.93 derate (a guess until M1).",
-   "margin": 0.2655522257740453,
+   "margin": 0.25513903048805325,
    "parts": [
     "PRP-001-UR",
     "PRP-001-UL",
@@ -6697,7 +6697,7 @@ window.VIEWER_DATA = {
   {
    "id": "CL-A-WINDOW-PRED",
    "title": "Transition entry window at the predicted mass (spin cap)",
-   "value": 9.827661137502053,
+   "value": 9.418376180844346,
    "unit": "%",
    "limit": {
     "op": ">=",
@@ -6706,7 +6706,7 @@ window.VIEWER_DATA = {
    },
    "status": "UNVERIFIED",
    "how": "C3 time-domain pitch-over run at the as-weighed mass (T-A-C3-PITCHOVER); the window uses 1.33 W low and 0.80 x T/W sag high.",
-   "margin": 0.9655322275004107,
+   "margin": 0.8836752361688692,
    "parts": [
     "PRP-001-UR",
     "PRP-001-UL",
@@ -6795,7 +6795,7 @@ window.VIEWER_DATA = {
   {
    "id": "CL-A-CRUISE-AVAIL",
    "title": "Cruise time to BATT_LOW at the predicted mass",
-   "value": 207.73985547736297,
+   "value": 203.36034493712373,
    "unit": "s",
    "limit": {
     "op": ">=",
@@ -6804,7 +6804,7 @@ window.VIEWER_DATA = {
    },
    "status": "UNVERIFIED",
    "how": "D-273 (AM-102 / AM-105): hover budget re-derived from the A.param QLAND descent (161.7 s, was 180 s). Then TP-1 bench derate (the model uses 0.93 EST), then a logged full-mission flight (FC current sensor, D-262): cruise to BATT_LOW >= 201.6 s on the 300 m reference lap (the flown 150 m course needs about 143 s); BATT_LOW at 790 mAh left of 2800; MISSION.md s4 (energy table there is the Tattu 2300 record; current basis 41.4 Wh, usable 29.84 Wh, 2026-12-04 note); power constants are EST (eta_p 0.26 x 0.76).",
-   "margin": 0.030570329629236004,
+   "margin": 0.008844149014072916,
    "parts": [
     "PWR-001",
     "PRP-003"
@@ -6830,7 +6830,7 @@ window.VIEWER_DATA = {
   {
    "id": "CL-A-STALL-PRED",
    "title": "1.3 x clean stall speed at the predicted take-off mass",
-   "value": 17.8758718014417,
+   "value": 17.94987175177749,
    "unit": "m/s",
    "limit": {
     "op": "<=",
@@ -6838,8 +6838,8 @@ window.VIEWER_DATA = {
     "resolved": 18.0
    },
    "status": "UNVERIFIED",
-   "how": "Passes on the estimate since D-279 (17.88 m/s at 1.9625 kg and S 0.2262 m2; thin, 0.7 %; review 2026-12-09 m-4 corrected this text). History: it FAILED on the estimate from T-135 (2026-12-05): 1.3 Vs 18.06 m/s at the predicted 1.949 kg (D-278, T-143c: 18.06 m/s at 1.961 kg and the drawn S 0.2214 m2, 0.95 m span: the +0.6 % mass cancels the +0.6 % area against the old typed 0.22) with CLmax 0.75 EST and solid motor cups (D-275), against the 18 m/s cruise (D-255); it was 17.99 m/s at 1.934 kg (T-123c). Left failing then, not tuned; the D-279 area change is what moved it. Gated by TP-11 (TEST-PLAN-O4B): the measured stall (T-A-FIRST-CRUISE) must give CLmax >= 0.75 at this mass to keep 1.3 Vs <= 18 m/s (an independent VLM estimate is 0.96-1.02, D-266); cruise was raised from 17 to 18 m/s for the elevon trim (T-101), not as a stall re-derivation (A-P6).",
-   "margin": 0.006896011031016632,
+   "how": "Passes on the estimate since D-279 (D-286: 17.95 m/s at the predicted 1.979 kg, margin 0.28 %; was 17.88 m/s at 1.9625 kg and S 0.2262 m2, 0.7 %; review 2026-12-09 m-4 corrected this text). History: it FAILED on the estimate from T-135 (2026-12-05): 1.3 Vs 18.06 m/s at the predicted 1.949 kg (D-278, T-143c: 18.06 m/s at 1.961 kg and the drawn S 0.2214 m2, 0.95 m span: the +0.6 % mass cancels the +0.6 % area against the old typed 0.22) with CLmax 0.75 EST and solid motor cups (D-275), against the 18 m/s cruise (D-255); it was 17.99 m/s at 1.934 kg (T-123c). Left failing then, not tuned; the D-279 area change is what moved it. Gated by TP-11 (TEST-PLAN-O4B): the measured stall (T-A-FIRST-CRUISE) must give CLmax >= 0.75 at this mass to keep 1.3 Vs <= 18 m/s (an independent VLM estimate is 0.96-1.02, D-266); cruise was raised from 17 to 18 m/s for the elevon trim (T-101), not as a stall re-derivation (A-P6).",
+   "margin": 0.0027849026790283363,
    "parts": [
     "WNG-001"
    ]
@@ -8299,7 +8299,7 @@ window.VIEWER_DATA = {
    0.019,
    0.03035
   ],
-  "pred_g": 1963,
+  "pred_g": 1979,
   "limit_label": "flying limit"
  },
  "warnings": []

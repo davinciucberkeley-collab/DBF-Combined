@@ -114,7 +114,7 @@ GLOSSARY = [
 ]
 
 # ------------------------------------------------------------------ shared symbol wording
-S_MASSG = {"gate": "the mass gate: the heaviest the finished aircraft may be", "over": "build overrun: extra mass allowed for glue, wire and things not drawn, as a fraction of the gate",
+S_MASSG = {"over": "build overrun: extra mass allowed for glue, wire and things not drawn, as a fraction of the predicted mass (AM-230, D-286)",
            "gf": "growth factor: multiplier on the CAD mass for parts that are heavier in real life than drawn", "basic": "total mass of every part as drawn in the CAD model"}
 S_PROP = {"m": "aircraft mass used", "g": "gravitational acceleration", "kv": "motor speed constant (rpm per volt)", "rm_ohm": "motor winding resistance",
           "i0_a": "motor no-load current", "rp_ohm": "battery pack internal resistance", "derate": "knock-down on the published thrust table",
@@ -143,19 +143,19 @@ def C(cid, g, why, **kw):
 # ---- mass
 C("CL-A-MASS-PRED", "mass",
   "Adds up what the aircraft will really weigh (CAD mass plus growth plus build overrun) and checks it is under the 1.467 kg design target, so the thrust, stall and energy numbers all use a mass we can defend.",
-  formula="m = basic x gf + over x gate", sym={**S_MASSG, "m": "predicted take-off mass"},
-  steps=[("m", "basic*gf + over*gate", "kg", "predicted take-off mass")],
+  formula="m = basic x gf / (1 - over)", sym={**S_MASSG, "m": "predicted take-off mass"},
+  steps=[("m", "basic*gf/(1 - over)", "kg", "predicted take-off mass")],
   limit_why="Mass is not a design target (AM-103, D-273): the aircraft only has to fly at its real mass, which the flight checks test. This check keeps it under the about 20 kg the team can carry.",
   real="Weigh-in test T-A-WEIGH: weigh the foam block, printed parts, epoxy joint and servo as they are built, then the whole aircraft with battery; the flight checks are re-run at the weighed mass. Use a kitchen scale good to 1 g.")
 C("CL-A-MASS-GATE-ROOM", "mass",
   "Checks the predicted mass against the heaviest mass the motors can still fly through a transition with the required +-5 % throttle window. Above that mass the aircraft cannot be flown safely.",
-  formula="m = basic x gf + over x gate  (same as the mass prediction), compared with the window mass", sym={**S_MASSG, "m": "predicted take-off mass"},
-  steps=[("m", "basic*gf + over*gate", "kg", "predicted take-off mass")], limit_why="The limit is CL-A-WINDOW-MASS, the largest mass with a +-5 % transition window on a sagged pack at the spin cap (AM-103, D-273; the old 1.47 kg gate is retired).",
+  formula="m = basic x gf / (1 - over)  (same as the mass prediction), compared with the window mass", sym={**S_MASSG, "m": "predicted take-off mass"},
+  steps=[("m", "basic*gf/(1 - over)", "kg", "predicted take-off mass")], limit_why="The limit is CL-A-WINDOW-MASS, the largest mass with a +-5 % transition window on a sagged pack at the spin cap (AM-103, D-273; the old 1.47 kg gate is retired).",
   real="Weigh-in (T-A-WEIGH), then the bench thrust test (M1) replaces the 0.93 derate in the window mass. The margin is the room the team has for anything added later.")
 C("CL-A-MASS-USER", "mass",
   "Checks the mass against the project's hard cap of 25 kg for a four-person-portable aircraft. This is a sanity check: the aircraft is about 17 times under it.",
-  formula="m = basic x gf + over x gate, compared with 25 kg", sym={**S_MASSG, "m": "predicted take-off mass"},
-  steps=[("m", "basic*gf + over*gate", "kg", "predicted take-off mass")], limit_why="25 kg (55 lb) is the user's portability cap in CLAUDE.md.", real="Any scale. The aircraft fits a bathroom scale.")
+  formula="m = basic x gf / (1 - over), compared with 25 kg", sym={**S_MASSG, "m": "predicted take-off mass"},
+  steps=[("m", "basic*gf/(1 - over)", "kg", "predicted take-off mass")], limit_why="25 kg (55 lb) is the user's portability cap in CLAUDE.md.", real="Any scale. The aircraft fits a bathroom scale.")
 C("CL-A-STRUCT-MASS", "mass",
   "Adds the structure groups (wing, fins, feet, hardware, cage) and checks the total against the 494 g ceiling set by the design board, so the structure does not eat the payload budget.",
   formula="structure = wing + fins + feet + hardware + cage", sym={"g": "list of group masses in grams: wing, fins, feet, hardware, cage"},
@@ -447,9 +447,9 @@ TEX = {
     "CL-A-ELEVON-SKIN-HOLD": r"\tau = k\,\frac{T}{2\,A\,t}",
     "CL-A-ELEVON-SKIN-STALL": r"\tau = k\,\frac{F_{\mathrm{stall}}\,R_{\mathrm{horn}}}{2\,A\,t}",
     "CL-A-HORN-STRAP-STALL": r"\tau = k\,\frac{F\,(1 + h/L)}{2\cdot 2\cdot l_{\mathrm{lap}}\,L}",
-    "CL-A-MASS-PRED": r"m = m_{\mathrm{basic}}\,g_f + f_{\mathrm{over}}\,m_{\mathrm{gate}}",
-    "CL-A-MASS-GATE-ROOM": r"m = m_{\mathrm{basic}}\,g_f + f_{\mathrm{over}}\,m_{\mathrm{gate}}",
-    "CL-A-MASS-USER": r"m = m_{\mathrm{basic}}\,g_f + f_{\mathrm{over}}\,m_{\mathrm{gate}}",
+    "CL-A-MASS-PRED": r"m = \frac{m_{\mathrm{basic}}\,g_f}{1 - f_{\mathrm{over}}}",
+    "CL-A-MASS-GATE-ROOM": r"m = \frac{m_{\mathrm{basic}}\,g_f}{1 - f_{\mathrm{over}}}",
+    "CL-A-MASS-USER": r"m = \frac{m_{\mathrm{basic}}\,g_f}{1 - f_{\mathrm{over}}}",
     "CL-A-STRUCT-MASS": r"m_{\mathrm{struct}} = m_{\mathrm{wing}} + m_{\mathrm{fins}} + m_{\mathrm{feet}} + m_{\mathrm{hw}} + m_{\mathrm{cage}}",
     "CL-A-CG": r"x_{CG} = \frac{\sum_i m_i\,x_i}{\sum_i m_i}",
     "CL-A-CG-HI": r"x_{CG} = \frac{\sum_i m_i\,x_i}{\sum_i m_i}",

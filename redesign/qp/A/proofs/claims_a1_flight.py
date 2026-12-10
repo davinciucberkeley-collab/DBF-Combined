@@ -72,11 +72,12 @@ PROP = pin("prop", "apc_table", "kv", "rm_ohm", "i0_a", "rp_ohm", "derate", "can
 
 
 # ================================================================ mass
-@kit.calc("CALC-A-MASS-PRED", equation="m = basic_CAD x growth_factor + overrun_frac x gate   (MASS-GATE s7)",
-          inputs={"basic": "P:mass.basic_cad_kg", "gf": "P:mass.growth_factor", "over": "P:mass.overrun_frac", "gate": "P:req.mass_gate_kg"},
-          units={"basic": "kg", "gate": "kg"}, output="m_kg")
-def mass_pred(basic, gf, over, gate):
-    return basic * gf + over * gate
+@kit.calc("CALC-A-MASS-PRED", equation="m = basic_CAD x growth_factor / (1 - overrun_frac)   (overrun = overrun_frac x predicted mass; AM-230, D-286; was basic x gf + overrun_frac x 1.47 kg gate, MASS-GATE s7)",
+          inputs={"basic": "P:mass.basic_cad_kg", "gf": "P:mass.growth_factor", "over": "P:mass.overrun_frac"},
+          units={"basic": "kg"}, output="m_kg")
+def mass_pred(basic, gf, over):
+    # AM-230 / D-286: the build-overrun allowance is a fraction of the PREDICTED mass (self-consistent: m = m_base + over x m).
+    return basic * gf / (1 - over)
 
 
 # AM-071 (AM-070 audit M-9): CALC-A-MASS-ITEM / CL-A-MASS-ITEM retired: the itemised roll-up (mission_gate_a.py items, 2026-11-19, Tattu 2300) read 1.447 kg against the
@@ -208,7 +209,7 @@ def window_mass_static(apc_table, kv, rm_ohm, i0_a, rp_ohm, derate, cant_deg, do
 
 
 kit.claim("CL-A-WINDOW-MASS-STATIC", "Largest mass with a +-5 % window with the STATIC cap 0.94 (script not running; information, D-277)", calc="CALC-A-WINDOW-MASS-STATIC", output="m_kg", unit="kg",
-          how="If spin_cap.lua is not running (GCS text absent) the thrust-window numbers of the schedule do not apply and this static-cap window does (1.971 kg nominal against the predicted mass): fly only with the script confirmed loaded, or accept this smaller window.",
+          how="If spin_cap.lua is not running (GCS text absent) the thrust-window numbers of the schedule do not apply and this static-cap window does (1.971 kg nominal; since D-286 the predicted mass is 1.979 kg, 0.4 % above it): fly only with the script confirmed loaded, or accept this smaller window.",
           note="INFORMATIONAL, no limit stated (T-141 review M-4): the fallback state of the Lua schedule; compare CL-A-MASS-PRED.")
 
 kit.claim("CL-A-WINDOW-MASS", "Largest mass with a +-5 % window (spin cap)", calc="CALC-A-WINDOW-MASS", output="m_kg", unit="kg",
@@ -324,7 +325,7 @@ stall_pred = kit.calc("CALC-A-STALL-PRED", title="stall pred", equation="1.3 Vs 
 
 kit.claim("CL-A-STALL-PRED", "1.3 x clean stall speed at the predicted take-off mass", calc="CALC-A-STALL-PRED", output="k_vs_ms", unit="m/s",
           limit=("<=", "P:mission.cruise_ms"), verifies=["A-P6"], assumes=["ASM-A-CLMAX"], parts=["WNG-001"],
-          how="Passes on the estimate since D-279 (17.88 m/s at 1.9625 kg and S 0.2262 m2; thin, 0.7 %; review 2026-12-09 m-4 corrected this text). History: it FAILED on the estimate from T-135 (2026-12-05): 1.3 Vs 18.06 m/s at the predicted 1.949 kg (D-278, T-143c: 18.06 m/s at 1.961 kg and the drawn S 0.2214 m2, 0.95 m span: the +0.6 % mass cancels the +0.6 % area against the old typed 0.22) with CLmax 0.75 EST and solid motor cups (D-275), against the 18 m/s cruise (D-255); it was 17.99 m/s at 1.934 kg (T-123c). Left failing then, not tuned; the D-279 area change is what moved it. Gated by TP-11 (TEST-PLAN-O4B): the measured stall (T-A-FIRST-CRUISE) must give CLmax >= 0.75 at this mass to keep 1.3 Vs <= 18 m/s (an independent VLM estimate is 0.96-1.02, D-266); cruise was raised from 17 to 18 m/s for the elevon trim (T-101), not as a stall re-derivation (A-P6).")
+          how="Passes on the estimate since D-279 (D-286: 17.95 m/s at the predicted 1.979 kg, margin 0.28 %; was 17.88 m/s at 1.9625 kg and S 0.2262 m2, 0.7 %; review 2026-12-09 m-4 corrected this text). History: it FAILED on the estimate from T-135 (2026-12-05): 1.3 Vs 18.06 m/s at the predicted 1.949 kg (D-278, T-143c: 18.06 m/s at 1.961 kg and the drawn S 0.2214 m2, 0.95 m span: the +0.6 % mass cancels the +0.6 % area against the old typed 0.22) with CLmax 0.75 EST and solid motor cups (D-275), against the 18 m/s cruise (D-255); it was 17.99 m/s at 1.934 kg (T-123c). Left failing then, not tuned; the D-279 area change is what moved it. Gated by TP-11 (TEST-PLAN-O4B): the measured stall (T-A-FIRST-CRUISE) must give CLmax >= 0.75 at this mass to keep 1.3 Vs <= 18 m/s (an independent VLM estimate is 0.96-1.02, D-266); cruise was raised from 17 to 18 m/s for the elevon trim (T-101), not as a stall re-derivation (A-P6).")
 
 
 # ================================================================ hover yaw authority

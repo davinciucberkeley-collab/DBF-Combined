@@ -6,7 +6,7 @@ Parameter files: `redesign/qp/A/params-A.json`
 
 | Requirement | Status | Claims | Smallest margin |
 |---|---|---|---|
-| [A-D2](#a-d2) Mission: hover phases at the flight settings, cruise 2 laps + go-around at 18 m/s | **UNVERIFIED** | 2 | +3% |
+| [A-D2](#a-d2) Mission: hover phases at the flight settings, cruise 2 laps + go-around at 18 m/s | **UNVERIFIED** | 2 | +1% |
 | [A-D3](#a-d3) Carryable mass (about 20 kg); structure <= 494 g | **UNVERIFIED** | 2 | +2% |
 | [A-D8](#a-d8) First tethered hover by 2027-02-18 | **UNVERIFIED** | 2 | — |
 | [A-P1](#a-p1) Flyable mass: predicted mass within the transition-window mass, T/W at that mass | **UNVERIFIED** | 3 | +9% |
@@ -15,12 +15,12 @@ Parameter files: `redesign/qp/A/params-A.json`
 | [A-P13](#a-p13) Loads and flutter (G8) | **UNVERIFIED** | 49 | +7% |
 | [A-P15](#a-p15) Directional stability | **UNVERIFIED** | 1 | +527% |
 | [A-P16](#a-p16) Motor and ESC current | **UNVERIFIED** | 3 | +1% |
-| [A-P2](#a-p2) Hover T/W >= 2.0 fresh, >= 1.6 worst pack state | **UNVERIFIED** | 4 | +15% |
+| [A-P2](#a-p2) Hover T/W >= 2.0 fresh, >= 1.6 worst pack state | **UNVERIFIED** | 4 | +14% |
 | [A-P24](#a-p24) Fence and run-out | **UNVERIFIED** | 1 | +6% |
-| [A-P3](#a-p3) Transition window >= +-5 % | **UNVERIFIED** | 3 | +10% |
+| [A-P3](#a-p3) Transition window >= +-5 % | **UNVERIFIED** | 3 | +9% |
 | [A-P4](#a-p4) CG band, static margin, lateral CG | **UNVERIFIED** | 6 | +10% |
 | [A-P5](#a-p5) Pack retained at 12 g crash | **CHECKED** | 1 | — |
-| [A-P6](#a-p6) Stall: 1.3 Vs below cruise | **UNVERIFIED** | 2 | +1% |
+| [A-P6](#a-p6) Stall: 1.3 Vs below cruise | **UNVERIFIED** | 2 | +0% |
 | [A-P7](#a-p7) Hover yaw authority >= 0.35 N m | **UNVERIFIED** | 3 | +4% |
 | [A-P8](#a-p8) Wind limits | **CHECKED** | 3 | +28% |
 | [A-P9](#a-p9) Fin-tip landing tip-over >= 30 deg | **CHECKED** | 1 | +3% |
@@ -56,7 +56,7 @@ Defined in: qp/A/REQUIREMENTS-A.md#a-d2
       - `SRC-A-MISSION` (see above)
     - `runin` ← param `P:mission.runin_laps` = 0.5 — **CHECKED**
       - `SRC-A-MISSION` (see above)
-- claim **CL-A-CRUISE-AVAIL** Cruise time to BATT_LOW at the predicted mass = **207.7 s** (limit >= 201.6 s, margin +3%) — **UNVERIFIED**
+- claim **CL-A-CRUISE-AVAIL** Cruise time to BATT_LOW at the predicted mass = **203.4 s** (limit >= 201.6 s, margin +1%) — **UNVERIFIED**
   - ⚠ uses P:prop.apc_table, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: prop_a.py T: APC 9x4.5MR static rows (apcprop.com PER3_9x45MR.dat, read 2026-11-14 per prop_a.py), rho 1.225, V = 0; AM-071 (audit M-3): the 13,000 / 14,000 rows are the 12,000 row extended at constant CT / CP (EST), so the one-motor case no longer clamps at the table edge)
   - ⚠ uses P:prop.rm_ohm, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: AM-071 (audit M-4): effective motor resistance = winding 89 mohm (SunnySky X2216 V3 880KV page, read 2026-11-21) + two phase-lead extensions in series, 2 x 0.419 m mean (EXPOSED-WIRING.md E-HRN-02..05 0.502-0.537 m minus the 0.10 m stock lead) x 20.4 mohm/m (M22759/32-18, 6.23 ohm / 1000 ft, AM-071 vendor scout) = 17.1 mohm; was 0.089 (leads not modelled))
   - ⚠ uses P:prop.i0_a, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: prop_a.py I0 (T-083): SunnySky page 0.5 A at 10 V (read 2026-11-21); used at all voltages (EST); bench step M1 measures it)
@@ -99,7 +99,7 @@ Defined in: qp/A/REQUIREMENTS-A.md#a-d2
       - ⚠ marked UNVERIFIED in redesign/qp/A/params-A.json: prop_a.py hover: x 1.10 control margin (MISSION s4)
       - `SRC-A-PROPA` (see above)
     - `g` ← `P:env.g_ms2` (see above)
-    - `m` ← claim **CL-A-MASS-PRED** Predicted take-off mass against the 20 kg team carry figure (AM-103) = **1.963 kg** (limit <= 20 kg, margin +90%) — **UNVERIFIED** — chain under [A-D3](#a-d3)
+    - `m` ← claim **CL-A-MASS-PRED** Predicted take-off mass against the 20 kg team carry figure (AM-103) = **1.979 kg** (limit <= 20 kg, margin +90%) — **UNVERIFIED** — chain under [A-D3](#a-d3)
     - `pack_ah` ← param `P:mission.pack_ah` = 2.8 Ah — **CHECKED**
       - `SRC-A-MGATE` (see above)
     - `pack_v` ← param `P:mission.pack_v` = 14.8 V — **CHECKED**
@@ -135,23 +135,21 @@ Defined in: qp/A/REQUIREMENTS-A.md#a-d2
 **Carryable mass (about 20 kg); structure <= 494 g** — D-273 (AM-103): predicted mass incl. growth and overrun <= the team carry figure about 20 kg (user cap 25 kg); the 1.470 kg target (D-208) is retired; structure ceiling 494 g (BOARD QP-4 s1) — **UNVERIFIED**  
 Defined in: qp/A/REQUIREMENTS-A.md#a-d3
 
-- claim **CL-A-MASS-PRED** Predicted take-off mass against the 20 kg team carry figure (AM-103) = **1.963 kg** (limit <= 20 kg, margin +90%) — **UNVERIFIED**
-  - ⚠ uses P:mass.growth_factor, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: MASS-GATE s7: predicted = basic x 1.1174 + 48 g (growth by maturity, ASM-A3-MGA))
-  - ⚠ uses P:mass.overrun_frac, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: MASS-GATE s4: build overrun 3.2 % of the gate (K09-L ratio 84 / 2,600), 48 g)
+- claim **CL-A-MASS-PRED** Predicted take-off mass against the 20 kg team carry figure (AM-103) = **1.979 kg** (limit <= 20 kg, margin +90%) — **UNVERIFIED**
+  - ⚠ uses P:mass.growth_factor, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: MASS-GATE s7: predicted = basic x 1.1174 / (1 - overrun_frac) (was + 48 g; AM-230, D-286; growth by maturity, ASM-A3-MGA))
+  - ⚠ uses P:mass.overrun_frac, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: MASS-GATE s4: build overrun 3.2 % (K09-L ratio 84 / 2,600). Basis: of predicted mass (AM-230, D-286); was of the 1.47 kg gate (47.04 g). m = basic x growth / (1 - 0.032))
   - how to verify: Weigh-in (T-A-WEIGH): weigh foam, printed parts and epoxy first, then the aircraft with pack. AM-103 / D-273: mass is not a design target; the aircraft must fly at its real mass (CL-A-MASS-GATE-ROOM, CL-A-TW-*-PRED, CL-A-STALL-PRED, CL-A-CRUISE-AVAIL) and stay carryable (team figure about 20 kg, user cap 25 kg).
   - parts: WNG-001, WNG-002, PWR-001, CGE-001, FIN-001-R, FIN-001-L
   - test `T-A-WEIGH` Weigh-in: foam block, printed parts, epoxy joint, lead strip, one servo, then the aircraft (planned) — **PROPOSED**
-  - calc `CALC-A-MASS-PRED` `redesign/qp/A/proofs/claims_a1_flight.py::mass_pred()`: `m = basic_CAD x growth_factor + overrun_frac x gate   (MASS-GATE s7)` — **CHECKED**
+  - calc `CALC-A-MASS-PRED` `redesign/qp/A/proofs/claims_a1_flight.py::mass_pred()`: `m = basic_CAD x growth_factor / (1 - overrun_frac)   (overrun = overrun_frac x predicted mass; AM-230, D-286; was basic x gf + overrun_frac x 1.47 kg gate, MASS-GATE s7)` — **CHECKED**
     - `basic` ← param `P:mass.basic_cad_kg` = 1.714 kg — **CHECKED**
       - source `SRC-A-CADMASS` [CAD mass and CG (sitl/cad_mass.json)](redesign/qp/A/sitl/cad_mass.json), mass_basic_kg, cg_x_m, cg_y_m (regenerated by FIXES2, 2026-11-15), checked 2026-11-15 — **CHECKED**
     - `gf` ← param `P:mass.growth_factor` = 1.117 — **UNVERIFIED**
-      - ⚠ marked UNVERIFIED in redesign/qp/A/params-A.json: MASS-GATE s7: predicted = basic x 1.1174 + 48 g (growth by maturity, ASM-A3-MGA)
+      - ⚠ marked UNVERIFIED in redesign/qp/A/params-A.json: MASS-GATE s7: predicted = basic x 1.1174 / (1 - overrun_frac) (was + 48 g; AM-230, D-286; growth by maturity, ASM-A3-MGA)
       - source `SRC-A-MASSGATE` [Mass gate, concept A (MASS-GATE.md)](redesign/qp/A/MASS-GATE.md), s1 verdict, s4 overrun, s5 CG, s7 QP-4 FIXES2 update, checked 2026-11-15 — **CHECKED**
     - `over` ← param `P:mass.overrun_frac` = 0.032 — **UNVERIFIED**
-      - ⚠ marked UNVERIFIED in redesign/qp/A/params-A.json: MASS-GATE s4: build overrun 3.2 % of the gate (K09-L ratio 84 / 2,600), 48 g
+      - ⚠ marked UNVERIFIED in redesign/qp/A/params-A.json: MASS-GATE s4: build overrun 3.2 % (K09-L ratio 84 / 2,600). Basis: of predicted mass (AM-230, D-286); was of the 1.47 kg gate (47.04 g). m = basic x growth / (1 - 0.032)
       - `SRC-A-MASSGATE` (see above)
-    - `gate` ← param `P:req.mass_gate_kg` = 1.47 kg — **CHECKED**
-      - source `SRC-A-REQ` [Concept A requirements (REQUIREMENTS-A.md)](redesign/qp/A/REQUIREMENTS-A.md), limits of A-U1 ... A-D12; status PROPOSED, owner A2, checked 2026-11-15 — **CHECKED**
   - param `P:req.mass_carry_kg` = 20 kg — **CHECKED**
     - source `SRC-A-USER` [Project constraints (root CLAUDE.md)](https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/CLAUDE.md), Hard constraints: $2,000, 2027-04-30, one car trunk, < 25 kg, 3-D physics simulation (user wording; computed as interference + swept insertion checks), checked 2026-11-15 — **CHECKED**
 - claim **CL-A-STRUCT-MASS** Structure mass (CAD groups, with the EST cuts) = **483.6 g** (limit <= 494 g, margin +2%) — **UNVERIFIED**
@@ -226,24 +224,22 @@ Defined in: qp/A/REQUIREMENTS-A.md#a-d8
 **Flyable mass: predicted mass within the transition-window mass, T/W at that mass** — D-273 (AM-103): predicted / weighed mass <= CL-A-WINDOW-MASS (largest mass with the +-5 % window, sagged pack, spin cap); T/W fresh >= 2.0 and sag >= 1.6 at the predicted mass with Q_M_SPIN_MAX 0.94. The 1.47 kg gate (D-190) is retired. — **UNVERIFIED**  
 Defined in: qp/A/REQUIREMENTS-A.md#a-p1
 
-- claim **CL-A-MASS-GATE-ROOM** Predicted mass against the flyable mass (largest mass with a +-5 % transition window, spin cap) = **1.963 kg** (limit <= 2.163 kg, margin +9%) — **UNVERIFIED**
-  - ⚠ uses P:mass.growth_factor, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: MASS-GATE s7: predicted = basic x 1.1174 + 48 g (growth by maturity, ASM-A3-MGA))
-  - ⚠ uses P:mass.overrun_frac, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: MASS-GATE s4: build overrun 3.2 % of the gate (K09-L ratio 84 / 2,600), 48 g)
+- claim **CL-A-MASS-GATE-ROOM** Predicted mass against the flyable mass (largest mass with a +-5 % transition window, spin cap) = **1.979 kg** (limit <= 2.163 kg, margin +9%) — **UNVERIFIED**
+  - ⚠ uses P:mass.growth_factor, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: MASS-GATE s7: predicted = basic x 1.1174 / (1 - overrun_frac) (was + 48 g; AM-230, D-286; growth by maturity, ASM-A3-MGA))
+  - ⚠ uses P:mass.overrun_frac, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: MASS-GATE s4: build overrun 3.2 % (K09-L ratio 84 / 2,600). Basis: of predicted mass (AM-230, D-286); was of the 1.47 kg gate (47.04 g). m = basic x growth / (1 - 0.032))
   - ⚠ uses CL-A-WINDOW-MASS, which is UNVERIFIED
   - how to verify: As-built weigh-in against the window mass, then the C3 pitch-over at the as-weighed mass (T-A-C3-PITCHOVER); bench M1 thrust replaces the 0.93 derate.
   - test `T-A-WEIGH` Weigh-in: foam block, printed parts, epoxy joint, lead strip, one servo, then the aircraft (planned) — **PROPOSED**
-  - calc `CALC-A-MASS-PRED` `redesign/qp/A/proofs/claims_a1_flight.py::mass_pred()`: `m = basic_CAD x growth_factor + overrun_frac x gate   (MASS-GATE s7)` — **CHECKED**
+  - calc `CALC-A-MASS-PRED` `redesign/qp/A/proofs/claims_a1_flight.py::mass_pred()`: `m = basic_CAD x growth_factor / (1 - overrun_frac)   (overrun = overrun_frac x predicted mass; AM-230, D-286; was basic x gf + overrun_frac x 1.47 kg gate, MASS-GATE s7)` — **CHECKED**
     - `basic` ← param `P:mass.basic_cad_kg` = 1.714 kg — **CHECKED**
       - source `SRC-A-CADMASS` [CAD mass and CG (sitl/cad_mass.json)](redesign/qp/A/sitl/cad_mass.json), mass_basic_kg, cg_x_m, cg_y_m (regenerated by FIXES2, 2026-11-15), checked 2026-11-15 — **CHECKED**
     - `gf` ← param `P:mass.growth_factor` = 1.117 — **UNVERIFIED**
-      - ⚠ marked UNVERIFIED in redesign/qp/A/params-A.json: MASS-GATE s7: predicted = basic x 1.1174 + 48 g (growth by maturity, ASM-A3-MGA)
+      - ⚠ marked UNVERIFIED in redesign/qp/A/params-A.json: MASS-GATE s7: predicted = basic x 1.1174 / (1 - overrun_frac) (was + 48 g; AM-230, D-286; growth by maturity, ASM-A3-MGA)
       - source `SRC-A-MASSGATE` [Mass gate, concept A (MASS-GATE.md)](redesign/qp/A/MASS-GATE.md), s1 verdict, s4 overrun, s5 CG, s7 QP-4 FIXES2 update, checked 2026-11-15 — **CHECKED**
     - `over` ← param `P:mass.overrun_frac` = 0.032 — **UNVERIFIED**
-      - ⚠ marked UNVERIFIED in redesign/qp/A/params-A.json: MASS-GATE s4: build overrun 3.2 % of the gate (K09-L ratio 84 / 2,600), 48 g
+      - ⚠ marked UNVERIFIED in redesign/qp/A/params-A.json: MASS-GATE s4: build overrun 3.2 % (K09-L ratio 84 / 2,600). Basis: of predicted mass (AM-230, D-286); was of the 1.47 kg gate (47.04 g). m = basic x growth / (1 - 0.032)
       - `SRC-A-MASSGATE` (see above)
-    - `gate` ← param `P:req.mass_gate_kg` = 1.47 kg — **CHECKED**
-      - source `SRC-A-REQ` [Concept A requirements (REQUIREMENTS-A.md)](redesign/qp/A/REQUIREMENTS-A.md), limits of A-U1 ... A-D12; status PROPOSED, owner A2, checked 2026-11-15 — **CHECKED**
-  - claim **CL-A-WINDOW-MASS** Largest mass with a +-5 % window (spin cap) = **2.163 kg** (limit >= 1.963 kg, margin +10%) — **UNVERIFIED** — chain under [A-P3](#a-p3)
+  - claim **CL-A-WINDOW-MASS** Largest mass with a +-5 % window (spin cap) = **2.163 kg** (limit >= 1.979 kg, margin +9%) — **UNVERIFIED** — chain under [A-P3](#a-p3)
 - claim **CL-A-TW-FRESH-GATE** Hover T/W fresh at the 1.47 kg reference mass (former gate, D-273) (spin cap) = **3.061** (limit >= 2, margin +53%) — **UNVERIFIED**
   - ⚠ uses P:prop.apc_table, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: prop_a.py T: APC 9x4.5MR static rows (apcprop.com PER3_9x45MR.dat, read 2026-11-14 per prop_a.py), rho 1.225, V = 0; AM-071 (audit M-3): the 13,000 / 14,000 rows are the 12,000 row extended at constant CT / CP (EST), so the one-motor case no longer clamps at the table edge)
   - ⚠ uses P:prop.rm_ohm, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: AM-071 (audit M-4): effective motor resistance = winding 89 mohm (SunnySky X2216 V3 880KV page, read 2026-11-21) + two phase-lead extensions in series, 2 x 0.419 m mean (EXPOSED-WIRING.md E-HRN-02..05 0.502-0.537 m minus the 0.10 m stock lead) x 20.4 mohm/m (M22759/32-18, 6.23 ohm / 1000 ft, AM-071 vendor scout) = 17.1 mohm; was 0.089 (leads not modelled))
@@ -294,10 +290,11 @@ Defined in: qp/A/REQUIREMENTS-A.md#a-p1
     - `g` ← param `P:env.g_ms2` = 9.807 m/s2 — **CHECKED**
       - `SRC-A-MGATE` (see above)
     - `lo` ← param `P:req.entry_low_w` = 1.33 — **CHECKED**
-      - `SRC-A-REQ` (see above)
+      - source `SRC-A-REQ` [Concept A requirements (REQUIREMENTS-A.md)](redesign/qp/A/REQUIREMENTS-A.md), limits of A-U1 ... A-D12; status PROPOSED, owner A2, checked 2026-11-15 — **CHECKED**
     - `hi_frac` ← param `P:req.entry_high_frac` = 0.8 — **CHECKED**
       - `SRC-A-REQ` (see above)
-    - `m` ← `P:req.mass_gate_kg` (see above)
+    - `m` ← param `P:req.mass_gate_kg` = 1.47 kg — **CHECKED**
+      - `SRC-A-REQ` (see above)
   - param `P:req.tw_fresh_min` = 2 — **CHECKED**
     - `SRC-A-REQ` (see above)
 - claim **CL-A-TW-SAG-GATE** Hover T/W sagged pack at the 1.47 kg reference mass (former gate, D-273) (spin cap) = **2.703** (limit >= 1.6, margin +69%) — **UNVERIFIED**
@@ -1247,7 +1244,7 @@ Defined in: qp/A/REQUIREMENTS-A.md#a-p2
   - `CALC-A-TW-GATE` (see above)
   - param `P:req.tw_sag_min` = 1.6 — **CHECKED**
     - `SRC-A-REQ` (see above)
-- claim **CL-A-TW-FRESH-PRED** Hover T/W fresh at the predicted mass (spin cap) = **2.293** (limit >= 2, margin +15%) — **UNVERIFIED**
+- claim **CL-A-TW-FRESH-PRED** Hover T/W fresh at the predicted mass (spin cap) = **2.274** (limit >= 2, margin +14%) — **UNVERIFIED**
   - ⚠ uses P:prop.apc_table, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: prop_a.py T: APC 9x4.5MR static rows (apcprop.com PER3_9x45MR.dat, read 2026-11-14 per prop_a.py), rho 1.225, V = 0; AM-071 (audit M-3): the 13,000 / 14,000 rows are the 12,000 row extended at constant CT / CP (EST), so the one-motor case no longer clamps at the table edge)
   - ⚠ uses P:prop.rm_ohm, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: AM-071 (audit M-4): effective motor resistance = winding 89 mohm (SunnySky X2216 V3 880KV page, read 2026-11-21) + two phase-lead extensions in series, 2 x 0.419 m mean (EXPOSED-WIRING.md E-HRN-02..05 0.502-0.537 m minus the 0.10 m stock lead) x 20.4 mohm/m (M22759/32-18, 6.23 ohm / 1000 ft, AM-071 vendor scout) = 17.1 mohm; was 0.089 (leads not modelled))
   - ⚠ uses P:prop.i0_a, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: prop_a.py I0 (T-083): SunnySky page 0.5 A at 10 V (read 2026-11-21); used at all voltages (EST); bench step M1 measures it)
@@ -1276,9 +1273,9 @@ Defined in: qp/A/REQUIREMENTS-A.md#a-p2
     - `g` ← `P:env.g_ms2` (see above)
     - `lo` ← `P:req.entry_low_w` (see above)
     - `hi_frac` ← `P:req.entry_high_frac` (see above)
-    - `m` ← claim **CL-A-MASS-PRED** Predicted take-off mass against the 20 kg team carry figure (AM-103) = **1.963 kg** (limit <= 20 kg, margin +90%) — **UNVERIFIED** — chain under [A-D3](#a-d3)
+    - `m` ← claim **CL-A-MASS-PRED** Predicted take-off mass against the 20 kg team carry figure (AM-103) = **1.979 kg** (limit <= 20 kg, margin +90%) — **UNVERIFIED** — chain under [A-D3](#a-d3)
   - `P:req.tw_fresh_min` (see above)
-- claim **CL-A-TW-SAG-PRED** Hover T/W sagged pack at the predicted mass (spin cap) = **2.025** (limit >= 1.6, margin +27%) — **UNVERIFIED**
+- claim **CL-A-TW-SAG-PRED** Hover T/W sagged pack at the predicted mass (spin cap) = **2.008** (limit >= 1.6, margin +26%) — **UNVERIFIED**
   - ⚠ uses P:prop.apc_table, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: prop_a.py T: APC 9x4.5MR static rows (apcprop.com PER3_9x45MR.dat, read 2026-11-14 per prop_a.py), rho 1.225, V = 0; AM-071 (audit M-3): the 13,000 / 14,000 rows are the 12,000 row extended at constant CT / CP (EST), so the one-motor case no longer clamps at the table edge)
   - ⚠ uses P:prop.rm_ohm, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: AM-071 (audit M-4): effective motor resistance = winding 89 mohm (SunnySky X2216 V3 880KV page, read 2026-11-21) + two phase-lead extensions in series, 2 x 0.419 m mean (EXPOSED-WIRING.md E-HRN-02..05 0.502-0.537 m minus the 0.10 m stock lead) x 20.4 mohm/m (M22759/32-18, 6.23 ohm / 1000 ft, AM-071 vendor scout) = 17.1 mohm; was 0.089 (leads not modelled))
   - ⚠ uses P:prop.i0_a, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: prop_a.py I0 (T-083): SunnySky page 0.5 A at 10 V (read 2026-11-21); used at all voltages (EST); bench step M1 measures it)
@@ -1337,7 +1334,7 @@ Defined in: qp/A/REQUIREMENTS-A.md#a-p24
 **Transition window >= +-5 %** — Transition entry window >= +-5 % of the weight-ratio entry thrust: entry >= 1.33 W, <= 0.80 x T/W sag — **UNVERIFIED**  
 Defined in: qp/A/REQUIREMENTS-A.md#a-p3
 
-- claim **CL-A-WINDOW-PRED** Transition entry window at the predicted mass (spin cap) = **9.828 %** (limit >= 5 %, margin +97%) — **UNVERIFIED**
+- claim **CL-A-WINDOW-PRED** Transition entry window at the predicted mass (spin cap) = **9.418 %** (limit >= 5 %, margin +88%) — **UNVERIFIED**
   - ⚠ uses P:prop.apc_table, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: prop_a.py T: APC 9x4.5MR static rows (apcprop.com PER3_9x45MR.dat, read 2026-11-14 per prop_a.py), rho 1.225, V = 0; AM-071 (audit M-3): the 13,000 / 14,000 rows are the 12,000 row extended at constant CT / CP (EST), so the one-motor case no longer clamps at the table edge)
   - ⚠ uses P:prop.rm_ohm, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: AM-071 (audit M-4): effective motor resistance = winding 89 mohm (SunnySky X2216 V3 880KV page, read 2026-11-21) + two phase-lead extensions in series, 2 x 0.419 m mean (EXPOSED-WIRING.md E-HRN-02..05 0.502-0.537 m minus the 0.10 m stock lead) x 20.4 mohm/m (M22759/32-18, 6.23 ohm / 1000 ft, AM-071 vendor scout) = 17.1 mohm; was 0.089 (leads not modelled))
   - ⚠ uses P:prop.i0_a, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: prop_a.py I0 (T-083): SunnySky page 0.5 A at 10 V (read 2026-11-21); used at all voltages (EST); bench step M1 measures it)
@@ -1392,7 +1389,7 @@ Defined in: qp/A/REQUIREMENTS-A.md#a-p3
       - source `SRC-A-REQ` [Concept A requirements (REQUIREMENTS-A.md)](redesign/qp/A/REQUIREMENTS-A.md), limits of A-U1 ... A-D12; status PROPOSED, owner A2, checked 2026-11-15 — **CHECKED**
     - `hi_frac` ← param `P:req.entry_high_frac` = 0.8 — **CHECKED**
       - `SRC-A-REQ` (see above)
-    - `m` ← claim **CL-A-MASS-PRED** Predicted take-off mass against the 20 kg team carry figure (AM-103) = **1.963 kg** (limit <= 20 kg, margin +90%) — **UNVERIFIED** — chain under [A-D3](#a-d3)
+    - `m` ← claim **CL-A-MASS-PRED** Predicted take-off mass against the 20 kg team carry figure (AM-103) = **1.979 kg** (limit <= 20 kg, margin +90%) — **UNVERIFIED** — chain under [A-D3](#a-d3)
   - param `P:req.window_min_pct` = 5 % — **CHECKED**
     - `SRC-A-REQ` (see above)
 - claim **CL-A-WINDOW-GATE** Transition entry window at the 1.47 kg reference mass (former gate, D-273) (spin cap) = **23.84 %** (limit >= 5 %, margin +377%) — **UNVERIFIED**
@@ -1427,7 +1424,7 @@ Defined in: qp/A/REQUIREMENTS-A.md#a-p3
     - `m` ← param `P:req.mass_gate_kg` = 1.47 kg — **CHECKED**
       - `SRC-A-REQ` (see above)
   - `P:req.window_min_pct` (see above)
-- claim **CL-A-WINDOW-MASS** Largest mass with a +-5 % window (spin cap) = **2.163 kg** (limit >= 1.963 kg, margin +10%) — **UNVERIFIED**
+- claim **CL-A-WINDOW-MASS** Largest mass with a +-5 % window (spin cap) = **2.163 kg** (limit >= 1.979 kg, margin +9%) — **UNVERIFIED**
   - ⚠ uses P:prop.apc_table, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: prop_a.py T: APC 9x4.5MR static rows (apcprop.com PER3_9x45MR.dat, read 2026-11-14 per prop_a.py), rho 1.225, V = 0; AM-071 (audit M-3): the 13,000 / 14,000 rows are the 12,000 row extended at constant CT / CP (EST), so the one-motor case no longer clamps at the table edge)
   - ⚠ uses P:prop.rm_ohm, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: AM-071 (audit M-4): effective motor resistance = winding 89 mohm (SunnySky X2216 V3 880KV page, read 2026-11-21) + two phase-lead extensions in series, 2 x 0.419 m mean (EXPOSED-WIRING.md E-HRN-02..05 0.502-0.537 m minus the 0.10 m stock lead) x 20.4 mohm/m (M22759/32-18, 6.23 ohm / 1000 ft, AM-071 vendor scout) = 17.1 mohm; was 0.089 (leads not modelled))
   - ⚠ uses P:prop.i0_a, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: prop_a.py I0 (T-083): SunnySky page 0.5 A at 10 V (read 2026-11-21); used at all voltages (EST); bench step M1 measures it)
@@ -1571,18 +1568,18 @@ Defined in: qp/A/REQUIREMENTS-A.md#a-p6
     - `ASM-A-CLMAX` (see above)
   - param `P:mission.cruise_ms` = 18 m/s — **CHECKED**
     - `SRC-A-MISSION` (see above)
-- claim **CL-A-STALL-PRED** 1.3 x clean stall speed at the predicted take-off mass = **17.88 m/s** (limit <= 18 m/s, margin +1%) — **UNVERIFIED**
+- claim **CL-A-STALL-PRED** 1.3 x clean stall speed at the predicted take-off mass = **17.95 m/s** (limit <= 18 m/s, margin +0%) — **UNVERIFIED**
   - ⚠ uses ASM-A-CLMAX, which is UNVERIFIED (assumption marked UNVERIFIED by its author)
   - ⚠ uses CL-A-MASS-PRED, which is UNVERIFIED
   - ⚠ uses P:mission.s_m2, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: D-278 (T-143c): drawn planform, common.wing_area_drawn(), D-278 (span 0.95 m, chord to the hinge 0.18375 m, elevons |y| 0.04-0.35, fixed trailing-edge strips |y| 0.403-0.475 and the centre strip WNG-016 |y| <= 0.0395 (D-279, T-143e) at full chord 0.245 m; the gap 0.35-0.403 aft of the hinge and the 0.5 mm elevon end clearances are not counted). The old 0.22 m2 (mission_gate_a.py S, SIZING-A s2) was the B x C rectangle (0.9 x 0.245 = 0.2205); the drawn 0.90 m wing was 0.2034 m2. Follows env A_SPAN.)
   - ⚠ uses ASM-A-CLMAX, which is UNVERIFIED (assumption marked UNVERIFIED by its author)
   - ⚠ uses ASM-A-CLMAX, which is UNVERIFIED (assumption marked UNVERIFIED by its author)
-  - how to verify: Passes on the estimate since D-279 (17.88 m/s at 1.9625 kg and S 0.2262 m2; thin, 0.7 %; review 2026-12-09 m-4 corrected this text). History: it FAILED on the estimate from T-135 (2026-12-05): 1.3 Vs 18.06 m/s at the predicted 1.949 kg (D-278, T-143c: 18.06 m/s at 1.961 kg and the drawn S 0.2214 m2, 0.95 m span: the +0.6 % mass cancels the +0.6 % area against the old typed 0.22) with CLmax 0.75 EST and solid motor cups (D-275), against the 18 m/s cruise (D-255); it was 17.99 m/s at 1.934 kg (T-123c). Left failing then, not tuned; the D-279 area change is what moved it. Gated by TP-11 (TEST-PLAN-O4B): the measured stall (T-A-FIRST-CRUISE) must give CLmax >= 0.75 at this mass to keep 1.3 Vs <= 18 m/s (an independent VLM estimate is 0.96-1.02, D-266); cruise was raised from 17 to 18 m/s for the elevon trim (T-101), not as a stall re-derivation (A-P6).
+  - how to verify: Passes on the estimate since D-279 (D-286: 17.95 m/s at the predicted 1.979 kg, margin 0.28 %; was 17.88 m/s at 1.9625 kg and S 0.2262 m2, 0.7 %; review 2026-12-09 m-4 corrected this text). History: it FAILED on the estimate from T-135 (2026-12-05): 1.3 Vs 18.06 m/s at the predicted 1.949 kg (D-278, T-143c: 18.06 m/s at 1.961 kg and the drawn S 0.2214 m2, 0.95 m span: the +0.6 % mass cancels the +0.6 % area against the old typed 0.22) with CLmax 0.75 EST and solid motor cups (D-275), against the 18 m/s cruise (D-255); it was 17.99 m/s at 1.934 kg (T-123c). Left failing then, not tuned; the D-279 area change is what moved it. Gated by TP-11 (TEST-PLAN-O4B): the measured stall (T-A-FIRST-CRUISE) must give CLmax >= 0.75 at this mass to keep 1.3 Vs <= 18 m/s (an independent VLM estimate is 0.96-1.02, D-266); cruise was raised from 17 to 18 m/s for the elevon trim (T-101), not as a stall re-derivation (A-P6).
   - parts: WNG-001
   - `T-A-FIRST-CRUISE` (see above)
   - `ASM-A-CLMAX` (see above)
   - calc `CALC-A-STALL-PRED` `redesign/qp/A/proofs/claims_a1_flight.py::stall()`: `1.3 Vs = 1.3 sqrt(2 m g / (rho S CLmax)) at the predicted mass; rho 1.20 (MISSION s1), g 9.807, S = P:mission.s_m2, the drawn planform with the fixed trailing-edge strips (0.2262 m2 at 0.95 m, D-278 / D-279; 0.2214 m2 before the strips, which gave 18.07; was the typed 0.22), CLmax 0.75 EST (ISA rho 1.225 gives 17.56 m/s at 1.881 kg, T-084; the project basis is 1.20)` — **CHECKED**
-    - `m` ← claim **CL-A-MASS-PRED** Predicted take-off mass against the 20 kg team carry figure (AM-103) = **1.963 kg** (limit <= 20 kg, margin +90%) — **UNVERIFIED** — chain under [A-D3](#a-d3)
+    - `m` ← claim **CL-A-MASS-PRED** Predicted take-off mass against the 20 kg team carry figure (AM-103) = **1.979 kg** (limit <= 20 kg, margin +90%) — **UNVERIFIED** — chain under [A-D3](#a-d3)
     - `g` ← `P:env.g_ms2` (see above)
     - `rho` ← `P:env.rho_kgm3` (see above)
     - `s` ← `P:mission.s_m2` (see above)
@@ -1831,21 +1828,19 @@ Defined in: qp/A/REQUIREMENTS-A.md#a-u4
 **Mass under 25 kg** — Take-off mass < 25 kg (55 lb) — **UNVERIFIED**  
 Defined in: qp/A/REQUIREMENTS-A.md#a-u5
 
-- claim **CL-A-MASS-USER** Predicted mass against the 25 kg user cap = **1.963 kg** (limit <= 25 kg, margin +92%) — **UNVERIFIED**
-  - ⚠ uses P:mass.growth_factor, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: MASS-GATE s7: predicted = basic x 1.1174 + 48 g (growth by maturity, ASM-A3-MGA))
-  - ⚠ uses P:mass.overrun_frac, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: MASS-GATE s4: build overrun 3.2 % of the gate (K09-L ratio 84 / 2,600), 48 g)
+- claim **CL-A-MASS-USER** Predicted mass against the 25 kg user cap = **1.979 kg** (limit <= 25 kg, margin +92%) — **UNVERIFIED**
+  - ⚠ uses P:mass.growth_factor, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: MASS-GATE s7: predicted = basic x 1.1174 / (1 - overrun_frac) (was + 48 g; AM-230, D-286; growth by maturity, ASM-A3-MGA))
+  - ⚠ uses P:mass.overrun_frac, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: MASS-GATE s4: build overrun 3.2 % (K09-L ratio 84 / 2,600). Basis: of predicted mass (AM-230, D-286); was of the 1.47 kg gate (47.04 g). m = basic x growth / (1 - 0.032))
   - how to verify: Weigh-in.
-  - calc `CALC-A-MASS-PRED` `redesign/qp/A/proofs/claims_a1_flight.py::mass_pred()`: `m = basic_CAD x growth_factor + overrun_frac x gate   (MASS-GATE s7)` — **CHECKED**
+  - calc `CALC-A-MASS-PRED` `redesign/qp/A/proofs/claims_a1_flight.py::mass_pred()`: `m = basic_CAD x growth_factor / (1 - overrun_frac)   (overrun = overrun_frac x predicted mass; AM-230, D-286; was basic x gf + overrun_frac x 1.47 kg gate, MASS-GATE s7)` — **CHECKED**
     - `basic` ← param `P:mass.basic_cad_kg` = 1.714 kg — **CHECKED**
       - source `SRC-A-CADMASS` [CAD mass and CG (sitl/cad_mass.json)](redesign/qp/A/sitl/cad_mass.json), mass_basic_kg, cg_x_m, cg_y_m (regenerated by FIXES2, 2026-11-15), checked 2026-11-15 — **CHECKED**
     - `gf` ← param `P:mass.growth_factor` = 1.117 — **UNVERIFIED**
-      - ⚠ marked UNVERIFIED in redesign/qp/A/params-A.json: MASS-GATE s7: predicted = basic x 1.1174 + 48 g (growth by maturity, ASM-A3-MGA)
+      - ⚠ marked UNVERIFIED in redesign/qp/A/params-A.json: MASS-GATE s7: predicted = basic x 1.1174 / (1 - overrun_frac) (was + 48 g; AM-230, D-286; growth by maturity, ASM-A3-MGA)
       - source `SRC-A-MASSGATE` [Mass gate, concept A (MASS-GATE.md)](redesign/qp/A/MASS-GATE.md), s1 verdict, s4 overrun, s5 CG, s7 QP-4 FIXES2 update, checked 2026-11-15 — **CHECKED**
     - `over` ← param `P:mass.overrun_frac` = 0.032 — **UNVERIFIED**
-      - ⚠ marked UNVERIFIED in redesign/qp/A/params-A.json: MASS-GATE s4: build overrun 3.2 % of the gate (K09-L ratio 84 / 2,600), 48 g
+      - ⚠ marked UNVERIFIED in redesign/qp/A/params-A.json: MASS-GATE s4: build overrun 3.2 % (K09-L ratio 84 / 2,600). Basis: of predicted mass (AM-230, D-286); was of the 1.47 kg gate (47.04 g). m = basic x growth / (1 - 0.032)
       - `SRC-A-MASSGATE` (see above)
-    - `gate` ← param `P:req.mass_gate_kg` = 1.47 kg — **CHECKED**
-      - source `SRC-A-REQ` [Concept A requirements (REQUIREMENTS-A.md)](redesign/qp/A/REQUIREMENTS-A.md), limits of A-U1 ... A-D12; status PROPOSED, owner A2, checked 2026-11-15 — **CHECKED**
   - param `P:req.mass_user_max_kg` = 25 kg — **CHECKED**
     - source `SRC-A-USER` [Project constraints (root CLAUDE.md)](https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/CLAUDE.md), Hard constraints: $2,000, 2027-04-30, one car trunk, < 25 kg, 3-D physics simulation (user wording; computed as interference + swept insertion checks), checked 2026-11-15 — **CHECKED**
 
@@ -1860,7 +1855,7 @@ Defined in: qp/A/REQUIREMENTS-A.md#a-u5
   - ⚠ uses P:prop.hot_sag, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: mission_gate_a.py: hot x0.97 on the sag case)
   - ⚠ uses P:prop.spin_cap, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: AM-071 (audit M-3): A.param Q_M_SPIN_MAX 0.94 holds one saturated motor on a fresh pack at or below the APC MR limit 105,000 / 9 in = 11,667 rpm (apcprop.com rpm limits, read 2026-11-29 by the AM-070 audit; CL-A-PROP-RPM); was 0.993 (the duty at which four motors reach Q_M_BAT_CURR_MAX 72 A, T-083))
   - ⚠ uses P:prop.v_limit, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: D-277 (T-141, AM-117; 2 % margin by the T-141 review M-4): voltage constant of the Lua schedule sitl/lua/spin_cap.lua: Q_M_SPIN_MAX = clamp(V_limit / V_rest, 0.90, 1.0), V_rest = battery:voltage_resting_estimate(0). DERIVATION (prop_a.py model, APC PER3_9x45MR static rows, Kv 880, Rm 0.106, I0 0.5 A, pack R 30 mohm EST, one motor at duty d + three at hover 1.50 kg): the fresh pack (16.8 V) reaches the APC MR suggestion 105,000 / 9 in = 11,667 rpm at d = 0.9543, i.e. V_limit(exact) = 0.9543 x 16.8 = 16.03 V (rpm 11,524 at 0.94, 12,118 at 1.0, 20.5 A at 1.0). The value used gives 2.0 % rpm margin for the error of the resting-voltage estimate: the duty at which the fresh pack is 2 % under (11,434 rpm) is 0.9310 x 16.8 = 15.64 V. Schedule (loaded rpm / duty): 16.8 V 0.931 11,433; 16.4 V 0.954 11,411; 16.0 V 0.978 11,387; 15.64 V and below 1.0, 11,363 at 15.64 V, 10,895 at the 14.92 V sag, 8,902 at 12 V. The model rpm falls monotonically along the schedule, so the maximum scheduled rpm is the fresh-pack 11,433. STATIC FALLBACK (script not loaded / stopped before any write): A.param Q_M_SPIN_MAX 0.94 = prop.spin_cap, 11,524 rpm (+1.2 %, the AM-071 margin; it has no resting-voltage estimator in the path, so the 2 % estimator margin is not needed; it is judged in CL-A-PROP-RPM as the worst of script and fallback), static-cap window mass 1.971 kg (CL-A-WINDOW-MASS-STATIC))
-  - how to verify: If spin_cap.lua is not running (GCS text absent) the thrust-window numbers of the schedule do not apply and this static-cap window does (1.971 kg nominal against the predicted mass): fly only with the script confirmed loaded, or accept this smaller window.
+  - how to verify: If spin_cap.lua is not running (GCS text absent) the thrust-window numbers of the schedule do not apply and this static-cap window does (1.971 kg nominal; since D-286 the predicted mass is 1.979 kg, 0.4 % above it): fly only with the script confirmed loaded, or accept this smaller window.
   - calc `CALC-A-WINDOW-MASS-STATIC` `redesign/qp/A/proofs/claims_a1_flight.py::window_mass_static()`: `same as CALC-A-WINDOW-MASS with the static A.param cap (Q_M_SPIN_MAX 0.94) at both pack states: the state if spin_cap.lua is not running (information)` — **CHECKED**
     - `apc_table` ← param `P:prop.apc_table` = table (10 rows) rpm, N, W — **UNVERIFIED**
       - ⚠ marked UNVERIFIED in redesign/qp/A/params-A.json: prop_a.py T: APC 9x4.5MR static rows (apcprop.com PER3_9x45MR.dat, read 2026-11-14 per prop_a.py), rho 1.225, V = 0; AM-071 (audit M-3): the 13,000 / 14,000 rows are the 12,000 row extended at constant CT / CP (EST), so the one-motor case no longer clamps at the table edge

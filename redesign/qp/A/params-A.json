@@ -320,14 +320,14 @@
    "value": 1.1174,
    "unit": "-",
    "source": "SRC-A-MASSGATE",
-   "note": "MASS-GATE s7: predicted = basic x 1.1174 + 48 g (growth by maturity, ASM-A3-MGA)",
+   "note": "MASS-GATE s7: predicted = basic x 1.1174 / (1 - overrun_frac) (was + 48 g; AM-230, D-286; growth by maturity, ASM-A3-MGA)",
    "status": "UNVERIFIED"
   },
   "overrun_frac": {
    "value": 0.032,
    "unit": "-",
    "source": "SRC-A-MASSGATE",
-   "note": "MASS-GATE s4: build overrun 3.2 % of the gate (K09-L ratio 84 / 2,600), 48 g",
+   "note": "MASS-GATE s4: build overrun 3.2 % (K09-L ratio 84 / 2,600). Basis: of predicted mass (AM-230, D-286); was of the 1.47 kg gate (47.04 g). m = basic x growth / (1 - 0.032)",
    "status": "UNVERIFIED"
   },
   "est_cuts_g": {

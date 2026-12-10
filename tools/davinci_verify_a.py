@@ -37,7 +37,7 @@ PH = re.compile(r"\{([PACD]):([^}]+)\}")
 # {P:group.key} parameter, {A:ASM-ID} numeric assumption, {C:CALC-ID|outkey} live calculation output.
 LIVE = [
     ("CALC-A-MASS-PRED", [("m_kg", "kg",
-        "{P:mass.basic_cad_kg} * {P:mass.growth_factor} + {P:mass.overrun_frac} * {P:req.mass_gate_kg}")]),
+        "{P:mass.basic_cad_kg} * {P:mass.growth_factor} / (1 - {P:mass.overrun_frac})")]),
     ("CALC-A-CRUISE-NEED", [
         ("radius_m", "m", "{P:mission.cruise_ms}^2 / ({P:env.g_ms2} * tan({D:mission.bank_deg}))"),
         ("lap_s", "s", "(2 * {P:mission.leg_ref_m} + 2 * pi * {C:CALC-A-CRUISE-NEED|radius_m}) / {P:mission.cruise_ms}"),

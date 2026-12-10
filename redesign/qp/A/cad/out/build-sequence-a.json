@@ -9,7 +9,7 @@
    "redesign/qp/A/cad/out/assembly_bench.json",
    "redesign/qp/A/cad/out/assembly_spar.json"
   ],
-  "inputs_sha256_16": "8c48f014ca1cc4ed"
+  "inputs_sha256_16": "34d9203660314095"
  },
  "notes": [
   "kind: marker = no parts; bench = the 16 D-202 cage-frame bench steps; main = the rest (the 4 spar-plug bench steps A2b, A3, A4, A5 are kind main with bench true and run spar-bench).",

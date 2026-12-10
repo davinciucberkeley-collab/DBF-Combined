@@ -236,8 +236,8 @@ def fam_mass(pid):
 
     def apply(d):
         target = MASS0 * (1 + d)
-        other = {"basic": vals["gf"], "gf": vals["basic"]}[arg]          # m = basic*gf + over*gate
-        s = (target - vals["over"] * vals["gate"]) / other
+        other = {"basic": vals["gf"], "gf": vals["basic"]}[arg]          # m = basic*gf/(1-over) (D-286)
+        s = target * (1 - vals["over"]) / other
         return {pid: s}
     return {"name": f"mass via {pid}", "inputs": {pid}, "apply": apply}
 
@@ -620,7 +620,7 @@ def report(R, claim_by_id, drivers, noest):
     a("")
     a("### 2a. Predicted mass (CL-A-MASS-PRED) at +1, +2, +3, +5 %")
     a("")
-    a("CL-A-MASS-PRED = basic_CAD x growth_factor + overrun_frac x gate (MASS-GATE s7). Two ways to move it, each scaled so the predicted mass changes by the stated amount (baseline "
+    a("CL-A-MASS-PRED = basic_CAD x growth_factor / (1 - overrun_frac) (MASS-GATE s7; D-286). Two ways to move it, each scaled so the predicted mass changes by the stated amount (baseline "
       f"{MASS0:.4f} kg).")
     a("")
     a("| Lever | Mass change | Mass (kg) | Input scale | Claims that flip to fail |")

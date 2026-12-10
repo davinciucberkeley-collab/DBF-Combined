@@ -2,7 +2,7 @@
 window.PROOF_GRAPH = {
  "schema": "proofs/1",
  "meta": {
-  "generated": "2026-12-09 22:34 UTC",
+  "generated": "2026-12-09 23:10 UTC",
   "dataset": "concept-a",
   "ok": true,
   "errors": [],
@@ -67,7 +67,7 @@ window.PROOF_GRAPH = {
    "where": "limits of A-U1 ... A-D12; status PROPOSED, owner A2",
    "defined_in": "redesign/qp/A/proofs/claims.a0_base.json",
    "status": "CHECKED",
-   "importance": 72
+   "importance": 69
   },
   {
    "id": "SRC-A-MASSGATE",
@@ -1420,25 +1420,22 @@ window.PROOF_GRAPH = {
    "title": "mass pred",
    "script": "redesign/qp/A/proofs/claims_a1_flight.py",
    "function": "mass_pred",
-   "equation": "m = basic_CAD x growth_factor + overrun_frac x gate   (MASS-GATE s7)",
+   "equation": "m = basic_CAD x growth_factor / (1 - overrun_frac)   (overrun = overrun_frac x predicted mass; AM-230, D-286; was basic x gf + overrun_frac x 1.47 kg gate, MASS-GATE s7)",
    "inputs": {
     "basic": "P:mass.basic_cad_kg",
     "gf": "P:mass.growth_factor",
-    "over": "P:mass.overrun_frac",
-    "gate": "P:req.mass_gate_kg"
+    "over": "P:mass.overrun_frac"
    },
    "units": {
-    "basic": "kg",
-    "gate": "kg"
+    "basic": "kg"
    },
    "outputs": {
-    "m_kg": 1.9625317759999998
+    "m_kg": 1.978813818181818
    },
    "input_values": {
     "basic": 1.71424,
     "gf": 1.1174,
-    "over": 0.032,
-    "gate": 1.47
+    "over": 0.032
    },
    "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
    "status": "CHECKED",
@@ -1465,12 +1462,12 @@ window.PROOF_GRAPH = {
     "ASM-A-CUTS"
    ],
    "outputs": {
-    "x_g": 482.38376230535164
+    "x_g": 496.9551263485037
    },
    "input_values": {
     "cuts": 41.6,
     "target": 1.47,
-    "m": 1.9625317759999998,
+    "m": 1.978813818181818,
     "gf": 1.1174
    },
    "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
@@ -1528,14 +1525,14 @@ window.PROOF_GRAPH = {
    ],
    "how": "Weigh-in (T-A-WEIGH): weigh foam, printed parts and epoxy first, then the aircraft with pack. AM-103 / D-273: mass is not a design target; the aircraft must fly at its real mass (CL-A-MASS-GATE-ROOM, CL-A-TW-*-PRED, CL-A-STALL-PRED, CL-A-CRUISE-AVAIL) and stay carryable (team figure about 20 kg, user cap 25 kg).",
    "note": "D-273 (AM-103): limit was the 1.470 kg design target (A-D3, D-208), retired with the mass gate. INFORMATIONAL (T-123c, audit m6, 2026-12-04): the 20 kg limit is vacuous (margin +90 %); the mass checks that bind are CL-A-MASS-GATE-ROOM (flyable mass), CL-A-STALL-PRED and CL-A-CRUISE-AVAIL. Kept, not merged, so the predicted mass stays a claim other claims reference.",
-   "value": 1.9625317759999998,
+   "value": 1.978813818181818,
    "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
    "reasons": [
-    "uses P:mass.growth_factor, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: MASS-GATE s7: predicted = basic x 1.1174 + 48 g (growth by maturity, ASM-A3-MGA))",
-    "uses P:mass.overrun_frac, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: MASS-GATE s4: build overrun 3.2 % of the gate (K09-L ratio 84 / 2,600), 48 g)"
+    "uses P:mass.growth_factor, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: MASS-GATE s7: predicted = basic x 1.1174 / (1 - overrun_frac) (was + 48 g; AM-230, D-286; growth by maturity, ASM-A3-MGA))",
+    "uses P:mass.overrun_frac, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: MASS-GATE s4: build overrun 3.2 % (K09-L ratio 84 / 2,600). Basis: of predicted mass (AM-230, D-286); was of the 1.47 kg gate (47.04 g). m = basic x growth / (1 - 0.032))"
    ],
    "status": "UNVERIFIED",
-   "margin": 0.9018734112000001,
+   "margin": 0.901059309090909,
    "importance": 8
   },
   {
@@ -1555,15 +1552,15 @@ window.PROOF_GRAPH = {
    ],
    "how": "As-built weigh-in against the window mass, then the C3 pitch-over at the as-weighed mass (T-A-C3-PITCHOVER); bench M1 thrust replaces the 0.93 derate.",
    "note": "D-273 (AM-103): the 1.47 kg weigh-in gate (D-190) is retired; the gate is now the physical limit, the largest mass that keeps the +-5 % transition entry window (A-P3).",
-   "value": 1.9625317759999998,
+   "value": 1.978813818181818,
    "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
    "reasons": [
-    "uses P:mass.growth_factor, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: MASS-GATE s7: predicted = basic x 1.1174 + 48 g (growth by maturity, ASM-A3-MGA))",
-    "uses P:mass.overrun_frac, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: MASS-GATE s4: build overrun 3.2 % of the gate (K09-L ratio 84 / 2,600), 48 g)",
+    "uses P:mass.growth_factor, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: MASS-GATE s7: predicted = basic x 1.1174 / (1 - overrun_frac) (was + 48 g; AM-230, D-286; growth by maturity, ASM-A3-MGA))",
+    "uses P:mass.overrun_frac, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: MASS-GATE s4: build overrun 3.2 % (K09-L ratio 84 / 2,600). Basis: of predicted mass (AM-230, D-286); was of the 1.47 kg gate (47.04 g). m = basic x growth / (1 - 0.032))",
     "uses CL-A-WINDOW-MASS, which is UNVERIFIED"
    ],
    "status": "UNVERIFIED",
-   "margin": 0.09254041310101994,
+   "margin": 0.08501172212496898,
    "importance": 1
   },
   {
@@ -1582,14 +1579,14 @@ window.PROOF_GRAPH = {
     "A-U5"
    ],
    "how": "Weigh-in.",
-   "value": 1.9625317759999998,
+   "value": 1.978813818181818,
    "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
    "reasons": [
-    "uses P:mass.growth_factor, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: MASS-GATE s7: predicted = basic x 1.1174 + 48 g (growth by maturity, ASM-A3-MGA))",
-    "uses P:mass.overrun_frac, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: MASS-GATE s4: build overrun 3.2 % of the gate (K09-L ratio 84 / 2,600), 48 g)"
+    "uses P:mass.growth_factor, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: MASS-GATE s7: predicted = basic x 1.1174 / (1 - overrun_frac) (was + 48 g; AM-230, D-286; growth by maturity, ASM-A3-MGA))",
+    "uses P:mass.overrun_frac, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: MASS-GATE s4: build overrun 3.2 % (K09-L ratio 84 / 2,600). Basis: of predicted mass (AM-230, D-286); was of the 1.47 kg gate (47.04 g). m = basic x growth / (1 - 0.032))"
    ],
    "status": "UNVERIFIED",
-   "margin": 0.9214987289600001,
+   "margin": 0.9208474472727272,
    "importance": 1
   },
   {
@@ -2049,12 +2046,12 @@ window.PROOF_GRAPH = {
     "m": "kg"
    },
    "outputs": {
-    "fresh_cap": 2.292601386950719,
-    "sag_cap": 2.0248835612384726,
-    "fresh_unc": 2.5475366634284518,
-    "sag_unc": 2.0248835612384726,
-    "window_cap_pct": 9.827661137502053,
-    "window_unc_pct": 9.827661137502053,
+    "fresh_cap": 2.2737374432358295,
+    "sag_cap": 2.0082224487808853,
+    "fresh_unc": 2.5265750656103294,
+    "sag_unc": 2.0082224487808853,
+    "window_cap_pct": 9.418376180844346,
+    "window_unc_pct": 9.418376180844346,
     "sag_cap_gf": 3973.8983316305444
    },
    "input_values": {
@@ -2125,7 +2122,7 @@ window.PROOF_GRAPH = {
     "g": 9.807,
     "lo": 1.33,
     "hi_frac": 0.8,
-    "m": 1.9625317759999998
+    "m": 1.978813818181818
    },
    "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
    "status": "CHECKED",
@@ -2236,7 +2233,7 @@ window.PROOF_GRAPH = {
     "PRP-001-LL"
    ],
    "how": "Bench thrust stand (M1): per-motor thrust at the 0.94 spin cap on a fresh and a sagged pack (bench_analysis.py); model uses APC static data x 0.93 derate (a guess until M1).",
-   "value": 2.292601386950719,
+   "value": 2.2737374432358295,
    "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
    "reasons": [
     "uses P:prop.apc_table, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: prop_a.py T: APC 9x4.5MR static rows (apcprop.com PER3_9x45MR.dat, read 2026-11-14 per prop_a.py), rho 1.225, V = 0; AM-071 (audit M-3): the 13,000 / 14,000 rows are the 12,000 row extended at constant CT / CP (EST), so the one-motor case no longer clamps at the table edge)",
@@ -2250,7 +2247,7 @@ window.PROOF_GRAPH = {
     "uses CL-A-MASS-PRED, which is UNVERIFIED"
    ],
    "status": "UNVERIFIED",
-   "margin": 0.14630069347535946,
+   "margin": 0.13686872161791475,
    "importance": 1
   },
   {
@@ -2276,7 +2273,7 @@ window.PROOF_GRAPH = {
     "PWR-001"
    ],
    "how": "Bench thrust stand (M1): per-motor thrust at the 0.94 spin cap on a fresh and a sagged pack (bench_analysis.py); model uses APC static data x 0.93 derate (a guess until M1).",
-   "value": 2.0248835612384726,
+   "value": 2.0082224487808853,
    "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
    "reasons": [
     "uses P:prop.apc_table, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: prop_a.py T: APC 9x4.5MR static rows (apcprop.com PER3_9x45MR.dat, read 2026-11-14 per prop_a.py), rho 1.225, V = 0; AM-071 (audit M-3): the 13,000 / 14,000 rows are the 12,000 row extended at constant CT / CP (EST), so the one-motor case no longer clamps at the table edge)",
@@ -2290,7 +2287,7 @@ window.PROOF_GRAPH = {
     "uses CL-A-MASS-PRED, which is UNVERIFIED"
    ],
    "status": "UNVERIFIED",
-   "margin": 0.2655522257740453,
+   "margin": 0.25513903048805325,
    "importance": 1
   },
   {
@@ -2315,7 +2312,7 @@ window.PROOF_GRAPH = {
     "PRP-001-LL"
    ],
    "how": "C3 time-domain pitch-over run at the as-weighed mass (T-A-C3-PITCHOVER); the window uses 1.33 W low and 0.80 x T/W sag high.",
-   "value": 9.827661137502053,
+   "value": 9.418376180844346,
    "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
    "reasons": [
     "uses P:prop.apc_table, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: prop_a.py T: APC 9x4.5MR static rows (apcprop.com PER3_9x45MR.dat, read 2026-11-14 per prop_a.py), rho 1.225, V = 0; AM-071 (audit M-3): the 13,000 / 14,000 rows are the 12,000 row extended at constant CT / CP (EST), so the one-motor case no longer clamps at the table edge)",
@@ -2329,7 +2326,7 @@ window.PROOF_GRAPH = {
     "uses CL-A-MASS-PRED, which is UNVERIFIED"
    ],
    "status": "UNVERIFIED",
-   "margin": 0.9655322275004107,
+   "margin": 0.8836752361688692,
    "importance": 1
   },
   {
@@ -2584,7 +2581,7 @@ window.PROOF_GRAPH = {
    "calc": "CALC-A-WINDOW-MASS-STATIC",
    "output": "m_kg",
    "unit": "kg",
-   "how": "If spin_cap.lua is not running (GCS text absent) the thrust-window numbers of the schedule do not apply and this static-cap window does (1.971 kg nominal against the predicted mass): fly only with the script confirmed loaded, or accept this smaller window.",
+   "how": "If spin_cap.lua is not running (GCS text absent) the thrust-window numbers of the schedule do not apply and this static-cap window does (1.971 kg nominal; since D-286 the predicted mass is 1.979 kg, 0.4 % above it): fly only with the script confirmed loaded, or accept this smaller window.",
    "note": "INFORMATIONAL, no limit stated (T-141 review M-4): the fallback state of the Lua schedule; compare CL-A-MASS-PRED.",
    "value": 1.9705084672025048,
    "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
@@ -2611,7 +2608,7 @@ window.PROOF_GRAPH = {
    "limit": {
     "op": ">=",
     "ref": "CL-A-MASS-PRED",
-    "resolved": 1.9625317759999998
+    "resolved": 1.978813818181818
    },
    "verifies": [
     "A-P3"
@@ -2631,7 +2628,7 @@ window.PROOF_GRAPH = {
     "uses CL-A-MASS-PRED, which is UNVERIFIED"
    ],
    "status": "UNVERIFIED",
-   "margin": 0.10197744829304636,
+   "margin": 0.09291017620728456,
    "importance": 2
   },
   {
@@ -3023,10 +3020,10 @@ window.PROOF_GRAPH = {
     "m": "kg"
    },
    "outputs": {
-    "cruise_s": 207.73985547736297,
+    "cruise_s": 203.36034493712373,
     "usable_wh": 29.8368,
-    "hover_w": 310.781156068839,
-    "cruise_w": 221.5985522952187
+    "hover_w": 314.62493910441765,
+    "cruise_w": 222.66302061600362
    },
    "input_values": {
     "apc_table": [
@@ -3090,7 +3087,7 @@ window.PROOF_GRAPH = {
     "esc_eff": 0.98,
     "ctrl_margin": 1.1,
     "g": 9.807,
-    "m": 1.9625317759999998,
+    "m": 1.978813818181818,
     "pack_ah": 2.8,
     "pack_v": 14.8,
     "floor_frac": 0.9,
@@ -3196,7 +3193,7 @@ window.PROOF_GRAPH = {
     "PRP-003"
    ],
    "how": "D-273 (AM-102 / AM-105): hover budget re-derived from the A.param QLAND descent (161.7 s, was 180 s). Then TP-1 bench derate (the model uses 0.93 EST), then a logged full-mission flight (FC current sensor, D-262): cruise to BATT_LOW >= 201.6 s on the 300 m reference lap (the flown 150 m course needs about 143 s); BATT_LOW at 790 mAh left of 2800; MISSION.md s4 (energy table there is the Tattu 2300 record; current basis 41.4 Wh, usable 29.84 Wh, 2026-12-04 note); power constants are EST (eta_p 0.26 x 0.76).",
-   "value": 207.73985547736297,
+   "value": 203.36034493712373,
    "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
    "reasons": [
     "uses P:prop.apc_table, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: prop_a.py T: APC 9x4.5MR static rows (apcprop.com PER3_9x45MR.dat, read 2026-11-14 per prop_a.py), rho 1.225, V = 0; AM-071 (audit M-3): the 13,000 / 14,000 rows are the 12,000 row extended at constant CT / CP (EST), so the one-motor case no longer clamps at the table edge)",
@@ -3215,7 +3212,7 @@ window.PROOF_GRAPH = {
     "uses CL-A-CRUISE-NEED, which is UNVERIFIED"
    ],
    "status": "UNVERIFIED",
-   "margin": 0.030570329629236004,
+   "margin": 0.008844149014072916,
    "importance": 1
   },
   {
@@ -3341,11 +3338,11 @@ window.PROOF_GRAPH = {
     "ASM-A-CLMAX"
    ],
    "outputs": {
-    "vs_ms": 13.750670616493617,
-    "k_vs_ms": 17.8758718014417
+    "vs_ms": 13.807593655213452,
+    "k_vs_ms": 17.94987175177749
    },
    "input_values": {
-    "m": 1.9625317759999998,
+    "m": 1.978813818181818,
     "g": 9.807,
     "rho": 1.2,
     "s": 0.2262,
@@ -3374,11 +3371,11 @@ window.PROOF_GRAPH = {
    "parts": [
     "WNG-001"
    ],
-   "how": "Passes on the estimate since D-279 (17.88 m/s at 1.9625 kg and S 0.2262 m2; thin, 0.7 %; review 2026-12-09 m-4 corrected this text). History: it FAILED on the estimate from T-135 (2026-12-05): 1.3 Vs 18.06 m/s at the predicted 1.949 kg (D-278, T-143c: 18.06 m/s at 1.961 kg and the drawn S 0.2214 m2, 0.95 m span: the +0.6 % mass cancels the +0.6 % area against the old typed 0.22) with CLmax 0.75 EST and solid motor cups (D-275), against the 18 m/s cruise (D-255); it was 17.99 m/s at 1.934 kg (T-123c). Left failing then, not tuned; the D-279 area change is what moved it. Gated by TP-11 (TEST-PLAN-O4B): the measured stall (T-A-FIRST-CRUISE) must give CLmax >= 0.75 at this mass to keep 1.3 Vs <= 18 m/s (an independent VLM estimate is 0.96-1.02, D-266); cruise was raised from 17 to 18 m/s for the elevon trim (T-101), not as a stall re-derivation (A-P6).",
+   "how": "Passes on the estimate since D-279 (D-286: 17.95 m/s at the predicted 1.979 kg, margin 0.28 %; was 17.88 m/s at 1.9625 kg and S 0.2262 m2, 0.7 %; review 2026-12-09 m-4 corrected this text). History: it FAILED on the estimate from T-135 (2026-12-05): 1.3 Vs 18.06 m/s at the predicted 1.949 kg (D-278, T-143c: 18.06 m/s at 1.961 kg and the drawn S 0.2214 m2, 0.95 m span: the +0.6 % mass cancels the +0.6 % area against the old typed 0.22) with CLmax 0.75 EST and solid motor cups (D-275), against the 18 m/s cruise (D-255); it was 17.99 m/s at 1.934 kg (T-123c). Left failing then, not tuned; the D-279 area change is what moved it. Gated by TP-11 (TEST-PLAN-O4B): the measured stall (T-A-FIRST-CRUISE) must give CLmax >= 0.75 at this mass to keep 1.3 Vs <= 18 m/s (an independent VLM estimate is 0.96-1.02, D-266); cruise was raised from 17 to 18 m/s for the elevon trim (T-101), not as a stall re-derivation (A-P6).",
    "assumes": [
     "ASM-A-CLMAX"
    ],
-   "value": 17.8758718014417,
+   "value": 17.94987175177749,
    "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
    "reasons": [
     "uses ASM-A-CLMAX, which is UNVERIFIED (assumption marked UNVERIFIED by its author)",
@@ -3388,7 +3385,7 @@ window.PROOF_GRAPH = {
     "uses ASM-A-CLMAX, which is UNVERIFIED (assumption marked UNVERIFIED by its author)"
    ],
    "status": "UNVERIFIED",
-   "margin": 0.006896011031016632,
+   "margin": 0.0027849026790283363,
    "importance": 1
   },
   {
@@ -8431,7 +8428,7 @@ window.PROOF_GRAPH = {
    "source": "SRC-A-REQ",
    "note": "A-P1 / MASS-GATE s8 (D-190): weigh-in gate 1.47 kg = the largest 0.01-kg step under the +-5 % window mass limit 1.478 kg at cant 17 (was 1.50, BOARD C5)",
    "status": "CHECKED",
-   "importance": 13
+   "importance": 4
   },
   {
    "id": "P:req.mass_target_kg",
@@ -9024,9 +9021,9 @@ window.PROOF_GRAPH = {
    "value": 1.1174,
    "unit": "-",
    "source": "SRC-A-MASSGATE",
-   "note": "MASS-GATE s7: predicted = basic x 1.1174 + 48 g (growth by maturity, ASM-A3-MGA)",
+   "note": "MASS-GATE s7: predicted = basic x 1.1174 / (1 - overrun_frac) (was + 48 g; AM-230, D-286; growth by maturity, ASM-A3-MGA)",
    "reasons": [
-    "marked UNVERIFIED in redesign/qp/A/params-A.json: MASS-GATE s7: predicted = basic x 1.1174 + 48 g (growth by maturity, ASM-A3-MGA)"
+    "marked UNVERIFIED in redesign/qp/A/params-A.json: MASS-GATE s7: predicted = basic x 1.1174 / (1 - overrun_frac) (was + 48 g; AM-230, D-286; growth by maturity, ASM-A3-MGA)"
    ],
    "status": "UNVERIFIED",
    "importance": 9
@@ -9039,9 +9036,9 @@ window.PROOF_GRAPH = {
    "value": 0.032,
    "unit": "-",
    "source": "SRC-A-MASSGATE",
-   "note": "MASS-GATE s4: build overrun 3.2 % of the gate (K09-L ratio 84 / 2,600), 48 g",
+   "note": "MASS-GATE s4: build overrun 3.2 % (K09-L ratio 84 / 2,600). Basis: of predicted mass (AM-230, D-286); was of the 1.47 kg gate (47.04 g). m = basic x growth / (1 - 0.032)",
    "reasons": [
-    "marked UNVERIFIED in redesign/qp/A/params-A.json: MASS-GATE s4: build overrun 3.2 % of the gate (K09-L ratio 84 / 2,600), 48 g"
+    "marked UNVERIFIED in redesign/qp/A/params-A.json: MASS-GATE s4: build overrun 3.2 % (K09-L ratio 84 / 2,600). Basis: of predicted mass (AM-230, D-286); was of the 1.47 kg gate (47.04 g). m = basic x growth / (1 - 0.032)"
    ],
    "status": "UNVERIFIED",
    "importance": 9
@@ -12864,11 +12861,6 @@ window.PROOF_GRAPH = {
   },
   {
    "source": "P:mass.overrun_frac",
-   "target": "CALC-A-MASS-PRED",
-   "type": "uses"
-  },
-  {
-   "source": "P:req.mass_gate_kg",
    "target": "CALC-A-MASS-PRED",
    "type": "uses"
   },

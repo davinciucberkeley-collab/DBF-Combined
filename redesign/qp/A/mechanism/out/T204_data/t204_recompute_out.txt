@@ -1,0 +1,10 @@
+gate 1.47: m_pred 1.9625318  cruise_s 207.7399 (hover_w 310.781 cruise_w 221.599)  stall_pred 17.87587
+gate 1.963: m_pred 1.9783078  cruise_s 203.4958 (hover_w 314.505 cruise_w 222.630)  stall_pred 17.94758
+gate 2.163: m_pred 1.9847078  cruise_s 201.7856 (hover_w 316.016 cruise_w 223.047)  stall_pred 17.97658
+CL-A-STALL at gate 1.47 15.47097021974478
+CL-A-STALL at gate 1.963 17.87800410144659
+CRUISE-NEED 201.57756293265368
+m 1.9625317759999998 stall margin 0.694% cruise margin s 6.162 %: 3.057
+m 1.9783077759999999 stall margin 0.292% cruise margin s 1.918 %: 0.952
+max mass stall<=18 1.98988
+max mass cruise>=need 1.98549

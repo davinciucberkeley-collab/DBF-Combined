@@ -134,8 +134,8 @@ def build():
     # ---------------------------------------------------------------- mass, CG
     P["mass"] = {
         "basic_cad_kg": V(cm["mass_basic_kg"], "kg", "SRC-A-CADMASS", "cad_mass.json mass_basic_kg (CAD, no growth)"),
-        "growth_factor": V(1.1174, "-", "SRC-A-MASSGATE", "MASS-GATE s7: predicted = basic x 1.1174 + 48 g (growth by maturity, ASM-A3-MGA)", est=True),
-        "overrun_frac": V(0.032, "-", "SRC-A-MASSGATE", "MASS-GATE s4: build overrun 3.2 % of the gate (K09-L ratio 84 / 2,600), 48 g", est=True),
+        "growth_factor": V(1.1174, "-", "SRC-A-MASSGATE", "MASS-GATE s7: predicted = basic x 1.1174 / (1 - overrun_frac) (was + 48 g; AM-230, D-286; growth by maturity, ASM-A3-MGA)", est=True),
+        "overrun_frac": V(0.032, "-", "SRC-A-MASSGATE", "MASS-GATE s4: build overrun 3.2 % (K09-L ratio 84 / 2,600). Basis: of predicted mass (AM-230, D-286); was of the 1.47 kg gate (47.04 g). m = basic x growth / (1 - 0.032)", est=True),
         "est_cuts_g": V(41.6, "g", "SRC-A-FIXES2", "FIXES2 s5, s7: 41.6 g of EST cuts already in the CAD basic mass (foam 16.6, printed 18.0, hardware 7.0)", est=True),
         "itemised_g_growth": V([[221.7, .20], [116.6, .20], [260, .05], [44.2, .05], [28.8, .10], [20.04, .20], [270, 0.0], [3.0, .20], [101.18, .20], [47.54, .05],
                                 [119.2, .20], [26.08, .20]], "g, fraction", "SRC-A-MGATE",

@@ -2593,3 +2593,33 @@ Verbatim (Dillon, two messages):
 > Accept the build film as current
 
 Reading: after the V07 price change (T-202), if the film target shows stale, run `tools/refresh.py --accept film` without rendering (as AM-218). No re-render.
+
+## AM-229 — 2026-12-09 — Push confirmed; note sent to Tristan
+
+Verbatim (Dillon, three messages in order; the second is a question answered in the session):
+
+> I pushed redesign/v1, can you check it on your end?
+
+> Is this stale?
+
+> I also sent Tristan the note
+
+Reading: origin/redesign/v1 = 66226e05 confirmed. The stale watcher of T-202 was stopped. Dillon sent Tristan the note (PR 16 prices, T207, T208, the mass field, the importer's thrust value); this session sent nothing. The hangar follow-up PR and the feature drafts wait for Tristan's answer and Dillon's choice.
+
+## AM-230 — 2026-12-09 — Overrun allowance tied to predicted mass
+
+Verbatim (Dillon, two messages):
+
+> What do you recommend?
+
+> Yes, go ahead with the change
+
+Reading: answer to "Go ahead with the change?" after the recommendation given in the session: set the build-overrun allowance to 3.2 % of predicted mass (it was 3.2 % of the retired 1.47 kg gate), log it as a new decision, re-run the proof chain (calculations only, no simulation round), report every claim whose margin moved, stop and report if any claim fails (no limit or input tuned), update the stated mass, commit locally. Stored simulation results at 1.9625 kg are noted as about 0.8 % light and not re-run. The film is not re-rendered.
+
+## AM-231 — 2026-12-09 — Re-render the film, only the stale parts if possible
+
+Verbatim (Dillon):
+
+> Re-render it, if possible though, can you only rerender the stale parts and not the whole film?
+
+Reading: go for a film re-render after the weigh-in text change (T-205, 1.979 kg). Render only the affected segments if the pipeline allows it and the result is identical to a full render elsewhere; otherwise say so before a full render.

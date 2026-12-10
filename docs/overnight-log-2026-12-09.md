@@ -44,3 +44,10 @@ Outcome (2026-12-10): Dillon said to mark the film as current (AM-218); `--accep
 | 19 | Team reel fixes (T-200) | Slides 2, 3, 4; private draft, not committed | redesign/qp/A/mechanism/out/T200_report.md |
 
 The new hangar PR is held (AM-224); nothing is pushed to the hangar.
+
+| 20 | BOM: Dillon's five price reads (T-202, D-285) | microSD card $23.97; total $1,982.94, margin $17.06 | redesign/qp/A/mechanism/out/T202_report.md |
+| 21 | Hangar mass field (T-203, T-204) | 1,963 g on the local branch; the 16 g recompute difference traced to the overrun allowance | knowledge/hangar-mass-recompute-difference-2026-12-09.md |
+| 22 | Overrun allowance on predicted mass (T-205, D-286) | Predicted 1.979 kg; 0 of 114 claims fail; stall +0.28 %, cruise +0.88 %; both fail from mass +1 %; the static fallback window (1.9705 kg) no longer covers the predicted mass | redesign/qp/A/mechanism/out/T205_report.md |
+| 23 | Film text pass (T-206) | Overlay and encode only, 30 min, weigh-in reads 1.979 kg | redesign/qp/A/mechanism/out/T206_data/ |
+
+Dates in rows 15 to 19 and their heading: written on 2026-12-09 (see the date correction in docs/spec-amendments.md).
