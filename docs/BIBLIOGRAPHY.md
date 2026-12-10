@@ -1,8 +1,8 @@
 # Bibliography: external sources used for concept A
 
-Generated 2026-12-09 from commit `3fe27f6c` by `python -I tools/make_bibliography.py`. Do not edit by hand; regenerate.
+Generated 2026-12-09 from commit `a1648312` by `python -I tools/make_bibliography.py`. Do not edit by hand; regenerate.
 
-**340 sources** in two views (by kind, by subsystem). 15 entries whose page could not be used are listed last. Titles and status come from the reviewed table `docs/audits/explorer-text-2026-12-02/bib_titles.json`.
+**341 sources** in two views (by kind, by subsystem). 15 entries whose page could not be used are listed last. Titles and status come from the reviewed table `docs/audits/explorer-text-2026-12-02/bib_titles.json`.
 
 | Kind (By kind view) | Sources |
 |---|---|
@@ -10,10 +10,10 @@ Generated 2026-12-09 from commit `3fe27f6c` by `python -I tools/make_bibliograph
 | Standards and regulations | 22 |
 | Airfoil and aero data | 17 |
 | Autopilot and ArduPilot docs | 29 |
-| Component data sheets and vendor specs | 29 |
+| Component data sheets and vendor specs | 30 |
 | Suppliers and prices | 158 |
 | Tools and services | 42 |
-| **Total** | **340** |
+| **Total** | **341** |
 
 | Subsystem (By subsystem view) | Source rows |
 |---|---|
@@ -25,16 +25,16 @@ Generated 2026-12-09 from commit `3fe27f6c` by `python -I tools/make_bibliograph
 | avionics | 98 |
 | power | 61 |
 | mechanisms | 70 |
-| general | 35 |
+| general | 36 |
 
 ## How the list was built
 
-- Scanned 703 git-tracked text files: `redesign/qp/A` (no `runs/`, `*_data/`, logs or CSV dumps; JSON only for claims and params), `redesign/params/CHANGE-LOG.md`, `docs/` (not `docs/archive`, not `MASTER_PROJECT_SPEC.md`), `redesign/site/*.py` and `app.html`. `archive/` and K09-L-only folders are not scanned.
-- Found 596 distinct raw http(s) URL strings. Merging http/https/www variants and trailing-slash variants, stripping trailing punctuation, fragments and tracking queries, and dropping links to our own repo, localhost, 127.0.0.1, claude.ai and placeholders (430 occurrences dropped) leaves the URL entries. Formal citations without a URL are added as their own entries: NACA reports and TNs, AIAA papers, MIL standards, ASTM, ISO, FAA, 14 CFR, and the author names Ribner, Leng et al., Raymer, Drela and Selig.
+- Scanned 724 git-tracked text files: `redesign/qp/A` (no `runs/`, `*_data/`, logs or CSV dumps; JSON only for claims and params), `redesign/params/CHANGE-LOG.md`, `docs/` (not `docs/archive`, not `MASTER_PROJECT_SPEC.md`), `redesign/site/*.py` and `app.html`. `archive/` and K09-L-only folders are not scanned.
+- Found 597 distinct raw http(s) URL strings. Merging http/https/www variants and trailing-slash variants, stripping trailing punctuation, fragments and tracking queries, and dropping links to our own repo, localhost, 127.0.0.1, claude.ai and placeholders (430 occurrences dropped) leaves the URL entries. Formal citations without a URL are added as their own entries: NACA reports and TNs, AIAA papers, MIL standards, ASTM, ISO, FAA, 14 CFR, and the author names Ribner, Leng et al., Raymer, Drela and Selig.
 - Title: the reviewed title in `docs/audits/explorer-text-2026-12-02/bib_titles.json` (read from the page, or from the vendor / supplier name). Repo wording is not used as a title. Any status note inside a reviewed title (not usable, unconfirmed, read date, repo remarks) moves to the Status column.
 - Status: the read date (2026-12-01 or 2026-12-02 for the reviewed entries) and any qualifier (citation only, number unconfirmed, ...). Entries whose page could not be used are listed in the last section, with the reason.
 - Subsystem: each citing line is matched to the subsystem words it contains (propulsion, wing / aero, structures, landing gear, flight control, avionics, power, mechanisms); if none match, the citing file's subsystem applies, and otherwise `general`. A source is listed under every subsystem that cites it; `general` is dropped when a source has a specific subsystem. Papers and standards are listed first within each subsystem.
-- Kind: from the domain and context. A domain not on the known lists defaults to component data sheets and vendor specs (14 such domains).
+- Kind: from the domain and context. A domain not on the known lists defaults to component data sheets and vendor specs (15 such domains).
 
 ## By kind
 
@@ -169,7 +169,7 @@ Generated 2026-12-09 from commit `3fe27f6c` by `python -I tools/make_bibliograph
 | [ArduPilot Plane documentation: TECS (Total Energy Control System) for Speed and Height Tuning Guide](https://ardupilot.org/plane/docs/tecs-total-energy-control-system-for-speed-height-tuning-guide.html) | read 2026-12-02 | `redesign/params/CHANGE-LOG.md`, `docs/audits/explorer-text-2026-12-02/bibliography.md` |
 | [ArduPilot Plane documentation: Vibration Damping](https://ardupilot.org/plane/docs/common-vibration-damping.html) | read 2026-12-02 | `docs/audits/2026-11-23-T050-benchmarks.md` |
 
-### Component data sheets and vendor specs (29)
+### Component data sheets and vendor specs (30)
 
 | Title | Status | Used in |
 |---|---|---|
@@ -193,6 +193,7 @@ Generated 2026-12-09 from commit `3fe27f6c` by `python -I tools/make_bibliograph
 | [Holybro docs: Kakute H743-Wing, Power Monitor & Scale](https://docs.holybro.com/autopilot/kakute-h743-wing/power-monitor-and-scale.md) | read 2026-12-02 | `docs/audits/2026-11-24-fc-scout.md`, `redesign/params/CHANGE-LOG.md` |
 | [Holybro docs: Power Module, Connector & Wire Rating](https://docs.holybro.com/power-module-and-pdb/power-module/connector-and-wire-rating) | read 2026-12-02 | `docs/audits/2026-11-29-AM071-vendor-scout.md` |
 | [Lindinger: proXy manual (EN), v01a](https://lindinger.at/media/3b/d6/8e/1683097402/9795722_EN_TH_Manual_proXy_v01a_T05.pdf) | read 2026-12-02; control-horn product manual; title taken from the file name because the PDF text extracts as garbage | `docs/engineering-decisions.md` |
+| [linkedin.com product page, cited in spec-amendments.md](https://linkedin.com/feed/update/urn:li:activity:7531384680705757185) | unreviewed: page not opened; title from the site and the citing file) | `docs/spec-amendments.md` |
 | [Markforged: Material Datasheet: Composites, REV 5.0, 08/01/2021](https://static.markforged.com/downloads/composites-data-sheet.pdf) | read 2026-12-02 | `docs/audits/2026-11-20-T080-manufacturing.md` |
 | [permatex.com: 80855 07.pdf](https://permatex.com/wp-content/uploads/sds/EU%20English/80855_07.pdf) | unreviewed: title from the URL path, page not opened | `redesign/qp/A/mechanism/out/T135_report.md` |
 | [permatex.com: permatex clear rtv silicone adhesive sealant](https://permatex.com/products/gasketing/gasket-makers/permatex-clear-rtv-silicone-adhesive-sealant) | unreviewed: title from the URL path, page not opened | `redesign/qp/A/mechanism/out/T135_report.md` |
@@ -211,7 +212,7 @@ Generated 2026-12-09 from commit `3fe27f6c` by `python -I tools/make_bibliograph
 | [3dprintergear.com.au: technical data sheet (1).pdf](https://3dprintergear.com.au/assets/files/technical-data-sheet%20(1).pdf) | unreviewed: title from the URL path, page not opened | `docs/audits/2026-11-23-T101-linkage-scout.md` |
 | [acpcomposites.com: Mechanical Properties of Carbon Fiber Composite Materials.pdf](https://acpcomposites.com/wp-content/uploads/2024/05/Mechanical-Properties-of-Carbon-Fiber-Composite-Materials.pdf) | unreviewed: title from the URL path, page not opened | `redesign/qp/A/mechanism/out/T071_wing_skin.md`, `redesign/qp/A/mechanism/out/T071b_centre_nodes.md`, `redesign/qp/A/structures/landing_path_a.py` |
 | [adafruit.com product page, cited in TEST-PLAN-O4B.md](https://adafruit.com/product/5374) | unreviewed: page not opened; title from the site and the citing file) | `redesign/qp/A/TEST-PLAN-O4B.md` |
-| [aerospacemetals.com: Aluminum 6061 T6 6061 T651.pdf](https://aerospacemetals.com/wp-content/uploads/2023/06/Aluminum-6061-T6-6061-T651.pdf) | unreviewed: title from the URL path, page not opened | `redesign/qp/A/mechanism/out/D279_sims/path_d279.py`, `redesign/qp/A/mechanism/out/T077_cad.md` |
+| [aerospacemetals.com: Aluminum 6061 T6 6061 T651.pdf](https://aerospacemetals.com/wp-content/uploads/2023/06/Aluminum-6061-T6-6061-T651.pdf) | unreviewed: title from the URL path, page not opened | `redesign/qp/A/mechanism/out/D279_sims/path_d279.py`, `redesign/qp/A/mechanism/out/D286_sims/path_d286.py`, `redesign/qp/A/mechanism/out/T077_cad.md` |
 | [aircraftspruce.com data sheet (PDF), cited in 2026-11-29-AM071-vendor-scout.md](https://aircraftspruce.com/pdf/2026Individual/Cat26640.pdf) | unreviewed: page not opened; title from the site and the citing file) | `docs/audits/2026-11-29-AM071-vendor-scout.md` |
 | [aircraftspruce.com: 1080 50](https://aircraftspruce.com/catalog/pnpages/1080-50.php) | unreviewed: title from the URL path, page not opened | `redesign/qp/A/mechanism/out/T086_report.md` |
 | [Alcobra Metals product page, cited in TEST-PLAN-O4B.md](https://alcobrametals.com?p=52854) | unreviewed: page not opened; title from the site and the citing file) | `redesign/qp/A/TEST-PLAN-O4B.md` |
@@ -576,7 +577,7 @@ Generated 2026-12-09 from commit `3fe27f6c` by `python -I tools/make_bibliograph
 | [US Composites: 635 Thin Epoxy Resin Product Data (all hardeners; copy attached on Rocketry Forum)](https://cdn.rocketryforum.com/attach/184/184170-635-thin-Epoxy-all-hardeners.pdf) | Component data sheets and vendor specs | read 2026-12-02 | `docs/audits/2026-11-20-T082-budget.md` |
 | [3dprintergear.com.au: technical data sheet (1).pdf](https://3dprintergear.com.au/assets/files/technical-data-sheet%20(1).pdf) | Suppliers and prices | unreviewed: title from the URL path, page not opened | `docs/audits/2026-11-23-T101-linkage-scout.md` |
 | [acpcomposites.com: Mechanical Properties of Carbon Fiber Composite Materials.pdf](https://acpcomposites.com/wp-content/uploads/2024/05/Mechanical-Properties-of-Carbon-Fiber-Composite-Materials.pdf) | Suppliers and prices | unreviewed: title from the URL path, page not opened | `redesign/qp/A/mechanism/out/T071_wing_skin.md`, `redesign/qp/A/mechanism/out/T071b_centre_nodes.md`, `redesign/qp/A/structures/landing_path_a.py` |
-| [aerospacemetals.com: Aluminum 6061 T6 6061 T651.pdf](https://aerospacemetals.com/wp-content/uploads/2023/06/Aluminum-6061-T6-6061-T651.pdf) | Suppliers and prices | unreviewed: title from the URL path, page not opened | `redesign/qp/A/mechanism/out/D279_sims/path_d279.py`, `redesign/qp/A/mechanism/out/T077_cad.md` |
+| [aerospacemetals.com: Aluminum 6061 T6 6061 T651.pdf](https://aerospacemetals.com/wp-content/uploads/2023/06/Aluminum-6061-T6-6061-T651.pdf) | Suppliers and prices | unreviewed: title from the URL path, page not opened | `redesign/qp/A/mechanism/out/D279_sims/path_d279.py`, `redesign/qp/A/mechanism/out/D286_sims/path_d286.py`, `redesign/qp/A/mechanism/out/T077_cad.md` |
 | [aircraftspruce.com: 1080 50](https://aircraftspruce.com/catalog/pnpages/1080-50.php) | Suppliers and prices | unreviewed: title from the URL path, page not opened | `redesign/qp/A/mechanism/out/T086_report.md` |
 | [Alcobra Metals product page, cited in TEST-PLAN-O4B.md](https://alcobrametals.com?p=52854) | Suppliers and prices | unreviewed: page not opened; title from the site and the citing file) | `redesign/qp/A/TEST-PLAN-O4B.md` |
 | [Alcobra Metals: 1 3 4 x 2 1 2 6061t6511](https://alcobrametals.com/product/1-3-4-x-2-1-2-6061t6511) | Suppliers and prices | unreviewed: title from the URL path, page not opened | `docs/audits/2026-11-20-T082-budget.md` |
@@ -987,7 +988,7 @@ Generated 2026-12-09 from commit `3fe27f6c` by `python -I tools/make_bibliograph
 | [Servo Database: AGFRC A20CLS mini servo specs](https://servodatabase.com/servo/agfrc/a20cls) | Component data sheets and vendor specs | read 2026-12-02 | `redesign/params/CHANGE-LOG.md`, `docs/audits/2026-11-24-T101-servo-scout.md` |
 | [Servo Database: KST X10 Mini servo specs](https://servodatabase.com/servo/kst/x10-mini) | Component data sheets and vendor specs | read 2026-12-02 | `redesign/params/CHANGE-LOG.md`, `docs/audits/2026-11-24-T101-servo-scout.md` |
 | [Servo Database: Savox SV1250MG mini servo specs](https://servodatabase.com/servo/savox/sv1250mg) | Component data sheets and vendor specs | read 2026-12-02 | `docs/audits/2026-11-24-T101-servo-scout.md` |
-| [aerospacemetals.com: Aluminum 6061 T6 6061 T651.pdf](https://aerospacemetals.com/wp-content/uploads/2023/06/Aluminum-6061-T6-6061-T651.pdf) | Suppliers and prices | unreviewed: title from the URL path, page not opened | `redesign/qp/A/mechanism/out/D279_sims/path_d279.py`, `redesign/qp/A/mechanism/out/T077_cad.md` |
+| [aerospacemetals.com: Aluminum 6061 T6 6061 T651.pdf](https://aerospacemetals.com/wp-content/uploads/2023/06/Aluminum-6061-T6-6061-T651.pdf) | Suppliers and prices | unreviewed: title from the URL path, page not opened | `redesign/qp/A/mechanism/out/D279_sims/path_d279.py`, `redesign/qp/A/mechanism/out/D286_sims/path_d286.py`, `redesign/qp/A/mechanism/out/T077_cad.md` |
 | [amainhobbies.com: kst ds215mg v3 micro digital metal gear servo kstds215mgv3](https://amainhobbies.com/kst-ds215mg-v3-micro-digital-metal-gear-servo-kstds215mgv3/p486910) | Suppliers and prices | unreviewed: title from the URL path, page not opened | `docs/audits/2026-11-24-T101-servo-scout.md` |
 | [amainhobbies.com: kst x10 micro digital metal gear glider servo kstx10](https://amainhobbies.com/kst-x10-micro-digital-metal-gear-glider-servo-kstx10/p700410) | Suppliers and prices | unreviewed: title from the URL path, page not opened | `docs/audits/2026-11-24-T101-servo-scout.md`, `redesign/params/CHANGE-LOG.md` |
 | [amainhobbies.com: sullivan pushrods 36 cable 1 16 w clevis sul515](https://amainhobbies.com/sullivan-pushrods-36-cable-1-16-w-clevis-sul515/p105741) | Suppliers and prices | unreviewed: title from the URL path, page not opened | `docs/audits/2026-11-23-T101-linkage-scout.md` |
@@ -1025,7 +1026,7 @@ Generated 2026-12-09 from commit `3fe27f6c` by `python -I tools/make_bibliograph
 | [Davinci documentation: Schema (objects)](https://docs.davinci-app.com/pages/modeling/objects/objects.md) | Tools and services | read 2026-12-02 | `docs/integration/davinci-research.md` |
 | [Rodrigues et al., Mechanical, Fatigue, and Thermal Characterization of ASA, Nylon 12, PC, and PC-ABS Manufactured by Fused Filament Fabrication (FFF), Polymers (MDPI), 2026](https://api.crossref.org/works/10.3390/polym18020302) | Tools and services | read 2026-12-02 | `redesign/qp/A/structures/arm_cup_checks.md`, `redesign/qp/A/structures/arm_cup_checks.py` |
 
-### General (35)
+### General (36)
 
 | Title | Kind | Status | Used in |
 |---|---|---|---|
@@ -1035,6 +1036,7 @@ Generated 2026-12-09 from commit `3fe27f6c` by `python -I tools/make_bibliograph
 | [NOAA National Data Buoy Center: Station RCMC1 recent data (wind)](https://ndbc.noaa.gov/station_page.php?station=rcmc1) | Research papers and reports | read 2026-12-02 | `redesign/site/app.html` |
 | [Celedon Solutions Inc.: Pricing](https://celedon.solutions/pricing) | Component data sheets and vendor specs | read 2026-12-02 | `docs/integration/davinci-research.md` |
 | [ecb.europa.eu: euro reference exchange rates](https://ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-usd.en.html) | Component data sheets and vendor specs | unreviewed: title from the URL path, page not opened | `docs/audits/2026-12-04-price-check.md` |
+| [linkedin.com product page, cited in spec-amendments.md](https://linkedin.com/feed/update/urn:li:activity:7531384680705757185) | Component data sheets and vendor specs | unreviewed: page not opened; title from the site and the citing file) | `docs/spec-amendments.md` |
 | [adafruit.com product page, cited in TEST-PLAN-O4B.md](https://adafruit.com/product/5374) | Suppliers and prices | unreviewed: page not opened; title from the site and the citing file) | `redesign/qp/A/TEST-PLAN-O4B.md` |
 | [AMain: Silicone damping fluid 40,000 cSt, Flash Point Silicone Differential Oil 75 ml FPR040000](https://amainhobbies.com/flash-point-silicone-differential-oil-75ml-40000cst-fpr040000/p577361?v=568456) | Suppliers and prices | unreviewed: BOM-A line R12 item name, page not opened | `redesign/site/app.html` |
 | [Amazon: APT UHMW tape 1 in x 5 yd 10 mil](https://amazon.com/s?k=APT+UHMW+tape+1+inch+5+yds+10+mil) | Suppliers and prices | unreviewed: BOM-A line T6 item name, page not opened | `redesign/site/app.html` |

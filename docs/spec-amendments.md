@@ -2651,3 +2651,39 @@ Verbatim (Dillon):
 Reading: status question on the gain-margin run (answered: 360 of 432 cases at 19:30), then the work-queue panel is brought up to date; no new work.
 
 Note 2026-12-09 20:00 (AM-232 close-out, not a user instruction): the gain-margin run at 1.9788 kg finished 19:50, minimum 2.127 vs 2.0; `sims` target accepted; T-207 READY FOR REVIEW; D286_sims is the current simulation folder.
+
+## AM-235 — 2026-12-09 — Account switch, push confirmed, queue update
+
+Verbatim (Dillon):
+
+> I need to switch the account back to my group account can you do that?
+
+> [screenshot of the push output: remote rejected, cannot lock ref, is at a1648312 but expected 66226e05]
+
+> Update the queue
+
+Reading: the active GitHub CLI account is switched to the group account (done); the rejected push was a second copy, the remote redesign/v1 is at a1648312 (checked with ls-remote); the work-queue panel is brought up to date; no new work.
+
+## AM-236 — 2026-12-09 — Review now
+
+Verbatim (Dillon):
+
+> Can you do the review now?
+
+Reading: the fresh review queued as "Fresh review of the simulation round and today's later work" runs now (T-208, scope T-199 to T-207); findings that existing information can fix are fixed after it; no new sims.
+
+## AM-237 — 2026-12-09 — Example highlight reel
+
+Verbatim (Dillon):
+
+> Here is an example of the highlight reel douglas was talking about, so watch this video, note what it did well, then apply the changes to ours https://www.linkedin.com/feed/update/urn:li:activity:7531384680705757185/
+
+Reading: the linked public post's video is viewed, what it does well is written down (redesign/qp/A/mechanism/out/T209_report.md), and the team reel draft (redesign/site/reel/) is changed to follow it (T-209). The reel stays a private draft, not committed. The teammates' confirmed facts on slides 2 to 4 are not changed. No film re-render.
+
+## AM-238 — 2026-12-09 — Reel: dark theme, own visuals
+
+Verbatim (Dillon):
+
+> For the reel, i like the darker theme, also feel free to make your own visuals/animations to aide the presentation
+
+Reading: the reel goes to a dark stage as in the example; drawn visuals and animations made for the reel are allowed where they help (drawn from design data, labelled as drawings, no invented results). No film re-render is asked for.

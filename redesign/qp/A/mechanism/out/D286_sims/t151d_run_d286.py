@@ -18,13 +18,13 @@ RR0 = X.RR.copy()
 
 # ---- T-151D overrides (the only changes to the T-145D runner; no limit is touched) ----
 import json as _json
-M_RPM = 1.9788                      # kg, predicted mass (structures_run.md line 17; sitl/cad_mass.json basic x 1.1174 + 0.032 x 1.47)
+M_RPM = 1.9788                      # kg, D-286 predicted mass (CL-A-MASS-PRED 1.978814 = basic x 1.1174 / (1 - 0.032))
 _CM = _json.load(open(os.path.join(HERE, '..', '..', '..', 'sitl', 'cad_mass.json')))
 M_BASIC_NOW = _CM['mass_basic_kg']  # 1.71424 kg, CAD basic (current)
 if os.environ.get('T151D_OLD', '0') != '1':
     _rp0 = X.rpms
-    X.rpms = lambda m: _rp0(M_RPM)  # (1) rpm schedule, band_lo / band_hi, d185 band and the hover window of every case at 1.9625 kg instead of M0 + dm = 1.9305 kg
-    X.GM.M_PRED, X.GM.M_BASIC = M_RPM, M_BASIC_NOW   # (2) gain-margin inertia target I_t = I_cad x M_PRED / M_BASIC: library 1.8796 / 1.63298 (stale, T-089) -> 1.9625 / 1.71424
+    X.rpms = lambda m: _rp0(M_RPM)  # (1) rpm schedule, band_lo / band_hi, d185 band and the hover window of every case at 1.9788 kg (D-286; the T-151D original used 1.9625 kg)
+    X.GM.M_PRED, X.GM.M_BASIC = M_RPM, M_BASIC_NOW   # (2) gain-margin inertia target I_t = I_cad x M_PRED / M_BASIC: library 1.8796 / 1.63298 (stale, T-089) -> 1.9788 / 1.71424 (T-151D original: 1.9625 / 1.71424)
 RR_ADD = np.array(list(np.arange(11400.0, 11651.0, 25.0)) + [11667.0])
 NAMES = ['C1d D30 | fly [F14 F11 + rll FLTD 20]', 'C1d D30 | fwd [F14 F11 + rll FLTD 20]', 'C1d D30b | fly [F14 F11 + rll FLTD 20]', 'C1d D30b | fwd [F14 F11 + rll FLTD 20]'] + list(D.NAMES)
 
