@@ -2687,3 +2687,19 @@ Verbatim (Dillon):
 > For the reel, i like the darker theme, also feel free to make your own visuals/animations to aide the presentation
 
 Reading: the reel goes to a dark stage as in the example; drawn visuals and animations made for the reel are allowed where they help (drawn from design data, labelled as drawings, no invented results). No film re-render is asked for.
+
+## AM-239 — 2026-12-09 — Refined gain-margin scan: recommendation asked
+
+Verbatim (Dillon):
+
+> What do you recommend?
+
+Reading: a question on the open choice (run the refined gain-margin scan at 1.979 kg, or leave it). It is answered with a recommendation; it is not a go to run the simulation.
+
+## AM-240 — 2026-12-09 — Refined gain-margin scan: go
+
+Verbatim (Dillon):
+
+> Run it
+
+Reading: go for the refined gain-margin scan at 1.9788 kg (the four worst tasks, as in the 1.9625 kg refined run). The result is reported as it comes; no input or limit is changed to make it pass.
