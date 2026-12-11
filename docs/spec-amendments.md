@@ -2935,3 +2935,19 @@ Verbatim (Dillon, answering "Is 1,979 g the value you want in the hangar's mass 
 > Yes, 1,979 g
 
 Reading: Dillon confirms 1,979 g (the D-286 predicted mass) for requirements.mtow_g in the hangar design concept-a-reborn. This replaces the earlier "use 1,963 g for now" (AM-227). PR 17 stays as it is.
+
+## AM-270 — 2026-12-11 — Queue update
+
+Verbatim (Dillon):
+
+> Update the queue
+
+Reading: bring `.claude/work-queue.json` up to date.
+
+## AM-271 — 2026-12-11 — Go on with the next steps
+
+Verbatim (Dillon):
+
+> I pushed it, do what is next for you
+
+Reading: redesign/v1 is pushed. Do the "next" items of the queue: retake the Explorer screenshot on reel slide 5, fix the two reel fallback gaps the review found, and update PRs 19 to 22 if they conflict.
