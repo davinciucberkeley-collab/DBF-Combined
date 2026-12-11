@@ -1,0 +1,8 @@
+               ^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'computed_status'
+
+tests\test_build_index_design.py:224: KeyError
+=========================== short test summary info ===========================
+FAILED tests/test_build_index_design.py::test_claims_json_lists_claims_with_parts
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed, 15 deselected in 0.55s

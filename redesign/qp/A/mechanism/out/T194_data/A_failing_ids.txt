@@ -1,0 +1,13 @@
+tests/test_baseline.py::test_all_digit_component_ids_swap_is_a_regression
+tests/test_baseline.py::test_baseline_file_with_schema_entries_is_invalid
+tests/test_baseline.py::test_check_md_table_shows_message_and_reason
+tests/test_baseline.py::test_mujoco_missing_is_a_regression
+tests/test_baseline.py::test_schema_error_after_a_baseline_is_a_regression
+tests/test_baseline.py::test_sim_build_failure_after_a_baseline_is_a_regression
+tests/test_baseline.py::test_update_then_check_then_regression_names_joint
+tests/test_design_propose.py::test_stale_baseline_note_real
+tests/test_gates.py::test_tiers_0_5_unchanged_for_committed_designs[c172-rc]
+tests/test_gates.py::test_tiers_0_5_unchanged_for_committed_designs[concept-a-reborn]
+tests/test_gates.py::test_tiers_0_5_unchanged_for_committed_designs[concept-a]
+tests/test_overlay_baselines.py::test_baseline_check_note
+tests/test_overlay_baselines.py::test_baseline_update_is_the_same_with_and_without_overlay

@@ -1,0 +1,2 @@
+sketch s(front_plane) { const r = rect(20, 20); }
+const body = new Extrude(s, 10, { operation: "new", direction: "reverse" });

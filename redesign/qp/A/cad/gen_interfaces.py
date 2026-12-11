@@ -56,9 +56,22 @@ def write(cgs=None):
                 json.dump(doc, f, indent=1)
     with open(os.path.join(MODEL, 'modules.txt'), 'w', encoding='utf-8', newline='\n') as f:
         f.write('\n'.join(m.SUBS) + '\n')
+    # Mass numbers come from the proof graph (redesign/qp/A/proofs/out/graph.json, claims CL-A-MASS-PRED and
+    # CL-A-WINDOW-MASS, read 2026-12-09, T-168); never typed here. graph.json is built separately from this file.
+    with open(os.path.join(HERE, '..', 'proofs', 'out', 'graph.json'), encoding='utf-8') as f:
+        claims = {n['id']: n for n in json.load(f)['nodes'] if n.get('type') == 'claim'}
+    pred_kg = claims['CL-A-MASS-PRED']['value']
+    fly_kg = claims['CL-A-WINDOW-MASS']['value']
+    # CG band from redesign/qp/A/params-A.json (req.cg_lo_mm, req.cg_hi_mm, req.cg_hard_aft_mm), not typed here (review 2026-12-09 M-1).
+    with open(os.path.join(HERE, '..', 'params-A.json'), encoding='utf-8') as f:
+        _p = json.load(f)
+    cg_lo, cg_hi, cg_hard = (_p['req'][k]['value'] for k in ('cg_lo_mm', 'cg_hi_mm', 'cg_hard_aft_mm'))
+    note = ('concept A: predicted mass %.4f kg (EST, CL-A-MASS-PRED) against the %.3f kg flying limit with the D-277 motor spin-cap script '
+            '(CL-A-WINDOW-MASS); limit_g is that flying limit, not a design gate (the 1.47 kg gate of D-190 is retired, mass is not a gate, '
+            'AM-103 / D-273); CG band %.1f..%.2f mm aft of the LE (A-P4, D-280; hard aft %.2f mm), pack travel forward stop to 29 mm aft '
+            '(D-272; fly at the aft stop)' % (pred_kg, fly_kg, cg_lo, cg_hi, cg_hard))
     with open(os.path.join(MODEL, 'mass_budget.json'), 'w', encoding='utf-8', newline='\n') as f:
-        json.dump({'_note': 'concept A: weigh-in mass gate 1.47 kg (A-P1, D-190; the earlier 1.50 kg CAD gate of MASS-GATE s1 is superseded); predicted 1.920 kg EST misses it, allowed by AM-011 / D-219, physics checks govern; CG band 19.0..31.35 mm aft of the LE (A-P4, D-265; hard aft 31.75 mm), pack travel 6 mm fwd / 29 mm aft (D-267)',
-                   'limit_g': 1470, 'allocations_g': {}, 'cg_x_m': [0.019, 0.03135]}, f, indent=1)
+        json.dump({'_note': note, 'limit_g': round(fly_kg * 1000), 'allocations_g': {}, 'cg_x_m': [round(cg_lo / 1000, 6), round(cg_hi / 1000, 6)]}, f, indent=1)
 
 
 if __name__ == '__main__':

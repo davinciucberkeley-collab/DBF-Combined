@@ -1,0 +1,4 @@
+C1d D30 | fly [F14 F11 + rll FLTD 20]
+C1d D30 | fwd [F14 F11 + rll FLTD 20]
+C1d D30b | fly [F14 F11 + rll FLTD 20]
+C1d D30b | fwd [F14 F11 + rll FLTD 20]

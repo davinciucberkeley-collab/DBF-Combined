@@ -29,13 +29,14 @@ SUBS = ('wing', 'fins', 'cage', 'propulsion', 'power', 'avionics', 'mechanisms',
 ST = {'UR': (1, 1), 'UL': (-1, 1), 'LR': (1, -1), 'LL': (-1, -1)}      # (y sign, z sign)
 
 # ------------------------------------------------------------------ shared dimensions (m)
-C, B = 0.245, 0.90                          # DOC STRUCTURES s1: chord, span
+C = 0.245                                   # DOC STRUCTURES s1: chord
+B = float(os.environ.get('A_SPAN', '0.95'))  # D-278 (T-143b): span 0.95 m (was 0.90, DOC STRUCTURES s1); env A_SPAN=0.90 rebuilds the old wing. Tip |y| = B / 2
 ELEV_FRAC = 0.25                            # EST elevon chord fraction (A documents give none)
 XH = C * (1 - ELEV_FRAC)                    # hinge station
 ELEV_Y0, ELEV_Y1 = 0.04, 0.35               # elevon y range; QP-4 FIXES item 2: outboard end 0.34 -> 0.35 for roll rate (fin plane y 0.372 inner face: 22 mm clear); inboard end EST
 ELEV_STOP = 21.0                            # QP-4 FIXES2: MECHANICAL stops at +-21 deg (1 deg overtravel past the 20 deg authority, covers servo calibration)
 ELEV_POSE = float(os.environ.get('A_ELEV_POSE', str(ELEV_STOP)))   # angle of the collision-sweep poses (joint limits); default = the stop; env A_ELEV_POSE = 20 or 22 for the +-20 / +-22 deg checks
-SPAR_X, SPAR_OD, SPAR_ID = 0.060, 0.012, 0.010     # DOC iteration 2: CF 12x10 at x 60
+SPAR_X, SPAR_OD, SPAR_ID = 0.060, 0.012, 0.010     # DOC iteration 2: CF 12x10 at x 60 (the arms are 10x8 since T-115)
 WING_DZ = float(os.environ.get('A_WING_DZ', '0.005'))                            # D-194 (integrator): airfoil datum lowered 5.0 mm so the 12 mm spar bore (z 0) sits at mid-thickness of the S5010: foam above/below the bore 6.3 / 5.6 mm (was 11.3 / 0.6 mm at x 54-66, S5010 chord line z 0 -> lower skin -6.6 mm). CALC from s5010.dat
 COORDS = k9.read_dat(os.path.join(REDESIGN, 'subsystems', 'wing', 's5010.dat'))   # D-193 (A1): Selig S5010, published coordinates, unscaled, 9.82 % t/c (UIUC s5010.dat, checked 2026-11-09; K09-L D-02); replaces reflex_placeholder(0.095, camber 0.012)
 COORDS = [(x_, z_ - WING_DZ / C) for x_, z_ in COORDS]   # re-datum (normalised coordinates), see WING_DZ
@@ -47,10 +48,11 @@ R_M = math.hypot(YM, ZM)                    # 0.2762 (DOC radius 0.276)
 CANT = 17.0                                 # D-189 (was 16, D-184): yaw authority 0.3465 -> 0.363 N m
 YFIN, XFIN_T, FIN_H = 0.38, 0.294, 0.1937   # DOC: fins at y 380, tube at x 0.294, z +-0.18. T-084 (A-P9, option T3 of docs/audits/2026-11-19-T068-decision.md s4, chosen over T2'): fin tube ends +13.7 mm (z +-0.1937), so the pad centre FIN_H - 3 mm = 0.1907 m equals the T-083 demand pad z (demand_t083.json zf 0.19073) and the pad outer edge FIN_H + 3 mm = 0.1967 m gives static tip-over 31.00 deg (edge toward the CG) at the drawn forward trim CG (mechanism/out/T084_report.md s1)
 FIN_OD, FIN_ID = 0.016, 0.014               # DOC 16x14 tube
-PACK_X = (-0.0485 + T083_DX, -0.0155 + T083_DX)  # T-083: +3 mm forward with the cage. T-077 p4 (D-224 rung 3a + 3c): pack centre -32 mm absolute = -20 mm in the tray (tray front -57), 12 mm cage shift + 10 mm pack shift; held by two outboard straps (|y| 35), clear of the hub collar (|y| <= 12). Part 3 had (-0.0265, 0.0065)
+T115_PACK_DX = -0.008                         # T-115 / D-272 sub-decision A (conductor 2026-12-02): pack 8 mm FORWARD (CAD -x; the design value -0.010 is 2 mm more than clears: at -0.010 the pack front x -55.5 enters the upper hub conduits HRN-004-UR/UL, rear face x -54.1, z up to 24.5, 136 mm3 each, proxy_collide). Hub conduits not moved. Sign evidence: sitl/cad_mass.py "x forward = -x_cad"; FE x = CAD x (mechanism/out/T085_data/t085_modes.py XP = 0.5 (PACK_X[0] + PACK_X[1]); T115_data/t115_s5.py E2 pack x = XP - 10e-3). Pack front -53.5 mm, 0.6 mm clear of the conduits; TRIM_FWD 6 -> 0.6 mm below
+PACK_X = (-0.0485 + T083_DX + T115_PACK_DX, -0.0155 + T083_DX + T115_PACK_DX)  # T-083: +3 mm forward with the cage. T-077 p4 (D-224 rung 3a + 3c): pack centre -32 mm absolute = -20 mm in the tray (tray front -57), 12 mm cage shift + 10 mm pack shift; held by two outboard straps (|y| 35), clear of the hub collar (|y| <= 12). Part 3 had (-0.0265, 0.0065)
 PACK_X_P2 = (-0.0365, -0.0035)  # T-077 part 2 ladder rung 1: pack 10 mm forward (centre -20 mm, the QP-4 position; front lip -44.5..-42.5 on the root pad, hub face -45). T-077 RDQ 2800 pack 33 mm wide (was 35: -27.5..7.5), same centre -10 mm.                 # QP-4 7.2 #2: pack moved 10 mm aft (centre -10 mm; was -20 mm) so the CAD CG lands mid-band (23 mm) WITH the D-187 elevon balance and the ES3054HV servos; trim +-10 mm in the tray slots
 TRIM = 0.029                                # T-109 / D-267: 29 mm aft pack travel (flying CG about 26.9 mm; strap channels in the wing core, wing.py); was 10 mm (about 2.2 mm of CG)
-TRIM_FWD = 0.006                            # D-205: forward travel back to 6 mm (D-199 value; D-202 had cut it to 1 mm). The hub moved 6 mm aft (HUB -75 -> -69 mm), doublers s 11-25, lead 12.8 g: CAD CG 21.17 mm, forward trim end must stay >= 19.3 mm (claim CL-A-CG-TRIM-FWD >= 19). Aft travel TRIM unchanged.
+TRIM_FWD = 0.0                              # T-115 / D-272 sub-decision A: forward travel 6 -> 0 mm: with the pack moved 8 mm forward its front (x -53.5) is 0.6 mm from the hub conduits (rear face -54.1); the pack sits at its forward stop, the 29 mm aft travel (TRIM) is unchanged. Earlier: D-205 value 0.006 (# D-205: forward travel back to 6 mm (D-199 value;  ...)
 TRAY_YI, TRAY_YO = 0.0540, 0.0560          # T-077: tray end wall inner / outer face |y| (RDQ pack 107 long = |y| 53.5 + 0.5 mm clearance; 2.0 mm wall; was 52.5 / 54.5)
 TRAY_WALL_TOP = 0.0295                      # T-077: end wall top z (leads leave the end face at z 32, 1.5 mm radius: 1.0 mm over the wall)
 TRAY_X0 = -0.045 + CAGE_DX                  # T-077 p4: tray plate front = the hub aft face (HUB_X1), x -57 mm
@@ -110,7 +112,7 @@ PH_HOLE_R = 0.0024                          # printed lead hole radius (envelope
 PH_Y = 0.0180                               # T-083: cup lead hole y (cup frame). The X2216 leads leave the can radially at the base end (SunnySky drawing), so the hole sits
                                             # outside the can (r 13.85) after a 4 mm bend: 13.85 + 4 = 17.85 -> 18.0; collar bore y 3.5..20.5 holds the second bend (was 5.5 / 3.5..8.0, MN2212)
 PH_XC = -0.0010                             # arm-run bundle x in the cup frame
-PH_DT = 0.0027                              # bundle offset from the arm axis toward the up side (arm bore ID 10: 1.0 + 2.7 -> 2.9 + 1.94 = 4.83 < 5.0)
+PH_DT = 0.0020                              # T-115 / D-272: bundle offset from the arm axis toward the up side. Arm bore ID is now 8 (radius 4.0): the 3-strand bundle of 1.52 mm ETFE (electrical.PH_D; envelope radius 1.52/sqrt3 + 0.76 = 1.64 mm) at 2.0 mm off axis reaches 3.64 mm, 0.36 mm clear of the bore wall (was 2.7 in the ID 10 bore, envelope 1.94 for the 1.8 mm strands of the common.PH_D envelope: that old envelope, 1.94 + 2.0 = 3.94 < 4.0, still clears by 0.06 mm)
 
 
 def arm_up_sign(st):
@@ -125,7 +127,7 @@ def a2w(st, q):
 
 
 def ph_arm_xz(st, R_IN_=None):
-    """Arm-local (x, z) of the phase-lead bundle in the tube bore (D-202): on the side of the tube where the lead exits (SIG), 2.7 mm off the axis, 0.4 mm toward the cup (x-)
+    """Arm-local (x, z) of the phase-lead bundle in the tube bore (D-202): on the side of the tube where the lead exits (SIG), PH_DT off the axis (2.0 mm since T-115), 0.4 mm toward the cup (x-)
     so that it passes the 4.8 mm exit hole (radius 2.4) with the bundle envelope (radius 1.94) and clears the bore wall (2.7 + 1.94 = 4.64 < 5.0)."""
     return (PH_XD, PH_DT * SIG[st] * arm_up_sign(st))
 
@@ -163,6 +165,24 @@ def zl(x):
 
 NST = 32
 XS = [XH * (1 - math.cos(math.pi * i / NST)) / 2 for i in range(NST + 1)]
+SPAN_OLD = 0.90                             # D-278: the span the typed part masses (WNG-001 core 100.1 g) were counted at
+STRIP_Y0 = 0.403                            # D-278: inboard end |y| of the fixed trailing-edge strips WNG-015: SKIN_Y 0.400 (glass skin end, wing.py) + 3 mm (outer fin bulkhead at 396.5, rib flank at 395.5)
+
+
+STRIPC_Y1 = ELEV_Y0 - 0.0005                # D-279 (T-143e): half-length |y| of the centre fixed trailing-edge strip WNG-016 = ELEV_Y0 minus the elevon end clearance GAP_Y (0.0005, wing.py; asserted equal there)
+
+
+def wing_area_drawn(strips=True, span=None):
+    """D-278 (T-143b): planform area DRAWN in the CAD (m2) = span x XH (core, hinge-forward) + 2 elevons (ELEV_Y0..ELEV_Y1, XH..C)
+    + the two fixed trailing-edge strips WNG-015 (|y| STRIP_Y0..span/2, XH..C) and the centre strip WNG-016 (|y| <= STRIPC_Y1) when strips=True. The gaps |y| < ELEV_Y0 and
+    ELEV_Y1..STRIP_Y0 aft of the hinge are NOT drawn and are not counted. span defaults to B (A_SPAN)."""
+    b = B if span is None else span
+    s = b * XH + 2 * (ELEV_Y1 - ELEV_Y0) * (C - XH)
+    if strips:
+        s += 2 * max(0.0, b / 2 - STRIP_Y0) * (C - XH)
+        if b > SPAN_OLD + 1e-9:       # D-279: the centre strip WNG-016 exists with the tip strips (HAS_STRIP16 in wing.py)
+            s += 2 * STRIPC_Y1 * (C - XH)
+    return s
 
 
 

@@ -1,0 +1,27 @@
+### F2 E2 mount sweep (d, f_trans, zeta, station)  (n=72, dm +0.3 g, mass 1.922 kg, band 95.4-324.5 Hz)
+D-185 FAIL 33 of 72 cases
+  - nom/al6/pad soft (30A, E 1.142, Ec: kd [(198, 0.15, 1.55)]; nom [(201, 0.16, 1.57)]; hi [(96, 0.65, 1.13), (204, 0.17, 1.61)]
+  - nom/al6/pad nom (50A, E 2.456, zm : hi [(98, 0.66, 1.32)]
+  - nom/al6/pad stiff (70A, E 5.52, zm: hi [(98, 0.66, 1.32)]; hi [(98, 0.63, 1.24)]
+  - nom/al6/pad nom, K 0.25 GPa (zm 74: hi [(98, 0.66, 1.32)]
+  - nom/al6/rigid+rot: kd [(219, 0.06, 0.66)]; nom [(230, 0.07, 0.67)]; hi [(253, 0.08, 0.68)]
+  - nom/pet/pad soft (30A, E 1.142, Ec: kd [(191, 0.17, 1.58)]; nom [(194, 0.18, 1.6), (311, 0.12, 0.56)]; hi [(197, 0.19, 1.63), (320, 0.13, 0.61)]
+  - nom/pet/pad stiff (70A, E 5.52, zm: kd [(261, 0.19, 0.53)]; nom [(268, 0.19, 0.53)]; hi [(277, 0.2, 0.52)]
+  - nom/pet/rigid+rot: kd [(208, 0.1, 0.66)]; nom [(217, 0.11, 0.68)]; hi [(236, 0.12, 0.69), (270, 0.2, 0.55)]
+  - low/al6/pad soft (30A, E 1.142, Ec: kd [(198, 0.15, 1.54)]; nom [(200, 0.16, 1.56)]; hi [(204, 0.17, 1.6)]
+  - low/al6/rigid+rot: kd [(217, 0.07, 0.66)]; nom [(228, 0.07, 0.67)]; hi [(251, 0.08, 0.67)]
+  - low/pet/pad soft (30A, E 1.142, Ec: kd [(191, 0.17, 1.57), (320, 0.07, 0.54)]; nom [(193, 0.18, 1.59)]; hi [(197, 0.19, 1.56), (318, 0.13, 0.56)]
+  - low/pet/pad stiff (70A, E 5.52, zm: kd [(260, 0.19, 0.52)]; nom [(267, 0.2, 0.52)]
+  - low/pet/rigid+rot: kd [(205, 0.11, 0.68), (286, 0.13, 0.52)]; nom [(214, 0.11, 0.69), (290, 0.13, 0.54)]; hi [(233, 0.13, 0.69), (317, 0.13, 0.55)]
+  [mnt d80 ft30 z0.3@s+0.075] GM min pit 1.38 rll 2.16 yaw 2.16 (rll worst low/pet pad nom (50A,  hi, limiting mode 36 Hz) | FC window 2.6 / 2.9 sweep 11.1 / 18.6 | ALL PASS no
+  [mnt d80 ft40 z0.3@s+0.075] GM min pit 2.06 rll 2.52 yaw 2.16 (rll worst low/pet pad nom (50A,  hi, limiting mode 36 Hz) | FC window 3.7 / 4.0 sweep 15.4 / 25.9 | ALL PASS no
+  [mnt d60 ft40 z0.3@s+0.075] GM min pit 1.45 rll 2.23 yaw 2.16 (rll worst low/pet pad nom (50A,  hi, limiting mode 36 Hz) | FC window 3.7 / 4.0 sweep 15.4 / 25.9 | ALL PASS no
+  [mnt d100 ft30 z0.3@s+0.075] GM min pit 1.82 rll 2.41 yaw 2.16 (rll worst low/pet pad nom (50A,  hi, limiting mode 36 Hz) | FC window 2.6 / 2.9 sweep 11.1 / 18.6 | ALL PASS no
+  [mnt d100 ft40 z0.3@s+0.075] GM min pit 2.76 rll 2.68 yaw 2.16 (rll worst low/pet pad nom (50A,  hi, limiting mode 36 Hz) | FC window 3.7 / 4.0 sweep 15.4 / 25.9 | ALL PASS no
+  [mnt d80 ft30 z0.5@s+0.075] GM min pit 2.72 rll 2.19 yaw 2.16 (rll worst low/pet pad nom (50A,  hi, limiting mode 36 Hz) | FC window 4.0 / 4.5 sweep 17.9 / 30.1 | ALL PASS no
+  [mnt d80 ft30 z0.3@s+0.150] GM min pit 1.85 rll 2.16 yaw 2.13 (rll worst low/pet pad nom (50A,  hi, limiting mode 36 Hz) | FC window 3.0 / 3.5 sweep 15.2 / 26.2 | ALL PASS no
+  [mnt d80 ft40 z0.3@s+0.150] GM min pit 2.76 rll 2.56 yaw 2.13 (rll worst low/pet pad nom (50A,  hi, limiting mode 36 Hz) | FC window 4.3 / 5.0 sweep 21.2 / 36.4 | ALL PASS no
+  [mnt d60 ft40 z0.3@s+0.150] GM min pit 1.97 rll 2.23 yaw 2.13 (rll worst low/pet pad nom (50A,  hi, limiting mode 36 Hz) | FC window 4.3 / 5.0 sweep 21.2 / 36.4 | ALL PASS no
+  [mnt d100 ft30 z0.3@s+0.150] GM min pit 2.56 rll 2.41 yaw 2.13 (rll worst low/pet pad nom (50A,  hi, limiting mode 36 Hz) | FC window 3.0 / 3.5 sweep 15.2 / 26.2 | ALL PASS no
+  [mnt d100 ft40 z0.3@s+0.150] GM min pit 3.70 rll 2.68 yaw 2.13 (rll worst low/pet pad nom (50A,  hi, limiting mode 36 Hz) | FC window 4.3 / 5.0 sweep 21.2 / 36.4 | ALL PASS no
+  [mnt d80 ft30 z0.5@s+0.150] GM min pit 3.65 rll 2.19 yaw 2.13 (rll worst low/pet pad nom (50A,  hi, limiting mode 36 Hz) | FC window 4.8 / 5.7 sweep 24.6 / 42.3 | ALL PASS no

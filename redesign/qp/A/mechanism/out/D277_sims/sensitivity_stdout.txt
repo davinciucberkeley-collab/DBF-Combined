@@ -1,0 +1,1 @@
+wrote docs\audits\2026-12-05-sensitivity.md and 2026-12-05-sensitivity.json; max value diff 0 (None); 33 flips in the +-5/10 % sweep

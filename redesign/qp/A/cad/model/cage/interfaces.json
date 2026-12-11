@@ -10,64 +10,64 @@
    "mass_g": 43.3,
    "material": "Al 6061-T6 (machined)",
    "cg_xyz_m": [
-    -0.071,
+    -0.07,
     0.0,
-    -0.0007
+    -0.0008
    ],
    "make_or_buy": "make",
    "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)"
   },
   {
    "id": "CGE-002-A",
-   "name": "Arm tube A 12x10 x 0.5525 m, ONE continuous tube from motor cup to motor cup through the hub (D-202; UR + LL)",
+   "name": "Arm tube A 10x8 x 0.5525 m, ONE continuous tube from motor cup to motor cup through the hub (D-202; UR + LL)",
    "subsystem": "cage",
    "status": "MODELLED",
-   "mass_g": 30.6,
+   "mass_g": 25.0,
    "material": "CFRP tube",
    "cg_xyz_m": [
     -0.0845,
-    -0.0,
-    -0.0
-   ],
-   "make_or_buy": "make",
-   "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)"
-  },
-  {
-   "id": "CGE-002-B",
-   "name": "Arm tube B 12x10 x 0.5525 m, ONE continuous tube from motor cup to motor cup through the hub (D-202; LR + UL)",
-   "subsystem": "cage",
-   "status": "MODELLED",
-   "mass_g": 30.6,
-   "material": "CFRP tube",
-   "cg_xyz_m": [
-    -0.0715,
-    -0.0,
+    0.0,
     0.0
    ],
    "make_or_buy": "make",
    "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)"
   },
   {
-   "id": "CGE-003-UR",
-   "name": "Motor cup (UR; QP-4 FIXES 5 -> 4 g, EST, +0.3 g lead collar and hole D-198)",
+   "id": "CGE-002-B",
+   "name": "Arm tube B 10x8 x 0.5525 m, ONE continuous tube from motor cup to motor cup through the hub (D-202; LR + UL)",
    "subsystem": "cage",
    "status": "MODELLED",
-   "mass_g": 8.96,
+   "mass_g": 25.0,
+   "material": "CFRP tube",
+   "cg_xyz_m": [
+    -0.0715,
+    0.0,
+    -0.0
+   ],
+   "make_or_buy": "make",
+   "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)"
+  },
+  {
+   "id": "CGE-003-UR",
+   "name": "Motor cup (UR; printed SOLID, 100 % infill PETG, 14.96 g from the CAD volume, T-135 N-M2; the mass roll-up reads printed_mass.json, not this placeholder)",
+   "subsystem": "cage",
+   "status": "MODELLED",
+   "mass_g": 14.96,
    "material": "PETG (printed)",
    "cg_xyz_m": [
-    -0.0906,
-    0.2277,
-    0.1581
+    -0.0901,
+    0.2257,
+    0.1565
    ],
    "make_or_buy": "make",
    "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)"
   },
   {
    "id": "CGE-009-UR",
-   "name": "Doubler 14x12 x 36 mm (UR), carbon tube sleeve bonded over the arm tube at s 11..47 mm 15 mm past the sleeve end, outer 5 mm tapered (D-202, D-222 P1); mass = revolved volume x 1.6 g/cm3 (STRUCTURES CF basis)",
+   "name": "Doubler 12x10 x 36 mm (UR), carbon tube sleeve (R08 offcut, T-115) bonded over the arm tube at s 11..47 mm 15 mm past the sleeve end, outer 5 mm tapered (D-202, D-222 P1); mass = revolved volume x 1.6 g/cm3 (STRUCTURES CF basis)",
    "subsystem": "cage",
    "status": "MODELLED",
-   "mass_g": 2.01,
+   "mass_g": 1.71,
    "material": "CFRP tube",
    "cg_xyz_m": [
     -0.0845,
@@ -79,10 +79,10 @@
   },
   {
    "id": "CGE-010-UR",
-   "name": "Pin 3 mm carbon rod x 15 mm (UR) through the arm tube and its sleeve at s +8 mm (D-202)",
+   "name": "Pin 3 mm carbon rod x 13 mm (UR) through the arm tube and its sleeve at s +8 mm (D-202)",
    "subsystem": "cage",
    "status": "MODELLED",
-   "mass_g": 0.17,
+   "mass_g": 0.15,
    "material": "CFRP rod",
    "cg_xyz_m": [
     -0.085,
@@ -94,25 +94,25 @@
   },
   {
    "id": "CGE-003-UL",
-   "name": "Motor cup (UL; QP-4 FIXES 5 -> 4 g, EST, +0.3 g lead collar and hole D-198)",
+   "name": "Motor cup (UL; printed SOLID, 100 % infill PETG, 14.96 g from the CAD volume, T-135 N-M2; the mass roll-up reads printed_mass.json, not this placeholder)",
    "subsystem": "cage",
    "status": "MODELLED",
-   "mass_g": 8.96,
+   "mass_g": 14.96,
    "material": "PETG (printed)",
    "cg_xyz_m": [
-    -0.0776,
-    -0.2298,
-    0.155
+    -0.0771,
+    -0.2276,
+    0.1537
    ],
    "make_or_buy": "make",
    "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)"
   },
   {
    "id": "CGE-009-UL",
-   "name": "Doubler 14x12 x 36 mm (UL), carbon tube sleeve bonded over the arm tube at s 11..47 mm 15 mm past the sleeve end, outer 5 mm tapered (D-202, D-222 P1); mass = revolved volume x 1.6 g/cm3 (STRUCTURES CF basis)",
+   "name": "Doubler 12x10 x 36 mm (UL), carbon tube sleeve (R08 offcut, T-115) bonded over the arm tube at s 11..47 mm 15 mm past the sleeve end, outer 5 mm tapered (D-202, D-222 P1); mass = revolved volume x 1.6 g/cm3 (STRUCTURES CF basis)",
    "subsystem": "cage",
    "status": "MODELLED",
-   "mass_g": 2.01,
+   "mass_g": 1.71,
    "material": "CFRP tube",
    "cg_xyz_m": [
     -0.0715,
@@ -124,10 +124,10 @@
   },
   {
    "id": "CGE-010-UL",
-   "name": "Pin 3 mm carbon rod x 15 mm (UL) through the arm tube and its sleeve at s -8 mm (D-202)",
+   "name": "Pin 3 mm carbon rod x 13 mm (UL) through the arm tube and its sleeve at s -8 mm (D-202)",
    "subsystem": "cage",
    "status": "MODELLED",
-   "mass_g": 0.16,
+   "mass_g": 0.14,
    "material": "CFRP rod",
    "cg_xyz_m": [
     -0.0718,
@@ -139,25 +139,25 @@
   },
   {
    "id": "CGE-003-LR",
-   "name": "Motor cup (LR; QP-4 FIXES 5 -> 4 g, EST, +0.3 g lead collar and hole D-198)",
+   "name": "Motor cup (LR; printed SOLID, 100 % infill PETG, 14.96 g from the CAD volume, T-135 N-M2; the mass roll-up reads printed_mass.json, not this placeholder)",
    "subsystem": "cage",
    "status": "MODELLED",
-   "mass_g": 8.96,
+   "mass_g": 14.96,
    "material": "PETG (printed)",
    "cg_xyz_m": [
-    -0.0776,
-    0.2298,
-    -0.155
+    -0.0771,
+    0.2276,
+    -0.1537
    ],
    "make_or_buy": "make",
    "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)"
   },
   {
    "id": "CGE-009-LR",
-   "name": "Doubler 14x12 x 36 mm (LR), carbon tube sleeve bonded over the arm tube at s 11..47 mm 15 mm past the sleeve end, outer 5 mm tapered (D-202, D-222 P1); mass = revolved volume x 1.6 g/cm3 (STRUCTURES CF basis)",
+   "name": "Doubler 12x10 x 36 mm (LR), carbon tube sleeve (R08 offcut, T-115) bonded over the arm tube at s 11..47 mm 15 mm past the sleeve end, outer 5 mm tapered (D-202, D-222 P1); mass = revolved volume x 1.6 g/cm3 (STRUCTURES CF basis)",
    "subsystem": "cage",
    "status": "MODELLED",
-   "mass_g": 2.01,
+   "mass_g": 1.71,
    "material": "CFRP tube",
    "cg_xyz_m": [
     -0.0715,
@@ -169,10 +169,10 @@
   },
   {
    "id": "CGE-010-LR",
-   "name": "Pin 3 mm carbon rod x 15 mm (LR) through the arm tube and its sleeve at s +8 mm (D-202)",
+   "name": "Pin 3 mm carbon rod x 13 mm (LR) through the arm tube and its sleeve at s +8 mm (D-202)",
    "subsystem": "cage",
    "status": "MODELLED",
-   "mass_g": 0.16,
+   "mass_g": 0.14,
    "material": "CFRP rod",
    "cg_xyz_m": [
     -0.0718,
@@ -184,25 +184,25 @@
   },
   {
    "id": "CGE-003-LL",
-   "name": "Motor cup (LL; QP-4 FIXES 5 -> 4 g, EST, +0.3 g lead collar and hole D-198)",
+   "name": "Motor cup (LL; printed SOLID, 100 % infill PETG, 14.96 g from the CAD volume, T-135 N-M2; the mass roll-up reads printed_mass.json, not this placeholder)",
    "subsystem": "cage",
    "status": "MODELLED",
-   "mass_g": 8.96,
+   "mass_g": 14.96,
    "material": "PETG (printed)",
    "cg_xyz_m": [
-    -0.0906,
-    -0.2277,
-    -0.1581
+    -0.0901,
+    -0.2257,
+    -0.1565
    ],
    "make_or_buy": "make",
    "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)"
   },
   {
    "id": "CGE-009-LL",
-   "name": "Doubler 14x12 x 36 mm (LL), carbon tube sleeve bonded over the arm tube at s 11..47 mm 15 mm past the sleeve end, outer 5 mm tapered (D-202, D-222 P1); mass = revolved volume x 1.6 g/cm3 (STRUCTURES CF basis)",
+   "name": "Doubler 12x10 x 36 mm (LL), carbon tube sleeve (R08 offcut, T-115) bonded over the arm tube at s 11..47 mm 15 mm past the sleeve end, outer 5 mm tapered (D-202, D-222 P1); mass = revolved volume x 1.6 g/cm3 (STRUCTURES CF basis)",
    "subsystem": "cage",
    "status": "MODELLED",
-   "mass_g": 2.01,
+   "mass_g": 1.71,
    "material": "CFRP tube",
    "cg_xyz_m": [
     -0.0845,
@@ -214,10 +214,10 @@
   },
   {
    "id": "CGE-010-LL",
-   "name": "Pin 3 mm carbon rod x 15 mm (LL) through the arm tube and its sleeve at s -8 mm (D-202)",
+   "name": "Pin 3 mm carbon rod x 13 mm (LL) through the arm tube and its sleeve at s -8 mm (D-202)",
    "subsystem": "cage",
    "status": "MODELLED",
-   "mass_g": 0.17,
+   "mass_g": 0.15,
    "material": "CFRP rod",
    "cg_xyz_m": [
     -0.085,
@@ -229,13 +229,13 @@
   },
   {
    "id": "CGE-010-C",
-   "name": "Crossing pin 3 mm carbon rod x 39 mm through both arm tubes and the hub block (D-202)",
+   "name": "Crossing pin 3 mm carbon rod x 38 mm through both arm tubes and the hub block (D-202)",
    "subsystem": "cage",
    "status": "MODELLED",
-   "mass_g": 0.44,
+   "mass_g": 0.42,
    "material": "CFRP rod",
    "cg_xyz_m": [
-    -0.0733,
+    -0.0728,
     0.0,
     0.0
    ],
@@ -340,9 +340,9 @@
    "mass_g": 13.3,
    "material": "PETG (printed)",
    "cg_xyz_m": [
-    -0.0287,
-    -0.0,
-    0.0117
+    -0.0202,
+    0.0,
+    0.0115
    ],
    "make_or_buy": "make",
    "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)"

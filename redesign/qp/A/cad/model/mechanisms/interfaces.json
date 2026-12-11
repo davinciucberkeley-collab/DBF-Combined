@@ -27,7 +27,7 @@
    "material": "nylon",
    "cg_xyz_m": [
     0.1405,
-    0.1974,
+    0.1975,
     0.0077
    ],
    "make_or_buy": "buy",
@@ -35,22 +35,22 @@
   },
   {
    "id": "MEC-003-R",
-   "name": "Pushrod 1.2 mm with Z-bend and clevis (R)",
+   "name": "Pushrod DuBro 2-56 rod 1.83 mm with Z-bend and spring-steel Kwik-Link clevis (R, D-269; link 1 g per DuBro #109 page, rod 45 mm x 1.83 mm steel 0.94 g, CALC; link dimensions not published: clevis drawn EST)",
    "subsystem": "mechanisms",
    "status": "MODELLED",
-   "mass_g": 0.97,
+   "mass_g": 1.94,
    "material": "steel",
    "cg_xyz_m": [
-    0.1688,
+    0.1639,
     0.1915,
-    0.0094
+    0.0097
    ],
    "make_or_buy": "buy",
    "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)"
   },
   {
    "id": "MEC-005-R",
-   "name": "Clevis pin 1.0 x 4.4 mm (R); mass CALC steel, carried inside the 1.0 g rod before D-194",
+   "name": "Clevis pin of the Kwik-Link, drawn 1.0 x 4.4 mm EST (R; D-269: DuBro publishes no pin diameter, caliper on arrival); mass CALC steel",
    "subsystem": "mechanisms",
    "status": "MODELLED",
    "mass_g": 0.03,
@@ -58,22 +58,37 @@
    "cg_xyz_m": [
     0.1837,
     0.1915,
-    0.0095
+    0.0098
    ],
    "make_or_buy": "buy",
    "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)"
   },
   {
    "id": "MEC-004-R",
-   "name": "Control horn (R), printed PETG 2 mm flat profile: blade with the 1.1 mm reamed hole over the hinge line + rib through a slot in the elevon, 2.5-55 mm aft of the hinge (D-212 rev 3; mass CALC from the drawn volume)",
+   "name": "Control horn core (R), printed PETG: head and blade 1.0 mm thick (between the two CF cheeks MEC-009) + 2.0 mm rib through a slot in the elevon, 2.5-55 mm aft of the hinge; hole #58 drilled 1.067 mm through core and cheeks (D-271 T-114; was a 2 mm all-PETG profile, hole reamed 1.1 mm, D-212 rev 3; mass CALC from the drawn volume)",
    "subsystem": "mechanisms",
    "status": "MODELLED",
-   "mass_g": 0.95,
+   "mass_g": 0.73,
    "material": "PETG (printed)",
    "cg_xyz_m": [
-    0.1985,
+    0.2004,
     0.1915,
-    -0.0005
+    -0.0019
+   ],
+   "make_or_buy": "make",
+   "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)"
+  },
+  {
+   "id": "MEC-009-R",
+   "name": "Horn CF cheeks x2 (R, D-271 T-114): two 0.5 mm CF plates (BOM T2 sheet, waterjet or saw cut), one on each face of the horn head and blade down to the skin line, bonded with epoxy (T4); the bearing and shear-out of the clevis pin hole are carried by the CF, the PETG core is ignored; hole #58 drilled 1.067 mm through the stack; mass CALC from the drawn outline x 1.6 g/cm3",
+   "subsystem": "mechanisms",
+   "status": "MODELLED",
+   "mass_g": 0.29,
+   "material": "CF fabric laminate (cut sheet)",
+   "cg_xyz_m": [
+    0.192,
+    0.1915,
+    0.0044
    ],
    "make_or_buy": "make",
    "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)"
@@ -87,8 +102,8 @@
    "material": "PETG (printed)",
    "cg_xyz_m": [
     0.1405,
-    0.1964,
-    0.0101
+    0.1966,
+    0.0104
    ],
    "make_or_buy": "make",
    "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)"
@@ -103,7 +118,7 @@
    "cg_xyz_m": [
     0.1405,
     0.2,
-    0.009
+    0.0096
    ],
    "make_or_buy": "buy",
    "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)"
@@ -133,7 +148,7 @@
    "material": "nylon",
    "cg_xyz_m": [
     0.1405,
-    -0.1974,
+    -0.1975,
     0.0077
    ],
    "make_or_buy": "buy",
@@ -141,22 +156,22 @@
   },
   {
    "id": "MEC-003-L",
-   "name": "Pushrod 1.2 mm with Z-bend and clevis (L)",
+   "name": "Pushrod DuBro 2-56 rod 1.83 mm with Z-bend and spring-steel Kwik-Link clevis (L, D-269; link 1 g per DuBro #109 page, rod 45 mm x 1.83 mm steel 0.94 g, CALC; link dimensions not published: clevis drawn EST)",
    "subsystem": "mechanisms",
    "status": "MODELLED",
-   "mass_g": 0.97,
+   "mass_g": 1.94,
    "material": "steel",
    "cg_xyz_m": [
-    0.1688,
+    0.1639,
     -0.1915,
-    0.0094
+    0.0097
    ],
    "make_or_buy": "buy",
    "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)"
   },
   {
    "id": "MEC-005-L",
-   "name": "Clevis pin 1.0 x 4.4 mm (L); mass CALC steel, carried inside the 1.0 g rod before D-194",
+   "name": "Clevis pin of the Kwik-Link, drawn 1.0 x 4.4 mm EST (L; D-269: DuBro publishes no pin diameter, caliper on arrival); mass CALC steel",
    "subsystem": "mechanisms",
    "status": "MODELLED",
    "mass_g": 0.03,
@@ -164,22 +179,37 @@
    "cg_xyz_m": [
     0.1837,
     -0.1915,
-    0.0095
+    0.0098
    ],
    "make_or_buy": "buy",
    "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)"
   },
   {
    "id": "MEC-004-L",
-   "name": "Control horn (L), printed PETG 2 mm flat profile: blade with the 1.1 mm reamed hole over the hinge line + rib through a slot in the elevon, 2.5-55 mm aft of the hinge (D-212 rev 3; mass CALC from the drawn volume)",
+   "name": "Control horn core (L), printed PETG: head and blade 1.0 mm thick (between the two CF cheeks MEC-009) + 2.0 mm rib through a slot in the elevon, 2.5-55 mm aft of the hinge; hole #58 drilled 1.067 mm through core and cheeks (D-271 T-114; was a 2 mm all-PETG profile, hole reamed 1.1 mm, D-212 rev 3; mass CALC from the drawn volume)",
    "subsystem": "mechanisms",
    "status": "MODELLED",
-   "mass_g": 0.95,
+   "mass_g": 0.73,
    "material": "PETG (printed)",
    "cg_xyz_m": [
-    0.1985,
+    0.2004,
     -0.1915,
-    -0.0005
+    -0.0019
+   ],
+   "make_or_buy": "make",
+   "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)"
+  },
+  {
+   "id": "MEC-009-L",
+   "name": "Horn CF cheeks x2 (L, D-271 T-114): two 0.5 mm CF plates (BOM T2 sheet, waterjet or saw cut), one on each face of the horn head and blade down to the skin line, bonded with epoxy (T4); the bearing and shear-out of the clevis pin hole are carried by the CF, the PETG core is ignored; hole #58 drilled 1.067 mm through the stack; mass CALC from the drawn outline x 1.6 g/cm3",
+   "subsystem": "mechanisms",
+   "status": "MODELLED",
+   "mass_g": 0.29,
+   "material": "CF fabric laminate (cut sheet)",
+   "cg_xyz_m": [
+    0.192,
+    -0.1915,
+    0.0044
    ],
    "make_or_buy": "make",
    "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)"
@@ -193,8 +223,8 @@
    "material": "PETG (printed)",
    "cg_xyz_m": [
     0.1405,
-    -0.1964,
-    0.0101
+    -0.1966,
+    0.0104
    ],
    "make_or_buy": "make",
    "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)"
@@ -209,7 +239,7 @@
    "cg_xyz_m": [
     0.1405,
     -0.2,
-    0.009
+    0.0096
    ],
    "make_or_buy": "buy",
    "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)"
@@ -279,6 +309,14 @@
   },
   {
    "id": "E-MEC-05",
+   "part_a": "MEC-009-R",
+   "part_b": "MEC-004-R",
+   "via": "CT-EPOXY",
+   "owner": "mechanisms",
+   "notes": "two 0.5 mm CF cheeks bonded with epoxy on both faces of the horn head and blade (D-271, T-114); drilled together with the core"
+  },
+  {
+   "id": "E-MEC-06",
    "part_a": "MEC-004-R",
    "part_b": "WNG-006-R",
    "via": "CT-EPOXY",
@@ -286,7 +324,7 @@
    "notes": "horn rib bonded in its slot through the elevon (D-212 rev 3); slot taped over top and bottom"
   },
   {
-   "id": "E-MEC-06",
+   "id": "E-MEC-07",
    "part_a": "MEC-008-R",
    "part_b": "MEC-002-R",
    "via": "CT-HW-SEATED",
@@ -320,7 +358,7 @@
     "fastener": "1.0 mm clevis pin",
     "count": 1,
     "grade": "A2-70",
-    "hole": "horn hole 1.1 mm reamed",
+    "hole": "horn hole #58 drilled 1.067 mm through the CF cheeks and the core (D-271)",
     "insert": "none",
     "engagement_mm": 2.0,
     "min_engagement_mm": 2.0,
@@ -396,7 +434,7 @@
    }
   },
   {
-   "id": "E-MEC-07",
+   "id": "E-MEC-08",
    "part_a": "MEC-001-L",
    "part_b": "WNG-001",
    "via": "CT-EPOXY",
@@ -404,7 +442,7 @@
    "notes": "servo in its pocket"
   },
   {
-   "id": "E-MEC-08",
+   "id": "E-MEC-09",
    "part_a": "MEC-002-L",
    "part_b": "MEC-001-L",
    "via": "CT-SERVO-SPLINE",
@@ -427,7 +465,7 @@
    }
   },
   {
-   "id": "E-MEC-09",
+   "id": "E-MEC-10",
    "part_a": "MEC-003-L",
    "part_b": "MEC-002-L",
    "via": "CT-CLEVIS",
@@ -442,7 +480,7 @@
    }
   },
   {
-   "id": "E-MEC-10",
+   "id": "E-MEC-11",
    "part_a": "MEC-003-L",
    "part_b": "MEC-004-L",
    "via": "CT-CLEVIS",
@@ -457,7 +495,15 @@
    }
   },
   {
-   "id": "E-MEC-11",
+   "id": "E-MEC-12",
+   "part_a": "MEC-009-L",
+   "part_b": "MEC-004-L",
+   "via": "CT-EPOXY",
+   "owner": "mechanisms",
+   "notes": "two 0.5 mm CF cheeks bonded with epoxy on both faces of the horn head and blade (D-271, T-114); drilled together with the core"
+  },
+  {
+   "id": "E-MEC-13",
    "part_a": "MEC-004-L",
    "part_b": "WNG-006-L",
    "via": "CT-EPOXY",
@@ -465,7 +511,7 @@
    "notes": "horn rib bonded in its slot through the elevon (D-212 rev 3); slot taped over top and bottom"
   },
   {
-   "id": "E-MEC-12",
+   "id": "E-MEC-14",
    "part_a": "MEC-008-L",
    "part_b": "MEC-002-L",
    "via": "CT-HW-SEATED",
@@ -499,7 +545,7 @@
     "fastener": "1.0 mm clevis pin",
     "count": 1,
     "grade": "A2-70",
-    "hole": "horn hole 1.1 mm reamed",
+    "hole": "horn hole #58 drilled 1.067 mm through the CF cheeks and the core (D-271)",
     "insert": "none",
     "engagement_mm": 2.0,
     "min_engagement_mm": 2.0,

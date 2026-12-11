@@ -33,12 +33,15 @@ t98 = json.load(open(t98p, encoding='utf-8')) if os.path.exists(t98p) else None
 # plots
 dst = os.path.join(HERE, 'assets', 'sims'); os.makedirs(dst, exist_ok=True)
 plots = []
-for sub in ('T097_plots', 'T098_plots'):
+for sub in ('T109_plots', 'T097_plots', 'T098_plots'):      # T109_plots: the current landing basis (D-267, X1)
     d = os.path.join(OUT, sub)
     if os.path.isdir(d):
         for f in sorted(os.listdir(d)):
             if f.lower().endswith(('.png', '.svg')):
-                shutil.copyfile(os.path.join(d, f), os.path.join(dst, f)); plots.append((sub, f))
+                shutil.copyfile(os.path.join(d, f), os.path.join(dst, f))
+                if f.lower().endswith(('-dark.png', '-light.png')):
+                    if f.lower().endswith('-dark.png'): plots.append((sub, f[:-9] + '.png'))      # X1: themed pair, listed once by its base name
+                elif not os.path.exists(os.path.join(d, f[:-4] + '-dark.png')): plots.append((sub, f))   # old single PNG, only when no themed pair exists
 
 LIM = dict(stroke_mm=('<=', 20.0), n_g=('<=', 12.0), tilt_deg=('<=', 3.0), rib_rf=('>=', 1.0))
 def ok(k, v):
@@ -85,6 +88,15 @@ sitl = ''.join([
 ])
 
 def fig(sub, f, alt, cap):
+    """Figure card: border, caption under it. Themed pair (X1): <picture> follows the system theme, and site.js swaps
+    the <img> src when the site's own theme toggle (data-theme on <html>) changes. Falls back to the single PNG."""
+    base = f[:-4]
+    srcpath = '<span class="ds-source">' + e('qp/A/mechanism/out/%s/%s' % (sub, base)) + '-dark|light.png</span>'
+    if os.path.exists(os.path.join(dst, base + '-dark.png')) and os.path.exists(os.path.join(dst, base + '-light.png')):
+        img = ('<picture><source srcset="assets/sims/%s-dark.png" media="(prefers-color-scheme: dark)">'
+               '<img class="themed-plot" src="assets/sims/%s-light.png" data-dark="assets/sims/%s-dark.png" data-light="assets/sims/%s-light.png" '
+               'style="background:transparent" alt="%s" loading="lazy"></picture>') % (base, base, base, base, e(alt))
+        return '<figure class="fea-fig">%s<figcaption>%s %s</figcaption></figure>' % (img, cap, srcpath)
     return '<figure class="fea-fig"><img src="assets/sims/%s" alt="%s" loading="lazy"><figcaption>%s %s</figcaption></figure>' % (
         f, e(alt), cap, '<span class="ds-source">' + e('qp/A/mechanism/out/%s/%s' % (sub, f)) + '</span>')
 
@@ -159,7 +171,9 @@ else:
                'on the current 25 &times; 23 fin-rib tube to pick a landing-pad setting that passes every case. The rib strength ratios above were '
                'computed on the older 14 &times; 12 rib tube that the landing script still assumed; the CAD has used 25 &times; 23 since D-226.</p>')
 
-landplots = ''.join(fig(s, f, 'Landing simulation time history, %s' % f, '<b>Landing, soft foam (30 N).</b> Contact force on each foot over the first 0.6 s. Top: the hard level landing (passes). Bottom: the hard narrow lean with drift, where one foot hits the stop at about 170 N (fails).') for s, f in plots if f.startswith('landing'))
+LAND_CUR = '<b>Landing, D-267 basis (record; current: 20.52 of 22 mm usable at 1.9788 kg, D286_sims): 1.918 kg, flying CG 26.87 mm, foam plateau 37.5 N, zeta 0.02.</b> Contact force on each foot over the first 0.6 s. Top: hard level landing, stroke 9.8 mm. Bottom: hard narrow lean with drift, stroke 19.8 mm against the 20 mm limit: both pass (all eight foam corners: T109_data/land_t109.txt).'
+landplots = ''.join(fig(s, f, 'Landing simulation time history, %s' % f, LAND_CUR) for s, f in plots if f.startswith('landing_d267'))
+landplots += ''.join(fig(s, f, 'Landing simulation time history, %s' % f, '<b>Record (T-097): soft foam (30 N), 1.881 kg, before D-262.</b> Contact force on each foot over the first 0.6 s. Top: the hard level landing (passes). Bottom: the hard narrow lean with drift, where one foot hits the stop at about 170 N (fails).') for s, f in plots if f.startswith('landing_30N'))
 sitlplots = ''.join(fig(s, f, 'SITL transition time history, %s' % f, '<b>Transition flight, without Lua.</b> Altitude, airspeed, pitch and mean elevon over the first 60 s: pitch-over, cruise, then back-transition to hover. Red dashed lines: 0.60 &times; 15&deg;. The pitch-use line is judged from the start of the transition to the end of cruise (about 26 s); the flat &minus;13&deg; stretch after that is the back-transition, which has no elevon line.') for s, f in plots if f.startswith('sitl'))
 
 landsum = ('<b>Landing passes only inside a narrow foam window</b> (crush force 37.5&ndash;39 N per pad and damping 0.02&ndash;0.05; T-098, below), which the foam bench test decides; a longer-pad fallback widens it. The first rerun (30 N and 45 N foam) failed %d and %d of 10 cases.' % (10 - n30, 10 - n45)) if t98 else ('<b>Landing does not yet pass:</b> on the soft foam (30 N per pad) %d of 10 touchdown cases pass, and on the stiff foam (45 N) %d of 10.' % (n30, n45))
@@ -170,7 +184,7 @@ view = '''%s (generated by redesign/site/make_sims_view.py from qp/A/mechanism/o
   <header>
     <h1 class="sh-t">Simulations</h1>
     <p class="sh-meta">Physics simulations &middot; AR-014 / AR-015 &middot; T-097 &middot; %s</p>
-    <p class="summary"><b>Latest (D-267, 2026-12-01): all simulations pass at the re-based neutral point (47 mm EST, D-265).</b></p><ul class="pts"><li>Elevon pitch use in transition <b>0.58</b> against 0.60, and the cruise gust case stays off the stop, after the pack travel and pitch-setting changes of T-109; see <a class="ds-link" href="#sims-np">Neutral-point check</a>.</li><li>Hover wind, landing and directional stability re-run at the new CG 26.87 mm: <b>all pass</b>.</li><li>%s</li><li>The aircraft never tips over (static tip-over angle %.2f&deg;, needs 30.5&deg;).</li><li>These are calculations, not tests: the foam and pad friction are estimates until the bench tests.</li></ul><details class="hist"><summary>History</summary><ul class="pts"><li>Round before it (AM-077, 2026-11-30, D-264): every simulation re-run at 1.918 kg (estimate), NP 38.2 mm, flying CG 24.16 mm; all passed at that NP (elevon pitch use 0.43 against 0.60, landing stroke 17.53 mm against 20 mm): see <a class="ds-link" href="#sims-am077">the AM-077 section</a>.</li><li>The T-097 runs below are the earlier record (1.881 kg, CG 22.05 mm): transition flight passed every line except elevon pitch use (0.651 of &plusmn;15&deg; against 0.60), fixed by D-255 (<a class="ds-link" href="#sims-t101">Elevon fix and later checks</a>).</li></ul></details>
+    <p class="summary"><b>Latest round: D-286 (2026-12-09), 1.9788 kg EST, flying CG 27.53 mm, NP 45.9 mm EST: no claim fails. Landing stroke 20.52 against 22 mm usable (CL-A-LANDING-STROKE; 20.35 at D-279) and 1.3 Vs 17.95 against 18 m/s (CL-A-STALL-PRED, a calculation, not a sim). Transition elevon pitch use 0.50 of 0.60, elevon peak 18.8 against 20 deg, hover wind lean 28.5 deg, roll 61.8 deg/s and 1.47 s, and directional stability (Cn_beta 0.188) pass (numbers: qp/A/mechanism/out/D286_sims/REPORT.md).</b></p><p class="use"><b>The 3-D replays and plots below are still the D-272 round (1.934 kg, CG 27.76 mm): the D-275 round exported no replay tracks, so none are shown under a D-275 label.</b> The SITL runner loads INS_HNTCH_* since D281_sims; the SITL plant has no structural vibration, so vibration rejection is covered by the gain-margin model and bench test TP-10b 7b.</p><ul class="pts"><li>Design state of what is shown below: each replay, table and plot carries its own label (D-272 current; D-267 and earlier are records). Landing and the tables were not re-run for D-274. The hover and transition cases were re-run with the D-274 A.param: worst elevon pitch use 0.55 against 0.60 (mechanism/out/T133_sitl.md).</li><li>At D-267 (1.918 kg, CG 26.87 mm) elevon pitch use in transition was <b>0.58</b> against 0.60, and the cruise gust case stayed off the stop, after the pack travel and pitch-setting changes of T-109; see <a class="ds-link" href="#sims-np">Neutral-point check</a>.</li><li>Hover wind, landing and directional stability re-run at CG 26.87 mm (D-267): <b>all pass</b>.</li><li>%s</li><li>The aircraft never tips over (static tip-over angle %.2f&deg;, needs 30.5&deg;).</li><li>These are calculations, not tests: the foam and pad friction are estimates until the bench tests.</li></ul><details class="hist"><summary>History</summary><ul class="pts"><li>Round before it (AM-077, 2026-11-30, D-264): every simulation re-run at 1.918 kg (estimate), NP 38.2 mm, flying CG 24.16 mm; all passed at that NP (elevon pitch use 0.43 against 0.60, landing stroke 17.53 mm against 20 mm): see <a class="ds-link" href="#sims-am077">the AM-077 section</a>.</li><li>The T-097 runs below are the earlier record (1.881 kg, CG 22.05 mm): transition flight passed every line except elevon pitch use (0.651 of &plusmn;15&deg; against 0.60), fixed by D-255 (<a class="ds-link" href="#sims-t101">Elevon fix and later checks</a>).</li></ul></details>
     <p class="use">Two models: a landing model and the real autopilot software. <span class="ds-badge" data-status="MODELLED">MODELLED</span></p><ul class="pts"><li>Landing: a 6-degree-of-freedom rigid-body model with four crushable foam feet and pad friction 0.40 (<code class="ds-inline">landing_a.py</code>).</li><li>Flight: ArduPlane 4.7.3 SITL, the real autopilot firmware and the project parameter file, flying a model of the aircraft (<code class="ds-inline">a_plant.py</code>).</li><li>No pass line was changed for these runs.</li></ul>
   </header>
 %s
@@ -191,8 +205,29 @@ view = '''%s (generated by redesign/site/make_sims_view.py from qp/A/mechanism/o
 
   %s
 
+  <h3 class="ds-h2" id="sims-cg-now">Centre of gravity and neutral point, current (D-280, D-286)</h3>
+  <p class="use">On the drawn 0.95 m wing the CG band is 19 to 30.35 mm aft of the leading edge, the hard aft limit is 30.75 mm and the flying CG is 27.53 mm with the pack at its 29 mm aft stop (params-A.json; CL-A-CG-TRIM-AFT). The neutral point is 45.9 mm (estimate, band 45.2 to 49.7 mm, D-280; it was 47 mm), which gives a static margin of 7.5 %% of chord as flown. Not measured: TP-11 measures it in flight.</p>
+  <svg viewBox="0 0 640 130" role="img" aria-label="Current centre of gravity band and neutral-point estimate, mm aft of the wing leading edge" style="width:100%%;max-width:640px;height:auto;display:block;margin:var(--space-3) 0" font-size="11" fill="var(--fg-2)">
+    <line x1="20" y1="70" x2="620" y2="70" stroke="var(--line-2)" stroke-width="1.5"/>
+    <rect x="80.0" y="58" width="170.0" height="24" fill="var(--accent)" opacity="0.25"/>
+    <text x="165.0" y="30" text-anchor="middle" fill="var(--fg)">CG band 19 to 30.35</text>
+    <line x1="165.0" y1="34" x2="165.0" y2="56" stroke="var(--fg-3)"/>
+    <line x1="256.0" y1="50" x2="256.0" y2="92" stroke="var(--st-fail)" stroke-dasharray="4 3" stroke-width="1.5"/>
+    <text x="262.0" y="108" fill="var(--st-fail)">hard limit 30.75</text>
+    <line x1="207.8" y1="52" x2="207.8" y2="88" stroke="var(--st-checked)" stroke-width="2.5"/>
+    <text x="201.8" y="108" text-anchor="end" fill="var(--st-checked)">flying CG 27.53</text>
+    <text x="505.5" y="14" text-anchor="middle" fill="var(--fg-3)">neutral-point estimate</text>
+    <g stroke="var(--fg-3)" stroke-width="1.5"><line x1="472.5" y1="56" x2="472.5" y2="84"/><line x1="539.9" y1="56" x2="539.9" y2="84"/></g>
+    <line x1="483.0" y1="52" x2="483.0" y2="88" stroke="var(--accent)" stroke-width="3"/>
+    <text x="468.5" y="100" text-anchor="end">45.2</text>
+    <text x="483.0" y="38" text-anchor="middle" fill="var(--fg)" font-weight="600">45.9 (EST)</text>
+    <text x="539.9" y="48" text-anchor="middle">49.7</text>
+    <text x="620" y="124" text-anchor="end" fill="var(--fg-3)">mm aft of the wing leading edge</text>
+  </svg>
+
   <h3 class="ds-h2" id="sims-np">Neutral-point check (D-265, D-267, 2026-12-01)</h3>
   <p class="use">The model neutral point (NP) of 38.2 mm came from an uncited rule for the four propellers.</p><ul class="pts"><li>Two cited sources (Ribner, NACA Report 819; Leng et al., AIAA 2019-1331 wind-tunnel data) put the propeller term 3-8 times lower.</li><li>So the NP is about <b>46-51 mm</b> (47 mm used, estimate).</li><li>A more stable aircraft needs more elevon to pitch over.</li><li>Same cases as AM-077, 1.918 kg; only the NP (and, where shown, the CG) changed (table below).</li></ul>
+  <p class="use">Figure and table as of 2026-12-01 (record): the band, limit, flying CG and NP shown here were replaced by the current values above.</p>
   <svg viewBox="0 0 640 130" role="img" aria-label="Centre of gravity band and neutral-point estimates, mm aft of the wing leading edge" style="width:100%%;max-width:640px;height:auto;display:block;margin:var(--space-3) 0" font-size="11" fill="var(--fg-2)">
     <line x1="20" y1="70" x2="620" y2="70" stroke="var(--line-2)" stroke-width="1.5"/>
     <rect x="80" y="58" width="185" height="24" fill="var(--accent)" opacity="0.25"/>
@@ -200,8 +235,8 @@ view = '''%s (generated by redesign/site/make_sims_view.py from qp/A/mechanism/o
     <line x1="172" y1="34" x2="172" y2="56" stroke="var(--fg-3)"/>
     <line x1="271" y1="50" x2="271" y2="92" stroke="var(--st-fail)" stroke-dasharray="4 3" stroke-width="1.5"/>
     <text x="276" y="108" fill="var(--st-fail)">hard limit 31.75</text>
-    <line x1="198" y1="52" x2="198" y2="88" stroke="var(--st-pass)" stroke-width="2.5"/>
-    <text x="198" y="108" text-anchor="middle" fill="var(--st-pass)">flying CG 26.87</text>
+    <line x1="198" y1="52" x2="198" y2="88" stroke="var(--st-checked)" stroke-width="2.5"/>
+    <text x="198" y="108" text-anchor="middle" fill="var(--st-checked)">flying CG 26.87</text>
     <text x="500" y="14" text-anchor="middle" fill="var(--fg-3)">neutral-point estimates</text>
     <g stroke="var(--fg-3)" stroke-width="1.5"><line x1="368" y1="56" x2="368" y2="84"/><line x1="455" y1="56" x2="455" y2="84"/><line x1="562" y1="56" x2="562" y2="84"/></g>
     <line x1="500" y1="52" x2="500" y2="88" stroke="var(--accent)" stroke-width="3"/>

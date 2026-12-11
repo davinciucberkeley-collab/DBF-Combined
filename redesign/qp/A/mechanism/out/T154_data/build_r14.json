@@ -1,0 +1,1 @@
+{"armA": "const armA = importPart(external(\"e1f33203-54cf-5df4-b8ab-6dff552a6c66\"));\narmA.place({ at: [-84.5, 0, 0], rotate: [34.3803, 0, 0] });", "armB": "const armB = importPart(external(\"e1f33203-54cf-5df4-b8ab-6dff552a6c66\"));\narmB.place({ at: [-71.5, 0, 0], rotate: [-34.3803, 0, 0] });"}

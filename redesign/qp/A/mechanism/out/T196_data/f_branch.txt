@@ -1,0 +1,46 @@
+T1.point_mass_location | FAIL: distributed point masses together carry
+T1.point_mass_location | FAIL: hrn-001: 87.1 g is 5.1% of the 1714 g a
+T3.control_authority | FAIL: pitch: control moment 1.281 N*m, wind mom
+T3.mass | FAIL: 1714 g vs MTOW 1470 g | requirements.mtow_g |
+T3.static_margin | FAIL: 16.4% MAC (NP x=59 mm, CG x=22 mm; target 5%-
+T7.assembly.once | FAIL: assembly sequence must add every component ex
+T7.assembly.touch | FAIL: added with nothing already assembled to atta
+T7.transport.packed-airframe | FAIL: group packed-airframe: [438, 492,
+T7.wiring.e-hrn-01 | FAIL: harness e-hrn-01: segment pwr-001 to hrn-00
+T7.wiring.e-hrn-02 | FAIL: harness e-hrn-02: segment prp-003 to prp-00
+T7.wiring.e-hrn-03 | FAIL: harness e-hrn-03: segment prp-003 to prp-00
+T7.wiring.e-hrn-04 | FAIL: harness e-hrn-04: segment prp-003 to prp-00
+T7.wiring.e-hrn-05 | FAIL: harness e-hrn-05: segment prp-003 to prp-00
+T7.wiring.e-hrn-06 | FAIL: harness e-hrn-06: segment prp-003 to avn-00
+T7.wiring.e-hrn-07 | FAIL: harness e-hrn-07: segment avn-002 to mec-00
+T7.wiring.e-hrn-08 | FAIL: harness e-hrn-08: segment avn-002 to mec-00
+T7.wiring.e-hrn-09 | FAIL: harness e-hrn-09: segment avn-002 to avn-00
+T7.wiring.e-hrn-10 | FAIL: harness e-hrn-10: segment avn-002 to avn-00
+T7.wiring.e-hrn-11 | FAIL: harness e-hrn-11: segment avn-002 to avn-00
+T7.wiring.e-hrn-12 | FAIL: harness e-hrn-12: segment hrn-002 to avn-00
+T7.wiring.e-hrn-14 | FAIL: harness e-hrn-14: segment pwr-001 to hrn-00
+T7.wiring.e-hrn-15 | FAIL: harness e-hrn-15: segment avn-002 to prp-00
+T7.wiring.hrn-bat | FAIL: harness hrn-bat: segment pwr-001 to hrn-002 
+T8.bom.line.avn-007 | FAIL: avn-007 is purchased but has no BOM line |
+T8.bom.line.avn-012 | FAIL: avn-012 is purchased but has no BOM line |
+T8.bom.verified.b04 | FAIL: b04: not verified | gate-thresholds.yaml#b
+T8.bom.verified.g02 | FAIL: g02: not verified | gate-thresholds.yaml#b
+T8.bom.verified.g03 | FAIL: g03: not verified | gate-thresholds.yaml#b
+T8.bom.verified.g04 | FAIL: g04: not verified | gate-thresholds.yaml#b
+T8.bom.verified.r01 | FAIL: r01: not verified | gate-thresholds.yaml#b
+T8.bom.verified.r05 | FAIL: r05: not verified | gate-thresholds.yaml#b
+T8.bom.verified.r11 | FAIL: r11: not verified | gate-thresholds.yaml#b
+T8.bom.verified.r13 | FAIL: r13: not verified | gate-thresholds.yaml#b
+T8.bom.verified.t10 | FAIL: t10: not verified | gate-thresholds.yaml#b
+T8.bom.verified.w06 | FAIL: w06: not verified | gate-thresholds.yaml#b
+T8.bom.verified.w09 | FAIL: w09: not verified | gate-thresholds.yaml#b
+T9.claim.CL-A-ESC-I | FAIL: calculation CALC-A-ESC-REQ raised TypeErro
+T9.claim.CL-A-MOTOR-I | FAIL: calculation CALC-A-MOTOR-I raised TypeEr
+T9.claim.CL-A-PROP-RPM | FAIL: calculation CALC-A-MOTOR-I raised TypeE
+T9.claim.CL-A-TW-FRESH-GATE | FAIL: calculation CALC-A-TW-GATE raised 
+T9.claim.CL-A-TW-FRESH-PRED | FAIL: calculation CALC-A-TW-PRED raised 
+T9.claim.CL-A-TW-SAG-GATE | FAIL: calculation CALC-A-TW-GATE raised Ty
+T9.claim.CL-A-TW-SAG-PRED | FAIL: calculation CALC-A-TW-PRED raised Ty
+T9.claim.CL-A-WINDOW-GATE | FAIL: calculation CALC-A-TW-GATE raised Ty
+T9.claim.CL-A-WINDOW-MASS | FAIL: calculation CALC-A-WINDOW-MASS raise
+T9.claim.CL-A-WINDOW-PRED | FAIL: calculation CALC-A-TW-PRED raised Ty

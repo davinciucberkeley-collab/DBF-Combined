@@ -85,37 +85,42 @@ READ_CPS, READ_MIN = 28.0, 4.0       # characters per second / minimum card time
 CHECK_CPS, CHECK_MIN = 28.0, 3.0   # 2026-12-02: was 20 / 5.0 s
 MIN_TRAVEL_MM = 70.0                 # visual minimum approach (see the module docstring)
 MAX_TRAVEL_MM = 450.0                # long insertions (spar 700, tubes 500) start 450 mm away
-VIS_TRAVEL_MM = {'A3': 530.0, 'A4': 270.0, 'A5': 270.0}   # plugs go into the spar from the tip: they start a little outside the tip (not 450 mm out in the air), so the see-through spar stays in the picture
+VIS_TRAVEL_MM = {'A3': 530.0, 'A4': 270.0, 'A5': 270.0, 'D5': 6.0, 'D5b': 6.0, 'B0d': 20.0, 'B4': 35.0}   # F16: the pins move a short way so the close camera keeps them large   # plugs go into the spar from the tip: they start a little outside the tip (not 450 mm out in the air), so the see-through spar stays in the picture
 GHOST_STEPS_Y = 0.40                 # m, the x-ray close-up camera follows the plug but not beyond |y| 0.40 (stay over the wing)
 T_MOVE = {'long': 2.2, 'short': 1.7, 'appear': 1.0}
+STRAP_STEP, STRAP_PART, T_STRAP = 'E5', 'PWR-002', 5.0     # F22: the straps are threaded on screen (5 s) instead of appearing
 
 STAGES = [
     ('Wing core with bulkheads, plates and skin plies (T-077 p8)', ['A1']),
-    ('Cage frame on the bench (D-202), centre node, motor leads threaded, motors, props, dock; then the spar and plugs', ['B0a', 'B0b', 'B0c', 'B0d', 'B0e', 'B0f', 'B0g1', 'B0g2', 'B0g3', 'B0g4', 'B0h', 'B0i1', 'B0i2', 'B0i3', 'B0i4', 'B0j1', 'B0j2', 'B0k', 'B1', 'A2', 'A3', 'A4', 'A5']),
+    ('Cage frame on the bench (D-202), motors on their mounts, leads threaded, props, dock; then the spar plugs on the bench and the spar', ['B0a', 'B0b', 'B0c', 'B0d', 'B0e', 'B0f', 'B0g1', 'B0g2', 'B0g3', 'B0g4', 'B0h', 'B0i1', 'B0i2', 'B0i3', 'B0i4', 'B0j1', 'B0j2', 'B0m', 'B0k', 'B1a', 'B1b', 'B1', 'A2b', 'A3', 'A4', 'A5', 'A2']),
     ('Phase-lead raceways, pack tray, hinge dampers', ['B2a', 'B2b1', 'B2b2', 'B2b3', 'B2b4', 'B2c', 'B3', 'B4']),
     ('Fin ribs (25x23) and rib fairings', ['C1', 'C1a', 'C1b']),
-    ('Elevons, balance strips, lens caps', ['C2', 'C2a', 'C2b']),
+    ('Elevons, balance strips, lens caps', ['C2', 'C2c', 'C2a', 'C2b']),
     ('Fins: fairings, root blocks, tubes', ['C3', 'C4', 'C5', 'C6']),
     ('Landing feet', ['C7', 'C8', 'C9']),
     ('Servos, pushrods, horns, lead threading', ['D1', 'D0', 'D2', 'D3', 'D4', 'D2a', 'D5', 'D5b']),
-    ('Avionics: pitot, R2 bosses, ESC, FC, leads', ['E1', 'E2', 'E3', 'E3a', 'E3d', 'E3b']),
-    ('Pack, XT90, strap, phase leads, bay cover', ['E3c', 'E4p', 'E4', 'E4a', 'E4b', 'E5', 'E6', 'E7']),
+    ('Avionics: pitot, R2 bosses, ESC, FC, leads', ['E1', 'E2', 'E3', 'E3e', 'E3f', 'E3g', 'E3a', 'E3d', 'E3b', 'E3h']),
+    ('Pack, XT90, strap, phase leads, bay cover', ['E3c', 'E4p', 'E4', 'E4a', 'E4b', 'E5', 'E6a', 'E6', 'E7']),
 ]
 # per-step camera direction (azimuth from the nose, 90 = left; elevation) where the default (38, 30) hides the part
 VIEW = {'B1': (-40, -22), 'B2': (-40, -22), 'C2b': (35, -30), 'C8': (60, 8), 'C9': (60, 12), 'C7': (60, 12),
         'C6': (50, 14), 'E1': (85, 22), 'A2': (20, 30), 'A5': (-30, 30), 'A1': (38, 30),
         # servo stage: the pockets are aft of the hub (x +0.14 m), the cage arms and motors (x -0.07 m) sit between a camera on the nose side and the servo: look from the aft side
         'D1': (140, 40), 'D0': (140, 42), 'D2': (140, 38), 'D2a': (140, 44), 'D3': (140, 38), 'D4': (140, 36), 'D5': (140, 36), 'D5b': (200, 36),
-        'B0a': (-40, 22), 'B0k': (-40, 22), 'B2c': (38, 30)}
+        'B0a': (-40, 22), 'B0k': (-40, 22), 'B2c': (38, 30), 'B0m': (-50, 25), 'A2b': (30, 38), 'E4p': (35, 35), 'B1a': (-50, 25), 'B1b': (-60, 35)}
 DEFAULT_VIEW = (38, 30)
 
 # D-198 marker steps (threading / laying wires place no part): the camera frames these parts instead
-MARKER_FOCUS = {'B0a': [], 'E4p': ['CGE-008'], 'B0k': ['CGE-001', 'CGE-002-A', 'CGE-002-B'], 'B2c': ['HRN-003-R', 'HRN-003-L', 'CGE-001', 'HRN-004-UR', 'HRN-004-UL', 'HRN-004-LR', 'HRN-004-LL'],
+MARKER_FOCUS = {'B0a': [], 'E4p': ['PWR-001'], 'B0m': ['PRP-001-UR', 'PRP-006-UR'], 'B1a': ['CGE-003-UR', 'PRP-006-UR', 'PRP-001-UR'], 'B1b': ['PRP-001-UR', 'PRP-002-UR'], 'E3h': ['AVN-002', 'AVN-003', 'AVN-004'], 'E6a': ['AVN-002', 'PRP-003', 'HRN-002'], 'B0k': ['CGE-001', 'CGE-002-A', 'CGE-002-B'], 'B2c': ['HRN-003-R', 'HRN-003-L', 'CGE-001', 'HRN-004-UR', 'HRN-004-UL', 'HRN-004-LR', 'HRN-004-LL'],
                 'D0': ['MEC-001-R'], 'E3b': ['AVN-002', 'PRP-003', 'AVN-001'],
                 'E4b': ['HRN-002', 'PWR-001', 'CGE-008'], 'E6': ['PRP-003', 'AVN-001']}       # AM-078 m-2: hub dropped from the E6 frame (closer on the pads)
 # B0 shows the cage unit (B1 parts minus the motors and props, which are screwed on in B1) hovering at its B1 start pose
 # D-202: the parts of the bench steps B0b-B0j2 are shown by their own step (at the B1 start pose); PRESHOW only adds the cage parts no bench step places
-PRESHOW = {'B0k': ('B1', ('PRP-', 'CGE-006', 'CGE-007'))}      # B0k shows the cage unit as built on the bench; the bridge saddle and strut clamps (no bench step) appear with B1
+PRESHOW = {'B0k': ('B1', ('PRP-002', 'PRP-004', 'PRP-005', 'CGE-006', 'CGE-007'))}      # F2: the motors on their X-mounts (PRP-001 / PRP-006, B0m) are held at the arm tips while their leads are threaded
+# bench-only scenes (F2 / F5 / F20, 2026-12-02): during these steps nothing but the listed parts is drawn (the work is done away from the aircraft). The spar-plug
+# bench steps (a_assembly_plan.SPAR_BENCH) show the bare spar and its plugs; the others list their parts here (drawn at their CAD place, alone).
+BENCH_SCENE = {'B0m': ['PRP-001-UR', 'PRP-006-UR'], 'E4p': ['PWR-001'], 'B1a': ['CGE-003-UR', 'PRP-006-UR', 'PRP-001-UR'], 'B1b': ['PRP-001-UR', 'PRP-006-UR', 'PRP-004-UR', 'PRP-002-UR', 'PRP-005-UR']}
+#      # B0k shows the cage unit as built on the bench; the bridge saddle and strut clamps (no bench step) appear with B1
 BENCH_VIEW = (-40, 22)                 # camera direction of the bench steps B0b-B0j2 (as B0a / B0k)
 # wire reveal (threading): edge -> step id -> (fraction from, fraction to) along the route; fractions from out/wire_inventory.json
 PHASE_EDGES = ('E-HRN-02', 'E-HRN-03', 'E-HRN-04', 'E-HRN-05')
@@ -124,7 +129,7 @@ REVEAL_EDGES = PHASE_EDGES + SERVO_EDGES
 SERVO_START = {'E-HRN-07': 'MEC-001-R', 'E-HRN-08': 'MEC-001-L'}      # the servo lead is threaded from the servo pocket to the slit
 # camera framing: steps with a right and a left part frame the right one only (the left mirrors it); smaller context for small parts
 ONE_SIDE = ('D1', 'D2', 'D2a', 'D3', 'D4', 'D5', 'C7', 'C8', 'C9', 'C1', 'C1a', 'C1b', 'C3', 'C5', 'C6', 'B4', 'C2a', 'C2b')
-MIN_HALF_STEP = {'E4p': 0.08, 'D1': 0.10, 'D2': 0.07, 'D2a': 0.05, 'D3': 0.07, 'D4': 0.06, 'D5': 0.05, 'D5b': 0.05, 'C7': 0.12, 'C8': 0.12, 'C9': 0.10, 'E1': 0.15, 'E2': 0.07, 'E3': 0.08,
+MIN_HALF_STEP = {'B4': 0.05, 'B0d': 0.03, 'B0f': 0.03, 'E4p': 0.08, 'B0m': 0.06, 'B1a': 0.06, 'B1b': 0.12, 'E3e': 0.07, 'E3f': 0.07, 'E3g': 0.05, 'E3h': 0.08, 'E6a': 0.08, 'D1': 0.10, 'D2': 0.07, 'D2a': 0.05, 'D3': 0.07, 'D4': 0.06, 'D5': 0.008, 'D5b': 0.008, 'C7': 0.12, 'C8': 0.12, 'C9': 0.10, 'E1': 0.15, 'E2': 0.07, 'E3': 0.08,
                  'E3a': 0.06, 'E3d': 0.06, 'E3b': 0.08, 'E3c': 0.07, 'E4': 0.09, 'E4a': 0.08, 'E4b': 0.09, 'E5': 0.09, 'E6': 0.09, 'E7': 0.08, 'D0': 0.09, 'B2a': 0.10, 'B2b1': 0.10, 'B2b2': 0.10, 'B2b3': 0.10, 'B2b4': 0.10, 'B3': 0.10}
 HEAD_R_MM = 4.5                      # bead at the head of a lead being threaded (the lead is 1.2 mm: the bead shows where the fish wire is)
 EXTRA_PTS = {'D0': [(0.064, 0.024, 0.012), (0.14, 0.20, 0.0)]}      # marker steps: points the camera must also frame (servo pocket, slit)
@@ -132,7 +137,9 @@ GHOST_EXTRA = {'D1': ['WNG-001'], 'D0': ['WNG-001']}   # more x-ray steps (not p
 GHOST_VIEW, GHOST_DIST = (50, 34), 0.24   # x-ray steps (step data 'ghost'): close-up camera that follows the plug along the spar (azimuth, elevation; distance m)
 GHOST_B0 = ('CGE-001', 'CGE-002-', 'CGE-003-', 'CGE-009-', 'CGE-010-')
 GHOST_B2C = GHOST_B0 + ('HRN-003-', 'HRN-004-', 'WNG-001', 'CGE-004', 'CGE-005-', 'CGE-006', 'CGE-007-')
-FAB_ONLY = {'B1': ('PRP-',)}          # B1: during its make-it beat only the motors and props are teal (the cage parts are already shown)
+FAB_ONLY = {'B1': ('PRP-',)}  # B1 has no make-it beat since the F1 split (B1a / B1b are the bench beats)          # B1: during its make-it beat only the motors and props are teal (the cage parts are already shown)
+SCENE_DIST = {'B0m': 0.22, 'B1a': 0.22, 'B1b': 0.55}     # m, camera distance cap for the one-motor bench scenes (test frames 2026-12-02: the motor was 60 px)
+CLOSE_BENCH = ('B0d', 'B0f')          # F16: bench steps whose parts are too small for the whole-frame bench view
 NO_CONTEXT = ('B0a',)                  # the stage's first step frames only the cage unit on the bench (like the bench steps), not everything placed so far
 T_CHK_CAM = 1.8                      # s camera pull-back to the whole assembly while a checkpoint card is up
 MARKER_BEAT_KINDS = ('thread', 'solder')   # these fab kinds are shown during the marker step's motion, not as a separate beat
@@ -162,7 +169,7 @@ def load_plan():
     out = []
     for s in ap.STEPS:
         info = bsd.BY_ID[s[0]]
-        out.append(dict(id=s[0], caption=s[1], parts=list(s[2]), dir=s[3], travel=float(s[4]), edges=list(s[6]) if len(s) > 6 else [], info=info, bench=s[0] in ap.BENCH))
+        out.append(dict(id=s[0], caption=s[1], parts=list(s[2]), dir=s[3], travel=float(s[4]), edges=list(s[6]) if len(s) > 6 else [], info=info, bench=s[0] in ap.BENCH, sbench=s[0] in getattr(ap, 'SPAR_BENCH', ())))
     return out
 
 
@@ -202,6 +209,9 @@ def cam_duration(a, b):
 def timeline():
     """Pure schedule: list of step dicts with times, and the total length (s)."""
     plan = {s['id']: s for s in load_plan()}
+    sys.path.insert(0, CAD_A)
+    import secure_a                       # F11: how each step's parts are secured (CAD interface edges): the SECURED banner after the move
+    secure = secure_a.compute()
     cplan = load_cam_plan()
     prev_end = None                      # the camera view the previous step left behind (its checkpoint pull-back if it has one)
     t, rows = 0.0, []
@@ -216,6 +226,7 @@ def timeline():
             fab = info.get('fab')
             s['fab'] = fab if (fab and fab['kind'] not in MARKER_BEAT_KINDS) else None
             s['marker_chip'] = info.get('chip') or (fab if (fab and fab['kind'] in MARKER_BEAT_KINDS) else None)
+            s['secure'] = secure_a.banner(secure.get(sid) or [], info.get('cure', '')) if s['parts'] else ''
             s['t_cam0'] = t
             cp = cplan.get(sid) or {}
             close = cp.get('cam')
@@ -241,7 +252,7 @@ def timeline():
             if s['parts'] and s['dir']:
                 t += T_MOVE['long'] if tr > 200 else T_MOVE['short']
             elif s['parts']:
-                t += T_MOVE['appear']
+                t += T_STRAP if sid == STRAP_STEP else T_MOVE['appear']
             else:
                 t += T_THREAD.get(sid, T_MARK)
             s['t_mv1'] = t
@@ -802,11 +813,13 @@ def blender_render(argv):
     B1_START = -Vector(b1['dir']) * b1['visual_mm'] / 1000.0        # where the finished cage unit hovers before it docks
     bench_rows = [r for r in rows if r['bench']]
     bench_of = {p: r['id'] for r in bench_rows for p in r['parts']}
+    sbench_of = {p: r['id'] for r in rows if r['sbench'] for p in r['parts']}
+    a2_row = by_id['A2']
     show_from = {}
     for r in rows:
         t0 = r['t_fab0']
         for p in r['parts']:
-            if r['bench'] or p not in bench_of:
+            if (r['bench'] or p not in bench_of) and (r['sbench'] or p not in sbench_of):
                 show_from[p] = t0
     for early, (later, excl) in PRESHOW.items():
         for p in by_id[later]['parts']:
@@ -851,6 +864,110 @@ def blender_render(argv):
         tgt = ctr - up * (0.045 * 2 * dist * TAN_V)          # subject sits in the band between the banner and the card
         return tgt, dist
 
+    # ---- best-view search (2026-12-02, Dillon's film audit F4 / F8-F10 / F12-F14 / F16-F17 / F21 / F23): for every non-bench step, try a grid of
+    # camera directions and keep the one where the step's own parts are least hidden by the parts already on the aircraft (ray casts against
+    # BVH trees of the visible parts), with the camera outside every body. The hand-picked VIEW / DEFAULT_VIEW is kept when it already shows
+    # at least VIEW_KEEP of the subject; ties go to the direction closest to the previous step's (smooth camera path). Report: view_search.json.
+    from mathutils.bvhtree import BVHTree
+    VIEW_KEEP, VIEW_GRID_AZ, VIEW_GRID_EL = 0.85, list(range(-180, 180, 30)), (12, 30, 50, 70, -25, -45)
+    bvh_cache = {}
+
+    def bvh_of(p):
+        if p not in bvh_cache:
+            ob = items[p]
+            me = ob.data
+            if not hasattr(me, 'polygons') or not len(me.polygons):
+                bvh_cache[p] = (None, None)
+            else:
+                M = rest[p]
+                vs = [M @ v.co for v in me.vertices]
+                bvh_cache[p] = (BVHTree.FromPolygons(vs, [tuple(pl.vertices) for pl in me.polygons]), aabb(vs))
+        return bvh_cache[p]
+
+    def seg_hits_box(a_, b_, lo, hi, pad=0.002):
+        d_ = b_ - a_
+        t0, t1 = 0.0, 1.0
+        for i in range(3):
+            if abs(d_[i]) < 1e-12:
+                if a_[i] < lo[i] - pad or a_[i] > hi[i] + pad:
+                    return False
+                continue
+            ta, tb = (lo[i] - pad - a_[i]) / d_[i], (hi[i] + pad - a_[i]) / d_[i]
+            ta, tb = min(ta, tb), max(ta, tb)
+            t0, t1 = max(t0, ta), min(t1, tb)
+            if t0 > t1:
+                return False
+        return True
+
+    def cam_pos(tgt_, az_, el_, dist_):
+        ar, er = math.radians(az_), math.radians(el_)
+        view_ = Vector((-math.cos(er) * math.cos(ar), -math.cos(er) * math.sin(ar), math.sin(er)))
+        return tgt_ + view_ * dist_
+
+    def visibility(subject, occluders, cam):
+        pts_ = pts_of(subject)
+        if not pts_:
+            return 1.0
+        pts_ = pts_[::max(1, len(pts_) // 36)]
+        occ = [(p,) + tuple(bvh_of(p)) for p in occluders if p in items and p in be.objects]
+        seen = 0
+        for q in pts_:
+            dvec = q - cam
+            L = dvec.length
+            if L < 1e-6:
+                continue
+            u = dvec / L
+            blocked = False
+            for p, tree, box in occ:
+                if tree is None or not seg_hits_box(cam, q, box[0], box[1]):
+                    continue
+                hit = tree.ray_cast(cam, u, L - 0.003)
+                if hit[0] is not None:
+                    blocked = True
+                    break
+            seen += 0 if blocked else 1
+        return seen / len(pts_)
+
+    def cam_inside(cam, occluders):
+        for p in occluders:
+            if p in items and p in be.objects:
+                tree, box = bvh_of(p)
+                if box and all(box[0][i] - 0.004 <= cam[i] <= box[1][i] + 0.004 for i in range(3)):
+                    if tree is not None and tree.find_nearest(cam, 0.006)[0] is not None:
+                        return True
+        return False
+
+    view_report = {}
+
+    def best_view(rid, subject, occluders, P_, az0, el0, prev):
+        tgt0, d0 = fit(P_, az0, el0)
+        c0 = cam_pos(tgt0, az0, el0, d0)
+        v0 = visibility(subject, occluders, c0)
+        rep = dict(start=[az0, el0], vis_start=round(v0, 3))
+        if v0 >= VIEW_KEEP and not cam_inside(c0, occluders):
+            rep.update(chosen=[az0, el0], vis=round(v0, 3), kept=True)
+            view_report[rid] = rep
+            return az0, el0
+        best = None
+        for el_ in VIEW_GRID_EL:
+            for az_ in VIEW_GRID_AZ:
+                t_, d_ = fit(P_, az_, el_)
+                c_ = cam_pos(t_, az_, el_, d_)
+                if cam_inside(c_, occluders):
+                    continue
+                v_ = visibility(subject, occluders, c_)
+                turn = abs(((az_ - prev[0]) + 180) % 360 - 180) + abs(el_ - prev[1])
+                score = v_ - 0.10 * turn / 180.0 - (0.05 if el_ < 0 else 0.0)
+                if best is None or score > best[0]:
+                    best = (score, az_, el_, v_)
+        if best is None or best[3] <= v0:
+            rep.update(chosen=[az0, el0], vis=round(v0, 3), kept=True, note='no better direction found')
+            view_report[rid] = rep
+            return az0, el0
+        rep.update(chosen=[best[1], best[2]], vis=round(best[3], 3), kept=False)
+        view_report[rid] = rep
+        return best[1], best[2]
+
     # bench camera: one frame for B0a-B0j2 = the finished cage frame at the B1 start pose
     cage = [p for p in b1['parts'] if not p.startswith(PRESHOW['B0k'][1]) and p in items]
     bench_P = pts_of(cage, B1_START)                  # the frame on the bench only (the seat on the spar is B1's business)
@@ -859,6 +976,7 @@ def blender_render(argv):
     # (the start poses of the long slides are left out on purpose: the arm tubes slide in from the frame edge, so the hub stays readable)
 
     placed_so_far = []
+    prev_view = DEFAULT_VIEW
     cams = {}
     cams_wide = {}
     cams_chk = {}
@@ -877,9 +995,19 @@ def blender_render(argv):
         if r['id'] in ONE_SIDE:                                  # frame the right-hand parts only (the left ones mirror them)
             rp = [p for p in parts if sum(q.y for q in pts_of([p])) / max(1, len(pts_of([p]))) >= -0.005]
             parts = rp or parts
-        P = (list(bench_P) if bframe else pts_of(parts) + pts_of(parts, shift)) + [Vector(q) for q in EXTRA_PTS.get(r['id'], [])]
+        if bframe and r['id'] in CLOSE_BENCH:                    # F16: small bench parts (3 mm pins) get a close view at the bench pose
+            P = pts_of(parts, B1_START) + pts_of(parts, B1_START + shift)
+        else:
+            P = (list(bench_P) if bframe else pts_of(parts) + pts_of(parts, shift)) + [Vector(q) for q in EXTRA_PTS.get(r['id'], [])]
         placed_so_far += [p for p in parts if p in r['parts']]
         az, el = VIEW.get(r['id'], BENCH_VIEW if r['bench'] else DEFAULT_VIEW)
+        in_scene = r['sbench'] or r['id'] in BENCH_SCENE
+        if not bframe and not in_scene and (r['parts'] or r['id'] in MARKER_FOCUS) and parts and not r['info'].get('ghost') and r['id'] not in PRESHOW:
+            see_through = set(GHOST_EXTRA.get(r['id'], []))
+            subj = [p for p in parts if p in r['parts']] or parts             # marker steps (wires laid, no part placed): the parts they frame
+            occl = [p for p in dict.fromkeys(placed_so_far) if p not in subj and p not in see_through]
+            az, el = best_view(r['id'], subj, occl, P, az, el, prev_view)
+        prev_view = (az, el)
 
         def framed(P_, rid=r['id'], az=az, el=el):
             lo, hi = aabb(P_)
@@ -889,10 +1017,13 @@ def blender_render(argv):
             tgt_, dist_ = fit(P_, az, el)
             return (tgt_, az, el, dist_)
         cams[r['id']] = framed(P)                                # the step's own (close) view
+        if r['id'] in SCENE_DIST:                                # bench close-ups of one motor: the fit is too far for a 28 mm part
+            c_ = cams[r['id']]
+            cams[r['id']] = (c_[0], c_[1], c_[2], min(c_[3], SCENE_DIST[r['id']]))
         if r['first_in_stage'] and r['id'] not in NO_CONTEXT:    # stage opening: first a wide shot of everything placed so far (behind the title card), then the close view
             cams_wide[r['id']] = framed(P + pts_of(placed_so_far))
         if r['t_chk1'] > r['t_chk0']:                       # checkpoint card: pull back to everything placed so far
-            t2, d2 = fit(bench_P if bframe else pts_of(placed_so_far), az, el)
+            t2, d2 = fit(bench_P if bframe else (pts_of(sorted(sbench_of)) if r['sbench'] else (pts_of(BENCH_SCENE[r['id']]) if r['id'] in BENCH_SCENE else pts_of(placed_so_far))), az, el)
             cams_chk[r['id']] = (t2, az, el, d2)
     allp = pts_of(sorted(placed_ids))
     full_lo, full_hi = aabb(allp)
@@ -941,6 +1072,7 @@ def blender_render(argv):
     plan_json = {r['id']: dict(cam=plan_of(cams[r['id']]), wide=plan_of(cams_wide[r['id']]) if r['id'] in cams_wide else None,
                                chk=plan_of(cams_chk[r['id']]) if r['id'] in cams_chk else None, end=plan_of(cam_end[r['id']]) if r['id'] in cam_end else None) for r in rows}
     if a.camplan:
+        json.dump(view_report, open(os.path.join(HERE, 'view_search.json'), 'w'), indent=1)
         json.dump(plan_json, open(CAM_PLAN, 'w'), indent=0)
         print('CAMPLAN written', CAM_PLAN, len(plan_json))
         return
@@ -1615,6 +1747,11 @@ def blender_render(argv):
             cum.append(cum[-1] + (q1 - q0).length)
         reveal[e] = dict(ob=ob, cu=cu, pts=polys[0], cum=cum)
     fr = wire_fractions()
+
+    def sched_cuts(e):
+        if e in PHASE_EDGES:
+            return [('B0k', 0.0, fr[e][0]), ('B2c', fr[e][0], fr[e][1]), ('E6', fr[e][1], 1.0)]
+        return [('D0', 0.0, fr[e][0]), ('E3b', fr[e][0], 1.0)]
     heads = {}
     for e in REVEAL_EDGES:                       # the tip of the fish wire that leads the lead: a small orange bead at the head of the revealed length
         bm = bpy.data.meshes.new(e + ' head')
@@ -1629,6 +1766,107 @@ def blender_render(argv):
         hob.scale = (HEAD_R_MM / 1000.0,) * 3
         hob.hide_render = True
         heads[e] = hob
+
+    # ---- constant-length feed (2026-12-02, Dillon's film audit F6 / F15 / F23): a lead never grows out of nothing. Its full length exists from the
+    # first threading step: the part not yet fed waits as a coil at the entry (stage 0), and between stages the free end lies out of the
+    # stage's exit point (phase leads: along the arm tube from the 4.8 mm exit hole; then out of the ditch at x 29; servo leads: out of the
+    # slit). Fed length + coil + tails = the lead's route length at every frame.
+    FEED_N = 24
+    feed = {}
+
+    def _poly_curve(name, dia, mat):
+        cu_ = bpy.data.curves.new(name, 'CURVE')
+        cu_.dimensions = '3D'
+        cu_.bevel_depth = 1.0
+        cu_.bevel_resolution = 3
+        cu_.use_fill_caps = True
+        sp_ = cu_.splines.new('POLY')
+        sp_.points.add(FEED_N - 1)
+        for p_ in sp_.points:
+            p_.radius = dia / 2
+        ob_ = bpy.data.objects.new(name, cu_)
+        sc.collection.objects.link(ob_)
+        cu_.materials.append(mat)
+        ob_.hide_render = True
+        return ob_, cu_
+
+    def _set_poly(cu_, pts_):
+        sp_ = cu_.splines[0]
+        n_ = len(sp_.points)
+        if len(pts_) < n_:
+            pts_ = list(pts_) + [pts_[-1]] * (n_ - len(pts_))
+        for p_, q in zip(sp_.points, pts_[:n_]):
+            p_.co = (q.x, q.y, q.z, 1.0)
+
+    for e in REVEAL_EDGES:
+        dia_e = wires[e].dia
+        mat_e = items[e].data.materials[0] if items[e].data.materials else MATS['move']
+        cut = [0.0] + [fb for _, _, fb in sched_cuts(e)][:-1]
+        feed[e] = dict(res=_poly_curve(e + ' coil', dia_e, mat_e), tails={b: _poly_curve(e + ' tail %.3f' % b, dia_e, mat_e) for b in cut[1:]}, L=reveal[e]['cum'][-1], dia=dia_e)
+
+    # ---- F22 strap threading: one ribbon per strap loop (the two loops of PWR-002 split at y 0), path from the CAD strap mesh (outer outline in x-z)
+    strap_fx = []
+    if STRAP_PART in items and hasattr(items[STRAP_PART].data, 'vertices'):
+        vs_ = [rest[STRAP_PART] @ v.co for v in items[STRAP_PART].data.vertices]
+        for sgn in (1, -1):
+            g_ = [v for v in vs_ if v.y * sgn > 0]
+            if len(g_) < 8:
+                continue
+            yc = sum(v.y for v in g_) / len(g_)
+            cx_ = sum(v.x for v in g_) / len(g_)
+            cz_ = sum(v.z for v in g_) / len(g_)
+            NB = 72
+            bins = [None] * NB
+            for v in g_:
+                ang = math.atan2(v.z - cz_, v.x - cx_)
+                k_ = int((ang + math.pi) / (2 * math.pi) * NB) % NB
+                rr = math.hypot(v.x - cx_, v.z - cz_)
+                if bins[k_] is None or rr > bins[k_][0]:
+                    bins[k_] = (rr, v.x, v.z)
+            ring = [b_ for b_ in bins if b_]
+            k0 = min(range(len(ring)), key=lambda i: abs(math.atan2(ring[i][2] - cz_, ring[i][1] - cx_) - math.pi / 2))   # start on top of the pack: fed down round the plate front edge, under, up the aft end
+            ring = ring[k0:] + ring[:k0] + [ring[k0]]
+            pts_ = [Vector((x_, yc, z_)) for _, x_, z_ in ring]
+            cum_ = [0.0]
+            for a_, b_ in zip(pts_, pts_[1:]):
+                cum_.append(cum_[-1] + (b_ - a_).length)
+            cu_ = bpy.data.curves.new('strap %+d' % sgn, 'CURVE')
+            cu_.dimensions = '3D'
+            sp_ = cu_.splines.new('POLY')
+            sp_.points.add(len(pts_) - 1)
+            for p_, q in zip(sp_.points, pts_):
+                p_.co = (q.x, q.y, q.z, 1.0)
+            prof = bpy.data.curves.new('strap profile %+d' % sgn, 'CURVE')       # flat 20 x 1 mm section, wide along y
+            prof.dimensions = '2D'
+            sq = prof.splines.new('POLY')
+            sq.points.add(3)
+            for p_, (u_, w_) in zip(sq.points, ((-0.010, -0.0005), (0.010, -0.0005), (0.010, 0.0005), (-0.010, 0.0005))):
+                p_.co = (w_, u_, 0.0, 1.0)
+            sq.use_cyclic_u = True
+            prof_ob = bpy.data.objects.new('strap profile %+d' % sgn, prof)
+            sc.collection.objects.link(prof_ob)
+            prof_ob.hide_render = True
+            cu_.bevel_mode = 'OBJECT'
+            cu_.bevel_object = prof_ob
+            cu_.use_fill_caps = True
+            cu_.bevel_factor_mapping_end = 'SPLINE'           # the visible length follows the path length (uneven point spacing), so fed + tail = L
+            ob_ = bpy.data.objects.new('strap %+d' % sgn, cu_)
+            sc.collection.objects.link(ob_)
+            if items[STRAP_PART].data.materials:
+                cu_.materials.append(items[STRAP_PART].data.materials[0])
+            ob_.hide_render = True
+            tcu = bpy.data.curves.new('strap tail %+d' % sgn, 'CURVE')
+            tcu.dimensions = '3D'
+            tsp = tcu.splines.new('POLY')
+            tsp.points.add(1)
+            tcu.bevel_mode = 'OBJECT'
+            tcu.bevel_object = prof_ob
+            tob = bpy.data.objects.new('strap tail %+d' % sgn, tcu)
+            sc.collection.objects.link(tob)
+            if items[STRAP_PART].data.materials:
+                tcu.materials.append(items[STRAP_PART].data.materials[0])
+            tob.hide_render = True
+            strap_fx.append(dict(ob=ob_, cu=cu_, tail=tob, tcu=tcu, p0=pts_[0], L=cum_[-1]))
 
     def head_pos(e, f):
         rv = reveal[e]
@@ -1645,19 +1883,62 @@ def blender_render(argv):
     for e in SERVO_EDGES:
         sched[e] = [('D0', 0.0, fr[e][0]), ('E3b', fr[e][0], 1.0)]
 
-    def reveal_fraction(e, t):
-        f = 0.0
-        for sid, fa, fb in sched[e]:
+    FEED_PHASE = 0.6                    # share of a non-final threading move in which the head runs to the stage exit (then the rest is pulled through)
+    FEED_LOG = {}                       # edge -> (fed m, coil m, tails m, L m) at the last posed frame (audit: constant length)
+
+    def feed_state(e, t):
+        """(reveal fraction f, coil length m, {stage exit fraction: tail length m}); f L + coil + sum(tails) = L."""
+        st_ = sched[e]
+        L_ = reveal[e]['cum'][-1]
+        tails = {fb: 0.0 for _, _, fb in st_[:-1]}
+        f, coil = 0.0, L_
+        for k_, (sid, fa, fb) in enumerate(st_):
             r_ = by_id[sid]
+            last = k_ == len(st_) - 1
             if t < r_['t_mv0']:
-                return f
-            if t < r_['t_mv1']:
-                return fa + (fb - fa) * smooth((t - r_['t_mv0']) / (r_['t_mv1'] - r_['t_mv0']))
-            f = fb
-        return f
+                break
+            sp = 1.0 if t >= r_['t_mv1'] else smooth((t - r_['t_mv0']) / max(1e-6, r_['t_mv1'] - r_['t_mv0']))
+            feeder = None if k_ == 0 else st_[k_ - 1][2]           # where the lead comes from: the coil (first stage) or the tail left at the previous exit
+            if last:
+                f = fa + (fb - fa) * sp
+                rest = (1.0 - f) * L_
+            elif sp <= FEED_PHASE:
+                f = fa + (fb - fa) * sp / FEED_PHASE
+                rest = (1.0 - f) * L_
+            else:
+                f = fb
+                u = (sp - FEED_PHASE) / (1.0 - FEED_PHASE)
+                tails[fb] = u * (1.0 - fb) * L_
+                rest = (1.0 - fb) * L_ - tails[fb]
+            if feeder is None:
+                coil = rest
+            else:
+                coil = 0.0
+                tails[feeder] = rest
+            if sp < 1.0:
+                break
+        FEED_LOG[e] = (round(f * L_, 5), round(coil, 5), round(sum(tails.values()), 5), round(L_, 5))
+        return f, coil, tails
+
+    def reveal_fraction(e, t):
+        return feed_state(e, t)[0]
 
     def reveal_moving(e, t):
         return any(by_id[sid]['t_mv0'] <= t < by_id[sid]['t_mv1'] for sid, _, _ in sched[e])
+
+    sb_rows = [r for r in rows if r['sbench']]
+    nxt_cam = {rows[i]['id']: (rows[i + 1]['t_cam0'] if i + 1 < len(rows) else 1e9) for i in range(len(rows))}
+    SPAR_SCENE = set(sbench_of)
+
+    def scene_at(t):
+        """(parts drawn, parts placed by the scene itself) while a bench-only step is on screen, else None."""
+        if sb_rows and sb_rows[0]['t_cam0'] <= t < a2_row['t_cam0']:
+            return SPAR_SCENE, ()
+        for rid, pl_ in BENCH_SCENE.items():
+            r_ = by_id.get(rid)
+            if r_ and r_['t_cam0'] <= t < nxt_cam[rid]:
+                return set(pl_), pl_
+        return None
 
     def ghost_set(t):
         s = set()
@@ -1705,7 +1986,7 @@ def blender_render(argv):
             return None
         return (round(co.x, 4), round(1.0 - co.y, 4))
 
-    preshown = {p for p, t_ in show_from.items() if p not in bench_of and any(p in r['parts'] and t_ < r['t_fab0'] for r in rows)}
+    preshown = {p for p, t_ in show_from.items() if p not in bench_of and p not in sbench_of and any(p in r['parts'] and t_ < r['t_fab0'] for r in rows)}      # F5: the spar and plugs are shown by their bench rows, not pre-shown
 
     def part_mode(p, r, t, ghosts):
         if p in ghosts:
@@ -1737,6 +2018,8 @@ def blender_render(argv):
                     continue
                 if p in bench_of and (r['bench'] == (t >= b1['t_cam0'])):      # bench parts: their bench step poses them until B1 starts, then B1 (same pose)
                     continue
+                if p in sbench_of and (r['sbench'] == (t >= a2_row['t_cam0'])):      # F5: spar and plugs: their bench rows until A2 starts, then A2
+                    continue
                 if t < show_from[p]:
                     items[p].hide_render = True
                     continue
@@ -1766,6 +2049,64 @@ def blender_render(argv):
                 ob.material_slots[0].link = 'DATA'
                 reveal[e]['cu'].materials[0] = MATS['move'] if on_move else (items[e].data.materials[0] if items[e].data.materials else MATS['move'])
                 rev_state.append((e, round(f, 4), round(off_e.x, 4), round(off_e.y, 4), round(off_e.z, 4), bool(on_move)))
+        for e in REVEAL_EDGES:                                     # constant-length feed: coil at the entry, free tails at the stage exits
+            fd = feed[e]
+            L_ = fd['L']
+            st_ = sched_cuts(e)
+            full_ = t >= by_id[wire_step[e]]['t_mv1']
+            off_e = cage_off if e in PHASE_EDGES else Vector()
+            _f, res_len, tail_len = feed_state(e, t)
+            if full_:
+                res_len, tail_len = 0.0, {b_: 0.0 for b_ in tail_len}
+            # coil at the entry (route start): a helix 12 mm in radius hanging 30 mm under the entry
+            ob_r, cu_r = fd['res']
+            ob_r.hide_render = res_len < 0.002 or t < by_id[sched[e][0][0]]['t_fab0']
+            if not ob_r.hide_render:
+                p0 = Vector(reveal[e]['pts'][0]) + off_e
+                rad, pitch = 0.012, 0.005
+                turns = res_len / (2 * math.pi * rad)
+                pts_ = [p0]
+                for i in range(1, FEED_N):
+                    th = turns * 2 * math.pi * i / (FEED_N - 1)
+                    pts_.append(p0 + Vector((rad * math.cos(th) - rad, rad * math.sin(th), -0.03 - pitch * th / (2 * math.pi))))
+                _set_poly(cu_r, pts_)
+            # tails: straight from the stage exit point, along the arm tube toward the motor (first exit of a phase lead) or up out of the slot
+            for b, (ob_t, cu_t) in fd['tails'].items():
+                ln_ = tail_len[b]
+                ob_t.hide_render = ln_ < 0.002
+                if ob_t.hide_render:
+                    continue
+                a_pt = Vector(head_pos(e, b)) + off_e
+                if e in PHASE_EDGES and abs(b - st_[0][2]) < 1e-9:
+                    d_ = (Vector(reveal[e]['pts'][0]) - Vector(head_pos(e, b)))
+                    d_ = d_.normalized() if d_.length > 1e-6 else Vector((0, 0, 1))
+                    n_ = d_.cross(Vector((0, 0, 1)))
+                    n_ = n_.normalized() * 0.007 if n_.length > 1e-6 else Vector((0, 0.007, 0))
+                else:
+                    d_, n_ = Vector((0, 0, 1)), Vector()
+                _set_poly(cu_t, [a_pt + n_ * min(1.0, 4 * i / (FEED_N - 1)) + d_ * (ln_ * i / (FEED_N - 1)) for i in range(FEED_N)])
+            rev_state.append((e, 'feed', round(res_len, 4), tuple(round(v, 4) for v in tail_len.values())))
+        if strap_fx:                                               # F22 strap threading (E5)
+            rs_ = by_id[STRAP_STEP]
+            threading = rs_['t_mv0'] <= t < rs_['t_mv1']
+            if STRAP_PART in items and t < rs_['t_mv1']:
+                items[STRAP_PART].hide_render = True
+            for k_, fx in enumerate(strap_fx):
+                if not threading:
+                    fx['ob'].hide_render = fx['tail'].hide_render = True
+                    continue
+                u_ = (t - rs_['t_mv0']) / (rs_['t_mv1'] - rs_['t_mv0'])
+                u_ = smooth(min(1.0, max(0.0, u_ * 2 - k_)))          # strap 1 in the first half, strap 2 in the second
+                fx['ob'].hide_render = u_ <= 1e-3
+                fx['cu'].bevel_factor_end = u_
+                rest_len = (1.0 - u_) * fx['L']
+                fx['tail'].hide_render = rest_len < 0.002                     # strap 2 is held in the hand (full length) from the start of E5
+                if not fx['tail'].hide_render:
+                    sp_ = fx['tcu'].splines[0]
+                    a_ = fx['p0']
+                    sp_.points[0].co = (a_.x, a_.y, a_.z, 1.0)
+                    sp_.points[1].co = (a_.x, a_.y, a_.z + rest_len, 1.0)          # the unthreaded rest stands up from the start (held in the hand)
+                state.append(('strap', k_, round(u_, 3)))
         for e in REVEAL_EDGES:
             if reveal[e]['ob'].hide_render and heads[e].hide_render is False:
                 heads[e].hide_render = True
@@ -1776,6 +2117,27 @@ def blender_render(argv):
             if vis:
                 tint(e, 'move' if t < lay['t_tint1'] else None)
                 state.append((e, 1))
+        # ---- bench-only scenes (F2 / F5 / F20): hide everything but the scene's parts
+        sc_ = scene_at(t)
+        if sc_ is not None:
+            sc_parts, sc_place = sc_
+            for p_, ob_ in items.items():
+                if p_ not in sc_parts:
+                    ob_.hide_render = True
+            for e_ in REVEAL_EDGES:
+                reveal[e_]['ob'].hide_render = True
+                heads[e_].hide_render = True
+                feed[e_]['res'][0].hide_render = True
+                for ob_t_, _ in feed[e_]['tails'].values():
+                    ob_t_.hide_render = True
+            for ob_ in be.wires.values():
+                ob_.hide_render = True
+            for p_ in sc_place:                                   # parts of a marker-step scene: drawn alone at their CAD place, teal (being worked on)
+                if p_ in items:
+                    items[p_].hide_render = False
+                    items[p_].matrix_world = rest[p_]
+                    tint(p_, 'fab')
+            state.append(('scene', tuple(sorted(sc_parts))))
         # ---- camera: keyframed smooth moves between the views of consecutive steps (cam_at); x-ray steps follow the plug during its move
         ci = 0
         for q, r in enumerate(rows):
@@ -1849,13 +2211,34 @@ def blender_render(argv):
     else:
         frames = list(range(0, nframes, a.every))
     os.makedirs(a.out, exist_ok=True)
+    def subject_box(t):
+        """Screen box (x0, y0, x1, y1 as fractions of the frame, y down) of the visible parts of the step on screen at t (its parts, else its focus parts)."""
+        ci_ = 0
+        for q_, r_ in enumerate(rows):
+            if t >= r_['t_cam0']:
+                ci_ = q_
+        r_ = rows[ci_]
+        pl_ = [p_ for p_ in (r_['parts'] or BENCH_SCENE.get(r_['id']) or MARKER_FOCUS.get(r_['id'], [])) if p_ in items and not items[p_].hide_render]
+        if r_['id'] in ONE_SIDE:                                   # the camera frames the right-hand parts of these steps (the left mirror them)
+            pl_ = [p_ for p_ in pl_ if not p_.endswith(('-L', '-LL', '-UL', '-LU'))] or pl_
+        xs, ys = [], []
+        for p_ in pl_:
+            ob_ = items[p_]
+            for c_ in ob_.bound_box:
+                co_ = world_to_camera_view(sc, cam, ob_.matrix_world @ Vector(c_))
+                if co_.z > 0:
+                    xs.append(co_.x)
+                    ys.append(1.0 - co_.y)
+        return [r_['id'], round(min(xs), 4), round(min(ys), 4), round(max(xs), 4), round(max(ys), 4)] if xs else [r_['id']]
+
     if a.audit:
         rec = []
         for f in frames:
             key, anc = pose(f / FPS)
             vis = sorted(i for i, ob in items.items() if not ob.hide_render)
             revs = sorted(e for e in REVEAL_EDGES if not reveal[e]['ob'].hide_render)
-            rec.append(dict(f=f, vis=vis, rev=revs, cam=key[2], labels=[l[0] for l in (anc.get('labels') or [])]))
+            rec.append(dict(f=f, vis=vis, rev=revs, cam=key[2], labels=[l[0] for l in (anc.get('labels') or [])], label_pos=[l[1] for l in (anc.get('labels') or [])],
+                            subj=subject_box(f / FPS), feed={e_: v_ for e_, v_ in FEED_LOG.items()}))
         json.dump(rec, open(os.path.join(a.out, 'audit_%s.json' % (a.range.replace(':', '_') or 'all')), 'w'))
         print('AUDIT done', len(rec))
         return
@@ -1997,8 +2380,8 @@ def key_of(pid):
     return re.sub(r'-(UR|UL|LR|LL|RU|RL|LU|[RLCABTS])$', '', pid)      # AM-078 M-4: A/B tubes and T/S pitot lines grouped too
 
 
-SHORT = {'WNG-001': 'Wing core (XPS, glass skin)', 'WNG-002': 'Spar, CF 12x10, 900 mm', 'WNG-003': 'Spar plug (PETG)', 'WNG-004': 'Spar plug (PETG)', 'WNG-005': 'Spar plug (PETG)',
-         'CGE-001': 'Hub (6061-T6, machined)', 'CGE-002': 'Arm tube, CF 12x10, 552.4 mm', 'CGE-003': 'Motor cup (PETG)', 'CGE-004': 'Bridge, CF 16x14, 114.5 mm', 'CGE-005': 'V strut, CF 8x6, 291.2 mm',
+SHORT = {'WNG-001': 'Wing core (XPS, glass skin)', 'WNG-002': 'Spar, CF 12x10, 950 mm', 'WNG-003': 'Spar plug (PETG)', 'WNG-004': 'Spar plug (PETG)', 'WNG-005': 'Spar plug (PETG)',
+         'CGE-001': 'Hub (6061-T6, machined)', 'CGE-002': 'Arm tube, CF 10x8, 552.4 mm', 'CGE-003': 'Motor cup (PETG)', 'CGE-004': 'Bridge, CF 16x14, 114.5 mm', 'CGE-005': 'V strut, CF 8x6, 290.0 mm',
          'CGE-006': 'Centre node (6061, machined)', 'CGE-007': 'Strut clamp', 'CGE-008': 'Pack tray (PETG)', 'PRP-001': 'Motor SunnySky X2216 880KV', 'PRP-002': 'Prop APC 9x4.5 (MR / MRP)',
          'PRP-003': 'ESC SpeedyBee 4-in-1', 'PRP-004': 'Prop adapter', 'PRP-005': 'Spinner nut', 'FIN-005': 'Fin-node bulkheads (CF sheet)', 'HRN-003': 'Phase-lead raceway',
          'HRN-004': 'Hub conduit', 'WNG-009': 'Damper stator + silicone', 'WNG-010': 'Damper rotor', 'FIN-002': 'Fin rib, CF tube', 'FIN-006': 'Rib fairing (XPS)',
@@ -2007,9 +2390,9 @@ SHORT = {'WNG-001': 'Wing core (XPS, glass skin)', 'WNG-002': 'Spar, CF 12x10, 9
          'HWC-002': 'Arm screw M2x8', 'MEC-004': 'Control horn', 'MEC-003': 'Pushrod + clevis', 'MEC-005': 'Clevis pin', 'AVN-006': 'Pitot probe', 'AVN-001': 'Avionics plate (PETG)',
          'HWC-003': 'M2 thin nuts', 'AVN-007': 'Foam-tape pads', 'AVN-002': 'Flight controller Kakute H743-Wing', 'AVN-003': 'Receiver RP3', 'AVN-004': 'GPS + compass',
          'AVN-005': 'Airspeed board', 'HWC-001': 'FC screws M2 (8-10 mm)', 'PWR-003': 'Anti-slip pad', 'PWR-001': 'Pack RDQ 2800 mAh 4S', 'HRN-002': 'XT90 female + 12 AWG tail', 'PWR-002': 'Pack strap',
-         'AVN-008': 'Bay cover (PETG)', 'AVN-009': 'Pitot line (silicone)', 'AVN-010': 'R2 mounting bosses', 'CGE-009': 'Arm doubler, CF 14x12', 'CGE-010': 'Pin, 3 mm CF rod',
+         'AVN-008': 'Bay cover (PETG)', 'AVN-009': 'Pitot line (silicone)', 'AVN-010': 'R2 mounting bosses', 'CGE-009': 'Arm doubler, CF 12x10', 'CGE-010': 'Pin, 3 mm CF rod',
          'FIN-009': 'Fin-node plates (CF sheet)', 'FIN-010': 'Rib fairing, lower (XPS)', 'MEC-008': 'Z-bend keeper (PETG)', 'PRP-006': 'Motor X-mount', 'WNG-011': 'Glass skin, ply 1',
-         'WNG-012': 'Cove CF strip', 'WNG-013': 'Centre bulkhead (CF sheet)', 'WNG-014': 'Glass skin, plies 2-3'}
+         'WNG-012': 'Cove CF strip', 'WNG-013': 'Centre bulkhead (CF sheet)', 'WNG-014': 'Glass skin, plies 2-3', 'WNG-015': 'Trailing-edge strip, outboard (fixed)', 'WNG-016': 'Trailing-edge strip, centre (fixed)'}
 
 
 def stage_parts(si, rows):
@@ -2180,7 +2563,7 @@ def overlay(src, dst, f, fm, sw, sh):
         d.rounded_rectangle((x0_, y0_, x1, y1_), radius=int(8 * k), fill=(255, 255, 255, 245), outline=(203, 210, 219, 255))
         d.text((x0_ + 22 * k, y0_ + 14 * k), 'BUILD COMPLETE', font=F['mono'], fill=ORANGE + (255,))
         d.text((x0_ + 22 * k, y0_ + 38 * k), 'All %d plan parts fitted in %d steps (CAD)' % (len({p for r_ in rows for p in r_['parts']}), nsteps), font=F['h1'], fill=INK + (255,))
-        for i, s in enumerate(['Now: weigh-in (1.918 kg EST), CG 19-25.5 mm aft of the leading edge; props OFF, then first power-up.',
+        for i, s in enumerate(['Now: weigh-in (1.979 kg EST, D-286), CG 19-30.35 mm aft of the LE (pack at the aft stop: about 27.5 mm); props OFF, then power-up.',
                                'Written guide: qp/A/BUILD-GUIDE-A.md (section 14). Time EST %s hands-on.' % fmt_min(sum(r['info']['min'] for r in rows))]):
             d.text((x0_ + 22 * k, y0_ + 82 * k + i * 30 * k), s, font=F['body'], fill=SUB + (255,))
     else:
@@ -2202,6 +2585,15 @@ def overlay(src, dst, f, fm, sw, sh):
                 d.rectangle((bx - 22 * k, byy + 16 * k, bx + 22 * k, byy + 20 * k), fill=(255, 255, 255, 255))      # bed
                 d.line((bx, byy + 12 * k, bx, byy - 14 * k), fill=(255, 255, 255, 255), width=max(2, int(2 * k)))
                 d.polygon([(bx - 6 * k, byy - 10 * k), (bx + 6 * k, byy - 10 * k), (bx, byy - 20 * k)], fill=(255, 255, 255, 255))
+        # ---- F11 secure banner: after the part is in, how it is held (CAD interface edges, cad/secure_a.py)
+        if kind == 'step' and row.get('secure') and row['parts'] and t >= row['t_mv1'] and not fab:
+            lines = wrap(d, row['secure'], F['h2'], sw - 2 * x0 - 170 * k)[:2]
+            bh = (14 + 26 * len(lines)) * k
+            by = 76 * k
+            d.rounded_rectangle((x0, by, x1, by + bh), radius=int(8 * k), fill=(176, 104, 24, 236))
+            d.text((x0 + 16 * k, by + 8 * k), 'SECURED', font=F['mono'], fill=(255, 255, 255, 255))
+            for i, s_ in enumerate(lines):
+                d.text((x0 + 140 * k, by + 8 * k + i * 26 * k), s_, font=F['h2'], fill=(255, 255, 255, 255))
         # ---- dimension lines
         for text, pa, pb in (anc.get('dims') or []):
             ax_, ay_, bx_, by_ = pa[0] * sw, pa[1] * sh, pb[0] * sw, pb[1] * sh
@@ -2225,7 +2617,12 @@ def overlay(src, dst, f, fm, sw, sh):
         # ---- callouts with leader lines
         if kind == 'step' and anc.get('labels'):
             avoid = [(x0, sh - 196 * k, x1, sh), (0, 0, sw, 124 * k)] if False else [(x0, sh - 196 * k, x1, sh)]
-            for lines, b, (axp, ayp) in place_labels(d, anc['labels'], F, k, sw, sh, avoid):
+            cur = {txt: pos for txt, pos in anc['labels']}
+            ref = fm.get('ref_labels') or anc['labels']
+            ref = [(txt, pos) for txt, pos in ref if txt in cur]
+            for lines, b, (axp_ref, ayp_ref) in place_labels(d, ref, F, k, sw, sh, avoid):
+                txt = next((tx for tx, pos in ref if abs(pos[0] * sw - axp_ref) < 1e-6 and abs(pos[1] * sh - ayp_ref) < 1e-6), None)
+                axp, ayp = (cur[txt][0] * sw, cur[txt][1] * sh) if txt in cur else (axp_ref, ayp_ref)
                 ex = min(max(axp, b[0]), b[2])
                 ey = min(max(ayp, b[1]), b[3])
                 d.line((ex, ey, axp, ayp), fill=ORANGE + (235,), width=max(2, int(2 * k)))
@@ -2251,10 +2648,11 @@ def overlay(src, dst, f, fm, sw, sh):
         else:
             chars_w = x1 - x0 - 120 * k - 24 * k
             l1 = clip(d, wrap(d, info['line'], F['h1'], chars_w), 2, F['h1'], chars_w)
-            l3 = clip(d, wrap(d, info['check'], F['body'], chars_w - 90 * k), 2, F['body'], chars_w - 90 * k)
-            l2 = clip(d, wrap(d, info['tools'], F['body'], chars_w - 90 * k), 2, F['body'], chars_w - 90 * k)
+            # F12 (2026-12-02): compact card, one line each for tools / check / safety (full text in the written guide), so the picture stays clear
+            l3 = clip(d, wrap(d, info['check'], F['body'], chars_w - 90 * k), 1, F['body'], chars_w - 90 * k)
+            l2 = clip(d, wrap(d, info['tools'], F['body'], chars_w - 90 * k), 1, F['body'], chars_w - 90 * k)
             sft = card_safety(info)
-            l4 = clip(d, wrap(d, sft, F['body'], chars_w - 90 * k), 2, F['body'], chars_w - 90 * k) if sft else []
+            l4 = clip(d, wrap(d, sft, F['body'], chars_w - 90 * k), 1, F['body'], chars_w - 90 * k) if sft else []
             ch = (22 + 32 * len(l1) + 26 * len(l2) + 26 * len(l3) + 26 * len(l4) + 34) * k
             y1_ = sh - 28 * k
             y0_ = y1_ - max(ch, 128 * k)
@@ -3000,10 +3398,20 @@ def driver():
     # ---- overlays: one per distinct (picture, card state)
     k = Image.open(os.path.join(a.work, fmap[frames[0]]['raw'])).size[0] / BASE_W
     sw, sh = Image.open(os.path.join(a.work, fmap[frames[0]]['raw'])).size
+    # F19 (2026-12-02): label boxes are laid out ONCE per step, on the step's settled frame (end of its motion), and held still; only the
+    # leader end follows the anchor. ref_labels[step id] = the anchors of that frame.
+    ref_labels = {}
+    for r_ in rows:
+        f_ref = int(min(r_['t_end'], r_['t_tint1'] + 0.2) * FPS)
+        cand = [f_ for f_ in (f_ref, f_ref - 1, f_ref + 1, f_ref - 3, f_ref + 3) if f_ in fmap and (fmap[f_].get('anc') or {}).get('labels')]
+        if cand:
+            ref_labels[r_['id']] = fmap[cand[0]]['anc']['labels']
     keys, jobs, name_of = {}, [], {}
     for f in frames:
-        fm = fmap[f]
+        fm = dict(fmap[f])
         info = frame_info(rows, total, f)
+        if info[1]['id'] in ref_labels:
+            fm['ref_labels'] = ref_labels[info[1]['id']]
         row = info[1]
         t = f / FPS
         fab_on = bool(row['fab'] and t < row['t_mv0']) or bool(row['marker_chip'] and row['t_mv0'] - 0.01 <= t and (t < row['t_mv1'] + 1.5 or not row['parts']))

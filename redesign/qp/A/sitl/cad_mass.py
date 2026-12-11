@@ -25,7 +25,14 @@ for pid, mass, c in items:
 mass_of = lambda pid: m.PARTS[pid]["mass_g"] / 1000.0
 # own inertias
 mw = mass_of("WNG-001"); I[0] += mw * m.B ** 2 / 12; I[1] += mw * m.C ** 2 / 12; I[2] += mw * (m.B ** 2 + m.C ** 2) / 12
-ms = mass_of("WNG-002"); I[0] += ms * 0.9 ** 2 / 12; I[2] += ms * 0.9 ** 2 / 12
+ms = mass_of("WNG-002"); I[0] += ms * m.B ** 2 / 12; I[2] += ms * m.B ** 2 / 12   # D-278: spar length = span B
+if "WNG-016" in m.PARTS:      # D-279: centre strip, box L = 2 x STRIP16_Y1 x chord-aft, about its centroid
+    mt = mass_of("WNG-016"); Ls = 2 * m.STRIP16_Y1; cs = m.C - m.XH
+    I[0] += mt * Ls * Ls / 12; I[1] += mt * cs * cs / 12; I[2] += mt * (Ls * Ls + cs * cs) / 12
+if "WNG-015-R" in m.PARTS:      # D-278: fixed TE strips: own inertia about their centroid (point mass already counted); box approx L x chord-aft
+    for s in "RL":
+        mt = mass_of("WNG-015-" + s); Ls = m.B / 2 - m.STRIP_Y0; cs = m.C - m.XH
+        I[0] += mt * Ls * Ls / 12; I[1] += mt * cs * cs / 12; I[2] += mt * (Ls * Ls + cs * cs) / 12
 for s in "RL":
     mt = mass_of("FIN-001-" + s); L = 2 * m.FIN_H; I[0] += mt * L * L / 12; I[1] += mt * L * L / 12
     mf = mass_of("FIN-004-" + s); h = 2 * m.FIN_H; cw = m.XFIN_T - m.XH
@@ -58,4 +65,10 @@ out = dict(mass_basic_kg=M, cg_x_m=X[0], cg_y_m=X[1], cg_z_m=X[2],
                        balance_mass_each_g=m.PARTS["WNG-007-R"]["mass_g"]),   # FIXES2: 16.1 g (lead 15.6 + tabs 0.5); caps are WNG-008, damper WNG-009/010,
            pack_x_m=list(m.PACK_X), trim_m=m.TRIM, trim_fwd_m=m.TRIM_FWD)
 json.dump(out, open(os.path.join(HERE, "cad_mass.json"), "w"), indent=1)
+sys.path.insert(0, os.path.join(HERE, ".."))
+import planform_a   # T-145: refresh sitl/planform_a.json (SITL venv has no numpy) from the same CAD definition
+if os.environ.get("A_SPAN") is None:
+    planform_a.write_json(); _d = json.load(open(planform_a._JSON)); _d["default"] = "%.4f" % planform_a.B; json.dump(_d, open(planform_a._JSON, "w"), indent=1)
+else:
+    planform_a.write_json()
 print(json.dumps(out, indent=1))

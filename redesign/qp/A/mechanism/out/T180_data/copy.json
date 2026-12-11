@@ -1,0 +1,35 @@
+{
+ "concept-a-current": {
+  "code": 201,
+  "resp": {
+   "branch": {
+    "name": "concept-a-current",
+    "sourceBranch": "concept-a-snapshot-fc08af93",
+    "commit": "3fca02065b6b5efb1b81d1756245cafb9fac031e"
+   },
+   "sanitized": false
+  }
+ },
+ "concept-a-native-parts": {
+  "code": 201,
+  "resp": {
+   "branch": {
+    "name": "concept-a-native-parts",
+    "sourceBranch": "native-parts-2026-12-09",
+    "commit": "aa13df13da4f1ace8d869e90a732a194b7137a9f"
+   },
+   "sanitized": false
+  }
+ },
+ "concept-a-materials": {
+  "code": 201,
+  "resp": {
+   "branch": {
+    "name": "concept-a-materials",
+    "sourceBranch": "native-probe-2026-12-04",
+    "commit": "b04a732a3fe5cbe472930c4ac110d6c28d6522d8"
+   },
+   "sanitized": false
+  }
+ }
+}

@@ -11,7 +11,8 @@ import math, sys, os, json, contextlib, io
 HERE = os.path.dirname(os.path.abspath(__file__)); QPA = os.path.abspath(os.path.join(HERE, ".."))
 sys.path.insert(0, HERE)
 # ---- landing_a reads these at import: predicted mass (T-083b tallied 1.873 kg), CAD part-table mass model, 25x23 rib (wing.py RIB_OD / RIB_ID) ----
-M_PRED = 1.8796                                 # kg, T-084 tallied predicted mass (mechanism/out/T084_data/metrics_t084.txt: basic 1.6330 kg + 7.0 g undrawn shoe cups, x 1.1174 + 0.032 x 1.47); T-083b was 1.873
+_CM = json.load(open(os.path.join(QPA, "sitl", "cad_mass.json")))
+M_PRED = round(_CM["mass_basic_kg"] * 1.1174 + 0.032 * 1.47, 4)     # D-278 (T-143c): predicted mass from cad_mass.json (basic x 1.1174 + 0.032 x 1.47 kg, gen_params_a.py / MASS-GATE s7); was the typed T-084 1.8796 kg (basic 1.6330 kg + 7.0 g undrawn shoe cups)
 os.environ["LAND_MASS_KG"] = str(M_PRED); os.environ["LAND_MASS_MODEL"] = "cad"; os.environ["LAND_RIB_OD"] = "0.025"; os.environ["LAND_RIB_ID"] = "0.023"
 import numpy as np
 import fe_a, landing_a, landing_mass_cad as LM
@@ -43,7 +44,7 @@ def tube(od, id_):
 
 # ======================================================================= current inputs, one place, every value with its source
 SP = (m.SPAR_OD, m.SPAR_ID)                      # 12 x 10: wing.py / common.py SPAR_OD, SPAR_ID (iteration 2)
-ARM = (0.012, 0.010)                             # arm tubes 12x10, two continuous tubes: common.py D-202 note (TUBE_*), wing.py TUBE_RO (6 mm) / TUBE_RI; part CGE-002-A/B "Arm tube 12x10 x 0.5525 m"
+ARM = (0.010, 0.008)                             # arm tubes 10x8 (T-115 / D-272; was 12x10), two continuous tubes: common.py D-202 note (TUBE_*), wing.py TUBE_RO (6 mm) / TUBE_RI; part CGE-002-A/B "Arm tube 12x10 x 0.5525 m"
 BR = (m.BR_OD, m.BR_ID)                          # bridge 16x14: wing.py BR_OD / BR_ID (D-206)
 STR = (m.STRUT_OD, m.STRUT_ID)                   # struts 8x6 (T-077 p7 / D-225 condition); the ledger row's 6x4.5 is stale: wing.py STRUT_OD / STRUT_ID = 0.008 / 0.006
 RIB = (m.RIB_OD, m.RIB_ID)                       # rib 25x23: wing.py RIB_OD / RIB_ID (T-077 p8, D-226 s3, AM-016)
@@ -60,7 +61,7 @@ M_BASIC = sum(p["mass_g"] for p in m.PARTS.values())
 P("> **Scope (T-066, 2026-11-22): re-baselined to the CURRENT concept A geometry** (CAD at commit ac983050; supersedes the T-065 note that this file held the QP-3 iteration-1 baseline). "
   f"Tubes: spar {SP[0]*1e3:.0f}x{SP[1]*1e3:.0f}, arms {ARM[0]*1e3:.0f}x{ARM[1]*1e3:.0f} continuous (D-202), bridge {BR[0]*1e3:.0f}x{BR[1]*1e3:.0f} + two {STR[0]*1e3:.0f}x{STR[1]*1e3:.0f} struts, rib {RIB[0]*1e3:.0f}x{RIB[1]*1e3:.0f} (D-226), fin tube {FINT[0]*1e3:.0f}x{FINT[1]*1e3:.0f}; "
   f"D-226 bulkheads / centre node / 3-ply skin, D-227 / D-228 X2216 V3 880KV on APC 9x4.5MR, D-229 6061 FIN-003 fitting. Mass {M_PRED} kg predicted (T-083b), CAD basic {M_BASIC/1000:.4f} kg "
-  f"(cad_mass.json {CADMASS['mass_basic_kg']}). Demand and DAF of T-083 / T-083b reused (pad 36 N / 24 mm, 21 cases (landing_path_a.cases(False); the T-083 text says 23, the function returns 21) x zeta 0.02 / 0.05 / 0.10 x mu 0.40 / 0.30; DAF {DAF_WING} wing, {DAF_TUBE} tubes). "
+  f"(cad_mass.json {CADMASS['mass_basic_kg']}). Demand and DAF of T-083 / T-083b reused (pad 37.5 N / 22 mm, D-279, 21 cases (landing_path_a.cases(False); the T-083 text says 23, the function returns 21) x zeta 0.02 / 0.05 / 0.10 x mu 0.40 / 0.30; DAF {DAF_WING} wing, {DAF_TUBE} tubes). "
   "The ledger row's geometry list (arms 12x10, rib 14x12, bridge 16x14 + struts 6x4.5) is stale: the CAD has rib 25x23 and struts 8x6.")
 
 # ======================================================================= 1. mass
@@ -97,7 +98,9 @@ P("\nFE model inputs (all from the CAD part table, g): " + ", ".join(f"{k} {(v*1
 
 # ======================================================================= 2. C1 loads
 P("\n## 2. C1 loads (hand calculation; limit unless marked; ult = 1.5 x limit; mass " + f"{M_PRED} kg)")
-S, b, c = 0.22, m.B, m.C                         # wing area 0.22 m2 (landing_a.py / prop_a.py; MISSION), span 0.90, chord 0.245 (common.py B, C)
+sys.path.insert(0, QPA); import planform_a as PF  # D-278 (T-143c)
+S, b, c = PF.S, m.B, m.C                         # wing area = DRAWN planform common.wing_area_drawn() (was the typed 0.22 m2), span common.B (was 0.90), chord common.C 0.245
+SEMI = b/2                                       # semispan (was typed 0.45)
 CLMAX = 0.75                                     # EST (A-P6 stall test open, T083_report.md s2.3)
 Vs = math.sqrt(2*W/(RHO*S*CLMAX)); n_lim = 3.4; VA = Vs*math.sqrt(n_lim); VC = 17.0; VD = 24.0
 AR = b*b/S; a_w = math.pi*AR/(1+math.sqrt(1+(AR/2)**2)); wl = W/S
@@ -109,13 +112,13 @@ P("| Case | n | Note |"); P("|---|---|---|")
 P(f"| Gust U 8 m/s at VC | {n_gust(VC,8):.2f} -> stall-limited {n_stall(VC):.2f} | wing cannot make the gust n at 17 m/s |")
 P(f"| Gust U 4 m/s at VD (half, ASM-C1-UDE-D-FRAC) | {n_gust(VD,4):.2f} (stall line {n_stall(VD):.2f}) | |")
 P(f"| Manoeuvre limit | +{n_lim} / -1.5 | A-P13 floor governs; ult +{n_lim*1.5:.1f} / -2.25; VA = {VA:.1f} ~ VD |")
-yc = 0.45*4/(3*math.pi); L_half = n_lim*W/2
+yc = SEMI*4/(3*math.pi); L_half = n_lim*W/2
 wing_half_kg = FEIN["wing_g"]/2000.0; arm_half_kg = mg("CGE-002")/2000.0; fin_half_kg = mg("FIN", "GER")/2000.0
-inertia = (wing_half_kg*0.225+2*FEIN["motor_g"]/1000*0.228+arm_half_kg*0.114+fin_half_kg*0.38)*G*n_lim     # same lumps as the iteration-1 formula, masses from the CAD table
+inertia = (wing_half_kg*SEMI/2+2*FEIN["motor_g"]/1000*0.228+arm_half_kg*0.114+fin_half_kg*0.38)*G*n_lim     # same lumps as the iteration-1 formula, masses from the CAD table
 M_relief = L_half*yc-inertia; M_unrel = L_half*yc
 sig = M_unrel*FS_ULT*FS_FIT*(SP[0]/2)/I_S
-P(f"| Spar root bending, flight n 3.4 (elliptical lift, inertia relief) | {M_relief:.2f} N m ({M_unrel:.2f} unrelieved) | design uses unrelieved {M_unrel:.2f} limit; relief lumps: wing half {wing_half_kg*1e3:.0f} g at 0.225, 2 motor assemblies {2*FEIN['motor_g']:.0f} g at 0.228, arm half {arm_half_kg*1e3:.0f} g at 0.114, fin / rib / feet half {fin_half_kg*1e3:.0f} g at 0.38 |")
-M_hg = 0.5*RHO*8**2*S*2.0/2*0.225
+P(f"| Spar root bending, flight n 3.4 (elliptical lift, inertia relief) | {M_relief:.2f} N m ({M_unrel:.2f} unrelieved) | design uses unrelieved {M_unrel:.2f} limit; relief lumps: wing half {wing_half_kg*1e3:.0f} g at {SEMI/2:.4f}, 2 motor assemblies {2*FEIN['motor_g']:.0f} g at 0.228, arm half {arm_half_kg*1e3:.0f} g at 0.114, fin / rib / feet half {fin_half_kg*1e3:.0f} g at 0.38 |")
+M_hg = 0.5*RHO*8**2*S*2.0/2*SEMI/2
 P(f"| Hover 8 m/s gust broadside (plate Cd 2.0): wing force {0.5*RHO*64*S*2.0:.1f} N, spar root | {M_hg:.2f} N m | below flight case |")
 T_CAP = 13.08                                    # N per motor at the 72 A pack limit, fresh, derate 0.93 (T083 t083_cup_checks.md, prop_a EST; was 0.898 x 9.81 = 8.8 N for the MN2212)
 T_LOW = 1.0                                      # N, lower pair (carried from the iteration-1 row, EST)
@@ -136,11 +139,11 @@ P(f"| Spar root bending, ult x fitting, unrelieved {M_unrel*FS_ULT*FS_FIT:.1f} N
 tau_sp = (n_lim*W/2)*KF/(A_S/2)
 P(f"| Spar shear at root (V / (A/2), KF) | {tau_sp/1e6:.1f} MPa | 30 | {ms(SPAR_TAU,tau_sp):+.1f} | {rating(ms(SPAR_TAU,tau_sp))} |")
 EI_S = E_CF*I_S
-ys_ = np.linspace(0, 0.45, 2001); q0 = 4*L_half/(math.pi*0.45); qy = q0*np.sqrt(np.clip(1-(ys_/0.45)**2, 0, None))
-d_ell = float(np.trapezoid(qy*ys_**2*(3*0.45-ys_)/(6*EI_S), ys_)) if hasattr(np, "trapezoid") else float(np.trapz(qy*ys_**2*(3*0.45-ys_)/(6*EI_S), ys_))
-d_tip = L_half*0.45**3/(3*EI_S)
-P(f"| Spar tip deflection at n 3.4, elliptical load (CALC, E 70 GPa, EI {EI_S:.1f} N m2, tube alone) | {d_ell*1e3:.1f} mm of 450 mm semispan ({d_ell/0.45*100:.1f} %) | 5 % (EST) | | {'PASS' if d_ell/0.45 <= 0.05 else 'FAIL'} |")
-P(f"| Same, tip-load bound (all lift at the tip, not physical) | {d_tip*1e3:.1f} mm ({d_tip/0.45*100:.1f} %) | 5 % (EST) | | info (bound) |")
+ys_ = np.linspace(0, SEMI, 2001); q0 = 4*L_half/(math.pi*SEMI); qy = q0*np.sqrt(np.clip(1-(ys_/SEMI)**2, 0, None))
+d_ell = float(np.trapezoid(qy*ys_**2*(3*SEMI-ys_)/(6*EI_S), ys_)) if hasattr(np, "trapezoid") else float(np.trapz(qy*ys_**2*(3*SEMI-ys_)/(6*EI_S), ys_))
+d_tip = L_half*SEMI**3/(3*EI_S)
+P(f"| Spar tip deflection at n 3.4, elliptical load (CALC, E 70 GPa, EI {EI_S:.1f} N m2, tube alone) | {d_ell*1e3:.1f} mm of {SEMI*1e3:.0f} mm semispan ({d_ell/SEMI*100:.1f} %) | 5 % (EST) | | {'PASS' if d_ell/SEMI <= 0.05 else 'FAIL'} |")
+P(f"| Same, tip-load bound (all lift at the tip, not physical) | {d_tip*1e3:.1f} mm ({d_tip/SEMI*100:.1f} %) | 5 % (EST) | | info (bound) |")
 P("| Spar wall under the clamp / plug zones (hoop) | PETG plugs WNG-003..005 (1.42 g each, parts table) at y = 0, +-0.285 (strut clamp), +-0.38 (rib clamp): C2 rule (unplugged ring failed by 20x) | - | - | plugs in the mass table |")
 T_br = M_pitch
 tau_f = T_br/(2*math.pi*(SP[0]/2)**2*0.20)*KP
@@ -277,7 +280,7 @@ arm_L = R_ARM-0.03
 M_arm = T_u*arm_L
 sig_arm = M_arm/Z_A*KF
 P("| Item | Value | Allowable | MS | Result |"); P("|---|---|---|---|---|")
-P(f"| Arm 12x10 root bending, thrust {T_u:.2f} N at {arm_L:.3f} m = {M_arm:.2f} N m | {sig_arm/1e6:.0f} MPa | 350 | {ms(CF_SIG_ARM,sig_arm):+.2f} | {rating(ms(CF_SIG_ARM,sig_arm))} (T-083 cup checks: 63.38 MPa, MS +4.52 with torque) |")
+P(f"| Arm 10x8 root bending, thrust {T_u:.2f} N at {arm_L:.3f} m = {M_arm:.2f} N m | {sig_arm/1e6:.0f} MPa | 350 | {ms(CF_SIG_ARM,sig_arm):+.2f} | {rating(ms(CF_SIG_ARM,sig_arm))} (T-083 cup checks: 63.38 MPa, MS +4.52 with torque) |")
 M_ps = 30*(arm_L+0.080); sig_ps = M_ps/Z_A*KF
 P(f"| Arm, prop strike 30 N (EST) at lever {arm_L:.3f} + 0.080 m = {M_ps:.1f} N m (lever as t083_cup_checks.md: MS +0.82) | {sig_ps/1e6:.0f} MPa | 350 | {ms(CF_SIG_ARM,sig_ps):+.2f} | {rating(ms(CF_SIG_ARM,sig_ps))} |")
 M_br = 30*Z_M; sig_br = M_br/Z_B*KF
@@ -298,17 +301,16 @@ P("| Motor screws / X-mount / cup rows | carried from `mechanism/out/T083_data/t
 
 # ======================================================================= 5. C5
 P("\n## 5. C5 landing on fin-tip feet (rigid-body dynamics + hand calculation)")
-TABLE_T066 = os.path.join(QPA, "mechanism", "out", "T084_data", "cad_part_table_T084.json")   # T-084: rebuilt from the T-084 CAD (fins 13.7 mm longer); T-066 table kept in T066_data
+TABLE_T066 = os.path.join(QPA, "mechanism", "out", "D279_sims", "cad_part_table_d279.json")   # D-279 (T-145E): part table of the D-277 / D-278 CAD (0.95 m, 33 mm pads), as land_d279.py; was T084_data/cad_part_table_T084.json (T-084 CAD)
 if not os.path.exists(TABLE_T066):
     os.makedirs(os.path.dirname(TABLE_T066), exist_ok=True); LM.build_table(TABLE_T066)
 LM.TABLE = TABLE_T066; LM._P = None
 st = landing_a.static()
-FP, SMAX = 36.0, 0.024                           # N plateau, m usable stroke (T083_report.md s5.2: the lowest round plateau with end tilt <= 3.0 deg and no bottoming at 1.912 kg)
+FP, SMAX = 37.5, 0.022                           # N plateau, m usable stroke: D-279 / T-144 landing corner (D279_sims/land_d279.py: Fp 37.5 / 39.0 N, s_max 0.022, 33 mm pad, D-277); was 36 N / 0.024 (T083_report.md s5.2, 1.912 kg)
 cgx, cgz = landing_a.geom()["cg"][0], landing_a.geom()["cg"][2]
-XF = 0.3415+1.5*(SMAX-0.020)                      # pad x: PAD_D2 x_foot 0.3415 (landing_path_a.PAD_D2) + 1.5 x (stroke - 20 mm) (t076d_step2_table.pad_geometry, D-222 s4.1)
-ZF = math.tan(math.radians(30.5))*(XF-cgx)+cgz-0.006      # pad centre z: edge holds A-P9 30.5 deg, pad dz 12 mm
+XF, ZF = landing_a.geom()["x_foot"], landing_a.geom()["z_foot"]   # drawn 33 mm pad from the CAD (landing_a.cad_geom: x_foot 0.3405 = X_GROUND, z_foot 0.1907), as D279; was the analysis pad XF = 0.3415 + 1.5 (SMAX - 0.020), ZF from 30.5 deg
 P(f"Static (drawn pads, CG {st['cg_x']*1e3:.2f} mm aft of LE from cad_mass.json, ground plane x {landing_a.geom()['x_foot']:.4f}): tip-over narrow axis **{st['tip_narrow']:.1f} deg: {'PASS' if st['tip_narrow'] >= 30 else 'FAIL'} vs A-P9 30 deg** (T-084: fin tube ends at FIN_H {m.FIN_H:.4f} m, option T3 of the T-068 decision s4; was 29.2 deg at FIN_H 0.180. Pad centre, CG z ignored, as T-066; the D-215 A-P9 pivot, the outer pad edge on the CG z side, gives {math.degrees(math.atan2(m.FIN_H+0.003-st['cg_z'], st['h'])):.2f} deg here and >= 31.00 deg over both trim ends, drawn and tallied CG: `mechanism/out/T084_data/tipover_t084.txt`), wide axis {st['tip_wide']:.1f} deg. Parked broadside to the wind: tips at {st['v_tip_parked']:.1f} m/s; restoring / overturning at 5 m/s {st['restore_ratio_5ms']:.2f}. I (kg m2, CAD part-table model scaled to {M_PRED} kg): {np.round(st['I'],4).tolist()}.")
-P(f"Demand basis (T-083, reused): pad plateau {FP:.0f} N, usable stroke {SMAX*1e3:.0f} mm, pad x {XF:.4f} m, z {ZF:.4f} m (analysis pad of D-222 s4.1, not the drawn pad), mass {M_PRED} kg, CG from cad_mass.json ({cgx*1e3:.2f} mm), CAD part-table mass model rebuilt from the current CAD (`T066_data/cad_part_table_T066.json`, {len(LM.parts())} parts, basic {LM.basic_mass_kg():.4f} kg), friction mu 0.40 / 0.30, pad zeta 0.02 / 0.05 / 0.10 (EST, TP-3 measures it), dt 0.2 ms.")
+P(f"Demand basis (T-083, reused): pad plateau {FP:.0f} N, usable stroke {SMAX*1e3:.0f} mm, pad x {XF:.4f} m, z {ZF:.4f} m (the drawn 33 mm pad, D-277, as D-279), mass {M_PRED} kg, CG from cad_mass.json ({cgx*1e3:.2f} mm), CAD part-table mass model rebuilt from the current CAD (`T066_data/cad_part_table_T066.json`, {len(LM.parts())} parts, basic {LM.basic_mass_kg():.4f} kg), friction mu 0.40 / 0.30, pad zeta 0.02 / 0.05 / 0.10 (EST, TP-3 measures it), dt 0.2 ms.")
 S_ = math.pi/2
 CASES = [("hard level", dict(v_sink=1.2)), ("hard 10 narrow", dict(v_sink=1.2, th_n=10)), ("hard 10 narrow neg", dict(v_sink=1.2, th_n=-10)),
          ("hard 10 wide", dict(v_sink=1.2, th_w=10)), ("hard 7/7 combo", dict(v_sink=1.2, th_n=7, th_w=7)),
@@ -325,12 +327,12 @@ for zeta in (0.02, 0.05, 0.10):
         for name, kw in CASES:
             allres[(zeta, mu, name)] = landing_a.simulate(m=M_PRED, Fp=FP, s_max=SMAX, zeta=zeta, mu=mu, dt=2e-4, T=1.5, x_foot=XF, z_foot=ZF, **kw)
 P("\nTable at pad zeta 0.05, mu 0.40 (the iteration-1 basis):")
-P("| Case | max stroke (mm) of 24 | permanent set (mm) | peak foot load (N) | side load (N) | n at CG | end tilt (deg) | drift (mm) | rib-root RF, rigid-body | rib-root RF x2.23 |"); P("|---|---|---|---|---|---|---|---|---|---|")
+P("| Case | max stroke (mm) of 22 | permanent set (mm) | peak foot load (N) | side load (N) | n at CG | end tilt (deg) | drift (mm) | rib-root RF, rigid-body | rib-root RF x2.23 |"); P("|---|---|---|---|---|---|---|---|---|---|")
 for name, kw in CASES:
     r = allres[(0.05, 0.40, name)]
     P(f"| {name} | {r['dmax_mm'].max():.1f} | {r['sp_mm'].max():.1f} | {r['F'].max():.0f} | {r['side'].max():.0f} | {r['n_peak']:.1f} | {r['tilt_end']:.1f} | {r['drift_end']*1e3:.0f} | {r['rib_rf']:.2f} | {r['rib_rf']/daf(DAF_WING):.2f} |")
 P("\nEnvelope over all 21 cases, by pad zeta and friction:")
-P("| zeta | mu | worst stroke (mm) of 24 | worst end tilt (deg, limit 3.0) | peak n (g, A-P5 limit 12) | peak foot load (N) | worst side load (N) | min rib-root RF (RB) | min rib-root RF x2.23 | verdict |"); P("|---|---|---|---|---|---|---|---|---|---|")
+P("| zeta | mu | worst stroke (mm) of 22 | worst end tilt (deg, limit 3.0) | peak n (g, A-P5 limit 12) | peak foot load (N) | worst side load (N) | min rib-root RF (RB) | min rib-root RF x2.23 | verdict |"); P("|---|---|---|---|---|---|---|---|---|---|")
 env = {}
 for zeta in (0.02, 0.05, 0.10):
     for mu in (0.40, 0.30):
@@ -338,7 +340,7 @@ for zeta in (0.02, 0.05, 0.10):
         stroke = max(r['dmax_mm'].max() for r in rs); tilt = max(r['tilt_end'] for r in rs); nn = max(r['n_peak'] for r in rs); ff = max(r['F'].max() for r in rs); sd = max(r['side'].max() for r in rs)
         rf = min(r['rib_rf'] for r in rs); env[(zeta, mu)] = (stroke, tilt, nn, rf)
         vd = []
-        if stroke > 24: vd.append("pad bottoms")
+        if stroke > SMAX*1e3: vd.append("pad bottoms")
         if tilt > 3.0: vd.append("tilt > 3.0")
         if nn > 12: vd.append("n > 12 g (A-P5)")
         if rf/daf(DAF_WING) < 1.0: vd.append("rib-root RF < 1 at x2.23")

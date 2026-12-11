@@ -1,0 +1,234 @@
+{
+ "branch": "concept-a-snapshot-fc08af93",
+ "sha": "fc08af93",
+ "usage_before": {
+  "usd": 49.060351,
+  "events": 1093,
+  "asOf": "2026-11-09T07:22:13.141Z"
+ },
+ "bom_total_computed": 1992.19,
+ "bom_parts": {
+  "goods": 1413.53,
+  "tax": 144.89,
+  "ship": 81.83,
+  "spend": 1645.25,
+  "reserve": 346.94,
+  "total": 1992.19,
+  "margin": 7.81
+ },
+ "bom_ext_sum": 1413.53,
+ "commit": {
+  "http": 500,
+  "created": null
+ },
+ "counts": {
+  "Hard constraints (requirements)": [
+   0,
+   6
+  ],
+  "Parts (parts)": [
+   0,
+   6
+  ],
+  "Bill of materials (items)": [
+   0,
+   55
+  ],
+  "Requirements (REQUIREMENTS-A)": [
+   0,
+   45
+  ],
+  "Bench and flight tests": [
+   0,
+   11
+  ],
+  "tree_objects_total": 106,
+  "tree_keys": [
+   "objectCount",
+   "tree"
+  ]
+ },
+ "package_ids": {
+  "root": "7a556fc3-9624-5b25-9553-13347611b24f",
+  "hard": "0fa81edb-47ad-54a8-b047-236e0029ccac",
+  "parts": "e9ab1cd7-b5d5-52a2-a936-0ad81bc8761a",
+  "bom": "51c7184b-2671-5ac6-ac40-7b6a59a99abb",
+  "reqs": "f22e6fbb-80c9-5b29-a0db-928aac70f94f",
+  "tests": "2c955c34-c5b7-5011-ae73-444a2caec674"
+ },
+ "spots": {
+  "BOM total": {
+   "http": 200,
+   "result": "{\"sessionId\": \"c5b21009-3ab0-49ba-893e-cd4c92f3d15f\", \"toolbox\": \"Core\", \"tool\": \"ReadObject\", \"isError\": false, \"content\": {\"text\": \"Object Details:\\n\", \"parts\": []}}"
+  },
+  "Aircraft mass": {
+   "http": 200,
+   "result": "{\"sessionId\": \"c5b21009-3ab0-49ba-893e-cd4c92f3d15f\", \"toolbox\": \"Core\", \"tool\": \"ReadObject\", \"isError\": false, \"content\": {\"text\": \"Object Details:\\n\", \"parts\": []}}"
+  },
+  "P01 unit cost": {
+   "http": 200,
+   "result": "{\"sessionId\": \"c5b21009-3ab0-49ba-893e-cd4c92f3d15f\", \"toolbox\": \"Core\", \"tool\": \"ReadObject\", \"isError\": false, \"content\": {\"text\": \"Object Details:\\n\", \"parts\": []}}"
+  },
+  "A-U1 requirement": {
+   "http": 200,
+   "result": "{\"sessionId\": \"c5b21009-3ab0-49ba-893e-cd4c92f3d15f\", \"toolbox\": \"Core\", \"tool\": \"ReadObject\", \"isError\": false, \"content\": {\"text\": \"Object Details:\\n\", \"parts\": []}}"
+  },
+  "TP-1 test": {
+   "http": 200,
+   "result": "{\"sessionId\": \"c5b21009-3ab0-49ba-893e-cd4c92f3d15f\", \"toolbox\": \"Core\", \"tool\": \"ReadObject\", \"isError\": false, \"content\": {\"text\": \"Object Details:\\n\", \"parts\": []}}"
+  }
+ },
+ "usage_after": {
+  "usd": 49.060351,
+  "events": 1093,
+  "asOf": "2026-11-09T07:22:13.141Z"
+ },
+ "usage_unchanged": true,
+ "log": [
+  {
+   "step": "usage",
+   "http": 200,
+   "err": ""
+  },
+  {
+   "step": "create_branch",
+   "http": 409,
+   "err": "BRANCH_ALREADY_EXISTS \"Branch 'concept-a-snapshot-fc08af93' already exists\""
+  },
+  {
+   "step": "package_root[0]",
+   "http": 201,
+   "err": ""
+  },
+  {
+   "step": "packages[0]",
+   "http": 201,
+   "err": ""
+  },
+  {
+   "step": "bom_items[0]",
+   "http": 201,
+   "err": ""
+  },
+  {
+   "step": "bom_items[40]",
+   "http": 201,
+   "err": ""
+  },
+  {
+   "step": "bom_attrs[0]",
+   "http": 201,
+   "err": ""
+  },
+  {
+   "step": "bom_attrs[40]",
+   "http": 201,
+   "err": ""
+  },
+  {
+   "step": "bom_attrs[80]",
+   "http": 201,
+   "err": ""
+  },
+  {
+   "step": "bom_attrs[120]",
+   "http": 201,
+   "err": ""
+  },
+  {
+   "step": "bom_attrs[160]",
+   "http": 201,
+   "err": ""
+  },
+  {
+   "step": "bom_attrs[200]",
+   "http": 201,
+   "err": ""
+  },
+  {
+   "step": "parts[0]",
+   "http": 201,
+   "err": ""
+  },
+  {
+   "step": "part_attrs[0]",
+   "http": 201,
+   "err": ""
+  },
+  {
+   "step": "requirements[0]",
+   "http": 201,
+   "err": ""
+  },
+  {
+   "step": "requirements[40]",
+   "http": 201,
+   "err": ""
+  },
+  {
+   "step": "tests[0]",
+   "http": 201,
+   "err": ""
+  },
+  {
+   "step": "hard_req[0]",
+   "http": 201,
+   "err": ""
+  },
+  {
+   "step": "hard_constraints[0]",
+   "http": 201,
+   "err": ""
+  },
+  {
+   "step": "commit",
+   "http": 500,
+   "err": "23 \"Failed to commit\""
+  },
+  {
+   "step": "tree",
+   "http": 200,
+   "err": ""
+  },
+  {
+   "step": "open_session",
+   "http": 201,
+   "err": ""
+  },
+  {
+   "step": "read BOM total",
+   "http": 200,
+   "err": ""
+  },
+  {
+   "step": "read Aircraft mass",
+   "http": 200,
+   "err": ""
+  },
+  {
+   "step": "read P01 unit cost",
+   "http": 200,
+   "err": ""
+  },
+  {
+   "step": "read A-U1 requirement",
+   "http": 200,
+   "err": ""
+  },
+  {
+   "step": "read TP-1 test",
+   "http": 200,
+   "err": ""
+  },
+  {
+   "step": "close_session",
+   "http": 200,
+   "err": ""
+  },
+  {
+   "step": "usage",
+   "http": 200,
+   "err": ""
+  }
+ ]
+}

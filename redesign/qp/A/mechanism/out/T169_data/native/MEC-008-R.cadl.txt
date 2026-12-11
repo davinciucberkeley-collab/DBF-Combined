@@ -1,0 +1,9 @@
+// MEC-008-R Z-bend keeper (printed), electrical.py:1520-1523: spacer prism (loop keeper_loops(1)[0], electrical.py:936) z ARM_Z1 8.7000..KEEP_Z0 10.8288 (thickness 2.1288), bridge prism (loop [1]) KEEP_Z0..+KEEP_T 1.0000 (electrical.py:857-858), both with the 12-gon hole loop [2].
+// Own origin z=0 at the spacer base. front_plane sketch (x,y) = repo (x,y) -> world (x,z); forward = -y native = +repo z. native (X,Y,Z) = (repo x, -(repo z - 8.7000), repo y).
+// Offset bridge by cut-back: the bridge loop is extruded over the full height 3.1288, then the L-shaped difference (bridge loop minus spacer loop) is cut away over the spacer height 2.1288; the hole is cut through.
+sketch s(front_plane) { const p = polygon([[139.0000,202.0000],[139.0000,189.9000],[142.1000,189.9000],[142.1000,202.0000]]); }
+const body = new Extrude(s, 3.1288, { operation: "new", direction: "forward" });
+sketch t(front_plane) { const q = polygon([[139.0000,189.9000],[142.1000,189.9000],[142.1000,202.0000],[142.0000,202.0000],[142.0000,193.5000],[139.0000,193.5000]]); }
+const cut1 = new Extrude(t, 2.1288, { operation: "cut", direction: "forward", target: body });
+sketch h(front_plane) { const g = polygon([[141.6000,200.0000],[141.4526,200.5500],[141.0500,200.9526],[140.5000,201.1000],[139.9500,200.9526],[139.5474,200.5500],[139.4000,200.0000],[139.5474,199.4500],[139.9500,199.0474],[140.5000,198.9000],[141.0500,199.0474],[141.4526,199.4500]]); }
+const cut2 = new Extrude(h, 3.1288, { operation: "cut", direction: "forward", target: cut1 });

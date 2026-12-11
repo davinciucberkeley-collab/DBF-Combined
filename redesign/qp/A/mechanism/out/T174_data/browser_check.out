@@ -1,0 +1,18 @@
+browser msedge
+build tab visible: False
+rows: 77 | head: Step 1 of 77: A1
+bench tags: 20 no-parts tags: 13
+step 1: A1 kind main run main | visible got 14 expected 14 | selected got 14 expected 14 | model parts 137 | match True | head: Step 1 of 77: A1
+step 20: B0k kind marker run main | visible got 19 expected 19 | selected got 0 expected 0 | model parts 137 | match True | head: Step 20 of 77: B0k (no parts)
+step 77: E7 kind main run main | visible got 137 expected 137 | selected got 1 expected 1 | model parts 137 | match True | head: Step 77 of 77: E7
+step 3: B0b kind bench run d202-bench | visible got 1 expected 1 | selected got 1 expected 1 | model parts 137 | match True | head: Step 3 of 77: B0b (bench)
+step 25: A3 kind main run spar-bench | visible got 2 expected 2 | selected got 1 expected 1 | model parts 137 | match True | head: Step 25 of 77: A3 (bench)
+step 30: B2b1 kind main run main | visible got 65 expected 65 | selected got 1 expected 1 | model parts 137 | match True | head: Step 30 of 77: B2b1
+step 40: C2 kind main run main | visible got 81 expected 81 | selected got 2 expected 2 | model parts 137 | match True | head: Step 40 of 77: C2
+after play ~1.8 s at 2x: Step 4 of 77: B0c (bench) | button: Play
+after next: Step 5 of 77: B0d (bench)
+after prev x2: Step 3 of 77: B0b (bench)
+after leaving the tab: hidden 0 selected 0
+c172-rc build tab visible: False | scorecard visible: True
+ALL MATCH
+page errors []

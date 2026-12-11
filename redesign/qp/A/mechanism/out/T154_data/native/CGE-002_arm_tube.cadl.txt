@@ -1,0 +1,10 @@
+// CGE-002-A/B arm tube, CF: wing.py:108 ARM_OD/ID 10x8, wing.py:692 TUBE_HL=R_M, common.py:47 R_M=hypot(YM,ZM), YM 0.228 ZM 0.156 sitl/cad_mass.json motor_station_y/z; L=2*R_M
+// OD 10 mm, ID 8 mm, length 552.52 mm; sketch units mm (T-154). Axis along -y (forward extrude on front_plane).
+const OD = parameter(10, 1, 100, 0.1);
+const ID = parameter(8, 1, 100, 0.1);
+const L = parameter(552.52, 1, 2000, 0.1);
+sketch s(front_plane) {
+  const outer = circle(0, 0, OD / 2);
+  const inner = circle(0, 0, ID / 2);
+}
+const body = new Extrude(s, L, { operation: "new", direction: "forward" });

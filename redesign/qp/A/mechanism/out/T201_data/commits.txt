@@ -1,0 +1,2 @@
+cb3b0c0 viewer: inspector shows a claim's computed status with its numbers and labels a differing stored status (T-201)
+23da377 index: claims.json carries computed_status, the status of the same recompute run as the claim's numbers (T-201)

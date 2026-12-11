@@ -1,0 +1,3 @@
+c172-rc lines 17 withParts 17 verified 0 priced 0 goodsFromLines 0 budgetCheck null index.bom null
+concept-a lines 42 withParts 23 verified 26 priced 0 goodsFromLines 0 budgetCheck {"total":1262.5,"limit":2000,"status":"PASS"} index.bom null
+concept-a-reborn lines 57 withParts 24 verified 46 priced 0 goodsFromLines 0 budgetCheck {"total":1408.12,"limit":2000,"status":"PASS"} index.bom null

@@ -1,0 +1,98 @@
+{
+ "concept-a-current": {
+  "src": "concept-a-snapshot-fc08af93",
+  "codes": [
+   200,
+   200
+  ],
+  "n_src": 992,
+  "n_dst": 992,
+  "same_ids": true,
+  "same_type_name": true,
+  "only_src": [],
+  "only_dst": [],
+  "dst_changes": {
+   "hasChanges": false,
+   "committedHash": "3fca02065b6b5efb1b81d1756245cafb9fac031e",
+   "totalObjectChanges": 0,
+   "added": [],
+   "modified": [],
+   "deleted": [],
+   "deletedObjects": []
+  }
+ },
+ "concept-a-native-parts": {
+  "src": "native-parts-2026-12-09",
+  "codes": [
+   200,
+   200
+  ],
+  "n_src": 51,
+  "n_dst": 51,
+  "same_ids": true,
+  "same_type_name": true,
+  "only_src": [],
+  "only_dst": [],
+  "dst_changes": {
+   "hasChanges": false,
+   "committedHash": "aa13df13da4f1ace8d869e90a732a194b7137a9f",
+   "totalObjectChanges": 0,
+   "added": [],
+   "modified": [],
+   "deleted": [],
+   "deletedObjects": []
+  }
+ },
+ "concept-a-materials": {
+  "src": "native-probe-2026-12-04",
+  "codes": [
+   200,
+   200
+  ],
+  "n_src": 42,
+  "n_dst": 42,
+  "same_ids": true,
+  "same_type_name": true,
+  "only_src": [],
+  "only_dst": [],
+  "dst_changes": {
+   "hasChanges": false,
+   "committedHash": "b04a732a3fe5cbe472930c4ac110d6c28d6522d8",
+   "totalObjectChanges": 0,
+   "added": [],
+   "modified": [],
+   "deleted": [],
+   "deletedObjects": []
+  }
+ },
+ "branches": [
+  "concept-a-current",
+  "concept-a-materials",
+  "concept-a-native-parts",
+  "concept-a-snapshot-2aba012d",
+  "concept-a-snapshot-559a54f8",
+  "concept-a-snapshot-990bce6e",
+  "concept-a-snapshot-be7a25b5",
+  "concept-a-snapshot-fc08af93",
+  "main",
+  "native-parts-2026-12-09",
+  "native-probe-2026-12-04",
+  "verify-a-78ecff17-8"
+ ],
+ "usage": [
+  200,
+  {
+   "scope": "account",
+   "asOf": "2026-11-09T07:22:13.141Z",
+   "totals": {
+    "amountUsd": 49.060351,
+    "promptTokens": 1239021,
+    "completionTokens": 816149,
+    "reasoningTokens": 744751,
+    "cacheWriteTokens": 3737860,
+    "cacheReadTokens": 21412000,
+    "eventCount": 1093
+   }
+  }
+ ]
+}

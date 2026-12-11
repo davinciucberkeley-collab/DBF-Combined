@@ -1,0 +1,8 @@
+D272_belly5 lean 28.1 umax 0.759 t_ge85 0.0 floor 0.0
+D272_h60 lean 11.0 umax 0.766 t_ge85 0.0 floor 0.0
+D272_h60s2 lean 17.8 umax 0.761 t_ge85 0.0 floor 0.0
+D272_h60s3 lean 18.0 umax 0.787 t_ge85 0.0 floor 0.0
+D272_h70 lean 11.0 umax 0.773 t_ge85 0.0 floor 0.0
+D272_h70s2 lean 14.5 umax 0.76 t_ge85 0.0 floor 0.0
+D272_h80 lean 11.6 umax 0.775 t_ge85 0.0 floor 0.0
+D272_h90 lean 11.9 umax 0.763 t_ge85 0.0 floor 0.0

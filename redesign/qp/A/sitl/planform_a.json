@@ -1,0 +1,22 @@
+{
+ "common_py_sha256": "942578ca6cd644ebc810d4d9439e89da2590c839a266f7227124bb6094b749dc",
+ "spans": {
+  "0.9500": {
+   "B": 0.95,
+   "C": 0.245,
+   "S": 0.22619625
+  },
+  "1.0000": {
+   "B": 1.0,
+   "C": 0.245,
+   "S": 0.23844625
+  },
+  "0.9000": {
+   "B": 0.9,
+   "C": 0.245,
+   "S": 0.2091075
+  }
+ },
+ "note": "generated from cad/amodel/common.py (B, C, wing_area_drawn()) by planform_a.py --write; do not edit",
+ "default": "0.9500"
+}

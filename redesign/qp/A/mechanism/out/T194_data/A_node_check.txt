@@ -1,0 +1,1 @@
+node --check ok: viewer/lib.js viewer/ui/inspector.js

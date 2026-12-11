@@ -1,0 +1,2 @@
+C1d D1 | fly [F2 notch 120/80/30]
+C1d D1 | fwd [F2 notch 120/80/30]

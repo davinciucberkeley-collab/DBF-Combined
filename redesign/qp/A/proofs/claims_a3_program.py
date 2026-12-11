@@ -88,13 +88,13 @@ def schedule(gates, start, deadline, repair, redo, recess, booked, p, p_sens, re
 
 
 kit.claim("CL-A-SCHED-SLACK", "Slack between the end of F06 and 2027-04-30 (baseline)", calc="CALC-A-SCHED", output="slack_days", unit="d", limit=(">=", 0),
-          verifies=["A-U2"], how="python -I qp/A/schedule_a.py; baseline 4 booked mornings a week, p 0.72, one crash loop; F06 ends 19 Apr. Flyable fraction is EST (RFS wind unmeasured).")
-kit.claim("CL-A-SCHED-F01", "Latest-safe F01 start minus the planned start (8 Feb)", calc="CALC-A-SCHED", output="f01_slack_days", unit="d", limit=(">=", 0),
-          verifies=["A-D8"], how="schedule_a.py latest_start(): 18 Feb on the baseline; re-plan when the main order is not placed by 28 Dec.")
-kit.claim("CL-A-SCHED-F01-DATE", "Days from the planned F01 start to the 2027-02-18 trigger", calc="CALC-A-SCHED", output="f01_to_req_days", unit="d", limit=(">=", 0),
-          verifies=["A-D8"], how="First tethered hover 8-13 Feb; trigger 2027-02-18 (BOARD QP-3 R4).")
+          verifies=["A-U2"], how="python -I qp/A/schedule_a.py; baseline 4 booked mornings a week, p 0.72, one crash loop; AM-037 plan (T-123c, 2026-12-04): F01 starts Tue 16 Feb 2027, F06 ends 28 Apr, slack +2 d (SCHEDULE-A.md AM-037 table; was 8 Feb start, 19 Apr, 11 d). Flyable fraction is EST (RFS wind unmeasured); Jacobs reopening 19 Jan is ASSUMED.")
+kit.claim("CL-A-SCHED-F01", "Latest-safe F01 start minus the planned start (16 Feb, AM-037)", calc="CALC-A-SCHED", output="f01_slack_days", unit="d", limit=(">=", 0),
+          verifies=["A-D8"], how="schedule_a.py latest_start(): 18 Feb on the baseline (planned start 16 Feb, AM-037, T-123c 2026-12-04); re-plan when the main order is not placed by 28 Dec.")
+kit.claim("CL-A-SCHED-F01-DATE", "Days from the planned F01 start (16 Feb) to the 2027-02-18 trigger", calc="CALC-A-SCHED", output="f01_to_req_days", unit="d", limit=(">=", 0),
+          verifies=["A-D8"], how="First tethered hover 16-21 Feb (AM-037 plan; was 8-13 Feb); trigger 2027-02-18 (BOARD QP-3 R4).")
 kit.claim("CL-A-SCHED-SENS", "Slack at p 0.60 (sensitivity, not the baseline)", calc="CALC-A-SCHED", output="slack_sens_days", unit="d",
-          how="schedule_a.py with p 0.60.", note="Sensitivity, no limit stated: SCHEDULE-A.md lists p 0.60 as a sensitivity; it ends 5 days after the deadline with 4 booked mornings and one crash loop (5 booked mornings: +12 d).")
+          how="schedule_a.py with p 0.60.", note="Sensitivity, no limit stated: SCHEDULE-A.md lists p 0.60 as a sensitivity; it ends 13 days after the deadline from the AM-037 start (16 Feb) with 4 booked mornings and one crash loop (T-123c, 2026-12-04; was 5 days from the superseded 8 Feb start).")
 
 
 # ================================================================ transport
@@ -120,9 +120,9 @@ stored("CL-A-COLL-DEPTH", "Deepest part overlap at any reachable pose", "P:cad3d
 stored("CL-A-WIRE-ENDS", "Wire ends not seated in a part", "P:cad3d.wire_ends_open", "-", limit=("<=", 0), verifies=["A-U4"], how="collide_a.py wire_ends check (strands per wire_inventory.json).",
        equation="len(wire_ends) in cad/out/report.json; read, not re-run")
 stored("CL-A-WIRE-FOLDS", "Wire folds (kinks)", "P:cad3d.wire_kinks", "-", limit=("<=", 0), verifies=["A-U4"], how="collide_a.py kinks check.", equation="len(kinks) in cad/out/report.json; read, not re-run")
-stored("CL-A-ASSY-STEPS", "Build steps that pass the assembly sweep", "P:cad3d.assy_steps_ok", "-", limit=(">=", "P:cad3d.assy_steps"), verifies=["A-U4"],
-       how="python -I qp/A/cad/a_assembly.py: 0 blocked, 0 unsupported, no wire laid before its ends (T-099 gates record 2026-11-23: 66 steps, 59 with parts plus 7 marker steps).",
-       equation="steps with no blocking pair in cad/out/assembly.json; read, not re-run")
+stored("CL-A-ASSY-STEPS", "Plan steps (all 77 of a_assembly_plan.py, main + bench + spar-plug runs) that pass the assembly sweep", "P:cad3d.assy_steps_ok", "-", limit=(">=", "P:cad3d.assy_steps"), verifies=["A-U4"],
+       how="python -I qp/A/cad/a_assembly.py: 0 blocked, 0 unsupported, no wire laid before its ends. Definition (T-123c, audit m2): every plan step, including the steps that place no part, counted from cad/out/ASSEMBLY.md; the limit is the step count the build guide states (77), so a step dropped from the sweep fails the claim. Was 60 against 60 (T-099 gates record: 66 steps).",
+       equation="rows of cad/out/ASSEMBLY.md with path ok, no blocking pair, nothing unsupported, against the plan step count stated in BUILD-GUIDE-A.md; read, not re-run")
 stored("CL-A-ASSY-PARTS", "Parts placed by the build sequence", "P:cad3d.assy_parts_placed", "-", limit=(">=", "P:cad3d.parts"), verifies=["A-U4"],
        how="a_assembly.py: 129 of 129 parts placed (T-099 gates record 2026-11-23), none missing from the sequence.", equation="parts across the steps of cad/out/assembly.json; read, not re-run")
 

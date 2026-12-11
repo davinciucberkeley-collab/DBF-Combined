@@ -1,0 +1,24 @@
+F13 as drawn: arms 10x8, pac | nominal petg rigid+rot kd | mass 1.9305/1.9305 | 0.01 sw 17.56/17.71 win 4.01/4.07 0.005 sw 29.30/29.56 win 4.13/4.19 | GM pit 6.55/6.65 rll 3.59/3.48 yaw 2.37/2.37
+F13 as drawn: arms 10x8, pac | nominal petg rigid+rot kd | mass 1.9305/1.9305 | 0.01 sw 13.60/13.71 win 3.17/3.21 0.005 sw 22.69/22.89 win 3.27/3.32 | GM pit 6.55/6.65 rll 3.59/3.48 yaw 2.37/2.37
+F13 as drawn: arms 10x8, pac | nominal petg rigid+rot kd | mass 1.9305/1.9305 | 0.01 sw 15.62/15.74 win 3.53/3.59 0.005 sw 26.05/26.28 win 3.64/3.70 | GM pit 6.55/6.65 rll 3.38/3.32 yaw 2.37/2.37
+F13 as drawn: arms 10x8, pac | lower al6061 pad nom (50A hi | mass 1.9305/1.9305 | 0.01 sw 7.99/8.10 win 3.74/3.81 0.005 sw 11.67/11.85 win 3.76/3.83 | GM pit 5.97/5.97 rll 9.77/9.92 yaw 2.44/2.44
+F13 as drawn: arms 10x8, pac | lower al6061 pad nom (50A hi | mass 1.9305/1.9305 | 0.01 sw 6.21/6.30 win 2.97/3.02 0.005 sw 9.08/9.22 win 2.98/3.04 | GM pit 5.61/5.61 rll 9.77/9.92 yaw 2.44/2.44
+F13 as drawn: arms 10x8, pac | lower al6061 pad nom (50A hi | mass 1.9305/1.9305 | 0.01 sw 7.09/7.19 win 3.30/3.36 0.005 sw 10.35/10.52 win 3.31/3.37 | GM pit 5.28/5.20 rll 9.77/9.77 yaw 2.44/2.44
+F13 as drawn: arms 10x8, pac | lower petg pad soft (30 hi | mass 1.9305/1.9305 | 0.01 sw 8.05/8.10 win 3.58/3.58 0.005 sw 11.62/11.64 win 3.74/3.76 | GM pit 8.00/7.88 rll 2.72/2.68 yaw 2.44/2.41
+F13 as drawn: arms 10x8, pac | lower petg pad soft (30 hi | mass 1.9305/1.9305 | 0.01 sw 6.25/6.29 win 2.84/2.84 0.005 sw 9.03/9.05 win 2.97/2.98 | GM pit 7.76/7.64 rll 2.72/2.68 yaw 2.44/2.41
+F13 as drawn: arms 10x8, pac | lower petg pad soft (30 hi | mass 1.9305/1.9305 | 0.01 sw 7.15/7.19 win 3.15/3.16 0.005 sw 10.31/10.33 win 3.29/3.31 | GM pit 6.75/6.75 rll 2.60/2.56 yaw 2.44/2.41
+F13 as drawn: arms 10x8, pac | nominal al6061 pad stiff (7 kd | mass 1.9305/1.9305 | 0.01 sw 7.86/7.93 win 3.64/3.67 0.005 sw 11.61/11.66 win 3.64/3.67 | GM pit 8.38/8.25 rll 8.12/8.12 yaw 2.41/2.37
+F13 as drawn: arms 10x8, pac | nominal al6061 pad stiff (7 kd | mass 1.9305/1.9305 | 0.01 sw 6.07/6.13 win 2.88/2.90 0.005 sw 9.06/9.11 win 2.88/2.90 | GM pit 8.00/7.88 rll 8.12/8.12 yaw 2.41/2.37
+F13 as drawn: arms 10x8, pac | nominal al6061 pad stiff (7 kd | mass 1.9305/1.9305 | 0.01 sw 6.99/7.05 win 3.21/3.24 0.005 sw 10.28/10.34 win 3.21/3.24 | GM pit 7.29/7.18 rll 8.12/8.12 yaw 2.41/2.37
+T123 fwd stop CAD: pack x =  | nominal petg rigid+rot kd | mass 1.9305/1.9305 | 0.01 sw 19.20/17.71 win 4.17/4.07 0.005 sw 32.41/29.56 win 4.38/4.19 | GM pit 6.45/6.65 rll 3.48/3.48 yaw 2.37/2.37
+T123 fwd stop CAD: pack x =  | nominal petg rigid+rot kd | mass 1.9305/1.9305 | 0.01 sw 14.87/13.71 win 3.29/3.21 0.005 sw 25.11/22.89 win 3.48/3.32 | GM pit 6.45/6.65 rll 3.48/3.48 yaw 2.37/2.37
+T123 fwd stop CAD: pack x =  | nominal petg rigid+rot kd | mass 1.9305/1.9305 | 0.01 sw 17.07/15.74 win 3.68/3.59 0.005 sw 28.81/26.28 win 3.86/3.70 | GM pit 6.45/6.65 rll 3.32/3.32 yaw 2.37/2.37
+T123 fwd stop CAD: pack x =  | lower al6061 pad nom (50A hi | mass 1.9305/1.9305 | 0.01 sw 7.97/8.10 win 3.90/3.81 0.005 sw 11.50/11.85 win 4.12/3.83 | GM pit 5.97/5.97 rll 9.77/9.92 yaw 2.44/2.44
+T123 fwd stop CAD: pack x =  | lower al6061 pad nom (50A hi | mass 1.9305/1.9305 | 0.01 sw 6.20/6.30 win 3.11/3.02 0.005 sw 8.95/9.22 win 3.28/3.04 | GM pit 5.61/5.61 rll 9.77/9.92 yaw 2.44/2.44
+T123 fwd stop CAD: pack x =  | lower al6061 pad nom (50A hi | mass 1.9305/1.9305 | 0.01 sw 7.08/7.19 win 3.43/3.36 0.005 sw 10.21/10.52 win 3.62/3.37 | GM pit 5.28/5.20 rll 9.77/9.77 yaw 2.44/2.44
+T123 fwd stop CAD: pack x =  | lower petg pad soft (30 hi | mass 1.9305/1.9305 | 0.01 sw 7.91/8.10 win 3.80/3.58 0.005 sw 11.42/11.64 win 4.06/3.76 | GM pit 8.00/7.88 rll 2.68/2.68 yaw 2.44/2.41
+T123 fwd stop CAD: pack x =  | lower petg pad soft (30 hi | mass 1.9305/1.9305 | 0.01 sw 6.15/6.29 win 3.03/2.84 0.005 sw 8.88/9.05 win 3.23/2.98 | GM pit 7.76/7.64 rll 2.68/2.68 yaw 2.44/2.41
+T123 fwd stop CAD: pack x =  | lower petg pad soft (30 hi | mass 1.9305/1.9305 | 0.01 sw 7.02/7.19 win 3.34/3.16 0.005 sw 10.13/10.33 win 3.57/3.31 | GM pit 6.86/6.75 rll 2.56/2.56 yaw 2.44/2.41
+T123 fwd stop CAD: pack x =  | nominal al6061 pad stiff (7 kd | mass 1.9305/1.9305 | 0.01 sw 8.11/7.93 win 3.86/3.67 0.005 sw 11.51/11.66 win 3.86/3.67 | GM pit 8.38/8.25 rll 8.12/8.12 yaw 2.41/2.37
+T123 fwd stop CAD: pack x =  | nominal al6061 pad stiff (7 kd | mass 1.9305/1.9305 | 0.01 sw 6.26/6.13 win 3.05/2.90 0.005 sw 8.98/9.11 win 3.05/2.90 | GM pit 8.00/7.88 rll 8.12/8.12 yaw 2.41/2.37
+T123 fwd stop CAD: pack x =  | nominal al6061 pad stiff (7 kd | mass 1.9305/1.9305 | 0.01 sw 7.22/7.05 win 3.41/3.24 0.005 sw 10.20/10.34 win 3.41/3.24 | GM pit 7.18/7.18 rll 8.12/8.12 yaw 2.41/2.37

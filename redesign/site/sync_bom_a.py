@@ -75,5 +75,19 @@ a = s.index('<section class="view" id="bom" hidden>')
 i = s.index('<section class="c">', a)
 j = s.index('</section>', s.index('<span class="ds-source">', i)) + len('</section>')
 s = s[:i] + section + s[j:]
+
+# Hand-written rows elsewhere on the page that quote the current BOM (T-125c): same numbers, patched in place.
+import re
+m = lambda v: f"${v:,.2f}"
+PATCH = [
+    (r"<b>now \$[\d,.]+</b> \(bom_a\.py", f"<b>now {m(t['total'])}</b> (bom_a.py"),
+    (r"<td>\$[\d,.]+ of \$2,000 \(\d+ lines, margin \$[\d,.]+\); Order 1 \$[\d,.]+ \(EST\)</td>",
+     f"<td>{m(t['total'])} of $2,000 ({len(rows)} lines, margin {m(t['margin'])}); Order 1 {m(o1_total)} (EST)</td>"),
+    (r"current \$[\d,.]+, \$[\d,.]+ if unverified lines run 30 % over", f"current {m(t['total'])}, {m(t30['total'])} if unverified lines run 30 % over"),
+    (r"concept A: \$[\d,.]+ · \$[\d,.]+ left \(", f"concept A: {m(t['total'])} · {m(t['margin'])} left ("),
+]
+for pat, new in PATCH:
+    s, n = re.subn(pat, lambda _m, new=new: new, s)
+    assert n == 1, (pat, n)
 open(APP, "w", encoding="utf-8").write(s)
 print(f"BOM tab: {len(rows)} lines, total ${t['total']:,.2f}, margin ${t['margin']:,.2f}, +30 % margin ${t30['margin']:,.2f}, Order 1 ${o1_total:,.2f}")

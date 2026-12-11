@@ -38,6 +38,8 @@ Bank 30 deg: R = V^2 / (g tan 30) = 289 / (9.807 x 0.5774) = **51.0 m**. **Leg 1
 
 ## 3. Hover-mode time: 3.0 min total (incl. go-around)
 
+> **D-273 (AM-105, 2026-12-02): the hover budget is now 161.7 s**, re-derived from the A.param descent settings (landing in QLAND: 50-6 m at `Q_WP_SPD_DN` 1.2 m/s = 36.7 s, 6-0 m at `Q_LAND_FINAL_SPD` 0.3 m/s = 20 s, plus 5 s landing detection, ardupilot.org qland-mode.html read 2026-12-02); climb, hold and go-around unchanged. The 3.0 min was a derived budget, not a requirement (AM-105). The table below is the record.
+
 | Segment | Basis | s |
 |---|---|---|
 | Climb 0-50 m at 2 m/s | A2 | 25 |
@@ -50,6 +52,8 @@ Bank 30 deg: R = V^2 / (g tan 30) = 289 / (9.807 x 0.5774) = **51.0 m**. **Leg 1
 The go-around is inside the energy budget of s4, not the reserve. Wind (D-184, WIND.md): <= 5 m/s mean, gust <= 8 m/s; hover with the wing edge into the wind within +-10 deg by pilot yaw (+-20 deg for steady and gust only), belly-on only to 3 m/s, `Q_WVANE_ENABLE` 3 / `Q_WVANE_GAIN` 1 / `Q_WVANE_SPD_MAX` 2 (side into the wind = the wing edge; D-186 accepted **conditionally**: works in calm SITL only, so before the first free hover run SITL with WIND.md's 1 m/s turbulence model, heading excursion <= 15 deg, and fly the card QLOITER -> QSTABILIZE -> FBWA within 2 s so the vane never acts before the pitch-over; tether check M9); lean about 29 deg at 5 m/s belly-on (SIZING-A s4). Yaw authority >= 0.35 N m must be confirmed on the bench; if the hanging test gives < 0.30 N m the 5 m/s card is reopened.
 
 ## 4. Reserve and energy (record at the Tattu 2300 mAh 4S, 34.0 Wh nameplate, V; superseded by the 2,800 mAh pack, T-083, see the status note at the top; D-183b: the pack stays, the CNHL 3000 is dropped)
+
+**[T-123c, 2026-12-04 (audit m4): the table below is the Tattu 2300 record (34.0 Wh, usable 24.5 Wh). Current basis: 2.8 Ah x 14.8 V = 41.4 Wh, usable 29.84 Wh (x 0.90 x 0.80); hover 304.1 W at 1.934 kg over 161.7 s; cruise available 214.9 s against 201.6 s needed (CL-A-CRUISE-AVAIL, `params-A.json`, run_all 2026-12-04). D-278 / D-280 (2026-12-06, 0.95 m wing, drawn S 0.2262 m2, predicted 1.979 kg after D-286, 1.9625 kg before): cruise available 203.4 s against 201.6 s needed; 1.3 Vs 17.95 m/s against 18 (S 0.22 m^2 in the stall line above is the older basis).]**
 
 Reserve 20 % of nameplate and worn-pack floor 0.90 (A2). Usable = 34.0 x 0.90 x 0.80 = **24.5 Wh**. Hover power from `prop_a.py` (APC 9x4.5MR PER3 static data x0.93 derate, cant 16 deg, 3 % download, ESC 0.98, x1.10 control margin); transitions and climb scaled from SIZING-A (1.56 and 0.29 Wh at 1.37 kg, as m^1.5 and m `EST`); cruise 161 W x (m/1.37)^0.58 `EST`. Reproduce: `python -I mission_gate_a.py`.
 

@@ -1,0 +1,10 @@
+// CGE-005-R V strut 8x6 CF: wing.py:114 STRUT_OD 0.008 STRUT_ID 0.006; wing.py:115-116 STRUT_S (-0.074, 0.0229, 0) STRUT_E (0.050, 0.285, 0) => L = hypot(0.124, 0.2621) = 289.95 mm, angle 64.68 deg (wing.py:1485-1493, `st_.tube('X', (0,0,0), L, ...)`). The tilt is a placement rotate, not modelled here
+// OD 8 mm, ID 6 mm, length 289.952 mm; sketch units mm (T-154). Own origin at the centre of one end face; axis along -y (forward extrude on front_plane).
+const OD = parameter(8, 1, 100, 0.01);
+const ID = parameter(6, 0, 100, 0.01);
+const L = parameter(289.952, 1, 2000, 0.01);
+sketch s(front_plane) {
+  const outer = circle(0, 0, OD / 2);
+  const inner = circle(0, 0, ID / 2);
+}
+const body = new Extrude(s, L, { operation: "new", direction: "forward" });

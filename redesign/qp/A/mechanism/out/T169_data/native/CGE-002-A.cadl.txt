@@ -1,0 +1,9 @@
+// CGE-002-A arm tube 10x8 x 552.5215 mm CF with two 4.8 mm phase-lead exit holes (wing.py:1420-1426): OD 2*TUBE_RO 10.0, ID 2*TUBE_RI 8.0 (wing.py:691), length 2*TUBE_HL = 552.5215 (wing.py:692), HOLE_R 2.4 at s = +-HOLE_S 18.0 (wing.py:714).
+// Own origin: tube axis along native y, start face y=0 (extrude reverse = +y). Repo hole axis is tube-frame z (cylinder z 3.5..7.5 on the SIG side, wing.py:1425, _tube_cyl wing.py:1381); native hole axis is x (right_plane, a proven plane): native (x,y,z) = (repo tube z, repo y + TUBE_HL, repo tube x).
+// UR hole: s=+18 (repo y +18) sig +1 -> native y 294.2607, cut forward (+x); LL hole: s=-18, sig -1 -> native y 258.2607, cut reverse (-x). The cut starts at the axis plane (the lumen is empty there), so it also removes wall slivers at z 3.2..3.5 on the hole edge that the repo cylinder (starting at 3.5) leaves: about 1-2 mm3 per hole.
+sketch s(front_plane) { const o = circle(0, 0, 5.0000); const i = circle(0, 0, 4.0000); }
+const body = new Extrude(s, 552.5215, { operation: "new", direction: "reverse" });
+sketch h1(right_plane) { const c1 = circle(294.2607, 0, 2.4000); }
+const cut1 = new Extrude(h1, 7.5, { operation: "cut", direction: "forward", target: body });
+sketch h2(right_plane) { const c2 = circle(258.2607, 0, 2.4000); }
+const cut2 = new Extrude(h2, 7.5, { operation: "cut", direction: "reverse", target: cut1 });

@@ -1,0 +1,60 @@
+-# davinciucberkeley-collab/dbf-combined @ a77e7de4 (read only). GENERATED: edit the importer, not this file.
++# davinciucberkeley-collab/dbf-combined @ 62b7f29a (read only). GENERATED: edit the importer, not this file.
+-  inspired_by: ["dbf-combined@a77e7de4 redesign/qp/A/cad (a_model.py, amodel/), qp/A/params-A.json"]
++  inspired_by: ["dbf-combined@62b7f29a redesign/qp/A/cad (a_model.py, amodel/), qp/A/params-A.json"]
+-    propulsion: {max_thrust_n: 11.7, axis: [-0.9563, 0.1651, -0.2413], role: both}
++    propulsion: {max_thrust_n: 8.81, axis: [-0.9563, 0.1651, -0.2413], role: both}
+-    propulsion: {max_thrust_n: 11.7, axis: [-0.9563, 0.1651, 0.2413], role: both}
++    propulsion: {max_thrust_n: 8.81, axis: [-0.9563, 0.1651, 0.2413], role: both}
+-    propulsion: {max_thrust_n: 11.7, axis: [-0.9563, -0.1651, -0.2413], role: both}
++    propulsion: {max_thrust_n: 8.81, axis: [-0.9563, -0.1651, -0.2413], role: both}
+-    propulsion: {max_thrust_n: 11.7, axis: [-0.9563, -0.1651, 0.2413], role: both}
++    propulsion: {max_thrust_n: 8.81, axis: [-0.9563, -0.1651, 0.2413], role: both}
+-    note: rebuilt from DBF-Combined a77e7de4 redesign/qp/A/cad by plane import dbf
++    note: rebuilt from DBF-Combined 62b7f29a redesign/qp/A/cad by plane import dbf
+-    note: rebuilt from DBF-Combined a77e7de4 redesign/qp/A/cad by plane import dbf
++    note: rebuilt from DBF-Combined 62b7f29a redesign/qp/A/cad by plane import dbf
+-    note: rebuilt from DBF-Combined a77e7de4 redesign/qp/A/cad by plane import dbf
++    note: rebuilt from DBF-Combined 62b7f29a redesign/qp/A/cad by plane import dbf
+-    note: rebuilt from DBF-Combined a77e7de4 redesign/qp/A/cad by plane import dbf
++    note: rebuilt from DBF-Combined 62b7f29a redesign/qp/A/cad by plane import dbf
+-    note: rebuilt from DBF-Combined a77e7de4 redesign/qp/A/cad by plane import dbf
++    note: rebuilt from DBF-Combined 62b7f29a redesign/qp/A/cad by plane import dbf
+-    note: rebuilt from DBF-Combined a77e7de4 redesign/qp/A/cad by plane import dbf
++    note: rebuilt from DBF-Combined 62b7f29a redesign/qp/A/cad by plane import dbf
+-    note: rebuilt from DBF-Combined a77e7de4 redesign/qp/A/cad by plane import dbf
++    note: rebuilt from DBF-Combined 62b7f29a redesign/qp/A/cad by plane import dbf
+-    note: rebuilt from DBF-Combined a77e7de4 redesign/qp/A/cad by plane import dbf
++    note: rebuilt from DBF-Combined 62b7f29a redesign/qp/A/cad by plane import dbf
+-    note: rebuilt from DBF-Combined a77e7de4 redesign/qp/A/cad by plane import dbf
++    note: rebuilt from DBF-Combined 62b7f29a redesign/qp/A/cad by plane import dbf
+-    note: rebuilt from DBF-Combined a77e7de4 redesign/qp/A/cad by plane import dbf
++    note: rebuilt from DBF-Combined 62b7f29a redesign/qp/A/cad by plane import dbf
+-    note: rebuilt from DBF-Combined a77e7de4 redesign/qp/A/cad by plane import dbf
++    note: rebuilt from DBF-Combined 62b7f29a redesign/qp/A/cad by plane import dbf
+-    note: rebuilt from DBF-Combined a77e7de4 redesign/qp/A/cad by plane import dbf
++    note: rebuilt from DBF-Combined 62b7f29a redesign/qp/A/cad by plane import dbf
+-    note: rebuilt from DBF-Combined a77e7de4 redesign/qp/A/cad by plane import dbf
++    note: rebuilt from DBF-Combined 62b7f29a redesign/qp/A/cad by plane import dbf
+-    note: rebuilt from DBF-Combined a77e7de4 redesign/qp/A/cad by plane import dbf
++    note: rebuilt from DBF-Combined 62b7f29a redesign/qp/A/cad by plane import dbf
+-    note: rebuilt from DBF-Combined a77e7de4 redesign/qp/A/cad by plane import dbf
++    note: rebuilt from DBF-Combined 62b7f29a redesign/qp/A/cad by plane import dbf
+-    note: rebuilt from DBF-Combined a77e7de4 redesign/qp/A/cad by plane import dbf
++    note: rebuilt from DBF-Combined 62b7f29a redesign/qp/A/cad by plane import dbf
+-    note: rebuilt from DBF-Combined a77e7de4 redesign/qp/A/cad by plane import dbf
++    note: rebuilt from DBF-Combined 62b7f29a redesign/qp/A/cad by plane import dbf
+-    note: rebuilt from DBF-Combined a77e7de4 redesign/qp/A/cad by plane import dbf
++    note: rebuilt from DBF-Combined 62b7f29a redesign/qp/A/cad by plane import dbf
+-    note: rebuilt from DBF-Combined a77e7de4 redesign/qp/A/cad by plane import dbf
++    note: rebuilt from DBF-Combined 62b7f29a redesign/qp/A/cad by plane import dbf
+-    note: rebuilt from DBF-Combined a77e7de4 redesign/qp/A/cad by plane import dbf
++    note: rebuilt from DBF-Combined 62b7f29a redesign/qp/A/cad by plane import dbf
+-    note: rebuilt from DBF-Combined a77e7de4 redesign/qp/A/cad by plane import dbf
++    note: rebuilt from DBF-Combined 62b7f29a redesign/qp/A/cad by plane import dbf
+-    note: rebuilt from DBF-Combined a77e7de4 redesign/qp/A/cad by plane import dbf
++    note: rebuilt from DBF-Combined 62b7f29a redesign/qp/A/cad by plane import dbf
+-    note: rebuilt from DBF-Combined a77e7de4 redesign/qp/A/cad by plane import dbf
++    note: rebuilt from DBF-Combined 62b7f29a redesign/qp/A/cad by plane import dbf
+-    note: rebuilt from DBF-Combined a77e7de4 redesign/qp/A/cad by plane import dbf
++    note: rebuilt from DBF-Combined 62b7f29a redesign/qp/A/cad by plane import dbf

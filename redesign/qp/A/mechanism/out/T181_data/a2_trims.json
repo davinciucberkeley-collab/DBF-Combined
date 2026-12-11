@@ -1,0 +1,106 @@
+{
+ "UR": {
+  "steps": [
+   [
+    "as constructed",
+    849.78084263246
+   ],
+   [
+    "CGE-001 hub outer body (OCC, fillets)",
+    825.4957526138614
+   ],
+   [
+    "CGE-001 hub tray pad flange box",
+    825.4957526138614
+   ],
+   [
+    "CGE-002-A arm tube, solid cylinder r 5.0",
+    825.4957526138614
+   ],
+   [
+    "CGE-009-UR doubler, solid cylinder r 6.0",
+    825.4957526138614
+   ]
+  ],
+  "bodies": 1,
+  "step": 825.496
+ },
+ "UL": {
+  "steps": [
+   [
+    "as constructed",
+    631.3808426324593
+   ],
+   [
+    "CGE-001 hub outer body (OCC, fillets)",
+    607.0957526138617
+   ],
+   [
+    "CGE-001 hub tray pad flange box",
+    607.0957526138617
+   ],
+   [
+    "CGE-002-B arm tube, solid cylinder r 5.0",
+    607.0957526138617
+   ],
+   [
+    "CGE-009-UL doubler, solid cylinder r 6.0",
+    607.0957526138617
+   ]
+  ],
+  "bodies": 1,
+  "step": 607.05
+ },
+ "LR": {
+  "steps": [
+   [
+    "as constructed",
+    803.7008426324606
+   ],
+   [
+    "CGE-001 hub outer body (OCC, fillets)",
+    779.4157526138627
+   ],
+   [
+    "CGE-001 hub tray pad flange box",
+    779.4157526138627
+   ],
+   [
+    "CGE-002-B arm tube, solid cylinder r 5.0",
+    779.4157526138627
+   ],
+   [
+    "CGE-009-LR doubler, solid cylinder r 6.0",
+    779.4157526138627
+   ]
+  ],
+  "bodies": 1,
+  "step": 779.415
+ },
+ "LL": {
+  "steps": [
+   [
+    "as constructed",
+    1022.1008426324609
+   ],
+   [
+    "CGE-001 hub outer body (OCC, fillets)",
+    997.8157526138612
+   ],
+   [
+    "CGE-001 hub tray pad flange box",
+    997.8157526138612
+   ],
+   [
+    "CGE-002-A arm tube, solid cylinder r 5.0",
+    997.8157526138612
+   ],
+   [
+    "CGE-009-LL doubler, solid cylinder r 6.0",
+    997.8157526138612
+   ]
+  ],
+  "bodies": 1,
+  "step": 997.894
+ }
+}

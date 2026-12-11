@@ -896,3 +896,2146 @@ Requirement IDs: R-GEN-01.
 ```text
 Yes, PR and merge
 ```
+
+## AM-095 — 2026-12-02 — Build-film audit by Dillon: store the fixes, do not render yet
+Relation: Dillon audits the build film and gives fixes one by one; record each in docs/audits/2026-12-02-film-fixes.md (queue); no film re-render until he gives the go-ahead.
+Requirement IDs: R-GEN-01.
+
+```text
+I'm going to audit the build film and give multiple fixes, just store them for now until I give you the go ahead to do the new build film. For example, in this step, it is hard to see what is happening.
+```
+
+## AM-096 — 2026-12-02 — Build-film audit finished; Explorer fixes to queue, no work until go-ahead
+Relation: the film audit is complete (F1-F23 in docs/audits/2026-12-02-film-fixes.md); further Explorer fixes go into docs/audits/2026-12-02-explorer-fixes.md; nothing is started until Dillon gives the go-ahead.
+Requirement IDs: R-GEN-01.
+
+```text
+Okay, done with the build film, I'm gonna give you a few more fixes, wait until I give you the go until you begin. Here, try to better incorporate this graph so it is not the only white thing on the screen
+```
+
+## AM-097 — 2026-12-02 — Fix the pushrod checks and design now
+Relation: the pushrod buckling check (qp5_checks, 34.8 N, 2026-11-15) and the linkage claims (51 N) predate the 8 V servo rail (D-262, stall force 56.5 N); re-check at the current load and fix the design (thicker rod and / or servo end points short of the stop).
+Requirement IDs: R-PHY-10, R-GEN-01.
+
+```text
+Yes, fix it now
+```
+
+## AM-098 — 2026-12-02 — Queue the DaVinci verification layer; begin all fixes and the film rebuild
+Relation: go-ahead for the film fix queue (F1-F23, AM-095), the Explorer fix queue (X1-X9, AM-096), the D-269 pushrod fix in progress (AM-097) and the DaVinci verification layer (queued as X10 / plan in docs/integration/davinci-verification-plan.md); then rebuild the film.
+Requirement IDs: R-INT-04, R-PHY-10, R-GEN-01.
+
+```text
+Yes, queue it and begin all the fixes and rebuild of the film
+```
+
+## AM-099 — 2026-12-02 — Finish every open item of the AM-098 run
+Relation: completes AM-098: full film render and frame checks, the fix-queue rows, DaVinci (combined snapshot branch with the verification layer and read-back), fresh review, commit / PR, status page, weekly card, ledger. Asked after the status list of open items (whole-aircraft STEP missing from the DaVinci tree, film not rendered, nothing committed).
+Requirement IDs: R-INT-04, R-PHY-10, R-GEN-01.
+
+```text
+Do all of that, it seems like you stopped
+```
+
+## AM-100 — 2026-12-02 — Film small-subject re-render deferred
+Relation: answer to the AM-099 close-out question "Fix the 4 small film shots and re-render (~80 min)?". The 4 size-rule FAILs (B4, D5, D5b, E6) stay open under T-111; no re-render until the user asks.
+Requirement IDs: R-VID-02, R-VID-03.
+
+```text
+Not now
+```
+
+## AM-101 — 2026-12-02 — Whole aircraft must be visible in DaVinci
+Relation: reopens the AM-099 DaVinci geometry item (whole-aircraft package not listed by the web tree on concept-a-snapshot-fc08af93). Cause found: the tree's childrenCount per package counts only the children of the last commit that touched it; fix is a one-commit rebuild of the CAD geometry tree (tools/davinci_cad_rebuild_a.py).
+Requirement IDs: R-INT-04.
+
+```text
+I need the whole aircraft to be visible so try again in Davinci
+```
+
+## AM-102 — 2026-12-02 — Fix the failing claims as design flaws
+Relation: answer to "Start a design-fix pass on the 13 failing claims?" after the user observed that the failing claims (horn rib / elevon foam, vibration, mass) are design flaws, not items for physical testing. Supersedes the D-212 rev 3 / D-237 / D-239 deferral of these FAILs to bench / tap tests.
+Requirement IDs: R-PHY-09, R-PHY-10, R-OPT-01.
+
+```text
+Why are there still failing claims, these don't seem like something that is based on physical testing but a design flaw instead
+```
+
+```text
+Yes, fix them
+```
+
+## AM-103 — 2026-12-02 — Mass is not a hard constraint
+Relation: amends the mass gate (A-P1 / A-D3, 1.47 kg) for AM-102: mass is a derived requirement; the governing check is that the aircraft flies at its real mass; the team can carry up to about 20 kg (CLAUDE.md hard cap stays < 25 kg).
+Requirement IDs: R-PHY-10, R-OPT-01.
+
+```text
+Also, the mass isn't a hard constraint as long as it can fly, the team can carry something up to likely 20kg
+```
+
+## AM-104 — 2026-12-02 — Subtract or modify before adding mass
+Relation: qualifies AM-103 for the AM-102 fix pass: added mass is allowed, but the design ladder (subtract, modify, rearrange before add; CLAUDE.md "subtract before adding") is applied first and the lowest working rung is chosen.
+Requirement IDs: R-PHY-10, R-OPT-01.
+
+```text
+While adding mass is allowed, remember our earlier specification that sometimes subtractions or modification is better but LLMs can often overlook that
+```
+
+## AM-105 — 2026-12-02 — No 3-minute hover limit; the aircraft must fly effectively
+Relation: amends the mission basis of A-D2 (hover_s 180 s "3.0 min hover mode incl. 40 s go-around") for the AM-102 cruise-time fix: the hover time is a derived phase budget, not a hard limit; the mission must remain an effective flight.
+Requirement IDs: R-PHY-10, R-OPT-01.
+
+```text
+There is not 3-minute hover hard limit
+```
+
+```text
+But it should effectively fly
+```
+
+## AM-106 — 2026-12-02 — Judge vibration on forced response
+Relation: answer to "For the vibration band rule, which way should I go?" (options: use forced response / keep iterating). D-185 (a) (strongly coupled modes >= 20 % from the rotor bands) is replaced as a pass / fail criterion by the forced-response checks (FC acceleration <= 30 m/s2 over the operating window and the rpm sweep, control gain margins >= 2.0); the modal screen is kept as information.
+Requirement IDs: R-PHY-10, R-PHY-09.
+
+```text
+Use forced response
+```
+
+## AM-107 — 2026-12-02 — Implement vibration design E2 (with the flight-sim re-run it needs)
+Relation: answer to "Implement E2 and allow the flight-sim re-run it needs?" (T-115): arms 10x8 (RMRC), pack 10 mm forward, FC on a carrier plate on 4 Sorbothane 50 pads at 80 mm, f_trans 40 Hz, centre bay recut; approves the SITL re-run for the CG change (pitch use) — sims are otherwise manual (ask first).
+Requirement IDs: R-PHY-10, R-PHY-09.
+
+```text
+Yes, implement E2
+```
+
+## AM-108 — 2026-12-03 — Re-run the full build film after everything else
+Relation: go-ahead for the film re-render held since the 2 Dec film-fix audit (docs/audits/2026-12-02-film-fixes.md); run it after the D-272 refresh, 3-D gates, run_all and commit are finished.
+Requirement IDs: R-VID-02, R-VID-03.
+
+```text
+Also, rerun the full build film when everything else is finished
+```
+
+## AM-109 — 2026-12-02 (recorded late, 2026-12-03) — Check the cup FEA
+Relation: given after AM-107 (before AM-108); asks for a check of the D-272 motor-cup FEA. Answered by the fresh review (T115_review.md) and the converged mesh ladder in mechanism/out/T115_cup_fea.md "Review M1 response" (T-115).
+Requirement IDs: R-PHY-10.
+
+```text
+Check the fea
+```
+
+## AM-110 — 2026-12-03 — Re-run the flight sims too
+Relation: follows AM-108; approves the full SITL flight / hover / landing rounds (refresh target "sims", normally manual) on the D-272 geometry, run before the film so the proofs and status use the new results.
+Requirement IDs: R-PHY-10, R-PHY-09.
+
+```text
+Also the flight sims
+```
+
+## AM-111 — 2026-12-04 — December 2 meeting execution plan (Douglas): consolidate, simplify, validate, demonstrate, prepare to manufacture
+Relation: new program of work on top of the master spec; pasted by Dillon as the whole message. Sets the model defaults (Fable low conductor, Opus advisor / engineering builder / reviewer, Sonnet software builder / maintenance, Haiku scout), which override the Agent Standard tier defaults where they differ (the role names of the standard stay). Target: major deliverables before 2026-12-16. Objectives are rows R-DEC-01..R-DEC-13; tasks T-117 onward; plan phase 10.
+Requirement IDs: R-DEC-01..R-DEC-13.
+
+```text
+# DBF Aircraft Development — December 2 Meeting Execution Plan
+
+Act as the lead engineering conductor responsible for executing my individual responsibilities (Dillon) for the UC Berkeley Design-Build-Fly capstone project following our December 2 meeting with Douglas.
+
+Our objective over the next two weeks is to transition from independent development and design exploration toward a consolidated, validated, manufacturing-ready aircraft.
+
+The overarching philosophy is **consolidate, simplify, validate, demonstrate, and prepare to manufacture**.
+
+## 1. Operating Instructions
+
+Before making changes, inspect the existing repository, agent standards, project documentation, design history, requirements, simulation results, DaVinci documentation, and DBF Hangar integration.
+
+Understand what already exists before developing anything new.
+
+Follow these principles throughout execution:
+
+- Before adding something, determine whether existing functionality can be modified, reused, consolidated, or removed.
+- Avoid creating redundant interfaces, scripts, tests, documentation, and data sources.
+- Favor engineering accuracy, simplicity, maintainability, computational efficiency, and usability.
+- Use Superpowers where applicable for planning, implementation, debugging, and verification.
+- Use Impeccable for interface and visual design audits where applicable.
+- Follow James's latest agent standards unless they conflict with explicit project objectives. Surface significant conflicts.
+- Do not unnecessarily modify work belonging to other team members.
+- Do not merge changes into the shared main branch without authorization.
+- Do not fabricate engineering results, simulation outputs, or claims.
+- Do not place orders or incur substantial external expenses without my approval.
+
+## 2. Multi-Agent Architecture
+
+Use Fable with low reasoning as the primary conductor.
+
+The conductor is responsible for maintaining the overall plan, delegating tasks, resolving conflicts, reviewing results, coordinating agents, and integrating completed work.
+
+Use the following model assignments as defaults:
+
+| Role | Model | Application |
+|---|---|---|
+| Conductor | Fable Low | Strategic coordination, integration, simplification, and long-running work |
+| Engineering advisor | Opus High | Difficult engineering decisions, initial diagnosis, research strategy, and troubleshooting |
+| Engineering builder | Opus Medium | Aircraft design, DaVinci development, and engineering calculations |
+| Software builder | Sonnet Medium | Implementation, scripting, interfaces, and integration |
+| Scout | Haiku | Simple searches, repository exploration, and information extraction |
+| Reviewer | Opus High | Critical engineering verification and independent audits |
+| Maintenance agent | Sonnet Low | Routine cleanup, documentation, and straightforward optimization |
+
+Do not use expensive models simply because they are available. However, do not delegate complex engineering decisions to weaker models merely to minimize token costs.
+
+Consider total task cost, execution time, retries, and reliability rather than token pricing alone.
+
+Allow the conductor to implement small changes directly when delegation would introduce unnecessary overhead.
+
+All significant agent changes should be reviewed by the conductor before being integrated.
+
+Where supported, parallelize independent tasks without allowing agents to modify overlapping files simultaneously.
+
+Evaluate available caching strategies and determine which is most economical for our actual usage patterns.
+
+## 3. Persistent Execution and Context Management
+
+Create or reuse a single persistent project execution ledger.
+
+Store the following information:
+
+- All objectives from this prompt.
+- Individual tasks and acceptance criteria.
+- Task dependencies.
+- Assigned agents.
+- Current status.
+- Completed work and verification evidence.
+- Outstanding issues.
+- Engineering decisions and their rationale.
+- Relevant file locations.
+- Next actions.
+- Blockers requiring human intervention.
+
+Ensure the complete objectives of this prompt remain accessible following context compaction, session restarts, model changes, or usage limits.
+
+Reference the execution ledger from the appropriate persistent agent instructions.
+
+Following context compaction or a new session, reload the ledger and resume from the first appropriate incomplete task.
+
+Do not restart completed work unnecessarily.
+
+Do not consider the project complete merely because one major objective has been achieved.
+
+Every objective must ultimately be classified as:
+
+- Completed and verified.
+- Blocked, with a specific explanation.
+- Deferred, with explicit justification.
+
+Maintain the ledger as a working source of truth, not another unnecessary standalone interface.
+
+## 4. Finalize and Audit Concept A
+
+Conduct a comprehensive engineering audit of the current aircraft design.
+
+Review:
+
+- Aircraft geometry and configuration.
+- Aerodynamic performance.
+- Structural integrity.
+- Aircraft mass and mass distribution.
+- Center of gravity and stability.
+- Propulsion and power requirements.
+- Battery performance.
+- VTOL and forward-flight functionality, where applicable.
+- Component compatibility.
+- Mechanical clearances and interference.
+- Assembly feasibility.
+- Manufacturing feasibility.
+- Existing requirements and engineering claims.
+
+Verify that engineering claims are supported by calculations, simulations, or credible technical evidence.
+
+Identify inconsistencies between the CAD, simulations, BOM, build guide, and stated specifications.
+
+Resolve issues that can be addressed with existing information.
+
+Clearly distinguish verified results, estimates, assumptions, and unvalidated claims.
+
+Avoid unnecessary redesign of systems that already satisfy their requirements.
+
+The objective is to converge toward a reliable, manufacturable aircraft rather than endlessly explore new concepts.
+
+## 5. Transition to a DaVinci-First Design Workflow
+
+This is a major priority from the December 2 meeting.
+
+Douglas explicitly recommended building everything in DaVinci unless it cannot reasonably be accomplished there.
+
+Use the existing Concept A design as the engineering baseline, but transition toward a native DaVinci implementation.
+
+### 5.1 — Understand DaVinci capabilities
+
+Review all available DaVinci API documentation, examples, existing integrations, previous benchmark results, and known limitations.
+
+Determine:
+
+- What can be created natively.
+- What can be imported.
+- What can be edited parametrically.
+- Which simulations can be performed.
+- Which functions are unreliable or unsupported.
+- How geometry and results can be exported.
+- How DaVinci can interact with DBF Hangar.
+
+Do not repeatedly load the entire API documentation into every agent's context.
+
+Implement a lightweight mechanism that surfaces the relevant documentation at the appropriate stage of a task.
+
+### 5.2 — Rebuild the aircraft
+
+Recreate or migrate the current aircraft into DaVinci, preserving validated engineering intent and critical specifications.
+
+Prioritize native DaVinci geometry and design operations.
+
+Only use external Claude-generated geometry when DaVinci cannot reliably accomplish the task.
+
+Document exceptions and explain why they were necessary.
+
+Use the rebuilding process as an opportunity to simplify unnecessary geometry, design complexity, and redundant workflows.
+
+### 5.3 — Validate the DaVinci design
+
+Compare the resulting DaVinci aircraft against the existing validated Concept A baseline.
+
+Verify consistency in geometry, dimensions, mass properties where available, component placement, assembly interfaces, and relevant engineering requirements.
+
+Investigate existing import and simulation problems.
+
+Do not classify an import as successful solely because geometry appears in the viewer.
+
+Verify that the geometry is usable for downstream design, simulation, and manufacturing.
+
+Provide an honest assessment of remaining DaVinci limitations.
+
+## 6. Consolidate Concept A Explorer into DBF Hangar
+
+DBF Hangar should become the team's shared engineering studio.
+
+The Concept A Explorer should no longer be developed as an independent long-term product.
+
+Inspect the existing DBF Hangar architecture and coordinate with Tristan's work before implementing integration.
+
+Identify functionality in Concept A Explorer that should be:
+
+- Migrated into DBF Hangar.
+- Connected to existing DBF Hangar functionality.
+- Consolidated with another implementation.
+- Preserved temporarily during migration.
+- Removed after successful replacement.
+
+Integrate or prepare integration of the following capabilities:
+
+- Aircraft geometry and CAD.
+- Design specifications.
+- Physics simulation results.
+- Aerodynamic and structural results.
+- Aircraft design status.
+- BOM and budget.
+- Build guide.
+- Assembly animations.
+- Build film.
+- DaVinci integration.
+- Design version history.
+- Automatic regeneration.
+
+Reuse existing DBF Hangar components and design conventions wherever possible.
+
+Avoid creating another independent viewer or duplicating functionality already being developed by Tristan or Vaibhav.
+
+Support the team's intended architecture of separate branches and responsibilities, with one centralized engineering studio and shared data.
+
+Preserve the existing Concept A workspace until its replacement has been verified.
+
+## 7. Optimize Automatic Regeneration and Simulation Runtime
+
+The current regeneration process takes approximately 80 minutes because it reruns computationally expensive simulations and build-film generation.
+
+Investigate the actual sources of runtime before making changes.
+
+Profile:
+
+- Physics simulations.
+- Aerodynamic and structural analysis.
+- Geometry generation.
+- Build-film rendering.
+- Visualization generation.
+- Validation tests.
+- File operations.
+- Repeated calculations.
+
+Record baseline runtimes.
+
+Develop a dependency-aware regeneration system that determines which outputs are affected by a particular design change.
+
+The conceptual dependency structure should be:
+
+Human intent → Requirements → Specifications → Components → Tests and simulations → Results and visualizations.
+
+For example:
+
+- Changing a component's color should not rerun physics simulations.
+- Changing a BOM price should not regenerate CAD geometry.
+- Changing a wing dimension should trigger relevant aerodynamic and structural validation, along with any other genuinely affected systems.
+- Updating documentation should not regenerate the build film.
+- Unchanged simulation inputs should reuse valid cached results.
+
+Implement appropriate dependency tracking, input hashing, caching, incremental generation, and parallel execution where technically justified.
+
+Separate quick development checks from full engineering validation.
+
+Maintain the ability to perform a complete regeneration when necessary.
+
+Never reuse stale simulation results when relevant inputs have changed.
+
+Benchmark the optimized workflow against the original workflow using representative design changes.
+
+Prioritize meaningful runtime improvements without sacrificing engineering validity.
+
+Coordinate with James and Tristan so this mechanism can eventually share the centralized requirements and testing infrastructure.
+
+## 8. Repository Simplification and Cleanup
+
+Conduct a systematic audit of the aircraft development repository.
+
+Identify:
+
+- Duplicate scripts.
+- Unused dependencies.
+- Obsolete design files.
+- Redundant interfaces.
+- Repeated tests.
+- Outdated documentation.
+- Unnecessary generated artifacts.
+- Excessive agent instructions.
+- Overcomplicated scripts.
+- Conflicting requirements.
+- Multiple implementations of the same functionality.
+
+Where appropriate, consolidate these into simpler implementations.
+
+Reduce code and infrastructure complexity without sacrificing useful capabilities or reproducibility.
+
+Do not delete historical engineering evidence, validated design versions, or files required by another team member.
+
+Preserve recoverability through version control.
+
+Verify that functionality remains intact following cleanup.
+
+Report measurable improvements where practical, including runtime, repository size, test count, and code complexity.
+
+Do not add an elaborate cleanup framework that itself introduces unnecessary complexity.
+
+## 9. Finalize the BOM and Manufacturing Strategy
+
+Prepare the aircraft for physical manufacturing shortly after winter break.
+
+Audit the existing BOM and ensure it accurately reflects the latest validated aircraft design.
+
+For each relevant component, identify:
+
+- Component name.
+- Quantity.
+- Specifications.
+- Estimated unit cost.
+- Total cost.
+- Supplier or manufacturing method.
+- Estimated lead time.
+- Reusability.
+- Replacement cost.
+- Design dependencies.
+- Readiness for purchasing.
+
+Distinguish purchased components, manufactured components, and 3D-printed components.
+
+### Budget optimization
+
+The current project budget is approximately $2,000.
+
+Douglas emphasized that spending the entire budget on one aircraft would leave us with limited ability to recover from manufacturing errors or crashes.
+
+Evaluate:
+
+1. Full aircraft manufacturing cost.
+2. Minimum viable prototype cost.
+3. Cost of a second build using reusable components.
+4. Cost of replacing common failure components.
+5. Potential design changes that reduce manufacturing cost.
+6. Recommended spare components.
+7. Cost and feasibility of initial test prints.
+
+Investigate whether expensive components can be reused while lower-cost structural components can be replaced or reprinted.
+
+Where appropriate, evaluate opportunities to reduce component weight or cost without compromising essential engineering requirements.
+
+Do not blindly optimize for cost at the expense of safety or aircraft functionality.
+
+Prepare an initial purchasing recommendation divided into:
+
+- Components ready to order.
+- Long-lead-time components.
+- Components requiring further validation.
+- Components that should not yet be purchased.
+- Initial test-print candidates.
+
+Do not make purchases without authorization.
+
+Prepare the BOM and budget information for integration into DBF Hangar's interactive aircraft viewer.
+
+## 10. Finalize the Aircraft Build Film
+
+Improve the existing build film rather than unnecessarily creating a new video system.
+
+The final film should be suitable for inclusion in the team's end-of-semester highlight reel and future MEng technical examination.
+
+The film should demonstrate:
+
+- Overall aircraft configuration.
+- Major design iterations.
+- Evolution toward the current design.
+- Individual aircraft components.
+- Step-by-step assembly.
+- Mechanical connections and interfaces.
+- Component motion and functionality.
+- Internal component placement.
+- Relevant aircraft operating modes.
+- Verified engineering results where appropriate.
+- Final assembled aircraft.
+
+Use clear camera motion, appropriate close-ups, smooth transitions, and concise explanations.
+
+Prioritize technical clarity and professional presentation.
+
+Avoid excessive visual effects, lengthy text, unnecessary transitions, or misleading animations.
+
+Ensure that the geometry shown corresponds to the actual aircraft design.
+
+Clearly distinguish illustrative animations from validated simulation results.
+
+Make the build film available through DBF Hangar or prepare it for seamless integration.
+
+Also prepare reusable short clips, GIFs, images, or interactive demonstrations for the team's larger highlight reel.
+
+Coordinate with the other team members rather than independently building a competing team-wide showcase.
+
+## 11. Prepare End-of-Semester Demonstration Material
+
+Prepare my individual contributions for the team's consolidated demonstration.
+
+Create concise, visually compelling demonstrations of:
+
+- Aircraft design evolution.
+- The current aircraft configuration.
+- Native DaVinci design functionality.
+- Automated design regeneration.
+- Engineering simulations.
+- Requirements validation.
+- Assembly and manufacturing.
+- BOM and budget visualization.
+- Integration with DBF Hangar.
+
+Each demonstration should communicate what was achieved, why it matters, and what evidence supports it.
+
+Prioritize visuals over lengthy written explanations.
+
+Reuse existing demonstrations, animations, and results wherever possible.
+
+The objective is to make our semester's accomplishments understandable to Douglas, Kosa, and other lab members without requiring them to navigate numerous disconnected interfaces.
+
+## 12. Cross-Team Coordination
+
+Respect the current division of responsibilities:
+
+- Dillon: Aircraft design, DaVinci, build film, BOM, manufacturing readiness.
+- Tristan: DBF Hangar infrastructure, collaborative workspaces, centralized viewer, and integration.
+- James: Agent standards, requirements, validation tests, and weekly updates.
+- Vaibhav: OpenCA, motion analysis, engineering simulations, and simulation integration.
+
+Prepare and provide the necessary CAD and STEP files for Vaibhav's aircraft simulations.
+
+Coordinate shared requirements, specifications, and validation data with James.
+
+Prepare integration-ready aircraft functionality for Tristan.
+
+Identify dependencies on other team members early.
+
+Do not independently rebuild their systems unless explicitly necessary and authorized.
+
+If another team member's implementation is not locally available, document the integration requirements and continue with independent work rather than creating an unnecessary substitute.
+
+## 13. Execution Priorities
+
+Execute tasks according to the following priority order, adjusting for technical dependencies and parallelization opportunities.
+
+### Priority 1 — Immediate
+
+- Inspect existing systems and create the persistent execution plan.
+- Coordinate DBF Hangar integration.
+- Establish the DaVinci-first workflow.
+- Begin aircraft design migration and validation.
+- Profile regeneration bottlenecks.
+- Identify redundant systems and conflicting requirements.
+
+### Priority 2 — Major Deliverables
+
+- Complete the DaVinci aircraft design as far as technically feasible.
+- Consolidate Concept A Explorer functionality into DBF Hangar.
+- Implement dependency-aware regeneration.
+- Resolve critical engineering design issues.
+- Finalize the build film.
+- Prepare demonstration assets.
+
+### Priority 3 — Manufacturing Readiness
+
+- Finalize and validate the BOM.
+- Evaluate minimum viable prototype costs.
+- Develop initial purchasing recommendations.
+- Identify test-print candidates.
+- Prepare manufacturing and assembly information.
+
+### Priority 4 — Final Verification
+
+- Complete repository cleanup.
+- Perform independent engineering and software audits.
+- Verify integration compatibility.
+- Verify demonstration quality.
+- Confirm that all objectives have been addressed.
+- Update the persistent project ledger.
+
+Aim to complete the major deliverables before December 16.
+
+## 14. Final Audits
+
+Before declaring the work complete, conduct independent audits covering:
+
+**Engineering audit:** Aircraft accuracy, design requirements, simulation validity, component compatibility, and manufacturing readiness.
+
+**Software audit:** Architecture, bugs, redundancy, performance, integration, and maintainability.
+
+**Interface audit:** Visual consistency, usability, clarity, and compatibility with DBF Hangar. Use Impeccable where available.
+
+**Task-completion audit:** Compare the final state against every objective and acceptance criterion in this prompt.
+
+**Simplification audit:** Determine whether anything newly generated can be removed, consolidated, or simplified.
+
+Use an independent capable reviewer for consequential engineering and architectural decisions.
+
+Fix identified problems where feasible and rerun relevant verification.
+
+## 15. Communication and Output Requirements
+
+Minimize conversational text output.
+
+Do not provide lengthy explanations of routine operations, repetitive summaries, or descriptions of every file modification.
+
+Maintain detailed technical information in the appropriate project files and persistent execution ledger instead.
+
+Only interrupt me for:
+
+- Significant engineering decisions requiring my input.
+- Conflicting requirements that cannot be responsibly resolved.
+- External expenditures.
+- Irreversible or consequential changes.
+- Critical blockers.
+- Important findings.
+- Major milestone completion.
+- Direct answers to my questions.
+
+Use concise progress updates when necessary.
+
+Do not ask for approval of routine, reversible implementation decisions.
+
+Continue through independent tasks without repeatedly stopping for confirmation.
+
+At the end of execution, provide only:
+
+1. Completed objectives.
+2. Verification results.
+3. Measurable improvements.
+4. Remaining blockers.
+5. Decisions requiring my attention.
+6. Recommended next actions.
+
+## Begin Execution
+
+Start by inspecting the existing project and reconciling this prompt against current progress.
+
+Build a dependency-aware execution plan, persist it, assign appropriate agents, and begin implementation.
+
+Do not simply return a proposed plan. Execute it.
+
+Do not stop after completing the first phase. Continue through all feasible objectives, preserving progress across context compaction and usage interruptions.
+
+The final result should be a simpler, more reliable, better-integrated aircraft engineering workflow that is ready to demonstrate and approaching physical manufacturing.
+```
+
+## AM-112 — 2026-12-04 — Run the vibration analysis at the flying pack position
+Relation: answer to "Run the 72-case vibration analysis with the pack at the flying (aft) position?" (audit 2026-12-04 finding C1, T-123); an approved exception to the ask-before-sims rule for this FE run only.
+Requirement IDs: R-DEC-03, R-PHY-10.
+
+```text
+Yes, run it
+```
+
+## AM-113 — 2026-12-04 — Start the vibration design fix
+Relation: answer to "Start the vibration design fix, with the analysis runs it needs?" (T-133: CL-A-VIB-FC fails at both buildable pack positions, T123_vib_flying.md); approves the FE runs that fix needs.
+Requirement IDs: R-DEC-03, R-PHY-10.
+
+```text
+Yes, start it
+```
+
+
+## AM-114 — 2026-12-05 — Away up to 9 hours: design decisions go to the conductor
+Relation: standing instruction for the current run (AM-111 program, T-133 and later tasks); does not lift the rules on purchases, merges to main, pushes to shared repositories, film re-render or sim rounds.
+Requirement IDs: R-DEC-13, R-GEN-01.
+
+```text
+I'm going to be a way for up to 9 hours so bring any design decisions back to the conductor without going to me unless it is absolutely necessary
+```
+
+## AM-115 — 2026-12-05 — Sim round approved: landing and flight at the D-275 state
+Relation: answer to the conductor's question "Approve the landing and flight simulation re-run (about 4 hours)?" (D-275 stale records: landing stroke, transition pitch use, SITL wind / roll claims). One round only; does not lift the rules on purchases, merges, pushes or the film re-render.
+Requirement IDs: R-DEC-03, R-PHY-10.
+
+```text
+Yes, run sims
+```
+
+## AM-116 — 2026-12-05 — Way out for the two failing claims: weigh the motor mounts first
+Relation: answer to the conductor's question "Which way out for the two failing claims?" (D-275; CL-A-STALL-PRED and CL-A-LANDING-STROKE after the T-136 sim round). Options offered: weigh the mounts first (recommended, lighter cup print as fallback), or go straight to the lighter cup print.
+Requirement IDs: R-DEC-03, R-PHY-10.
+
+```text
+Weigh mounts first
+```
+
+## AM-117 — 2026-12-05 — Keep verifying without physical parts; one shot at ordering
+Relation: follows D-276 (AM-116, weigh the motors on arrival). New constraint on the approach: the design and the order must be verified as far as possible before anything is bought, because a wrong order cannot be repeated (budget margin $8.44). Does not approve any purchase.
+Requirement IDs: R-DEC-03, R-DEC-08, R-PHY-10, R-OPT-02.
+
+```text
+Is there not a way to continue to verify thy the design without needing the physical parts, we only really have one shot so ordering things and having them be wrong is not really in the cards
+```
+
+## AM-118 — 2026-12-05 — Sim round approved for the margin package (D-277)
+Relation: answer to the conductor's question "Approve one more simulation round to verify the margin package?" (asked before the T-141 review withdrew the cruise-need and 18.5 m/s levers; the conductor then said the round should wait until the package is settled; the answer came after that message). Applied to the corrected package: taller feet and the voltage-scheduled spin cap at 18 m/s cruise. One round; no purchase, push, merge or film render.
+Requirement IDs: R-DEC-03, R-PHY-10.
+
+```text
+Yes, run sims
+```
+
+## AM-119 — 2026-12-06 — Stall and cruise-time margin: add 50 mm of span
+Relation: answer to the conductor's question "How do you want to handle the stall and cruise-time margin?" (options: add 50 mm of span; shorten the cruise requirement and fly faster; accept the 0.4 % miss until CLmax is measured). Design change to the wing; the conductor works out how (D-278). No purchase, push, merge, film render or sim round is approved by this answer.
+Requirement IDs: R-DEC-03, R-DEC-08, R-PHY-10.
+
+```text
+Add 50 mm span
+```
+
+## AM-120 — 2026-12-06 — Away 10 hours; queries go to the conductor
+Relation: sent while the span change (AM-119, T-143) was starting. Conductor's reading (as AM-114): for about 10 hours the conductor answers the questions it would otherwise put to Dillon about the design work in hand, logs each decision in the CHANGE-LOG, and reports on his return. That includes whether to run the sim round the span change needs (local compute, reversible). It does not cover purchases, pushes, merges, the film re-render, hangar pushes or messages to other people: those still wait for Dillon.
+Requirement IDs: R-DEC-03, R-GEN-02.
+
+```text
+I'm going to be away for the next 10 hours so send all queries to the conductor
+```
+
+## AM-121 — 2026-12-06 — Put the finalised design and all the work into the hangar
+Relation: follows AM-119 / AM-120. Conductor's reading: once the span change is verified and committed, re-import concept A (design, proofs, sims, documents) into dbf-hangar on a local branch, data only, as in T-126. The hangar is Tristan's repository: no push or pull request without Dillon's explicit word (standing rule), so the import is prepared locally and offered on his return.
+Requirement IDs: R-DEC-10, R-DEC-11.
+
+```text
+Also, when the design is finalized, try to incorporate it and all of the work we have done into the hangar
+```
+
+## AM-122 — 2026-12-06 — Stall and cruise-time robustness: measure CLmax first
+Relation: answer to the conductor's question "How do you want to handle the stall and cruise-time robustness gap: measure the wing's maximum lift first, or go to a 1.00 m span?" after the span change (D-278 to D-280). The span stays 0.95 m; the 1.00 m option is not taken; the in-flight CLmax test TP-11 decides. No purchase, push, merge, film render or sim round is approved by this answer.
+Requirement IDs: R-DEC-03, R-DEC-08, R-PHY-10.
+
+```text
+Measure CLmax first
+```
+
+## AM-123 — 2026-12-08 — Weekly update card for the current week
+Relation: standing AM-042 (keep Dillon's card on the team weekly-updates artifact current). Write the card for the week Dec 2 to Dec 9 (meeting 2026-12-09), covering the whole period since 2026-12-02, short bullets in plain words. The artifact is public and owned by a teammate: only Dillon's own card is written.
+Requirement IDs: R-GEN-02.
+
+```text
+Can you put what we have done so far into the weekly updates, same as you did last week. But make sure it is for the updated week
+```
+
+## AM-124 — 2026-12-08 — Task status tags on the weekly card
+Relation: follows AM-123. Set the status tag of each of the six committed tasks on Dillon's card (week to 2026-12-09) to match the status given in the conversation: tasks 1 to 3 in progress, task 4 not started (waiting on the DaVinci CAD reference), task 5 done, task 6 not started (Order 1 not placed); a one-line note per task. Only Dillon's own card is written.
+Requirement IDs: R-GEN-02.
+
+```text
+Update the status tags on the card to match
+```
+
+## AM-125 — 2026-12-08 — Go on the film re-render; start the BOM lines
+Relation: lifts the film hold (AM-095, film-fix rule) for one re-render of the build film on the 0.95 m wing (D-278 to D-280), with the stale on-screen text corrected (FILM-FINAL-CUT-PLAN section 3). Starts the price and stock check of the unverified BOM lines; no purchase (Order 1 stays unapproved, T-093).
+Requirement IDs: R-DEC-09, R-VID-02, R-DEC-08.
+
+```text
+Go on the film re-render and start the BOM lines
+```
+
+## AM-126 — 2026-12-08 — Sim round approved (desk verification before physical tests)
+Relation: one sim round (no-sims-until-asked rule, AM-033) covering the three items offered: the two checks still flagged stale (in-band vibration corners, thin bond margin), the SITL gaps (gyro notch not loaded, the Lua hold-on-bad-reading branch not exercised), and the vibration cases at 1.9305 kg instead of 1.9625 kg. Context from Dillon in the same exchange: the card tasks are for this week and no physical testing is possible, so the design is to be audited and verified as far as it can be without physical tests.
+Requirement IDs: R-DEC-03, R-PHY-10.
+
+```text
+All of the tasks are for this week and we cannot do physical testing, is the design audited and as verified as it can be without these physical tests?
+```
+
+```text
+Yes, run the sim round
+```
+
+## AM-127 — 2026-12-08 — Test a reduced roll gain and re-run roll
+Relation: follows AM-126. The vibration re-run at 1.9625 kg (T-151D) gave a gain-margin minimum of 1.99988 against the 2.0 limit (roll, hi corner). Approved: test a reduced roll loop gain in the gain-margin model and re-run the roll flight case (one more sim).
+Requirement IDs: R-DEC-03, R-PHY-10.
+
+```text
+Yes, test the reduced roll gain and re-run roll
+```
+
+## AM-128 — 2026-12-08 — Work on other weekly-card tasks in parallel
+Relation: follows AM-127. While the roll-gain scan runs, work on the other weekly-card tasks that need no physical test and no outside action.
+Requirement IDs: R-DEC-03, R-DEC-08.
+
+```text
+Could you work on any of the other tasks from the weekly updates in parallel?
+```
+
+## AM-129 — 2026-12-08 — DaVinci's own CAD, not Fusion
+Relation: clarifies R-DEC-04 (T-124). Douglas had said to use Fusion; Dillon's decision is to use DaVinci's own CAD (the CAD Language found in the web editor: planes `front_plane` etc.) for the DaVinci-first rebuild.
+Requirement IDs: R-DEC-04.
+
+```text
+Initially we were doing the design in fusion, but since I believe Davinci has its own cad we will use that
+```
+
+## AM-130 — 2026-12-08 — Hover re-run with the reduced roll gains
+Relation: follows AM-127. Approved: one sim round, the 8 hover wind flights of the D281 set with roll rate gains x 0.95.
+Requirement IDs: R-DEC-03, R-PHY-10.
+
+```text
+Run the hover re-run
+```
+
+## AM-131 — 2026-12-08 — Damper fluid: blend; 1 kg load cell listing
+Relation: follows AM-125 (BOM lines) and the T-151B damper fluid result. Dillon's decision: blend the damper fluid (about 40,000 cSt from 30,000 and 50,000 cSt). He also supplied the Amazon listing for the 1 kg load cell (ShangHJ 2 sets, 1 kg + HX711, $9.99).
+Requirement IDs: R-DEC-08, R-DEC-03.
+
+```text
+I would say blend for the damper fluid and here is the digital load sensor
+```
+
+## AM-132 — 2026-12-08 — Douglas's guidance on DaVinci (meeting transcript excerpt supplied by Dillon)
+Relation: context for R-DEC-04 (T-124, T-154) and AM-129. Guidance as quoted: build everything in DaVinci unless you can't, then build with Claude and bring it in; surface the right API information at the right time; simplify while rebuilding; import and rebuild and keep most things in DaVinci; Claude may operate the UI as needed.
+Requirement IDs: R-DEC-04.
+
+```text
+This is what douglas said about using Davinci "
+
+I was just wondering what the next steps would be with DaVinci. Because I
+have the API. I proved that it could import things, but it's kind of still it's not as good with the
+testing. And the import still gets kind of sketchy at times. So I'm still trying to debug it a bit. But
+when we go to the actual build, do we want to use the API to import what we did with Claude, or
+do we want to prompt Claude through DaVinci now to kind of remake it and all in DaVinci?
+[32:33] Speaker 1: Yeah. I think you want to I think now that the API is a thing, a good kind of
+challenge/constraint would be build everything in DaVinci unless you can't. And then you can
+build something with Claude and bring it in. I actually was running a test overnight build of a
+plane for your project. I started it last night, and it's still working. But one thing I noticed is that it
+did lots of planning and did lots of stuff, but it missed yeah, kind of the same thing. Claude will
+forget to read all of the DaVinci docs on how to use the API. So you want to figure out a way to
+surface the right information of the API at the right time. Because basically, yeah, I think that
+kind of context engineering thing will be one challenge. And then, yeah, I think DaVinci, they're
+still figuring out how to make it a CAD tool as well as everything else. So the next steps for
+DaVinci would be and this might be a good discipline for also having Claude simplify things as it
+rebuilds. But yeah, import and rebuild and keep most things in there. And then you can still have
+Claude operate the UI and stuff as needed with DaVinci. I mean, it seems like so I'm looking at
+your artifact, your update artifact.
+
+"
+```
+
+## AM-133 — 2026-12-08 — Work-queue mod
+Relation: session tooling (AM-001 quiet output). A Claude Code mod (pane beside the chat) showing the work queue and the steps to follow; it reads the git-ignored `.claude/work-queue.json`, which Claude keeps current. Not a repo interface (the mod lives in the user's Claude folder).
+Requirement IDs: R-GEN-01.
+
+```text
+Make a mod with your queue and steps to follow
+```
+
+## AM-134 — 2026-12-08 — Film re-render and transition / pitch flight runs with the new roll gains
+Relation: follows AM-127 / AM-130 (D-282) and the film-fix item F25 (D-283 damper text). Approved: one film re-render, and one sim round of the transition and pitch flight runs with the D-282 roll gains.
+Requirement IDs: R-DEC-09, R-VID-02, R-DEC-03, R-PHY-10.
+
+```text
+Do the film re-render and the transition and pitch flight runs
+```
+
+## AM-135 — 2026-12-08 — More weekly-card tasks in parallel
+Relation: repeats AM-128 while the film render runs. Started: native DaVinci parts batch 1 (R-DEC-04) and the sensitivity re-run on the final state (R-DEC-03).
+Requirement IDs: R-DEC-04, R-DEC-03.
+
+```text
+Can you do any of the other tasks in parallel
+```
+
+## AM-136 — 2026-12-08 — Update the work-queue mod
+Relation: follows AM-133 (the work-queue pane). The queue file `.claude/work-queue.json` is brought up to date.
+Requirement IDs: R-DEC-13.
+
+```text
+Update the mod
+```
+
+## AM-137 — 2026-12-08 — CAD Language grammar into the DaVinci API Guide
+Relation: approves the edit asked about under AM-135 / AM-136; source is docs/integration/davinci-native-rebuild.md section 9 (T-154, T-158).
+Requirement IDs: R-DEC-04.
+
+```text
+Add the CAD Language grammar to the API Guide
+```
+
+## AM-138 — 2026-12-08 — DaVinci Material menu screenshot
+Relation: answers the request under AM-136 (material / density route). Screenshot: Material menu shows "MATERIAL, No material assigned, + Assign Material, Color override"; Assign Material opens "Select Material: Select an object by using the search bar" (a material is a separate object).
+Requirement IDs: R-DEC-04.
+
+```text
+here is the material menu
+```
+
+## AM-139 — 2026-12-08 — Explorer to be merged into the hangar repo eventually (Douglas)
+Relation: extends R-DEC-05 / AM-121 (hangar migration) and the hangar-is-the-team-interface rule; no date given ("eventually"). Recorded as a queued task (T-160); not started. dbf-hangar is Tristan's repo: no push or PR without Dillon.
+Requirement IDs: R-DEC-05.
+
+```text
+Also, Douglas wants us to merge the concept A explorer into the hangar repo eventually
+```
+
+## AM-140 — 2026-12-08 — Order 1 on hold
+Relation: decision on T-093 (Order 1, $925.54 at 2026-12-08 prices). Order 1 is held until Dillon says otherwise; nothing is ordered. Schedule effect to be stated from SCHEDULE-A.md, not assumed.
+Requirement IDs: R-DEC-08.
+
+```text
+Hold order 1 for now
+```
+
+## AM-141 — 2026-12-08 — Material assigned in the DaVinci editor
+Relation: Dillon did the step asked after T-159 (screenshot: Select Material for "T159 WNG-003-C plug", search "T159", result "T159 PETG print, effective" highlighted). Next: read both objects back to see how the link is stored.
+Requirement IDs: R-DEC-04.
+
+```text
+It should be added now
+```
+
+## AM-142 — 2026-12-08 — Screenshot: material assigned, editor source shows importMaterial
+Relation: answers the check asked after T-159 part 2. Screenshot of geometry "T159 WNG-003-C plug" on native-probe-2026-12-04: Material menu shows "T159 PETG print, effective" with "+ Change"; CODE line 1 reads `const material = importMaterial( Model.T159 PETG print, effective );` (object chip); FEATURES shows References and body; status bar "Needs Review", "42 Objects, 3 Depth". No text in the message.
+Requirement IDs: R-DEC-04.
+
+```text
+[screenshot only]
+```
+
+## AM-143 — 2026-12-08 — Run the remaining work; Dillon remote; push later
+Relation: answers the push question after commit a77e7de4. Remaining work runs now (fresh review, open finding m-5, phone status page, local hangar re-import, DaVinci follow-ups). No push until Dillon is back. Dillon is remote: keep the phone status page current.
+Requirement IDs: R-DEC-03, R-DEC-04, R-DEC-05.
+
+```text
+Run the remaining work, I am remote right now so we will push later
+```
+
+## AM-144 — 2026-12-09 — Store the validated native parts in DaVinci
+Relation: approves the question after commit 3c39380e: store the 37 validated native parts in the DaVinci Concept A project on a NEW branch (never main; indexing cost under a cent each). Task T-164.
+Requirement IDs: R-DEC-04.
+
+```text
+Yeah store them
+```
+
+## AM-145 — 2026-12-09 — Compare the hangar stall calc with ours
+Relation: step 1 of the plan given for the hangar SKIP of CL-A-STALL-PRED (T-162 finding): read-only comparison of the hangar `stall` calc with our `stall_pred`.
+Requirement IDs: R-DEC-10, R-DEC-11.
+
+```text
+Do step 1
+```
+
+## AM-146 — 2026-12-09 — CAD interface file may be updated
+Relation: permission for the open item reported after commit 3c39380e (redesign/qp/A/cad/model/wing/interfaces.json still names 35,000 cSt; generated by the CAD build). Run the CAD build, then the page rebuild and gates it makes stale.
+Requirement IDs: R-DEC-03.
+
+```text
+Also feel free to update the CAD interface file
+```
+
+## AM-147 — 2026-12-09 — Stall-claim change on our side, note for Tristan, proof chain re-run, sensitivity header, BOM links queued
+Relation: answers the question under AM-145 (option 1) and the three minor review items (AM-146 message). BOM product links (B03, S2): Dillon adds them later; put it on the queue mod.
+Requirement IDs: R-DEC-03, R-DEC-10, R-DEC-11.
+
+```text
+Make the stall-claim change on our side and make a note for Tristan, re-run the proof-chain to confirm, fix the sensitivity rule header, I will add the links to the BOM later but make sure to add that to the queue mod
+```
+
+## AM-148 — 2026-12-09 — Dillon back at his desktop
+
+Verbatim (Dillon, 2026-12-09):
+
+> I'm back at my desktop, what do you need me to complete
+
+Reading: a question; answered with the list of items that wait on Dillon. No design change.
+
+## AM-149 — 2026-12-09 — Which DaVinci branch for the density
+
+Verbatim (Dillon, 2026-12-09):
+
+> What branch for the density?
+
+Reading: a question; answered: branch native-probe-2026-12-04 (material "T159 PETG print, effective"). No design change.
+
+## AM-150 — 2026-12-09 — Density entered and some parts compiled in DaVinci
+
+Verbatim (Dillon, 2026-12-09):
+
+> I added the density and compiled some of the parts
+
+Reading: Dillon did the two DaVinci editor steps asked of him (T-159 density on material "T159 PETG print, effective"; compile of stored parts on branch native-parts-2026-12-09). Next: read both back through the API (read-only) and compare with the preview results.
+
+## AM-151 — 2026-12-09 — Dillon ready to push
+
+Verbatim (Dillon, 2026-12-09):
+
+> I'm ready to push
+
+Reading: Dillon pushes redesign/v1 himself (standing rule: the session does not push). Answered with the branch state and the command.
+
+## AM-152 — 2026-12-09 — Push refused for the personal account
+
+Verbatim (Dillon, 2026-12-09):
+
+> It says the permission was denied, should I sign into davinciucberkeley-collab?
+
+Reading: a question; answered yes (git used the account Dalcouffe1, which has no write access; push as the shared account davinciucberkeley-collab; commit authorship is unchanged). Dillon pushes.
+
+## AM-153 — 2026-12-09 — How to make the push go through
+
+Verbatim (Dillon, 2026-12-09):
+
+> What do I need to do to have the push go through sucessfully?
+
+Reading: a question; answered with the steps to push as the shared account. Dillon pushes.
+
+## AM-154 — 2026-12-09 — Shared account signs in with Google
+
+Verbatim (Dillon, 2026-12-09):
+
+> I sign in with google
+
+Reading: information for the push; answered with a route that needs no sign-in (the GitHub CLI already holds the shared account's login). Dillon pushes.
+
+## AM-155 — 2026-12-09 — Push rejected: Git LFS objects missing on the remote
+
+Verbatim (Dillon, 2026-12-09, with a screenshot of the terminal: push as the shared account, remote error GH008 "Your push referenced at least 428 unknown Git LFS objects", pre-receive hook declined):
+
+> Here's what it said
+
+Reading: the sign-in worked; the repo's own pre-push hook (.githooks/pre-push, the refresh guard) replaced the Git LFS hook, so large files were never uploaded. Fix the hook so it uploads LFS objects, then Dillon pushes again.
+
+## AM-156 — 2026-12-09 — Push went through; BOM links to be pasted in the chat
+
+Verbatim (Dillon, 2026-12-09):
+
+> That went through, can you check it on your end? For the BOM links, can I paste them here and you put them in the BOM
+
+Reading: verify the push from this side (read-only). Dillon will paste the product links for BOM lines B03 and S2 here; put them in the BOM, open each page to read the price and check it against the line.
+
+## AM-157 — 2026-12-09 — B03 product page confirmed and link given
+
+Verbatim (Dillon, 2026-12-09; first message with a screenshot of the Amazon page "ShangHJ 2 Sets Digital Load Cell Weight Sensor + HX711 ADC Module ... (1kg, HX711)", $9.99, colour 1kg, size HX711, only 12 left in stock):
+
+> Is this the B03 item?
+
+> Here is the link: https://www.amazon.com/ShangHJ-Digital-Weighing-Portable-Electronic/dp/B09K7G51KJ/ (tracking parameters after the product id left out here)
+
+Reading: yes, it is the B03 item ($9.99, unchanged). Put the product link (ASIN B09K7G51KJ) in the BOM in place of the search link.
+
+## AM-158 — 2026-12-09 — S2 product link; are both branches pushed
+
+Verbatim (Dillon, 2026-12-09, two messages):
+
+> Here is the link for S2: https://www.amazon.com/Permatex-80050-Silicone-Adhesive-Sealant/dp/B0002UEPVI/ (tracking parameters after the product id left out here)
+
+> Is the redesign/v1 and the hangar branch both already pushed?
+
+Reading: put the product link (ASIN B0002UEPVI) on BOM line S2. Answer the push question from the remotes (read-only).
+
+## AM-159 — 2026-12-09 — Hangar push run from the wrong folder
+
+Verbatim (Dillon, 2026-12-09, with a screenshot: the hangar push command run in the DBF-Combined folder, "error: src refspec design/concept-a-reborn/reimport-d283 does not match any"; the line above it shows redesign/v1 pushed e072096f..c53fca0a):
+
+> I got this error
+
+Reading: the hangar branch lives in the dbf-hangar folder; answered with a command that names that folder. Dillon pushes.
+
+## AM-160 — 2026-12-09 — Hangar branch pushed; check asked
+
+Verbatim (Dillon, 2026-12-09):
+
+> That went through, can you check it on your end?
+
+Reading: verify the hangar push from this side (read-only). Result: origin design/concept-a-reborn/reimport-d283 is at 87f188d, equal to the local branch; no pull request exists for it yet.
+
+## AM-161 — 2026-12-09 — Open the hangar pull request
+
+Verbatim (Dillon, 2026-12-09):
+
+> Open the PR
+
+Reading: authorisation to open the pull request for the pushed hangar branch design/concept-a-reborn/reimport-d283 against main (no merge). Done: https://github.com/davinciucberkeley-collab/dbf-hangar/pull/16
+
+## AM-162 — 2026-12-09 — Update the queue; start the next steps in the queue
+
+Verbatim (Dillon, 2026-12-09, two messages):
+
+> Also, update the queue
+
+> Are you able to start on the next steps in the queue?
+
+Reading: keep the work-queue mod current; start the queued next steps: the interface generator fix (stale note text, retired 1470 g check limit), the first batch of the 44 "native with effort" DaVinci parts (preview builds only), and the scout for the Explorer merge into the hangar repo (T-160; research and options only, nothing changed in the hangar repo).
+
+## AM-163 — 2026-12-09 — Read the Dec 2 meeting transcript and recommend what the "merge" should be
+
+Verbatim (Dillon, 2026-12-09, with the file "2026-12-02 DBF Weekly Check-in (transcript).pdf" from his Downloads folder; `/work-queue` and "How do I view the mod after accidentally x'ing out of it?" came just before and were answered in the session):
+
+> Here is our full meeting transcript, look through it to see what you thing we should do for the "merge"
+
+Reading: read the whole transcript; say what Douglas and Tristan meant by merging the Explorer into the hangar and recommend a route from the options in knowledge/explorer-into-hangar-2026-12-09.md. A recommendation for Dillon, Tristan and Douglas to decide; nothing is changed in the hangar repo.
+
+## AM-164 — 2026-12-09 — Draft the staged merge proposal
+
+Verbatim (Dillon, 2026-12-09, answering "Should I draft the staged route (BOM mode first) as the proposal for Tristan and Douglas, or keep it to the link only for now?"):
+
+> Yes, draft it
+
+Reading: write the proposal for Tristan and Douglas (staged move of the Explorer into the hangar viewer, BOM and budget mode first). A draft for Dillon to send; nothing is sent, and nothing is changed in the hangar repo.
+
+## AM-165 — 2026-12-09 — Viewer code may be edited; Douglas wants one viewer, added in stages
+
+Verbatim (Dillon, 2026-12-09):
+
+> We have permission to edit the viewer code, while Tristan initially built it, it is still a shared repo for all of us to edit on and I can confirm that the one viewer, added in stages is what Douglas wanted
+
+Reading: (1) the dbf-hangar viewer code is shared; this session may edit it (supersedes "never edit hangar code" for the viewer; importer, core and calc code were not named; push and pull requests stay Dillon's call). (2) Douglas's intent is confirmed: one viewer, modes added in stages. Proposal question 1 is closed; start stage 1 (BOM and budget mode) on a local hangar branch.
+
+## AM-166 — 2026-12-09 — Run other work in parallel to stage 1
+
+Verbatim (Dillon, 2026-12-09):
+
+> Can any of the other work be run in parallel to stage 1?
+
+Reading: yes; start the queued items that do not touch the hangar viewer files: a fresh review of the 2026-12-09 work (T-164 to T-169), the second DaVinci batch of harder parts (preview builds only), and the read-only preparation for stage 2 (67 hangar assembly steps against our 77).
+
+## AM-167 — 2026-12-09 — Hangar core change for BOM prices allowed
+
+Verbatim (Dillon, 2026-12-09, answering "May I make the small hangar core change that carries BOM prices to the viewer, on our branch, or should Tristan be asked first?"):
+
+> You may make it
+
+Reading: permission for this one hangar core change (the index builder writes the design's BOM lines and budget into the viewer data) on our local hangar branch. Not a general permission for core, importer or calc code. Push and pull request stay Dillon's call.
+
+## AM-168 — 2026-12-09 — Explain the choices for stage 2
+
+Verbatim (Dillon, 2026-12-09):
+
+> Can you explain more the choices for step 2?
+
+Reading: a question about the stage 2 (build sequence) routes in knowledge/build-steps-67-vs-77-2026-12-09.md; answered in the session with a recommendation. No change made.
+
+## AM-169 — 2026-12-09 — Stage 2 route: option 1, bench steps included
+
+Verbatim (Dillon, 2026-12-09):
+
+> Go with option 1, include the bench steps
+
+Reading: stage 2 (build sequence mode in the hangar viewer) uses our own step file with all 77 steps, bench steps included and flagged, read by a new viewer panel; one small hangar core line may ship the file with the viewer data (same kind of change as AM-167). The importer and the hangar check rules are not touched. Local hangar branch; push and pull request stay Dillon's call.
+
+## AM-170 — 2026-12-09 — Can the BOM tab task and the DaVinci seat-trimmed task run in parallel
+
+Verbatim (Dillon, 2026-12-09):
+
+> Can the Hangar BOM tab task and Davinci: seat-trimmed task be run in parallel?
+
+Reading: a question; answered in the session. The DaVinci task is independent and was started alongside stage 2; the BOM tab layout task edits the same hangar viewer files and working folder as the stage 2 builder, so it follows stage 2.
+
+## AM-171 — 2026-12-09 — Is the hangar-viewer preview stale
+
+Verbatim (Dillon, 2026-12-09, with a screenshot of the running-server row "hangar-viewer localhost:8770 21m 59s"):
+
+> Is this stale?
+
+Reading: a question; answered in the session (no: it is the running local preview server, the time is its uptime). No change made.
+
+## AM-172 — 2026-12-09 — What is the sensitivity study re-run
+
+Verbatim (Dillon, 2026-12-09):
+
+> What is the sensitivity study rerun?
+
+Reading: a question; answered in the session. No change made.
+
+## AM-173 — 2026-12-09 — Agent to research how to make a loft work in DaVinci
+
+Verbatim (Dillon, 2026-12-09):
+
+> Put an agent to research and try to figure out how to get a loft to work in Davinci
+
+Reading: one agent researches the DaVinci documentation and grammar and tries lofts as preview builds (the standing DaVinci rules apply: token from .env only, no AI-agent calls, nothing stored, never main). Started as T-176.
+
+## AM-174 — 2026-12-09 — Review the hangar viewer work
+
+Verbatim (Dillon, 2026-12-09, answering "Should I run a fresh review of the hangar viewer work before you push it — yes, or not now?"):
+
+> Yes, review it
+
+Reading: a fresh reviewer checks the hangar viewer work (T-170, T-174, T-177: BOM tab, Build tab, the two core changes, the step export) before any push. Started as T-178.
+
+## AM-175 — 2026-12-09 — Work on the five DaVinci parts not yet built
+
+Verbatim (Dillon, 2026-12-09):
+
+> Can you now work on the 5 not build DaVinci parts?
+
+Reading: build HRN-004, AVN-008, FIN-004, WNG-012 and CGE-006 as DaVinci preview builds under the standing DaVinci rules. Started as T-179.
+
+## AM-176 — 2026-12-09 — Are both of these still running
+
+Verbatim (Dillon, 2026-12-09, with a screenshot of the background list: "hangar-viewer localhost:8770 41m 17s" and "Build-sequence export and panel" with a wait loop at 17m 19s and a failed http.server line):
+
+> Are both of these still running?
+
+Reading: a question; answered in the session. The leftover wait loop of the finished stage 2 builder was stopped; the preview server stays up for the review.
+
+## AM-177 — 2026-12-09 — What "wire the step file into the refresh script" means
+
+Verbatim (Dillon, 2026-12-09):
+
+> What does the Wire the step file into the refresh script mean?
+
+Reading: a question about a queue item; answered in the session. No change made.
+
+## AM-178 — 2026-12-09 — Which DaVinci branches are in use, which are old
+
+Verbatim (Dillon, 2026-12-09):
+
+> Are all of the davinci branches being used or are there any old ones that we should delete?
+
+Reading: a question; list the branches (read-only) and say which are in use. No branch is deleted without Dillon's say.
+
+## AM-179 — 2026-12-09 — Do you recommend deleting the old DaVinci branches
+
+Verbatim (Dillon, 2026-12-09):
+
+> Do you recommend deleting them?
+
+Reading: a question; answered in the session with a recommendation. Nothing deleted.
+
+## AM-180 — 2026-12-09 — Rename the DaVinci branches so teammates can find them
+
+Verbatim (Dillon, 2026-12-09):
+
+> I just want the branches to be easy to find for my teammates who are not as experienced with davinci, could you rename them to something easier to find and reference?
+
+Reading: give the DaVinci branches (not main) clear names, if the API allows a rename; our records and scripts that cite the old names get a mapping.
+
+## AM-181 — 2026-12-09 — Commit the native branches and make the renamed copies
+
+Verbatim (Dillon, 2026-12-09, answering "Should I commit the uncommitted work on the two native branches and make the three renamed copies, or do you want different names first?"):
+
+> Yes, commit and copy
+
+Reading: commit the uncommitted work on native-parts-2026-12-09 and native-probe-2026-12-04, then create concept-a-current (from concept-a-snapshot-fc08af93), concept-a-native-parts and concept-a-materials as copies, and check them. Old branches are not deleted by this session.
+
+## AM-182 — 2026-12-09 — Check that the old DaVinci branches are ready to delete
+
+Verbatim (Dillon, 2026-12-09):
+
+> Can you look through all the branches for me in Davinci and make sure they are ready to delete?
+
+Reading: read-only check of each old branch: uncommitted work, and anything it holds that the kept branches do not. Nothing deleted by this session.
+
+## AM-183 — 2026-12-09 — Anything else to try for the five-part build
+
+Verbatim (Dillon, 2026-12-09):
+
+> is there anything else you could try for the five-part build?
+
+Reading: a question; answered in the session, and the further attempts that need no new permission were started as T-181 (preview builds only, standing DaVinci rules).
+
+## AM-184 — 2026-12-09 — Old DaVinci branches deleted
+
+Verbatim (Dillon, 2026-12-09):
+
+> I deleted the old branches in DaVinci
+
+Reading: Dillon deleted the superseded branches in the web app; the session checks the branch list and records it.
+
+## AM-185 — 2026-12-09 — Can we do the pushes now
+
+Verbatim (Dillon, 2026-12-09):
+
+> Can we do the pushes now?
+
+Reading: a question; the session commits the open records so redesign/v1 is ready, and gives the push command (Dillon pushes). The hangar branch waits for the review that Dillon asked for before pushing (AM-174).
+
+## AM-186 — 2026-12-09 — Send the questions for the DaVinci developers
+
+Verbatim (Dillon, 2026-12-09):
+
+> Can you send me the question you have for the DaVinci dev?
+
+Reading: a request for the written-up questions (knowledge/davinci-loft-2026-12-09.md section 5, plus the three items found the same day); given in the session as a message ready to send. Dillon sends it.
+
+## AM-187 — 2026-12-09 — Why the record-the-review task is taking so long
+
+Verbatim (Dillon, 2026-12-09):
+
+> Why is the record the review task taking so long?
+
+Reading: a question; answered in the session (the job rebuilt the pages three times around its commit).
+
+## AM-188 — 2026-12-09 — DaVinci questions queued to send in the morning
+
+Verbatim (Dillon, 2026-12-09):
+
+> I have queued the question to be sent in the morning so feel free to update the queue with that.
+
+Reading: Dillon has scheduled the eight questions to DaVinci's developers to go out on the morning of 2026-12-10; the queue shows it as sent-pending, waiting on their reply.
+
+## AM-189 — 2026-12-09 — redesign/v1 pushed, check it
+
+Verbatim (Dillon, 2026-12-09):
+
+> I pushed redesign/v1, can you check it on your end?
+
+Reading: Dillon pushed; the session fetches and compares the remote branch with the local one.
+
+## AM-190 — 2026-12-09 — Update the weekly update artifact
+
+Verbatim (Dillon, 2026-12-09):
+
+> Can you update the weekly update artifact?
+
+Reading: bring Dillon's card on the team weekly-updates artifact (entry 2026-12-09) up to date with today's work.
+
+## AM-191 — 2026-12-09 — Transcript still available
+
+Verbatim (Dillon, 2026-12-09):
+
+> Do you still have access to the transcript from the meeting I sent you?
+
+Reading: a question; answered (yes, the extracted text of the 2026-12-02 check-in is in the session's temporary folder).
+
+## AM-192 — 2026-12-09 — What Douglas said about the highlight reel
+
+Verbatim (Dillon, 2026-12-09):
+
+> Look through what Douglas said about the highlight reel
+
+Reading: a look-up in the 2026-12-02 transcript (about 46:19 to 53:00, Speaker 1 read as Douglas); summarised in the session. No change made.
+
+## AM-193 — 2026-12-09 — Add the highlight reel to the queue
+
+Verbatim (Dillon, 2026-12-09):
+
+> Add the highlight reel to the queue
+
+Reading: the highlight reel (a concise demonstration of what the team built; may be a slideshow with gifs; due about 2026-12-16) goes on the work queue as a next step. Not started by this message.
+
+## AM-194 — 2026-12-09 — What the hangar item in the queue is
+
+Verbatim (Dillon, 2026-12-09, with a screenshot of the queue line "Hangar: decide what to do with our local BOM and Build tabs now that main has its own (not pushed)"):
+
+> What is this?
+
+Reading: a question about a queue item; explained in the session with the options. No change made.
+
+## AM-195 — 2026-12-09 — Explain the hangar item a bit more
+
+Verbatim (Dillon, 2026-12-09):
+
+> Can you explain it a bit more
+
+Reading: a request for a fuller, plainer explanation of the hangar decision (AM-194); given in the session. No change made.
+
+## AM-196 — 2026-12-09 — Our design data is the better-informed source; accuracy first
+
+Verbatim (Dillon, 2026-12-09):
+
+> I did most of the work on the design so what he did likely came with less information, we want it to be as accurate as possible
+
+Reading (conductor's): for concept A in the hangar, the data from DBF-Combined (Dillon's design work) is the better-informed source, and the aim is the most accurate record, not whichever version was merged first. This is not read as "ours wins on every line without looking": where the hangar main and our data disagree (BOM prices, build-step text), each difference is checked against the source (live vendor page, our build plan) and the accurate value is kept. The agreement with Tristan and any push stay Dillon's.
+
+## AM-197 — 2026-12-09 — Away for about six hours: what is needed, and the answers
+
+Verbatim (Dillon, 2026-12-09):
+
+> Okay, I need to go to bed soon so I will be away for a while, what do you need from me to make sure the next 6 or so hours go smoothly?
+
+Answers given by Dillon in the question dialog that followed (his selections, verbatim labels):
+- Highlight reel for the 16 Dec meeting, first draft while away, form: "Slideshow page (Recommended)"
+- Hangar, prepare an updated PR 16 on current main locally without pushing, using the accurate values from the line-by-line check: "Yes, local only (Recommended)"
+- DaVinci, re-import the 137-part design into concept-a-current: "Wait (Recommended)"
+- Other background work: "Review DaVinci batches", "Step file refresh", "Phone status page"
+
+Reading: while Dillon is away the session may build the reel draft (private), prepare the PR 16 update on a local hangar branch (no push; items for Tristan listed, not decided), run a fresh review of the DaVinci batches, wire the step file into refresh.py and update the phone status page. No push, order, deletion, sim round, film re-render or DaVinci import.
+
+## AM-198 — 2026-12-09 — Draft a morning message for Tristan and the team
+
+Verbatim (Dillon, 2026-12-09):
+
+> I want to send a scheduled message for the morning so Tristan and the team know what to look through from what I've been working on before the meeting, can you draft that for me?
+
+Reading: draft a short message in Dillon's voice listing what to look at and the questions for Tristan; Dillon schedules and sends it. Nothing is sent by this session.
+
+## AM-199 — 2026-12-09 — The team message: very brief and informal
+
+Verbatim (Dillon, 2026-12-09):
+
+> I want it to be very brief and informal
+
+Reading: the draft message for Tristan and the team (AM-198) rewritten short and casual; given in the session. Dillon sends it.
+
+## AM-200 — 2026-12-09 — The team message: summarise what we have been doing
+
+Verbatim (Dillon, 2026-12-09, two messages):
+
+> More like summarize what we've been doing
+
+> Like how have we changed the hangar, what have we done for the design
+
+Reading: the draft message (AM-198, AM-199) becomes a brief, informal summary of the work under Design, Hangar and DaVinci; given in the session. Dillon sends it.
+
+## AM-201 — 2026-12-09 — The team message: no links, shorter
+
+Verbatim (Dillon, 2026-12-09, two messages):
+
+> No links
+
+> Still too long, remember brief
+
+Reading: the team message without links, then cut to three short lines (design, hangar, DaVinci); given in the session.
+
+## AM-202 — 2026-12-09 — Try to get the Explorer features into the hangar
+
+Verbatim (Dillon, 2026-12-09):
+
+> What about trying to get the explorer features in the hangar?
+
+Reading: continue the Explorer-into-hangar merge (AM-165), now against the hangar's CURRENT main: map which Explorer features main still lacks, then build the missing ones on local hangar branches on top of main, without duplicating what Tristan has. Local only; push and PR stay Dillon's call.
+
+## AM-203 — 2026-12-09 — The team message: tasks from the artifact, the Explorer into the hangar, the slideshow
+
+Verbatim (Dillon, 2026-12-09, three messages):
+
+> I'm still trying to draft the message
+
+> But like, I want it to explain the tasks from the artifact and how I have incorporated the explorer from my dbf combined folder into the hangar
+
+> and also talk about that we are starting the slideshow draft, this will be sent at 9:30 am tomorrow before our 11:30 am meeting with douglas
+
+Reading: the message lists Dillon's tasks from the weekly-updates card with their status, says how far the Explorer-into-hangar work really is (started: data re-import in PR 16, feature mapping; not yet merged or pushed), and that a first slideshow draft of the highlight reel has been started. It goes out at 09:30 on 2026-12-10, before the 11:30 meeting with Douglas. Dillon sends it. Fact for planning: the next meeting with Douglas is 2026-12-10 11:30.
+
+## AM-204 — 2026-12-09 — The team message: WhatsApp format, overnight work, no bold
+
+Verbatim (Dillon, 2026-12-09, three messages):
+
+> Make it able to paste into whatsapp
+
+> Also, try to account for work that will be completed overnight
+
+> No bolds
+
+Reading: the team message as plain text for WhatsApp with no bold; the overnight items are worded as work set running overnight (PR 16 brought up to date, the Explorer features mapped against the hangar viewer with a first missing piece drafted on main, the first reel draft), which Dillon confirms at the 11:30 meeting. The session's morning report says first which of those lines did not come true.
+
+## AM-205 — 2026-12-09 — Rundown of the work while Dillon is away
+
+Verbatim (Dillon, 2026-12-09):
+
+> Okay, give me the rundown of everything you are doing while I am gone
+
+Reading: a direct question; answered in the session with the list of running and queued work and what will not be done.
+
+## AM-206 — 2026-12-09 — Use the extra overnight time
+
+Verbatim (Dillon, 2026-12-09, two messages):
+
+> How long will this take?
+
+> You will have 6 or so hours, is there anything else you can do to continue to make progress with this extra time?
+
+Reading: after the AM-197 list, continue with further useful work inside the same limits (no push, order, deletion, sim round, film re-render or DaVinci import): fix the wording the DaVinci review found, more local hangar drafts from the T-188 short list, a review pass of the reel, a fresh review of tonight's work, a one-page brief for the 11:30 meeting.
+
+## AM-207 — 2026-12-09 — Overnight: no brief; as many Explorer features into the hangar as possible; iterate the reel; keep the artifact updated
+
+Verbatim (Dillon, 2026-12-09):
+
+> No need for the 1 page brief, try to get as many of the explorer features in the hangar, feel free to continue to run and iterate on the reel, also make sure to update the artifact as you go
+
+Reading: drop the meeting brief. Build as many of the missing Explorer features as fit as local hangar branches on the hangar's current main (hangar rules kept; nothing pushed, AM-197). Keep running review-and-fix rounds on the reel. Keep Dillon's card on the weekly-updates artifact (and the phone status page) current as work lands.
+
+## AM-208 — 2026-12-09 — Questions: what runs while away; why no push or pull requests
+
+Verbatim (Dillon, 2026-12-09, two messages):
+
+> Okay, so now what are you doing while I am away?
+
+> Why no push or pull requests?
+
+Reading: direct questions, answered in the session. No change to the limits unless Dillon says so.
+
+## AM-209 — 2026-12-09 — Push in the morning; then look through the meeting transcript for missed tasks
+
+Verbatim (Dillon, 2026-12-09, two messages):
+
+> Thats fine, is there anything I can push before going to bed?
+
+> Okay, I'll push in the morning, if you finish all the tasks before I am back, look through the meeting transcript to find tasks that we may have missed
+
+Reading: Dillon pushes in the morning (no push by this session). When the overnight list is done, go through the 2 Dec meeting transcript and list tasks, asks and commitments that are not yet covered by the ledger, the weekly card or the work done; report them, do not start large new work on them without him.
+
+## AM-210 — 2026-12-09 — Keep a log of the overnight work to present in the morning
+
+Verbatim (Dillon, 2026-12-09):
+
+> Also, keep a lot of what you did while I was away to present in the morning
+
+Reading ("lot" read as "log"): keep a running log of what was done while Dillon is away, in plain words with results and where to look, ready to present in the morning: docs/overnight-log-2026-12-09.md.
+
+## AM-211 — 2026-12-09 — While away: questions that want input but do not need Dillon go to a high reasoning model
+
+Verbatim (Dillon, 2026-12-09):
+
+> I am leaving now, if there is anything that you think needs my input but is not necessary, send it to a high reasoning model
+
+Reading: while Dillon is away, a judgement call I would normally bring to him, but that is not strictly his to make, goes to the advisor role on the top model at high effort; I act on its answer and write the question, the answer and what I did in docs/overnight-log-2026-12-09.md. Unchanged and never delegated: push, pull request, merge, order or purchase, deletion, sim round, film re-render, DaVinci import, anything agreed with Tristan, and the hard constraints.
+
+## AM-212 — 2026-12-10 — The overnight run stopped: what got done?
+
+Verbatim (Dillon, 2026-12-10):
+
+> The run seems to have gotten stopped, what were you able to get done?
+
+Reading: a direct question; answered in the session from the state on disk (docs/overnight-log-2026-12-09.md, git, the hangar branches).
+
+## AM-213 — 2026-12-10 — Resume the stopped work
+
+Verbatim (Dillon, 2026-12-10):
+
+> Yes, resume
+
+Reading: answer to "resume the stopped work now (verify the two hangar branches, then the PR 16 update)?". Same limits: local only, no push.
+
+## AM-214 — 2026-12-10 — Reel: where to view it; add the rest of the team's work
+
+Verbatim (Dillon, 2026-12-10, two messages):
+
+> Where can I view the reel?
+
+> Add the rest of the team's work to the reel
+
+Reading: the reel becomes a team reel (as Douglas asked on 2 Dec): add slides for the other members' work, taken only from their own sources (the weekly-updates cards, the dbf-hangar repo at origin/main, the DaVinci guide), credited by first name, nothing invented; their repos and cards are not modified. Still a private local draft.
+
+## AM-215 — 2026-12-10 — Can the overnight work be pushed?
+
+Verbatim (Dillon, 2026-12-10):
+
+> Can I push what you did overnight?
+
+Reading: a direct question; answered in the session. The push stays Dillon's; the film-current decision is asked of him.
+
+## AM-216 — 2026-12-10 — Update the weekly update artifact
+
+Verbatim (Dillon, 2026-12-10):
+
+> Update the weekly update artifact
+
+Reading: bring Dillon's card on the weekly-updates artifact up to the state after the overnight run.
+
+## AM-217 — 2026-12-10 — What is left on the DaVinci item; is the build film current
+
+Verbatim (Dillon, 2026-12-10, with a screenshot of the DaVinci item on his weekly card; the message ends mid-word):
+
+> What still needs to be done from this. Also is the build film current, why wouldn
+
+Reading: two direct questions (the second read as "why wouldn't it be?"); answered in the session.
+
+## AM-218 — 2026-12-10 — Mark the build film as current
+
+Verbatim (Dillon, 2026-12-10):
+
+> Yeah, mark it as current
+
+Reading: authorises `python -I tools/refresh.py --accept film` without a render, for the D-284 price change only (no rendered frame reads a price; evidence in docs/overnight-log-2026-12-09.md); then rebuild the pages and commit locally. The push stays Dillon's.
+
+## AM-219 — 2026-12-10 — Push confirmed; no morning message needed
+
+Verbatim (Dillon, 2026-12-10, two messages):
+
+> I pushed redesign/v1, can you check it on your end?
+
+> No need for the morning message anymore
+
+Reading: push checked (origin/redesign/v1 = 62b7f29a = local). The WhatsApp team message (AM-198 to AM-204) is dropped: no further drafts or updates of it.
+
+## AM-220 — 2026-12-10 — Update the queue
+
+Verbatim (Dillon, 2026-12-10):
+
+> Update the queue
+
+Reading: bring the work-queue panel (.claude/work-queue.json) up to date.
+
+## AM-221 — 2026-12-10 — The meeting is over: cross it off the queue
+
+Verbatim (Dillon, 2026-12-10):
+
+> The meeting is over so cross that off of the queue
+
+Reading: remove the "Meeting with Douglas" item from the waiting list in .claude/work-queue.json.
+
+## AM-222 — 2026-12-10 — PR 16: what is needed; which motor thrust value
+
+Verbatim (Dillon, 2026-12-10, two messages):
+
+> Can you explain what you need from me for PR 16?
+
+> So which motor thrust value is it?
+
+Reading: direct questions; the thrust value is traced from the propulsion sources and answered with its source.
+
+## AM-223 — 2026-12-10 — PR 16 update: make it a new PR
+
+Verbatim (Dillon, 2026-12-10):
+
+> Make it a new PR
+
+Reading: authorises pushing the hangar branch design/concept-a-reborn/reimport-d284 and opening a new pull request against dbf-hangar main for it (this one branch and PR only), once the thrust commit and the test run are in; PR 16 gets a pointer comment, it is not closed by this session (closing is Dillon's or Tristan's). Merging stays Tristan's. The three std/ feature branches are not pushed.
+
+## AM-224 — 2026-12-10 — Hold the new PR, ask Tristan
+
+Verbatim (Dillon, 2026-12-10):
+
+> Hold, ask Tristan
+
+Reading: answer to "hold the new PR while you check with Tristan, or open it anyway?". AM-223's push / new-PR authorisation is withdrawn for now: nothing is pushed to the hangar. Dillon asks Tristan (a short draft message is given in the session; this session sends nothing). Meanwhile the two items Tristan logged for Dillon (hangar ledger T207: A2b and A2 both place the spar and plugs; T208: avn-007 and avn-012 have no BOM line) are scouted in our repo, read-only, before any change.
+
+## AM-225 — 2026-12-10 — Push confirmed; run the next steps in the queue
+
+Verbatim (Dillon, 2026-12-10, two messages):
+
+> I pushed redesign/v1, can you check it on your end?
+
+> Run the next steps in the queue
+
+Reading: push checked (origin/redesign/v1 = 43c5e9fa = local). Run the queue's "Next steps, in order": the fresh review of the overnight work; more Explorer features as local hangar drafts (joints in the inspector, per-wire table, mass by subsystem); the team reel fixes; the DaVinci wording carried into the ledger rows. Same limits: hangar work local only, no push.
+
+## AM-226 — BOM reads by Dillon, mass limit value, reel slides confirmed
+
+Verbatim (Dillon, five messages in order; the first two are questions answered in the session):
+
+> What can I do from the waiting on Dillon section?
+
+> Are the BOM lines in the explorer?
+
+> For B03 it is $9.99 and in stock, for V07 it is $23.97 and is in stock, for S1 it is in stock and $10.19, for S2 it is $5.37 and in stock, for R12 it is $10.99 and still on back order
+
+> Also, use the higher mass limit value, we established that it no longer really a constraint
+
+> The teammates confirmed their reel slides
+
+Reading: (1) the five BOM lines are recorded as read by Dillon on the vendor pages on the date of this entry; V07 changes from 23.99 to 23.97 and the totals are recomputed (new D-id); the others are unchanged; R12 stays on back order. (2) The hangar record's mass limit becomes the flying limit 2,163 g (CL-A-WINDOW-MASS) on the local branch design/concept-a-reborn/reimport-d284; local only, the new PR stays held (AM-224). (3) Tristan, Vaibhav and James confirmed how their work is described in the team reel (reported by Dillon); the reel stays a private, uncommitted draft until Dillon says where it goes.
+
+Date correction (conductor, 2026-12-09): the system date is 2026-12-09. Entries AM-224 and AM-225, the ledger notes of T-196 to T-201, the overnight-log section and the file names `docs/audits/2026-12-10-T186-T197-review.md` and `knowledge/hangar-t207-t208-options-2026-12-10.md` carry 2026-12-10 by mistake; they were written on 2026-12-09. The file names are kept so that references stay valid. AM-226 is dated 2026-12-09.
+
+## AM-227 — 2026-12-09 — Hangar notes and the mass field value
+
+Verbatim (Dillon, four messages in order; the first three are questions or requests answered in the session):
+
+> Could you explain the task "Decide which hangar branches become PRs"
+
+> Is PR 16 finished?
+
+> Draft the note to Tristan for me
+
+> Yes, use 1,963 g for now
+
+Reading: the last message answers "Use 1,963 g on the local branch for now?". The hangar field requirements.mtow_g on the local branch design/concept-a-reborn/reimport-d284 is set to the predicted mass 1,963 g (a new commit after dba200a; local, not pushed), because the hangar recomputes the claims at that field. Splitting the field into a limit and a design mass is asked of Tristan in Dillon's note. This replaces the 2,163 g value of AM-226 for the hangar field only; our own claims and limits do not change.
+
+## AM-228 — 2026-12-09 — Queue update; accept the build film as current
+
+Verbatim (Dillon, two messages):
+
+> Update the queue
+
+> Accept the build film as current
+
+Reading: after the V07 price change (T-202), if the film target shows stale, run `tools/refresh.py --accept film` without rendering (as AM-218). No re-render.
+
+## AM-229 — 2026-12-09 — Push confirmed; note sent to Tristan
+
+Verbatim (Dillon, three messages in order; the second is a question answered in the session):
+
+> I pushed redesign/v1, can you check it on your end?
+
+> Is this stale?
+
+> I also sent Tristan the note
+
+Reading: origin/redesign/v1 = 66226e05 confirmed. The stale watcher of T-202 was stopped. Dillon sent Tristan the note (PR 16 prices, T207, T208, the mass field, the importer's thrust value); this session sent nothing. The hangar follow-up PR and the feature drafts wait for Tristan's answer and Dillon's choice.
+
+## AM-230 — 2026-12-09 — Overrun allowance tied to predicted mass
+
+Verbatim (Dillon, two messages):
+
+> What do you recommend?
+
+> Yes, go ahead with the change
+
+Reading: answer to "Go ahead with the change?" after the recommendation given in the session: set the build-overrun allowance to 3.2 % of predicted mass (it was 3.2 % of the retired 1.47 kg gate), log it as a new decision, re-run the proof chain (calculations only, no simulation round), report every claim whose margin moved, stop and report if any claim fails (no limit or input tuned), update the stated mass, commit locally. Stored simulation results at 1.9625 kg are noted as about 0.8 % light and not re-run. The film is not re-rendered.
+
+## AM-231 — 2026-12-09 — Re-render the film, only the stale parts if possible
+
+Verbatim (Dillon):
+
+> Re-render it, if possible though, can you only rerender the stale parts and not the whole film?
+
+Reading: go for a film re-render after the weigh-in text change (T-205, 1.979 kg). Render only the affected segments if the pipeline allows it and the result is identical to a full render elsewhere; otherwise say so before a full render.
+
+## AM-232 — 2026-12-09 — Re-run the sims
+
+Verbatim (Dillon):
+
+> Re-run the sims
+
+Reading: answer to "accept the stored simulations as current, noted as run at 1.9625 kg, or re-run them?". Approval for one simulation round at the D-286 predicted mass 1.9788 kg: the SITL flight / hover / roll runs and the landing run that the `sims` target covers, then the replays and Explorer pages. Results are reported as they come out; no limit or input is tuned; a failing case is reported, not fixed silently.
+
+## AM-233 — 2026-12-09 — Queue update
+
+Verbatim (Dillon):
+
+> Update the queue
+
+Reading: the work-queue panel is brought up to date; no new work.
+
+## AM-234 — 2026-12-09 — Queue update
+
+Verbatim (Dillon):
+
+> How is it progressing?
+
+> Update the queue
+
+Reading: status question on the gain-margin run (answered: 360 of 432 cases at 19:30), then the work-queue panel is brought up to date; no new work.
+
+Note 2026-12-09 20:00 (AM-232 close-out, not a user instruction): the gain-margin run at 1.9788 kg finished 19:50, minimum 2.127 vs 2.0; `sims` target accepted; T-207 READY FOR REVIEW; D286_sims is the current simulation folder.
+
+## AM-235 — 2026-12-09 — Account switch, push confirmed, queue update
+
+Verbatim (Dillon):
+
+> I need to switch the account back to my group account can you do that?
+
+> [screenshot of the push output: remote rejected, cannot lock ref, is at a1648312 but expected 66226e05]
+
+> Update the queue
+
+Reading: the active GitHub CLI account is switched to the group account (done); the rejected push was a second copy, the remote redesign/v1 is at a1648312 (checked with ls-remote); the work-queue panel is brought up to date; no new work.
+
+## AM-236 — 2026-12-09 — Review now
+
+Verbatim (Dillon):
+
+> Can you do the review now?
+
+Reading: the fresh review queued as "Fresh review of the simulation round and today's later work" runs now (T-208, scope T-199 to T-207); findings that existing information can fix are fixed after it; no new sims.
+
+## AM-237 — 2026-12-09 — Example highlight reel
+
+Verbatim (Dillon):
+
+> Here is an example of the highlight reel douglas was talking about, so watch this video, note what it did well, then apply the changes to ours https://www.linkedin.com/feed/update/urn:li:activity:7531384680705757185/
+
+Reading: the linked public post's video is viewed, what it does well is written down (redesign/qp/A/mechanism/out/T209_report.md), and the team reel draft (redesign/site/reel/) is changed to follow it (T-209). The reel stays a private draft, not committed. The teammates' confirmed facts on slides 2 to 4 are not changed. No film re-render.
+
+## AM-238 — 2026-12-09 — Reel: dark theme, own visuals
+
+Verbatim (Dillon):
+
+> For the reel, i like the darker theme, also feel free to make your own visuals/animations to aide the presentation
+
+Reading: the reel goes to a dark stage as in the example; drawn visuals and animations made for the reel are allowed where they help (drawn from design data, labelled as drawings, no invented results). No film re-render is asked for.
+
+## AM-239 — 2026-12-09 — Refined gain-margin scan: recommendation asked
+
+Verbatim (Dillon):
+
+> What do you recommend?
+
+Reading: a question on the open choice (run the refined gain-margin scan at 1.979 kg, or leave it). It is answered with a recommendation; it is not a go to run the simulation.
+
+## AM-240 — 2026-12-09 — Refined gain-margin scan: go
+
+Verbatim (Dillon):
+
+> Run it
+
+Reading: go for the refined gain-margin scan at 1.9788 kg (the four worst tasks, as in the 1.9625 kg refined run). The result is reported as it comes; no input or limit is changed to make it pass.
+
+## AM-241 — 2026-12-10 — Queue: anything left?
+
+Verbatim (Dillon):
+
+> Is there anything left in the queue to do?
+
+Reading: a question; answered from .claude/work-queue.json and the ledger. No new work is asked for.
+
+## AM-242 — 2026-12-10 — Start the three open items
+
+Verbatim (Dillon):
+
+> Yes, start them
+
+Reading: go for the three items offered: a fresh review of T-207 (after its fixes) and T-210; the reel checks not yet done (reduced motion, phone width with the 3-D shots, no-WebGL fallback, projector size); the weekly card and the phone status page brought to the 1.979 kg state (the weekly card is public; this is the go for that update). The reel stays a private draft, not committed.
+
+## AM-243 — 2026-12-10 — Update the queue
+
+Verbatim (Dillon):
+
+> update the queue
+
+Reading: .claude/work-queue.json is brought to the current state. No other work is asked for.
+
+## AM-244 — 2026-12-10 — What is still needed from Dillon
+
+Verbatim (Dillon):
+
+> What do you still need from me?
+
+Reading: a question; answered from .claude/work-queue.json. No new work is asked for.
+
+## AM-245 — 2026-12-10 — Open the follow-up hangar PR
+
+Verbatim (Dillon):
+
+> Yes, open the PR
+
+Reading: go to bring the local hangar branch (corrected prices, 1,979 g mass) onto Tristan's current main, re-run the hangar checks, push that branch to the hangar remote and open a pull request. Tristan merges; nothing is merged by this session; the hangar main is not written.
+
+## AM-246 — 2026-12-10 — Reel not reachable
+
+Verbatim (Dillon):
+
+> I can't access the reel
+
+Reading: the reel preview at localhost:8767 does not open for Dillon; the preview is checked and restarted if it is down. The reel stays a private draft.
+
+## AM-247 — 2026-12-10 — Reel: flight animation
+
+Verbatim (Dillon, with a screenshot of reel slide 6, the flight shot):
+
+> Improve this animation to make it look like it is actually flying
+
+Reading: the drawn flight shot of reel slide 6 (redesign/site/reel/reel3d.js, shot "fly") is reworked so the aircraft reads as flying: larger in frame, spinning propellers, a ground reference, a smooth climb, pitch-over and cruise path with banking and motion cues. It stays an illustration with hand-set timing, labelled as such, not a simulation result. The reel stays a private draft.
+
+## AM-248 — 2026-12-10 — Reel: still picture flashes on reload
+
+Verbatim (Dillon, with a screenshot of reel slide 1 showing the still render on its light background):
+
+> When you reload it, this pops up for a brief second on the initial slide, can you fix that?
+
+Reading: on load the still fallback picture of a 3-D slide shows until the model has loaded. The still pictures are held back while the 3-D shots are loading and shown only if 3-D turns out to be unavailable. The reel stays a private draft.
+
+## AM-249 — 2026-12-10 — Reel: smoother first-slide animation
+
+Verbatim (Dillon):
+
+> Also, try to make the animation smoother on the first slide, it jumps between some steps
+
+Reading: the 3-D shot of reel slide 1 (shot "hero" in redesign/site/reel/reel3d.js) is made continuous: no visible switch when the solid model takes over from the line drawing, no popping between parts during the fade, no kink in the turn. The reel stays a private draft.
+
+## AM-250 — 2026-12-10 — GitHub group account and reel server
+
+Verbatim (Dillon):
+
+> Switch back to my group github account and relaunch the server so I can view the reel
+
+Reading: the active GitHub CLI account on this computer is set to the group account (davinciucberkeley-collab); the local preview server for the reel is started again (port 8767). No design or record change.
+
+## AM-251 — 2026-12-10 — Reel first slide: keep the outlined model
+
+Verbatim (Dillon, with two screenshots of reel slide 1: the model with outlines, then without):
+
+> In the animation, it jumps from the outlined model to the non outlined, keep the outlined
+
+Reading: on reel slide 1 the edge lines stay on after the solid model has filled in, so the model does not change look at the end of the fade. The reel stays a private draft.
+
+## AM-252 — 2026-12-10 — Reel first slide: the jump is still there
+
+Verbatim (Dillon):
+
+> It still jumps
+
+Reading: the AM-251 change did not remove the jump on reel slide 1; find the cause and fix it. The reel stays a private draft.
+
+## AM-253 — 2026-12-10 — Reel first slide: jump confirmed fixed
+
+Verbatim (Dillon):
+
+> That's fixed
+
+Reading: Dillon viewed reel slide 1 after the AM-252 change and confirms the jump is gone. No further change asked.
+
+## AM-254 — 2026-12-10 — Reel tooling slide: pictures cut off
+
+Verbatim (Dillon, with a screenshot of the reel slide "Concept A tooling: every part, build step and claim can be opened"):
+
+> This scene kind has weird cuts so its hard to see the images, can you fix that?
+
+Reading: on that reel slide the three pictures (Explorer, build guide, proof chain) are cropped by their frames; show them so that each picture can be read. The reel stays a private draft.
+
+## AM-255 — 2026-12-10 — Reel flight slide glitch
+
+Verbatim (Dillon):
+
+> The flight slide (number 6) glitches a bit mid flight, fix that as well
+
+Reading: find and remove the visible glitch part-way through the flight shot on reel slide 6. The reel stays a private draft.
+
+## AM-256 — 2026-12-10 — Reel build clips sit still too long
+
+Verbatim (Dillon, with a screenshot of a build-guide clip frame, step B0b):
+
+> These clips get stuck very long, either make them screenshot or very short clips where stuff is actually happening
+
+Reading: the build-film clips in the reel hold on still frames for a long time. Replace each with a still picture or with a short cut that shows only the moving part. The reel stays a private draft; the build film itself is not re-rendered.
+
+## AM-257 — 2026-12-10 — Clarification of AM-256
+
+Verbatim (Dillon):
+
+> *In the reel
+
+Reading: AM-256 is about the build clips shown in the reel, not the build film or the Explorer build page.
+
+## AM-258 — 2026-12-10 — Reel build cuts: start after the callout text
+
+Verbatim (Dillon, with a screenshot of reel slide 8 showing step C2 with its callout labels):
+
+> The beginning of every part shows a split second of this text, have it go just past this because right now it is too short to read and just makes it harder to watch
+
+Reading: each stretch in the reel's short build cuts starts while the previous step's callout labels are still on screen for a split second. Start each stretch just after those labels are gone. The reel stays a private draft.
+
+## AM-259 — 2026-12-10 — Queue update
+
+Verbatim (Dillon):
+
+> Update the queue
+
+Reading: bring `.claude/work-queue.json` (the queue panel) up to date with the work since its last update.
+
+## AM-260 — 2026-12-10 — Reel accepted; no teammate re-confirmation
+
+Verbatim (Dillon):
+
+> I reloaded the reel and it looks good, the teammates don't need to re-confirm the slides
+
+Reading: Dillon viewed the reel after the AM-254 to AM-258 changes and accepts it as it looks. The teammates are not asked to re-confirm slides 2 to 4. Whether and when the reel is committed or published is still open.
+
+## AM-261 — 2026-12-10 — How should the team view the reel?
+
+Verbatim (Dillon):
+
+> I want the team to be able to view it, what is the best way to go about that?
+
+Reading: a question. Give the options for letting the four team members view the reel, with a recommendation; change nothing until Dillon chooses.
+
+## AM-262 — 2026-12-10 — The reel belongs in the hangar
+
+Verbatim (Dillon):
+
+> It should end up in the hangar, that is where we want all of our finalized work to go
+
+Reading: the team views the reel from the hangar repository (dbf-hangar), not from the DBF-Combined site. Prepare it there on our own branch under the hangar's rules (Tristan merges; nothing written to its main).
+
+## AM-263 — 2026-12-10 — Go-ahead: hangar PR for the reel
+
+Verbatim (Dillon):
+
+> Yes, open the PR
+
+Reading: push the hangar branch std/team-reel to the hangar remote and open the pull request for Tristan. Not merged by us.
+
+## AM-264 — 2026-12-10 — Queue update
+
+Verbatim (Dillon):
+
+> Update the queue
+
+Reading: bring `.claude/work-queue.json` up to date.
+
+## AM-265 — 2026-12-10 — Question about a queue item
+
+Verbatim (Dillon):
+
+> What does this me "Choose which hangar drafts become PRs (suggested: BOM verified marker and joint detail first)"
+
+Reading: a question. Explain the queue item in plain words; change nothing.
+
+## AM-266 — 2026-12-10 — All four hangar drafts become PRs
+
+Verbatim (Dillon):
+
+> Add all four
+
+Reading: the four local hangar viewer drafts (BOM verified marker, joint detail, claim detail, design links) are each brought up to date with the hangar main, checked, pushed and opened as pull requests for Tristan. Not merged by us.
+
+## AM-267 — 2026-12-10 — Push check
+
+Verbatim (Dillon):
+
+> Check that the push went through
+
+Reading: a question; compare the remote branch with the local one. (Answered: both at 250f839c.)
+
+## AM-268 — 2026-12-10 — Run the review
+
+Verbatim (Dillon):
+
+> Run the review
+
+Reading: run the fresh review that is next in the queue: the hangar pull-request work (T-211, T-213, T-214) and today's reel changes (T-212), by a new reviewer, report in docs/audits/.
+
+## AM-269 — 2026-12-11 — Hangar mass field: 1,979 g confirmed
+
+Verbatim (Dillon, answering "Is 1,979 g the value you want in the hangar's mass field (PR 17)?"):
+
+> Yes, 1,979 g
+
+Reading: Dillon confirms 1,979 g (the D-286 predicted mass) for requirements.mtow_g in the hangar design concept-a-reborn. This replaces the earlier "use 1,963 g for now" (AM-227). PR 17 stays as it is.
+
+## AM-270 — 2026-12-11 — Queue update
+
+Verbatim (Dillon):
+
+> Update the queue
+
+Reading: bring `.claude/work-queue.json` up to date.
+
+## AM-271 — 2026-12-11 — Go on with the next steps
+
+Verbatim (Dillon):
+
+> I pushed it, do what is next for you
+
+Reading: redesign/v1 is pushed. Do the "next" items of the queue: retake the Explorer screenshot on reel slide 5, fix the two reel fallback gaps the review found, and update PRs 19 to 22 if they conflict.
+
+## AM-272 — 2026-12-11 — Fix the Explorer's stale 1.949 kg text
+
+Verbatim (Dillon, answering "Bring the Explorer's stale 1.949 kg text up to the current 1.979 kg state?"):
+
+> Yes, fix it
+
+Reading: bring the Explorer text that still describes the 1.949 kg (D-275) state (status, constraints, subsystems, decision baseline, build guide end section, and the build guide document) to the current 1.979 kg (D-286) state, from the current sources; no new analysis.
+
+## AM-273 — 2026-12-11 — Question on the build film flag
+
+Verbatim (Dillon):
+
+> What's the issue with the build film?
+
+Reading: a question; answered in the session (the refresh tool flags the film because two of its input files changed; no frame would differ; the end card label D-279 should be D-286).
+
+## AM-274 — 2026-12-11 — Mark the film up to date; fix at the next re-render
+
+Verbatim (Dillon, answering "Mark the build film as up to date without re-rendering it?"):
+
+> Mark it as up to date but have them be fixed in the next rerun
+
+Reading: run `refresh.py --accept film` without a render; record the film's open points (end-card label D-279 to D-286) in the film fix list and in the render script so the next re-render carries them. No re-render now.
+
+## AM-275 — 2026-12-11 — Queue update
+
+Verbatim (Dillon):
+
+> Update the queue
+
+Reading: bring `.claude/work-queue.json` up to date.
+
+## AM-276 — 2026-12-11 — Question: what is still in the queue
+
+Verbatim (Dillon):
+
+> What's still in the queue?
+
+Reading: a question; answered in the session from `.claude/work-queue.json`.
+
+## AM-277 — 2026-12-11 — Do the next queue items
+
+Verbatim (Dillon):
+
+> Do all of what's next for you
+
+Reading: do the four "next" items of the queue: the build guide running mass totals, the "6 Jan" ShopBot note, the CG band figure on the Simulations page, and the update of hangar PRs 19 to 22 if they conflict.
+
+## AM-278 — 2026-12-11 — Question on the mass figures
+
+Verbatim (Dillon):
+
+> I thought the mass was 1900 earlier?
+
+Reading: a question; answered in the session (predicted flying mass 1,979 g, was 1,949 g at D-275 and 1,963 g at D-279; 1,714.2 g is the CAD basic mass before growth and overrun; 1,848.8 g was a wrong running total in the build guide).
+
+## AM-279 — 2026-12-11 — A link to the highlight reel for the team
+
+Verbatim (Dillon):
+
+> Would it be possible for you to give me the highlight reel as a link so I can send it to my team?
+
+Reading: a question; give the link that works today and say what each option needs.
+
+## AM-280 — 2026-12-11 — The repo reel link returns 404
+
+Verbatim (Dillon):
+
+> The link for "this repo" gave me a 404 error
+
+Reading: a report; the link is not live because the reel is not committed and pushed here. Not a yes to committing it.
+
+## AM-281 — 2026-12-11 — Commit the reel here for a public link
+
+Verbatim (Dillon, answering "Commit the reel into this repo so the link goes live after your push?"):
+
+> Yes
+
+Reading: commit `redesign/site/reel/` to redesign/v1; Dillon pushes; the reel is then public at the DBF-Combined Pages address. The hangar (PR 18) stays its final home (AM-262).
+
+## AM-282 — 2026-12-11 — Pushed; check the reel link
+
+Verbatim (Dillon):
+
+> Pushed, check it
+
+Reading: confirm the push reached GitHub and that the public reel link loads.

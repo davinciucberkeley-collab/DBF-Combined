@@ -1,0 +1,14 @@
+| Candidate [FC mount @ node] | cases | dm g (vs 1.922 incl. D-271) | mass kg | GM pit | GM rll | GM yaw | FC window 1 / 0.5 % | FC sweep 1 / 0.5 % | motors summed sweep 1 / 0.5 % (info) | roll-limiting mode Hz | D-185(a) fail (info) | PASS |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| F2 E2 mount sweep (d, f_trans, zeta, station) [mnt d80 ft30 z0.3@s+0.075] | 6 | +0.3 | 1.922 | 1.82 | 2.19 | 2.26 | 2.4 / 2.4 | 8.1 / 8.7 | 633 / 642 | 36 | 1/6 | no |
+| F2 E2 mount sweep (d, f_trans, zeta, station) [mnt d80 ft40 z0.3@s+0.075] | 6 | +0.3 | 1.922 | 2.81 | 2.60 | 2.26 | 3.6 / 3.6 | 12.3 / 13.3 | 633 / 642 | 36 | 1/6 | YES |
+| F2 E2 mount sweep (d, f_trans, zeta, station) [mnt d60 ft40 z0.3@s+0.075] | 6 | +0.3 | 1.922 | 1.80 | 2.26 | 2.26 | 3.6 / 3.6 | 12.3 / 13.3 | 633 / 642 | 36 | 1/6 | no |
+| F2 E2 mount sweep (d, f_trans, zeta, station) [mnt d100 ft30 z0.3@s+0.075] | 6 | +0.3 | 1.922 | 2.09 | 2.44 | 2.26 | 2.4 / 2.4 | 8.1 / 8.7 | 633 / 642 | 36 | 1/6 | YES |
+| F2 E2 mount sweep (d, f_trans, zeta, station) [mnt d100 ft40 z0.3@s+0.075] | 6 | +0.3 | 1.922 | 3.27 | 2.76 | 2.26 | 3.6 / 3.6 | 12.3 / 13.3 | 633 / 642 | 36 | 1/6 | YES |
+| F2 E2 mount sweep (d, f_trans, zeta, station) [mnt d80 ft30 z0.5@s+0.075] | 6 | +0.3 | 1.922 | 3.03 | 2.23 | 2.26 | 3.8 / 3.8 | 12.2 / 13.2 | 633 / 642 | 36 | 1/6 | YES |
+| F2 E2 mount sweep (d, f_trans, zeta, station) [mnt d80 ft30 z0.3@s+0.150] | 6 | +0.3 | 1.922 | 2.56 | 2.19 | 2.26 | 2.5 / 2.5 | 7.2 / 9.0 | 633 / 642 | 36 | 1/6 | YES |
+| F2 E2 mount sweep (d, f_trans, zeta, station) [mnt d80 ft40 z0.3@s+0.150] | 6 | +0.3 | 1.922 | 4.00 | 2.60 | 2.26 | 3.6 / 3.6 | 10.9 / 12.5 | 633 / 642 | 36 | 1/6 | YES |
+| F2 E2 mount sweep (d, f_trans, zeta, station) [mnt d60 ft40 z0.3@s+0.150] | 6 | +0.3 | 1.922 | 2.48 | 2.26 | 2.26 | 3.6 / 3.6 | 10.9 / 12.5 | 633 / 642 | 36 | 1/6 | YES |
+| F2 E2 mount sweep (d, f_trans, zeta, station) [mnt d100 ft30 z0.3@s+0.150] | 6 | +0.3 | 1.922 | 2.89 | 2.44 | 2.26 | 2.5 / 2.5 | 7.2 / 9.0 | 633 / 642 | 36 | 1/6 | YES |
+| F2 E2 mount sweep (d, f_trans, zeta, station) [mnt d100 ft40 z0.3@s+0.150] | 6 | +0.3 | 1.922 | 4.52 | 2.76 | 2.26 | 3.6 / 3.6 | 10.9 / 12.5 | 633 / 642 | 36 | 1/6 | YES |
+| F2 E2 mount sweep (d, f_trans, zeta, station) [mnt d80 ft30 z0.5@s+0.150] | 6 | +0.3 | 1.922 | 4.25 | 2.23 | 2.26 | 3.8 / 3.8 | 10.9 / 14.6 | 633 / 642 | 36 | 1/6 | YES |

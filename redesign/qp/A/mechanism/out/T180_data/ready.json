@@ -1,0 +1,410 @@
+{
+ "branches": [
+  "concept-a-current",
+  "concept-a-materials",
+  "concept-a-native-parts",
+  "concept-a-snapshot-2aba012d",
+  "concept-a-snapshot-559a54f8",
+  "concept-a-snapshot-990bce6e",
+  "concept-a-snapshot-be7a25b5",
+  "concept-a-snapshot-fc08af93",
+  "main",
+  "native-parts-2026-12-09",
+  "native-probe-2026-12-04",
+  "verify-a-78ecff17-8"
+ ],
+ "main": {
+  "tree_code": 200,
+  "n": 2
+ },
+ "concept-a-current": {
+  "tree_code": 200,
+  "n": 992
+ },
+ "concept-a-native-parts": {
+  "tree_code": 200,
+  "n": 51
+ },
+ "concept-a-materials": {
+  "tree_code": 200,
+  "n": 42
+ },
+ "concept-a-snapshot-fc08af93": {
+  "codes": [
+   200,
+   200
+  ],
+  "n": 992,
+  "hasChanges": false,
+  "open_changes": 0,
+  "committedHash": "3fca0206",
+  "twin": "concept-a-current",
+  "same_as_twin": true,
+  "ids_not_in_kept": 0,
+  "types_not_in_kept": {},
+  "not_in_kept_by_type_and_name": 0,
+  "by_name_types": {},
+  "by_name_examples": []
+ },
+ "native-parts-2026-12-09": {
+  "codes": [
+   200,
+   200
+  ],
+  "n": 51,
+  "hasChanges": true,
+  "open_changes": 13,
+  "committedHash": "f61f9eaf",
+  "twin": "concept-a-native-parts",
+  "same_as_twin": true,
+  "ids_not_in_kept": 0,
+  "types_not_in_kept": {},
+  "not_in_kept_by_type_and_name": 0,
+  "by_name_types": {},
+  "by_name_examples": []
+ },
+ "native-probe-2026-12-04": {
+  "codes": [
+   200,
+   200
+  ],
+  "n": 42,
+  "hasChanges": false,
+  "open_changes": 0,
+  "committedHash": "b04a732a",
+  "twin": "concept-a-materials",
+  "same_as_twin": true,
+  "ids_not_in_kept": 0,
+  "types_not_in_kept": {},
+  "not_in_kept_by_type_and_name": 0,
+  "by_name_types": {},
+  "by_name_examples": []
+ },
+ "concept-a-snapshot-990bce6e": {
+  "codes": [
+   200,
+   200
+  ],
+  "n": 519,
+  "hasChanges": false,
+  "open_changes": 0,
+  "committedHash": "d0971c2b",
+  "twin": null,
+  "same_as_twin": null,
+  "ids_not_in_kept": 517,
+  "types_not_in_kept": {
+   "package": 18,
+   "item": 55,
+   "attribute": 240,
+   "part": 6,
+   "requirement": 51,
+   "test": 11,
+   "constraint": 6,
+   "geometry": 130
+  },
+  "not_in_kept_by_type_and_name": 375,
+  "by_name_types": {
+   "package": 7,
+   "item": 55,
+   "attribute": 240,
+   "part": 6,
+   "requirement": 50,
+   "test": 11,
+   "constraint": 6
+  },
+  "by_name_examples": [
+   [
+    "package",
+    "Concept A (snapshot 990bce6e)"
+   ],
+   [
+    "package",
+    "Hard constraints"
+   ],
+   [
+    "package",
+    "Parts"
+   ],
+   [
+    "package",
+    "Bill of materials"
+   ],
+   [
+    "package",
+    "Requirements (REQUIREMENTS-A)"
+   ],
+   [
+    "package",
+    "Bench and flight tests"
+   ],
+   [
+    "item",
+    "SunnySky X2216 V3 880KV SHORT shaft (4 with no BOM spare per AM-019 since the crash reserve covers one motor; each with X-mount + screws and prop adapter)"
+   ],
+   [
+    "item",
+    "APC 9x4.5MR 4-pack (2 x 9x4.5MR standard rotation + 2 x 9x4.5MRP reverse rotation; seen from the thrust side MR turns CCW and MRP turns CW, as in sitl/a_plant.py (RMRC page says 'Standard (CW)' and 'R"
+   ]
+  ]
+ },
+ "concept-a-snapshot-559a54f8": {
+  "codes": [
+   200,
+   200
+  ],
+  "n": 519,
+  "hasChanges": false,
+  "open_changes": 0,
+  "committedHash": "f48325dd",
+  "twin": null,
+  "same_as_twin": null,
+  "ids_not_in_kept": 517,
+  "types_not_in_kept": {
+   "package": 18,
+   "geometry": 130,
+   "item": 55,
+   "attribute": 240,
+   "part": 6,
+   "requirement": 51,
+   "test": 11,
+   "constraint": 6
+  },
+  "not_in_kept_by_type_and_name": 375,
+  "by_name_types": {
+   "package": 7,
+   "item": 55,
+   "attribute": 240,
+   "part": 6,
+   "requirement": 50,
+   "test": 11,
+   "constraint": 6
+  },
+  "by_name_examples": [
+   [
+    "package",
+    "assembly geometry (0 parts)"
+   ],
+   [
+    "package",
+    "Concept A (snapshot 559a54f8)"
+   ],
+   [
+    "package",
+    "Hard constraints"
+   ],
+   [
+    "package",
+    "Parts"
+   ],
+   [
+    "package",
+    "Bill of materials"
+   ],
+   [
+    "package",
+    "Requirements (REQUIREMENTS-A)"
+   ],
+   [
+    "package",
+    "Bench and flight tests"
+   ],
+   [
+    "item",
+    "SunnySky X2216 V3 880KV SHORT shaft (4 with no BOM spare per AM-019 since the crash reserve covers one motor; each with X-mount + screws and prop adapter)"
+   ]
+  ]
+ },
+ "concept-a-snapshot-be7a25b5": {
+  "codes": [
+   200,
+   200
+  ],
+  "n": 519,
+  "hasChanges": true,
+  "open_changes": 517,
+  "committedHash": "b3ef3735",
+  "twin": null,
+  "same_as_twin": null,
+  "ids_not_in_kept": 517,
+  "types_not_in_kept": {
+   "package": 18,
+   "item": 55,
+   "attribute": 240,
+   "part": 6,
+   "requirement": 51,
+   "test": 11,
+   "constraint": 6,
+   "geometry": 130
+  },
+  "not_in_kept_by_type_and_name": 375,
+  "by_name_types": {
+   "package": 7,
+   "item": 55,
+   "attribute": 240,
+   "part": 6,
+   "requirement": 50,
+   "test": 11,
+   "constraint": 6
+  },
+  "by_name_examples": [
+   [
+    "package",
+    "Concept A (snapshot be7a25b5)"
+   ],
+   [
+    "package",
+    "Hard constraints"
+   ],
+   [
+    "package",
+    "Parts"
+   ],
+   [
+    "package",
+    "Bill of materials"
+   ],
+   [
+    "package",
+    "Requirements (REQUIREMENTS-A)"
+   ],
+   [
+    "package",
+    "Bench and flight tests"
+   ],
+   [
+    "item",
+    "SunnySky X2216 V3 880KV SHORT shaft (4 with no BOM spare per AM-019 since the crash reserve covers one motor; each with X-mount + screws and prop adapter)"
+   ],
+   [
+    "item",
+    "APC 9x4.5MR 4-pack (2 x 9x4.5MR standard rotation + 2 x 9x4.5MRP reverse rotation; seen from the thrust side MR turns CCW and MRP turns CW, as in sitl/a_plant.py (RMRC page says 'Standard (CW)' and 'R"
+   ]
+  ]
+ },
+ "concept-a-snapshot-2aba012d": {
+  "codes": [
+   200,
+   200
+  ],
+  "n": 651,
+  "hasChanges": false,
+  "open_changes": 0,
+  "committedHash": "3ea2e9e6",
+  "twin": null,
+  "same_as_twin": null,
+  "ids_not_in_kept": 649,
+  "types_not_in_kept": {
+   "package": 18,
+   "item": 53,
+   "attribute": 232,
+   "part": 6,
+   "requirement": 51,
+   "test": 11,
+   "constraint": 6,
+   "geometry": 261,
+   "assembly": 11
+  },
+  "not_in_kept_by_type_and_name": 378,
+  "by_name_types": {
+   "package": 7,
+   "item": 53,
+   "attribute": 232,
+   "part": 6,
+   "requirement": 50,
+   "test": 11,
+   "constraint": 6,
+   "assembly": 11,
+   "geometry": 2
+  },
+  "by_name_examples": [
+   [
+    "package",
+    "Concept A (snapshot 2aba012d)"
+   ],
+   [
+    "package",
+    "Hard constraints"
+   ],
+   [
+    "package",
+    "Parts"
+   ],
+   [
+    "package",
+    "Bill of materials"
+   ],
+   [
+    "package",
+    "Requirements (REQUIREMENTS-A)"
+   ],
+   [
+    "package",
+    "Bench and flight tests"
+   ],
+   [
+    "item",
+    "SunnySky X2216 V3 880KV SHORT shaft (4 with no BOM spare per AM-019 since the crash reserve covers one motor; each with X-mount + screws and prop adapter)"
+   ],
+   [
+    "item",
+    "APC 9x4.5MR 4-pack (2 x 9x4.5MR standard rotation + 2 x 9x4.5MRP reverse rotation; seen from the thrust side MR turns CCW and MRP turns CW, as in sitl/a_plant.py (RMRC page says 'Standard (CW)' and 'R"
+   ]
+  ]
+ },
+ "verify-a-78ecff17-8": {
+  "codes": [
+   200,
+   200
+  ],
+  "n": 864,
+  "hasChanges": false,
+  "open_changes": 0,
+  "committedHash": "b3ef3735",
+  "twin": null,
+  "same_as_twin": null,
+  "ids_not_in_kept": 13,
+  "types_not_in_kept": {
+   "attribute": 10,
+   "constraint": 3
+  },
+  "not_in_kept_by_type_and_name": 13,
+  "by_name_types": {
+   "attribute": 10,
+   "constraint": 3
+  },
+  "by_name_examples": [
+   [
+    "attribute",
+    "CALC-A-VIB-LOW-LIMIT.f_hz"
+   ],
+   [
+    "attribute",
+    "CL-A-SM"
+   ],
+   [
+    "attribute",
+    "CL-A-WINDOW-PRED"
+   ],
+   [
+    "attribute",
+    "CL-A-VIB-LOW-LIMIT"
+   ],
+   [
+    "attribute",
+    "CL-A-SM limit"
+   ],
+   [
+    "attribute",
+    "CL-A-WINDOW-PRED limit"
+   ],
+   [
+    "attribute",
+    "CL-A-CNBETA limit"
+   ],
+   [
+    "constraint",
+    "CL-A-SM"
+   ]
+  ]
+ }
+}

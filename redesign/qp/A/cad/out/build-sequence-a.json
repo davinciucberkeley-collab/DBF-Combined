@@ -1,0 +1,2125 @@
+{
+ "schema": "dbf-build-sequence/1",
+ "design": "concept-a",
+ "source": {
+  "files": [
+   "redesign/qp/A/cad/a_assembly_plan.py",
+   "redesign/qp/A/cad/a_build_steps.py",
+   "redesign/qp/A/cad/out/assembly.json",
+   "redesign/qp/A/cad/out/assembly_bench.json",
+   "redesign/qp/A/cad/out/assembly_spar.json"
+  ],
+  "inputs_sha256_16": "b3893896fa8bd1ec"
+ },
+ "notes": [
+  "kind: marker = no parts; bench = the 16 D-202 cage-frame bench steps; main = the rest (the 4 spar-plug bench steps A2b, A3, A4, A5 are kind main with bench true and run spar-bench).",
+  "run: the swept-path run a step belongs to (main, d202-bench, spar-bench). A part id can be placed in two runs (bench, then docking); show it from its first appearance.",
+  "direction: unit vector in the CAD frame (z up, mm); null if the step has no rigid insertion path."
+ ],
+ "counts": {
+  "steps": 77,
+  "main": 48,
+  "bench": 16,
+  "marker": 13,
+  "spar_bench": 4,
+  "unique_parts": 137,
+  "part_entries": 162,
+  "with_gate_result": 64
+ },
+ "steps": [
+  {
+   "n": 1,
+   "id": "A1",
+   "title": "Wing core on the bench",
+   "text": "Wing core on the bench (lower surface up), built in segments round the four CF bulkheads (centre WNG-013-R/L at |y| 60, fin node FIN-005-R/L) with the fin-node in-plane plates FIN-009 under the skin, the cove CF strip, the two fixed trailing-edge foam strips WNG-015 at the tips (D-278, bonded on the cove face outboard of the fin node) and the centre strip WNG-016 between the two elevons (D-279) and the glass skin (ply 1 + plies 2-3 over |y| 52..400) wet-laid on it (T-070, T-077 p8 / D-226; the packing-tape skin, hinge tape and bulkhead tape laps are not drawn)",
+   "kind": "main",
+   "bench": false,
+   "bench_run": null,
+   "run": "main",
+   "parts": [
+    "WNG-001",
+    "WNG-011",
+    "WNG-012",
+    "WNG-015-R",
+    "WNG-015-L",
+    "WNG-016",
+    "WNG-014-R",
+    "WNG-014-L",
+    "WNG-013-R",
+    "WNG-013-L",
+    "FIN-005-R",
+    "FIN-005-L",
+    "FIN-009-R",
+    "FIN-009-L"
+   ],
+   "component_ids": [
+    "wng-001",
+    "wng-011",
+    "wng-012",
+    "wng-015-r",
+    "wng-015-l",
+    "wng-016",
+    "wng-014-r",
+    "wng-014-l",
+    "wng-013-r",
+    "wng-013-l",
+    "fin-005-r",
+    "fin-005-l",
+    "fin-009-r",
+    "fin-009-l"
+   ],
+   "direction": null,
+   "travel_mm": 0,
+   "electrical_edges": null,
+   "thread_before": null,
+   "worst_mm": 0.0,
+   "path_clear": true
+  },
+  {
+   "n": 2,
+   "id": "B0a",
+   "title": "Cut the cage tubes (bench)",
+   "text": "Bench: cut the two arm tubes (552.4 mm of 10x8), the bridge (114.5 mm, D-206 / T-077 p8, from the 16x14 fin-tube offcut) and the two struts (290.0 mm of 8x6) from the carbon stock; sand the ends square",
+   "kind": "marker",
+   "bench": false,
+   "bench_run": null,
+   "run": "main",
+   "parts": [],
+   "component_ids": [],
+   "direction": null,
+   "travel_mm": null,
+   "electrical_edges": null,
+   "thread_before": null,
+   "worst_mm": null,
+   "path_clear": null
+  },
+  {
+   "n": 3,
+   "id": "B0b",
+   "title": "Machine the hub",
+   "text": "Bench: the machined hub stands on the bench, aft face down",
+   "kind": "bench",
+   "bench": true,
+   "bench_run": "d202-bench",
+   "run": "d202-bench",
+   "parts": [
+    "CGE-001"
+   ],
+   "component_ids": [
+    "cge-001"
+   ],
+   "direction": null,
+   "travel_mm": 0,
+   "electrical_edges": null,
+   "thread_before": null,
+   "worst_mm": 0.0,
+   "path_clear": true
+  },
+  {
+   "n": 4,
+   "id": "B0c",
+   "title": "Arm tube B through the hub",
+   "text": "Arm tube B slid through its sleeve and the centre block (from the LL side, along its axis)",
+   "kind": "bench",
+   "bench": true,
+   "bench_run": "d202-bench",
+   "run": "d202-bench",
+   "parts": [
+    "CGE-002-B"
+   ],
+   "component_ids": [
+    "cge-002-b"
+   ],
+   "direction": [
+    0,
+    0.8253073,
+    -0.5646839
+   ],
+   "travel_mm": 330,
+   "electrical_edges": null,
+   "thread_before": null,
+   "worst_mm": 0.0,
+   "path_clear": true
+  },
+  {
+   "n": 5,
+   "id": "B0d",
+   "title": "Pins in tube B",
+   "text": "Two 3 mm pins (LR, UL) pushed in along x from the nose side through the block access holes, the sleeve and tube B",
+   "kind": "bench",
+   "bench": true,
+   "bench_run": "d202-bench",
+   "run": "d202-bench",
+   "parts": [
+    "CGE-010-LR",
+    "CGE-010-UL"
+   ],
+   "component_ids": [
+    "cge-010-lr",
+    "cge-010-ul"
+   ],
+   "direction": [
+    1,
+    0,
+    0
+   ],
+   "travel_mm": 30,
+   "electrical_edges": null,
+   "thread_before": null,
+   "worst_mm": 0.0,
+   "path_clear": true
+  },
+  {
+   "n": 6,
+   "id": "B0e",
+   "title": "Arm tube A through the hub",
+   "text": "Arm tube A slid through its sleeve and the centre block (from the LL side, along its axis)",
+   "kind": "bench",
+   "bench": true,
+   "bench_run": "d202-bench",
+   "run": "d202-bench",
+   "parts": [
+    "CGE-002-A"
+   ],
+   "component_ids": [
+    "cge-002-a"
+   ],
+   "direction": [
+    0,
+    0.8253073,
+    0.5646839
+   ],
+   "travel_mm": 330,
+   "electrical_edges": null,
+   "thread_before": null,
+   "worst_mm": 0.0,
+   "path_clear": true
+  },
+  {
+   "n": 7,
+   "id": "B0f",
+   "title": "Crossing pin and tube A pins",
+   "text": "The crossing pin and the two tube A pins (UR, LL) pushed in along x from the nose side",
+   "kind": "bench",
+   "bench": true,
+   "bench_run": "d202-bench",
+   "run": "d202-bench",
+   "parts": [
+    "CGE-010-C",
+    "CGE-010-UR",
+    "CGE-010-LL"
+   ],
+   "component_ids": [
+    "cge-010-c",
+    "cge-010-ur",
+    "cge-010-ll"
+   ],
+   "direction": [
+    1,
+    0,
+    0
+   ],
+   "travel_mm": 40,
+   "electrical_edges": null,
+   "thread_before": null,
+   "worst_mm": 0.0,
+   "path_clear": true
+  },
+  {
+   "n": 8,
+   "id": "B0g1",
+   "title": "Doubler UR",
+   "text": "Doubler UR slid over the tube A end (UR side) into the sleeve counterbore",
+   "kind": "bench",
+   "bench": true,
+   "bench_run": "d202-bench",
+   "run": "d202-bench",
+   "parts": [
+    "CGE-009-UR"
+   ],
+   "component_ids": [
+    "cge-009-ur"
+   ],
+   "direction": [
+    0,
+    -0.8253073,
+    -0.5646839
+   ],
+   "travel_mm": 260,
+   "electrical_edges": null,
+   "thread_before": null,
+   "worst_mm": 0.0,
+   "path_clear": true
+  },
+  {
+   "n": 9,
+   "id": "B0g2",
+   "title": "Doubler LL",
+   "text": "Doubler LL slid over the tube A end (LL side) into the sleeve counterbore",
+   "kind": "bench",
+   "bench": true,
+   "bench_run": "d202-bench",
+   "run": "d202-bench",
+   "parts": [
+    "CGE-009-LL"
+   ],
+   "component_ids": [
+    "cge-009-ll"
+   ],
+   "direction": [
+    0,
+    0.8253073,
+    0.5646839
+   ],
+   "travel_mm": 260,
+   "electrical_edges": null,
+   "thread_before": null,
+   "worst_mm": 0.0,
+   "path_clear": true
+  },
+  {
+   "n": 10,
+   "id": "B0g3",
+   "title": "Doubler LR",
+   "text": "Doubler LR slid over the tube B end (LR side) into the sleeve counterbore",
+   "kind": "bench",
+   "bench": true,
+   "bench_run": "d202-bench",
+   "run": "d202-bench",
+   "parts": [
+    "CGE-009-LR"
+   ],
+   "component_ids": [
+    "cge-009-lr"
+   ],
+   "direction": [
+    0,
+    -0.8253073,
+    0.5646839
+   ],
+   "travel_mm": 260,
+   "electrical_edges": null,
+   "thread_before": null,
+   "worst_mm": 0.0,
+   "path_clear": true
+  },
+  {
+   "n": 11,
+   "id": "B0g4",
+   "title": "Doubler UL",
+   "text": "Doubler UL slid over the tube B end (UL side) into the sleeve counterbore",
+   "kind": "bench",
+   "bench": true,
+   "bench_run": "d202-bench",
+   "run": "d202-bench",
+   "parts": [
+    "CGE-009-UL"
+   ],
+   "component_ids": [
+    "cge-009-ul"
+   ],
+   "direction": [
+    0,
+    0.8253073,
+    -0.5646839
+   ],
+   "travel_mm": 260,
+   "electrical_edges": null,
+   "thread_before": null,
+   "worst_mm": 0.0,
+   "path_clear": true
+  },
+  {
+   "n": 12,
+   "id": "B0h",
+   "title": "Bridge into the boss",
+   "text": "Bridge tube pushed forward into the hub bore from aft, seated on the conical floor",
+   "kind": "bench",
+   "bench": true,
+   "bench_run": "d202-bench",
+   "run": "d202-bench",
+   "parts": [
+    "CGE-004"
+   ],
+   "component_ids": [
+    "cge-004"
+   ],
+   "direction": [
+    -1,
+    0,
+    0
+   ],
+   "travel_mm": 130,
+   "electrical_edges": null,
+   "thread_before": null,
+   "worst_mm": 0.0,
+   "path_clear": true
+  },
+  {
+   "n": 13,
+   "id": "B0i1",
+   "title": "Motor cup UR",
+   "text": "Motor cup UR slid onto the tube A end",
+   "kind": "bench",
+   "bench": true,
+   "bench_run": "d202-bench",
+   "run": "d202-bench",
+   "parts": [
+    "CGE-003-UR"
+   ],
+   "component_ids": [
+    "cge-003-ur"
+   ],
+   "direction": [
+    0,
+    -0.8253073,
+    -0.5646839
+   ],
+   "travel_mm": 60,
+   "electrical_edges": null,
+   "thread_before": null,
+   "worst_mm": 0.0,
+   "path_clear": true
+  },
+  {
+   "n": 14,
+   "id": "B0i2",
+   "title": "Motor cup LL",
+   "text": "Motor cup LL slid onto the tube A end",
+   "kind": "bench",
+   "bench": true,
+   "bench_run": "d202-bench",
+   "run": "d202-bench",
+   "parts": [
+    "CGE-003-LL"
+   ],
+   "component_ids": [
+    "cge-003-ll"
+   ],
+   "direction": [
+    0,
+    0.8253073,
+    0.5646839
+   ],
+   "travel_mm": 60,
+   "electrical_edges": null,
+   "thread_before": null,
+   "worst_mm": 0.0,
+   "path_clear": true
+  },
+  {
+   "n": 15,
+   "id": "B0i3",
+   "title": "Motor cup LR",
+   "text": "Motor cup LR slid onto the tube B end",
+   "kind": "bench",
+   "bench": true,
+   "bench_run": "d202-bench",
+   "run": "d202-bench",
+   "parts": [
+    "CGE-003-LR"
+   ],
+   "component_ids": [
+    "cge-003-lr"
+   ],
+   "direction": [
+    0,
+    -0.8253073,
+    0.5646839
+   ],
+   "travel_mm": 60,
+   "electrical_edges": null,
+   "thread_before": null,
+   "worst_mm": 0.0,
+   "path_clear": true
+  },
+  {
+   "n": 16,
+   "id": "B0i4",
+   "title": "Motor cup UL",
+   "text": "Motor cup UL slid onto the tube B end",
+   "kind": "bench",
+   "bench": true,
+   "bench_run": "d202-bench",
+   "run": "d202-bench",
+   "parts": [
+    "CGE-003-UL"
+   ],
+   "component_ids": [
+    "cge-003-ul"
+   ],
+   "direction": [
+    0,
+    0.8253073,
+    -0.5646839
+   ],
+   "travel_mm": 60,
+   "electrical_edges": null,
+   "thread_before": null,
+   "worst_mm": 0.0,
+   "path_clear": true
+  },
+  {
+   "n": 17,
+   "id": "B0j1",
+   "title": "Strut right",
+   "text": "Right strut pushed into its hub socket along its own axis",
+   "kind": "bench",
+   "bench": true,
+   "bench_run": "d202-bench",
+   "run": "d202-bench",
+   "parts": [
+    "CGE-005-R"
+   ],
+   "component_ids": [
+    "cge-005-r"
+   ],
+   "direction": [
+    -0.42766,
+    -0.90394,
+    0
+   ],
+   "travel_mm": 40,
+   "electrical_edges": null,
+   "thread_before": null,
+   "worst_mm": 0.0,
+   "path_clear": true
+  },
+  {
+   "n": 18,
+   "id": "B0j2",
+   "title": "Strut left",
+   "text": "Left strut pushed into its hub socket along its own axis",
+   "kind": "bench",
+   "bench": true,
+   "bench_run": "d202-bench",
+   "run": "d202-bench",
+   "parts": [
+    "CGE-005-L"
+   ],
+   "component_ids": [
+    "cge-005-l"
+   ],
+   "direction": [
+    -0.42766,
+    0.90394,
+    0
+   ],
+   "travel_mm": 40,
+   "electrical_edges": null,
+   "thread_before": null,
+   "worst_mm": 0.0,
+   "path_clear": true
+  },
+  {
+   "n": 19,
+   "id": "B0m",
+   "title": "Motors on their X-mounts, leads extended (bench)",
+   "text": "Bench: each X2216 screwed to its X-mount, the three 18 AWG extensions spliced on and heat-shrunk (F2: before the leads are threaded in B0k)",
+   "kind": "marker",
+   "bench": false,
+   "bench_run": null,
+   "run": "main",
+   "parts": [],
+   "component_ids": [],
+   "direction": null,
+   "travel_mm": null,
+   "electrical_edges": null,
+   "thread_before": null,
+   "worst_mm": null,
+   "path_clear": null
+  },
+  {
+   "n": 20,
+   "id": "B0k",
+   "title": "Thread the motor leads (bench)",
+   "text": "THREAD (bench, before the motors go on the cups): feed the three 20 AWG leads of each motor (100 mm X2216 stock + extension, EST) from the cup side through the 4.8 mm lead hole, the collar and the tube bore to the 4.8 mm exit hole at s +-18 mm; the free ends are laid flat along the tube until the hub conduits are on (B2b1-B2b4); the motors are already on their X-mounts (B0m); the mounts are bolted to the cups in B1a",
+   "kind": "marker",
+   "bench": false,
+   "bench_run": null,
+   "run": "main",
+   "parts": [],
+   "component_ids": [],
+   "direction": null,
+   "travel_mm": null,
+   "electrical_edges": null,
+   "thread_before": "B1",
+   "worst_mm": null,
+   "path_clear": null
+  },
+  {
+   "n": 21,
+   "id": "B1a",
+   "title": "Motor mounts on the cups (bench)",
+   "text": "Bench (F1 split): each motor mount bolted to its cup plate (4 x M3x14 + nyloc)",
+   "kind": "marker",
+   "bench": false,
+   "bench_run": null,
+   "run": "main",
+   "parts": [],
+   "component_ids": [],
+   "direction": null,
+   "travel_mm": null,
+   "electrical_edges": null,
+   "thread_before": null,
+   "worst_mm": null,
+   "path_clear": null
+  },
+  {
+   "n": 22,
+   "id": "B1b",
+   "title": "Props on (bench)",
+   "text": "Bench (F1 split): props on (adapter, prop, washer, M5 nyloc); rotation marked",
+   "kind": "marker",
+   "bench": false,
+   "bench_run": null,
+   "run": "main",
+   "parts": [],
+   "component_ids": [],
+   "direction": null,
+   "travel_mm": null,
+   "electrical_edges": null,
+   "thread_before": null,
+   "worst_mm": null,
+   "path_clear": null
+  },
+  {
+   "n": 23,
+   "id": "B1",
+   "title": "Cage unit: motors, props, dock",
+   "text": "Cage unit (hub, arms, cups, bridge with the machined centre node CGE-006 bonded on it, struts, strut clamps, motors, props) built on the bench, docked from below BEFORE the spar (T-077 p8, D-226: the centre node sleeve is a closed bore): sleeve, socket boss and end flanges rise into their open-below core channels, the flanges beside the centre bulkheads",
+   "kind": "main",
+   "bench": false,
+   "bench_run": null,
+   "run": "main",
+   "parts": [
+    "CGE-001",
+    "CGE-004",
+    "CGE-006",
+    "CGE-002-A",
+    "CGE-002-B",
+    "CGE-003-UR",
+    "CGE-003-UL",
+    "CGE-003-LR",
+    "CGE-003-LL",
+    "CGE-009-UR",
+    "CGE-009-UL",
+    "CGE-009-LR",
+    "CGE-009-LL",
+    "CGE-010-UR",
+    "CGE-010-UL",
+    "CGE-010-LR",
+    "CGE-010-LL",
+    "CGE-010-C",
+    "CGE-005-R",
+    "CGE-005-L",
+    "CGE-007-R",
+    "CGE-007-L",
+    "PRP-006-UR",
+    "PRP-006-UL",
+    "PRP-006-LR",
+    "PRP-006-LL",
+    "PRP-001-UR",
+    "PRP-001-UL",
+    "PRP-001-LR",
+    "PRP-001-LL",
+    "PRP-004-UR",
+    "PRP-004-UL",
+    "PRP-004-LR",
+    "PRP-004-LL",
+    "PRP-002-UR",
+    "PRP-002-UL",
+    "PRP-002-LR",
+    "PRP-002-LL",
+    "PRP-005-UR",
+    "PRP-005-UL",
+    "PRP-005-LR",
+    "PRP-005-LL"
+   ],
+   "component_ids": [
+    "cge-001",
+    "cge-004",
+    "cge-006",
+    "cge-002-a",
+    "cge-002-b",
+    "cge-003-ur",
+    "cge-003-ul",
+    "cge-003-lr",
+    "cge-003-ll",
+    "cge-009-ur",
+    "cge-009-ul",
+    "cge-009-lr",
+    "cge-009-ll",
+    "cge-010-ur",
+    "cge-010-ul",
+    "cge-010-lr",
+    "cge-010-ll",
+    "cge-010-c",
+    "cge-005-r",
+    "cge-005-l",
+    "cge-007-r",
+    "cge-007-l",
+    "prp-006-ur",
+    "prp-006-ul",
+    "prp-006-lr",
+    "prp-006-ll",
+    "prp-001-ur",
+    "prp-001-ul",
+    "prp-001-lr",
+    "prp-001-ll",
+    "prp-004-ur",
+    "prp-004-ul",
+    "prp-004-lr",
+    "prp-004-ll",
+    "prp-002-ur",
+    "prp-002-ul",
+    "prp-002-lr",
+    "prp-002-ll",
+    "prp-005-ur",
+    "prp-005-ul",
+    "prp-005-lr",
+    "prp-005-ll"
+   ],
+   "direction": [
+    0,
+    0,
+    1
+   ],
+   "travel_mm": 30,
+   "electrical_edges": null,
+   "thread_before": null,
+   "worst_mm": 0.0,
+   "path_clear": true
+  },
+  {
+   "n": 24,
+   "id": "A2b",
+   "title": "Cut and mark the spar (bench)",
+   "text": "Bench: the cut spar lies on the bench, centre line and plug marks drawn on the outside (SPAR_BENCH start)",
+   "kind": "main",
+   "bench": true,
+   "bench_run": "spar-bench",
+   "run": "spar-bench",
+   "parts": [
+    "WNG-002"
+   ],
+   "component_ids": [
+    "wng-002"
+   ],
+   "direction": null,
+   "travel_mm": 0,
+   "electrical_edges": null,
+   "thread_before": null,
+   "worst_mm": 0.0,
+   "path_clear": true
+  },
+  {
+   "n": 25,
+   "id": "A3",
+   "title": "Centre plug into the spar (bench)",
+   "text": "Bench: centre plug pushed into the bare spar from the right end to the centre mark (pusher with a tape stop at 440 mm)",
+   "kind": "main",
+   "bench": true,
+   "bench_run": "spar-bench",
+   "run": "spar-bench",
+   "parts": [
+    "WNG-003-C"
+   ],
+   "component_ids": [
+    "wng-003-c"
+   ],
+   "direction": [
+    0,
+    -1,
+    0
+   ],
+   "travel_mm": 600,
+   "electrical_edges": null,
+   "thread_before": null,
+   "worst_mm": 0.0,
+   "path_clear": true
+  },
+  {
+   "n": 26,
+   "id": "A4",
+   "title": "Right plugs into the spar (bench)",
+   "text": "Bench: right plugs pushed in from the right end (tape stops at 140 and 60 mm)",
+   "kind": "main",
+   "bench": true,
+   "bench_run": "spar-bench",
+   "run": "spar-bench",
+   "parts": [
+    "WNG-004-R",
+    "WNG-005-R"
+   ],
+   "component_ids": [
+    "wng-004-r",
+    "wng-005-r"
+   ],
+   "direction": [
+    0,
+    -1,
+    0
+   ],
+   "travel_mm": 600,
+   "electrical_edges": null,
+   "thread_before": null,
+   "worst_mm": 0.0,
+   "path_clear": true
+  },
+  {
+   "n": 27,
+   "id": "A5",
+   "title": "Left plugs into the spar (bench), cure",
+   "text": "Bench: left plugs pushed in from the left end (tape stops at 140 and 60 mm)",
+   "kind": "main",
+   "bench": true,
+   "bench_run": "spar-bench",
+   "run": "spar-bench",
+   "parts": [
+    "WNG-004-L",
+    "WNG-005-L"
+   ],
+   "component_ids": [
+    "wng-004-l",
+    "wng-005-l"
+   ],
+   "direction": [
+    0,
+    1,
+    0
+   ],
+   "travel_mm": 600,
+   "electrical_edges": null,
+   "thread_before": null,
+   "worst_mm": 0.0,
+   "path_clear": true
+  },
+  {
+   "n": 28,
+   "id": "A2",
+   "title": "Spar with plugs into the core",
+   "text": "Spar with its five bonded plugs through the core bore from the right tip (T-077 p8: after the cage dock, through the fin-node and centre bulkhead holes, the strut clamps and the centre node sleeve)",
+   "kind": "main",
+   "bench": false,
+   "bench_run": null,
+   "run": "main",
+   "parts": [
+    "WNG-002",
+    "WNG-003-C",
+    "WNG-004-R",
+    "WNG-005-R",
+    "WNG-004-L",
+    "WNG-005-L"
+   ],
+   "component_ids": [
+    "wng-002",
+    "wng-003-c",
+    "wng-004-r",
+    "wng-005-r",
+    "wng-004-l",
+    "wng-005-l"
+   ],
+   "direction": [
+    0,
+    -1,
+    0
+   ],
+   "travel_mm": 700,
+   "electrical_edges": null,
+   "thread_before": null,
+   "worst_mm": 0.0,
+   "path_clear": true
+  },
+  {
+   "n": 29,
+   "id": "B2a",
+   "title": "Phase-lead raceways",
+   "text": "D-199: phase-lead raceways R and L lowered from above into their foam grooves (through the slots in the hub pad flange), before the tray",
+   "kind": "main",
+   "bench": false,
+   "bench_run": null,
+   "run": "main",
+   "parts": [
+    "HRN-003-R",
+    "HRN-003-L"
+   ],
+   "component_ids": [
+    "hrn-003-r",
+    "hrn-003-l"
+   ],
+   "direction": [
+    0,
+    0,
+    -1
+   ],
+   "travel_mm": 30,
+   "electrical_edges": null,
+   "thread_before": null,
+   "worst_mm": 0.0,
+   "path_clear": true
+  },
+  {
+   "n": 30,
+   "id": "B2b1",
+   "title": "Hub conduit UR",
+   "text": "D-202: hub conduit UR lowered onto its sleeve and the raceway window (along the tube t axis, toward the tube)",
+   "kind": "main",
+   "bench": false,
+   "bench_run": null,
+   "run": "main",
+   "parts": [
+    "HRN-004-UR"
+   ],
+   "component_ids": [
+    "hrn-004-ur"
+   ],
+   "direction": [
+    0,
+    0.5646839,
+    -0.8253073
+   ],
+   "travel_mm": 40,
+   "electrical_edges": null,
+   "thread_before": null,
+   "worst_mm": 0.0,
+   "path_clear": true
+  },
+  {
+   "n": 31,
+   "id": "B2b2",
+   "title": "Hub conduit UL",
+   "text": "D-202: hub conduit UL lowered onto its sleeve and the raceway window",
+   "kind": "main",
+   "bench": false,
+   "bench_run": null,
+   "run": "main",
+   "parts": [
+    "HRN-004-UL"
+   ],
+   "component_ids": [
+    "hrn-004-ul"
+   ],
+   "direction": [
+    0,
+    -0.5646839,
+    -0.8253073
+   ],
+   "travel_mm": 40,
+   "electrical_edges": null,
+   "thread_before": null,
+   "worst_mm": 0.0,
+   "path_clear": true
+  },
+  {
+   "n": 32,
+   "id": "B2b3",
+   "title": "Hub conduit LR",
+   "text": "D-202: hub conduit LR raised onto its sleeve and the raceway window (from below)",
+   "kind": "main",
+   "bench": false,
+   "bench_run": null,
+   "run": "main",
+   "parts": [
+    "HRN-004-LR"
+   ],
+   "component_ids": [
+    "hrn-004-lr"
+   ],
+   "direction": [
+    0,
+    0.5646839,
+    0.8253073
+   ],
+   "travel_mm": 40,
+   "electrical_edges": null,
+   "thread_before": null,
+   "worst_mm": 0.0,
+   "path_clear": true
+  },
+  {
+   "n": 33,
+   "id": "B2b4",
+   "title": "Hub conduit LL",
+   "text": "D-202: hub conduit LL raised onto its sleeve and the raceway window (from below)",
+   "kind": "main",
+   "bench": false,
+   "bench_run": null,
+   "run": "main",
+   "parts": [
+    "HRN-004-LL"
+   ],
+   "component_ids": [
+    "hrn-004-ll"
+   ],
+   "direction": [
+    0,
+    -0.5646839,
+    0.8253073
+   ],
+   "travel_mm": 40,
+   "electrical_edges": null,
+   "thread_before": null,
+   "worst_mm": 0.0,
+   "path_clear": true
+  },
+  {
+   "n": 34,
+   "id": "B2c",
+   "title": "Thread the phase leads to the ditch",
+   "text": "THREAD: feed the free ends of the 12 phase strands (B0) through their hub conduit, the raceway and the foam ditch (fish thread from the ditch end); the free ends stay out at x 29 mm for the ESC pads",
+   "kind": "marker",
+   "bench": false,
+   "bench_run": null,
+   "run": "main",
+   "parts": [],
+   "component_ids": [],
+   "direction": null,
+   "travel_mm": null,
+   "electrical_edges": null,
+   "thread_before": "E2",
+   "worst_mm": null,
+   "path_clear": null
+  },
+  {
+   "n": 35,
+   "id": "B3",
+   "title": "Pack tray",
+   "text": "Pack tray lowered from above into the core tray slot, bonded to the hub aft face",
+   "kind": "main",
+   "bench": false,
+   "bench_run": null,
+   "run": "main",
+   "parts": [
+    "CGE-008"
+   ],
+   "component_ids": [
+    "cge-008"
+   ],
+   "direction": [
+    0,
+    0,
+    -1
+   ],
+   "travel_mm": 30,
+   "electrical_edges": null,
+   "thread_before": null,
+   "worst_mm": 0.0,
+   "path_clear": true
+  },
+  {
+   "n": 36,
+   "id": "B4",
+   "title": "Hinge damper units",
+   "text": "Hinge damper units (stator with rotor in its annulus, silicone fluid filled) into the core notches at the elevon tips from aft, before the ribs; the notch is open aft",
+   "kind": "main",
+   "bench": false,
+   "bench_run": null,
+   "run": "main",
+   "parts": [
+    "WNG-009-R",
+    "WNG-010-R",
+    "WNG-009-L",
+    "WNG-010-L"
+   ],
+   "component_ids": [
+    "wng-009-r",
+    "wng-010-r",
+    "wng-009-l",
+    "wng-010-l"
+   ],
+   "direction": [
+    -1,
+    0,
+    0
+   ],
+   "travel_mm": 30,
+   "electrical_edges": null,
+   "thread_before": null,
+   "worst_mm": 0.0,
+   "path_clear": true
+  },
+  {
+   "n": 37,
+   "id": "C1",
+   "title": "Fin ribs",
+   "text": "Ribs (25x23, T-077 p8) in from aft between the fin-node bulkheads, through the plate notches; flox fillets, then the 4-ply rib straps over the rib top and bottom (straps not drawn)",
+   "kind": "main",
+   "bench": false,
+   "bench_run": null,
+   "run": "main",
+   "parts": [
+    "FIN-002-R",
+    "FIN-002-L"
+   ],
+   "component_ids": [
+    "fin-002-r",
+    "fin-002-l"
+   ],
+   "direction": [
+    -1,
+    0,
+    0
+   ],
+   "travel_mm": 300,
+   "electrical_edges": null,
+   "thread_before": null,
+   "worst_mm": 0.0,
+   "path_clear": true
+  },
+  {
+   "n": 38,
+   "id": "C1a",
+   "title": "Rib fairings",
+   "text": "Upper rib fairings (half-round blisters over the rib and strap) lowered onto the skin from above, bonded",
+   "kind": "main",
+   "bench": false,
+   "bench_run": null,
+   "run": "main",
+   "parts": [
+    "FIN-006-R",
+    "FIN-006-L"
+   ],
+   "component_ids": [
+    "fin-006-r",
+    "fin-006-l"
+   ],
+   "direction": [
+    0,
+    0,
+    -1
+   ],
+   "travel_mm": 15,
+   "electrical_edges": null,
+   "thread_before": null,
+   "worst_mm": 0.0,
+   "path_clear": true
+  },
+  {
+   "n": 39,
+   "id": "C1b",
+   "title": "Lower rib fairings",
+   "text": "Lower rib fairings (half-round blisters under the rib, T-077 p8) raised onto the lower skin from below, bonded",
+   "kind": "main",
+   "bench": false,
+   "bench_run": null,
+   "run": "main",
+   "parts": [
+    "FIN-010-R",
+    "FIN-010-L"
+   ],
+   "component_ids": [
+    "fin-010-r",
+    "fin-010-l"
+   ],
+   "direction": [
+    0,
+    0,
+    1
+   ],
+   "travel_mm": 15,
+   "electrical_edges": null,
+   "thread_before": null,
+   "worst_mm": 0.0,
+   "path_clear": true
+  },
+  {
+   "n": 40,
+   "id": "C2",
+   "title": "Right elevon with balance strip",
+   "text": "Right elevon with its balance horn on from aft (horn and lead enter the core pocket; tape hinge after)",
+   "kind": "main",
+   "bench": false,
+   "bench_run": null,
+   "run": "main",
+   "parts": [
+    "WNG-006-R",
+    "WNG-007-R"
+   ],
+   "component_ids": [
+    "wng-006-r",
+    "wng-007-r"
+   ],
+   "direction": [
+    -1,
+    0,
+    0
+   ],
+   "travel_mm": 25,
+   "electrical_edges": null,
+   "thread_before": null,
+   "worst_mm": 0.0,
+   "path_clear": true
+  },
+  {
+   "n": 41,
+   "id": "C2c",
+   "title": "Left elevon with balance strip",
+   "text": "Left elevon with its balance horn on from aft (F12 split: one elevon per step)",
+   "kind": "main",
+   "bench": false,
+   "bench_run": null,
+   "run": "main",
+   "parts": [
+    "WNG-006-L",
+    "WNG-007-L"
+   ],
+   "component_ids": [
+    "wng-006-l",
+    "wng-007-l"
+   ],
+   "direction": [
+    -1,
+    0,
+    0
+   ],
+   "travel_mm": 25,
+   "electrical_edges": null,
+   "thread_before": null,
+   "worst_mm": 0.0,
+   "path_clear": true
+  },
+  {
+   "n": 42,
+   "id": "C2a",
+   "title": "Upper lens caps",
+   "text": "Upper lens caps (with stop bosses) lowered onto the skin over the strip windows, bonded",
+   "kind": "main",
+   "bench": false,
+   "bench_run": null,
+   "run": "main",
+   "parts": [
+    "WNG-008-RU",
+    "WNG-008-LU"
+   ],
+   "component_ids": [
+    "wng-008-ru",
+    "wng-008-lu"
+   ],
+   "direction": [
+    0,
+    0,
+    -1
+   ],
+   "travel_mm": 15,
+   "electrical_edges": null,
+   "thread_before": null,
+   "worst_mm": 0.0,
+   "path_clear": true
+  },
+  {
+   "n": 43,
+   "id": "C2b",
+   "title": "Lower lens caps",
+   "text": "Lower lens caps (with stop bosses) raised onto the skin, bonded",
+   "kind": "main",
+   "bench": false,
+   "bench_run": null,
+   "run": "main",
+   "parts": [
+    "WNG-008-RL",
+    "WNG-008-LL"
+   ],
+   "component_ids": [
+    "wng-008-rl",
+    "wng-008-ll"
+   ],
+   "direction": [
+    0,
+    0,
+    1
+   ],
+   "travel_mm": 15,
+   "electrical_edges": null,
+   "thread_before": null,
+   "worst_mm": 0.0,
+   "path_clear": true
+  },
+  {
+   "n": 44,
+   "id": "C3",
+   "title": "Fin fairing, right",
+   "text": "Fairing, right, from outboard",
+   "kind": "main",
+   "bench": false,
+   "bench_run": null,
+   "run": "main",
+   "parts": [
+    "FIN-004-R"
+   ],
+   "component_ids": [
+    "fin-004-r"
+   ],
+   "direction": [
+    0,
+    -1,
+    0
+   ],
+   "travel_mm": 40,
+   "electrical_edges": null,
+   "thread_before": null,
+   "worst_mm": 0.0,
+   "path_clear": true
+  },
+  {
+   "n": 45,
+   "id": "C4",
+   "title": "Fin fairing, left",
+   "text": "Fairing, left, from outboard",
+   "kind": "main",
+   "bench": false,
+   "bench_run": null,
+   "run": "main",
+   "parts": [
+    "FIN-004-L"
+   ],
+   "component_ids": [
+    "fin-004-l"
+   ],
+   "direction": [
+    0,
+    1,
+    0
+   ],
+   "travel_mm": 40,
+   "electrical_edges": null,
+   "thread_before": null,
+   "worst_mm": 0.0,
+   "path_clear": true
+  },
+  {
+   "n": 46,
+   "id": "C5",
+   "title": "Fin root fittings",
+   "text": "Root blocks onto the rib ends from aft",
+   "kind": "main",
+   "bench": false,
+   "bench_run": null,
+   "run": "main",
+   "parts": [
+    "FIN-003-R",
+    "FIN-003-L"
+   ],
+   "component_ids": [
+    "fin-003-r",
+    "fin-003-l"
+   ],
+   "direction": [
+    -1,
+    0,
+    0
+   ],
+   "travel_mm": 60,
+   "electrical_edges": null,
+   "thread_before": null,
+   "worst_mm": 0.0,
+   "path_clear": true
+  },
+  {
+   "n": 47,
+   "id": "C6",
+   "title": "Fin tubes",
+   "text": "Fin tubes down through the blocks",
+   "kind": "main",
+   "bench": false,
+   "bench_run": null,
+   "run": "main",
+   "parts": [
+    "FIN-001-R",
+    "FIN-001-L"
+   ],
+   "component_ids": [
+    "fin-001-r",
+    "fin-001-l"
+   ],
+   "direction": [
+    0,
+    0,
+    -1
+   ],
+   "travel_mm": 500,
+   "electrical_edges": null,
+   "thread_before": null,
+   "worst_mm": 0.0,
+   "path_clear": true
+  },
+  {
+   "n": 48,
+   "id": "C7",
+   "title": "Upper shoes",
+   "text": "Upper shoes on the tube ends",
+   "kind": "main",
+   "bench": false,
+   "bench_run": null,
+   "run": "main",
+   "parts": [
+    "GER-001-UR",
+    "GER-001-UL"
+   ],
+   "component_ids": [
+    "ger-001-ur",
+    "ger-001-ul"
+   ],
+   "direction": [
+    0,
+    0,
+    -1
+   ],
+   "travel_mm": 30,
+   "electrical_edges": null,
+   "thread_before": null,
+   "worst_mm": 0.0,
+   "path_clear": true
+  },
+  {
+   "n": 49,
+   "id": "C8",
+   "title": "Lower shoes",
+   "text": "Lower shoes on the tube ends",
+   "kind": "main",
+   "bench": false,
+   "bench_run": null,
+   "run": "main",
+   "parts": [
+    "GER-001-LR",
+    "GER-001-LL"
+   ],
+   "component_ids": [
+    "ger-001-lr",
+    "ger-001-ll"
+   ],
+   "direction": [
+    0,
+    0,
+    1
+   ],
+   "travel_mm": 30,
+   "electrical_edges": null,
+   "thread_before": null,
+   "worst_mm": 0.0,
+   "path_clear": true
+  },
+  {
+   "n": 50,
+   "id": "C9",
+   "title": "Foot pads",
+   "text": "Foot pads on the shoe plates",
+   "kind": "main",
+   "bench": false,
+   "bench_run": null,
+   "run": "main",
+   "parts": [
+    "GER-002-UR",
+    "GER-002-UL",
+    "GER-002-LR",
+    "GER-002-LL"
+   ],
+   "component_ids": [
+    "ger-002-ur",
+    "ger-002-ul",
+    "ger-002-lr",
+    "ger-002-ll"
+   ],
+   "direction": [
+    -1,
+    0,
+    0
+   ],
+   "travel_mm": 33,
+   "electrical_edges": null,
+   "thread_before": null,
+   "worst_mm": 0.0,
+   "path_clear": true
+  },
+  {
+   "n": 51,
+   "id": "D1",
+   "title": "Servos in their pockets",
+   "text": "Servos into their pockets",
+   "kind": "main",
+   "bench": false,
+   "bench_run": null,
+   "run": "main",
+   "parts": [
+    "MEC-001-R",
+    "MEC-001-L"
+   ],
+   "component_ids": [
+    "mec-001-r",
+    "mec-001-l"
+   ],
+   "direction": [
+    0,
+    0,
+    -1
+   ],
+   "travel_mm": 30,
+   "electrical_edges": null,
+   "thread_before": null,
+   "worst_mm": 0.0,
+   "path_clear": true
+  },
+  {
+   "n": 52,
+   "id": "D2",
+   "title": "Servo arms",
+   "text": "Servo arms on the splines",
+   "kind": "main",
+   "bench": false,
+   "bench_run": null,
+   "run": "main",
+   "parts": [
+    "MEC-002-R",
+    "MEC-002-L"
+   ],
+   "component_ids": [
+    "mec-002-r",
+    "mec-002-l"
+   ],
+   "direction": [
+    0,
+    0,
+    -1
+   ],
+   "travel_mm": 15,
+   "electrical_edges": null,
+   "thread_before": null,
+   "worst_mm": 0.0,
+   "path_clear": true
+  },
+  {
+   "n": 53,
+   "id": "D3",
+   "title": "Horns on the elevons",
+   "text": "Horns on the elevons: each printed horn rib pushed down into its slot through the elevon, bonded (D-212 rev 3)",
+   "kind": "main",
+   "bench": false,
+   "bench_run": null,
+   "run": "main",
+   "parts": [
+    "MEC-004-R",
+    "MEC-004-L",
+    "MEC-009-R",
+    "MEC-009-L"
+   ],
+   "component_ids": [
+    "mec-004-r",
+    "mec-004-l",
+    "mec-009-r",
+    "mec-009-l"
+   ],
+   "direction": [
+    0,
+    0,
+    -1
+   ],
+   "travel_mm": 15,
+   "electrical_edges": null,
+   "thread_before": null,
+   "worst_mm": 0.0,
+   "path_clear": true
+  },
+  {
+   "n": 54,
+   "id": "D4",
+   "title": "Pushrods",
+   "text": "Pushrods into arm hole (Z-bend) and over the horn blade (clevis cheeks straddle it; pin follows in D5)",
+   "kind": "main",
+   "bench": false,
+   "bench_run": null,
+   "run": "main",
+   "parts": [
+    "MEC-003-R",
+    "MEC-003-L"
+   ],
+   "component_ids": [
+    "mec-003-r",
+    "mec-003-l"
+   ],
+   "direction": [
+    0,
+    0,
+    -1
+   ],
+   "travel_mm": 10,
+   "electrical_edges": null,
+   "thread_before": null,
+   "worst_mm": 0.0,
+   "path_clear": true
+  },
+  {
+   "n": 55,
+   "id": "D2a",
+   "title": "Z-bend keepers and arm screws",
+   "text": "Z-bend keepers over the Z-bends, then the M2x8 arm screws through keeper and arm into the output shafts (D-212 rev 3; was M2x6 before D4)",
+   "kind": "main",
+   "bench": false,
+   "bench_run": null,
+   "run": "main",
+   "parts": [
+    "MEC-008-R",
+    "MEC-008-L",
+    "HWC-002-R",
+    "HWC-002-L"
+   ],
+   "component_ids": [
+    "mec-008-r",
+    "mec-008-l",
+    "hwc-002-r",
+    "hwc-002-l"
+   ],
+   "direction": [
+    0,
+    0,
+    -1
+   ],
+   "travel_mm": 10,
+   "electrical_edges": null,
+   "thread_before": null,
+   "worst_mm": 0.0,
+   "path_clear": true
+  },
+  {
+   "n": 56,
+   "id": "D5",
+   "title": "Clevis pin, right",
+   "text": "Clevis pin R pressed in along y through the cheeks and the horn hole (from outboard)",
+   "kind": "main",
+   "bench": false,
+   "bench_run": null,
+   "run": "main",
+   "parts": [
+    "MEC-005-R"
+   ],
+   "component_ids": [
+    "mec-005-r"
+   ],
+   "direction": [
+    0,
+    -1,
+    0
+   ],
+   "travel_mm": 6,
+   "electrical_edges": null,
+   "thread_before": null,
+   "worst_mm": 0.0,
+   "path_clear": true
+  },
+  {
+   "n": 57,
+   "id": "D5b",
+   "title": "Clevis pin, left",
+   "text": "Clevis pin L pressed in along y (from outboard)",
+   "kind": "main",
+   "bench": false,
+   "bench_run": null,
+   "run": "main",
+   "parts": [
+    "MEC-005-L"
+   ],
+   "component_ids": [
+    "mec-005-l"
+   ],
+   "direction": [
+    0,
+    1,
+    0
+   ],
+   "travel_mm": 6,
+   "electrical_edges": null,
+   "thread_before": null,
+   "worst_mm": 0.0,
+   "path_clear": true
+  },
+  {
+   "n": 58,
+   "id": "E1",
+   "title": "Pitot probe",
+   "text": "Pitot into its groove from the front (left wing, y -420; its attachment block runs in the nose channel)",
+   "kind": "main",
+   "bench": false,
+   "bench_run": null,
+   "run": "main",
+   "parts": [
+    "AVN-006"
+   ],
+   "component_ids": [
+    "avn-006"
+   ],
+   "direction": [
+    1,
+    0,
+    0
+   ],
+   "travel_mm": 250,
+   "electrical_edges": null,
+   "thread_before": null,
+   "worst_mm": 0.0,
+   "path_clear": true
+  },
+  {
+   "n": 59,
+   "id": "D0",
+   "title": "Thread the servo leads",
+   "text": "THREAD: each servo 3-wire lead is fed from the servo pocket along its foam groove (3 mm under the skin, aft of the spar) to the slit at x 64 mm (right lead |y| 24 mm, left lead y -80 mm, T-092 / D-239) with a fish wire; the free end stays out of the slit for the FC pads",
+   "kind": "marker",
+   "bench": false,
+   "bench_run": null,
+   "run": "main",
+   "parts": [],
+   "component_ids": [],
+   "direction": null,
+   "travel_mm": null,
+   "electrical_edges": null,
+   "thread_before": "E2",
+   "worst_mm": null,
+   "path_clear": null
+  },
+  {
+   "n": 60,
+   "id": "E2",
+   "title": "FC / ESC / GPS / RX bosses (R2)",
+   "text": "R2 bosses and pads on the skin (the four FC posts carry no nuts now: the thin nuts sit under the FC carrier, T-115 / D-272; no plate, T-073 R2)",
+   "kind": "main",
+   "bench": false,
+   "bench_run": null,
+   "run": "main",
+   "parts": [
+    "AVN-010"
+   ],
+   "component_ids": [
+    "avn-010"
+   ],
+   "direction": [
+    0,
+    0,
+    -1
+   ],
+   "travel_mm": 20,
+   "electrical_edges": null,
+   "thread_before": null,
+   "worst_mm": 0.0,
+   "path_clear": true
+  },
+  {
+   "n": 61,
+   "id": "E3",
+   "title": "ESC on its bosses",
+   "text": "ESC on its bosses and pads (F17 split: one board per step)",
+   "kind": "main",
+   "bench": false,
+   "bench_run": null,
+   "run": "main",
+   "parts": [
+    "PRP-003"
+   ],
+   "component_ids": [
+    "prp-003"
+   ],
+   "direction": [
+    0,
+    0,
+    -1
+   ],
+   "travel_mm": 30,
+   "electrical_edges": null,
+   "thread_before": null,
+   "worst_mm": 0.0,
+   "path_clear": true
+  },
+  {
+   "n": 62,
+   "id": "E3e",
+   "title": "FC on its soft mount",
+   "text": "FC soft mount (T-115 / D-272 E): printed wedges on the four posts, the four inclined silicone 30A pads (D-274) on the wedges, the carrier (nuts seated under its plate, wedges bonded under its arm tips) on the pads, the spacers and the FC (stacked and screwed first, so every tap is with the FC on; T-135 review M1)",
+   "kind": "main",
+   "bench": false,
+   "bench_run": null,
+   "run": "main",
+   "parts": [
+    "AVN-013",
+    "AVN-007",
+    "HWC-003",
+    "AVN-011",
+    "AVN-012",
+    "AVN-002"
+   ],
+   "component_ids": [
+    "avn-013",
+    "avn-007",
+    "hwc-003",
+    "avn-011",
+    "avn-012",
+    "avn-002"
+   ],
+   "direction": [
+    0,
+    0,
+    -1
+   ],
+   "travel_mm": 30,
+   "electrical_edges": null,
+   "thread_before": null,
+   "worst_mm": 0.0,
+   "path_clear": true
+  },
+  {
+   "n": 63,
+   "id": "E3f",
+   "title": "RX and GPS",
+   "text": "RX and GPS on their bosses and pads",
+   "kind": "main",
+   "bench": false,
+   "bench_run": null,
+   "run": "main",
+   "parts": [
+    "AVN-003",
+    "AVN-004"
+   ],
+   "component_ids": [
+    "avn-003",
+    "avn-004"
+   ],
+   "direction": [
+    0,
+    0,
+    -1
+   ],
+   "travel_mm": 30,
+   "electrical_edges": null,
+   "thread_before": null,
+   "worst_mm": 0.0,
+   "path_clear": true
+  },
+  {
+   "n": 64,
+   "id": "E3g",
+   "title": "Airspeed board",
+   "text": "Airspeed board into its pocket in the left wing tip (seated dry: lifted again for the pitot lines in E3d)",
+   "kind": "main",
+   "bench": false,
+   "bench_run": null,
+   "run": "main",
+   "parts": [
+    "AVN-005"
+   ],
+   "component_ids": [
+    "avn-005"
+   ],
+   "direction": [
+    0,
+    0,
+    -1
+   ],
+   "travel_mm": 30,
+   "electrical_edges": null,
+   "thread_before": null,
+   "worst_mm": 0.0,
+   "path_clear": true
+  },
+  {
+   "n": 65,
+   "id": "E3a",
+   "title": "FC screws",
+   "text": "Four M2 screws down through the FC and spacers into the thin nuts under the carrier plate (not the wing bosses); fitted before the E3e taps, checked here; the bench acceptance tap (after the screws, before the FC leads are soldered) is repeated as TP-10b 7b flight acceptance on the finished airframe",
+   "kind": "main",
+   "bench": false,
+   "bench_run": null,
+   "run": "main",
+   "parts": [
+    "HWC-001"
+   ],
+   "component_ids": [
+    "hwc-001"
+   ],
+   "direction": [
+    0,
+    0,
+    -1
+   ],
+   "travel_mm": 20,
+   "electrical_edges": null,
+   "thread_before": null,
+   "worst_mm": 0.0,
+   "path_clear": true
+  },
+  {
+   "n": 66,
+   "id": "E3d",
+   "title": "Pitot lines",
+   "text": "Pitot lines (FLEXIBLE silicone: no rigid insertion path, travel 0, so a_assembly runs no sweep and no pair check for this step; the fitted position is covered only by the static collide_a check of the finished model): each 39 mm line pushed on its probe barb, laid in the pocket over the spar and pushed on its board port; pocket taped",
+   "kind": "main",
+   "bench": false,
+   "bench_run": null,
+   "run": "main",
+   "parts": [
+    "AVN-009-T",
+    "AVN-009-S"
+   ],
+   "component_ids": [
+    "avn-009-t",
+    "avn-009-s"
+   ],
+   "direction": null,
+   "travel_mm": 0,
+   "electrical_edges": null,
+   "thread_before": null,
+   "worst_mm": 0.0,
+   "path_clear": true
+  },
+  {
+   "n": 67,
+   "id": "E3b",
+   "title": "Solder the ESC ribbon and servo leads",
+   "text": "LAY: solder the ESC signal ribbon to the FC (at y -75 mm, T-092 / D-239) and the servo leads to the FC pads S5 / S6 (every lead stays under the cover or in a groove); the RX, GPS and airspeed leads follow in E3h",
+   "kind": "marker",
+   "bench": false,
+   "bench_run": null,
+   "run": "main",
+   "parts": [],
+   "component_ids": [],
+   "direction": null,
+   "travel_mm": null,
+   "electrical_edges": [
+    "E-HRN-06",
+    "E-HRN-07",
+    "E-HRN-08"
+   ],
+   "thread_before": null,
+   "worst_mm": null,
+   "path_clear": null
+  },
+  {
+   "n": 68,
+   "id": "E3h",
+   "title": "Solder the RX, GPS and airspeed leads",
+   "text": "LAY (F19 split): solder the RX CRSF lead, the GPS lead and the airspeed I2C lead to the FC (JST plugs on the sensor ends)",
+   "kind": "marker",
+   "bench": false,
+   "bench_run": null,
+   "run": "main",
+   "parts": [],
+   "component_ids": [],
+   "direction": null,
+   "travel_mm": null,
+   "electrical_edges": [
+    "E-HRN-09",
+    "E-HRN-10",
+    "E-HRN-11"
+   ],
+   "thread_before": null,
+   "worst_mm": null,
+   "path_clear": null
+  },
+  {
+   "n": 69,
+   "id": "E3c",
+   "title": "Anti-slip pad",
+   "text": "Anti-slip pad stuck on the tray floor",
+   "kind": "main",
+   "bench": false,
+   "bench_run": null,
+   "run": "main",
+   "parts": [
+    "PWR-003"
+   ],
+   "component_ids": [
+    "pwr-003"
+   ],
+   "direction": [
+    0,
+    0,
+    -1
+   ],
+   "travel_mm": 10,
+   "electrical_edges": null,
+   "thread_before": null,
+   "worst_mm": 0.0,
+   "path_clear": true
+  },
+  {
+   "n": 70,
+   "id": "E4p",
+   "title": "Re-terminate the packs to XT90",
+   "text": "Bench (AM-071): re-terminate both RDQ packs from XT60 to XT90 male (W10 pigtail lap-spliced), one lead at a time, polarity checked",
+   "kind": "marker",
+   "bench": false,
+   "bench_run": null,
+   "run": "main",
+   "parts": [],
+   "component_ids": [],
+   "direction": null,
+   "travel_mm": null,
+   "electrical_edges": null,
+   "thread_before": null,
+   "worst_mm": null,
+   "path_clear": null
+  },
+  {
+   "n": 71,
+   "id": "E4",
+   "title": "Flight pack in the tray",
+   "text": "Pack into the tray",
+   "kind": "main",
+   "bench": false,
+   "bench_run": null,
+   "run": "main",
+   "parts": [
+    "PWR-001"
+   ],
+   "component_ids": [
+    "pwr-001"
+   ],
+   "direction": [
+    0,
+    0,
+    -1
+   ],
+   "travel_mm": 30,
+   "electrical_edges": null,
+   "thread_before": null,
+   "worst_mm": 0.0,
+   "path_clear": true
+  },
+  {
+   "n": 72,
+   "id": "E4a",
+   "title": "XT90 female",
+   "text": "XT90 female with its 12 AWG tail dry-fitted to the pack lead XT90 male, then unplugged until the first power-up after E7 with the props off (AM-078 C-2; the CAD draws the mated flight position) (AM-071; plugs on from aft, taped on the skin; tail soldered to the FC BAT-IN / GND pads after)",
+   "kind": "main",
+   "bench": false,
+   "bench_run": null,
+   "run": "main",
+   "parts": [
+    "HRN-002"
+   ],
+   "component_ids": [
+    "hrn-002"
+   ],
+   "direction": [
+    -1,
+    0,
+    0
+   ],
+   "travel_mm": 15,
+   "electrical_edges": null,
+   "thread_before": null,
+   "worst_mm": 0.0,
+   "path_clear": true
+  },
+  {
+   "n": 73,
+   "id": "E4b",
+   "title": "Pack leads and balance lead",
+   "text": "LAY: mate the pack XT90 male (re-terminated in E4p, AM-071) to the XT90 female (E4a) (dry-fit in E4a, unplugged again); the vendor pack power leads (E-HRN-13) and balance lead (E-HRN-14) come on the pack and are taped to the skin along their route, the balance plug on the pack top",
+   "kind": "marker",
+   "bench": false,
+   "bench_run": null,
+   "run": "main",
+   "parts": [],
+   "component_ids": [],
+   "direction": null,
+   "travel_mm": null,
+   "electrical_edges": [
+    "E-HRN-01",
+    "E-HRN-13",
+    "E-HRN-14"
+   ],
+   "thread_before": null,
+   "worst_mm": null,
+   "path_clear": null
+  },
+  {
+   "n": 74,
+   "id": "E5",
+   "title": "Pack straps",
+   "text": "Two pack straps (y +-35 mm), each passed round the tray plate front edge and aft end and closed over the pack (FLEXIBLE: no rigid insertion path exists, travel 0, so a_assembly runs no sweep and no pair check for this step; the fitted position is covered only by the static collide_a check of the finished model; the threading is by hand; D-224 rung 3a: the bridge tube and the hub collar are not enclosed)",
+   "kind": "main",
+   "bench": false,
+   "bench_run": null,
+   "run": "main",
+   "parts": [
+    "PWR-002"
+   ],
+   "component_ids": [
+    "pwr-002"
+   ],
+   "direction": null,
+   "travel_mm": 0,
+   "electrical_edges": null,
+   "thread_before": null,
+   "worst_mm": 0.0,
+   "path_clear": true
+  },
+  {
+   "n": 75,
+   "id": "E6a",
+   "title": "Solder the battery path",
+   "text": "LAY (F23 split): solder the battery tail to the FC BAT-IN / GND pads (E-HRN-12) and the FC BAT-OUT / GND pads to the ESC BAT pads (E-HRN-15, AM-071 C-1)",
+   "kind": "marker",
+   "bench": false,
+   "bench_run": null,
+   "run": "main",
+   "parts": [],
+   "component_ids": [],
+   "direction": null,
+   "travel_mm": null,
+   "electrical_edges": [
+    "E-HRN-12",
+    "E-HRN-15"
+   ],
+   "thread_before": null,
+   "worst_mm": null,
+   "path_clear": null
+  },
+  {
+   "n": 76,
+   "id": "E6",
+   "title": "Solder the phase leads",
+   "text": "LAY: solder the 12 phase leads (free ends fed out of the ditch in B2c) to the ESC motor pads; the battery path is soldered in E6a",
+   "kind": "marker",
+   "bench": false,
+   "bench_run": null,
+   "run": "main",
+   "parts": [],
+   "component_ids": [],
+   "direction": null,
+   "travel_mm": null,
+   "electrical_edges": [
+    "E-HRN-02",
+    "E-HRN-03",
+    "E-HRN-04",
+    "E-HRN-05"
+   ],
+   "thread_before": null,
+   "worst_mm": null,
+   "path_clear": null
+  },
+  {
+   "n": 77,
+   "id": "E7",
+   "title": "Bay cover",
+   "text": "Bay cover (with the T-092 FC annex over the FC at y -75 mm) lowered over the FC and ESC onto the skin (the GPS lead and the battery tail drop into the bottom-open slots, the two antennas into the slots of the annex aft wall at x 114.5 (D-272: the RX hood is deleted, the RX sits under the aft annex roof); the RX UART and I2C leads and the phase bundles are already inside), foam tape + two ties",
+   "kind": "main",
+   "bench": false,
+   "bench_run": null,
+   "run": "main",
+   "parts": [
+    "AVN-008"
+   ],
+   "component_ids": [
+    "avn-008"
+   ],
+   "direction": [
+    0,
+    0,
+    -1
+   ],
+   "travel_mm": 40,
+   "electrical_edges": null,
+   "thread_before": null,
+   "worst_mm": 0.0,
+   "path_clear": true
+  }
+ ]
+}

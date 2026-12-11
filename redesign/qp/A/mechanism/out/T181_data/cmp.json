@@ -1,0 +1,7 @@
+[
+ {
+  "part": "HRN-004-UR",
+  "err": 500,
+  "msg": "{\"success\":false,\"error\":{\"code\":\"CAD_COMPILE_FAILED\",\"message\":\"CAD_OCCT_ERROR: OCCT union failed: Union failed even at a widened tolerance, so the bodies were left separate instead of joined. The largest operand is 2100.4 mm3 and the smallest is 14.3 mm3. A feature that will not weld into a much l"
+ }
+]

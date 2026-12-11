@@ -6,7 +6,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import M from './model.js?v=3328ffad01';
+import M from './model.js?v=f81c89febb';
 
 const GH = 'https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/';
 const $ = s => document.querySelector(s);
@@ -628,14 +628,14 @@ function summaryHtml() {
   if (S.fast) return hardwareHtml();
   const d = S.data, mc = M.massCG(d), by = {};
   for (const p of d.parts) if (p.flight !== false) by[p.status] = (by[p.status] || 0) + 1;
-  const lim = mc.limit_g, over = lim !== null && mc.total_g > lim;
+  const lim = mc.limit_g, cmp = mc.pred_g !== null ? mc.pred_g : mc.total_g, over = lim !== null && cmp > lim;   // D-273: predicted flying mass vs the flying limit
   let h = '<div class="ds-panel v-summary"><h2>Concept A as modelled</h2><p>Click a part for its numbers, interfaces and claims; double-click to focus. ' +
     'Modes: <b>Aircraft</b>, <b>Inside &amp; wiring</b> (skins x-rayed, electrical parts solid), <b>Structure</b> (load path only), <b>Exploded</b> (slider).</p>' +
     '<div class="ds-row">' + M.STATUSES.filter(s => by[s]).map(s => badge(s) + '<span class="ds-meta ds-mono">' + by[s] + '</span>').join(' ') + '</div>' +
-    kv([['Flight parts', M.fmtNum(mc.count)], ['Declared mass', M.fmtMass(mc.total_g) + (lim !== null ? ' <span class="ds-meta">of ' + M.fmtMass(lim) + ' gate</span>' : '')],
+    kv([['Flight parts', M.fmtNum(mc.count)], ['Declared mass', M.fmtMass(mc.total_g) + (lim !== null ? ' <span class="ds-meta">' + (mc.pred_g !== null ? 'predicted ' + M.fmtMass(mc.pred_g) + ' of ' : 'of ') + M.fmtMass(lim) + ' ' + mc.limit_label + '</span>' : '')],
       ['CG x', mc.cg ? M.fmtNum(mc.cg[0], 3) + ' m' + (mc.cg_range ? ' <span class="ds-meta">target ' + M.fmtNum(mc.cg_range[0], 3) + '–' + M.fmtNum(mc.cg_range[1], 3) + '</span>' : '') : '—'],
       ['Interfaces', M.fmtNum(d.edges.length)], ['Claims', M.fmtNum(d.claims.length)], ['Data built', esc(d.generated)]]);
-  if (lim !== null) h += '<div class="v-meter' + (over ? ' over' : '') + '"><i style="width:' + Math.min(100, mc.total_g / lim * 100).toFixed(1) + '%"></i></div>';
+  if (lim !== null) h += '<div class="v-meter' + (over ? ' over' : '') + '"><i style="width:' + Math.min(100, cmp / lim * 100).toFixed(1) + '%"></i></div>';
   if (mc.subsystems.length) {
     const hasAlloc = mc.subsystems.some(s => s.alloc_g !== null);   // the column is dropped when no subsystem has an allocation
     h += '<table class="v-subtable"><tr><th>Subsystem</th><th>Mass</th>' + (hasAlloc ? '<th>Allocation</th>' : '') + '</tr>';
@@ -645,7 +645,7 @@ function summaryHtml() {
   }
   h += '<div class="v-keys"><span class="ds-kbd">1</span>Aircraft<span class="ds-kbd">2</span>Inside &amp; wiring<span class="ds-kbd">3</span>Structure<span class="ds-kbd">4</span>Exploded' +
     '<span class="ds-kbd">H</span>Fasteners<span class="ds-kbd">F</span>Focus selected<span class="ds-kbd">Esc</span>Show full aircraft<span class="ds-kbd">/</span>Search</div>' +
-    '<p class="ds-source">Declared masses from the merged concept A interfaces.json; gate and CG band from qp/A/cad/model/mass_budget.json (no per-subsystem allocations); claims from the concept A proof graph (qp/A/proofs/out/graph.json); geometry from the concept A CAD (qp/A/cad/model) via blender/export_glb.py; vendor links map each CAD part to its BOM-A line (qp/A/cad/parts_links_a.py); cost per part is not split out.</p></div>';
+    '<p class="ds-source">Declared masses from the merged concept A interfaces.json; flying limit and predicted mass from the proof claims CL-A-WINDOW-MASS / CL-A-MASS-PRED (D-273; the 1.47 kg gate is retired), CG band from qp/A/cad/model/mass_budget.json (no per-subsystem allocations); claims from the concept A proof graph (qp/A/proofs/out/graph.json); geometry from the concept A CAD (qp/A/cad/model) via blender/export_glb.py; vendor links map each CAD part to its BOM-A line (qp/A/cad/parts_links_a.py); cost per part is not split out.</p></div>';
   return h;
 }
 
@@ -677,8 +677,8 @@ function renderCounts() {
   $('#counts').textContent = M.fmtNum(mc.count) + ' flight parts · ' + M.fmtMass(mc.total_g) + ' · ' + M.fmtNum(d.edges.length) + ' interfaces';
   // top status bar on the Aircraft page (same numbers as the inspector summary)
   const put = (id, html) => { const el = document.getElementById(id); if (el) el.innerHTML = html; };
-  const lim = mc.limit_g, over = lim !== null && mc.total_g > lim;
-  put('sb-mass', M.fmtMass(mc.total_g) + (lim !== null ? ' <small>of ' + M.fmtMass(lim) + ' gate' + (over ? ', over' : '') + '</small>' : ''));
+  const lim = mc.limit_g, cmp = mc.pred_g !== null ? mc.pred_g : mc.total_g, over = lim !== null && cmp > lim;   // D-273: predicted flying mass vs the flying limit
+  put('sb-mass', M.fmtMass(mc.total_g) + (lim !== null ? ' <small>' + (mc.pred_g !== null ? 'predicted ' + M.fmtMass(mc.pred_g) + ' of ' : 'of ') + M.fmtMass(lim) + ' ' + mc.limit_label + (over ? ', over' : '') + '</small>' : ''));
   put('sb-cg', mc.cg ? M.fmtNum(mc.cg[0], 3) + ' m' + (mc.cg_range ? ' <small>target ' + M.fmtNum(mc.cg_range[0], 3) + '–' + M.fmtNum(mc.cg_range[1], 3) + '</small>' : '') : '—');
   put('sb-claims', M.fmtNum(d.claims.length) + ' <small>' + M.fmtNum(d.edges.length) + ' interfaces</small>');
   put('sb-parts', M.fmtNum(mc.count));
@@ -771,7 +771,7 @@ export async function start() {
   readColours(); wire(); hint();
   progress(0, 'reading part data');
   let data;
-  try { const r = await fetch('data/viewer-data.json?v=9b1267019d'); if (!r.ok) throw new Error('HTTP ' + r.status); data = await r.json(); }
+  try { const r = await fetch('data/viewer-data.json?v=666bbd41b9'); if (!r.ok) throw new Error('HTTP ' + r.status); data = await r.json(); }
   catch (e) { loadFailed('Part data not found', esc(e.message) + '<br>data/viewer-data.json is built by redesign/viewer/build_data.py --out site/data'); return; }
   S.data = data; S.idx = M.index(data);
   if (!data.parts.some(p => p.flight === false)) { const kb = $('#kit'); if (kb) kb.style.display = 'none'; }   // concept A has no ground kit / transport box in the model
@@ -790,7 +790,7 @@ export async function start() {
   const loadGlbScript = async () => {
     window.VIEWER_GLB_B64_PARTS = [];
     progress(0.5, 'loading model (embedded copy)');
-    await addScript('data/assembly.opt.glb.part1.js?v=408c93e5f3');
+    await addScript('data/assembly.opt.glb.part1.js?v=4c101f37fd');
     const bin = atob(window.VIEWER_GLB_B64_PARTS.join('')), buf = new Uint8Array(bin.length);
     window.VIEWER_GLB_B64_PARTS = null;
     for (let i = 0; i < bin.length; i++) buf[i] = bin.charCodeAt(i);
@@ -798,7 +798,7 @@ export async function start() {
   };
   let gltf;
   try {
-    gltf = await new Promise((res, rej) => mkLoader().load('assets/concept-a.opt.glb?v=0a46ab96c7', res,
+    gltf = await new Promise((res, rej) => mkLoader().load('assets/concept-a.opt.glb?v=e9f9ecac7a', res,
       ev => { const got = ev.loaded || 0; progress(Math.min(got / total, 1), kB(got) + ' of ' + kB(total)); }, rej));
   } catch (e) {
     try { gltf = await loadGlbScript(); }

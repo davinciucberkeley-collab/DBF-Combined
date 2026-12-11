@@ -1,0 +1,10 @@
+{
+  "claims_yaml": "designs/concept-a-reborn/claims.yaml",
+  "nodes": 519,
+  "parameters": 209,
+  "claims": 115
+}
+
+real	0m2.609s
+user	0m0.015s
+sys	0m0.016s

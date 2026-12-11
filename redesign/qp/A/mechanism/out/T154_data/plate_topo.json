@@ -1,0 +1,12 @@
+{
+ "body_face1": "topology.face(body, \"body.face.q6ikaw\", { point: [-2.77555756156e-17mm, -2.5mm, -20mm], normal: [0, 0, -1] })",
+ "body_face2": "topology.face(body, \"body.face.1a052uw\", { point: [20mm, -2.5mm, -2.77555756156e-17mm], normal: [1, 0, 0] })",
+ "body_face3": "topology.face(body, \"body.face.2k6zdh\", { point: [2.77555756156e-17mm, -2.5mm, 20mm], normal: [0, 0, 1] })",
+ "body_face4": "topology.face(body, \"body.face.4u95fr\", { point: [-20mm, -2.5mm, 2.77555756156e-17mm], normal: [-1, 0, 0] })",
+ "body_face5": "topology.face(body, \"body.face.rlo75v\", { point: [2.6645352591e-16mm, 0mm, 6.93889390391e-17mm], normal: [0, 1, 0] })",
+ "body_face6": "topology.face(body, \"body.face.1ylrhg4\", { point: [2.6645352591e-16mm, -5mm, 6.93889390391e-17mm], normal: [0, -1, 0] })",
+ "body_edge1": "topology.edge(body, \"body.edge.1ydj8ou\", { point: [-20mm, -2.5mm, -20mm], center: [-20mm, -2.5mm, -20mm], axis: [0, -1, 0] })",
+ "body_edge10": "topology.edge(body, \"body.edge.wxo0fv\", { point: [-8.881784197e-16mm, -5mm, 20mm], center: [-8.881784197e-16mm, -5mm, 20mm], axis: [-1, 0, 0] })",
+ "body_edge11": "topology.edge(body, \"body.edge.17o5xmc\", { point: [-20mm, 0mm, -8.881784197e-16mm], center: [-20mm, 0mm, -8.881784197e-16mm], axis: [0, 0, -1] })",
+ "body_edge12": "topology.edge(body, \"body.edge.w2b5ka\", { point: [-20mm, -5mm, -8.881784197e-16mm], center: [-20mm, -5mm, -8.881784197e-16mm], axis: [0, 0, -1] })"
+}

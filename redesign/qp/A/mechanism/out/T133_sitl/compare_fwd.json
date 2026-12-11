@@ -1,0 +1,290 @@
+{
+ "Z5": {
+  "T133": {
+   "pitch_use_15": 0.51,
+   "elevon_max_deg": 7.7,
+   "t_elevon_sat_s": 0,
+   "t_to_1.3Vs_s": 10.1,
+   "alt_max_gain": 47.1,
+   "u_max": 0.835,
+   "t_ge85_s": 0,
+   "roll_max_abs_after_fwdone": 0.9,
+   "touch_in_flight": false
+  },
+  "D272": {
+   "pitch_use_15": 0.49,
+   "elevon_max_deg": 7.5,
+   "t_elevon_sat_s": 0,
+   "t_to_1.3Vs_s": 8.7,
+   "alt_max_gain": 45.4,
+   "u_max": 0.835,
+   "t_ge85_s": 0,
+   "roll_max_abs_after_fwdone": 0.9,
+   "touch_in_flight": false
+  }
+ },
+ "Z5b": {
+  "T133": {
+   "pitch_use_15": 0.52,
+   "elevon_max_deg": 7.9,
+   "t_elevon_sat_s": 0,
+   "t_to_1.3Vs_s": 8.8,
+   "alt_max_gain": 47.3,
+   "u_max": 0.835,
+   "t_ge85_s": 0,
+   "roll_max_abs_after_fwdone": 0.9,
+   "touch_in_flight": false
+  },
+  "D272": {
+   "pitch_use_15": 0.51,
+   "elevon_max_deg": 7.8,
+   "t_elevon_sat_s": 0,
+   "t_to_1.3Vs_s": 8.8,
+   "alt_max_gain": 47.3,
+   "u_max": 0.835,
+   "t_ge85_s": 0,
+   "roll_max_abs_after_fwdone": 0.9,
+   "touch_in_flight": false
+  }
+ },
+ "T074": {
+  "T133": {
+   "pitch_use_15": 0.55,
+   "elevon_max_deg": 8.4,
+   "t_elevon_sat_s": 0,
+   "t_to_1.3Vs_s": 10.4,
+   "alt_max_gain": 43.8,
+   "u_max": 0.791,
+   "t_ge85_s": 0,
+   "roll_max_abs_after_fwdone": 0.7,
+   "touch_in_flight": false
+  },
+  "D272": {
+   "pitch_use_15": 0.52,
+   "elevon_max_deg": 7.9,
+   "t_elevon_sat_s": 0,
+   "t_to_1.3Vs_s": 10.2,
+   "alt_max_gain": 43.7,
+   "u_max": 0.791,
+   "t_ge85_s": 0,
+   "roll_max_abs_after_fwdone": 0.8,
+   "touch_in_flight": false
+  }
+ },
+ "T074b": {
+  "T133": {
+   "pitch_use_15": 0.55,
+   "elevon_max_deg": 8.3,
+   "t_elevon_sat_s": 0,
+   "t_to_1.3Vs_s": 10.4,
+   "alt_max_gain": 43.8,
+   "u_max": 0.791,
+   "t_ge85_s": 0,
+   "roll_max_abs_after_fwdone": 0.7,
+   "touch_in_flight": false
+  },
+  "D272": {
+   "pitch_use_15": 0.54,
+   "elevon_max_deg": 8.1,
+   "t_elevon_sat_s": 0,
+   "t_to_1.3Vs_s": 10.3,
+   "alt_max_gain": 43.8,
+   "u_max": 0.791,
+   "t_ge85_s": 0,
+   "roll_max_abs_after_fwdone": 0.8,
+   "touch_in_flight": false
+  }
+ },
+ "T074c": {
+  "T133": {
+   "pitch_use_15": 0.54,
+   "elevon_max_deg": 8.2,
+   "t_elevon_sat_s": 0,
+   "t_to_1.3Vs_s": 10.2,
+   "alt_max_gain": 43.0,
+   "u_max": 0.791,
+   "t_ge85_s": 0,
+   "roll_max_abs_after_fwdone": 0.7,
+   "touch_in_flight": false
+  },
+  "D272": {
+   "pitch_use_15": 0.54,
+   "elevon_max_deg": 8.2,
+   "t_elevon_sat_s": 0,
+   "t_to_1.3Vs_s": 10.3,
+   "alt_max_gain": 43.8,
+   "u_max": 0.791,
+   "t_ge85_s": 0,
+   "roll_max_abs_after_fwdone": 0.7,
+   "touch_in_flight": false
+  }
+ },
+ "RQ4": {
+  "T133": {
+   "pitch_use_15": 0.74,
+   "elevon_max_deg": 19.1,
+   "t_elevon_sat_s": 0,
+   "t_to_1.3Vs_s": 10.4,
+   "alt_max_gain": 43.8,
+   "u_max": 0.791,
+   "t_ge85_s": 0,
+   "roll_max_abs_after_fwdone": 40.7,
+   "touch_in_flight": false
+  },
+  "D272": {
+   "pitch_use_15": 0.73,
+   "elevon_max_deg": 19.1,
+   "t_elevon_sat_s": 0,
+   "t_to_1.3Vs_s": 10.4,
+   "alt_max_gain": 44.0,
+   "u_max": 0.791,
+   "t_ge85_s": 0,
+   "roll_max_abs_after_fwdone": 40.6,
+   "touch_in_flight": false
+  }
+ },
+ "RQ4b": {
+  "T133": {
+   "pitch_use_15": 0.74,
+   "elevon_max_deg": 19.1,
+   "t_elevon_sat_s": 0,
+   "t_to_1.3Vs_s": 10.4,
+   "alt_max_gain": 43.8,
+   "u_max": 0.791,
+   "t_ge85_s": 0,
+   "roll_max_abs_after_fwdone": 40.7,
+   "touch_in_flight": false
+  },
+  "D272": {
+   "pitch_use_15": 0.77,
+   "elevon_max_deg": 19.7,
+   "t_elevon_sat_s": 0.1,
+   "t_to_1.3Vs_s": 10.3,
+   "alt_max_gain": 43.9,
+   "u_max": 0.791,
+   "t_ge85_s": 0,
+   "roll_max_abs_after_fwdone": 40.6,
+   "touch_in_flight": false
+  }
+ },
+ "RQ5": {
+  "T133": {
+   "pitch_use_15": 0.64,
+   "elevon_max_deg": 14.7,
+   "t_elevon_sat_s": 0,
+   "t_to_1.3Vs_s": 10.3,
+   "alt_max_gain": 42.8,
+   "u_max": 0.791,
+   "t_ge85_s": 0,
+   "roll_max_abs_after_fwdone": 19.8,
+   "touch_in_flight": false
+  },
+  "D272": {
+   "pitch_use_15": 0.64,
+   "elevon_max_deg": 15.0,
+   "t_elevon_sat_s": 0,
+   "t_to_1.3Vs_s": 10.5,
+   "alt_max_gain": 44.0,
+   "u_max": 0.791,
+   "t_ge85_s": 0,
+   "roll_max_abs_after_fwdone": 19.8,
+   "touch_in_flight": false
+  }
+ },
+ "RQ5b": {
+  "T133": {
+   "pitch_use_15": 0.63,
+   "elevon_max_deg": 14.9,
+   "t_elevon_sat_s": 0,
+   "t_to_1.3Vs_s": 10.3,
+   "alt_max_gain": 43.0,
+   "u_max": 0.791,
+   "t_ge85_s": 0,
+   "roll_max_abs_after_fwdone": 19.9,
+   "touch_in_flight": false
+  },
+  "D272": {
+   "pitch_use_15": 0.64,
+   "elevon_max_deg": 15.0,
+   "t_elevon_sat_s": 0,
+   "t_to_1.3Vs_s": 10.5,
+   "alt_max_gain": 44.0,
+   "u_max": 0.791,
+   "t_ge85_s": 0,
+   "roll_max_abs_after_fwdone": 19.8,
+   "touch_in_flight": false
+  }
+ },
+ "NP44_T074": {
+  "T133": {
+   "pitch_use_15": 0.45,
+   "elevon_max_deg": 6.8,
+   "t_elevon_sat_s": 0,
+   "t_to_1.3Vs_s": 10.5,
+   "alt_max_gain": 44.2,
+   "u_max": 0.789,
+   "t_ge85_s": 0,
+   "roll_max_abs_after_fwdone": 0.8,
+   "touch_in_flight": false
+  },
+  "D272": {
+   "pitch_use_15": 0.43,
+   "elevon_max_deg": 6.6,
+   "t_elevon_sat_s": 0,
+   "t_to_1.3Vs_s": 10.4,
+   "alt_max_gain": 43.9,
+   "u_max": 0.789,
+   "t_ge85_s": 0,
+   "roll_max_abs_after_fwdone": 0.8,
+   "touch_in_flight": false
+  }
+ },
+ "FWDCG_T074": {
+  "T133": {
+   "pitch_use_15": 0.68,
+   "elevon_max_deg": 10.3,
+   "t_elevon_sat_s": 0,
+   "t_to_1.3Vs_s": 10.1,
+   "alt_max_gain": 43.4,
+   "u_max": 0.795,
+   "t_ge85_s": 0,
+   "roll_max_abs_after_fwdone": 0.8,
+   "touch_in_flight": false
+  },
+  "D272": {
+   "pitch_use_15": 0.68,
+   "elevon_max_deg": 10.3,
+   "t_elevon_sat_s": 0,
+   "t_to_1.3Vs_s": 10.1,
+   "alt_max_gain": 43.6,
+   "u_max": 0.796,
+   "t_ge85_s": 0,
+   "roll_max_abs_after_fwdone": 0.9,
+   "touch_in_flight": false
+  }
+ },
+ "FWDCG_RQ4": {
+  "T133": {
+   "pitch_use_15": 0.86,
+   "elevon_max_deg": 20.0,
+   "t_elevon_sat_s": 0.25,
+   "t_to_1.3Vs_s": 10.1,
+   "alt_max_gain": 43.5,
+   "u_max": 0.796,
+   "t_ge85_s": 0,
+   "roll_max_abs_after_fwdone": 40.6,
+   "touch_in_flight": false
+  },
+  "D272": {
+   "pitch_use_15": 0.86,
+   "elevon_max_deg": 20.0,
+   "t_elevon_sat_s": 0.3,
+   "t_to_1.3Vs_s": 10.1,
+   "alt_max_gain": 43.5,
+   "u_max": 0.796,
+   "t_ge85_s": 0,
+   "roll_max_abs_after_fwdone": 40.7,
+   "touch_in_flight": false
+  }
+ }
+}

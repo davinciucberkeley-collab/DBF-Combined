@@ -1,0 +1,18 @@
+{
+ "place_only": "instance.place({ position: [10, 0, 0] });",
+ "inst_fn": "const a = instance(external(\"73b3d534-4030-598f-907e-12747c0e44f3\"));\na.place({ position: [10, 0, 0] });",
+ "inst_new": "const a = new Instance(external(\"73b3d534-4030-598f-907e-12747c0e44f3\"));\na.place({ position: [10, 0, 0] });",
+ "inst_ext": "const a = external(\"73b3d534-4030-598f-907e-12747c0e44f3\");\na.place({ position: [10, 0, 0] });",
+ "inst_import": "const a = importPart(external(\"73b3d534-4030-598f-907e-12747c0e44f3\"));\na.place({ position: [10, 0, 0] });",
+ "inst_str": "const a = instance(\"73b3d534-4030-598f-907e-12747c0e44f3\");",
+ "inst_geom": "const a = geometry(\"73b3d534-4030-598f-907e-12747c0e44f3\");",
+ "inst_part": "const a = part(\"73b3d534-4030-598f-907e-12747c0e44f3\");",
+ "inst_ref": "const a = ref(\"73b3d534-4030-598f-907e-12747c0e44f3\");",
+ "inst_uuid": "const a = new Instance(\"73b3d534-4030-598f-907e-12747c0e44f3\");",
+ "inst_ext2": "const a = instance(external(\"73b3d534-4030-598f-907e-12747c0e44f3\"));\ninstance.place({ position: [10, 0, 0] });",
+ "wire_semi": "sketch s(front_plane) {\n  const a1 = arc(0, 0, 10, 0, 180);\n  const l1 = line(-10, 0, 10, 0);\n  const w = wire([a1, l1]);\n}\nconst body = new Extrude(s, 5, { operation: \"new\", direction: \"forward\" });",
+ "wire_semi2": "sketch s(front_plane) {\n  const a1 = arc(0, 0, 10, 0, 180);\n  const l1 = line(a1.end, a1.start);\n}\nconst body = new Extrude(s, 5, { operation: \"new\", direction: \"forward\" });",
+ "wire_spline": "sketch s(front_plane) {\n  const sp = spline([[0,0],[10,5],[20,0]]);\n  const l1 = line(20, 0, 0, 0);\n  const w = wire([sp, l1]);\n}\nconst body = new Extrude(s, 5, { operation: \"new\", direction: \"forward\" });",
+ "wire_airfoil": "sketch s(front_plane) {\n  const up = spline([[0,0],[5,4],[20,2],[40,0]]);\n  const lo = spline([[0,0],[5,-3],[20,-1.5],[40,0]]);\n  const w = wire([up, lo]);\n}\nconst body = new Extrude(s, 5, { operation: \"new\", direction: \"forward\" });",
+ "wire_airfoil_te": "sketch s(front_plane) {\n  const up = spline([[0,0],[5,4],[20,2],[40,0.5]]);\n  const lo = spline([[0,0],[5,-3],[20,-1.5],[40,-0.5]]);\n  const te = line(40, 0.5, 40, -0.5);\n  const w = wire([up, te, lo]);\n}\nconst body = new Extrude(s, 5, { operation: \"new\", direction: \"forward\" });"
+}

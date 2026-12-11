@@ -25,6 +25,8 @@ def upload_step(url, grant, name, fname, data):
             return e.code, json.loads(e.read().decode())
         except Exception:
             return e.code, {"raw": "unreadable"}
+    except (urllib.error.URLError, ConnectionError, TimeoutError) as e:   # AM-101: connection reset mid-upload -> report, caller retries
+        return 0, {"raw": type(e).__name__}
 
 
 def tree():

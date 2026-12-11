@@ -1,0 +1,8 @@
+B Ty 2e4 | K0 | fly
+B Ty 1e5 | K0 | fly
+B Ty 5e5 | K0 | fly
+B Tyz 2e4 | K0 | fly
+B Tyz 1e5 | K0 | fly
+B Tyz 5e5 | K0 | fly
+B Tz 1e5 | K0 | fly
+B HJ x2 | K0 | fly

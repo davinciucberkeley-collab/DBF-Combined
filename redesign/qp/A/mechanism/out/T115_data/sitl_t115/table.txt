@@ -1,0 +1,8 @@
+t115_RQ4 {'pitch_use_15': 0.72, 'elevon_max_deg': 18.8, 't_elevon_sat_s': 0, 't_to_1.3Vs_s': 10.4, 'alt_peak_abs': 94.9, 'u_max': 0.791}
+t115_RQ4b {'pitch_use_15': 0.72, 'elevon_max_deg': 18.8, 't_elevon_sat_s': 0, 't_to_1.3Vs_s': 10.4, 'alt_peak_abs': 95.0, 'u_max': 0.791}
+t115_RQ5 {'pitch_use_15': 0.63, 'elevon_max_deg': 14.8, 't_elevon_sat_s': 0, 't_to_1.3Vs_s': 10.4, 'alt_peak_abs': 94.9, 'u_max': 0.791}
+t115_T074 {'pitch_use_15': 0.54, 'elevon_max_deg': 8.2, 't_elevon_sat_s': 0, 't_to_1.3Vs_s': 10.4, 'alt_peak_abs': 95.0, 'u_max': 0.791}
+t115_T074b {'pitch_use_15': 0.54, 'elevon_max_deg': 8.2, 't_elevon_sat_s': 0, 't_to_1.3Vs_s': 10.4, 'alt_peak_abs': 94.8, 'u_max': 0.791}
+t115_T074c {'pitch_use_15': 0.53, 'elevon_max_deg': 8.0, 't_elevon_sat_s': 0, 't_to_1.3Vs_s': 10.3, 'alt_peak_abs': 94.9, 'u_max': 0.791}
+t115_Z5 {'pitch_use_15': 0.52, 'elevon_max_deg': 7.8, 't_elevon_sat_s': 0, 't_to_1.3Vs_s': 10.2, 'alt_peak_abs': 98.4, 'u_max': 0.835, 'tipped_over': False}
+t115_Z5b {'pitch_use_15': 0.51, 'elevon_max_deg': 7.7, 't_elevon_sat_s': 0, 't_to_1.3Vs_s': 8.8, 'alt_peak_abs': 97.5, 'u_max': 0.835, 'tipped_over': False}

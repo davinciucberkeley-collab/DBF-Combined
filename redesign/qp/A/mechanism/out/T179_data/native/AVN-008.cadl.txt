@@ -1,0 +1,27 @@
+// AVN-008 bay cover, electrical.py:1376-1409 (FC_SOFT True: no RX hood). Frame: native x = repo x - 114.3000, y = repo y, z = repo z. Offset-y slabs: add [0,b] then cut [0,a] with the same polygon, processed in decreasing a; roof band last (symmetric); slots after.
+sketch s1(front_plane) { const p1 = polygon([[-91.8000,7.8863],[-91.8000,45.0000],[-42.1000,45.0000],[-42.1000,29.8801],[0.2000,29.8801],[0.2000,9.7941],[-4.5011,10.2530],[-13.4197,11.0672],[-22.4250,11.6846],[-31.4303,12.1184],[-40.3489,12.3563],[-49.0949,12.3801],[-57.5840,12.1778],[-65.7346,11.7108],[-73.4680,10.9892],[-80.7099,10.0328],[-87.3904,8.8464]]); }
+const b1 = new Extrude(s1, 123.4000, { operation: "new", direction: "forward" });
+sketch s2(front_plane) { const p2 = polygon([[-91.8000,7.8863],[-91.8000,45.0000],[-42.1000,45.0000],[-42.1000,29.8801],[0.2000,29.8801],[0.2000,9.7941],[-4.5011,10.2530],[-13.4197,11.0672],[-22.4250,11.6846],[-31.4303,12.1184],[-40.3489,12.3563],[-49.0949,12.3801],[-57.5840,12.1778],[-65.7346,11.7108],[-73.4680,10.9892],[-80.7099,10.0328],[-87.3904,8.8464]]); }
+const b2 = new Extrude(s2, 123.0000, { operation: "cut", direction: "forward", target: b1 });
+sketch s3(front_plane) { const p3 = polygon([[-91.8000,7.8863],[-91.8000,45.0000],[-42.1000,45.0000],[-42.1000,29.8801],[0.2000,29.8801],[0.2000,9.7941],[-0.2000,9.8392],[-0.2000,29.4801],[-42.5000,29.4801],[-42.5000,44.6000],[-91.4000,44.6000],[-91.4000,7.9937]]); }
+const b3 = new Extrude(s3, 123.0000, { operation: "add", direction: "forward", target: b2 });
+sketch s4(front_plane) { const p4 = polygon([[-91.8000,7.8863],[-91.8000,45.0000],[-42.1000,45.0000],[-42.1000,29.8801],[0.2000,29.8801],[0.2000,9.7941],[-0.2000,9.8392],[-0.2000,29.4801],[-42.5000,29.4801],[-42.5000,44.6000],[-91.4000,44.6000],[-91.4000,7.9937]]); }
+const b4 = new Extrude(s4, 26.5000, { operation: "cut", direction: "forward", target: b3 });
+sketch s5(front_plane) { const p5 = polygon([[-42.1000,29.4801],[-42.1000,45.0000],[-38.8000,32.5000],[0.2000,32.5000],[0.2000,29.4801]]); }
+const b5 = new Extrude(s5, 26.9000, { operation: "add", direction: "forward", target: b4 });
+sketch s6(front_plane) { const p6 = polygon([[-42.1000,29.4801],[-42.1000,45.0000],[-38.8000,32.5000],[0.2000,32.5000],[0.2000,29.4801]]); }
+const b6 = new Extrude(s6, 26.5000, { operation: "cut", direction: "forward", target: b5 });
+sketch s7(front_plane) { const p7 = polygon([[-91.8000,7.8863],[-86.3000,45.0000],[-42.1000,45.0000],[-38.8000,32.5000],[0.2000,32.5000],[0.2000,9.7941],[-4.5011,10.2530],[-13.4197,11.0672],[-22.4250,11.6846],[-31.4303,12.1184],[-40.3489,12.3563],[-49.0949,12.3801],[-57.5840,12.1778],[-65.7346,11.7108],[-73.4680,10.9892],[-80.7099,10.0328],[-87.3904,8.8464]]); }
+const b7 = new Extrude(s7, 26.9000, { operation: "add", direction: "reverse", target: b6 });
+sketch s8(front_plane) { const p8 = polygon([[-91.8000,7.8863],[-86.3000,45.0000],[-42.1000,45.0000],[-38.8000,32.5000],[0.2000,32.5000],[0.2000,9.7941],[-4.5011,10.2530],[-13.4197,11.0672],[-22.4250,11.6846],[-31.4303,12.1184],[-40.3489,12.3563],[-49.0949,12.3801],[-57.5840,12.1778],[-65.7346,11.7108],[-73.4680,10.9892],[-80.7099,10.0328],[-87.3904,8.8464]]); }
+const b8 = new Extrude(s8, 26.5000, { operation: "cut", direction: "reverse", target: b7 });
+sketch s9(front_plane) { const p9 = polygon([[-91.8000,7.8863],[-86.3000,45.0000],[-42.1000,45.0000],[-38.8000,32.5000],[0.2000,32.5000],[0.2000,9.7941],[-0.2000,9.8392],[-0.2000,32.1000],[-38.8000,32.1000],[-42.1000,44.6000],[-86.3000,44.6000],[-90.6000,8.2003]]); }
+const b9 = new Extrude(s9, 53.0000, { operation: "add", direction: "symmetric", target: b8 });
+sketch s10(front_plane) { const p10 = rect(-75.6000, 8.1526, 7.6000, 11.6474); }
+const b10 = new Extrude(s10, 27.9000, { operation: "cut", direction: "reverse", target: b9 });
+sketch s11(front_plane) { const p11 = rect(-17.4000, 8.0590, 8.2000, 11.7410); }
+const b11 = new Extrude(s11, 27.9000, { operation: "cut", direction: "reverse", target: b10 });
+sketch s12(right_plane) { const p12 = rect(-89.9945, 6.7941, 4.0000, 7.5000); }
+const b12 = new Extrude(s12, 0.6000, { operation: "cut", direction: "symmetric", target: b11 });
+sketch s13(right_plane) { const p13 = rect(-64.0055, 6.7941, 4.0000, 7.5000); }
+const b13 = new Extrude(s13, 0.6000, { operation: "cut", direction: "symmetric", target: b12 });

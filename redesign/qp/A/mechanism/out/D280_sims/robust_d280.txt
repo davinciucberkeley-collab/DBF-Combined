@@ -1,0 +1,9 @@
+MASS0 1.9625317759999998 derate nominal 0.93
+CL-A-STALL-PRED nominal value 17.88 limit 18 margin +0.7 %
+CL-A-STALL-PRED mass +3 % value 18.14 limit 18 margin -0.8 %
+CL-A-STALL-PRED derate 0.90 value 17.88 limit 18 margin +0.7 %
+CL-A-STALL-PRED both value 18.14 limit 18 margin -0.8 %
+CL-A-CRUISE-AVAIL nominal value 207.7 limit 201.6 margin +3.1 %
+CL-A-CRUISE-AVAIL mass +3 % value 192.1 limit 201.6 margin -4.7 %
+CL-A-CRUISE-AVAIL derate 0.90 value 196.5 limit 201.6 margin -2.5 %
+CL-A-CRUISE-AVAIL both value 180.7 limit 201.6 margin -10.4 %
