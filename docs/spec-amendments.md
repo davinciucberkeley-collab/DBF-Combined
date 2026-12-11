@@ -3031,3 +3031,11 @@ Verbatim (Dillon, answering "Commit the reel into this repo so the link goes liv
 > Yes
 
 Reading: commit `redesign/site/reel/` to redesign/v1; Dillon pushes; the reel is then public at the DBF-Combined Pages address. The hangar (PR 18) stays its final home (AM-262).
+
+## AM-282 — 2026-12-11 — Pushed; check the reel link
+
+Verbatim (Dillon):
+
+> Pushed, check it
+
+Reading: confirm the push reached GitHub and that the public reel link loads.
