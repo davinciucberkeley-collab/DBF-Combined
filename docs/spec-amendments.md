@@ -3039,3 +3039,19 @@ Verbatim (Dillon):
 > Pushed, check it
 
 Reading: confirm the push reached GitHub and that the public reel link loads.
+
+## AM-283 — 2026-12-11 — Check of the push
+
+Verbatim (Dillon):
+
+> Can you check that the push went through?
+
+Reading: a question; answered (remote and local both at 00de5ede).
+
+## AM-284 — 2026-12-11 — Reel flight slide: aircraft shows without its covers at first
+
+Verbatim (Dillon, with a screenshot of reel slide 6 showing the aircraft on the pad with the bay cover missing and the wiring visible):
+
+> initially, the aircraft shows without the covers in the flight for a brief moment, can you fix that?
+
+Reading: on reel slide 6 the flight shot must show the complete aircraft, covers on, from its first frame.
