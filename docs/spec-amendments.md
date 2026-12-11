@@ -2887,3 +2887,27 @@ Verbatim (Dillon):
 > Yes, open the PR
 
 Reading: push the hangar branch std/team-reel to the hangar remote and open the pull request for Tristan. Not merged by us.
+
+## AM-264 — 2026-12-10 — Queue update
+
+Verbatim (Dillon):
+
+> Update the queue
+
+Reading: bring `.claude/work-queue.json` up to date.
+
+## AM-265 — 2026-12-10 — Question about a queue item
+
+Verbatim (Dillon):
+
+> What does this me "Choose which hangar drafts become PRs (suggested: BOM verified marker and joint detail first)"
+
+Reading: a question. Explain the queue item in plain words; change nothing.
+
+## AM-266 — 2026-12-10 — All four hangar drafts become PRs
+
+Verbatim (Dillon):
+
+> Add all four
+
+Reading: the four local hangar viewer drafts (BOM verified marker, joint detail, claim detail, design links) are each brought up to date with the hangar main, checked, pushed and opened as pull requests for Tristan. Not merged by us.
