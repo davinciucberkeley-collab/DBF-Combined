@@ -263,6 +263,7 @@ def main():
 
     # ------------------------------------------------------------------ stages
     run = 0.0
+    seen = set()          # parts already counted: a part built on the bench and docked in a later step is listed twice but counted once
     n_done = 0
     stage_rows = []
     for si, (stitle, ids) in enumerate(STAGES):
@@ -292,8 +293,12 @@ def main():
                 A('|---|---|---|---|---|')
                 out.extend(rows)
                 A('')
-                run += msum
-                A('Mass placed by this step %.1f g; running total of placed parts %.1f g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).' % (msum, run))
+                new = [p for p in pl_[2] if p not in seen]
+                seen.update(pl_[2])
+                mnew = sum(m.PARTS[p]['mass_g'] for p in new)
+                run += mnew
+                again = '' if len(new) == len(pl_[2]) else ' %.1f g of it is new: the other parts were already counted in an earlier bench step;' % mnew
+                A('Mass placed by this step %.1f g;%s running total of placed parts %.1f g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).' % (msum, again, run))
                 A('')
             else:
                 A('**Parts:** none placed (marker step: it lays wires or threads leads). Wires used: see the checks below and `review/QP-5/HARNESS-ENCLOSED.md`.')
@@ -388,7 +393,7 @@ def main():
 NAME_OVR = {'WNG-008': 'Lens cap with stop bosses', 'WNG-003/4/5': 'Spar plug', 'CGE-006': 'Bridge saddle', 'CGE-007': 'Strut clamp', 'FIN-005': 'Rib saddle', 'WNG-009': 'Hinge damper stator', 'WNG-010': 'Hinge damper rotor'}
 
 OPEN_ITEMS = [
-    '**Foam on the Jacobs ShopBot (D-203):** assumed, not confirmed. Ask the staff and book the ShopBot training before the first cut (6 Jan). Write the CAM toolpaths (two core halves, fin fairings) from `s5010.dat` and `wing.py`. If foam is refused, the backup is the hot wire at workspace W: buy the K09-L G11 + H05 gear (about $62.55, re-price first), which is not in BOM-A.',
+    '**Foam on the Jacobs ShopBot (D-203):** assumed, not confirmed. Ask the staff and book the ShopBot training before the first cut (from 26 Jan, `SCHEDULE-A.md` B1; Jacobs reopens 19 Jan, assumed, and hands-on trainings run only early in the term). Write the CAM toolpaths (two core halves, fin fairings) from `s5010.dat` and `wing.py`. If foam is refused, the backup is the hot wire at workspace W: buy the K09-L G11 + H05 gear (about $62.55, re-price first), which is not in BOM-A.',
     '**STL files, print orientation and slicer settings for every printed part:** not in the repo for concept A (only K09-L G3 PRINT-LIST). The guide gives the CAD wall thicknesses and an `EST` orientation; export the STLs from `a_model.py`.',
     '**S5010 gauge and backup hot-wire templates:** not generated for concept A (`redesign/manufacturing/hotwire.py` is K09-L). The airfoil file is `redesign/subsystems/wing/s5010.dat`.',
     '**Fin rib length (resolved, D-200):** the CAD draws 215.5 mm (x 70.5-286.0 mm); the part mass (now %.1f g) and BOM %s (2 x 0.2155 m) follow the drawing.' % (m.PARTS['FIN-002-R']['mass_g'], RIB_B),

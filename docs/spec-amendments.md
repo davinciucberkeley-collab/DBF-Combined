@@ -2983,3 +2983,27 @@ Verbatim (Dillon):
 > Update the queue
 
 Reading: bring `.claude/work-queue.json` up to date.
+
+## AM-276 — 2026-12-11 — Question: what is still in the queue
+
+Verbatim (Dillon):
+
+> What's still in the queue?
+
+Reading: a question; answered in the session from `.claude/work-queue.json`.
+
+## AM-277 — 2026-12-11 — Do the next queue items
+
+Verbatim (Dillon):
+
+> Do all of what's next for you
+
+Reading: do the four "next" items of the queue: the build guide running mass totals, the "6 Jan" ShopBot note, the CG band figure on the Simulations page, and the update of hangar PRs 19 to 22 if they conflict.
+
+## AM-278 — 2026-12-11 — Question on the mass figures
+
+Verbatim (Dillon):
+
+> I thought the mass was 1900 earlier?
+
+Reading: a question; answered in the session (predicted flying mass 1,979 g, was 1,949 g at D-275 and 1,963 g at D-279; 1,714.2 g is the CAD basic mass before growth and overrun; 1,848.8 g was a wrong running total in the build guide).
