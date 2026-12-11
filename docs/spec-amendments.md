@@ -2927,3 +2927,11 @@ Verbatim (Dillon):
 > Run the review
 
 Reading: run the fresh review that is next in the queue: the hangar pull-request work (T-211, T-213, T-214) and today's reel changes (T-212), by a new reviewer, report in docs/audits/.
+
+## AM-269 — 2026-12-11 — Hangar mass field: 1,979 g confirmed
+
+Verbatim (Dillon, answering "Is 1,979 g the value you want in the hangar's mass field (PR 17)?"):
+
+> Yes, 1,979 g
+
+Reading: Dillon confirms 1,979 g (the D-286 predicted mass) for requirements.mtow_g in the hangar design concept-a-reborn. This replaces the earlier "use 1,963 g for now" (AM-227). PR 17 stays as it is.
