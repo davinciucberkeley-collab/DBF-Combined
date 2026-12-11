@@ -2807,3 +2807,59 @@ Verbatim (Dillon):
 > That's fixed
 
 Reading: Dillon viewed reel slide 1 after the AM-252 change and confirms the jump is gone. No further change asked.
+
+## AM-254 — 2026-12-10 — Reel tooling slide: pictures cut off
+
+Verbatim (Dillon, with a screenshot of the reel slide "Concept A tooling: every part, build step and claim can be opened"):
+
+> This scene kind has weird cuts so its hard to see the images, can you fix that?
+
+Reading: on that reel slide the three pictures (Explorer, build guide, proof chain) are cropped by their frames; show them so that each picture can be read. The reel stays a private draft.
+
+## AM-255 — 2026-12-10 — Reel flight slide glitch
+
+Verbatim (Dillon):
+
+> The flight slide (number 6) glitches a bit mid flight, fix that as well
+
+Reading: find and remove the visible glitch part-way through the flight shot on reel slide 6. The reel stays a private draft.
+
+## AM-256 — 2026-12-10 — Reel build clips sit still too long
+
+Verbatim (Dillon, with a screenshot of a build-guide clip frame, step B0b):
+
+> These clips get stuck very long, either make them screenshot or very short clips where stuff is actually happening
+
+Reading: the build-film clips in the reel hold on still frames for a long time. Replace each with a still picture or with a short cut that shows only the moving part. The reel stays a private draft; the build film itself is not re-rendered.
+
+## AM-257 — 2026-12-10 — Clarification of AM-256
+
+Verbatim (Dillon):
+
+> *In the reel
+
+Reading: AM-256 is about the build clips shown in the reel, not the build film or the Explorer build page.
+
+## AM-258 — 2026-12-10 — Reel build cuts: start after the callout text
+
+Verbatim (Dillon, with a screenshot of reel slide 8 showing step C2 with its callout labels):
+
+> The beginning of every part shows a split second of this text, have it go just past this because right now it is too short to read and just makes it harder to watch
+
+Reading: each stretch in the reel's short build cuts starts while the previous step's callout labels are still on screen for a split second. Start each stretch just after those labels are gone. The reel stays a private draft.
+
+## AM-259 — 2026-12-10 — Queue update
+
+Verbatim (Dillon):
+
+> Update the queue
+
+Reading: bring `.claude/work-queue.json` (the queue panel) up to date with the work since its last update.
+
+## AM-260 — 2026-12-10 — Reel accepted; no teammate re-confirmation
+
+Verbatim (Dillon):
+
+> I reloaded the reel and it looks good, the teammates don't need to re-confirm the slides
+
+Reading: Dillon viewed the reel after the AM-254 to AM-258 changes and accepts it as it looks. The teammates are not asked to re-confirm slides 2 to 4. Whether and when the reel is committed or published is still open.
