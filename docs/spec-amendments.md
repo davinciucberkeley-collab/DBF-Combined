@@ -3007,3 +3007,27 @@ Verbatim (Dillon):
 > I thought the mass was 1900 earlier?
 
 Reading: a question; answered in the session (predicted flying mass 1,979 g, was 1,949 g at D-275 and 1,963 g at D-279; 1,714.2 g is the CAD basic mass before growth and overrun; 1,848.8 g was a wrong running total in the build guide).
+
+## AM-279 — 2026-12-11 — A link to the highlight reel for the team
+
+Verbatim (Dillon):
+
+> Would it be possible for you to give me the highlight reel as a link so I can send it to my team?
+
+Reading: a question; give the link that works today and say what each option needs.
+
+## AM-280 — 2026-12-11 — The repo reel link returns 404
+
+Verbatim (Dillon):
+
+> The link for "this repo" gave me a 404 error
+
+Reading: a report; the link is not live because the reel is not committed and pushed here. Not a yes to committing it.
+
+## AM-281 — 2026-12-11 — Commit the reel here for a public link
+
+Verbatim (Dillon, answering "Commit the reel into this repo so the link goes live after your push?"):
+
+> Yes
+
+Reading: commit `redesign/site/reel/` to redesign/v1; Dillon pushes; the reel is then public at the DBF-Combined Pages address. The hangar (PR 18) stays its final home (AM-262).
