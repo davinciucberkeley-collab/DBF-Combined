@@ -2863,3 +2863,27 @@ Verbatim (Dillon):
 > I reloaded the reel and it looks good, the teammates don't need to re-confirm the slides
 
 Reading: Dillon viewed the reel after the AM-254 to AM-258 changes and accepts it as it looks. The teammates are not asked to re-confirm slides 2 to 4. Whether and when the reel is committed or published is still open.
+
+## AM-261 — 2026-12-10 — How should the team view the reel?
+
+Verbatim (Dillon):
+
+> I want the team to be able to view it, what is the best way to go about that?
+
+Reading: a question. Give the options for letting the four team members view the reel, with a recommendation; change nothing until Dillon chooses.
+
+## AM-262 — 2026-12-10 — The reel belongs in the hangar
+
+Verbatim (Dillon):
+
+> It should end up in the hangar, that is where we want all of our finalized work to go
+
+Reading: the team views the reel from the hangar repository (dbf-hangar), not from the DBF-Combined site. Prepare it there on our own branch under the hangar's rules (Tristan merges; nothing written to its main).
+
+## AM-263 — 2026-12-10 — Go-ahead: hangar PR for the reel
+
+Verbatim (Dillon):
+
+> Yes, open the PR
+
+Reading: push the hangar branch std/team-reel to the hangar remote and open the pull request for Tristan. Not merged by us.
