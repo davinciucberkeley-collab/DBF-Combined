@@ -2775,3 +2775,35 @@ Verbatim (Dillon):
 > Also, try to make the animation smoother on the first slide, it jumps between some steps
 
 Reading: the 3-D shot of reel slide 1 (shot "hero" in redesign/site/reel/reel3d.js) is made continuous: no visible switch when the solid model takes over from the line drawing, no popping between parts during the fade, no kink in the turn. The reel stays a private draft.
+
+## AM-250 — 2026-12-10 — GitHub group account and reel server
+
+Verbatim (Dillon):
+
+> Switch back to my group github account and relaunch the server so I can view the reel
+
+Reading: the active GitHub CLI account on this computer is set to the group account (davinciucberkeley-collab); the local preview server for the reel is started again (port 8767). No design or record change.
+
+## AM-251 — 2026-12-10 — Reel first slide: keep the outlined model
+
+Verbatim (Dillon, with two screenshots of reel slide 1: the model with outlines, then without):
+
+> In the animation, it jumps from the outlined model to the non outlined, keep the outlined
+
+Reading: on reel slide 1 the edge lines stay on after the solid model has filled in, so the model does not change look at the end of the fade. The reel stays a private draft.
+
+## AM-252 — 2026-12-10 — Reel first slide: the jump is still there
+
+Verbatim (Dillon):
+
+> It still jumps
+
+Reading: the AM-251 change did not remove the jump on reel slide 1; find the cause and fix it. The reel stays a private draft.
+
+## AM-253 — 2026-12-10 — Reel first slide: jump confirmed fixed
+
+Verbatim (Dillon):
+
+> That's fixed
+
+Reading: Dillon viewed reel slide 1 after the AM-252 change and confirms the jump is gone. No further change asked.
