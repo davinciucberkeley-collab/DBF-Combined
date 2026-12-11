@@ -2911,3 +2911,19 @@ Verbatim (Dillon):
 > Add all four
 
 Reading: the four local hangar viewer drafts (BOM verified marker, joint detail, claim detail, design links) are each brought up to date with the hangar main, checked, pushed and opened as pull requests for Tristan. Not merged by us.
+
+## AM-267 — 2026-12-10 — Push check
+
+Verbatim (Dillon):
+
+> Check that the push went through
+
+Reading: a question; compare the remote branch with the local one. (Answered: both at 250f839c.)
+
+## AM-268 — 2026-12-10 — Run the review
+
+Verbatim (Dillon):
+
+> Run the review
+
+Reading: run the fresh review that is next in the queue: the hangar pull-request work (T-211, T-213, T-214) and today's reel changes (T-212), by a new reviewer, report in docs/audits/.
