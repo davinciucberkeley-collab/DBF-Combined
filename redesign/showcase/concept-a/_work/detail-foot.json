@@ -8,7 +8,7 @@
  "engine": "CYCLES",
  "device": "GPU",
  "samples": 64,
- "render_s": 17.52,
+ "render_s": 18.49,
  "explode": 0.0,
  "camera": {
   "preset": "closeup",
@@ -17,9 +17,9 @@
   "ortho": false,
   "lens_mm": 60,
   "location_m": [
-   0.4009,
-   0.4834,
-   -0.1361
+   0.4066,
+   0.4881,
+   -0.1336
   ],
   "fit": [
    "GER-001-LR",
@@ -38,54 +38,54 @@
  },
  "subject_px": [
   350,
-  -153988,
-  8098,
-  777
+  -68441,
+  4538,
+  771
  ],
  "callouts": [
   {
    "item": "GER-001-LR",
-   "x": 1053.3,
-   "y": 418.4,
+   "x": 1062.8,
+   "y": 414.9,
    "title": "GER-001-LR",
    "text": "Foot shoe",
    "detail": null,
    "role": "context",
    "occluded": false,
    "world_m": [
-    0.3054,
+    0.3055,
     0.3905,
     -0.185
    ]
   },
   {
    "item": "GER-002-LR",
-   "x": 656.8,
-   "y": 549.6,
+   "x": 663.4,
+   "y": 547.2,
    "title": "GER-002-LR",
-   "text": "EVA/PE foot pad 12 x 15 x 30",
+   "text": "EVA/PE foot pad 12 x 15 x 33",
    "detail": null,
    "role": "context",
    "occluded": false,
    "world_m": [
-    0.3295,
+    0.3312,
     0.3875,
     -0.187
    ]
   },
   {
    "item": "FIN-001-R",
-   "x": 1081.5,
-   "y": 156.9,
+   "x": 1069.5,
+   "y": 154.5,
    "title": "FIN-001-R",
    "text": "Fin tube end",
    "detail": null,
    "role": "context",
    "occluded": false,
    "world_m": [
-    0.2993,
-    0.3859,
-    -0.1728
+    0.3002,
+    0.3851,
+    -0.1721
    ]
   }
  ],
@@ -98,10 +98,10 @@
    "mass_g": 29.2,
    "subsystem": "fins",
    "bbox_px": [
-    925,
-    -153988,
-    8098,
-    517
+    940,
+    -68441,
+    4538,
+    509
    ]
   },
   {
@@ -112,10 +112,10 @@
    "mass_g": 12.04,
    "subsystem": "fins",
    "bbox_px": [
-    980,
-    -6897,
-    1850,
-    -3890
+    1001,
+    -6184,
+    1797,
+    -3591
    ]
   },
   {
@@ -126,10 +126,10 @@
    "mass_g": 9.04,
    "subsystem": "fins",
    "bbox_px": [
-    1141,
-    -51259,
-    4268,
-    433
+    1146,
+    -36229,
+    3962,
+    430
    ]
   },
   {
@@ -140,24 +140,24 @@
    "mass_g": 4.3,
    "subsystem": "landing",
    "bbox_px": [
-    771,
-    222,
+    794,
+    228,
     1250,
-    629
+    616
    ]
   },
   {
    "id": "GER-002-LR",
    "role": "context",
-   "name": "Foot pad EVA/PE 12x15x30 (LR)",
+   "name": "Foot pad EVA/PE 12x15x33 (LR)",
    "status": "MODELLED",
-   "mass_g": 0.7,
+   "mass_g": 0.77,
    "subsystem": "landing",
    "bbox_px": [
     350,
-    338,
-    986,
-    777
+    339,
+    1000,
+    771
    ]
   }
  ],
@@ -172,6 +172,9 @@
   "AVN-009-S",
   "AVN-009-T",
   "AVN-010",
+  "AVN-011",
+  "AVN-012",
+  "AVN-013",
   "CGE-001",
   "CGE-002-A",
   "CGE-002-B",
@@ -207,6 +210,7 @@
   "E-HRN-10",
   "E-HRN-11",
   "E-HRN-12",
+  "E-HRN-13",
   "E-HRN-14",
   "E-HRN-15",
   "FIN-001-L",
@@ -253,6 +257,8 @@
   "MEC-005-R",
   "MEC-008-L",
   "MEC-008-R",
+  "MEC-009-L",
+  "MEC-009-R",
   "PRP-001-LL",
   "PRP-001-LR",
   "PRP-001-UL",
@@ -301,7 +307,10 @@
   "WNG-013-L",
   "WNG-013-R",
   "WNG-014-L",
-  "WNG-014-R"
+  "WNG-014-R",
+  "WNG-015-L",
+  "WNG-015-R",
+  "WNG-016"
  ],
  "clipped": [],
  "legend": [
