@@ -2951,3 +2951,35 @@ Verbatim (Dillon):
 > I pushed it, do what is next for you
 
 Reading: redesign/v1 is pushed. Do the "next" items of the queue: retake the Explorer screenshot on reel slide 5, fix the two reel fallback gaps the review found, and update PRs 19 to 22 if they conflict.
+
+## AM-272 — 2026-12-11 — Fix the Explorer's stale 1.949 kg text
+
+Verbatim (Dillon, answering "Bring the Explorer's stale 1.949 kg text up to the current 1.979 kg state?"):
+
+> Yes, fix it
+
+Reading: bring the Explorer text that still describes the 1.949 kg (D-275) state (status, constraints, subsystems, decision baseline, build guide end section, and the build guide document) to the current 1.979 kg (D-286) state, from the current sources; no new analysis.
+
+## AM-273 — 2026-12-11 — Question on the build film flag
+
+Verbatim (Dillon):
+
+> What's the issue with the build film?
+
+Reading: a question; answered in the session (the refresh tool flags the film because two of its input files changed; no frame would differ; the end card label D-279 should be D-286).
+
+## AM-274 — 2026-12-11 — Mark the film up to date; fix at the next re-render
+
+Verbatim (Dillon, answering "Mark the build film as up to date without re-rendering it?"):
+
+> Mark it as up to date but have them be fixed in the next rerun
+
+Reading: run `refresh.py --accept film` without a render; record the film's open points (end-card label D-279 to D-286) in the film fix list and in the render script so the next re-render carries them. No re-render now.
+
+## AM-275 — 2026-12-11 — Queue update
+
+Verbatim (Dillon):
+
+> Update the queue
+
+Reading: bring `.claude/work-queue.json` up to date.

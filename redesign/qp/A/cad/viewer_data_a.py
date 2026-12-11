@@ -100,7 +100,7 @@ def set_flying_limit(out):
     b = data.setdefault('budget', {})
     b.update(limit_g=round(float(val['CL-A-WINDOW-MASS']) * 1000), pred_g=round(float(val['CL-A-MASS-PRED']) * 1000), limit_label='flying limit',
              _note='D-273: predicted flying mass (CL-A-MASS-PRED) against the flying limit (CL-A-WINDOW-MASS, +-5 % transition window); '
-                   'the 1.47 kg gate (D-190) is retired. CG band 19.0..31.35 mm aft of the LE (A-P4, D-265).')
+                   'the 1.47 kg gate (D-190) is retired. CG band 19.0..30.35 mm aft of the LE (A-P4, D-280).')
     js = json.dumps(data, indent=1, ensure_ascii=False)
     with open(jp, 'w', encoding='utf-8', newline='\n') as f:
         f.write(js)

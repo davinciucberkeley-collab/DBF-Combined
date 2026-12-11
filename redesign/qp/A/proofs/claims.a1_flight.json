@@ -1846,7 +1846,7 @@
   {
    "id": "CALC-A-CNBETA-READ",
    "type": "calculation",
-   "title": "Stored result: Directional stability Cn_beta in cruise (18 m/s, flying CG 26.87 mm, 1.949 kg, D-275; fins + wing + propeller estimate)",
+   "title": "Stored result: Directional stability Cn_beta in cruise (18 m/s, flying CG 27.53 mm, 1.9625 kg, D-279; fins + wing + propeller estimate)",
    "script": "redesign/qp/A/proofs/claims_a1_flight.py",
    "function": "read_value",
    "equation": "D-279 run (mechanism/out/D279_sims/latdir_d279.txt, T-144: latdir_a.py 18 27.53 0.3 1.9625, Cn_beta 0.1876); earlier D-277 run (mechanism/out/D277_sims/latdir_d277.txt, T-142: latdir_a.py 18 26.92 0.3 1.949, Cn_beta 0.2042; D-275 record D275_sims/latdir_d275.txt, T-136; D-272 record D272_sims/latdir_d272.txt): sitl/latdir_a.py (D-260): N_v from a_aero.airframe central differences, Cn_beta = N_v V / (q S b), plus -4 kp A_disc x_p / (S b) for the propellers; read, not re-run",
@@ -1863,7 +1863,7 @@
   {
    "id": "CL-A-CNBETA",
    "type": "claim",
-   "title": "Directional stability Cn_beta in cruise (18 m/s, flying CG 26.87 mm, 1.949 kg, D-275; fins + wing + propeller estimate)",
+   "title": "Directional stability Cn_beta in cruise (18 m/s, flying CG 27.53 mm, 1.9625 kg, D-279; fins + wing + propeller estimate)",
    "calc": "CALC-A-CNBETA-READ",
    "output": "v",
    "unit": "1/rad",
