@@ -2719,3 +2719,59 @@ Verbatim (Dillon):
 > Yes, start them
 
 Reading: go for the three items offered: a fresh review of T-207 (after its fixes) and T-210; the reel checks not yet done (reduced motion, phone width with the 3-D shots, no-WebGL fallback, projector size); the weekly card and the phone status page brought to the 1.979 kg state (the weekly card is public; this is the go for that update). The reel stays a private draft, not committed.
+
+## AM-243 — 2026-12-10 — Update the queue
+
+Verbatim (Dillon):
+
+> update the queue
+
+Reading: .claude/work-queue.json is brought to the current state. No other work is asked for.
+
+## AM-244 — 2026-12-10 — What is still needed from Dillon
+
+Verbatim (Dillon):
+
+> What do you still need from me?
+
+Reading: a question; answered from .claude/work-queue.json. No new work is asked for.
+
+## AM-245 — 2026-12-10 — Open the follow-up hangar PR
+
+Verbatim (Dillon):
+
+> Yes, open the PR
+
+Reading: go to bring the local hangar branch (corrected prices, 1,979 g mass) onto Tristan's current main, re-run the hangar checks, push that branch to the hangar remote and open a pull request. Tristan merges; nothing is merged by this session; the hangar main is not written.
+
+## AM-246 — 2026-12-10 — Reel not reachable
+
+Verbatim (Dillon):
+
+> I can't access the reel
+
+Reading: the reel preview at localhost:8767 does not open for Dillon; the preview is checked and restarted if it is down. The reel stays a private draft.
+
+## AM-247 — 2026-12-10 — Reel: flight animation
+
+Verbatim (Dillon, with a screenshot of reel slide 6, the flight shot):
+
+> Improve this animation to make it look like it is actually flying
+
+Reading: the drawn flight shot of reel slide 6 (redesign/site/reel/reel3d.js, shot "fly") is reworked so the aircraft reads as flying: larger in frame, spinning propellers, a ground reference, a smooth climb, pitch-over and cruise path with banking and motion cues. It stays an illustration with hand-set timing, labelled as such, not a simulation result. The reel stays a private draft.
+
+## AM-248 — 2026-12-10 — Reel: still picture flashes on reload
+
+Verbatim (Dillon, with a screenshot of reel slide 1 showing the still render on its light background):
+
+> When you reload it, this pops up for a brief second on the initial slide, can you fix that?
+
+Reading: on load the still fallback picture of a 3-D slide shows until the model has loaded. The still pictures are held back while the 3-D shots are loading and shown only if 3-D turns out to be unavailable. The reel stays a private draft.
+
+## AM-249 — 2026-12-10 — Reel: smoother first-slide animation
+
+Verbatim (Dillon):
+
+> Also, try to make the animation smoother on the first slide, it jumps between some steps
+
+Reading: the 3-D shot of reel slide 1 (shot "hero" in redesign/site/reel/reel3d.js) is made continuous: no visible switch when the solid model takes over from the line drawing, no popping between parts during the fade, no kink in the turn. The reel stays a private draft.
