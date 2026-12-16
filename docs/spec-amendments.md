@@ -3263,3 +3263,27 @@ Verbatim (Dillon):
 > Yes, push it
 
 Reading: answer to "Should I push the reworded reel to pull request 23". His go to push hangar commit 15ea04e on `std/dillon-ui`.
+
+## AM-311 — 2026-12-16 — View the new slides
+
+Verbatim (Dillon):
+
+> Can I view the new slides?
+
+Reading: a question; the reel opened in the browser pane from the local hangar branch.
+
+## AM-312 — 2026-12-16 — Open the new hangar
+
+Verbatim (Dillon):
+
+> Can you open the new hangar for me to view
+
+Reading: the hangar home page opened in the browser pane from the local hangar branch.
+
+## AM-313 — 2026-12-16 — Linked sections match the home page
+
+Verbatim (Dillon):
+
+> I like the home page, now the next step is to have the linked sections also match the same visual style while keeping the same data
+
+Reading: the home page direction is approved. Every page the home page links to takes the same visual style; the data each page shows does not change. Local work on the hangar branch; a push needs his go.
