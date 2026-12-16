@@ -3287,3 +3287,11 @@ Verbatim (Dillon):
 > I like the home page, now the next step is to have the linked sections also match the same visual style while keeping the same data
 
 Reading: the home page direction is approved. Every page the home page links to takes the same visual style; the data each page shows does not change. Local work on the hangar branch; a push needs his go.
+
+## AM-314 — 2026-12-16 — Push the restyled pages
+
+Verbatim (Dillon):
+
+> Yes, push it
+
+Reading: answer to "Should I push the restyled pages to pull request 23". His go to push hangar commits 184c995 and f9b9849 on `std/dillon-ui`. Does not cover DBF-Combined `redesign/v1`, which Dillon pushes.
