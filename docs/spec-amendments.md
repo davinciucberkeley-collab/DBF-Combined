@@ -3327,3 +3327,19 @@ Verbatim (Dillon):
 > Yes, push it
 
 Reading: answer to "Should I push the sliding pill to pull request 23". His go to push hangar commits e051dbb and 16e1d35 on `std/dillon-ui`.
+
+## AM-319 — 2026-12-16 — Open the hangar to see the pill
+
+Verbatim (Dillon):
+
+> Open the hangar so I can see the pill
+
+Reading: the hangar viewer opened in the browser pane from the local branch, reloaded so the new pill code is in use.
+
+## AM-320 — 2026-12-16 — Text glitches under the stretched pill
+
+Verbatim (Dillon), with a screenshot of the pill mid-slide (the label it is leaving half dark, the label it is heading to not readable, a squared right end):
+
+> The text kind of glitches when it is stretched over, fix that
+
+Reading: while the pill moves, each label must stay readable and change colour exactly where the pill covers it; the pill's ends stay round.
