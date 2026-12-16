@@ -3247,3 +3247,11 @@ Verbatim (Dillon):
 > Retitle 23 and close 17 to 22
 
 Reading: his go to retitle hangar pull request 23 as the combined one and close pull requests 17 to 22 with a comment pointing to it. Branches stay.
+
+## AM-309 — 2026-12-16 — Reel wording
+
+Verbatim (Dillon):
+
+> Improve the wording in the reel, it still seems very ai generated, look into common ai tells in writing and presentations, come back to me with what you find, come up with a plan, and update the team reel accoridngly
+
+Reading: research common signs of machine-written text in writing and slides, audit the team reel's wording against them, report findings and a plan, and rewrite the reel text on the local hangar branch. Push needs his go.
