@@ -3295,3 +3295,27 @@ Verbatim (Dillon):
 > Yes, push it
 
 Reading: answer to "Should I push the restyled pages to pull request 23". His go to push hangar commits 184c995 and f9b9849 on `std/dillon-ui`. Does not cover DBF-Combined `redesign/v1`, which Dillon pushes.
+
+## AM-315 — 2026-12-16 — Sliding pill on the viewer mode tabs
+
+Verbatim (Dillon), with a screenshot of the viewer mode tabs (Design, Analysis, BOM/Budget selected, Build, Ledger):
+
+> Have this pill slide, with some jellyish effect as well, give me a mockup before you build it
+
+Reading: the selected-tab pill should slide between tabs with a soft, jelly-like stretch. A mockup first; build only after he has seen it.
+
+## AM-316 — 2026-12-16 — Pill: between A and B
+
+Verbatim (Dillon):
+
+> I want liek a mix between A and B, i want the animation to be mostly slide, but have the deformation, give me a mockup of that
+
+Reading: mostly the plain slide of A (fast, no bounce), with the pill deforming as in B while it moves. A second mockup; nothing built yet.
+
+## AM-317 — 2026-12-16 — Build D
+
+Verbatim (Dillon):
+
+> Build D
+
+Reading: build mockup D (slide with a light stretch, 0.32 s, no bounce) on the viewer's mode tabs. Local on the hangar branch; a push needs his go.
