@@ -3087,3 +3087,35 @@ Verbatim (Dillon, answering "Mark the build film as up to date again without re-
 > Yes, mark it
 
 Reading: run `refresh.py --accept film` without a render. Cause of the flag: publish_assets.py re-stamped the film files when the still pictures were published; git shows their content unchanged.
+
+## AM-289 — 2026-12-16 — Queue: keep only the last 3 days of done items
+
+Verbatim (Dillon):
+
+> Update the queue so it only keeps things done in the last 3 days, it still has things that were done over a week ago in the "done today" section
+
+Reading: standing rule for `.claude/work-queue.json`: the done section holds only items finished in the last 3 days, each dated.
+
+## AM-290 — 2026-12-16 — One consolidated hangar branch
+
+Verbatim (Dillon):
+
+> Is there a way that instead of having Tristan merge everything, I can merge everything that I worked in (since i have multiple pull requests) into one consolidated branch that I can view how it looks and that Tristan can then merge at a later date?
+
+Reading: a question; answered with a trial merge (four of six branches merge cleanly, two conflict).
+
+## AM-291 — 2026-12-16 — Build the consolidated branch
+
+Verbatim (Dillon, answering "Want me to build the consolidated branch locally in the hangar repo (no push) so you can view it?"):
+
+> Yes, build it
+
+Reading: create one local branch in ../dbf-hangar from the latest main with PRs 17 to 22 merged; no push.
+
+## AM-292 — 2026-12-16 — Away for a while
+
+Verbatim (Dillon):
+
+> Okay I need to go for a while, what is your plan while I am away?
+
+Reading: a question; answer with the plan. No new authorization: nothing is pushed, ordered or re-rendered while he is away.

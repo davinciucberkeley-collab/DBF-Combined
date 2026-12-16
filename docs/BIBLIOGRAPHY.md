@@ -1,6 +1,6 @@
 # Bibliography: external sources used for concept A
 
-Generated 2026-12-16 from commit `d4a932ff` by `python -I tools/make_bibliography.py`. Do not edit by hand; regenerate.
+Generated 2026-12-16 from commit `63f931e8` by `python -I tools/make_bibliography.py`. Do not edit by hand; regenerate.
 
 **342 sources** in two views (by kind, by subsystem). 15 entries whose page could not be used are listed last. Titles and status come from the reviewed table `docs/audits/explorer-text-2026-12-02/bib_titles.json`.
 
