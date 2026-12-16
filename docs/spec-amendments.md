@@ -3055,3 +3055,27 @@ Verbatim (Dillon, with a screenshot of reel slide 6 showing the aircraft on the 
 > initially, the aircraft shows without the covers in the flight for a brief moment, can you fix that?
 
 Reading: on reel slide 6 the flight shot must show the complete aircraft, covers on, from its first frame.
+
+## AM-285 — 2026-12-11 — Push the reel fix to hangar PR 18
+
+Verbatim (Dillon, answering "Push the same fix to hangar PR 18?"):
+
+> Yes, push it
+
+Reading: push the one local commit on the hangar branch std/team-reel (done: 36b7f32).
+
+## AM-286 — 2026-12-11 — Queue update
+
+Verbatim (Dillon):
+
+> Can you update the queue
+
+Reading: bring `.claude/work-queue.json` up to date.
+
+## AM-287 — 2026-12-11 — Remove the reel footer label; re-render the still pictures
+
+Verbatim (Dillon):
+
+> Yes remove the footer, and re-render the still pictures
+
+Reading: remove "draft 2026-12-09" from the reel footer in this repo; re-render the still pictures (not the film) on the current model. The session stopped during this work on 2026-12-11 and resumed on 2026-12-16.
