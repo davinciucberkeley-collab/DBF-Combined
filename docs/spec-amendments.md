@@ -3223,3 +3223,27 @@ Verbatim (Dillon):
 > Yes, push it
 
 Reading: answer to "Should I push the hangar UI branch and open a pull request for Tristan". His go to push `std/dillon-ui` to the hangar repository and open a pull request; Tristan merges. Does not cover DBF-Combined `redesign/v1`, which Dillon pushes.
+
+## AM-306 — 2026-12-16 — Branches still in the hangar repository
+
+Verbatim (Dillon), with a screenshot of the hangar branch list (prices-mass-d286, reimport-d283, std/dillon-bom-verified, std/dillon-claim-detail, std/dillon-design-links, std/dillon-joint-detail, std/dillon-ui, std/team-reel):
+
+> Why are there still all these branches in the repo?
+
+Reading: a question; answered. No branch deleted.
+
+## AM-307 — 2026-12-16 — One combined pull request
+
+Verbatim (Dillon):
+
+> What I was saying earlier, is there not a way that I can do a pseudo pull request and make my own "main" that combines all the pull requests I have done so far that, so that way tristan only has to do one pull request?
+
+Reading: a question; answered: pull request 23 (std/dillon-ui) already contains pull requests 17 to 22. Nothing closed or changed.
+
+## AM-308 — 2026-12-16 — Retitle 23, close 17 to 22
+
+Verbatim (Dillon):
+
+> Retitle 23 and close 17 to 22
+
+Reading: his go to retitle hangar pull request 23 as the combined one and close pull requests 17 to 22 with a comment pointing to it. Branches stay.
