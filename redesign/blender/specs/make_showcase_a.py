@@ -113,12 +113,12 @@ F.append({"id": "detail-wing", "context": ["WNG-*", "FIN-005-*", "MEC-*"], "xray
 F.append({"id": "detail-harness", "context": ["E-*", "HRN-002", "HRN-003-*", "HRN-004-*", "PWR-001", "PWR-003", "AVN-*", "PRP-003", "PRP-001-*", "CGE-008"],
           "ghost": ["WNG-001", "CGE-002-*", "CGE-001", "CGE-003-*", "AVN-008"],
           "callouts": [{"item": "E-HRN-02", "text": "Phase leads, upper right: arm, hub conduit, raceway, cover"},
-                       {"item": "E-HRN-04", "text": "ESC leads, lower right motor"},
+                       {"item": "E-HRN-04", "text": "Phase leads, lower right motor"},
                        {"item": "E-HRN-07", "text": "Servo lead, right"}, {"item": "HRN-002", "text": "XT90 pack connector"},
                        {"item": "PRP-003", "text": "4-in-1 ESC"}, {"item": "PWR-001", "text": "Flight pack"}],
           "camera": {"preset": "iso", "az": 30, "el": 40, "lens": 50, "fit": ["PRP-001-*", "PRP-003", "PWR-001", "AVN-001"]},
           "caption": {"title": "Wiring harness routing",
-                      "sub": "Phase leads run inside the arm tubes, printed hub conduits and a raceway under the tray, then a foam ditch and the bay cover (ghosted); servo leads in foam grooves"}})
+                      "sub": "Phase leads run inside the arm tubes, printed conduits at the hub (HRN-004) and a raceway under the tray, then a foam ditch and the bay cover (ghosted); servo leads in foam grooves"}})
 S["figures"] = F
 if __name__ == '__main__':
     json.dump(S, open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'showcase-a.json'), 'w'), indent=1)

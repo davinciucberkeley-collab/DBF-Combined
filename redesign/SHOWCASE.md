@@ -10,28 +10,28 @@ design, K09-L, follows below as the record (its README, STATUS and HANDOFF descr
 
 ## Concept A (current design, D-182)
 
-| | Value (2026-11-16) | Source |
+| | Value (2026-12-16) | Source |
 |---|---|---|
 | Wing, motors, pack | 0.95 m S5010 flying wing (D-278), two fins; 4 x SunnySky X2216 V3 880KV (D-227) with APC 9x4.5 MR / MRP props on 10 x 8 mm carbon arms through a machined 6061 hub (D-220); 4S 2,800 mAh | [qp/README.md](qp/README.md) |
-| Take-off mass, predicted | 1,456 g flat rule / 1,452 g itemised `EST` (target 1,460 g, weigh-in gate 1,470 g); basic 1,261.2 g, CG 20.5 mm aft of LE | [qp/A/MASS-GATE.md](qp/A/MASS-GATE.md), D-200 |
-| Cost | $1,779.47 of $2,000; +$100.05 margin if unverified prices run 30 % over (G7 PASS) | [qp/A/BOM-A.csv](qp/A/BOM-A.csv), [bom_a.py](qp/A/bom_a.py) |
-| 3-D gates | collision 0 at neutral, ±20° and ±21°; assembly 45 steps, 104/104 parts; exposed wire 0.87 strand-m | [qp/A/cad/out/ASSEMBLY.md](qp/A/cad/out/ASSEMBLY.md), [review/QP-5/HARNESS-ENCLOSED.md](review/QP-5/HARNESS-ENCLOSED.md) |
-| Build | 45 steps, 37.7 h hands-on `EST` (cures and print time not counted), written guide for the team | [qp/A/BUILD-GUIDE-A.md](qp/A/BUILD-GUIDE-A.md) |
+| Take-off mass, predicted | 1.979 kg `EST` (1.9788 kg, CL-A-MASS-PRED, D-286; mass is not a gate, D-273); CAD basic 1,714.24 g (no growth); flying CG 27.53 mm aft of LE (CL-A-CG-TRIM-AFT) | [qp/A/proofs/out/CHAIN.md](qp/A/proofs/out/CHAIN.md), [qp/A/params-A.json](qp/A/params-A.json) |
+| Cost | $1,982.94 of $2,000, margin $17.06; G7 (+30 % margin >= $100 AND total <= $1,800): FAIL (total 1,982.94, +30 % margin -56.91) (`bom_a.py`) | [qp/A/BOM-A.csv](qp/A/BOM-A.csv), [bom_a.py](qp/A/bom_a.py) |
+| 3-D gates | assembly 77 steps, 137 of 137 parts placed, 0 blocked; exposed wire 0.608 strand-m (collision figures: not re-read here, see the reports) | [qp/A/cad/out/ASSEMBLY.md](qp/A/cad/out/ASSEMBLY.md), [review/QP-5/HARNESS-ENCLOSED.md](review/QP-5/HARNESS-ENCLOSED.md) |
+| Build | 57.2 h hands-on `EST` (cures and print time not counted), written guide for the team (BUILD-GUIDE-A.md, last section) | [qp/A/BUILD-GUIDE-A.md](qp/A/BUILD-GUIDE-A.md) |
 
 ![Concept A in cruise attitude](showcase/concept-a/renders/hero-iso.webp)
 *Concept A in cruise attitude: a 0.95 m flying wing with two fins and a four-arm motor cage carrying four APC 9x4.5MR
 props. Rendered in Blender from the CAD model in [`qp/A/cad`](qp/A/cad) (real part geometry, no stand-ins).*
 
 **How it flies** ([MP4](showcase/concept-a/animation/a-how-it-flies.mp4), 20 s; the real blades spin and are drawn with a blur fan):
-vertical take-off on the fin tips, 90 degree pitch-over to cruise at 17 m/s, back-transition, landing. Phase timing is illustrative.
+vertical take-off on the fin tips, 90 degree pitch-over to cruise at 17 m/s (film as rendered; the adopted cruise is 18 m/s, D-255), back-transition, landing. Phase timing is illustrative.
 
 **How it is built** ([whole build, MP4](showcase/concept-a/animation/a-build.mp4), about 10 min): the 45 steps of
-[`a_assembly_plan.py`](qp/A/cad/a_assembly_plan.py) in 10 stages, each with a step card (instruction, tools, the check
+[`a_assembly_plan.py`](qp/A/cad/a_assembly_plan.py) in 10 stages (45 steps as rendered; the plan now has 77), each with a step card (instruction, tools, the check
 to make), callouts and a banner where a part is made rather than bought. It follows the written
 [BUILD-GUIDE-A.md](qp/A/BUILD-GUIDE-A.md) step for step. Each part moves along the direction and travel of the
-swept-path check ([`ASSEMBLY.md`](qp/A/cad/out/ASSEMBLY.md): 45 steps, 104 of 104 parts, 0 blocked). Approach
+swept-path check ([`ASSEMBLY.md`](qp/A/cad/out/ASSEMBLY.md): 45 steps, 104 of 104 parts, 0 blocked, as of the film render; now 77 steps, 137 of 137 parts, 0 blocked). Approach
 distances under 70 mm are drawn from 70 mm along the same direction (that extra length is not part of the check).
-One clip per stage:
+One clip per stage. Chapter titles are the film's own; current names are in `site/reel/reel.js:92`.
 
 1. [Wing core and spar](showcase/concept-a/animation/stage-01.mp4) ([still](showcase/concept-a/animation/stage-01.webp))
 2. [Cage unit: motor leads threaded, motors, props](showcase/concept-a/animation/stage-02.mp4) ([still](showcase/concept-a/animation/stage-02.webp))

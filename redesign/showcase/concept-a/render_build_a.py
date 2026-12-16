@@ -2412,7 +2412,7 @@ def stage_tools(si, rows):
     for r in rows:
         if r['stage'] != si:
             continue
-        for tl in re.split(r',\s*(?![^()]*\))', r['info']['tools']):      # AM-078 m-3: never split inside brackets
+        for tl in re.split(r',(?!\d{3}\b)\s*(?![^()]*\))', r['info']['tools']):      # AM-078 m-3: never split inside brackets; F27: nor inside a number such as 40,000
             tl = tl.strip()
             key = tl.lower().rstrip('s')
             if tl and key not in seen and tl.lower() != 'none' and not tl.lower().startswith('as '):

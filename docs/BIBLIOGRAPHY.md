@@ -1,8 +1,8 @@
 # Bibliography: external sources used for concept A
 
-Generated 2026-12-16 from commit `63f931e8` by `python -I tools/make_bibliography.py`. Do not edit by hand; regenerate.
+Generated 2026-12-16 from commit `091f16f9` by `python -I tools/make_bibliography.py`. Do not edit by hand; regenerate.
 
-**342 sources** in two views (by kind, by subsystem). 15 entries whose page could not be used are listed last. Titles and status come from the reviewed table `docs/audits/explorer-text-2026-12-02/bib_titles.json`.
+**343 sources** in two views (by kind, by subsystem). 15 entries whose page could not be used are listed last. Titles and status come from the reviewed table `docs/audits/explorer-text-2026-12-02/bib_titles.json`.
 
 | Kind (By kind view) | Sources |
 |---|---|
@@ -12,8 +12,8 @@ Generated 2026-12-16 from commit `63f931e8` by `python -I tools/make_bibliograph
 | Autopilot and ArduPilot docs | 29 |
 | Component data sheets and vendor specs | 30 |
 | Suppliers and prices | 158 |
-| Tools and services | 43 |
-| **Total** | **342** |
+| Tools and services | 44 |
+| **Total** | **343** |
 
 | Subsystem (By subsystem view) | Source rows |
 |---|---|
@@ -23,14 +23,14 @@ Generated 2026-12-16 from commit `63f931e8` by `python -I tools/make_bibliograph
 | landing gear | 18 |
 | flight control | 106 |
 | avionics | 98 |
-| power | 61 |
+| power | 62 |
 | mechanisms | 71 |
 | general | 36 |
 
 ## How the list was built
 
 - Scanned 732 git-tracked text files: `redesign/qp/A` (no `runs/`, `*_data/`, logs or CSV dumps; JSON only for claims and params), `redesign/params/CHANGE-LOG.md`, `docs/` (not `docs/archive`, not `MASTER_PROJECT_SPEC.md`), `redesign/site/*.py` and `app.html`. `archive/` and K09-L-only folders are not scanned.
-- Found 601 distinct raw http(s) URL strings. Merging http/https/www variants and trailing-slash variants, stripping trailing punctuation, fragments and tracking queries, and dropping links to our own repo, localhost, 127.0.0.1, claude.ai and placeholders (433 occurrences dropped) leaves the URL entries. Formal citations without a URL are added as their own entries: NACA reports and TNs, AIAA papers, MIL standards, ASTM, ISO, FAA, 14 CFR, and the author names Ribner, Leng et al., Raymer, Drela and Selig.
+- Found 602 distinct raw http(s) URL strings. Merging http/https/www variants and trailing-slash variants, stripping trailing punctuation, fragments and tracking queries, and dropping links to our own repo, localhost, 127.0.0.1, claude.ai and placeholders (433 occurrences dropped) leaves the URL entries. Formal citations without a URL are added as their own entries: NACA reports and TNs, AIAA papers, MIL standards, ASTM, ISO, FAA, 14 CFR, and the author names Ribner, Leng et al., Raymer, Drela and Selig.
 - Title: the reviewed title in `docs/audits/explorer-text-2026-12-02/bib_titles.json` (read from the page, or from the vendor / supplier name). Repo wording is not used as a title. Any status note inside a reviewed title (not usable, unconfirmed, read date, repo remarks) moves to the Status column.
 - Status: the read date (2026-12-01 or 2026-12-02 for the reviewed entries) and any qualifier (citation only, number unconfirmed, ...). Entries whose page could not be used are listed in the last section, with the reason.
 - Subsystem: each citing line is matched to the subsystem words it contains (propulsion, wing / aero, structures, landing gear, flight control, avionics, power, mechanisms); if none match, the citing file's subsystem applies, and otherwise `general`. A source is listed under every subsystem that cites it; `general` is dropped when a source has a specific subsystem. Papers and standards are listed first within each subsystem.
@@ -367,7 +367,7 @@ Generated 2026-12-16 from commit `63f931e8` by `python -I tools/make_bibliograph
 | [Zoro: zoro select flat stock al 6061 1 x 4 in 1 ft 61f1x4 12](https://zoro.com/zoro-select-flat-stock-al-6061-1-x-4-in-1-ft-61f1x4-12/i/G0792933) | unreviewed: title from the URL path, page not opened | `redesign/qp/A/mechanism/out/T086_report.md` |
 | [Zoro: zoro select foam sheet water resistant closed cell 12 in w 12 in l 12 in thick black zusa](https://zoro.com/zoro-select-foam-sheet-water-resistant-closed-cell-12-in-w-12-in-l-12-in-thick-black-zusa-eva-4/i/G7273578) | unreviewed: title from the URL path, page not opened | `redesign/qp/A/TEST-PLAN-O4B.md` |
 
-### Tools and services (43)
+### Tools and services (44)
 
 | Title | Status | Used in |
 |---|---|---|
@@ -401,6 +401,7 @@ Generated 2026-12-16 from commit `63f931e8` by `python -I tools/make_bibliograph
 | [davinciucberkeley-collab.github.io: DBF Combined](https://davinciucberkeley-collab.github.io/DBF-Combined/redesign/site/reel) | unreviewed: title from the URL path, page not opened | `docs/task-ledger.md` |
 | [docs.davinci-app.com product page, cited in davinci-native-rebuild.md](https://docs.davinci-app.com/pages/modeling/objects/geometry.md) | unreviewed: page not opened; title from the site and the citing file) | `docs/integration/davinci-native-rebuild.md` |
 | [docs.davinci-app.com: release notes](https://docs.davinci-app.com/pages/release-notes/v5.0.0.md) | unreviewed: title from the URL path, page not opened | `docs/integration/davinci-native-rebuild.md` |
+| [GitHub: awesome design md](https://github.com/voltagent/awesome-design-md) | unreviewed: title from the URL path, page not opened | `docs/spec-amendments.md` |
 | [Google Fonts CSS: IBM Plex Mono, IBM Plex Sans and Newsreader web fonts (css2 request used by the Explorer page)](https://fonts.googleapis.com/css2?family=IBM+Plex+Mono%3Awght%40400%3B500&family=IBM+Plex+Sans%3Awght%40400%3B500%3B600&family=Newsreader%3Aopsz%2Cwght%406..72%2C400%3B6..72%2C500%3B6..72%2C600&display=swap) | read 2026-12-02 | `redesign/site/app.html` |
 | [Google Fonts CSS: IBM Plex Sans and IBM Plex Mono web fonts (css2 request)](https://fonts.googleapis.com/css2?family=IBM+Plex+Sans%3Awght%40400%3B500%3B600&family=IBM+Plex+Mono%3Awght%40400%3B500&display=swap) | read 2026-12-02 | `docs/status/weekly-2026-11-23.html` |
 | [raw.githubusercontent.com product page, cited in T133_review.md](https://raw.githubusercontent.com/ArduPilot/ardupilot/master/ArduPlane/Parameters.cpp) | unreviewed: page not opened; title from the site and the citing file) | `redesign/qp/A/mechanism/out/T133_review.md` |
@@ -886,7 +887,7 @@ Generated 2026-12-16 from commit `63f931e8` by `python -I tools/make_bibliograph
 | [raw.githubusercontent.com product page, cited in T133_review2.md](https://raw.githubusercontent.com/ArduPilot/ardupilot/master/libraries/Filter/NotchFilter.cpp) | Tools and services | unreviewed: page not opened; title from the site and the citing file) | `redesign/qp/A/mechanism/out/T133_screen.md` |
 | [raw.githubusercontent.com product page, cited in T135_report.md](https://raw.githubusercontent.com/ArduPilot/ardupilot/master/ArduPlane/quadplane.cpp) | Tools and services | unreviewed: page not opened; title from the site and the citing file) | `redesign/qp/A/mechanism/out/T135_report.md` |
 
-### Power (61)
+### Power (62)
 
 | Title | Kind | Status | Used in |
 |---|---|---|---|
@@ -951,6 +952,7 @@ Generated 2026-12-16 from commit `63f931e8` by `python -I tools/make_bibliograph
 | [Davinci documentation: Invoke one of the agent's tools directly (API reference)](https://docs.davinci-app.com/api-reference/tools/invoke-one-of-the-agents-tools-directly.md) | Tools and services | read 2026-12-02 | `docs/integration/davinci-research.md` |
 | [Davinci documentation: Relationships](https://docs.davinci-app.com/pages/modeling/common/relationships.md) | Tools and services | read 2026-12-02 | `docs/integration/davinci-mapping.md` |
 | [Davinci documentation: Usage And Costs](https://docs.davinci-app.com/pages/admin/usage-and-billing.md) | Tools and services | read 2026-12-02 | `docs/integration/davinci-research.md` |
+| [GitHub: awesome design md](https://github.com/voltagent/awesome-design-md) | Tools and services | unreviewed: title from the URL path, page not opened | `docs/spec-amendments.md` |
 
 ### Mechanisms (71)
 

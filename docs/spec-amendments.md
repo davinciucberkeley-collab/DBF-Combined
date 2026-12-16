@@ -3119,3 +3119,99 @@ Verbatim (Dillon):
 > Okay I need to go for a while, what is your plan while I am away?
 
 Reading: a question; answer with the plan. No new authorization: nothing is pushed, ordered or re-rendered while he is away.
+
+## AM-293 — 2026-12-16 — Hangar consolidated branch stays local
+
+Verbatim (Dillon, answering "Push the consolidated branch and open one pull request for Tristan?"):
+
+> Not yet
+
+Reading: the consolidated hangar branch stays local.
+
+## AM-294 — 2026-12-16 — Own UI branch question
+
+Verbatim (Dillon):
+
+> Is there a way that I can try to make the UI better in my own branch that Tristan can review later and merge on his own?
+
+Reading: a question; answered: a new hangar branch, base to be chosen.
+
+## AM-295 — 2026-12-16 — UI branch base
+
+Verbatim (Dillon):
+
+> Start from the consolidated branch
+
+Reading: the UI branch (std/dillon-ui) starts from std/dillon-consolidated.
+
+## AM-296 — 2026-12-16 — Explorer into the hangar
+
+Verbatim (Dillon):
+
+> Okay, while I am away, try to implement all of the things from my explorer into the hangar, maybe use a separate tab that takes you to all of the different things, or incorporate them directly, make the concept A the default in the hangar. Try to have an option to view the film from the hangar, make a landing page in the hangar that is easy to navigate from and looks professional (look at some of the recent skills I added when doing that), overall just run multiple audits, compare it to other professional looking websites, try to limit text and have more diagrams to show. Make everything look realistic. Have easy ways to switch between to open CAE, the build film, etc, as more get added. Have a few different mockups ready for me to choose from as well. To start, can you make sure that you have access to the skills I recently added?
+
+Reading: program for the hangar UI branch; plan in docs/superpowers/specs/2026-12-16-hangar-explorer-design.md. Skills checked: web-design-guidelines and impeccable both load.
+
+## AM-297 — 2026-12-16 — Design reference collection
+
+Verbatim (Dillon):
+
+> https://github.com/voltagent/awesome-design-md use this for reference for designs as well
+
+Reading: use that DESIGN.md collection as a design reference.
+
+## AM-298 — 2026-12-16 — Use superpowers
+
+Verbatim (Dillon):
+
+> Also, make sure you are using superpowers
+
+Reading: superpowers skills are used for this work (brainstorming, then writing-plans).
+
+## AM-299 — 2026-12-16 — Plan first
+
+Verbatim (Dillon):
+
+> Make a plan first
+
+Reading: write the plan before building.
+
+## AM-300 — 2026-12-16 — Quick mockups for a direction
+
+Verbatim (Dillon):
+
+> Is there any way you can briefly give me a few mockups so that I can give you an initial direction before I leave for a while?
+
+Reading: three rough layout sketches shown (A hangar floor, B mission brief, C film first).
+
+## AM-301 — 2026-12-16 — Direction A
+
+Verbatim (Dillon):
+
+> Lets go with A
+
+Reading: direction A, hangar floor: the live 3-D aircraft is the page, tool rail at the side.
+
+## AM-302 — 2026-12-16 — Go-ahead answers
+
+Verbatim (Dillon):
+
+> Is there anything else you need from me before you go ahead with everything that we went over?
+
+Reading: three questions asked in a dialog; Dillon's answers, as selected: mockup pick = "Pick it yourself, keep going (Recommended)"; build film = "Re-render first" (this is his go for the film re-render with the queued fixes); UI pass 1 = "Keep it (Recommended)". Nothing is pushed.
+
+## AM-303 — 2026-12-16 — Unattended hours
+
+Verbatim (Dillon):
+
+> Are you good to go for multiple hours without prompting me?
+
+Reading: a question; answered yes, with what stays held for him (pushes, purchases, sim rounds).
+
+## AM-304 — 2026-12-16 — Away about 8 hours
+
+Verbatim (Dillon):
+
+> Perfect, I will be gone for around 8 hours so try to do as much as you can on your own
+
+Reading: work the hangar interface program through its stages without check-ins; local commits only, nothing pushed to either repository.
