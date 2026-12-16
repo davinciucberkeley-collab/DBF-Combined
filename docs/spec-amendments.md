@@ -3255,3 +3255,11 @@ Verbatim (Dillon):
 > Improve the wording in the reel, it still seems very ai generated, look into common ai tells in writing and presentations, come back to me with what you find, come up with a plan, and update the team reel accoridngly
 
 Reading: research common signs of machine-written text in writing and slides, audit the team reel's wording against them, report findings and a plan, and rewrite the reel text on the local hangar branch. Push needs his go.
+
+## AM-310 — 2026-12-16 — Push the reworded reel
+
+Verbatim (Dillon):
+
+> Yes, push it
+
+Reading: answer to "Should I push the reworded reel to pull request 23". His go to push hangar commit 15ea04e on `std/dillon-ui`.
