@@ -3215,3 +3215,11 @@ Verbatim (Dillon):
 > Perfect, I will be gone for around 8 hours so try to do as much as you can on your own
 
 Reading: work the hangar interface program through its stages without check-ins; local commits only, nothing pushed to either repository.
+
+## AM-305 — 2026-12-16 — Push the hangar UI branch
+
+Verbatim (Dillon):
+
+> Yes, push it
+
+Reading: answer to "Should I push the hangar UI branch and open a pull request for Tristan". His go to push `std/dillon-ui` to the hangar repository and open a pull request; Tristan merges. Does not cover DBF-Combined `redesign/v1`, which Dillon pushes.
