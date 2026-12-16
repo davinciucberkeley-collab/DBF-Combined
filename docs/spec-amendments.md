@@ -3319,3 +3319,11 @@ Verbatim (Dillon):
 > Build D
 
 Reading: build mockup D (slide with a light stretch, 0.32 s, no bounce) on the viewer's mode tabs. Local on the hangar branch; a push needs his go.
+
+## AM-318 — 2026-12-16 — Push the sliding pill
+
+Verbatim (Dillon):
+
+> Yes, push it
+
+Reading: answer to "Should I push the sliding pill to pull request 23". His go to push hangar commits e051dbb and 16e1d35 on `std/dillon-ui`.
