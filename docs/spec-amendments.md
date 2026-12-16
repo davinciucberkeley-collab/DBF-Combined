@@ -3079,3 +3079,11 @@ Verbatim (Dillon):
 > Yes remove the footer, and re-render the still pictures
 
 Reading: remove "draft 2026-12-09" from the reel footer in this repo; re-render the still pictures (not the film) on the current model. The session stopped during this work on 2026-12-11 and resumed on 2026-12-16.
+
+## AM-288 — 2026-12-16 — Mark the film up to date again
+
+Verbatim (Dillon, answering "Mark the build film as up to date again without re-rendering?"):
+
+> Yes, mark it
+
+Reading: run `refresh.py --accept film` without a render. Cause of the flag: publish_assets.py re-stamped the film files when the still pictures were published; git shows their content unchanged.
