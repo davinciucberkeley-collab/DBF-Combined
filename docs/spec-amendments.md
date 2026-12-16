@@ -3343,3 +3343,11 @@ Verbatim (Dillon), with a screenshot of the pill mid-slide (the label it is leav
 > The text kind of glitches when it is stretched over, fix that
 
 Reading: while the pill moves, each label must stay readable and change colour exactly where the pill covers it; the pill's ends stay round.
+
+## AM-321 — 2026-12-16 — Push the pill fix
+
+Verbatim (Dillon):
+
+> Yes, push it
+
+Reading: answer to "Should I push the pill fix to pull request 23". His go to push hangar commit 7859166 on `std/dillon-ui`.
