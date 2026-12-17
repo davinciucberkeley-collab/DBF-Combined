@@ -3857,3 +3857,11 @@ Verbatim (Dillon):
 > Have a way to view the updated screen in github as well as link to the reel that I can share with the team
 
 Reading: he wants a web address, on GitHub, where the team can open the updated hangar (the std/dillon-ui branch, not yet merged) and the team reel, without running anything locally. Find how the hangar site is published and what can show the branch without writing hangar main; report the options if one needs his go.
+
+## AM-385 — 2026-12-17 — A preview link for the team, without changing main
+
+Verbatim (Dillon):
+
+> Make a way to view them through a link so that I can send them to the team and have them visible without changing main
+
+Reading: go-ahead for the preview site offered under AM-384: a separate public repository under the team account holding a built copy of hangar branch std/dillon-ui, published with GitHub Pages, so the updated hangar and the reel open from a link. Hangar main is not touched. This is a copy for viewing only; the pull request stays the way the work reaches main.
