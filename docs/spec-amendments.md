@@ -3881,3 +3881,11 @@ Verbatim (Dillon):
 > Yes, push it
 
 Reading: push hangar branch std/dillon-ui (missing data files, picker test, relabelled figures) to origin for pull request 23. This push only.
+
+## AM-388 — 2026-12-17 — Preview links in the README
+
+Verbatim (Dillon):
+
+> Make the links available in the readme
+
+Reading: add the two preview links (hangar, team reel) to the DBF-Combined README, the project's front door. The preview repository's own README already carries them. The hangar repository's root README is Tristan's and is left alone. Local; Dillon pushes DBF-Combined.
