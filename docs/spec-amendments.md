@@ -3721,3 +3721,11 @@ Verbatim (Dillon):
 > give me animations for each
 
 Reading: show each of the five exploded-view options (T-253) moving, not as a still picture. Mockups only; nothing built into the live page.
+
+## AM-368 — 2026-12-17 — Bigger aircraft on the home page
+
+Verbatim (Dillon):
+
+> Make the quadcopter model bigger in this page
+
+Reading: no picture came with the message; taken as the built hangar home page, where the 3-D aircraft is drawn smaller than in the mockup. Enlarge it there. Local only.
