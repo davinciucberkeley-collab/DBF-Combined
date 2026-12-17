@@ -3447,3 +3447,11 @@ Verbatim (Dillon):
 > Redo it more, it still doesn't flow right
 
 Reading: the four options are not accepted; write new closing-slide wording that reads more smoothly, as options; change nothing until he picks one.
+
+## AM-334 — 2026-12-16 — Closing slide: "agent designed, student built..."
+
+Verbatim (Dillon):
+
+> do agent designed, student built... and then something
+
+Reading: the closing heading starts "Agent designed, student built" and needs a third part; offer endings for him to pick. Change nothing until he picks.
