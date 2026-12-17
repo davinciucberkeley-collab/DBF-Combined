@@ -3753,3 +3753,11 @@ Verbatim (Dillon):
 > give me the new link
 
 Reading: a question; answer with the links (local preview, pull request, public page). No work.
+
+## AM-372 — 2026-12-17 — Reel: no square marker before the slide labels
+
+Verbatim (Dillon), with a picture of the label "How we chose it" and the small square before it:
+
+> For the reel, don't have these little bullet points in the top left
+
+Reading: remove the small square drawn before each slide's top-left label in the team reel. The label text stays. Local; no push without his go.
