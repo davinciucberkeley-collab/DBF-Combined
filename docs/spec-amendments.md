@@ -3777,3 +3777,11 @@ Verbatim (Dillon):
 > For the explode animation, don't have the design scale down as much, have it keep roughly the same scale
 
 Reading: on the home page slider the camera backs off too far as the parts move apart, so the aircraft shrinks. Keep the aircraft at about its assembled size while exploding. Local; no push without his go.
+
+## AM-375 — 2026-12-17 — Proof chain in the hangar: chains and map
+
+Verbatim (Dillon), sent while AM-374 was in work, with a picture of the hangar Proof chain page showing only the plain-English list:
+
+> For the proof chain section, is there a way that I can actually view the chains and the map like I could in the explorer?
+
+Reading: in the hangar copy of the proof chain he cannot reach the chain views and the map that the Explorer has. Find out why and make them reachable there. Local; no push without his go.
