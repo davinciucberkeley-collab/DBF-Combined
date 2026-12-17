@@ -3471,3 +3471,11 @@ Verbatim (Dillon):
 > Yes, push it
 
 Reading: answer to "Should I push the closing slide wording to pull request 23". His go to push hangar commit 6036973 on `std/dillon-ui`.
+
+## AM-337 — 2026-12-16 — Flash of the empty home page
+
+Verbatim (Dillon), with a screenshot of localhost:8770/home.html showing only "Hangar", a "Design" chip, the theme button and an empty pill:
+
+> When I go back from a page, this page shows for a brief second before going back to the page I wanted to go to, giving the user a brief flash which I want to fix
+
+Reading: the home page shows its unfilled placeholder (title "Hangar", chip "Design", empty row) for a moment before the design loads; that flash should not be seen.
