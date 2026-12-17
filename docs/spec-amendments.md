@@ -3463,3 +3463,11 @@ Verbatim (Dillon):
 > Yes, go with 1
 
 Reading: the closing heading becomes "Agent designed, student built, flying by April 2027", with the one-sentence credits line shown under the options ("built", "built", "wrote", "led"). Local on the hangar branch; a push needs his go.
+
+## AM-336 — 2026-12-16 — Push the closing slide wording
+
+Verbatim (Dillon):
+
+> Yes, push it
+
+Reading: answer to "Should I push the closing slide wording to pull request 23". His go to push hangar commit 6036973 on `std/dillon-ui`.
