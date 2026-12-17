@@ -3567,3 +3567,27 @@ Verbatim (Dillon):
 > Yes, push it
 
 Reading: answer to "Does switching to the subsections feel quick enough now". Push the local commits on std/dillon-ui (hangar pull request 23). Not main.
+
+## AM-349 — 2026-12-17 — Closing slide: big text only
+
+Verbatim (Dillon), with a screenshot of the reel's closing slide (heading, credits sentence, "DBF VTOL team" line, line drawing at the right edge):
+
+> Get rid of everything but the big text on this slide
+
+Reading: on the reel's closing slide keep only the heading "Agent designed, student built, flying by April 2027"; remove the credits sentence, the "DBF VTOL team" line and the line drawing. Do not push without his go.
+
+## AM-350 — 2026-12-17 — Closing slide: "Design Build Fly" at the bottom
+
+Verbatim (Dillon), sent while AM-349 was in work:
+
+> Maybe just say design build fly at the bottom
+
+Reading: on the closing slide, under the heading, the only other words are "Design Build Fly" (in place of the credits sentence and the "DBF VTOL team" line).
+
+## AM-351 — 2026-12-17 — "Design Build Fly" goes in the subtext
+
+Verbatim (Dillon):
+
+> In the subtext I mean, instead of what you have now
+
+Reading: clarifies AM-350. The line under the heading (where the credits sentence is) reads "Design Build Fly"; the credits sentence and the "DBF VTOL team" line go.
