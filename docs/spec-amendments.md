@@ -3833,3 +3833,11 @@ Verbatim (Dillon):
 > Make the returning animation smoother
 
 Reading: the return to the starting view after 5 s idle (AM-379) starts and stops too abruptly. Ease it in and out, and let the slow turn pick up gently. Local; no push without his go.
+
+## AM-382 — 2026-12-17 — Remove the plus mark in the corner
+
+Verbatim (Dillon), sent while AM-381 was in work, with a picture of the home page top-left corner:
+
+> Also, the plus in the top left I don't like, it is misleading
+
+Reading: the small plus in the corner reads as a button. Remove the corner marks (all four are the same mark, so all four go) from the home page and the sub-pages. Local; no push without his go.
