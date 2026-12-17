@@ -82,7 +82,7 @@ html.in-hangar .shell { grid-template-columns: minmax(0, 1fr); max-width: 1500px
 @media (max-width: 600px) { .xp-bar { padding: 12px 14px; } .xp-here { display: none; } }
 /* page changes inside the hangar cross-fade, as on the other hangar pages */
 @view-transition { navigation: auto; }
-::view-transition-old(root), ::view-transition-new(root) { animation-duration: .2s; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .12s; }
 @media (prefers-reduced-motion: reduce) { ::view-transition-old(root), ::view-transition-new(root) { animation: none; } }
 '''
 
@@ -117,6 +117,9 @@ def main():
     # stylesheets hold the first frame back until they are in (left in the body they let a white, unstyled frame through)
     cut = s.index('<svg width="0"'); top, s = s[:cut], s[cut:]
     assert '<link rel="stylesheet" href="xp.css">' in top and 'importmap' in top
+    # the Google Fonts stylesheet (mono and serif faces; they swap in when ready) must not hold the first frame: it cost about 0.2 s on each visit
+    m = re.search(r'<link rel="stylesheet" href="https://fonts\.googleapis\.com/[^"]+">', top); assert m
+    top = top.replace(m.group(0), m.group(0).replace('rel="stylesheet"', 'rel="stylesheet" media="print" onload="this.media=\'all\'"'))
     doc = ('<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<link rel="icon" href="data:,">\n'
            + top.strip('\n') + '\n</head>\n<body>\n' + s.lstrip('\n') + '\n</body>\n</html>\n')
     # 4. write: the page, then the Explorer's own files and the pictures the kept sections show
