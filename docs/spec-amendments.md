@@ -3689,3 +3689,27 @@ Verbatim (Dillon):
 > I like 5, but change the font/design of the menus, I want them to be bars but experiment a bit with that, give me 5 more options
 
 Reading: take 5 (Contents) of T-250 is the chosen layout. Replace the italic serif tool list with bar-style menus in a different typeface; show five different bar designs. Mockups only, untracked, not pushed.
+
+## AM-364 — 2026-12-17 — Build E
+
+Verbatim (Dillon):
+
+> Go with E
+
+Reading: build the chosen design into the hangar home page: the Contents layout (dark, black and white, magenta accent, heading with the design name and its type in italic serif, figures row) with menu E (rounded capsule bars). Local commits on std/dillon-ui; do not push without his go.
+
+## AM-365 — 2026-12-17 — Build it in, and match all the subsections
+
+Verbatim (Dillon), sent while AM-364 was in work:
+
+> And now build it into the hangar and update all of the subsections to match as well
+
+Reading: besides the home page, bring every hangar sub-page (limits, films, pictures, the 3-D viewer, and the copied simulations / proof chain / decision story) to the same look: dark, black and white, magenta accent, the same typefaces and capsule controls. Same data. Local commits; no push without his go.
+
+## AM-366 — 2026-12-17 — Exploded view from the home screen, five mockups
+
+Verbatim (Dillon), sent while AM-364 / AM-365 were in work:
+
+> Also, have a way to do an exploded view from the home screen, mock up a few ways and give me 5 to choose from
+
+Reading: the home page should offer an exploded view of the aircraft. Mock up five different ways to do it and let him choose; do not build one until he picks.
