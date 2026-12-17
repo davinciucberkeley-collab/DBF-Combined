@@ -3817,3 +3817,11 @@ Verbatim (Dillon), sent while AM-378 was in work:
 > Also, how it initially rotates, if the model it is left idle for say 5 seconds, have it slowly return to its original position and begin the rotation again
 
 Reading: on the home page the aircraft turns by itself until someone drags it, then stays where it was left. Change: once it has been left alone for 5 seconds, ease the view back to the starting angle and start the slow turn again. Local; no push without his go.
+
+## AM-380 — 2026-12-17 — Push the three hangar changes
+
+Verbatim (Dillon):
+
+> Yes, push it
+
+Reading: push hangar branch std/dillon-ui (wider exploded view, OpenCAE page and menu bar, idle return of the home model) to origin for pull request 23. This push only.
