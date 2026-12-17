@@ -3713,3 +3713,11 @@ Verbatim (Dillon), sent while AM-364 / AM-365 were in work:
 > Also, have a way to do an exploded view from the home screen, mock up a few ways and give me 5 to choose from
 
 Reading: the home page should offer an exploded view of the aircraft. Mock up five different ways to do it and let him choose; do not build one until he picks.
+
+## AM-367 — 2026-12-17 — Animations for each exploded-view option
+
+Verbatim (Dillon):
+
+> give me animations for each
+
+Reading: show each of the five exploded-view options (T-253) moving, not as a still picture. Mockups only; nothing built into the live page.
