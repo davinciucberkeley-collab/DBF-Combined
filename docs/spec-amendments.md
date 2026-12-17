@@ -3375,3 +3375,11 @@ Verbatim (Dillon), sent while the film card fix was being checked:
 > what is concept A vs concept A reborn?
 
 Reading: a question about the two hangar designs both shown as "Concept A" in the design list; answer from the hangar repository, no change asked.
+
+## AM-325 — 2026-12-16 — Push the film card fix
+
+Verbatim (Dillon):
+
+> Yes, push it
+
+Reading: answer to "Should I push the film card fix to pull request 23". His go to push hangar commit 76d4d9c on `std/dillon-ui`.
