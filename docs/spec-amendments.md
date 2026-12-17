@@ -3663,3 +3663,13 @@ Verbatim (Dillon):
 > I like D the best, try to make it look more creative and like an actual professional graphic designer made it though
 
 Reading: D (dark, headline with the reel's question, figures strip, magenta accent) is the chosen direction. Rework it so it reads as designed rather than templated; show mockups before building. Mockups only, untracked, not pushed.
+
+## AM-361 — 2026-12-17 — Five more, in the vein of D1
+
+Verbatim (Dillon), two messages:
+
+> Give me 5 different ones
+
+> I likes the 1st one of the 2 you just showed better though
+
+Reading: D1 (flight path) is preferred over D2. Produce five different mockups that keep D1's language (dark, black and white, magenta accent, sans headline with italic serif ending) but differ in composition and idea. Mockups only, untracked, not pushed.
