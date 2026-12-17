@@ -3351,3 +3351,27 @@ Verbatim (Dillon):
 > Yes, push it
 
 Reading: answer to "Should I push the pill fix to pull request 23". His go to push hangar commit 7859166 on `std/dillon-ui`.
+
+## AM-322 — 2026-12-16 — Pull up the hangar
+
+Verbatim (Dillon):
+
+> pull up the hangar for me to look through
+
+Reading: the hangar home page opened in the browser pane from the local hangar branch.
+
+## AM-323 — 2026-12-16 — Build film card clashes with the colour scheme
+
+Verbatim (Dillon), with a screenshot of the home page's "Closest to the limit" row (five dark cards, then the build film card: a bright white picture with orange arrows and a white label):
+
+> The build film selector here kinda messes up the color scheme, find a way to fix that
+
+Reading: the build film card on the home page should sit in the same palette as the cards beside it, in dark and light.
+
+## AM-324 — 2026-12-16 — Concept A vs Concept A reborn
+
+Verbatim (Dillon), sent while the film card fix was being checked:
+
+> what is concept A vs concept A reborn?
+
+Reading: a question about the two hangar designs both shown as "Concept A" in the design list; answer from the hangar repository, no change asked.
