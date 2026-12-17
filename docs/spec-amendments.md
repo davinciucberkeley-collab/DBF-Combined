@@ -3729,3 +3729,11 @@ Verbatim (Dillon):
 > Make the quadcopter model bigger in this page
 
 Reading: no picture came with the message; taken as the built hangar home page, where the 3-D aircraft is drawn smaller than in the mockup. Enlarge it there. Local only.
+
+## AM-369 — 2026-12-17 — Exploded view: the slider, worded "Exploded"
+
+Verbatim (Dillon):
+
+> I like the slider but make it say exploded instead of taken apart
+
+Reading: build option A (slider) of T-253 / T-254 into the hangar home page; its right-hand label reads "Exploded". Local commits; no push without his go.
