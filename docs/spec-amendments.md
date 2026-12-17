@@ -3849,3 +3849,11 @@ Verbatim (Dillon):
 > Yes, push it
 
 Reading: push hangar branch std/dillon-ui (eased return of the home model, corner plus marks removed) to origin for pull request 23. This push only.
+
+## AM-384 — 2026-12-17 — A GitHub view of the updated hangar and a reel link to share
+
+Verbatim (Dillon):
+
+> Have a way to view the updated screen in github as well as link to the reel that I can share with the team
+
+Reading: he wants a web address, on GitHub, where the team can open the updated hangar (the std/dillon-ui branch, not yet merged) and the team reel, without running anything locally. Find how the hangar site is published and what can show the branch without writing hangar main; report the options if one needs his go.
