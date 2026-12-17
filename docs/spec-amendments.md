@@ -3769,3 +3769,11 @@ Verbatim (Dillon):
 > Yes, push it
 
 Reading: push hangar branch std/dillon-ui (reel labels without the square marker, b1650e5) to origin for pull request 23. This push only.
+
+## AM-374 — 2026-12-17 — Exploded view: keep roughly the same scale
+
+Verbatim (Dillon):
+
+> For the explode animation, don't have the design scale down as much, have it keep roughly the same scale
+
+Reading: on the home page slider the camera backs off too far as the parts move apart, so the aircraft shrinks. Keep the aircraft at about its assembled size while exploding. Local; no push without his go.
