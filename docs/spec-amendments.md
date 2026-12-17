@@ -3681,3 +3681,11 @@ Verbatim (Dillon):
 > No need for that slogan though, that is the first slide of our reel but this is the landing page for the hangar
 
 Reading: the home page headline must not be the reel's question ("Can an AI design an aircraft that actually flies?"). The landing page is headed by the design itself. Redraw the five mockups with the design name as the heading. Mockups only, untracked, not pushed.
+
+## AM-363 — 2026-12-17 — Contents layout chosen; menu as bars, five options
+
+Verbatim (Dillon):
+
+> I like 5, but change the font/design of the menus, I want them to be bars but experiment a bit with that, give me 5 more options
+
+Reading: take 5 (Contents) of T-250 is the chosen layout. Replace the italic serif tool list with bar-style menus in a different typeface; show five different bar designs. Mockups only, untracked, not pushed.
