@@ -1,0 +1,16 @@
+// AVN-011 FC carrier (0.5 mm CF), electrical.py:1315-1322: 5 cap plates _car_pieces() (electrical.py:667; central 37 x 37 + 4 arm caps), thickness CAR_T 0.5 (electrical.py:640); 4 webs car_webs() (electrical.py:683) CAR_HW 6.0 deep under the caps (electrical.py:638); 4 M2 clearance holes d 2.2 at FC_HOLES (electrical.py:630).
+// Own origin z=0 at the cap underside (SB_ZC 22.5872); front_plane sketch (x,y) = repo (x,y); forward = repo +z (caps), reverse = repo -z (webs). native (X,Y,Z) = (repo x, -(repo z - SB_ZC), repo y).
+sketch p0(front_plane) { const a = polygon([[28.5000,-93.5000],[65.5000,-93.5000],[65.5000,-56.5000],[28.5000,-56.5000]]); }
+const c0 = new Extrude(p0, 0.5000, { operation: "new", direction: "forward" });
+sketch p1(front_plane) { const a = polygon([[44.2721,-95.7017],[34.4988,-117.4421],[23.5538,-112.5218],[33.3271,-90.7814]]); }
+const c1 = new Extrude(p1, 0.5000, { operation: "add", direction: "forward", target: c0 });
+sketch p2(front_plane) { const a = polygon([[33.3271,-59.2186],[23.5538,-37.4782],[34.4988,-32.5579],[44.2721,-54.2983]]); }
+const c2 = new Extrude(p2, 0.5000, { operation: "add", direction: "forward", target: c1 });
+sketch p3(front_plane) { const a = polygon([[67.0595,-80.7981],[109.9472,-108.4595],[103.4430,-118.5439],[60.5553,-90.8825]]); }
+const c3 = new Extrude(p3, 0.5000, { operation: "add", direction: "forward", target: c2 });
+sketch p4(front_plane) { const a = polygon([[60.5553,-59.1175],[103.4430,-31.4561],[109.9472,-41.5405],[67.0595,-69.2019]]); }
+const c4 = new Extrude(p4, 0.5000, { operation: "add", direction: "forward", target: c3 });
+sketch wb(front_plane) { const w0 = polygon([[38.9114,-93.6025],[32.1245,-108.6999],[31.6684,-108.4949],[38.4554,-93.3975]]); const w1 = polygon([[38.4554,-56.6025],[31.6684,-41.5051],[32.1245,-41.3001],[38.9114,-56.3975]]); const w2 = polygon([[65.6355,-86.7219],[100.9480,-109.4975],[100.6770,-109.9177],[65.3645,-87.1421]]); const w3 = polygon([[65.3645,-62.8579],[100.6770,-40.0823],[100.9480,-40.5025],[65.6355,-63.2781]]); }
+const webs = new Extrude(wb, 6.0000, { operation: "add", direction: "reverse", target: c4 });
+sketch hh(front_plane) { const h0 = circle(34.5000, -87.5000, 1.1); const h1 = circle(34.5000, -62.5000, 1.1); const h2 = circle(59.5000, -87.5000, 1.1); const h3 = circle(59.5000, -62.5000, 1.1); }
+const holes = new Extrude(hh, 0.5000, { operation: "cut", direction: "forward", target: webs });

@@ -1,0 +1,7 @@
+rows in band: 32
+vib_fc band (p3 + D30b rows) [11.39, 20.06, 12.11, 21.04, 13.21, 25.26]
+worst (25.26, 'C1d D30 | fly', 'geo zeta0.07 D30 s1.1', 'nominal/al6061/pad stiff (70A, E 5.52, zm 108), tray 24', 'hi', 6025.0)
+D30b new rows worst (25.01, 'geo zeta0.07 D30b s1.1', 'C1d D30b+ | fly')
+no-HNTCH band gm_nominal [3.13, 2.72, 2.3, 2.6, 2.3, 2.06, 2.33, 2.09, 2.13] min (2.062, 'rll', 'C1d D30 | fly', 'geo zeta0.14 D30 s0.9')
+no-HNTCH band gm_shifted [7.29, 8.38, 4.52, 4.06, 2.89, 2.19, 2.16, 2.33, 2.33] min (2.16, 'yaw', 'C1d D30 | fwd', 'geo zeta0.035 D30 s0.9')
+no-HNTCH band gm_shifted_up [2.6, 2.56, 2.81, 2.52, 2.41, 2.37, 2.13, 2.37, 2.44] min (2.127, 'yaw', 'C1d D30 | fly', 'geo zeta0.035 D30 s0.9')

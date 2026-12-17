@@ -1,0 +1,4 @@
+// WNG-009-L hinge damper stator (PETG): housing tube R 6.35/5.55 y H0..H1 (axial 0..18.3; wing.py:633,636,1207), end disc R 6.35 the last 0.8 mm (wing.py:1208), pin tube R 4.45/3.2 from H1-0.8 back 16.5 mm (wing.py:1209), all coaxial; one revolve profile. Axial 0 = housing start (DMP_H0).
+// Revolve about native z (sketch x = radius, sketch y = axial). Own origin: axial 0 at the first axial end listed in the profile.
+sketch s(front_plane) { const p = polygon([[3.2000,1.0000],[4.4500,1.0000],[4.4500,17.5000],[5.5500,17.5000],[5.5500,0.0000],[6.3500,0.0000],[6.3500,18.3000],[0.0000,18.3000],[0.0000,17.5000],[3.2000,17.5000]]); }
+const body = new Revolve(s, [0,0,1], 360, { operation: "new", direction: "forward" });

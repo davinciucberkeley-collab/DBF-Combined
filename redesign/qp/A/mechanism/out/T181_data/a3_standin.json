@@ -1,0 +1,22 @@
+{
+ "UR": {
+  "true hub outer (fillets, block)": 825.4957526138614,
+  "octagonal sleeve only, sharp (apothem 7.0, s +-32)": 825.4957526138614,
+  "square sleeve stand-in (rect prism, apothem 7.0 x 7.0)": 810.6128426324597
+ },
+ "UL": {
+  "true hub outer (fillets, block)": 607.0957526138617,
+  "octagonal sleeve only, sharp (apothem 7.0, s +-32)": 607.0957526138617,
+  "square sleeve stand-in (rect prism, apothem 7.0 x 7.0)": 592.2128426324595
+ },
+ "LR": {
+  "true hub outer (fillets, block)": 779.4157526138627,
+  "octagonal sleeve only, sharp (apothem 7.0, s +-32)": 779.4157526138627,
+  "square sleeve stand-in (rect prism, apothem 7.0 x 7.0)": 764.5328426324604
+ },
+ "LL": {
+  "true hub outer (fillets, block)": 997.8157526138612,
+  "octagonal sleeve only, sharp (apothem 7.0, s +-32)": 997.8157526138612,
+  "square sleeve stand-in (rect prism, apothem 7.0 x 7.0)": 982.9328426324598
+ }
+}

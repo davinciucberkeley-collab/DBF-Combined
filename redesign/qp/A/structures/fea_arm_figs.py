@@ -48,16 +48,21 @@ def along(d, case, step=2.0):
 
 
 def figure(d, res, tag):
-    import matplotlib
-    matplotlib.use('Agg')
     import matplotlib.pyplot as plt
-    fig, ax = plt.subplots(figsize=(11, 5.2), dpi=150)
-    fig.patch.set_facecolor('#fcfcfb'); ax.set_facecolor('#fcfcfb')
-    ax.axvspan(0, FA.CUR_NJ, color='#ecebe7', lw=0)
-    ax.text(FA.CUR_NJ / 2, 1.33, 'hub sleeve + 12 mm:\njudged in the\nhub FEA', ha='center', va='top', fontsize=7.5, color='#52514e')
-    ax.axhline(1.0, color='#0b0b0b', lw=0.9)
-    ax.text(FA.R_M + 18, 1.0, '1.0 = at the allowable\nwith the required factor', fontsize=7.5, va='center', ha='left', color='#0b0b0b')
+    sys.path.insert(0, os.path.join(HERE, '..', '..', '..', 'site')); import plotstyle   # X1: Explorer plot style
     peaks = {}
+    plotstyle.save(lambda: _draw(d, res, tag, plt, plotstyle, peaks), os.path.join(FIG, 'fea-arm-along'), dpi=150)
+    print(os.path.join(FIG, 'fea-arm-along-dark.png'), os.path.join(FIG, 'fea-arm-along-light.png'))
+    return peaks
+
+
+def _draw(d, res, tag, plt, plotstyle, peaks):
+    T = plotstyle.tok()
+    fig, ax = plt.subplots(figsize=(11, 5.2), dpi=150)
+    ax.axvspan(0, FA.CUR_NJ, color=T['line2'], alpha=0.35, lw=0)
+    ax.text(FA.CUR_NJ / 2, 1.33, 'hub sleeve + 12 mm:\njudged in the\nhub FEA', ha='center', va='top', fontsize=7.5, color=T['fg2'])
+    ax.axhline(1.0, color=T['fg'], lw=0.9)
+    ax.text(FA.R_M + 18, 1.0, '1.0 = at the allowable\nwith the required factor', fontsize=7.5, va='center', ha='left', color=T['fg'])
     for c, (col, ls) in SERIES.items():
         y, u = along(d, c)
         ax.plot(y, u, color=col, ls=ls, lw=2, solid_capstyle='round')
@@ -69,32 +74,30 @@ def figure(d, res, tag):
         yl = max(yl, v)
         col, ls = SERIES[c]
         ax.plot([FA.R_M + 20, FA.R_M + 32], [yl, yl], color=col, ls=ls, lw=2, clip_on=False)
-        ax.text(FA.R_M + 35, yl, '%s, peak %.2f' % (LABEL[c], peaks[c][1]), fontsize=7.5, va='center', color='#0b0b0b', clip_on=False)
+        ax.text(FA.R_M + 35, yl, '%s, peak %.2f' % (LABEL[c], peaks[c][1]), fontsize=7.5, va='center', color=T['fg'], clip_on=False)
         yl += 0.11
     for x_, t in ((FA.CUR_SLV, 'sleeve exit'), (FA.R_M - 25, 'motor cup')):
-        ax.axvline(x_, color='#9a9993', lw=0.6, ls=':')
-        ax.text(x_, -0.07, t, rotation=0, ha='center', va='top', fontsize=7, color='#52514e', transform=ax.get_xaxis_transform())
+        ax.axvline(x_, color=T['line3'], lw=0.6, ls=':')
+        ax.text(x_, -0.07, t, rotation=0, ha='center', va='top', fontsize=7, color=T['fg2'], transform=ax.get_xaxis_transform())
     ax.set_xlim(0, FA.R_M + 15); ax.set_ylim(0, 1.35)
-    ax.set_xlabel('distance along the arm from the hub crossing, mm', fontsize=9, color='#52514e', labelpad=18)
-    ax.set_ylabel('utilisation (worst point in each 2 mm slice)', fontsize=9, color='#52514e')
+    ax.set_xlabel('distance along the arm from the hub crossing, mm', fontsize=9, color=T['fg2'], labelpad=18)
+    ax.set_ylabel('utilisation (worst point in each 2 mm slice)', fontsize=9, color=T['fg2'])
     for sp in ('top', 'right'):
         ax.spines[sp].set_visible(False)
     for sp in ('left', 'bottom'):
-        ax.spines[sp].set_color('#9a9993')
-    ax.tick_params(colors='#52514e', labelsize=8)
-    ax.grid(axis='y', color='#e4e3df', lw=0.6)
+        ax.spines[sp].set_color(T['line3'])
+    ax.tick_params(colors=T['fg2'], labelsize=8)
+    ax.grid(axis='y', color=T['line2'], lw=0.6)
     fig.subplots_adjust(left=0.07, right=0.66, top=0.84, bottom=0.18)
-    fig.text(0.07, 0.95, 'Arm and motor cup FEA: how close each part of the arm is to its limit', fontsize=11.5, weight='bold', color='#0b0b0b')
+    fig.text(0.07, 0.95, 'Arm and motor cup FEA: how close each part of the arm is to its limit', fontsize=11.5, weight='bold', color=T['fg'])
     fig.text(0.07, 0.885, 'One 12 x 10 carbon arm with its doubler and printed motor cup (fea_arm.py, run %s, %d elements).\n'
-             'Flight at the full factors (1.725 carbon, 2.156 printed); prop strikes at 1.0.' % (tag, res['info']['elements']), fontsize=8.5, color='#52514e')
+             'Flight at the full factors (1.725 carbon, 2.156 printed); prop strikes at 1.0.' % (tag, res['info']['elements']), fontsize=8.5, color=T['fg2'])
     yS2, uS2 = peaks['S2']
     pct = np.nanpercentile(d['U_S2_2'].astype(float), 99)
     ax.annotate('S2 peak %.2f: where the 1 mm fillets meet at the end\nof the cup sleeve (D-210). Every point is under 1;\n99th percentile of the cup in S2: %.2f' % (uS2, pct),
-                xy=(yS2, uS2), xytext=(150, 1.15), fontsize=7.5, color='#0b0b0b', ha='center', va='center',
-                arrowprops=dict(arrowstyle='-', color='#52514e', lw=0.7))
-    p = os.path.join(FIG, 'fea-arm-along.png')
-    fig.savefig(p, facecolor=fig.get_facecolor()); print(p)
-    return peaks
+                xy=(yS2, uS2), xytext=(150, 1.15), fontsize=7.5, color=T['fg'], ha='center', va='center',
+                arrowprops=dict(arrowstyle='-', color=T['fg2'], lw=0.7))
+    return fig
 
 
 def explorer(d, tag, res, peaks):

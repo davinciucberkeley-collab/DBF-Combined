@@ -1,7 +1,14 @@
 #!/bin/sh
 # tools/refresh.py guard (2026-12-02): warn before pushing a design whose drawings, film, guide, Explorer etc. are out of date.
 # Warns only (does not block): heavy targets run on the design PC, and a push of work in progress is still allowed.
-python -I tools/refresh.py --check
+# Git LFS (2026-12-09, AM-155): core.hooksPath points here, so the LFS pre-push hook is not installed; without this call the large
+# files are never uploaded and GitHub rejects the push (GH008). Runs first: it reads the ref list on stdin.
+if command -v git-lfs >/dev/null 2>&1; then
+  git lfs pre-push "$@" || exit 1
+else
+  echo "pre-push: git-lfs not found; large files will not be uploaded (install Git LFS)."
+fi
+python -I tools/refresh.py --check < /dev/null
 if [ $? -ne 0 ]; then
   echo ""
   echo "pre-push: the outputs above are out of date. Run:  python -I tools/refresh.py   (or --accept <target> if rebuilt by hand)."

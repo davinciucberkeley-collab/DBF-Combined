@@ -1,0 +1,31 @@
+{
+ "object": {
+  "type": "material",
+  "parent": "00000000-0000-0000-0000-0000000model",
+  "name": "T159 PETG print, effective",
+  "category": "plastic",
+  "description": "Effective density of a printed PETG part with infill: 1.42 g / 1257.27 mm3 (unit of properties.density assumed kg/m3)",
+  "properties": {
+   "density": 1129.4
+  },
+  "id": "4395d28c-be50-5fbf-aeec-9d76eb608e0f",
+  "pos": "c",
+  "children": [],
+  "tags": [],
+  "relationship": {
+   "in": {
+    "reference": {
+     "440ec1d6-db49-5431-9893-4a0298ebad2b": ""
+    }
+   }
+  },
+  "createdAt": 1796798502409,
+  "createdBy": "ai:39cd031b-0eaf-4506-9ebd-e48dd05858ec",
+  "modifiedAt": 1796798505539,
+  "modifiedBy": "ai:39cd031b-0eaf-4506-9ebd-e48dd05858ec",
+  "approval": {
+   "status": "unreviewed"
+  },
+  "references": {}
+ }
+}

@@ -1,0 +1,12 @@
+Usage: plane build-index [OPTIONS]
+
+  Export glb, scorecard and mass for every design (or only the --design ones),
+  then write index.json.
+
+Options:
+  --out DIRECTORY  Directory to write per-design artifacts and index.json
+                   into.  [required]
+  --design TEXT    Design folder name to build (repeatable); default: every
+                   design.
+  --archived       Also build archived designs (status: retired).
+  --help           Show this message and exit.

@@ -115,6 +115,8 @@ def input_row(arg, ref, calc, sym):
             flags.append("ESTIMATE / UNVERIFIED: not yet measured or confirmed")
         meaning = sym.get(arg) or ""
         note = node.get("note", "")
+        if note.lstrip().startswith("STALE since"):
+            flags.append("STALE: re-run pending (value from an earlier design state; see the note)")
     elif node.get("type") == "assumption":
         kind, meaning, note = "assumption", sym.get(arg) or node.get("title", ""), node.get("basis", "")
         flags.append("ASSUMPTION" + (": unverified estimate" if node.get("status") == "UNVERIFIED" else ""))
@@ -199,6 +201,104 @@ def margin_txt(c, lv):
     return f"{m:+.2%}" if abs(m) < 0.01 else f"{m:+.1%}"
 
 
+# ------------------------------------------------------------------ short card sections (X3, 2026-12-02)
+# Each card section = one plain sentence (lead) + at most 3 bullets, with the ids moved out of the prose into refs.
+# The full source text is not changed: the Explorer shows it behind a Details toggle (JS reads the card fields).
+ID_RE = re.compile(r"\b(?:CL-[A-Z0-9-]*[A-Z0-9]|A-[UDP]\d+[a-z]?|T-[A-Z0-9][A-Z0-9-]*[A-Z0-9]|TP-\d+[a-z]?|D-\d{2,3}|"
+                   r"AM-\d+|AR-\d{3}|BOARD [A-Z]{1,3}-\d+|QP-\d+|CALC-[A-Z0-9-]*[A-Z0-9]|ARCH-\d+)\b")
+SENT_SPLIT = re.compile(r"(?<=[a-z0-9%)\]])\.\s+(?=[A-Z(])")
+
+
+def tidy(s):
+    s = re.sub(r"\(\s*(?:[,;/·&]|and|or|\s)*\)", "", s)              # empty brackets left by a removed id
+    s = re.sub(r"\s*[,;/·&]\s*(?=[,;/·&])", "", s)                    # doubled separators
+    s = re.sub(r"\s*[,;/·&]\s*(?=[.)\]])", "", s)                     # separator before a closing mark
+    s = re.sub(r"\s+(?:and|or|&)\s*(?=[.)\]])", "", s)
+    s = re.sub(r"([(\[])\s+", r"\1", s)
+    s = re.sub(r"\s+([,;:)\].])", r"\1", s)
+    s = re.sub(r"\s{2,}", " ", s)
+    return s.strip(" ,;/·&")
+
+
+def take_ids(s, refs):
+    for m in ID_RE.findall(s):
+        if m not in refs:
+            refs.append(m)
+    return tidy(ID_RE.sub("", s))
+
+
+def sentence(t):
+    t = t.strip()
+    return t if not t or t[-1] in ".?!" else t + "."
+
+
+def split_text(text):
+    """Source text -> {lead, bullets (<= 3), refs}. Sentences only; nothing is dropped (the full text stays in Details)."""
+    refs, parts = [], []
+    for sent in SENT_SPLIT.split((text or "").strip()):
+        t = take_ids(sent, refs)
+        if t:
+            parts.append(sentence(t))
+    if not parts:
+        return {"lead": "", "bullets": [], "refs": refs}
+    lead, rest = parts[0], parts[1:]
+    if len(lead) > 240 and "; " in lead:                               # a long first sentence: its first clause leads
+        head, tail = lead.split("; ", 1)
+        lead, rest = sentence(head), [sentence(tail[:1].upper() + tail[1:])] + rest
+    if len(rest) > 3:
+        rest = rest[:2] + [" ".join(rest[2:])]
+    return {"lead": lead, "bullets": rest, "refs": refs}
+
+
+def clause(text, refs):
+    t = take_ids(text, refs)
+    return sentence(t) if t else ""
+
+
+def make_sections(card, ex, inputs, tests):
+    secs = {}
+    why = split_text(ex.get("why", ""))
+    refs = list(why["refs"]) + [r["id"] for r in card["reqs"] if r["id"] not in why["refs"]]
+    secs["what"] = {"lead": why["lead"], "bullets": why["bullets"], "refs": refs}
+    has_formula = bool(card["tex"] or card["formula"] or card["steps"] or card["ms"])
+    secs["formula"] = {"lead": ("The rule that turns the inputs into the result, typeset with the inputs put in below."
+                                if has_formula else "No formula is written for this claim: the value is read from a stored report."),
+                       "bullets": [], "refs": []}
+    n_est = sum(1 for r in inputs if any("ESTIMATE" in f for f in r["flags"]))
+    n_asm = sum(1 for r in inputs if any("ASSUMPTION" in f for f in r["flags"]))
+    n_tab = sum(1 for r in inputs if r["is_list"])
+    ins_b = []
+    if n_est:
+        ins_b.append(f"{n_est} of {len(inputs)} input{'s are' if n_est > 1 else ' is'} an ESTIMATE, not yet measured or confirmed.")
+    if n_asm:
+        ins_b.append(f"{n_asm} input{'s' if n_asm > 1 else ''} marked ASSUMPTION: a deliberate, written guess.")
+    if n_tab:
+        ins_b.append(f"{n_tab} input{' is' if n_tab == 1 else 's are'} a table, shown in full below the list.")
+    secs["inputs"] = {"lead": (f"{len(inputs)} input{'s' if len(inputs) != 1 else ''}, each with its value, unit and source." if inputs
+                               else "This value has no inputs in this chain; it is stored."),
+                      "bullets": ins_b[:3], "refs": []}
+    arith_lead = ("Each step puts the inputs into the formula, in order." if card["steps"] else
+                  "The margin is the allowable divided by the stress, minus one." if card["ms"] else
+                  "Nothing to substitute: the value is read from the stored report named above.")
+    arith_b = []
+    if card["check"]:
+        arith_b.append("Recomputed here from the stored inputs; it matches the stored result." if card["check"]["ok"]
+                       else "The hand arithmetic differs from the stored result (see the warning).")
+    if card["ms"]:
+        arith_b.append("Stress and allowable are copied from the cited structures file, not part of the strict chain.")
+    secs["arith"] = {"lead": arith_lead, "bullets": arith_b[:3], "refs": []}
+    res_refs = []
+    plain = split_text(card["plain"])
+    wbul = [clause(f"Status {card['status']}: {card['status_words']}", res_refs)]
+    for w in card["why_status"][:2]:
+        wbul.append(clause(w, res_refs))
+    secs["result"] = {"lead": plain["lead"], "bullets": [b for b in wbul if b][:3], "refs": plain["refs"] + res_refs}
+    real = split_text(ex.get("real") or card.get("real") or "")
+    real_refs = list(real["refs"]) + [t["id"] for t in tests if t["id"] not in real["refs"]]
+    secs["real"] = {"lead": real["lead"] or "No physical test is defined for this claim yet.", "bullets": real["bullets"], "refs": real_refs}
+    return secs
+
+
 def build_card(c):
     ex = X.E[c["id"]]
     calc = BY.get(c.get("calc"), {})
@@ -262,10 +362,11 @@ def build_card(c):
         "margin": margin_txt(c, lv),
         "passes": None if c.get("margin") is None else c["margin"] >= 0,
         "plain": plain_result(c, lv, c.get("margin"), bool(ms)) or (("No pass / fail limit: this number feeds " + "; ".join(users_of_claim(c["id"])) + ".") if users_of_claim(c["id"]) else "No pass / fail limit: informational."),
-        "status_words": dict(X.STATUS_WORDS).get(c["status"], ""), "why_status": why_status, "reasons": c.get("reasons", []),
+        "status_words": (X.STATUS_FAIL_WORDS if c.get("margin") is not None and c["margin"] < 0 else dict(X.STATUS_WORDS).get(c["status"], "")), "why_status": why_status, "reasons": c.get("reasons", []),
         "reqs": reqs, "real": ex.get("real", ""), "tests": tests, "how": c.get("how", ""), "parts": c.get("parts", []), "equation_raw": calc.get("equation", ""),
         "defined_in": c.get("defined_in", ""), "script": calc.get("script", ""),
     }
+    card["sec"] = make_sections(card, ex, inputs, tests)
     return card
 
 

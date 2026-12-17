@@ -1,0 +1,6 @@
+sketch p(front_plane) { const r = rect(40, 40); }
+const plate = new Extrude(p, 5, { operation: "new", direction: "forward" });
+sketch s(front_plane) { const c = circle(0, 0, 5); }
+const boss = new Extrude(s, 20, { operation: "new", direction: "forward" });
+sketch k(front_plane) { const r = rect(30, 30); }
+const cut1 = new Extrude(k, 15, { operation: "cut", direction: "forward", target: boss });

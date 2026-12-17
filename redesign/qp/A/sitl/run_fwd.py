@@ -29,6 +29,8 @@ SKIP = ["SERVO_BLH", "SERVO_DSHOT", "SERIAL", "RSSI", "INS_HNTCH", "INS_LOG", "B
         "RC9_OPTION", "RC5_OPTION", "RC_OPTIONS", "FLTMODE_CH", "FLTMODE", "Q_M_PWM_TYPE", "BRD_", "INITIAL_MODE"]
 batt_case = case in ("battH", "battC")
 rc_case = case in ("rcH", "rcC")
+# T-151A optional: NOTCH1=1 in the environment loads the INS_HNTCH_* bank from A.param (default: skipped, as before)
+if os.environ.get("NOTCH1") == "1": SKIP = [p for p in SKIP if p != "INS_HNTCH"]
 KEEP = ("BATT_FS_", "BATT_LOW", "BATT_CRT", "BATT_CAPACITY") if batt_case else ()
 d = {}
 for ln in open(PARAM, encoding="utf-8"):

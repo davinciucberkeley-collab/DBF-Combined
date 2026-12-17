@@ -1,0 +1,17 @@
+C1 arms 10x8 + 100 g at the hub
+C1 arms 10x8 + 200 g at the hub
+C1 arms 10x8 + 300 g at the hub
+C1 arms 9x7 + 100 g at the hub
+C1 arms 9x7 + 200 g at the hub
+C1 arms 9x7 + 300 g at the hub
+C2 arms 9x7 + pack moved -10 mm
+C3 arms 9x7 + hub joint x0.5
+C4 arms 9x7 + bridge z x0.5
+I20 z0.3 FC isolator 20 Hz zeta 0.3 at s+0.075 (info, beyond the brief zeta 0.1)
+I20 z0.5 FC isolator 20 Hz zeta 0.5 at s+0.075 (info, beyond the brief zeta 0.1)
+I30 z0.3 FC isolator 30 Hz zeta 0.3 at s+0.075 (info, beyond the brief zeta 0.1)
+I30 z0.5 FC isolator 30 Hz zeta 0.5 at s+0.075 (info, beyond the brief zeta 0.1)
+I45 z0.3 FC isolator 45 Hz zeta 0.3 at s+0.075 (info, beyond the brief zeta 0.1)
+I45 z0.5 FC isolator 45 Hz zeta 0.5 at s+0.075 (info, beyond the brief zeta 0.1)
+C5 arms 9x7 + isolator 20 Hz zeta 0.3 at s+0.075
+C5 arms 9x7 + isolator 45 Hz zeta 0.3 at s+0.075

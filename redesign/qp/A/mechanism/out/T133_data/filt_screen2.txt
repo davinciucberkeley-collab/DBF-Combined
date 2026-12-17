@@ -1,0 +1,12 @@
+F0r base               x0.9 z 0.035 | GM pit 1.00 rll 2.06 yaw 2.16 | rigid PM 51.5 / 63.8 / 34.9 deg, rll crossover 1.82 Hz
+F0r base               x0.9 z 0.140 | GM pit 2.16 rll 2.03 yaw 2.16 | rigid PM 51.5 / 63.8 / 34.9 deg, rll crossover 1.82 Hz
+F2 notch 120/80/30     x0.9 z 0.035 | GM pit 2.76 rll 1.91 yaw 2.09 | rigid PM 50.7 / 63.2 / 34.5 deg, rll crossover 1.82 Hz
+F2 notch 120/80/30     x0.9 z 0.140 | GM pit 2.81 rll 1.88 yaw 2.09 | rigid PM 50.7 / 63.2 / 34.5 deg, rll crossover 1.82 Hz
+F7 notch 125/60/30     x0.9 z 0.035 | GM pit 2.37 rll 1.97 yaw 2.13 | rigid PM 51.0 / 63.4 / 34.6 deg, rll crossover 1.82 Hz
+F7 notch 125/60/30     x0.9 z 0.140 | GM pit 2.41 rll 1.94 yaw 2.13 | rigid PM 51.0 / 63.4 / 34.6 deg, rll crossover 1.82 Hz
+F8 F2 + rll FLTD 60    x0.9 z 0.035 | GM pit 2.76 rll 1.80 yaw 2.09 | rigid PM 50.7 / 63.3 / 34.5 deg, rll crossover 1.82 Hz
+F8 F2 + rll FLTD 60    x0.9 z 0.140 | GM pit 2.81 rll 1.80 yaw 2.09 | rigid PM 50.7 / 63.3 / 34.5 deg, rll crossover 1.82 Hz
+F9 F2 + rll FLTD 45    x0.9 z 0.035 | GM pit 2.76 rll 1.85 yaw 2.09 | rigid PM 50.7 / 63.3 / 34.5 deg, rll crossover 1.82 Hz
+F9 F2 + rll FLTD 45    x0.9 z 0.140 | GM pit 2.81 rll 1.85 yaw 2.09 | rigid PM 50.7 / 63.3 / 34.5 deg, rll crossover 1.82 Hz
+F10 F7 + rll FLTD 60   x0.9 z 0.035 | GM pit 2.37 rll 1.82 yaw 2.13 | rigid PM 51.0 / 63.5 / 34.6 deg, rll crossover 1.82 Hz
+F10 F7 + rll FLTD 60   x0.9 z 0.140 | GM pit 2.41 rll 1.80 yaw 2.13 | rigid PM 51.0 / 63.5 / 34.6 deg, rll crossover 1.82 Hz

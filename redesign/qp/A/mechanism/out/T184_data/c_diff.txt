@@ -1,0 +1,78 @@
+DIFF top-level description
+  main: Four canted motors (SunnySky X2216 880KV, APC 9x4.5MR props) on two continuous carbon arm tubes through a machined 6061 hub, a 0.90 m x 0.245 m XPS-foam wing (Selig S5010) with a glass skin and two elevons, two fin tubes that double as the four landing feet. 4S 2800 mAh pack on an XT90, battery current through the Kakute H743-Wing sensor, 8 V servo rail. Sits on the fin tips nose-up for hover. Built from the team's own CAD (DBF-Combined redesign/qp/A/cad, D-264, 1.918 kg EST). Nothing built or flown. 
+  pr16: Four canted motors (SunnySky X2216 880KV, APC 9x4.5MR props) on two continuous carbon arm tubes through a machined 6061 hub, a 0.95 m span XPS-foam wing (Selig S5010, drawn wing area 0.2262 m2, NP 45.9 mm) with a glass skin, two elevons and fixed trailing-edge strips, two fin tubes that double as the four landing feet. 4S 2800 mAh pack on an XT90, battery current through the Kakute H743-Wing sensor, 8 V servo rail. Sits on the fin tips nose-up for hover. Built from the team's own CAD (DBF-Combined redesign/qp/A/cad, D-283, 1.963 kg EST predicted; 0 failing claims at predicted mass; stall 17.88 vs 18 m/s thin; FC vibration 25.11 vs 30 m/s2, gain margin 2.13, pitch use 0.50 of 0.60, roll gains x 0.95 (D-282), damper fluid 40,000 cSt (D-283)). Nothing built or flown.
+DIFF top-level lineage
+   inspired_by 
+     main: ['dbf-combined@ redesign/qp/A/cad (a_model.py, amodel/), qp/A/params-A.json'] 
+     pr16: ['dbf-combined@a77e7de4 redesign/qp/A/cad (a_model.py, amodel/), qp/A/params-A.json']
+DIFF top-level components
+  len 131 139
+    avn-007 description main: Foam-tape pads x4 (FC hard mount, 3.0 mm) | pr16: Solid silicone Shore 30A pads x4 (D-274 / T-133: FC soft mount, replaces the D-272 Sorbothane 30 pads): 2.87 x 2.87 mm x 6.35 mm each (0.25 in sheet, cut into square strips), compression axis inclined 35.26 deg above horizontal pointing toward the pad centroid; E 0.73-1.14 MPa (BS 903 / Gent) from S
+    avn-007 mass_g main: 1 | pr16: 0.25
+    avn-007 material main: VHB-class foam tape | pr16: silicone rubber Shore 30A
+    avn-007 manufacturing main: {'method': 'purchased', 'part_number': 'BOM R05'} | pr16: {'method': 'purchased'}
+    avn-008 mass_g main: 14.61 | pr16: 14.6
+    avn-010 mass_g main: 1.63 | pr16: 1.27
+    cge-001 id main: cge-001 | pr16: avn-011
+    cge-001 type main: structure | pr16: other
+    cge-001 description main: Hub (machined 6061-T6, D-220 / D-221 / D-222: two OCTAGONAL sleeves 16 mm across flats, 1.0 mm wall at the flats, over s +-32 mm of both arm tubes, 38.5 x 20 x 20 mm centre block on the bridge axis to the tray face, 3 mm edge radii, internal radii 1.0 / 0.9 mm at the junctions (OCC mesh, hub_body.py | pr16: FC carrier (T-115 / D-272 sub-decisions D, E): BOM T2 0.5 mm CF sheet, all parts cut from the same sheet: central 37 x 37 mm plate under the FC and four 12 mm arms to the pad tips (cap), each with a T-section web strip (6 mm deep, 0.5 mm, stops 3 mm before the tip) bonded on edge under the cap; 4 M2
+    cge-001 geometry main: {'mesh': {'file': 'meshes/cge-001.stl'}} | pr16: {'mesh': {'file': 'meshes/avn-011.stl'}}
+    cge-001 mass_g main: 43.3 | pr16: 3.02
+    cge-001 material main: Al 6061-T6 (machined) | pr16: CFRP sheet
+    cge-002-a id main: cge-002-a | pr16: avn-012
+    cge-002-a type main: boom | pr16: other
+    cge-002-a description main: Arm tube A 12x10 x 0.5525 m, ONE continuous tube from motor cup to motor cup through the hub (D-202; UR + LL) | pr16: M2 spacers x4 (T-115 / D-272): nylon, OD 4.0 x ID 2.2 x 2.0 mm between the carrier and the FC board (Stage 5: 2 mm standoff); dimensions EST, vendor part and price "-"
+    cge-002-a geometry main: {'mesh': {'file': 'meshes/cge-002-a.stl'}} | pr16: {'mesh': {'file': 'meshes/avn-012.stl'}}
+    cge-002-a mass_g main: 30.6 | pr16: 0.08
+    cge-002-a material main: CFRP tube | pr16: PA66 (nylon)
+    cge-002-a manufacturing main: {'method': 'hand-cut'} | pr16: {'method': 'purchased'}
+    cge-002-b id main: cge-002-b | pr16: avn-013
+    cge-002-b type main: boom | pr16: other
+    cge-002-b description main: Arm tube B 12x10 x 0.5525 m, ONE continuous tube from motor cup to motor cup through the hub (D-202; LR + UL) | pr16: Pad wedges x8 (T-115 / D-272 sub-decision E): printed PETG, four on the FC posts and four under the carrier arm tips, each a trapezoid prism 5.5 mm wide whose face (normal tilted 35.26 deg above horizontal) carries the pad end; mass = drawn volume x 1.27 g/cm3 (EST)
+    cge-002-b geometry main: {'mesh': {'file': 'meshes/cge-002-b.stl'}} | pr16: {'mesh': {'file': 'meshes/avn-013.stl'}}
+    cge-002-b mass_g main: 30.6 | pr16: 0.35
+    cge-002-b material main: CFRP tube | pr16: PETG (printed)
+    cge-002-b manufacturing main: {'method': 'hand-cut'} | pr16: {'method': '3d-print-fdm', 'machine': 'jacobs-fdm'}
+  ndiff 124
+DIFF top-level attachments
+  len 176 185
+    E-WNG-90 location main: [98.801, -5.542, -11.2] | pr16: [97.536, -0.188, 11.242]
+    E-WNG-90 rated_load_n main: 3085.3 | pr16: 3117.2
+    E-WNG-81R id main: E-WNG-81R | pr16: E-WNG-93R
+    E-WNG-81R parent main: wng-014-r | pr16: wng-001
+    E-WNG-81R child main: wng-011 | pr16: wng-015-r
+    E-WNG-81R location main: [83.51, 221.661, -11.464] | pr16: [181.414, 438.957, -4.289]
+    E-WNG-81R rated_load_n main: 239785.3 | pr16: 62.5
+    E-WNG-82R id main: E-WNG-82R | pr16: E-WNG-93L
+    E-WNG-82R child main: wng-014-r | pr16: wng-015-l
+    E-WNG-82R location main: [80.582, 222.014, -11.388] | pr16: [181.536, -438.04, -4.049]
+    E-WNG-82R rated_load_n main: 9857.1 | pr16: 62
+    E-WNG-83R id main: E-WNG-83R | pr16: E-WNG-94
+    E-WNG-83R child main: wng-013-r | pr16: wng-016
+    E-WNG-83R location main: [95.308, 60.5, -0.004] | pr16: [181.349, 2.534, -4.357]
+    E-WNG-83R rated_load_n main: 401.6 | pr16: 68.4
+    E-WNG-84R id main: E-WNG-84R | pr16: E-WNG-81R
+    E-WNG-84R parent main: wng-013-r | pr16: wng-014-r
+    E-WNG-84R location main: [93.434, 60.102, -11.245] | pr16: [83.51, 221.661, -11.464]
+    E-WNG-84R rated_load_n main: 527.7 | pr16: 239785.3
+    E-WNG-81L id main: E-WNG-81L | pr16: E-WNG-82R
+    E-WNG-81L parent main: wng-014-l | pr16: wng-001
+    E-WNG-81L child main: wng-011 | pr16: wng-014-r
+    E-WNG-81L location main: [84.256, -213.673, -11.453] | pr16: [80.582, 222.014, -11.388]
+    E-WNG-81L rated_load_n main: 239754.9 | pr16: 9857.1
+  ndiff 174
+DIFF top-level files
+   cad 
+     main: [{'path': 'meshes/AVN-002.stl', 'format': 'stl', 'role': 'derived', 'note': 'rebuilt from DBF-Combined  redesign/qp/A/cad by plane import dbf'}, {'path': 'meshes/AVN-003.stl', 'format': 'stl', 'role': 'derived', 'note': 'rebuilt from DBF-Combined  redesign/qp/A/cad by plane import dbf'}, {'path': 'meshes/AVN-004.stl', 'format': 'stl', 'role': 'derived', 'note': 'rebuilt from DBF-Combined  redesign/qp/A/cad by plane import dbf'}, {'path': 'meshes/AVN-005.stl', 'format': 'stl', 'role': 'derived', 'note': 'rebuilt from DBF-Combined  redesign/qp/A/cad by plane import dbf'}, {'path': 'meshes/AVN-00 
+     pr16: [{'path': 'meshes/AVN-002.stl', 'format': 'stl', 'role': 'derived', 'note': 'rebuilt from DBF-Combined a77e7de4 redesign/qp/A/cad by plane import dbf'}, {'path': 'meshes/AVN-003.stl', 'format': 'stl', 'role': 'derived', 'note': 'rebuilt from DBF-Combined a77e7de4 redesign/qp/A/cad by plane import dbf'}, {'path': 'meshes/AVN-004.stl', 'format': 'stl', 'role': 'derived', 'note': 'rebuilt from DBF-Combined a77e7de4 redesign/qp/A/cad by plane import dbf'}, {'path': 'meshes/AVN-005.stl', 'format': 'stl', 'role': 'derived', 'note': 'rebuilt from DBF-Combined a77e7de4 redesign/qp/A/cad by plane impor
+DIFF top-level transport
+   disassembly 
+     main: [{'group': 'packed-airframe', 'component_ids': ['avn-002', 'avn-003', 'avn-004', 'avn-005', 'avn-006', 'avn-007', 'avn-008', 'avn-009-s', 'avn-009-t', 'avn-010', 'cge-001', 'cge-002-a', 'cge-002-b', 'cge-003-ll', 'cge-003-lr', 'cge-003-ul', 'cge-003-ur', 'cge-004', 'cge-005-l', 'cge-005-r', 'cge-006', 'cge-007-l', 'cge-007-r', 'cge-008', 'cge-009-ll', 'cge-009-lr', 'cge-009-ul', 'cge-009-ur', 'cge-010-c', 'cge-010-ll', 'cge-010-lr', 'cge-010-ul', 'cge-010-ur', 'fin-001-l', 'fin-001-r', 'fin-002-l', 'fin-002-r', 'fin-003-l', 'fin-003-r', 'fin-004-l', 'fin-004-r', 'fin-005-l', 'fin-005-r', 'fin- 
+     pr16: [{'group': 'packed-airframe', 'component_ids': ['avn-002', 'avn-003', 'avn-004', 'avn-005', 'avn-006', 'avn-007', 'avn-008', 'avn-009-s', 'avn-009-t', 'avn-010', 'avn-011', 'avn-012', 'avn-013', 'cge-001', 'cge-002-a', 'cge-002-b', 'cge-003-ll', 'cge-003-lr', 'cge-003-ul', 'cge-003-ur', 'cge-004', 'cge-005-l', 'cge-005-r', 'cge-006', 'cge-007-l', 'cge-007-r', 'cge-008', 'cge-009-ll', 'cge-009-lr', 'cge-009-ul', 'cge-009-ur', 'cge-010-c', 'cge-010-ll', 'cge-010-lr', 'cge-010-ul', 'cge-010-ur', 'fin-001-l', 'fin-001-r', 'fin-002-l', 'fin-002-r', 'fin-003-l', 'fin-003-r', 'fin-004-l', 'fin-004-r'
+DIFF top-level notes
+  main: CAD source (python, read only): DBF-Combined@ redesign/qp/A/cad; BOM: redesign/qp/A/BOM-A.csv; imported by plane import dbf 
+  pr16: CAD source (python, read only): DBF-Combined@a77e7de4 redesign/qp/A/cad; BOM: redesign/qp/A/BOM-A.csv; imported by plane import dbf
+set()
+components 131 139
+{'mtow_g': 1470, 'cruise_speed_mps': 18, 'stall_speed_max_mps': 13.85, 'budget_usd': 2000, 'transport_box_mm': [1200, 500, 400]}
+{'lift': 'flying-wing', 'vtol_method': 'tailsitter', 'tail': 'none', 'propulsion_count': 4} {'cl_max': 0.75, 'air_density_kgm3': 1.2}

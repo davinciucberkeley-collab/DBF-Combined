@@ -1,0 +1,14 @@
+| candidate | cfg | cases | mass kg | GM pit / rll / yaw (min x1.0/0.8/1.2) | GM x1.0 only pit / rll / yaw | window 1 / 0.5 % | sweep 1 / 0.5 % | worst sweep case (0.5 %) | pass |
+|---|---|---|---|---|---|---|---|---|---|
+| FIN | fwd | zeta0.15 K6 f_trans 31/32/31 Hz f_rot 76/124/76 Hz | 72 | 1.931 | 2.64 / 2.37 / 2.19 | 4.25 / 2.44 / 2.44 | 1.65 / 1.76 | 6.39 / 10.81 | nominal petg rigid+rot kd, 10900 rpm | YES |
+| FIN | fwd | zeta0.2 K7 f_trans 31/32/31 Hz f_rot 76/124/76 Hz | 72 | 1.931 | 3.03 / 2.37 / 2.19 | 4.25 / 2.41 / 2.44 | 2.02 / 2.17 | 8.05 / 13.59 | nominal petg rigid+rot kd, 10900 rpm | YES |
+| FIN | fwd | zeta0.3 K6 risk zeta0.30 f_trans 31/32/31 Hz f_rot 76/124/76 Hz | 72 | 1.931 | 3.82 / 2.41 / 2.19 | 4.39 / 2.41 / 2.44 | 2.81 / 3.05 | 11.51 / 19.43 | nominal petg rigid+rot kd, 10900 rpm | YES |
+| FIN | fwd | zeta0.15 K6 risk f x0.9 f_trans 28/29/28 Hz f_rot 68/112/68 Hz | 72 | 1.931 | 2.00 / 2.13 / 2.19 | 2.60 / 2.26 / 2.44 | 1.42 / 1.52 | 5.59 / 9.44 | nominal petg rigid+rot kd, 10900 rpm | no |
+| FIN | fwd | zeta0.15 K6 risk f x1.1 f_trans 34/35/34 Hz f_rot 83/137/83 Hz | 72 | 1.931 | 3.76 / 2.56 / 2.19 | 5.97 / 2.56 / 2.44 | 1.89 / 2.02 | 7.25 / 12.26 | nominal petg rigid+rot kd, 10900 rpm | YES |
+| FIN | fwd | zeta0.1 K6 risk zeta0.10 f_trans 31/32/31 Hz f_rot 76/124/76 Hz | 72 | 1.931 | 2.33 / 2.37 / 2.19 | 4.45 / 2.44 / 2.44 | 1.31 / 1.38 | 4.87 / 8.24 | nominal petg rigid+rot kd, 10900 rpm | YES |
+| FIN | fly | zeta0.15 K6 f_trans 31/32/31 Hz f_rot 76/124/76 Hz | 72 | 1.931 | 2.44 / 2.19 / 2.16 | 3.54 / 2.23 / 2.16 | 2.22 / 2.34 | 12.64 / 24.15 | nominal al6061 pad stiff hi, 6025 rpm | YES |
+| FIN | fly | zeta0.2 K7 f_trans 31/32/31 Hz f_rot 76/124/76 Hz | 72 | 1.931 | 2.94 / 2.23 / 2.16 | 3.54 / 2.23 / 2.16 | 2.66 / 2.83 | 15.68 / 28.20 | nominal al6061 pad stiff hi, 6025 rpm | YES |
+| FIN | fly | zeta0.3 K6 risk zeta0.30 f_trans 31/32/31 Hz f_rot 76/124/76 Hz | 72 | 1.931 | 3.65 / 2.23 / 2.16 | 3.65 / 2.23 / 2.16 | 3.61 / 3.89 | 22.48 / 39.72 | lower petg rigid+rot hi, 11325 rpm | no |
+| FIN | fly | zeta0.15 K6 risk f x0.9 f_trans 28/29/28 Hz f_rot 68/112/68 Hz | 72 | 1.931 | 1.94 / 2.00 / 2.16 | 2.19 / 2.06 / 2.16 | 1.89 / 2.00 | 10.87 / 20.25 | nominal al6061 pad stiff hi, 6025 rpm | no |
+| FIN | fly | zeta0.15 K6 risk f x1.1 f_trans 34/35/34 Hz f_rot 83/137/83 Hz | 72 | 1.931 | 3.38 / 2.37 / 2.16 | 5.04 / 2.37 / 2.16 | 2.58 / 2.71 | 14.95 / 28.57 | nominal al6061 pad stiff hi, 6025 rpm | YES |
+| FIN | fly | zeta0.1 K6 risk zeta0.10 f_trans 31/32/31 Hz f_rot 76/124/76 Hz | 72 | 1.931 | 1.97 / 2.19 / 2.16 | 3.59 / 2.26 / 2.16 | 1.83 / 1.90 | 10.84 / 20.72 | nominal al6061 pad stiff hi, 6025 rpm | no |

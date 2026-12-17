@@ -1,0 +1,4 @@
+L0 flying baseline (nominal group)
+L1 flying + FC mount f x0.8
+L2 flying + FC at s+0.150
+L3 flying + pack on the opposite tray face

@@ -1,0 +1,107 @@
+### Q0 C6 base, no isolator (D-185 only)  (n=36, dm -16.7 g, mass 1.905 kg, band 95.0-323.2 Hz)
+D-185 FAIL 17 of 36 cases
+  - nom/al6/pad soft (30A, E 1.142, Ec: kd [(197, 0.12, 1.54), (322, 0.04, 0.53)]; nom [(199, 0.13, 1.56), (320, 0.07, 0.53)]; hi [(202, 0.14, 1.59)]
+  - nom/al6/rigid+rot: kd [(204, 0.04, 0.53)]; nom [(213, 0.05, 0.57)]; hi [(236, 0.06, 0.59)]
+  - nom/pet/pad soft (30A, E 1.142, Ec: kd [(189, 0.15, 1.56), (296, 0.1, 0.54)]; nom [(192, 0.15, 1.59), (306, 0.11, 0.58)]; hi [(195, 0.17, 1.62), (316, 0.12, 0.63)]
+  - nom/pet/pad nom (50A, E 2.456, zm : kd [(322, 0.12, 1.01)]
+  - nom/pet/pad stiff (70A, E 5.52, zm: kd [(255, 0.16, 0.55)]; nom [(262, 0.16, 0.56)]; hi [(272, 0.17, 0.54)]
+  - nom/pet/pad nom, K 0.25 GPa (zm 74: kd [(322, 0.12, 1.02)]
+  - nom/pet/rigid+rot: kd [(178, 0.05, 0.55)]; nom [(185, 0.04, 0.51), (207, 0.07, 0.52)]; hi [(227, 0.08, 0.55), (266, 0.18, 0.58)]
+  [rigid@0.075] GM min pit 4.39 rll 3.88 yaw 2.13 (rll worst nom/pet pad nom (50A,  kd, limiting mode 17 Hz) | FC window 20.2 / 24.6 sweep 146.5 / 254.9 | ALL PASS no
+### Q1 C6 -35 g at the wing spar nodes  (n=36, dm -51.7 g, mass 1.870 kg, band 94.1-320.4 Hz)
+D-185 FAIL 19 of 36 cases
+  - nom/al6/pad soft (30A, E 1.142, Ec: kd [(197, 0.12, 1.54)]; nom [(199, 0.13, 1.56)]; hi [(202, 0.14, 1.59)]
+  - nom/al6/pad nom (50A, E 2.456, zm : hi [(95, 0.58, 1.3)]
+  - nom/al6/pad stiff (70A, E 5.52, zm: hi [(95, 0.58, 1.3)]; hi [(95, 0.58, 1.3)]
+  - nom/al6/pad nom, K 0.25 GPa (zm 74: hi [(95, 0.58, 1.3)]
+  - nom/al6/rigid+rot: kd [(187, 0.03, 0.55)]; nom [(195, 0.03, 0.51)]; hi [(241, 0.05, 0.53)]
+  - nom/pet/pad soft (30A, E 1.142, Ec: kd [(189, 0.15, 1.57), (297, 0.1, 0.57)]; nom [(192, 0.15, 1.59), (307, 0.11, 0.6)]; hi [(195, 0.17, 1.61), (317, 0.12, 0.65)]
+  - nom/pet/pad stiff (70A, E 5.52, zm: kd [(255, 0.16, 0.56)]; nom [(263, 0.17, 0.57)]; hi [(272, 0.17, 0.55)]
+  - nom/pet/rigid+rot: kd [(181, 0.06, 0.63)]; nom [(189, 0.06, 0.61), (255, 0.16, 0.54)]; hi [(208, 0.06, 0.59), (268, 0.18, 0.59)]
+  [rigid@0.075] GM min pit 4.32 rll 3.88 yaw 2.06 (rll worst nom/pet pad nom (50A,  kd, limiting mode 17 Hz) | FC window 20.7 / 23.8 sweep 163.0 / 284.2 | ALL PASS no
+### Q2 C6 -35 g at the centre node  (n=36, dm -51.7 g, mass 1.870 kg, band 94.1-320.4 Hz)
+D-185 FAIL 19 of 36 cases
+  - nom/al6/pad soft (30A, E 1.142, Ec: kd [(197, 0.12, 1.54)]; nom [(199, 0.13, 1.56)]; hi [(94, 0.56, 1.12), (202, 0.14, 1.59)]
+  - nom/al6/pad nom (50A, E 2.456, zm : hi [(96, 0.57, 1.28)]
+  - nom/al6/pad stiff (70A, E 5.52, zm: hi [(96, 0.57, 1.28)]; hi [(96, 0.57, 1.27)]
+  - nom/al6/pad nom, K 0.25 GPa (zm 74: hi [(96, 0.57, 1.28)]
+  - nom/al6/rigid+rot: kd [(204, 0.04, 0.54)]; nom [(214, 0.05, 0.59)]; hi [(236, 0.06, 0.61)]
+  - nom/pet/pad soft (30A, E 1.142, Ec: kd [(189, 0.15, 1.56), (297, 0.1, 0.57)]; nom [(192, 0.15, 1.58), (307, 0.11, 0.6)]; hi [(195, 0.17, 1.62), (317, 0.12, 0.65)]
+  - nom/pet/pad stiff (70A, E 5.52, zm: kd [(256, 0.16, 0.55)]; nom [(262, 0.17, 0.57)]; hi [(272, 0.17, 0.55)]
+  - nom/pet/rigid+rot: kd [(178, 0.05, 0.56)]; nom [(186, 0.04, 0.51), (207, 0.07, 0.53)]; hi [(228, 0.08, 0.56), (266, 0.18, 0.57)]
+  [rigid@0.075] GM min pit 4.39 rll 3.88 yaw 2.13 (rll worst nom/pet pad nom (50A,  kd, limiting mode 17 Hz) | FC window 20.8 / 24.9 sweep 150.9 / 260.4 | ALL PASS no
+### Q3 C6 -35 g at the hub  (n=36, dm -51.7 g, mass 1.870 kg, band 94.1-320.4 Hz)
+D-185 FAIL 19 of 36 cases
+  - nom/al6/pad soft (30A, E 1.142, Ec: kd [(204, 0.13, 1.75)]; nom [(206, 0.13, 1.77)]; hi [(94, 0.55, 1.2), (210, 0.15, 1.81)]
+  - nom/al6/pad nom (50A, E 2.456, zm : hi [(96, 0.57, 1.4)]
+  - nom/al6/pad stiff (70A, E 5.52, zm: hi [(97, 0.56, 1.41)]; hi [(96, 0.56, 1.38)]
+  - nom/al6/pad nom, K 0.25 GPa (zm 74: hi [(96, 0.57, 1.4)]
+  - nom/al6/rigid+rot: kd [(204, 0.04, 0.54)]; nom [(214, 0.05, 0.58)]; hi [(236, 0.06, 0.61)]
+  - nom/pet/pad soft (30A, E 1.142, Ec: kd [(196, 0.15, 1.77), (297, 0.1, 0.54)]; nom [(199, 0.16, 1.79), (307, 0.11, 0.58)]; hi [(202, 0.17, 1.83), (317, 0.12, 0.64)]
+  - nom/pet/pad stiff (70A, E 5.52, zm: kd [(256, 0.16, 0.56)]; nom [(262, 0.16, 0.56)]; hi [(272, 0.17, 0.55)]
+  - nom/pet/rigid+rot: kd [(178, 0.05, 0.56)]; nom [(186, 0.04, 0.51), (207, 0.07, 0.53), (253, 0.15, 0.53)]; hi [(227, 0.08, 0.56), (267, 0.18, 0.62)]
+  [rigid@0.075] GM min pit 4.39 rll 3.88 yaw 2.13 (rll worst nom/pet pad nom (50A,  kd, limiting mode 17 Hz) | FC window 21.1 / 25.4 sweep 149.7 / 256.4 | ALL PASS no
+### Q4 C6 arm modulus x1.15  (n=36, dm -16.7 g, mass 1.905 kg, band 95.0-323.2 Hz)
+D-185 FAIL 17 of 36 cases
+  - nom/al6/pad soft (30A, E 1.142, Ec: kd [(197, 0.12, 1.54), (322, 0.04, 0.53)]; nom [(199, 0.13, 1.56), (320, 0.07, 0.53)]; hi [(202, 0.14, 1.59)]
+  - nom/al6/rigid+rot: kd [(204, 0.04, 0.53)]; nom [(213, 0.05, 0.57)]; hi [(236, 0.06, 0.59)]
+  - nom/pet/pad soft (30A, E 1.142, Ec: kd [(189, 0.15, 1.56), (296, 0.1, 0.54)]; nom [(192, 0.15, 1.59), (306, 0.11, 0.58)]; hi [(195, 0.17, 1.62), (316, 0.12, 0.63)]
+  - nom/pet/pad nom (50A, E 2.456, zm : kd [(322, 0.12, 1.01)]
+  - nom/pet/pad stiff (70A, E 5.52, zm: kd [(255, 0.16, 0.55)]; nom [(262, 0.16, 0.56)]; hi [(272, 0.17, 0.54)]
+  - nom/pet/pad nom, K 0.25 GPa (zm 74: kd [(322, 0.12, 1.02)]
+  - nom/pet/rigid+rot: kd [(178, 0.05, 0.55)]; nom [(185, 0.04, 0.51), (207, 0.07, 0.52)]; hi [(227, 0.08, 0.55), (266, 0.18, 0.58)]
+  [rigid@0.075] GM min pit 4.39 rll 3.88 yaw 2.13 (rll worst nom/pet pad nom (50A,  kd, limiting mode 17 Hz) | FC window 20.2 / 24.6 sweep 146.5 / 254.9 | ALL PASS no
+### Q5 C6 hub joint x1.5  (n=36, dm -16.7 g, mass 1.905 kg, band 95.0-323.2 Hz)
+D-185 FAIL 18 of 36 cases
+  - nom/al6/pad soft (30A, E 1.142, Ec: kd [(200, 0.11, 1.54)]; nom [(202, 0.12, 1.56)]; hi [(205, 0.14, 1.59)]
+  - nom/al6/pad nom (50A, E 2.456, zm : hi [(96, 0.63, 1.32)]
+  - nom/al6/pad stiff (70A, E 5.52, zm: hi [(97, 0.62, 1.32)]; hi [(96, 0.62, 1.32)]
+  - nom/al6/pad nom, K 0.25 GPa (zm 74: hi [(96, 0.63, 1.32)]
+  - nom/al6/rigid+rot: kd [(208, 0.04, 0.56)]; nom [(218, 0.04, 0.6)]; hi [(243, 0.05, 0.61)]
+  - nom/pet/pad soft (30A, E 1.142, Ec: kd [(194, 0.14, 1.56)]; nom [(197, 0.14, 1.58), (315, 0.09, 0.55)]; hi [(200, 0.16, 1.61)]
+  - nom/pet/pad stiff (70A, E 5.52, zm: kd [(275, 0.14, 0.52)]; nom [(282, 0.15, 0.51)]
+  - nom/pet/rigid+rot: kd [(203, 0.05, 0.53), (313, 0.11, 0.58)]; nom [(213, 0.06, 0.57)]; hi [(235, 0.07, 0.6)]
+  [rigid@0.075] GM min pit 6.75 rll 5.61 yaw 2.13 (rll worst nom/pet pad nom (50A,  kd, limiting mode 17 Hz) | FC window 17.7 / 18.6 sweep 133.2 / 229.0 | ALL PASS no
+### Q6 C6 hub joint x0.7  (n=36, dm -16.7 g, mass 1.905 kg, band 95.0-323.2 Hz)
+D-185 FAIL 24 of 36 cases
+  - nom/al6/pad soft (30A, E 1.142, Ec: kd [(194, 0.13, 1.55)]; nom [(196, 0.14, 1.57), (313, 0.08, 0.56)]; hi [(199, 0.15, 1.6)]
+  - nom/al6/rigid+rot: kd [(179, 0.04, 0.52), (312, 0.1, 0.53)]; nom [(208, 0.05, 0.52)]; hi [(229, 0.06, 0.55)]
+  - nom/pet/pad soft (30A, E 1.142, Ec: kd [(184, 0.16, 1.58), (287, 0.12, 0.57)]; nom [(186, 0.17, 1.6), (296, 0.13, 0.59)]; hi [(189, 0.18, 1.62), (307, 0.13, 0.63)]
+  - nom/pet/pad nom (50A, E 2.456, zm : kd [(285, 0.08, 0.57), (300, 0.14, 1.09)]; nom [(297, 0.11, 0.82), (309, 0.12, 0.88)]; hi [(318, 0.17, 1.34)]
+  - nom/pet/pad stiff (70A, E 5.52, zm: kd [(238, 0.18, 0.6), (310, 0.16, 1.03)]; nom [(244, 0.19, 0.61), (316, 0.15, 0.94)]; hi [(254, 0.19, 0.6)]; kd [(286, 0.07, 0.54), (303, 0.15, 1.14)]; nom [(298, 0.1, 0.76), (311, 0.13, 0.95)]; hi [(320, 0.18, 1.34)]
+  - nom/pet/pad nom, K 0.25 GPa (zm 74: kd [(285, 0.08, 0.58), (300, 0.14, 1.08)]; nom [(296, 0.11, 0.85), (309, 0.11, 0.86)]; hi [(317, 0.17, 1.34)]
+  - nom/pet/rigid+rot: kd [(173, 0.06, 0.62), (224, 0.18, 0.58)]; nom [(181, 0.06, 0.59), (228, 0.19, 0.6)]; hi [(199, 0.04, 0.53), (237, 0.2, 0.6)]
+  [rigid@0.075] GM min pit 2.68 rll 2.41 yaw 2.13 (rll worst nom/pet pad nom (50A,  kd, limiting mode 16 Hz) | FC window 17.9 / 22.5 sweep 150.4 / 262.6 | ALL PASS no
+### Q7 C6 bridge z-bending x1.5  (n=36, dm -16.7 g, mass 1.905 kg, band 95.0-323.2 Hz)
+D-185 FAIL 20 of 36 cases
+  - nom/al6/pad soft (30A, E 1.142, Ec: kd [(198, 0.12, 1.55), (322, 0.04, 0.53)]; nom [(200, 0.13, 1.57), (320, 0.07, 0.53)]; hi [(203, 0.14, 1.6)]
+  - nom/al6/pad nom (50A, E 2.456, zm : hi [(95, 0.57, 1.3)]
+  - nom/al6/pad stiff (70A, E 5.52, zm: hi [(95, 0.56, 1.3)]; hi [(95, 0.56, 1.3)]
+  - nom/al6/pad nom, K 0.25 GPa (zm 74: hi [(95, 0.57, 1.3)]
+  - nom/al6/rigid+rot: kd [(204, 0.04, 0.53)]; nom [(213, 0.05, 0.57)]; hi [(236, 0.06, 0.59)]
+  - nom/pet/pad soft (30A, E 1.142, Ec: kd [(190, 0.14, 1.57), (296, 0.1, 0.54)]; nom [(192, 0.15, 1.59), (306, 0.11, 0.57)]; hi [(196, 0.17, 1.62), (316, 0.12, 0.63)]
+  - nom/pet/pad stiff (70A, E 5.52, zm: kd [(255, 0.16, 0.54)]; nom [(262, 0.16, 0.55)]; hi [(272, 0.18, 0.54)]
+  - nom/pet/pad nom, K 0.25 GPa (zm 74: kd [(323, 0.11, 1.0)]
+  - nom/pet/rigid+rot: kd [(178, 0.05, 0.55)]; nom [(185, 0.04, 0.51), (207, 0.07, 0.51)]; hi [(227, 0.08, 0.54), (268, 0.18, 0.58)]
+  [rigid@0.075] GM min pit 5.04 rll 3.88 yaw 2.13 (rll worst nom/pet pad nom (50A,  kd, limiting mode 17 Hz) | FC window 20.5 / 24.4 sweep 146.2 / 254.5 | ALL PASS no
+### Q8 C6 arm length x0.9  (n=36, dm -21.1 g, mass 1.901 kg, band 94.9-322.8 Hz)
+D-185 FAIL 19 of 36 cases
+  - nom/al6/pad soft (30A, E 1.142, Ec: kd [(199, 0.14, 1.59)]; nom [(202, 0.15, 1.61)]; hi [(96, 0.67, 1.16), (205, 0.17, 1.65)]
+  - nom/al6/pad nom (50A, E 2.456, zm : hi [(98, 0.69, 1.35)]
+  - nom/al6/pad stiff (70A, E 5.52, zm: hi [(98, 0.69, 1.35)]; hi [(98, 0.66, 1.28)]
+  - nom/al6/pad nom, K 0.25 GPa (zm 74: hi [(98, 0.69, 1.35)]
+  - nom/al6/rigid+rot: kd [(216, 0.06, 0.65)]; nom [(227, 0.07, 0.67)]; hi [(95, 0.74, 1.31), (250, 0.08, 0.68)]
+  - nom/pet/pad soft (30A, E 1.142, Ec: kd [(192, 0.17, 1.62)]; nom [(194, 0.15, 1.35), (195, 0.1, 0.93), (312, 0.11, 0.57)]; hi [(198, 0.2, 1.67), (321, 0.12, 0.62)]
+  - nom/pet/pad stiff (70A, E 5.52, zm: kd [(260, 0.17, 0.55)]; nom [(268, 0.18, 0.53)]; hi [(277, 0.19, 0.54)]
+  - nom/pet/rigid+rot: kd [(206, 0.09, 0.63)]; nom [(215, 0.1, 0.66)]; hi [(235, 0.11, 0.67), (271, 0.19, 0.57)]
+  [rigid@0.075] GM min pit 4.39 rll 2.76 yaw 2.16 (rll worst nom/pet pad nom (50A,  hi, limiting mode 38 Hz) | FC window 20.3 / 21.4 sweep 209.7 / 222.5 | ALL PASS no
+### Q9 C6 +35 g at the hub  (n=36, dm +18.3 g, mass 1.940 kg, band 95.9-326.0 Hz)
+D-185 FAIL 18 of 36 cases
+  - nom/al6/pad soft (30A, E 1.142, Ec: kd [(192, 0.12, 1.38), (322, 0.04, 0.5)]; nom [(194, 0.12, 1.39), (319, 0.07, 0.52)]; hi [(196, 0.14, 1.42)]
+  - nom/al6/rigid+rot: kd [(203, 0.04, 0.52)]; nom [(213, 0.05, 0.56)]; hi [(236, 0.06, 0.58)]
+  - nom/pet/pad soft (30A, E 1.142, Ec: kd [(184, 0.14, 1.4), (296, 0.1, 0.54)]; nom [(186, 0.15, 1.42), (305, 0.11, 0.57)]; hi [(189, 0.16, 1.45), (315, 0.11, 0.62)]
+  - nom/pet/pad nom (50A, E 2.456, zm : kd [(321, 0.12, 0.98)]
+  - nom/pet/pad stiff (70A, E 5.52, zm: kd [(255, 0.16, 0.54)]; nom [(262, 0.17, 0.55)]; hi [(271, 0.18, 0.53)]; kd [(325, 0.13, 0.96)]
+  - nom/pet/pad nom, K 0.25 GPa (zm 74: kd [(321, 0.12, 0.98)]
+  - nom/pet/rigid+rot: kd [(178, 0.05, 0.55)]; nom [(185, 0.05, 0.51), (207, 0.07, 0.5)]; hi [(227, 0.08, 0.53), (265, 0.18, 0.54)]
+  [rigid@0.075] GM min pit 4.39 rll 3.88 yaw 2.13 (rll worst nom/pet pad nom (50A,  kd, limiting mode 17 Hz) | FC window 19.5 / 23.8 sweep 142.8 / 244.9 | ALL PASS no

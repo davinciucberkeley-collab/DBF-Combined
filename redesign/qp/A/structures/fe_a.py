@@ -183,14 +183,16 @@ def add_pack(F, x_hubnode, kind, pack_g, c):
 
 def build(kind="nom", y_fin=Y_FIN, rib_wall=0.8e-3, rib_wh=(30e-3, 14e-3), arm_len_scale=1.0, hub_bridge=(24e-3, 30e-3, 1.5e-3),
           foot_pad_m=0.003, wing_g=212.0, pack_g=270.0, motor_g=65.0+11.06+5.0+4.3+2.9, avionics_g=110.0, fin_skin_t=0.1e-3, fin_core=15e-3,
-          fin_E_skin=50e9, root_fix=None, verbose=False, arm_tube=(14e-3, 12e-3), bridge_cf=True, bridge_tube=(8e-3, 6e-3), spar_tube=(16e-3, 14e-3), rib_tube=None, bridge_cfg='single', bridge_yv=0.12, vtube=(8e-3, 6e-3), fin_strip=None, arm_E_scale=1.0, fin_tube=None, x_fin=None, root_g=6.0, centre_extra_g=65.0, x_hub=None, hub_extra_g=20.0, wing_cell=None, h_fin=None, hub_se=None, pack_cfg=None, bridge_f=(1.0, 1.0, 1.0), motor_mount=None):
+          fin_E_skin=50e9, root_fix=None, verbose=False, arm_tube=(14e-3, 12e-3), bridge_cf=True, bridge_tube=(8e-3, 6e-3), spar_tube=(16e-3, 14e-3), rib_tube=None, bridge_cfg='single', bridge_yv=0.12, vtube=(8e-3, 6e-3), fin_strip=None, arm_E_scale=1.0, fin_tube=None, x_fin=None, root_g=6.0, centre_extra_g=65.0, x_hub=None, hub_extra_g=20.0, wing_cell=None, h_fin=None, hub_se=None, pack_cfg=None, bridge_f=(1.0, 1.0, 1.0), motor_mount=None, span=None):
+    if span is None:   # T-145 (D-280): span from the CAD (planform_a.B, env A_SPAN); was the typed 0.90 (y +-0.45, wing lump length 0.90)
+        import os; sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); import planform_a; span = planform_a.B
     E = E_CF[kind]; G = G_CF[kind]; Ep = E_PETG[kind]; Gp = G_PETG[kind]
     F = Frame()
     A_a = math.pi/4*(arm_tube[0]**2-arm_tube[1]**2); I_a = math.pi/64*(arm_tube[0]**4-arm_tube[1]**4)
     # --- spar along y at x = X_SPAR
     A_s = math.pi/4*(spar_tube[0]**2-spar_tube[1]**2); I_s = math.pi/64*(spar_tube[0]**4-spar_tube[1]**4)
     rt = rib_tube or arm_tube; A_r = math.pi/4*(rt[0]**2-rt[1]**2); I_r = math.pi/64*(rt[0]**4-rt[1]**4)
-    ys = sorted(set([-bridge_yv, bridge_yv, -0.45, -y_fin, -0.30, -Y_M, -0.15, -0.075, 0.0, 0.075, 0.15, Y_M, 0.30, y_fin, 0.45]))
+    ys = sorted(set([-bridge_yv, bridge_yv, -span/2, -y_fin, -0.30, -Y_M, -0.15, -0.075, 0.0, 0.075, 0.15, Y_M, 0.30, y_fin, span/2]))
     for y in ys: F.node(f"s{y:+.3f}", (X_SPAR, y, 0.0))
     rho_spar = RHO_CF*A_s
     for a, b in zip(ys, ys[1:]):
@@ -200,9 +202,9 @@ def build(kind="nom", y_fin=Y_FIN, rib_wall=0.8e-3, rib_wh=(30e-3, 14e-3), arm_l
             ym = abs(0.5*(a+b)); z_ = next(z for z in wing_cell["zones"] if ym <= z[0]); s_ = wing_cell.get("scale", {"hi": 90/70, "nom": 1.0, "kd": 61/70}[kind])
             F.beam(f"s{a:+.3f}", f"s{b:+.3f}", s_*z_[1], s_*z_[2], s_*z_[3], s_*z_[4], rho_spar, (0, 0, 1), "spar", nseg=3)
     # wing (foam, tape, elevons, plugs) mass as lumps on the spar nodes, uniform in y, with 0.25 chord-ish offsets ignored
-    wing_extra = wing_g*1e-3-RHO_CF*A_s*0.90
+    wing_extra = wing_g*1e-3-RHO_CF*A_s*span
     for a, b in zip(ys, ys[1:]):
-        for y in (a, b): F.lump(f"s{y:+.3f}", wing_extra*(b-a)/0.90/2)
+        for y in (a, b): F.lump(f"s{y:+.3f}", wing_extra*(b-a)/span/2)
     # avionics + servos + misc at centre
     F.lump("s+0.000", avionics_g*1e-3+centre_extra_g*1e-3)   # T-066: centre_extra_g default 65 g = the old 30 + 35 g servo / misc lump (unchanged default)
     # --- hub, bridge, arms, motors

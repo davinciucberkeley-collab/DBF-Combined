@@ -1,0 +1,4 @@
+C6z arms 9x7 + pack -10 mm + isolator 30 Hz zeta 0.15 at s+0.075
+C6z arms 9x7 + pack -10 mm + isolator 30 Hz zeta 0.2 at s+0.075
+C6z arms 9x7 + pack -10 mm + isolator 45 Hz zeta 0.15 at s+0.075
+C6z arms 9x7 + pack -10 mm + isolator 45 Hz zeta 0.2 at s+0.075

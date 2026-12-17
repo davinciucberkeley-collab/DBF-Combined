@@ -1,0 +1,44 @@
+{
+ "steps": [
+  {
+   "id": "A2b",
+   "parts": [
+    "WNG-002"
+   ],
+   "worst_mm": 0.0,
+   "first_hit_t_mm": null,
+   "pairs": []
+  },
+  {
+   "id": "A3",
+   "parts": [
+    "WNG-003-C"
+   ],
+   "worst_mm": 0.0,
+   "first_hit_t_mm": null,
+   "pairs": []
+  },
+  {
+   "id": "A4",
+   "parts": [
+    "WNG-004-R",
+    "WNG-005-R"
+   ],
+   "worst_mm": 0.0,
+   "first_hit_t_mm": null,
+   "pairs": []
+  },
+  {
+   "id": "A5",
+   "parts": [
+    "WNG-004-L",
+    "WNG-005-L"
+   ],
+   "worst_mm": 0.0,
+   "first_hit_t_mm": null,
+   "pairs": []
+  }
+ ],
+ "tol_mm": 0.05,
+ "flipped": 0
+}

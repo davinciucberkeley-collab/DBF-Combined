@@ -1,0 +1,28 @@
+### PM40 C6 + pack soft mount bounce 40 Hz (zeta 0.3 credited / not)  (n=36, dm -16.7 g, mass 1.905 kg, band 95.0-323.2 Hz)
+D-185 FAIL 19 of 36 cases
+  - nom/al6/pad soft (30A, E 1.142, Ec: nom [(96, 0.54, 1.84)]; hi [(102, 0.57, 1.84)]
+  - nom/al6/pad nom (50A, E 2.456, zm : nom [(96, 0.54, 1.86)]; hi [(103, 0.56, 1.86)]
+  - nom/al6/pad stiff (70A, E 5.52, zm: nom [(97, 0.53, 1.87)]; hi [(103, 0.56, 1.87)]; nom [(96, 0.54, 1.84)]; hi [(102, 0.56, 1.84)]
+  - nom/al6/pad nom, K 0.25 GPa (zm 74: nom [(97, 0.53, 1.87)]; hi [(103, 0.56, 1.87)]
+  - nom/al6/rigid+rot: nom [(98, 0.52, 1.9)]; hi [(104, 0.55, 1.9)]
+  - nom/pet/pad soft (30A, E 1.142, Ec: hi [(99, 0.49, 1.84)]
+  - nom/pet/pad nom (50A, E 2.456, zm : hi [(99, 0.49, 1.86)]
+  - nom/pet/pad stiff (70A, E 5.52, zm: hi [(100, 0.48, 1.88)]; hi [(99, 0.49, 1.85)]
+  - nom/pet/pad nom, K 0.25 GPa (zm 74: hi [(100, 0.48, 1.87)]
+  - nom/pet/rigid+rot: nom [(95, 0.46, 1.9)]; hi [(101, 0.48, 1.9)]
+  [iso30z0.3@0.075] GM min pit 1.38 rll 1.24 yaw 2.03 (rll worst nom/pet rigid+rot hi, limiting mode 31 Hz) | FC window 3.5 / 3.5 sweep 17.9 / 33.7 | ALL PASS no
+  [iso30z0.3+pad zeta@0.075] GM min pit 1.38 rll 1.88 yaw 2.03 (rll worst nom/pet pad soft (30A, hi, limiting mode 26 Hz) | FC window 3.5 / 3.5 sweep 13.5 / 19.9 | ALL PASS no
+### PM60 C6 + pack soft mount bounce 60 Hz (zeta 0.3 credited / not)  (n=36, dm -16.7 g, mass 1.905 kg, band 95.0-323.2 Hz)
+D-185 FAIL 24 of 36 cases
+  - nom/al6/pad soft (30A, E 1.142, Ec: nom [(97, 0.53, 1.87)]; hi [(103, 0.56, 1.87)]
+  - nom/al6/pad nom (50A, E 2.456, zm : nom [(97, 0.53, 1.88)]; hi [(103, 0.56, 1.89)]
+  - nom/al6/pad stiff (70A, E 5.52, zm: nom [(98, 0.52, 1.9)]; hi [(104, 0.55, 1.9)]; nom [(97, 0.53, 1.89)]; hi [(104, 0.55, 1.89)]
+  - nom/al6/pad nom, K 0.25 GPa (zm 74: kd [(95, 0.5, 1.91)]; nom [(99, 0.51, 1.92)]; hi [(105, 0.54, 1.92)]
+  - nom/al6/rigid+rot: kd [(97, 0.48, 1.95)]; nom [(101, 0.49, 1.96)]; hi [(107, 0.52, 1.96)]
+  - nom/pet/pad soft (30A, E 1.142, Ec: hi [(100, 0.48, 1.87)]
+  - nom/pet/pad nom (50A, E 2.456, zm : hi [(100, 0.48, 1.89)]
+  - nom/pet/pad stiff (70A, E 5.52, zm: nom [(95, 0.46, 1.9)]; hi [(101, 0.48, 1.91)]; hi [(100, 0.48, 1.89)]
+  - nom/pet/pad nom, K 0.25 GPa (zm 74: nom [(96, 0.45, 1.93)]; hi [(102, 0.47, 1.93)]
+  - nom/pet/rigid+rot: kd [(95, 0.43, 1.95)]; nom [(98, 0.43, 1.97)]; hi [(104, 0.45, 1.97)]
+  [iso30z0.3@0.075] GM min pit 3.22 rll 1.26 yaw 2.03 (rll worst nom/pet pad nom (50A,  hi, limiting mode 32 Hz) | FC window 3.9 / 3.9 sweep 17.8 / 34.1 | ALL PASS no
+  [iso30z0.3+pad zeta@0.075] GM min pit 3.22 rll 1.43 yaw 2.03 (rll worst nom/pet pad soft (30A, hi, limiting mode 31 Hz) | FC window 3.6 / 3.7 sweep 12.2 / 17.3 | ALL PASS no

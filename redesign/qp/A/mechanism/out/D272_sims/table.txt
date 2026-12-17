@@ -1,0 +1,20 @@
+D272_FWDCG_RQ4 {'pitch_use_15': 0.86, 'elevon_max_deg': 20.0, 't_elevon_sat_s': 0.3, 't_to_1.3Vs_s': 10.1, 'alt_peak_abs': 94.4, 'u_max': 0.796}
+D272_FWDCG_T074 {'pitch_use_15': 0.68, 'elevon_max_deg': 10.3, 't_elevon_sat_s': 0, 't_to_1.3Vs_s': 10.1, 'alt_peak_abs': 94.5, 'u_max': 0.796}
+D272_NP44_T074 {'pitch_use_15': 0.43, 'elevon_max_deg': 6.6, 't_elevon_sat_s': 0, 't_to_1.3Vs_s': 10.4, 'alt_peak_abs': 95.2, 'u_max': 0.789}
+D272_RQ4 {'pitch_use_15': 0.73, 'elevon_max_deg': 19.1, 't_elevon_sat_s': 0, 't_to_1.3Vs_s': 10.4, 'alt_peak_abs': 95.1, 'u_max': 0.791}
+D272_RQ4b {'pitch_use_15': 0.77, 'elevon_max_deg': 19.7, 't_elevon_sat_s': 0.1, 't_to_1.3Vs_s': 10.3, 'alt_peak_abs': 94.9, 'u_max': 0.791}
+D272_RQ5 {'pitch_use_15': 0.64, 'elevon_max_deg': 15.0, 't_elevon_sat_s': 0, 't_to_1.3Vs_s': 10.5, 'alt_peak_abs': 95.0, 'u_max': 0.791}
+D272_RQ5b {'pitch_use_15': 0.64, 'elevon_max_deg': 15.0, 't_elevon_sat_s': 0, 't_to_1.3Vs_s': 10.5, 'alt_peak_abs': 95.0, 'u_max': 0.791}
+D272_T074 {'pitch_use_15': 0.52, 'elevon_max_deg': 7.9, 't_elevon_sat_s': 0, 't_to_1.3Vs_s': 10.2, 'alt_peak_abs': 94.9, 'u_max': 0.791}
+D272_T074b {'pitch_use_15': 0.54, 'elevon_max_deg': 8.1, 't_elevon_sat_s': 0, 't_to_1.3Vs_s': 10.3, 'alt_peak_abs': 95.0, 'u_max': 0.791}
+D272_T074c {'pitch_use_15': 0.54, 'elevon_max_deg': 8.2, 't_elevon_sat_s': 0, 't_to_1.3Vs_s': 10.3, 'alt_peak_abs': 94.8, 'u_max': 0.791}
+D272_Z5 {'pitch_use_15': 0.49, 'elevon_max_deg': 7.5, 't_elevon_sat_s': 0, 't_to_1.3Vs_s': 8.7, 'alt_peak_abs': 96.6, 'u_max': 0.835, 'tipped_over': False}
+D272_Z5b {'pitch_use_15': 0.51, 'elevon_max_deg': 7.8, 't_elevon_sat_s': 0, 't_to_1.3Vs_s': 8.8, 'alt_peak_abs': 98.4, 'u_max': 0.835, 'tipped_over': False}
+D272_belly5 {'files': ['result.json'], 'tag': 'D272_belly5', 'armed': True, 'mode_after_arm': 18, 'reached_alt': True, 'mode_hold': 19}
+D272_h60 {'files': ['result.json'], 'tag': 'D272_h60', 'armed': True, 'mode_after_arm': 18, 'reached_alt': True, 'mode_hold': 19}
+D272_h60s2 {'files': ['result.json'], 'tag': 'D272_h60s2', 'armed': True, 'mode_after_arm': 18, 'reached_alt': True, 'mode_hold': 19}
+D272_h60s3 {'files': ['result.json'], 'tag': 'D272_h60s3', 'armed': True, 'mode_after_arm': 18, 'reached_alt': True, 'mode_hold': 19}
+D272_h70 {'files': ['result.json'], 'tag': 'D272_h70', 'armed': True, 'mode_after_arm': 18, 'reached_alt': True, 'mode_hold': 19}
+D272_h70s2 {'files': ['result.json'], 'tag': 'D272_h70s2', 'armed': True, 'mode_after_arm': 18, 'reached_alt': True, 'mode_hold': 19}
+D272_h80 {'files': ['result.json'], 'tag': 'D272_h80', 'armed': True, 'mode_after_arm': 18, 'reached_alt': True, 'mode_hold': 19}
+D272_h90 {'files': ['result.json'], 'tag': 'D272_h90', 'armed': True, 'mode_after_arm': 18, 'reached_alt': True, 'mode_hold': 19}

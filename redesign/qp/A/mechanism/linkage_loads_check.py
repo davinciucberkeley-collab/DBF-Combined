@@ -38,6 +38,13 @@ FACTORS (project basis, structures/fea_arm.py KF / KP): hold: printed / bonded 2
    comparison; tape properties are "-", so the cell is not credited.
 6. Keeper bridge MEC-008 (review r3 m-4): hand calculation, section 6 below (cantilever bridge, vertical rod reaction by moment balance on the rod).
 7. Servo speed vs hinge load through the linkage (T-056, R-PHY-08): section 7 below (DC-motor torque-speed line through the solved gearing).
+D-271 (T-114, 2026-12-02) REPLACES the foam-only / PETG-only paths of sections 3, 4 and the hole checks of section 2 with a glass-skin load path
+(design note out/T114_design.md; the old numbers stay in the JSON as "superseded" records): 2-ply 1080 glass skin makes each elevon a closed cell (Bredt-Batho);
+the horn rib is strapped to both skins; the horn head is 0.5 mm CF / 1.0 mm PETG / 0.5 mm CF. New checks, all EST allowables (labelled): (a) foam share
+tau_f = G_f t_max T / (G_s J_cell + G_f J_foam), J_cell = 4 A^2 t / s, t = 2 plies x 0.05 mm, G_skin 3.0 GPa, G_foam from E 10 MPa (the stiffer foam gives the larger
+share: conservative), allowable 86 kPa; (b) skin shear q = T / (2 A), tau = q / t, allowable 25 MPa; (c) strap bond: (F + F h / L_rib) over 2 laps x 8 mm x 52.7 mm x 2 edges,
+allowable 5 MPa; (d) CF pin bearing F / (d 2 t_cf), allowable 220 MPa (NCAMP 3K plain weave pin bearing 551 MPa x 0.4, EST), CF shear-out F / (2 2 t_cf e) allowable 30 MPa
+(low end of the 30-41 MPa CF short-beam shear; knowledge/elevon-load-path-2026-12-02.md); (e) damper slew torque x3.2 (40,000 cSt fluid = 40,000 / 12,500, D-283; was x2.8 at 35,000 cSt, D-271) in section 7.
 5. Free play budget (M-4): from out/linkage_kinematics.json (hole clearances / horn radius + the Z-bend freedom K7) against the 1 deg guide
    (review/QP-4/SERVO.md s4). Clevis cheek holes "-": measured at E1.
 """
@@ -73,7 +80,20 @@ KGFCM = 9.80665e-2                                  # N m per kgf cm (standard g
 TAU_STALL_84 = 4.7 * KGFCM                          # 0.461 N m: ES3054HV 4.7 kgf cm at 8.4 V (SERVO.md s2, RMRC 85975, 2026-11-15); NOT available from the Kakute
 TAU_STALL_60 = 0.333                                # N m at 6.0 V (SERVO.md s2: 3.4 kgf cm = 0.333 N m, published pair with the 0.13 s / 60 deg speed)
 OMEGA_NL = math.radians(60.0) / 0.13                # rad/s no-load at 6.0 V (SERVO.md s2: 0.13 s / 60 deg; 7.2 V speed "-" (not published): the 6 V value is used, conservative)
-PRELOAD_NM, DAMPER_SLEW_NM = 0.0093, 0.0098         # N m at the hinge, EST (FIXES2 s2; params-A.json servo.preload_nm / damper_slew_nm)
+_SERVO = json.load(open(os.path.join(HERE, '..', 'params-A.json'), encoding='utf-8'))['servo']
+PRELOAD_NM = _SERVO['preload_nm']['value']                  # N m at the hinge, EST (FIXES2 s2)
+DAMPER_SLEW_NM = _SERVO['damper_slew_nm']['value']          # N m at the hinge, EST: 0.03136 = 3.2 x 0.0098 (D-283: 40,000 cSt fluid; was 0.02744 at 35,000 cSt, D-271; params-A.json servo.damper_slew_nm from gen_params_a.py)
+DAMPER_SLEW_NM_OLD = 0.0098                         # N m, 12,500 cSt fluid (FIXES2 s2): superseded record
+# ---- D-271 glass-skin load path (all EST unless a source is named; design note out/T114_design.md)
+SKIN_PLIES, SKIN_PLY_T = 2, 0.05 * MM               # 2 plies 1080; 0.05 mm = low end of the sourced dry thickness 0.05-0.064 mm (knowledge/elevon-load-path-2026-12-02.md): conservative for stress and GJ
+G_SKIN = 3.0e9                                      # Pa EST, 0/90 wet-layup E-glass in-plane shear, low value
+SKIN_SHEAR_ALLOW = 25e6                             # Pa EST (no sourced value found by the scout)
+E_FOAM_STIFF = 10e6                                 # Pa, upper end of the 5-10 MPa foam range (stiffer foam takes the larger share: conservative)
+NU_FOAM = 0.1                                       # EST (as section 3)
+STRAP_LAP, STRAP_EDGES = 8e-3, 2                    # 8 mm lap each side, rib top and bottom edges (D-271 note item 2)
+STRAP_ALLOW = 5e6                                   # Pa EST, epoxy / glass lap shear
+CF_BEAR_ALLOW = 220e6                               # Pa EST: NCAMP 3K plain-weave pin bearing B-basis 551 MPa (autoclave prepreg) x 0.4 for a thin press sheet, e/D 2.3 drilled hole
+CF_SHEAROUT_ALLOW = 30e6                            # Pa EST: low end of the 30-41 MPa CF short-beam shear
 CROSSOVER_HZ = 2.2                                  # rate-loop crossover of the chosen gains (review/QP-4/CLAIMS-FIX.md: 2.6 -> 2.2 Hz, D-191)
 ROLL_AMP_DEG = 11.0                                 # elevon amplitude for the 90 deg/s roll rate (REQUIREMENTS-A.md A-P11, EST: "about +-11 deg")
 ELEV_STEP_S = 0.25                                  # 0 -> +-20 deg reached within 0.25 s (elevon_dynamics.py criterion D5, EST)
@@ -122,10 +142,10 @@ def rod_leg(f_hold, f_stall):
     out['music_wire_ok_recalled'] = bool(out['required_yield_MPa_governing'] <= ALLOW_A228)
     f_test = 1.5 * f_stall * e_hi / e_lo
     out['receipt_test_load_N'] = f_test
-    out['receipt_test'] = ('form the Z-bend on an M02 rod, clamp the arm-hole end in a 2 mm plate with a 1.3 mm hole (rod resting on the plate), load the rod end along its axis with '
+    out['receipt_test'] = ('form the Z-bend on an M02 rod (DuBro 2-56, d %.2f mm), clamp the arm-hole end in a 2 mm plate with a %.2f mm hole (rod resting on the plate), load the rod end along its axis with '
                            '%.0f N for 10 s (= 1.5 x the %.1f N stall force x e_hi / e_lo = %.2f / %.2f, so the rod resting on the plate sees the moment of the keeper-lifted hi state, '
-                           'review r3 m-3): pass = no permanent set over 0.2 mm at the far end; a rod that fails is replaced by ASTM A228 music wire 1.2 mm and the test repeated'
-                           % (f_test, f_stall, e_hi * 1e3, e_lo * 1e3))
+                           'review r3 m-3): pass = no permanent set over 0.2 mm at the far end; a rod that fails is replaced by ASTM A228 music wire of the same diameter and the test repeated'
+                           % (D * 1e3, e.ARM_HOLE_D * 1e3, f_test, f_stall, e_hi * 1e3, e_lo * 1e3))
     return out
 
 
@@ -146,19 +166,24 @@ def blade(f_hold, f_stall):
     for z in zs:
         w = _slice_width(pr, z)
         m_arm = e.ROD_Z - z
-        rows.append((z, w, m_arm, 6 * m_arm / (e.HORN_T * w ** 2)))     # sigma per newton
+        rows.append((z, w, m_arm, 6 * m_arm / (e.HORN_CORE_T * w ** 2)))     # sigma per newton (D-271: PETG core 1.0 mm only, CF cheeks not credited: conservative; was 2.0 mm)
     zg, wg, ag, sg = max(rows, key=lambda r: r[3])
     lig = e.HORN_HR - e.HORN_HOLE_D / 2
-    out = dict(model='horizontal sections of the drawn outline (slices of electrical.horn_profile, hole not deducted below the hole edge); sigma = 6 F (z_hole - z) / (t w^2); bearing F / (d_pin t); shear-out F / (2 t e)',
+    out = dict(model='horizontal sections of the drawn outline (slices of electrical.horn_profile, hole not deducted below the hole edge); sigma = 6 F (z_hole - z) / (t w^2) with t = the 1.0 mm PETG core (D-271, CF cheeks not credited); PETG bearing F / (d_pin 2.0 mm) and shear-out are the SUPERSEDED record, the CF checks are in cf',
                governing_z_mm=zg * 1e3, governing_width_mm=wg * 1e3, governing_lever_mm=ag * 1e3, print='lying flat (profile plane = layer plane)',
                allowable_inlayer_MPa_EST=PETG_INLAYER, allowable_bearing_MPa_EST=PETG_BEAR, ligament_mm=lig * 1e3)
     for name, F, kf in (('hold', f_hold, KP), ('stall', f_stall, K_STALL_PRINTED)):
         sb = sg * F / 1e6
-        brg = F / (PIN_D * e.HORN_T) / 1e6
+        brg = F / (PIN_D * e.HORN_T) / 1e6                  # superseded PETG-only record (2.0 mm PETG head)
         sho = F / (2 * e.HORN_T * lig) / 1e6
+        t_cf = 2 * e.HORN_CF_T                              # two 0.5 mm CF cheeks (D-271); PETG ignored
+        cfb = kf * F / (PIN_D * t_cf)
+        cfs = kf * F / (2 * t_cf * lig)
         out[name] = dict(F_N=F, factor=kf, root_sigma_MPa=sb, root_factored_MPa=kf * sb, root_ok=bool(kf * sb <= PETG_INLAYER),
                          bearing_MPa=brg, bearing_factored_MPa=kf * brg, bearing_ok=bool(kf * brg <= PETG_BEAR),
-                         shearout_MPa=sho, shearout_factored_MPa=kf * sho, shearout_ok=bool(kf * sho <= PETG_INLAYER / math.sqrt(3) * 1.0))
+                         shearout_MPa=sho, shearout_factored_MPa=kf * sho, shearout_ok=bool(kf * sho <= PETG_INLAYER / math.sqrt(3) * 1.0),
+                         cf=dict(t_cf_total_mm=t_cf * 1e3, bearing_factored_MPa=cfb / 1e6, bearing_allow_MPa_EST=CF_BEAR_ALLOW / 1e6, bearing_ok=bool(cfb <= CF_BEAR_ALLOW),
+                                 shearout_factored_MPa=cfs / 1e6, shearout_allow_MPa_EST=CF_SHEAROUT_ALLOW / 1e6, shearout_ok=bool(cfs <= CF_SHEAROUT_ALLOW)))
     return out
 
 
@@ -248,6 +273,95 @@ def elevon_torsion(f_stall):
     return out
 
 
+def section_perimeter():
+    xs = np.linspace(c.XH, c.C, 3000)
+    zu = np.array([c.zu(x) for x in xs])
+    zl = np.array([c.zl(x) for x in xs])
+    return float(np.hypot(np.diff(xs), np.diff(zu)).sum() + np.hypot(np.diff(xs), np.diff(zl)).sum() + (zu[0] - zl[0]))
+
+
+def glass_cell(tors):
+    """D-271 sections 4 and 4b: elevon torsion in the glass-skinned closed cell. Foam share (Bredt-Batho cell + Saint-Venant foam in parallel, equal twist) and
+    skin shear flow. The superseded foam-only numbers are in elevon_torsion_foam_only."""
+    A = tors['section_area_mm2'] * 1e-6
+    J_foam = tors['J_mm4'] * 1e-12
+    t_max = tors['t_max_mm'] * 1e-3
+    s_per = section_perimeter()
+    t_skin = SKIN_PLIES * SKIN_PLY_T
+    J_cell = 4 * A ** 2 * t_skin / s_per
+    G_f = E_FOAM_STIFF / (2 * (1 + NU_FOAM))
+    out = dict(model='closed cell (Bredt-Batho) J_cell = 4 A^2 t / s in parallel with the foam (Saint-Venant J_foam): twist rate = T / (G_skin J_cell + G_foam J_foam); foam tau = G_foam t_max x twist rate; skin q = T / (2 A), tau = q / t',
+               A_mm2=A * 1e6, perimeter_mm=s_per * 1e3, t_skin_mm=t_skin * 1e3, J_cell_mm4=J_cell * 1e12, J_foam_mm4=J_foam * 1e12, G_skin_GPa_EST=G_SKIN / 1e9, G_foam_MPa=G_f / 1e6,
+               foam_allow_kPa_EST=FOAM_SHEAR / 1e3, skin_allow_MPa_EST=SKIN_SHEAR_ALLOW / 1e6, foam_share_of_stiffness=G_f * J_foam / (G_SKIN * J_cell + G_f * J_foam))
+    for name, T, kf in (('hold', tors['hold']['T_Nm'], KP), ('stall', tors['stall']['T_Nm'], K_STALL_PRINTED)):
+        thp = T / (G_SKIN * J_cell + G_f * J_foam)
+        tau_f = G_f * t_max * thp
+        q = T / (2 * A)
+        tau_s = q / t_skin
+        out[name] = dict(T_Nm=T, factor=kf, twist_rate_deg_per_m=math.degrees(thp), foam_tau_kPa=tau_f / 1e3, foam_factored_kPa=kf * tau_f / 1e3, foam_ok=bool(kf * tau_f <= FOAM_SHEAR),
+                         skin_q_N_per_m=q, skin_tau_MPa=tau_s / 1e6, skin_factored_MPa=kf * tau_s / 1e6, skin_ok=bool(kf * tau_s <= SKIN_SHEAR_ALLOW))
+    return out
+
+
+def horn_foam_share(cell):
+    """The rib is tied to the skin cell by the straps, so the foam beside it strains only with the cell twist: horn-rib foam face shear = the foam shear of
+    the cell (glass_cell foam_tau), same allowable; hold x 2.156 (outboard share of the hinge moment), stall x 1.4375 (whole stall torque)."""
+    return dict(model=horn_foam_share.__doc__.strip(),
+                hold=dict(factored_kPa=cell['hold']['foam_factored_kPa'], ok=cell['hold']['foam_ok']), stall=dict(factored_kPa=cell['stall']['foam_factored_kPa'], ok=cell['stall']['foam_ok']),
+                allowable_kPa_EST=FOAM_SHEAR / 1e3)
+
+
+def strap_bond(f_stall):
+    """D-271 strap bond at stall: F x 1.4375 plus the couple F h / L_rib (h = hole height above the rib mid-depth at the blade base), over 2 laps x 8 mm x L_rib x 2 edges."""
+    L_rib = e.HORN_RIB_X1 - e.HORN_PX0
+    zm = (c.zu(e.HORN_BX1) + c.zl(e.HORN_BX1)) / 2
+    h = e.ROD_Z - zm
+    area = 2 * STRAP_LAP * L_rib * STRAP_EDGES
+    f_tot = K_STALL_PRINTED * (f_stall + f_stall * h / L_rib)
+    return dict(model='(F + F h / L_rib) x 1.4375 over the strap lap area 2 laps x 8 mm x L_rib x 2 edges (scalar sum of the shear and the couple force: conservative)',
+                F_N=f_stall, h_mm=h * 1e3, L_rib_mm=L_rib * 1e3, area_mm2=area * 1e6, force_factored_N=f_tot, tau_MPa=f_tot / area / 1e6, allow_MPa_EST=STRAP_ALLOW / 1e6, ok=bool(f_tot / area <= STRAP_ALLOW))
+
+
+E_STEEL = 200e9                                    # Pa, steel rod (EST: A228 music wire 205-210 GPa, not re-read; 200 is the low, conservative end)
+
+
+def rod_column(f_hold, f_stall, e_lo, e_hi):
+    """Section 1b (2026-12-02, D-269): the whole pushrod as a beam-column. MODEL: pinned-pinned rod of length L (arm hole to clevis pin, k.L_ROD), the
+    axial force F enters at the Z-bend end with the eccentricity e (rod axis above the arm mid-plane: e_lo resting on the arm, e_hi against the keeper)
+    and on the axis at the clevis end, so the rod carries an end moment M0 = F e at one end, zero at the other. Exact beam-column solution
+    M(x) = M0 sin(k (L - x)) / sin(k L), k = sqrt(F / (E I)); the peak over x and the axial stress give sigma = F / A + M_max c / I, judged against the A228
+    bending allowable (the same recalled constants as section 1). Euler load Pcr = pi^2 E I / L^2 is reported (F must stay below it). VALIDITY: slender
+    straight rod, linear elastic, small deflection; the end fixity of a Z-bend in a hole and a clevis on a pin is taken as pinned (K = 1, conservative).
+    FACTOR: the stall force x 1.0 and x 1.5 (as the leg); hold x 1.5. Replaces the 2026-11-15 Euler-only check in structures/qp5_checks.md section 1
+    (34.8 N, no eccentricity), which predates the 8 V servo rail (D-262)."""
+    I = math.pi * D ** 4 / 64
+    A = math.pi * D * D / 4
+    L = k.L_ROD
+    pcr = math.pi ** 2 * E_STEEL * I / L ** 2
+    out = dict(model=rod_column.__doc__.split('MODEL:')[1].split('VALIDITY')[0].strip(), d_mm=D * 1e3, L_mm=L * 1e3, E_GPa=E_STEEL / 1e9,
+               Pcr_N=pcr, allowable_MPa_recalled=ALLOW_A228)
+
+    def peak(F, ecc):
+        kk = math.sqrt(F / (E_STEEL * I))
+        if kk * L >= math.pi:
+            return float('inf'), float('inf')
+        m0 = F * ecc
+        mmax = max(m0 * math.sin(kk * (L - x)) / math.sin(kk * L) for x in np.linspace(0, L, 401))
+        return mmax / m0, (F / A + mmax * (D / 2) / I) / 1e6
+    cases = {}
+    for name, F, sf in (('hold_x1.5', f_hold, 1.5), ('stall_x1.0', f_stall, 1.0), ('stall_x1.5', f_stall, 1.5)):
+        for tag, ecc in (('lo', e_lo), ('hi', e_hi)):
+            amp, sig = peak(F * sf, ecc)
+            cases['%s_%s' % (name, tag)] = dict(F_N=F * sf, P_over_Pcr=F * sf / pcr, moment_amplification=amp, sigma_MPa=sig,
+                                                margin=ALLOW_A228 / sig - 1 if sig else float('inf'))
+    out['cases'] = cases
+    gov = cases['stall_x1.5_hi']
+    out['governing'] = 'stall_x1.5_hi'
+    out['sigma_governing_MPa'] = gov['sigma_MPa']
+    out['ok'] = bool(gov['sigma_MPa'] <= ALLOW_A228)
+    return out
+
+
 def keeper_bridge(f_hold, f_stall, e_hi):
     """Section 6 (review r3 m-4). MEC-008 bridge, hand calculation. MODEL: the rod is a two-force member pinned at the clevis, loaded by the arm hole at the arm
     mid-plane, so the axial force F acts with the eccentricity e_hi (rod axis above the arm mid-plane, rod lifted against the keeper) and the moment F e_hi is
@@ -311,16 +425,19 @@ def servo_speed():
     for name, tau_s in (('6.0V_pair_0.333', TAU_STALL_60), ('8.0V_EST_0.440_speed_at_6V', TAU_STALL)):
         tau_hold = g_end * HINGE_NM
         tau_load = g_end * (HINGE_NM + PRELOAD_NM + DAMPER_SLEW_NM)
+        tau_load_old = g_end * (HINGE_NM + PRELOAD_NM + DAMPER_SLEW_NM_OLD)
         om_s = OMEGA_NL * (1 - tau_load / tau_s)
         rate = math.degrees(g_end * om_s)
         cases[name] = dict(tau_stall_Nm=tau_s, tau_hold_Nm=tau_hold, torque_margin_hold=tau_s / tau_hold, tau_loaded_Nm=tau_load, torque_margin_loaded=tau_s / tau_load,
-                           servo_speed_loaded_rad_s=om_s, elevon_rate_loaded_deg_s=rate, elevon_rate_no_load_deg_s=math.degrees(g_end * OMEGA_NL),
+                           superseded_damper_12500cSt=dict(damper_slew_Nm=DAMPER_SLEW_NM_OLD, tau_loaded_Nm=tau_load_old, torque_margin_loaded=tau_s / tau_load_old,
+                                                           elevon_rate_loaded_deg_s=math.degrees(g_end * OMEGA_NL * (1 - tau_load_old / tau_s))),
+                           damper_slew_Nm=DAMPER_SLEW_NM, servo_speed_loaded_rad_s=om_s, elevon_rate_loaded_deg_s=rate, elevon_rate_no_load_deg_s=math.degrees(g_end * OMEGA_NL),
                            speed_margin_R1=rate / req['R1_step_deg_s'], speed_margin_R2=rate / req['R2_sine_deg_s'], speed_margin_R3=rate / req['R3_sine_full_throw_deg_s'],
                            sine_limit_Hz_at_11deg=rate / (2 * math.pi * ROLL_AMP_DEG), sine_limit_Hz_at_20deg=rate / (2 * math.pi * k.ELEV_LIM),
                            ok=bool(rate >= req['R1_step_deg_s'] and rate >= req['R2_sine_deg_s']))
     out['cases'] = cases
     out['ok'] = all(c['ok'] for c in cases.values())
-    out['cross_check'] = 'AR-002 (linkage_dynamics.json): hold_margin 2.93 at 0.397 N m and 2.46 at 0.333 N m for tau = g x 0.146; this adds preload + damper (g x 0.1653 N m) and the speed'
+    out['cross_check'] = 'AR-002 (linkage_dynamics.json): hold_margin 2.93 at 0.397 N m and 2.46 at 0.333 N m for tau = g x 0.146; this adds preload + damper (g x (0.0 preload, strips removed + 0.03136) N m with the 40,000 cSt damper = 3.2 x 0.0098, D-283; was 0.02744 at 35,000 cSt, D-271 and 0.0098 at 12,500 cSt) and the speed'
     out['not_modelled'] = 'servo rotor / gear inertia, BEC rail sag under load (lowers torque and speed), stall current: all "-"'
     return out
 
@@ -342,6 +459,7 @@ def main():
                           dynamic_step_peak_N_not_used=dyn['rod']['peak_compression_N'], hinge_vd_Nm=HINGE_NM, KP=KP, K_stall_printed=K_STALL_PRINTED,
                           arm_joint_state=k.STATE)}
     out['z_bend_leg'] = rod_leg(f_hold, fs)
+    out['rod_column'] = rod_column(f_hold, fs, out['z_bend_leg']['e_lo_mm'] * MM, out['z_bend_leg']['e_hi_mm'] * MM)
     out['keeper_bridge_MEC008'] = keeper_bridge(f_hold, fs, out['z_bend_leg']['e_hi_mm'] * MM)
     out['stall_8p4V_informational'] = stall_84(stall_force_at(TAU_STALL_84)[0], out['z_bend_leg'])
     out['servo_speed_torque_T056'] = servo_speed()
@@ -349,16 +467,23 @@ def main():
     out['horn_blade'] = blade(f_hold, fs)
     out['horn_rib_foam'] = rib_foam(f_hold, fs)
     out['elevon_torsion_foam_only'] = elevon_torsion(fs)
+    out['glass_cell_D271'] = glass_cell(out['elevon_torsion_foam_only'])
+    out['horn_rib_foam_glass_D271'] = horn_foam_share(out['glass_cell_D271'])
+    out['horn_strap_bond_D271'] = strap_bond(fs)
     out['horn_rib_vs_elevon_body_hold'] = out['horn_rib_foam']['hold']['factored_kPa_max'] / out['elevon_torsion_foam_only']['hold']['factored_kPa']
     fp = kin['free_play_budget_deg']
     out['free_play'] = dict(total_known_deg=fp['total_known_deg'], guide_deg=1.0, ok=bool(fp['total_known_deg'] <= 1.0), parts=fp,
                             basis='FLUTTER basis (review r3 m-7): the 1 deg guide is the SERVO.md s4 flutter limit, kept as the claim limit because it is the only sourced number (a control-precision limit has none). Not in the budget: servo gear backlash ("-") and the clevis cheek holes ("-"): measure the BUILT value at BUILD D5b / E1 and compare it with 1 deg.',
-                            mitigation='hinge viscous damper: flutter has no instability for any K 0.01-20 N m/rad (FIXES2 s1, CL-A-FLUTTER-ELEVON-*), preload strips remove low-amplitude slack; E1 bench measurement')
-    out['pass'] = dict(rod_leg_music_wire_recalled=out['z_bend_leg']['music_wire_ok_recalled'],
+                            mitigation='hinge viscous damper: flutter has no instability for any K 0.01-20 N m/rad (FIXES2 s1, CL-A-FLUTTER-ELEVON-*, D-283 40,000 cSt fluid); free play now inside the 1 deg guide with the #58 / 1.90 mm drilled holes, so the hinge preload strips are removed (D-271); E1 bench measurement')
+    out['pass'] = dict(rod_leg_music_wire_recalled=out['z_bend_leg']['music_wire_ok_recalled'], rod_column_stall=out['rod_column']['ok'],
                        blade_root_hold=out['horn_blade']['hold']['root_ok'], blade_root_stall=out['horn_blade']['stall']['root_ok'],
-                       hole_bearing_hold=out['horn_blade']['hold']['bearing_ok'], hole_bearing_stall=out['horn_blade']['stall']['bearing_ok'],
-                       rib_foam_hold=out['horn_rib_foam']['hold']['ok'], rib_foam_stall=out['horn_rib_foam']['stall']['ok'],
-                       elevon_torsion_foam_hold=out['elevon_torsion_foam_only']['hold']['ok'], elevon_torsion_foam_stall=out['elevon_torsion_foam_only']['stall']['ok'],
+                       hole_bearing_cf_hold=out['horn_blade']['hold']['cf']['bearing_ok'], hole_bearing_cf_stall=out['horn_blade']['stall']['cf']['bearing_ok'],
+                       hole_shearout_cf_stall=out['horn_blade']['stall']['cf']['shearout_ok'],
+                       rib_foam_hold=out['horn_rib_foam_glass_D271']['hold']['ok'], rib_foam_stall=out['horn_rib_foam_glass_D271']['stall']['ok'],
+                       elevon_torsion_foam_hold=out['glass_cell_D271']['hold']['foam_ok'], elevon_torsion_foam_stall=out['glass_cell_D271']['stall']['foam_ok'],
+                       elevon_skin_hold=out['glass_cell_D271']['hold']['skin_ok'], elevon_skin_stall=out['glass_cell_D271']['stall']['skin_ok'], horn_strap_stall=out['horn_strap_bond_D271']['ok'],
+                       superseded_foam_only_rib_hold=out['horn_rib_foam']['hold']['ok'], superseded_foam_only_rib_stall=out['horn_rib_foam']['stall']['ok'],
+                       superseded_foam_only_torsion_hold=out['elevon_torsion_foam_only']['hold']['ok'], superseded_petg_bearing_stall=out['horn_blade']['stall']['bearing_ok'],
                        free_play_le_1deg=out['free_play']['ok'],
                        keeper_bridge_hold=out['keeper_bridge_MEC008']['hold']['ok'], keeper_bridge_stall=out['keeper_bridge_MEC008']['stall']['ok'],
                        servo_speed_margin_ge_1=out['servo_speed_torque_T056']['ok'])
@@ -368,6 +493,10 @@ def main():
     show = {kk: out[kk] for kk in ('inputs', 'pass', 'horn_rib_vs_elevon_body_hold')}
     show['rod_leg'] = {kk: out['z_bend_leg'][kk] for kk in ('hold', 'stall', 'required_yield_MPa_governing', 'collapse_Fc_N_at_required_yield')}
     show['blade'] = {kk: out['horn_blade'][kk] for kk in ('governing_width_mm', 'governing_lever_mm', 'hold', 'stall')}
+    show['glass_cell_D271'] = out['glass_cell_D271']
+    show['rib_glass'] = out['horn_rib_foam_glass_D271']
+    show['strap'] = out['horn_strap_bond_D271']
+    show['cf'] = {n_: out['horn_blade'][n_]['cf'] for n_ in ('hold', 'stall')}
     show['rib'] = {kk: out['horn_rib_foam'][kk] for kk in ('hold', 'stall', 'sweep')}
     show['elevon'] = {kk: out['elevon_torsion_foam_only'][kk] for kk in ('J_mm4', 'hold', 'stall')}
     show['free_play'] = out['free_play']['total_known_deg']

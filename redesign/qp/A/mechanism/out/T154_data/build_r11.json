@@ -1,0 +1,16 @@
+{
+ "place_x": "const a = importPart(external(\"e61661a9-9b3e-5728-8be3-0d6422d10fd9\"));\na.place({ x: 10, y: 0, z: 0 });",
+ "place_translate": "const a = importPart(external(\"e61661a9-9b3e-5728-8be3-0d6422d10fd9\"));\na.place({ translate: [10, 0, 0] });",
+ "place_translation": "const a = importPart(external(\"e61661a9-9b3e-5728-8be3-0d6422d10fd9\"));\na.place({ translation: [10, 0, 0] });",
+ "place_origin": "const a = importPart(external(\"e61661a9-9b3e-5728-8be3-0d6422d10fd9\"));\na.place({ origin: [10, 0, 0] });",
+ "place_pos": "const a = importPart(external(\"e61661a9-9b3e-5728-8be3-0d6422d10fd9\"));\na.place({ pos: [10, 0, 0] });",
+ "place_offset": "const a = importPart(external(\"e61661a9-9b3e-5728-8be3-0d6422d10fd9\"));\na.place({ offset: [10, 0, 0] });",
+ "place_location": "const a = importPart(external(\"e61661a9-9b3e-5728-8be3-0d6422d10fd9\"));\na.place({ location: [10, 0, 0] });",
+ "place_rotate": "const a = importPart(external(\"e61661a9-9b3e-5728-8be3-0d6422d10fd9\"));\na.place({ rotate: [0, 0, 90] });",
+ "place_rotation": "const a = importPart(external(\"e61661a9-9b3e-5728-8be3-0d6422d10fd9\"));\na.place({ rotation: [0, 0, 90] });",
+ "place_angle": "const a = importPart(external(\"e61661a9-9b3e-5728-8be3-0d6422d10fd9\"));\na.place({ axis: [0,0,1], angle: 90 });",
+ "place_empty": "const a = importPart(external(\"e61661a9-9b3e-5728-8be3-0d6422d10fd9\"));\na.place({});",
+ "place_tx": "const a = importPart(external(\"e61661a9-9b3e-5728-8be3-0d6422d10fd9\"));\na.place({ tx: 10 });",
+ "place_dx": "const a = importPart(external(\"e61661a9-9b3e-5728-8be3-0d6422d10fd9\"));\na.place({ dx: 10 });",
+ "place_frame": "const a = importPart(external(\"e61661a9-9b3e-5728-8be3-0d6422d10fd9\"));\na.place({ frame: { origin: [10,0,0] } });"
+}

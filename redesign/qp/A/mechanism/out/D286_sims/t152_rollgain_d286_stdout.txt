@@ -1,0 +1,10 @@
+worst tasks:
+ 2.12696 ('C1d D30 | fly [F14 F11 + rll FLTD 20]', ('lower', 'petg', 'pad nom (50A, E 2.456, zm 161), tray 24'), 'hi')
+ 2.12696 ('C1d D30 | fly [F14 F11 + rll FLTD 20]', ('lower', 'petg', 'pad nom, K 0.25 GPa (zm 74), tray 24'), 'hi')
+ 2.12696 ('C1d D30 | fly [F14 F11 + rll FLTD 20]', ('lower', 'petg', 'pad soft (30A, E 1.142, Ec=E), tray 24'), 'hi')
+ 2.12696 ('C1d D30 | fly [F14 F11 + rll FLTD 20]', ('lower', 'petg', 'pad stiff (70A, E 5.52, zm 108), tray 24'), 'hi')
+roll gain x s -> min GM over the 4 worst tasks, refined scan (the stored 300-point grid reports the next grid point up, steps of 1.55 %)
+ s 1.00  rll 2.0138  pit 2.6674  yaw 2.1783
+ s 0.97  rll 2.0752  pit 2.6674  yaw 2.1783
+ s 0.95  rll 2.1188  pit 2.6674  yaw 2.1783
+ s 0.92  rll 2.1884  pit 2.6674  yaw 2.1783

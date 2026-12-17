@@ -1,0 +1,66 @@
+{
+ "usage_before": {
+  "usd": 49.060351,
+  "events": 1093,
+  "asOf": "2026-11-09T07:22:13.141Z"
+ },
+ "tries": [
+  {
+   "tag": "physicalProperties",
+   "props": {
+    "physicalProperties": {
+     "density": 1129.4
+    }
+   },
+   "post_http": 500,
+   "post_resp": {
+    "success": false,
+    "error": {
+     "code": "INTERNAL_ERROR",
+     "message": "DesignEngine POST /internal/v1/programmatic/addObjects failed: 500"
+    }
+   }
+  },
+  {
+   "tag": "properties.physicalProperties",
+   "props": {
+    "properties": {
+     "physicalProperties": {
+      "density": 1129.4
+     }
+    }
+   },
+   "post_http": 500,
+   "post_resp": {
+    "success": false,
+    "error": {
+     "code": 23,
+     "message": "Failed to add objects"
+    }
+   }
+  },
+  {
+   "tag": "properties.physical",
+   "props": {
+    "properties": {
+     "physical": {
+      "density": 1129.4
+     }
+    }
+   },
+   "post_http": 500,
+   "post_resp": {
+    "success": false,
+    "error": {
+     "code": 23,
+     "message": "Failed to add objects"
+    }
+   }
+  }
+ ],
+ "usage_after": {
+  "usd": 49.060351,
+  "events": 1093,
+  "asOf": "2026-11-09T07:22:13.141Z"
+ }
+}

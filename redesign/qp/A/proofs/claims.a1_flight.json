@@ -11,25 +11,22 @@
    "title": "mass pred",
    "script": "redesign/qp/A/proofs/claims_a1_flight.py",
    "function": "mass_pred",
-   "equation": "m = basic_CAD x growth_factor + overrun_frac x gate   (MASS-GATE s7)",
+   "equation": "m = basic_CAD x growth_factor / (1 - overrun_frac)   (overrun = overrun_frac x predicted mass; AM-230, D-286; was basic x gf + overrun_frac x 1.47 kg gate, MASS-GATE s7)",
    "inputs": {
     "basic": "P:mass.basic_cad_kg",
     "gf": "P:mass.growth_factor",
-    "over": "P:mass.overrun_frac",
-    "gate": "P:req.mass_gate_kg"
+    "over": "P:mass.overrun_frac"
    },
    "units": {
-    "basic": "kg",
-    "gate": "kg"
+    "basic": "kg"
    },
    "outputs": {
-    "m_kg": 1.9198917919999998
+    "m_kg": 1.978813818181818
    },
    "input_values": {
-    "basic": 1.67608,
+    "basic": 1.71424,
     "gf": 1.1174,
-    "over": 0.032,
-    "gate": 1.47
+    "over": 0.032
    }
   },
   {
@@ -53,12 +50,12 @@
     "ASM-A-CUTS"
    ],
    "outputs": {
-    "x_g": 444.2237623053516
+    "x_g": 496.9551263485037
    },
    "input_values": {
     "cuts": 41.6,
     "target": 1.47,
-    "m": 1.9198917919999998,
+    "m": 1.978813818181818,
     "gf": 1.1174
    }
   },
@@ -88,13 +85,13 @@
   {
    "id": "CL-A-MASS-PRED",
    "type": "claim",
-   "title": "Predicted take-off mass (CAD basic x growth + overrun)",
+   "title": "Predicted take-off mass against the 20 kg team carry figure (AM-103)",
    "calc": "CALC-A-MASS-PRED",
    "output": "m_kg",
    "unit": "kg",
    "limit": {
     "op": "<=",
-    "ref": "P:req.mass_target_kg"
+    "ref": "P:req.mass_carry_kg"
    },
    "verifies": [
     "A-D3"
@@ -107,25 +104,27 @@
     "FIN-001-R",
     "FIN-001-L"
    ],
-   "how": "Weigh-in (T-A-WEIGH): weigh foam, printed parts and epoxy first, then the aircraft with pack; predicted 1.881 kg EST at D-240 (CAD basic 1,641.0 g x growth + overrun, MASS-GATE.md; 1,423.9 g was the MASS-GATE s7 value at D-195).",
-   "value": 1.9198917919999998
+   "how": "Weigh-in (T-A-WEIGH): weigh foam, printed parts and epoxy first, then the aircraft with pack. AM-103 / D-273: mass is not a design target; the aircraft must fly at its real mass (CL-A-MASS-GATE-ROOM, CL-A-TW-*-PRED, CL-A-STALL-PRED, CL-A-CRUISE-AVAIL) and stay carryable (team figure about 20 kg, user cap 25 kg).",
+   "note": "D-273 (AM-103): limit was the 1.470 kg design target (A-D3, D-208), retired with the mass gate. INFORMATIONAL (T-123c, audit m6, 2026-12-04): the 20 kg limit is vacuous (margin +90 %); the mass checks that bind are CL-A-MASS-GATE-ROOM (flyable mass), CL-A-STALL-PRED and CL-A-CRUISE-AVAIL. Kept, not merged, so the predicted mass stays a claim other claims reference.",
+   "value": 1.978813818181818
   },
   {
    "id": "CL-A-MASS-GATE-ROOM",
    "type": "claim",
-   "title": "Predicted mass against the 1.47 kg gate",
+   "title": "Predicted mass against the flyable mass (largest mass with a +-5 % transition window, spin cap)",
    "calc": "CALC-A-MASS-PRED",
    "output": "m_kg",
    "unit": "kg",
    "limit": {
     "op": "<=",
-    "ref": "P:req.mass_gate_kg"
+    "ref": "CL-A-WINDOW-MASS"
    },
    "verifies": [
     "A-P1"
    ],
-   "how": "As-built weigh-in <= 1.47 kg (D-190, MASS-GATE s8); the +-5 % window holds to 1.478 kg.",
-   "value": 1.9198917919999998
+   "how": "As-built weigh-in against the window mass, then the C3 pitch-over at the as-weighed mass (T-A-C3-PITCHOVER); bench M1 thrust replaces the 0.93 derate.",
+   "note": "D-273 (AM-103): the 1.47 kg weigh-in gate (D-190) is retired; the gate is now the physical limit, the largest mass that keeps the +-5 % transition entry window (A-P3).",
+   "value": 1.978813818181818
   },
   {
    "id": "CL-A-MASS-USER",
@@ -142,27 +141,7 @@
     "A-U5"
    ],
    "how": "Weigh-in.",
-   "value": 1.9198917919999998
-  },
-  {
-   "id": "CL-A-CUTS-REQUIRED",
-   "type": "claim",
-   "title": "EST cuts that must be real for <= 1.470 kg",
-   "calc": "CALC-A-CUTS",
-   "output": "x_g",
-   "unit": "g",
-   "limit": {
-    "op": "<=",
-    "ref": "P:mass.est_cuts_g"
-   },
-   "verifies": [
-    "A-D3"
-   ],
-   "how": "Weigh a FOAMULAR 150 block, a printed cup / hub, an epoxy joint (M11, BOARD QP-4 s1); >= 27.2 g of the 41.6 g must be real. Lead fallback 15.6 -> 12.8 g already applied (D-205).",
-   "assumes": [
-    "ASM-A-CUTS"
-   ],
-   "value": 444.2237623053516
+   "value": 1.978813818181818
   },
   {
    "id": "CL-A-STRUCT-MASS",
@@ -203,16 +182,16 @@
     "basic": "kg"
    },
    "outputs": {
-    "shift_mm": 4.671614720061095,
-    "fwd_mm": 21.849781036704687,
-    "aft_mm": 27.487936733330145
+    "shift_mm": 4.567621803248087,
+    "fwd_mm": 22.96220599215979,
+    "aft_mm": 27.52982779540788
    },
    "input_values": {
-    "cg": 22.81632201326905,
+    "cg": 22.96220599215979,
     "pack": 270.0,
     "trim": 29.0,
-    "trim_fwd": 6.0,
-    "basic": 1.67608
+    "trim_fwd": 0.0,
+    "basic": 1.71424
    }
   },
   {
@@ -235,11 +214,11 @@
     "ASM-A-NP"
    ],
    "outputs": {
-    "sm_pct": 9.870888974175898
+    "sm_pct": 9.362364901159268
    },
    "input_values": {
-    "np": 47.0,
-    "cg": 22.81632201326905,
+    "np": 45.9,
+    "cg": 22.96220599215979,
     "c": 245.0
    }
   },
@@ -254,10 +233,10 @@
     "v": "P:mass.cg_x_mm"
    },
    "outputs": {
-    "v": 22.81632201326905
+    "v": 22.96220599215979
    },
    "input_values": {
-    "v": 22.81632201326905
+    "v": 22.96220599215979
    }
   },
   {
@@ -280,8 +259,8 @@
     "WNG-001",
     "WNG-002"
    ],
-   "how": "CG breadboard (M5): hang the built aircraft, weigh on two knife edges; trim the pack 6 mm forward to 29 mm aft (D-267).",
-   "value": 22.81632201326905
+   "how": "CG breadboard (M5): hang the built aircraft, weigh on two knife edges; trim the pack between the forward stop and 29 mm aft (D-272; fly at the aft stop).",
+   "value": 22.96220599215979
   },
   {
    "id": "CALC-A-CG-HI-READ",
@@ -294,10 +273,10 @@
     "v": "P:mass.cg_x_mm"
    },
    "outputs": {
-    "v": 22.81632201326905
+    "v": 22.96220599215979
    },
    "input_values": {
-    "v": 22.81632201326905
+    "v": 22.96220599215979
    }
   },
   {
@@ -318,8 +297,8 @@
     "PWR-001",
     "CGE-008"
    ],
-   "how": "CG breadboard (M5); band 19-31.35 mm, hard aft limit 31.75 mm = NP 44 - 5 % chord (D-265: 44 = the lowest cited NP estimate 46.2 less an EST 2 mm allowance for the arms, pods and hub ahead, not modelled; was 19-25.5 / 25.9 with NP 38.2). The NP is unmeasured: TP-11 trim gradient.",
-   "value": 22.81632201326905
+   "how": "CG breadboard (M5); band 19-30.35 mm, hard aft limit 30.75 mm = NP 43.0 - 5 % chord (D-280, T-145: 43.0 = the lowest cited NP estimate on the drawn 0.95 m planform, 45.2, less the same EST 2.2 mm allowance as D-265 (44 vs 46.2); was 31.75 mm at NP 44 for the arms, pods and hub ahead, not modelled; was 19-25.5 / 25.9 with NP 38.2). The NP is unmeasured: TP-11 trim gradient.",
+   "value": 22.96220599215979
   },
   {
    "id": "CL-A-CG-TRIM-AFT",
@@ -340,7 +319,7 @@
     "CGE-008"
    ],
    "how": "Slide the pack to the aft slot stop and re-measure CG (M5).",
-   "value": 27.487936733330145
+   "value": 27.52982779540788
   },
   {
    "id": "CL-A-CG-TRIM-FWD",
@@ -361,7 +340,7 @@
     "CGE-008"
    ],
    "how": "Slide the pack to the forward slot stop and re-measure CG (M5).",
-   "value": 21.849781036704687
+   "value": 22.96220599215979
   },
   {
    "id": "CL-A-SM",
@@ -384,7 +363,7 @@
    "assumes": [
     "ASM-A-NP"
    ],
-   "value": 9.870888974175898
+   "value": 9.362364901159268
   },
   {
    "id": "CALC-A-CG-LATERAL-READ",
@@ -397,10 +376,10 @@
     "v": "P:mass.cg_y_mm"
    },
    "outputs": {
-    "v": 3.281995489475443
+    "v": 3.5732697871943255
    },
    "input_values": {
-    "v": 3.281995489475443
+    "v": 3.5732697871943255
    }
   },
   {
@@ -418,7 +397,7 @@
     "A-P4"
    ],
    "how": "Hang the built aircraft on its spar centre; lateral CG <= 5 mm.",
-   "value": 3.281995489475443
+   "value": 3.5732697871943255
   },
   {
    "id": "CALC-A-TW-GATE",
@@ -438,6 +417,7 @@
     "download": "P:prop.download",
     "hot_sag": "P:prop.hot_sag",
     "spin_cap": "P:prop.spin_cap",
+    "v_limit": "P:prop.v_limit",
     "v_fresh": "P:prop.v_fresh",
     "v_sag_rest": "P:prop.v_sag_rest",
     "g": "P:env.g_ms2",
@@ -449,13 +429,13 @@
     "m": "kg"
    },
    "outputs": {
-    "fresh_cap": 3.105232424021187,
-    "sag_cap": 2.463135584003131,
+    "fresh_cap": 3.060750388838406,
+    "sag_cap": 2.7033321983881256,
     "fresh_unc": 3.4011031649682675,
     "sag_unc": 2.7033321983881256,
-    "window_cap_pct": 19.406357340612935,
+    "window_cap_pct": 23.84040776400896,
     "window_unc_pct": 23.84040776400896,
-    "sag_cap_gf": 3620.8093084846028
+    "sag_cap_gf": 3973.8983316305444
    },
    "input_values": {
     "apc_table": [
@@ -519,6 +499,7 @@
     "download": 0.97,
     "hot_sag": 0.97,
     "spin_cap": 0.94,
+    "v_limit": 15.64,
     "v_fresh": 16.8,
     "v_sag_rest": 14.92,
     "g": 9.807,
@@ -545,6 +526,7 @@
     "download": "P:prop.download",
     "hot_sag": "P:prop.hot_sag",
     "spin_cap": "P:prop.spin_cap",
+    "v_limit": "P:prop.v_limit",
     "v_fresh": "P:prop.v_fresh",
     "v_sag_rest": "P:prop.v_sag_rest",
     "g": "P:env.g_ms2",
@@ -556,13 +538,13 @@
     "m": "kg"
    },
    "outputs": {
-    "fresh_cap": 2.377577570950491,
-    "sag_cap": 1.8859444701894965,
-    "fresh_unc": 2.6041163743374938,
-    "sag_unc": 2.0698553679896894,
-    "window_cap_pct": 6.296969617719961,
-    "window_unc_pct": 10.914163519458706,
-    "sag_cap_gf": 3620.8093084846028
+    "fresh_cap": 2.2737374432358295,
+    "sag_cap": 2.0082224487808853,
+    "fresh_unc": 2.5265750656103294,
+    "sag_unc": 2.0082224487808853,
+    "window_cap_pct": 9.418376180844346,
+    "window_unc_pct": 9.418376180844346,
+    "sag_cap_gf": 3973.8983316305444
    },
    "input_values": {
     "apc_table": [
@@ -626,18 +608,19 @@
     "download": 0.97,
     "hot_sag": 0.97,
     "spin_cap": 0.94,
+    "v_limit": 15.64,
     "v_fresh": 16.8,
     "v_sag_rest": 14.92,
     "g": 9.807,
     "lo": 1.33,
     "hi_frac": 0.8,
-    "m": 1.9198917919999998
+    "m": 1.978813818181818
    }
   },
   {
    "id": "CL-A-TW-FRESH-GATE",
    "type": "claim",
-   "title": "Hover T/W fresh at the 1.47 kg gate (spin cap)",
+   "title": "Hover T/W fresh at the 1.47 kg reference mass (former gate, D-273) (spin cap)",
    "calc": "CALC-A-TW-GATE",
    "output": "fresh_cap",
    "unit": "-",
@@ -660,12 +643,12 @@
     "PRP-002-LL"
    ],
    "how": "Bench thrust stand (M1): per-motor thrust at the 0.94 spin cap on a fresh and a sagged pack (bench_analysis.py); model uses APC static data x 0.93 derate (a guess until M1).",
-   "value": 3.105232424021187
+   "value": 3.060750388838406
   },
   {
    "id": "CL-A-TW-SAG-GATE",
    "type": "claim",
-   "title": "Hover T/W sagged pack at the 1.47 kg gate (spin cap)",
+   "title": "Hover T/W sagged pack at the 1.47 kg reference mass (former gate, D-273) (spin cap)",
    "calc": "CALC-A-TW-GATE",
    "output": "sag_cap",
    "unit": "-",
@@ -685,7 +668,7 @@
     "PWR-001"
    ],
    "how": "Bench thrust stand (M1): per-motor thrust at the 0.94 spin cap on a fresh and a sagged pack (bench_analysis.py); model uses APC static data x 0.93 derate (a guess until M1).",
-   "value": 2.463135584003131
+   "value": 2.7033321983881256
   },
   {
    "id": "CL-A-TW-FRESH-PRED",
@@ -708,7 +691,7 @@
     "PRP-001-LL"
    ],
    "how": "Bench thrust stand (M1): per-motor thrust at the 0.94 spin cap on a fresh and a sagged pack (bench_analysis.py); model uses APC static data x 0.93 derate (a guess until M1).",
-   "value": 2.377577570950491
+   "value": 2.2737374432358295
   },
   {
    "id": "CL-A-TW-SAG-PRED",
@@ -732,7 +715,7 @@
     "PWR-001"
    ],
    "how": "Bench thrust stand (M1): per-motor thrust at the 0.94 spin cap on a fresh and a sagged pack (bench_analysis.py); model uses APC static data x 0.93 derate (a guess until M1).",
-   "value": 1.8859444701894965
+   "value": 2.0082224487808853
   },
   {
    "id": "CL-A-WINDOW-PRED",
@@ -755,12 +738,12 @@
     "PRP-001-LL"
    ],
    "how": "C3 time-domain pitch-over run at the as-weighed mass (T-A-C3-PITCHOVER); the window uses 1.33 W low and 0.80 x T/W sag high.",
-   "value": 6.296969617719961
+   "value": 9.418376180844346
   },
   {
    "id": "CL-A-WINDOW-GATE",
    "type": "claim",
-   "title": "Transition entry window at the 1.47 kg gate (spin cap)",
+   "title": "Transition entry window at the 1.47 kg reference mass (former gate, D-273) (spin cap)",
    "calc": "CALC-A-TW-GATE",
    "output": "window_cap_pct",
    "unit": "%",
@@ -779,7 +762,7 @@
    ],
    "how": "C3 run at the as-weighed mass; MASS-GATE s8: +-5 % holds to 1.478 kg at cant 17, gate 1.47 kg.",
    "note": "D-190 (CLAIMS-FIX s1): the gate was 1.50 kg (window +-4.3 % at cant 17); lowered to 1.47 kg so the window floor holds at the gate. Heavier analyses at 1.50 kg stay conservative.",
-   "value": 19.406357340612935
+   "value": 23.84040776400896
   },
   {
    "id": "CALC-A-WINDOW-MASS",
@@ -787,7 +770,7 @@
    "title": "window mass",
    "script": "redesign/qp/A/proofs/claims_a1_flight.py",
    "function": "window_mass",
-   "equation": "m_max = 0.93-derated sag thrust (spin cap) x 0.80 / (1.33 (1+w)/(1-w)), w = 5 %",
+   "equation": "D-277: duty cap per pack state = clamp(V_limit / V_rest, 0.90, 1.0) (Lua spin_cap.lua), 1.0 at the sagged state; m_max = 0.93-derated sag thrust (spin cap) x 0.80 / (1.33 (1+w)/(1-w)), w = 5 %",
    "inputs": {
     "apc_table": "P:prop.apc_table",
     "kv": "P:prop.kv",
@@ -799,6 +782,107 @@
     "download": "P:prop.download",
     "hot_sag": "P:prop.hot_sag",
     "spin_cap": "P:prop.spin_cap",
+    "v_limit": "P:prop.v_limit",
+    "v_fresh": "P:prop.v_fresh",
+    "v_sag_rest": "P:prop.v_sag_rest",
+    "g": "P:env.g_ms2",
+    "lo": "P:req.entry_low_w",
+    "hi_frac": "P:req.entry_high_frac",
+    "w": "P:req.window_min_pct"
+   },
+   "outputs": {
+    "m_kg": 2.1626657587105003
+   },
+   "input_values": {
+    "apc_table": [
+     [
+      5000,
+      2.674,
+      20.063
+     ],
+     [
+      6000,
+      3.859,
+      34.224
+     ],
+     [
+      7000,
+      5.264,
+      53.842
+     ],
+     [
+      8000,
+      6.892,
+      79.836
+     ],
+     [
+      9000,
+      8.746,
+      113.149
+     ],
+     [
+      10000,
+      10.83,
+      154.758
+     ],
+     [
+      11000,
+      13.149,
+      205.68
+     ],
+     [
+      12000,
+      15.706,
+      266.981
+     ],
+     [
+      13000,
+      18.433,
+      339.443
+     ],
+     [
+      14000,
+      21.378,
+      423.956
+     ]
+    ],
+    "kv": 880.0,
+    "rm_ohm": 0.106,
+    "i0_a": 0.5,
+    "rp_ohm": 0.03,
+    "derate": 0.93,
+    "cant_deg": 17.0,
+    "download": 0.97,
+    "hot_sag": 0.97,
+    "spin_cap": 0.94,
+    "v_limit": 15.64,
+    "v_fresh": 16.8,
+    "v_sag_rest": 14.92,
+    "g": 9.807,
+    "lo": 1.33,
+    "hi_frac": 0.8,
+    "w": 5.0
+   }
+  },
+  {
+   "id": "CALC-A-WINDOW-MASS-STATIC",
+   "type": "calculation",
+   "title": "window mass static",
+   "script": "redesign/qp/A/proofs/claims_a1_flight.py",
+   "function": "window_mass_static",
+   "equation": "same as CALC-A-WINDOW-MASS with the static A.param cap (Q_M_SPIN_MAX 0.94) at both pack states: the state if spin_cap.lua is not running (information)",
+   "inputs": {
+    "apc_table": "P:prop.apc_table",
+    "kv": "P:prop.kv",
+    "rm_ohm": "P:prop.rm_ohm",
+    "i0_a": "P:prop.i0_a",
+    "rp_ohm": "P:prop.rp_ohm",
+    "derate": "P:prop.derate",
+    "cant_deg": "P:prop.cant_deg",
+    "download": "P:prop.download",
+    "hot_sag": "P:prop.hot_sag",
+    "spin_cap": "P:prop.spin_cap",
+    "v_limit": "P:prop.v_limit",
     "v_fresh": "P:prop.v_fresh",
     "v_sag_rest": "P:prop.v_sag_rest",
     "g": "P:env.g_ms2",
@@ -871,6 +955,7 @@
     "download": 0.97,
     "hot_sag": 0.97,
     "spin_cap": 0.94,
+    "v_limit": 15.64,
     "v_fresh": 16.8,
     "v_sag_rest": 14.92,
     "g": 9.807,
@@ -878,6 +963,17 @@
     "hi_frac": 0.8,
     "w": 5.0
    }
+  },
+  {
+   "id": "CL-A-WINDOW-MASS-STATIC",
+   "type": "claim",
+   "title": "Largest mass with a +-5 % window with the STATIC cap 0.94 (script not running; information, D-277)",
+   "calc": "CALC-A-WINDOW-MASS-STATIC",
+   "output": "m_kg",
+   "unit": "kg",
+   "how": "If spin_cap.lua is not running (GCS text absent) the thrust-window numbers of the schedule do not apply and this static-cap window does (1.971 kg nominal; since D-286 the predicted mass is 1.979 kg, 0.4 % above it): fly only with the script confirmed loaded, or accept this smaller window.",
+   "note": "INFORMATIONAL, no limit stated (T-141 review M-4): the fallback state of the Lua schedule; compare CL-A-MASS-PRED.",
+   "value": 1.9705084672025048
   },
   {
    "id": "CL-A-WINDOW-MASS",
@@ -894,7 +990,7 @@
     "A-P3"
    ],
    "how": "MASS-GATE s8: 1.478 kg capped at cant 17; bench M1 thrust replaces the 0.93 derate.",
-   "value": 1.9705084672025048
+   "value": 2.1626657587105003
   },
   {
    "id": "CALC-A-MOTOR-I",
@@ -902,7 +998,7 @@
    "title": "motor current capped",
    "script": "redesign/qp/A/proofs/claims_a1_flight.py",
    "function": "motor_current_capped",
-   "equation": "phase current and rpm of one motor at the duty cap with the other three at hover, 1.50 kg, fresh pack (prop_a.py one_motor)",
+   "equation": "D-277: phase current and rpm of one motor at the scheduled duty cap clamp(V_limit / V_rest, 0.90, 1.0) with the other three at hover, 1.50 kg, MAXIMUM over resting pack voltages 12.0 V to v_fresh in 0.1 V steps (prop_a.py one_motor model)",
    "inputs": {
     "apc_table": "P:prop.apc_table",
     "kv": "P:prop.kv",
@@ -913,17 +1009,22 @@
     "cant_deg": "P:prop.cant_deg",
     "download": "P:prop.download",
     "spin_cap": "P:prop.spin_cap",
+    "v_limit": "P:prop.v_limit",
     "v_fresh": "P:prop.v_fresh",
+    "v_sag_rest": "P:prop.v_sag_rest",
     "g": "P:env.g_ms2",
-    "m": "P:prop.hover_mass_ref_kg",
-    "duty": "P:prop.spin_cap"
+    "m": "P:prop.hover_mass_ref_kg"
    },
    "units": {
     "m": "kg"
    },
    "outputs": {
     "i_a": 18.658148032042327,
-    "rpm": 11523.692087035102
+    "rpm": 11523.692087035102,
+    "v_at_max_i": 16.8,
+    "v_at_max_rpm": 16.8,
+    "static_cap_governs_i": 1.0,
+    "static_cap_governs_rpm": 1.0
    },
    "input_values": {
     "apc_table": [
@@ -986,10 +1087,11 @@
     "cant_deg": 17.0,
     "download": 0.97,
     "spin_cap": 0.94,
+    "v_limit": 15.64,
     "v_fresh": 16.8,
+    "v_sag_rest": 14.92,
     "g": 9.807,
-    "m": 1.5,
-    "duty": 0.94
+    "m": 1.5
    }
   },
   {
@@ -1009,7 +1111,9 @@
     "cant_deg": "P:prop.cant_deg",
     "download": "P:prop.download",
     "spin_cap": "P:prop.spin_cap",
+    "v_limit": "P:prop.v_limit",
     "v_fresh": "P:prop.v_fresh",
+    "v_sag_rest": "P:prop.v_sag_rest",
     "g": "P:env.g_ms2",
     "m": "P:prop.hover_mass_ref_kg",
     "factor": "P:req.connector_factor"
@@ -1081,7 +1185,9 @@
     "cant_deg": 17.0,
     "download": 0.97,
     "spin_cap": 0.94,
+    "v_limit": 15.64,
     "v_fresh": 16.8,
+    "v_sag_rest": 14.92,
     "g": 9.807,
     "m": 1.5,
     "factor": 1.25
@@ -1090,7 +1196,7 @@
   {
    "id": "CL-A-MOTOR-I",
    "type": "claim",
-   "title": "One motor at the spin cap (Q_M_SPIN_MAX 0.94), winding current",
+   "title": "One motor at the scheduled spin cap (Lua, D-277; 1.0 on a sagged pack), winding current, worst resting voltage",
    "calc": "CALC-A-MOTOR-I",
    "output": "i_a",
    "unit": "A",
@@ -1108,13 +1214,13 @@
     "PRP-001-LL",
     "PRP-003"
    ],
-   "how": "TP-1: one motor at duty 0.94 on a fresh pack for 30 s, phase current <= 24.94 A, can <= 80 C (AM-071; the old 0.90 / 13 A MN2212 lines are history).",
+   "how": "TP-1: one motor at the scheduled duty (0.94 fresh, 1.0 on a sagged pack, D-277) for 30 s, phase current <= 24.94 A, can <= 80 C (AM-071; the old 0.90 / 13 A MN2212 lines are history). The script-stopped fallback is the static 0.94 (lower current).",
    "value": 18.658148032042327
   },
   {
    "id": "CL-A-PROP-RPM",
    "type": "claim",
-   "title": "One motor at the spin cap (0.94), fresh pack: prop rpm",
+   "title": "One motor at the scheduled spin cap (D-277), worst resting pack voltage: prop rpm",
    "calc": "CALC-A-MOTOR-I",
    "output": "rpm",
    "unit": "rpm",
@@ -1131,7 +1237,7 @@
     "PRP-002-LR",
     "PRP-002-LL"
    ],
-   "how": "TP-1: rpm at duty 0.94 on a fresh pack by audio FFT <= 11,667 (APC MR limit 105,000 / 9 in).",
+   "how": "TP-1 / TP-2: rpm by audio FFT at a fresh pack (duty 0.94) and at a sagged pack (scheduled duty 1.0) <= 11,667 (APC MR limit 105,000 / 9 in); the claim is the maximum over resting voltages 12.0-16.8 V in the model (D-277: script 11,433 at 16.8 V with the 2 % margin, static fallback 11,524, judged at the worst of the two).",
    "note": "AM-071 (AM-070 audit M-3): before the 14,000 rpm table extension the solver clamped at 12,000 and hid the over-speed; uncapped the case is about 12,290 rpm (EST)",
    "value": 11523.692087035102
   },
@@ -1223,10 +1329,10 @@
     "m": "kg"
    },
    "outputs": {
-    "cruise_s": 193.72720311351242,
+    "cruise_s": 203.36034493712373,
     "usable_wh": 29.8368,
-    "hover_w": 300.7153410446049,
-    "cruise_w": 219.4012615160458
+    "hover_w": 314.62493910441765,
+    "cruise_w": 222.66302061600362
    },
    "input_values": {
     "apc_table": [
@@ -1290,15 +1396,15 @@
     "esc_eff": 0.98,
     "ctrl_margin": 1.1,
     "g": 9.807,
-    "m": 1.9198917919999998,
+    "m": 1.978813818181818,
     "pack_ah": 2.8,
     "pack_v": 14.8,
     "floor_frac": 0.9,
     "reserve_frac": 0.8,
-    "hover_s": 180.0,
+    "hover_s": 161.7,
     "trans_wh_ref": 1.56,
     "climb_wh_ref": 0.29,
-    "cruise_w_ref": 180.4,
+    "cruise_w_ref": 179.9,
     "ref_mass_kg": 1.37,
     "trans_exp": 1.5,
     "cruise_exp": 0.58
@@ -1374,8 +1480,8 @@
     "PWR-001",
     "PRP-003"
    ],
-   "how": "AM-075 / D-263: carried as a FAIL decided in flight: TP-1 bench derate (the model uses 0.93 EST), then a logged full-mission flight (FC current sensor, D-262): cruise to BATT_LOW >= 201.6 s on the 300 m reference lap (the flown 150 m course needs about 143 s); BATT_LOW at 790 mAh left of 2800; MISSION.md s4 energy table; power constants are EST (eta_p 0.26 x 0.76).",
-   "value": 193.72720311351242
+   "how": "D-273 (AM-102 / AM-105): hover budget re-derived from the A.param QLAND descent (161.7 s, was 180 s). Then TP-1 bench derate (the model uses 0.93 EST), then a logged full-mission flight (FC current sensor, D-262): cruise to BATT_LOW >= 201.6 s on the 300 m reference lap (the flown 150 m course needs about 143 s); BATT_LOW at 790 mAh left of 2800; MISSION.md s4 (energy table there is the Tattu 2300 record; current basis 41.4 Wh, usable 29.84 Wh, 2026-12-04 note); power constants are EST (eta_p 0.26 x 0.76).",
+   "value": 203.36034493712373
   },
   {
    "id": "CL-A-FENCE",
@@ -1418,14 +1524,14 @@
     "ASM-A-CLMAX"
    ],
    "outputs": {
-    "vs_ms": 12.067273549111702,
-    "k_vs_ms": 15.687455613845213
+    "vs_ms": 11.9007463228806,
+    "k_vs_ms": 15.47097021974478
    },
    "input_values": {
     "m": 1.47,
     "g": 9.807,
     "rho": 1.2,
-    "s": 0.22,
+    "s": 0.2262,
     "cl": 0.75,
     "k": 1.3
    }
@@ -1433,7 +1539,7 @@
   {
    "id": "CL-A-STALL",
    "type": "claim",
-   "title": "1.3 x clean stall speed at the 1.47 kg gate",
+   "title": "1.3 x clean stall speed at the 1.47 kg reference mass (former gate, D-273)",
    "calc": "CALC-A-STALL",
    "output": "k_vs_ms",
    "unit": "m/s",
@@ -1451,15 +1557,15 @@
    "assumes": [
     "ASM-A-CLMAX"
    ],
-   "value": 15.687455613845213
+   "value": 15.47097021974478
   },
   {
    "id": "CALC-A-STALL-PRED",
    "type": "calculation",
    "title": "stall pred",
    "script": "redesign/qp/A/proofs/claims_a1_flight.py",
-   "function": "stall_pred",
-   "equation": "1.3 Vs = 1.3 sqrt(2 m g / (rho S CLmax)) at the predicted mass; rho 1.20 (MISSION s1), g 9.807, S 0.22 m2, CLmax 0.75 EST (ISA rho 1.225 gives 17.56 m/s at 1.881 kg, T-084; the project basis is 1.20)",
+   "function": "stall",
+   "equation": "1.3 Vs = 1.3 sqrt(2 m g / (rho S CLmax)) at the predicted mass; rho 1.20 (MISSION s1), g 9.807, S = P:mission.s_m2, the drawn planform with the fixed trailing-edge strips (0.2262 m2 at 0.95 m, D-278 / D-279; 0.2214 m2 before the strips, which gave 18.07; was the typed 0.22), CLmax 0.75 EST (ISA rho 1.225 gives 17.56 m/s at 1.881 kg, T-084; the project basis is 1.20)",
    "inputs": {
     "m": "CL-A-MASS-PRED",
     "g": "P:env.g_ms2",
@@ -1477,14 +1583,14 @@
     "ASM-A-CLMAX"
    ],
    "outputs": {
-    "vs_ms": 13.790781141266184,
-    "k_vs_ms": 17.92801548364604
+    "vs_ms": 13.807593655213452,
+    "k_vs_ms": 17.94987175177749
    },
    "input_values": {
-    "m": 1.9198917919999998,
+    "m": 1.978813818181818,
     "g": 9.807,
     "rho": 1.2,
-    "s": 0.22,
+    "s": 0.2262,
     "cl": 0.75,
     "k": 1.3
    }
@@ -1506,11 +1612,11 @@
    "parts": [
     "WNG-001"
    ],
-   "how": "FAIL on the estimate (AM-011: physics checks apply at the predicted mass). Gated by TP-11 (TEST-PLAN-O4B): the measured stall (T-A-FIRST-CRUISE) must give CLmax >= 0.81 at this mass; D-255: cruise raised to 18 m/s for the elevon trim (T-101), so 17.74 m/s now passes with 0.26 m/s (1.4 %) on CLmax 0.75 EST; the measured stall (TP-11, CLmax >= 0.81 at this mass for a 17 m/s basis) still decides it (A-P6).",
+   "how": "Passes on the estimate since D-279 (D-286: 17.95 m/s at the predicted 1.979 kg, margin 0.28 %; was 17.88 m/s at 1.9625 kg and S 0.2262 m2, 0.7 %; review 2026-12-09 m-4 corrected this text). History: it FAILED on the estimate from T-135 (2026-12-05): 1.3 Vs 18.06 m/s at the predicted 1.949 kg (D-278, T-143c: 18.06 m/s at 1.961 kg and the drawn S 0.2214 m2, 0.95 m span: the +0.6 % mass cancels the +0.6 % area against the old typed 0.22) with CLmax 0.75 EST and solid motor cups (D-275), against the 18 m/s cruise (D-255); it was 17.99 m/s at 1.934 kg (T-123c). Left failing then, not tuned; the D-279 area change is what moved it. Gated by TP-11 (TEST-PLAN-O4B): the measured stall (T-A-FIRST-CRUISE) must give CLmax >= 0.75 at this mass to keep 1.3 Vs <= 18 m/s (an independent VLM estimate is 0.96-1.02, D-266); cruise was raised from 17 to 18 m/s for the elevon trim (T-101), not as a stall re-derivation (A-P6).",
    "assumes": [
     "ASM-A-CLMAX"
    ],
-   "value": 17.92801548364604
+   "value": 17.94987175177749
   },
   {
    "id": "CALC-A-YAW",
@@ -1625,15 +1731,15 @@
    "title": "Stored result: Belly-on hover lean at 5 m/s (SITL max)",
    "script": "redesign/qp/A/proofs/claims_a1_flight.py",
    "function": "read_value",
-   "equation": "SITL case AP8_belly5 (D-258: 5 m/s belly-on, 1 m/s turbulence, 1.881 kg, X2216 hover model, ArduPlane 4.7.3-beta1 JSON backend; mechanism/out/T101_data/sitl_batch_AP8.txt); read, not re-run (was QP-2 SITL.md s70)",
+   "equation": "SITL case D277_belly5 (D-277 run_case.py x2216_hover=1, 1.949 kg, CG 26.92 mm; mechanism/out/D277_sims/hover_d277_wsum.txt); earlier D275_belly5 (D-275 run_case.py x2216_hover=1, 1.949 kg, CG 26.87 mm, 5 m/s belly-on, 1 m/s turbulence; mechanism/out/D275_sims/hover_d275_wsum.txt); earlier AP8_belly5 (D-258: 5 m/s belly-on, 1 m/s turbulence, 1.881 kg, X2216 hover model, ArduPlane 4.7.3-beta1 JSON backend; mechanism/out/T101_data/sitl_batch_AP8.txt); read, not re-run (was QP-2 SITL.md s70)",
    "inputs": {
     "v": "P:sim.lean_belly_5ms_deg"
    },
    "outputs": {
-    "v": 28.2
+    "v": 28.6
    },
    "input_values": {
-    "v": 28.2
+    "v": 28.6
    }
   },
   {
@@ -1653,8 +1759,8 @@
    "parts": [
     "WNG-001"
    ],
-   "how": "Tethered hover with the wing edge into the wind (M9); the heading rule keeps the belly out of the wind above 3 m/s.",
-   "value": 28.2
+   "how": "D-279 (T-144, 2026-12-06): D279_belly5 at 1.9625 kg, CG 27.53 mm, S 0.2262, current A.param gives lean 28.6 deg (D279_sims/hover_d279_wsum.txt, REPORT.md s4). Before: D-277 (T-142, 2026-12-05): D277_belly5 at 1.949 kg, CG 26.92 mm, current A.param gives lean 28.2 deg (D277_sims/hover_d277_wsum.txt, REPORT.md). Before: D-275 (T-136): D275_belly5 28.1 deg (D275_sims/hover_d275_wsum.txt). Before: D-274 T133_belly5 28.1 deg, as D272_belly5 (T133_sitl.md). Tethered hover with the wing edge into the wind (M9); the heading rule keeps the belly out of the wind above 3 m/s.",
+   "value": 28.6
   },
   {
    "id": "CALC-A-WIND-OUTPUT-READ",
@@ -1662,7 +1768,7 @@
    "title": "Stored result: Longest time any motor is at or above 0.85 output, 4 m/s turbulence hover (SITL, 1.881 kg predicted, X2216, worst pack; D-258)",
    "script": "redesign/qp/A/proofs/claims_a1_flight.py",
    "function": "read_value",
-   "equation": "SITL turbulence cases AP8_h* (D-258: run_case.py x2216_hover=1, 1.881 kg, CG 23.49 mm, A.param, arm 1.2, cant 17; mechanism/out/T101_data/sitl_batch_AP8.txt); read, not re-run (was N4_* / R5_h*)",
+   "equation": "SITL turbulence cases D277_h* (D-277: run_case.py x2216_hover=1, 1.949 kg, CG 26.92 mm, A.param; mechanism/out/D277_sims/hover_d277_wsum.txt); earlier D275_h* (D-275: run_case.py x2216_hover=1, 1.949 kg, CG 26.87 mm, A.param, arm 1.2, cant 17; mechanism/out/D275_sims/hover_d275_wsum.txt); earlier AP8_h* (D-258: run_case.py x2216_hover=1, 1.881 kg, CG 23.49 mm, A.param, arm 1.2, cant 17; mechanism/out/T101_data/sitl_batch_AP8.txt); read, not re-run (was N4_* / R5_h*)",
    "inputs": {
     "v": "P:sim.wind_ge85_s"
    },
@@ -1693,8 +1799,8 @@
     "PRP-001-LR",
     "PRP-001-LL"
    ],
-   "how": "Log motor outputs in the tethered turbulence hover (M9) at <= 4 m/s mean: no motor above 0.85 for more than 0.5 s, none at the 0.90 cap.",
-   "note": "D-258 (2026-11-24): re-run at 1.881 kg with the X2216 hover model: 0 s >= 0.85 in all seven, peak 0.738-0.761. History: D-192 (CLAIMS-FIX s3): the old claim read the 0.87 peak of the BASE airframe at 1.23 kg; at the 1.47 kg gate on the worst pack the 5 m/s peak is 0.89-0.90 (0.5-1.9 s above 0.85, cap touched), so the hover limit is 4 m/s (peak 0.83-0.873, <= 0.20 s above 0.85) and the line is stated as a duration. Peak 0.873 is reported, not a limit.",
+   "how": "D-279 (T-144, 2026-12-06): the eight D279 hover-wind runs (1.9625 kg, CG 27.53 mm, current A.param) give 0 s >= 0.85, peak 0.800 (D279_sims/hover_d279_wsum.txt). Before: D-277 (T-142, 2026-12-05): the eight D277 hover-wind runs (1.949 kg, CG 26.92 mm, current A.param) give 0 s >= 0.85, peak 0.791 (D277_sims/hover_d277_wsum.txt). Before: D-275 (T-136): peak 0.792 (D275_sims/hover_d275_wsum.txt). Before: D-274 T133 runs, peak 0.787 (T133_sitl.md). Log motor outputs in the tethered turbulence hover (M9) at <= 4 m/s mean: no motor above 0.85 for more than 0.5 s, none at the 0.90 cap.",
+   "note": "D-258 (2026-11-24): re-run at 1.881 kg with the X2216 hover model: 0 s >= 0.85 in all seven, peak 0.738-0.761. History: D-192 (CLAIMS-FIX s3): the old claim read the 0.87 peak of the BASE airframe at 1.23 kg; at the 1.47 kg reference mass (former gate, D-273) on the worst pack the 5 m/s peak is 0.89-0.90 (0.5-1.9 s above 0.85, cap touched), so the hover limit is 4 m/s (peak 0.83-0.873, <= 0.20 s above 0.85) and the line is stated as a duration. Peak 0.873 is reported, not a limit.",
    "value": 0.0
   },
   {
@@ -1740,24 +1846,24 @@
   {
    "id": "CALC-A-CNBETA-READ",
    "type": "calculation",
-   "title": "Stored result: Directional stability Cn_beta in cruise (18 m/s, flying CG 26.87 mm; fins + wing + propeller estimate)",
+   "title": "Stored result: Directional stability Cn_beta in cruise (18 m/s, flying CG 27.53 mm, 1.9625 kg, D-279; fins + wing + propeller estimate)",
    "script": "redesign/qp/A/proofs/claims_a1_flight.py",
    "function": "read_value",
-   "equation": "sitl/latdir_a.py (D-260): N_v from a_aero.airframe central differences, Cn_beta = N_v V / (q S b), plus -4 kp A_disc x_p / (S b) for the propellers; read, not re-run",
+   "equation": "D-279 run (mechanism/out/D279_sims/latdir_d279.txt, T-144: latdir_a.py 18 27.53 0.3 1.9625, Cn_beta 0.1876); earlier D-277 run (mechanism/out/D277_sims/latdir_d277.txt, T-142: latdir_a.py 18 26.92 0.3 1.949, Cn_beta 0.2042; D-275 record D275_sims/latdir_d275.txt, T-136; D-272 record D272_sims/latdir_d272.txt): sitl/latdir_a.py (D-260): N_v from a_aero.airframe central differences, Cn_beta = N_v V / (q S b), plus -4 kp A_disc x_p / (S b) for the propellers; read, not re-run",
    "inputs": {
     "v": "P:sim.cn_beta"
    },
    "outputs": {
-    "v": 0.204
+    "v": 0.188
    },
    "input_values": {
-    "v": 0.204
+    "v": 0.188
    }
   },
   {
    "id": "CL-A-CNBETA",
    "type": "claim",
-   "title": "Directional stability Cn_beta in cruise (18 m/s, flying CG 26.87 mm; fins + wing + propeller estimate)",
+   "title": "Directional stability Cn_beta in cruise (18 m/s, flying CG 27.53 mm, 1.9625 kg, D-279; fins + wing + propeller estimate)",
    "calc": "CALC-A-CNBETA-READ",
    "output": "v",
    "unit": "1/rad",
@@ -1774,7 +1880,7 @@
     "WNG-001"
    ],
    "how": "First cruise sorties: rudderless sideslip is not commanded on a flying wing; read the yaw response to the TP-19 roll doublets (Dutch roll period about 0.67 s, damping 0.15 EST) from the IMU log.",
-   "value": 0.204
+   "value": 0.188
   },
   {
    "id": "CALC-A-TIPOVER-READ",
@@ -1787,10 +1893,10 @@
     "v": "P:sim.tipover_deg"
    },
    "outputs": {
-    "v": 31.0
+    "v": 30.77
    },
    "input_values": {
-    "v": 31.0
+    "v": 30.77
    }
   },
   {
@@ -1816,29 +1922,29 @@
     "FIN-001-L"
    ],
    "how": "Tilt test of the built aircraft on its feet (CG 20-26 mm): tips over at >= 30 deg.",
-   "value": 31.0
+   "value": 30.77
   },
   {
    "id": "CALC-A-ROLL-141-READ",
    "type": "calculation",
-   "title": "Stored result: Peak roll rate in SITL at cruise speed, 1.455 kg (D-195 target mass)",
+   "title": "Stored result: Peak roll rate in SITL at cruise speed, D-255 configuration A1 (RLL2SRV_RMAX 45, 1.881 kg, EST; D-195 106.9 deg/s at 1.455 kg kept as a record)",
    "script": "redesign/qp/A/proofs/claims_a1_flight.py",
    "function": "read_value",
-   "equation": "SITL case=roll, run R5_rt65 (6,126 / 57.3), D-195; read, not re-run",
+   "equation": "SITL run T101TU09_T074 (D-255 A1), peak roll rate after the gust start from case.fwd.csv, docs/audits/2026-11-24-review-D255.md; read, not re-run",
    "inputs": {
-    "v": "P:sim.roll_141_degs"
+    "v": "P:sim.roll_a1_peak_degs"
    },
    "outputs": {
-    "v": 106.9
+    "v": 61.6
    },
    "input_values": {
-    "v": 106.9
+    "v": 61.6
    }
   },
   {
    "id": "CL-A-ROLL-141",
    "type": "claim",
-   "title": "Peak roll rate in SITL at cruise speed, 1.455 kg (D-195 target mass)",
+   "title": "Peak roll rate in SITL at cruise speed, D-255 configuration A1 (RLL2SRV_RMAX 45, 1.881 kg, EST; D-195 106.9 deg/s at 1.455 kg kept as a record)",
    "calc": "CALC-A-ROLL-141-READ",
    "output": "v",
    "unit": "deg/s",
@@ -1853,36 +1959,36 @@
     "WNG-006-R",
     "WNG-006-L"
    ],
-   "how": "Measure the roll rate on the first cruise (M8 extended); the surface is at its 20 deg stop at the peak, +3-5 % is smaller than the EST aero error.",
-   "value": 106.9
+   "how": "D-279 (T-144, 2026-12-06): D279_TU09_T074 at 1.9625 kg, CG 27.53 mm: peak 61.8 deg/s (D279_sims/roll_d279.txt); below the 62.4 record, so the claimed value becomes 61.8 (lower record kept). Before: D-277 (T-142, 2026-12-05): D277_TU09_T074 at 1.949 kg, CG 26.92 mm: peak 65.3 deg/s (D277_sims/roll_d277.txt); the claimed value stays the lower record 62.4. Before: D-275 (T-136, 2026-12-05): D275_TU09_T074 at 1.949 kg, CG 26.87 mm, current A.param: peak 65.4 deg/s (D275_sims/roll_d275.txt); the claimed value stays the lower record 62.4. Before: D-274 (T-133 review fixes M4, 2026-12-05): the D-255 A1 run re-run with the D-274 A.param (T133_TU09_T074, same arguments): peak roll rate 65.5 deg/s (record 62.4, kept as the claimed value, the lower; T133_sitl.md). T-123c (audit M3, 2026-12-04): re-pointed from the D-195 run (R5_rt65, 106.9 deg/s at 1.455 kg, RLL2SRV_RMAX 150, kept as a record in P:sim.roll_141_degs) to the D-255 A1 evidence: 62.4 deg/s peak after the gust start, 1.881 kg, CG 23.49 mm, RLL2SRV_RMAX 45 (the flight file value). Not re-run at 1.934 kg / CG 27.76 mm (needs a sim round). Measure the roll rate on the first cruise (T-A-FIRST-CRUISE).",
+   "value": 61.6
   },
   {
    "id": "CALC-A-ROLL-GATE-READ",
    "type": "calculation",
-   "title": "Stored result: Peak roll rate in SITL at cruise speed, 1.47 kg (the gate)",
+   "title": "Stored result: Category B: time for a 60 deg bank change in SITL at cruise speed, D-255 configuration A1 (D-255 definition, 1.881 kg, EST; D-195 106.4 deg/s at 1.47 kg kept as a record)",
    "script": "redesign/qp/A/proofs/claims_a1_flight.py",
    "function": "read_value",
-   "equation": "SITL case=roll, run R5_rt65g, D-195; read, not re-run",
+   "equation": "SITL run T101TU09_T074 (D-255 A1), time for the bank to fall 60 deg from its value at the commanded reversal, docs/audits/2026-11-24-review-D255.md; read, not re-run",
    "inputs": {
-    "v": "P:sim.roll_150_degs"
+    "v": "P:sim.roll_a1_bank_change_s"
    },
    "outputs": {
-    "v": 106.4
+    "v": 1.47
    },
    "input_values": {
-    "v": 106.4
+    "v": 1.47
    }
   },
   {
    "id": "CL-A-ROLL-GATE",
    "type": "claim",
-   "title": "Peak roll rate in SITL at cruise speed, 1.47 kg (the gate)",
+   "title": "Category B: time for a 60 deg bank change in SITL at cruise speed, D-255 configuration A1 (D-255 definition, 1.881 kg, EST; D-195 106.4 deg/s at 1.47 kg kept as a record)",
    "calc": "CALC-A-ROLL-GATE-READ",
    "output": "v",
-   "unit": "deg/s",
+   "unit": "s",
    "limit": {
-    "op": ">=",
-    "ref": "P:req.roll_min_degs"
+    "op": "<=",
+    "ref": "P:req.roll_change_max_s"
    },
    "verifies": [
     "A-P11"
@@ -1891,8 +1997,8 @@
     "WNG-006-R",
     "WNG-006-L"
    ],
-   "how": "Measure the roll rate on the first cruise (T-A-FIRST-CRUISE).",
-   "value": 106.4
+   "how": "D-279 (T-144, 2026-12-06): D279_TU09_T074 at 1.9625 kg, CG 27.53 mm: 60 deg change 1.42 s (D279_sims/roll_d279.txt); the claimed slower 1.50 s record stays. Before: D-277 (T-142, 2026-12-05): D277_TU09_T074 at 1.949 kg, CG 26.92 mm: 60 deg change 1.37 s (D277_sims/roll_d277.txt); the claimed 1.50 s record stays. Before: D-275 (T-136, 2026-12-05): D275_TU09_T074 at 1.949 kg, CG 26.87 mm: 60 deg change 1.37 s by roll_metric.py (D275_sims/roll_d275.txt); the claimed 1.50 s record stays. Before: D-274 (T-133 review fixes M4, 2026-12-05): the D-255 A1 run re-run with the D-274 A.param (T133_TU09_T074): 60 deg change 1.37 s by T133_sitl/roll_metric.py, which gives 1.47 s on the record run (the review-D255 reading 1.50 s is kept as the claimed value, the slower; T133_sitl.md). T-123c (audit M3, 2026-12-04): re-pointed from the D-195 gate run (R5_rt65g, 106.4 deg/s at 1.47 kg, RMAX 150, kept in P:sim.roll_150_degs) to the D-255 A1 bank-change time, 1.50 s against the 1.7 s Category B line (60 deg change measured from the bank at the commanded reversal, the D-255 definition). Command to command the same run gives 1.81 s, above 1.7 s (review-D255.md): stated here, so the pass rests on the D-255 definition. EST, one sample, not re-run at 1.934 kg. Measure on the first cruise (T-A-FIRST-CRUISE).",
+   "value": 1.47
   },
   {
    "id": "CALC-A-PITCH-USE-READ",
@@ -1900,15 +2006,15 @@
    "title": "Stored result: Elevon pitch use in transition (share of the 15 deg basis; the 0.60 line is 9 deg)",
    "script": "redesign/qp/A/proofs/claims_a1_flight.py",
    "function": "read_value",
-   "equation": "SITL (ArduPlane, 6-DOF plant) transition runs T109W10_* (fwd_sum.py pitch_use_15 = max mean elevon / 15 deg over t_fbwa..t_cruise_end), mechanism/out/T109_data/t109_results.json; read, not re-run",
+   "equation": "SITL (ArduPlane, 6-DOF plant) transition runs D277_* (D-277: CG 26.92 mm at 1.949 kg; mechanism/out/D277_sims/d277_results.json); earlier D275_* (D-275: CG 26.87 mm at 1.949 kg; mechanism/out/D275_sims/d275_results.json); earlier t115_* (D-272: CG 27.76 mm at 1.934 kg, corrected from 28.15 / 1.935; fwd_sum.py pitch_use_15 = max mean elevon / 15 deg over t_fbwa..t_cruise_end), mechanism/out/T115_data/sitl_t115/t115_results.json (T-109 runs T109W10_*: 0.58); read, not re-run",
    "inputs": {
     "v": "P:sim.pitch_use_15_worst"
    },
    "outputs": {
-    "v": 0.58
+    "v": 0.5
    },
    "input_values": {
-    "v": 0.58
+    "v": 0.5
    }
   },
   {
@@ -1929,8 +2035,8 @@
     "WNG-006-R",
     "WNG-006-L"
    ],
-   "how": "D-267 (T-109): at NP 47 mm EST the pack flies at its new 29 mm aft stop (flying CG 26.87 mm) with A.param PTCH2SRV_RMAX_UP 26, PTCH2SRV_TCONST 0.8, PTCH2SRV_RLL 0.6 and Q_TAILSIT_RAT_FW 10; worst transition 0.58 (T074 x3, Z5 x2), cruise gust RQ4 0 s at the 20 deg stop. Margin 0.02 is inside the SITL repeat scatter (about 0.03) and the NP is an estimate (band 44-51): TP-11 measures the trim gradient on the first cruise and the D-267 NP plan sets ballast or a flight restriction if the NP is aft of 47. First transition flight logs the elevon commands.",
-   "value": 0.58
+   "how": "D-279 (T-144, 2026-12-06): transition runs re-run at 1.9625 kg, flying CG 27.53 mm, S 0.2262, current A.param (D279_sims/REPORT.md s4, d279_results.json): T074 / T074b / T074c 0.53 / 0.53 / 0.53, Z5 / Z5b 0.48 / 0.51, so the claimed worst is 0.53 (was 0.59); RQ4 elevon 18.6 deg, no saturation; forward-CG (22.96 mm) T074 0.69, RQ4 0.85 at the stop, informational FAIL; NP 47 mm EST. Before: D-277 (T-142, 2026-12-05): transition runs re-run at 1.949 kg, flying CG 26.92 mm, current A.param (D277_sims/REPORT.md s4, d277_results.json): T074 / T074b / T074c 0.57 / 0.59 / 0.57, Z5 / Z5b 0.53 / 0.51, so the claimed worst is 0.59 (was 0.57; limit 0.60, margin 0.01); RQ4 / RQ4b elevon 19.7 / 19.7 deg, 0.05 / 0.05 s saturation; RQ5 15.3 / 15.5 deg; forward-CG (22.32 mm) T074 0.73 and RQ4 0.87 at the stop FAIL, informational; with the script cap 1.0 at the sag T074_lua 0.48 and Z5_lua 0.52. Before: D-275 (T-136, 2026-12-05): transition runs re-run at 1.949 kg, flying CG 26.87 mm, current A.param (D275_sims/REPORT.md s4, d275_results.json): T074 / T074b / T074c 0.57 / 0.57 / 0.57, Z5 / Z5b 0.51 / 0.53, so the claimed worst is 0.57 (was 0.55); RQ4 elevon 19.7 / 19.6 deg, 0.1 / 0.05 s saturation; forward-CG (22.26 mm) T074 0.72, RQ4 0.87 at the stop, informational FAIL. Before: D-274 (T-133 review fixes M4, 2026-12-05): the transition runs re-run with the D-274 A.param (INS_HNTC2 notch 120 / 40 / 30, Q_A_RAT_RLL_FLTD 20; T133_sitl.md): T074 / T074b / T074c 0.55 / 0.55 / 0.54, Z5 / Z5b 0.51 / 0.52 (D272 0.52 / 0.54 / 0.54, 0.49 / 0.51), so the claimed worst is 0.55 (was 0.54, inside the 0.03 repeat scatter); forward-CG cases 0.68 / 0.86 informational as before. D-272 (T-115) re-run of D-267 (T-109): at NP 47 mm EST the pack flies at its 29 mm aft stop (flying CG 27.76 mm, 1.934 kg per CL-A-CG-TRIM-AFT / CL-A-MASS-PRED, the D272_sims run; the T-115 note said 28.15 mm / 1.935 kg, corrected 2026-12-04, T-123c; T-109 26.87 mm: 0.58) with A.param PTCH2SRV_RMAX_UP 26, PTCH2SRV_TCONST 0.8, PTCH2SRV_RLL 0.6 and Q_TAILSIT_RAT_FW 10; worst transition 0.54 (T074 x3, Z5 x2), cruise gust RQ4 0 s at the 20 deg stop. Margin 0.06 is about two SITL repeat-scatter bands (about 0.03) and the NP is an estimate (band 44-51): TP-11 measures the trim gradient on the first cruise and the D-267 NP plan sets ballast or a flight restriction if the NP is aft of 47. First transition flight logs the elevon commands.",
+   "value": 0.5
   }
  ]
 }

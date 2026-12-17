@@ -31,7 +31,7 @@ import linkage_core as k                # noqa: E402
 ARM_T = k._e.ARM_T
 ASSUMED_TRAVEL = (45.0, 60.0)
 CRIT = dict(freeplay_deg=0.25, res_m=1e-9, sym_rad=1e-9, travel_deg=45.0, sigma_min=0.25, tilt_fraction=0.5, gear_tol=1e-9)
-HOLE_ARM_D = k._e.ARM_HOLE_D            # D-212 rev 3: arm hole drilled 1.3 mm (electrical.py ARM_HOLE_D; was 1.5)
+HOLE_ARM_D = k._e.ARM_HOLE_D            # D-269: arm hole drilled rod + 0.1 mm (electrical.py ARM_HOLE_D; was 1.3 mm, D-212 rev 3)
 HOLE_HORN_D = k._e.HORN_HOLE_D          # D-212 rev 3: horn hole reamed 1.1 mm (electrical.py HORN_HOLE_D; was 1.5)
 PIN_D = 1.0e-3                          # clevis pin 1.0 mm (electrical.py:977)
 HORN_T = 2.0e-3                         # horn blade 2 mm (electrical.py:963)

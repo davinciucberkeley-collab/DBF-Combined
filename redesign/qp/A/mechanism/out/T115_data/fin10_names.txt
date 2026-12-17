@@ -1,0 +1,1 @@
+F10 as drawn: arms 10x8, pack -8 mm, pads dx40 x dy80, +2.3 g mount, cups / doublers

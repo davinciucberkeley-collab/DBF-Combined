@@ -1,0 +1,135 @@
+wrote C:\Users\dillo\Downloads\Berkeley\Fall\Capstone\DBF-Combined\redesign\qp\A\params-A.json
+redesign/qp/A/proofs/claims.a0_base.json: 0 claims
+
+redesign/qp/A/proofs/claims.a1_flight.json: 37 claims
+  CL-A-MASS-PRED               1.934 kg   margin +90%
+  CL-A-MASS-GATE-ROOM          1.934 kg   margin +2%
+  CL-A-MASS-USER               1.934 kg   margin +92%
+  CL-A-STRUCT-MASS              483.6 g   margin +2%
+  CL-A-CG                      23.12 mm   margin +22%
+  CL-A-CG-HI                   23.12 mm   margin +26%
+  CL-A-CG-TRIM-AFT             27.76 mm   margin +13%
+  CL-A-CG-TRIM-FWD             23.12 mm   margin +22%
+  CL-A-SM                 9.747 % chord   margin +95%
+  CL-A-CG-LATERAL              3.639 mm   margin +27%
+  CL-A-TW-FRESH-GATE              3.105   margin +55%
+  CL-A-TW-SAG-GATE                2.463   margin +54%
+  CL-A-TW-FRESH-PRED               2.36   margin +18%
+  CL-A-TW-SAG-PRED                1.872   margin +17%
+  CL-A-WINDOW-PRED              5.928 %   margin +19%
+  CL-A-WINDOW-GATE              19.41 %   margin +288%
+  CL-A-WINDOW-MASS             1.971 kg   margin +2%
+  CL-A-MOTOR-I                  18.66 A   margin +25%
+  CL-A-PROP-RPM           1.152e+04 rpm   margin +1%
+  CL-A-ESC-I                    25.64 A   margin +27%
+  CL-A-CRUISE-NEED              201.6 s   margin +4%
+  CL-A-CRUISE-RADIUS            57.22 m
+  CL-A-CRUISE-AVAIL             214.9 s   margin +7%
+  CL-A-FENCE                    226.2 m   margin +6%
+  CL-A-STALL                  15.69 m/s   margin +13%
+  CL-A-STALL-PRED             17.99 m/s   margin +0%
+  CL-A-YAW-MODEL             0.3631 N m   margin +4%
+  CL-A-YAW-R2                0.3631 N m   margin +21%
+  CL-A-YAW-Q                  59.7 N mm   margin +9%
+  CL-A-WIND-LEAN               28.2 deg   margin +30%
+  CL-A-WIND-OUTPUT                  0 s   margin +100%
+  CL-A-WIND-CAP                     0 s   margin +0 s abs
+  CL-A-CNBETA               0.204 1/rad   margin +580%
+  CL-A-TIPOVER                   31 deg   margin +3%
+  CL-A-ROLL-141             106.9 deg/s   margin +139%
+  CL-A-ROLL-GATE            106.4 deg/s   margin +138%
+  CL-A-PITCH-USE                   0.54   margin +10%
+redesign/qp/A/proofs/claims.a2_struct.json: 62 claims
+  CL-A-FLUTTER-LINE            28.8 m/s
+  CL-A-FLUTTER-ELEVON-NOM       42.5 m/s   margin +48%
+  CL-A-FLUTTER-ELEVON-HOT         38 m/s   margin +32%
+  CL-A-FLUTTER-ELEVON-COLD       45.5 m/s   margin +58%
+  CL-A-FLUTTER-HALF              30 m/s
+  CL-A-FLUTTER-WING            34.1 m/s   margin +18%
+  CL-A-DIVERGENCE               128 m/s   margin +344%
+  CL-A-REVERSAL                  37 m/s   margin +28%
+  CL-A-GUST-N                    2.71 g   margin +20%
+  CL-A-MS-SPAR                     1.98   margin +1.98 abs
+  CL-A-MS-BOND                     0.11   margin +0.11 abs
+  CL-A-MS-ARM                       0.2   margin +0.2 abs
+  CL-A-MS-CUP-HEADPULL            14.82   margin +14.8 abs
+  CL-A-MS-CUP-STRIKE               1.53   margin +1.53 abs
+  CL-A-MS-CUP-PLATE                0.36   margin +0.36 abs
+  CL-A-MS-CUP-HOLE                 0.39   margin +0.39 abs
+  CL-A-MS-CUP-BOND                 1.14   margin +1.14 abs
+  CL-A-MS-ARM-BLADE                 0.2   margin +0.2 abs
+  CL-A-MS-FATIGUE-HUBWALL           0.64   margin +0.64 abs
+  CL-A-MS-FATIGUE-ARM              8.87   margin +8.87 abs
+  CL-A-MS-RIB                      0.06   margin +0.06 abs
+  CL-A-MS-FIN                      2.06   margin +2.06 abs
+  CL-A-MS-PACK-CRASH               5.24   margin +5.24 abs
+  CL-A-BRIDGE-TORSION-F2      22.65 MPa   margin +24%
+  CL-A-BRIDGE-TORSION-S2      23.83 MPa   margin +21%
+  CL-A-LANDING-STROKE          17.55 mm   margin +12%
+  CL-A-FOAM-SPAR-BOND              0.48   margin +0.48 abs
+  CL-A-FOAM-FIN-SLOT               0.81   margin +0.81 abs
+  CL-A-FOAM-TRAY                   0.36   margin +0.36 abs
+  CL-A-FOAM-SERVO                  0.73   margin +0.73 abs
+  CL-A-FOAM-CAP-PEEL               0.37   margin +0.37 abs
+  CL-A-VIB-LOW-LIMIT           94.29 Hz
+  CL-A-VIB-HIGH-LIMIT          321.1 Hz
+  CL-A-VIB-LOW                    81 Hz   margin +14%
+  CL-A-VIB-HIGH                  438 Hz   margin +36%
+  CL-A-VIB-IN-BAND                    3
+  CL-A-VIB-FC                29.56 m/s2   margin +1%
+  CL-A-VIB-GM                      2.41   margin +21%
+  CL-A-HORN-RIB-FOAM-HOLD      11.57 kPa   margin +87%
+  CL-A-HORN-RIB-FOAM-STALL      53.82 kPa   margin +37%
+  CL-A-ELEVON-TORSION-FOAM      11.57 kPa   margin +87%
+  CL-A-HORN-BLADE-HOLD         6.74 MPa   margin +66%
+  CL-A-HORN-BLADE-STALL       14.99 MPa   margin +25%
+  CL-A-HORN-BEARING-HOLD      36.77 MPa   margin +83%
+  CL-A-HORN-BEARING-STALL      81.82 MPa   margin +63%
+  CL-A-ROD-LEG-STALL            512 MPa   margin +68%
+  CL-A-ROD-COLUMN-STALL         347 MPa   margin +78%
+  CL-A-HORN-SHEAROUT-STALL       20.8 MPa   margin +31%
+  CL-A-ELEVON-SKIN-HOLD        3.38 MPa   margin +86%
+  CL-A-ELEVON-SKIN-STALL      15.74 MPa   margin +37%
+  CL-A-HORN-STRAP-STALL        0.06 MPa   margin +99%
+  CL-A-KEEPER-BRIDGE-STALL      16.22 MPa   margin +19%
+  CL-A-SERVO-SPEED                1.414   margin +41%
+  CL-A-HORN-RIB-COUPON                -
+  CL-A-HORN-STALL-STEP             - mm
+  CL-A-ELEVON-TORSION-COUPON              -
+  CL-A-HORN-STALL-BENCH            - mm
+  CL-A-LINKAGE-FREEPLAY       0.863 deg   margin +14%
+  CL-A-VIB-GM-SHIFT                2.37   margin +19%
+  CL-A-SERVO-FACTOR               1.644   margin +10%
+  CL-A-SERVO-COLD                 1.596   margin +6%
+  CL-A-SERVO-RATIO                2.914   margin +94%
+redesign/qp/A/proofs/claims.a3_program.json: 14 claims
+  CL-A-COST-TOTAL              1998 USD   margin +0%
+  CL-A-COST-MARGIN30         -110.1 USD
+  CL-A-COST-BUDGET             2110 USD
+  CL-A-SCHED-SLACK                 11 d   margin +11 d abs
+  CL-A-SCHED-F01                   10 d   margin +10 d abs
+  CL-A-SCHED-F01-DATE              10 d   margin +10 d abs
+  CL-A-SCHED-SENS                  -5 d
+  CL-A-BOX-FIT                        1   margin +0%
+  CL-A-COLL-COUNT                     0   margin +0 abs
+  CL-A-COLL-DEPTH              0.034 mm   margin +32%
+  CL-A-WIRE-ENDS                      0   margin +0 abs
+  CL-A-WIRE-FOLDS                     0   margin +0 abs
+  CL-A-ASSY-STEPS                    60   margin +0%
+  CL-A-ASSY-PARTS                   134   margin +0%
+concept-a: 4 claims files, 591 nodes, 1287 edges -> redesign/qp/A/proofs/out/
+  status: UNVERIFIED 250, PROPOSED 20, CHECKED 321, VERIFIED 0; fails 0
+  warning: CL-A-HORN-RIB-COUPON: has a limit, but its value '-' is not a number, so pass / fail is not judged
+  warning: CL-A-HORN-STALL-STEP: has a limit, but its value '-' is not a number, so pass / fail is not judged
+  warning: CL-A-ELEVON-TORSION-COUPON: has a limit, but its value '-' is not a number, so pass / fail is not judged
+  warning: CL-A-HORN-STALL-BENCH: has a limit, but its value '-' is not a number, so pass / fail is not judged
+OK: every stored number re-computes
+readable: 113 claims in 12 groups; 59 with arithmetic shown, 54 stored/method-only
+WARNING: claims with no plain-English entry (they keep the generic card): CL-A-PROP-RPM, CL-A-HORN-RIB-FOAM-HOLD, CL-A-HORN-RIB-FOAM-STALL, CL-A-ELEVON-TORSION-FOAM, CL-A-HORN-BLADE-HOLD, CL-A-HORN-BLADE-STALL, CL-A-HORN-BEARING-HOLD, CL-A-HORN-BEARING-STALL, CL-A-ROD-LEG-STALL, CL-A-ROD-COLUMN-STALL, CL-A-HORN-SHEAROUT-STALL, CL-A-KEEPER-BRIDGE-STALL, CL-A-SERVO-SPEED, CL-A-HORN-RIB-COUPON, CL-A-HORN-STALL-STEP, CL-A-ELEVON-TORSION-COUPON, CL-A-HORN-STALL-BENCH, CL-A-LINKAGE-FREEPLAY
+WARNING: requirements with no plain statement: A-P15
+>> gen_params_a.py
+>> claims_a0_base.py
+>> claims_a1_flight.py
+>> claims_a2_struct.py
+>> claims_a3_program.py
+>> render_readable_a.py (plain-English cards: out/READABLE.md, out/readable.js; presentation only)

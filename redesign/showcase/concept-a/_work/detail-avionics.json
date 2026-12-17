@@ -8,7 +8,7 @@
  "engine": "CYCLES",
  "device": "GPU",
  "samples": 64,
- "render_s": 18.97,
+ "render_s": 21.96,
  "explode": 0.0,
  "camera": {
   "preset": "closeup",
@@ -17,9 +17,9 @@
   "ortho": false,
   "lens_mm": 70,
   "location_m": [
-   -0.4162,
-   -0.2618,
-   0.4621
+   -0.4214,
+   -0.2645,
+   0.4674
   ],
   "fit": [
    "CGE-008",
@@ -39,16 +39,16 @@
   "sub": "Everything on the upper wing surface behind the hub; pack strapped into the tray"
  },
  "subject_px": [
-  -704,
-  -287,
-  3123,
-  2157
+  -751,
+  -299,
+  3255,
+  2128
  ],
  "callouts": [
   {
    "item": "AVN-002",
-   "x": 1166.4,
-   "y": 502.7,
+   "x": 1166.3,
+   "y": 474.5,
    "title": "AVN-002",
    "text": "Flight controller",
    "detail": null,
@@ -57,43 +57,43 @@
    "world_m": [
     0.0487,
     -0.0835,
-    0.0185
+    0.0267
    ]
   },
   {
    "item": "AVN-003",
-   "x": 1128.2,
-   "y": 320.3,
+   "x": 1235.3,
+   "y": 377.9,
    "title": "AVN-003",
    "text": "ELRS receiver",
    "detail": null,
    "role": "context",
    "occluded": false,
    "world_m": [
-    0.1015,
-    -0.0493,
-    0.0179
+    0.099,
+    -0.0782,
+    0.0151
    ]
   },
   {
    "item": "AVN-004",
-   "x": 661.4,
-   "y": 335.7,
+   "x": 674.5,
+   "y": 345.5,
    "title": "AVN-004",
    "text": "GPS + compass",
    "detail": null,
    "role": "context",
    "occluded": false,
    "world_m": [
-    0.0397,
-    0.0374,
+    0.0385,
+    0.0339,
     0.0216
    ]
   },
   {
    "item": "AVN-005",
-   "x": 2919.3,
-   "y": 1099.2,
+   "x": 2891.6,
+   "y": 1091.4,
    "title": "AVN-005",
    "text": "Airspeed sensor",
    "detail": null,
@@ -107,31 +107,31 @@
   },
   {
    "item": "PRP-003",
-   "x": 875.9,
-   "y": 304.3,
+   "x": 934.4,
+   "y": 306.7,
    "title": "PRP-003",
    "text": "4-in-1 ESC",
    "detail": null,
    "role": "context",
    "occluded": false,
    "world_m": [
-    0.0762,
-    0.0024,
+    0.0829,
+    -0.0092,
     0.0194
    ]
   },
   {
    "item": "PWR-001",
-   "x": 647.8,
-   "y": 505.3,
+   "x": 629.8,
+   "y": 519.3,
    "title": "PWR-001",
    "text": "4S 2800 mAh pack",
    "detail": null,
    "role": "context",
    "occluded": false,
    "world_m": [
-    -0.0409,
-    -0.0108,
+    -0.0464,
+    -0.0093,
     0.055
    ]
   }
@@ -142,13 +142,13 @@
    "role": "ghost",
    "name": "Wing core, XPS 25 kg/m3 + tape skin + glue + hinge tape (lumped)",
    "status": "MODELLED",
-   "mass_g": 100.1,
+   "mass_g": 105.7,
    "subsystem": "wing",
    "bbox_px": [
-    -704,
-    -287,
-    3123,
-    1530
+    -751,
+    -299,
+    3255,
+    1585
    ]
   },
   {
@@ -159,10 +159,10 @@
    "mass_g": 13.3,
    "subsystem": "cage",
    "bbox_px": [
-    350,
-    386,
-    944,
-    805
+    351,
+    360,
+    968,
+    801
    ]
   },
   {
@@ -173,24 +173,24 @@
    "mass_g": 20.0,
    "subsystem": "propulsion",
    "bbox_px": [
-    799,
-    231,
-    1005,
-    373
+    800,
+    234,
+    1003,
+    375
    ]
   },
   {
    "id": "PWR-001",
    "role": "context",
-   "name": "Pack RDQ Series 2800 mAh 4S 100C, XT60 as sold re-terminated to XT90 male (107 x 33 x 46 mm, 270 g, T-077; the XT90 male swap mass is not added: EST < 1 g)",
+   "name": "Pack RDQ Series 2800 mAh 4S 100C, XT60 as sold re-terminated to an XT90 male (BOM W10 pigtail cut to 25 mm and lap-spliced, AM-071 review N-6) (107 x 33 x 46 mm, 270 g, T-077; + 3.4 g EST: XT90 male 4.5 g - XT60 3.0 g + 2 x 25 mm of 12 AWG at 38 g/m)",
    "status": "MODELLED",
-   "mass_g": 270.0,
+   "mass_g": 273.4,
    "subsystem": "power",
    "bbox_px": [
-    367,
-    194,
-    909,
-    756
+    350,
+    197,
+    890,
+    779
    ]
   },
   {
@@ -201,24 +201,24 @@
    "mass_g": 3.5,
    "subsystem": "power",
    "bbox_px": [
-    406,
-    494,
-    888,
-    751
+    390,
+    516,
+    870,
+    774
    ]
   },
   {
    "id": "PWR-002",
    "role": "context",
-   "name": "Pack straps x2: 20 mm webbing with buckle, each about 244 mm (inner loop 214 mm + 30 mm overlap, EST), at y +-35 mm, each a closed loop round the tray plate (front and aft edges) and the pack; BOM W08 STRIX 20 x 300 mm covers each loop (second strap price \"-\"); mass scaled 5.5 g x length / 300 mm per strap, EST (11 g if both are used uncut)",
+   "name": "Pack straps x2: 20 mm webbing with buckle, each about 266 mm (inner loop 236 mm + 30 mm overlap, EST), at y +-35 mm, each a closed loop round the tray plate (front and aft edges) and the pack; BOM W08 STRIX 20 x 300 mm covers each loop (second strap price \"-\"); mass scaled 5.5 g x length / 300 mm per strap, EST (11 g if both are used uncut)",
    "status": "MODELLED",
-   "mass_g": 8.9,
+   "mass_g": 9.7,
    "subsystem": "power",
    "bbox_px": [
-    368,
-    283,
-    907,
-    793
+    375,
+    259,
+    933,
+    790
    ]
   },
   {
@@ -226,27 +226,69 @@
    "role": "context",
    "name": "R2 mounting bosses (T-073 R2, T-077 p5): 4 FC bosses 6 x 6 mm on the 25 x 25 pattern with M2 hex-nut pockets, 4 ESC bosses 6 x 6 on the 20 x 20 pattern, 4 GPS corner pads 6 x 6 and 2 RX strip pads 5 x 11 mm (T-073 s.R2 Phase 2: GPS / RX pads), each up to the pad plane ZP (heights from the skin), bonded to the skin, printed PETG 6 x 6 x h (T-070); mass = drawn volume x T-067 basis",
    "status": "MODELLED",
-   "mass_g": 1.63,
+   "mass_g": 1.27,
    "subsystem": "avionics",
    "bbox_px": [
-    592,
-    260,
-    1222,
-    592
+    596,
+    263,
+    1417,
+    664
    ]
   },
   {
    "id": "AVN-007",
    "role": "context",
-   "name": "Foam-tape pads x4 (FC hard mount, 3.0 mm)",
+   "name": "Solid silicone Shore 30A pads x4 (D-274 / T-133: FC soft mount, replaces the D-272 Sorbothane 30 pads): 2.87 x 2.87 mm x 6.35 mm each (0.25 in sheet, cut into square strips), compression axis inclined 35.26 deg above horizontal pointing toward the pad centroid; E 0.73-1.14 MPa (BS 903 / Gent) from Shore 30A, G = E / 3, EST; cut 3.6 mm and trimmed to the TP-10b 7b band (2.87-3.35 mm); design translation 32.5 Hz, damping ratio 0.035-0.14 (bench gate TP-10b 7b); density 1.2 g/cm3 EST; vendor part and price: BOM S1 (Zoro E-James 2830-1/4P)",
    "status": "MODELLED",
-   "mass_g": 1.0,
+   "mass_g": 0.25,
    "subsystem": "avionics",
    "bbox_px": [
-    1028,
-    435,
-    1223,
-    578
+    912,
+    289,
+    1408,
+    625
+   ]
+  },
+  {
+   "id": "AVN-011",
+   "role": "context",
+   "name": "FC carrier (T-115 / D-272 sub-decisions D, E): BOM T2 0.5 mm CF sheet, all parts cut from the same sheet: central 37 x 37 mm plate under the FC and four 12 mm arms to the pad tips (cap), each with a T-section web strip (6 mm deep, 0.5 mm, stops 3 mm before the tip) bonded on edge under the cap; 4 M2 holes 2.2 mm on the FC 25 x 25 pattern; first plate mode 381 Hz (E 50 GPa EST, t115_inc12.py); mass = (cap raster area 3076 mm2 + web side area 703 mm2) x 0.5 mm x 1.6 g/cm3",
+   "status": "MODELLED",
+   "mass_g": 3.02,
+   "subsystem": "avionics",
+   "bbox_px": [
+    920,
+    275,
+    1414,
+    606
+   ]
+  },
+  {
+   "id": "AVN-012",
+   "role": "context",
+   "name": "M2 spacers x4 (T-115 / D-272): nylon, OD 4.0 x ID 2.2 x 2.0 mm between the carrier and the FC board (Stage 5: 2 mm standoff); dimensions EST, vendor part and price \"-\"",
+   "status": "MODELLED",
+   "mass_g": 0.08,
+   "subsystem": "avionics",
+   "bbox_px": [
+    1038,
+    414,
+    1213,
+    539
+   ]
+  },
+  {
+   "id": "AVN-013",
+   "role": "context",
+   "name": "Pad wedges x8 (T-115 / D-272 sub-decision E): printed PETG, four on the FC posts and four under the carrier arm tips, each a trapezoid prism 5.5 mm wide whose face (normal tilted 35.26 deg above horizontal) carries the pad end; mass = drawn volume x 1.27 g/cm3 (EST)",
+   "status": "MODELLED",
+   "mass_g": 0.35,
+   "subsystem": "avionics",
+   "bbox_px": [
+    907,
+    282,
+    1413,
+    638
    ]
   },
   {
@@ -257,10 +299,10 @@
    "mass_g": 28.0,
    "subsystem": "avionics",
    "bbox_px": [
-    1003,
-    412,
+    1004,
+    385,
     1250,
-    576
+    547
    ]
   },
   {
@@ -268,27 +310,27 @@
    "role": "context",
    "name": "FC mounting screws: 4 x M2 pan screw (stock, length per hole 8-10 mm, T-077 p5)",
    "status": "MODELLED",
-   "mass_g": 1.18,
+   "mass_g": 1.08,
    "subsystem": "avionics",
    "bbox_px": [
-    1039,
-    432,
+    1040,
+    405,
     1214,
-    579
+    544
    ]
   },
   {
    "id": "HWC-003",
    "role": "context",
-   "name": "FC mounting nuts: 4 x M2 thin nut (DIN 439 1.2 mm) in the boss hex pockets",
+   "name": "FC mounting nuts: 4 x M2 thin nut (DIN 439 1.2 mm) under the carrier central plate (soft mount: the screws never reach the wing bosses, T-135)",
    "status": "MODELLED",
    "mass_g": 0.41,
    "subsystem": "avionics",
    "bbox_px": [
-    1037,
-    452,
+    1038,
+    422,
     1213,
-    583
+    546
    ]
   },
   {
@@ -299,10 +341,10 @@
    "mass_g": 4.6,
    "subsystem": "avionics",
    "bbox_px": [
-    1032,
-    178,
-    1390,
-    372
+    1124,
+    227,
+    1491,
+    433
    ]
   },
   {
@@ -313,10 +355,10 @@
    "mass_g": 13.5,
    "subsystem": "avionics",
    "bbox_px": [
-    584,
-    292,
-    733,
-    399
+    588,
+    294,
+    735,
+    401
    ]
   },
   {
@@ -327,10 +369,10 @@
    "mass_g": 3.0,
    "subsystem": "avionics",
    "bbox_px": [
-    2862,
-    1040,
-    2963,
-    1140
+    2835,
+    1033,
+    2935,
+    1132
    ]
   },
   {
@@ -338,13 +380,13 @@
    "role": "ghost",
    "name": "Bay cover (D-198, T-022 Q4): 0.6 mm printed PETG hood over the FC (T-092: now at y -75 under the FC annex, x 22.5-72.2, y -99 to -26.5), ESC and the phase-lead runs from the foam ditch to the ESC pads, with a low annex (RX hood) over the receiver enclosing the RX UART lead; bottom-open slots for the GPS lead, the battery tail and the two antennas",
    "status": "MODELLED",
-   "mass_g": 14.61,
+   "mass_g": 14.6,
    "subsystem": "avionics",
    "bbox_px": [
-    662,
-    141,
-    1293,
-    640
+    665,
+    145,
+    1457,
+    679
    ]
   },
   {
@@ -355,10 +397,10 @@
    "mass_g": 5.0,
    "subsystem": "avionics",
    "bbox_px": [
-    2792,
-    1228,
-    2924,
-    2157
+    2759,
+    1219,
+    2895,
+    2128
    ]
   },
   {
@@ -369,10 +411,10 @@
    "mass_g": 0.4,
    "subsystem": "avionics",
    "bbox_px": [
-    2860,
-    1091,
-    2921,
-    1259
+    2832,
+    1083,
+    2893,
+    1249
    ]
   },
   {
@@ -383,10 +425,10 @@
    "mass_g": 0.4,
    "subsystem": "avionics",
    "bbox_px": [
-    2888,
-    1101,
-    2949,
-    1270
+    2860,
+    1093,
+    2921,
+    1260
    ]
   },
   {
@@ -397,10 +439,10 @@
    "mass_g": 4.5,
    "subsystem": "harness",
    "bbox_px": [
-    618,
-    162,
-    726,
-    251
+    621,
+    165,
+    728,
+    254
    ]
   },
   {
@@ -411,10 +453,10 @@
    "mass_g": null,
    "subsystem": "harness",
    "bbox_px": [
-    675,
-    178,
+    677,
+    182,
     1068,
-    450
+    444
    ]
   },
   {
@@ -425,10 +467,24 @@
    "mass_g": null,
    "subsystem": "harness",
    "bbox_px": [
-    784,
-    245,
-    1047,
-    475
+    785,
+    248,
+    1048,
+    466
+   ]
+  },
+  {
+   "id": "E-HRN-13",
+   "role": "context",
+   "name": "",
+   "status": null,
+   "mass_g": null,
+   "subsystem": "harness",
+   "bbox_px": [
+    379,
+    249,
+    648,
+    543
    ]
   },
   {
@@ -439,10 +495,10 @@
    "mass_g": null,
    "subsystem": "harness",
    "bbox_px": [
-    446,
-    317,
-    605,
-    412
+    429,
+    340,
+    588,
+    435
    ]
   },
   {
@@ -453,10 +509,10 @@
    "mass_g": null,
    "subsystem": "harness",
    "bbox_px": [
-    -675,
-    -236,
+    -654,
+    -226,
     828,
-    755
+    753
    ]
   },
   {
@@ -467,9 +523,9 @@
    "mass_g": null,
    "subsystem": "harness",
    "bbox_px": [
-    558,
-    312,
-    1944,
+    562,
+    314,
+    1925,
     766
    ]
   },
@@ -481,10 +537,10 @@
    "mass_g": null,
    "subsystem": "harness",
    "bbox_px": [
-    -250,
-    240,
-    852,
-    901
+    -239,
+    243,
+    853,
+    897
    ]
   },
   {
@@ -495,10 +551,10 @@
    "mass_g": null,
    "subsystem": "harness",
    "bbox_px": [
-    532,
-    296,
-    1524,
-    1873
+    537,
+    299,
+    1516,
+    1857
    ]
   },
   {
@@ -509,10 +565,10 @@
    "mass_g": null,
    "subsystem": "harness",
    "bbox_px": [
-    865,
-    240,
-    1178,
-    461
+    866,
+    243,
+    1175,
+    433
    ]
   },
   {
@@ -523,10 +579,10 @@
    "mass_g": null,
    "subsystem": "harness",
    "bbox_px": [
-    195,
-    -13,
+    202,
+    -8,
     1144,
-    455
+    427
    ]
   },
   {
@@ -537,10 +593,10 @@
    "mass_g": null,
    "subsystem": "harness",
    "bbox_px": [
-    1170,
-    452,
-    1810,
-    670
+    1163,
+    419,
+    1800,
+    667
    ]
   },
   {
@@ -551,10 +607,10 @@
    "mass_g": null,
    "subsystem": "harness",
    "bbox_px": [
-    929,
-    305,
-    1154,
-    477
+    1136,
+    386,
+    1235,
+    451
    ]
   },
   {
@@ -565,10 +621,10 @@
    "mass_g": null,
    "subsystem": "harness",
    "bbox_px": [
-    695,
-    276,
-    1149,
-    539
+    697,
+    278,
+    1146,
+    510
    ]
   },
   {
@@ -579,10 +635,10 @@
    "mass_g": null,
    "subsystem": "harness",
    "bbox_px": [
-    890,
-    315,
-    2931,
-    1102
+    891,
+    317,
+    2903,
+    1093
    ]
   }
  ],
@@ -656,6 +712,8 @@
   "MEC-005-R",
   "MEC-008-L",
   "MEC-008-R",
+  "MEC-009-L",
+  "MEC-009-R",
   "PRP-001-LL",
   "PRP-001-LR",
   "PRP-001-UL",
@@ -699,7 +757,10 @@
   "WNG-013-L",
   "WNG-013-R",
   "WNG-014-L",
-  "WNG-014-R"
+  "WNG-014-R",
+  "WNG-015-L",
+  "WNG-015-R",
+  "WNG-016"
  ],
  "clipped": [],
  "legend": [

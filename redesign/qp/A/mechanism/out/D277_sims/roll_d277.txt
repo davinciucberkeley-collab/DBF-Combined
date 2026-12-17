@@ -1,0 +1,1 @@
+D277_TU09_T074: t_c3g0 111.364 t_c3g1 113.364 | peak |p| after t_c3g0 65.3 deg/s | bank at reversal 40.3 deg | 60 deg change 1.37 s

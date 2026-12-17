@@ -29,17 +29,18 @@ DESIGN = {
     'T101A1RQ4': 'Adopted design (D-255): cruise, worst 3 m/s gust + 30 deg bank reversal',
     'AM077': 'D-262 aircraft before D-267 (1.918 kg, AM-077 re-run, NP 38.2): D-255 controls (record)',
     'AM077RQ4': 'D-262 aircraft before D-267: cruise, worst 3 m/s gust + 30 deg bank reversal (record)',
-    'T109W10': 'Current design (D-267, T-109): pack 29 mm aft (CG 26.87 mm), NP 47 mm EST, softer pitch settings, pitch-over 10 deg/s',
+    'D272': 'Current design (D-272, 1.934 kg EST): pack 29 mm aft (CG 27.76 mm), NP 47 mm EST, softer pitch settings, pitch-over 10 deg/s',
+    'T109W10': 'D-267 design before D-272 (T-109, 1.918 kg, CG 26.87 mm, record)',
 }
 DESIGN_SHORT = {'T097': 'Baseline 1.881 kg', 'T101C1': 'Controls fix C1', 'T101C2': 'Controls fix C2',
-                'T101C3': 'Controls fix C3 (record)', 'T101A1': 'Adopted design D-255', 'T101A1RQ4': 'Adopted design, gust + roll reversal', 'T109W10': 'Current design D-267', 'AM077': 'D-262 before D-267 (record)', 'AM077RQ4': 'D-262 before D-267, gust + roll (record)'}
-DESIGN_TAG = {'T097': 'baseline', 'T101C1': 'fix C1', 'T101C2': 'fix C2', 'T101C3': 'C3 (record)', 'T101A1': 'adopted D-255', 'T101A1RQ4': 'adopted, gust + roll', 'T109W10': 'current D-267', 'AM077': 'D-262 (record)', 'AM077RQ4': 'D-262, gust + roll (record)'}   # option text
+                'T101C3': 'Controls fix C3 (record)', 'T101A1': 'Adopted design D-255', 'T101A1RQ4': 'Adopted design, gust + roll reversal', 'D272': 'Current design D-272', 'T109W10': 'D-267 before D-272 (record)', 'AM077': 'D-262 before D-267 (record)', 'AM077RQ4': 'D-262 before D-267, gust + roll (record)'}
+DESIGN_TAG = {'T097': 'baseline', 'T101C1': 'fix C1', 'T101C2': 'fix C2', 'T101C3': 'C3 (record)', 'T101A1': 'adopted D-255', 'T101A1RQ4': 'adopted, gust + roll', 'D272': 'current D-272', 'T109W10': 'D-267 (record)', 'AM077': 'D-262 (record)', 'AM077RQ4': 'D-262, gust + roll (record)'}   # option text
 CASE = {'T074': 'hard case T-074', 'Z5': 'full flight Z5', 'RQ4': 'cruise, worst 3 m/s gust + 30 deg bank reversal'}
-CASE_REF = {'T097': ' (T-097)', 'T101C1': ' (T-101)', 'T101C2': ' (T-101)', 'T101C3': ' (T-101)', 'T101A1': ' (D-255)', 'T101A1RQ4': ' (D-255)', 'AM077': ' (AM-077)', 'AM077RQ4': ' (AM-077)', 'T109W10': ' (T-109)'}
-DEFAULT_FLIGHT = 'T109W10_T074'
+CASE_REF = {'T097': ' (T-097)', 'T101C1': ' (T-101)', 'T101C2': ' (T-101)', 'T101C3': ' (T-101)', 'T101A1': ' (D-255)', 'T101A1RQ4': ' (D-255)', 'AM077': ' (AM-077)', 'AM077RQ4': ' (AM-077)', 'T109W10': ' (T-109)', 'D272': ' (D-272)'}
+DEFAULT_FLIGHT = 'D272_T074'
 FLIGHT_RUNS = [d + '_' + c + l for d in ('T101A1', 'T101C3', 'T101C1', 'T101C2', 'T097') for c in ('T074', 'Z5') for l in ('', '_lua')]
 FLIGHT_RUNS.insert(4, 'T101A1RQ4_T074')
-FLIGHT_RUNS[0:0] = ['T109W10_T074', 'T109W10_Z5', 'T109W10_RQ4', 'AM077_T074', 'AM077_Z5', 'AM077RQ4_T074']   # D-267 (T-109): the current design first; AM-077 = D-262 record
+FLIGHT_RUNS[0:0] = ['D272_T074', 'D272_Z5', 'D272_RQ4', 'T109W10_T074', 'T109W10_Z5', 'T109W10_RQ4', 'AM077_T074', 'AM077_Z5', 'AM077RQ4_T074']   # D-267 (T-109): the current design first; AM-077 = D-262 record
 
 def flight_label(run):
     lua = run.endswith('_lua'); base = run[:-4] if lua else run

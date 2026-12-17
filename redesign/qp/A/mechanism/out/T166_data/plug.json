@@ -1,0 +1,111 @@
+{
+ "http": 200,
+ "obj": {
+  "object": {
+   "type": "geometry",
+   "parent": "00000000-0000-0000-0000-0000000model",
+   "name": "T159 WNG-003-C plug",
+   "kind": "code",
+   "data": "const material = importMaterial(external(\"4395d28c-be50-5fbf-aeec-9d76eb608e0f\"));\n// effective density, print with infill: 1.42 g (repo printed mass, redesign/qp/A/cad/amodel/printed_mass.json via common.py:202-208) / 1257.27 mm3 = 1.1294 g/cm3 (PETG solid is 1.27 g/cm3, wing.py:502). The API route to set it was not found (T158 report, material probes).\n// WNG-003-C spar plug, printed PETG: OD 9.8 = 2 x PLUG_R 4.9 (wing.py:15), bore radius 2 mm and length 20 mm (wing.py:1171 `pl.tube('Y', ..., 0.020, PLUG_R, 0.002)`), centre y 0 mm (wing.py:1170; YFIN common.py:49)\n// OD 9.8 mm, ID 4.0 mm, length 20 mm; sketch units mm (T-154). Own origin at the centre of one end face; axis along -y (forward extrude on front_plane).\nconst OD = new Parameter([f3852a2f-f00f-5181-9895-85fe83ee132b], 1, 100, 0.01);\nconst ID = new Parameter([c19212b7-a026-520f-b81d-ba9e48fbcf49], 0, 100, 0.01);\nconst L = new Parameter([9474c942-0f1a-5fe2-9b0c-2eb76d8e9925], 1, 2000, 0.01);\nsketch s(front_plane) {\n  const outer = circle(0, 0, OD / 2);\n  const inner = circle(0, 0, ID / 2);\n}\nconst body = new Extrude(s, L, { operation: \"new\", direction: \"forward\" });\n",
+   "references": {},
+   "id": "440ec1d6-db49-5431-9893-4a0298ebad2b",
+   "pos": "f",
+   "children": [
+    "f3852a2f-f00f-5181-9895-85fe83ee132b",
+    "c19212b7-a026-520f-b81d-ba9e48fbcf49",
+    "9474c942-0f1a-5fe2-9b0c-2eb76d8e9925"
+   ],
+   "tags": [],
+   "relationship": {
+    "out": {
+     "uses": {}
+    }
+   },
+   "createdAt": 1796798505153,
+   "createdBy": "ai:39cd031b-0eaf-4506-9ebd-e48dd05858ec",
+   "modifiedAt": 1796798602604,
+   "modifiedBy": "ai:39cd031b-0eaf-4506-9ebd-e48dd05858ec",
+   "approval": {
+    "status": "unreviewed"
+   },
+   "needsRecompile": false,
+   "resolvedValues": {
+    "volume": "0.0000012551821445408374",
+    "boundingBox": {
+     "minX": "-0.004898476991804",
+     "minY": "-0.02",
+     "minZ": "-0.0049",
+     "maxX": "0.004898476991804",
+     "maxY": "0",
+     "maxZ": "0.004893908913972719",
+     "dimensions": {
+      "x": "0.009796953983608",
+      "y": "0.02",
+      "z": "0.009793908913972717"
+     }
+    },
+    "mates": {},
+    "surfaceArea": "0.0009928061103875033",
+    "centroid": {
+     "x": "-1.2726507060133327e-20",
+     "y": "-0.010000000000000002",
+     "z": "-8.626439963637393e-17"
+    },
+    "centerOfMass": {
+     "x": "-1.2726507060133327e-20",
+     "y": "-0.010000000000000002",
+     "z": "-8.626439963637393e-17"
+    }
+   },
+   "metadata": {
+    "cadParameters": [
+     {
+      "name": "OD",
+      "value": 0.009800000000000001,
+      "default": 0.009800000000000001,
+      "min": 0.001,
+      "max": 0.1,
+      "step": 1e-05,
+      "unit": "mm",
+      "dimension": "length",
+      "unitScale": 0.001,
+      "featureId": "OD",
+      "attributeId": "f3852a2f-f00f-5181-9895-85fe83ee132b",
+      "dependencyAttributeIds": [],
+      "derived": false
+     },
+     {
+      "name": "ID",
+      "value": 0.004,
+      "default": 0.004,
+      "min": 0,
+      "max": 0.1,
+      "step": 1e-05,
+      "unit": "mm",
+      "dimension": "length",
+      "unitScale": 0.001,
+      "featureId": "ID",
+      "attributeId": "c19212b7-a026-520f-b81d-ba9e48fbcf49",
+      "dependencyAttributeIds": [],
+      "derived": false
+     },
+     {
+      "name": "L",
+      "value": 0.02,
+      "default": 0.02,
+      "min": 0.001,
+      "max": 2,
+      "step": 1e-05,
+      "unit": "mm",
+      "dimension": "length",
+      "unitScale": 0.001,
+      "featureId": "L",
+      "attributeId": "9474c942-0f1a-5fe2-9b0c-2eb76d8e9925",
+      "dependencyAttributeIds": [],
+      "derived": false
+     }
+    ]
+   }
+  }
+ }
+}

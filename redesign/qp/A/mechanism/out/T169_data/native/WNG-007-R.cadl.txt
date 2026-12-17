@@ -1,0 +1,8 @@
+// WNG-007-R elevon balance (lead block + 2 tabs), wing.py:1175-1179: lead prism bal_lead_loop() (wing.py:452) y BAL_YC +- BAL_W/2 (BAL_W 106.0, wing.py:428); two horn tabs bal_arm_loop() (wing.py:444) at BAL_YC +- BAL_ARM_DY 35.0 (wing.py:429), width BAL_ARM_W 6.0 (wing.py:432). Own origin y = BAL_YC (285); front_plane sketch (x,z); forward = -y.
+// Tabs by cut-back: the tab loop is extruded symmetric over 2*(BAL_ARM_DY + W/2) = 76.0 and the middle 64.0 is cut away (same loop), leaving y +-32.0..+-38.0.
+sketch a(front_plane) { const p = polygon([[158.7500,-3.4217],[168.7500,-3.4217],[168.7500,-2.5884],[158.7500,-2.5884]]); }
+const lead = new Extrude(a, 106.0000, { operation: "new", direction: "symmetric" });
+sketch t(front_plane) { const q = polygon([[183.3500,-2.6050],[168.7500,-2.4050],[168.7500,-3.6050],[183.3500,-3.8050]]); }
+const tabs = new Extrude(t, 76.0000, { operation: "new", direction: "symmetric" });
+sketch m(front_plane) { const q2 = polygon([[183.3500,-2.6050],[168.7500,-2.4050],[168.7500,-3.6050],[183.3500,-3.8050]]); }
+const cut1 = new Extrude(m, 64.0000, { operation: "cut", direction: "symmetric", target: tabs });

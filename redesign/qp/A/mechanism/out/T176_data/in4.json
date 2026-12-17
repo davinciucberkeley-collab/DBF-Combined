@@ -1,0 +1,8 @@
+{
+ "mate_fn": "sketch s(front_plane) { const r = rect(20,20); }\nconst m = mate(\"m1\", { origin: [0,0,30] });\n",
+ "new_mate": "sketch s(front_plane) { const r = rect(20,20); }\nconst m = new Mate(\"m1\", { origin: [0,0,30] });\n",
+ "axis_fn": "sketch s(front_plane) { const r = rect(20,20); }\nconst a = axis([0,0,0],[0,1,0]);\n",
+ "path_members": "sketch s(front_plane) { const r = rect(20,20); }\nconst p = path.bogus([0,0,0],[0,-30,0]);\n",
+ "rect_prop": "sketch s(front_plane) { const r = rect(20,20); }\nconst p = front_plane.origin;\n",
+ "loft_3": "sketch s(front_plane) { const r = rect(20,20); }\nsketch s2(top_plane) { const r = rect(-5,-5,10,10); }\nsketch s3(right_plane) { const r = rect(-5,-5,10,10); }\nconst L = loft([s, s2, s3]);\n"
+}

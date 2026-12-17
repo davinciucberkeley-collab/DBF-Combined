@@ -1,0 +1,8 @@
+// CGE-010-C crossing pin, 3 mm CF rod: wing.py:718 PIN_D 0.003 (line 715 PIN_D, PIN_S); length = HUB[0] + BLK_X[1] - PINC_X0 = 37.5 mm (wing.py:1480; PINC_X0 wing.py:721; BLK_X wing.py:707; HUB common.py:45) 
+// D 3 mm solid rod, length 37.5 mm; sketch units mm. Own origin at the centre of one end face; axis along -y (forward extrude on front_plane).
+const D = parameter(3, 0.5, 100, 0.01);
+const L = parameter(37.5, 1, 2000, 0.01);
+sketch s(front_plane) {
+  const c = circle(0, 0, D / 2);
+}
+const body = new Extrude(s, L, { operation: "new", direction: "forward" });

@@ -1,0 +1,55 @@
+.........F....F                                                          [100%]
+================================== FAILURES ===================================
+___________________ test_bom_json_concept_a_reborn_numbers ____________________
+
+    def test_bom_json_concept_a_reborn_numbers():
+        import hangar.index as index_mod
+        from hangar.design import load_design, DESIGNS_DIR
+        from hangar.ops.bom import cost_op
+        path = DESIGNS_DIR / "concept-a-reborn" / "plane.yaml"
+        d = load_design(path)
+        b = index_mod.bom_json(d)
+        assert b["design"] == "concept-a-reborn"
+        assert b["cap_usd"] == 2000
+>       assert len(b["rows"]) == 55
+E       AssertionError: assert 57 == 55
+E        +  where 57 = len([{'id': 'p01', 'subsystem': 'p', 'qty': 4, 'unit_cost_usd': 22.99, ...}, {'id': 'p02', 'subsystem': 'p', 'qty': 1, 'un...w', 'qty': 1, 'unit_cost_usd': 63.34, ...}, {'id': 'w03', 'subsystem': 'w', 'qty': 2, 'unit_cost_usd': 7.61, ...}, ...])
+
+tests\test_build_index_design.py:166: AssertionError
+___________________________ test_build_json_stages ____________________________
+
+    def test_build_json_stages():
+        from types import SimpleNamespace as NS
+        import hangar.index as index_mod
+        comps = [{"id": "wing", "geometry": {"box": [1, 1, 1]}}, {"id": "bolt", "geometry": {"point_mass": {"distributed": True, "reason": "x"}}}]
+        d = NS(data={"id": "t", "assembly": {"sequence": [{"step": 2, "add": ["bolt"], "note": "proxies"}, {"step": 1, "add": ["wing", "gone"], "tool": "epoxy", "note": "A1: Wing core | ShopBot the core. | Check: straight"}]}}, components=comps)
+        assert index_mod.build_json(d) == {"design": "t", "stages": [{"step": 1, "id": "A1", "title": "Wing core", "line": "ShopBot the core.", "check": "straight", "tool": "epoxy", "parts": ["wing"]}]}
+        d.data["assembly"]["sequence"][1]["note"] = "A2: Spar through the core"
+        s = index_mod.build_json(d)["stages"][0]
+        assert s["id"] == "A2" and s["title"] == "Spar through the core" and s["line"] is None and s["check"] is None
+        d.data["assembly"]["sequence"][1]["note"] = "mass proxies stuff"
+        s = index_mod.build_json(d)["stages"][0]
+        assert s["id"] is None and s["title"] == "mass proxies stuff"
+        assert index_mod.build_json(NS(data={"id": "t"}, components=comps)) is None
+        from hangar.design import load_design, DESIGNS_DIR
+        r = index_mod.build_json(load_design(DESIGNS_DIR / "concept-a-reborn" / "plane.yaml"))
+>       assert len(r["stages"]) == 43
+E       AssertionError: assert 48 == 43
+E        +  where 48 = len([{'step': 1, 'id': 'A1', 'title': 'Wing core on the bench', 'line': 'ShopBot the S5010 core (245 x 950 mm) in two halv... cure', 'line': 'Same from the left end (stops 165 and 85 mm); check from both ends with a rod; cure 24 h.', ...}, ...])
+
+tests\test_build_index_design.py:253: AssertionError
+============================== warnings summary ===============================
+tests/test_build_index_design.py::test_rows_json_written_and_aligned
+tests/test_build_index_design.py::test_scorecard_json_unchanged_by_rows
+tests/test_build_index_design.py::test_rows_json_failure_does_not_break_index
+tests/test_build_index_design.py::test_rows_have_text
+tests/test_build_index_design.py::test_bom_json_none_without_bom_and_entry_key
+tests/test_build_index_design.py::test_claims_key_in_entries
+  C:\Users\dillo\Downloads\Berkeley\Fall\Capstone\dbf-hangar\.venv\Lib\site-packages\trimesh\triangles.py:302: RuntimeWarning: invalid value encountered in divide
+    center_mass = integrated[1:4] / volume
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/test_build_index_design.py::test_bom_json_concept_a_reborn_numbers
+FAILED tests/test_build_index_design.py::test_build_json_stages - AssertionEr...
+2 failed, 13 passed, 1 deselected, 6 warnings in 36.82s

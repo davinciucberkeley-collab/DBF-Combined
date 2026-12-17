@@ -1,0 +1,7 @@
+A reached s6: True
+A at 5.0 s: {"cls": "try3d", "src": null, "paused": true, "t": 0, "vis": "hidden"}
+A at 12.5 s: {"cls": "", "src": "../assets/animation/a-how-it-flies.mp4", "paused": false, "t": 3.4, "vis": "visible"}
+A PASS
+B reached s8: True
+B sequence: ['Stage 2:|clips/stage-02.mp4', 'Stage 3:|clips/stage-03.mp4', 'Stage 4:|clips/stage-04.mp4', 'Stage 5:|clips/stage-05.mp4', 'Stage 6:|clips/stage-06.mp4']
+B PASS

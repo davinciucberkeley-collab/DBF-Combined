@@ -1,0 +1,6 @@
+// CGE-010-UR pin, 3 mm CF rod: PIN_D wing.py:715; length PIN_L[UR] = 13.0 mm (wing.py:720; PIN_X0 wing.py:719; build wing.py:1472)
+// D 3.0 mm solid rod, length 13.0 mm. Own origin: centre of one end face; axis along native -y (front_plane forward).
+const D = parameter(3.0, 0.5, 100, 0.01);
+const L = parameter(13.0, 1, 2000, 0.01);
+sketch s(front_plane) { const c = circle(0, 0, D / 2); }
+const body = new Extrude(s, L, { operation: "new", direction: "forward" });

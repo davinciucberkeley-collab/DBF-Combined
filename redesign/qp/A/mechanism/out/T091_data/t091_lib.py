@@ -131,7 +131,7 @@ def pit_case(F, kind, node='s+0.000'):
 
 def limiting(c, sc, z, ts, ks):
     modes = [(ff * sc if ff >= 1.0 else ff, gg) for ff, gg in c['modes']]
-    Lp = FC.loop(modes, 'pit', z, tfull_scale=ts, kscale=ks, **FC.A_PARAM_D191['pit']); A, B_, C, D = Lp; BC = B_ @ C
+    Lp = FC.loop(modes, 'pit', z, tfull_scale=ts, kscale=ks, **FC.A_PARAM_D191_ORIG['pit']); A, B_, C, D = Lp; BC = B_ @ C
     for k in np.geomspace(1.0, 100, 300):
         ev = np.linalg.eigvals(A - k * BC)
         if ev.real.max() >= -1e-9:
@@ -148,7 +148,7 @@ def gm_pitch(c, I_t, gscale=1.0, scales=(1.0, 0.8, 1.2)):
         gm = 99.0; arg = None
         for z in GM.ZETAS:
             for ts in GM.TSCALES:
-                Lp = FC.loop(modes, 'pit', z, tfull_scale=ts, kscale=ks, **FC.A_PARAM_D191['pit'])
+                Lp = FC.loop(modes, 'pit', z, tfull_scale=ts, kscale=ks, **FC.A_PARAM_D191_ORIG['pit'])
                 g = 1.0 if FC.maxre(Lp) >= -1e-6 else GM.gm_scan(Lp)
                 if g < gm: gm, arg = g, (z, ts)
         out[sc] = (gm, arg)
@@ -180,7 +180,7 @@ def gm_axes(F, kind, dI=None):
             modes = [(ff * sc if ff >= 1.0 else ff, gg) for ff, gg in c['modes']]; gm = 99.0
             for z in GM.ZETAS:
                 for ts in GM.TSCALES:
-                    Lp = FC.loop(modes, ax, z, tfull_scale=ts, kscale=ks, **FC.A_PARAM_D191[ax])
+                    Lp = FC.loop(modes, ax, z, tfull_scale=ts, kscale=ks, **FC.A_PARAM_D191_ORIG[ax])
                     g = 1.0 if FC.maxre(Lp) >= -1e-6 else GM.gm_scan(Lp)
                     gm = min(gm, g)
             r[sc] = gm
@@ -208,7 +208,7 @@ def gm_axes_node(F, kind, node):
             modes = [(ff * sc if ff >= 1.0 else ff, gg) for ff, gg in c['modes']]; gm = 99.0
             for z in GM.ZETAS:
                 for ts in GM.TSCALES:
-                    Lp = FC.loop(modes, ax, z, tfull_scale=ts, kscale=ks, **FC.A_PARAM_D191[ax])
+                    Lp = FC.loop(modes, ax, z, tfull_scale=ts, kscale=ks, **FC.A_PARAM_D191_ORIG[ax])
                     g = 1.0 if FC.maxre(Lp) >= -1e-6 else GM.gm_scan(Lp)
                     gm = min(gm, g)
             r[sc] = gm

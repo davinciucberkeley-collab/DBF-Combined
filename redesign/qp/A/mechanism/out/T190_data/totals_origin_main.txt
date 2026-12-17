@@ -1,0 +1,41 @@
+using C:\Users/dillo/AppData/Local/Temp/t190/wt/core\hangar\__init__.py
+{
+ "concept-a-reborn": {
+  "total_usd": 1418.57,
+  "mvp_usd": 1418.57,
+  "reusable_usd": 900.53,
+  "consumable_usd": 518.04,
+  "remaining_usd": 581.43,
+  "attempts": 2,
+  "unpriced": [],
+  "rows": 55
+ },
+ "c172-rc": {
+  "total_usd": 0.0,
+  "mvp_usd": 0.0,
+  "reusable_usd": 0.0,
+  "consumable_usd": 0.0,
+  "remaining_usd": 2000.0,
+  "attempts": null,
+  "unpriced": [
+   "b-motor",
+   "b-battery",
+   "b-esc",
+   "b-receiver",
+   "b-servo",
+   "b-prop",
+   "b-fuselage",
+   "b-wing",
+   "b-ailerons",
+   "b-tail",
+   "b-elevator",
+   "b-rudder",
+   "b-gear",
+   "b-struts",
+   "b-pushrods",
+   "b-arms-horns",
+   "b-pins"
+  ],
+  "rows": 17
+ }
+}

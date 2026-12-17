@@ -1,0 +1,242 @@
+[
+ {
+  "tag": "mat_final",
+  "id": "4395d28c-be50-5fbf-aeec-9d76eb608e0f",
+  "body": {
+   "type": "material",
+   "parent": "00000000-0000-0000-0000-0000000model",
+   "name": "T159 PETG print, effective",
+   "category": "plastic",
+   "description": "Effective density of a printed PETG part with infill: 1.42 g / 1257.27 mm3",
+   "properties": {
+    "density": {
+     "value": 1129.4,
+     "unit": "kg/m3"
+    }
+   }
+  },
+  "http": 400,
+  "resp": {
+   "success": false,
+   "error": {
+    "code": "INVALID_OBJECT",
+    "message": "1 of 1 objects are not valid; none were added",
+    "details": {
+     "objects": {
+      "4395d28c-be50-5fbf-aeec-9d76eb608e0f": [
+       "properties.density: Invalid input: expected number, received object"
+      ]
+     }
+    }
+   }
+  }
+ },
+ {
+  "tag": "geo_null_material",
+  "id": "440ec1d6-db49-5431-9893-4a0298ebad2b",
+  "body": {
+   "type": "geometry",
+   "parent": "00000000-0000-0000-0000-0000000model",
+   "name": "T159 WNG-003-C plug",
+   "kind": "code",
+   "data": "// effective density, print with infill: 1.42 g (repo printed mass, redesign/qp/A/cad/amodel/printed_mass.json via common.py:202-208) / 1257.27 mm3 = 1.1294 g/cm3 (PETG solid is 1.27 g/cm3, wing.py:502). The API route to set it was not found (T158 report, material probes).\n// WNG-003-C spar plug, printed PETG: OD 9.8 = 2 x PLUG_R 4.9 (wing.py:15), bore radius 2 mm and length 20 mm (wing.py:1171 `pl.tube('Y', ..., 0.020, PLUG_R, 0.002)`), centre y 0 mm (wing.py:1170; YFIN common.py:49)\n// OD 9.8 mm, ID 4.0 mm, length 20 mm; sketch units mm (T-154). Own origin at the centre of one end face; axis along -y (forward extrude on front_plane).\nconst OD = parameter(9.8, 1, 100, 0.01);\nconst ID = parameter(4.0, 0, 100, 0.01);\nconst L = parameter(20, 1, 2000, 0.01);\nsketch s(front_plane) {\n  const outer = circle(0, 0, OD / 2);\n  const inner = circle(0, 0, ID / 2);\n}\nconst body = new Extrude(s, L, { operation: \"new\", direction: \"forward\" });\n",
+   "material": null
+  },
+  "http": 400,
+  "resp": {
+   "success": false,
+   "error": {
+    "code": "INVALID_OBJECT",
+    "message": "1 of 1 objects are not valid; none were added",
+    "details": {
+     "objects": {
+      "440ec1d6-db49-5431-9893-4a0298ebad2b": [
+       "material: not a field of type \"geometry\""
+      ]
+     }
+    }
+   }
+  }
+ },
+ {
+  "tag": "geo_null_materialId",
+  "id": "440ec1d6-db49-5431-9893-4a0298ebad2b",
+  "body": {
+   "type": "geometry",
+   "parent": "00000000-0000-0000-0000-0000000model",
+   "name": "T159 WNG-003-C plug",
+   "kind": "code",
+   "data": "// effective density, print with infill: 1.42 g (repo printed mass, redesign/qp/A/cad/amodel/printed_mass.json via common.py:202-208) / 1257.27 mm3 = 1.1294 g/cm3 (PETG solid is 1.27 g/cm3, wing.py:502). The API route to set it was not found (T158 report, material probes).\n// WNG-003-C spar plug, printed PETG: OD 9.8 = 2 x PLUG_R 4.9 (wing.py:15), bore radius 2 mm and length 20 mm (wing.py:1171 `pl.tube('Y', ..., 0.020, PLUG_R, 0.002)`), centre y 0 mm (wing.py:1170; YFIN common.py:49)\n// OD 9.8 mm, ID 4.0 mm, length 20 mm; sketch units mm (T-154). Own origin at the centre of one end face; axis along -y (forward extrude on front_plane).\nconst OD = parameter(9.8, 1, 100, 0.01);\nconst ID = parameter(4.0, 0, 100, 0.01);\nconst L = parameter(20, 1, 2000, 0.01);\nsketch s(front_plane) {\n  const outer = circle(0, 0, OD / 2);\n  const inner = circle(0, 0, ID / 2);\n}\nconst body = new Extrude(s, L, { operation: \"new\", direction: \"forward\" });\n",
+   "materialId": null
+  },
+  "http": 400,
+  "resp": {
+   "success": false,
+   "error": {
+    "code": "INVALID_OBJECT",
+    "message": "1 of 1 objects are not valid; none were added",
+    "details": {
+     "objects": {
+      "440ec1d6-db49-5431-9893-4a0298ebad2b": [
+       "materialId: not a field of type \"geometry\""
+      ]
+     }
+    }
+   }
+  }
+ },
+ {
+  "tag": "geo_null_materials",
+  "id": "440ec1d6-db49-5431-9893-4a0298ebad2b",
+  "body": {
+   "type": "geometry",
+   "parent": "00000000-0000-0000-0000-0000000model",
+   "name": "T159 WNG-003-C plug",
+   "kind": "code",
+   "data": "// effective density, print with infill: 1.42 g (repo printed mass, redesign/qp/A/cad/amodel/printed_mass.json via common.py:202-208) / 1257.27 mm3 = 1.1294 g/cm3 (PETG solid is 1.27 g/cm3, wing.py:502). The API route to set it was not found (T158 report, material probes).\n// WNG-003-C spar plug, printed PETG: OD 9.8 = 2 x PLUG_R 4.9 (wing.py:15), bore radius 2 mm and length 20 mm (wing.py:1171 `pl.tube('Y', ..., 0.020, PLUG_R, 0.002)`), centre y 0 mm (wing.py:1170; YFIN common.py:49)\n// OD 9.8 mm, ID 4.0 mm, length 20 mm; sketch units mm (T-154). Own origin at the centre of one end face; axis along -y (forward extrude on front_plane).\nconst OD = parameter(9.8, 1, 100, 0.01);\nconst ID = parameter(4.0, 0, 100, 0.01);\nconst L = parameter(20, 1, 2000, 0.01);\nsketch s(front_plane) {\n  const outer = circle(0, 0, OD / 2);\n  const inner = circle(0, 0, ID / 2);\n}\nconst body = new Extrude(s, L, { operation: \"new\", direction: \"forward\" });\n",
+   "materials": null
+  },
+  "http": 400,
+  "resp": {
+   "success": false,
+   "error": {
+    "code": "INVALID_OBJECT",
+    "message": "1 of 1 objects are not valid; none were added",
+    "details": {
+     "objects": {
+      "440ec1d6-db49-5431-9893-4a0298ebad2b": [
+       "materials: not a field of type \"geometry\""
+      ]
+     }
+    }
+   }
+  }
+ },
+ {
+  "tag": "geo_null_references",
+  "id": "440ec1d6-db49-5431-9893-4a0298ebad2b",
+  "body": {
+   "type": "geometry",
+   "parent": "00000000-0000-0000-0000-0000000model",
+   "name": "T159 WNG-003-C plug",
+   "kind": "code",
+   "data": "// effective density, print with infill: 1.42 g (repo printed mass, redesign/qp/A/cad/amodel/printed_mass.json via common.py:202-208) / 1257.27 mm3 = 1.1294 g/cm3 (PETG solid is 1.27 g/cm3, wing.py:502). The API route to set it was not found (T158 report, material probes).\n// WNG-003-C spar plug, printed PETG: OD 9.8 = 2 x PLUG_R 4.9 (wing.py:15), bore radius 2 mm and length 20 mm (wing.py:1171 `pl.tube('Y', ..., 0.020, PLUG_R, 0.002)`), centre y 0 mm (wing.py:1170; YFIN common.py:49)\n// OD 9.8 mm, ID 4.0 mm, length 20 mm; sketch units mm (T-154). Own origin at the centre of one end face; axis along -y (forward extrude on front_plane).\nconst OD = parameter(9.8, 1, 100, 0.01);\nconst ID = parameter(4.0, 0, 100, 0.01);\nconst L = parameter(20, 1, 2000, 0.01);\nsketch s(front_plane) {\n  const outer = circle(0, 0, OD / 2);\n  const inner = circle(0, 0, ID / 2);\n}\nconst body = new Extrude(s, L, { operation: \"new\", direction: \"forward\" });\n",
+   "references": null
+  },
+  "http": 201,
+  "resp": {
+   "addedCount": 1,
+   "objectIds": [
+    "440ec1d6-db49-5431-9893-4a0298ebad2b"
+   ]
+  }
+ },
+ {
+  "tag": "geo_null_relationship",
+  "id": "440ec1d6-db49-5431-9893-4a0298ebad2b",
+  "body": {
+   "type": "geometry",
+   "parent": "00000000-0000-0000-0000-0000000model",
+   "name": "T159 WNG-003-C plug",
+   "kind": "code",
+   "data": "// effective density, print with infill: 1.42 g (repo printed mass, redesign/qp/A/cad/amodel/printed_mass.json via common.py:202-208) / 1257.27 mm3 = 1.1294 g/cm3 (PETG solid is 1.27 g/cm3, wing.py:502). The API route to set it was not found (T158 report, material probes).\n// WNG-003-C spar plug, printed PETG: OD 9.8 = 2 x PLUG_R 4.9 (wing.py:15), bore radius 2 mm and length 20 mm (wing.py:1171 `pl.tube('Y', ..., 0.020, PLUG_R, 0.002)`), centre y 0 mm (wing.py:1170; YFIN common.py:49)\n// OD 9.8 mm, ID 4.0 mm, length 20 mm; sketch units mm (T-154). Own origin at the centre of one end face; axis along -y (forward extrude on front_plane).\nconst OD = parameter(9.8, 1, 100, 0.01);\nconst ID = parameter(4.0, 0, 100, 0.01);\nconst L = parameter(20, 1, 2000, 0.01);\nsketch s(front_plane) {\n  const outer = circle(0, 0, OD / 2);\n  const inner = circle(0, 0, ID / 2);\n}\nconst body = new Extrude(s, L, { operation: \"new\", direction: \"forward\" });\n",
+   "relationship": null
+  },
+  "http": 400,
+  "resp": {
+   "success": false,
+   "error": {
+    "code": "INVALID_OBJECT",
+    "message": "1 of 1 objects are not valid; none were added",
+    "details": {
+     "objects": {
+      "440ec1d6-db49-5431-9893-4a0298ebad2b": [
+       "relationship: Invalid input: expected object, received null"
+      ]
+     }
+    }
+   }
+  }
+ },
+ {
+  "tag": "geo_null_relationships",
+  "id": "440ec1d6-db49-5431-9893-4a0298ebad2b",
+  "body": {
+   "type": "geometry",
+   "parent": "00000000-0000-0000-0000-0000000model",
+   "name": "T159 WNG-003-C plug",
+   "kind": "code",
+   "data": "// effective density, print with infill: 1.42 g (repo printed mass, redesign/qp/A/cad/amodel/printed_mass.json via common.py:202-208) / 1257.27 mm3 = 1.1294 g/cm3 (PETG solid is 1.27 g/cm3, wing.py:502). The API route to set it was not found (T158 report, material probes).\n// WNG-003-C spar plug, printed PETG: OD 9.8 = 2 x PLUG_R 4.9 (wing.py:15), bore radius 2 mm and length 20 mm (wing.py:1171 `pl.tube('Y', ..., 0.020, PLUG_R, 0.002)`), centre y 0 mm (wing.py:1170; YFIN common.py:49)\n// OD 9.8 mm, ID 4.0 mm, length 20 mm; sketch units mm (T-154). Own origin at the centre of one end face; axis along -y (forward extrude on front_plane).\nconst OD = parameter(9.8, 1, 100, 0.01);\nconst ID = parameter(4.0, 0, 100, 0.01);\nconst L = parameter(20, 1, 2000, 0.01);\nsketch s(front_plane) {\n  const outer = circle(0, 0, OD / 2);\n  const inner = circle(0, 0, ID / 2);\n}\nconst body = new Extrude(s, L, { operation: \"new\", direction: \"forward\" });\n",
+   "relationships": null
+  },
+  "http": 400,
+  "resp": {
+   "success": false,
+   "error": {
+    "code": "INVALID_OBJECT",
+    "message": "1 of 1 objects are not valid; none were added",
+    "details": {
+     "objects": {
+      "440ec1d6-db49-5431-9893-4a0298ebad2b": [
+       "relationships: not a field of type \"geometry\""
+      ]
+     }
+    }
+   }
+  }
+ },
+ {
+  "tag": "geo_null_density",
+  "id": "440ec1d6-db49-5431-9893-4a0298ebad2b",
+  "body": {
+   "type": "geometry",
+   "parent": "00000000-0000-0000-0000-0000000model",
+   "name": "T159 WNG-003-C plug",
+   "kind": "code",
+   "data": "// effective density, print with infill: 1.42 g (repo printed mass, redesign/qp/A/cad/amodel/printed_mass.json via common.py:202-208) / 1257.27 mm3 = 1.1294 g/cm3 (PETG solid is 1.27 g/cm3, wing.py:502). The API route to set it was not found (T158 report, material probes).\n// WNG-003-C spar plug, printed PETG: OD 9.8 = 2 x PLUG_R 4.9 (wing.py:15), bore radius 2 mm and length 20 mm (wing.py:1171 `pl.tube('Y', ..., 0.020, PLUG_R, 0.002)`), centre y 0 mm (wing.py:1170; YFIN common.py:49)\n// OD 9.8 mm, ID 4.0 mm, length 20 mm; sketch units mm (T-154). Own origin at the centre of one end face; axis along -y (forward extrude on front_plane).\nconst OD = parameter(9.8, 1, 100, 0.01);\nconst ID = parameter(4.0, 0, 100, 0.01);\nconst L = parameter(20, 1, 2000, 0.01);\nsketch s(front_plane) {\n  const outer = circle(0, 0, OD / 2);\n  const inner = circle(0, 0, ID / 2);\n}\nconst body = new Extrude(s, L, { operation: \"new\", direction: \"forward\" });\n",
+   "density": null
+  },
+  "http": 400,
+  "resp": {
+   "success": false,
+   "error": {
+    "code": "INVALID_OBJECT",
+    "message": "1 of 1 objects are not valid; none were added",
+    "details": {
+     "objects": {
+      "440ec1d6-db49-5431-9893-4a0298ebad2b": [
+       "density: not a field of type \"geometry\""
+      ]
+     }
+    }
+   }
+  }
+ },
+ {
+  "tag": "geo_null_mass",
+  "id": "440ec1d6-db49-5431-9893-4a0298ebad2b",
+  "body": {
+   "type": "geometry",
+   "parent": "00000000-0000-0000-0000-0000000model",
+   "name": "T159 WNG-003-C plug",
+   "kind": "code",
+   "data": "// effective density, print with infill: 1.42 g (repo printed mass, redesign/qp/A/cad/amodel/printed_mass.json via common.py:202-208) / 1257.27 mm3 = 1.1294 g/cm3 (PETG solid is 1.27 g/cm3, wing.py:502). The API route to set it was not found (T158 report, material probes).\n// WNG-003-C spar plug, printed PETG: OD 9.8 = 2 x PLUG_R 4.9 (wing.py:15), bore radius 2 mm and length 20 mm (wing.py:1171 `pl.tube('Y', ..., 0.020, PLUG_R, 0.002)`), centre y 0 mm (wing.py:1170; YFIN common.py:49)\n// OD 9.8 mm, ID 4.0 mm, length 20 mm; sketch units mm (T-154). Own origin at the centre of one end face; axis along -y (forward extrude on front_plane).\nconst OD = parameter(9.8, 1, 100, 0.01);\nconst ID = parameter(4.0, 0, 100, 0.01);\nconst L = parameter(20, 1, 2000, 0.01);\nsketch s(front_plane) {\n  const outer = circle(0, 0, OD / 2);\n  const inner = circle(0, 0, ID / 2);\n}\nconst body = new Extrude(s, L, { operation: \"new\", direction: \"forward\" });\n",
+   "mass": null
+  },
+  "http": 400,
+  "resp": {
+   "success": false,
+   "error": {
+    "code": "INVALID_OBJECT",
+    "message": "1 of 1 objects are not valid; none were added",
+    "details": {
+     "objects": {
+      "440ec1d6-db49-5431-9893-4a0298ebad2b": [
+       "mass: not a field of type \"geometry\""
+      ]
+     }
+    }
+   }
+  }
+ }
+]

@@ -1,0 +1,11 @@
+// CGE-009-UR doubler 12x10 CF with 5 mm taper, REVOLVE about world z (sketch x = radius, sketch y = axial). wing.py:696 DBL_RO 6.0 DBL_RI 5.1; wing.py:697 DBL_S0 11, DBL_S1 47 => L 36; wing.py:704 DBL_TAPER 5; wing.py:725 DBL_RT = RI + 0.2 = 5.3; profile wing.py:728-733 (sg 1); wing.py:1431 revolve. Exit hole 4.8 mm (wing.py:1432-1436) NOT modelled.
+// Own origin at the centre of the inboard-or-outboard start face; axial extent 0..36 along native z, radial 5.1..6.0.
+const RO = parameter(6.0, 1, 100, 0.01);
+const RI = parameter(5.1, 1, 100, 0.01);
+const RT = parameter(5.3, 1, 100, 0.01);
+const T = parameter(5, 0.1, 100, 0.01);
+const L = parameter(36, 1, 2000, 0.01);
+sketch s(front_plane) {
+  const p = polygon([[RI,0],[RO,0],[RO,L-T],[RT,L],[RI,L]]);
+}
+const body = new Revolve(s, [0,0,1], 360, { operation: "new", direction: "forward" });

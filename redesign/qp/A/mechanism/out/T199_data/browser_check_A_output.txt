@@ -1,0 +1,17 @@
+PASS concept-a-reborn wng-009-r: 1 joints listed
+PASS labels match
+'E-WNG-4R to wng-001\nmethod glued | rating 5.2 N (derived) | connection CT-EPOXY'
+PASS joint-method cells == 1
+PASS joint-connection cells == 1
+PASS joint-rating cells == 1
+PASS rating text has N and basis
+PASS c172-rc wing-core: 7 joints listed
+PASS labels match
+'fuselage-wing to fuselage\nmethod glued | rating 1 N (placeholder)\nwing-aileron-r from aileron-r\nmethod hinge | rating 1 N (placeholder)\nwing-aileron-l from aileron-l\nmethod hinge | rating 1 N (placeholder)\nwing-strut-r from strut-r\nmethod glued | rating 1 N (placeholder)\nwing-strut-l from strut-l\nme'
+PASS joint-method cells == 7
+PASS joint-connection cells == 0
+PASS joint-rating cells == 7
+PASS rating text has N and basis
+PASS 0 page errors
+[]
+ALL OK

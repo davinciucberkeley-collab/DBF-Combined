@@ -1,0 +1,28 @@
+37500 min onset all 24: 29.5 unstable pts max: 0 | servo 25C 1.6260 cold 1.5697 speed R2 1.3993
+    E half cf 0.25 kd 29.5 0
+    E half cf 0.25 nom 31.0 0
+    E half cf 0.25 hi 34.0 0
+    E half cf 0.35 kd 33.5 0
+    E half cf 0.35 nom 36.0 0
+    E half cf 0.35 hi 39.5 0
+40000 min onset all 24: 30.0 unstable pts max: 0 | servo 25C 1.6085 cold 1.5440 speed R2 1.3850
+    E half cf 0.25 kd 30.0 0
+    E half cf 0.25 nom 32.0 0
+    E half cf 0.25 hi 34.5 0
+    E half cf 0.35 kd 34.0 0
+    E half cf 0.35 nom 36.5 0
+    E half cf 0.35 hi 40.0 0
+42500 min onset all 24: 30.5 unstable pts max: 0 | servo 25C 1.5914 cold 1.5191 speed R2 1.3708
+    E half cf 0.25 kd 30.5 0
+    E half cf 0.25 nom 32.5 0
+    E half cf 0.25 hi 35.5 0
+    E half cf 0.35 kd 34.5 0
+    E half cf 0.35 nom 37.0 0
+    E half cf 0.35 hi 41.0 0
+44000 min onset all 24: 31.0 unstable pts max: 0 | servo 25C 1.5813 cold 1.5045 speed R2 1.3622
+    E half cf 0.25 kd 31.0 0
+    E half cf 0.25 nom 33.0 0
+    E half cf 0.25 hi 36.0 0
+    E half cf 0.35 kd 35.0 0
+    E half cf 0.35 nom 37.5 0
+    E half cf 0.35 hi 41.0 0

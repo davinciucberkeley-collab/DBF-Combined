@@ -1,0 +1,87 @@
+{
+ "F1": {
+  "p1": 2.7554644340189047,
+  "at": [
+   -4.37,
+   279.76,
+   7.72
+  ],
+  "ang_to_arm_axis_deg": 70.5,
+  "ang_to_plate_normal_deg": 19.6,
+  "sigma_nn_arm_axis_at_peak": 0.62,
+  "sigma_nn_plate_normal_at_peak": 2.48,
+  "max_sigma_arm_axis_all": 1.52,
+  "max_sigma_plate_normal_all": 2.48,
+  "max_sigma_arm_axis_outside_1mm": 1.52,
+  "max_sigma_plate_normal_outside_1mm": 1.54,
+  "factor": 2.15625
+ },
+ "F2": {
+  "p1": 2.845180182639899,
+  "at": [
+   -4.37,
+   279.76,
+   7.72
+  ],
+  "ang_to_arm_axis_deg": 70.5,
+  "ang_to_plate_normal_deg": 19.6,
+  "sigma_nn_arm_axis_at_peak": 0.64,
+  "sigma_nn_plate_normal_at_peak": 2.56,
+  "max_sigma_arm_axis_all": 1.58,
+  "max_sigma_plate_normal_all": 2.56,
+  "max_sigma_arm_axis_outside_1mm": 1.58,
+  "max_sigma_plate_normal_outside_1mm": 1.59,
+  "factor": 2.15625
+ },
+ "S2": {
+  "p1": 11.204833596701432,
+  "at": [
+   -4.37,
+   279.76,
+   7.72
+  ],
+  "ang_to_arm_axis_deg": 70.5,
+  "ang_to_plate_normal_deg": 19.6,
+  "sigma_nn_arm_axis_at_peak": 2.54,
+  "sigma_nn_plate_normal_at_peak": 10.09,
+  "max_sigma_arm_axis_all": 6.01,
+  "max_sigma_plate_normal_all": 10.09,
+  "max_sigma_arm_axis_outside_1mm": 5.98,
+  "max_sigma_plate_normal_outside_1mm": 7.51,
+  "factor": 1.0
+ },
+ "S3": {
+  "p1": 7.094137954500966,
+  "at": [
+   0.56,
+   251.34,
+   5.05
+  ],
+  "ang_to_arm_axis_deg": 53.6,
+  "ang_to_plate_normal_deg": 67.9,
+  "sigma_nn_arm_axis_at_peak": 3.7,
+  "sigma_nn_plate_normal_at_peak": 3.6,
+  "max_sigma_arm_axis_all": 4.71,
+  "max_sigma_plate_normal_all": 4.17,
+  "max_sigma_arm_axis_outside_1mm": 4.71,
+  "max_sigma_plate_normal_outside_1mm": 4.17,
+  "factor": 1.0
+ },
+ "S1": {
+  "p1": 1.7716994999631537,
+  "at": [
+   -4.97,
+   251.39,
+   1.16
+  ],
+  "ang_to_arm_axis_deg": 48.8,
+  "ang_to_plate_normal_deg": 41.4,
+  "sigma_nn_arm_axis_at_peak": 1.0,
+  "sigma_nn_plate_normal_at_peak": 1.18,
+  "max_sigma_arm_axis_all": 1.0,
+  "max_sigma_plate_normal_all": 1.18,
+  "max_sigma_arm_axis_outside_1mm": 0.96,
+  "max_sigma_plate_normal_outside_1mm": 1.13,
+  "factor": 1.0
+ }
+}

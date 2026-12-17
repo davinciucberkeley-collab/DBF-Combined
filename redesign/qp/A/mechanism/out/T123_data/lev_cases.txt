@@ -1,0 +1,3 @@
+nominal|al6061|pad nom (50A, E 2.456, zm 161), tray 24|kd
+nominal|al6061|pad nom (50A, E 2.456, zm 161), tray 24|nom
+nominal|al6061|pad nom (50A, E 2.456, zm 161), tray 24|hi

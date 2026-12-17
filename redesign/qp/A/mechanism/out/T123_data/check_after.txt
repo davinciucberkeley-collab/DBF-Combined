@@ -1,0 +1,1 @@
+PASS: stock {'Arm tubes': '10x8', 'Doublers': '12x10', 'V struts': '8x6', 'Fin ribs': '25x23'}, arm 25.00 g

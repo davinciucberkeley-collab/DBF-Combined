@@ -1,0 +1,11 @@
+{
+ "airfoil_te": "sketch s(front_plane) {\n  const up = spline([[0,0],[5,4],[20,2],[40,0.5]]);\n  const te = line(40, 0.5, 40, -0.5);\n  const lo = spline([[40,-0.5],[20,-1.5],[5,-3],[0,0]]);\n  const w = wire([up, te, lo]);\n}\nconst body = new Extrude(s, 5, { operation: \"new\", direction: \"forward\" });",
+ "fillet_tag": "sketch s(front_plane) {\n  const r = rect(-20, -20, 40, 40);\n}\nconst body = new Extrude(s, 5, { operation: \"new\", direction: \"forward\" });\nconst f = fillet(body, 2, { edges: [\"+x-z\"] });",
+ "fillet_label": "sketch s(front_plane) {\n  const r = rect(-20, -20, 40, 40);\n}\nconst body = new Extrude(s, 5, { operation: \"new\", direction: \"forward\" });\nconst f = fillet(body, 2, { edges: [\"body_edge1\"] });",
+ "fillet_tid": "sketch s(front_plane) {\n  const r = rect(-20, -20, 40, 40);\n}\nconst body = new Extrude(s, 5, { operation: \"new\", direction: \"forward\" });\nconst f = fillet(body, 2, { edges: [\"body.edge.1ydj8ou\"] });",
+ "fillet_idx": "sketch s(front_plane) {\n  const r = rect(-20, -20, 40, 40);\n}\nconst body = new Extrude(s, 5, { operation: \"new\", direction: \"forward\" });\nconst f = fillet(body, 2, { edges: [\"edgeIndex:0\"] });",
+ "face_label": "sketch s(front_plane) {\n  const r = rect(-20, -20, 40, 40);\n}\nconst body = new Extrude(s, 5, { operation: \"new\", direction: \"forward\" });\nsketch s2(body_face6) {\n  const c = circle(0,0,5);\n}\nconst b2 = new Extrude(s2, 10, { operation: \"add\", direction: \"forward\", target: body });",
+ "face_str": "sketch s(front_plane) {\n  const r = rect(-20, -20, 40, 40);\n}\nconst body = new Extrude(s, 5, { operation: \"new\", direction: \"forward\" });\nsketch s2(\"body_face6\") {\n  const c = circle(0,0,5);\n}\n",
+ "face_member": "sketch s(front_plane) {\n  const r = rect(-20, -20, 40, 40);\n}\nconst body = new Extrude(s, 5, { operation: \"new\", direction: \"forward\" });\nsketch s2(body.face6) {\n  const c = circle(0,0,5);\n}\n",
+ "plane_of_face": "sketch s(front_plane) {\n  const r = rect(-20, -20, 40, 40);\n}\nconst body = new Extrude(s, 5, { operation: \"new\", direction: \"forward\" });\nconst pf = planeOf(body_face6);\nsketch s2(pf) {\n  const c = circle(0,0,5);\n}\n"
+}

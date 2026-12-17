@@ -19,7 +19,7 @@
   };
   const REPO = EMBED ? EMBED.repo : '../../../';                          // viewer/ -> proofs/ -> redesign/ -> repo root
   const BASE = EMBED ? EMBED.base : '';                // folder of the viewer files, relative to the page that loads them
-  const SOURCES = { redesign: BASE + 'data/graph.js?v=ab98edfebc', examples: BASE + 'data/graph.js?v=ab98edfebc' };
+  const SOURCES = { redesign: BASE + 'data/graph.js?v=43d15fdbb7', examples: BASE + 'data/graph.js?v=43d15fdbb7' };
   const LIBS = { '3d': BASE + 'vendor/3d-force-graph.min.js', '2d': BASE + 'vendor/force-graph.min.js' }, libLoaded = {};
   const T0 = performance.now();
 
@@ -270,13 +270,6 @@
     const fails = claims.filter(n => n.fails).sort((a, b) => (a.margin ?? 0) - (b.margin ?? 0));
     const reqs = model.nodes.filter(n => n.type === 'requirement'), traced = reqs.filter(r => M.claimsOfReq(model, r.id).length).length;
     const order = M.STATUSES.slice().reverse();
-    const failRows = fails.map(n => {
-      const rq = (model.out.get(n.id) || []).filter(e => e.type === 'verifies').map(e => e.id);
-      const lv = n.limit ? (n.limit.value !== undefined ? n.limit.value : n.limit.resolved) : undefined;
-      return `<tr class="click" data-open="${esc(n.id)}"><td><span class="id">${esc(n.id)}</span>${esc(n.title)}</td>
-        <td class="num">${esc(M.fmt(n.value, n.unit))}</td><td class="num">${n.limit ? esc(M.opText(n.limit.op) + ' ' + M.fmt(lv, n.unit)) : '—'}</td>
-        <td class="num">${marginBadge(n.margin) || '<span class="ds-badge" data-status="FAIL">FAIL</span>'}</td><td><span class="v">${esc(rq.join(', ') || '—')}</span></td></tr>`;
-    }).join('');
     $('#home').innerHTML = `<h1>Requirements and their proof chains</h1>
       ${R ? `<p class="gnote2">New to this? Click any requirement or claim and the right-hand panel explains it in plain English, with the formula, inputs, arithmetic and a real-world test. <button class="btn" data-view="guide">Open the Guide</button> for the glossary and all claims by system.</p>` : ''}
       <p class="sub">Pick a requirement on the left to see the claims that verify it, the calculations behind each claim, and the parameters, assumptions and sources those rest on. Press <kbd>/</kbd> to search any id.</p>
@@ -288,9 +281,72 @@
       </div>
       <div class="bar">${order.map(s => c[s] ? `<i data-status="${s}" style="width:${100 * c[s] / claims.length}%" title="${s} ${c[s]}"></i>` : '').join('')}</div>
       <div class="legendrow">${order.filter(s => c[s]).map(s => `<span data-status="${s}"><i></i>${s} ${c[s]}</span>`).join('')}</div>
-      <h2>Failing claims (${fails.length})</h2>
-      <div class="scrollx"><table class="list"><thead><tr><th>Claim</th><th class="num">Value</th><th class="num">Limit</th><th class="num">Margin</th><th>Requirement</th></tr></thead>
-      <tbody>${failRows || '<tr><td colspan="5">No claim fails.</td></tr>'}</tbody></table></div>`;
+      <h2>All claims</h2>
+      <div class="acTools">
+        <div class="chips" id="acChips" role="group" aria-label="Filter claims by status"></div>
+        <input id="acq" class="acq" type="search" placeholder="Filter by id, title or requirement" aria-label="Filter claims" autocomplete="off">
+      </div>
+      <p class="note" id="acCount"></p>
+      <div class="scrollx"><table class="list" id="acTable"><thead><tr>
+        <th><button class="acsort" data-ac-sort="id">Claim<span class="arr"></span></button></th>
+        <th><button class="acsort" data-ac-sort="title">Title<span class="arr"></span></button></th>
+        <th class="num"><button class="acsort" data-ac-sort="value">Value<span class="arr"></span></button></th>
+        <th class="num"><button class="acsort" data-ac-sort="limit">Limit<span class="arr"></span></button></th>
+        <th class="num"><button class="acsort" data-ac-sort="margin">Margin<span class="arr"></span></button></th>
+        <th><button class="acsort" data-ac-sort="status">Status<span class="arr"></span></button></th>
+        <th><button class="acsort" data-ac-sort="req">Requirement<span class="arr"></span></button></th>
+      </tr></thead><tbody id="acBody"></tbody></table></div>`;
+    renderAllClaims();
+  }
+
+  // ------------------------------------------------------------------ all claims (X2): one sortable, filterable table on the overview
+  const AC = { chip: 'FAIL', q: '', key: 'margin', dir: 1 };          // default = today's failing list, worst margin first
+  const AC_CHIPS = [['all', 'All'], ['FAIL', 'Failing'], ['UNVERIFIED', 'Unverified'], ['CHECKED', 'Checked'], ['PROPOSED', 'Proposed']];
+  function acRows() {
+    return model.nodes.filter(n => n.type === 'claim').map(n => {
+      const rq = (model.out.get(n.id) || []).filter(e => e.type === 'verifies').map(e => e.id);
+      const lv = n.limit ? (n.limit.value !== undefined ? n.limit.value : n.limit.resolved) : undefined;
+      return { n, rq, lv, fails: !!n.fails, status: n.status, hay: [n.id, n.title, ...rq].join(' ').toLowerCase() };
+    });
+  }
+  const acPass = (r, chip) => chip === 'all' || (chip === 'FAIL' ? r.fails : r.status === chip);
+  function acKey(r, k) {
+    if (k === 'id') return r.n.id;
+    if (k === 'title') return r.n.title || '';
+    if (k === 'value') return typeof r.n.value === 'number' ? r.n.value : null;
+    if (k === 'limit') return typeof r.lv === 'number' ? r.lv : null;
+    if (k === 'margin') return typeof r.n.margin === 'number' ? r.n.margin : null;
+    if (k === 'status') return r.fails ? 'FAIL' : r.status;
+    if (k === 'req') return r.rq.join(', ');
+    return '';
+  }
+  function renderAllClaims() {
+    const body = $('#acBody');
+    if (!body) return;
+    const rows = acRows(), cnt = {};
+    AC_CHIPS.forEach(([k]) => { cnt[k] = rows.filter(r => acPass(r, k)).length; });
+    $('#acChips').innerHTML = AC_CHIPS.map(([k, label]) => `<button class="chip" data-ac-chip="${k}"${k === 'all' ? '' : ` data-status="${k}"`} aria-pressed="${AC.chip === k}" title="${k === 'all' ? 'Every claim' : k === 'FAIL' ? 'Claims whose value is past the limit (they also count under their status)' : 'Claims with this status (a failing claim also counts under Failing)'}"><span class="dot"></span>${label}<span class="n">${cnt[k]}</span></button>`).join('');
+    const q = AC.q.trim().toLowerCase();
+    const list = rows.filter(r => acPass(r, AC.chip) && (!q || r.hay.includes(q)));
+    list.sort((a, b) => {
+      const x = acKey(a, AC.key), y = acKey(b, AC.key);
+      if (x === y) return a.n.id.localeCompare(b.n.id);
+      if (x === null) return 1;
+      if (y === null) return -1;
+      return (typeof x === 'number' ? x - y : String(x).localeCompare(String(y))) * AC.dir;
+    });
+    body.innerHTML = list.map(r => {
+      const n = r.n;
+      return `<tr class="click" data-open="${esc(n.id)}"><td><span class="id">${esc(n.id)}</span></td><td>${esc(n.title)}</td>
+        <td class="num">${esc(M.fmt(n.value, n.unit))}</td><td class="num">${n.limit ? esc(M.opText(n.limit.op) + ' ' + M.fmt(r.lv, n.unit)) : '—'}</td>
+        <td class="num">${marginBadge(n.margin) || '—'}</td><td>${badge({ fails: r.fails, status: r.status })}</td><td><span class="rq">${esc(r.rq.join(', ') || '—')}</span></td></tr>`;
+    }).join('') || '<tr><td colspan="7">No claim matches.</td></tr>';
+    $('#acCount').textContent = `Showing ${list.length} of ${rows.length} claims.`;
+    $$('[data-ac-sort]').forEach(b => {
+      const on = AC.key === b.dataset.acSort;
+      b.closest('th').setAttribute('aria-sort', on ? (AC.dir > 0 ? 'ascending' : 'descending') : 'none');
+      b.querySelector('.arr').textContent = on ? (AC.dir > 0 ? ' ▲' : ' ▼') : '';
+    });
   }
 
   // ------------------------------------------------------------------ chain view (centre): layered SVG
@@ -569,8 +625,8 @@
   }
 
   // ------------------------------------------------------------------ Guide: the plain-English reading of every claim (data: readable.js from render_readable_a.py)
-  const FUNC = new Set(['cos', 'sin', 'tan', 'max', 'min', 'log', 'ln']);
-  const SYMS = { times: '×', cdot: '·', pi: 'π', tau: 'τ', sigma: 'σ', rho: 'ρ', theta: 'θ', phi: 'φ', gamma: 'γ', delta: 'δ', ell: 'ℓ', Delta: 'Δ', sum: '∑', quad: ' ', qquad: '  ', ',': ' ', ';': ' ', ' ': ' ', '%': '%', le: '≤', ge: '≥', approx: '≈' };
+  const FUNC = new Set(['cos', 'sin', 'tan', 'arctan', 'arcsin', 'arccos', 'max', 'min', 'log', 'ln', 'exp']);
+  const SYMS = { times: '×', cdot: '·', pi: 'π', tau: 'τ', sigma: 'σ', rho: 'ρ', theta: 'θ', phi: 'φ', gamma: 'γ', delta: 'δ', ell: 'ℓ', Delta: 'Δ', sum: '∑', quad: ' ', qquad: '  ', ',': ' ', ';': ' ', ' ': ' ', '%': '%', le: '≤', ge: '≥', approx: '≈', pm: '±', mp: '∓', kappa: 'κ', eta: 'η', alpha: 'α', beta: 'β', zeta: 'ζ', lambda: 'λ', omega: 'ω', nu: 'ν', mu: 'μ', infty: '∞', ldots: '…', cdots: '⋯', geq: '≥', leq: '≤', neq: '≠', to: '→', circ: '°', '#': '#' };
   function texHtml(src) {                              // tiny LaTeX subset -> HTML (no library; follows the page theme)
     let i = 0;
     const peek = () => src[i];
@@ -639,44 +695,74 @@
     const val = r.is_list ? `table, ${r.n_rows} rows (below)` : esc(r.value);
     const src = (r.sources || []).map(s => (s.url ? repoLink(s.url, s.title) : esc(s.title)) + (s.where ? ` <span class="v">(${esc(s.where)})</span>` : '')).join('<br>') || esc(r.label || '');
     const fl = (r.flags || []).map(f => `<span class="gflag${/ESTIMATE|UNVERIFIED|ASSUMPTION/.test(f) ? ' est' : ''}">${esc(f)}</span>`).join(' ');
-    const note = r.note ? `<div class="v">${esc(r.note.length > 200 ? r.note.slice(0, 199) + '…' : r.note)}</div>` : '';
-    return `<tr><td><code>${esc(r.sym)}</code><div class="v">${esc(r.meaning)}</div></td><td class="num">${val}</td><td>${esc(r.unit)}</td><td>${src}${note}</td><td>${fl || '<span class="v">sourced</span>'}</td></tr>`;
+    const note = r.note ? `<div class="gprose">${esc(r.note.length > 200 ? r.note.slice(0, 199) + '…' : r.note)}</div>` : '';
+    return `<tr><td><code>${esc(r.sym)}</code><div class="gprose">${esc(r.meaning)}</div></td><td class="num">${val}</td><td>${esc(r.unit)}</td><td>${src}${note}</td><td>${fl || '<span class="v">sourced</span>'}</td></tr>`;
   }
   function tableHtml(t) {
     const cols = (t.labels.length ? ['row'] : []).concat(t.columns.length ? t.columns : t.rows[0].map((_, i) => 'c' + (i + 1)));
     const body = t.rows.map((r, i) => '<tr>' + (t.labels.length ? [t.labels[i]] : []).concat(r).map((c, j) => `<td${j || !t.labels.length ? ' class="num"' : ''}>${esc(c)}</td>`).join('') + '</tr>').join('');
     return `<details class="gtab"><summary>Table <code>${esc(t.sym)}</code> (${t.rows.length} rows)</summary><div class="scrollx"><table class="kv"><tr>${cols.map(c => `<th>${esc(c)}</th>`).join('')}</tr>${body}</table></div></details>`;
   }
+  // X3: each section = one plain sentence + at most 3 bullets + reference chips (ids); the full source text sits behind "Details".
+  const refChips = ids => {
+    const u = [...new Set(ids || [])];
+    return u.length ? `<div class="grefs"><span class="glab">Refs</span>${u.map(id => {
+      if (R.claims[id]) return `<button class="rchip" data-read="${esc(id)}" title="Open this claim">${esc(id)}</button>`;
+      if (model.byId.has(id)) return `<button class="rchip" data-open="${esc(id)}" title="Open its proof chain">${esc(id)}</button>`;
+      return `<span class="rchip" title="Reference in the source text">${esc(id)}</span>`;
+    }).join('')}</div>` : '';
+  };
+  const secLead = s => (s && s.lead ? `<p class="glead">${esc(s.lead)}</p>` : '') +
+    (s && s.bullets && s.bullets.length ? `<ul class="gbul">${s.bullets.map(b => `<li>${esc(b)}</li>`).join('')}</ul>` : '') + refChips(s && s.refs);
+  const details = (inner, label) => (inner ? `<details class="gdet"><summary>${esc(label || 'Details')}</summary><div class="gdet-body">${inner}</div></details>` : '');
+  const sectionOf = (n, title, body) => `<section class="gsec"><h3><i>${n}</i>${esc(title)}</h3>${body}</section>`;
   function renderCard(k, inPane) {
     const g = R.groups.find(x => x.id === k.group), idx = g ? g.claims.indexOf(k.id) : -1;
     const prev = g && idx > 0 ? g.claims[idx - 1] : null, next = g && idx >= 0 && idx < g.claims.length - 1 ? g.claims[idx + 1] : null;
-    const lim = k.limit;
+    const lim = k.limit, S = k.sec || {}, none = { lead: '', bullets: [], refs: [] };
+    const sW = S.what || none, sF = S.formula || none, sI = S.inputs || none, sA = S.arith || none, sR = S.result || none, sL = S.real || none;
     let h = inPane ? '' : `<div class="actions" style="margin-top:0"><button class="btn" data-view="guide">← All claims</button>
         ${prev ? `<button class="btn" data-read="${esc(prev)}">‹ Previous</button>` : ''}${next ? `<button class="btn" data-read="${esc(next)}">Next ›</button>` : ''}
         <button class="btn" data-open="${esc(k.id)}">Technical chain</button></div>
       <div class="pills"><span class="tylab">${esc(g ? g.title : '')}</span>${k.passes === false ? gbadge('FAIL') : gbadge(k.status)}</div>
       <h1 class="gtitle">${esc(k.title)}</h1><div class="did">${esc(k.id)}${k.calc ? ' · ' + esc(k.calc) : ''}</div>`;
-    h += `<section class="gsec"><h3><i>1</i>What is being checked</h3><p>${esc(k.why)}</p>${k.reqs.map(r => `<p class="v">Verifies requirement ${esc(r.id)}: ${esc(r.title)}</p>`).join('')}</section>`;
-    h += `<section class="gsec"><h3><i>2</i>The formula</h3>${k.tex ? `<div class="geq">${texHtml(k.tex)}</div>` : ''}${k.formula ? `<p class="${k.tex ? 'v' : 'gmono'}">${k.tex ? 'In words: ' : ''}${esc(k.formula)}</p>` : ''}${k.tex && k.symbols.length ? '<p class="v">The table below uses the short names from the calculation (the same names appear in the inputs and the arithmetic).</p>' : ''}
-      ${k.symbols.length ? `<table class="kv"><tr><th>Symbol</th><th>Means</th></tr>${k.symbols.map(s => `<tr><td><code>${esc(s.sym)}</code></td><td>${esc(s.meaning)}</td></tr>`).join('')}</table>` : ''}
-      ${k.via ? `<p class="gnote">This number is a <b>stored result</b>, not recomputed in this chain. It comes from: ${esc(k.via)}.${k.via_note ? ' ' + esc(k.via_note) : ''}</p>` : ''}</section>`;
-    h += `<section class="gsec"><h3><i>3</i>The inputs</h3><div class="scrollx"><table class="kv gin"><tr><th>Input</th><th>Value</th><th>Unit</th><th>Where it came from</th><th>Status</th></tr>${k.inputs.map(inputRowHtml).join('')}</table></div>${k.tables.map(tableHtml).join('')}</section>`;
+    // 1 what is checked
+    const reqDetail = k.reqs.map(r => `<p>Requirement ${esc(r.id)}: ${esc(r.title)}. ${esc(r.text || '')}</p>`).join('');
+    h += sectionOf(1, 'What is being checked', secLead(sW) + details(`<p>${esc(k.why)}</p>${reqDetail}`));
+    // 2 the formula: typeset, substituted line, result against the limit
+    let eq = '';
+    if (k.tex) eq += `<div class="geq">${texHtml(k.tex)}</div>`;
+    else if (k.formula) eq += `<p class="gfall">${esc(k.formula)}</p>`;
+    const last = k.steps && k.steps.length ? k.steps[k.steps.length - 1] : null;
+    const subLine = last && last.sub ? `<div class="gsub">= ${esc(last.sub)}</div>` : (k.ms ? `<div class="gsub">= ${esc(k.ms.allow)} / ${esc(k.ms.stress)} − 1</div>` : '');
+    const resLine = `<div class="gres">= <b class="gval">${esc(k.value)} ${esc(k.unit)}</b>${lim ? ` <span class="gcmp">${esc(lim.op)} ${esc(lim.value)} ${esc(lim.unit)}</span>` : ''}` +
+      `${k.margin ? ` <span class="gmg${k.passes === false ? ' bad' : ''}">margin ${esc(k.margin)}</span>` : ''}</div>`;
+    const symTab = k.symbols.length ? `<table class="kv"><tr><th>Symbol</th><th>Means</th></tr>${k.symbols.map(s => `<tr><td><code>${esc(s.sym)}</code></td><td>${esc(s.meaning)}</td></tr>`).join('')}</table>` : '';
+    const f2 = (k.formula ? `<p>${esc(k.formula)}</p>` : '') + symTab + (k.via ? `<p>This number is a stored result, not recomputed in this chain. It comes from: ${esc(k.via)}.${k.via_note ? ' ' + esc(k.via_note) : ''}</p>` : '');
+    h += sectionOf(2, 'The formula', secLead(sF) + eq + subLine + resLine + details(f2, 'Symbols and source'));
+    // 3 the inputs (table kept in full)
+    h += sectionOf(3, 'The inputs', secLead(sI) + `<div class="scrollx"><table class="kv gin"><tr><th>Input</th><th>Value</th><th>Unit</th><th>Where it came from</th><th>Status</th></tr>${k.inputs.map(inputRowHtml).join('')}</table></div>${k.tables.map(tableHtml).join('')}`);
+    // 4 the arithmetic
     let ar = '';
     if (k.steps) {
-      ar = '<ol class="gsteps">' + k.steps.map(s => `<li><span class="gl">${esc(s.label)}</span><div class="gs">${esc(s.name)} = ${esc(s.symbolic)}</div>${s.sub ? `<div class="gs">= ${esc(s.sub)}</div>` : ''}<div class="gs gr">= ${esc(s.value)} ${esc(s.unit)}</div></li>`).join('') + '</ol>' +
-        `<p class="v">${k.check.ok ? `Recomputed here from the stored inputs: ${esc(k.check.computed)}, the same as the stored result ${esc(k.check.stored)}.` : `<b class="bad">The hand arithmetic ${esc(k.check.computed)} differs from the stored ${esc(k.check.stored)}.</b>`}</p>`;
+      ar = '<ol class="gsteps">' + k.steps.map(s => `<li><span class="gl">${esc(s.label)}</span><div class="gs">${esc(s.name)} = ${esc(s.symbolic)}</div>${s.sub ? `<div class="gs">= ${esc(s.sub)}</div>` : ''}<div class="gs gr">= ${esc(s.value)} ${esc(s.unit)}</div></li>`).join('') + '</ol>';
     } else if (k.ms) {
-      ar = `<ol class="gsteps"><li><span class="gl">Design load</span><div class="gs">${esc(k.ms.load)}</div></li><li><span class="gl">Margin of safety</span><div class="gs">MS = allowable / stress − 1</div><div class="gs">= ${esc(k.ms.allow)} / ${esc(k.ms.stress)} − 1</div><div class="gs gr">= ${esc(k.ms.computed)} (stored ${esc(k.ms.stored)})</div></li></ol>` +
-        `<p class="v">Stress and allowable are in ${esc(k.ms.unit)}, copied from the cited structures file; they are not part of the strict chain. ${k.ms.ok ? 'The stress is printed to limited digits, so the margin could be anywhere from ' + esc(k.ms.range) + '; the stored value is inside that range.' : '<b class="bad">They do NOT agree with the stored margin.</b>'}</p>${k.ms.note ? `<p class="gnote">${esc(k.ms.note)}</p>` : ''}`;
-    } else ar = `<p>${k.method.length ? k.method.map(esc).join('<br>') : 'This value is read from the stored report named above; there is nothing to substitute.'}</p>`;
-    h += `<section class="gsec"><h3><i>4</i>The arithmetic</h3>${ar}</section>`;
-    h += `<section class="gsec"><h3><i>5</i>The result against its limit</h3><div class="big"><b>${esc(k.value)}</b><span>${esc(k.unit)}</span>${k.margin ? `<span class="gm ${k.passes === false ? 'bad' : ''}">margin ${esc(k.margin)}</span>` : ''}</div>
-      ${lim ? `<p>Limit: <b>${esc(lim.op)} ${esc(lim.value)} ${esc(lim.unit)}</b>. ${esc(lim.why || '')}</p><p class="v">Taken from: ${esc(lim.from)}</p>` : ''}
-      <p>${esc(k.plain)}</p><p class="v">Status ${esc(k.status)}: ${esc(k.status_words)}</p>
-      ${k.why_status.length ? `<ul class="gul">${k.why_status.slice(0, 8).map(w => `<li>${esc(w)}</li>`).join('')}</ul>` : ''}</section>`;
-    h += `<section class="gsec"><h3><i>6</i>How to check it in real life</h3><p>${esc(k.real || 'No physical test is defined for this claim yet.')}</p>
-      ${k.tests.map(t => `<p class="v"><b>${esc(t.id)}</b> (${esc(t.state)}): ${esc(t.title)}. ${esc(t.procedure)}</p>`).join('')}
-      ${k.how ? `<details class="gtab"><summary>How the team reproduces the number</summary><p class="v">${esc(k.how)}</p></details>` : ''}</section>`;
+      ar = `<ol class="gsteps"><li><span class="gl">Design load</span><div class="gs">${esc(k.ms.load)}</div></li><li><span class="gl">Margin of safety</span><div class="gs">MS = allowable / stress − 1</div><div class="gs">= ${esc(k.ms.allow)} / ${esc(k.ms.stress)} − 1</div><div class="gs gr">= ${esc(k.ms.computed)} (stored ${esc(k.ms.stored)})</div></li></ol>`;
+    }
+    const a4 = (k.check && !k.check.ok ? `<p><b class="bad">The hand arithmetic ${esc(k.check.computed)} differs from the stored ${esc(k.check.stored)}.</b></p>` : '') +
+      (k.ms ? `<p>${k.ms.ok ? 'The stress is printed to limited digits, so the margin could be anywhere from ' + esc(k.ms.range) + '; the stored value is inside that range.' : '<b class="bad">They do NOT agree with the stored margin.</b>'}</p>${k.ms.note ? `<p>${esc(k.ms.note)}</p>` : ''}` : '') +
+      (k.method && k.method.length ? k.method.map(m => `<p>${esc(m)}</p>`).join('') : '');
+    h += sectionOf(4, 'The arithmetic', secLead(sA) + ar + details(a4, 'Method and checks'));
+    // 5 the result against its limit
+    h += sectionOf(5, 'The result against its limit', secLead(sR) +
+      `<div class="big"><b>${esc(k.value)}</b><span>${esc(k.unit)}</span>${k.margin ? `<span class="gm ${k.passes === false ? 'bad' : ''}">margin ${esc(k.margin)}</span>` : ''}</div>` +
+      (lim ? `<p class="glim">Limit ${esc(lim.op)} ${esc(lim.value)} ${esc(lim.unit)}, taken from ${esc(lim.from)}.</p>` : '') +
+      `<p class="gprose">Status ${esc(k.status)}: ${esc(k.status_words)}</p>` +
+      details((lim && lim.why ? `<p>${esc(lim.why)}</p>` : '') + (lim && lim.sources && lim.sources.length ? `<p>Source: ${lim.sources.map(s => esc(s.title)).join('; ')}</p>` : '') +
+        `<p>${esc(k.plain)}</p>` + (k.why_status.length ? `<ul class="gul">${k.why_status.map(w => `<li>${esc(w)}</li>`).join('')}</ul>` : ''), 'Limit, status and every flag'));
+    // 6 how to check it in real life
+    const tests = k.tests.map(t => `<p><b>${esc(t.id)}</b> (${esc(t.state)}): ${esc(t.title)}. ${esc(t.procedure)}</p>`).join('');
+    h += sectionOf(6, 'How to check it in real life', secLead(sL) + details(`<p>${esc(k.real || 'No physical test is defined for this claim yet.')}</p>${tests}${k.how ? `<p>${esc(k.how)}</p>` : ''}`, 'Full test text'));
     return h;
   }
 
@@ -866,6 +952,10 @@
   }
 
   function wire() {
+    if (!EMBED && !document.querySelector('link[data-proofs-embed]')) {
+      const cssLink = document.createElement('link'); cssLink.rel = 'stylesheet'; cssLink.href = BASE + 'embed.css'; cssLink.dataset.proofsEmbed = '1';
+      document.head.appendChild(cssLink);
+    }
     ROOT.addEventListener('click', e => {
       const t = e.target;
       const so = t.closest('[data-status-open]'), sc = t.closest('[data-status-close]');
@@ -909,6 +999,10 @@
         ovMode = md.dataset.mode; $$('[data-mode]').forEach(b => b.setAttribute('aria-pressed', String(b === md)));
         ovBuiltFor = ''; showOverview(); return;
       }
+      const acc = t.closest('[data-ac-chip]');
+      if (acc) { AC.chip = acc.dataset.acChip; renderAllClaims(); return; }
+      const acs = t.closest('[data-ac-sort]');
+      if (acs) { const k = acs.dataset.acSort; AC.dir = AC.key === k ? -AC.dir : 1; AC.key = k; renderAllClaims(); return; }
       const tr = t.closest('tr[data-open]');
       if (tr) { openNode(tr.dataset.open); return; }
       const r = t.closest('#results button');
@@ -942,6 +1036,8 @@
 
     const themes = ['auto', 'light', 'dark'];
     if (!EMBED) $('#theme').onclick = () => { const t = themes[(themes.indexOf(store.get('theme') || 'auto') + 1) % 3]; store.set('theme', t); applyTheme(t); };
+    const acq = $('#acq');
+    if (acq) acq.addEventListener('input', () => { AC.q = acq.value; renderAllClaims(); });
     const q = $('#q');
     q.addEventListener('input', () => { results = M.search(model, q.value, 12); cursor = 0; renderResults(q.value.trim()); });
     q.addEventListener('keydown', e => {
@@ -977,7 +1073,7 @@
     if (qs.get('mode') === '3d' && webglOK()) { ovMode = '3d'; $$('[data-mode]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mode === '3d'))); }
     const data = await loadData();
     if (data.error) { $('#statusline').innerHTML = `<span class="sdot"></span><span>${data.error}</span>`; return; }
-    R = await loadReadable(BASE + 'data/readable.js?v=b7ac0267a6');
+    R = await loadReadable(BASE + 'data/readable.js?v=09047921f1');
     model = M.build(data.g);
     issues = M.buildIssues(model.meta);
     $('#dataset').textContent = data.name === 'examples' ? 'demo aircraft (examples/)' : (data.g && data.g.meta && data.g.meta.dataset === 'concept-a' ? 'concept A, scaled quad tailsitter (D-182)' : data.name);

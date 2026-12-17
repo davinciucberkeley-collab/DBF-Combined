@@ -1,0 +1,14 @@
+FAILED tests/test_baseline.py::test_update_then_check_then_regression_names_joint
+FAILED tests/test_baseline.py::test_check_md_table_shows_message_and_reason
+FAILED tests/test_baseline.py::test_schema_error_after_a_baseline_is_a_regression
+FAILED tests/test_baseline.py::test_baseline_file_with_schema_entries_is_invalid
+FAILED tests/test_baseline.py::test_all_digit_component_ids_swap_is_a_regression
+FAILED tests/test_baseline.py::test_sim_build_failure_after_a_baseline_is_a_regression
+FAILED tests/test_baseline.py::test_mujoco_missing_is_a_regression - Assertio...
+FAILED tests/test_design_propose.py::test_stale_baseline_note_real - Assertio...
+FAILED tests/test_overlay_baselines.py::test_baseline_update_is_the_same_with_and_without_overlay
+FAILED tests/test_overlay_baselines.py::test_baseline_check_note - AssertionE...
+FAILED tests/test_gates.py::test_tiers_0_5_unchanged_for_committed_designs[c172-rc]
+FAILED tests/test_gates.py::test_tiers_0_5_unchanged_for_committed_designs[concept-a]
+FAILED tests/test_gates.py::test_tiers_0_5_unchanged_for_committed_designs[concept-a-reborn]
+13 failed, 39 passed, 1 deselected, 23 warnings in 88.56s (0:01:28)

@@ -243,7 +243,7 @@ def build(prefix, mk, standalone=False):
 .ga-sheet .ga-view { font-size: 11px; font-weight: 600; letter-spacing: 0.04em; fill: var(--fg-3, #6B7280); }
 .ga-sheet .ga-dim { stroke: var(--accent, #1F5FC7); stroke-width: 1; fill: none; }
 .ga-sheet .ga-ext { stroke: var(--accent, #1F5FC7); stroke-width: 0.75; opacity: 0.8; }
-.ga-sheet .ga-dimt { font-family: var(--font-mono, "IBM Plex Mono", monospace); font-size: 12px; font-weight: 500; fill: var(--accent, #1F5FC7); }
+.ga-sheet .ga-dimt { font-family: var(--font-sans, "IBM Plex Sans", system-ui, sans-serif); font-variant-numeric: tabular-nums; font-size: 12px; font-weight: 500; fill: var(--accent, #1F5FC7); }
 .ga-sheet .ga-arr { fill: var(--accent, #1F5FC7); }
 .ga-sheet .ga-hid { stroke: var(--fg-3, #6B7280); stroke-width: 0.75; stroke-dasharray: 5 3; fill: none; }
 .ga-sheet .ga-lead { stroke: var(--fg-2, #4B5563); stroke-width: 1; fill: none; }
@@ -252,11 +252,11 @@ def build(prefix, mk, standalone=False):
 .ga-sheet .ga-note { font-size: 11px; fill: var(--fg-3, #6B7280); }
 .ga-sheet .ga-cgc { fill: var(--panel, #fff); stroke: var(--fg, #121619); stroke-width: 1; }
 .ga-sheet .ga-cgf { fill: var(--fg, #121619); }
-.ga-sheet .ga-cgl { font-family: var(--font-mono, "IBM Plex Mono", monospace); font-size: 10px; font-weight: 500; fill: var(--fg, #121619); }
+.ga-sheet .ga-cgl { font-family: var(--font-sans, "IBM Plex Sans", system-ui, sans-serif); font-variant-numeric: tabular-nums; font-size: 10px; font-weight: 500; fill: var(--fg, #121619); }
 .ga-sheet .ga-tb { fill: none; stroke: var(--line-2, #CBD2DB); stroke-width: 1; }
 .ga-sheet .ga-tbl { stroke: var(--line-2, #CBD2DB); stroke-width: 1; }
 .ga-sheet .ga-tbk { font-size: 9px; font-weight: 600; letter-spacing: 0.06em; fill: var(--fg-3, #6B7280); }
-.ga-sheet .ga-tbv { font-family: var(--font-mono, "IBM Plex Mono", monospace); font-size: 11px; fill: var(--fg, #121619); }
+.ga-sheet .ga-tbv { font-family: var(--font-sans, "IBM Plex Sans", system-ui, sans-serif); font-variant-numeric: tabular-nums; font-size: 11px; fill: var(--fg, #121619); }
 .ga-sheet .ga-tbt { font-size: 14px; font-weight: 600; fill: var(--fg, #121619); }
 .ga-sheet .ga-bar { stroke: var(--fg, #121619); stroke-width: 1; fill: none; }
 </style>'''

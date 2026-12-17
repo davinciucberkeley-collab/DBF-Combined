@@ -1,0 +1,20 @@
+PASS total 1,418.57
+PASS cap 2,000
+PASS remaining
+PASS attempts 2
+PASS MVP
+count text: 40 of 55 lines verified
+PASS 40 of 55
+PASS 55 rows
+PASS 55 markers
+PASS 40 verified badges
+title: verified 2026-11-21, by browser, checked by DBF-Combined BOM-A.csv @ 
+PASS title has date+method
+PASS mock: rows render
+PASS mock: errbox lists unpriced
+PASS mock: old json 0 of 55
+PASS c172 loads, 17 rows
+c172 count: 0 of 17 lines verified
+PASS 0 page errors
+[]
+ALL OK

@@ -1,0 +1,8 @@
+A G1 dx120 phi35 | fly
+A G1 dx120 phi35 | fwd
+A G3 dx120 phi50 | fly
+A G3 dx120 phi50 | fwd
+A G5 dx120 phi42 | fly
+A G5 dx120 phi42 | fwd
+A MIX G3 | fly
+A MIX G3 | fwd

@@ -1,0 +1,10 @@
+# tip-over, narrow axis, FIN_H 0.1937 m, pad edge z 0.1967, centre z 0.1907; x_ground 0.3375 (30 mm pad) vs 0.3405 (33 mm pad, D-277)
+# basis A = T-084: CG x 20.96 mm (drawn forward trim end), CG z 6.48 mm (reproduces the T-084 31.00 deg with the 30 mm pad)
+# basis B = current sitl/cad_mass.json: CG z 6.84 mm
+| basis | CG x mm | CG z mm | edge toward CG, 30 mm | edge toward CG, 33 mm | centre toward CG, 30 mm | centre toward CG, 33 mm |
+|---|---|---|---|---|---|---|
+| A T-084 fwd trim | 20.96 | 6.48 | 31.003 | **30.765** | 30.199 | 29.964 |
+| B fwd trim | 20.96 | 6.84 | 30.955 | **30.717** | 30.150 | 29.916 |
+| B flying CG | 26.87 | 6.84 | 31.434 | **31.189** | 30.621 | 30.380 |
+| B forward stop 22.32 | 22.32 | 6.84 | 31.064 | **30.825** | 30.257 | 30.021 |
+# stored claim value (CL-A-TIPOVER) = basis A, edge toward CG, 33 mm pad = 30.77 deg; pad-centre bound at the forward-trim CG (information, not a flight configuration) basis B = 29.92 deg

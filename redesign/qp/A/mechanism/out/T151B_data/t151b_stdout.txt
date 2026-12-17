@@ -1,0 +1,107 @@
+{
+ "refutas_x50": 0.3068938693419129,
+ "logmix_x50": 0.3017677122200778,
+ "visc_at_refutas_x_by_logmix": 35091.77013525864,
+ "visc_at_logmix_x_by_refutas": 34909.339441397526
+}
+{
+ "30000": {
+  "damper_slew_nm": 0.02352,
+  "damper_slew_cold_nm": 0.0402192,
+  "factor_25c": 1.6808006723202689,
+  "factor_0c_real_arms": 1.6522255866668243,
+  "speed_margin_R2_6V": 1.4420569409734298,
+  "speed_margin_R1_6V": 2.74086507255128,
+  "tau_loaded_6V": 0.15588354044355662
+ },
+ "35000": {
+  "damper_slew_nm": 0.02744,
+  "damper_slew_cold_nm": 0.046922399999999996,
+  "factor_25c": 1.6438765598146903,
+  "factor_0c_real_arms": 1.5962683097110826,
+  "speed_margin_R2_6V": 1.4135490814177474,
+  "speed_margin_R1_6V": 2.6866812228507104,
+  "tau_loaded_6V": 0.15938493557614164
+ },
+ "50000": {
+  "damper_slew_nm": 0.0392,
+  "damper_slew_cold_nm": 0.067032,
+  "factor_25c": 1.5422362425517,
+  "factor_0c_real_arms": 1.4490407596222608,
+  "speed_margin_R2_6V": 1.328025502750699,
+  "speed_margin_R1_6V": 2.5241296737490004,
+  "tau_loaded_6V": 0.16988912097389677
+ }
+}
+30000 B hot cf 0.25 kd nunst 0 band None onset 34.0 at K 0.09096972046058563
+30000 B hot cf 0.25 nom nunst 0 band None onset 36.5 at K 0.10197529577264552
+30000 B hot cf 0.25 hi nunst 0 band None onset 40.0 at K 0.20234088928424027
+30000 C nominal cf 0.25 kd nunst 0 band None onset 38.0 at K 0.01
+30000 C nominal cf 0.25 nom nunst 0 band None onset 41.0 at K 0.01
+30000 C nominal cf 0.25 hi nunst 0 band None onset 45.5 at K 0.09096972046058563
+30000 D cold cf 0.25 kd nunst 0 band None onset 41.0 at K 0.01
+30000 D cold cf 0.25 nom nunst 0 band None onset 44.5 at K 0.01
+30000 D cold cf 0.25 hi nunst 0 band None onset 50.0 at K 0.01
+30000 E half cf 0.25 kd nunst 115 band (np.float64(0.13311405244313043), np.float64(0.5655443597860401)) onset 27.0 at K 0.3075695970853907
+30000 E half cf 0.25 nom nunst 0 band None onset 29.0 at K 0.34477956483383304
+30000 E half cf 0.25 hi nunst 0 band None onset 31.5 at K 0.5240844409369599
+30000 B hot cf 0.35 kd nunst 0 band None onset 38.0 at K 0.01
+30000 B hot cf 0.35 nom nunst 0 band None onset 40.5 at K 0.01
+30000 B hot cf 0.35 hi nunst 0 band None onset 45.0 at K 0.01
+30000 C nominal cf 0.35 kd nunst 0 band None onset 40.5 at K 0.01
+30000 C nominal cf 0.35 nom nunst 0 band None onset 44.0 at K 0.01
+30000 C nominal cf 0.35 hi nunst 0 band None onset 49.5 at K 0.01
+30000 D cold cf 0.35 kd nunst 0 band None onset 42.0 at K 0.01
+30000 D cold cf 0.35 nom nunst 0 band None onset 46.0 at K 0.01
+30000 D cold cf 0.35 hi nunst 0 band None onset 52.0 at K 0.01
+30000 E half cf 0.35 kd nunst 0 band None onset 31.5 at K 0.01
+30000 E half cf 0.35 nom nunst 0 band None onset 33.5 at K 0.01
+30000 E half cf 0.35 hi nunst 0 band None onset 36.5 at K 0.11004248334224062
+35000 B hot cf 0.25 kd nunst 0 band None onset 35.5 at K 0.013053558848204654
+35000 B hot cf 0.25 nom nunst 0 band None onset 38.0 at K 0.062168417900225724
+35000 B hot cf 0.25 hi nunst 0 band None onset 41.5 at K 0.2850217450646777
+35000 C nominal cf 0.25 kd nunst 0 band None onset 39.0 at K 0.01
+35000 C nominal cf 0.25 nom nunst 0 band None onset 42.0 at K 0.01
+35000 C nominal cf 0.25 hi nunst 0 band None onset 47.0 at K 0.01
+35000 D cold cf 0.25 kd nunst 0 band None onset 41.5 at K 0.01
+35000 D cold cf 0.25 nom nunst 0 band None onset 45.0 at K 0.01
+35000 D cold cf 0.25 hi nunst 0 band None onset 50.5 at K 0.01
+35000 E half cf 0.25 kd nunst 35 band (np.float64(0.2641268705669894), np.float64(0.4066148510642627)) onset 28.5 at K 0.2641268705669894
+35000 E half cf 0.25 nom nunst 0 band None onset 30.5 at K 0.3195038591681627
+35000 E half cf 0.25 hi nunst 0 band None onset 33.0 at K 0.5240844409369599
+35000 B hot cf 0.35 kd nunst 0 band None onset 39.0 at K 0.01
+35000 B hot cf 0.35 nom nunst 0 band None onset 42.0 at K 0.01
+35000 B hot cf 0.35 hi nunst 0 band None onset 46.5 at K 0.01
+35000 C nominal cf 0.35 kd nunst 0 band None onset 41.0 at K 0.01
+35000 C nominal cf 0.35 nom nunst 0 band None onset 45.0 at K 0.01
+35000 C nominal cf 0.35 hi nunst 0 band None onset 50.5 at K 0.01
+35000 D cold cf 0.35 kd nunst 0 band None onset 42.5 at K 0.01
+35000 D cold cf 0.35 nom nunst 0 band None onset 46.5 at K 0.01
+35000 D cold cf 0.35 hi nunst 0 band None onset 52.5 at K 0.01
+35000 E half cf 0.35 kd nunst 0 band None onset 33.0 at K 0.01
+35000 E half cf 0.35 nom nunst 0 band None onset 35.0 at K 0.01
+35000 E half cf 0.35 hi nunst 0 band None onset 38.5 at K 0.01
+50000 B hot cf 0.25 kd nunst 0 band None onset 38.0 at K 0.01
+50000 B hot cf 0.25 nom nunst 0 band None onset 41.0 at K 0.01
+50000 B hot cf 0.25 hi nunst 0 band None onset 45.5 at K 0.09096972046058563
+50000 C nominal cf 0.25 kd nunst 0 band None onset 41.0 at K 0.01
+50000 C nominal cf 0.25 nom nunst 0 band None onset 44.0 at K 0.01
+50000 C nominal cf 0.25 hi nunst 0 band None onset 49.5 at K 0.01
+50000 D cold cf 0.25 kd nunst 0 band None onset 43.0 at K 0.01
+50000 D cold cf 0.25 nom nunst 0 band None onset 46.5 at K 0.01
+50000 D cold cf 0.25 hi nunst 0 band None onset 52.5 at K 0.01
+50000 E half cf 0.25 kd nunst 0 band None onset 32.0 at K 0.2183479221100524
+50000 E half cf 0.25 nom nunst 0 band None onset 34.5 at K 0.17376121170894038
+50000 E half cf 0.25 hi nunst 0 band None onset 37.5 at K 0.3319011924153472
+50000 B hot cf 0.35 kd nunst 0 band None onset 40.5 at K 0.01
+50000 B hot cf 0.35 nom nunst 0 band None onset 44.0 at K 0.01
+50000 B hot cf 0.35 hi nunst 0 band None onset 49.5 at K 0.01
+50000 C nominal cf 0.35 kd nunst 0 band None onset 42.0 at K 0.01
+50000 C nominal cf 0.35 nom nunst 0 band None onset 46.0 at K 0.01
+50000 C nominal cf 0.35 hi nunst 0 band None onset 52.0 at K 0.01
+50000 D cold cf 0.35 kd nunst 0 band None onset 43.0 at K 0.01
+50000 D cold cf 0.35 nom nunst 0 band None onset 47.0 at K 0.01
+50000 D cold cf 0.35 hi nunst 0 band None onset 53.5 at K 0.01
+50000 E half cf 0.35 kd nunst 0 band None onset 36.0 at K 0.01
+50000 E half cf 0.35 nom nunst 0 band None onset 39.0 at K 0.01
+50000 E half cf 0.35 hi nunst 0 band None onset 42.5 at K 0.01

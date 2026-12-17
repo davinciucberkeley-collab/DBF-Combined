@@ -35,7 +35,8 @@ ROD_D = k.ROD_D
 I_ROD = math.pi * ROD_D ** 4 / 64
 P_EULER = math.pi ** 2 * E_STEEL * I_ROD / k.L_ROD ** 2     # pinned-pinned
 HINGE_NM = json.load(open(os.path.join(HERE, '..', 'params-A.json'), encoding='utf-8'))['servo']['hinge_vd_nm']['value']   # N m at VD, EST: the one source is proofs/gen_params_a.py (0.146 x 0.31 / 0.30), via params-A.json
-TAU_STALL = {'8.0V_EST_0.440': 0.440, '6.0V_0.333': 0.333}   # AM-071: 8 V rail (H743-Wing 6 / 8 V); was 7.2 V 0.397  # params-A.json:1002-1007 (EST, interpolated) and SERVO.md 3.4 kgf cm at 6.0 V
+TAU_STALL = {'8.0V_EST_0.440': 0.440, '6.0V_0.333': 0.333}
+TAU_NOM = TAU_STALL['8.0V_EST_0.440']                          # operating rail (D-262 / AM-071); the 6 V case is the low-voltage bound (2026-12-02: the filters below used the retired 0.397)   # AM-071: 8 V rail (H743-Wing 6 / 8 V); was 7.2 V 0.397  # params-A.json:1002-1007 (EST, interpolated) and SERVO.md 3.4 kgf cm at 6.0 V
 OMEGA_NL = math.radians(60.0) / 0.13                        # SERVO.md: 0.13 s / 60 deg at 6 V (no load)
 THETA_SAT = math.radians(0.2)                               # servo error for full drive (EST: a digital servo is stiff; steady error at hold is reported)
 EVAL_TOL_DEG, T_LIMIT = 0.5, 0.25
@@ -187,7 +188,7 @@ def main():
                 cases.append(c)
                 hist += [(c['name'],) + r for r in rows[::4]]
     res['steps'] = cases
-    nom = [c for c in cases if c['tau_stall'] == 0.397]
+    nom = [c for c in cases if c['tau_stall'] == TAU_NOM]
     pc = max(c['peak_rod_force_compression_N'] for c in cases)
     pt = max(c['peak_rod_force_tension_N'] for c in cases)
     res['rod'] = dict(peak_compression_N=pc, peak_tension_N=pt, euler_N=P_EULER, euler_over_peak=P_EULER / pc if pc > 0 else None,
@@ -215,7 +216,7 @@ def main():
     plt = k.get_plt()
     fig, ax = plt.subplots(2, 2, figsize=(10, 7))
     for c in cases:
-        if c['tau_stall'] == 0.397 and c['load'] == 'constant':
+        if c['tau_stall'] == TAU_NOM and c['load'] == 'constant':
             rr = [h for h in hist if h[0] == c['name']]
             ax[0, 0].plot([h[1] for h in rr], [h[2] for h in rr], label=c['name'])
             ax[0, 1].plot([h[1] for h in rr], [h[5] for h in rr], label=c['name'])
@@ -233,7 +234,7 @@ def main():
     for a in ax.flat:
         a.set_xlabel('t (s)')
         a.grid(alpha=.3)
-    fig.suptitle('Elevon 1-DOF dynamics (frictionless), tau_stall 0.397, constant %.3f N m load' % HINGE_NM + '; red = Euler (solid) and Euler/2 (dotted)')
+    fig.suptitle('Elevon 1-DOF dynamics (frictionless), tau_stall %.3f, constant' % TAU_NOM + ' %.3f N m load' % HINGE_NM + '; red = Euler (solid) and Euler/2 (dotted)')
     fig.tight_layout()
     fig.savefig(os.path.join(k.OUT, 'linkage_dynamics' + k.SUF + '.png'), dpi=110)
     print(json.dumps({'free_swing': fs, 'rod': res['rod'], 'pass': res['pass'], 'hold_margin_min_by_stall': res['hold_margin_min_by_stall'],

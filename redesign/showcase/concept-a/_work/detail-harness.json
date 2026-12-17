@@ -8,7 +8,7 @@
  "engine": "CYCLES",
  "device": "GPU",
  "samples": 64,
- "render_s": 20.9,
+ "render_s": 23.92,
  "explode": 0.0,
  "camera": {
   "preset": "iso",
@@ -41,25 +41,25 @@
   "sub": "Phase leads run inside the arm tubes, printed hub conduits and a raceway under the tray, then a foam ditch and the bay cover (ghosted); servo leads in foam grooves"
  },
  "subject_px": [
-  252,
-  59,
-  1746,
+  222,
+  51,
+  1794,
   905
  ],
  "callouts": [
   {
    "item": "E-HRN-02",
    "x": 592.9,
-   "y": 287.9,
+   "y": 288.2,
    "title": "E-HRN-02",
    "text": "Phase leads, upper right: arm, hub conduit, raceway, cover",
    "detail": "bend >= 4 mm",
    "role": "context",
    "occluded": false,
    "world_m": [
-    -0.0866,
-    0.119,
-    0.0819
+    -0.0867,
+    0.1189,
+    0.0817
    ]
   },
   {
@@ -72,24 +72,24 @@
    "role": "context",
    "occluded": false,
    "world_m": [
-    -0.0725,
-    0.0388,
-    -0.0278
+    -0.0729,
+    0.0386,
+    -0.0274
    ]
   },
   {
    "item": "E-HRN-07",
-   "x": 743.4,
-   "y": 265.3,
+   "x": 743.6,
+   "y": 265.0,
    "title": "E-HRN-07",
    "text": "Servo lead, right",
    "detail": "bend >= 3 mm",
    "role": "context",
    "occluded": false,
    "world_m": [
-    0.0636,
-    0.1162,
-    0.0097
+    0.0637,
+    0.1161,
+    0.0099
    ]
   },
   {
@@ -97,7 +97,7 @@
    "x": 842.0,
    "y": 255.9,
    "title": "HRN-002",
-   "text": "XT60 pack connector",
+   "text": "XT90 pack connector",
    "detail": null,
    "role": "context",
    "occluded": false,
@@ -109,32 +109,32 @@
   },
   {
    "item": "PRP-003",
-   "x": 920.3,
-   "y": 294.1,
+   "x": 951.8,
+   "y": 303.4,
    "title": "PRP-003",
    "text": "4-in-1 ESC",
    "detail": null,
    "role": "context",
    "occluded": false,
    "world_m": [
-    0.0776,
-    0.0033,
-    0.0194
+    0.0805,
+    -0.016,
+    0.0177
    ]
   },
   {
    "item": "PWR-001",
-   "x": 834.2,
-   "y": 362.8,
+   "x": 827.0,
+   "y": 367.2,
    "title": "PWR-001",
    "text": "Flight pack",
    "detail": null,
    "role": "context",
    "occluded": false,
    "world_m": [
-    -0.0455,
-    -0.0075,
-    0.0521
+    -0.0529,
+    -0.0072,
+    0.0538
    ]
   }
  ],
@@ -144,13 +144,13 @@
    "role": "ghost",
    "name": "Wing core, XPS 25 kg/m3 + tape skin + glue + hinge tape (lumped)",
    "status": "MODELLED",
-   "mass_g": 100.1,
+   "mass_g": 105.7,
    "subsystem": "wing",
    "bbox_px": [
-    252,
-    59,
-    1746,
-    677
+    222,
+    51,
+    1794,
+    695
    ]
   },
   {
@@ -164,75 +164,75 @@
     721,
     411,
     892,
-    524
+    523
    ]
   },
   {
    "id": "CGE-002-A",
    "role": "ghost",
-   "name": "Arm tube A 12x10 x 0.5525 m, ONE continuous tube from motor cup to motor cup through the hub (D-202; UR + LL)",
+   "name": "Arm tube A 10x8 x 0.5525 m, ONE continuous tube from motor cup to motor cup through the hub (D-202; UR + LL)",
    "status": "MODELLED",
-   "mass_g": 30.6,
+   "mass_g": 25.0,
    "subsystem": "cage",
    "bbox_px": [
-    410,
-    106,
-    1154,
-    832
+    412,
+    107,
+    1152,
+    831
    ]
   },
   {
    "id": "CGE-002-B",
    "role": "ghost",
-   "name": "Arm tube B 12x10 x 0.5525 m, ONE continuous tube from motor cup to motor cup through the hub (D-202; LR + UL)",
+   "name": "Arm tube B 10x8 x 0.5525 m, ONE continuous tube from motor cup to motor cup through the hub (D-202; LR + UL)",
    "status": "MODELLED",
-   "mass_g": 30.6,
+   "mass_g": 25.0,
    "subsystem": "cage",
    "bbox_px": [
-    478,
-    340,
-    1232,
-    548
+    479,
+    342,
+    1231,
+    546
    ]
   },
   {
    "id": "CGE-003-UR",
    "role": "ghost",
-   "name": "Motor cup (UR; QP-4 FIXES 5 -> 4 g, EST, +0.3 g lead collar and hole D-198)",
+   "name": "Motor cup (UR; printed SOLID, 100 % infill PETG, 14.96 g from the CAD volume, T-135 N-M2; the mass roll-up reads printed_mass.json, not this placeholder)",
    "status": "MODELLED",
-   "mass_g": 8.96,
+   "mass_g": 14.96,
    "subsystem": "cage",
    "bbox_px": [
     365,
     71,
     462,
-    158
+    169
    ]
   },
   {
    "id": "CGE-003-UL",
    "role": "ghost",
-   "name": "Motor cup (UL; QP-4 FIXES 5 -> 4 g, EST, +0.3 g lead collar and hole D-198)",
+   "name": "Motor cup (UL; printed SOLID, 100 % infill PETG, 14.96 g from the CAD volume, T-135 N-M2; the mass roll-up reads printed_mass.json, not this placeholder)",
    "status": "MODELLED",
-   "mass_g": 8.96,
+   "mass_g": 14.96,
    "subsystem": "cage",
    "bbox_px": [
-    1170,
+    1159,
     328,
     1276,
-    400
+    403
    ]
   },
   {
    "id": "CGE-003-LR",
    "role": "ghost",
-   "name": "Motor cup (LR; QP-4 FIXES 5 -> 4 g, EST, +0.3 g lead collar and hole D-198)",
+   "name": "Motor cup (LR; printed SOLID, 100 % infill PETG, 14.96 g from the CAD volume, T-135 N-M2; the mass roll-up reads printed_mass.json, not this placeholder)",
    "status": "MODELLED",
-   "mass_g": 8.96,
+   "mass_g": 14.96,
    "subsystem": "cage",
    "bbox_px": [
     444,
-    515,
+    513,
     520,
     573
    ]
@@ -240,12 +240,12 @@
   {
    "id": "CGE-003-LL",
    "role": "ghost",
-   "name": "Motor cup (LL; QP-4 FIXES 5 -> 4 g, EST, +0.3 g lead collar and hole D-198)",
+   "name": "Motor cup (LL; printed SOLID, 100 % infill PETG, 14.96 g from the CAD volume, T-135 N-M2; the mass roll-up reads printed_mass.json, not this placeholder)",
    "status": "MODELLED",
-   "mass_g": 8.96,
+   "mass_g": 14.96,
    "subsystem": "cage",
    "bbox_px": [
-    1102,
+    1091,
     782,
     1182,
     871
@@ -260,8 +260,8 @@
    "subsystem": "cage",
    "bbox_px": [
     727,
-    323,
-    950,
+    313,
+    959,
     466
    ]
   },
@@ -338,15 +338,15 @@
   {
    "id": "PWR-001",
    "role": "context",
-   "name": "Pack RDQ Series 2800 mAh 4S 100C, XT60 as sold re-terminated to XT90 male (107 x 33 x 46 mm, 270 g, T-077; the XT90 male swap mass is not added: EST < 1 g)",
+   "name": "Pack RDQ Series 2800 mAh 4S 100C, XT60 as sold re-terminated to an XT90 male (BOM W10 pigtail cut to 25 mm and lap-spliced, AM-071 review N-6) (107 x 33 x 46 mm, 270 g, T-077; + 3.4 g EST: XT90 male 4.5 g - XT60 3.0 g + 2 x 25 mm of 12 AWG at 38 g/m)",
    "status": "MODELLED",
-   "mass_g": 270.0,
+   "mass_g": 273.4,
    "subsystem": "power",
    "bbox_px": [
-    737,
+    730,
     255,
-    938,
-    450
+    931,
+    458
    ]
   },
   {
@@ -357,10 +357,10 @@
    "mass_g": 3.5,
    "subsystem": "power",
    "bbox_px": [
-    746,
-    364,
-    929,
-    449
+    739,
+    372,
+    922,
+    457
    ]
   },
   {
@@ -368,27 +368,69 @@
    "role": "context",
    "name": "R2 mounting bosses (T-073 R2, T-077 p5): 4 FC bosses 6 x 6 mm on the 25 x 25 pattern with M2 hex-nut pockets, 4 ESC bosses 6 x 6 on the 20 x 20 pattern, 4 GPS corner pads 6 x 6 and 2 RX strip pads 5 x 11 mm (T-073 s.R2 Phase 2: GPS / RX pads), each up to the pad plane ZP (heights from the skin), bonded to the skin, printed PETG 6 x 6 x h (T-070); mass = drawn volume x T-067 basis",
    "status": "MODELLED",
-   "mass_g": 1.63,
+   "mass_g": 1.27,
    "subsystem": "avionics",
    "bbox_px": [
     811,
     280,
-    1054,
-    397
+    1133,
+    421
    ]
   },
   {
    "id": "AVN-007",
    "role": "context",
-   "name": "Foam-tape pads x4 (FC hard mount, 3.0 mm)",
+   "name": "Solid silicone Shore 30A pads x4 (D-274 / T-133: FC soft mount, replaces the D-272 Sorbothane 30 pads): 2.87 x 2.87 mm x 6.35 mm each (0.25 in sheet, cut into square strips), compression axis inclined 35.26 deg above horizontal pointing toward the pad centroid; E 0.73-1.14 MPa (BS 903 / Gent) from Shore 30A, G = E / 3, EST; cut 3.6 mm and trimmed to the TP-10b 7b band (2.87-3.35 mm); design translation 32.5 Hz, damping ratio 0.035-0.14 (bench gate TP-10b 7b); density 1.2 g/cm3 EST; vendor part and price: BOM S1 (Zoro E-James 2830-1/4P)",
    "status": "MODELLED",
-   "mass_g": 1.0,
+   "mass_g": 0.25,
    "subsystem": "avionics",
    "bbox_px": [
-    981,
-    342,
-    1055,
-    391
+    937,
+    289,
+    1129,
+    406
+   ]
+  },
+  {
+   "id": "AVN-011",
+   "role": "context",
+   "name": "FC carrier (T-115 / D-272 sub-decisions D, E): BOM T2 0.5 mm CF sheet, all parts cut from the same sheet: central 37 x 37 mm plate under the FC and four 12 mm arms to the pad tips (cap), each with a T-section web strip (6 mm deep, 0.5 mm, stops 3 mm before the tip) bonded on edge under the cap; 4 M2 holes 2.2 mm on the FC 25 x 25 pattern; first plate mode 381 Hz (E 50 GPa EST, t115_inc12.py); mass = (cap raster area 3076 mm2 + web side area 703 mm2) x 0.5 mm x 1.6 g/cm3",
+   "status": "MODELLED",
+   "mass_g": 3.02,
+   "subsystem": "avionics",
+   "bbox_px": [
+    940,
+    283,
+    1130,
+    398
+   ]
+  },
+  {
+   "id": "AVN-012",
+   "role": "context",
+   "name": "M2 spacers x4 (T-115 / D-272): nylon, OD 4.0 x ID 2.2 x 2.0 mm between the carrier and the FC board (Stage 5: 2 mm standoff); dimensions EST, vendor part and price \"-\"",
+   "status": "MODELLED",
+   "mass_g": 0.08,
+   "subsystem": "avionics",
+   "bbox_px": [
+    985,
+    333,
+    1052,
+    376
+   ]
+  },
+  {
+   "id": "AVN-013",
+   "role": "context",
+   "name": "Pad wedges x8 (T-115 / D-272 sub-decision E): printed PETG, four on the FC posts and four under the carrier arm tips, each a trapezoid prism 5.5 mm wide whose face (normal tilted 35.26 deg above horizontal) carries the pad end; mass = drawn volume x 1.27 g/cm3 (EST)",
+   "status": "MODELLED",
+   "mass_g": 0.35,
+   "subsystem": "avionics",
+   "bbox_px": [
+    935,
+    286,
+    1130,
+    411
    ]
   },
   {
@@ -399,10 +441,10 @@
    "mass_g": 28.0,
    "subsystem": "avionics",
    "bbox_px": [
-    971,
-    333,
-    1065,
-    390
+    972,
+    321,
+    1066,
+    378
    ]
   },
   {
@@ -413,10 +455,10 @@
    "mass_g": 4.6,
    "subsystem": "avionics",
    "bbox_px": [
-    981,
-    251,
-    1123,
-    321
+    1018,
+    268,
+    1164,
+    342
    ]
   },
   {
@@ -452,13 +494,13 @@
    "role": "ghost",
    "name": "Bay cover (D-198, T-022 Q4): 0.6 mm printed PETG hood over the FC (T-092: now at y -75 under the FC annex, x 22.5-72.2, y -99 to -26.5), ESC and the phase-lead runs from the foam ditch to the ESC pads, with a low annex (RX hood) over the receiver enclosing the RX UART lead; bottom-open slots for the GPS lead, the battery tail and the two antennas",
    "status": "MODELLED",
-   "mass_g": 14.61,
+   "mass_g": 14.6,
    "subsystem": "avionics",
    "bbox_px": [
     839,
     234,
-    1080,
-    413
+    1147,
+    426
    ]
   },
   {
@@ -539,10 +581,10 @@
    "mass_g": 0.98,
    "subsystem": "harness",
    "bbox_px": [
-    762,
+    761,
     398,
     806,
-    450
+    451
    ]
   },
   {
@@ -625,8 +667,8 @@
    "bbox_px": [
     838,
     250,
-    996,
-    347
+    997,
+    346
    ]
   },
   {
@@ -639,8 +681,22 @@
    "bbox_px": [
     886,
     273,
-    988,
-    355
+    989,
+    353
+   ]
+  },
+  {
+   "id": "E-HRN-13",
+   "role": "context",
+   "name": "",
+   "status": null,
+   "mass_g": null,
+   "subsystem": "harness",
+   "bbox_px": [
+    733,
+    275,
+    829,
+    383
    ]
   },
   {
@@ -651,10 +707,10 @@
    "mass_g": null,
    "subsystem": "harness",
    "bbox_px": [
-    763,
-    293,
-    825,
-    331
+    756,
+    300,
+    817,
+    338
    ]
   },
   {
@@ -668,7 +724,7 @@
     378,
     89,
     902,
-    448
+    449
    ]
   },
   {
@@ -682,7 +738,7 @@
     810,
     295,
     1259,
-    452
+    453
    ]
   },
   {
@@ -724,7 +780,7 @@
     917,
     271,
     1037,
-    350
+    338
    ]
   },
   {
@@ -737,8 +793,8 @@
    "bbox_px": [
     640,
     176,
-    1025,
-    349
+    1026,
+    337
    ]
   },
   {
@@ -749,10 +805,10 @@
    "mass_g": null,
    "subsystem": "harness",
    "bbox_px": [
-    1035,
-    347,
+    1033,
+    333,
     1279,
-    423
+    422
    ]
   },
   {
@@ -763,10 +819,10 @@
    "mass_g": null,
    "subsystem": "harness",
    "bbox_px": [
-    943,
-    295,
-    1028,
-    356
+    1023,
+    322,
+    1061,
+    344
    ]
   },
   {
@@ -780,7 +836,7 @@
     851,
     282,
     1026,
-    377
+    365
    ]
   },
   {
@@ -856,6 +912,8 @@
   "MEC-005-R",
   "MEC-008-L",
   "MEC-008-R",
+  "MEC-009-L",
+  "MEC-009-R",
   "PRP-002-LL",
   "PRP-002-LR",
   "PRP-002-UL",
@@ -896,7 +954,10 @@
   "WNG-013-L",
   "WNG-013-R",
   "WNG-014-L",
-  "WNG-014-R"
+  "WNG-014-R",
+  "WNG-015-L",
+  "WNG-015-R",
+  "WNG-016"
  ],
  "clipped": [],
  "legend": [

@@ -1,0 +1,4 @@
+// WNG-010-R hinge damper rotor (PETG): flange disc R 5.6 x 1 mm at DMP_YE (wing.py:634,1204), sleeve R 5.0 +- 0.25 (wall 0.5) y DMP_YE+1..+18 (wing.py:633,635,1203); one revolve profile, axial 0 = flange face.
+// Revolve about native z (sketch x = radius, sketch y = axial). Own origin: axial 0 at the first axial end listed in the profile.
+sketch s(front_plane) { const p = polygon([[0.0000,0.0000],[5.6000,0.0000],[5.6000,1.0000],[5.2500,1.0000],[5.2500,18.0000],[4.7500,18.0000],[4.7500,1.0000],[0.0000,1.0000]]); }
+const body = new Revolve(s, [0,0,1], 360, { operation: "new", direction: "forward" });

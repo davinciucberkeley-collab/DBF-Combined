@@ -1,0 +1,16 @@
+### C7 arms 9x7 + pack -10 mm + 20 g off outer wing + FC mount 30 Hz trans / 60 Hz rot zeta 0.3  (n=72, dm -36.7 g, mass 1.885 kg, band 94.4-321.6 Hz)
+D-185 FAIL 30 of 72 cases
+  - nom/al6/pad soft (30A, E 1.142, Ec: kd [(197, 0.12, 1.54)]; nom [(199, 0.12, 1.49), (320, 0.07, 0.54)]; hi [(202, 0.14, 1.59)]
+  - nom/al6/rigid+rot: nom [(215, 0.05, 0.54)]; hi [(238, 0.05, 0.57)]
+  - nom/pet/pad soft (30A, E 1.142, Ec: kd [(189, 0.15, 1.57), (297, 0.1, 0.56)]; nom [(192, 0.15, 1.59), (306, 0.11, 0.59)]; hi [(195, 0.17, 1.62), (317, 0.12, 0.64)]
+  - nom/pet/pad stiff (70A, E 5.52, zm: kd [(255, 0.15, 0.53)]; nom [(262, 0.17, 0.56)]; hi [(272, 0.17, 0.55)]
+  - nom/pet/rigid+rot: kd [(180, 0.05, 0.59)]; nom [(188, 0.05, 0.56), (254, 0.16, 0.53)]; hi [(206, 0.05, 0.54), (230, 0.08, 0.5), (267, 0.18, 0.59)]
+  - low/al6/pad soft (30A, E 1.142, Ec: kd [(197, 0.12, 1.53)]; nom [(199, 0.13, 1.55)]; hi [(202, 0.14, 1.58)]
+  - low/al6/rigid+rot: kd [(201, 0.05, 0.58)]; nom [(211, 0.05, 0.6)]; hi [(234, 0.06, 0.61)]
+  - low/pet/pad soft (30A, E 1.142, Ec: kd [(189, 0.15, 1.56)]; nom [(191, 0.15, 1.58), (304, 0.11, 0.54)]; hi [(195, 0.17, 1.61), (315, 0.12, 0.59)]
+  - low/pet/pad stiff (70A, E 5.52, zm: kd [(254, 0.17, 0.55)]; nom [(261, 0.17, 0.54)]; hi [(270, 0.18, 0.53)]
+  - low/pet/pad nom, K 0.25 GPa (zm 74: kd [(321, 0.12, 1.05)]
+  - low/pet/rigid+rot: kd [(195, 0.07, 0.55), (275, 0.12, 0.59)]; nom [(203, 0.08, 0.58), (288, 0.12, 0.58)]; hi [(224, 0.09, 0.58), (261, 0.17, 0.52), (315, 0.1, 0.52)]
+  [mount t30 r60 z0.3@0.075] GM min pit 1.52 rll 2.52 yaw 2.06 (rll worst low/pet rigid+rot hi, limiting mode 38 Hz) | FC window 2.5 / 2.8 sweep 15.6 / 27.1 | ALL PASS no
+  [mount t30 r45 z0.3@0.075] GM min pit 1.91 rll 1.71 yaw 2.06 (rll worst low/pet rigid+rot hi, limiting mode 38 Hz) | FC window 2.5 / 2.8 sweep 15.6 / 27.1 | ALL PASS no
+  [iso60 z0.3@0.075] GM min pit 1.52 rll 2.52 yaw 2.06 (rll worst low/pet rigid+rot hi, limiting mode 38 Hz) | FC window 6.5 / 7.1 sweep 36.3 / 63.2 | ALL PASS no

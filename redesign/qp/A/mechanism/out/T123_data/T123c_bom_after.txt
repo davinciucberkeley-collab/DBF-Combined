@@ -1,0 +1,31 @@
+| Item | $ |
+|---|---|
+| Goods | 1,416.24 |
+| Tax 10.25 % | 145.16 |
+| Shipping (EST) | 82.78 |
+| FAA | 5.00 |
+| Spend | 1,649.18 |
+| Crash reserve | 348.47 |
+| **Total** | 1,997.65 |
+| **Margin** | 2.35 |
+
+Unverified goods (U + EST): 288.62 (20 % of goods); lines 18 of 57
++30 % on unverified lines: total 2,110.14, margin -110.14
+Growth absorbed: margin / (goods x 1.1025) = 0 %
+Margin >= $100 at +30 %: FAIL; R5 total <= $1,750 (replaced by G7): FAIL
+G7 (+30 % margin >= $100 AND total <= $1,800): FAIL (total 1,997.65, +30 % margin -110.14)
+
+| Subsystem | Nominal $ (incl tax) | +30 % unverified | Cap $ | Unverified share |
+|---|---|---|---|---|
+| propulsion | 162.09 | 162.09 | 165 | 0 % |
+| power | 272.48 | 277.18 | 275 | 6 % |
+| avionics | 397.01 | 409.01 | 400 | 10 % |
+| mechanisms | 35.02 | 35.02 | 40 | 0 % |
+| airframe | 434.72 | 472.75 | 435 | 29 % |
+| ground_test | 260.09 | 300.82 | 265 | 52 % |
+| shipping + FAA | 87.78 | | 90 | EST |
+| crash reserve | 348.47 | 365.50 | 350 | |
+
+Caps sum 2020; room left to $2,000: -20
+Over cap: none
+Spares:

@@ -1,0 +1,12 @@
+// WNG-003-C spar plug, printed PETG: OD 9.8 = 2 x PLUG_R 4.9 (wing.py:15), bore radius 2 mm and length 20 mm (wing.py:1171 `pl.tube('Y', ..., 0.020, PLUG_R, 0.002)`), centre y 0 mm (wing.py:1170; YFIN common.py:49)
+// OD 9.8 mm, ID 4.0 mm, length 20 mm; sketch units mm (T-154). Own origin at the centre of one end face; axis along -y (forward extrude on front_plane).
+const OD = parameter(9.8, 1, 100, 0.01);
+const ID = parameter(4.0, 0, 100, 0.01);
+const L = parameter(20, 1, 2000, 0.01);
+sketch s(front_plane) {
+  const outer = circle(0, 0, OD / 2);
+  const inner = circle(0, 0, ID / 2);
+}
+const body = new Extrude(s, L, { operation: "new", direction: "forward" });
+
+const density = parameter(1129.4, 1, 20000, 1);

@@ -1,0 +1,13 @@
+| WNG-003-C | 1257.27 (tess 1255.18) | 1257.27 | -0.000 % | 1.597 vs 1.42 | 0.006 | PASS | `native/WNG-003-C.cadl.txt` |
+| WNG-004-R | 1257.27 (tess 1255.18) | 1257.27 | -0.000 % | 1.597 vs 1.42 | 0.006 | PASS | `native/WNG-004-R.cadl.txt` |
+| WNG-004-L | 1257.27 (tess 1255.18) | 1257.27 | -0.000 % | 1.597 vs 1.42 | 0.006 | PASS | `native/WNG-004-L.cadl.txt` |
+| WNG-005-R | 1257.27 (tess 1255.18) | 1257.27 | -0.000 % | 1.597 vs 1.42 | 0.006 | PASS | `native/WNG-005-R.cadl.txt` |
+| WNG-005-L | 1257.27 (tess 1255.18) | 1257.27 | -0.000 % | 1.597 vs 1.42 | 0.006 | PASS | `native/WNG-005-L.cadl.txt` |
+| FIN-002-R | 16248.32 (tess 16221.39) | 16248.32 | -0.000 % | 25.997 vs 26.0 | 0.016 | PASS | `native/FIN-002-R.cadl.txt` |
+| FIN-002-L | 16248.32 (tess 16221.39) | 16248.32 | -0.000 % | 25.997 vs 26.0 | 0.016 | PASS | `native/FIN-002-L.cadl.txt` |
+| CGE-010-C | 265.07 (tess 264.63) | 265.07 | +0.000 % | 0.424 vs 0.42 | 0.002 | PASS | `native/CGE-010-C.cadl.txt` |
+| CGE-010-LL | 91.89 (tess 91.74) | 91.89 | +0.000 % | 0.147 vs 0.15 | 0.002 | PASS | `native/CGE-010-LL.cadl.txt` |
+| CGE-005-R | 6376.38 (tess 6365.81) | 6376.38 | +0.000 % | 10.202 vs 10.2 | 0.005 | PASS | `native/CGE-005-R.cadl.txt` |
+| CGE-005-L | 6376.38 (tess 6365.81) | 6376.38 | +0.000 % | 10.202 vs 10.2 | 0.005 | PASS | `native/CGE-005-L.cadl.txt` |
+| CGE-009-LL | 1066.43 (tess 1063.30) | 1066.43 | +0.000 % | 1.706 vs 1.7 | 0.007 | PASS | `native/CGE-009-LL.cadl.txt` |
+| CGE-009-UR | 1066.43 (tess 1063.30) | 1066.43 | +0.000 % | 1.706 vs 1.7 | 0.007 | PASS | `native/CGE-009-UR.cadl.txt` |

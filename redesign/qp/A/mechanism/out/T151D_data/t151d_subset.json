@@ -1,0 +1,1379 @@
+[
+[
+"C1d D30 | fly [F14 F11 + rll FLTD 20]",
+[
+"lower",
+"al6061",
+"pad nom (50A, E 2.456, zm 161), tray 24"
+],
+"hi"
+],
+[
+"C1d D30 | fly [F14 F11 + rll FLTD 20]",
+[
+"lower",
+"al6061",
+"pad nom (50A, E 2.456, zm 161), tray 24"
+],
+"kd"
+],
+[
+"C1d D30 | fly [F14 F11 + rll FLTD 20]",
+[
+"lower",
+"al6061",
+"pad nom (50A, E 2.456, zm 161), tray 24"
+],
+"nom"
+],
+[
+"C1d D30 | fly [F14 F11 + rll FLTD 20]",
+[
+"lower",
+"al6061",
+"pad stiff (70A, E 5.52, zm 108), tray 112"
+],
+"hi"
+],
+[
+"C1d D30 | fly [F14 F11 + rll FLTD 20]",
+[
+"lower",
+"al6061",
+"rigid+rot"
+],
+"kd"
+],
+[
+"C1d D30 | fly [F14 F11 + rll FLTD 20]",
+[
+"lower",
+"al6061",
+"rigid+rot"
+],
+"nom"
+],
+[
+"C1d D30 | fly [F14 F11 + rll FLTD 20]",
+[
+"lower",
+"petg",
+"pad soft (30A, E 1.142, Ec=E), tray 24"
+],
+"hi"
+],
+[
+"C1d D30 | fly [F14 F11 + rll FLTD 20]",
+[
+"lower",
+"petg",
+"pad soft (30A, E 1.142, Ec=E), tray 24"
+],
+"kd"
+],
+[
+"C1d D30 | fly [F14 F11 + rll FLTD 20]",
+[
+"lower",
+"petg",
+"pad soft (30A, E 1.142, Ec=E), tray 24"
+],
+"nom"
+],
+[
+"C1d D30 | fly [F14 F11 + rll FLTD 20]",
+[
+"lower",
+"petg",
+"rigid+rot"
+],
+"hi"
+],
+[
+"C1d D30 | fly [F14 F11 + rll FLTD 20]",
+[
+"lower",
+"petg",
+"rigid+rot"
+],
+"nom"
+],
+[
+"C1d D30 | fly [F14 F11 + rll FLTD 20]",
+[
+"nominal",
+"al6061",
+"pad nom (50A, E 2.456, zm 161), tray 24"
+],
+"hi"
+],
+[
+"C1d D30 | fly [F14 F11 + rll FLTD 20]",
+[
+"nominal",
+"al6061",
+"pad nom (50A, E 2.456, zm 161), tray 24"
+],
+"kd"
+],
+[
+"C1d D30 | fly [F14 F11 + rll FLTD 20]",
+[
+"nominal",
+"al6061",
+"pad nom (50A, E 2.456, zm 161), tray 24"
+],
+"nom"
+],
+[
+"C1d D30 | fly [F14 F11 + rll FLTD 20]",
+[
+"nominal",
+"al6061",
+"pad soft (30A, E 1.142, Ec=E), tray 24"
+],
+"hi"
+],
+[
+"C1d D30 | fly [F14 F11 + rll FLTD 20]",
+[
+"nominal",
+"al6061",
+"pad soft (30A, E 1.142, Ec=E), tray 24"
+],
+"kd"
+],
+[
+"C1d D30 | fly [F14 F11 + rll FLTD 20]",
+[
+"nominal",
+"al6061",
+"pad soft (30A, E 1.142, Ec=E), tray 24"
+],
+"nom"
+],
+[
+"C1d D30 | fly [F14 F11 + rll FLTD 20]",
+[
+"nominal",
+"al6061",
+"pad stiff (70A, E 5.52, zm 108), tray 112"
+],
+"hi"
+],
+[
+"C1d D30 | fly [F14 F11 + rll FLTD 20]",
+[
+"nominal",
+"al6061",
+"pad stiff (70A, E 5.52, zm 108), tray 112"
+],
+"kd"
+],
+[
+"C1d D30 | fly [F14 F11 + rll FLTD 20]",
+[
+"nominal",
+"al6061",
+"pad stiff (70A, E 5.52, zm 108), tray 112"
+],
+"nom"
+],
+[
+"C1d D30 | fly [F14 F11 + rll FLTD 20]",
+[
+"nominal",
+"al6061",
+"pad stiff (70A, E 5.52, zm 108), tray 24"
+],
+"hi"
+],
+[
+"C1d D30 | fly [F14 F11 + rll FLTD 20]",
+[
+"nominal",
+"al6061",
+"pad stiff (70A, E 5.52, zm 108), tray 24"
+],
+"kd"
+],
+[
+"C1d D30 | fly [F14 F11 + rll FLTD 20]",
+[
+"nominal",
+"al6061",
+"pad stiff (70A, E 5.52, zm 108), tray 24"
+],
+"nom"
+],
+[
+"C1d D30 | fly [F14 F11 + rll FLTD 20]",
+[
+"nominal",
+"petg",
+"pad soft (30A, E 1.142, Ec=E), tray 24"
+],
+"hi"
+],
+[
+"C1d D30 | fly [F14 F11 + rll FLTD 20]",
+[
+"nominal",
+"petg",
+"pad soft (30A, E 1.142, Ec=E), tray 24"
+],
+"kd"
+],
+[
+"C1d D30 | fly [F14 F11 + rll FLTD 20]",
+[
+"nominal",
+"petg",
+"pad soft (30A, E 1.142, Ec=E), tray 24"
+],
+"nom"
+],
+[
+"C1d D30 | fly [F14 F11 + rll FLTD 20]",
+[
+"nominal",
+"petg",
+"rigid+rot"
+],
+"kd"
+],
+[
+"C1d D30 | fly [F14 F11 + rll FLTD 20]",
+[
+"nominal",
+"petg",
+"rigid+rot"
+],
+"nom"
+],
+[
+"C1d D30 | fwd [F14 F11 + rll FLTD 20]",
+[
+"lower",
+"al6061",
+"pad nom (50A, E 2.456, zm 161), tray 24"
+],
+"hi"
+],
+[
+"C1d D30 | fwd [F14 F11 + rll FLTD 20]",
+[
+"lower",
+"al6061",
+"pad nom (50A, E 2.456, zm 161), tray 24"
+],
+"kd"
+],
+[
+"C1d D30 | fwd [F14 F11 + rll FLTD 20]",
+[
+"lower",
+"al6061",
+"pad stiff (70A, E 5.52, zm 108), tray 112"
+],
+"hi"
+],
+[
+"C1d D30 | fwd [F14 F11 + rll FLTD 20]",
+[
+"lower",
+"al6061",
+"rigid+rot"
+],
+"kd"
+],
+[
+"C1d D30 | fwd [F14 F11 + rll FLTD 20]",
+[
+"lower",
+"al6061",
+"rigid+rot"
+],
+"nom"
+],
+[
+"C1d D30 | fwd [F14 F11 + rll FLTD 20]",
+[
+"lower",
+"petg",
+"pad soft (30A, E 1.142, Ec=E), tray 24"
+],
+"hi"
+],
+[
+"C1d D30 | fwd [F14 F11 + rll FLTD 20]",
+[
+"lower",
+"petg",
+"pad soft (30A, E 1.142, Ec=E), tray 24"
+],
+"kd"
+],
+[
+"C1d D30 | fwd [F14 F11 + rll FLTD 20]",
+[
+"lower",
+"petg",
+"pad soft (30A, E 1.142, Ec=E), tray 24"
+],
+"nom"
+],
+[
+"C1d D30 | fwd [F14 F11 + rll FLTD 20]",
+[
+"lower",
+"petg",
+"rigid+rot"
+],
+"hi"
+],
+[
+"C1d D30 | fwd [F14 F11 + rll FLTD 20]",
+[
+"lower",
+"petg",
+"rigid+rot"
+],
+"nom"
+],
+[
+"C1d D30 | fwd [F14 F11 + rll FLTD 20]",
+[
+"nominal",
+"al6061",
+"pad nom (50A, E 2.456, zm 161), tray 24"
+],
+"hi"
+],
+[
+"C1d D30 | fwd [F14 F11 + rll FLTD 20]",
+[
+"nominal",
+"al6061",
+"pad nom (50A, E 2.456, zm 161), tray 24"
+],
+"nom"
+],
+[
+"C1d D30 | fwd [F14 F11 + rll FLTD 20]",
+[
+"nominal",
+"al6061",
+"pad soft (30A, E 1.142, Ec=E), tray 24"
+],
+"hi"
+],
+[
+"C1d D30 | fwd [F14 F11 + rll FLTD 20]",
+[
+"nominal",
+"al6061",
+"pad soft (30A, E 1.142, Ec=E), tray 24"
+],
+"kd"
+],
+[
+"C1d D30 | fwd [F14 F11 + rll FLTD 20]",
+[
+"nominal",
+"al6061",
+"pad soft (30A, E 1.142, Ec=E), tray 24"
+],
+"nom"
+],
+[
+"C1d D30 | fwd [F14 F11 + rll FLTD 20]",
+[
+"nominal",
+"al6061",
+"pad stiff (70A, E 5.52, zm 108), tray 112"
+],
+"hi"
+],
+[
+"C1d D30 | fwd [F14 F11 + rll FLTD 20]",
+[
+"nominal",
+"al6061",
+"pad stiff (70A, E 5.52, zm 108), tray 112"
+],
+"kd"
+],
+[
+"C1d D30 | fwd [F14 F11 + rll FLTD 20]",
+[
+"nominal",
+"al6061",
+"pad stiff (70A, E 5.52, zm 108), tray 112"
+],
+"nom"
+],
+[
+"C1d D30 | fwd [F14 F11 + rll FLTD 20]",
+[
+"nominal",
+"al6061",
+"pad stiff (70A, E 5.52, zm 108), tray 24"
+],
+"hi"
+],
+[
+"C1d D30 | fwd [F14 F11 + rll FLTD 20]",
+[
+"nominal",
+"al6061",
+"pad stiff (70A, E 5.52, zm 108), tray 24"
+],
+"kd"
+],
+[
+"C1d D30 | fwd [F14 F11 + rll FLTD 20]",
+[
+"nominal",
+"petg",
+"pad soft (30A, E 1.142, Ec=E), tray 24"
+],
+"hi"
+],
+[
+"C1d D30 | fwd [F14 F11 + rll FLTD 20]",
+[
+"nominal",
+"petg",
+"pad soft (30A, E 1.142, Ec=E), tray 24"
+],
+"nom"
+],
+[
+"C1d D30 | fwd [F14 F11 + rll FLTD 20]",
+[
+"nominal",
+"petg",
+"rigid+rot"
+],
+"kd"
+],
+[
+"C1d D30 | fwd [F14 F11 + rll FLTD 20]",
+[
+"nominal",
+"petg",
+"rigid+rot"
+],
+"nom"
+],
+[
+"C1d D30b | fly [F14 F11 + rll FLTD 20]",
+[
+"lower",
+"al6061",
+"pad nom (50A, E 2.456, zm 161), tray 24"
+],
+"hi"
+],
+[
+"C1d D30b | fly [F14 F11 + rll FLTD 20]",
+[
+"lower",
+"al6061",
+"pad nom (50A, E 2.456, zm 161), tray 24"
+],
+"kd"
+],
+[
+"C1d D30b | fly [F14 F11 + rll FLTD 20]",
+[
+"lower",
+"al6061",
+"pad nom (50A, E 2.456, zm 161), tray 24"
+],
+"nom"
+],
+[
+"C1d D30b | fly [F14 F11 + rll FLTD 20]",
+[
+"lower",
+"al6061",
+"pad stiff (70A, E 5.52, zm 108), tray 112"
+],
+"hi"
+],
+[
+"C1d D30b | fly [F14 F11 + rll FLTD 20]",
+[
+"lower",
+"al6061",
+"rigid+rot"
+],
+"hi"
+],
+[
+"C1d D30b | fly [F14 F11 + rll FLTD 20]",
+[
+"lower",
+"al6061",
+"rigid+rot"
+],
+"kd"
+],
+[
+"C1d D30b | fly [F14 F11 + rll FLTD 20]",
+[
+"lower",
+"al6061",
+"rigid+rot"
+],
+"nom"
+],
+[
+"C1d D30b | fly [F14 F11 + rll FLTD 20]",
+[
+"lower",
+"petg",
+"pad soft (30A, E 1.142, Ec=E), tray 24"
+],
+"hi"
+],
+[
+"C1d D30b | fly [F14 F11 + rll FLTD 20]",
+[
+"lower",
+"petg",
+"pad soft (30A, E 1.142, Ec=E), tray 24"
+],
+"kd"
+],
+[
+"C1d D30b | fly [F14 F11 + rll FLTD 20]",
+[
+"lower",
+"petg",
+"pad soft (30A, E 1.142, Ec=E), tray 24"
+],
+"nom"
+],
+[
+"C1d D30b | fly [F14 F11 + rll FLTD 20]",
+[
+"lower",
+"petg",
+"rigid+rot"
+],
+"hi"
+],
+[
+"C1d D30b | fly [F14 F11 + rll FLTD 20]",
+[
+"lower",
+"petg",
+"rigid+rot"
+],
+"nom"
+],
+[
+"C1d D30b | fly [F14 F11 + rll FLTD 20]",
+[
+"nominal",
+"al6061",
+"pad nom (50A, E 2.456, zm 161), tray 24"
+],
+"hi"
+],
+[
+"C1d D30b | fly [F14 F11 + rll FLTD 20]",
+[
+"nominal",
+"al6061",
+"pad nom (50A, E 2.456, zm 161), tray 24"
+],
+"nom"
+],
+[
+"C1d D30b | fly [F14 F11 + rll FLTD 20]",
+[
+"nominal",
+"al6061",
+"pad soft (30A, E 1.142, Ec=E), tray 24"
+],
+"hi"
+],
+[
+"C1d D30b | fly [F14 F11 + rll FLTD 20]",
+[
+"nominal",
+"al6061",
+"pad soft (30A, E 1.142, Ec=E), tray 24"
+],
+"kd"
+],
+[
+"C1d D30b | fly [F14 F11 + rll FLTD 20]",
+[
+"nominal",
+"al6061",
+"pad stiff (70A, E 5.52, zm 108), tray 112"
+],
+"hi"
+],
+[
+"C1d D30b | fly [F14 F11 + rll FLTD 20]",
+[
+"nominal",
+"al6061",
+"pad stiff (70A, E 5.52, zm 108), tray 112"
+],
+"kd"
+],
+[
+"C1d D30b | fly [F14 F11 + rll FLTD 20]",
+[
+"nominal",
+"al6061",
+"pad stiff (70A, E 5.52, zm 108), tray 112"
+],
+"nom"
+],
+[
+"C1d D30b | fly [F14 F11 + rll FLTD 20]",
+[
+"nominal",
+"al6061",
+"pad stiff (70A, E 5.52, zm 108), tray 24"
+],
+"hi"
+],
+[
+"C1d D30b | fly [F14 F11 + rll FLTD 20]",
+[
+"nominal",
+"al6061",
+"pad stiff (70A, E 5.52, zm 108), tray 24"
+],
+"kd"
+],
+[
+"C1d D30b | fly [F14 F11 + rll FLTD 20]",
+[
+"nominal",
+"petg",
+"pad soft (30A, E 1.142, Ec=E), tray 24"
+],
+"hi"
+],
+[
+"C1d D30b | fly [F14 F11 + rll FLTD 20]",
+[
+"nominal",
+"petg",
+"pad soft (30A, E 1.142, Ec=E), tray 24"
+],
+"nom"
+],
+[
+"C1d D30b | fly [F14 F11 + rll FLTD 20]",
+[
+"nominal",
+"petg",
+"rigid+rot"
+],
+"kd"
+],
+[
+"C1d D30b | fly [F14 F11 + rll FLTD 20]",
+[
+"nominal",
+"petg",
+"rigid+rot"
+],
+"nom"
+],
+[
+"C1d D30b | fwd [F14 F11 + rll FLTD 20]",
+[
+"lower",
+"al6061",
+"pad nom (50A, E 2.456, zm 161), tray 24"
+],
+"hi"
+],
+[
+"C1d D30b | fwd [F14 F11 + rll FLTD 20]",
+[
+"lower",
+"al6061",
+"pad nom (50A, E 2.456, zm 161), tray 24"
+],
+"kd"
+],
+[
+"C1d D30b | fwd [F14 F11 + rll FLTD 20]",
+[
+"lower",
+"al6061",
+"pad stiff (70A, E 5.52, zm 108), tray 112"
+],
+"hi"
+],
+[
+"C1d D30b | fwd [F14 F11 + rll FLTD 20]",
+[
+"lower",
+"al6061",
+"rigid+rot"
+],
+"hi"
+],
+[
+"C1d D30b | fwd [F14 F11 + rll FLTD 20]",
+[
+"lower",
+"al6061",
+"rigid+rot"
+],
+"kd"
+],
+[
+"C1d D30b | fwd [F14 F11 + rll FLTD 20]",
+[
+"lower",
+"al6061",
+"rigid+rot"
+],
+"nom"
+],
+[
+"C1d D30b | fwd [F14 F11 + rll FLTD 20]",
+[
+"lower",
+"petg",
+"pad soft (30A, E 1.142, Ec=E), tray 24"
+],
+"hi"
+],
+[
+"C1d D30b | fwd [F14 F11 + rll FLTD 20]",
+[
+"lower",
+"petg",
+"pad soft (30A, E 1.142, Ec=E), tray 24"
+],
+"kd"
+],
+[
+"C1d D30b | fwd [F14 F11 + rll FLTD 20]",
+[
+"lower",
+"petg",
+"pad soft (30A, E 1.142, Ec=E), tray 24"
+],
+"nom"
+],
+[
+"C1d D30b | fwd [F14 F11 + rll FLTD 20]",
+[
+"lower",
+"petg",
+"rigid+rot"
+],
+"hi"
+],
+[
+"C1d D30b | fwd [F14 F11 + rll FLTD 20]",
+[
+"lower",
+"petg",
+"rigid+rot"
+],
+"kd"
+],
+[
+"C1d D30b | fwd [F14 F11 + rll FLTD 20]",
+[
+"lower",
+"petg",
+"rigid+rot"
+],
+"nom"
+],
+[
+"C1d D30b | fwd [F14 F11 + rll FLTD 20]",
+[
+"nominal",
+"al6061",
+"pad nom (50A, E 2.456, zm 161), tray 24"
+],
+"hi"
+],
+[
+"C1d D30b | fwd [F14 F11 + rll FLTD 20]",
+[
+"nominal",
+"al6061",
+"pad nom (50A, E 2.456, zm 161), tray 24"
+],
+"nom"
+],
+[
+"C1d D30b | fwd [F14 F11 + rll FLTD 20]",
+[
+"nominal",
+"al6061",
+"pad soft (30A, E 1.142, Ec=E), tray 24"
+],
+"hi"
+],
+[
+"C1d D30b | fwd [F14 F11 + rll FLTD 20]",
+[
+"nominal",
+"al6061",
+"pad soft (30A, E 1.142, Ec=E), tray 24"
+],
+"kd"
+],
+[
+"C1d D30b | fwd [F14 F11 + rll FLTD 20]",
+[
+"nominal",
+"al6061",
+"pad stiff (70A, E 5.52, zm 108), tray 112"
+],
+"hi"
+],
+[
+"C1d D30b | fwd [F14 F11 + rll FLTD 20]",
+[
+"nominal",
+"al6061",
+"pad stiff (70A, E 5.52, zm 108), tray 112"
+],
+"kd"
+],
+[
+"C1d D30b | fwd [F14 F11 + rll FLTD 20]",
+[
+"nominal",
+"al6061",
+"pad stiff (70A, E 5.52, zm 108), tray 112"
+],
+"nom"
+],
+[
+"C1d D30b | fwd [F14 F11 + rll FLTD 20]",
+[
+"nominal",
+"al6061",
+"pad stiff (70A, E 5.52, zm 108), tray 24"
+],
+"hi"
+],
+[
+"C1d D30b | fwd [F14 F11 + rll FLTD 20]",
+[
+"nominal",
+"al6061",
+"pad stiff (70A, E 5.52, zm 108), tray 24"
+],
+"kd"
+],
+[
+"C1d D30b | fwd [F14 F11 + rll FLTD 20]",
+[
+"nominal",
+"petg",
+"pad soft (30A, E 1.142, Ec=E), tray 24"
+],
+"hi"
+],
+[
+"C1d D30b | fwd [F14 F11 + rll FLTD 20]",
+[
+"nominal",
+"petg",
+"pad soft (30A, E 1.142, Ec=E), tray 24"
+],
+"nom"
+],
+[
+"C1d D30b | fwd [F14 F11 + rll FLTD 20]",
+[
+"nominal",
+"petg",
+"rigid+rot"
+],
+"kd"
+],
+[
+"C1d D30b | fwd [F14 F11 + rll FLTD 20]",
+[
+"nominal",
+"petg",
+"rigid+rot"
+],
+"nom"
+],
+[
+"C1d D30b+ | fly [F14 F11 + rll FLTD 20]",
+[
+"lower",
+"al6061",
+"pad nom (50A, E 2.456, zm 161), tray 24"
+],
+"hi"
+],
+[
+"C1d D30b+ | fly [F14 F11 + rll FLTD 20]",
+[
+"lower",
+"al6061",
+"pad nom (50A, E 2.456, zm 161), tray 24"
+],
+"kd"
+],
+[
+"C1d D30b+ | fly [F14 F11 + rll FLTD 20]",
+[
+"lower",
+"al6061",
+"pad stiff (70A, E 5.52, zm 108), tray 112"
+],
+"hi"
+],
+[
+"C1d D30b+ | fly [F14 F11 + rll FLTD 20]",
+[
+"lower",
+"al6061",
+"pad stiff (70A, E 5.52, zm 108), tray 112"
+],
+"kd"
+],
+[
+"C1d D30b+ | fly [F14 F11 + rll FLTD 20]",
+[
+"lower",
+"al6061",
+"pad stiff (70A, E 5.52, zm 108), tray 112"
+],
+"nom"
+],
+[
+"C1d D30b+ | fly [F14 F11 + rll FLTD 20]",
+[
+"lower",
+"al6061",
+"rigid+rot"
+],
+"kd"
+],
+[
+"C1d D30b+ | fly [F14 F11 + rll FLTD 20]",
+[
+"lower",
+"al6061",
+"rigid+rot"
+],
+"nom"
+],
+[
+"C1d D30b+ | fly [F14 F11 + rll FLTD 20]",
+[
+"lower",
+"petg",
+"pad soft (30A, E 1.142, Ec=E), tray 24"
+],
+"hi"
+],
+[
+"C1d D30b+ | fly [F14 F11 + rll FLTD 20]",
+[
+"lower",
+"petg",
+"pad soft (30A, E 1.142, Ec=E), tray 24"
+],
+"kd"
+],
+[
+"C1d D30b+ | fly [F14 F11 + rll FLTD 20]",
+[
+"lower",
+"petg",
+"pad soft (30A, E 1.142, Ec=E), tray 24"
+],
+"nom"
+],
+[
+"C1d D30b+ | fly [F14 F11 + rll FLTD 20]",
+[
+"lower",
+"petg",
+"rigid+rot"
+],
+"hi"
+],
+[
+"C1d D30b+ | fly [F14 F11 + rll FLTD 20]",
+[
+"lower",
+"petg",
+"rigid+rot"
+],
+"kd"
+],
+[
+"C1d D30b+ | fly [F14 F11 + rll FLTD 20]",
+[
+"lower",
+"petg",
+"rigid+rot"
+],
+"nom"
+],
+[
+"C1d D30b+ | fly [F14 F11 + rll FLTD 20]",
+[
+"nominal",
+"al6061",
+"pad nom (50A, E 2.456, zm 161), tray 24"
+],
+"hi"
+],
+[
+"C1d D30b+ | fly [F14 F11 + rll FLTD 20]",
+[
+"nominal",
+"al6061",
+"pad nom (50A, E 2.456, zm 161), tray 24"
+],
+"nom"
+],
+[
+"C1d D30b+ | fly [F14 F11 + rll FLTD 20]",
+[
+"nominal",
+"al6061",
+"pad soft (30A, E 1.142, Ec=E), tray 24"
+],
+"hi"
+],
+[
+"C1d D30b+ | fly [F14 F11 + rll FLTD 20]",
+[
+"nominal",
+"al6061",
+"pad soft (30A, E 1.142, Ec=E), tray 24"
+],
+"kd"
+],
+[
+"C1d D30b+ | fly [F14 F11 + rll FLTD 20]",
+[
+"nominal",
+"al6061",
+"pad stiff (70A, E 5.52, zm 108), tray 112"
+],
+"hi"
+],
+[
+"C1d D30b+ | fly [F14 F11 + rll FLTD 20]",
+[
+"nominal",
+"al6061",
+"pad stiff (70A, E 5.52, zm 108), tray 112"
+],
+"kd"
+],
+[
+"C1d D30b+ | fly [F14 F11 + rll FLTD 20]",
+[
+"nominal",
+"al6061",
+"pad stiff (70A, E 5.52, zm 108), tray 112"
+],
+"nom"
+],
+[
+"C1d D30b+ | fly [F14 F11 + rll FLTD 20]",
+[
+"nominal",
+"al6061",
+"pad stiff (70A, E 5.52, zm 108), tray 24"
+],
+"hi"
+],
+[
+"C1d D30b+ | fly [F14 F11 + rll FLTD 20]",
+[
+"nominal",
+"al6061",
+"pad stiff (70A, E 5.52, zm 108), tray 24"
+],
+"kd"
+],
+[
+"C1d D30b+ | fly [F14 F11 + rll FLTD 20]",
+[
+"nominal",
+"al6061",
+"pad stiff (70A, E 5.52, zm 108), tray 24"
+],
+"nom"
+],
+[
+"C1d D30b+ | fly [F14 F11 + rll FLTD 20]",
+[
+"nominal",
+"petg",
+"pad soft (30A, E 1.142, Ec=E), tray 24"
+],
+"hi"
+],
+[
+"C1d D30b+ | fly [F14 F11 + rll FLTD 20]",
+[
+"nominal",
+"petg",
+"pad soft (30A, E 1.142, Ec=E), tray 24"
+],
+"nom"
+],
+[
+"C1d D30b+ | fly [F14 F11 + rll FLTD 20]",
+[
+"nominal",
+"petg",
+"rigid+rot"
+],
+"hi"
+],
+[
+"C1d D30b+ | fly [F14 F11 + rll FLTD 20]",
+[
+"nominal",
+"petg",
+"rigid+rot"
+],
+"kd"
+],
+[
+"C1d D30b+ | fly [F14 F11 + rll FLTD 20]",
+[
+"nominal",
+"petg",
+"rigid+rot"
+],
+"nom"
+],
+[
+"C1d D30b+ | fwd [F14 F11 + rll FLTD 20]",
+[
+"lower",
+"al6061",
+"pad nom (50A, E 2.456, zm 161), tray 24"
+],
+"hi"
+],
+[
+"C1d D30b+ | fwd [F14 F11 + rll FLTD 20]",
+[
+"lower",
+"al6061",
+"pad nom (50A, E 2.456, zm 161), tray 24"
+],
+"kd"
+],
+[
+"C1d D30b+ | fwd [F14 F11 + rll FLTD 20]",
+[
+"lower",
+"al6061",
+"pad stiff (70A, E 5.52, zm 108), tray 112"
+],
+"hi"
+],
+[
+"C1d D30b+ | fwd [F14 F11 + rll FLTD 20]",
+[
+"lower",
+"al6061",
+"rigid+rot"
+],
+"kd"
+],
+[
+"C1d D30b+ | fwd [F14 F11 + rll FLTD 20]",
+[
+"lower",
+"al6061",
+"rigid+rot"
+],
+"nom"
+],
+[
+"C1d D30b+ | fwd [F14 F11 + rll FLTD 20]",
+[
+"lower",
+"petg",
+"pad soft (30A, E 1.142, Ec=E), tray 24"
+],
+"hi"
+],
+[
+"C1d D30b+ | fwd [F14 F11 + rll FLTD 20]",
+[
+"lower",
+"petg",
+"pad soft (30A, E 1.142, Ec=E), tray 24"
+],
+"kd"
+],
+[
+"C1d D30b+ | fwd [F14 F11 + rll FLTD 20]",
+[
+"lower",
+"petg",
+"pad soft (30A, E 1.142, Ec=E), tray 24"
+],
+"nom"
+],
+[
+"C1d D30b+ | fwd [F14 F11 + rll FLTD 20]",
+[
+"lower",
+"petg",
+"rigid+rot"
+],
+"hi"
+],
+[
+"C1d D30b+ | fwd [F14 F11 + rll FLTD 20]",
+[
+"lower",
+"petg",
+"rigid+rot"
+],
+"nom"
+],
+[
+"C1d D30b+ | fwd [F14 F11 + rll FLTD 20]",
+[
+"nominal",
+"al6061",
+"pad nom (50A, E 2.456, zm 161), tray 24"
+],
+"hi"
+],
+[
+"C1d D30b+ | fwd [F14 F11 + rll FLTD 20]",
+[
+"nominal",
+"al6061",
+"pad nom (50A, E 2.456, zm 161), tray 24"
+],
+"nom"
+],
+[
+"C1d D30b+ | fwd [F14 F11 + rll FLTD 20]",
+[
+"nominal",
+"al6061",
+"pad soft (30A, E 1.142, Ec=E), tray 24"
+],
+"hi"
+],
+[
+"C1d D30b+ | fwd [F14 F11 + rll FLTD 20]",
+[
+"nominal",
+"al6061",
+"pad soft (30A, E 1.142, Ec=E), tray 24"
+],
+"kd"
+],
+[
+"C1d D30b+ | fwd [F14 F11 + rll FLTD 20]",
+[
+"nominal",
+"al6061",
+"pad stiff (70A, E 5.52, zm 108), tray 112"
+],
+"hi"
+],
+[
+"C1d D30b+ | fwd [F14 F11 + rll FLTD 20]",
+[
+"nominal",
+"al6061",
+"pad stiff (70A, E 5.52, zm 108), tray 112"
+],
+"kd"
+],
+[
+"C1d D30b+ | fwd [F14 F11 + rll FLTD 20]",
+[
+"nominal",
+"al6061",
+"pad stiff (70A, E 5.52, zm 108), tray 112"
+],
+"nom"
+],
+[
+"C1d D30b+ | fwd [F14 F11 + rll FLTD 20]",
+[
+"nominal",
+"al6061",
+"pad stiff (70A, E 5.52, zm 108), tray 24"
+],
+"hi"
+],
+[
+"C1d D30b+ | fwd [F14 F11 + rll FLTD 20]",
+[
+"nominal",
+"al6061",
+"pad stiff (70A, E 5.52, zm 108), tray 24"
+],
+"kd"
+],
+[
+"C1d D30b+ | fwd [F14 F11 + rll FLTD 20]",
+[
+"nominal",
+"petg",
+"pad soft (30A, E 1.142, Ec=E), tray 24"
+],
+"hi"
+],
+[
+"C1d D30b+ | fwd [F14 F11 + rll FLTD 20]",
+[
+"nominal",
+"petg",
+"pad soft (30A, E 1.142, Ec=E), tray 24"
+],
+"nom"
+],
+[
+"C1d D30b+ | fwd [F14 F11 + rll FLTD 20]",
+[
+"nominal",
+"petg",
+"rigid+rot"
+],
+"kd"
+],
+[
+"C1d D30b+ | fwd [F14 F11 + rll FLTD 20]",
+[
+"nominal",
+"petg",
+"rigid+rot"
+],
+"nom"
+]
+]

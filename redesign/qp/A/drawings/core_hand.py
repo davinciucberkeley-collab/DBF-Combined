@@ -709,9 +709,9 @@ STATIONS = [(0.3, 'centre: bridge slot, saddle slot, pack tray slot'), (19.0, 'r
 
 def sheet_sections(fig, tris, rows, stations, first):
     fig.text(0.6 / W_IN, 10.55 / H_IN, 'Sections, full size (1:1)%s: PRINT AT 100 %%' % ('' if first else ', continued'), fontsize=14, weight='bold', va='top', color=INK)
-    fig.text(0.6 / W_IN, 10.2 / H_IN, 'Cuts through the finished core (CAD shop mesh) at the y shown, as seen from the LEFT wing tip (leading edge on the left, top skin up). '
-             'Foam is shaded; white inside the outline is cut away. Blue dashed: split face. Cut a section out and hold it against the core to check depth and shape.',
-             fontsize=7.6, va='top', color=MUTED)
+    fig.text(0.6 / W_IN, 10.2 / H_IN, chr(10).join(textwrap.wrap('Cuts through the finished core (CAD shop mesh) at the y shown, as seen from the LEFT wing tip (leading edge on the left, top skin up). '
+             'Foam is shaded; white inside the outline is cut away. Blue dashed: split face. Cut a section out and hold it against the core to check depth and shape.', 190)),
+             fontsize=7.6, va='top', color=MUTED)          # X5: wrapped so the caption stays inside the sheet frame
     slots = [(0.55, 8.62 - k * 1.38) for k in range(6)] + [(8.85, 8.62 - k * 1.38) for k in range(5)]
     for (x_in, y_in), (yc, lab) in zip(slots, stations):
         ax = mm_axes(fig, x_in, y_in, 200, 32, (-8, 192), (-16, 16))
