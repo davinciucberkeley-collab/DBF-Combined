@@ -3535,3 +3535,11 @@ Verbatim (Dillon):
 > Now the limits page does not load and it flashes on the decisions and other menus
 
 Reading: after the last change the Limits page stays empty in his browser, and opening the decision story and other tool pages shows a flash. Do not push. Find why Limits can stay empty and make that impossible; remove the flash on the copied sections and the other tool pages.
+
+## AM-345 — 2026-12-17 — Fix the empty moment on the home page
+
+Verbatim (Dillon):
+
+> Yes, fix home
+
+Reading: answer to "Should I remove the last empty moment on the home page too". Remove the brief empty page shown on arrival at the hangar home page. Do not push.
