@@ -3599,3 +3599,11 @@ Verbatim (Dillon):
 > Yes, push it
 
 Reading: answer to "Push the closing-slide change to the hangar branch". Push the local commit on std/dillon-ui (hangar pull request 23). Not main. The line drawing stays.
+
+## AM-353 — 2026-12-17 — First slide heading: ideas
+
+Verbatim (Dillon), with a screenshot of the reel's first slide (heading "We are building a VTOL aircraft that AI agents designed"):
+
+> I want to change the header text on the first slide, what ideas do you have, it sounds too generated and generic right now
+
+Reading: propose replacement headings for the reel's first slide; change nothing until he picks one.
