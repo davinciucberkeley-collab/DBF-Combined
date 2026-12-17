@@ -3495,3 +3495,11 @@ Verbatim (Dillon):
 > give me the new link
 
 Reading: the address where the hangar with today's changes can be opened.
+
+## AM-340 — 2026-12-16 — White flash when changing pages
+
+Verbatim (Dillon):
+
+> It still exists, with the white flash when I change pages
+
+Reading: moving between hangar pages still shows a white flash; the earlier fix (placeholder words hidden) did not cover it. Find the cause and remove the flash on every hangar page.
