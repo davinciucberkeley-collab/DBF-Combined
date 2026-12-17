@@ -3559,3 +3559,11 @@ Verbatim (Dillon):
 > The flashes are gone, but there is a slight lag now when you switch tabs to the subsections
 
 Reading: the flash fixes work, but opening a sub-page (limits, films, pictures, simulations, proof chain, decision story) now feels slower. Measure the time from click to the new page, find what the fixes added, and remove the added delay without bringing the flash back. Do not push without his go.
+
+## AM-348 — 2026-12-17 — Push the lag fix to the hangar
+
+Verbatim (Dillon):
+
+> Yes, push it
+
+Reading: answer to "Does switching to the subsections feel quick enough now". Push the local commits on std/dillon-ui (hangar pull request 23). Not main.
