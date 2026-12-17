@@ -3543,3 +3543,11 @@ Verbatim (Dillon):
 > Yes, fix home
 
 Reading: answer to "Should I remove the last empty moment on the home page too". Remove the brief empty page shown on arrival at the hangar home page. Do not push.
+
+## AM-346 — 2026-12-17 — Push the flash fixes to the hangar
+
+Verbatim (Dillon):
+
+> Yes, push it
+
+Reading: answer to "Are the flashes gone on your screen now". Push the local commits on std/dillon-ui (hangar pull request 23). Not main.
