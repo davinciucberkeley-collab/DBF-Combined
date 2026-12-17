@@ -3407,3 +3407,11 @@ Verbatim (Dillon), sent while the fade was being checked, with a screenshot of t
 > The wording on this slide is a bit off, give me some ideas of how you would fix it and then I'll approve one
 
 Reading: propose wording options for the closing slide; change nothing on it until he approves one.
+
+## AM-329 — 2026-12-16 — Simulations, proof chain and decision story inside the hangar
+
+Verbatim (Dillon), sent while the fade records were being written:
+
+> Also, put the simulations, proof chain, and decision story in the actually hangar, not just links to the explorer, keep the tools with the links to concept a and open CAE but those should the only items that directly link to the outside sources, everything else should be formatted the same throughout
+
+Reading: the hangar gets its own pages for simulations, proof chain and decision story, built in the hangar's page format with the Explorer's data, instead of framing the Explorer. Only the two "Tools" entries (Concept A design record / Explorer, and OpenCAE Studio) keep linking outside. Every other tool page uses one format.
