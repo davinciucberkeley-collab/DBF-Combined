@@ -3391,3 +3391,19 @@ Verbatim (Dillon):
 > Give me a link to the new hangar
 
 Reading: the address where the restyled hangar can be opened now.
+
+## AM-327 — 2026-12-16 — Fade between components on the reel's inside slide
+
+Verbatim (Dillon), with a screenshot of the reel's "The wires run inside the tubes and the linkages sit inside the wing" slide (see-through airframe, Avionics chip selected, avionics lit):
+
+> In this on the reel, instead of being a hard switch between components, add a fade
+
+Reading: when a different chip is chosen on that slide, the lit parts fade out and the newly chosen ones fade in, instead of switching at once.
+
+## AM-328 — 2026-12-16 — Closing slide wording: ideas first
+
+Verbatim (Dillon), sent while the fade was being checked, with a screenshot of the reel's closing slide ("Claude did the design. We build it and fly it by the end of April 2027" / "Tristan made DBF Hangar and Vaibhav made OpenCAE. James refined the agent standard and made the weekly updates page. Dillon ran Concept A." / "DBF VTOL team"):
+
+> The wording on this slide is a bit off, give me some ideas of how you would fix it and then I'll approve one
+
+Reading: propose wording options for the closing slide; change nothing on it until he approves one.
