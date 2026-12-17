@@ -3455,3 +3455,11 @@ Verbatim (Dillon):
 > do agent designed, student built... and then something
 
 Reading: the closing heading starts "Agent designed, student built" and needs a third part; offer endings for him to pick. Change nothing until he picks.
+
+## AM-335 — 2026-12-16 — Closing slide: ending 1
+
+Verbatim (Dillon):
+
+> Yes, go with 1
+
+Reading: the closing heading becomes "Agent designed, student built, flying by April 2027", with the one-sentence credits line shown under the options ("built", "built", "wrote", "led"). Local on the hangar branch; a push needs his go.
