@@ -3737,3 +3737,11 @@ Verbatim (Dillon):
 > I like the slider but make it say exploded instead of taken apart
 
 Reading: build option A (slider) of T-253 / T-254 into the hangar home page; its right-hand label reads "Exploded". Local commits; no push without his go.
+
+## AM-370 — 2026-12-17 — Push the hangar branch
+
+Verbatim (Dillon):
+
+> Yes, push it
+
+Reading: push hangar branch std/dillon-ui (design E, sub-pages, larger aircraft, exploded-view slider) to origin so pull request 23 shows it. This push only.
