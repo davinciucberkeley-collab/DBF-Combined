@@ -3631,3 +3631,11 @@ Verbatim (Dillon):
 > Yes, go with 2
 
 Reading: the reel's first slide heading becomes "Can an AI design an aircraft that actually flies?", with the bottom line shortened as proposed ("Concept A is a quad tailsitter with a 0.95 m wing. Claude designed it and the four of us build it."). Do not push without his go.
+
+## AM-357 — 2026-12-17 — Push the first-slide change
+
+Verbatim (Dillon):
+
+> Yes, push it
+
+Reading: answer to "Push the first-slide change to the hangar branch". Push the local commit on std/dillon-ui (hangar pull request 23). Not main.
