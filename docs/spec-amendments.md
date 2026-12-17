@@ -3841,3 +3841,11 @@ Verbatim (Dillon), sent while AM-381 was in work, with a picture of the home pag
 > Also, the plus in the top left I don't like, it is misleading
 
 Reading: the small plus in the corner reads as a button. Remove the corner marks (all four are the same mark, so all four go) from the home page and the sub-pages. Local; no push without his go.
+
+## AM-383 — 2026-12-17 — Push the smoother return and the corner-mark removal
+
+Verbatim (Dillon):
+
+> Yes, push it
+
+Reading: push hangar branch std/dillon-ui (eased return of the home model, corner plus marks removed) to origin for pull request 23. This push only.
