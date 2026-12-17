@@ -3439,3 +3439,11 @@ Verbatim (Dillon):
 > Show me the options
 
 Reading: list the closing-slide wording options again; change nothing until he picks one.
+
+## AM-333 — 2026-12-16 — Redo the closing-slide options
+
+Verbatim (Dillon):
+
+> Redo it more, it still doesn't flow right
+
+Reading: the four options are not accepted; write new closing-slide wording that reads more smoothly, as options; change nothing until he picks one.
