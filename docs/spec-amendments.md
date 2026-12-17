@@ -3785,3 +3785,11 @@ Verbatim (Dillon), sent while AM-374 was in work, with a picture of the hangar P
 > For the proof chain section, is there a way that I can actually view the chains and the map like I could in the explorer?
 
 Reading: in the hangar copy of the proof chain he cannot reach the chain views and the map that the Explorer has. Find out why and make them reachable there. Local; no push without his go.
+
+## AM-376 — 2026-12-17 — Push the exploded-view and proof chain changes
+
+Verbatim (Dillon):
+
+> Yes, push it
+
+Reading: push hangar branch std/dillon-ui (exploded view keeps its scale; proof chain bar below the hangar bar) to origin for pull request 23. This push only.
