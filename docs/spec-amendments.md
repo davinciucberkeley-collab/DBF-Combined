@@ -3825,3 +3825,11 @@ Verbatim (Dillon):
 > Yes, push it
 
 Reading: push hangar branch std/dillon-ui (wider exploded view, OpenCAE page and menu bar, idle return of the home model) to origin for pull request 23. This push only.
+
+## AM-381 — 2026-12-17 — Smoother return of the home model
+
+Verbatim (Dillon):
+
+> Make the returning animation smoother
+
+Reading: the return to the starting view after 5 s idle (AM-379) starts and stops too abruptly. Ease it in and out, and let the slow turn pick up gently. Local; no push without his go.
