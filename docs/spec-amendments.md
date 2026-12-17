@@ -3655,3 +3655,11 @@ Verbatim (Dillon):
 > Try a few more iterations, I want it to still look professional, I like 3-5 the best, I want to keep the darker theme, maybe try black and white with a like magenta or another vibrant color in smaller amounts to pop a bit. Give me 5 mockups of ideas like that. You have access to the awesome design skill right?
 
 Reading: five new home-page mockups built on directions 3 (drawing sheet), 4 (flight deck) and 5 (front page): dark theme, black and white, one vibrant accent (magenta or similar) used sparingly, professional. Also answer whether a skill called "awesome design" is available. Mockups only, untracked, not pushed.
+
+## AM-360 — 2026-12-17 — Develop direction D
+
+Verbatim (Dillon):
+
+> I like D the best, try to make it look more creative and like an actual professional graphic designer made it though
+
+Reading: D (dark, headline with the reel's question, figures strip, magenta accent) is the chosen direction. Rework it so it reads as designed rather than templated; show mockups before building. Mockups only, untracked, not pushed.
