@@ -3423,3 +3423,11 @@ Verbatim (Dillon):
 > Copy them in
 
 Reading: answer to "How should the three sections go into the hangar: copy them in, or rebuild from data?". Simulations, proof chain and decision story are copied into the hangar (about 16 MB) and shown under the hangar's header and look, served from the hangar; a script re-copies them when the design changes.
+
+## AM-331 — 2026-12-16 — Push the copied sections and the reel fade
+
+Verbatim (Dillon):
+
+> Yes, push it
+
+Reading: answer to "Should I push the copied sections and the reel fade to pull request 23". His go to push hangar commits e461ca0, e3d87f5, bfb8f3c and 0666971 on `std/dillon-ui`.
