@@ -3793,3 +3793,11 @@ Verbatim (Dillon):
 > Yes, push it
 
 Reading: push hangar branch std/dillon-ui (exploded view keeps its scale; proof chain bar below the hangar bar) to origin for pull request 23. This push only.
+
+## AM-377 — 2026-12-17 — Exploded view: nearly double the spread
+
+Verbatim (Dillon):
+
+> Have the explode go nearly double in size
+
+Reading: at full travel the parts should move nearly twice as far apart as now (spread factor 0.42 to about 0.8). The aircraft scale stays as set in AM-374 (camera back-off unchanged). Local; no push without his go.
