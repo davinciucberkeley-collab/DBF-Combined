@@ -3865,3 +3865,11 @@ Verbatim (Dillon):
 > Make a way to view them through a link so that I can send them to the team and have them visible without changing main
 
 Reading: go-ahead for the preview site offered under AM-384: a separate public repository under the team account holding a built copy of hangar branch std/dillon-ui, published with GitHub Pages, so the updated hangar and the reel open from a link. Hangar main is not touched. This is a copy for viewing only; the pull request stays the way the work reaches main.
+
+## AM-386 — 2026-12-17 — Fix the old numbers in the 3-D viewer; add the missing file
+
+Verbatim (Dillon):
+
+> Can you fix the 3d viewer showing the old numbers and add the missing file?
+
+Reading: (1) the hangar's own data for concept-a-reborn (mass 1,714 g, status rejected, 88 claims, $1,408) should match the current design (D-286: 1.9788 kg, 114 claims, $1,982.94); settle each number against its source, never tune a check to pass. (2) The missing data file (viewer/xp/data/concepts.js) is to be in the branch and the preview. Pushing to the hangar still needs his go.
