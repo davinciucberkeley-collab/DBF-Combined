@@ -3897,3 +3897,11 @@ Verbatim (Dillon):
 > Don't update DBF combined readme with anything specific for the hangar. Make the hangar's default be dark mode
 
 Reading: (1) take the preview links back out of the DBF-Combined README (AM-388 reversed); standing rule: nothing hangar-specific goes in that README. (2) The hangar opens in the dark theme unless the visitor has chosen light with the switch; it no longer follows the system setting. Local; no hangar push without his go.
+
+## AM-390 — 2026-12-17 — Push the dark default and update the preview
+
+Verbatim (Dillon):
+
+> Yes, push both
+
+Reading: push hangar branch std/dillon-ui (dark by default) to origin for pull request 23, and rebuild and push the preview site copy. These two pushes only.
