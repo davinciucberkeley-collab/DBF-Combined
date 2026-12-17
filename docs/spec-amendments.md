@@ -3479,3 +3479,11 @@ Verbatim (Dillon), with a screenshot of localhost:8770/home.html showing only "H
 > When I go back from a page, this page shows for a brief second before going back to the page I wanted to go to, giving the user a brief flash which I want to fix
 
 Reading: the home page shows its unfilled placeholder (title "Hangar", chip "Design", empty row) for a moment before the design loads; that flash should not be seen.
+
+## AM-338 — 2026-12-16 — Push the home page flash fix
+
+Verbatim (Dillon):
+
+> Yes, push it
+
+Reading: answer to "Should I push the home page flash fix to pull request 23". His go to push hangar commits d905bc3 and 1146db1 on `std/dillon-ui`.
