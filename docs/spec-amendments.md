@@ -3503,3 +3503,11 @@ Verbatim (Dillon):
 > It still exists, with the white flash when I change pages
 
 Reading: moving between hangar pages still shows a white flash; the earlier fix (placeholder words hidden) did not cover it. Find the cause and remove the flash on every hangar page.
+
+## AM-341 — 2026-12-16 — Push the page-change flash fix
+
+Verbatim (Dillon):
+
+> Yes, push it
+
+Reading: answer to "Should I push the page-change flash fix to pull request 23". His go to push hangar commits a7ff42a and 70973ec on `std/dillon-ui`.
