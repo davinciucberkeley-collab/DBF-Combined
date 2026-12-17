@@ -3383,3 +3383,11 @@ Verbatim (Dillon):
 > Yes, push it
 
 Reading: answer to "Should I push the film card fix to pull request 23". His go to push hangar commit 76d4d9c on `std/dillon-ui`.
+
+## AM-326 — 2026-12-16 — Link to the new hangar
+
+Verbatim (Dillon):
+
+> Give me a link to the new hangar
+
+Reading: the address where the restyled hangar can be opened now.
