@@ -3873,3 +3873,11 @@ Verbatim (Dillon):
 > Can you fix the 3d viewer showing the old numbers and add the missing file?
 
 Reading: (1) the hangar's own data for concept-a-reborn (mass 1,714 g, status rejected, 88 claims, $1,408) should match the current design (D-286: 1.9788 kg, 114 claims, $1,982.94); settle each number against its source, never tune a check to pass. (2) The missing data file (viewer/xp/data/concepts.js) is to be in the branch and the preview. Pushing to the hangar still needs his go.
+
+## AM-387 — 2026-12-17 — Push the five fixes
+
+Verbatim (Dillon):
+
+> Yes, push it
+
+Reading: push hangar branch std/dillon-ui (missing data files, picker test, relabelled figures) to origin for pull request 23. This push only.
