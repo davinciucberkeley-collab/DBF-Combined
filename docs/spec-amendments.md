@@ -3591,3 +3591,11 @@ Verbatim (Dillon):
 > In the subtext I mean, instead of what you have now
 
 Reading: clarifies AM-350. The line under the heading (where the credits sentence is) reads "Design Build Fly"; the credits sentence and the "DBF VTOL team" line go.
+
+## AM-352 — 2026-12-17 — Push the closing-slide change
+
+Verbatim (Dillon):
+
+> Yes, push it
+
+Reading: answer to "Push the closing-slide change to the hangar branch". Push the local commit on std/dillon-ui (hangar pull request 23). Not main. The line drawing stays.
