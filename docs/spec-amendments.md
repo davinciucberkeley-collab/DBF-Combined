@@ -3431,3 +3431,11 @@ Verbatim (Dillon):
 > Yes, push it
 
 Reading: answer to "Should I push the copied sections and the reel fade to pull request 23". His go to push hangar commits e461ca0, e3d87f5, bfb8f3c and 0666971 on `std/dillon-ui`.
+
+## AM-332 — 2026-12-16 — Show the closing-slide options
+
+Verbatim (Dillon):
+
+> Show me the options
+
+Reading: list the closing-slide wording options again; change nothing until he picks one.
