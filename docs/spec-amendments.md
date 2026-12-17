@@ -3801,3 +3801,19 @@ Verbatim (Dillon):
 > Have the explode go nearly double in size
 
 Reading: at full travel the parts should move nearly twice as far apart as now (spread factor 0.42 to about 0.8). The aircraft scale stays as set in AM-374 (camera back-off unchanged). Local; no push without his go.
+
+## AM-378 — 2026-12-17 — A place for OpenCAE in the hangar
+
+Verbatim (Dillon), sent with AM-377 still unpushed:
+
+> Also, add a place for open CAE to go once it is added
+
+Reading: OpenCAE Studio is today only a link out of the hangar. Add its own place inside the hangar now (a menu entry and a page in the hangar look) that says plainly it is not added yet, so the tool has somewhere to go when it is. No analysis results are shown or invented. Local; no push without his go.
+
+## AM-379 — 2026-12-17 — Home model: return and turn again after 5 s idle
+
+Verbatim (Dillon), sent while AM-378 was in work:
+
+> Also, how it initially rotates, if the model it is left idle for say 5 seconds, have it slowly return to its original position and begin the rotation again
+
+Reading: on the home page the aircraft turns by itself until someone drags it, then stays where it was left. Change: once it has been left alone for 5 seconds, ease the view back to the starting angle and start the slow turn again. Local; no push without his go.
