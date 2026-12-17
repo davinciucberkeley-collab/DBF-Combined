@@ -3889,3 +3889,11 @@ Verbatim (Dillon):
 > Make the links available in the readme
 
 Reading: add the two preview links (hangar, team reel) to the DBF-Combined README, the project's front door. The preview repository's own README already carries them. The hangar repository's root README is Tristan's and is left alone. Local; Dillon pushes DBF-Combined.
+
+## AM-389 — 2026-12-17 — No hangar links in the DBF-Combined README; hangar defaults to dark
+
+Verbatim (Dillon):
+
+> Don't update DBF combined readme with anything specific for the hangar. Make the hangar's default be dark mode
+
+Reading: (1) take the preview links back out of the DBF-Combined README (AM-388 reversed); standing rule: nothing hangar-specific goes in that README. (2) The hangar opens in the dark theme unless the visitor has chosen light with the switch; it no longer follows the system setting. Local; no hangar push without his go.

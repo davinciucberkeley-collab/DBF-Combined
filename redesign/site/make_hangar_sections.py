@@ -21,7 +21,7 @@ FILES = ['site.css', 'app.css', 'explorer.css', 'hangar-skin.css', 'site.js', 'v
 TREES = ['proofs/data', 'proofs/vendor', 'assets/sims3d']
 
 HEAD = '''<script>(function(){var d=document.documentElement,t=null;d.classList.add('skin-hangar','in-hangar');try{t=localStorage.getItem('plane-theme');}catch(e){}
-if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.setAttribute('data-theme',t);
+if(t!=='light')t='dark';d.setAttribute('data-theme',t);
 var v=(location.hash||'').slice(1).split(/[\\/?&]/)[0];if(!v){location.replace('#sims');v='sims';}
 if(v==='sims'||v==='decision'||v==='proof')d.setAttribute('data-v',v);
 try{var r=document.createElement('script');r.type='speculationrules';r.textContent=JSON.stringify({prerender:[{where:{and:[{href_matches:'/*'},{not:{href_matches:'*/reel/*'}}]},eagerness:'moderate'}]});document.head.appendChild(r);}catch(e){}

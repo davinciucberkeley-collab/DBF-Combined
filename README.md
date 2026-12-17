@@ -9,12 +9,6 @@
   &middot; <a href="https://davinciucberkeley-collab.github.io/DBF-Combined/redesign/site/#structures">Hub stress map (earlier printed hub, record)</a>
   &middot; <a href="https://davinciucberkeley-collab.github.io/DBF-Combined/redesign/site/#build">Build guide</a>
 </p>
-<p align="center">
-  <b>New hangar design (preview, 2026-12-17):</b>
-  <a href="https://davinciucberkeley-collab.github.io/dbf-hangar-preview/home.html">Hangar</a>
-  &middot; <a href="https://davinciucberkeley-collab.github.io/dbf-hangar-preview/reel/">Team reel</a><br>
-  A copy of <a href="https://github.com/davinciucberkeley-collab/dbf-hangar/pull/23">dbf-hangar pull request 23</a>, not yet merged; rebuilt by hand, so it can lag the branch.
-</p>
 
 > **Current design (2026-12-09, D-286): concept A, a scaled quad tailsitter, re-sit as O4b (D-182, D-219, D-227, D-240, D-272, D-274).** K09-L, described
 > below, could not be built new within $2,000 (cheapest workable build about $2,577) and is kept as the record. Concept A O4b:
