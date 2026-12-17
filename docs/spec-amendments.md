@@ -3607,3 +3607,11 @@ Verbatim (Dillon), with a screenshot of the reel's first slide (heading "We are 
 > I want to change the header text on the first slide, what ideas do you have, it sounds too generated and generic right now
 
 Reading: propose replacement headings for the reel's first slide; change nothing until he picks one.
+
+## AM-354 — 2026-12-17 — More heading variations like option 3
+
+Verbatim (Dillon):
+
+> Give me some more variations similar to 3
+
+Reading: option 3 was "An aircraft designed without a human engineer". Propose more headings in that direction; change nothing until he picks one.
