@@ -3639,3 +3639,11 @@ Verbatim (Dillon):
 > Yes, push it
 
 Reading: answer to "Push the first-slide change to the hangar branch". Push the local commit on std/dillon-ui (hangar pull request 23). Not main.
+
+## AM-358 — 2026-12-17 — Five design ideas for the hangar
+
+Verbatim (Dillon), with two screenshots of reference landing pages (a finance page with one 3-D object as the hero and a short headline; a fashion page with very large type layered behind and in front of a figure):
+
+> Here are some examples of some high quality websites/landing pages, I also have the awesome design skill, so reference those and try to improve the current hangar design and UI, come back to me with 5 different design ideas for me to choose from
+
+Reading: study the two references and the installed design skill, then propose five distinct design directions for the hangar (home page first) for him to choose from. Mockups only (viewer/mockups/, untracked, not pushed); the live pages change only after he picks.
