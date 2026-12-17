@@ -3647,3 +3647,11 @@ Verbatim (Dillon), with two screenshots of reference landing pages (a finance pa
 > Here are some examples of some high quality websites/landing pages, I also have the awesome design skill, so reference those and try to improve the current hangar design and UI, come back to me with 5 different design ideas for me to choose from
 
 Reading: study the two references and the installed design skill, then propose five distinct design directions for the hangar (home page first) for him to choose from. Mockups only (viewer/mockups/, untracked, not pushed); the live pages change only after he picks.
+
+## AM-359 — 2026-12-17 — Five more mockups: dark, black and white, one vibrant accent
+
+Verbatim (Dillon):
+
+> Try a few more iterations, I want it to still look professional, I like 3-5 the best, I want to keep the darker theme, maybe try black and white with a like magenta or another vibrant color in smaller amounts to pop a bit. Give me 5 mockups of ideas like that. You have access to the awesome design skill right?
+
+Reading: five new home-page mockups built on directions 3 (drawing sheet), 4 (flight deck) and 5 (front page): dark theme, black and white, one vibrant accent (magenta or similar) used sparingly, professional. Also answer whether a skill called "awesome design" is available. Mockups only, untracked, not pushed.
