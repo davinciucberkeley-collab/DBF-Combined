@@ -3623,3 +3623,11 @@ Verbatim (Dillon):
 > It should be a hook, right now you are just sawing random sentences it seems
 
 Reading: the proposed headings were statements, not hooks. Propose headings that make the audience want the next slide (an open question, a stake, a gap); fewer and better; change nothing until he picks one.
+
+## AM-356 — 2026-12-17 — First slide heading: option 2
+
+Verbatim (Dillon):
+
+> Yes, go with 2
+
+Reading: the reel's first slide heading becomes "Can an AI design an aircraft that actually flies?", with the bottom line shortened as proposed ("Concept A is a quad tailsitter with a 0.95 m wing. Claude designed it and the four of us build it."). Do not push without his go.
