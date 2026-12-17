@@ -3615,3 +3615,11 @@ Verbatim (Dillon):
 > Give me some more variations similar to 3
 
 Reading: option 3 was "An aircraft designed without a human engineer". Propose more headings in that direction; change nothing until he picks one.
+
+## AM-355 — 2026-12-17 — The first-slide heading should be a hook
+
+Verbatim (Dillon):
+
+> It should be a hook, right now you are just sawing random sentences it seems
+
+Reading: the proposed headings were statements, not hooks. Propose headings that make the audience want the next slide (an open question, a stake, a gap); fewer and better; change nothing until he picks one.
