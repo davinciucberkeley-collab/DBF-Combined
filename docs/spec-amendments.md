@@ -3745,3 +3745,11 @@ Verbatim (Dillon):
 > Yes, push it
 
 Reading: push hangar branch std/dillon-ui (design E, sub-pages, larger aircraft, exploded-view slider) to origin so pull request 23 shows it. This push only.
+
+## AM-371 — 2026-12-17 — Link to the new hangar
+
+Verbatim (Dillon):
+
+> give me the new link
+
+Reading: a question; answer with the links (local preview, pull request, public page). No work.
