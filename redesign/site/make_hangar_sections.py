@@ -22,7 +22,10 @@ TREES = ['proofs/data', 'proofs/vendor', 'assets/sims3d']
 
 HEAD = '''<script>(function(){var d=document.documentElement,t=null;d.classList.add('skin-hangar','in-hangar');try{t=localStorage.getItem('plane-theme');}catch(e){}
 if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.setAttribute('data-theme',t);
-var v=(location.hash||'').slice(1).split(/[\\/?&]/)[0];if(!v)location.replace('#sims');})();</script>
+var v=(location.hash||'').slice(1).split(/[\\/?&]/)[0];if(!v){location.replace('#sims');v='sims';}
+if(v==='sims'||v==='decision'||v==='proof')d.setAttribute('data-v',v);
+try{var r=document.createElement('script');r.type='speculationrules';r.textContent=JSON.stringify({prerender:[{where:{and:[{href_matches:'/*'},{not:{href_matches:'*/reel/*'}}]},eagerness:'moderate'}]});document.head.appendChild(r);}catch(e){}
+var q=function(e){if(e.viewTransition){e.viewTransition.ready.catch(function(){});e.viewTransition.finished.catch(function(){});}};addEventListener('pagereveal',q);addEventListener('pageswap',q);})();</script>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/manrope/index.css">
 '''
@@ -50,6 +53,7 @@ function here() {
 }
 document.getElementById('xp-theme').onclick = () => { const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'; root.setAttribute('data-theme', next); try { localStorage.setItem('plane-theme', next); } catch { /* ignore */ } };
 document.addEventListener('click', (e) => { const d = document.querySelector('.xp-tools'); if (d.open && !e.target.closest('.xp-tools')) d.open = false; });
+root.removeAttribute('data-v');   // the page program has shown the right section by now
 addEventListener('hashchange', () => setTimeout(here)); here();   // this program is loaded after the page program, which sets its own title
 '''
 XP_CSS = '''/* Hangar header and frame for the copied Explorer sections (written by DBF-Combined redesign/site/make_hangar_sections.py; do not edit here).
@@ -57,6 +61,8 @@ XP_CSS = '''/* Hangar header and frame for the copied Explorer sections (written
 html.in-hangar { --x-wall: #eceef0; --x-chip: #fff; --x-ink: #101418; --x-ink-2: #3c4651; --x-shadow: 0 1px 2px rgba(16,20,24,.06), 0 8px 24px rgba(16,20,24,.08); }
 html.in-hangar[data-theme="dark"] { --x-wall: #0b0d10; --x-chip: #161a20; --x-ink: #eef1f5; --x-ink-2: #b4bcc8; --x-shadow: 0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.35); }
 html.in-hangar { color-scheme: light; background-color: var(--x-wall); } html.in-hangar[data-theme="dark"] { color-scheme: dark; }   /* no white frame while the page loads */
+/* the section asked for is drawn in the first frame (the page program un-hides it a moment later; xp.js then drops data-v) */
+html[data-v="sims"] #sims, html[data-v="decision"] #decision, html[data-v="proof"] #proof { display: block !important; }
 html.in-hangar .app-bar, html.in-hangar .side-nav, html.in-hangar #nav, html.in-hangar .nav-scrim, html.in-hangar [data-pclose], html.in-hangar .phead-back { display: none !important; }
 html.in-hangar .shell { grid-template-columns: minmax(0, 1fr); max-width: 1500px; margin: 0 auto; }
 @media (min-width: 1360px) { html.in-hangar .shell.has-rail { grid-template-columns: minmax(0, 1fr) var(--rail-w); } }
@@ -107,8 +113,12 @@ def main():
     s = s[:b] + '\n<link rel="stylesheet" href="xp.css">' + s[b:]
     a = s.index('<header class="ds-topbar app-bar">'); s = s[:a] + BAR + s[a:]
     a = s.index('<script type="module" src="site.js'); a = s.index('</script>', a) + len('</script>'); s = s[:a] + '\n<script type="module" src="xp.js"></script>' + s[a:]
+    # app.html starts with its title, scripts and stylesheets and has no <head> of its own: here they go into a real <head>, so the
+    # stylesheets hold the first frame back until they are in (left in the body they let a white, unstyled frame through)
+    cut = s.index('<svg width="0"'); top, s = s[:cut], s[cut:]
+    assert '<link rel="stylesheet" href="xp.css">' in top and 'importmap' in top
     doc = ('<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<link rel="icon" href="data:,">\n'
-           '</head>\n<body>\n' + s.lstrip('\n') + '\n</body>\n</html>\n')
+           + top.strip('\n') + '\n</head>\n<body>\n' + s.lstrip('\n') + '\n</body>\n</html>\n')
     # 4. write: the page, then the Explorer's own files and the pictures the kept sections show
     if os.path.isdir(OUT): shutil.rmtree(OUT)
     os.makedirs(OUT)

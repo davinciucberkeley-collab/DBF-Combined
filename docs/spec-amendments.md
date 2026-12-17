@@ -3527,3 +3527,11 @@ Verbatim (Dillon):
 > Still flashes
 
 Reading: answer to "Is the flash gone when you open Limits now". The flash on opening Limits is not fixed; do not push; reproduce it properly before changing anything else.
+
+## AM-344 — 2026-12-16 — Limits does not load; decision and other menus flash
+
+Verbatim (Dillon):
+
+> Now the limits page does not load and it flashes on the decisions and other menus
+
+Reading: after the last change the Limits page stays empty in his browser, and opening the decision story and other tool pages shows a flash. Do not push. Find why Limits can stay empty and make that impossible; remove the flash on the copied sections and the other tool pages.
