@@ -3511,3 +3511,11 @@ Verbatim (Dillon):
 > Yes, push it
 
 Reading: answer to "Should I push the page-change flash fix to pull request 23". His go to push hangar commits a7ff42a and 70973ec on `std/dillon-ui`.
+
+## AM-342 — 2026-12-16 — Flash still shows when choosing Limits
+
+Verbatim (Dillon):
+
+> It no longer shows on the back button, but when i choose the limits tab it does
+
+Reading: going back no longer flashes; opening the Limits page still does. Find what is drawn in between on that route and remove it.
