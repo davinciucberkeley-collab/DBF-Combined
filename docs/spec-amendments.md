@@ -3519,3 +3519,11 @@ Verbatim (Dillon):
 > It no longer shows on the back button, but when i choose the limits tab it does
 
 Reading: going back no longer flashes; opening the Limits page still does. Find what is drawn in between on that route and remove it.
+
+## AM-343 — 2026-12-16 — Still flashes
+
+Verbatim (Dillon):
+
+> Still flashes
+
+Reading: answer to "Is the flash gone when you open Limits now". The flash on opening Limits is not fixed; do not push; reproduce it properly before changing anything else.
