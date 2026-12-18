@@ -3905,3 +3905,11 @@ Verbatim (Dillon):
 > Yes, push both
 
 Reading: push hangar branch std/dillon-ui (dark by default) to origin for pull request 23, and rebuild and push the preview site copy. These two pushes only.
+
+## AM-391 — 2026-12-18 — Pictures tab laid out wrongly
+
+Verbatim (Dillon), with a screenshot of the Pictures page where the large first picture of each group sits out of the grid, overlapping its neighbours:
+
+> Fix the pictures tab so it is formatted correctly
+
+Reading: the first (large) picture of each group must sit in the grid as before design E. Local; no hangar push without his go.
