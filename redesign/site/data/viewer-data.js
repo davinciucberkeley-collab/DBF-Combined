@@ -2,7 +2,7 @@
 window.VIEWER_DATA = {
  "schema": "dbf-viewer/1",
  "dataset": "concept-a",
- "generated": "2026-12-11 05:56 UTC",
+ "generated": "2026-12-21 07:37 UTC",
  "sources": {
   "glb": "redesign/.refresh_work/glb",
   "interfaces": "redesign/.refresh_work/merge/interfaces.json",

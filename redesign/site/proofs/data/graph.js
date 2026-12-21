@@ -2,7 +2,7 @@
 window.PROOF_GRAPH = {
  "schema": "proofs/1",
  "meta": {
-  "generated": "2026-12-11 05:56 UTC",
+  "generated": "2026-12-21 07:32 UTC",
   "dataset": "concept-a",
   "ok": true,
   "errors": [],
@@ -7266,10 +7266,10 @@ window.PROOF_GRAPH = {
     "budget": "P:req.budget_usd"
    },
    "outputs": {
-    "total_usd": 1982.9368375,
-    "total_30_usd": 2056.90742125,
-    "margin_usd": 17.06316250000009,
-    "margin_30_usd": -56.90742124999997,
+    "total_usd": 1983.7085875,
+    "total_30_usd": 2057.67917125,
+    "margin_usd": 16.29141249999998,
+    "margin_30_usd": -57.679171249999854,
     "reserve_usd": 348.4660875,
     "shipping_usd": 76.82000000000001
    },
@@ -7384,7 +7384,7 @@ window.PROOF_GRAPH = {
       "avionics",
       "RMRC",
       1.0,
-      22.83,
+      23.53,
       false
      ],
      [
@@ -7840,14 +7840,14 @@ window.PROOF_GRAPH = {
     "A-U1"
    ],
    "how": "python -I qp/A/bom_a.py (reads BOM-A.csv): $1,999.12, margin +$0.88 (2026-11-22). AM-013: the only budget gate is the total incl. crash reserve <= $2,000.",
-   "value": 1982.9368375,
+   "value": 1983.7085875,
    "defined_in": "redesign/qp/A/proofs/claims.a3_program.json",
    "reasons": [
     "uses P:cost.ship_usd, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: bom_a.py SHIP per distinct ship group, read from bom_a.py (single source, D-230), EST)",
     "uses P:cost.reserve_ship_usd, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: bom_a.py reserve(): 3 shipments at the original EST (definition unchanged, AM-018))"
    ],
    "status": "UNVERIFIED",
-   "margin": 0.008531581250000045,
+   "margin": 0.008145706249999989,
    "importance": 1
   },
   {
@@ -7861,7 +7861,7 @@ window.PROOF_GRAPH = {
     "A-U1"
    ],
    "how": "python -I qp/A/bom_a.py; the board G7 rule (margin >= $100 at +30 %) is information only since AM-013.",
-   "value": -56.90742124999997,
+   "value": -57.679171249999854,
    "defined_in": "redesign/qp/A/proofs/claims.a3_program.json",
    "reasons": [
     "uses P:cost.ship_usd, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: bom_a.py SHIP per distinct ship group, read from bom_a.py (single source, D-230), EST)",
@@ -7881,7 +7881,7 @@ window.PROOF_GRAPH = {
     "A-U1"
    ],
    "how": "python -I qp/A/bom_a.py; information only since AM-013; Makers Pass outside the budget (user, memory).",
-   "value": 2056.90742125,
+   "value": 2057.67917125,
    "defined_in": "redesign/qp/A/proofs/claims.a3_program.json",
    "reasons": [
     "uses P:cost.ship_usd, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: bom_a.py SHIP per distinct ship group, read from bom_a.py (single source, D-230), EST)",
@@ -11381,7 +11381,7 @@ window.PROOF_GRAPH = {
      "avionics",
      "RMRC",
      1.0,
-     22.83,
+     23.53,
      false
     ],
     [

@@ -3999,3 +3999,19 @@ Verbatim (Dillon), two messages:
 > Lay out the cruise-time margin options
 
 Reading: bring .claude/work-queue.json to the current state (done list last 3 days); then set out the options for the cruise-time margin with their effect and cost, for Dillon to choose. No design change is asked.
+
+## AM-402 — 2026-12-21 — Look up real 3.0 to 3.3 Ah packs
+
+Verbatim (Dillon):
+
+> Look up real 3.0 to 3.3 Ah packs
+
+Reading: find real 4S LiPo packs of 3.0 to 3.3 Ah from vendor pages (price, mass, size, discharge rating, connector, stock), check each against the pack bay, the current demand, the budget margin and the stall and cruise claims. Options with evidence; no BOM change and no purchase.
+
+## AM-403 — 2026-12-21 — Work while Dillon is away
+
+Verbatim (Dillon):
+
+> I need to step away for a while, is there anything else you can do while I am away?
+
+Reading: carry on with queue items that need no decision from him (standing rules AM-028, proceed with recommendations): the repository reel copy brought to the hangar wording and the slide 10 margin, the receiver price carried into the BOM, a read of Tristan's new hangar commits against the chosen design, the December close-out report, the pack lookup already running. Nothing pushed, no simulation round, no purchase, no pack choice, no film render, no hangar push.

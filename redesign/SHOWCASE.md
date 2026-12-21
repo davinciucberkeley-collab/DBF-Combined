@@ -14,7 +14,7 @@ design, K09-L, follows below as the record (its README, STATUS and HANDOFF descr
 |---|---|---|
 | Wing, motors, pack | 0.95 m S5010 flying wing (D-278), two fins; 4 x SunnySky X2216 V3 880KV (D-227) with APC 9x4.5 MR / MRP props on 10 x 8 mm carbon arms through a machined 6061 hub (D-220); 4S 2,800 mAh | [qp/README.md](qp/README.md) |
 | Take-off mass, predicted | 1.979 kg `EST` (1.9788 kg, CL-A-MASS-PRED, D-286; mass is not a gate, D-273); CAD basic 1,714.24 g (no growth); flying CG 27.53 mm aft of LE (CL-A-CG-TRIM-AFT) | [qp/A/proofs/out/CHAIN.md](qp/A/proofs/out/CHAIN.md), [qp/A/params-A.json](qp/A/params-A.json) |
-| Cost | $1,982.94 of $2,000, margin $17.06; G7 (+30 % margin >= $100 AND total <= $1,800): FAIL (total 1,982.94, +30 % margin -56.91) (`bom_a.py`) | [qp/A/BOM-A.csv](qp/A/BOM-A.csv), [bom_a.py](qp/A/bom_a.py) |
+| Cost | $1,983.71 of $2,000, margin $16.29; G7 (+30 % margin >= $100 AND total <= $1,800): FAIL (total 1,983.71, +30 % margin -57.68) (`bom_a.py`) | [qp/A/BOM-A.csv](qp/A/BOM-A.csv), [bom_a.py](qp/A/bom_a.py) |
 | 3-D gates | assembly 77 steps, 137 of 137 parts placed, 0 blocked; exposed wire 0.608 strand-m (collision figures: not re-read here, see the reports) | [qp/A/cad/out/ASSEMBLY.md](qp/A/cad/out/ASSEMBLY.md), [review/QP-5/HARNESS-ENCLOSED.md](review/QP-5/HARNESS-ENCLOSED.md) |
 | Build | 57.2 h hands-on `EST` (cures and print time not counted), written guide for the team (BUILD-GUIDE-A.md, last section) | [qp/A/BUILD-GUIDE-A.md](qp/A/BUILD-GUIDE-A.md) |
 

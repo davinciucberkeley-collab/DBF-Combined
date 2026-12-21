@@ -1,6 +1,6 @@
 # Bibliography: external sources used for concept A
 
-Generated 2026-12-21 from commit `a80570e3` by `python -I tools/make_bibliography.py`. Do not edit by hand; regenerate.
+Generated 2026-12-21 from commit `46495f8b` by `python -I tools/make_bibliography.py`. Do not edit by hand; regenerate.
 
 **349 sources** in two views (by kind, by subsystem). 15 entries whose page could not be used are listed last. Titles and status come from the reviewed table `docs/audits/explorer-text-2026-12-02/bib_titles.json`.
 
@@ -321,7 +321,7 @@ Generated 2026-12-21 from commit `a80570e3` by `python -I tools/make_bibliograph
 | [RMRC: Linkage: DuBro Kwik-Link on 12 in 2-56 rod](https://readymaderc.com/products/details/dubro-kwik-link-on-12-2-56-rod-1-pkg-) | unreviewed: BOM-A line M02 item name, page not opened | `docs/audits/2026-12-02-pushrod-scout.md`, `redesign/site/app.html` |
 | [RMRC: Mercury thin CA M5T 1 oz + gap-filling CA M1100G 1 oz](https://readymaderc.com/collections/airplanes/build-and-repair-parts/glue-and-epoxy) | unreviewed: BOM-A line R07 item name, page not opened | `redesign/site/app.html` |
 | [RMRC: Radiomaster Pocket ELRS TX](https://readymaderc.com/products/details/85660-radiomaster-pocket-radio-controller-expresslrs-elrs-2-4ghz-charcoal-mode-2) | unreviewed: BOM-A line V01 item name, page not opened | `redesign/site/app.html` |
-| [RMRC: Radiomaster RP3 V2 ELRS RX](https://readymaderc.com/products/details/85670-radiomaster-rp3-expresslrs-2-4ghz-nano-receiver-v2) | unreviewed: BOM-A line V02 item name, page not opened | `docs/audits/2026-11-19-T022-decisions.md`, `redesign/site/app.html` |
+| [RMRC: Radiomaster RP3 V2 ELRS RX](https://readymaderc.com/products/details/85670-radiomaster-rp3-expresslrs-2-4ghz-nano-receiver-v2) | unreviewed: BOM-A line V02 item name, page not opened | `docs/audits/2026-11-19-T022-decisions.md`, `redesign/params/CHANGE-LOG.md`, `redesign/site/app.html` |
 | [RMRC: RMRC carbon tube 12x10 mm 1 m](https://readymaderc.com/products/details/carbon-fiber-tube-12mm-x-10mm-1m-long) | unreviewed: BOM-A line R08 item name, page not opened | `redesign/site/app.html` |
 | [RMRC: RMRC carbon tube 14x12 mm 1 m](https://readymaderc.com/products/details/carbon-fiber-tube-14mm-x-12mm-1m-long) | unreviewed: BOM-A line R09 item name, page not opened | `redesign/site/app.html` |
 | [RMRC: RMRC carbon tube 16x14 mm 1 m](https://readymaderc.com/products/details/86475-carbon-fiber-tube-16mm-x-14mm-1m-long) | unreviewed: BOM-A line R02 item name, page not opened | `redesign/qp/A/mechanism/out/T084_report.md`, `redesign/site/app.html` |
@@ -873,7 +873,7 @@ Generated 2026-12-21 from commit `a80570e3` by `python -I tools/make_bibliograph
 | [RMRC: Heat-shrink kit 500 pc](https://readymaderc.com/products/details/premium-silicone-wire-14ga-red-1m) | Suppliers and prices | unreviewed: BOM-A line W05 item name, page not opened | `redesign/site/app.html` |
 | [RMRC: Holybro Kakute H743-Wing FC](https://readymaderc.com/products/details/87185-holybro-kakute-h743-wing-flight-controller) | Suppliers and prices | unreviewed: BOM-A line V03 item name, page not opened | `docs/audits/2026-11-24-fc-scout.md`, `redesign/qp/A/TEST-PLAN-O4B.md`, `redesign/qp/A/mechanism/out/T074_checks12.md`, `redesign/qp/A/mechanism/out/T079_cost_closure.md`, `redesign/site/app.html` |
 | [RMRC: Radiomaster Pocket ELRS TX](https://readymaderc.com/products/details/85660-radiomaster-pocket-radio-controller-expresslrs-elrs-2-4ghz-charcoal-mode-2) | Suppliers and prices | unreviewed: BOM-A line V01 item name, page not opened | `redesign/site/app.html` |
-| [RMRC: Radiomaster RP3 V2 ELRS RX](https://readymaderc.com/products/details/85670-radiomaster-rp3-expresslrs-2-4ghz-nano-receiver-v2) | Suppliers and prices | unreviewed: BOM-A line V02 item name, page not opened | `docs/audits/2026-11-19-T022-decisions.md`, `redesign/site/app.html` |
+| [RMRC: Radiomaster RP3 V2 ELRS RX](https://readymaderc.com/products/details/85670-radiomaster-rp3-expresslrs-2-4ghz-nano-receiver-v2) | Suppliers and prices | unreviewed: BOM-A line V02 item name, page not opened | `docs/audits/2026-11-19-T022-decisions.md`, `redesign/params/CHANGE-LOG.md`, `redesign/site/app.html` |
 | [RMRC: RMRC MS4525 airspeed + pitot](https://readymaderc.com/products/details/rmrc-digital-air-speed-sensor-pixhawk-ii-2) | Suppliers and prices | unreviewed: BOM-A line V05 item name, page not opened | `redesign/site/app.html` |
 | [RMRC: TBS M10Q GPS + QMC5883 compass](https://readymaderc.com/products/details/86501-tbs-m10q-gps-receiver-with-glonass) | Suppliers and prices | unreviewed: BOM-A line V04 item name, page not opened | `redesign/site/app.html` |
 | [RMRC: Wire 12 AWG silicone, 1 m red + 1 m black](https://readymaderc.com/products/details/premium-silicone-wire-12ga-red-1m) | Suppliers and prices | unreviewed: BOM-A line W11 item name, page not opened | `redesign/site/app.html` |

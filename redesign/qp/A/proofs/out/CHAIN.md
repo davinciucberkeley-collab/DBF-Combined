@@ -1683,7 +1683,7 @@ Defined in: qp/A/REQUIREMENTS-A.md#a-p9
 **Total spend and the G7 gate** — Total physical spend <= $2,000 incl. tax, shipping, packs, charger, radio, test gear, tools, crash reserve; gate G7: total <= $1,800 and +30 % margin on the unverified lines >= $100 — **UNVERIFIED**  
 Defined in: qp/A/REQUIREMENTS-A.md#a-u1
 
-- claim **CL-A-COST-TOTAL** BOM total incl. tax, shipping, FAA and crash reserve (by its definition, AM-018) = **1983 USD** (limit <= 2000 USD, margin +1%) — **UNVERIFIED**
+- claim **CL-A-COST-TOTAL** BOM total incl. tax, shipping, FAA and crash reserve (by its definition, AM-018) = **1984 USD** (limit <= 2000 USD, margin +1%) — **UNVERIFIED**
   - ⚠ uses P:cost.ship_usd, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: bom_a.py SHIP per distinct ship group, read from bom_a.py (single source, D-230), EST)
   - ⚠ uses P:cost.reserve_ship_usd, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: bom_a.py reserve(): 3 shipments at the original EST (definition unchanged, AM-018))
   - how to verify: python -I qp/A/bom_a.py (reads BOM-A.csv): $1,999.12, margin +$0.88 (2026-11-22). AM-013: the only budget gate is the total incl. crash reserve <= $2,000.
@@ -1707,12 +1707,12 @@ Defined in: qp/A/REQUIREMENTS-A.md#a-u1
     - `budget` ← param `P:req.budget_usd` = 2000 USD — **CHECKED**
       - source `SRC-A-USER` [Project constraints (root CLAUDE.md)](https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/CLAUDE.md), Hard constraints: $2,000, 2027-04-30, one car trunk, < 25 kg, 3-D physics simulation (user wording; computed as interference + swept insertion checks), checked 2026-11-15 — **CHECKED**
   - `P:req.budget_usd` (see above)
-- claim **CL-A-COST-MARGIN30** Margin to $2,000 if the unverified lines run 30 % over (information only, AM-013) = **-56.91 USD** — **UNVERIFIED**
+- claim **CL-A-COST-MARGIN30** Margin to $2,000 if the unverified lines run 30 % over (information only, AM-013) = **-57.68 USD** — **UNVERIFIED**
   - ⚠ uses P:cost.ship_usd, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: bom_a.py SHIP per distinct ship group, read from bom_a.py (single source, D-230), EST)
   - ⚠ uses P:cost.reserve_ship_usd, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: bom_a.py reserve(): 3 shipments at the original EST (definition unchanged, AM-018))
   - how to verify: python -I qp/A/bom_a.py; the board G7 rule (margin >= $100 at +30 %) is information only since AM-013.
   - `CALC-A-COST` (see above)
-- claim **CL-A-COST-BUDGET** BOM total with the unverified lines +30 % (information only, AM-013) = **2057 USD** — **UNVERIFIED**
+- claim **CL-A-COST-BUDGET** BOM total with the unverified lines +30 % (information only, AM-013) = **2058 USD** — **UNVERIFIED**
   - ⚠ uses P:cost.ship_usd, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: bom_a.py SHIP per distinct ship group, read from bom_a.py (single source, D-230), EST)
   - ⚠ uses P:cost.reserve_ship_usd, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: bom_a.py reserve(): 3 shipments at the original EST (definition unchanged, AM-018))
   - how to verify: python -I qp/A/bom_a.py; information only since AM-013; Makers Pass outside the budget (user, memory).
