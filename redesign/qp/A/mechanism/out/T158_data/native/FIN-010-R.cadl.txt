@@ -1,0 +1,6 @@
+// FIN-010-R rib fairing (XPS), half-round R 13.9 mm (RIBF_R wing.py:897) about the rib axis with a 12.7 mm radius groove (wing.py:1328/1332), x length RIBF_X1-RIB_X0 = 105.75 mm (wing.py:898, 120; XH common.py:35), 25 arc points from th0 = asin(0.5/R) (wing.py:1325-1326), lower (z -).
+// Own origin: rib axis (y = z = 0) at the start face; the sketch is on right_plane (sketch x = world y offset from the rib axis, sketch y = z); forward extrude runs +x (T158 probe). L and R are identical about the own origin.
+sketch s(right_plane) { const p = polygon([[13.8910,-0.5000],[13.7138,-2.2678],[13.3125,-3.9985],[12.6937,-5.6639],[11.8676,-7.2367],[10.8476,-8.6913],[9.6504,-10.0040],[8.2955,-11.1532],[6.8051,-12.1202],[5.2036,-12.8893],[3.5170,-13.4477],[1.7730,-13.7865],[0.0000,-13.9000],[-1.7730,-13.7865],[-3.5170,-13.4477],[-5.2036,-12.8893],[-6.8051,-12.1202],[-8.2955,-11.1532],[-9.6504,-10.0040],[-10.8476,-8.6913],[-11.8676,-7.2367],[-12.6937,-5.6639],[-13.3125,-3.9985],[-13.7138,-2.2678],[-13.8910,-0.5000]]); }
+const body = new Extrude(s, 105.750, { operation: "new", direction: "forward" });
+sketch g(right_plane) { const c = circle(0, 0, 12.70); }
+const cut1 = new Extrude(g, 215.500, { operation: "cut", direction: "symmetric", target: body });

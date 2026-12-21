@@ -1,0 +1,2 @@
+LL points 312 tube-frame s range -47.000..-11.000 | on hole (within 2.45 of s=-18, x=0): 72 | centroid x 0.0000 s -18.0000 | dist 2.3818..2.4000 mm | z -6.000..-4.491
+UR points 312 tube-frame s range 11.000..47.000 | on hole (within 2.45 of s=+18, x=0): 72 | centroid x 0.0000 s 18.0000 | dist 2.3818..2.4000 mm | z 4.491..6.000

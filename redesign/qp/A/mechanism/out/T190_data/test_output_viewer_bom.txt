@@ -1,0 +1,4 @@
+s                                                                        [100%]
+=========================== short test summary info ===========================
+SKIPPED [1] tests\test_viewer_model.py:1050: run: python -m playwright install chromium
+1 skipped, 73 deselected in 1.14s

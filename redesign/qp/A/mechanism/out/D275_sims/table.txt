@@ -1,0 +1,22 @@
+D275_FWDCG_RQ4 {'pitch_use_15': 0.87, 'elevon_max_deg': 20.0, 't_elevon_sat_s': 0.5, 't_to_1.3Vs_s': 10.2, 'alt_peak_abs': 93.4, 'u_max': 0.813}
+D275_FWDCG_T074 {'pitch_use_15': 0.72, 'elevon_max_deg': 10.9, 't_elevon_sat_s': 0, 't_to_1.3Vs_s': 10.2, 'alt_peak_abs': 94.4, 'u_max': 0.813}
+D275_NP44_T074 {'pitch_use_15': 0.46, 'elevon_max_deg': 7.0, 't_elevon_sat_s': 0, 't_to_1.3Vs_s': 10.4, 'alt_peak_abs': 93.9, 'u_max': 0.806}
+D275_RQ4 {'pitch_use_15': 0.77, 'elevon_max_deg': 19.7, 't_elevon_sat_s': 0.1, 't_to_1.3Vs_s': 10.3, 'alt_peak_abs': 93.6, 'u_max': 0.808}
+D275_RQ4b {'pitch_use_15': 0.78, 'elevon_max_deg': 19.6, 't_elevon_sat_s': 0.05, 't_to_1.3Vs_s': 10.4, 'alt_peak_abs': 93.7, 'u_max': 0.808}
+D275_RQ5 {'pitch_use_15': 0.67, 'elevon_max_deg': 15.3, 't_elevon_sat_s': 0, 't_to_1.3Vs_s': 10.4, 'alt_peak_abs': 93.6, 'u_max': 0.808}
+D275_RQ5b {'pitch_use_15': 0.68, 'elevon_max_deg': 15.5, 't_elevon_sat_s': 0, 't_to_1.3Vs_s': 10.5, 'alt_peak_abs': 93.5, 'u_max': 0.808}
+D275_T074 {'pitch_use_15': 0.57, 'elevon_max_deg': 8.6, 't_elevon_sat_s': 0, 't_to_1.3Vs_s': 10.3, 'alt_peak_abs': 93.6, 'u_max': 0.808}
+D275_T074b {'pitch_use_15': 0.57, 'elevon_max_deg': 8.6, 't_elevon_sat_s': 0, 't_to_1.3Vs_s': 10.3, 'alt_peak_abs': 94.5, 'u_max': 0.809}
+D275_T074c {'pitch_use_15': 0.57, 'elevon_max_deg': 8.7, 't_elevon_sat_s': 0, 't_to_1.3Vs_s': 10.3, 'alt_peak_abs': 93.7, 'u_max': 0.808}
+D275_TU09_T074 {'pitch_use_15': 0.78, 'elevon_max_deg': 18.5, 't_elevon_sat_s': 0, 't_to_1.3Vs_s': 10.4, 'alt_peak_abs': 94.2, 'u_max': 0.808}
+D275_TU09_T074rec {'pitch_use_15': 0.85, 'elevon_max_deg': 19.8, 't_elevon_sat_s': 0.1, 't_to_1.3Vs_s': 10.1, 'alt_peak_abs': 92.5, 'u_max': 0.81}
+D275_Z5 {'pitch_use_15': 0.51, 'elevon_max_deg': 7.8, 't_elevon_sat_s': 0, 't_to_1.3Vs_s': 8.8, 'alt_peak_abs': 98.6, 'u_max': 0.853, 'tipped_over': False}
+D275_Z5b {'pitch_use_15': 0.53, 'elevon_max_deg': 8.1, 't_elevon_sat_s': 0, 't_to_1.3Vs_s': 8.7, 'alt_peak_abs': 96.9, 'u_max': 0.853, 'tipped_over': False}
+D275_belly5 {'files': ['result.json'], 'tag': 'D275_belly5', 'armed': True, 'mode_after_arm': 18, 'reached_alt': True, 'mode_hold': 19}
+D275_h60 {'files': ['result.json'], 'tag': 'D275_h60', 'armed': True, 'mode_after_arm': 18, 'reached_alt': True, 'mode_hold': 19}
+D275_h60s2 {'files': ['result.json'], 'tag': 'D275_h60s2', 'armed': True, 'mode_after_arm': 18, 'reached_alt': True, 'mode_hold': 19}
+D275_h60s3 {'files': ['result.json'], 'tag': 'D275_h60s3', 'armed': True, 'mode_after_arm': 18, 'reached_alt': True, 'mode_hold': 19}
+D275_h70 {'files': ['result.json'], 'tag': 'D275_h70', 'armed': True, 'mode_after_arm': 18, 'reached_alt': True, 'mode_hold': 19}
+D275_h70s2 {'files': ['result.json'], 'tag': 'D275_h70s2', 'armed': True, 'mode_after_arm': 18, 'reached_alt': True, 'mode_hold': 19}
+D275_h80 {'files': ['result.json'], 'tag': 'D275_h80', 'armed': True, 'mode_after_arm': 18, 'reached_alt': True, 'mode_hold': 19}
+D275_h90 {'files': ['result.json'], 'tag': 'D275_h90', 'armed': True, 'mode_after_arm': 18, 'reached_alt': True, 'mode_hold': 19}

@@ -258,6 +258,33 @@
    "where": "s3 strong modes in the band under credible pad / tray / hub / cell bounds; FEA-lite beam FE, EST springs bounded"
   },
   {
+   "id": "SRC-A-T133SITL",
+   "type": "source",
+   "title": "T-133 / D-274 SITL re-run with the D-274 A.param (INS_HNTC2 120 / 40 / 30, Q_A_RAT_RLL_FLTD 20): 8 hover-wind, 12 transition / gust / forward-CG and the D-255 A1 roll run",
+   "kind": "file",
+   "url": "redesign/qp/A/mechanism/out/T133_sitl.md",
+   "checked": "2026-11-15",
+   "where": "tables s3 (hover) and s5 (forward flight, roll); runs sitl/runs/T133_*; ArduPlane SITL with the JSON plant (EST model); the build loaded all seven INS_HNTC2_* values (dataflash PARM read-back)"
+  },
+  {
+   "id": "SRC-A-T133",
+   "type": "source",
+   "title": "T-133 / D-274 FC vibration fix: drawn T-arm carrier posts 27 / 107 mm, 4 inclined silicone Shore 30A pads 6.35 mm thick at 35.26 deg, cut and trimmed to 32.5 Hz (2.865 mm square at 1.142 MPa Gent, 3.35 mm at 0.731 MPa BS 903; EST), INS_HNTC2 fixed notch 120 / 40 / 30 dB (firmware Q 2.73) and Q_A_RAT_RLL_FLTD 20 (F14); run p3: Gent variant nine bench-band rows (zeta 0.035 / 0.07 / 0.14 x f x0.9 / 1.0 / 1.1), BS 903 variant three rows, x 72 FE bound cases x both pack stops",
+   "kind": "file",
+   "url": "redesign/qp/A/mechanism/out/T133_screen.md",
+   "checked": "2026-11-15",
+   "where": "Phase 2 specification and review fixes; data T133_data/p3.json, p3_table.txt, mk_p3.py (p2 = history, notch q 3.0); FEA-lite beam FE + linear control + modal forced response, A_FC_SOFT=0 + mount lump; pad modulus and damping EST, TP-10b step 7b is the gate"
+  },
+  {
+   "id": "SRC-A-T115",
+   "type": "source",
+   "title": "T-115 / D-272 vibration as drawn (sub-decision E, superseded for the FC mount by D-274 / SRC-A-T133): arms 10x8 + pack -8 mm + FC on a T-arm carrier on 4 inclined Sorbothane 30 pads, 72 FE bound cases (T115_impl.md E1)",
+   "kind": "file",
+   "url": "redesign/qp/A/mechanism/out/T115_data/fin13_table.txt",
+   "checked": "2026-11-15",
+   "where": "row F13 as drawn [mnt12 zeta0.4 f_trans 39/40/39 Hz f_rot 95/155/95 Hz@s+0.075]: GM min pitch 5.97 / roll 2.68 / yaw 2.37, FC window 4.4 / 4.5, FC sweep 17.7 / 29.6 m/s2 at zeta 1 / 0.5 % (0.5 % margin 1.3 %); mount model t115_mount12.py / t115_inc12.py; FEA-lite beam FE + linear control + modal forced response, EST inputs"
+  },
+  {
    "id": "SRC-A-T084",
    "type": "source",
    "title": "T-084 static tip-over on the drawn pads (fin ends at FIN_H 0.1937, option T3)",
@@ -269,11 +296,11 @@
   {
    "id": "SRC-A-D195FL",
    "type": "source",
-   "title": "Elevon flutter, lead 10.0 g (T-077 p8; flutter_p8.md, else as flutter_d205.md)",
+   "title": "Elevon flutter, 2-ply glass elevon 12.4 g EST, lead 10.0 g, damper fluid 40,000 cSt since D-283 (T-156; stored onsets from qp/A/mechanism/out/T151B_data/t151b_mid_raw.json, the method of T143_data/flutter_d28full_t143.md; before that 35,000 cSt), preload strips removed (D-271 final, T-114; flutter_d28full_t114.md)",
    "kind": "file",
-   "url": "redesign/qp/A/mechanism/out/T077p8_data/flutter_p8.md",
+   "url": "redesign/qp/A/mechanism/out/T114_data/flutter_d28full_t114.md",
    "checked": "2026-11-15",
-   "where": "elevon 6.7 g, lead 12.8 g at 20 mm (D-205), damper c 1.03e-3 hot / nominal / cold / half; p-method K sweep"
+   "where": "elevon 12.4 g EST (glass skin), lead 10.0 g at 20 mm, damper c x2.8 (2.88e-3 N m s/rad at 25 C, EST, wing.DMP_C) hot / nominal / cold / half; p-method K sweep, cf 0.25 and 0.35"
   },
   {
    "id": "SRC-A-D195FW",
@@ -319,6 +346,60 @@
    "url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/sitl/latdir_a.py",
    "checked": "2026-11-15",
    "where": "Cn_beta 0.209 /rad at 18 m/s, CG 23.49 mm (fins 0.233, propellers -0.024); spiral +0.245 /s (time to double 2.8 s), Dutch roll 9.40 rad/s, zeta 0.152; output redesign/qp/A/mechanism/out/T101_data/latdir_a_18.json"
+  },
+  {
+   "id": "SRC-A-D255A1",
+   "type": "source",
+   "title": "D-255 configuration A1 SITL roll / gust run T101TU09_T074 (review-D255.md)",
+   "kind": "file",
+   "url": "redesign/qp/A/mechanism/out/T101_data/sitl_T101TU09_T074/case.fwd.csv",
+   "checked": "2026-11-15",
+   "where": "A1 trim, cruise 18 m/s, RLL2SRV_RMAX 45 / TCONST 0.9, 1.881 kg, CG 23.49 mm: peak roll rate 62.4 deg/s, 60 deg bank change 1.50 s (D-255 definition; 1.81 s command to command); docs/audits/2026-11-24-review-D255.md"
+  },
+  {
+   "id": "SRC-A-D279SIMS",
+   "type": "source",
+   "title": "D-279 sim round (D279_sims/REPORT.md, T-144, AM-120)",
+   "kind": "file",
+   "url": "redesign/qp/A/mechanism/out/D279_sims/REPORT.md",
+   "checked": "2026-11-15",
+   "where": "1.9625 kg, flying CG 27.53 mm (forward stop 22.96 mm), span 0.95 m, S 0.2262, 33 mm foot pad (usable 22 mm): transition, hover wind, roll, latdir, Lua read-back, 80 landing runs (land_d279.txt), T-083 R1 / R2 rib rows re-run (strength_d279_*.json); vibration / gain margin NOT re-run"
+  },
+  {
+   "id": "SRC-A-D280SIMS",
+   "type": "source",
+   "title": "D-280 sim round (T145_report.md, T-145, AM-120)",
+   "kind": "file",
+   "url": "redesign/qp/A/mechanism/out/T145_report.md",
+   "checked": "2026-11-15",
+   "where": "1.9625 kg, flying CG 27.53 mm (forward stop 22.96 mm), span 0.95 m, S 0.2262, NP 45.9 mm EST (D-280): transition, hover wind, roll, latdir, Lua read-back (D280_sims/); landing and rib rows stay on SRC-A-D279SIMS (no NP input)"
+  },
+  {
+   "id": "SRC-A-D277SIMS",
+   "type": "source",
+   "title": "D-277 sim round (D277_sims/REPORT.md, T-142, AM-118)",
+   "kind": "file",
+   "url": "redesign/qp/A/mechanism/out/D277_sims/REPORT.md",
+   "checked": "2026-11-15",
+   "where": "1.949 kg, flying CG 26.92 mm (forward stop 22.32 mm), 33 mm foot pad (usable 22 mm), voltage-scheduled spin cap spin_cap.lua: transition, hover wind, roll, latdir, Lua read-back, 80 landing runs (land_d277.txt), rib envelope (rib_d277.txt), vibration added range 11,400-11,667 rpm (sweep_d277.py)"
+  },
+  {
+   "id": "SRC-A-D275SIMS",
+   "type": "source",
+   "title": "D-275 SITL / hover / landing round (D275_sims/REPORT.md, T-136, AM-115)",
+   "kind": "file",
+   "url": "redesign/qp/A/mechanism/out/D275_sims/REPORT.md",
+   "checked": "2026-11-15",
+   "where": "1.949 kg, flying CG 26.87 mm (forward stop 22.26 mm), current A.param: transition, hover wind, roll, latdir, 80 landing runs (land_d275.txt)"
+  },
+  {
+   "id": "SRC-A-D272SIMS",
+   "type": "source",
+   "title": "D-272 SITL / hover / landing round (D272_sims/REPORT.md, AM-110)",
+   "kind": "file",
+   "url": "redesign/qp/A/mechanism/out/D272_sims/REPORT.md",
+   "checked": "2026-11-15",
+   "where": "1.934 kg, flying CG 27.76 mm (forward stop 23.12 mm): transition, hover wind, latdir, 80 landing runs (land_d272.txt)"
   },
   {
    "id": "SRC-A-AR015",
@@ -396,10 +477,10 @@
   {
    "id": "ASM-A-NP",
    "type": "assumption",
-   "title": "Neutral point 47 mm aft of LE (D-265, cited band 44-51)",
-   "text": "Static margin uses NP 47 mm",
-   "basis": "D-265 (AM-084): VLM wing NP 56.8 mm (AeroSandbox, aero_am084.json) with the propeller normal force of Ribner NACA Rep 819 and Leng et al. AIAA 2019-1331 at the prop plane x -121 mm gives 46-51 mm (AM084_data/SCOUT-PROP-NORMAL-FORCE*.md); 47 mm taken (arms, pods and hub ahead not modelled). Was 38.2 from the uncited a_p = 4 x 0.6 pi R^2 rule. Measured on the aircraft by the trim-elevon gradient (TP-11).",
-   "value": 47.0,
+   "title": "Neutral point 45.9 mm aft of LE (D-280: D-265 method on the drawn 0.95 m planform, band 45.2-49.7, design band from 43.0)",
+   "text": "Static margin uses NP 45.9 mm",
+   "basis": "D-280 (T-145, AM-120): the D-265 method re-run on the DRAWN planform at 0.95 m with strips WNG-015 and WNG-016 (S 0.2262; mechanism/out/T145_data/aero_t145.json, np_d280.txt): VLM wing NP 55.3 mm, CLa 3.621 per rad, band 45.2-49.7 mm (old rectangle 46.3-51.1, the script gives 46.3 where D-265 printed 46.2); point at the same position in the band as 47 was in 46.2-51.1 (0.163) = 45.9 mm; design band lower end = 45.2 minus the same 2.2 mm allowance = 43.0. VLM spanwise resolution 8 / 16: wing NP 55.9 / 55.3 mm (finer than 16 is numerically singular on the tapered model). EST. Previous basis, D-265 (AM-084): VLM wing NP 56.8 mm (AeroSandbox, aero_am084.json) with the propeller normal force of Ribner NACA Rep 819 and Leng et al. AIAA 2019-1331 at the prop plane x -121 mm gives 46-51 mm (AM084_data/SCOUT-PROP-NORMAL-FORCE*.md); 47 mm taken (arms, pods and hub ahead not modelled). Was 38.2 from the uncited a_p = 4 x 0.6 pi R^2 rule. Measured on the aircraft by the trim-elevon gradient (TP-11).",
+   "value": 45.9,
    "unit": "mm",
    "status": "UNVERIFIED"
   },
@@ -431,7 +512,7 @@
    "id": "ASM-A-ROD-GRADE",
    "type": "assumption",
    "title": "The M02 pushrod is music wire (ASTM A228) or as strong",
-   "text": "The 1.2 mm M02 rod has a bending allowable >= the 1172 MPa the Z-bend leg needs at 1.5 x the 51 N stall force",
+   "text": "The 1.83 mm M02 rod (DuBro 2-56, D-269) has a bending allowable >= the stress the Z-bend leg and the beam-column check need at 1.5 x the 56.9 N stall force (CL-A-ROD-LEG-STALL, CL-A-ROD-COLUMN-STALL)",
    "basis": "D-212 rev 3: RMRC publishes 'steel' only; the A228 constants (S_ut = 2211 / d^0.145 MPa, bending 0.78 S_ut, Shigley Tables 10-4 / 10-6) are RECALLED, not re-read. Receipt test: 77 N along the formed rod, 10 s, no permanent set over 0.2 mm, else A228 wire",
    "status": "UNVERIFIED"
   },
@@ -447,7 +528,7 @@
    "id": "ASM-A-TRUNK",
    "type": "assumption",
    "title": "The packed box fits the team's car trunk",
-   "text": "A one-piece packed box 0.90 x 0.50 x 0.39 m fits one standard trunk",
+   "text": "A one-piece packed box 0.95 x 0.50 x 0.39 m (long axis = the span, 0.95 m since D-278; was 0.90) fits one standard trunk",
    "basis": "A-U3: trunk size is `—` (no car measured); the proxy is the configuration-study box limit 1.2 x 0.5 x 0.4 m (C3a)",
    "status": "UNVERIFIED"
   },
@@ -505,22 +586,22 @@
   {
    "id": "A-D2",
    "type": "requirement",
-   "title": "Mission: 3.0 min hover, 3.41 min cruise at 17 m/s",
-   "text": "3.0 min hover mode incl. 40 s go-around, cruise 3.41 min at 17 m/s (requirement 3.5 min), 20 % reserve; cruise to BATT_LOW lasts longer than the mission needs",
+   "title": "Mission: hover phases at the flight settings, cruise 2 laps + go-around at 18 m/s",
+   "text": "D-273 (AM-105): hover phases from A.param (161.7 s incl. 40 s go-around, QLAND descent), cruise settle + 2 laps + 1 go-around + run-in at 18 m/s (<= 3.5 min), 20 % reserve; cruise to BATT_LOW lasts longer than the mission needs",
    "ref": "qp/A/REQUIREMENTS-A.md#a-d2"
   },
   {
    "id": "A-P1",
    "type": "requirement",
-   "title": "Mass gate 1.47 kg and T/W at the gate",
-   "text": "As-built mass <= 1.47 kg; at the gate T/W fresh >= 2.0 and sag >= 1.6 with Q_M_SPIN_MAX 0.90",
+   "title": "Flyable mass: predicted mass within the transition-window mass, T/W at that mass",
+   "text": "D-273 (AM-103): predicted / weighed mass <= CL-A-WINDOW-MASS (largest mass with the +-5 % window, sagged pack, spin cap); T/W fresh >= 2.0 and sag >= 1.6 at the predicted mass with Q_M_SPIN_MAX 0.94. The 1.47 kg gate (D-190) is retired.",
    "ref": "qp/A/REQUIREMENTS-A.md#a-p1"
   },
   {
    "id": "A-D3",
    "type": "requirement",
-   "title": "Design target <= 1.470 kg; structure <= 494 g",
-   "text": "Predicted mass incl. growth and overrun <= 1.470 kg (D-208; D-207 1.467; D-205 1.465; D-195 1.46); structure ceiling 494 g (BOARD QP-4 s1)",
+   "title": "Carryable mass (about 20 kg); structure <= 494 g",
+   "text": "D-273 (AM-103): predicted mass incl. growth and overrun <= the team carry figure about 20 kg (user cap 25 kg); the 1.470 kg target (D-208) is retired; structure ceiling 494 g (BOARD QP-4 s1)",
    "ref": "qp/A/REQUIREMENTS-A.md#a-d3"
   },
   {
@@ -541,7 +622,7 @@
    "id": "A-P4",
    "type": "requirement",
    "title": "CG band, static margin, lateral CG",
-   "text": "CG 19-31.35 mm aft of LE (D-265; was 19-26 / hard aft 28.5 mm, D-195), hard aft 31.75 mm, static margin >= 5 % chord, lateral CG <= 5 mm, pack trim 6 mm forward / 29 mm aft (D-267)",
+   "text": "CG 19-30.35 mm aft of LE (D-280, NP re-based on the drawn planform; was 19-31.35 at D-265, 19-26 / hard aft 28.5 mm at D-195), hard aft 30.75 mm (was 31.75), static margin >= 5 % chord, lateral CG <= 5 mm, pack trim 6 mm forward / 29 mm aft (D-267)",
    "ref": "qp/A/REQUIREMENTS-A.md#a-p4"
   },
   {
@@ -582,8 +663,8 @@
   {
    "id": "A-P10",
    "type": "requirement",
-   "title": "Vibration rule D-185",
-   "text": "(a) strongly coupled modes >= 20 % from every rotor band; (b) forced response FC <= 30 m/s2 over 6,000-10,500 rpm; (c) rate-loop gain margin >= 2 with the cage modes at +-20 %",
+   "title": "Vibration judged on forced response (AM-106, D-272)",
+   "text": "(b) forced response FC <= 30 m/s2 over the operating window and the 6,000-11,415 rpm sweep at zeta 1 / 0.5 %, all 72 FE bound cases; (c) rate-loop gain margin >= 2 with the modes at x0.8 / 1.0 / 1.2; (a) mode placement (strongly coupled modes >= 20 % from the rotor bands, D-185) is information only",
    "ref": "qp/A/REQUIREMENTS-A.md#a-p10"
   },
   {
@@ -686,7 +767,7 @@
     "CL-A-HORN-SHEAROUT-STALL"
    ],
    "state": "planned",
-   "procedure": "(1) horn-rib coupon 36.8 N / 30 s, no crack, no slip, set < 0.5 deg; (2) then 51 N / 5 s, hole elongation <= 0.1 mm, no crack; (3) elevon-section torsion coupon 0.161 N m / 30 s, twist set < 0.5 deg, no debond; (4) bench stall test 51 N / 5 s into the stop (BUILD D5b). >= 3 coupons, lowest governs. A pass replaces the analysis FAIL claims (CL-A-HORN-RIB-FOAM-*, CL-A-ELEVON-TORSION-FOAM, CL-A-HORN-BEARING-STALL) as the basis of A-P13"
+   "procedure": "(1) horn-rib coupon 36.8 N / 30 s, no crack, no slip, set < 0.5 deg; (2) then 56.9 N / 5 s, hole elongation <= 0.1 mm, no crack; (3) elevon-section torsion coupon 0.161 N m / 30 s, twist set < 0.5 deg, no debond; (4) bench stall test 56.9 N / 5 s into the stop (BUILD D5b). >= 3 coupons, lowest governs. A pass replaces the analysis FAIL claims (CL-A-HORN-RIB-FOAM-*, CL-A-ELEVON-TORSION-FOAM, CL-A-HORN-BEARING-STALL) as the basis of A-P13"
   },
   {
    "id": "T-A-FREEPLAY",
@@ -709,12 +790,12 @@
     "CL-A-HORN-BEARING-STALL"
    ],
    "state": "planned",
-   "procedure": "TP-16: 36.8 N / 30 s then 51 N / 5 s along the chord, no crack, no slip, set < 0.5 deg, hole elongation <= 0.1 mm; TP-17: 0.161 N m / 30 s, no debond, twist set < 0.5 deg; lowest of 3 governs"
+   "procedure": "TP-16: 36.8 N / 30 s then 56.9 N / 5 s along the chord, no crack, no slip, set < 0.5 deg, hole elongation <= 0.1 mm; TP-17: 0.161 N m / 30 s, no debond, twist set < 0.5 deg; lowest of 3 governs"
   },
   {
    "id": "T-A-HORN-BENCH-STALL",
    "type": "test",
-   "title": "TP-18 (T-094): bench stall of each built elevon, 51 N / 5 s into the +21 deg stop (BUILD D5b)",
+   "title": "TP-18 (T-094): bench stall of each built elevon, 56.9 N / 5 s into the +21 deg stop (BUILD D5b)",
    "verifies": [
     "CL-A-HORN-RIB-FOAM-STALL",
     "CL-A-HORN-BEARING-STALL"
@@ -738,7 +819,6 @@
    "title": "Weigh-in: foam block, printed parts, epoxy joint, lead strip, one servo, then the aircraft",
    "verifies": [
     "CL-A-MASS-PRED",
-    "CL-A-CUTS-REQUIRED",
     "CL-A-STRUCT-MASS",
     "CL-A-MASS-GATE-ROOM"
    ],
@@ -756,7 +836,7 @@
     "CL-A-CG-LATERAL"
    ],
    "state": "planned",
-   "procedure": "Measure CG and NP on the built aircraft; trim the pack 6 mm forward to 29 mm aft in the tray (D-267); CG 19-31.35 mm, SM >= 5 %"
+   "procedure": "Measure CG and NP on the built aircraft; trim the pack between the forward stop and 29 mm aft in the tray (D-272; fly at the aft stop); CG 19-30.35 mm, SM >= 5 %"
   },
   {
    "id": "T-A-TAP",

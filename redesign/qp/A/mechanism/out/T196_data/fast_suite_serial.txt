@@ -1,0 +1,412 @@
+........................................................................ [  3%]
+............................s..................s........................ [  7%]
+........................................................................ [ 10%]
+.F.F.FFF.FF............................................................. [ 14%]
+...............................F....F.........s......................... [ 18%]
+............................s........................................... [ 21%]
+.......................s................................................ [ 25%]
+........................................................................ [ 28%]
+........................................................................ [ 32%]
+........................................F............................... [ 36%]
+..............................................................ss........ [ 39%]
+........................................................................ [ 43%]
+........................................................................ [ 46%]
+.FFF.................................................................... [ 50%]
+............................s......s......s......s...s.................. [ 54%]
+.....s.s.......s....s................................................... [ 57%]
+.........................s.............................................. [ 61%]
+.............FF......................................................... [ 64%]
+........................................................................ [ 68%]
+........................................................................ [ 72%]
+........................................................................ [ 75%]
+........................................................................ [ 79%]
+........................................................................ [ 82%]
+........................................................................ [ 86%]
+........................................................................ [ 90%]
+........................................................................ [ 93%]
+........................................................................ [ 97%]
+........................................................                 [100%]
+================================== FAILURES ===================================
+_____________ test_update_then_check_then_regression_names_joint ______________
+
+tmp_path = WindowsPath('C:/Users/dillo/AppData/Local/Temp/pytest-of-dillo/pytest-205/test_update_then_check_then_re0')
+
+    def test_update_then_check_then_regression_names_joint(tmp_path):
+        folder = _copy_example(tmp_path)
+        runner = CliRunner()
+    
+        # Force a FAIL on motor-l: its drop-test and static loads exceed a 3 N rating.
+        _set_rating(folder, "motor-l", 3)
+>       assert runner.invoke(cli, ["baseline", "update", str(folder)]).exit_code == 0
+E       AssertionError: assert 2 == 0
+E        +  where 2 = <Result SystemExit(2)>.exit_code
+E        +    where <Result SystemExit(2)> = invoke(cli, ['baseline', 'update', 'C:\\Users\\dillo\\AppData\\Local\\Temp\\pytest-of-dillo\\pytest-205\\test_update_then_check_then_re0\\example-tailsitter-wing'])
+E        +      where invoke = <click.testing.CliRunner object at 0x000002134E8950F0>.invoke
+
+tests\test_baseline.py:227: AssertionError
+________________ test_check_md_table_shows_message_and_reason _________________
+
+tmp_path = WindowsPath('C:/Users/dillo/AppData/Local/Temp/pytest-of-dillo/pytest-205/test_check_md_table_shows_mess0')
+
+    def test_check_md_table_shows_message_and_reason(tmp_path):
+        folder = _copy_example(tmp_path)
+        runner = CliRunner()
+        _set_rating(folder, "motor-l", 3)
+>       assert runner.invoke(cli, ["baseline", "update", str(folder)]).exit_code == 0
+E       AssertionError: assert 2 == 0
+E        +  where 2 = <Result SystemExit(2)>.exit_code
+E        +    where <Result SystemExit(2)> = invoke(cli, ['baseline', 'update', 'C:\\Users\\dillo\\AppData\\Local\\Temp\\pytest-of-dillo\\pytest-205\\test_check_md_table_shows_mess0\\example-tailsitter-wing'])
+E        +      where invoke = <click.testing.CliRunner object at 0x000002134A18C2C0>.invoke
+
+tests\test_baseline.py:256: AssertionError
+_____________ test_schema_error_after_a_baseline_is_a_regression ______________
+
+tmp_path = WindowsPath('C:/Users/dillo/AppData/Local/Temp/pytest-of-dillo/pytest-205/test_schema_error_after_a_base0')
+
+    def test_schema_error_after_a_baseline_is_a_regression(tmp_path):
+        folder = _copy_example(tmp_path)
+        runner = CliRunner()
+        _set_rating(folder, "motor-l", 3)  # a non-accepted design gets a real baseline
+>       assert runner.invoke(cli, ["baseline", "update", str(folder)]).exit_code == 0
+E       AssertionError: assert 2 == 0
+E        +  where 2 = <Result SystemExit(2)>.exit_code
+E        +    where <Result SystemExit(2)> = invoke(cli, ['baseline', 'update', 'C:\\Users\\dillo\\AppData\\Local\\Temp\\pytest-of-dillo\\pytest-205\\test_schema_error_after_a_base0\\example-tailsitter-wing'])
+E        +      where invoke = <click.testing.CliRunner object at 0x0000021361675A90>.invoke
+
+tests\test_baseline.py:280: AssertionError
+______________ test_baseline_file_with_schema_entries_is_invalid ______________
+
+tmp_path = WindowsPath('C:/Users/dillo/AppData/Local/Temp/pytest-of-dillo/pytest-205/test_baseline_file_with_schema0')
+
+    def test_baseline_file_with_schema_entries_is_invalid(tmp_path):
+        folder = _copy_example(tmp_path)
+        _set_rating(folder, "motor-l", 3)
+        runner = CliRunner()
+>       assert runner.invoke(cli, ["baseline", "update", str(folder)]).exit_code == 0
+E       AssertionError: assert 2 == 0
+E        +  where 2 = <Result SystemExit(2)>.exit_code
+E        +    where <Result SystemExit(2)> = invoke(cli, ['baseline', 'update', 'C:\\Users\\dillo\\AppData\\Local\\Temp\\pytest-of-dillo\\pytest-205\\test_baseline_file_with_schema0\\example-tailsitter-wing'])
+E        +      where invoke = <click.testing.CliRunner object at 0x00000213616217B0>.invoke
+
+tests\test_baseline.py:294: AssertionError
+______________ test_all_digit_component_ids_swap_is_a_regression ______________
+
+tmp_path = WindowsPath('C:/Users/dillo/AppData/Local/Temp/pytest-of-dillo/pytest-205/test_all_digit_component_ids_s0')
+
+    def test_all_digit_component_ids_swap_is_a_regression(tmp_path):
+        folder = _copy_example(tmp_path)
+        data = yaml.safe_load((folder / "plane.yaml").read_text())
+        _rename_component(data, "motor_l", "5")
+        _rename_component(data, "motor_r", "6")
+        for c in data["components"]:
+            if c["id"] == "5":
+                c.pop("manufacturing", None)  # T4.method FAIL on component "5"
+        (folder / "plane.yaml").write_text(yaml.safe_dump(data, sort_keys=False))
+        runner = CliRunner()
+>       assert runner.invoke(cli, ["baseline", "update", str(folder)]).exit_code == 0
+E       AssertionError: assert 2 == 0
+E        +  where 2 = <Result SystemExit(2)>.exit_code
+E        +    where <Result SystemExit(2)> = invoke(cli, ['baseline', 'update', 'C:\\Users\\dillo\\AppData\\Local\\Temp\\pytest-of-dillo\\pytest-205\\test_all_digit_component_ids_s0\\example-tailsitter-wing'])
+E        +      where invoke = <click.testing.CliRunner object at 0x00000213640E9440>.invoke
+
+tests\test_baseline.py:326: AssertionError
+___________ test_sim_build_failure_after_a_baseline_is_a_regression ___________
+
+tmp_path = WindowsPath('C:/Users/dillo/AppData/Local/Temp/pytest-of-dillo/pytest-205/test_sim_build_failure_after_a0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000021352686430>
+
+    def test_sim_build_failure_after_a_baseline_is_a_regression(tmp_path, monkeypatch):
+        from hangar import sim
+        folder = _copy_example(tmp_path)
+        runner = CliRunner()
+        _set_rating(folder, "motor-l", 3)  # non-accepted, so it gets a real baseline
+>       assert runner.invoke(cli, ["baseline", "update", str(folder)]).exit_code == 0
+E       AssertionError: assert 2 == 0
+E        +  where 2 = <Result SystemExit(2)>.exit_code
+E        +    where <Result SystemExit(2)> = invoke(cli, ['baseline', 'update', 'C:\\Users\\dillo\\AppData\\Local\\Temp\\pytest-of-dillo\\pytest-205\\test_sim_build_failure_after_a0\\example-tailsitter-wing'])
+E        +      where invoke = <click.testing.CliRunner object at 0x0000021352669D10>.invoke
+
+tests\test_baseline.py:402: AssertionError
+_____________________ test_mujoco_missing_is_a_regression _____________________
+
+tmp_path = WindowsPath('C:/Users/dillo/AppData/Local/Temp/pytest-of-dillo/pytest-205/test_mujoco_missing_is_a_regre0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000213616DC9F0>
+
+    def test_mujoco_missing_is_a_regression(tmp_path, monkeypatch):
+        folder = _copy_example(tmp_path)
+        runner = CliRunner()
+        _set_rating(folder, "motor-l", 3)
+>       assert runner.invoke(cli, ["baseline", "update", str(folder)]).exit_code == 0
+E       AssertionError: assert 2 == 0
+E        +  where 2 = <Result SystemExit(2)>.exit_code
+E        +    where <Result SystemExit(2)> = invoke(cli, ['baseline', 'update', 'C:\\Users\\dillo\\AppData\\Local\\Temp\\pytest-of-dillo\\pytest-205\\test_mujoco_missing_is_a_regre0\\example-tailsitter-wing'])
+E        +      where invoke = <click.testing.CliRunner object at 0x0000021352666720>.invoke
+
+tests\test_baseline.py:413: AssertionError
+___________________ test_bom_json_concept_a_reborn_numbers ____________________
+
+    def test_bom_json_concept_a_reborn_numbers():
+        import hangar.index as index_mod
+        from hangar.design import load_design, DESIGNS_DIR
+        from hangar.ops.bom import cost_op
+        path = DESIGNS_DIR / "concept-a-reborn" / "plane.yaml"
+        d = load_design(path)
+        b = index_mod.bom_json(d)
+        assert b["design"] == "concept-a-reborn"
+        assert b["cap_usd"] == 2000
+>       assert len(b["rows"]) == 55
+E       AssertionError: assert 57 == 55
+E        +  where 57 = len([{'id': 'p01', 'subsystem': 'p', 'qty': 4, 'unit_cost_usd': 22.99, ...}, {'id': 'p02', 'subsystem': 'p', 'qty': 1, 'un...w', 'qty': 1, 'unit_cost_usd': 63.34, ...}, {'id': 'w03', 'subsystem': 'w', 'qty': 2, 'unit_cost_usd': 7.61, ...}, ...])
+
+tests\test_build_index_design.py:166: AssertionError
+___________________________ test_build_json_stages ____________________________
+
+    def test_build_json_stages():
+        from types import SimpleNamespace as NS
+        import hangar.index as index_mod
+        comps = [{"id": "wing", "geometry": {"box": [1, 1, 1]}}, {"id": "bolt", "geometry": {"point_mass": {"distributed": True, "reason": "x"}}}]
+        d = NS(data={"id": "t", "assembly": {"sequence": [{"step": 2, "add": ["bolt"], "note": "proxies"}, {"step": 1, "add": ["wing", "gone"], "tool": "epoxy", "note": "A1: Wing core | ShopBot the core. | Check: straight"}]}}, components=comps)
+        assert index_mod.build_json(d) == {"design": "t", "stages": [{"step": 1, "id": "A1", "title": "Wing core", "line": "ShopBot the core.", "check": "straight", "tool": "epoxy", "parts": ["wing"]}]}
+        d.data["assembly"]["sequence"][1]["note"] = "A2: Spar through the core"
+        s = index_mod.build_json(d)["stages"][0]
+        assert s["id"] == "A2" and s["title"] == "Spar through the core" and s["line"] is None and s["check"] is None
+        d.data["assembly"]["sequence"][1]["note"] = "mass proxies stuff"
+        s = index_mod.build_json(d)["stages"][0]
+        assert s["id"] is None and s["title"] == "mass proxies stuff"
+        assert index_mod.build_json(NS(data={"id": "t"}, components=comps)) is None
+        from hangar.design import load_design, DESIGNS_DIR
+        r = index_mod.build_json(load_design(DESIGNS_DIR / "concept-a-reborn" / "plane.yaml"))
+>       assert len(r["stages"]) == 43
+E       AssertionError: assert 48 == 43
+E        +  where 48 = len([{'step': 1, 'id': 'A1', 'title': 'Wing core on the bench', 'line': 'ShopBot the S5010 core (245 x 950 mm) in two halv... cure', 'line': 'Same from the left end (stops 165 and 85 mm); check from both ends with a rod; cure 24 h.', ...}, ...])
+
+tests\test_build_index_design.py:253: AssertionError
+________________________ test_stale_baseline_note_real ________________________
+
+tmp_path = WindowsPath('C:/Users/dillo/AppData/Local/Temp/pytest-of-dillo/pytest-205/test_stale_baseline_note_real0')
+
+    def test_stale_baseline_note_real(tmp_path):
+        import shutil
+        from hangar.baseline import write_baseline
+        from hangar.checks import validate
+        from hangar.design import load_design
+    
+        fix = Path(__file__).parent / "fixtures" / "linkage-op"
+        f = tmp_path / "f"
+        shutil.copytree(fix, f)
+        plane = f / "plane.yaml"
+        card = validate(load_design(plane))
+        note = edit._stale_baseline_note(plane)
+>       assert (note is None) == bool(card.accepted)
+E       AssertionError: assert (None is None) == False
+E        +  where False = bool(False)
+E        +    where False = Scorecard(design_id='linkage-op', tiers=[TierReport(tier=0, name='schema', results=[CheckResult(check_id='T0.schema', ...ue, 'raw_status': 'SKIP'})])], max_tier=9, fidelity={'sourced_blocking': 18, 'blocking': 45, 'measured_mass_parts': 0}).accepted
+
+tests\test_design_propose.py:169: AssertionError
+___________ test_tiers_0_5_unchanged_for_committed_designs[c172-rc] ___________
+
+d = WindowsPath('C:/Users/dillo/Downloads/Berkeley/Fall/Capstone/dbf-hangar/designs/c172-rc')
+
+    @pytest.mark.parametrize("d", _COMMITTED, ids=[p.name for p in _COMMITTED])
+    def test_tiers_0_5_unchanged_for_committed_designs(d):
+        card = run_gates(load_design(d), 5)
+>       assert compare(snapshot(card), _baseline_up_to_tier_5(read_baseline(d)))["regressions"] == []
+E       AssertionError: assert [{'key': 'did...puted)', ...}] == []
+E         
+E         Left contains one more item: {'key': 'did-not-run|T3.dynamic_modes|aerosandbox not installed; run: python -m pip install aerosandbox (dynamic modes... T3.dynamic_modes aerosandbox not installed; run: python -m pip install aerosandbox (dynamic modes not computed)', ...}
+E         Use -v to get more diff
+
+tests\test_gates.py:158: AssertionError
+__________ test_tiers_0_5_unchanged_for_committed_designs[concept-a] __________
+
+d = WindowsPath('C:/Users/dillo/Downloads/Berkeley/Fall/Capstone/dbf-hangar/designs/concept-a')
+
+    @pytest.mark.parametrize("d", _COMMITTED, ids=[p.name for p in _COMMITTED])
+    def test_tiers_0_5_unchanged_for_committed_designs(d):
+        card = run_gates(load_design(d), 5)
+>       assert compare(snapshot(card), _baseline_up_to_tier_5(read_baseline(d)))["regressions"] == []
+E       AssertionError: assert [{'key': 'did...puted)', ...}] == []
+E         
+E         Left contains one more item: {'key': 'did-not-run|T3.dynamic_modes|aerosandbox not installed; run: python -m pip install aerosandbox (dynamic modes... T3.dynamic_modes aerosandbox not installed; run: python -m pip install aerosandbox (dynamic modes not computed)', ...}
+E         Use -v to get more diff
+
+tests\test_gates.py:158: AssertionError
+______ test_tiers_0_5_unchanged_for_committed_designs[concept-a-reborn] _______
+
+d = WindowsPath('C:/Users/dillo/Downloads/Berkeley/Fall/Capstone/dbf-hangar/designs/concept-a-reborn')
+
+    @pytest.mark.parametrize("d", _COMMITTED, ids=[p.name for p in _COMMITTED])
+    def test_tiers_0_5_unchanged_for_committed_designs(d):
+        card = run_gates(load_design(d), 5)
+>       assert compare(snapshot(card), _baseline_up_to_tier_5(read_baseline(d)))["regressions"] == []
+E       AssertionError: assert [{'key': 'did...r', ...}, ...] == []
+E         
+E         Left contains 42 more items, first extra item: {'key': 'did-not-run|T3.dynamic_modes|aerosandbox not installed; run: python -m pip install aerosandbox (dynamic modes... T3.dynamic_modes aerosandbox not installed; run: python -m pip install aerosandbox (dynamic modes not computed)', ...}
+E         Use -v to get more diff
+
+tests\test_gates.py:158: AssertionError
+__________ test_baseline_update_is_the_same_with_and_without_overlay __________
+
+tmp_path = WindowsPath('C:/Users/dillo/AppData/Local/Temp/pytest-of-dillo/pytest-205/test_baseline_update_is_the_sa0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002136CD96820>
+
+    def test_baseline_update_is_the_same_with_and_without_overlay(tmp_path, monkeypatch):
+        a, b = _two(tmp_path)
+        ov(tmp_path, monkeypatch)
+        ra = CliRunner().invoke(hangar.cli.cli, ["baseline", "update", str(a)])
+        monkeypatch.setenv("PLANE_CAD_OVERLAY", "off")
+        rb = CliRunner().invoke(hangar.cli.cli, ["baseline", "update", str(b)])
+>       assert ra.exit_code == 0, _out(ra)
+E       AssertionError: note: CAD overlay ignored here (baselines and FEA results never use licensed files)
+E         gates-base: refused: schema or tier errors are never baselined (T3.dynamic_modes: aerosandbox not installed; run: python -m pip install aerosandbox (dynamic modes not computed)); nothing written
+E         note: CAD overlay ignored here (baselines and FEA results never use licensed files)
+E         gates-base: refused: schema or tier errors are never baselined (T3.dynamic_modes: aerosandbox not installed; run: python -m pip install aerosandbox (dynamic modes not computed)); nothing written
+E         
+E       assert 2 == 0
+E        +  where 2 = <Result SystemExit(2)>.exit_code
+
+tests\test_overlay_baselines.py:130: AssertionError
+__________________________ test_baseline_check_note ___________________________
+
+tmp_path = WindowsPath('C:/Users/dillo/AppData/Local/Temp/pytest-of-dillo/pytest-205/test_baseline_check_note0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002136CD840C0>
+
+    def test_baseline_check_note(tmp_path, monkeypatch):
+        a, b = _two(tmp_path)
+        monkeypatch.setenv("PLANE_CAD_OVERLAY", "off")
+>       assert CliRunner().invoke(hangar.cli.cli, ["baseline", "update", str(a)]).exit_code == 0
+E       AssertionError: assert 2 == 0
+E        +  where 2 = <Result SystemExit(2)>.exit_code
+E        +    where <Result SystemExit(2)> = invoke(<Group cli>, ['baseline', 'update', 'C:\\Users\\dillo\\AppData\\Local\\Temp\\pytest-of-dillo\\pytest-205\\test_baseline_check_note0\\a\\sd'])
+E        +      where invoke = <click.testing.CliRunner object at 0x000002136CD870E0>.invoke
+E        +        where <click.testing.CliRunner object at 0x000002136CD870E0> = CliRunner()
+E        +      and   <Group cli> = <module 'hangar.cli' from 'C:\\Users\\dillo\\Downloads\\Berkeley\\Fall\\Capstone\\dbf-hangar\\core\\hangar\\cli.py'>.cli
+E        +        where <module 'hangar.cli' from 'C:\\Users\\dillo\\Downloads\\Berkeley\\Fall\\Capstone\\dbf-hangar\\core\\hangar\\cli.py'> = hangar.cli
+
+tests\test_overlay_baselines.py:140: AssertionError
+============================== warnings summary ===============================
+tests/test_adapters.py: 1 warning
+tests/test_applicability.py: 1 warning
+tests/test_articulation.py: 1 warning
+tests/test_articulation_sweep_hover_thrust.py: 4 warnings
+tests/test_baseline.py: 10 warnings
+tests/test_bench.py: 4 warnings
+tests/test_build_index_design.py: 6 warnings
+tests/test_cad_overlay_guard.py: 1 warning
+tests/test_claims.py: 1 warning
+tests/test_concept_a_param.py: 5 warnings
+tests/test_cut_pockets.py: 6 warnings
+tests/test_design_edit.py: 9 warnings
+tests/test_design_seat.py: 4 warnings
+tests/test_expressions.py: 1 warning
+tests/test_gates.py: 7 warnings
+tests/test_interfaces.py: 3 warnings
+tests/test_mechanism_recipe.py: 1 warning
+tests/test_ops_contract.py: 3 warnings
+tests/test_paths.py: 1 warning
+tests/test_pending_thrust.py: 3 warnings
+tests/test_placement_planform_ratings.py: 3 warnings
+tests/test_pose_pockets.py: 1 warning
+tests/test_review_regressions.py: 21 warnings
+tests/test_set_interference_pairs.py: 1 warning
+tests/test_studio.py: 11 warnings
+tests/test_surfaces_in_sync.py: 2 warnings
+tests/test_tail_count.py: 1 warning
+tests/test_validate.py: 10 warnings
+tests/test_wing_area_complete.py: 2 warnings
+tests/test_yamlfast.py: 1 warning
+  C:\Users\dillo\Downloads\Berkeley\Fall\Capstone\dbf-hangar\.venv\Lib\site-packages\trimesh\triangles.py:302: RuntimeWarning: invalid value encountered in divide
+    center_mass = integrated[1:4] / volume
+
+tests/test_adapters.py: 1 warning
+tests/test_concept_a_param.py: 5 warnings
+tests/test_cut_pockets.py: 1 warning
+tests/test_expressions.py: 1 warning
+tests/test_gates.py: 1 warning
+tests/test_mechanism_recipe.py: 1 warning
+tests/test_pose_pockets.py: 1 warning
+tests/test_review_regressions.py: 1 warning
+tests/test_yamlfast.py: 1 warning
+  C:\Users\dillo\Downloads\Berkeley\Fall\Capstone\dbf-hangar\.venv\Lib\site-packages\trimesh\triangles.py:302: RuntimeWarning: divide by zero encountered in divide
+    center_mass = integrated[1:4] / volume
+
+tests/test_adapters.py::test_missing_tool_is_skip_with_fix
+tests/test_concept_a_param.py::test_generated_wing_core_matches_outline
+tests/test_concept_a_param.py::test_param_design_is_clean
+tests/test_concept_a_param.py::test_demo_span_change_regenerates
+tests/test_concept_a_param.py::test_sweep_over_span
+tests/test_concept_a_param.py::test_no_swept_pose_failures_remain
+tests/test_cut_pockets.py::test_concept_a_param_pockets_unchanged
+tests/test_gates.py::test_tiers_0_5_unchanged_for_committed_designs[concept-a-reborn]
+  C:\Users\dillo\Downloads\Berkeley\Fall\Capstone\dbf-hangar\.venv\Lib\site-packages\trimesh\triangles.py:322: RuntimeWarning: invalid value encountered in scalar multiply
+    integrated[4] + integrated[5] - (volume * (center_mass[[0, 1]] ** 2).sum())
+
+tests/test_adapters.py::test_missing_tool_is_skip_with_fix
+tests/test_concept_a_param.py::test_generated_wing_core_matches_outline
+tests/test_concept_a_param.py::test_param_design_is_clean
+tests/test_concept_a_param.py::test_demo_span_change_regenerates
+tests/test_concept_a_param.py::test_sweep_over_span
+tests/test_concept_a_param.py::test_no_swept_pose_failures_remain
+tests/test_cut_pockets.py::test_concept_a_param_pockets_unchanged
+tests/test_gates.py::test_tiers_0_5_unchanged_for_committed_designs[concept-a-reborn]
+  C:\Users\dillo\Downloads\Berkeley\Fall\Capstone\dbf-hangar\.venv\Lib\site-packages\trimesh\triangles.py:324: RuntimeWarning: invalid value encountered in scalar multiply
+    inertia[0, 1] = -(integrated[7] - (volume * np.prod(center_mass[[0, 1]])))
+
+tests/test_concept_a_param.py::test_generated_wing_core_matches_outline
+tests/test_concept_a_param.py::test_param_design_is_clean
+tests/test_concept_a_param.py::test_demo_span_change_regenerates
+tests/test_concept_a_param.py::test_sweep_over_span
+tests/test_concept_a_param.py::test_no_swept_pose_failures_remain
+tests/test_cut_pockets.py::test_concept_a_param_pockets_unchanged
+tests/test_expressions.py::test_converted_concept_a_param_resolves_identically_at_900
+tests/test_gates.py::test_tiers_0_5_unchanged_for_committed_designs[concept-a-reborn]
+tests/test_yamlfast.py::test_design_set_result_unchanged_concept_a_param
+  C:\Users\dillo\Downloads\Berkeley\Fall\Capstone\dbf-hangar\.venv\Lib\site-packages\trimesh\triangles.py:316: RuntimeWarning: invalid value encountered in scalar multiply
+    integrated[5] + integrated[6] - (volume * (center_mass[[1, 2]] ** 2).sum())
+
+tests/test_concept_a_param.py::test_generated_wing_core_matches_outline
+tests/test_concept_a_param.py::test_param_design_is_clean
+tests/test_concept_a_param.py::test_demo_span_change_regenerates
+tests/test_concept_a_param.py::test_sweep_over_span
+tests/test_concept_a_param.py::test_no_swept_pose_failures_remain
+tests/test_cut_pockets.py::test_concept_a_param_pockets_unchanged
+tests/test_expressions.py::test_converted_concept_a_param_resolves_identically_at_900
+tests/test_gates.py::test_tiers_0_5_unchanged_for_committed_designs[concept-a-reborn]
+tests/test_yamlfast.py::test_design_set_result_unchanged_concept_a_param
+  C:\Users\dillo\Downloads\Berkeley\Fall\Capstone\dbf-hangar\.venv\Lib\site-packages\trimesh\triangles.py:325: RuntimeWarning: invalid value encountered in scalar multiply
+    inertia[1, 2] = -(integrated[8] - (volume * np.prod(center_mass[[1, 2]])))
+
+tests/test_concept_a_param.py::test_param_design_is_clean
+tests/test_concept_a_param.py::test_demo_span_change_regenerates
+tests/test_concept_a_param.py::test_sweep_over_span
+tests/test_concept_a_param.py::test_no_swept_pose_failures_remain
+tests/test_gates.py::test_tiers_0_5_unchanged_for_committed_designs[concept-a-reborn]
+  C:\Users\dillo\Downloads\Berkeley\Fall\Capstone\dbf-hangar\.venv\Lib\site-packages\trimesh\triangles.py:319: RuntimeWarning: invalid value encountered in scalar multiply
+    integrated[4] + integrated[6] - (volume * (center_mass[[0, 2]] ** 2).sum())
+
+tests/test_concept_a_param.py::test_param_design_is_clean
+tests/test_concept_a_param.py::test_demo_span_change_regenerates
+tests/test_concept_a_param.py::test_sweep_over_span
+tests/test_concept_a_param.py::test_no_swept_pose_failures_remain
+tests/test_gates.py::test_tiers_0_5_unchanged_for_committed_designs[concept-a-reborn]
+  C:\Users\dillo\Downloads\Berkeley\Fall\Capstone\dbf-hangar\.venv\Lib\site-packages\trimesh\triangles.py:326: RuntimeWarning: invalid value encountered in scalar multiply
+    inertia[0, 2] = -(integrated[9] - (volume * np.prod(center_mass[[0, 2]])))
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/test_baseline.py::test_update_then_check_then_regression_names_joint
+FAILED tests/test_baseline.py::test_check_md_table_shows_message_and_reason
+FAILED tests/test_baseline.py::test_schema_error_after_a_baseline_is_a_regression
+FAILED tests/test_baseline.py::test_baseline_file_with_schema_entries_is_invalid
+FAILED tests/test_baseline.py::test_all_digit_component_ids_swap_is_a_regression
+FAILED tests/test_baseline.py::test_sim_build_failure_after_a_baseline_is_a_regression
+FAILED tests/test_baseline.py::test_mujoco_missing_is_a_regression - Assertio...
+FAILED tests/test_build_index_design.py::test_bom_json_concept_a_reborn_numbers
+FAILED tests/test_build_index_design.py::test_build_json_stages - AssertionEr...
+FAILED tests/test_design_propose.py::test_stale_baseline_note_real - Assertio...
+FAILED tests/test_gates.py::test_tiers_0_5_unchanged_for_committed_designs[c172-rc]
+FAILED tests/test_gates.py::test_tiers_0_5_unchanged_for_committed_designs[concept-a]
+FAILED tests/test_gates.py::test_tiers_0_5_unchanged_for_committed_designs[concept-a-reborn]
+FAILED tests/test_overlay_baselines.py::test_baseline_update_is_the_same_with_and_without_overlay
+FAILED tests/test_overlay_baselines.py::test_baseline_check_note - AssertionE...
+15 failed, 1968 passed, 17 skipped, 118 deselected, 182 warnings in 1505.91s (0:25:05)

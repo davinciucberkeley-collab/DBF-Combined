@@ -1,0 +1,96 @@
+...........................................s............................ [ 44%]
+........s....................................FFF........................ [ 88%]
+.s......s...s.....                                                       [100%]
+================================== FAILURES ===================================
+___________ test_tiers_0_5_unchanged_for_committed_designs[c172-rc] ___________
+
+d = WindowsPath('C:/Users/dillo/Downloads/Berkeley/Fall/Capstone/dbf-hangar/designs/c172-rc')
+
+    @pytest.mark.parametrize("d", _COMMITTED, ids=[p.name for p in _COMMITTED])
+    def test_tiers_0_5_unchanged_for_committed_designs(d):
+        card = run_gates(load_design(d), 5)
+>       assert compare(snapshot(card), _baseline_up_to_tier_5(read_baseline(d)))["regressions"] == []
+E       AssertionError: assert [{'key': 'did...puted)', ...}] == []
+E         
+E         Left contains one more item: {'key': 'did-not-run|T3.dynamic_modes|aerosandbox not installed; run: python -m pip install aerosandbox (dynamic modes... T3.dynamic_modes aerosandbox not installed; run: python -m pip install aerosandbox (dynamic modes not computed)', ...}
+E         Use -v to get more diff
+
+tests\test_gates.py:158: AssertionError
+__________ test_tiers_0_5_unchanged_for_committed_designs[concept-a] __________
+
+d = WindowsPath('C:/Users/dillo/Downloads/Berkeley/Fall/Capstone/dbf-hangar/designs/concept-a')
+
+    @pytest.mark.parametrize("d", _COMMITTED, ids=[p.name for p in _COMMITTED])
+    def test_tiers_0_5_unchanged_for_committed_designs(d):
+        card = run_gates(load_design(d), 5)
+>       assert compare(snapshot(card), _baseline_up_to_tier_5(read_baseline(d)))["regressions"] == []
+E       AssertionError: assert [{'key': 'did...puted)', ...}] == []
+E         
+E         Left contains one more item: {'key': 'did-not-run|T3.dynamic_modes|aerosandbox not installed; run: python -m pip install aerosandbox (dynamic modes... T3.dynamic_modes aerosandbox not installed; run: python -m pip install aerosandbox (dynamic modes not computed)', ...}
+E         Use -v to get more diff
+
+tests\test_gates.py:158: AssertionError
+______ test_tiers_0_5_unchanged_for_committed_designs[concept-a-reborn] _______
+
+d = WindowsPath('C:/Users/dillo/Downloads/Berkeley/Fall/Capstone/dbf-hangar/designs/concept-a-reborn')
+
+    @pytest.mark.parametrize("d", _COMMITTED, ids=[p.name for p in _COMMITTED])
+    def test_tiers_0_5_unchanged_for_committed_designs(d):
+        card = run_gates(load_design(d), 5)
+>       assert compare(snapshot(card), _baseline_up_to_tier_5(read_baseline(d)))["regressions"] == []
+E       AssertionError: assert [{'key': 'did...r', ...}, ...] == []
+E         
+E         Left contains 42 more items, first extra item: {'key': 'did-not-run|T3.dynamic_modes|aerosandbox not installed; run: python -m pip install aerosandbox (dynamic modes... T3.dynamic_modes aerosandbox not installed; run: python -m pip install aerosandbox (dynamic modes not computed)', ...}
+E         Use -v to get more diff
+
+tests\test_gates.py:158: AssertionError
+============================== warnings summary ===============================
+tests/test_claims.py::test_validate_adds_tier_9_on_full_runs_only
+tests/test_gates.py::test_tiers_0_5_unchanged_for_committed_designs[c172-rc]
+tests/test_gates.py::test_tiers_0_5_unchanged_for_committed_designs[concept-a]
+tests/test_gates.py::test_tiers_0_5_unchanged_for_committed_designs[concept-a-reborn]
+tests/test_gates.py::test_no_blocks_no_t6_and_only_discipline_t7
+tests/test_gates.py::test_gate_explain_exact_check_id_with_design
+tests/test_gates.py::test_gate_explain_explains_a_fail_only_check_id_on_a_passing_design
+tests/test_gates.py::test_gate_explain_explains_t9_claims_load_on_a_passing_design
+tests/test_gates.py::test_validate_wrapper_unchanged_for_legacy_tiers
+  C:\Users\dillo\Downloads\Berkeley\Fall\Capstone\dbf-hangar\.venv\Lib\site-packages\trimesh\triangles.py:302: RuntimeWarning: invalid value encountered in divide
+    center_mass = integrated[1:4] / volume
+
+tests/test_gates.py::test_tiers_0_5_unchanged_for_committed_designs[concept-a]
+tests/test_gates.py::test_tiers_0_5_unchanged_for_committed_designs[concept-a-reborn]
+  C:\Users\dillo\Downloads\Berkeley\Fall\Capstone\dbf-hangar\.venv\Lib\site-packages\trimesh\triangles.py:302: RuntimeWarning: divide by zero encountered in divide
+    center_mass = integrated[1:4] / volume
+
+tests/test_gates.py::test_tiers_0_5_unchanged_for_committed_designs[concept-a]
+tests/test_gates.py::test_tiers_0_5_unchanged_for_committed_designs[concept-a-reborn]
+  C:\Users\dillo\Downloads\Berkeley\Fall\Capstone\dbf-hangar\.venv\Lib\site-packages\trimesh\triangles.py:322: RuntimeWarning: invalid value encountered in scalar multiply
+    integrated[4] + integrated[5] - (volume * (center_mass[[0, 1]] ** 2).sum())
+
+tests/test_gates.py::test_tiers_0_5_unchanged_for_committed_designs[concept-a]
+tests/test_gates.py::test_tiers_0_5_unchanged_for_committed_designs[concept-a-reborn]
+  C:\Users\dillo\Downloads\Berkeley\Fall\Capstone\dbf-hangar\.venv\Lib\site-packages\trimesh\triangles.py:324: RuntimeWarning: invalid value encountered in scalar multiply
+    inertia[0, 1] = -(integrated[7] - (volume * np.prod(center_mass[[0, 1]])))
+
+tests/test_gates.py::test_tiers_0_5_unchanged_for_committed_designs[concept-a-reborn]
+  C:\Users\dillo\Downloads\Berkeley\Fall\Capstone\dbf-hangar\.venv\Lib\site-packages\trimesh\triangles.py:316: RuntimeWarning: invalid value encountered in scalar multiply
+    integrated[5] + integrated[6] - (volume * (center_mass[[1, 2]] ** 2).sum())
+
+tests/test_gates.py::test_tiers_0_5_unchanged_for_committed_designs[concept-a-reborn]
+  C:\Users\dillo\Downloads\Berkeley\Fall\Capstone\dbf-hangar\.venv\Lib\site-packages\trimesh\triangles.py:319: RuntimeWarning: invalid value encountered in scalar multiply
+    integrated[4] + integrated[6] - (volume * (center_mass[[0, 2]] ** 2).sum())
+
+tests/test_gates.py::test_tiers_0_5_unchanged_for_committed_designs[concept-a-reborn]
+  C:\Users\dillo\Downloads\Berkeley\Fall\Capstone\dbf-hangar\.venv\Lib\site-packages\trimesh\triangles.py:325: RuntimeWarning: invalid value encountered in scalar multiply
+    inertia[1, 2] = -(integrated[8] - (volume * np.prod(center_mass[[1, 2]])))
+
+tests/test_gates.py::test_tiers_0_5_unchanged_for_committed_designs[concept-a-reborn]
+  C:\Users\dillo\Downloads\Berkeley\Fall\Capstone\dbf-hangar\.venv\Lib\site-packages\trimesh\triangles.py:326: RuntimeWarning: invalid value encountered in scalar multiply
+    inertia[0, 2] = -(integrated[9] - (volume * np.prod(center_mass[[0, 2]])))
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/test_gates.py::test_tiers_0_5_unchanged_for_committed_designs[c172-rc]
+FAILED tests/test_gates.py::test_tiers_0_5_unchanged_for_committed_designs[concept-a]
+FAILED tests/test_gates.py::test_tiers_0_5_unchanged_for_committed_designs[concept-a-reborn]
+3 failed, 154 passed, 5 skipped, 3 deselected, 19 warnings in 135.71s (0:02:15)

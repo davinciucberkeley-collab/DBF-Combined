@@ -1,0 +1,28 @@
+{
+ "usage_before": {
+  "scope": "account",
+  "asOf": "2026-11-09T07:22:13.141Z",
+  "totals": {
+   "amountUsd": 49.060351,
+   "promptTokens": 1239021,
+   "completionTokens": 816149,
+   "reasoningTokens": 744751,
+   "cacheWriteTokens": 3737860,
+   "cacheReadTokens": 21412000,
+   "eventCount": 1093
+  }
+ },
+ "usage_after": {
+  "scope": "account",
+  "asOf": "2026-11-09T07:22:13.141Z",
+  "totals": {
+   "amountUsd": 49.060351,
+   "promptTokens": 1239021,
+   "completionTokens": 816149,
+   "reasoningTokens": 744751,
+   "cacheWriteTokens": 3737860,
+   "cacheReadTokens": 21412000,
+   "eventCount": 1093
+  }
+ }
+}

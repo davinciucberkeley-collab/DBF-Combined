@@ -1,0 +1,315 @@
+{
+ "D280_FWDCG_RQ4": {
+  "mass": 1.9625,
+  "pitch_use_15": 0.82,
+  "elevon_max_deg": 20.0,
+  "t_elevon_sat_s": 0.2,
+  "t_to_1.3Vs_s": 10.2,
+  "alt_peak_abs": 94.3,
+  "alt_max_gain": 43.4,
+  "u_max": 0.81,
+  "t_cap_run_s": 0.0,
+  "t_ge85_s": 0,
+  "roll_max_abs_after_fwdone": 39.5,
+  "touch_in_flight": false
+ },
+ "D280_FWDCG_T074": {
+  "mass": 1.9625,
+  "pitch_use_15": 0.63,
+  "elevon_max_deg": 9.5,
+  "t_elevon_sat_s": 0,
+  "t_to_1.3Vs_s": 10.2,
+  "alt_peak_abs": 94.4,
+  "alt_max_gain": 43.4,
+  "u_max": 0.81,
+  "t_cap_run_s": 0.0,
+  "t_ge85_s": 0,
+  "roll_max_abs_after_fwdone": 0.6,
+  "touch_in_flight": false
+ },
+ "D280_NP43_T074": {
+  "mass": 1.9625,
+  "pitch_use_15": 0.39,
+  "elevon_max_deg": 5.9,
+  "t_elevon_sat_s": 0,
+  "t_to_1.3Vs_s": 10.5,
+  "alt_peak_abs": 93.9,
+  "alt_max_gain": 42.9,
+  "u_max": 0.805,
+  "t_cap_run_s": 0.0,
+  "t_ge85_s": 0,
+  "roll_max_abs_after_fwdone": 0.8,
+  "touch_in_flight": false
+ },
+ "D280_RQ4": {
+  "mass": 1.9625,
+  "pitch_use_15": 0.66,
+  "elevon_max_deg": 17.9,
+  "t_elevon_sat_s": 0,
+  "t_to_1.3Vs_s": 10.4,
+  "alt_peak_abs": 94.8,
+  "alt_max_gain": 43.7,
+  "u_max": 0.806,
+  "t_cap_run_s": 0.0,
+  "t_ge85_s": 0,
+  "roll_max_abs_after_fwdone": 39.9,
+  "touch_in_flight": false
+ },
+ "D280_RQ4b": {
+  "mass": 1.9625,
+  "pitch_use_15": 0.69,
+  "elevon_max_deg": 18.6,
+  "t_elevon_sat_s": 0,
+  "t_to_1.3Vs_s": 10.4,
+  "alt_peak_abs": 94.8,
+  "alt_max_gain": 43.6,
+  "u_max": 0.806,
+  "t_cap_run_s": 0.0,
+  "t_ge85_s": 0,
+  "roll_max_abs_after_fwdone": 39.8,
+  "touch_in_flight": false
+ },
+ "D280_RQ5": {
+  "mass": 1.9625,
+  "pitch_use_15": 0.6,
+  "elevon_max_deg": 14.1,
+  "t_elevon_sat_s": 0,
+  "t_to_1.3Vs_s": 10.6,
+  "alt_peak_abs": 94.7,
+  "alt_max_gain": 43.6,
+  "u_max": 0.807,
+  "t_cap_run_s": 0.0,
+  "t_ge85_s": 0,
+  "roll_max_abs_after_fwdone": 19.0,
+  "touch_in_flight": false
+ },
+ "D280_RQ5b": {
+  "mass": 1.9625,
+  "pitch_use_15": 0.59,
+  "elevon_max_deg": 14.0,
+  "t_elevon_sat_s": 0,
+  "t_to_1.3Vs_s": 10.6,
+  "alt_peak_abs": 93.8,
+  "alt_max_gain": 42.7,
+  "u_max": 0.807,
+  "t_cap_run_s": 0.0,
+  "t_ge85_s": 0,
+  "roll_max_abs_after_fwdone": 19.0,
+  "touch_in_flight": false
+ },
+ "D280_T074": {
+  "mass": 1.9625,
+  "pitch_use_15": 0.51,
+  "elevon_max_deg": 7.7,
+  "t_elevon_sat_s": 0,
+  "t_to_1.3Vs_s": 10.5,
+  "alt_peak_abs": 94.5,
+  "alt_max_gain": 43.5,
+  "u_max": 0.807,
+  "t_cap_run_s": 0.0,
+  "t_ge85_s": 0,
+  "roll_max_abs_after_fwdone": 0.8,
+  "touch_in_flight": false
+ },
+ "D280_T074_lua": {
+  "mass": 1.9625,
+  "pitch_use_15": 0.41,
+  "elevon_max_deg": 6.1,
+  "t_elevon_sat_s": 0,
+  "t_to_1.3Vs_s": 8.7,
+  "alt_peak_abs": 104.2,
+  "alt_max_gain": 53.1,
+  "u_max": 0.905,
+  "t_cap_run_s": 0.1,
+  "t_ge85_s": 0.1,
+  "roll_max_abs_after_fwdone": 0.8,
+  "touch_in_flight": false
+ },
+ "D280_T074_lua_fresh": {
+  "mass": 1.9625,
+  "pitch_use_15": 0.49,
+  "elevon_max_deg": 7.5,
+  "t_elevon_sat_s": 0,
+  "t_to_1.3Vs_s": 10.4,
+  "alt_peak_abs": 94.8,
+  "alt_max_gain": 43.7,
+  "u_max": 0.808,
+  "t_cap_run_s": 0.0,
+  "t_ge85_s": 0,
+  "roll_max_abs_after_fwdone": 0.8,
+  "touch_in_flight": false
+ },
+ "D280_T074_lua_nobatt": {
+  "mass": 1.9625,
+  "pitch_use_15": 0.49,
+  "elevon_max_deg": 7.5,
+  "t_elevon_sat_s": 0,
+  "t_to_1.3Vs_s": 10.4,
+  "alt_peak_abs": 94.8,
+  "alt_max_gain": 43.7,
+  "u_max": 0.807,
+  "t_cap_run_s": 0.0,
+  "t_ge85_s": 0,
+  "roll_max_abs_after_fwdone": 0.8,
+  "touch_in_flight": false
+ },
+ "D280_T074b": {
+  "mass": 1.9625,
+  "pitch_use_15": 0.49,
+  "elevon_max_deg": 7.5,
+  "t_elevon_sat_s": 0,
+  "t_to_1.3Vs_s": 10.4,
+  "alt_peak_abs": 94.8,
+  "alt_max_gain": 43.6,
+  "u_max": 0.807,
+  "t_cap_run_s": 0.0,
+  "t_ge85_s": 0,
+  "roll_max_abs_after_fwdone": 0.8,
+  "touch_in_flight": false
+ },
+ "D280_T074c": {
+  "mass": 1.9625,
+  "pitch_use_15": 0.51,
+  "elevon_max_deg": 7.7,
+  "t_elevon_sat_s": 0,
+  "t_to_1.3Vs_s": 10.5,
+  "alt_peak_abs": 94.0,
+  "alt_max_gain": 42.9,
+  "u_max": 0.807,
+  "t_cap_run_s": 0.0,
+  "t_ge85_s": 0,
+  "roll_max_abs_after_fwdone": 0.8,
+  "touch_in_flight": false
+ },
+ "D280_TU09_T074": {
+  "files": []
+ },
+ "D280_Z5": {
+  "mass": 1.9625,
+  "pitch_use_15": 0.45,
+  "elevon_max_deg": 6.9,
+  "t_elevon_sat_s": 0,
+  "t_to_1.3Vs_s": 10.0,
+  "alt_peak_abs": 97.7,
+  "alt_max_gain": 46.8,
+  "u_max": 0.852,
+  "t_cap_run_s": 0.0,
+  "t_ge85_s": 0.1,
+  "roll_max_abs_after_fwdone": 0.9,
+  "touch_in_flight": false,
+  "tipped_over": false,
+  "qland_sink_peak": 0.3
+ },
+ "D280_Z5_lua": {
+  "mass": 1.9625,
+  "pitch_use_15": 0.43,
+  "elevon_max_deg": 6.5,
+  "t_elevon_sat_s": 0,
+  "t_to_1.3Vs_s": 8.4,
+  "alt_peak_abs": 107.5,
+  "alt_max_gain": 56.4,
+  "u_max": 0.822,
+  "t_cap_run_s": 0.0,
+  "t_ge85_s": 0,
+  "roll_max_abs_after_fwdone": 0.8,
+  "touch_in_flight": false,
+  "tipped_over": false,
+  "qland_sink_peak": 0.3
+ },
+ "D280_Z5b": {
+  "mass": 1.9625,
+  "pitch_use_15": 0.44,
+  "elevon_max_deg": 6.7,
+  "t_elevon_sat_s": 0,
+  "t_to_1.3Vs_s": 8.8,
+  "alt_peak_abs": 97.8,
+  "alt_max_gain": 46.8,
+  "u_max": 0.852,
+  "t_cap_run_s": 0.0,
+  "t_ge85_s": 0.1,
+  "roll_max_abs_after_fwdone": 0.9,
+  "touch_in_flight": false,
+  "tipped_over": false,
+  "qland_sink_peak": 0.31
+ },
+ "D280_belly5": {
+  "files": [
+   "result.json"
+  ],
+  "tag": "D280_belly5",
+  "armed": true,
+  "mode_after_arm": 18,
+  "reached_alt": true,
+  "mode_hold": 19
+ },
+ "D280_h60": {
+  "files": [
+   "result.json"
+  ],
+  "tag": "D280_h60",
+  "armed": true,
+  "mode_after_arm": 18,
+  "reached_alt": true,
+  "mode_hold": 19
+ },
+ "D280_h60s2": {
+  "files": [
+   "result.json"
+  ],
+  "tag": "D280_h60s2",
+  "armed": true,
+  "mode_after_arm": 18,
+  "reached_alt": true,
+  "mode_hold": 19
+ },
+ "D280_h60s3": {
+  "files": [
+   "result.json"
+  ],
+  "tag": "D280_h60s3",
+  "armed": true,
+  "mode_after_arm": 18,
+  "reached_alt": true,
+  "mode_hold": 19
+ },
+ "D280_h70": {
+  "files": [
+   "result.json"
+  ],
+  "tag": "D280_h70",
+  "armed": true,
+  "mode_after_arm": 18,
+  "reached_alt": true,
+  "mode_hold": 19
+ },
+ "D280_h70s2": {
+  "files": [
+   "result.json"
+  ],
+  "tag": "D280_h70s2",
+  "armed": true,
+  "mode_after_arm": 18,
+  "reached_alt": true,
+  "mode_hold": 19
+ },
+ "D280_h80": {
+  "files": [
+   "result.json"
+  ],
+  "tag": "D280_h80",
+  "armed": true,
+  "mode_after_arm": 18,
+  "reached_alt": true,
+  "mode_hold": 19
+ },
+ "D280_h90": {
+  "files": [
+   "result.json"
+  ],
+  "tag": "D280_h90",
+  "armed": true,
+  "mode_after_arm": 18,
+  "reached_alt": true,
+  "mode_hold": 19
+ }
+}

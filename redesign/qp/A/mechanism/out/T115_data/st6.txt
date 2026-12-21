@@ -1,0 +1,2 @@
+PM40 C6 + pack soft mount bounce 40 Hz (zeta 0.3 credited / not)
+PM60 C6 + pack soft mount bounce 60 Hz (zeta 0.3 credited / not)

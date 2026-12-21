@@ -1,0 +1,14 @@
+| candidate | cfg | sweep 1 / 0.5 % | window 0.5 % | worst case (0.5 %) | n > 30 | n > 25.5 | GM x1.0 pit/rll/yaw | GM x0.8 | GM x1.2 | min GM | pass (30 / 2.0) | 15 % margin |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| C tie1e6 | fly | zeta0.4 K0 | 32.03 / 61.59 | 5.53 | nominal al6061 rigid+rot hi 6075 rpm | 7 | 10 | 5.79/2.89/2.09 | 6.35/4.32/2.37 | 5.70/3.03/2.16 | 2.09 | no | no |
+| C tie1e6 | fly | zeta0.15 K6 | 12.35 / 23.77 | 1.99 | nominal al6061 rigid+rot hi 6075 rpm | 0 | 0 | 3.32/2.64/2.09 | 6.35/4.12/2.37 | 2.41/2.56/2.16 | 2.09 | YES | YES |
+| C tie1e6 | fly | zeta0.1 K6 z0.10 | 10.58 / 20.36 | 1.63 | nominal al6061 rigid+rot hi 6075 rpm | 0 | 0 | 3.38/2.68/2.09 | 6.35/4.19/2.37 | 1.88/2.56/2.16 | 1.88 | no | no |
+| C tie1e6 | fly | zeta0.2 K6 z0.20 | 14.45 / 27.79 | 2.41 | nominal al6061 rigid+rot hi 6075 rpm | 0 | 5 | 3.32/2.64/2.09 | 6.35/4.06/2.37 | 2.94/2.56/2.16 | 2.09 | YES | no |
+| C tie1e6 | fly | zeta0.3 K6 z0.30 | 19.08 / 36.69 | 3.31 | nominal al6061 rigid+rot hi 6075 rpm | 5 | 5 | 3.48/2.60/2.09 | 6.35/3.94/2.37 | 3.70/2.60/2.16 | 2.09 | no | no |
+| C tie1e6 | fly | zeta0.4 K6 z0.40 | 23.89 / 45.92 | 4.23 | nominal al6061 rigid+rot hi 6075 rpm | 5 | 5 | 3.88/2.60/2.09 | 6.35/3.88/2.37 | 4.39/2.68/2.16 | 2.09 | no | no |
+| C tie1e6 | fly | zeta0.15 K6 f x0.9 | 10.37 / 19.94 | 1.70 | nominal al6061 rigid+rot hi 6075 rpm | 0 | 0 | 2.03/2.44/2.09 | 6.25/3.88/2.37 | 1.94/2.30/2.13 | 1.94 | no | no |
+| C tie1e6 | fly | zeta0.15 K6 f x1.1 | 14.60 / 28.10 | 2.31 | nominal al6061 rigid+rot hi 6075 rpm | 0 | 5 | 4.67/2.81/2.09 | 6.35/4.32/2.37 | 3.22/2.76/2.16 | 2.09 | YES | no |
+| C tie5e+05 K6 | fly | zeta0.15 K6 | 12.28 / 23.61 | 1.99 | nominal al6061 pad stiff hi 6000 rpm | 0 | 0 | 3.43/2.64/2.09 | 6.35/4.12/2.37 | 2.41/2.56/2.13 | 2.09 | YES | YES |
+| C tie2e+06 K6 | fly | zeta0.15 K6 | 12.26 / 23.65 | 2.00 | nominal al6061 pad stiff hi 6000 rpm | 0 | 0 | 3.27/2.64/2.09 | 6.25/4.12/2.37 | 2.41/2.56/2.16 | 2.09 | YES | YES |
+| C tie1e6 K0K6 | fwd | zeta0.4 K0 | 25.31 / 47.75 | 47.75 | nominal al6061 pad soft  hi 7150 rpm | 8 | 19 | 7.64/3.03/2.44 | 6.45/4.74/2.19 | 5.88/3.08/2.44 | 2.19 | no | no |
+| C tie1e6 K0K6 | fwd | zeta0.15 K6 | 9.28 / 17.52 | 17.52 | nominal al6061 pad soft  hi 7150 rpm | 0 | 0 | 4.32/2.76/2.44 | 6.45/4.52/2.19 | 2.60/2.64/2.44 | 2.19 | YES | YES |

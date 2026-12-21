@@ -1,0 +1,36 @@
+span env A_SPAN=default; band A 94.0-321.0 (T-085); band B at 1.9625 kg 96.46-327.74 Hz (rpm_lo 6945.2 rpm_lean 8193.5); at 1.9305 kg 95.63-325.19
+| cell | hub | pad case | corner | strong modes 60-400 Hz (f, cx/cy) | in band A | in band B |
+|---|---|---|---|---|---|---|
+| nominal | al6061 | pad nom (50A, E 2.456, zm 161), tray 24 | kd | 96.1 (0.72/1.30); 380.8 (0.10/0.52) | IN | out |
+| nominal | al6061 | pad nom (50A, E 2.456, zm 161), tray 24 | nom | 98.7 (0.73/1.30); 397.1 (0.09/0.52) | IN | IN |
+| nominal | al6061 | pad nom (50A, E 2.456, zm 161), tray 24 | hi | 104.2 (0.73/1.28) | IN | IN |
+| nominal | al6061 | pad soft (30A, E 1.142, Ec=E), tray 24 | kd | 94.8 (0.72/1.21); 257.2 (0.12/1.34); 325.7 (0.09/0.64) | IN | IN |
+| nominal | al6061 | pad soft (30A, E 1.142, Ec=E), tray 24 | nom | 97.3 (0.73/1.20); 243.2 (0.09/0.58); 260.6 (0.12/1.39); 342.8 (0.06/0.51) | IN | IN |
+| nominal | al6061 | pad soft (30A, E 1.142, Ec=E), tray 24 | hi | 102.6 (0.73/1.17); 258.2 (0.15/1.31); 270.8 (0.06/0.82); 335.6 (0.10/0.57) | IN | IN |
+| nominal | al6061 | pad stiff (70A, E 5.52, zm 108), tray 112 | kd | 96.1 (0.72/1.30) | IN | out |
+| nominal | al6061 | pad stiff (70A, E 5.52, zm 108), tray 112 | nom | 98.7 (0.73/1.30) | IN | IN |
+| nominal | al6061 | pad stiff (70A, E 5.52, zm 108), tray 112 | hi | 104.2 (0.73/1.28) | IN | IN |
+| nominal | al6061 | pad stiff (70A, E 5.52, zm 108), tray 24 | kd | 96.1 (0.72/1.30) | IN | out |
+| nominal | al6061 | pad stiff (70A, E 5.52, zm 108), tray 24 | nom | 98.7 (0.73/1.30) | IN | IN |
+| nominal | al6061 | pad stiff (70A, E 5.52, zm 108), tray 24 | hi | 104.2 (0.73/1.28) | IN | IN |
+| nominal | al6061 | pad nom, K 0.25 GPa (zm 74), tray 24 | kd | 96.1 (0.72/1.30); 380.8 (0.10/0.52) | IN | out |
+| nominal | al6061 | pad nom, K 0.25 GPa (zm 74), tray 24 | nom | 98.7 (0.73/1.30); 397.0 (0.09/0.53) | IN | IN |
+| nominal | al6061 | pad nom, K 0.25 GPa (zm 74), tray 24 | hi | 104.2 (0.73/1.28) | IN | IN |
+| lower | al6061 | pad nom (50A, E 2.456, zm 161), tray 24 | kd | 90.7 (0.80/1.31); 380.2 (0.11/0.60) | out | out |
+| lower | al6061 | pad nom (50A, E 2.456, zm 161), tray 24 | nom | 93.3 (0.81/1.31); 395.2 (0.12/0.60) | out | out |
+| lower | al6061 | pad nom (50A, E 2.456, zm 161), tray 24 | hi | 98.8 (0.80/1.28) | IN | IN |
+| lower | al6061 | pad soft (30A, E 1.142, Ec=E), tray 24 | kd | 89.7 (0.80/1.22); 247.0 (0.08/0.77); 259.3 (0.05/0.58); 261.9 (0.11/1.13); 325.3 (0.09/0.62) | IN | IN |
+| lower | al6061 | pad soft (30A, E 1.142, Ec=E), tray 24 | nom | 92.0 (0.81/1.22); 256.3 (0.12/1.29); 270.1 (0.08/0.73); 342.2 (0.07/0.54) | IN | IN |
+| lower | al6061 | pad soft (30A, E 1.142, Ec=E), tray 24 | hi | 97.4 (0.80/1.18); 248.8 (0.10/0.65); 263.6 (0.13/1.38); 332.8 (0.10/0.51) | IN | IN |
+| lower | al6061 | pad stiff (70A, E 5.52, zm 108), tray 112 | kd | 90.8 (0.80/1.31) | out | out |
+| lower | al6061 | pad stiff (70A, E 5.52, zm 108), tray 112 | nom | 93.3 (0.81/1.31) | out | out |
+| lower | al6061 | pad stiff (70A, E 5.52, zm 108), tray 112 | hi | 98.8 (0.80/1.28) | IN | IN |
+| lower | al6061 | pad stiff (70A, E 5.52, zm 108), tray 24 | kd | 90.7 (0.80/1.31) | out | out |
+| lower | al6061 | pad stiff (70A, E 5.52, zm 108), tray 24 | nom | 93.3 (0.81/1.31) | out | out |
+| lower | al6061 | pad stiff (70A, E 5.52, zm 108), tray 24 | hi | 98.8 (0.80/1.28) | IN | IN |
+| lower | al6061 | pad nom, K 0.25 GPa (zm 74), tray 24 | kd | 90.7 (0.80/1.31); 380.2 (0.11/0.61) | out | out |
+| lower | al6061 | pad nom, K 0.25 GPa (zm 74), tray 24 | nom | 93.3 (0.81/1.31); 395.2 (0.12/0.61) | out | out |
+| lower | al6061 | pad nom, K 0.25 GPa (zm 74), tray 24 | hi | 98.8 (0.80/1.28) | IN | IN |
+
+credible bound nominal cell / al6061 / pad nom (50A, E 2.456, zm 161), tray 24: corners with a strong mode in band A = 3 of 3, band B = 2 of 3
+credible bound lower cell / al6061 / pad nom (50A, E 2.456, zm 161), tray 24: corners with a strong mode in band A = 1 of 3, band B = 1 of 3

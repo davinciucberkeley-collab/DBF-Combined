@@ -1,0 +1,9 @@
+{
+ "faces": "sketch sa(front_plane) { const r = rect(20,20); }\nconst A = new Extrude(sa, 30, { operation: \"new\", direction: \"forward\" });\nsketch sb(front_plane) { const r = rect(10,10); }\nconst B = new Extrude(sb, 30, { operation: \"new\", direction: \"forward\" });\n",
+ "ext_draft": "sketch s(front_plane) { const r = rect(20,20); }\nconst f = new Extrude(s, 30, { operation: \"new\", direction: \"forward\", draft: 10 });\n",
+ "ext_taper": "sketch s(front_plane) { const r = rect(20,20); }\nconst f = new Extrude(s, 30, { operation: \"new\", direction: \"forward\", taper: 10 });\n",
+ "ext_scale": "sketch s(front_plane) { const r = rect(20,20); }\nconst f = new Extrude(s, 30, { operation: \"new\", direction: \"forward\", scale: 0.5 });\n",
+ "sweep_scale": "sketch s(front_plane) { const r = rect(20,20); }\nconst f = sweep(s, path.line([0,0,0],[0,-30,0]), { scale: 0.5 });\n",
+ "loft_bogus": "sketch s(front_plane) { const r = rect(-10,-10,20,20); }\nsketch s2(top_plane) { const r = rect(-5,-5,10,10); }\nconst f = loft([s, s2], { bogus: 1 });\n",
+ "loft_one": "sketch s(front_plane) { const r = rect(-10,-10,20,20); }\nconst f = loft([s]);\n"
+}

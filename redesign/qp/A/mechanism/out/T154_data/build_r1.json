@@ -1,0 +1,5 @@
+{"rect_front": "sketch s(front_plane) {\n  const r = rect(10, 20);\n}\nconst body = new Extrude(s, 5, { operation: \"new\", direction: \"forward\" });",
+ "rectangle_front": "sketch s(front_plane) {\n  const r = rectangle(10, 20);\n}\nconst body = new Extrude(s, 5, { operation: \"new\", direction: \"forward\" });",
+ "circle_top": "sketch s(top_plane) {\n  const c = circle(5);\n}\nconst body = new Extrude(s, 5, { operation: \"new\", direction: \"forward\" });",
+ "empty_right": "sketch s(right_plane) {\n}",
+ "line_front": "sketch s(front_plane) {\n  const l = line(0, 0, 10, 0);\n}"}

@@ -1,0 +1,4 @@
+{
+ "P1_top_plane": "sketch s(top_plane) { const r = rect(10, 20, 5, 5); }\nconst b = new Extrude(s, 4, { operation: \"new\", direction: \"symmetric\" });\n",
+ "P2_disjoint_add": "sketch s(front_plane) { const r = rect(0, 0, 5, 5); }\nconst b = new Extrude(s, 4, { operation: \"new\", direction: \"symmetric\" });\nsketch t(front_plane) { const q = rect(20, 0, 5, 5); }\nconst c = new Extrude(t, 4, { operation: \"add\", direction: \"symmetric\", target: b });\nsketch u(front_plane) { const q2 = rect(0, 0, 5, 5); }\nconst d = new Extrude(u, 2, { operation: \"cut\", direction: \"symmetric\", target: c });\n"
+}

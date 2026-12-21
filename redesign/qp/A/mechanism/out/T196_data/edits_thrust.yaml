@@ -1,0 +1,4 @@
+- {set: "components[prp-001-ll].propulsion.max_thrust_n", value: 11.7}
+- {set: "components[prp-001-lr].propulsion.max_thrust_n", value: 11.7}
+- {set: "components[prp-001-ul].propulsion.max_thrust_n", value: 11.7}
+- {set: "components[prp-001-ur].propulsion.max_thrust_n", value: 11.7}

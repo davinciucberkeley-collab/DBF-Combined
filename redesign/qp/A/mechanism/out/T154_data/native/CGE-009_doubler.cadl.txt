@@ -1,0 +1,10 @@
+// CGE-009 doubler sleeve, CF 12x10 (bore 10.2) straight simplification (5 mm outer taper NOT modelled): wing.py:695-697 DBL_T 1 mm, DBL_RO=6.0 DBL_RI=5.1 (TUBE_RO 5 + 0.1), DBL_S0..S1 = 11..47 mm => 36 mm
+// OD 12 mm, ID 10.2 mm, length 36 mm; sketch units mm (T-154). Axis along -y (forward extrude on front_plane).
+const OD = parameter(12, 1, 100, 0.1);
+const ID = parameter(10.2, 1, 100, 0.1);
+const L = parameter(36, 1, 2000, 0.1);
+sketch s(front_plane) {
+  const outer = circle(0, 0, OD / 2);
+  const inner = circle(0, 0, ID / 2);
+}
+const body = new Extrude(s, L, { operation: "new", direction: "forward" });

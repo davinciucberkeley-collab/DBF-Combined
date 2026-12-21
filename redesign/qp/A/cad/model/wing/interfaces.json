@@ -7,12 +7,57 @@
    "name": "Wing core, XPS 25 kg/m3 + tape skin + glue + hinge tape (lumped)",
    "subsystem": "wing",
    "status": "MODELLED",
-   "mass_g": 100.1,
+   "mass_g": 105.7,
    "material": "XPS foam 25 kg/m3 + packing tape",
    "cg_xyz_m": [
-    0.0869,
+    0.0868,
     0.0,
     -0.0008
+   ],
+   "make_or_buy": "make",
+   "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)"
+  },
+  {
+   "id": "WNG-015-R",
+   "name": "Fixed trailing-edge strip (R, D-278 / T-143b): XPS 25 kg/m3, the wing aft section (hinge x 183.8 mm to the trailing edge) with its nose on the slanted cove face, bonded to the core cove face, tape skin, no glass; |y| 403..475 mm; EST mass = section 266 mm2 x 72 mm x 25 kg/m3 foam 0.48 g + tape 0.51 g (54 g/m2 EST) + epoxy bond line 0.16 g",
+   "subsystem": "wing",
+   "status": "MODELLED",
+   "mass_g": 1.15,
+   "material": "XPS foam 25 kg/m3 + packing tape + epoxy",
+   "cg_xyz_m": [
+    0.2025,
+    0.439,
+    -0.0048
+   ],
+   "make_or_buy": "make",
+   "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)"
+  },
+  {
+   "id": "WNG-015-L",
+   "name": "Fixed trailing-edge strip (L, D-278 / T-143b): XPS 25 kg/m3, the wing aft section (hinge x 183.8 mm to the trailing edge) with its nose on the slanted cove face, bonded to the core cove face, tape skin, no glass; |y| 403..475 mm; EST mass = section 266 mm2 x 72 mm x 25 kg/m3 foam 0.48 g + tape 0.51 g (54 g/m2 EST) + epoxy bond line 0.16 g",
+   "subsystem": "wing",
+   "status": "MODELLED",
+   "mass_g": 1.15,
+   "material": "XPS foam 25 kg/m3 + packing tape + epoxy",
+   "cg_xyz_m": [
+    0.2025,
+    -0.439,
+    -0.0048
+   ],
+   "make_or_buy": "make",
+   "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)"
+  },
+  {
+   "id": "WNG-016",
+   "name": "Fixed trailing-edge strip, centre (D-279 / T-143e): XPS 25 kg/m3, the wing aft section (hinge x 183.8 mm to the trailing edge) with its nose on the slanted cove face, bonded to the (skinned) core cove face between the two elevons, tape skin, no glass; |y| <= 39.5 mm (the elevon end clearance 0.5 mm inside ELEV_Y0 40 mm); EST mass = section 266 mm2 x 79 mm x 25 kg/m3 foam 0.53 g + tape 0.57 g (54 g/m2 EST, both end faces) + epoxy bond line 0.18 g",
+   "subsystem": "wing",
+   "status": "MODELLED",
+   "mass_g": 1.27,
+   "material": "XPS foam 25 kg/m3 + packing tape + epoxy",
+   "cg_xyz_m": [
+    0.2025,
+    0.0,
+    -0.0048
    ],
    "make_or_buy": "make",
    "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)"
@@ -109,14 +154,14 @@
   },
   {
    "id": "WNG-002",
-   "name": "Spar, CF tube 12x10 x 0.90 m",
+   "name": "Spar, CF tube 12x10 x 0.95 m (D-278: full span B, tip to tip, flush with the core tips)",
    "subsystem": "wing",
    "status": "MODELLED",
-   "mass_g": 49.8,
+   "mass_g": 52.5,
    "material": "CFRP tube",
    "cg_xyz_m": [
     0.06,
-    -0.0,
+    0.0,
     0.0
    ],
    "make_or_buy": "make",
@@ -199,11 +244,11 @@
   },
   {
    "id": "WNG-006-R",
-   "name": "Elevon right",
+   "name": "Elevon right (D-271: 2 plies 1080 glass + epoxy wet-layup skin on both faces and the nose face, a closed torsion cell; tape hinge on the upper surface only; mass 6.7 g foam + tape + 5.7 g EST glass net of the tape)",
    "subsystem": "wing",
    "status": "MODELLED",
-   "mass_g": 6.7,
-   "material": "XPS foam + tape",
+   "mass_g": 12.4,
+   "material": "XPS foam + 1080 glass / epoxy skin",
    "cg_xyz_m": [
     0.2042,
     0.195,
@@ -214,11 +259,11 @@
   },
   {
    "id": "WNG-006-L",
-   "name": "Elevon left",
+   "name": "Elevon left (D-271: glass skin as the right elevon)",
    "subsystem": "wing",
    "status": "MODELLED",
-   "mass_g": 6.7,
-   "material": "XPS foam + tape",
+   "mass_g": 12.4,
+   "material": "XPS foam + 1080 glass / epoxy skin",
    "cg_xyz_m": [
     0.2042,
     -0.195,
@@ -274,7 +319,7 @@
   },
   {
    "id": "WNG-009-R",
-   "name": "Hinge damper stator (R): printed housing + pin, 12,500 cSt silicone fluid, 2 silicone preload strips",
+   "name": "Hinge damper stator (R): printed housing + pin, 40,000 cSt silicone fluid (D-283; preload strips removed)",
    "subsystem": "wing",
    "status": "MODELLED",
    "mass_g": 2.0,
@@ -349,7 +394,7 @@
   },
   {
    "id": "WNG-009-L",
-   "name": "Hinge damper stator (L): printed housing + pin, 12,500 cSt silicone fluid, 2 silicone preload strips",
+   "name": "Hinge damper stator (L): printed housing + pin, 40,000 cSt silicone fluid (D-283; preload strips removed)",
    "subsystem": "wing",
    "status": "MODELLED",
    "mass_g": 2.0,
@@ -402,6 +447,30 @@
    "via": "CT-EPOXY",
    "owner": "wing",
    "notes": "cove CF strip wetted into the skin laminate"
+  },
+  {
+   "id": "E-WNG-93R",
+   "part_a": "WNG-015-R",
+   "part_b": "WNG-001",
+   "via": "CT-EPOXY",
+   "owner": "wing",
+   "notes": "fixed trailing-edge strip bonded on the core cove face at the tip, outboard of the fin node (D-278)"
+  },
+  {
+   "id": "E-WNG-93L",
+   "part_a": "WNG-015-L",
+   "part_b": "WNG-001",
+   "via": "CT-EPOXY",
+   "owner": "wing",
+   "notes": "fixed trailing-edge strip bonded on the core cove face at the tip, outboard of the fin node (D-278)"
+  },
+  {
+   "id": "E-WNG-94",
+   "part_a": "WNG-016",
+   "part_b": "WNG-001",
+   "via": "CT-EPOXY",
+   "owner": "wing",
+   "notes": "centre fixed trailing-edge strip bonded on the core cove face between the two elevons (D-279)"
   },
   {
    "id": "E-WNG-81R",
@@ -645,11 +714,11 @@
  "acknowledges": [
   "E-ASM-01",
   "E-AVN-01",
-  "E-AVN-04",
-  "E-AVN-07",
-  "E-AVN-10",
-  "E-AVN-13",
+  "E-AVN-08",
+  "E-AVN-11",
   "E-AVN-14",
+  "E-AVN-17",
+  "E-AVN-18",
   "E-CGE-28",
   "E-CGE-29",
   "E-CGE-32",
@@ -671,8 +740,8 @@
   "E-HRN-32",
   "E-HRN-33",
   "E-MEC-01",
-  "E-MEC-05",
-  "E-MEC-07",
-  "E-MEC-11"
+  "E-MEC-06",
+  "E-MEC-08",
+  "E-MEC-13"
  ]
 }

@@ -1,0 +1,4 @@
+D275_TU09_T074: t_c3g0 111.364 t_c3g1 113.364 | peak |p| after t_c3g0 65.4 deg/s | bank at reversal 40.4 deg | 60 deg change 1.37 s
+D275_TU09_T074rec: t_c3g0 111.064 t_c3g1 113.064 | peak |p| after t_c3g0 65.5 deg/s | bank at reversal 39.9 deg | 60 deg change 1.32 s
+T133_TU09_T074: t_c3g0 111.464 t_c3g1 113.464 | peak |p| after t_c3g0 65.5 deg/s | bank at reversal 40.1 deg | 60 deg change 1.37 s
+T101TU09_T074: t_c3g0 110.163 t_c3g1 112.163 | peak |p| after t_c3g0 62.4 deg/s | bank at reversal 41.8 deg | 60 deg change 1.47 s

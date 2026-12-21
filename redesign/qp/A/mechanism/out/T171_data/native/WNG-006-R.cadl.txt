@@ -1,0 +1,8 @@
+// WNG-006-R elevon, wing.py:1172-1174 via k09kit.elevon (fusion/k09kit.py:416): aft section_loop(COORDS, chord C 245, x 0.75..1.0, n=8) (18 points, polyline; the repo lofts two equal sections 'smooth=True', the native is the straight prism of the same polyline), y ELEV_Y0+GAP_Y .. ELEV_Y1-GAP_Y = 40.5..349.5 (common.py:36, wing.py:14). Horn rib slot cut_box x 186.15..238.85 (HORN_SLOT_X electrical.py:845), y hy +-1.1 (hy = ROD_Y(1) = 191.500, electrical.py:1529, 1541), z -12..4 (electrical.py:1541).
+// Own origin y = hy; front_plane (x,z) = repo (x,z); reverse = +y, forward = -y. Prism = reverse 158.000 (new) + forward 151.000 (add).
+sketch s(front_plane) { const p = polygon([[245.0000,-4.7000],[242.6688,-4.7023],[236.0301,-4.6065],[226.0947,-4.2197],[214.3750,-3.3353],[202.6553,-2.1306],[192.7199,-0.9221],[186.0812,-0.0374],[183.7500,0.2950],[183.7500,-8.3416],[186.0812,-8.2407],[192.7199,-7.9494],[202.6553,-7.5397],[214.3750,-7.0536],[226.0947,-6.5175],[236.0301,-5.9262],[242.6688,-5.4445],[245.0000,-5.3000]]); }
+const e1 = new Extrude(s, 158.0000, { operation: "new", direction: "reverse" });
+sketch t(front_plane) { const q = polygon([[245.0000,-4.7000],[242.6688,-4.7023],[236.0301,-4.6065],[226.0947,-4.2197],[214.3750,-3.3353],[202.6553,-2.1306],[192.7199,-0.9221],[186.0812,-0.0374],[183.7500,0.2950],[183.7500,-8.3416],[186.0812,-8.2407],[192.7199,-7.9494],[202.6553,-7.5397],[214.3750,-7.0536],[226.0947,-6.5175],[236.0301,-5.9262],[242.6688,-5.4445],[245.0000,-5.3000]]); }
+const e2 = new Extrude(t, 151.0000, { operation: "add", direction: "forward", target: e1 });
+sketch k(front_plane) { const r = rect(186.1500, -12, 52.7000, 16); }
+const slot = new Extrude(k, 2.2000, { operation: "cut", direction: "symmetric", target: e2 });

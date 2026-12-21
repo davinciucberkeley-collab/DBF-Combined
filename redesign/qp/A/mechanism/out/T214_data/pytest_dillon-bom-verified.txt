@@ -1,0 +1,13 @@
+......................                                                   [100%]
+============================== warnings summary ===============================
+tests/test_build_index_design.py::test_rows_json_written_and_aligned
+tests/test_build_index_design.py::test_scorecard_json_unchanged_by_rows
+tests/test_build_index_design.py::test_rows_json_failure_does_not_break_index
+tests/test_build_index_design.py::test_rows_have_text
+tests/test_build_index_design.py::test_bom_json_none_without_bom_and_entry_key
+tests/test_build_index_design.py::test_claims_key_in_entries
+  C:\Users\dillo\Downloads\Berkeley\Fall\Capstone\dbf-hangar\.venv\Lib\site-packages\trimesh\triangles.py:302: RuntimeWarning: invalid value encountered in divide
+    center_mass = integrated[1:4] / volume
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+22 passed, 1 deselected, 6 warnings in 40.40s

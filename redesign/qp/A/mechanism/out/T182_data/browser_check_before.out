@@ -1,0 +1,25 @@
+PASS before: 5 hidden, 1 selected
+PASS build hides parts
+PASS build still open after refresh
+hidden after leave: 126 selection: []
+FAIL M2 re-render then leave: the 5 hidden before are the only ones hidden
+FAIL M2 selection restored
+FAIL refresh with tab closed keeps 5 hidden
+PASS timer stopped on leave
+FAIL plain open/leave restores 5 hidden and selection
+PASS switch to c172-rc: build tab hidden
+(page error: Show all | ▾ | ◉ | ◌ | wng-001 | wing | ◉ | ◌ | avn-005 | other | ◉ | ◌ | avn-006 | other | ◉ | ◌ | avn-008 | stru)
+FAIL M3 renders with bad price
+FAIL M3 header 1 of n priced, total 5.00
+FAIL M3 bad cells show -
+PASS BOM 57 rows
+PASS BOM total
+PASS Build 77 rows
+PASS Scorecard renders
+FAIL tab buttons carry role=tab and one aria-selected
+PASS c172-rc BOM renders, Build hidden
+PASS c172-rc scorecard
+PASS c172-rc no error box
+PASS 0 page errors
+[]
+SOME FAIL

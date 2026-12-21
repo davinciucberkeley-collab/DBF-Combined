@@ -1,0 +1,57 @@
+
+## F13 as drawn: arms 10x8, pack -8 mm, INCLINED (focalised) Sorbothane-30 pads, T-carrier, cups / doublers  (t123_72.json, 72 cases)
+| config | cases | mass kg | GM pit | GM rll | GM yaw | FC window 1 / 0.5 % | FC sweep 1 / 0.5 % | worst sweep case (0.5 %) | PASS (GM >= 2.0, window and sweep <= 30) |
+|---|---|---|---|---|---|---|---|---|---|
+| mnt12 zeta0.4 f_trans 39/40/39 Hz f_rot 95/155/95 Hz@s+0.075 | 72 | 1.931 | 5.97 | 2.72 | 2.37 | 4.42 / 4.46 | 17.59 / 29.36 | ['nominal', 'petg', 'rigid+rot'] kd at 10925 rpm | YES |
+|  worst GM pit | 5.97 at group ['lower', 'al6061', 'pad nom (50A, E 2.456, zm 161), tray 24'] kind hi scale 1.2 | | | | | | | | |
+|  worst GM rll | 2.72 at group ['lower', 'petg', 'pad soft (30A, E 1.142, Ec=E), tray 24'] kind hi scale 1.0 | | | | | | | | |
+|  worst GM yaw | 2.37 at group ['nominal', 'petg', 'pad stiff (70A, E 5.52, zm 108), tray 112'] kind kd scale 0.8 | | | | | | | | |
+| mnt12 zeta0.3 sens f_trans 39/40/39 Hz f_rot 95/155/95 Hz@s+0.075 | 72 | 1.931 | 5.61 | 2.72 | 2.37 | 3.49 / 3.52 | 13.62 / 22.74 | ['nominal', 'petg', 'rigid+rot'] kd at 10925 rpm | YES |
+|  worst GM pit | 5.61 at group ['lower', 'al6061', 'pad nom (50A, E 2.456, zm 161), tray 24'] kind hi scale 1.2 | | | | | | | | |
+|  worst GM rll | 2.72 at group ['lower', 'petg', 'pad soft (30A, E 1.142, Ec=E), tray 24'] kind hi scale 1.0 | | | | | | | | |
+|  worst GM yaw | 2.37 at group ['nominal', 'petg', 'pad stiff (70A, E 5.52, zm 108), tray 112'] kind kd scale 0.8 | | | | | | | | |
+| mnt12 zeta0.4 f x0.9 sens f_trans 35/36/35 Hz f_rot 85/140/85 Hz@s+0.075 | 72 | 1.931 | 5.28 | 2.60 | 2.37 | 3.90 / 3.94 | 15.64 / 26.11 | ['nominal', 'petg', 'rigid+rot'] kd at 10925 rpm | YES |
+|  worst GM pit | 5.28 at group ['lower', 'al6061', 'pad nom (50A, E 2.456, zm 161), tray 24'] kind hi scale 1.2 | | | | | | | | |
+|  worst GM rll | 2.60 at group ['lower', 'petg', 'pad soft (30A, E 1.142, Ec=E), tray 24'] kind hi scale 1.0 | | | | | | | | |
+|  worst GM yaw | 2.37 at group ['nominal', 'petg', 'pad stiff (70A, E 5.52, zm 108), tray 112'] kind kd scale 0.8 | | | | | | | | |
+
+params (cfg mnt12 zeta0.4 f_trans 39/40/39 Hz f_rot 95/155/95 Hz@s+0.075): vib_fc_ms2 [17.59, 29.36, 17.55, 29.29, 12.55, 13.28]; gm_nominal [9.19, 9.33, 7.29, 4.59, 3.43, 2.72, 2.44, 2.44, 2.44]; gm_shifted [6.45, 7.64, 9.62, 5.36, 6.16, 3.88, 2.37, 2.41, 2.41]; gm_shifted_up [6.75, 6.25, 5.97, 3.43, 3.03, 2.85, 2.44, 2.44, 2.48]
+D-185 (a) info: 30 of 72 cases flag a strong mode (cx or cy >= 0.5, 60-400 Hz) in the band; band 95.6-325.2 Hz; old fixed band 94-321 Hz: 30 of 72
+
+## T123 fwd stop CAD: pack x = XP (CAD forward stop)  (t123_72.json, 72 cases)
+| config | cases | mass kg | GM pit | GM rll | GM yaw | FC window 1 / 0.5 % | FC sweep 1 / 0.5 % | worst sweep case (0.5 %) | PASS (GM >= 2.0, window and sweep <= 30) |
+|---|---|---|---|---|---|---|---|---|---|
+| mnt12 zeta0.4 f_trans 39/40/39 Hz f_rot 95/155/95 Hz@s+0.075 | 72 | 1.931 | 5.97 | 2.68 | 2.19 | 4.71 / 5.10 | 19.22 / 32.46 | ['nominal', 'petg', 'rigid+rot'] kd at 10900 rpm | no |
+|  worst GM pit | 5.97 at group ['lower', 'al6061', 'pad nom (50A, E 2.456, zm 161), tray 24'] kind hi scale 1.2 | | | | | | | | |
+|  worst GM rll | 2.68 at group ['lower', 'petg', 'pad soft (30A, E 1.142, Ec=E), tray 24'] kind hi scale 1.0 | | | | | | | | |
+|  worst GM yaw | 2.19 at group ['nominal', 'al6061', 'pad soft (30A, E 1.142, Ec=E), tray 24'] kind kd scale 0.8 | | | | | | | | |
+| mnt12 zeta0.3 sens f_trans 39/40/39 Hz f_rot 95/155/95 Hz@s+0.075 | 72 | 1.931 | 5.61 | 2.68 | 2.19 | 3.71 / 4.01 | 14.88 / 25.15 | ['nominal', 'petg', 'rigid+rot'] kd at 10900 rpm | YES |
+|  worst GM pit | 5.61 at group ['lower', 'al6061', 'pad nom (50A, E 2.456, zm 161), tray 24'] kind hi scale 1.2 | | | | | | | | |
+|  worst GM rll | 2.68 at group ['lower', 'petg', 'pad soft (30A, E 1.142, Ec=E), tray 24'] kind hi scale 1.0 | | | | | | | | |
+|  worst GM yaw | 2.19 at group ['nominal', 'al6061', 'pad soft (30A, E 1.142, Ec=E), tray 24'] kind kd scale 0.8 | | | | | | | | |
+| mnt12 zeta0.4 f x0.9 sens f_trans 35/36/35 Hz f_rot 85/140/85 Hz@s+0.075 | 72 | 1.931 | 5.20 | 2.56 | 2.19 | 4.16 / 4.51 | 17.09 / 28.86 | ['nominal', 'petg', 'rigid+rot'] kd at 10900 rpm | YES |
+|  worst GM pit | 5.20 at group ['lower', 'al6061', 'rigid+rot'] kind hi scale 1.2 | | | | | | | | |
+|  worst GM rll | 2.56 at group ['lower', 'petg', 'pad soft (30A, E 1.142, Ec=E), tray 24'] kind hi scale 1.0 | | | | | | | | |
+|  worst GM yaw | 2.19 at group ['nominal', 'al6061', 'pad soft (30A, E 1.142, Ec=E), tray 24'] kind kd scale 0.8 | | | | | | | | |
+
+params (cfg mnt12 zeta0.4 f_trans 39/40/39 Hz f_rot 95/155/95 Hz@s+0.075): vib_fc_ms2 [19.22, 32.46, 19.06, 31.72, 11.08, 13.38]; gm_nominal [9.92, 10.08, 7.52, 4.45, 3.38, 2.68, 2.44, 2.44, 2.44]; gm_shifted [6.35, 7.64, 9.77, 5.36, 6.16, 3.82, 2.19, 2.41, 2.41]; gm_shifted_up [6.75, 6.25, 5.97, 3.32, 2.98, 2.81, 2.44, 2.44, 2.48]
+D-185 (a) info: 28 of 72 cases flag a strong mode (cx or cy >= 0.5, 60-400 Hz) in the band; band 95.6-325.2 Hz; old fixed band 94-321 Hz: 28 of 72
+
+## T123 flying: pack x = XP + TRIM (aft stop)  (t123_72.json, 72 cases)
+| config | cases | mass kg | GM pit | GM rll | GM yaw | FC window 1 / 0.5 % | FC sweep 1 / 0.5 % | worst sweep case (0.5 %) | PASS (GM >= 2.0, window and sweep <= 30) |
+|---|---|---|---|---|---|---|---|---|---|
+| mnt12 zeta0.4 f_trans 39/40/39 Hz f_rot 95/155/95 Hz@s+0.075 | 72 | 1.931 | 5.79 | 2.44 | 2.16 | 6.05 / 6.52 | 37.54 / 66.34 | ['lower', 'petg', 'rigid+rot'] hi at 11325 rpm | no |
+|  worst GM pit | 5.79 at group ['lower', 'al6061', 'pad nom (50A, E 2.456, zm 161), tray 24'] kind hi scale 1.2 | | | | | | | | |
+|  worst GM rll | 2.44 at group ['lower', 'petg', 'pad soft (30A, E 1.142, Ec=E), tray 24'] kind hi scale 1.0 | | | | | | | | |
+|  worst GM yaw | 2.16 at group ['nominal', 'al6061', 'pad soft (30A, E 1.142, Ec=E), tray 24'] kind kd scale 1.2 | | | | | | | | |
+| mnt12 zeta0.3 sens f_trans 39/40/39 Hz f_rot 95/155/95 Hz@s+0.075 | 72 | 1.931 | 5.36 | 2.48 | 2.16 | 4.87 / 5.20 | 29.02 / 51.52 | ['nominal', 'al6061', 'pad stiff (70A, E 5.52, zm 108), tray 24'] hi at 6025 rpm | no |
+|  worst GM pit | 5.36 at group ['lower', 'al6061', 'pad nom (50A, E 2.456, zm 161), tray 24'] kind hi scale 1.2 | | | | | | | | |
+|  worst GM rll | 2.48 at group ['lower', 'petg', 'pad soft (30A, E 1.142, Ec=E), tray 24'] kind hi scale 1.0 | | | | | | | | |
+|  worst GM yaw | 2.16 at group ['nominal', 'al6061', 'pad soft (30A, E 1.142, Ec=E), tray 24'] kind kd scale 1.2 | | | | | | | | |
+| mnt12 zeta0.4 f x0.9 sens f_trans 35/36/35 Hz f_rot 85/140/85 Hz@s+0.075 | 72 | 1.931 | 5.12 | 2.37 | 2.16 | 5.30 / 5.73 | 33.40 / 59.02 | ['lower', 'petg', 'rigid+rot'] hi at 11325 rpm | no |
+|  worst GM pit | 5.12 at group ['lower', 'al6061', 'pad nom (50A, E 2.456, zm 161), tray 24'] kind nom scale 1.2 | | | | | | | | |
+|  worst GM rll | 2.37 at group ['lower', 'petg', 'pad soft (30A, E 1.142, Ec=E), tray 24'] kind hi scale 1.0 | | | | | | | | |
+|  worst GM yaw | 2.16 at group ['nominal', 'al6061', 'pad soft (30A, E 1.142, Ec=E), tray 24'] kind kd scale 1.2 | | | | | | | | |
+
+params (cfg mnt12 zeta0.4 f_trans 39/40/39 Hz f_rot 95/155/95 Hz@s+0.075): vib_fc_ms2 [34.07, 59.97, 36.53, 63.43, 37.54, 66.34]; gm_nominal [9.77, 8.38, 6.16, 3.82, 3.03, 2.44, 2.37, 2.16, 2.16]; gm_shifted [6.16, 7.29, 9.48, 5.28, 6.06, 3.43, 2.37, 2.37, 2.37]; gm_shifted_up [6.25, 5.97, 5.79, 2.98, 2.72, 2.6, 2.16, 2.37, 2.48]
+D-185 (a) info: 42 of 72 cases flag a strong mode (cx or cy >= 0.5, 60-400 Hz) in the band; band 95.6-325.2 Hz; old fixed band 94-321 Hz: 50 of 72

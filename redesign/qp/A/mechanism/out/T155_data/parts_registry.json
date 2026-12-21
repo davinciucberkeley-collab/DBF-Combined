@@ -1,0 +1,1397 @@
+{
+ "WNG-001": {
+  "id": "WNG-001",
+  "name": "Wing core, XPS 25 kg/m3 + tape skin + glue + hinge tape (lumped)",
+  "subsystem": "wing",
+  "mass_g": "105.7",
+  "material": "XPS foam 25 kg/m3 + packing tape",
+  "make_or_buy": "make",
+  "electrical": "None",
+  "cg": "None"
+ },
+ "WNG-015-R": {
+  "id": "WNG-015-R",
+  "name": "Fixed trailing-edge strip (R, D-278 / T-143b): XPS 25 kg/m3, the wing aft section (hinge x 183.8 mm to the trailing edge) with its nose on the slanted cove face, bonded to the core cove face, tape skin, no glass; |y| 403..475 mm; EST mass = section 266 mm2 x 72 mm x 25 kg/m3 foam 0.48 g + tape 0.51 ",
+  "subsystem": "wing",
+  "mass_g": "1.15",
+  "material": "XPS foam 25 kg/m3 + packing tape + epoxy",
+  "make_or_buy": "make",
+  "electrical": "None",
+  "cg": "None"
+ },
+ "WNG-015-L": {
+  "id": "WNG-015-L",
+  "name": "Fixed trailing-edge strip (L, D-278 / T-143b): XPS 25 kg/m3, the wing aft section (hinge x 183.8 mm to the trailing edge) with its nose on the slanted cove face, bonded to the core cove face, tape skin, no glass; |y| 403..475 mm; EST mass = section 266 mm2 x 72 mm x 25 kg/m3 foam 0.48 g + tape 0.51 ",
+  "subsystem": "wing",
+  "mass_g": "1.15",
+  "material": "XPS foam 25 kg/m3 + packing tape + epoxy",
+  "make_or_buy": "make",
+  "electrical": "None",
+  "cg": "None"
+ },
+ "WNG-016": {
+  "id": "WNG-016",
+  "name": "Fixed trailing-edge strip, centre (D-279 / T-143e): XPS 25 kg/m3, the wing aft section (hinge x 183.8 mm to the trailing edge) with its nose on the slanted cove face, bonded to the (skinned) core cove face between the two elevons, tape skin, no glass; |y| <= 39.5 mm (the elevon end clearance 0.5 mm ",
+  "subsystem": "wing",
+  "mass_g": "1.27",
+  "material": "XPS foam 25 kg/m3 + packing tape + epoxy",
+  "make_or_buy": "make",
+  "electrical": "None",
+  "cg": "None"
+ },
+ "WNG-011": {
+  "id": "WNG-011",
+  "name": "Wing torsion skin: 1 ply 48 g/m2 glass at +-45 deg wet-laid on the core, closed over the leading edge and the cove face, y -0.40..+0.40, wet ply 0.054 mm (EST) drawn as a shell inside the core outline; openings as the core (slots, pockets, windows); mass = shell volume x 1.63 g/cm3 (88 g/m2 / 0.054 ",
+  "subsystem": "wing",
+  "mass_g": "26.7",
+  "material": "glass cloth 48 g/m2 + epoxy",
+  "make_or_buy": "make",
+  "electrical": "None",
+  "cg": "None"
+ },
+ "WNG-012": {
+  "id": "WNG-012",
+  "name": "Cove CF strip, section 6 x 0.5 mm = 3 mm2 (only the area is given, T-071 l.32; width, thickness and product -), y -0.40..+0.40, under the skin on the cove face; mass = volume x 1.55 g/cm3",
+  "subsystem": "wing",
+  "mass_g": "3.7",
+  "material": "CFRP strip",
+  "make_or_buy": "make",
+  "electrical": "None",
+  "cg": "None"
+ },
+ "WNG-014-R": {
+  "id": "WNG-014-R",
+  "name": "Wing torsion skin plies 2-3 (R, T-077 p8, D-226 / AM-016): 2 more plies of 48 g/m2 glass at +-45 deg wet-laid over ply 1, |y| 0.052..0.400 (the torsion bay between the centre and fin bulkheads plus laps), closed over the LE and the cove face; drawn inside ply 1 (core machined smaller by the total); ",
+  "subsystem": "wing",
+  "mass_g": "23.2",
+  "material": "glass cloth 48 g/m2 + epoxy",
+  "make_or_buy": "make",
+  "electrical": "None",
+  "cg": "None"
+ },
+ "WNG-013-R": {
+  "id": "WNG-013-R",
+  "name": "Centre bulkhead (R, T-077 p8, D-226 s3): 0.5 mm CF sheet (waterjet, BOM T2) cut to the cell inside the 3 skin plies (LE to the cove), y 60.0..60.5 mm, spar hole 12 mm (flox), servo-lead slot and (left) I2C hole; 2-ply 1080 tape lap 8 mm on the skin round the edge; CGE-006 flange bonded on its inboar",
+  "subsystem": "wing",
+  "mass_g": "4.0",
+  "material": "CF fabric laminate (cut sheet) + glass tape",
+  "make_or_buy": "make",
+  "electrical": "None",
+  "cg": "None"
+ },
+ "WNG-014-L": {
+  "id": "WNG-014-L",
+  "name": "Wing torsion skin plies 2-3 (L, T-077 p8, D-226 / AM-016): 2 more plies of 48 g/m2 glass at +-45 deg wet-laid over ply 1, |y| 0.052..0.400 (the torsion bay between the centre and fin bulkheads plus laps), closed over the LE and the cove face; drawn inside ply 1 (core machined smaller by the total); ",
+  "subsystem": "wing",
+  "mass_g": "23.2",
+  "material": "glass cloth 48 g/m2 + epoxy",
+  "make_or_buy": "make",
+  "electrical": "None",
+  "cg": "None"
+ },
+ "WNG-013-L": {
+  "id": "WNG-013-L",
+  "name": "Centre bulkhead (L, T-077 p8, D-226 s3): 0.5 mm CF sheet (waterjet, BOM T2) cut to the cell inside the 3 skin plies (LE to the cove), y -60.0..60.5 mm, spar hole 12 mm (flox), servo-lead slot and (left) I2C hole; 2-ply 1080 tape lap 8 mm on the skin round the edge; CGE-006 flange bonded on its inboa",
+  "subsystem": "wing",
+  "mass_g": "4.0",
+  "material": "CF fabric laminate (cut sheet) + glass tape",
+  "make_or_buy": "make",
+  "electrical": "None",
+  "cg": "None"
+ },
+ "WNG-002": {
+  "id": "WNG-002",
+  "name": "Spar, CF tube 12x10 x 0.95 m (D-278: full span B, tip to tip, flush with the core tips)",
+  "subsystem": "wing",
+  "mass_g": "52.5",
+  "material": "CFRP tube",
+  "make_or_buy": "make",
+  "electrical": "None",
+  "cg": "None"
+ },
+ "WNG-003-C": {
+  "id": "WNG-003-C",
+  "name": "Spar plug (centre clamp)",
+  "subsystem": "wing",
+  "mass_g": "1.42",
+  "material": "PETG (printed)",
+  "make_or_buy": "make",
+  "electrical": "None",
+  "cg": "None"
+ },
+ "WNG-004-R": {
+  "id": "WNG-004-R",
+  "name": "Spar plug (right strut clamp)",
+  "subsystem": "wing",
+  "mass_g": "1.42",
+  "material": "PETG (printed)",
+  "make_or_buy": "make",
+  "electrical": "None",
+  "cg": "None"
+ },
+ "WNG-004-L": {
+  "id": "WNG-004-L",
+  "name": "Spar plug (left strut clamp)",
+  "subsystem": "wing",
+  "mass_g": "1.42",
+  "material": "PETG (printed)",
+  "make_or_buy": "make",
+  "electrical": "None",
+  "cg": "None"
+ },
+ "WNG-005-R": {
+  "id": "WNG-005-R",
+  "name": "Spar plug (right rib clamp)",
+  "subsystem": "wing",
+  "mass_g": "1.42",
+  "material": "PETG (printed)",
+  "make_or_buy": "make",
+  "electrical": "None",
+  "cg": "None"
+ },
+ "WNG-005-L": {
+  "id": "WNG-005-L",
+  "name": "Spar plug (left rib clamp)",
+  "subsystem": "wing",
+  "mass_g": "1.42",
+  "material": "PETG (printed)",
+  "make_or_buy": "make",
+  "electrical": "None",
+  "cg": "None"
+ },
+ "WNG-006-R": {
+  "id": "WNG-006-R",
+  "name": "Elevon right (D-271: 2 plies 1080 glass + epoxy wet-layup skin on both faces and the nose face, a closed torsion cell; tape hinge on the upper surface only; mass 6.7 g foam + tape + 5.7 g EST glass net of the tape)",
+  "subsystem": "wing",
+  "mass_g": "12.4",
+  "material": "XPS foam + 1080 glass / epoxy skin",
+  "make_or_buy": "make",
+  "electrical": "None",
+  "cg": "None"
+ },
+ "WNG-006-L": {
+  "id": "WNG-006-L",
+  "name": "Elevon left (D-271: glass skin as the right elevon)",
+  "subsystem": "wing",
+  "mass_g": "12.4",
+  "material": "XPS foam + 1080 glass / epoxy skin",
+  "make_or_buy": "make",
+  "electrical": "None",
+  "cg": "None"
+ },
+ "WNG-007-R": {
+  "id": "WNG-007-R",
+  "name": "Elevon balance (D-187 v2, D-205, T-077 p8 R): 10.0 g lead strip 20 mm ahead of the hinge (10 x 0.83 mm x 106 mm; T-077 p8 flutter re-run) + 2 PETG/CF tabs 0.5 g (caps are separate parts WNG-008)",
+  "subsystem": "wing",
+  "mass_g": "10.5",
+  "material": "lead + PETG/CF",
+  "make_or_buy": "make",
+  "electrical": "None",
+  "cg": "None"
+ },
+ "WNG-008-RU": {
+  "id": "WNG-008-RU",
+  "name": "Lens cap + stop bosses (R, upper skin): wall 0.6 mm, >= 0.5 mm clearance to the lead at the +-21 deg stop",
+  "subsystem": "wing",
+  "mass_g": "3.69",
+  "material": "PETG (printed)",
+  "make_or_buy": "make",
+  "electrical": "None",
+  "cg": "None"
+ },
+ "WNG-008-RL": {
+  "id": "WNG-008-RL",
+  "name": "Lens cap + stop bosses (R, lower skin): wall 0.6 mm, >= 0.5 mm clearance to the lead at the +-21 deg stop",
+  "subsystem": "wing",
+  "mass_g": "3.72",
+  "material": "PETG (printed)",
+  "make_or_buy": "make",
+  "electrical": "None",
+  "cg": "None"
+ },
+ "WNG-009-R": {
+  "id": "WNG-009-R",
+  "name": "Hinge damper stator (R): printed housing + pin, 35,000 cSt silicone fluid (D-271; preload strips removed)",
+  "subsystem": "wing",
+  "mass_g": "2.0",
+  "material": "PETG + silicone",
+  "make_or_buy": "make",
+  "electrical": "None",
+  "cg": "None"
+ },
+ "WNG-010-R": {
+  "id": "WNG-010-R",
+  "name": "Hinge damper rotor (R): sleeve + flange bonded on the elevon tip",
+  "subsystem": "wing",
+  "mass_g": "0.47",
+  "material": "PETG (printed)",
+  "make_or_buy": "make",
+  "electrical": "None",
+  "cg": "None"
+ },
+ "WNG-007-L": {
+  "id": "WNG-007-L",
+  "name": "Elevon balance (D-187 v2, D-205, T-077 p8 L): 10.0 g lead strip 20 mm ahead of the hinge (10 x 0.83 mm x 106 mm; T-077 p8 flutter re-run) + 2 PETG/CF tabs 0.5 g (caps are separate parts WNG-008)",
+  "subsystem": "wing",
+  "mass_g": "10.5",
+  "material": "lead + PETG/CF",
+  "make_or_buy": "make",
+  "electrical": "None",
+  "cg": "None"
+ },
+ "WNG-008-LU": {
+  "id": "WNG-008-LU",
+  "name": "Lens cap + stop bosses (L, upper skin): wall 0.6 mm, >= 0.5 mm clearance to the lead at the +-21 deg stop",
+  "subsystem": "wing",
+  "mass_g": "3.69",
+  "material": "PETG (printed)",
+  "make_or_buy": "make",
+  "electrical": "None",
+  "cg": "None"
+ },
+ "WNG-008-LL": {
+  "id": "WNG-008-LL",
+  "name": "Lens cap + stop bosses (L, lower skin): wall 0.6 mm, >= 0.5 mm clearance to the lead at the +-21 deg stop",
+  "subsystem": "wing",
+  "mass_g": "3.72",
+  "material": "PETG (printed)",
+  "make_or_buy": "make",
+  "electrical": "None",
+  "cg": "None"
+ },
+ "WNG-009-L": {
+  "id": "WNG-009-L",
+  "name": "Hinge damper stator (L): printed housing + pin, 35,000 cSt silicone fluid (D-271; preload strips removed)",
+  "subsystem": "wing",
+  "mass_g": "2.0",
+  "material": "PETG + silicone",
+  "make_or_buy": "make",
+  "electrical": "None",
+  "cg": "None"
+ },
+ "WNG-010-L": {
+  "id": "WNG-010-L",
+  "name": "Hinge damper rotor (L): sleeve + flange bonded on the elevon tip",
+  "subsystem": "wing",
+  "mass_g": "0.47",
+  "material": "PETG (printed)",
+  "make_or_buy": "make",
+  "electrical": "None",
+  "cg": "None"
+ },
+ "FIN-001-R": {
+  "id": "FIN-001-R",
+  "name": "Fin tube 16x14 x 0.3874 m (R; T-084: 2 x FIN_H, was 0.36 m)",
+  "subsystem": "fins",
+  "mass_g": "29.2",
+  "material": "CFRP tube",
+  "make_or_buy": "make",
+  "electrical": "None",
+  "cg": "None"
+ },
+ "FIN-002-R": {
+  "id": "FIN-002-R",
+  "name": "Fin rib tube 25x23 (R)",
+  "subsystem": "fins",
+  "mass_g": "26.0",
+  "material": "CFRP tube",
+  "make_or_buy": "make",
+  "electrical": "None",
+  "cg": "None"
+ },
+ "FIN-003-R": {
+  "id": "FIN-003-R",
+  "name": "Fin root fitting (R; T-083b, replaces the PETG root block): machined 6061-T6, ring OD 18.2 / bore 16.2 x 38 mm on the fin tube, plug OD 22.8 / ID 20.8 x 31 mm bonded inside the 25x23 rib end, end plate 2.0 mm x 24.6 mm diameter notched by the fin tube; mass = drawn volume (voxel 0.2 mm) x 2.70 g/cm3",
+  "subsystem": "fins",
+  "mass_g": "12.04",
+  "material": "Al 6061-T6 (machined)",
+  "make_or_buy": "make",
+  "electrical": "None",
+  "cg": "None"
+ },
+ "FIN-004-R": {
+  "id": "FIN-004-R",
+  "name": "Fin fairing 3 mm XPS + tape (R; T-084: 2 x FIN_H tall, mass scaled from the listed 8.4 g at 0.36 m by height, EST)",
+  "subsystem": "fins",
+  "mass_g": "9.04",
+  "material": "XPS foam + tape",
+  "make_or_buy": "make",
+  "electrical": "None",
+  "cg": "None"
+ },
+ "FIN-005-R": {
+  "id": "FIN-005-R",
+  "name": "Fin node bulkheads (R, T-077 p8, D-226 s3; replaces the printed rib saddle): two 0.5 mm CF sheet bulkheads (waterjet, BOM T2) at |y| 369.5..370.0 and 396.0..396.5 mm (0.5 mm from the 25 mm rib flanks), cut to the cell inside the 3 skin plies from the LE to x 176, spar holes 12 mm (flox), slotted int",
+  "subsystem": "fins",
+  "mass_g": "10.0",
+  "material": "CF fabric laminate (cut sheet) + glass tape + flox",
+  "make_or_buy": "make",
+  "electrical": "None",
+  "cg": "None"
+ },
+ "FIN-009-R": {
+  "id": "FIN-009-R",
+  "name": "Fin node in-plane plates (R, T-077 p8, D-226 s3): two 0.5 mm CF sheet plates (waterjet, BOM T2) under the upper and lower skin plies, x 58..168, |y - 383| <= 20 mm, bent to the airfoil, notched round the rib; plus the two rib straps (undrawn laminate: 4 plies 0/90 1080 over the rib top and bottom, 8",
+  "subsystem": "fins",
+  "mass_g": "9.2",
+  "material": "CF fabric laminate (cut sheet) + glass tape",
+  "make_or_buy": "make",
+  "electrical": "None",
+  "cg": "None"
+ },
+ "FIN-006-R": {
+  "id": "FIN-006-R",
+  "name": "Rib fairing, upper (R, T-077 p8): XPS + tape blister over the 25 mm rib and its strap, half-round R 13.9 mm about the rib axis, x 70.5..176.2 (stops 7.5 mm ahead of the hinge, clear of the damper notch), trimmed to the skin; mass EST",
+  "subsystem": "fins",
+  "mass_g": "0.6",
+  "material": "XPS foam + tape",
+  "make_or_buy": "make",
+  "electrical": "None",
+  "cg": "None"
+ },
+ "FIN-010-R": {
+  "id": "FIN-010-R",
+  "name": "Rib fairing, lower (R, T-077 p8): XPS + tape blister under the 25 mm rib (it stands 0.9..4 mm proud of the lower skin), half-round R 13.9 mm, x 70.5..176.2, trimmed to the skin; mass EST",
+  "subsystem": "fins",
+  "mass_g": "0.4",
+  "material": "XPS foam + tape",
+  "make_or_buy": "make",
+  "electrical": "None",
+  "cg": "None"
+ },
+ "FIN-001-L": {
+  "id": "FIN-001-L",
+  "name": "Fin tube 16x14 x 0.3874 m (L; T-084: 2 x FIN_H, was 0.36 m)",
+  "subsystem": "fins",
+  "mass_g": "29.2",
+  "material": "CFRP tube",
+  "make_or_buy": "make",
+  "electrical": "None",
+  "cg": "None"
+ },
+ "FIN-002-L": {
+  "id": "FIN-002-L",
+  "name": "Fin rib tube 25x23 (L)",
+  "subsystem": "fins",
+  "mass_g": "26.0",
+  "material": "CFRP tube",
+  "make_or_buy": "make",
+  "electrical": "None",
+  "cg": "None"
+ },
+ "FIN-003-L": {
+  "id": "FIN-003-L",
+  "name": "Fin root fitting (L; T-083b, replaces the PETG root block): machined 6061-T6, ring OD 18.2 / bore 16.2 x 38 mm on the fin tube, plug OD 22.8 / ID 20.8 x 31 mm bonded inside the 25x23 rib end, end plate 2.0 mm x 24.6 mm diameter notched by the fin tube; mass = drawn volume (voxel 0.2 mm) x 2.70 g/cm3",
+  "subsystem": "fins",
+  "mass_g": "12.04",
+  "material": "Al 6061-T6 (machined)",
+  "make_or_buy": "make",
+  "electrical": "None",
+  "cg": "None"
+ },
+ "FIN-004-L": {
+  "id": "FIN-004-L",
+  "name": "Fin fairing 3 mm XPS + tape (L; T-084: 2 x FIN_H tall, mass scaled from the listed 8.4 g at 0.36 m by height, EST)",
+  "subsystem": "fins",
+  "mass_g": "9.04",
+  "material": "XPS foam + tape",
+  "make_or_buy": "make",
+  "electrical": "None",
+  "cg": "None"
+ },
+ "FIN-005-L": {
+  "id": "FIN-005-L",
+  "name": "Fin node bulkheads (L, T-077 p8, D-226 s3; replaces the printed rib saddle): two 0.5 mm CF sheet bulkheads (waterjet, BOM T2) at |y| 369.5..370.0 and 396.0..396.5 mm (0.5 mm from the 25 mm rib flanks), cut to the cell inside the 3 skin plies from the LE to x 176, spar holes 12 mm (flox), slotted int",
+  "subsystem": "fins",
+  "mass_g": "10.0",
+  "material": "CF fabric laminate (cut sheet) + glass tape + flox",
+  "make_or_buy": "make",
+  "electrical": "None",
+  "cg": "None"
+ },
+ "FIN-009-L": {
+  "id": "FIN-009-L",
+  "name": "Fin node in-plane plates (L, T-077 p8, D-226 s3): two 0.5 mm CF sheet plates (waterjet, BOM T2) under the upper and lower skin plies, x 58..168, |y - 383| <= 20 mm, bent to the airfoil, notched round the rib; plus the two rib straps (undrawn laminate: 4 plies 0/90 1080 over the rib top and bottom, 8",
+  "subsystem": "fins",
+  "mass_g": "9.2",
+  "material": "CF fabric laminate (cut sheet) + glass tape",
+  "make_or_buy": "make",
+  "electrical": "None",
+  "cg": "None"
+ },
+ "FIN-006-L": {
+  "id": "FIN-006-L",
+  "name": "Rib fairing, upper (L, T-077 p8): XPS + tape blister over the 25 mm rib and its strap, half-round R 13.9 mm about the rib axis, x 70.5..176.2 (stops 7.5 mm ahead of the hinge, clear of the damper notch), trimmed to the skin; mass EST",
+  "subsystem": "fins",
+  "mass_g": "0.6",
+  "material": "XPS foam + tape",
+  "make_or_buy": "make",
+  "electrical": "None",
+  "cg": "None"
+ },
+ "FIN-010-L": {
+  "id": "FIN-010-L",
+  "name": "Rib fairing, lower (L, T-077 p8): XPS + tape blister under the 25 mm rib (it stands 0.9..4 mm proud of the lower skin), half-round R 13.9 mm, x 70.5..176.2, trimmed to the skin; mass EST",
+  "subsystem": "fins",
+  "mass_g": "0.4",
+  "material": "XPS foam + tape",
+  "make_or_buy": "make",
+  "electrical": "None",
+  "cg": "None"
+ },
+ "CGE-001": {
+  "id": "CGE-001",
+  "name": "Hub (machined 6061-T6, D-220 / D-221 / D-222: two OCTAGONAL sleeves 16 mm across flats, 1.0 mm wall at the flats, over s +-32 mm of both arm tubes, 38.5 x 20 x 20 mm centre block on the bridge axis to the tray face, 3 mm edge radii, internal radii 1.0 / 0.9 mm at the junctions (OCC mesh, hub_body.py",
+  "subsystem": "cage",
+  "mass_g": "43.3",
+  "material": "Al 6061-T6 (machined)",
+  "make_or_buy": "make",
+  "electrical": "None",
+  "cg": "None"
+ },
+ "CGE-002-A": {
+  "id": "CGE-002-A",
+  "name": "Arm tube A 10x8 x 0.5525 m, ONE continuous tube from motor cup to motor cup through the hub (D-202; UR + LL)",
+  "subsystem": "cage",
+  "mass_g": "25.0",
+  "material": "CFRP tube",
+  "make_or_buy": "make",
+  "electrical": "None",
+  "cg": "None"
+ },
+ "CGE-002-B": {
+  "id": "CGE-002-B",
+  "name": "Arm tube B 10x8 x 0.5525 m, ONE continuous tube from motor cup to motor cup through the hub (D-202; LR + UL)",
+  "subsystem": "cage",
+  "mass_g": "25.0",
+  "material": "CFRP tube",
+  "make_or_buy": "make",
+  "electrical": "None",
+  "cg": "None"
+ },
+ "CGE-003-UR": {
+  "id": "CGE-003-UR",
+  "name": "Motor cup (UR; printed SOLID, 100 % infill PETG, 14.96 g from the CAD volume, T-135 N-M2; the mass roll-up reads printed_mass.json, not this placeholder)",
+  "subsystem": "cage",
+  "mass_g": "14.96",
+  "material": "PETG (printed)",
+  "make_or_buy": "make",
+  "electrical": "None",
+  "cg": "None"
+ },
+ "CGE-009-UR": {
+  "id": "CGE-009-UR",
+  "name": "Doubler 12x10 x 36 mm (UR), carbon tube sleeve (R08 offcut, T-115) bonded over the arm tube at s 11..47 mm 15 mm past the sleeve end, outer 5 mm tapered (D-202, D-222 P1); mass = revolved volume x 1.6 g/cm3 (STRUCTURES CF basis)",
+  "subsystem": "cage",
+  "mass_g": "1.71",
+  "material": "CFRP tube",
+  "make_or_buy": "make",
+  "electrical": "None",
+  "cg": "None"
+ },
+ "CGE-010-UR": {
+  "id": "CGE-010-UR",
+  "name": "Pin 3 mm carbon rod x 13 mm (UR) through the arm tube and its sleeve at s +8 mm (D-202)",
+  "subsystem": "cage",
+  "mass_g": "0.15",
+  "material": "CFRP rod",
+  "make_or_buy": "make",
+  "electrical": "None",
+  "cg": "None"
+ },
+ "CGE-003-UL": {
+  "id": "CGE-003-UL",
+  "name": "Motor cup (UL; printed SOLID, 100 % infill PETG, 14.96 g from the CAD volume, T-135 N-M2; the mass roll-up reads printed_mass.json, not this placeholder)",
+  "subsystem": "cage",
+  "mass_g": "14.96",
+  "material": "PETG (printed)",
+  "make_or_buy": "make",
+  "electrical": "None",
+  "cg": "None"
+ },
+ "CGE-009-UL": {
+  "id": "CGE-009-UL",
+  "name": "Doubler 12x10 x 36 mm (UL), carbon tube sleeve (R08 offcut, T-115) bonded over the arm tube at s 11..47 mm 15 mm past the sleeve end, outer 5 mm tapered (D-202, D-222 P1); mass = revolved volume x 1.6 g/cm3 (STRUCTURES CF basis)",
+  "subsystem": "cage",
+  "mass_g": "1.71",
+  "material": "CFRP tube",
+  "make_or_buy": "make",
+  "electrical": "None",
+  "cg": "None"
+ },
+ "CGE-010-UL": {
+  "id": "CGE-010-UL",
+  "name": "Pin 3 mm carbon rod x 13 mm (UL) through the arm tube and its sleeve at s -8 mm (D-202)",
+  "subsystem": "cage",
+  "mass_g": "0.14",
+  "material": "CFRP rod",
+  "make_or_buy": "make",
+  "electrical": "None",
+  "cg": "None"
+ },
+ "CGE-003-LR": {
+  "id": "CGE-003-LR",
+  "name": "Motor cup (LR; printed SOLID, 100 % infill PETG, 14.96 g from the CAD volume, T-135 N-M2; the mass roll-up reads printed_mass.json, not this placeholder)",
+  "subsystem": "cage",
+  "mass_g": "14.96",
+  "material": "PETG (printed)",
+  "make_or_buy": "make",
+  "electrical": "None",
+  "cg": "None"
+ },
+ "CGE-009-LR": {
+  "id": "CGE-009-LR",
+  "name": "Doubler 12x10 x 36 mm (LR), carbon tube sleeve (R08 offcut, T-115) bonded over the arm tube at s 11..47 mm 15 mm past the sleeve end, outer 5 mm tapered (D-202, D-222 P1); mass = revolved volume x 1.6 g/cm3 (STRUCTURES CF basis)",
+  "subsystem": "cage",
+  "mass_g": "1.71",
+  "material": "CFRP tube",
+  "make_or_buy": "make",
+  "electrical": "None",
+  "cg": "None"
+ },
+ "CGE-010-LR": {
+  "id": "CGE-010-LR",
+  "name": "Pin 3 mm carbon rod x 13 mm (LR) through the arm tube and its sleeve at s +8 mm (D-202)",
+  "subsystem": "cage",
+  "mass_g": "0.14",
+  "material": "CFRP rod",
+  "make_or_buy": "make",
+  "electrical": "None",
+  "cg": "None"
+ },
+ "CGE-003-LL": {
+  "id": "CGE-003-LL",
+  "name": "Motor cup (LL; printed SOLID, 100 % infill PETG, 14.96 g from the CAD volume, T-135 N-M2; the mass roll-up reads printed_mass.json, not this placeholder)",
+  "subsystem": "cage",
+  "mass_g": "14.96",
+  "material": "PETG (printed)",
+  "make_or_buy": "make",
+  "electrical": "None",
+  "cg": "None"
+ },
+ "CGE-009-LL": {
+  "id": "CGE-009-LL",
+  "name": "Doubler 12x10 x 36 mm (LL), carbon tube sleeve (R08 offcut, T-115) bonded over the arm tube at s 11..47 mm 15 mm past the sleeve end, outer 5 mm tapered (D-202, D-222 P1); mass = revolved volume x 1.6 g/cm3 (STRUCTURES CF basis)",
+  "subsystem": "cage",
+  "mass_g": "1.71",
+  "material": "CFRP tube",
+  "make_or_buy": "make",
+  "electrical": "None",
+  "cg": "None"
+ },
+ "CGE-010-LL": {
+  "id": "CGE-010-LL",
+  "name": "Pin 3 mm carbon rod x 13 mm (LL) through the arm tube and its sleeve at s -8 mm (D-202)",
+  "subsystem": "cage",
+  "mass_g": "0.15",
+  "material": "CFRP rod",
+  "make_or_buy": "make",
+  "electrical": "None",
+  "cg": "None"
+ },
+ "CGE-010-C": {
+  "id": "CGE-010-C",
+  "name": "Crossing pin 3 mm carbon rod x 38 mm through both arm tubes and the hub block (D-202)",
+  "subsystem": "cage",
+  "mass_g": "0.42",
+  "material": "CFRP rod",
+  "make_or_buy": "make",
+  "electrical": "None",
+  "cg": "None"
+ },
+ "CGE-004": {
+  "id": "CGE-004",
+  "name": "Bridge 16x14 (D-206, torsion; axis z -2 mm; D-202: starts 15 mm aft of the hub axis, bored into the boss)",
+  "subsystem": "cage",
+  "mass_g": "8.6",
+  "material": "CFRP tube",
+  "make_or_buy": "make",
+  "electrical": "None",
+  "cg": "None"
+ },
+ "CGE-005-R": {
+  "id": "CGE-005-R",
+  "name": "V strut 8x6 (R), T-077 p7 (D-225 resize; was 6x4.0, D-219)",
+  "subsystem": "cage",
+  "mass_g": "10.2",
+  "material": "CFRP tube",
+  "make_or_buy": "make",
+  "electrical": "None",
+  "cg": "None"
+ },
+ "CGE-007-R": {
+  "id": "CGE-007-R",
+  "name": "Strut clamp on spar (R), R4 resized T-077 p7: ring OD 21 x 21, socket OD 12.5 / bore 8 x 27, fillet R 4.0 (mass from printed_mass.json)",
+  "subsystem": "cage",
+  "mass_g": "6.34",
+  "material": "PETG (printed)",
+  "make_or_buy": "make",
+  "electrical": "None",
+  "cg": "None"
+ },
+ "CGE-005-L": {
+  "id": "CGE-005-L",
+  "name": "V strut 8x6 (L), T-077 p7 (D-225 resize; was 6x4.0, D-219)",
+  "subsystem": "cage",
+  "mass_g": "10.2",
+  "material": "CFRP tube",
+  "make_or_buy": "make",
+  "electrical": "None",
+  "cg": "None"
+ },
+ "CGE-007-L": {
+  "id": "CGE-007-L",
+  "name": "Strut clamp on spar (L), R4 resized T-077 p7: ring OD 21 x 21, socket OD 12.5 / bore 8 x 27, fillet R 4.0 (mass from printed_mass.json)",
+  "subsystem": "cage",
+  "mass_g": "6.34",
+  "material": "PETG (printed)",
+  "make_or_buy": "make",
+  "electrical": "None",
+  "cg": "None"
+ },
+ "CGE-006": {
+  "id": "CGE-006",
+  "name": "Centre node (T-077 p8, D-226 s3; replaces the printed bridge saddle and the audit T-fitting + 6061 tube + flanges with ONE machined 6061-T6 part, Tormach): octagonal sleeve apothem 7.3 mm (wall 1.15 at the flats) over |y| <= 59.8 mm on the spar, bore 12.3 mm (0.15 mm slip fit, not bonded), end flang",
+  "subsystem": "cage",
+  "mass_g": "36.3",
+  "material": "Al 6061-T6 (machined)",
+  "make_or_buy": "make",
+  "electrical": "None",
+  "cg": "None"
+ },
+ "CGE-008": {
+  "id": "CGE-008",
+  "name": "Pack tray R1 (T-077: 1.2 mm windowed plate on a 2.0 mm root pad + ribs, 2.0 mm end walls with windows, two 40 x 2.0 mm tabs per lip; mass = drawn solid volume x 1.27, T-067 basis M applied by printed_mass.json when present)",
+  "subsystem": "cage",
+  "mass_g": "13.3",
+  "material": "PETG (printed)",
+  "make_or_buy": "make",
+  "electrical": "None",
+  "cg": "None"
+ },
+ "PRP-001-UR": {
+  "id": "PRP-001-UR",
+  "name": "Motor SunnySky X2216 V3 880KV short shaft (UR), 67.5 g with 100 mm leads (EST that the page mass includes them)",
+  "subsystem": "propulsion",
+  "mass_g": "67.5",
+  "material": "Al / Cu / NdFeB",
+  "make_or_buy": "buy",
+  "electrical": "sink",
+  "cg": "None"
+ },
+ "PRP-002-UR": {
+  "id": "PRP-002-UR",
+  "name": "Prop APC 9x4.5MRP (UR), CW reverse",
+  "subsystem": "propulsion",
+  "mass_g": "11.06",
+  "material": "nylon-glass composite",
+  "make_or_buy": "buy",
+  "electrical": "None",
+  "cg": "None"
+ },
+ "PRP-001-UL": {
+  "id": "PRP-001-UL",
+  "name": "Motor SunnySky X2216 V3 880KV short shaft (UL), 67.5 g with 100 mm leads (EST that the page mass includes them)",
+  "subsystem": "propulsion",
+  "mass_g": "67.5",
+  "material": "Al / Cu / NdFeB",
+  "make_or_buy": "buy",
+  "electrical": "sink",
+  "cg": "None"
+ },
+ "PRP-002-UL": {
+  "id": "PRP-002-UL",
+  "name": "Prop APC 9x4.5MR (UL), CCW standard",
+  "subsystem": "propulsion",
+  "mass_g": "11.06",
+  "material": "nylon-glass composite",
+  "make_or_buy": "buy",
+  "electrical": "None",
+  "cg": "None"
+ },
+ "PRP-001-LR": {
+  "id": "PRP-001-LR",
+  "name": "Motor SunnySky X2216 V3 880KV short shaft (LR), 67.5 g with 100 mm leads (EST that the page mass includes them)",
+  "subsystem": "propulsion",
+  "mass_g": "67.5",
+  "material": "Al / Cu / NdFeB",
+  "make_or_buy": "buy",
+  "electrical": "sink",
+  "cg": "None"
+ },
+ "PRP-002-LR": {
+  "id": "PRP-002-LR",
+  "name": "Prop APC 9x4.5MR (LR), CCW standard",
+  "subsystem": "propulsion",
+  "mass_g": "11.06",
+  "material": "nylon-glass composite",
+  "make_or_buy": "buy",
+  "electrical": "None",
+  "cg": "None"
+ },
+ "PRP-001-LL": {
+  "id": "PRP-001-LL",
+  "name": "Motor SunnySky X2216 V3 880KV short shaft (LL), 67.5 g with 100 mm leads (EST that the page mass includes them)",
+  "subsystem": "propulsion",
+  "mass_g": "67.5",
+  "material": "Al / Cu / NdFeB",
+  "make_or_buy": "buy",
+  "electrical": "sink",
+  "cg": "None"
+ },
+ "PRP-002-LL": {
+  "id": "PRP-002-LL",
+  "name": "Prop APC 9x4.5MRP (LL), CW reverse",
+  "subsystem": "propulsion",
+  "mass_g": "11.06",
+  "material": "nylon-glass composite",
+  "make_or_buy": "buy",
+  "electrical": "None",
+  "cg": "None"
+ },
+ "PRP-003": {
+  "id": "PRP-003",
+  "name": "ESC SpeedyBee BLS 35A Mini V2 4-in-1 with leads",
+  "subsystem": "propulsion",
+  "mass_g": "20.0",
+  "material": "PCB",
+  "make_or_buy": "buy",
+  "electrical": "bus",
+  "cg": "None"
+ },
+ "PRP-004-UR": {
+  "id": "PRP-004-UR",
+  "name": "Prop adapter, SunnySky (Phi17 x 4 flange + M5 stud 18.5, 3 x M2 on Phi 12) + prop washer Phi 14.8 x 2 (UR); supplied with the motor; mass CALC 6061, EST",
+  "subsystem": "propulsion",
+  "mass_g": "3.6",
+  "material": "6061 aluminium (EST)",
+  "make_or_buy": "buy",
+  "electrical": "None",
+  "cg": "None"
+ },
+ "PRP-005-UR": {
+  "id": "PRP-005-UR",
+  "name": "M5 nyloc nut ISO 10511 (s 8, m 5) on the adapter stud (UR); replaces the supplied bullet nut (size not published); mass CALC steel",
+  "subsystem": "propulsion",
+  "mass_g": "1.4",
+  "material": "steel + nylon",
+  "make_or_buy": "buy",
+  "electrical": "None",
+  "cg": "None"
+ },
+ "PRP-006-UR": {
+  "id": "PRP-006-UR",
+  "name": "X-mount, SunnySky, supplied with the motor (UR): 34 x 34 cross, 3 mm; 4 x M3 countersunk to the motor, 4 x M3x14 + nyloc to the cup; mass CALC (aluminium EST)",
+  "subsystem": "propulsion",
+  "mass_g": "9.2",
+  "material": "aluminium (material not stated, EST) + steel screws",
+  "make_or_buy": "buy",
+  "electrical": "None",
+  "cg": "None"
+ },
+ "PRP-004-UL": {
+  "id": "PRP-004-UL",
+  "name": "Prop adapter, SunnySky (Phi17 x 4 flange + M5 stud 18.5, 3 x M2 on Phi 12) + prop washer Phi 14.8 x 2 (UL); supplied with the motor; mass CALC 6061, EST",
+  "subsystem": "propulsion",
+  "mass_g": "3.6",
+  "material": "6061 aluminium (EST)",
+  "make_or_buy": "buy",
+  "electrical": "None",
+  "cg": "None"
+ },
+ "PRP-005-UL": {
+  "id": "PRP-005-UL",
+  "name": "M5 nyloc nut ISO 10511 (s 8, m 5) on the adapter stud (UL); replaces the supplied bullet nut (size not published); mass CALC steel",
+  "subsystem": "propulsion",
+  "mass_g": "1.4",
+  "material": "steel + nylon",
+  "make_or_buy": "buy",
+  "electrical": "None",
+  "cg": "None"
+ },
+ "PRP-006-UL": {
+  "id": "PRP-006-UL",
+  "name": "X-mount, SunnySky, supplied with the motor (UL): 34 x 34 cross, 3 mm; 4 x M3 countersunk to the motor, 4 x M3x14 + nyloc to the cup; mass CALC (aluminium EST)",
+  "subsystem": "propulsion",
+  "mass_g": "9.2",
+  "material": "aluminium (material not stated, EST) + steel screws",
+  "make_or_buy": "buy",
+  "electrical": "None",
+  "cg": "None"
+ },
+ "PRP-004-LR": {
+  "id": "PRP-004-LR",
+  "name": "Prop adapter, SunnySky (Phi17 x 4 flange + M5 stud 18.5, 3 x M2 on Phi 12) + prop washer Phi 14.8 x 2 (LR); supplied with the motor; mass CALC 6061, EST",
+  "subsystem": "propulsion",
+  "mass_g": "3.6",
+  "material": "6061 aluminium (EST)",
+  "make_or_buy": "buy",
+  "electrical": "None",
+  "cg": "None"
+ },
+ "PRP-005-LR": {
+  "id": "PRP-005-LR",
+  "name": "M5 nyloc nut ISO 10511 (s 8, m 5) on the adapter stud (LR); replaces the supplied bullet nut (size not published); mass CALC steel",
+  "subsystem": "propulsion",
+  "mass_g": "1.4",
+  "material": "steel + nylon",
+  "make_or_buy": "buy",
+  "electrical": "None",
+  "cg": "None"
+ },
+ "PRP-006-LR": {
+  "id": "PRP-006-LR",
+  "name": "X-mount, SunnySky, supplied with the motor (LR): 34 x 34 cross, 3 mm; 4 x M3 countersunk to the motor, 4 x M3x14 + nyloc to the cup; mass CALC (aluminium EST)",
+  "subsystem": "propulsion",
+  "mass_g": "9.2",
+  "material": "aluminium (material not stated, EST) + steel screws",
+  "make_or_buy": "buy",
+  "electrical": "None",
+  "cg": "None"
+ },
+ "PRP-004-LL": {
+  "id": "PRP-004-LL",
+  "name": "Prop adapter, SunnySky (Phi17 x 4 flange + M5 stud 18.5, 3 x M2 on Phi 12) + prop washer Phi 14.8 x 2 (LL); supplied with the motor; mass CALC 6061, EST",
+  "subsystem": "propulsion",
+  "mass_g": "3.6",
+  "material": "6061 aluminium (EST)",
+  "make_or_buy": "buy",
+  "electrical": "None",
+  "cg": "None"
+ },
+ "PRP-005-LL": {
+  "id": "PRP-005-LL",
+  "name": "M5 nyloc nut ISO 10511 (s 8, m 5) on the adapter stud (LL); replaces the supplied bullet nut (size not published); mass CALC steel",
+  "subsystem": "propulsion",
+  "mass_g": "1.4",
+  "material": "steel + nylon",
+  "make_or_buy": "buy",
+  "electrical": "None",
+  "cg": "None"
+ },
+ "PRP-006-LL": {
+  "id": "PRP-006-LL",
+  "name": "X-mount, SunnySky, supplied with the motor (LL): 34 x 34 cross, 3 mm; 4 x M3 countersunk to the motor, 4 x M3x14 + nyloc to the cup; mass CALC (aluminium EST)",
+  "subsystem": "propulsion",
+  "mass_g": "9.2",
+  "material": "aluminium (material not stated, EST) + steel screws",
+  "make_or_buy": "buy",
+  "electrical": "None",
+  "cg": "None"
+ },
+ "PWR-001": {
+  "id": "PWR-001",
+  "name": "Pack RDQ Series 2800 mAh 4S 100C, XT60 as sold re-terminated to an XT90 male (BOM W10 pigtail cut to 25 mm and lap-spliced, AM-071 review N-6) (107 x 33 x 46 mm, 270 g, T-077; + 3.4 g EST: XT90 male 4.5 g - XT60 3.0 g + 2 x 25 mm of 12 AWG at 38 g/m)",
+  "subsystem": "power",
+  "mass_g": "273.4",
+  "material": "LiPo",
+  "make_or_buy": "buy",
+  "electrical": "source",
+  "cg": "None"
+ },
+ "PWR-002": {
+  "id": "PWR-002",
+  "name": "Pack straps x2: 20 mm webbing with buckle, each about 266 mm (inner loop 236 mm + 30 mm overlap, EST), at y +-35 mm, each a closed loop round the tray plate (front and aft edges) and the pack; BOM W08 STRIX 20 x 300 mm covers each loop (second strap price \"-\"); mass scaled 5.5 g x length / 300 mm pe",
+  "subsystem": "power",
+  "mass_g": "9.7",
+  "material": "nylon webbing + plastic buckle",
+  "make_or_buy": "buy",
+  "electrical": "None",
+  "cg": "None"
+ },
+ "PWR-003": {
+  "id": "PWR-003",
+  "name": "Anti-slip pad 100 x 30 x 1.0 mm silicone rubber sheet on the tray floor (BOM W09; thickness, size and density EST)",
+  "subsystem": "power",
+  "mass_g": "3.5",
+  "material": "silicone rubber",
+  "make_or_buy": "buy",
+  "electrical": "None",
+  "cg": "None"
+ },
+ "AVN-010": {
+  "id": "AVN-010",
+  "name": "R2 mounting bosses (T-073 R2, T-077 p5): 4 FC bosses 6 x 6 mm on the 25 x 25 pattern with M2 hex-nut pockets, 4 ESC bosses 6 x 6 on the 20 x 20 pattern, 4 GPS corner pads 6 x 6 and 2 RX strip pads 5 x 11 mm (T-073 s.R2 Phase 2: GPS / RX pads), each up to the pad plane ZP (heights from the skin), bon",
+  "subsystem": "avionics",
+  "mass_g": "1.27",
+  "material": "PETG (printed)",
+  "make_or_buy": "make",
+  "electrical": "None",
+  "cg": "None"
+ },
+ "AVN-002": {
+  "id": "AVN-002",
+  "name": "Flight controller Holybro Kakute H743-Wing, 45 x 30 x 13.5 mm (V docs.holybro.com kakute-h743-wing, read 2026-11-20), M2 25 x 25 mm, 28 g with USB extender; drawn: PCB 45 x 30 x 1.6 mm (PCB thickness EST, vendor -), corner radius -, hole diameter - (2.2 mm drawn), connector and header outlines and h",
+  "subsystem": "avionics",
+  "mass_g": "28.0",
+  "material": "PCB",
+  "make_or_buy": "buy",
+  "electrical": "bus",
+  "cg": "None"
+ },
+ "AVN-007": {
+  "id": "AVN-007",
+  "name": "Solid silicone Shore 30A pads x4 (D-274 / T-133: FC soft mount, replaces the D-272 Sorbothane 30 pads): 2.87 x 2.87 mm x 6.35 mm each (0.25 in sheet, cut into square strips), compression axis inclined 35.26 deg above horizontal pointing toward the pad centroid; E 0.73-1.14 MPa (BS 903 / Gent) from S",
+  "subsystem": "avionics",
+  "mass_g": "0.25",
+  "material": "silicone rubber Shore 30A",
+  "make_or_buy": "buy",
+  "electrical": "None",
+  "cg": "None"
+ },
+ "AVN-011": {
+  "id": "AVN-011",
+  "name": "FC carrier (T-115 / D-272 sub-decisions D, E): BOM T2 0.5 mm CF sheet, all parts cut from the same sheet: central 37 x 37 mm plate under the FC and four 12 mm arms to the pad tips (cap), each with a T-section web strip (6 mm deep, 0.5 mm, stops 3 mm before the tip) bonded on edge under the cap; 4 M2",
+  "subsystem": "avionics",
+  "mass_g": "3.02",
+  "material": "CFRP sheet",
+  "make_or_buy": "make",
+  "electrical": "None",
+  "cg": "None"
+ },
+ "AVN-013": {
+  "id": "AVN-013",
+  "name": "Pad wedges x8 (T-115 / D-272 sub-decision E): printed PETG, four on the FC posts and four under the carrier arm tips, each a trapezoid prism 5.5 mm wide whose face (normal tilted 35.26 deg above horizontal) carries the pad end; mass = drawn volume x 1.27 g/cm3 (EST)",
+  "subsystem": "avionics",
+  "mass_g": "0.35",
+  "material": "PETG (printed)",
+  "make_or_buy": "make",
+  "electrical": "None",
+  "cg": "None"
+ },
+ "AVN-012": {
+  "id": "AVN-012",
+  "name": "M2 spacers x4 (T-115 / D-272): nylon, OD 4.0 x ID 2.2 x 2.0 mm between the carrier and the FC board (Stage 5: 2 mm standoff); dimensions EST, vendor part and price \"-\"",
+  "subsystem": "avionics",
+  "mass_g": "0.08",
+  "material": "PA66 (nylon)",
+  "make_or_buy": "buy",
+  "electrical": "None",
+  "cg": "None"
+ },
+ "AVN-003": {
+  "id": "AVN-003",
+  "name": "Receiver RP3 V2 ELRS",
+  "subsystem": "avionics",
+  "mass_g": "4.6",
+  "material": "PCB",
+  "make_or_buy": "buy",
+  "electrical": "sink",
+  "cg": "None"
+ },
+ "AVN-004": {
+  "id": "AVN-004",
+  "name": "GPS TBS M10Q + compass",
+  "subsystem": "avionics",
+  "mass_g": "13.5",
+  "material": "PCB",
+  "make_or_buy": "buy",
+  "electrical": "sink",
+  "cg": "None"
+ },
+ "AVN-005": {
+  "id": "AVN-005",
+  "name": "Airspeed sensor MS4525 board",
+  "subsystem": "avionics",
+  "mass_g": "3.0",
+  "material": "PCB",
+  "make_or_buy": "buy",
+  "electrical": "sink",
+  "cg": "None"
+ },
+ "AVN-006": {
+  "id": "AVN-006",
+  "name": "Pitot-static probe (RMRC kit; size not published: EST 166 x 3 mm, measure)",
+  "subsystem": "avionics",
+  "mass_g": "5.0",
+  "material": "brass tube",
+  "make_or_buy": "buy",
+  "electrical": "None",
+  "cg": "None"
+ },
+ "AVN-009-T": {
+  "id": "AVN-009-T",
+  "name": "Pitot line, total pressure: silicone tubing 2 / 4 mm (V RMRC), 36 mm (CAD route)",
+  "subsystem": "avionics",
+  "mass_g": "0.4",
+  "material": "silicone rubber",
+  "make_or_buy": "buy",
+  "electrical": "None",
+  "cg": "None"
+ },
+ "AVN-009-S": {
+  "id": "AVN-009-S",
+  "name": "Pitot line, static pressure: silicone tubing 2 / 4 mm (V RMRC), 36 mm (CAD route)",
+  "subsystem": "avionics",
+  "mass_g": "0.4",
+  "material": "silicone rubber",
+  "make_or_buy": "buy",
+  "electrical": "None",
+  "cg": "None"
+ },
+ "AVN-008": {
+  "id": "AVN-008",
+  "name": "Bay cover (D-198, T-022 Q4): 0.6 mm printed PETG hood over the FC (T-092: now at y -75 under the FC annex, x 22.5-72.2, y -99 to -26.5), ESC and the phase-lead runs from the foam ditch to the ESC pads, with a low annex (RX hood) over the receiver enclosing the RX UART lead; bottom-open slots for the",
+  "subsystem": "avionics",
+  "mass_g": "14.6",
+  "material": "PETG (printed)",
+  "make_or_buy": "make",
+  "electrical": "None",
+  "cg": "None"
+ },
+ "HWC-001": {
+  "id": "HWC-001",
+  "name": "FC mounting screws: 4 x M2 pan screw (stock, length per hole 8-10 mm, T-077 p5)",
+  "subsystem": "avionics",
+  "mass_g": "1.08",
+  "material": "A2 stainless",
+  "make_or_buy": "buy",
+  "electrical": "None",
+  "cg": "None"
+ },
+ "HWC-003": {
+  "id": "HWC-003",
+  "name": "FC mounting nuts: 4 x M2 thin nut (DIN 439 1.2 mm) under the carrier central plate (soft mount: the screws never reach the wing bosses, T-135)",
+  "subsystem": "avionics",
+  "mass_g": "0.41",
+  "material": "A2 stainless",
+  "make_or_buy": "buy",
+  "electrical": "None",
+  "cg": "None"
+ },
+ "MEC-001-R": {
+  "id": "MEC-001-R",
+  "name": "Servo EMAX ES3054HV (R)",
+  "subsystem": "mechanisms",
+  "mass_g": "20.5",
+  "material": "plastic / metal gear",
+  "make_or_buy": "buy",
+  "electrical": "sink",
+  "cg": "None"
+ },
+ "MEC-002-R": {
+  "id": "MEC-002-R",
+  "name": "Servo arm (R)",
+  "subsystem": "mechanisms",
+  "mass_g": "1.0",
+  "material": "nylon",
+  "make_or_buy": "buy",
+  "electrical": "None",
+  "cg": "None"
+ },
+ "MEC-003-R": {
+  "id": "MEC-003-R",
+  "name": "Pushrod DuBro 2-56 rod 1.83 mm with Z-bend and spring-steel Kwik-Link clevis (R, D-269; link 1 g per DuBro #109 page, rod 45 mm x 1.83 mm steel 0.94 g, CALC; link dimensions not published: clevis drawn EST)",
+  "subsystem": "mechanisms",
+  "mass_g": "1.94",
+  "material": "steel",
+  "make_or_buy": "buy",
+  "electrical": "None",
+  "cg": "None"
+ },
+ "MEC-005-R": {
+  "id": "MEC-005-R",
+  "name": "Clevis pin of the Kwik-Link, drawn 1.0 x 4.4 mm EST (R; D-269: DuBro publishes no pin diameter, caliper on arrival); mass CALC steel",
+  "subsystem": "mechanisms",
+  "mass_g": "0.03",
+  "material": "steel",
+  "make_or_buy": "buy",
+  "electrical": "None",
+  "cg": "None"
+ },
+ "MEC-004-R": {
+  "id": "MEC-004-R",
+  "name": "Control horn core (R), printed PETG: head and blade 1.0 mm thick (between the two CF cheeks MEC-009) + 2.0 mm rib through a slot in the elevon, 2.5-55 mm aft of the hinge; hole #58 drilled 1.067 mm through core and cheeks (D-271 T-114; was a 2 mm all-PETG profile, hole reamed 1.1 mm, D-212 rev 3; ma",
+  "subsystem": "mechanisms",
+  "mass_g": "0.73",
+  "material": "PETG (printed)",
+  "make_or_buy": "make",
+  "electrical": "None",
+  "cg": "None"
+ },
+ "MEC-009-R": {
+  "id": "MEC-009-R",
+  "name": "Horn CF cheeks x2 (R, D-271 T-114): two 0.5 mm CF plates (BOM T2 sheet, waterjet or saw cut), one on each face of the horn head and blade down to the skin line, bonded with epoxy (T4); the bearing and shear-out of the clevis pin hole are carried by the CF, the PETG core is ignored; hole #58 drilled ",
+  "subsystem": "mechanisms",
+  "mass_g": "0.29",
+  "material": "CF fabric laminate (cut sheet)",
+  "make_or_buy": "make",
+  "electrical": "None",
+  "cg": "None"
+ },
+ "MEC-008-R": {
+  "id": "MEC-008-R",
+  "name": "Z-bend keeper (R), printed PETG: 1.5 mm spacer + 1.0 mm bridge (AM-071 M-2) over the Z-bend, clamped under the arm screw (D-212 rev 3; mass CALC)",
+  "subsystem": "mechanisms",
+  "mass_g": "0.07",
+  "material": "PETG (printed)",
+  "make_or_buy": "make",
+  "electrical": "None",
+  "cg": "None"
+ },
+ "HWC-002-R": {
+  "id": "HWC-002-R",
+  "name": "Servo arm screw M2 x 8 pan (R)",
+  "subsystem": "mechanisms",
+  "mass_g": "0.32",
+  "material": "A2 stainless",
+  "make_or_buy": "buy",
+  "electrical": "None",
+  "cg": "None"
+ },
+ "MEC-001-L": {
+  "id": "MEC-001-L",
+  "name": "Servo EMAX ES3054HV (L)",
+  "subsystem": "mechanisms",
+  "mass_g": "20.5",
+  "material": "plastic / metal gear",
+  "make_or_buy": "buy",
+  "electrical": "sink",
+  "cg": "None"
+ },
+ "MEC-002-L": {
+  "id": "MEC-002-L",
+  "name": "Servo arm (L)",
+  "subsystem": "mechanisms",
+  "mass_g": "1.0",
+  "material": "nylon",
+  "make_or_buy": "buy",
+  "electrical": "None",
+  "cg": "None"
+ },
+ "MEC-003-L": {
+  "id": "MEC-003-L",
+  "name": "Pushrod DuBro 2-56 rod 1.83 mm with Z-bend and spring-steel Kwik-Link clevis (L, D-269; link 1 g per DuBro #109 page, rod 45 mm x 1.83 mm steel 0.94 g, CALC; link dimensions not published: clevis drawn EST)",
+  "subsystem": "mechanisms",
+  "mass_g": "1.94",
+  "material": "steel",
+  "make_or_buy": "buy",
+  "electrical": "None",
+  "cg": "None"
+ },
+ "MEC-005-L": {
+  "id": "MEC-005-L",
+  "name": "Clevis pin of the Kwik-Link, drawn 1.0 x 4.4 mm EST (L; D-269: DuBro publishes no pin diameter, caliper on arrival); mass CALC steel",
+  "subsystem": "mechanisms",
+  "mass_g": "0.03",
+  "material": "steel",
+  "make_or_buy": "buy",
+  "electrical": "None",
+  "cg": "None"
+ },
+ "MEC-004-L": {
+  "id": "MEC-004-L",
+  "name": "Control horn core (L), printed PETG: head and blade 1.0 mm thick (between the two CF cheeks MEC-009) + 2.0 mm rib through a slot in the elevon, 2.5-55 mm aft of the hinge; hole #58 drilled 1.067 mm through core and cheeks (D-271 T-114; was a 2 mm all-PETG profile, hole reamed 1.1 mm, D-212 rev 3; ma",
+  "subsystem": "mechanisms",
+  "mass_g": "0.73",
+  "material": "PETG (printed)",
+  "make_or_buy": "make",
+  "electrical": "None",
+  "cg": "None"
+ },
+ "MEC-009-L": {
+  "id": "MEC-009-L",
+  "name": "Horn CF cheeks x2 (L, D-271 T-114): two 0.5 mm CF plates (BOM T2 sheet, waterjet or saw cut), one on each face of the horn head and blade down to the skin line, bonded with epoxy (T4); the bearing and shear-out of the clevis pin hole are carried by the CF, the PETG core is ignored; hole #58 drilled ",
+  "subsystem": "mechanisms",
+  "mass_g": "0.29",
+  "material": "CF fabric laminate (cut sheet)",
+  "make_or_buy": "make",
+  "electrical": "None",
+  "cg": "None"
+ },
+ "MEC-008-L": {
+  "id": "MEC-008-L",
+  "name": "Z-bend keeper (L), printed PETG: 1.5 mm spacer + 1.0 mm bridge (AM-071 M-2) over the Z-bend, clamped under the arm screw (D-212 rev 3; mass CALC)",
+  "subsystem": "mechanisms",
+  "mass_g": "0.07",
+  "material": "PETG (printed)",
+  "make_or_buy": "make",
+  "electrical": "None",
+  "cg": "None"
+ },
+ "HWC-002-L": {
+  "id": "HWC-002-L",
+  "name": "Servo arm screw M2 x 8 pan (L)",
+  "subsystem": "mechanisms",
+  "mass_g": "0.32",
+  "material": "A2 stainless",
+  "make_or_buy": "buy",
+  "electrical": "None",
+  "cg": "None"
+ },
+ "HRN-003-R": {
+  "id": "HRN-003-R",
+  "name": "Phase-lead raceway (D-199, R): closed 0.6 mm PETG channel under the tray plate, hub pad slot to the tray end, two bundles side by side",
+  "subsystem": "harness",
+  "mass_g": "1.43",
+  "material": "PETG (printed)",
+  "make_or_buy": "make",
+  "electrical": "None",
+  "cg": "None"
+ },
+ "HRN-003-L": {
+  "id": "HRN-003-L",
+  "name": "Phase-lead raceway (D-199, L): closed 0.6 mm PETG channel under the tray plate, hub pad slot to the tray end, two bundles side by side",
+  "subsystem": "harness",
+  "mass_g": "1.43",
+  "material": "PETG (printed)",
+  "make_or_buy": "make",
+  "electrical": "None",
+  "cg": "None"
+ },
+ "HRN-004-UR": {
+  "id": "HRN-004-UR",
+  "name": "Hub conduit (D-199, D-202, UR): 0.6 mm PETG tunnel over the 4.8 mm tube exit hole, aft run, sideways step, then the drop / rise into the raceway window",
+  "subsystem": "harness",
+  "mass_g": "0.98",
+  "material": "PETG (printed)",
+  "make_or_buy": "make",
+  "electrical": "None",
+  "cg": "None"
+ },
+ "HRN-004-UL": {
+  "id": "HRN-004-UL",
+  "name": "Hub conduit (D-199, D-202, UL): 0.6 mm PETG tunnel over the 4.8 mm tube exit hole, aft run, sideways step, then the drop / rise into the raceway window",
+  "subsystem": "harness",
+  "mass_g": "0.72",
+  "material": "PETG (printed)",
+  "make_or_buy": "make",
+  "electrical": "None",
+  "cg": "None"
+ },
+ "HRN-004-LR": {
+  "id": "HRN-004-LR",
+  "name": "Hub conduit (D-199, D-202, LR): 0.6 mm PETG tunnel over the 4.8 mm tube exit hole, aft run, sideways step, then the drop / rise into the raceway window",
+  "subsystem": "harness",
+  "mass_g": "0.9",
+  "material": "PETG (printed)",
+  "make_or_buy": "make",
+  "electrical": "None",
+  "cg": "None"
+ },
+ "HRN-004-LL": {
+  "id": "HRN-004-LL",
+  "name": "Hub conduit (D-199, D-202, LL): 0.6 mm PETG tunnel over the 4.8 mm tube exit hole, aft run, sideways step, then the drop / rise into the raceway window",
+  "subsystem": "harness",
+  "mass_g": "1.22",
+  "material": "PETG (printed)",
+  "make_or_buy": "make",
+  "electrical": "None",
+  "cg": "None"
+ },
+ "GER-001-UR": {
+  "id": "GER-001-UR",
+  "name": "Foot shoe (UR; T-077 p8: Markforged X7 Onyx, the T-080 s3.5 / CG-closure s2 recovery, -1 g; mass from printed_mass.json at Onyx 1.20 g/cm3)",
+  "subsystem": "landing",
+  "mass_g": "4.3",
+  "material": "Onyx (Markforged X7, printed)",
+  "make_or_buy": "make",
+  "electrical": "None",
+  "cg": "None"
+ },
+ "GER-002-UR": {
+  "id": "GER-002-UR",
+  "name": "Foot pad EVA/PE 12x15x33 (UR)",
+  "subsystem": "landing",
+  "mass_g": "0.77",
+  "material": "EVA / PE foam",
+  "make_or_buy": "make",
+  "electrical": "None",
+  "cg": "None"
+ },
+ "GER-001-UL": {
+  "id": "GER-001-UL",
+  "name": "Foot shoe (UL; T-077 p8: Markforged X7 Onyx, the T-080 s3.5 / CG-closure s2 recovery, -1 g; mass from printed_mass.json at Onyx 1.20 g/cm3)",
+  "subsystem": "landing",
+  "mass_g": "4.3",
+  "material": "Onyx (Markforged X7, printed)",
+  "make_or_buy": "make",
+  "electrical": "None",
+  "cg": "None"
+ },
+ "GER-002-UL": {
+  "id": "GER-002-UL",
+  "name": "Foot pad EVA/PE 12x15x33 (UL)",
+  "subsystem": "landing",
+  "mass_g": "0.77",
+  "material": "EVA / PE foam",
+  "make_or_buy": "make",
+  "electrical": "None",
+  "cg": "None"
+ },
+ "GER-001-LR": {
+  "id": "GER-001-LR",
+  "name": "Foot shoe (LR; T-077 p8: Markforged X7 Onyx, the T-080 s3.5 / CG-closure s2 recovery, -1 g; mass from printed_mass.json at Onyx 1.20 g/cm3)",
+  "subsystem": "landing",
+  "mass_g": "4.3",
+  "material": "Onyx (Markforged X7, printed)",
+  "make_or_buy": "make",
+  "electrical": "None",
+  "cg": "None"
+ },
+ "GER-002-LR": {
+  "id": "GER-002-LR",
+  "name": "Foot pad EVA/PE 12x15x33 (LR)",
+  "subsystem": "landing",
+  "mass_g": "0.77",
+  "material": "EVA / PE foam",
+  "make_or_buy": "make",
+  "electrical": "None",
+  "cg": "None"
+ },
+ "GER-001-LL": {
+  "id": "GER-001-LL",
+  "name": "Foot shoe (LL; T-077 p8: Markforged X7 Onyx, the T-080 s3.5 / CG-closure s2 recovery, -1 g; mass from printed_mass.json at Onyx 1.20 g/cm3)",
+  "subsystem": "landing",
+  "mass_g": "4.3",
+  "material": "Onyx (Markforged X7, printed)",
+  "make_or_buy": "make",
+  "electrical": "None",
+  "cg": "None"
+ },
+ "GER-002-LL": {
+  "id": "GER-002-LL",
+  "name": "Foot pad EVA/PE 12x15x33 (LL)",
+  "subsystem": "landing",
+  "mass_g": "0.77",
+  "material": "EVA / PE foam",
+  "make_or_buy": "make",
+  "electrical": "None",
+  "cg": "None"
+ },
+ "HRN-002": {
+  "id": "HRN-002",
+  "name": "XT90 female + 12 AWG tail (modelled housing; the tail wire mass is in HRN-001, AM-071)",
+  "subsystem": "harness",
+  "mass_g": "4.5",
+  "material": "copper / silicone / nylon",
+  "make_or_buy": "buy",
+  "electrical": "bus",
+  "cg": "None",
+  "carried": "True"
+ },
+ "HRN-001": {
+  "id": "HRN-001",
+  "name": "Harness remainder, bottom-up (D-198): phase-lead extensions, splices, ESC ribbon, sensor leads, servo ties, sleeves / ties / tape / solder - lumped",
+  "subsystem": "harness",
+  "mass_g": "87.1",
+  "material": "copper / silicone",
+  "make_or_buy": "make",
+  "electrical": "None",
+  "cg": "[0.03, 0.0, 0.02]",
+  "mass_proxy": "True",
+  "carried": "True"
+ },
+ "HRD-001": {
+  "id": "HRD-001",
+  "name": "Hardware: screws, nuts, epoxy fillets, paint (MASS-GATE 40 g less rib saddles) - lumped, less modelled sets",
+  "subsystem": "assembly",
+  "mass_g": "27.87",
+  "material": "steel / epoxy",
+  "make_or_buy": "make",
+  "electrical": "None",
+  "cg": "[0.1, 0.0, 0.0]",
+  "mass_proxy": "True",
+  "carried": "True"
+ }
+}

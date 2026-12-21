@@ -1,0 +1,4 @@
+B G1 dx120 phi35 | fly
+B G1 dx120 phi35 | fwd
+B G6 dx140 phi35 | fly
+B G6 dx140 phi35 | fwd

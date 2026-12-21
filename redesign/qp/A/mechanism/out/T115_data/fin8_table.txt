@@ -1,0 +1,5 @@
+| Candidate [FC mount @ node] | cases | dm g (vs 1.922 incl. D-271) | mass kg | GM pit | GM rll | GM yaw | FC window 1 / 0.5 % | FC sweep 1 / 0.5 % | motors summed sweep 1 / 0.5 % (info) | roll-limiting mode Hz | D-185(a) fail (info) | PASS |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| F5 E5 arms 10x8, pack as drawn, mount sweep [mnt d80 ft40 z0.3@s+0.075] | 72 | +0.3 | 1.922 | 2.06 | 2.48 | 2.06 | 4.0 / 4.5 | 18.0 / 30.3 | 1070 / 1091 | 36 | 55/72 | no |
+| F5 E5 arms 10x8, pack as drawn, mount sweep [mnt d80 ft50 z0.3@s+0.075] | 72 | +0.3 | 1.922 | 3.22 | 2.64 | 2.06 | 5.6 / 6.1 | 23.8 / 40.0 | 1070 / 1091 | 36 | 55/72 | no |
+| F5 E5 arms 10x8, pack as drawn, mount sweep [mnt d100 ft40 z0.3@s+0.075] | 72 | +0.3 | 1.922 | 2.72 | 2.60 | 2.06 | 4.0 / 4.5 | 18.0 / 30.3 | 1070 / 1091 | 36 | 55/72 | no |

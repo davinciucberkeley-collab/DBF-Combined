@@ -8,7 +8,7 @@
  "engine": "CYCLES",
  "device": "GPU",
  "samples": 64,
- "render_s": 17.45,
+ "render_s": 19.19,
  "explode": 0.0,
  "camera": {
   "preset": "iso",
@@ -17,9 +17,9 @@
   "ortho": false,
   "lens_mm": 50,
   "location_m": [
-   1.3822,
-   0.6175,
-   1.6639
+   1.5125,
+   0.6618,
+   1.7975
   ],
   "fit": "visible",
   "frame": [
@@ -35,45 +35,45 @@
  },
  "subject_px": [
   347,
-  281,
-  1251,
-  717
+  275,
+  1252,
+  724
  ],
  "callouts": [
   {
    "item": "WNG-002",
-   "x": 1161.0,
-   "y": 582.8,
+   "x": 1164.6,
+   "y": 564.2,
    "title": "WNG-002",
-   "text": "CF spar 12 x 10 x 0.90 m",
+   "text": "CF spar 12 x 10 x 0.95 m",
    "detail": null,
    "role": "context",
    "occluded": false,
    "world_m": [
-    0.0659,
-    0.381,
-    0.0011
+    0.065,
+    0.4016,
+    -0.0001
    ]
   },
   {
    "item": "WNG-001",
-   "x": 1202.9,
-   "y": 545.2,
+   "x": 1204.7,
+   "y": 553.9,
    "title": "WNG-001",
    "text": "XPS core S5010 (ghosted)",
    "detail": null,
    "role": "ghost",
    "occluded": false,
    "world_m": [
-    0.0055,
-    0.4024,
-    0.0012
+    0.0438,
+    0.4362,
+    0.0113
    ]
   },
   {
    "item": "WNG-006-L",
-   "x": 548.7,
-   "y": 507.2,
+   "x": 582.7,
+   "y": 488.6,
    "title": "WNG-006-L",
    "text": "Elevon",
    "detail": null,
@@ -81,14 +81,14 @@
    "occluded": false,
    "world_m": [
     0.2257,
-    -0.1928,
+    -0.1931,
     -0.0042
    ]
   },
   {
    "item": "WNG-004-L",
-   "x": 535.8,
-   "y": 359.2,
+   "x": 569.4,
+   "y": 352.9,
    "title": "WNG-004-L",
    "text": "Spar plug (strut clamp)",
    "detail": null,
@@ -102,31 +102,31 @@
   },
   {
    "item": "WNG-008-LU",
-   "x": 503.1,
-   "y": 423.7,
+   "x": 540.1,
+   "y": 412.2,
    "title": "WNG-008-LU",
    "text": "Lens cap over the balance",
    "detail": null,
    "role": "context",
    "occluded": false,
    "world_m": [
-    0.158,
-    -0.2815,
+    0.1581,
+    -0.2816,
     0.0079
    ]
   },
   {
    "item": "WNG-009-L",
-   "x": 421.4,
-   "y": 420.6,
+   "x": 464.7,
+   "y": 409.4,
    "title": "WNG-009-L",
    "text": "Hinge damper",
    "detail": null,
    "role": "context",
    "occluded": false,
    "world_m": [
-    0.1873,
-    -0.3593,
+    0.1874,
+    -0.3594,
     0.0055
    ]
   }
@@ -137,27 +137,69 @@
    "role": "ghost",
    "name": "Wing core, XPS 25 kg/m3 + tape skin + glue + hinge tape (lumped)",
    "status": "MODELLED",
-   "mass_g": 100.1,
+   "mass_g": 105.7,
+   "subsystem": "wing",
+   "bbox_px": [
+    377,
+    275,
+    1252,
+    676
+   ]
+  },
+  {
+   "id": "WNG-015-R",
+   "role": "context",
+   "name": "Fixed trailing-edge strip (R, D-278 / T-143b): XPS 25 kg/m3, the wing aft section (hinge x 183.8 mm to the trailing edge) with its nose on the slanted cove face, bonded to the core cove face, tape skin, no glass; |y| 403..475 mm; EST mass = section 266 mm2 x 72 mm x 25 kg/m3 foam 0.48 g + tape 0.51 g (54 g/m2 EST) + epoxy bond line 0.16 g",
+   "status": "MODELLED",
+   "mass_g": 1.15,
+   "subsystem": "wing",
+   "bbox_px": [
+    1106,
+    649,
+    1196,
+    724
+   ]
+  },
+  {
+   "id": "WNG-015-L",
+   "role": "context",
+   "name": "Fixed trailing-edge strip (L, D-278 / T-143b): XPS 25 kg/m3, the wing aft section (hinge x 183.8 mm to the trailing edge) with its nose on the slanted cove face, bonded to the core cove face, tape skin, no glass; |y| 403..475 mm; EST mass = section 266 mm2 x 72 mm x 25 kg/m3 foam 0.48 g + tape 0.51 g (54 g/m2 EST) + epoxy bond line 0.16 g",
+   "status": "MODELLED",
+   "mass_g": 1.15,
    "subsystem": "wing",
    "bbox_px": [
     347,
-    281,
-    1251,
-    704
+    378,
+    436,
+    439
+   ]
+  },
+  {
+   "id": "WNG-016",
+   "role": "context",
+   "name": "Fixed trailing-edge strip, centre (D-279 / T-143e): XPS 25 kg/m3, the wing aft section (hinge x 183.8 mm to the trailing edge) with its nose on the slanted cove face, bonded to the (skinned) core cove face between the two elevons, tape skin, no glass; |y| <= 39.5 mm (the elevon end clearance 0.5 mm inside ELEV_Y0 40 mm); EST mass = section 266 mm2 x 79 mm x 25 kg/m3 foam 0.53 g + tape 0.57 g (54 g/m2 EST, both end faces) + epoxy bond line 0.18 g",
+   "status": "MODELLED",
+   "mass_g": 1.27,
+   "subsystem": "wing",
+   "bbox_px": [
+    704,
+    505,
+    799,
+    575
    ]
   },
   {
    "id": "WNG-002",
    "role": "context",
-   "name": "Spar, CF tube 12x10 x 0.90 m",
+   "name": "Spar, CF tube 12x10 x 0.95 m (D-278: full span B, tip to tip, flush with the core tips)",
    "status": "MODELLED",
-   "mass_g": 49.8,
+   "mass_g": 52.5,
    "subsystem": "wing",
    "bbox_px": [
-    408,
-    310,
-    1235,
-    610
+    432,
+    301,
+    1236,
+    590
    ]
   },
   {
@@ -168,10 +210,10 @@
    "mass_g": 1.42,
    "subsystem": "wing",
    "bbox_px": [
-    788,
-    444,
-    810,
-    459
+    803,
+    431,
+    823,
+    445
    ]
   },
   {
@@ -182,10 +224,10 @@
    "mass_g": 1.42,
    "subsystem": "wing",
    "bbox_px": [
-    1071,
-    543,
-    1094,
-    559
+    1063,
+    521,
+    1084,
+    536
    ]
   },
   {
@@ -196,10 +238,10 @@
    "mass_g": 1.42,
    "subsystem": "wing",
    "bbox_px": [
-    525,
-    352,
-    547,
-    367
+    559,
+    346,
+    579,
+    360
    ]
   },
   {
@@ -210,10 +252,10 @@
    "mass_g": 1.42,
    "subsystem": "wing",
    "bbox_px": [
-    1150,
-    570,
-    1174,
-    587
+    1136,
+    546,
+    1157,
+    562
    ]
   },
   {
@@ -224,38 +266,38 @@
    "mass_g": 1.42,
    "subsystem": "wing",
    "bbox_px": [
-    458,
-    328,
-    479,
-    343
+    497,
+    324,
+    517,
+    338
    ]
   },
   {
    "id": "WNG-006-R",
    "role": "context",
-   "name": "Elevon right",
+   "name": "Elevon right (D-271: 2 plies 1080 glass + epoxy wet-layup skin on both faces and the nose face, a closed torsion cell; tape hinge on the upper surface only; mass 6.7 g foam + tape + 5.7 g EST glass net of the tape)",
    "status": "MODELLED",
-   "mass_g": 6.7,
+   "mass_g": 12.4,
    "subsystem": "wing",
    "bbox_px": [
-    755,
-    553,
-    1086,
-    717
+    773,
+    530,
+    1077,
+    679
    ]
   },
   {
    "id": "WNG-006-L",
    "role": "context",
-   "name": "Elevon left",
+   "name": "Elevon left (D-271: glass skin as the right elevon)",
    "status": "MODELLED",
-   "mass_g": 6.7,
+   "mass_g": 12.4,
    "subsystem": "wing",
    "bbox_px": [
-    401,
-    425,
-    708,
-    574
+    446,
+    413,
+    729,
+    549
    ]
   },
   {
@@ -267,9 +309,9 @@
    "subsystem": "wing",
    "bbox_px": [
     974,
-    603,
-    1084,
-    656
+    576,
+    1075,
+    624
    ]
   },
   {
@@ -280,10 +322,10 @@
    "mass_g": 10.5,
    "subsystem": "wing",
    "bbox_px": [
-    450,
-    414,
-    547,
-    460
+    491,
+    403,
+    581,
+    445
    ]
   },
   {
@@ -294,10 +336,10 @@
    "mass_g": 3.69,
    "subsystem": "wing",
    "bbox_px": [
-    965,
-    576,
-    1099,
-    658
+    966,
+    552,
+    1088,
+    625
    ]
   },
   {
@@ -308,10 +350,10 @@
    "mass_g": 3.69,
    "subsystem": "wing",
    "bbox_px": [
-    440,
-    389,
-    562,
-    460
+    482,
+    381,
+    594,
+    446
    ]
   },
   {
@@ -322,10 +364,10 @@
    "mass_g": 3.72,
    "subsystem": "wing",
    "bbox_px": [
-    964,
-    590,
-    1096,
-    664
+    965,
+    564,
+    1086,
+    631
    ]
   },
   {
@@ -336,10 +378,10 @@
    "mass_g": 3.72,
    "subsystem": "wing",
    "bbox_px": [
-    441,
-    403,
-    563,
-    467
+    483,
+    393,
+    595,
+    452
    ]
   },
   {
@@ -350,10 +392,10 @@
    "mass_g": 0.47,
    "subsystem": "wing",
    "bbox_px": [
-    1084,
-    658,
-    1107,
-    676
+    1075,
+    626,
+    1096,
+    642
    ]
   },
   {
@@ -364,38 +406,38 @@
    "mass_g": 0.47,
    "subsystem": "wing",
    "bbox_px": [
-    414,
-    414,
-    435,
-    430
+    458,
+    404,
+    477,
+    418
    ]
   },
   {
    "id": "WNG-009-R",
    "role": "context",
-   "name": "Hinge damper stator (R): printed housing + pin, 12,500 cSt silicone fluid, 2 silicone preload strips",
+   "name": "Hinge damper stator (R): printed housing + pin, 40,000 cSt silicone fluid (D-283; preload strips removed)",
    "status": "MODELLED",
    "mass_g": 2.0,
    "subsystem": "wing",
    "bbox_px": [
-    1085,
-    658,
-    1109,
-    677
+    1076,
+    625,
+    1097,
+    643
    ]
   },
   {
    "id": "WNG-009-L",
    "role": "context",
-   "name": "Hinge damper stator (L): printed housing + pin, 12,500 cSt silicone fluid, 2 silicone preload strips",
+   "name": "Hinge damper stator (L): printed housing + pin, 40,000 cSt silicone fluid (D-283; preload strips removed)",
    "status": "MODELLED",
    "mass_g": 2.0,
    "subsystem": "wing",
    "bbox_px": [
-    412,
-    413,
-    435,
-    430
+    456,
+    402,
+    477,
+    418
    ]
   },
   {
@@ -406,10 +448,10 @@
    "mass_g": 26.7,
    "subsystem": "wing",
    "bbox_px": [
-    389,
-    295,
-    1201,
-    685
+    435,
+    294,
+    1183,
+    650
    ]
   },
   {
@@ -420,10 +462,10 @@
    "mass_g": 3.7,
    "subsystem": "wing",
    "bbox_px": [
-    390,
-    410,
-    1139,
-    683
+    436,
+    399,
+    1125,
+    649
    ]
   },
   {
@@ -434,10 +476,10 @@
    "mass_g": 23.2,
    "subsystem": "wing",
    "bbox_px": [
-    794,
-    430,
-    1201,
-    684
+    809,
+    418,
+    1183,
+    650
    ]
   },
   {
@@ -448,10 +490,10 @@
    "mass_g": 23.2,
    "subsystem": "wing",
    "bbox_px": [
-    389,
-    295,
-    778,
-    524
+    435,
+    294,
+    793,
+    504
    ]
   },
   {
@@ -462,10 +504,10 @@
    "mass_g": 4.0,
    "subsystem": "wing",
    "bbox_px": [
-    801,
-    432,
-    879,
-    562
+    816,
+    420,
+    886,
+    539
    ]
   },
   {
@@ -476,10 +518,10 @@
    "mass_g": 4.0,
    "subsystem": "wing",
    "bbox_px": [
-    689,
-    395,
-    771,
-    521
+    712,
+    386,
+    786,
+    501
    ]
   },
   {
@@ -490,10 +532,10 @@
    "mass_g": 10.0,
    "subsystem": "fins",
    "bbox_px": [
-    1109,
-    533,
-    1198,
-    681
+    1097,
+    513,
+    1180,
+    646
    ]
   },
   {
@@ -504,10 +546,10 @@
    "mass_g": 10.0,
    "subsystem": "fins",
    "bbox_px": [
-    396,
-    296,
-    507,
-    419
+    441,
+    295,
+    542,
+    408
    ]
   },
   {
@@ -518,10 +560,10 @@
    "mass_g": 20.5,
    "subsystem": "mechanisms",
    "bbox_px": [
-    935,
-    557,
+    938,
+    534,
     973,
-    596
+    570
    ]
   },
   {
@@ -532,10 +574,10 @@
    "mass_g": 1.0,
    "subsystem": "mechanisms",
    "bbox_px": [
-    944,
-    566,
-    959,
-    575
+    947,
+    542,
+    960,
+    550
    ]
   },
   {
@@ -546,52 +588,66 @@
    "mass_g": 0.07,
    "subsystem": "mechanisms",
    "bbox_px": [
-    944,
-    564,
-    957,
-    572
+    947,
+    540,
+    959,
+    548
    ]
   },
   {
    "id": "MEC-004-R",
    "role": "context",
-   "name": "Control horn (R), printed PETG 2 mm flat profile: blade with the 1.1 mm reamed hole over the hinge line + rib through a slot in the elevon, 2.5-55 mm aft of the hinge (D-212 rev 3; mass CALC from the drawn volume)",
+   "name": "Control horn core (R), printed PETG: head and blade 1.0 mm thick (between the two CF cheeks MEC-009) + 2.0 mm rib through a slot in the elevon, 2.5-55 mm aft of the hinge; hole #58 drilled 1.067 mm through core and cheeks (D-271 T-114; was a 2 mm all-PETG profile, hole reamed 1.1 mm, D-212 rev 3; mass CALC from the drawn volume)",
    "status": "MODELLED",
-   "mass_g": 0.95,
+   "mass_g": 0.73,
    "subsystem": "mechanisms",
    "bbox_px": [
-    904,
-    597,
-    931,
-    653
+    910,
+    570,
+    934,
+    621
+   ]
+  },
+  {
+   "id": "MEC-009-R",
+   "role": "context",
+   "name": "Horn CF cheeks x2 (R, D-271 T-114): two 0.5 mm CF plates (BOM T2 sheet, waterjet or saw cut), one on each face of the horn head and blade down to the skin line, bonded with epoxy (T4); the bearing and shear-out of the clevis pin hole are carried by the CF, the PETG core is ignored; hole #58 drilled 1.067 mm through the stack; mass CALC from the drawn outline x 1.6 g/cm3",
+   "status": "MODELLED",
+   "mass_g": 0.29,
+   "subsystem": "mechanisms",
+   "bbox_px": [
+    922,
+    570,
+    934,
+    597
    ]
   },
   {
    "id": "MEC-003-R",
    "role": "context",
-   "name": "Pushrod 1.2 mm with Z-bend and clevis (R)",
+   "name": "Pushrod DuBro 2-56 rod 1.83 mm with Z-bend and spring-steel Kwik-Link clevis (R, D-269; link 1 g per DuBro #109 page, rod 45 mm x 1.83 mm steel 0.94 g, CALC; link dimensions not published: clevis drawn EST)",
    "status": "MODELLED",
-   "mass_g": 0.97,
+   "mass_g": 1.94,
    "subsystem": "mechanisms",
    "bbox_px": [
-    926,
-    567,
-    947,
-    603
+    930,
+    542,
+    949,
+    575
    ]
   },
   {
    "id": "MEC-005-R",
    "role": "context",
-   "name": "Clevis pin 1.0 x 4.4 mm (R); mass CALC steel, carried inside the 1.0 g rod before D-194",
+   "name": "Clevis pin of the Kwik-Link, drawn 1.0 x 4.4 mm EST (R; D-269: DuBro publishes no pin diameter, caliper on arrival); mass CALC steel",
    "status": "MODELLED",
    "mass_g": 0.03,
    "subsystem": "mechanisms",
    "bbox_px": [
-    926,
-    599,
-    931,
-    601
+    930,
+    572,
+    935,
+    574
    ]
   },
   {
@@ -602,10 +658,10 @@
    "mass_g": 20.5,
    "subsystem": "mechanisms",
    "bbox_px": [
-    564,
-    425,
-    602,
-    461
+    597,
+    413,
+    632,
+    447
    ]
   },
   {
@@ -616,10 +672,10 @@
    "mass_g": 1.0,
    "subsystem": "mechanisms",
    "bbox_px": [
-    579,
-    434,
-    593,
-    443
+    610,
+    422,
+    623,
+    430
    ]
   },
   {
@@ -630,52 +686,66 @@
    "mass_g": 0.07,
    "subsystem": "mechanisms",
    "bbox_px": [
-    580,
-    434,
-    593,
-    440
+    611,
+    421,
+    623,
+    427
    ]
   },
   {
    "id": "MEC-004-L",
    "role": "context",
-   "name": "Control horn (L), printed PETG 2 mm flat profile: blade with the 1.1 mm reamed hole over the hinge line + rib through a slot in the elevon, 2.5-55 mm aft of the hinge (D-212 rev 3; mass CALC from the drawn volume)",
+   "name": "Control horn core (L), printed PETG: head and blade 1.0 mm thick (between the two CF cheeks MEC-009) + 2.0 mm rib through a slot in the elevon, 2.5-55 mm aft of the hinge; hole #58 drilled 1.067 mm through core and cheeks (D-271 T-114; was a 2 mm all-PETG profile, hole reamed 1.1 mm, D-212 rev 3; mass CALC from the drawn volume)",
    "status": "MODELLED",
-   "mass_g": 0.95,
+   "mass_g": 0.73,
    "subsystem": "mechanisms",
    "bbox_px": [
-    542,
-    466,
-    572,
-    518
+    577,
+    451,
+    603,
+    499
+   ]
+  },
+  {
+   "id": "MEC-009-L",
+   "role": "context",
+   "name": "Horn CF cheeks x2 (L, D-271 T-114): two 0.5 mm CF plates (BOM T2 sheet, waterjet or saw cut), one on each face of the horn head and blade down to the skin line, bonded with epoxy (T4); the bearing and shear-out of the clevis pin hole are carried by the CF, the PETG core is ignored; hole #58 drilled 1.067 mm through the stack; mass CALC from the drawn outline x 1.6 g/cm3",
+   "status": "MODELLED",
+   "mass_g": 0.29,
+   "subsystem": "mechanisms",
+   "bbox_px": [
+    591,
+    451,
+    604,
+    477
    ]
   },
   {
    "id": "MEC-003-L",
    "role": "context",
-   "name": "Pushrod 1.2 mm with Z-bend and clevis (L)",
+   "name": "Pushrod DuBro 2-56 rod 1.83 mm with Z-bend and spring-steel Kwik-Link clevis (L, D-269; link 1 g per DuBro #109 page, rod 45 mm x 1.83 mm steel 0.94 g, CALC; link dimensions not published: clevis drawn EST)",
    "status": "MODELLED",
-   "mass_g": 0.97,
+   "mass_g": 1.94,
    "subsystem": "mechanisms",
    "bbox_px": [
-    567,
-    439,
-    591,
-    472
+    600,
+    426,
+    622,
+    456
    ]
   },
   {
    "id": "MEC-005-L",
    "role": "context",
-   "name": "Clevis pin 1.0 x 4.4 mm (L); mass CALC steel, carried inside the 1.0 g rod before D-194",
+   "name": "Clevis pin of the Kwik-Link, drawn 1.0 x 4.4 mm EST (L; D-269: DuBro publishes no pin diameter, caliper on arrival); mass CALC steel",
    "status": "MODELLED",
    "mass_g": 0.03,
    "subsystem": "mechanisms",
    "bbox_px": [
-    567,
-    468,
-    572,
-    470
+    600,
+    452,
+    604,
+    455
    ]
   }
  ],
@@ -690,6 +760,9 @@
   "AVN-009-S",
   "AVN-009-T",
   "AVN-010",
+  "AVN-011",
+  "AVN-012",
+  "AVN-013",
   "CGE-001",
   "CGE-002-A",
   "CGE-002-B",
@@ -725,6 +798,7 @@
   "E-HRN-10",
   "E-HRN-11",
   "E-HRN-12",
+  "E-HRN-13",
   "E-HRN-14",
   "E-HRN-15",
   "FIN-001-L",

@@ -1,0 +1,4 @@
+// CGE-004 bridge tube 16x14 CF with a 0.8 x 45 deg outside chamfer on the start end: BR_RI 7.0 BR_RO 8.0 (wing.py:109-110), length BR_X1-BR_X0 = 114.500 mm (wing.py:109,112-113), chamfer 0.8 (wing.py:722); profile as wing.py:1487 [(0,RI),(L,RI),(L,RO),(CH,RO),(0,RI+0.0002)] (axial, radius)
+// Revolve about native z (sketch x = radius, sketch y = axial). Own origin: axial 0 at the first axial end listed in the profile.
+sketch s(front_plane) { const p = polygon([[7.0000,0.0000],[7.0000,114.5000],[8.0000,114.5000],[8.0000,0.8000],[7.2000,0.0000]]); }
+const body = new Revolve(s, [0,0,1], 360, { operation: "new", direction: "forward" });

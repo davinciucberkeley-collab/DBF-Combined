@@ -1,0 +1,2915 @@
+{
+ "when": "2026-12-02T14:03:47+00:00",
+ "branch": "concept-a-snapshot-fc08af93",
+ "sha": "fc08af93",
+ "status": "DONE WITH EXCEPTIONS",
+ "failed": [],
+ "usage_before": {
+  "usd": 49.060351,
+  "events": 1093,
+  "asOf": "2026-11-09T07:22:13.141Z"
+ },
+ "rows": [
+  {
+   "kind": "live calc",
+   "name": "CALC-A-MASS-PRED.m_kg",
+   "expected": 1.922059548,
+   "got": 1.922059548,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "live calc",
+   "name": "CALC-A-CRUISE-NEED.radius_m",
+   "expected": 57.22284711454229,
+   "got": 57.2228471145423,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "live calc",
+   "name": "CALC-A-CRUISE-NEED.lap_s",
+   "expected": 53.30787512361533,
+   "got": 53.3078751236153,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "live calc",
+   "name": "CALC-A-CRUISE-NEED.need_s",
+   "expected": 201.57756293265368,
+   "got": 201.577562932654,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "live calc",
+   "name": "CALC-A-FENCE.bound_m",
+   "expected": 226.22284711454228,
+   "got": 226.222847114542,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "live calc",
+   "name": "CALC-A-CUTS.x_g",
+   "expected": 446.1637623053518,
+   "got": 446.163762305352,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "live calc",
+   "name": "CALC-A-STALL.vs_ms",
+   "expected": 12.067273549111702,
+   "got": 12.0672735491117,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "live calc",
+   "name": "CALC-A-STALL.k_vs_ms",
+   "expected": 15.687455613845213,
+   "got": 15.6874556138452,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "live calc",
+   "name": "CALC-A-STALL-PRED.vs_ms",
+   "expected": 13.798564552498009,
+   "got": 13.798564552498,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "live calc",
+   "name": "CALC-A-STALL-PRED.k_vs_ms",
+   "expected": 17.938133918247413,
+   "got": 17.9381339182474,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "live calc",
+   "name": "CALC-A-SM.sm_pct",
+   "expected": 9.80667180878144,
+   "got": 9.80667180878143,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "live calc",
+   "name": "CALC-A-CG-TRIM.shift_mm",
+   "expected": 4.666213751921908,
+   "got": 4.66621375192191,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "live calc",
+   "name": "CALC-A-CG-TRIM.fwd_mm",
+   "expected": 22.00823053360508,
+   "got": 22.0082305336051,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "live calc",
+   "name": "CALC-A-CG-TRIM.aft_mm",
+   "expected": 27.63986782040738,
+   "got": 27.6398678204074,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "live calc",
+   "name": "CALC-A-YAW.n_m",
+   "expected": 0.363139266754344,
+   "got": 0.363139266754344,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "live calc",
+   "name": "CALC-A-BRIDGE-TAU-F2.tau_mpa",
+   "expected": 22.650142768377208,
+   "got": 22.6501427683772,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "live calc",
+   "name": "CALC-A-BRIDGE-TAU-S2.tau_mpa",
+   "expected": 23.827232070206115,
+   "got": 23.8272320702061,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "live calc",
+   "name": "CALC-A-FLUTTER-LINE.v_ms",
+   "expected": 28.799999999999997,
+   "got": 28.8,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "live calc",
+   "name": "CALC-A-VIB-HIGH-LIMIT.f_hz",
+   "expected": 321.12,
+   "got": 321.12,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "claim value",
+   "name": "CL-A-MASS-PRED",
+   "expected": 1.922059548,
+   "got": 1.922059548,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "claim value",
+   "name": "CL-A-MASS-GATE-ROOM",
+   "expected": 1.922059548,
+   "got": 1.922059548,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "constraint",
+   "name": "CL-A-MASS-GATE-ROOM",
+   "expected": false,
+   "got": false,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "margin (computed)",
+   "name": "CL-A-MASS-GATE-ROOM",
+   "expected": -30.752350204081637,
+   "got": -30.7523502040816,
+   "status": "OK",
+   "note": "graph margin field -0.30752350204081635 (fraction x100 = -30.7524)",
+   "drift": ""
+  },
+  {
+   "kind": "claim value",
+   "name": "CL-A-MASS-USER",
+   "expected": 1.922059548,
+   "got": 1.922059548,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "constraint",
+   "name": "CL-A-MASS-USER",
+   "expected": true,
+   "got": true,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "margin (computed)",
+   "name": "CL-A-MASS-USER",
+   "expected": 92.311761808,
+   "got": 92.311761808,
+   "status": "OK",
+   "note": "graph margin field 0.92311761808 (fraction x100 = 92.3118)",
+   "drift": ""
+  },
+  {
+   "kind": "claim value",
+   "name": "CL-A-CUTS-REQUIRED",
+   "expected": 446.1637623053518,
+   "got": 446.163762305352,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "constraint",
+   "name": "CL-A-CUTS-REQUIRED",
+   "expected": false,
+   "got": false,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "margin (computed)",
+   "name": "CL-A-CUTS-REQUIRED",
+   "expected": -972.5090440032494,
+   "got": -972.50904400325,
+   "status": "OK",
+   "note": "graph margin field -9.725090440032494 (fraction x100 = -972.509)",
+   "drift": ""
+  },
+  {
+   "kind": "claim value",
+   "name": "CL-A-STRUCT-MASS",
+   "expected": 483.6,
+   "got": 483.6,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "constraint",
+   "name": "CL-A-STRUCT-MASS",
+   "expected": true,
+   "got": true,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "margin (computed)",
+   "name": "CL-A-STRUCT-MASS",
+   "expected": 2.1052631578947323,
+   "got": 2.10526315789473,
+   "status": "OK",
+   "note": "graph margin field 0.021052631578947323 (fraction x100 = 2.10526)",
+   "drift": ""
+  },
+  {
+   "kind": "claim value",
+   "name": "CL-A-CG",
+   "expected": 22.973654068485473,
+   "got": 22.9736540684855,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "constraint",
+   "name": "CL-A-CG",
+   "expected": true,
+   "got": true,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "margin (computed)",
+   "name": "CL-A-CG",
+   "expected": 20.91396878150249,
+   "got": 20.9139687815026,
+   "status": "OK",
+   "note": "graph margin field 0.2091396878150249 (fraction x100 = 20.914)",
+   "drift": ""
+  },
+  {
+   "kind": "claim value",
+   "name": "CL-A-CG-HI",
+   "expected": 22.973654068485473,
+   "got": 22.9736540684855,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "constraint",
+   "name": "CL-A-CG-HI",
+   "expected": true,
+   "got": true,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "margin (computed)",
+   "name": "CL-A-CG-HI",
+   "expected": 26.7188067990894,
+   "got": 26.7188067990893,
+   "status": "OK",
+   "note": "graph margin field 0.267188067990894 (fraction x100 = 26.7188)",
+   "drift": ""
+  },
+  {
+   "kind": "claim value",
+   "name": "CL-A-CG-TRIM-AFT",
+   "expected": 27.63986782040738,
+   "got": 27.6398678204074,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "constraint",
+   "name": "CL-A-CG-TRIM-AFT",
+   "expected": true,
+   "got": true,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "margin (computed)",
+   "name": "CL-A-CG-TRIM-AFT",
+   "expected": 12.945298203441316,
+   "got": 12.9452982034413,
+   "status": "OK",
+   "note": "graph margin field 0.12945298203441316 (fraction x100 = 12.9453)",
+   "drift": ""
+  },
+  {
+   "kind": "margin (computed)",
+   "name": "CL-A-CG-TRIM-FWD",
+   "expected": 15.832792282131997,
+   "got": 15.8327922821321,
+   "status": "OK",
+   "note": "graph margin field 0.15832792282131997 (fraction x100 = 15.8328)",
+   "drift": ""
+  },
+  {
+   "kind": "claim value",
+   "name": "CL-A-CG-LATERAL",
+   "expected": 3.278201094146673,
+   "got": 3.27820109414667,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "constraint",
+   "name": "CL-A-CG-LATERAL",
+   "expected": true,
+   "got": true,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "margin (computed)",
+   "name": "CL-A-CG-LATERAL",
+   "expected": 34.43597811706655,
+   "got": 34.4359781170666,
+   "status": "OK",
+   "note": "graph margin field 0.34435978117066546 (fraction x100 = 34.436)",
+   "drift": ""
+  },
+  {
+   "kind": "claim value",
+   "name": "CL-A-TW-FRESH-GATE",
+   "expected": 3.105232424021187,
+   "got": 3.10523242402119,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "constraint",
+   "name": "CL-A-TW-FRESH-GATE",
+   "expected": true,
+   "got": true,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "margin (computed)",
+   "name": "CL-A-TW-FRESH-GATE",
+   "expected": 55.261621201059356,
+   "got": 55.2616212010595,
+   "status": "OK",
+   "note": "graph margin field 0.5526162120105935 (fraction x100 = 55.2616)",
+   "drift": ""
+  },
+  {
+   "kind": "claim value",
+   "name": "CL-A-TW-SAG-GATE",
+   "expected": 2.463135584003131,
+   "got": 2.46313558400313,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "constraint",
+   "name": "CL-A-TW-SAG-GATE",
+   "expected": true,
+   "got": true,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "margin (computed)",
+   "name": "CL-A-TW-SAG-GATE",
+   "expected": 53.94597400019568,
+   "got": 53.9459740001956,
+   "status": "OK",
+   "note": "graph margin field 0.5394597400019568 (fraction x100 = 53.946)",
+   "drift": ""
+  },
+  {
+   "kind": "claim value",
+   "name": "CL-A-TW-FRESH-PRED",
+   "expected": 2.3748960681582094,
+   "got": 2.37489606815821,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "constraint",
+   "name": "CL-A-TW-FRESH-PRED",
+   "expected": true,
+   "got": true,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "margin (computed)",
+   "name": "CL-A-TW-FRESH-PRED",
+   "expected": 18.74480340791047,
+   "got": 18.7448034079105,
+   "status": "OK",
+   "note": "graph margin field 0.1874480340791047 (fraction x100 = 18.7448)",
+   "drift": ""
+  },
+  {
+   "kind": "claim value",
+   "name": "CL-A-TW-SAG-PRED",
+   "expected": 1.8838174458498114,
+   "got": 1.88381744584981,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "constraint",
+   "name": "CL-A-TW-SAG-PRED",
+   "expected": true,
+   "got": true,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "margin (computed)",
+   "name": "CL-A-TW-SAG-PRED",
+   "expected": 17.738590365613206,
+   "got": 17.7385903656131,
+   "status": "OK",
+   "note": "graph margin field 0.17738590365613205 (fraction x100 = 17.7386)",
+   "drift": ""
+  },
+  {
+   "kind": "claim value",
+   "name": "CL-A-WINDOW-MASS",
+   "expected": 1.9705084672025048,
+   "got": 1.9705084672025,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "constraint",
+   "name": "CL-A-WINDOW-MASS",
+   "expected": true,
+   "got": true,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "margin (computed)",
+   "name": "CL-A-WINDOW-MASS",
+   "expected": 2.520677325159794,
+   "got": 2.52067732515954,
+   "status": "OK",
+   "note": "graph margin field 0.02520677325159794 (fraction x100 = 2.52068)",
+   "drift": ""
+  },
+  {
+   "kind": "claim value",
+   "name": "CL-A-MOTOR-I",
+   "expected": 18.658148032042327,
+   "got": 18.6581480320423,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "constraint",
+   "name": "CL-A-MOTOR-I",
+   "expected": true,
+   "got": true,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "margin (computed)",
+   "name": "CL-A-MOTOR-I",
+   "expected": 25.187858732789394,
+   "got": 25.1878587327895,
+   "status": "OK",
+   "note": "graph margin field 0.2518785873278939 (fraction x100 = 25.1879)",
+   "drift": ""
+  },
+  {
+   "kind": "claim value",
+   "name": "CL-A-PROP-RPM",
+   "expected": 11523.692087035102,
+   "got": 11523.6920870351,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "constraint",
+   "name": "CL-A-PROP-RPM",
+   "expected": true,
+   "got": true,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "margin (computed)",
+   "name": "CL-A-PROP-RPM",
+   "expected": 1.228318444886412,
+   "got": 1.22831844488644,
+   "status": "OK",
+   "note": "graph margin field 0.01228318444886412 (fraction x100 = 1.22832)",
+   "drift": ""
+  },
+  {
+   "kind": "claim value",
+   "name": "CL-A-ESC-I",
+   "expected": 25.63640997916614,
+   "got": 25.6364099791661,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "constraint",
+   "name": "CL-A-ESC-I",
+   "expected": true,
+   "got": true,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "margin (computed)",
+   "name": "CL-A-ESC-I",
+   "expected": 26.753114345239602,
+   "got": 26.7531143452397,
+   "status": "OK",
+   "note": "graph margin field 0.26753114345239604 (fraction x100 = 26.7531)",
+   "drift": ""
+  },
+  {
+   "kind": "claim value",
+   "name": "CL-A-CRUISE-NEED",
+   "expected": 201.57756293265368,
+   "got": 201.577562932654,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "constraint",
+   "name": "CL-A-CRUISE-NEED",
+   "expected": true,
+   "got": true,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "margin (computed)",
+   "name": "CL-A-CRUISE-NEED",
+   "expected": 4.010684317783964,
+   "got": 4.01068431778382,
+   "status": "OK",
+   "note": "graph margin field 0.040106843177839635 (fraction x100 = 4.01068)",
+   "drift": ""
+  },
+  {
+   "kind": "claim value",
+   "name": "CL-A-CRUISE-RADIUS",
+   "expected": 57.22284711454229,
+   "got": 57.2228471145423,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "claim value",
+   "name": "CL-A-CRUISE-AVAIL",
+   "expected": 193.10149271218032,
+   "got": 193.10149271218,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "constraint",
+   "name": "CL-A-CRUISE-AVAIL",
+   "expected": false,
+   "got": false,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "margin (computed)",
+   "name": "CL-A-CRUISE-AVAIL",
+   "expected": -4.204867891624022,
+   "got": -4.20486789162433,
+   "status": "OK",
+   "note": "graph margin field -0.04204867891624022 (fraction x100 = -4.20487)",
+   "drift": ""
+  },
+  {
+   "kind": "claim value",
+   "name": "CL-A-FENCE",
+   "expected": 226.22284711454228,
+   "got": 226.222847114542,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "margin (computed)",
+   "name": "CL-A-FENCE",
+   "expected": 5.740480368940718,
+   "got": 5.74048036894084,
+   "status": "OK",
+   "note": "graph margin field 0.05740480368940718 (fraction x100 = 5.74048)",
+   "drift": ""
+  },
+  {
+   "kind": "claim value",
+   "name": "CL-A-STALL",
+   "expected": 15.687455613845213,
+   "got": 15.6874556138452,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "constraint",
+   "name": "CL-A-STALL",
+   "expected": true,
+   "got": true,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "margin (computed)",
+   "name": "CL-A-STALL",
+   "expected": 12.84746881197104,
+   "got": 12.8474688119711,
+   "status": "OK",
+   "note": "graph margin field 0.1284746881197104 (fraction x100 = 12.8475)",
+   "drift": ""
+  },
+  {
+   "kind": "claim value",
+   "name": "CL-A-STALL-PRED",
+   "expected": 17.938133918247413,
+   "got": 17.9381339182474,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "constraint",
+   "name": "CL-A-STALL-PRED",
+   "expected": true,
+   "got": true,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "margin (computed)",
+   "name": "CL-A-STALL-PRED",
+   "expected": 0.34370045418103956,
+   "got": 0.343700454181119,
+   "status": "OK",
+   "note": "graph margin field 0.0034370045418103956 (fraction x100 = 0.3437)",
+   "drift": ""
+  },
+  {
+   "kind": "claim value",
+   "name": "CL-A-YAW-MODEL",
+   "expected": 0.363139266754344,
+   "got": 0.363139266754344,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "constraint",
+   "name": "CL-A-YAW-MODEL",
+   "expected": true,
+   "got": true,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "margin (computed)",
+   "name": "CL-A-YAW-MODEL",
+   "expected": 3.7540762155268617,
+   "got": 3.75407621552686,
+   "status": "OK",
+   "note": "graph margin field 0.037540762155268616 (fraction x100 = 3.75408)",
+   "drift": ""
+  },
+  {
+   "kind": "claim value",
+   "name": "CL-A-YAW-R2",
+   "expected": 0.363139266754344,
+   "got": 0.363139266754344,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "constraint",
+   "name": "CL-A-YAW-R2",
+   "expected": true,
+   "got": true,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "margin (computed)",
+   "name": "CL-A-YAW-R2",
+   "expected": 21.046422251448003,
+   "got": 21.046422251448,
+   "status": "OK",
+   "note": "graph margin field 0.21046422251448002 (fraction x100 = 21.0464)",
+   "drift": ""
+  },
+  {
+   "kind": "claim value",
+   "name": "CL-A-YAW-Q",
+   "expected": 59.7,
+   "got": 59.7,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "constraint",
+   "name": "CL-A-YAW-Q",
+   "expected": true,
+   "got": true,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "margin (computed)",
+   "name": "CL-A-YAW-Q",
+   "expected": 8.54545454545455,
+   "got": 8.54545454545455,
+   "status": "OK",
+   "note": "graph margin field 0.0854545454545455 (fraction x100 = 8.54545)",
+   "drift": ""
+  },
+  {
+   "kind": "claim value",
+   "name": "CL-A-WIND-LEAN",
+   "expected": 28.2,
+   "got": 28.2,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "constraint",
+   "name": "CL-A-WIND-LEAN",
+   "expected": true,
+   "got": true,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "margin (computed)",
+   "name": "CL-A-WIND-LEAN",
+   "expected": 29.500000000000004,
+   "got": 29.5,
+   "status": "OK",
+   "note": "graph margin field 0.29500000000000004 (fraction x100 = 29.5)",
+   "drift": ""
+  },
+  {
+   "kind": "claim value",
+   "name": "CL-A-WIND-OUTPUT",
+   "expected": 0.0,
+   "got": 0,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "claim value",
+   "name": "CL-A-WIND-CAP",
+   "expected": 0.0,
+   "got": 0,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "constraint",
+   "name": "CL-A-WIND-CAP",
+   "expected": true,
+   "got": true,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "claim value",
+   "name": "CL-A-TIPOVER",
+   "expected": 31.0,
+   "got": 31,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "constraint",
+   "name": "CL-A-TIPOVER",
+   "expected": true,
+   "got": true,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "margin (computed)",
+   "name": "CL-A-TIPOVER",
+   "expected": 3.3333333333333335,
+   "got": 3.33333333333335,
+   "status": "OK",
+   "note": "graph margin field 0.03333333333333333 (fraction x100 = 3.33333)",
+   "drift": ""
+  },
+  {
+   "kind": "claim value",
+   "name": "CL-A-ROLL-141",
+   "expected": 106.9,
+   "got": 106.9,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "constraint",
+   "name": "CL-A-ROLL-141",
+   "expected": true,
+   "got": true,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "margin (computed)",
+   "name": "CL-A-ROLL-141",
+   "expected": 138.61607142857147,
+   "got": 138.616071428571,
+   "status": "OK",
+   "note": "graph margin field 1.3861607142857146 (fraction x100 = 138.616)",
+   "drift": ""
+  },
+  {
+   "kind": "claim value",
+   "name": "CL-A-ROLL-GATE",
+   "expected": 106.4,
+   "got": 106.4,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "constraint",
+   "name": "CL-A-ROLL-GATE",
+   "expected": true,
+   "got": true,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "margin (computed)",
+   "name": "CL-A-ROLL-GATE",
+   "expected": 137.50000000000003,
+   "got": 137.5,
+   "status": "OK",
+   "note": "graph margin field 1.3750000000000002 (fraction x100 = 137.5)",
+   "drift": ""
+  },
+  {
+   "kind": "claim value",
+   "name": "CL-A-PITCH-USE",
+   "expected": 0.58,
+   "got": 0.58,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "constraint",
+   "name": "CL-A-PITCH-USE",
+   "expected": true,
+   "got": true,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "margin (computed)",
+   "name": "CL-A-PITCH-USE",
+   "expected": 3.3333333333333366,
+   "got": 3.33333333333334,
+   "status": "OK",
+   "note": "graph margin field 0.03333333333333337 (fraction x100 = 3.33333)",
+   "drift": ""
+  },
+  {
+   "kind": "claim value",
+   "name": "CL-A-FLUTTER-LINE",
+   "expected": 28.799999999999997,
+   "got": 28.8,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "claim value",
+   "name": "CL-A-FLUTTER-ELEVON-NOM",
+   "expected": 39.5,
+   "got": 39.5,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "constraint",
+   "name": "CL-A-FLUTTER-ELEVON-NOM",
+   "expected": true,
+   "got": true,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "margin (computed)",
+   "name": "CL-A-FLUTTER-ELEVON-NOM",
+   "expected": 37.15277777777779,
+   "got": 37.1527777777778,
+   "status": "OK",
+   "note": "graph margin field 0.3715277777777779 (fraction x100 = 37.1528)",
+   "drift": ""
+  },
+  {
+   "kind": "claim value",
+   "name": "CL-A-FLUTTER-ELEVON-HOT",
+   "expected": 35.5,
+   "got": 35.5,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "claim value",
+   "name": "CL-A-FLUTTER-ELEVON-COLD",
+   "expected": 43.0,
+   "got": 43,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "constraint",
+   "name": "CL-A-FLUTTER-ELEVON-COLD",
+   "expected": true,
+   "got": true,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "margin (computed)",
+   "name": "CL-A-FLUTTER-ELEVON-COLD",
+   "expected": 49.30555555555557,
+   "got": 49.3055555555556,
+   "status": "OK",
+   "note": "graph margin field 0.4930555555555557 (fraction x100 = 49.3056)",
+   "drift": ""
+  },
+  {
+   "kind": "claim value",
+   "name": "CL-A-FLUTTER-HALF",
+   "expected": 29.5,
+   "got": 29.5,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "claim value",
+   "name": "CL-A-FLUTTER-WING",
+   "expected": 34.1,
+   "got": 34.1,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "constraint",
+   "name": "CL-A-FLUTTER-WING",
+   "expected": true,
+   "got": true,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "margin (computed)",
+   "name": "CL-A-FLUTTER-WING",
+   "expected": 18.402777777777796,
+   "got": 18.4027777777778,
+   "status": "OK",
+   "note": "graph margin field 0.18402777777777796 (fraction x100 = 18.4028)",
+   "drift": ""
+  },
+  {
+   "kind": "claim value",
+   "name": "CL-A-DIVERGENCE",
+   "expected": 128.0,
+   "got": 128,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "constraint",
+   "name": "CL-A-DIVERGENCE",
+   "expected": true,
+   "got": true,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "margin (computed)",
+   "name": "CL-A-DIVERGENCE",
+   "expected": 344.4444444444445,
+   "got": 344.444444444444,
+   "status": "OK",
+   "note": "graph margin field 3.444444444444445 (fraction x100 = 344.444)",
+   "drift": ""
+  },
+  {
+   "kind": "claim value",
+   "name": "CL-A-REVERSAL",
+   "expected": 37.0,
+   "got": 37,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "constraint",
+   "name": "CL-A-REVERSAL",
+   "expected": true,
+   "got": true,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "margin (computed)",
+   "name": "CL-A-REVERSAL",
+   "expected": 28.47222222222224,
+   "got": 28.4722222222222,
+   "status": "OK",
+   "note": "graph margin field 0.2847222222222224 (fraction x100 = 28.4722)",
+   "drift": ""
+  },
+  {
+   "kind": "claim value",
+   "name": "CL-A-GUST-N",
+   "expected": 2.71,
+   "got": 2.71,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "constraint",
+   "name": "CL-A-GUST-N",
+   "expected": true,
+   "got": true,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "margin (computed)",
+   "name": "CL-A-GUST-N",
+   "expected": 20.294117647058822,
+   "got": 20.2941176470588,
+   "status": "OK",
+   "note": "graph margin field 0.20294117647058824 (fraction x100 = 20.2941)",
+   "drift": ""
+  },
+  {
+   "kind": "claim value",
+   "name": "CL-A-MS-SPAR",
+   "expected": 1.98,
+   "got": 1.98,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "constraint",
+   "name": "CL-A-MS-SPAR",
+   "expected": true,
+   "got": true,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "claim value",
+   "name": "CL-A-MS-BOND",
+   "expected": 0.11,
+   "got": 0.11,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "constraint",
+   "name": "CL-A-MS-BOND",
+   "expected": true,
+   "got": true,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "claim value",
+   "name": "CL-A-MS-ARM",
+   "expected": 0.82,
+   "got": 0.82,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "constraint",
+   "name": "CL-A-MS-CUP-HEADPULL",
+   "expected": true,
+   "got": true,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "claim value",
+   "name": "CL-A-MS-CUP-STRIKE",
+   "expected": 1.55,
+   "got": 1.55,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "constraint",
+   "name": "CL-A-MS-CUP-STRIKE",
+   "expected": true,
+   "got": true,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "claim value",
+   "name": "CL-A-MS-CUP-PLATE",
+   "expected": 0.49,
+   "got": 0.49,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "constraint",
+   "name": "CL-A-MS-CUP-PLATE",
+   "expected": true,
+   "got": true,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "claim value",
+   "name": "CL-A-MS-CUP-HOLE",
+   "expected": 0.39,
+   "got": 0.39,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "constraint",
+   "name": "CL-A-MS-CUP-HOLE",
+   "expected": true,
+   "got": true,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "claim value",
+   "name": "CL-A-MS-CUP-BOND",
+   "expected": 1.88,
+   "got": 1.88,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "constraint",
+   "name": "CL-A-MS-CUP-BOND",
+   "expected": true,
+   "got": true,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "claim value",
+   "name": "CL-A-MS-ARM-BLADE",
+   "expected": 0.82,
+   "got": 0.82,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "constraint",
+   "name": "CL-A-MS-ARM-BLADE",
+   "expected": true,
+   "got": true,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "claim value",
+   "name": "CL-A-MS-FATIGUE-HUBWALL",
+   "expected": 1.17,
+   "got": 1.17,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "constraint",
+   "name": "CL-A-MS-FATIGUE-HUBWALL",
+   "expected": true,
+   "got": true,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "claim value",
+   "name": "CL-A-MS-FATIGUE-ARM",
+   "expected": 15.32,
+   "got": 15.32,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "constraint",
+   "name": "CL-A-MS-FATIGUE-ARM",
+   "expected": true,
+   "got": true,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "claim value",
+   "name": "CL-A-MS-RIB",
+   "expected": 0.06,
+   "got": 0.06,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "constraint",
+   "name": "CL-A-MS-RIB",
+   "expected": true,
+   "got": true,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "claim value",
+   "name": "CL-A-MS-FIN",
+   "expected": 2.06,
+   "got": 2.06,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "constraint",
+   "name": "CL-A-MS-FIN",
+   "expected": true,
+   "got": true,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "claim value",
+   "name": "CL-A-MS-PACK-CRASH",
+   "expected": 5.24,
+   "got": 5.24,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "constraint",
+   "name": "CL-A-MS-PACK-CRASH",
+   "expected": true,
+   "got": true,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "constraint",
+   "name": "CL-A-BRIDGE-TORSION-F2",
+   "expected": true,
+   "got": true,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "margin (computed)",
+   "name": "CL-A-BRIDGE-TORSION-F2",
+   "expected": 24.499524105409307,
+   "got": 24.4995241054093,
+   "status": "OK",
+   "note": "graph margin field 0.24499524105409307 (fraction x100 = 24.4995)",
+   "drift": ""
+  },
+  {
+   "kind": "claim value",
+   "name": "CL-A-BRIDGE-TORSION-S2",
+   "expected": 23.827232070206115,
+   "got": 23.8272320702061,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "constraint",
+   "name": "CL-A-BRIDGE-TORSION-S2",
+   "expected": true,
+   "got": true,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "margin (computed)",
+   "name": "CL-A-BRIDGE-TORSION-S2",
+   "expected": 20.57589309931295,
+   "got": 20.575893099313,
+   "status": "OK",
+   "note": "graph margin field 0.2057589309931295 (fraction x100 = 20.5759)",
+   "drift": ""
+  },
+  {
+   "kind": "claim value",
+   "name": "CL-A-LANDING-STROKE",
+   "expected": 17.55,
+   "got": 17.55,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "constraint",
+   "name": "CL-A-LANDING-STROKE",
+   "expected": true,
+   "got": true,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "margin (computed)",
+   "name": "CL-A-LANDING-STROKE",
+   "expected": 12.249999999999996,
+   "got": 12.25,
+   "status": "OK",
+   "note": "graph margin field 0.12249999999999997 (fraction x100 = 12.25)",
+   "drift": ""
+  },
+  {
+   "kind": "claim value",
+   "name": "CL-A-FOAM-SPAR-BOND",
+   "expected": 0.48,
+   "got": 0.48,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "constraint",
+   "name": "CL-A-FOAM-SPAR-BOND",
+   "expected": true,
+   "got": true,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "claim value",
+   "name": "CL-A-FOAM-FIN-SLOT",
+   "expected": 0.81,
+   "got": 0.81,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "constraint",
+   "name": "CL-A-FOAM-FIN-SLOT",
+   "expected": true,
+   "got": true,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "claim value",
+   "name": "CL-A-FOAM-TRAY",
+   "expected": 0.36,
+   "got": 0.36,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "constraint",
+   "name": "CL-A-FOAM-TRAY",
+   "expected": true,
+   "got": true,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "claim value",
+   "name": "CL-A-FOAM-SERVO",
+   "expected": 0.73,
+   "got": 0.73,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "constraint",
+   "name": "CL-A-FOAM-SERVO",
+   "expected": true,
+   "got": true,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "claim value",
+   "name": "CL-A-FOAM-CAP-PEEL",
+   "expected": 0.37,
+   "got": 0.37,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "constraint",
+   "name": "CL-A-FOAM-CAP-PEEL",
+   "expected": true,
+   "got": true,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "claim value",
+   "name": "CL-A-VIB-HIGH-LIMIT",
+   "expected": 321.12,
+   "got": 321.12,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "claim value",
+   "name": "CL-A-VIB-LOW",
+   "expected": 81.0,
+   "got": 81,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "margin (computed)",
+   "name": "CL-A-VIB-LOW",
+   "expected": 14.09633230225365,
+   "got": 14.0963323022537,
+   "status": "OK",
+   "note": "graph margin field 0.1409633230225365 (fraction x100 = 14.0963)",
+   "drift": ""
+  },
+  {
+   "kind": "claim value",
+   "name": "CL-A-VIB-HIGH",
+   "expected": 438.0,
+   "got": 438,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "constraint",
+   "name": "CL-A-VIB-HIGH",
+   "expected": true,
+   "got": true,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "margin (computed)",
+   "name": "CL-A-VIB-HIGH",
+   "expected": 36.39760837070254,
+   "got": 36.3976083707025,
+   "status": "OK",
+   "note": "graph margin field 0.3639760837070254 (fraction x100 = 36.3976)",
+   "drift": ""
+  },
+  {
+   "kind": "claim value",
+   "name": "CL-A-VIB-IN-BAND",
+   "expected": 3,
+   "got": 3,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "constraint",
+   "name": "CL-A-VIB-IN-BAND",
+   "expected": false,
+   "got": false,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "claim value",
+   "name": "CL-A-VIB-FC",
+   "expected": 187.2,
+   "got": 187.2,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "constraint",
+   "name": "CL-A-VIB-FC",
+   "expected": false,
+   "got": false,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "margin (computed)",
+   "name": "CL-A-VIB-FC",
+   "expected": -523.9999999999999,
+   "got": -524,
+   "status": "OK",
+   "note": "graph margin field -5.239999999999999 (fraction x100 = -524)",
+   "drift": ""
+  },
+  {
+   "kind": "claim value",
+   "name": "CL-A-VIB-GM",
+   "expected": 1.1,
+   "got": 1.1,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "constraint",
+   "name": "CL-A-VIB-GM",
+   "expected": false,
+   "got": false,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "margin (computed)",
+   "name": "CL-A-VIB-GM",
+   "expected": -44.99999999999999,
+   "got": -45,
+   "status": "OK",
+   "note": "graph margin field -0.44999999999999996 (fraction x100 = -45)",
+   "drift": ""
+  },
+  {
+   "kind": "claim value",
+   "name": "CL-A-HORN-RIB-FOAM-HOLD",
+   "expected": 440.5,
+   "got": 440.5,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "constraint",
+   "name": "CL-A-HORN-RIB-FOAM-HOLD",
+   "expected": false,
+   "got": false,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "margin (computed)",
+   "name": "CL-A-HORN-RIB-FOAM-HOLD",
+   "expected": -413.4032634032634,
+   "got": -413.403263403263,
+   "status": "OK",
+   "note": "graph margin field -4.134032634032634 (fraction x100 = -413.403)",
+   "drift": ""
+  },
+  {
+   "kind": "claim value",
+   "name": "CL-A-HORN-RIB-FOAM-STALL",
+   "expected": 980.0,
+   "got": 980,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "constraint",
+   "name": "CL-A-HORN-RIB-FOAM-STALL",
+   "expected": false,
+   "got": false,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "margin (computed)",
+   "name": "CL-A-HORN-RIB-FOAM-STALL",
+   "expected": -1042.1911421911423,
+   "got": -1042.19114219114,
+   "status": "OK",
+   "note": "graph margin field -10.421911421911423 (fraction x100 = -1042.19)",
+   "drift": ""
+  },
+  {
+   "kind": "claim value",
+   "name": "CL-A-ELEVON-TORSION-FOAM",
+   "expected": 521.5,
+   "got": 521.5,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "constraint",
+   "name": "CL-A-ELEVON-TORSION-FOAM",
+   "expected": false,
+   "got": false,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "margin (computed)",
+   "name": "CL-A-ELEVON-TORSION-FOAM",
+   "expected": -507.8088578088578,
+   "got": -507.808857808858,
+   "status": "OK",
+   "note": "graph margin field -5.078088578088578 (fraction x100 = -507.809)",
+   "drift": ""
+  },
+  {
+   "kind": "constraint",
+   "name": "CL-A-HORN-BLADE-HOLD",
+   "expected": true,
+   "got": true,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "margin (computed)",
+   "name": "CL-A-HORN-BLADE-HOLD",
+   "expected": 83.14999999999999,
+   "got": 83.15,
+   "status": "OK",
+   "note": "graph margin field 0.8314999999999999 (fraction x100 = 83.15)",
+   "drift": ""
+  },
+  {
+   "kind": "claim value",
+   "name": "CL-A-HORN-BLADE-STALL",
+   "expected": 7.5,
+   "got": 7.5,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "constraint",
+   "name": "CL-A-HORN-BLADE-STALL",
+   "expected": true,
+   "got": true,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "margin (computed)",
+   "name": "CL-A-HORN-BLADE-STALL",
+   "expected": 62.5,
+   "got": 62.5,
+   "status": "OK",
+   "note": "graph margin field 0.625 (fraction x100 = 62.5)",
+   "drift": ""
+  },
+  {
+   "kind": "claim value",
+   "name": "CL-A-HORN-BEARING-HOLD",
+   "expected": 18.39,
+   "got": 18.39,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "constraint",
+   "name": "CL-A-HORN-BEARING-HOLD",
+   "expected": true,
+   "got": true,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "margin (computed)",
+   "name": "CL-A-HORN-BEARING-HOLD",
+   "expected": 8.049999999999997,
+   "got": 8.05,
+   "status": "OK",
+   "note": "graph margin field 0.08049999999999997 (fraction x100 = 8.05)",
+   "drift": ""
+  },
+  {
+   "kind": "claim value",
+   "name": "CL-A-HORN-BEARING-STALL",
+   "expected": 40.91,
+   "got": 40.91,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "constraint",
+   "name": "CL-A-HORN-BEARING-STALL",
+   "expected": false,
+   "got": false,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "margin (computed)",
+   "name": "CL-A-HORN-BEARING-STALL",
+   "expected": -104.54999999999998,
+   "got": -104.55,
+   "status": "OK",
+   "note": "graph margin field -1.0454999999999999 (fraction x100 = -104.55)",
+   "drift": ""
+  },
+  {
+   "kind": "claim value",
+   "name": "CL-A-ROD-LEG-STALL",
+   "expected": 512.0,
+   "got": 512,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "constraint",
+   "name": "CL-A-ROD-LEG-STALL",
+   "expected": true,
+   "got": true,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "margin (computed)",
+   "name": "CL-A-ROD-LEG-STALL",
+   "expected": 67.59493670886076,
+   "got": 67.5949367088608,
+   "status": "OK",
+   "note": "graph margin field 0.6759493670886076 (fraction x100 = 67.5949)",
+   "drift": ""
+  },
+  {
+   "kind": "claim value",
+   "name": "CL-A-ROD-COLUMN-STALL",
+   "expected": 347.0,
+   "got": 347,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "constraint",
+   "name": "CL-A-ROD-COLUMN-STALL",
+   "expected": true,
+   "got": true,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "margin (computed)",
+   "name": "CL-A-ROD-COLUMN-STALL",
+   "expected": 78.0379746835443,
+   "got": 78.0379746835443,
+   "status": "OK",
+   "note": "graph margin field 0.7803797468354431 (fraction x100 = 78.038)",
+   "drift": ""
+  },
+  {
+   "kind": "claim value",
+   "name": "CL-A-HORN-SHEAROUT-STALL",
+   "expected": 10.49,
+   "got": 10.49,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "constraint",
+   "name": "CL-A-HORN-SHEAROUT-STALL",
+   "expected": true,
+   "got": true,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "margin (computed)",
+   "name": "CL-A-HORN-SHEAROUT-STALL",
+   "expected": 9.177489177489182,
+   "got": 9.17748917748918,
+   "status": "OK",
+   "note": "graph margin field 0.09177489177489181 (fraction x100 = 9.17749)",
+   "drift": ""
+  },
+  {
+   "kind": "claim value",
+   "name": "CL-A-KEEPER-BRIDGE-STALL",
+   "expected": 16.22,
+   "got": 16.22,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "margin (computed)",
+   "name": "CL-A-KEEPER-BRIDGE-STALL",
+   "expected": 18.900000000000006,
+   "got": 18.9,
+   "status": "OK",
+   "note": "graph margin field 0.18900000000000006 (fraction x100 = 18.9)",
+   "drift": ""
+  },
+  {
+   "kind": "claim value",
+   "name": "CL-A-SERVO-SPEED",
+   "expected": 1.474,
+   "got": 1.474,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "constraint",
+   "name": "CL-A-SERVO-SPEED",
+   "expected": true,
+   "got": true,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "margin (computed)",
+   "name": "CL-A-SERVO-SPEED",
+   "expected": 47.4,
+   "got": 47.4,
+   "status": "OK",
+   "note": "graph margin field 0.474 (fraction x100 = 47.4)",
+   "drift": ""
+  },
+  {
+   "kind": "claim value",
+   "name": "CL-A-LINKAGE-FREEPLAY",
+   "expected": 1.239,
+   "got": 1.239,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "constraint",
+   "name": "CL-A-LINKAGE-FREEPLAY",
+   "expected": false,
+   "got": false,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "margin (computed)",
+   "name": "CL-A-LINKAGE-FREEPLAY",
+   "expected": -23.90000000000001,
+   "got": -23.9,
+   "status": "OK",
+   "note": "graph margin field -0.2390000000000001 (fraction x100 = -23.9)",
+   "drift": ""
+  },
+  {
+   "kind": "claim value",
+   "name": "CL-A-VIB-GM-SHIFT",
+   "expected": 1.02,
+   "got": 1.02,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "constraint",
+   "name": "CL-A-VIB-GM-SHIFT",
+   "expected": false,
+   "got": false,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "margin (computed)",
+   "name": "CL-A-VIB-GM-SHIFT",
+   "expected": -49.0,
+   "got": -49,
+   "status": "OK",
+   "note": "graph margin field -0.49 (fraction x100 = -49)",
+   "drift": ""
+  },
+  {
+   "kind": "claim value",
+   "name": "CL-A-SERVO-FACTOR",
+   "expected": 1.7244757985498727,
+   "got": 1.72447579854987,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "constraint",
+   "name": "CL-A-SERVO-FACTOR",
+   "expected": true,
+   "got": true,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "margin (computed)",
+   "name": "CL-A-SERVO-FACTOR",
+   "expected": 14.965053236658177,
+   "got": 14.965053236658,
+   "status": "OK",
+   "note": "graph margin field 0.14965053236658177 (fraction x100 = 14.9651)",
+   "drift": ""
+  },
+  {
+   "kind": "claim value",
+   "name": "CL-A-SERVO-COLD",
+   "expected": 1.7561826286935005,
+   "got": 1.7561826286935,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "constraint",
+   "name": "CL-A-SERVO-COLD",
+   "expected": true,
+   "got": true,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "margin (computed)",
+   "name": "CL-A-SERVO-COLD",
+   "expected": 17.07884191290003,
+   "got": 17.0788419129,
+   "status": "OK",
+   "note": "graph margin field 0.17078841912900034 (fraction x100 = 17.0788)",
+   "drift": ""
+  },
+  {
+   "kind": "claim value",
+   "name": "CL-A-SERVO-RATIO",
+   "expected": 2.913907284768212,
+   "got": 2.91390728476821,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "constraint",
+   "name": "CL-A-SERVO-RATIO",
+   "expected": true,
+   "got": true,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "margin (computed)",
+   "name": "CL-A-SERVO-RATIO",
+   "expected": 94.26048565121414,
+   "got": 94.260485651214,
+   "status": "OK",
+   "note": "graph margin field 0.9426048565121414 (fraction x100 = 94.2605)",
+   "drift": ""
+  },
+  {
+   "kind": "claim value",
+   "name": "CL-A-COST-TOTAL",
+   "expected": 1992.1914625,
+   "got": 1992.1914625,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "constraint",
+   "name": "CL-A-COST-TOTAL",
+   "expected": true,
+   "got": true,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "claim value",
+   "name": "CL-A-COST-MARGIN30",
+   "expected": -83.09313874999998,
+   "got": -83.09313875,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "claim value",
+   "name": "CL-A-COST-BUDGET",
+   "expected": 2083.09313875,
+   "got": 2083.09313875,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "claim value",
+   "name": "CL-A-SCHED-SLACK",
+   "expected": 11,
+   "got": 11,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "constraint",
+   "name": "CL-A-SCHED-SLACK",
+   "expected": true,
+   "got": true,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "claim value",
+   "name": "CL-A-SCHED-F01",
+   "expected": 10,
+   "got": 10,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "constraint",
+   "name": "CL-A-SCHED-F01",
+   "expected": true,
+   "got": true,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "claim value",
+   "name": "CL-A-SCHED-F01-DATE",
+   "expected": 10,
+   "got": 10,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "constraint",
+   "name": "CL-A-SCHED-F01-DATE",
+   "expected": true,
+   "got": true,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "claim value",
+   "name": "CL-A-SCHED-SENS",
+   "expected": -5,
+   "got": -5,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "claim value",
+   "name": "CL-A-BOX-FIT",
+   "expected": 1.0,
+   "got": 1,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "constraint",
+   "name": "CL-A-BOX-FIT",
+   "expected": true,
+   "got": true,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "margin (computed)",
+   "name": "CL-A-BOX-FIT",
+   "expected": 0.0,
+   "got": 0,
+   "status": "OK",
+   "note": "graph margin field 0.0 (fraction x100 = 0)",
+   "drift": ""
+  },
+  {
+   "kind": "claim value",
+   "name": "CL-A-COLL-COUNT",
+   "expected": 0,
+   "got": 0,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "constraint",
+   "name": "CL-A-COLL-COUNT",
+   "expected": true,
+   "got": true,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "claim value",
+   "name": "CL-A-COLL-DEPTH",
+   "expected": 0.034,
+   "got": 0.034,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "constraint",
+   "name": "CL-A-COLL-DEPTH",
+   "expected": true,
+   "got": true,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "margin (computed)",
+   "name": "CL-A-COLL-DEPTH",
+   "expected": 32.0,
+   "got": 32,
+   "status": "OK",
+   "note": "graph margin field 0.32 (fraction x100 = 32)",
+   "drift": ""
+  },
+  {
+   "kind": "claim value",
+   "name": "CL-A-WIRE-ENDS",
+   "expected": 0,
+   "got": 0,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "constraint",
+   "name": "CL-A-WIRE-ENDS",
+   "expected": true,
+   "got": true,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "claim value",
+   "name": "CL-A-WIRE-FOLDS",
+   "expected": 0,
+   "got": 0,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "claim value",
+   "name": "CL-A-ASSY-STEPS",
+   "expected": 60,
+   "got": 60,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "constraint",
+   "name": "CL-A-ASSY-STEPS",
+   "expected": true,
+   "got": true,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "margin (computed)",
+   "name": "CL-A-ASSY-STEPS",
+   "expected": 0.0,
+   "got": 0,
+   "status": "OK",
+   "note": "graph margin field 0.0 (fraction x100 = 0)",
+   "drift": ""
+  },
+  {
+   "kind": "claim value",
+   "name": "CL-A-ASSY-PARTS",
+   "expected": 129,
+   "got": 129,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "constraint",
+   "name": "CL-A-ASSY-PARTS",
+   "expected": true,
+   "got": true,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "margin (computed)",
+   "name": "CL-A-ASSY-PARTS",
+   "expected": 0.0,
+   "got": 0,
+   "status": "OK",
+   "note": "graph margin field 0.0 (fraction x100 = 0)",
+   "drift": ""
+  },
+  {
+   "kind": "constraint",
+   "name": "CL-A-MASS-PRED",
+   "expected": false,
+   "got": false,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "margin (computed)",
+   "name": "CL-A-MASS-PRED",
+   "expected": -30.752350204081637,
+   "got": -30.7523502040816,
+   "status": "OK",
+   "note": "graph margin field -0.30752350204081635 (fraction x100 = -30.7524)",
+   "drift": ""
+  },
+  {
+   "kind": "claim value",
+   "name": "CL-A-CG-TRIM-FWD",
+   "expected": 22.00823053360508,
+   "got": 22.0082305336051,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "constraint",
+   "name": "CL-A-CG-TRIM-FWD",
+   "expected": true,
+   "got": true,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "constraint",
+   "name": "CL-A-FENCE",
+   "expected": true,
+   "got": true,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "constraint",
+   "name": "CL-A-WIND-OUTPUT",
+   "expected": true,
+   "got": true,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "margin (computed)",
+   "name": "CL-A-WIND-OUTPUT",
+   "expected": 100.0,
+   "got": 100,
+   "status": "OK",
+   "note": "graph margin field 1.0 (fraction x100 = 100)",
+   "drift": ""
+  },
+  {
+   "kind": "constraint",
+   "name": "CL-A-MS-ARM",
+   "expected": true,
+   "got": true,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "claim value",
+   "name": "CL-A-MS-CUP-HEADPULL",
+   "expected": 14.82,
+   "got": 14.82,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "claim value",
+   "name": "CL-A-BRIDGE-TORSION-F2",
+   "expected": 22.650142768377208,
+   "got": 22.6501427683772,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "constraint",
+   "name": "CL-A-VIB-LOW",
+   "expected": true,
+   "got": true,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "claim value",
+   "name": "CL-A-HORN-BLADE-HOLD",
+   "expected": 3.37,
+   "got": 3.37,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "constraint",
+   "name": "CL-A-KEEPER-BRIDGE-STALL",
+   "expected": true,
+   "got": true,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "margin (computed)",
+   "name": "CL-A-COST-TOTAL",
+   "expected": 0.39042687500000284,
+   "got": 0.390426875000003,
+   "status": "OK",
+   "note": "graph margin field 0.0039042687500000285 (fraction x100 = 0.390427)",
+   "drift": ""
+  },
+  {
+   "kind": "constraint",
+   "name": "CL-A-WIRE-FOLDS",
+   "expected": true,
+   "got": true,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "constraint",
+   "name": "CL-A-FLUTTER-ELEVON-HOT",
+   "expected": true,
+   "got": true,
+   "status": "OK",
+   "note": "",
+   "drift": ""
+  },
+  {
+   "kind": "margin (computed)",
+   "name": "CL-A-FLUTTER-ELEVON-HOT",
+   "expected": 23.2638888888889,
+   "got": 23.2638888888889,
+   "status": "OK",
+   "note": "graph margin field 0.232638888888889 (fraction x100 = 23.2639)",
+   "drift": ""
+  },
+  {
+   "kind": "live calc",
+   "name": "CALC-A-VIB-LOW-LIMIT.f_hz",
+   "expected": 94.29166666666667,
+   "got": null,
+   "status": "UNREAD",
+   "note": "GET failed on 3 passes (rate limit or server)",
+   "drift": ""
+  },
+  {
+   "kind": "claim value",
+   "name": "CL-A-SM",
+   "expected": 9.80667180878144,
+   "got": null,
+   "status": "UNREAD",
+   "note": "GET failed on 3 passes (rate limit or server)",
+   "drift": ""
+  },
+  {
+   "kind": "constraint",
+   "name": "CL-A-SM",
+   "expected": true,
+   "got": null,
+   "status": "UNREAD",
+   "note": "GET failed on 3 passes (rate limit or server)",
+   "drift": ""
+  },
+  {
+   "kind": "margin (computed)",
+   "name": "CL-A-SM",
+   "expected": 96.13343617562879,
+   "got": null,
+   "status": "UNREAD",
+   "note": "GET failed on 3 passes (rate limit or server)",
+   "drift": ""
+  },
+  {
+   "kind": "claim value",
+   "name": "CL-A-WINDOW-PRED",
+   "expected": 6.240768042601909,
+   "got": null,
+   "status": "UNREAD",
+   "note": "GET failed on 3 passes (rate limit or server)",
+   "drift": ""
+  },
+  {
+   "kind": "constraint",
+   "name": "CL-A-WINDOW-PRED",
+   "expected": true,
+   "got": null,
+   "status": "UNREAD",
+   "note": "GET failed on 3 passes (rate limit or server)",
+   "drift": ""
+  },
+  {
+   "kind": "margin (computed)",
+   "name": "CL-A-WINDOW-PRED",
+   "expected": 24.815360852038175,
+   "got": null,
+   "status": "UNREAD",
+   "note": "GET failed on 3 passes (rate limit or server)",
+   "drift": ""
+  },
+  {
+   "kind": "claim value",
+   "name": "CL-A-WINDOW-GATE",
+   "expected": 19.406357340612935,
+   "got": null,
+   "status": "UNREAD",
+   "note": "GET failed on 3 passes (rate limit or server)",
+   "drift": ""
+  },
+  {
+   "kind": "constraint",
+   "name": "CL-A-WINDOW-GATE",
+   "expected": true,
+   "got": null,
+   "status": "UNREAD",
+   "note": "GET failed on 3 passes (rate limit or server)",
+   "drift": ""
+  },
+  {
+   "kind": "margin (computed)",
+   "name": "CL-A-WINDOW-GATE",
+   "expected": 288.1271468122587,
+   "got": null,
+   "status": "UNREAD",
+   "note": "GET failed on 3 passes (rate limit or server)",
+   "drift": ""
+  },
+  {
+   "kind": "claim value",
+   "name": "CL-A-CNBETA",
+   "expected": 0.204,
+   "got": null,
+   "status": "UNREAD",
+   "note": "GET failed on 3 passes (rate limit or server)",
+   "drift": ""
+  },
+  {
+   "kind": "constraint",
+   "name": "CL-A-CNBETA",
+   "expected": true,
+   "got": null,
+   "status": "UNREAD",
+   "note": "GET failed on 3 passes (rate limit or server)",
+   "drift": ""
+  },
+  {
+   "kind": "margin (computed)",
+   "name": "CL-A-CNBETA",
+   "expected": 580.0,
+   "got": null,
+   "status": "UNREAD",
+   "note": "GET failed on 3 passes (rate limit or server)",
+   "drift": ""
+  },
+  {
+   "kind": "claim value",
+   "name": "CL-A-VIB-LOW-LIMIT",
+   "expected": 94.29166666666667,
+   "got": null,
+   "status": "UNREAD",
+   "note": "GET failed on 3 passes (rate limit or server)",
+   "drift": ""
+  }
+ ],
+ "mismatches": [
+  {
+   "kind": "live calc",
+   "name": "CALC-A-VIB-LOW-LIMIT.f_hz",
+   "expected": 94.29166666666667,
+   "got": null,
+   "status": "UNREAD",
+   "note": "GET failed on 3 passes (rate limit or server)",
+   "drift": ""
+  },
+  {
+   "kind": "claim value",
+   "name": "CL-A-SM",
+   "expected": 9.80667180878144,
+   "got": null,
+   "status": "UNREAD",
+   "note": "GET failed on 3 passes (rate limit or server)",
+   "drift": ""
+  },
+  {
+   "kind": "constraint",
+   "name": "CL-A-SM",
+   "expected": true,
+   "got": null,
+   "status": "UNREAD",
+   "note": "GET failed on 3 passes (rate limit or server)",
+   "drift": ""
+  },
+  {
+   "kind": "margin (computed)",
+   "name": "CL-A-SM",
+   "expected": 96.13343617562879,
+   "got": null,
+   "status": "UNREAD",
+   "note": "GET failed on 3 passes (rate limit or server)",
+   "drift": ""
+  },
+  {
+   "kind": "claim value",
+   "name": "CL-A-WINDOW-PRED",
+   "expected": 6.240768042601909,
+   "got": null,
+   "status": "UNREAD",
+   "note": "GET failed on 3 passes (rate limit or server)",
+   "drift": ""
+  },
+  {
+   "kind": "constraint",
+   "name": "CL-A-WINDOW-PRED",
+   "expected": true,
+   "got": null,
+   "status": "UNREAD",
+   "note": "GET failed on 3 passes (rate limit or server)",
+   "drift": ""
+  },
+  {
+   "kind": "margin (computed)",
+   "name": "CL-A-WINDOW-PRED",
+   "expected": 24.815360852038175,
+   "got": null,
+   "status": "UNREAD",
+   "note": "GET failed on 3 passes (rate limit or server)",
+   "drift": ""
+  },
+  {
+   "kind": "claim value",
+   "name": "CL-A-WINDOW-GATE",
+   "expected": 19.406357340612935,
+   "got": null,
+   "status": "UNREAD",
+   "note": "GET failed on 3 passes (rate limit or server)",
+   "drift": ""
+  },
+  {
+   "kind": "constraint",
+   "name": "CL-A-WINDOW-GATE",
+   "expected": true,
+   "got": null,
+   "status": "UNREAD",
+   "note": "GET failed on 3 passes (rate limit or server)",
+   "drift": ""
+  },
+  {
+   "kind": "margin (computed)",
+   "name": "CL-A-WINDOW-GATE",
+   "expected": 288.1271468122587,
+   "got": null,
+   "status": "UNREAD",
+   "note": "GET failed on 3 passes (rate limit or server)",
+   "drift": ""
+  },
+  {
+   "kind": "claim value",
+   "name": "CL-A-CNBETA",
+   "expected": 0.204,
+   "got": null,
+   "status": "UNREAD",
+   "note": "GET failed on 3 passes (rate limit or server)",
+   "drift": ""
+  },
+  {
+   "kind": "constraint",
+   "name": "CL-A-CNBETA",
+   "expected": true,
+   "got": null,
+   "status": "UNREAD",
+   "note": "GET failed on 3 passes (rate limit or server)",
+   "drift": ""
+  },
+  {
+   "kind": "margin (computed)",
+   "name": "CL-A-CNBETA",
+   "expected": 580.0,
+   "got": null,
+   "status": "UNREAD",
+   "note": "GET failed on 3 passes (rate limit or server)",
+   "drift": ""
+  },
+  {
+   "kind": "claim value",
+   "name": "CL-A-VIB-LOW-LIMIT",
+   "expected": 94.29166666666667,
+   "got": null,
+   "status": "UNREAD",
+   "note": "GET failed on 3 passes (rate limit or server)",
+   "drift": ""
+  }
+ ],
+ "usage_after": {
+  "usd": 49.060351,
+  "events": 1093,
+  "asOf": "2026-11-09T07:22:13.141Z"
+ },
+ "counts": [
+  [
+   "package",
+   23,
+   23,
+   23
+  ],
+  [
+   "parameter",
+   219,
+   219,
+   219
+  ],
+  [
+   "assumption value",
+   2,
+   2,
+   2
+  ],
+  [
+   "reference (assumption)",
+   10,
+   10,
+   10
+  ],
+  [
+   "reference (source)",
+   42,
+   42,
+   42
+  ],
+  [
+   "requirement",
+   23,
+   23,
+   23
+  ],
+  [
+   "test",
+   16,
+   16,
+   16
+  ],
+  [
+   "attribute (live calc)",
+   20,
+   20,
+   19
+  ],
+  [
+   "attribute (stored result)",
+   103,
+   103,
+   103
+  ],
+  [
+   "attribute (claim value)",
+   107,
+   107,
+   102
+  ],
+  [
+   "attribute (limit)",
+   99,
+   99,
+   95
+  ],
+  [
+   "constraint",
+   99,
+   99,
+   95
+  ],
+  [
+   "attribute (margin)",
+   99,
+   99,
+   95
+  ],
+  [
+   "total",
+   862,
+   862,
+   844
+  ]
+ ]
+}

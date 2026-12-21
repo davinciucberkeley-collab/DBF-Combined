@@ -1,0 +1,10 @@
+// FIN-002-R fin rib tube 25x23 CF: wing.py:120 RIB_OD 0.025 RIB_ID 0.023 RIB_X0 0.0705; wing.py:161 RIB_X1 = XFIN_T - FIN_OD/2 = 0.294 - 0.008 = 0.286 (common.py:49-50); L = 215.5 mm; wing.py:1309 `r.tube('X', (RIB_X0, RIB_Y, 0), RIB_X1-RIB_X0, ...)`; repo axis |y| +383 (wing.py:122). Left is the mirror (wing.py:1310); about its own origin it is identical to the right part
+// OD 25 mm, ID 23 mm, length 215.5 mm; sketch units mm (T-154). Own origin at the centre of one end face; axis along -y (forward extrude on front_plane).
+const OD = parameter(25, 1, 100, 0.01);
+const ID = parameter(23, 0, 100, 0.01);
+const L = parameter(215.5, 1, 2000, 0.01);
+sketch s(front_plane) {
+  const outer = circle(0, 0, OD / 2);
+  const inner = circle(0, 0, ID / 2);
+}
+const body = new Extrude(s, L, { operation: "new", direction: "forward" });

@@ -1,0 +1,19 @@
+
+## F13 as drawn: arms 10x8, pack -8 mm, INCLINED (focalised) Sorbothane-30 pads, T-carrier, cups / doublers  (../T115_data/fin13.json, 72 cases)
+| config | cases | mass kg | GM pit | GM rll | GM yaw | FC window 1 / 0.5 % | FC sweep 1 / 0.5 % | worst sweep case (0.5 %) | PASS (GM >= 2.0, window and sweep <= 30) |
+|---|---|---|---|---|---|---|---|---|---|
+| mnt12 zeta0.4 f_trans 39/40/39 Hz f_rot 95/155/95 Hz@s+0.075 | 72 | 1.931 | 5.97 | 2.68 | 2.37 | 4.44 / 4.48 | 17.71 / 29.56 | ['nominal', 'petg', 'rigid+rot'] kd at 10925 rpm | YES |
+|  worst GM pit | 5.97 at group ['lower', 'al6061', 'pad nom (50A, E 2.456, zm 161), tray 24'] kind hi scale 1.2 | | | | | | | | |
+|  worst GM rll | 2.68 at group ['lower', 'petg', 'pad soft (30A, E 1.142, Ec=E), tray 24'] kind hi scale 1.0 | | | | | | | | |
+|  worst GM yaw | 2.37 at group ['nominal', 'al6061', 'pad stiff (70A, E 5.52, zm 108), tray 112'] kind kd scale 0.8 | | | | | | | | |
+| mnt12 zeta0.3 sens f_trans 39/40/39 Hz f_rot 95/155/95 Hz@s+0.075 | 72 | 1.931 | 5.61 | 2.68 | 2.37 | 3.50 / 3.54 | 13.71 / 22.89 | ['nominal', 'petg', 'rigid+rot'] kd at 10925 rpm | YES |
+|  worst GM pit | 5.61 at group ['lower', 'al6061', 'pad nom (50A, E 2.456, zm 161), tray 24'] kind hi scale 1.2 | | | | | | | | |
+|  worst GM rll | 2.68 at group ['lower', 'petg', 'pad soft (30A, E 1.142, Ec=E), tray 24'] kind hi scale 1.0 | | | | | | | | |
+|  worst GM yaw | 2.37 at group ['nominal', 'al6061', 'pad stiff (70A, E 5.52, zm 108), tray 112'] kind kd scale 0.8 | | | | | | | | |
+| mnt12 zeta0.4 f x0.9 sens f_trans 35/36/35 Hz f_rot 85/140/85 Hz@s+0.075 | 72 | 1.931 | 5.20 | 2.56 | 2.37 | 3.92 / 3.96 | 15.74 / 26.28 | ['nominal', 'petg', 'rigid+rot'] kd at 10925 rpm | YES |
+|  worst GM pit | 5.20 at group ['lower', 'al6061', 'pad nom (50A, E 2.456, zm 161), tray 24'] kind hi scale 1.2 | | | | | | | | |
+|  worst GM rll | 2.56 at group ['lower', 'petg', 'pad soft (30A, E 1.142, Ec=E), tray 24'] kind hi scale 1.0 | | | | | | | | |
+|  worst GM yaw | 2.37 at group ['nominal', 'al6061', 'pad stiff (70A, E 5.52, zm 108), tray 112'] kind kd scale 0.8 | | | | | | | | |
+
+params (cfg mnt12 zeta0.4 f_trans 39/40/39 Hz f_rot 95/155/95 Hz@s+0.075): vib_fc_ms2 [17.71, 29.56, 17.63, 29.42, 12.73, 13.5]; gm_nominal [8.12, 8.25, 7.18, 4.39, 3.38, 2.68, 2.41, 2.44, 2.44]; gm_shifted [6.55, 7.88, 9.77, 5.44, 6.16, 3.76, 2.37, 2.41, 2.41]; gm_shifted_up [6.65, 6.25, 5.97, 3.32, 2.98, 2.81, 2.44, 2.44, 2.44]
+D-185 (a) info: 30 of 72 cases flag a strong mode (cx or cy >= 0.5, 60-400 Hz) in the band; band 95.6-325.2 Hz; old fixed band 94-321 Hz: 30 of 72

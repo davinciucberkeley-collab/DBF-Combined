@@ -1,0 +1,792 @@
+{
+ "parts": {
+  "usage_before": {
+   "usd": 49.060351,
+   "events": 1093,
+   "asOf": "2026-11-09T07:22:13.141Z"
+  },
+  "uploads": {
+   "AVN-002": {
+    "http": 200,
+    "bytes": 79608
+   },
+   "AVN-003": {
+    "http": 200,
+    "bytes": 390235
+   },
+   "AVN-004": {
+    "http": 200,
+    "bytes": 13282
+   },
+   "AVN-005": {
+    "http": 200,
+    "bytes": 34318
+   },
+   "AVN-006": {
+    "http": 200,
+    "bytes": 62932
+   },
+   "AVN-007": {
+    "http": 200,
+    "bytes": 31638
+   },
+   "AVN-008": {
+    "http": 200,
+    "bytes": 40765
+   },
+   "AVN-009-S": {
+    "http": 200,
+    "bytes": 320822
+   },
+   "AVN-009-T": {
+    "http": 200,
+    "bytes": 320822
+   },
+   "AVN-010": {
+    "http": 200,
+    "bytes": 138008
+   },
+   "CGE-001": {
+    "http": 200,
+    "bytes": 3946773
+   },
+   "CGE-002-A": {
+    "http": 200,
+    "bytes": 159246
+   },
+   "CGE-002-B": {
+    "http": 200,
+    "bytes": 159220
+   },
+   "CGE-003-LL": {
+    "http": 200,
+    "bytes": 290770
+   },
+   "CGE-003-LR": {
+    "http": 200,
+    "bytes": 290292
+   },
+   "CGE-003-UL": {
+    "http": 200,
+    "bytes": 305772
+   },
+   "CGE-003-UR": {
+    "http": 200,
+    "bytes": 285444
+   },
+   "CGE-004": {
+    "http": 200,
+    "bytes": 61193
+   },
+   "CGE-005-L": {
+    "http": 200,
+    "bytes": 22588
+   },
+   "CGE-005-R": {
+    "http": 200,
+    "bytes": 22488
+   },
+   "CGE-006": {
+    "http": 200,
+    "bytes": 273499
+   },
+   "CGE-007-L": {
+    "http": 200,
+    "bytes": 2469172
+   },
+   "CGE-007-R": {
+    "http": 200,
+    "bytes": 2462268
+   },
+   "CGE-008": {
+    "http": 200,
+    "bytes": 153915
+   },
+   "CGE-009-LL": {
+    "http": 200,
+    "bytes": 77290
+   },
+   "CGE-009-LR": {
+    "http": 200,
+    "bytes": 77032
+   },
+   "CGE-009-UL": {
+    "http": 200,
+    "bytes": 77021
+   },
+   "CGE-009-UR": {
+    "http": 200,
+    "bytes": 76702
+   },
+   "CGE-010-C": {
+    "http": 200,
+    "bytes": 12170
+   },
+   "CGE-010-LL": {
+    "http": 200,
+    "bytes": 12229
+   },
+   "CGE-010-LR": {
+    "http": 200,
+    "bytes": 12179
+   },
+   "CGE-010-UL": {
+    "http": 200,
+    "bytes": 12179
+   },
+   "CGE-010-UR": {
+    "http": 200,
+    "bytes": 12129
+   },
+   "FIN-001-L": {
+    "http": 200,
+    "bytes": 43997
+   },
+   "FIN-001-R": {
+    "http": 200,
+    "bytes": 43805
+   },
+   "FIN-002-L": {
+    "http": 200,
+    "bytes": 43577
+   },
+   "FIN-002-R": {
+    "http": 200,
+    "bytes": 43385
+   },
+   "FIN-003-L": {
+    "http": 200,
+    "bytes": 103782
+   },
+   "FIN-003-R": {
+    "http": 200,
+    "bytes": 102465
+   },
+   "FIN-004-L": {
+    "http": 200,
+    "bytes": 37351
+   },
+   "FIN-004-R": {
+    "http": 200,
+    "bytes": 36866
+   },
+   "FIN-005-L": {
+    "http": 200,
+    "bytes": 213235
+   },
+   "FIN-005-R": {
+    "http": 200,
+    "bytes": 187214
+   },
+   "FIN-006-L": {
+    "http": 200,
+    "bytes": 37594
+   },
+   "FIN-006-R": {
+    "http": 200,
+    "bytes": 37403
+   },
+   "FIN-009-L": {
+    "http": 200,
+    "bytes": 80527
+   },
+   "FIN-009-R": {
+    "http": 200,
+    "bytes": 80728
+   },
+   "FIN-010-L": {
+    "http": 200,
+    "bytes": 28874
+   },
+   "FIN-010-R": {
+    "http": 200,
+    "bytes": 28729
+   },
+   "GER-001-LL": {
+    "http": 200,
+    "bytes": 47151
+   },
+   "GER-001-LR": {
+    "http": 200,
+    "bytes": 46904
+   },
+   "GER-001-UL": {
+    "http": 200,
+    "bytes": 46888
+   },
+   "GER-001-UR": {
+    "http": 200,
+    "bytes": 46643
+   },
+   "GER-002-LL": {
+    "http": 200,
+    "bytes": 3602
+   },
+   "GER-002-LR": {
+    "http": 200,
+    "bytes": 3592
+   },
+   "GER-002-UL": {
+    "http": 200,
+    "bytes": 3590
+   },
+   "GER-002-UR": {
+    "http": 200,
+    "bytes": 3581
+   },
+   "HRN-002": {
+    "http": 200,
+    "bytes": 7514
+   },
+   "HRN-003-L": {
+    "http": 200,
+    "bytes": 8936
+   },
+   "HRN-003-R": {
+    "http": 200,
+    "bytes": 8896
+   },
+   "HRN-004-LL": {
+    "http": 200,
+    "bytes": 32657
+   },
+   "HRN-004-LR": {
+    "http": 200,
+    "bytes": 31615
+   },
+   "HRN-004-UL": {
+    "http": 200,
+    "bytes": 33798
+   },
+   "HRN-004-UR": {
+    "http": 200,
+    "bytes": 32467
+   },
+   "HWC-001": {
+    "http": 200,
+    "bytes": 171549
+   },
+   "HWC-002-L": {
+    "http": 200,
+    "bytes": 42635
+   },
+   "HWC-002-R": {
+    "http": 200,
+    "bytes": 42464
+   },
+   "HWC-003": {
+    "http": 200,
+    "bytes": 35104
+   },
+   "MEC-001-L": {
+    "http": 200,
+    "bytes": 38073
+   },
+   "MEC-001-R": {
+    "http": 200,
+    "bytes": 37448
+   },
+   "MEC-002-L": {
+    "http": 200,
+    "bytes": 20107
+   },
+   "MEC-002-R": {
+    "http": 200,
+    "bytes": 20027
+   },
+   "MEC-003-L": {
+    "http": 200,
+    "bytes": 115969
+   },
+   "MEC-003-R": {
+    "http": 200,
+    "bytes": 115650
+   },
+   "MEC-004-L": {
+    "http": 200,
+    "bytes": 25813
+   },
+   "MEC-004-R": {
+    "http": 200,
+    "bytes": 25681
+   },
+   "MEC-005-L": {
+    "http": 200,
+    "bytes": 12286
+   },
+   "MEC-005-R": {
+    "http": 200,
+    "bytes": 12236
+   },
+   "MEC-008-L": {
+    "http": 200,
+    "bytes": 11850
+   },
+   "MEC-008-R": {
+    "http": 200,
+    "bytes": 11720
+   },
+   "PRP-001-LL": {
+    "http": 200,
+    "bytes": 193803
+   },
+   "PRP-001-LR": {
+    "http": 200,
+    "bytes": 192661
+   },
+   "PRP-001-UL": {
+    "http": 200,
+    "bytes": 198326
+   },
+   "PRP-001-UR": {
+    "http": 200,
+    "bytes": 191767
+   },
+   "PRP-002-LL": {
+    "http": 200,
+    "bytes": 568020
+   },
+   "PRP-002-LR": {
+    "http": 200,
+    "bytes": 569727
+   },
+   "PRP-002-UL": {
+    "http": 200,
+    "bytes": 568341
+   },
+   "PRP-002-UR": {
+    "http": 200,
+    "bytes": 564830
+   },
+   "PRP-003": {
+    "http": 200,
+    "bytes": 306391
+   },
+   "PRP-004-LL": {
+    "http": 200,
+    "bytes": 349829
+   },
+   "PRP-004-LR": {
+    "http": 200,
+    "bytes": 336360
+   },
+   "PRP-004-UL": {
+    "http": 200,
+    "bytes": 290999
+   },
+   "PRP-004-UR": {
+    "http": 200,
+    "bytes": 319737
+   },
+   "PRP-005-LL": {
+    "http": 200,
+    "bytes": 11588
+   },
+   "PRP-005-LR": {
+    "http": 200,
+    "bytes": 11564
+   },
+   "PRP-005-UL": {
+    "http": 200,
+    "bytes": 11526
+   },
+   "PRP-005-UR": {
+    "http": 200,
+    "bytes": 11502
+   },
+   "PRP-006-LL": {
+    "http": 200,
+    "bytes": 464245
+   },
+   "PRP-006-LR": {
+    "http": 200,
+    "bytes": 454632
+   },
+   "PRP-006-UL": {
+    "http": 200,
+    "bytes": 429838
+   },
+   "PRP-006-UR": {
+    "http": 200,
+    "bytes": 451799
+   },
+   "PWR-001": {
+    "http": 200,
+    "bytes": 27836
+   },
+   "PWR-002": {
+    "http": 200,
+    "bytes": 19734
+   },
+   "PWR-003": {
+    "http": 200,
+    "bytes": 3546
+   },
+   "WNG-001": {
+    "http": 200,
+    "bytes": 6372026
+   },
+   "WNG-002": {
+    "http": 200,
+    "bytes": 43334
+   },
+   "WNG-003-C": {
+    "http": 500,
+    "bytes": 43152,
+    "resp": "{\"raw\": \"unreadable\"}"
+   },
+   "WNG-004-L": {
+    "http": 500,
+    "bytes": 43440,
+    "resp": "{\"raw\": \"unreadable\"}"
+   }
+  },
+  "geometry_ids": {
+   "AVN-002": [
+    "4f4bcab0-06b8-4e85-96a7-3d162bb107db"
+   ],
+   "AVN-003": [
+    "2d87af0d-ace7-4f03-bcc9-aaf99de3bb30"
+   ],
+   "AVN-004": [
+    "0b174086-ea42-43ba-b2de-7835cbfc08f5"
+   ],
+   "AVN-005": [
+    "d2bcd1c5-1142-4a54-b6d2-7a009df03280"
+   ],
+   "AVN-006": [
+    "30d97e85-db06-45f7-9a62-d102d49556c0"
+   ],
+   "AVN-007": [
+    "999b8459-90b7-4eb3-aba9-e95b76eecb1a"
+   ],
+   "AVN-008": [
+    "74464127-5549-4e93-badb-582f49ff2bf5"
+   ],
+   "AVN-009-S": [
+    "8d3c5299-0806-43b1-8596-37a73805cc53"
+   ],
+   "AVN-009-T": [
+    "092b8165-b4fe-4417-a2a7-b10742de6dc8"
+   ],
+   "AVN-010": [
+    "bd35f513-ed87-4729-8a48-857520607bc7"
+   ],
+   "CGE-001": [
+    "b40c4d94-f665-4f53-8c81-ec168777b262"
+   ],
+   "CGE-002-A": [
+    "d3ce9119-981b-448a-8ad8-719d1f0700c6"
+   ],
+   "CGE-002-B": [
+    "b6b6735e-30a3-4315-8f1f-c45f832c8cf1"
+   ],
+   "CGE-003-LL": [
+    "2ebf673b-9bab-417a-958e-aa29d02ed095"
+   ],
+   "CGE-003-LR": [
+    "429828cf-caba-4f9d-86c2-c19bdeb73b4b"
+   ],
+   "CGE-003-UL": [
+    "fb0beecd-80c8-499f-a351-7cec804bf6a2"
+   ],
+   "CGE-003-UR": [
+    "91b7d975-b2ec-4df8-a471-45394d15af9d"
+   ],
+   "CGE-004": [
+    "0bd69bab-2716-4d05-947f-bb3fb617d9c2"
+   ],
+   "CGE-005-L": [
+    "4fb8cd28-0a94-49f4-a901-8f8928091ba3"
+   ],
+   "CGE-005-R": [
+    "4d9ffdbb-9587-469c-81ca-4da5a3786351"
+   ],
+   "CGE-006": [
+    "90234a1b-7c61-4502-80dd-4b378edb77a6"
+   ],
+   "CGE-007-L": [
+    "73624c55-b9f6-48a8-b55c-1f02e2f518a8"
+   ],
+   "CGE-007-R": [
+    "ae95f05f-1995-4f02-a23f-261b5476b73a"
+   ],
+   "FIN-003-L": [
+    "b7688641-68c8-424c-bc64-a96b56f2631c"
+   ],
+   "FIN-003-R": [
+    "dca581fa-2a58-4c03-8c82-ebb83345295e"
+   ],
+   "FIN-004-L": [
+    "4818f8a6-287a-4429-82ce-732bcd8b7cfa"
+   ],
+   "FIN-004-R": [
+    "9bb1c1a3-e656-4404-b1c5-f861f6d0eb44"
+   ],
+   "FIN-005-L": [
+    "ed34e37e-e3dd-4364-8425-6dfba8c9004a"
+   ],
+   "FIN-005-R": [
+    "a3d7ef33-21b2-4cf3-b90a-27c0a69f76c5"
+   ],
+   "FIN-006-L": [
+    "8b587cec-900b-4653-8db4-e110ec8bf1c4"
+   ],
+   "FIN-006-R": [
+    "d4034090-c32a-4eb7-937b-bea3a04e25f0"
+   ],
+   "FIN-009-L": [
+    "e3b119b4-d8f1-4fd4-bd17-67dd09d3665a"
+   ],
+   "FIN-009-R": [
+    "9aa5c628-68fd-489c-a9e2-a682bb84e4f8"
+   ],
+   "FIN-010-L": [
+    "65a0bd01-a61c-4033-b809-a9f103b80a6a"
+   ],
+   "FIN-010-R": [
+    "e147fccd-33b9-4f3d-8dad-bb59c6524a76"
+   ],
+   "GER-001-LL": [
+    "7142338c-bb33-4651-bd29-da2f1c4331a1"
+   ],
+   "GER-001-LR": [
+    "f93e264d-f2a0-46dd-9bc4-1cd5ae100248"
+   ],
+   "GER-001-UL": [
+    "018c06f4-5633-4ac2-8c2b-9f4324310b77"
+   ],
+   "GER-001-UR": [
+    "cb10a8bf-986e-453e-bd72-6a926982ad76"
+   ],
+   "GER-002-LL": [
+    "62115f6e-c61e-4d84-8602-7d07e238360d"
+   ],
+   "GER-002-LR": [
+    "5a8886a6-3f74-4b52-988b-3be46e0c95a1"
+   ],
+   "GER-002-UL": [
+    "5c91cf04-fc5b-4384-b646-b9dcb7311879"
+   ],
+   "GER-002-UR": [
+    "29e055c5-7298-410f-b9b3-4bddb0aa6f46"
+   ],
+   "HRN-002": [
+    "4cee0bd2-beb2-4786-b5b8-512856ff84a4"
+   ],
+   "HRN-003-L": [
+    "a6ab5a17-a422-43cf-8cb4-dcfb8d786437"
+   ],
+   "HRN-003-R": [
+    "d3e94b9d-7dc2-4676-97fd-424363234a60"
+   ],
+   "HRN-004-LL": [
+    "9dfb7922-09bd-43e2-b4e2-1c5399fea14b"
+   ],
+   "HRN-004-LR": [
+    "94f7f623-12c8-4270-bf2f-323bc1716868"
+   ],
+   "HRN-004-UL": [
+    "1ae38e05-8a21-4da3-b644-c10a95955bd0"
+   ],
+   "HRN-004-UR": [
+    "29133425-9711-41ca-8d63-c5139edd49be"
+   ],
+   "HWC-001": [
+    "76222715-2ad1-4fde-9cf9-1b9903f81e3c"
+   ],
+   "HWC-002-L": [
+    "ac176c56-aa85-4b91-9b4e-21f4f49885c8"
+   ],
+   "HWC-002-R": [
+    "4cf4a596-d5bc-4d79-9455-067774bceae8"
+   ],
+   "HWC-003": [
+    "87523cdb-aefc-4fdf-a07d-a060cf6b1d91"
+   ],
+   "MEC-001-L": [
+    "83d7fe79-ac01-4e00-a969-8fffd6f4ca94"
+   ],
+   "MEC-001-R": [
+    "b538e952-af28-4861-9f14-a31f6ca74e2d"
+   ],
+   "MEC-002-L": [
+    "1f2f1ecb-33a4-4486-98f2-e4513036a070"
+   ],
+   "MEC-002-R": [
+    "e30db637-33e5-40aa-9a67-cc15831f0ca8"
+   ],
+   "MEC-003-L": [
+    "03927720-a9ad-4bb1-b208-242cb3714444"
+   ],
+   "MEC-003-R": [
+    "2f55f41d-28cb-4fb2-a77f-a17073230f29"
+   ],
+   "MEC-004-L": [
+    "e2bf9bc5-429e-4c29-b617-543e65ae1052"
+   ],
+   "MEC-004-R": [
+    "e5be714c-87ab-4fc2-8e9f-c012a9a5fd61"
+   ],
+   "MEC-005-L": [
+    "7950f517-2187-4c02-b42b-e67d51830fe2"
+   ],
+   "MEC-005-R": [
+    "7ac2989f-12c6-4a83-aa36-082dd9e339d1"
+   ],
+   "MEC-008-L": [
+    "ef0c5117-669b-4abc-b917-a64ca15b85d3"
+   ],
+   "MEC-008-R": [
+    "78d8dda6-2b81-43e9-843e-701e7f4e756d"
+   ],
+   "PRP-001-LL": [
+    "6f044ce0-152b-4c31-905e-09937292ee27"
+   ],
+   "PRP-001-LR": [
+    "cc587043-4f41-4138-8428-9670d225c5fe"
+   ],
+   "PRP-001-UL": [
+    "ee99da35-c974-4966-a309-9fd77b23e059"
+   ],
+   "PRP-001-UR": [
+    "c8f055bb-bf26-45ce-b2ba-590d069a4e6e"
+   ],
+   "PRP-002-LL": [
+    "a20681cf-8c20-441d-91b8-44abd917c1a7"
+   ],
+   "PRP-002-LR": [
+    "6eead33e-7614-4672-ae80-38b872b1ed3b"
+   ],
+   "PRP-002-UL": [
+    "aca3ffaf-2f0d-43b9-92f4-632d9e2be3fe"
+   ],
+   "PRP-002-UR": [
+    "b94926bb-ba7d-422f-a8a8-2c988b83634a"
+   ],
+   "PRP-003": [
+    "51576bce-c161-4d14-8767-8fba4ca179bd"
+   ],
+   "PRP-004-LL": [
+    "f7467358-b9c1-4591-b995-fbc9a61659d6"
+   ],
+   "PRP-004-LR": [
+    "15ab4407-2ff1-46d9-9dbb-b6ed360723f4"
+   ],
+   "PRP-004-UL": [
+    "35afdf49-b77e-4eaa-a738-65f91f81248f"
+   ],
+   "PRP-004-UR": [
+    "9a37f184-9cbe-45b1-9d36-c233925635aa"
+   ],
+   "PRP-005-LL": [
+    "dc157a09-fa64-4360-a7ce-e66181aa1b3b"
+   ],
+   "PRP-005-LR": [
+    "835d0ab9-14f3-48ee-b4aa-137d6b67d082"
+   ],
+   "PRP-005-UL": [
+    "f9341994-fa81-4cbb-b6c0-9b883c1de1b4"
+   ],
+   "PRP-005-UR": [
+    "d31267b5-cf0f-4394-bb09-07076070baf5"
+   ],
+   "PRP-006-LL": [
+    "d1e3fb9d-b8e1-4685-b725-2a1ea6e00ee5"
+   ],
+   "PRP-006-LR": [
+    "14def30a-ed99-4090-a60f-b0da1ec09ed0"
+   ],
+   "PRP-006-UL": [
+    "38a08673-27f9-4e22-82b9-ea61c75c8680"
+   ],
+   "PRP-006-UR": [
+    "2a274d51-0a2c-40e1-83d3-9c23bbef4532"
+   ],
+   "PWR-001": [
+    "a8dd8958-6784-46bb-987a-8212308a36b9"
+   ],
+   "PWR-002": [
+    "145ca896-4362-419c-b57e-e6eb5cbaad17"
+   ],
+   "PWR-003": [
+    "7494882b-cdf8-4fdc-90b9-3e42e0afce33"
+   ],
+   "WNG-001": [
+    "ed94322a-eeb2-425d-a741-4fcca8e004dc"
+   ]
+  },
+  "root": "742fe0a4-8d30-5e62-8e3e-159029b03357",
+  "subs": {
+   "assembly": "229745e8-dbef-5ee4-b80e-75494509ac53",
+   "avionics": "0c523bbe-550c-5673-854a-568c3e1d1adf",
+   "cage": "0600644d-83d4-5e10-8304-a06dde29884d",
+   "fins": "6885e499-9fc5-5194-847d-73dac5462396",
+   "harness": "6112218a-5b46-59a4-9ae2-33ffed67e8c8",
+   "landing": "fdda9093-8847-54cd-ae8a-cbc9e344ca79",
+   "mechanisms": "50df9417-3a03-5606-b2b2-bb257539c4f7",
+   "power": "8fc76b87-74e8-5fb9-8a2a-bcd45b2b6076",
+   "propulsion": "e2ca4b51-85e7-5095-a95e-91dff8f0d21a",
+   "wing": "b17d8361-e7e6-5bcd-9090-0d91d000ec97"
+  },
+  "geometries_in_tree": 91,
+  "missing": [
+   "CGE-008",
+   "CGE-009-LL",
+   "CGE-009-LR",
+   "CGE-009-UL",
+   "CGE-009-UR",
+   "CGE-010-C",
+   "CGE-010-LL",
+   "CGE-010-LR",
+   "CGE-010-UL",
+   "CGE-010-UR",
+   "FIN-001-L",
+   "FIN-001-R",
+   "FIN-002-L",
+   "FIN-002-R",
+   "WNG-002",
+   "WNG-003-C",
+   "WNG-004-L",
+   "WNG-004-R",
+   "WNG-005-L",
+   "WNG-005-R",
+   "WNG-006-L",
+   "WNG-006-R",
+   "WNG-007-L",
+   "WNG-007-R",
+   "WNG-008-LL",
+   "WNG-008-LU",
+   "WNG-008-RL",
+   "WNG-008-RU",
+   "WNG-009-L",
+   "WNG-009-R",
+   "WNG-010-L",
+   "WNG-010-R",
+   "WNG-011",
+   "WNG-012",
+   "WNG-013-L",
+   "WNG-013-R",
+   "WNG-014-L",
+   "WNG-014-R"
+  ],
+  "duplicates": [],
+  "usage_after": {
+   "usd": 49.060351,
+   "events": 1093,
+   "asOf": "2026-11-09T07:22:13.141Z"
+  }
+ },
+ "whole_lite": {
+  "http": 200,
+  "bytes": 13630265
+ },
+ "commit": {
+  "http": 201
+ },
+ "usage_after": {
+  "usd": 49.060351,
+  "events": 1093,
+  "asOf": "2026-11-09T07:22:13.141Z"
+ }
+}

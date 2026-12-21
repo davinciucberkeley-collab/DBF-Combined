@@ -209,7 +209,8 @@ def sweep(sols, a, rng):
     want = None if a.sweep == 'ALL' else set(a.sweep.split(','))
     bench = set(getattr(ap, 'BENCH', ()))
     bad = 0
-    for run, pick in (('bench', lambda sid: sid in bench), ('main', lambda sid: sid not in bench)):
+    sbench = set(getattr(ap, 'SPAR_BENCH', ()))
+    for run, pick in (('bench', lambda sid: sid in bench), ('spar', lambda sid: sid in sbench), ('main', lambda sid: sid not in bench and sid not in sbench)):
         placed = []
         for sid, cap, parts, d, travel, stp, *rest in ap.STEPS:
             if not pick(sid) or not parts:

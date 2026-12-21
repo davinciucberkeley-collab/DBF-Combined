@@ -1,0 +1,32 @@
+{
+ "usage_before": {
+  "usd": 49.060351,
+  "events": 1093,
+  "asOf": "2026-11-09T07:22:13.141Z"
+ },
+ "build": [
+  {
+   "key": "loft_faces",
+   "code": "sketch sa(front_plane) { const r = rect(20,20); }\nconst A = new Extrude(sa, 30, { operation: \"new\", direction: \"forward\" });\nsketch sb(front_plane) { const r = rect(10,10); }\nconst B = new Extrude(sb, 30, { operation: \"new\", direction: \"forward\" });\nconst L = loft([topology.face(A, \"A.face.iad5bu\", { point: [0mm, 0mm, 0mm], normal: [0, 1, 0] }), topology.face(B, \"B.face.7amtfs\", { point: [0mm, -30mm, 0mm], normal: [0, -1, 0] })]);\n",
+   "http": 500,
+   "result": "{\"success\":false,\"error\":{\"code\":\"CAD_COMPILE_FAILED\",\"message\":\"L5:1 CAD_BUILD_ERROR: L: Expected a sketch for loft section, got topologyReference.\",\"details\":{\"line\":null,\"sourceId\":\"73b3d534-4030-598f-907e-12747c0e44f3\",\"sourceType\":\"geometry\",\"requestedObjectId\":\"73b3d534-4030-598f-907e-12747c0e44f3\",\"type\":\"CadError\",\"trace\":null}}}"
+  },
+  {
+   "key": "loft_face_sketch",
+   "code": "sketch sa(front_plane) { const r = rect(20,20); }\nconst A = new Extrude(sa, 30, { operation: \"new\", direction: \"forward\" });\nsketch sb(front_plane) { const r = rect(10,10); }\nconst B = new Extrude(sb, 30, { operation: \"new\", direction: \"forward\" });\nsketch sc(front_plane) { const r = rect(10,10); }\nconst L = loft([sc, topology.face(B, \"B.face.7amtfs\", { point: [0mm, -30mm, 0mm], normal: [0, -1, 0] })]);\n",
+   "http": 500,
+   "result": "{\"success\":false,\"error\":{\"code\":\"CAD_COMPILE_FAILED\",\"message\":\"L6:1 CAD_BUILD_ERROR: L: Expected a sketch for loft section, got topologyReference.\",\"details\":{\"line\":null,\"sourceId\":\"73b3d534-4030-598f-907e-12747c0e44f3\",\"sourceType\":\"geometry\",\"requestedObjectId\":\"73b3d534-4030-598f-907e-12747c0e44f3\",\"type\":\"CadError\",\"trace\":null}}}"
+  },
+  {
+   "key": "sketch_on_faceB",
+   "code": "sketch sa(front_plane) { const r = rect(20,20); }\nconst A = new Extrude(sa, 30, { operation: \"new\", direction: \"forward\" });\nsketch sb(front_plane) { const r = rect(10,10); }\nconst B = new Extrude(sb, 30, { operation: \"new\", direction: \"forward\" });\nsketch sd(topology.face(B, \"B.face.7amtfs\", { point: [0mm, -30mm, 0mm], normal: [0, -1, 0] })) { const r = rect(4,4); }\n",
+   "http": 500,
+   "result": "{\"success\":false,\"error\":{\"code\":\"CAD_COMPILE_FAILED\",\"message\":\"L5:1 CAD_BUILD_ERROR: sd: Expected a plane for sketch plane, got topologyReference.\",\"details\":{\"line\":null,\"sourceId\":\"73b3d534-4030-598f-907e-12747c0e44f3\",\"sourceType\":\"geometry\",\"requestedObjectId\":\"73b3d534-4030-598f-907e-12747c0e44f3\",\"type\":\"CadError\",\"trace\":null}}}"
+  }
+ ],
+ "usage_after": {
+  "usd": 49.060351,
+  "events": 1093,
+  "asOf": "2026-11-09T07:22:13.141Z"
+ }
+}

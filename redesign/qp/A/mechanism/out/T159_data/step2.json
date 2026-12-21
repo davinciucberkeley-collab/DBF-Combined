@@ -1,0 +1,63 @@
+[
+ {
+  "usage_before": {
+   "usd": 49.060351,
+   "events": 1093,
+   "asOf": "2026-11-09T07:22:13.141Z"
+  }
+ },
+ {
+  "tag": "mat_empty",
+  "body": {
+   "4395d28c-be50-5fbf-aeec-9d76eb608e0f": {
+    "type": "material",
+    "parent": "00000000-0000-0000-0000-0000000model",
+    "name": "T159 probe"
+   }
+  },
+  "http": 201,
+  "resp": {
+   "addedCount": 1,
+   "objectIds": [
+    "4395d28c-be50-5fbf-aeec-9d76eb608e0f"
+   ]
+  }
+ },
+ {
+  "tag": "mat_fields",
+  "body": {
+   "4395d28c-be50-5fbf-aeec-9d76eb608e0f": {
+    "type": "material",
+    "parent": "00000000-0000-0000-0000-0000000model",
+    "name": "T159 probe",
+    "density": null,
+    "densityKgM3": null,
+    "mass": null,
+    "massDensity": null,
+    "value": null,
+    "unit": null,
+    "properties": null,
+    "pbr": null,
+    "color": null,
+    "library": null,
+    "kind": null,
+    "data": null
+   }
+  },
+  "http": 400,
+  "resp": {
+   "success": false,
+   "error": {
+    "code": "INVALID_OBJECT",
+    "message": "1 of 1 objects are not valid; none were added",
+    "details": {
+     "objects": {
+      "4395d28c-be50-5fbf-aeec-9d76eb608e0f": [
+       "properties: Invalid input: expected object, received null"
+      ]
+     }
+    }
+   }
+  }
+ }
+]

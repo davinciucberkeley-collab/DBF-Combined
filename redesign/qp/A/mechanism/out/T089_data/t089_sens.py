@@ -20,7 +20,7 @@ def gm_min(c, ax, sc, ks=1.0, notch=None, tsc=G.TSCALES, zet=G.ZETAS):
     gm = 99.0
     for z in zet:
         for ts in tsc:
-            L = FC.loop(modes, ax, z, tfull_scale=ts, kscale=ks, notch=notch, **FC.A_PARAM_D191[ax])
+            L = FC.loop(modes, ax, z, tfull_scale=ts, kscale=ks, notch=notch, **FC.A_PARAM_D191_ORIG[ax])
             g = 1.0 if FC.maxre(L) >= -1e-6 else G.gm_scan(L)
             gm = min(gm, g)
     return gm
@@ -29,7 +29,7 @@ def gm_min(c, ax, sc, ks=1.0, notch=None, tsc=G.TSCALES, zet=G.ZETAS):
 def limiting_pole(c, ax, sc, z, ts):
     """closed-loop pole (Hz) that first crosses into the RHP as the gain is raised (D-191 scan), and the gain factor"""
     modes = [(ff * sc if ff >= 1.0 else ff, gg) for ff, gg in c['modes']]
-    L = FC.loop(modes, ax, z, tfull_scale=ts, **FC.A_PARAM_D191[ax]); A, B, C, D = L; BC = B @ C
+    L = FC.loop(modes, ax, z, tfull_scale=ts, **FC.A_PARAM_D191_ORIG[ax]); A, B, C, D = L; BC = B @ C
     for k in np.geomspace(1.0, 100, 300):
         ev = np.linalg.eigvals(A - k * BC)
         if ev.real.max() >= -1e-9:
@@ -39,7 +39,7 @@ def limiting_pole(c, ax, sc, z, ts):
 
 def rigid_pm(c, ax, ks=1.0, notch=None):
     rig = [m for m in c['modes'] if m[0] < 1.0]
-    L = FC.loop(rig, ax, 0.01, tfull_scale=1.0, kscale=ks, notch=notch, **FC.A_PARAM_D191[ax]); f, pm = FC.pm_first(L); return f, pm
+    L = FC.loop(rig, ax, 0.01, tfull_scale=1.0, kscale=ks, notch=notch, **FC.A_PARAM_D191_ORIG[ax]); f, pm = FC.pm_first(L); return f, pm
 
 
 NOTCHES = {'none': None, 'notch 113 Hz Q 2.8 att 20 dB': (113.0, 113.0 / 40.0, 0.1), 'notch 113 Hz Q 2.8 att 40 dB': (113.0, 113.0 / 40.0, 0.01)}

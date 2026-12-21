@@ -1,34 +1,34 @@
 {
- "mass_basic_kg": 1.67608,
- "cg_x_m": 0.022816322013269053,
- "cg_y_m": -0.003281995489475443,
- "cg_z_m": 0.006773603288625841,
+ "mass_basic_kg": 1.71424,
+ "cg_x_m": 0.02296220599215979,
+ "cg_y_m": -0.0035732697871943254,
+ "cg_z_m": 0.006781016660444278,
  "I_cad_axes_kgm2": {
-  "Ixx": 0.08817244906960818,
-  "Iyy": 0.0350683957588673,
-  "Izz": 0.09849715934214821
+  "Ixx": 0.09258191783897905,
+  "Iyy": 0.03655544803938977,
+  "Izz": 0.10340902916201371
  },
  "prop_hub_x_aft_of_LE_m": -0.1234244759082442,
  "motor_station_y": 0.228,
  "motor_station_z": 0.156,
- "x_ground_m": 0.3375,
+ "x_ground_m": 0.3405,
  "fin_y_m": 0.38,
  "fin_h_m": 0.1937,
  "elevon": {
-  "hinge_inertia_one_elevon_kgm2": 8.378489583333333e-06,
+  "hinge_inertia_one_elevon_kgm2": 1.5506458333333333e-05,
   "hinge_inertia_balance_one_kgm2": 4.1694e-06,
-  "hinge_inertia_total_kgm2": 1.2547889583333334e-05,
+  "hinge_inertia_total_kgm2": 1.9675858333333334e-05,
   "cg_aft_of_hinge_unbalanced_m": 0.021437499999999998,
-  "cg_aft_of_hinge_balanced_m": -0.00359702034883721,
+  "cg_aft_of_hinge_balanced_m": 0.002634279475982531,
   "y0": 0.04,
   "y1": 0.35,
   "lim_deg": 20.0,
   "balance_mass_each_g": 10.5
  },
  "pack_x_m": [
-  -0.0455,
-  -0.0125
+  -0.0535,
+  -0.0205
  ],
  "trim_m": 0.029,
- "trim_fwd_m": 0.006
+ "trim_fwd_m": 0.0
 }

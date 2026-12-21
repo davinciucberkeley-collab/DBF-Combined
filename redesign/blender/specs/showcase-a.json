@@ -1,5 +1,5 @@
 {
- "_note": "Showcase renders of concept A (D-182, scaled quad tailsitter, 0.90 m wing) for the READMEs and the Explorer. Driver: redesign/showcase/tools/render_showcase.py --root redesign/qp/A/cad/model --spec this file --work redesign/showcase/concept-a/_work --renders redesign/showcase/concept-a/renders. Same keys as showcase.json (K09-L). No transport-box figure: qp/A has no transport/box CAD (TRN-* parts) yet.",
+ "_note": "Showcase renders of concept A (D-182, scaled quad tailsitter, 0.95 m wing) for the READMEs and the Explorer. Driver: redesign/showcase/tools/render_showcase.py --root redesign/qp/A/cad/model --spec this file --work redesign/showcase/concept-a/_work --renders redesign/showcase/concept-a/renders. Same keys as showcase.json (K09-L). No transport-box figure: qp/A has no transport/box CAD (TRN-* parts) yet.",
  "scene": "studio",
  "solid_tape": true,
  "flight": [
@@ -70,7 +70,7 @@
    "camera": "front",
    "caption": {
     "title": "Front view (orthographic)",
-    "sub": "0.90 m flying wing, two fins, four APC 9x4.5MR props on the cage arms"
+    "sub": "0.95 m flying wing, two fins, four APC 9x4.5MR props on the cage arms"
    }
   },
   {
@@ -159,7 +159,7 @@
     "propulsion": "Motors + APC props",
     "avionics": "Avionics",
     "power": "Pack + strap",
-    "harness": "XT60",
+    "harness": "XT90",
     "fins": "Fins",
     "landing": "Feet",
     "mechanisms": "Elevon linkage"
@@ -191,7 +191,7 @@
    "callouts": [
     {
      "item": "AVN-002",
-     "text": "Flight controller Kakute F405"
+     "text": "Flight controller Kakute H743-Wing"
     },
     {
      "item": "PWR-001",
@@ -237,7 +237,7 @@
    "context": [
     "PRP-*-UR",
     "CGE-003-UR",
-    "CGE-002-UR",
+    "CGE-002-A",
     "CGE-001",
     "CGE-004",
     "CGE-005-R",
@@ -253,7 +253,7 @@
     },
     {
      "item": "PRP-002-UR",
-     "text": "APC 9x4.5MR prop (real blade)"
+     "text": "APC 9x4.5MRP prop (real blade)"
     },
     {
      "item": "PRP-004-UR",
@@ -261,15 +261,15 @@
     },
     {
      "item": "PRP-005-UR",
-     "text": "Spinner nut"
+     "text": "M5 nyloc nut"
     },
     {
      "item": "CGE-003-UR",
      "text": "Canted motor cup (17 deg)"
     },
     {
-     "item": "CGE-002-UR",
-     "text": "Arm 12 x 10 CF tube"
+     "item": "CGE-002-A",
+     "text": "Arm 10 x 8 CF tube, one piece cup to cup"
     }
    ],
    "camera": {
@@ -277,7 +277,7 @@
     "fit": [
      "PRP-*-UR",
      "CGE-003-UR",
-     "CGE-002-UR"
+     "CGE-002-A"
     ],
     "az": -35,
     "el": 22,
@@ -285,7 +285,7 @@
    },
    "caption": {
     "title": "Propulsion station (upper right)",
-    "sub": "X2216 on a canted cup at the end of a CF arm, APC 9x4.5MR prop on its adapter and spinner nut"
+    "sub": "X2216 on a canted cup at the end of a CF arm, APC 9x4.5MRP prop on its adapter with an M5 nyloc nut"
    }
   },
   {
@@ -311,11 +311,11 @@
    "callouts": [
     {
      "item": "CGE-001",
-     "text": "Printed hub, 4 arm sockets"
+     "text": "Machined 6061 hub, two arm sleeves"
     },
     {
-     "item": "CGE-002-UR",
-     "text": "Arm CF 12 x 10"
+     "item": "CGE-002-A",
+     "text": "Arm CF 10 x 8"
     },
     {
      "item": "CGE-004",
@@ -335,7 +335,7 @@
     },
     {
      "item": "CGE-006",
-     "text": "Bridge saddle on spar"
+     "text": "Centre node on the spar"
     },
     {
      "item": "CGE-008",
@@ -358,7 +358,7 @@
    },
    "caption": {
     "title": "Hub and cage",
-    "sub": "Hub, arms, bridge tube and V struts clip onto the spar; pack tray bonded to the hub aft face"
+    "sub": "Machined hub with two continuous arm tubes, bridge tube to the centre node on the spar, V struts to the spar plugs; pack tray on the hub"
    }
   },
   {
@@ -393,7 +393,7 @@
     },
     {
      "item": "MEC-003-R",
-     "text": "1.2 mm pushrod + clevis"
+     "text": "2-56 pushrod (1.83 mm) + clevis"
     },
     {
      "item": "MEC-004-R",
@@ -505,15 +505,15 @@
    "callouts": [
     {
      "item": "FIN-001-R",
-     "text": "Fin tube 16 x 14 x 0.36 m"
+     "text": "Fin tube 16 x 14 x 0.387 m"
     },
     {
      "item": "FIN-002-R",
-     "text": "Rib tube 14 x 12"
+     "text": "Rib tube 25 x 23"
     },
     {
      "item": "FIN-003-R",
-     "text": "Root block"
+     "text": "Root fitting (machined 6061)"
     },
     {
      "item": "FIN-004-R",
@@ -521,7 +521,7 @@
     },
     {
      "item": "FIN-005-R",
-     "text": "Rib saddle on spar"
+     "text": "Fin node bulkheads (CF sheet)"
     },
     {
      "item": "GER-001-UR",
@@ -544,7 +544,7 @@
    },
    "caption": {
     "title": "Right fin",
-    "sub": "CF tube through the root block, rib tube clipped to the spar by a saddle, XPS fairing, shoes and pads at the tips"
+    "sub": "CF tube through the machined root fitting, rib tube to the CF fin node on the spar, XPS fairing, shoes and pads at the tips"
    }
   },
   {
@@ -565,7 +565,7 @@
     },
     {
      "item": "GER-002-LR",
-     "text": "EVA/PE foot pad 12 x 15 x 30"
+     "text": "EVA/PE foot pad 12 x 15 x 33"
     },
     {
      "item": "FIN-001-R",
@@ -600,7 +600,7 @@
    "callouts": [
     {
      "item": "WNG-002",
-     "text": "CF spar 12 x 10 x 0.90 m"
+     "text": "CF spar 12 x 10 x 0.95 m"
     },
     {
      "item": "WNG-001",
@@ -670,7 +670,7 @@
     },
     {
      "item": "HRN-002",
-     "text": "XT60 pack connector"
+     "text": "XT90 pack connector"
     },
     {
      "item": "PRP-003",

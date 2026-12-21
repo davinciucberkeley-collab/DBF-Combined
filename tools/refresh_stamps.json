@@ -1,87 +1,328 @@
 {
  "bibliography": {
-  "at": "2026-12-01 21:56",
-  "hash": "adb4ddb14ab54cb7",
-  "how": "built 2 s"
+  "at": "2026-12-16 20:54",
+  "cmd_secs": [
+   4.9
+  ],
+  "hash": "d60e4e8c7888ab40",
+  "history": [
+   6.8,
+   3.1,
+   5.9,
+   3.0,
+   5.5
+  ],
+  "how": "built 5 s",
+  "secs": 5.5
+ },
+ "bom": {
+  "at": "2026-12-09 14:43",
+  "cmd_secs": [
+   0.3
+  ],
+  "hash": "61e363f5ed52a27e",
+  "history": [
+   0.7,
+   0.6,
+   0.7,
+   0.8,
+   0.7
+  ],
+  "how": "built 1 s",
+  "secs": 0.7
  },
  "build_guide": {
-  "at": "2026-12-01 21:54",
-  "hash": "e5b1b61c559fde0a",
-  "how": "accepted (built by hand)"
+  "at": "2026-12-10 23:16",
+  "cmd_secs": [
+   3.8,
+   0.1
+  ],
+  "hash": "2aee1dc3f7d2c128",
+  "history": [
+   11.1,
+   5.7,
+   6.1,
+   7.2,
+   5.6
+  ],
+  "how": "built 6 s",
+  "secs": 5.6
+ },
+ "build_sequence": {
+  "at": "2026-12-10 22:55",
+  "cmd_secs": [
+   0.1
+  ],
+  "hash": "9df3542096ec106f",
+  "history": [
+   0.7,
+   0.5,
+   0.5
+  ],
+  "how": "built 1 s",
+  "secs": 0.5
  },
  "cad_mass": {
-  "at": "2026-12-01 21:54",
-  "hash": "55b301e7bfd75a17",
-  "how": "accepted (built by hand)"
+  "at": "2026-12-08 23:49",
+  "cmd_secs": [
+   7.5
+  ],
+  "hash": "1f3baee92bd9ee0d",
+  "history": [
+   8.3,
+   8.1,
+   16.5,
+   9.1,
+   8.6
+  ],
+  "how": "built 9 s",
+  "secs": 8.6
  },
  "drawings": {
-  "at": "2026-12-01 21:54",
-  "hash": "be8ec318eb60a932",
-  "how": "accepted (built by hand)"
+  "at": "2026-12-09 00:47",
+  "cmd_secs": [
+   259.7,
+   18.4
+  ],
+  "hash": "c2fc47d67c82d2fc",
+  "history": [
+   328.4,
+   279.6,
+   689.7,
+   278.8,
+   279.8
+  ],
+  "how": "built 280 s",
+  "secs": 279.8
  },
  "explorer": {
-  "at": "2026-12-01 21:56",
-  "hash": "4241931cd2ae501c",
-  "how": "built 1 s"
+  "at": "2026-12-16 20:55",
+  "cmd_secs": [
+   44.2,
+   0.3
+  ],
+  "hash": "59263a1c1846afd1",
+  "history": [
+   0.7,
+   44.6,
+   43.9,
+   43.8,
+   44.8
+  ],
+  "how": "built 45 s",
+  "secs": 44.8
+ },
+ "film": {
+  "at": "2026-12-16 06:01",
+  "hash": "ac0573b9d040cb0a",
+  "how": "accepted (built by hand)"
+ },
+ "fingerprint": {
+  "at": "2026-12-09 15:10",
+  "cmd_secs": [
+   8.2
+  ],
+  "hash": "c80b9637d1be3126",
+  "history": [
+   8.9,
+   8.8,
+   8.7,
+   8.8,
+   9.0
+  ],
+  "how": "built 9 s",
+  "secs": 9.0
  },
  "ga_sheet": {
-  "at": "2026-12-01 21:54",
-  "hash": "7ca421901eb4e85b",
-  "how": "accepted (built by hand)"
+  "at": "2026-12-16 04:48",
+  "cmd_secs": [
+   283.3,
+   20.0
+  ],
+  "hash": "14ca268377e8635e",
+  "history": [
+   258.2,
+   274.7,
+   199.3,
+   197.8,
+   305.2
+  ],
+  "how": "built 305 s",
+  "secs": 305.2
  },
  "gate_build": {
-  "at": "2026-12-01 21:54",
-  "hash": "64dbe4cf851c6e51",
-  "how": "accepted (built by hand)"
+  "at": "2026-12-10 22:55",
+  "cmd_secs": [
+   2714.8
+  ],
+  "hash": "90612d4d8d17afac",
+  "history": [
+   2887.6,
+   2068.0,
+   2014.5,
+   2136.4,
+   2717.0
+  ],
+  "how": "built 2717 s",
+  "secs": 2717.0
  },
  "gate_cad": {
-  "at": "2026-12-01 21:54",
-  "hash": "c6e87a42f8194818",
-  "how": "accepted (built by hand)"
+  "at": "2026-12-08 23:56",
+  "cmd_secs": [
+   437.8
+  ],
+  "hash": "91e1e46cfea5d9d6",
+  "history": [
+   438.7,
+   440.8,
+   442.4,
+   515.7,
+   438.7
+  ],
+  "how": "built 439 s",
+  "secs": 438.7
  },
  "gate_glb": {
-  "at": "2026-12-01 21:54",
-  "hash": "f4bd11bf1096ecd0",
-  "how": "accepted (built by hand)"
+  "at": "2026-12-16 04:41",
+  "cmd_secs": [
+   1275.3
+  ],
+  "hash": "f64d3890e2fe2381",
+  "history": [
+   500.7,
+   484.3,
+   661.3,
+   634.9,
+   1284.2
+  ],
+  "how": "built 1284 s",
+  "secs": 1284.2
  },
  "glb": {
-  "at": "2026-12-01 21:54",
-  "hash": "34cfb7760ef78f64",
-  "how": "accepted (built by hand)"
+  "at": "2026-12-16 04:19",
+  "cmd_secs": [
+   681.6,
+   37.0
+  ],
+  "hash": "f936c09d859616f8",
+  "history": [
+   160.8,
+   159.8,
+   216.9,
+   168.7,
+   723.9
+  ],
+  "how": "built 724 s",
+  "secs": 723.9
  },
  "proofs": {
-  "at": "2026-12-01 21:54",
-  "hash": "d0bd33b4ef8b6779",
-  "how": "accepted (built by hand)"
+  "at": "2026-12-10 21:56",
+  "cmd_secs": [
+   9.8,
+   0.1,
+   0.5
+  ],
+  "hash": "07330862787e003d",
+  "history": [
+   7.3,
+   12.1,
+   7.9,
+   7.5,
+   10.9
+  ],
+  "how": "built 11 s",
+  "secs": 10.9
  },
  "replays": {
-  "at": "2026-12-01 21:54",
-  "hash": "f9eaab91c0b94a1b",
-  "how": "accepted (built by hand)"
+  "at": "2026-12-10 23:23",
+  "cmd_secs": [
+   0.1
+  ],
+  "hash": "d0410d1918ddbb85",
+  "history": [
+   0.3,
+   1.1,
+   0.7,
+   0.9
+  ],
+  "how": "built 1 s",
+  "secs": 0.9
  },
  "sims": {
-  "at": "2026-12-01 21:54",
-  "hash": "e3f07fdac77070f9",
+  "at": "2026-12-09 19:52",
+  "hash": "1bd98089cdcc57fd",
   "how": "accepted (built by hand)"
  },
  "status": {
-  "at": "2026-12-01 21:56",
-  "hash": "857a01194ddb301b",
-  "how": "built 0 s"
+  "at": "2026-12-16 20:54",
+  "cmd_secs": [
+   0.1
+  ],
+  "hash": "5470c81abf658500",
+  "history": [
+   0.7,
+   0.9,
+   0.5,
+   0.5,
+   0.7
+  ],
+  "how": "built 1 s",
+  "secs": 0.7
  },
  "step": {
-  "at": "2026-12-01 21:54",
-  "hash": "464d270aa418403e",
-  "how": "accepted (built by hand)"
+  "at": "2026-12-16 04:43",
+  "cmd_secs": [
+   4.4,
+   101.1,
+   1.9,
+   8.2,
+   2.8,
+   29.5,
+   0.4
+  ],
+  "hash": "3374f00be0f59e7a",
+  "history": [
+   150.6,
+   93.7,
+   117.3,
+   86.4,
+   150.7
+  ],
+  "how": "built 151 s",
+  "secs": 150.7
  },
  "viewer_data": {
-  "at": "2026-12-01 21:54",
-  "hash": "dbf64f34e1688eae",
-  "how": "accepted (built by hand)"
+  "at": "2026-12-10 21:56",
+  "cmd_secs": [
+   4.6,
+   0.1,
+   6.9
+  ],
+  "hash": "df76b4f58e385e76",
+  "history": [
+   10.9,
+   12.5,
+   34.7,
+   10.8,
+   13.6
+  ],
+  "how": "built 14 s",
+  "secs": 13.6
  },
  "wire_table": {
-  "at": "2026-12-01 21:54",
-  "hash": "90c30bcd522cbf56",
-  "how": "accepted (built by hand)"
+  "at": "2026-12-09 00:41",
+  "cmd_secs": [
+   0.1
+  ],
+  "hash": "14de8cc73b5235f1",
+  "history": [
+   0.0,
+   9.7,
+   1.7,
+   0.8,
+   1.5
+  ],
+  "how": "built 1 s",
+  "secs": 1.5
  }
 }

@@ -1,0 +1,14 @@
+| config | cases | mass kg | GM pit | GM rll | GM yaw | FC window 1 / 0.5 % | FC sweep 1 / 0.5 % | PASS (GM >= 2.0, window and sweep <= 30) |
+|---|---|---|---|---|---|---|---|---|
+| mnt12 zeta0.4 f_trans 39/37/80 Hz f_rot 241/317/123 Hz@s+0.075 | 72 | 1.930 | 6.65 | 3.13 | 2.37 | 10.4 / 10.4 | 38.7 / 66.7 | no |
+|  worst pit | 6.65 at group ['lower', 'petg', 'pad stiff (70A, E 5.52, zm 108), tray 112'] kind kd scale 0.8 | | | | | | | |
+|  worst rll | 3.13 at group ['lower', 'petg', 'pad soft (30A, E 1.142, Ec=E), tray 24'] kind hi scale 1.0 | | | | | | | |
+|  worst yaw | 2.37 at group ['nominal', 'al6061', 'pad stiff (70A, E 5.52, zm 108), tray 112'] kind kd scale 0.8 | | | | | | | |
+| mnt12 zeta0.3 sens f_trans 39/37/80 Hz f_rot 241/317/123 Hz@s+0.075 | 72 | 1.930 | 6.65 | 3.13 | 2.37 | 10.0 / 10.0 | 40.6 / 56.0 | no |
+|  worst pit | 6.65 at group ['lower', 'petg', 'pad stiff (70A, E 5.52, zm 108), tray 112'] kind kd scale 0.8 | | | | | | | |
+|  worst rll | 3.13 at group ['lower', 'petg', 'pad soft (30A, E 1.142, Ec=E), tray 24'] kind hi scale 1.0 | | | | | | | |
+|  worst yaw | 2.37 at group ['nominal', 'al6061', 'pad stiff (70A, E 5.52, zm 108), tray 112'] kind kd scale 0.8 | | | | | | | |
+| mnt12 zeta0.4 f x0.8 sens f_trans 31/30/64 Hz f_rot 193/254/98 Hz@s+0.075 | 72 | 1.930 | 6.65 | 3.08 | 2.37 | 7.2 / 7.2 | 28.5 / 49.1 | no |
+|  worst pit | 6.65 at group ['lower', 'petg', 'pad stiff (70A, E 5.52, zm 108), tray 112'] kind kd scale 0.8 | | | | | | | |
+|  worst rll | 3.08 at group ['lower', 'petg', 'pad soft (30A, E 1.142, Ec=E), tray 24'] kind hi scale 1.0 | | | | | | | |
+|  worst yaw | 2.37 at group ['nominal', 'al6061', 'pad stiff (70A, E 5.52, zm 108), tray 112'] kind kd scale 0.8 | | | | | | | |

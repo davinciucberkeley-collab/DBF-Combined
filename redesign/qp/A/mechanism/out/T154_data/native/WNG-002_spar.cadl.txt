@@ -1,0 +1,10 @@
+// WNG-002 wing spar, CF tube: wing.py:1007 (12x10 x B), common.py:33 B=0.95, common.py:39 SPAR_OD/ID
+// OD 12 mm, ID 10 mm, length 950 mm; sketch units mm (T-154). Axis along -y (forward extrude on front_plane).
+const OD = parameter(12, 1, 100, 0.1);
+const ID = parameter(10, 1, 100, 0.1);
+const L = parameter(950, 1, 2000, 0.1);
+sketch s(front_plane) {
+  const outer = circle(0, 0, OD / 2);
+  const inner = circle(0, 0, ID / 2);
+}
+const body = new Extrude(s, L, { operation: "new", direction: "forward" });

@@ -1,0 +1,6 @@
+rect 0.90 band 46.34 - 51.13 (D-265 stated 46.2 - 51.1)
+fraction 0.1633, allowance 2.2, cg_hi offset 0.40
+drawn_0.95_nocentre_S0.2214 res16: band 43.03 - 47.70  point 43.79  design lo 40.83  cg_hard_aft 28.58  cg_hi 28.18
+drawn_0.95_nocentre_S0.2214 res8: band 43.95 - 48.54  point 44.70  design lo 41.75  cg_hard_aft 29.50  cg_hi 29.10
+drawn_0.95_S0.2262 res16: band 45.18 - 49.75  point 45.93  design lo 42.98  cg_hard_aft 30.73  cg_hi 30.33
+drawn_0.95_S0.2262 res8: band 45.87 - 50.38  point 46.61  design lo 43.67  cg_hard_aft 31.42  cg_hi 31.02

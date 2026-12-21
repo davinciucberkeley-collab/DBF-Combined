@@ -8,7 +8,7 @@
  "engine": "CYCLES",
  "device": "GPU",
  "samples": 64,
- "render_s": 14.83,
+ "render_s": 16.53,
  "explode": 0.0,
  "camera": {
   "preset": "top",
@@ -17,9 +17,9 @@
   "ortho": true,
   "lens_mm": 50,
   "location_m": [
-   0.0929,
+   0.0944,
    0.0,
-   3.3751
+   3.5
   ],
   "fit": "visible",
   "frame": [
@@ -35,9 +35,9 @@
  },
  "subject_px": [
   96,
-  117,
+  135,
   1504,
-  883
+  865
  ],
  "callouts": [],
  "shown": [
@@ -46,25 +46,67 @@
    "role": "context",
    "name": "Wing core, XPS 25 kg/m3 + tape skin + glue + hinge tape (lumped)",
    "status": "MODELLED",
-   "mass_g": 100.1,
+   "mass_g": 105.7,
    "subsystem": "wing",
    "bbox_px": [
     96,
-    355,
+    360,
     1504,
-    642
+    632
+   ]
+  },
+  {
+   "id": "WNG-015-R",
+   "role": "context",
+   "name": "Fixed trailing-edge strip (R, D-278 / T-143b): XPS 25 kg/m3, the wing aft section (hinge x 183.8 mm to the trailing edge) with its nose on the slanted cove face, bonded to the core cove face, tape skin, no glass; |y| 403..475 mm; EST mass = section 266 mm2 x 72 mm x 25 kg/m3 foam 0.48 g + tape 0.51 g (54 g/m2 EST) + epoxy bond line 0.16 g",
+   "status": "MODELLED",
+   "mass_g": 1.15,
+   "subsystem": "wing",
+   "bbox_px": [
+    1397,
+    626,
+    1504,
+    723
+   ]
+  },
+  {
+   "id": "WNG-015-L",
+   "role": "context",
+   "name": "Fixed trailing-edge strip (L, D-278 / T-143b): XPS 25 kg/m3, the wing aft section (hinge x 183.8 mm to the trailing edge) with its nose on the slanted cove face, bonded to the core cove face, tape skin, no glass; |y| 403..475 mm; EST mass = section 266 mm2 x 72 mm x 25 kg/m3 foam 0.48 g + tape 0.51 g (54 g/m2 EST) + epoxy bond line 0.16 g",
+   "status": "MODELLED",
+   "mass_g": 1.15,
+   "subsystem": "wing",
+   "bbox_px": [
+    96,
+    626,
+    203,
+    723
+   ]
+  },
+  {
+   "id": "WNG-016",
+   "role": "context",
+   "name": "Fixed trailing-edge strip, centre (D-279 / T-143e): XPS 25 kg/m3, the wing aft section (hinge x 183.8 mm to the trailing edge) with its nose on the slanted cove face, bonded to the (skinned) core cove face between the two elevons, tape skin, no glass; |y| <= 39.5 mm (the elevon end clearance 0.5 mm inside ELEV_Y0 40 mm); EST mass = section 266 mm2 x 79 mm x 25 kg/m3 foam 0.53 g + tape 0.57 g (54 g/m2 EST, both end faces) + epoxy bond line 0.18 g",
+   "status": "MODELLED",
+   "mass_g": 1.27,
+   "subsystem": "wing",
+   "bbox_px": [
+    741,
+    626,
+    859,
+    723
    ]
   },
   {
    "id": "WNG-002",
    "role": "context",
-   "name": "Spar, CF tube 12x10 x 0.90 m",
+   "name": "Spar, CF tube 12x10 x 0.95 m (D-278: full span B, tip to tip, flush with the core tips)",
    "status": "MODELLED",
-   "mass_g": 49.8,
+   "mass_g": 52.5,
    "subsystem": "wing",
    "bbox_px": [
     96,
-    439,
+    440,
     1504,
     458
    ]
@@ -77,9 +119,9 @@
    "mass_g": 1.42,
    "subsystem": "wing",
    "bbox_px": [
-    784,
-    441,
-    816,
+    785,
+    442,
+    815,
     456
    ]
   },
@@ -91,9 +133,9 @@
    "mass_g": 1.42,
    "subsystem": "wing",
    "bbox_px": [
-    1254,
-    441,
-    1285,
+    1230,
+    442,
+    1259,
     456
    ]
   },
@@ -105,9 +147,9 @@
    "mass_g": 1.42,
    "subsystem": "wing",
    "bbox_px": [
-    315,
-    441,
-    346,
+    341,
+    442,
+    370,
     456
    ]
   },
@@ -119,9 +161,9 @@
    "mass_g": 1.42,
    "subsystem": "wing",
    "bbox_px": [
-    1379,
-    441,
-    1410,
+    1348,
+    442,
+    1378,
     456
    ]
   },
@@ -133,38 +175,38 @@
    "mass_g": 1.42,
    "subsystem": "wing",
    "bbox_px": [
-    190,
-    441,
-    221,
+    222,
+    442,
+    252,
     456
    ]
   },
   {
    "id": "WNG-006-R",
    "role": "context",
-   "name": "Elevon right",
+   "name": "Elevon right (D-271: 2 plies 1080 glass + epoxy wet-layup skin on both faces and the nose face, a closed torsion cell; tape hinge on the upper surface only; mass 6.7 g foam + tape + 5.7 g EST glass net of the tape)",
    "status": "MODELLED",
-   "mass_g": 6.7,
+   "mass_g": 12.4,
    "subsystem": "wing",
    "bbox_px": [
-    863,
-    642,
-    1347,
-    738
+    860,
+    632,
+    1318,
+    723
    ]
   },
   {
    "id": "WNG-006-L",
    "role": "context",
-   "name": "Elevon left",
+   "name": "Elevon left (D-271: glass skin as the right elevon)",
    "status": "MODELLED",
-   "mass_g": 6.7,
+   "mass_g": 12.4,
    "subsystem": "wing",
    "bbox_px": [
-    253,
-    642,
-    737,
-    738
+    282,
+    632,
+    740,
+    723
    ]
   },
   {
@@ -175,10 +217,10 @@
    "mass_g": 10.5,
    "subsystem": "wing",
    "bbox_px": [
-    1163,
-    603,
-    1329,
-    641
+    1144,
+    595,
+    1301,
+    632
    ]
   },
   {
@@ -189,10 +231,10 @@
    "mass_g": 10.5,
    "subsystem": "wing",
    "bbox_px": [
-    271,
-    603,
-    437,
-    641
+    299,
+    595,
+    456,
+    632
    ]
   },
   {
@@ -203,10 +245,10 @@
    "mass_g": 3.69,
    "subsystem": "wing",
    "bbox_px": [
-    1155,
-    566,
-    1337,
-    636
+    1136,
+    560,
+    1308,
+    626
    ]
   },
   {
@@ -217,10 +259,10 @@
    "mass_g": 3.69,
    "subsystem": "wing",
    "bbox_px": [
-    263,
-    566,
-    445,
-    636
+    292,
+    560,
+    464,
+    626
    ]
   },
   {
@@ -231,10 +273,10 @@
    "mass_g": 3.72,
    "subsystem": "wing",
    "bbox_px": [
-    1155,
-    569,
-    1337,
-    636
+    1136,
+    563,
+    1308,
+    626
    ]
   },
   {
@@ -245,10 +287,10 @@
    "mass_g": 3.72,
    "subsystem": "wing",
    "bbox_px": [
-    263,
-    569,
-    445,
-    636
+    292,
+    563,
+    464,
+    626
    ]
   },
   {
@@ -259,10 +301,10 @@
    "mass_g": 0.47,
    "subsystem": "wing",
    "bbox_px": [
-    1347,
-    633,
-    1375,
-    651
+    1318,
+    624,
+    1345,
+    641
    ]
   },
   {
@@ -273,38 +315,38 @@
    "mass_g": 0.47,
    "subsystem": "wing",
    "bbox_px": [
-    225,
-    633,
-    253,
-    651
+    255,
+    624,
+    282,
+    641
    ]
   },
   {
    "id": "WNG-009-R",
    "role": "context",
-   "name": "Hinge damper stator (R): printed housing + pin, 12,500 cSt silicone fluid, 2 silicone preload strips",
+   "name": "Hinge damper stator (R): printed housing + pin, 40,000 cSt silicone fluid (D-283; preload strips removed)",
    "status": "MODELLED",
    "mass_g": 2.0,
    "subsystem": "wing",
    "bbox_px": [
-    1349,
-    632,
-    1377,
-    652
+    1320,
+    623,
+    1347,
+    642
    ]
   },
   {
    "id": "WNG-009-L",
    "role": "context",
-   "name": "Hinge damper stator (L): printed housing + pin, 12,500 cSt silicone fluid, 2 silicone preload strips",
+   "name": "Hinge damper stator (L): printed housing + pin, 40,000 cSt silicone fluid (D-283; preload strips removed)",
    "status": "MODELLED",
    "mass_g": 2.0,
    "subsystem": "wing",
    "bbox_px": [
-    223,
-    632,
-    251,
-    652
+    253,
+    623,
+    280,
+    642
    ]
   },
   {
@@ -315,10 +357,10 @@
    "mass_g": 26.7,
    "subsystem": "wing",
    "bbox_px": [
-    174,
-    355,
-    1426,
-    642
+    207,
+    360,
+    1393,
+    632
    ]
   },
   {
@@ -329,10 +371,10 @@
    "mass_g": 3.7,
    "subsystem": "wing",
    "bbox_px": [
-    174,
-    636,
-    1426,
-    641
+    207,
+    626,
+    1393,
+    631
    ]
   },
   {
@@ -343,10 +385,10 @@
    "mass_g": 23.2,
    "subsystem": "wing",
    "bbox_px": [
-    881,
-    355,
-    1426,
-    642
+    877,
+    360,
+    1393,
+    632
    ]
   },
   {
@@ -357,10 +399,10 @@
    "mass_g": 23.2,
    "subsystem": "wing",
    "bbox_px": [
-    174,
-    355,
-    719,
-    642
+    207,
+    360,
+    723,
+    632
    ]
   },
   {
@@ -371,10 +413,10 @@
    "mass_g": 4.0,
    "subsystem": "wing",
    "bbox_px": [
-    894,
-    355,
-    895,
-    642
+    889,
+    360,
+    890,
+    632
    ]
   },
   {
@@ -385,10 +427,10 @@
    "mass_g": 4.0,
    "subsystem": "wing",
    "bbox_px": [
-    705,
-    355,
-    706,
-    642
+    710,
+    360,
+    711,
+    632
    ]
   },
   {
@@ -399,10 +441,10 @@
    "mass_g": 29.2,
    "subsystem": "fins",
    "bbox_px": [
-    1382,
-    802,
-    1407,
-    827
+    1351,
+    784,
+    1375,
+    808
    ]
   },
   {
@@ -413,38 +455,38 @@
    "mass_g": 29.2,
    "subsystem": "fins",
    "bbox_px": [
-    193,
-    802,
-    218,
-    827
+    225,
+    784,
+    249,
+    808
    ]
   },
   {
    "id": "FIN-002-R",
    "role": "context",
-   "name": "Fin rib tube 14x12 (R)",
+   "name": "Fin rib tube 25x23 (R)",
    "status": "MODELLED",
    "mass_g": 26.0,
    "subsystem": "fins",
    "bbox_px": [
-    1380,
+    1349,
     465,
-    1419,
-    802
+    1386,
+    784
    ]
   },
   {
    "id": "FIN-002-L",
    "role": "context",
-   "name": "Fin rib tube 14x12 (L)",
+   "name": "Fin rib tube 25x23 (L)",
    "status": "MODELLED",
    "mass_g": 26.0,
    "subsystem": "fins",
    "bbox_px": [
-    181,
+    214,
     465,
-    220,
-    802
+    251,
+    784
    ]
   },
   {
@@ -455,10 +497,10 @@
    "mass_g": 12.04,
    "subsystem": "fins",
    "bbox_px": [
-    1380,
-    800,
-    1418,
-    829
+    1349,
+    782,
+    1386,
+    809
    ]
   },
   {
@@ -469,10 +511,10 @@
    "mass_g": 12.04,
    "subsystem": "fins",
    "bbox_px": [
-    182,
-    800,
-    220,
-    829
+    214,
+    782,
+    251,
+    809
    ]
   },
   {
@@ -483,10 +525,10 @@
    "mass_g": 9.04,
    "subsystem": "fins",
    "bbox_px": [
-    1392,
-    643,
-    1397,
-    802
+    1361,
+    633,
+    1365,
+    784
    ]
   },
   {
@@ -497,10 +539,10 @@
    "mass_g": 9.04,
    "subsystem": "fins",
    "bbox_px": [
-    203,
-    643,
-    208,
-    802
+    235,
+    633,
+    239,
+    784
    ]
   },
   {
@@ -511,10 +553,10 @@
    "mass_g": 0.6,
    "subsystem": "fins",
    "bbox_px": [
-    1378,
+    1347,
     465,
-    1421,
-    630
+    1388,
+    621
    ]
   },
   {
@@ -525,10 +567,10 @@
    "mass_g": 0.6,
    "subsystem": "fins",
    "bbox_px": [
-    179,
+    212,
     465,
-    222,
-    630
+    253,
+    621
    ]
   },
   {
@@ -539,10 +581,10 @@
    "mass_g": 0.4,
    "subsystem": "fins",
    "bbox_px": [
-    1382,
+    1352,
     465,
-    1416,
-    630
+    1384,
+    621
    ]
   },
   {
@@ -553,10 +595,10 @@
    "mass_g": 0.4,
    "subsystem": "fins",
    "bbox_px": [
-    184,
+    216,
     465,
-    218,
-    630
+    248,
+    621
    ]
   },
   {
@@ -567,10 +609,10 @@
    "mass_g": 9.2,
    "subsystem": "fins",
    "bbox_px": [
-    1368,
-    445,
-    1430,
-    617
+    1338,
+    446,
+    1397,
+    609
    ]
   },
   {
@@ -581,10 +623,10 @@
    "mass_g": 9.2,
    "subsystem": "fins",
    "bbox_px": [
-    170,
-    445,
-    232,
-    617
+    203,
+    446,
+    262,
+    609
    ]
   },
   {
@@ -595,10 +637,10 @@
    "mass_g": 10.0,
    "subsystem": "fins",
    "bbox_px": [
-    1378,
-    355,
-    1420,
-    630
+    1348,
+    360,
+    1388,
+    621
    ]
   },
   {
@@ -609,10 +651,10 @@
    "mass_g": 10.0,
    "subsystem": "fins",
    "bbox_px": [
-    180,
-    355,
-    222,
-    630
+    212,
+    360,
+    252,
+    621
    ]
   },
   {
@@ -623,220 +665,220 @@
    "mass_g": 43.3,
    "subsystem": "cage",
    "bbox_px": [
-    716,
-    210,
-    884,
-    303
+    720,
+    224,
+    880,
+    311
    ]
   },
   {
    "id": "CGE-002-A",
    "role": "context",
-   "name": "Arm tube A 12x10 x 0.5525 m, ONE continuous tube from motor cup to motor cup through the hub (D-202; UR + LL)",
+   "name": "Arm tube A 10x8 x 0.5525 m, ONE continuous tube from motor cup to motor cup through the hub (D-202; UR + LL)",
    "status": "MODELLED",
-   "mass_g": 30.6,
+   "mass_g": 25.0,
    "subsystem": "cage",
    "bbox_px": [
-    438,
-    213,
-    1162,
-    232
+    458,
+    227,
+    1142,
+    242
    ]
   },
   {
    "id": "CGE-002-B",
    "role": "context",
-   "name": "Arm tube B 12x10 x 0.5525 m, ONE continuous tube from motor cup to motor cup through the hub (D-202; LR + UL)",
+   "name": "Arm tube B 10x8 x 0.5525 m, ONE continuous tube from motor cup to motor cup through the hub (D-202; LR + UL)",
    "status": "MODELLED",
-   "mass_g": 30.6,
+   "mass_g": 25.0,
    "subsystem": "cage",
    "bbox_px": [
-    438,
-    233,
-    1162,
-    252
+    458,
+    247,
+    1142,
+    262
    ]
   },
   {
    "id": "CGE-009-UR",
    "role": "context",
-   "name": "Doubler 14x12 x 36 mm (UR), carbon tube sleeve bonded over the arm tube at s 11..47 mm 15 mm past the sleeve end, outer 5 mm tapered (D-202, D-222 P1); mass = revolved volume x 1.6 g/cm3 (STRUCTURES CF basis)",
+   "name": "Doubler 12x10 x 36 mm (UR), carbon tube sleeve (R08 offcut, T-115) bonded over the arm tube at s 11..47 mm 15 mm past the sleeve end, outer 5 mm tapered (D-202, D-222 P1); mass = revolved volume x 1.6 g/cm3 (STRUCTURES CF basis)",
    "status": "MODELLED",
-   "mass_g": 2.01,
+   "mass_g": 1.71,
    "subsystem": "cage",
    "bbox_px": [
     808,
-    212,
-    866,
-    233
+    226,
+    862,
+    244
    ]
   },
   {
    "id": "CGE-003-UR",
    "role": "context",
-   "name": "Motor cup (UR; QP-4 FIXES 5 -> 4 g, EST, +0.3 g lead collar and hole D-198)",
+   "name": "Motor cup (UR; printed SOLID, 100 % infill PETG, 14.96 g from the CAD volume, T-135 N-M2; the mass roll-up reads printed_mass.json, not this placeholder)",
    "status": "MODELLED",
-   "mass_g": 8.96,
+   "mass_g": 14.96,
    "subsystem": "cage",
    "bbox_px": [
-    1117,
-    197,
-    1194,
-    235
+    1095,
+    211,
+    1174,
+    247
    ]
   },
   {
    "id": "CGE-010-UR",
    "role": "context",
-   "name": "Pin 3 mm carbon rod x 15 mm (UR) through the arm tube and its sleeve at s +8 mm (D-202)",
+   "name": "Pin 3 mm carbon rod x 13 mm (UR) through the arm tube and its sleeve at s +8 mm (D-202)",
    "status": "MODELLED",
-   "mass_g": 0.17,
+   "mass_g": 0.15,
    "subsystem": "cage",
    "bbox_px": [
     808,
-    210,
-    813,
-    233
+    224,
+    812,
+    244
    ]
   },
   {
    "id": "CGE-009-UL",
    "role": "context",
-   "name": "Doubler 14x12 x 36 mm (UL), carbon tube sleeve bonded over the arm tube at s 11..47 mm 15 mm past the sleeve end, outer 5 mm tapered (D-202, D-222 P1); mass = revolved volume x 1.6 g/cm3 (STRUCTURES CF basis)",
+   "name": "Doubler 12x10 x 36 mm (UL), carbon tube sleeve (R08 offcut, T-115) bonded over the arm tube at s 11..47 mm 15 mm past the sleeve end, outer 5 mm tapered (D-202, D-222 P1); mass = revolved volume x 1.6 g/cm3 (STRUCTURES CF basis)",
    "status": "MODELLED",
-   "mass_g": 2.01,
+   "mass_g": 1.71,
    "subsystem": "cage",
    "bbox_px": [
-    734,
-    232,
+    738,
+    245,
     792,
-    254
+    263
    ]
   },
   {
    "id": "CGE-003-UL",
    "role": "context",
-   "name": "Motor cup (UL; QP-4 FIXES 5 -> 4 g, EST, +0.3 g lead collar and hole D-198)",
+   "name": "Motor cup (UL; printed SOLID, 100 % infill PETG, 14.96 g from the CAD volume, T-135 N-M2; the mass roll-up reads printed_mass.json, not this placeholder)",
    "status": "MODELLED",
-   "mass_g": 8.96,
+   "mass_g": 14.96,
    "subsystem": "cage",
    "bbox_px": [
-    401,
-    217,
-    483,
-    255
+    422,
+    230,
+    501,
+    266
    ]
   },
   {
    "id": "CGE-010-UL",
    "role": "context",
-   "name": "Pin 3 mm carbon rod x 15 mm (UL) through the arm tube and its sleeve at s -8 mm (D-202)",
+   "name": "Pin 3 mm carbon rod x 13 mm (UL) through the arm tube and its sleeve at s -8 mm (D-202)",
    "status": "MODELLED",
-   "mass_g": 0.16,
+   "mass_g": 0.14,
    "subsystem": "cage",
    "bbox_px": [
-    787,
-    231,
+    788,
+    244,
     792,
-    254
+    263
    ]
   },
   {
    "id": "CGE-009-LR",
    "role": "context",
-   "name": "Doubler 14x12 x 36 mm (LR), carbon tube sleeve bonded over the arm tube at s 11..47 mm 15 mm past the sleeve end, outer 5 mm tapered (D-202, D-222 P1); mass = revolved volume x 1.6 g/cm3 (STRUCTURES CF basis)",
+   "name": "Doubler 12x10 x 36 mm (LR), carbon tube sleeve (R08 offcut, T-115) bonded over the arm tube at s 11..47 mm 15 mm past the sleeve end, outer 5 mm tapered (D-202, D-222 P1); mass = revolved volume x 1.6 g/cm3 (STRUCTURES CF basis)",
    "status": "MODELLED",
-   "mass_g": 2.01,
+   "mass_g": 1.71,
    "subsystem": "cage",
    "bbox_px": [
     808,
-    232,
-    866,
-    254
+    245,
+    862,
+    263
    ]
   },
   {
    "id": "CGE-003-LR",
    "role": "context",
-   "name": "Motor cup (LR; QP-4 FIXES 5 -> 4 g, EST, +0.3 g lead collar and hole D-198)",
+   "name": "Motor cup (LR; printed SOLID, 100 % infill PETG, 14.96 g from the CAD volume, T-135 N-M2; the mass roll-up reads printed_mass.json, not this placeholder)",
    "status": "MODELLED",
-   "mass_g": 8.96,
+   "mass_g": 14.96,
    "subsystem": "cage",
    "bbox_px": [
-    1117,
-    217,
-    1199,
-    255
+    1099,
+    230,
+    1178,
+    266
    ]
   },
   {
    "id": "CGE-010-LR",
    "role": "context",
-   "name": "Pin 3 mm carbon rod x 15 mm (LR) through the arm tube and its sleeve at s +8 mm (D-202)",
+   "name": "Pin 3 mm carbon rod x 13 mm (LR) through the arm tube and its sleeve at s +8 mm (D-202)",
    "status": "MODELLED",
-   "mass_g": 0.16,
+   "mass_g": 0.14,
    "subsystem": "cage",
    "bbox_px": [
     808,
-    231,
-    813,
-    254
+    244,
+    812,
+    263
    ]
   },
   {
    "id": "CGE-009-LL",
    "role": "context",
-   "name": "Doubler 14x12 x 36 mm (LL), carbon tube sleeve bonded over the arm tube at s 11..47 mm 15 mm past the sleeve end, outer 5 mm tapered (D-202, D-222 P1); mass = revolved volume x 1.6 g/cm3 (STRUCTURES CF basis)",
+   "name": "Doubler 12x10 x 36 mm (LL), carbon tube sleeve (R08 offcut, T-115) bonded over the arm tube at s 11..47 mm 15 mm past the sleeve end, outer 5 mm tapered (D-202, D-222 P1); mass = revolved volume x 1.6 g/cm3 (STRUCTURES CF basis)",
    "status": "MODELLED",
-   "mass_g": 2.01,
+   "mass_g": 1.71,
    "subsystem": "cage",
    "bbox_px": [
-    734,
-    212,
+    738,
+    226,
     792,
-    233
+    244
    ]
   },
   {
    "id": "CGE-003-LL",
    "role": "context",
-   "name": "Motor cup (LL; QP-4 FIXES 5 -> 4 g, EST, +0.3 g lead collar and hole D-198)",
+   "name": "Motor cup (LL; printed SOLID, 100 % infill PETG, 14.96 g from the CAD volume, T-135 N-M2; the mass roll-up reads printed_mass.json, not this placeholder)",
    "status": "MODELLED",
-   "mass_g": 8.96,
+   "mass_g": 14.96,
    "subsystem": "cage",
    "bbox_px": [
-    406,
-    197,
-    483,
-    235
+    426,
+    211,
+    505,
+    247
    ]
   },
   {
    "id": "CGE-010-LL",
    "role": "context",
-   "name": "Pin 3 mm carbon rod x 15 mm (LL) through the arm tube and its sleeve at s -8 mm (D-202)",
+   "name": "Pin 3 mm carbon rod x 13 mm (LL) through the arm tube and its sleeve at s -8 mm (D-202)",
    "status": "MODELLED",
-   "mass_g": 0.17,
+   "mass_g": 0.15,
    "subsystem": "cage",
    "bbox_px": [
-    787,
-    210,
+    788,
+    224,
     792,
-    233
+    244
    ]
   },
   {
    "id": "CGE-010-C",
    "role": "context",
-   "name": "Crossing pin 3 mm carbon rod x 39 mm through both arm tubes and the hub block (D-202)",
+   "name": "Crossing pin 3 mm carbon rod x 38 mm through both arm tubes and the hub block (D-202)",
    "status": "MODELLED",
-   "mass_g": 0.44,
+   "mass_g": 0.42,
    "subsystem": "cage",
    "bbox_px": [
     798,
-    210,
+    224,
     802,
-    270
+    280
    ]
   },
   {
@@ -847,10 +889,10 @@
    "mass_g": 8.6,
    "subsystem": "cage",
    "bbox_px": [
-    787,
-    256,
-    813,
-    435
+    788,
+    267,
+    812,
+    436
    ]
   },
   {
@@ -861,10 +903,10 @@
    "mass_g": 10.2,
    "subsystem": "cage",
    "bbox_px": [
-    833,
-    233,
-    1249,
-    439
+    831,
+    245,
+    1225,
+    440
    ]
   },
   {
@@ -875,10 +917,10 @@
    "mass_g": 10.2,
    "subsystem": "cage",
    "bbox_px": [
-    351,
-    233,
-    767,
-    439
+    375,
+    245,
+    769,
+    440
    ]
   },
   {
@@ -889,10 +931,10 @@
    "mass_g": 36.3,
    "subsystem": "cage",
    "bbox_px": [
-    706,
-    386,
-    894,
-    542
+    711,
+    390,
+    889,
+    538
    ]
   },
   {
@@ -903,9 +945,9 @@
    "mass_g": 6.34,
    "subsystem": "cage",
    "bbox_px": [
-    1204,
-    406,
-    1286,
+    1182,
+    409,
+    1260,
     465
    ]
   },
@@ -917,9 +959,9 @@
    "mass_g": 6.34,
    "subsystem": "cage",
    "bbox_px": [
-    314,
-    406,
-    396,
+    340,
+    409,
+    418,
     465
    ]
   },
@@ -931,10 +973,10 @@
    "mass_g": 13.3,
    "subsystem": "cage",
    "bbox_px": [
-    712,
-    270,
-    888,
-    355
+    717,
+    280,
+    883,
+    377
    ]
   },
   {
@@ -945,10 +987,10 @@
    "mass_g": 67.5,
    "subsystem": "propulsion",
    "bbox_px": [
-    1123,
-    146,
-    1174,
-    209
+    1106,
+    162,
+    1154,
+    222
    ]
   },
   {
@@ -959,10 +1001,10 @@
    "mass_g": 9.2,
    "subsystem": "propulsion",
    "bbox_px": [
-    1122,
-    189,
-    1186,
-    227
+    1105,
+    203,
+    1166,
+    239
    ]
   },
   {
@@ -973,10 +1015,10 @@
    "mass_g": 3.6,
    "subsystem": "propulsion",
    "bbox_px": [
-    1129,
-    117,
-    1158,
-    158
+    1112,
+    135,
+    1139,
+    174
    ]
   },
   {
@@ -987,10 +1029,10 @@
    "mass_g": 1.4,
    "subsystem": "propulsion",
    "bbox_px": [
-    1132,
-    121,
-    1148,
-    132
+    1115,
+    138,
+    1130,
+    149
    ]
   },
   {
@@ -1001,10 +1043,10 @@
    "mass_g": 11.06,
    "subsystem": "propulsion",
    "bbox_px": [
-    989,
-    123,
-    1296,
-    150
+    979,
+    140,
+    1269,
+    167
    ]
   },
   {
@@ -1015,10 +1057,10 @@
    "mass_g": 67.5,
    "subsystem": "propulsion",
    "bbox_px": [
-    410,
-    166,
-    461,
-    229
+    430,
+    181,
+    479,
+    241
    ]
   },
   {
@@ -1029,10 +1071,10 @@
    "mass_g": 9.2,
    "subsystem": "propulsion",
    "bbox_px": [
-    408,
-    209,
-    472,
-    247
+    429,
+    222,
+    490,
+    259
    ]
   },
   {
@@ -1043,10 +1085,10 @@
    "mass_g": 3.6,
    "subsystem": "propulsion",
    "bbox_px": [
-    416,
-    138,
-    444,
-    179
+    436,
+    155,
+    463,
+    193
    ]
   },
   {
@@ -1057,10 +1099,10 @@
    "mass_g": 1.4,
    "subsystem": "propulsion",
    "bbox_px": [
-    419,
-    141,
-    435,
-    153
+    439,
+    158,
+    454,
+    169
    ]
   },
   {
@@ -1071,10 +1113,10 @@
    "mass_g": 11.06,
    "subsystem": "propulsion",
    "bbox_px": [
-    276,
-    143,
-    582,
-    171
+    304,
+    160,
+    594,
+    186
    ]
   },
   {
@@ -1085,10 +1127,10 @@
    "mass_g": 67.5,
    "subsystem": "propulsion",
    "bbox_px": [
-    1139,
-    166,
-    1190,
-    229
+    1121,
+    181,
+    1170,
+    241
    ]
   },
   {
@@ -1099,10 +1141,10 @@
    "mass_g": 9.2,
    "subsystem": "propulsion",
    "bbox_px": [
-    1128,
-    209,
-    1192,
-    247
+    1110,
+    222,
+    1171,
+    259
    ]
   },
   {
@@ -1113,10 +1155,10 @@
    "mass_g": 3.6,
    "subsystem": "propulsion",
    "bbox_px": [
-    1156,
-    138,
-    1184,
-    179
+    1137,
+    155,
+    1164,
+    193
    ]
   },
   {
@@ -1127,10 +1169,10 @@
    "mass_g": 1.4,
    "subsystem": "propulsion",
    "bbox_px": [
-    1165,
-    141,
-    1181,
-    153
+    1146,
+    158,
+    1161,
+    169
    ]
   },
   {
@@ -1141,10 +1183,10 @@
    "mass_g": 11.06,
    "subsystem": "propulsion",
    "bbox_px": [
-    1018,
-    143,
-    1324,
-    171
+    1006,
+    160,
+    1296,
+    186
    ]
   },
   {
@@ -1155,10 +1197,10 @@
    "mass_g": 67.5,
    "subsystem": "propulsion",
    "bbox_px": [
-    426,
-    146,
-    477,
-    209
+    446,
+    162,
+    494,
+    222
    ]
   },
   {
@@ -1169,10 +1211,10 @@
    "mass_g": 9.2,
    "subsystem": "propulsion",
    "bbox_px": [
-    414,
-    189,
-    478,
-    227
+    434,
+    203,
+    495,
+    239
    ]
   },
   {
@@ -1183,10 +1225,10 @@
    "mass_g": 3.6,
    "subsystem": "propulsion",
    "bbox_px": [
-    442,
-    117,
-    471,
-    158
+    461,
+    135,
+    488,
+    174
    ]
   },
   {
@@ -1197,10 +1239,10 @@
    "mass_g": 1.4,
    "subsystem": "propulsion",
    "bbox_px": [
-    452,
-    121,
-    468,
-    132
+    470,
+    138,
+    485,
+    149
    ]
   },
   {
@@ -1211,10 +1253,10 @@
    "mass_g": 11.06,
    "subsystem": "propulsion",
    "bbox_px": [
-    304,
-    123,
-    611,
-    150
+    331,
+    140,
+    621,
+    167
    ]
   },
   {
@@ -1225,24 +1267,24 @@
    "mass_g": 20.0,
    "subsystem": "propulsion",
    "bbox_px": [
-    773,
+    774,
     459,
-    827,
-    514
+    826,
+    511
    ]
   },
   {
    "id": "PWR-001",
    "role": "context",
-   "name": "Pack RDQ Series 2800 mAh 4S 100C, XT60 as sold re-terminated to XT90 male (107 x 33 x 46 mm, 270 g, T-077; the XT90 male swap mass is not added: EST < 1 g)",
+   "name": "Pack RDQ Series 2800 mAh 4S 100C, XT60 as sold re-terminated to an XT90 male (BOM W10 pigtail cut to 25 mm and lap-spliced, AM-071 review N-6) (107 x 33 x 46 mm, 270 g, T-077; + 3.4 g EST: XT90 male 4.5 g - XT60 3.0 g + 2 x 25 mm of 12 AWG at 38 g/m)",
    "status": "MODELLED",
-   "mass_g": 270.0,
+   "mass_g": 273.4,
    "subsystem": "power",
    "bbox_px": [
-    716,
-    283,
-    916,
-    478
+    721,
+    281,
+    910,
+    477
    ]
   },
   {
@@ -1253,24 +1295,24 @@
    "mass_g": 3.5,
    "subsystem": "power",
    "bbox_px": [
-    722,
-    287,
-    878,
-    334
+    726,
+    284,
+    874,
+    329
    ]
   },
   {
    "id": "PWR-002",
    "role": "context",
-   "name": "Pack straps x2: 20 mm webbing with buckle, each about 244 mm (inner loop 214 mm + 30 mm overlap, EST), at y +-35 mm, each a closed loop round the tray plate (front and aft edges) and the pack; BOM W08 STRIX 20 x 300 mm covers each loop (second strap price \"-\"); mass scaled 5.5 g x length / 300 mm per strap, EST (11 g if both are used uncut)",
+   "name": "Pack straps x2: 20 mm webbing with buckle, each about 266 mm (inner loop 236 mm + 30 mm overlap, EST), at y +-35 mm, each a closed loop round the tray plate (front and aft edges) and the pack; BOM W08 STRIX 20 x 300 mm covers each loop (second strap price \"-\"); mass scaled 5.5 g x length / 300 mm per strap, EST (11 g if both are used uncut)",
    "status": "MODELLED",
-   "mass_g": 8.9,
+   "mass_g": 9.7,
    "subsystem": "power",
    "bbox_px": [
-    730,
-    267,
-    870,
-    358
+    733,
+    277,
+    867,
+    379
    ]
   },
   {
@@ -1278,27 +1320,69 @@
    "role": "context",
    "name": "R2 mounting bosses (T-073 R2, T-077 p5): 4 FC bosses 6 x 6 mm on the 25 x 25 pattern with M2 hex-nut pockets, 4 ESC bosses 6 x 6 on the 20 x 20 pattern, 4 GPS corner pads 6 x 6 and 2 RX strip pads 5 x 11 mm (T-073 s.R2 Phase 2: GPS / RX pads), each up to the pad plane ZP (heights from the skin), bonded to the skin, printed PETG 6 x 6 x h (T-070); mass = drawn volume x T-067 basis",
    "status": "MODELLED",
-   "mass_g": 1.63,
+   "mass_g": 1.27,
    "subsystem": "avionics",
    "bbox_px": [
-    658,
-    404,
-    880,
-    524
+    625,
+    396,
+    876,
+    523
    ]
   },
   {
    "id": "AVN-007",
    "role": "context",
-   "name": "Foam-tape pads x4 (FC hard mount, 3.0 mm)",
+   "name": "Solid silicone Shore 30A pads x4 (D-274 / T-133: FC soft mount, replaces the D-272 Sorbothane 30 pads): 2.87 x 2.87 mm x 6.35 mm each (0.25 in sheet, cut into square strips), compression axis inclined 35.26 deg above horizontal pointing toward the pad centroid; E 0.73-1.14 MPa (BS 903 / Gent) from Shore 30A, G = E / 3, EST; cut 3.6 mm and trimmed to the TP-10b 7b band (2.87-3.35 mm); design translation 32.5 Hz, damping ratio 0.035-0.14 (bench gate TP-10b 7b); density 1.2 g/cm3 EST; vendor part and price: BOM S1 (Zoro E-James 2830-1/4P)",
    "status": "MODELLED",
-   "mass_g": 1.0,
+   "mass_g": 0.25,
    "subsystem": "avionics",
    "bbox_px": [
-    658,
-    404,
-    707,
-    452
+    627,
+    398,
+    750,
+    521
+   ]
+  },
+  {
+   "id": "AVN-011",
+   "role": "context",
+   "name": "FC carrier (T-115 / D-272 sub-decisions D, E): BOM T2 0.5 mm CF sheet, all parts cut from the same sheet: central 37 x 37 mm plate under the FC and four 12 mm arms to the pad tips (cap), each with a T-section web strip (6 mm deep, 0.5 mm, stops 3 mm before the tip) bonded on edge under the cap; 4 M2 holes 2.2 mm on the FC 25 x 25 pattern; first plate mode 381 Hz (E 50 GPa EST, t115_inc12.py); mass = (cap raster area 3076 mm2 + web side area 703 mm2) x 0.5 mm x 1.6 g/cm3",
+   "status": "MODELLED",
+   "mass_g": 3.02,
+   "subsystem": "avionics",
+   "bbox_px": [
+    624,
+    395,
+    753,
+    523
+   ]
+  },
+  {
+   "id": "AVN-012",
+   "role": "context",
+   "name": "M2 spacers x4 (T-115 / D-272): nylon, OD 4.0 x ID 2.2 x 2.0 mm between the carrier and the FC board (Stage 5: 2 mm standoff); dimensions EST, vendor part and price \"-\"",
+   "status": "MODELLED",
+   "mass_g": 0.08,
+   "subsystem": "avionics",
+   "bbox_px": [
+    667,
+    408,
+    710,
+    451
+   ]
+  },
+  {
+   "id": "AVN-013",
+   "role": "context",
+   "name": "Pad wedges x8 (T-115 / D-272 sub-decision E): printed PETG, four on the FC posts and four under the carrier arm tips, each a trapezoid prism 5.5 mm wide whose face (normal tilted 35.26 deg above horizontal) carries the pad end; mass = drawn volume x 1.27 g/cm3 (EST)",
+   "status": "MODELLED",
+   "mass_g": 0.35,
+   "subsystem": "avionics",
+   "bbox_px": [
+    625,
+    396,
+    753,
+    523
    ]
   },
   {
@@ -1309,9 +1393,9 @@
    "mass_g": 28.0,
    "subsystem": "avionics",
    "bbox_px": [
-    647,
-    405,
-    718,
+    655,
+    408,
+    722,
     452
    ]
   },
@@ -1320,26 +1404,26 @@
    "role": "context",
    "name": "FC mounting screws: 4 x M2 pan screw (stock, length per hole 8-10 mm, T-077 p5)",
    "status": "MODELLED",
-   "mass_g": 1.18,
+   "mass_g": 1.08,
    "subsystem": "avionics",
    "bbox_px": [
-    660,
-    406,
-    705,
+    667,
+    408,
+    710,
     451
    ]
   },
   {
    "id": "HWC-003",
    "role": "context",
-   "name": "FC mounting nuts: 4 x M2 thin nut (DIN 439 1.2 mm) in the boss hex pockets",
+   "name": "FC mounting nuts: 4 x M2 thin nut (DIN 439 1.2 mm) under the carrier central plate (soft mount: the screws never reach the wing bosses, T-135)",
    "status": "MODELLED",
    "mass_g": 0.41,
    "subsystem": "avionics",
    "bbox_px": [
-    659,
-    405,
-    706,
+    667,
+    408,
+    711,
     451
    ]
   },
@@ -1351,10 +1435,10 @@
    "mass_g": 4.6,
    "subsystem": "avionics",
    "bbox_px": [
-    654,
-    490,
-    802,
-    598
+    618,
+    479,
+    759,
+    580
    ]
   },
   {
@@ -1365,10 +1449,10 @@
    "mass_g": 13.5,
    "subsystem": "avionics",
    "bbox_px": [
-    843,
-    402,
-    882,
-    441
+    841,
+    405,
+    878,
+    442
    ]
   },
   {
@@ -1379,10 +1463,10 @@
    "mass_g": 3.0,
    "subsystem": "avionics",
    "bbox_px": [
-    131,
+    166,
     459,
-    155,
-    486
+    189,
+    485
    ]
   },
   {
@@ -1390,13 +1474,13 @@
    "role": "context",
    "name": "Bay cover (D-198, T-022 Q4): 0.6 mm printed PETG hood over the FC (T-092: now at y -75 under the FC annex, x 22.5-72.2, y -99 to -26.5), ESC and the phase-lead runs from the foam ditch to the ESC pads, with a low annex (RX hood) over the receiver enclosing the RX UART lead; bottom-open slots for the GPS lead, the battery tail and the two antennas",
    "status": "MODELLED",
-   "mass_g": 14.61,
+   "mass_g": 14.6,
    "subsystem": "avionics",
    "bbox_px": [
-    644,
-    390,
-    842,
-    534
+    617,
+    393,
+    840,
+    530
    ]
   },
   {
@@ -1407,10 +1491,10 @@
    "mass_g": 5.0,
    "subsystem": "avionics",
    "bbox_px": [
-    136,
-    151,
-    150,
-    423
+    171,
+    167,
+    184,
+    425
    ]
   },
   {
@@ -1421,9 +1505,9 @@
    "mass_g": 0.4,
    "subsystem": "avionics",
    "bbox_px": [
-    143,
-    416,
-    150,
+    178,
+    419,
+    184,
     463
    ]
   },
@@ -1435,9 +1519,9 @@
    "mass_g": 0.4,
    "subsystem": "avionics",
    "bbox_px": [
-    136,
-    416,
-    143,
+    171,
+    419,
+    177,
     463
    ]
   },
@@ -1449,10 +1533,10 @@
    "mass_g": 20.5,
    "subsystem": "mechanisms",
    "bbox_px": [
-    1092,
-    553,
-    1134,
-    598
+    1077,
+    548,
+    1116,
+    590
    ]
   },
   {
@@ -1463,10 +1547,10 @@
    "mass_g": 1.0,
    "subsystem": "mechanisms",
    "bbox_px": [
-    1096,
-    568,
-    1119,
-    581
+    1081,
+    562,
+    1102,
+    574
    ]
   },
   {
@@ -1477,10 +1561,10 @@
    "mass_g": 0.07,
    "subsystem": "mechanisms",
    "bbox_px": [
-    1097,
-    572,
-    1116,
-    577
+    1081,
+    566,
+    1099,
+    571
    ]
   },
   {
@@ -1491,52 +1575,66 @@
    "mass_g": 0.32,
    "subsystem": "mechanisms",
    "bbox_px": [
-    1110,
-    571,
-    1116,
-    577
+    1094,
+    565,
+    1099,
+    571
    ]
   },
   {
    "id": "MEC-004-R",
    "role": "context",
-   "name": "Control horn (R), printed PETG 2 mm flat profile: blade with the 1.1 mm reamed hole over the hinge line + rib through a slot in the elevon, 2.5-55 mm aft of the hinge (D-212 rev 3; mass CALC from the drawn volume)",
+   "name": "Control horn core (R), printed PETG: head and blade 1.0 mm thick (between the two CF cheeks MEC-009) + 2.0 mm rib through a slot in the elevon, 2.5-55 mm aft of the hinge; hole #58 drilled 1.067 mm through core and cheeks (D-271 T-114; was a 2 mm all-PETG profile, hole reamed 1.1 mm, D-212 rev 3; mass CALC from the drawn volume)",
    "status": "MODELLED",
-   "mass_g": 0.95,
+   "mass_g": 0.73,
    "subsystem": "mechanisms",
    "bbox_px": [
-    1098,
-    638,
-    1101,
-    728
+    1082,
+    629,
+    1085,
+    714
+   ]
+  },
+  {
+   "id": "MEC-009-R",
+   "role": "context",
+   "name": "Horn CF cheeks x2 (R, D-271 T-114): two 0.5 mm CF plates (BOM T2 sheet, waterjet or saw cut), one on each face of the horn head and blade down to the skin line, bonded with epoxy (T4); the bearing and shear-out of the clevis pin hole are carried by the CF, the PETG core is ignored; hole #58 drilled 1.067 mm through the stack; mass CALC from the drawn outline x 1.6 g/cm3",
+   "status": "MODELLED",
+   "mass_g": 0.29,
+   "subsystem": "mechanisms",
+   "bbox_px": [
+    1082,
+    629,
+    1085,
+    668
    ]
   },
   {
    "id": "MEC-003-R",
    "role": "context",
-   "name": "Pushrod 1.2 mm with Z-bend and clevis (R)",
+   "name": "Pushrod DuBro 2-56 rod 1.83 mm with Z-bend and spring-steel Kwik-Link clevis (R, D-269; link 1 g per DuBro #109 page, rod 45 mm x 1.83 mm steel 0.94 g, CALC; link dimensions not published: clevis drawn EST)",
    "status": "MODELLED",
-   "mass_g": 0.97,
+   "mass_g": 1.94,
    "subsystem": "mechanisms",
    "bbox_px": [
-    1097,
-    574,
-    1103,
-    644
+    1081,
+    567,
+    1087,
+    635
    ]
   },
   {
    "id": "MEC-005-R",
    "role": "context",
-   "name": "Clevis pin 1.0 x 4.4 mm (R); mass CALC steel, carried inside the 1.0 g rod before D-194",
+   "name": "Clevis pin of the Kwik-Link, drawn 1.0 x 4.4 mm EST (R; D-269: DuBro publishes no pin diameter, caliper on arrival); mass CALC steel",
    "status": "MODELLED",
    "mass_g": 0.03,
    "subsystem": "mechanisms",
    "bbox_px": [
-    1096,
-    641,
-    1103,
-    643
+    1081,
+    632,
+    1087,
+    633
    ]
   },
   {
@@ -1547,10 +1645,10 @@
    "mass_g": 20.5,
    "subsystem": "mechanisms",
    "bbox_px": [
-    466,
-    553,
-    508,
-    598
+    484,
+    548,
+    523,
+    590
    ]
   },
   {
@@ -1561,10 +1659,10 @@
    "mass_g": 1.0,
    "subsystem": "mechanisms",
    "bbox_px": [
-    481,
-    568,
-    504,
-    581
+    498,
+    562,
+    519,
+    574
    ]
   },
   {
@@ -1575,10 +1673,10 @@
    "mass_g": 0.07,
    "subsystem": "mechanisms",
    "bbox_px": [
-    484,
-    572,
-    503,
-    577
+    501,
+    566,
+    519,
+    571
    ]
   },
   {
@@ -1589,52 +1687,66 @@
    "mass_g": 0.32,
    "subsystem": "mechanisms",
    "bbox_px": [
-    484,
-    571,
-    490,
-    577
+    501,
+    565,
+    506,
+    571
    ]
   },
   {
    "id": "MEC-004-L",
    "role": "context",
-   "name": "Control horn (L), printed PETG 2 mm flat profile: blade with the 1.1 mm reamed hole over the hinge line + rib through a slot in the elevon, 2.5-55 mm aft of the hinge (D-212 rev 3; mass CALC from the drawn volume)",
+   "name": "Control horn core (L), printed PETG: head and blade 1.0 mm thick (between the two CF cheeks MEC-009) + 2.0 mm rib through a slot in the elevon, 2.5-55 mm aft of the hinge; hole #58 drilled 1.067 mm through core and cheeks (D-271 T-114; was a 2 mm all-PETG profile, hole reamed 1.1 mm, D-212 rev 3; mass CALC from the drawn volume)",
    "status": "MODELLED",
-   "mass_g": 0.95,
+   "mass_g": 0.73,
    "subsystem": "mechanisms",
    "bbox_px": [
-    499,
-    638,
-    502,
-    728
+    515,
+    629,
+    518,
+    714
+   ]
+  },
+  {
+   "id": "MEC-009-L",
+   "role": "context",
+   "name": "Horn CF cheeks x2 (L, D-271 T-114): two 0.5 mm CF plates (BOM T2 sheet, waterjet or saw cut), one on each face of the horn head and blade down to the skin line, bonded with epoxy (T4); the bearing and shear-out of the clevis pin hole are carried by the CF, the PETG core is ignored; hole #58 drilled 1.067 mm through the stack; mass CALC from the drawn outline x 1.6 g/cm3",
+   "status": "MODELLED",
+   "mass_g": 0.29,
+   "subsystem": "mechanisms",
+   "bbox_px": [
+    515,
+    629,
+    518,
+    668
    ]
   },
   {
    "id": "MEC-003-L",
    "role": "context",
-   "name": "Pushrod 1.2 mm with Z-bend and clevis (L)",
+   "name": "Pushrod DuBro 2-56 rod 1.83 mm with Z-bend and spring-steel Kwik-Link clevis (L, D-269; link 1 g per DuBro #109 page, rod 45 mm x 1.83 mm steel 0.94 g, CALC; link dimensions not published: clevis drawn EST)",
    "status": "MODELLED",
-   "mass_g": 0.97,
+   "mass_g": 1.94,
    "subsystem": "mechanisms",
    "bbox_px": [
-    497,
-    574,
-    503,
-    644
+    513,
+    567,
+    519,
+    635
    ]
   },
   {
    "id": "MEC-005-L",
    "role": "context",
-   "name": "Clevis pin 1.0 x 4.4 mm (L); mass CALC steel, carried inside the 1.0 g rod before D-194",
+   "name": "Clevis pin of the Kwik-Link, drawn 1.0 x 4.4 mm EST (L; D-269: DuBro publishes no pin diameter, caliper on arrival); mass CALC steel",
    "status": "MODELLED",
    "mass_g": 0.03,
    "subsystem": "mechanisms",
    "bbox_px": [
-    497,
-    641,
-    504,
-    643
+    513,
+    632,
+    519,
+    633
    ]
   },
   {
@@ -1645,24 +1757,24 @@
    "mass_g": 4.3,
    "subsystem": "landing",
    "bbox_px": [
-    1378,
-    798,
-    1411,
-    836
+    1348,
+    780,
+    1379,
+    816
    ]
   },
   {
    "id": "GER-002-UR",
    "role": "context",
-   "name": "Foot pad EVA/PE 12x15x30 (UR)",
+   "name": "Foot pad EVA/PE 12x15x33 (UR)",
    "status": "MODELLED",
-   "mass_g": 0.7,
+   "mass_g": 0.77,
    "subsystem": "landing",
    "bbox_px": [
-    1383,
-    836,
-    1406,
-    883
+    1352,
+    816,
+    1374,
+    865
    ]
   },
   {
@@ -1673,10 +1785,10 @@
    "mass_g": 4.3,
    "subsystem": "landing",
    "bbox_px": [
-    189,
-    798,
-    222,
-    836
+    221,
+    780,
+    252,
+    816
    ]
   },
   {
@@ -1687,10 +1799,10 @@
    "mass_g": 4.3,
    "subsystem": "landing",
    "bbox_px": [
-    1378,
-    798,
-    1411,
-    836
+    1348,
+    780,
+    1379,
+    816
    ]
   },
   {
@@ -1701,52 +1813,52 @@
    "mass_g": 4.3,
    "subsystem": "landing",
    "bbox_px": [
-    189,
-    798,
-    222,
-    836
+    221,
+    780,
+    252,
+    816
    ]
   },
   {
    "id": "GER-002-UL",
    "role": "context",
-   "name": "Foot pad EVA/PE 12x15x30 (UL)",
+   "name": "Foot pad EVA/PE 12x15x33 (UL)",
    "status": "MODELLED",
-   "mass_g": 0.7,
+   "mass_g": 0.77,
    "subsystem": "landing",
    "bbox_px": [
-    194,
-    836,
-    217,
-    883
+    226,
+    816,
+    248,
+    865
    ]
   },
   {
    "id": "GER-002-LR",
    "role": "context",
-   "name": "Foot pad EVA/PE 12x15x30 (LR)",
+   "name": "Foot pad EVA/PE 12x15x33 (LR)",
    "status": "MODELLED",
-   "mass_g": 0.7,
+   "mass_g": 0.77,
    "subsystem": "landing",
    "bbox_px": [
-    1383,
-    836,
-    1406,
-    883
+    1352,
+    816,
+    1374,
+    865
    ]
   },
   {
    "id": "GER-002-LL",
    "role": "context",
-   "name": "Foot pad EVA/PE 12x15x30 (LL)",
+   "name": "Foot pad EVA/PE 12x15x33 (LL)",
    "status": "MODELLED",
-   "mass_g": 0.7,
+   "mass_g": 0.77,
    "subsystem": "landing",
    "bbox_px": [
-    194,
-    836,
-    217,
-    883
+    226,
+    816,
+    248,
+    865
    ]
   },
   {
@@ -1757,10 +1869,10 @@
    "mass_g": 1.43,
    "subsystem": "harness",
    "bbox_px": [
-    822,
-    258,
-    837,
-    390
+    821,
+    268,
+    835,
+    393
    ]
   },
   {
@@ -1771,10 +1883,10 @@
    "mass_g": 1.43,
    "subsystem": "harness",
    "bbox_px": [
-    763,
-    258,
-    778,
-    390
+    765,
+    268,
+    779,
+    393
    ]
   },
   {
@@ -1785,10 +1897,10 @@
    "mass_g": 0.98,
    "subsystem": "harness",
    "bbox_px": [
-    806,
-    217,
-    832,
-    270
+    805,
+    230,
+    830,
+    280
    ]
   },
   {
@@ -1799,10 +1911,10 @@
    "mass_g": 0.72,
    "subsystem": "harness",
    "bbox_px": [
-    768,
-    238,
-    794,
-    270
+    770,
+    249,
+    795,
+    280
    ]
   },
   {
@@ -1813,10 +1925,10 @@
    "mass_g": 0.9,
    "subsystem": "harness",
    "bbox_px": [
-    806,
-    238,
-    838,
-    270
+    805,
+    249,
+    836,
+    280
    ]
   },
   {
@@ -1827,10 +1939,10 @@
    "mass_g": 1.22,
    "subsystem": "harness",
    "bbox_px": [
-    762,
-    217,
-    794,
-    270
+    764,
+    230,
+    795,
+    280
    ]
   },
   {
@@ -1841,10 +1953,10 @@
    "mass_g": 4.5,
    "subsystem": "harness",
    "bbox_px": [
-    883,
-    478,
-    916,
-    504
+    879,
+    477,
+    910,
+    502
    ]
   },
   {
@@ -1855,10 +1967,10 @@
    "mass_g": null,
    "subsystem": "harness",
    "bbox_px": [
-    897,
-    477,
-    902,
-    479
+    892,
+    476,
+    896,
+    478
    ]
   },
   {
@@ -1869,10 +1981,10 @@
    "mass_g": null,
    "subsystem": "harness",
    "bbox_px": [
-    714,
-    435,
-    905,
-    529
+    718,
+    436,
+    900,
+    525
    ]
   },
   {
@@ -1883,10 +1995,24 @@
    "mass_g": null,
    "subsystem": "harness",
    "bbox_px": [
-    714,
-    419,
-    824,
-    498
+    718,
+    421,
+    823,
+    496
+   ]
+  },
+  {
+   "id": "E-HRN-13",
+   "role": "context",
+   "name": "",
+   "status": null,
+   "mass_g": null,
+   "subsystem": "harness",
+   "bbox_px": [
+    879,
+    318,
+    904,
+    455
    ]
   },
   {
@@ -1897,10 +2023,10 @@
    "mass_g": null,
    "subsystem": "harness",
    "bbox_px": [
-    827,
-    333,
-    888,
-    335
+    825,
+    327,
+    883,
+    329
    ]
   },
   {
@@ -1911,9 +2037,9 @@
    "mass_g": null,
    "subsystem": "harness",
    "bbox_px": [
-    810,
-    194,
-    1181,
+    809,
+    208,
+    1161,
     466
    ]
   },
@@ -1925,9 +2051,9 @@
    "mass_g": null,
    "subsystem": "harness",
    "bbox_px": [
-    415,
-    214,
-    790,
+    435,
+    227,
+    791,
     466
    ]
   },
@@ -1940,9 +2066,9 @@
    "subsystem": "harness",
    "bbox_px": [
     810,
-    215,
-    1186,
-    485
+    228,
+    1166,
+    483
    ]
   },
   {
@@ -1953,10 +2079,10 @@
    "mass_g": null,
    "subsystem": "harness",
    "bbox_px": [
-    419,
-    194,
-    790,
-    485
+    439,
+    208,
+    791,
+    484
    ]
   },
   {
@@ -1967,10 +2093,10 @@
    "mass_g": null,
    "subsystem": "harness",
    "bbox_px": [
-    681,
-    444,
+    687,
+    445,
     803,
-    511
+    508
    ]
   },
   {
@@ -1981,10 +2107,10 @@
    "mass_g": null,
    "subsystem": "harness",
    "bbox_px": [
-    688,
+    694,
     448,
-    1114,
-    561
+    1097,
+    556
    ]
   },
   {
@@ -1995,10 +2121,10 @@
    "mass_g": null,
    "subsystem": "harness",
    "bbox_px": [
-    486,
+    503,
     448,
-    676,
-    561
+    686,
+    556
    ]
   },
   {
@@ -2009,10 +2135,10 @@
    "mass_g": null,
    "subsystem": "harness",
    "bbox_px": [
-    681,
-    437,
-    764,
-    495
+    671,
+    438,
+    690,
+    480
    ]
   },
   {
@@ -2023,10 +2149,10 @@
    "mass_g": null,
    "subsystem": "harness",
    "bbox_px": [
-    672,
-    406,
-    846,
-    424
+    679,
+    409,
+    844,
+    425
    ]
   },
   {
@@ -2037,10 +2163,10 @@
    "mass_g": null,
    "subsystem": "harness",
    "bbox_px": [
-    141,
-    407,
-    764,
-    528
+    176,
+    410,
+    766,
+    524
    ]
   }
  ],

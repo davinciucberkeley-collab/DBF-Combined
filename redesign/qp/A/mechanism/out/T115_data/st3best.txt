@@ -1,0 +1,1 @@
+C6 arms 9x7 + pack -10 mm + isolator 30 Hz zeta 0.3 at s+0.075

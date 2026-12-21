@@ -1,0 +1,1 @@
+F12D diagnostic (z frequency swept, x y rot as fin12): arms 10x8, pack -8 mm, anisotropic Sorbothane-30 shear mount at real pads, cups / doublers

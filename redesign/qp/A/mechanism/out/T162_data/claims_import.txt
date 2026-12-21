@@ -1,0 +1,6 @@
+{
+  "claims_yaml": "designs/concept-a-reborn/claims.yaml",
+  "nodes": 519,
+  "parameters": 209,
+  "claims": 115
+}

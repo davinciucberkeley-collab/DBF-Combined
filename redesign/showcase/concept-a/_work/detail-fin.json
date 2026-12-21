@@ -8,7 +8,7 @@
  "engine": "CYCLES",
  "device": "GPU",
  "samples": 64,
- "render_s": 17.17,
+ "render_s": 18.85,
  "explode": 0.0,
  "camera": {
   "preset": "closeup",
@@ -38,12 +38,12 @@
  },
  "caption": {
   "title": "Right fin",
-  "sub": "CF tube through the root block, rib tube clipped to the spar by a saddle, XPS fairing, shoes and pads at the tips"
+  "sub": "CF tube through the machined root fitting, rib tube to the CF fin node on the spar, XPS fairing, shoes and pads at the tips"
  },
  "subject_px": [
-  498,
-  59,
-  2157,
+  494,
+  58,
+  2180,
   1000
  ],
  "callouts": [
@@ -52,7 +52,7 @@
    "x": 575.3,
    "y": 365.2,
    "title": "FIN-001-R",
-   "text": "Fin tube 16 x 14 x 0.36 m",
+   "text": "Fin tube 16 x 14 x 0.387 m",
    "detail": null,
    "role": "context",
    "occluded": false,
@@ -64,17 +64,17 @@
   },
   {
    "item": "FIN-002-R",
-   "x": 650.7,
-   "y": 546.8,
+   "x": 690.9,
+   "y": 560.6,
    "title": "FIN-002-R",
-   "text": "Rib tube 14 x 12",
+   "text": "Rib tube 25 x 23",
    "detail": null,
    "role": "context",
    "occluded": false,
    "world_m": [
-    0.2259,
-    0.3934,
-    0.0069
+    0.1991,
+    0.3928,
+    0.0077
    ]
   },
   {
@@ -82,7 +82,7 @@
    "x": 566.0,
    "y": 501.9,
    "title": "FIN-003-R",
-   "text": "Root block",
+   "text": "Root fitting (machined 6061)",
    "detail": null,
    "role": "context",
    "occluded": false,
@@ -109,17 +109,17 @@
   },
   {
    "item": "FIN-005-R",
-   "x": 948.9,
-   "y": 691.5,
+   "x": 849.4,
+   "y": 663.7,
    "title": "FIN-005-R",
-   "text": "Rib saddle on spar",
+   "text": "Fin node bulkheads (CF sheet)",
    "detail": null,
    "role": "context",
    "occluded": false,
    "world_m": [
-    0.0364,
+    0.0939,
     0.3965,
-    -0.0007
+    -0.0064
    ]
   },
   {
@@ -144,27 +144,27 @@
    "role": "ghost",
    "name": "Wing core, XPS 25 kg/m3 + tape skin + glue + hinge tape (lumped)",
    "status": "MODELLED",
-   "mass_g": 100.1,
+   "mass_g": 105.7,
    "subsystem": "wing",
    "bbox_px": [
-    603,
-    273,
-    2157,
-    770
+    553,
+    266,
+    2180,
+    787
    ]
   },
   {
    "id": "WNG-002",
    "role": "context",
-   "name": "Spar, CF tube 12x10 x 0.90 m",
+   "name": "Spar, CF tube 12x10 x 0.95 m (D-278: full span B, tip to tip, flush with the core tips)",
    "status": "MODELLED",
-   "mass_g": 49.8,
+   "mass_g": 52.5,
    "subsystem": "wing",
    "bbox_px": [
-    790,
-    304,
-    2064,
-    721
+    738,
+    297,
+    2087,
+    738
    ]
   },
   {
@@ -198,7 +198,7 @@
   {
    "id": "FIN-002-R",
    "role": "context",
-   "name": "Fin rib tube 14x12 (R)",
+   "name": "Fin rib tube 25x23 (R)",
    "status": "MODELLED",
    "mass_g": 26.0,
    "subsystem": "fins",
@@ -310,13 +310,13 @@
   {
    "id": "GER-002-UR",
    "role": "context",
-   "name": "Foot pad EVA/PE 12x15x30 (UR)",
+   "name": "Foot pad EVA/PE 12x15x33 (UR)",
    "status": "MODELLED",
-   "mass_g": 0.7,
+   "mass_g": 0.77,
    "subsystem": "landing",
    "bbox_px": [
-    498,
-    59,
+    494,
+    58,
     568,
     101
    ]
@@ -338,13 +338,13 @@
   {
    "id": "GER-002-LR",
    "role": "context",
-   "name": "Foot pad EVA/PE 12x15x30 (LR)",
+   "name": "Foot pad EVA/PE 12x15x33 (LR)",
    "status": "MODELLED",
-   "mass_g": 0.7,
+   "mass_g": 0.77,
    "subsystem": "landing",
    "bbox_px": [
-    522,
-    863,
+    519,
+    861,
     587,
     916
    ]
@@ -361,6 +361,9 @@
   "AVN-009-S",
   "AVN-009-T",
   "AVN-010",
+  "AVN-011",
+  "AVN-012",
+  "AVN-013",
   "CGE-001",
   "CGE-002-A",
   "CGE-002-B",
@@ -396,6 +399,7 @@
   "E-HRN-10",
   "E-HRN-11",
   "E-HRN-12",
+  "E-HRN-13",
   "E-HRN-14",
   "E-HRN-15",
   "FIN-001-L",
@@ -435,6 +439,8 @@
   "MEC-005-R",
   "MEC-008-L",
   "MEC-008-R",
+  "MEC-009-L",
+  "MEC-009-R",
   "PRP-001-LL",
   "PRP-001-LR",
   "PRP-001-UL",
@@ -480,7 +486,10 @@
   "WNG-013-L",
   "WNG-013-R",
   "WNG-014-L",
-  "WNG-014-R"
+  "WNG-014-R",
+  "WNG-015-L",
+  "WNG-015-R",
+  "WNG-016"
  ],
  "clipped": [],
  "legend": [

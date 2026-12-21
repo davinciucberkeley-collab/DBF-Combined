@@ -8,6 +8,7 @@ cad/parts_links_a.py MAP + BOM-A.csv; the instructions, checks and EST times fro
 (render_build_a.py) reads the same a_build_steps.py, so guide and film follow one script.
 """
 import csv
+import json
 import os
 import re
 import sys
@@ -21,10 +22,39 @@ import a_assembly_plan as plan      # noqa: E402
 import a_build_steps as bs          # noqa: E402
 import a_model as m                 # noqa: E402
 import parts_links_a as pl          # noqa: E402
+import secure_a                     # noqa: E402  (F11: how each step's parts are secured, from the CAD interface edges)
 
 STAGES = pl.STAGES
 PLAN = {s[0]: s for s in plan.STEPS}
 BOM = {r['id']: r for r in csv.DictReader(open(os.path.join(HERE, 'BOM-A.csv'), encoding='utf-8'))}
+
+# ---- T-123b (audit C2): tube sizes, BOM ids, quantities and masses come from the CAD constants and BOM-A.csv
+import math                         # noqa: E402
+from amodel.common import tube_g    # noqa: E402
+
+
+def _sz(od, id_):
+    return '%dx%d' % (round(od * 1e3), round(id_ * 1e3))
+
+
+def _stock(sz):
+    for i_, r_ in BOM.items():
+        if ('tube %s mm' % sz) in r_['item'] and int(r_['qty']) > 0:
+            return i_
+    raise SystemExit('no BOM tube row with qty > 0 for ' + sz)
+
+
+ARM_SZ, DBL_SZ = _sz(m.ARM_OD, m.ARM_ID), _sz(2 * m.DBL_RO, m.ARM_OD)     # doubler stock ID = arm OD nominal (wing.py DBL_RI note)
+STR_SZ, RIB_SZ, SPAR_SZ = _sz(m.STRUT_OD, m.STRUT_ID), _sz(m.RIB_OD, m.RIB_ID), _sz(m.SPAR_OD, m.SPAR_ID)
+FIN_SZ = _sz(m.FIN_OD, m.FIN_ID)
+ARM_B, DBL_B, STR_B, RIB_B, SPAR_B, FIN_B = (_stock(x_) for x_ in (ARM_SZ, DBL_SZ, STR_SZ, RIB_SZ, SPAR_SZ, FIN_SZ))
+ARM_G = tube_g(2 * m.R_M, m.ARM_OD, m.ARM_ID)                              # same density (1600 kg/m3) as the CAD part mass
+STR_L = math.hypot(m.STRUT_E[0] - m.STRUT_S[0], m.STRUT_E[1] - m.STRUT_S[1]) * 1e3
+QTY = {k_: int(v_['qty']) for k_, v_ in BOM.items()}
+PACK_MOVE = -m.T115_PACK_DX * 1e3                                          # pack moved forward by D-272 (CHANGE-LOG D-272)
+CONS = ('CF tubes %s (%s x %d), %s (%s x %d: spar and doublers), %s (%s x %d: arms), %s (%s x %d: fin ribs), %s (%s x %d: struts)'
+        % (FIN_B, FIN_SZ, QTY[FIN_B], SPAR_B, SPAR_SZ, QTY[SPAR_B], ARM_B, ARM_SZ, QTY[ARM_B], RIB_B, RIB_SZ, QTY[RIB_B], STR_B, STR_SZ, QTY[STR_B]))
+assert DBL_B == SPAR_B                                                     # doublers are cut from the second spar-size tube
 GITHUB = 'https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/'
 FILM = 'assets/animation/build/a-stage-%02d.mp4'
 PRINT_G_PER_H = (14.0, 24.0)
@@ -46,7 +76,7 @@ def clean_name(n):
 
 
 def bom_for(pid):
-    mp = next((x for x in pl.MAP if pid.startswith(x[0])), None)
+    mp = max((x for x in pl.MAP if pid.startswith(x[0])), key=lambda x: len(x[0]), default=None)   # longest prefix: CGE-002-A (R16) beats the stale CGE-002 (R08)
     if not mp:
         return '-'
     return ', '.join('%s %s' % (b, BOM[b]['ship_group']) for b in mp[2] if b in BOM)
@@ -79,8 +109,10 @@ def main():
     order = [sid for _, ids in STAGES for sid in ids]
     assert sorted(order) == sorted(s[0] for s in plan.STEPS), 'stage list and plan differ'
     steps = {s['id']: s for s in bs.S}
+    global SECURE
+    SECURE = secure_a.compute()
     tot_min = sum(steps[i]['min'] for i in order)
-    placed_total = sum(m.PARTS[p]['mass_g'] for s in plan.STEPS for p in s[2])
+    placed_total = sum(m.PARTS[p]['mass_g'] for p in {p for s in plan.STEPS for p in s[2]})          # a part listed in a bench step and again in its dock step (B0 / B1, A2b-A5 / A2) counts once
     all_total = sum(p['mass_g'] for p in m.PARTS.values())
 
     A('# Concept A build guide (scaled quad tailsitter)')
@@ -121,7 +153,7 @@ def main():
     A('')
     A('**Tools to have on the bench** (BOM G02 lists 0.1 g scale, caliper, IR thermometer, load cell; the rest is `EST`, not in BOM-A): 0.1 g scale (G02), caliper (G02), 1 m steel rule, tube cutter or fine saw, sandpaper, hex keys 1.5 / 2 mm, small screwdrivers, pliers, Z-bend pliers, tweezers, servo tester, multimeter (Jacobs EL), heat gun (Jacobs EL), mixing cups, gloves, IPA, masking and packing tape, 48 mm tape.')
     A('')
-    A('**Consumables from BOM-A:** foam, tape, glue R01; CF tubes R02 (16x14), R08 (12x10 x 3), R09 (14x12), R10 (8x6); PETG R03; epoxy (local) and fasteners, hinge tape R05; thin and gap-filling CA R07; threadlocker W06; heat-shrink W05; 18 AWG ETFE wire W07; XT90 pigtails W10; 12 AWG wire W11; silicone sheet W09; lead sheet R11; silicone fluid R12; silicone cord and O-rings R13.')
+    A('**Consumables from BOM-A:** foam, tape, glue R01; ' + CONS + '; PETG R03; epoxy (local) and fasteners, hinge tape R05; thin and gap-filling CA R07; threadlocker W06; heat-shrink W05; 18 AWG ETFE wire W07; XT90 pigtails W10; 12 AWG wire W11; silicone sheet W09; lead sheet R11; silicone fluid R12; silicone cord and O-rings R13.')
     A('')
     A('**Safety, for the whole build:**')
     A('')
@@ -136,23 +168,18 @@ def main():
     A('')
     A('| Part | Tube | Length (mm) | Qty | Step | CAD mass (g) | Source |')
     A('|---|---|---|---|---|---|---|')
-    A('| Spar `WNG-002` | 12x10 CF (R08, tube 1) | 900 | 1 | A2 | %.1f | `common.py` `B` |' % m.PARTS['WNG-002']['mass_g'])
-    A('| Arm tubes `CGE-002-A/B` | 12x10 CF (R08, tubes 2 and 3) | %.1f | 2 | B0a | %.1f each | `wing.py` `2 x R_M` (D-202) |' % (2 * m.R_M * 1e3, m.PARTS['CGE-002-A']['mass_g']))
+    A('| Spar `WNG-002` | %s CF (%s, tube 1) | 900 | 1 | A2 | %.1f | `common.py` `B` |' % (SPAR_SZ, SPAR_B, m.PARTS['WNG-002']['mass_g']))
+    A('| Arm tubes `CGE-002-A/B` | %s CF (%s, tubes 1 and 2) | %.1f | 2 | B0a | %.1f each | `wing.py` `2 x R_M` (D-202) |' % (ARM_SZ, ARM_B, 2 * m.R_M * 1e3, m.PARTS['CGE-002-A']['mass_g']))
     A('| Bridge `CGE-004` | 16x14 CF (R02, offcut after the two fin tubes; D-206) | %.0f | 1 | B0a | %.1f | `wing.py` `BR_X1 - BR_X0` |' % ((m.BR_X1 - m.BR_X0) * 1e3, m.PARTS['CGE-004']['mass_g']))
-    A('| Doublers `CGE-009-*` | 14x12 CF (R09) | %.0f | 4 | B0a | %.1f each | `wing.py` `DBL_S0`, `DBL_S1` (D-202) |' % ((m.DBL_S1 - m.DBL_S0) * 1e3, m.PARTS['CGE-009-UR']['mass_g']))
-    A('| Pins `CGE-010-*` | 3 mm CF rod (R14, price not found) | 15-16 / 29 | 4 + 1 | B0a | %.2f-%.2f | `wing.py` `PIN_L`, `PINC_X0` (D-202) |' % (m.PARTS['CGE-010-LR']['mass_g'], m.PARTS['CGE-010-C']['mass_g']))
-    A('| V struts `CGE-005-*` | 6x4.5 CF (R10) | 286.2 | 2 | B0 | %.1f each (CAD part value, EST) | `wing.py` `STRUT_S`, `STRUT_E` |' % m.PARTS['CGE-005-R']['mass_g'])
-    A('| Fin ribs `FIN-002-*` | 14x12 CF (R09) | 215.5 | 2 | C1 | %.1f each (from the drawn 215.5 mm, D-200) | `wing.py` `RIB_X1 - RIB_X0` |' % m.PARTS['FIN-002-R']['mass_g'])
-    A('| Fin tubes `FIN-001-*` | 16x14 CF (R02) | %.1f | 2 | C6 | %.1f each | `common.py` `2 x FIN_H` (T-084) |' % (2 * m.FIN_H * 1e3, m.PARTS['FIN-001-R']['mass_g']))
+    A('| Doublers `CGE-009-*` | %s CF (%s, second tube) | %.0f | 4 | B0a | %.1f each | `wing.py` `DBL_S0`, `DBL_S1` (D-202) |' % (DBL_SZ, DBL_B, (m.DBL_S1 - m.DBL_S0) * 1e3, m.PARTS['CGE-009-UR']['mass_g']))
+    A('| Pins `CGE-010-*` | 3 mm CF rod (R14, price not found) | 12.5-13.0 / 37.5 | 4 + 1 | B0a | %.2f-%.2f | `wing.py` `PIN_L`, `PINC_X0` (D-202) |' % (m.PARTS['CGE-010-LR']['mass_g'], m.PARTS['CGE-010-C']['mass_g']))
+    A('| V struts `CGE-005-*` | %s CF (%s) | %.1f | 2 | B0 | %.1f each (CAD part value, EST) | `wing.py` `STRUT_S`, `STRUT_E` |' % (STR_SZ, STR_B, STR_L, m.PARTS['CGE-005-R']['mass_g']))
+    A('| Fin ribs `FIN-002-*` | %s CF (%s) | 215.5 | 2 | C1 | %.1f each (from the drawn 215.5 mm, D-200) | `wing.py` `RIB_X1 - RIB_X0` |' % (RIB_SZ, RIB_B, m.PARTS['FIN-002-R']['mass_g']))
+    A('| Fin tubes `FIN-001-*` | %s CF (%s) | %.1f | 2 | C6 | %.1f each | `common.py` `2 x FIN_H` (T-084) |' % (FIN_SZ, FIN_B, 2 * m.FIN_H * 1e3, m.PARTS['FIN-001-R']['mass_g']))
     A('')
     A('Cut square: tape round the cut line, cut through the tape, sand the end flat. Wear a mask or cut wet.')
     A('')
-    A('### Print list (PETG, 0.2 mm layer, 0.4 mm nozzle EST)')
-    A('')
-    A('File names follow `<part id>.stl`. The STL files are exported from the CAD (`a_model.py`) into `redesign/qp/A/drawings/out/stl/` (38 files, each checked to be one piece; print list with piece counts in `redesign/qp/A/drawings/out/DRAWINGS-A.md`). Orientation and settings below are `EST` unless a repo file says so; print times are `EST` at %.0f-%.0f g/h (K09-L `team/G3/PRINT-LIST.md`, rows 8, 13, 18) and are machine time, not hands-on time.' % PRINT_G_PER_H)
-    A('')
-    A('| Part | Qty | Step | Mass each (g) | Print time (EST) | Note |')
-    A('|---|---|---|---|---|---|')
+    # X7: the print list is built first, so the intro counts and every row come from the same generated list
     pr = {}
     for sid in order:
         for pid in PLAN[sid][2]:
@@ -162,24 +189,59 @@ def main():
                 pr.setdefault(kk, []).append((pid, sid))
     notes = {
         'CGE-001': 'walls: 2.0 mm over the outer 12 mm of each arm socket (D-196), 1.2 mm bridge sleeve, 0.8 mm webs; orientation `-`',
-        'CGE-003': 'plate flat on the bed, shaft axis up (ARMS.md: layer plane = plate plane, EST); 4.8 mm lead hole, screw-head pockets (D-197)',
+        'CGE-003': '100 % infill (SOLID, 4 perimeters, 0.2 mm layers; T-135: only the solid cup is analysed), sleeve (arm axis) vertical, motor plate standing as a wall (D-272, T115_cup_fea.md: interlayer 0.63 vs 1.06 plate-flat in the S2 strike); 4.8 mm lead hole, screw-head pockets (D-197)',
         'WNG-008': 'single 0.6 mm wall, vase mode (CAD note, EST)', 'AVN-008': '0.6 mm shell (EST)', 'HRN-003': '0.6 mm walls (EST)', 'HRN-004': '0.6 mm walls (EST)',
         'WNG-003': 'tube 9.8 mm outside, 4 mm bore, 20 mm long', 'WNG-004': 'as WNG-003', 'WNG-005': 'as WNG-003',
         'WNG-009': 'plus about 0.6 g silicone fluid each (R12)', 'WNG-010': 'rotor: slide fit in the 0.30 mm gap: test print',
-        'AVN-010': '4 hex pockets 4.2 mm across for M2 thin nuts in the FC bosses; bosses 6 x 6 mm to the pad plane', 'CGE-008': '1.5 mm floor with ribs (EST)', 'GER-001': 'plate faces aft'}
+        'AVN-010': 'FC posts plain (no holes, no nut pockets: the FC nuts sit under the carrier plate, E3a, T-135); bosses 6 x 6 mm to the pad plane', 'CGE-008': '1.5 mm floor with ribs (EST)', 'GER-001': 'plate faces aft'}
+    LINKS = json.load(open(os.path.join(HERE, 'drawings', 'out', 'links.json'), encoding='utf-8'))
+    STL_DIR = os.path.join(HERE, 'drawings', 'out', 'stl')
+
+    def stl_cell(pid):
+        url = LINKS.get(pid, {}).get('stl_url')
+        if not url:
+            raise RuntimeError('print list: links.json has no stl_url for printed part %s' % pid)
+        name = url.rsplit('/', 1)[1]
+        if not os.path.isfile(os.path.join(STL_DIR, name)):
+            raise RuntimeError('print list: linked STL is missing: %s' % name)
+        return name, url
+
+    rows_pl = []
     tp = 0.0
     tm_lo = tm_hi = 0.0
+    used_names = set()
+    n_pieces = 0
     for k, lst in sorted(pr.items()):
         g = m.PARTS[lst[0][0]]['mass_g']
-        n = len(lst)
+        pids = sorted({p for p, _ in lst})
+        n = len(pids)
         t_lo, t_hi = g / PRINT_G_PER_H[1] * 60, g / PRINT_G_PER_H[0] * 60
         tm_lo += n * t_lo
         tm_hi += n * t_hi
         tp += n * g
-        A('| `%s` %s | %d | %s | %.1f | %s | %s |' % (k, NAME_OVR.get(k) or clean_name(m.PARTS[lst[0][0]]['name'])[:42], n, ', '.join(sorted({s for _, s in lst})), g,
-                                                     '%d-%d min' % (max(3, round(t_lo)), max(5, round(t_hi))), notes.get(k, '')))
+        n_pieces += n
+        cells = []
+        for p in pids:
+            name, url = stl_cell(p)
+            used_names.add(name)
+            cells.append('[%s](%s) ([view](%s))' % (name, url.replace('/blob/', '/raw/', 1), url))
+        rows_pl.append('| `%s` %s | %d | %s | %.1f | %s | %s | %s |' % (
+            k, NAME_OVR.get(k) or clean_name(m.PARTS[lst[0][0]]['name'])[:42], n, ', '.join(sorted({s for _, s in lst})), g,
+            '%d-%d min' % (max(3, round(t_lo)), max(5, round(t_hi))), '; '.join(cells), notes.get(k, '')))
+    if len(used_names) != n_pieces:
+        raise RuntimeError('print list: two printed parts share one STL file')
+    unlisted = sorted(f for f in os.listdir(STL_DIR) if f.lower().endswith('.stl') and f not in used_names)
+
+    A('### Print list (PETG, 0.2 mm layer, 0.4 mm nozzle EST)')
     A('')
-    A('Printed mass %.0f g in %d parts; machine time EST %.1f-%.1f h in total (a bed holds many small parts: print them in batches). The 1 kg PETG spool of BOM R03 holds about seven times this mass: there is room for reprints. (The elevon balance tabs, 0.5 g each pair, are CF-reinforced PETG strips cut by hand, not printed.)' % (tp, sum(len(v) for v in pr.values()), tm_lo / 60, tm_hi / 60))
+    A('File names follow `<part id>.stl`. The STL files are exported from the CAD (`a_model.py`) into `redesign/qp/A/drawings/out/stl/`: this list links %d files, one per printed piece, for %d part rows (the File column: download link, then the GitHub 3-D viewer). Files in that folder not in this list: %s. Piece counts per sheet are in `redesign/qp/A/drawings/out/DRAWINGS-A.md`. Orientation and settings below are `EST` unless a repo file says so; print times are `EST` at %.0f-%.0f g/h (K09-L `team/G3/PRINT-LIST.md`, rows 8, 13, 18) and are machine time, not hands-on time.' % (
+        n_pieces, len(pr), ', '.join('`%s`' % f for f in unlisted) or 'none', PRINT_G_PER_H[0], PRINT_G_PER_H[1]))
+    A('')
+    A('| Part | Qty | Step | Mass each (g) | Print time (EST) | STL file | Note |')
+    A('|---|---|---|---|---|---|---|')
+    out.extend(rows_pl)
+    A('')
+    A('Printed mass %.0f g in %d parts; machine time EST %.1f-%.1f h in total (a bed holds many small parts: print them in batches). The 1 kg PETG spool of BOM R03 holds about seven times this mass: there is room for reprints. (The elevon balance tabs, 0.5 g each pair, are CF-reinforced PETG strips cut by hand, not printed.)' % (tp, n_pieces, tm_lo / 60, tm_hi / 60))
     A('')
 
     # ------------------------------------------------------------------ 3 cure plan
@@ -201,6 +263,7 @@ def main():
 
     # ------------------------------------------------------------------ stages
     run = 0.0
+    seen = set()          # parts already counted: a part built on the bench and docked in a later step is listed twice but counted once
     n_done = 0
     stage_rows = []
     for si, (stitle, ids) in enumerate(STAGES):
@@ -230,8 +293,12 @@ def main():
                 A('|---|---|---|---|---|')
                 out.extend(rows)
                 A('')
-                run += msum
-                A('Mass placed by this step %.1f g; running total of placed parts %.1f g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).' % (msum, run))
+                new = [p for p in pl_[2] if p not in seen]
+                seen.update(pl_[2])
+                mnew = sum(m.PARTS[p]['mass_g'] for p in new)
+                run += mnew
+                again = '' if len(new) == len(pl_[2]) else ' %.1f g of it is new: the other parts were already counted in an earlier bench step;' % mnew
+                A('Mass placed by this step %.1f g;%s running total of placed parts %.1f g (CAD; the harness lump HRN-001 and the hardware lump HRD-001 are not placed parts).' % (msum, again, run))
                 A('')
             else:
                 A('**Parts:** none placed (marker step: it lays wires or threads leads). Wires used: see the checks below and `review/QP-5/HARNESS-ENCLOSED.md`.')
@@ -258,6 +325,9 @@ def main():
                 if pl_[4]:
                     A('- Motion (CAD, checked by `a_assembly.py`): along %s for %g mm.' % (tuple(int(v) for v in pl_[3]), pl_[4]))
                 A('')
+            if SECURE.get(sid):
+                A('**Secured by** (CAD interface edges, `cad/secure_a.py`): ' + secure_a.banner(SECURE[sid], st.get('cure', '')) + '.')
+                A('')
             if st['checks']:
                 A('**Checkpoint (do not go on until it passes):**')
                 A('')
@@ -273,8 +343,8 @@ def main():
     # ------------------------------------------------------------------ final
     A('## 14. After the last step')
     A('')
-    A('1. **Weigh-in.** Weigh the aircraft with the pack. The gate is **1.47 kg** (`MASS-GATE.md` s8, D-190); the CAD basic mass is %.1f g (placed parts %.1f g plus the harness lump 18.4 g and the hardware lump 26.1 g) and the prediction including growth is 1.920 kg EST (`params-A.json`, D-267), so the gate is already missed on paper: the aircraft flies on the physics checks (AM-011, D-219), re-run at the as-weighed mass before the first flight (`MASS-GATE.md` s6).' % (all_total, placed_total))
-    A('2. **CG.** Balance the aircraft on a knife edge in the cruise attitude: the band is **19-31.35 mm aft of the wing leading edge**, hard aft limit 31.75 mm, lateral within 5 mm (`params-A.json`, A-P4, D-265). **Flying position (D-267, T-109): the pack at the aft end of the tray, 29 mm aft of nominal**, which moves the CG about 4.1 mm aft (270 g pack in a 1.918 kg aircraft; predicted CG 26.87 mm, EST): this cuts the elevon cruise trim. The tray allows 6 mm forward to 29 mm aft (`common.py` `TRIM`); if the measured CG at the aft end is outside the band, record it and stop (no ballast first). Then load `A.param` (cruise 18 m/s, roll-rate cap 45 deg/s; flight settings in `TEST-PLAN-O4B.md`).')
+    A('1. **Weigh-in.** Weigh the aircraft with the pack. Mass is not a gate (AM-103, D-273; the 1.47 kg gate of D-190 is retired): the aircraft must weigh **at most 2.163 kg** with the spin-cap script running (**1.971 kg** if it is not, CL-A-WINDOW-MASS-STATIC, which is below the predicted mass, so do not fly until the script is confirmed loaded, TEST-PLAN-O4B TP-2 step 7a), the largest mass that keeps the +-5 %% transition window (CL-A-WINDOW-MASS, EST); the CAD basic mass is %.1f g (placed parts %.1f g plus the harness lump %.1f g and the hardware lump %.1f g) and the prediction including growth is 1.979 kg EST (CL-A-MASS-PRED, D-286, 1.9788 kg; was 1.949 kg at D-275). Above the limit that applies, stop: re-run the physics checks at the as-weighed mass before any flight (`MASS-GATE.md` s6).' % (all_total, placed_total, m.PARTS['HRN-001']['mass_g'], m.PARTS['HRD-001']['mass_g']))
+    A('2. **CG.** Balance the aircraft on a knife edge in the cruise attitude: the band is **19-30.35 mm aft of the wing leading edge**, hard aft limit 30.75 mm, lateral within 5 mm (`params-A.json`, A-P4, D-280). **Flying position (D-267, T-109; D-272): the pack at the aft end of the tray, 29 mm aft of nominal**, which moves the CG about 4.6 mm aft (270 g pack in a 1.979 kg aircraft; predicted flying CG 27.53 mm, CL-A-CG-TRIM-AFT, D-280 on the 0.95 m wing; was 26.87 mm at D-275, 27.76 mm at D-272, EST): this cuts the elevon cruise trim. The tray allows 0 mm forward (D-272 moved the nominal pack 8 mm forward, CHANGE-LOG D-272; `TRIM_FWD`) to 29 mm aft (`common.py` `TRIM`); **with the pack at the aft stop the CG must be at or aft of about 26 mm** (EST forward flying limit, A-P4, audit 2026-12-04 M1: forward of it the elevon pitch use passes 0.60 (at the forward stop, CG 22.96 mm, D286_sims: 0.64 in the transition case and 0.82 in the roll gust case, with the elevon 0.2 s at its 20 deg stop); the landing stroke no longer fails there, 20.96 against 22 mm; the 26 mm figure was derived at D-272 and is not re-derived); if the measured CG at the aft end is forward of 26 mm or outside the band, record it and stop (fin-tube ballast per the D-267 plan, after a re-check). Then load `A.param` (cruise 18 m/s, roll-rate cap 45 deg/s; flight settings in `TEST-PLAN-O4B.md`).')
     A('3. **Controls.** Each elevon +-20 deg (servo limit), stops at +-21 deg; both surfaces move the right way for the stick (EST: check with the TX, props off).')
     A('4. **Power-up, props OFF.** First power-up with the props removed. Check each motor direction: UR and LL clockwise, UL and LR counter-clockwise, seen from the thrust side (BOM P02, MR and MRP); if one is wrong swap two phase leads (EST). Then fit the props, props-on tests only on the thrust stand (`bench_analysis.py`, `SCHEDULE-A.md` B3).')
     A('5. **Tap test.** Tap each arm: first arm mode 32-50 Hz, four arms within 8 % of each other (`ARMS.md` s5). Below 32 Hz stop: the socket or the bond is soft.')
@@ -301,6 +371,19 @@ def main():
     A('')
     A('Source files: `cad/a_assembly_plan.py` (motions, checked by `cad/a_assembly.py`, `cad/out/ASSEMBLY.md`), `cad/a_build_steps.py` (this text), `BOM-A.csv`, `MASS-GATE.md`, `SCHEDULE-A.md`, `params-A.json`, `review/QP-5/ARMS.md`, `review/QP-5/HARNESS-ENCLOSED.md`, `review/QP-4/FIXES2.md`, `BUILD-GUIDE.md` (K09-L, process practice only). GitHub: %sqp/A/BUILD-GUIDE-A.md' % GITHUB)
     A('')
+    pins = [m.PARTS[k_]['mass_g'] for k_ in m.PARTS if k_.startswith('CGE-010-')]
+    PINC_L = (m.HUB[0] + m.BLK_X[1] - m.PINC_X0) * 1e3
+    cage = ['CGE-001'] + [k_ for k_ in m.PARTS if k_[:7] in ('CGE-002', 'CGE-003', 'CGE-004', 'CGE-005', 'CGE-006', 'CGE-007', 'CGE-009', 'CGE-010')]
+    cm = lambda pre: sum(m.PARTS[k_]['mass_g'] for k_ in cage if k_.startswith(pre))
+    cage_txt = ('hub %.1f + 2 arm tubes %.1f + 4 doublers %.1f + 5 pins %.1f + 4 cups %.1f + bridge %.1f + 2 struts %.1f + 2 clamps %.1f + centre node %.1f = %.1f g without motors and props'
+                % (cm('CGE-001'), cm('CGE-002'), cm('CGE-009'), cm('CGE-010'), cm('CGE-003'), cm('CGE-004'), cm('CGE-005'), cm('CGE-007'), cm('CGE-006'), sum(m.PARTS[k_]['mass_g'] for k_ in cage)))
+    FIX = []   # (old, new) write-time patches; emptied at T-123d, the stale strings were fixed at source (cad/a_build_steps.py, cad/amodel/wing.py); kept so any future stale text warns
+    txt = chr(10).join(out)
+    for old, new in FIX:
+        if old not in txt:
+            print('WARNING: FIX string not found (source text changed?): ' + old[:60])
+        txt = txt.replace(old, new)
+    out = txt.split(chr(10))
     path = os.path.join(HERE, 'BUILD-GUIDE-A.md')
     with open(path, 'w', encoding='utf-8', newline='\n') as f:
         f.write('\n'.join(out))
@@ -310,10 +393,10 @@ def main():
 NAME_OVR = {'WNG-008': 'Lens cap with stop bosses', 'WNG-003/4/5': 'Spar plug', 'CGE-006': 'Bridge saddle', 'CGE-007': 'Strut clamp', 'FIN-005': 'Rib saddle', 'WNG-009': 'Hinge damper stator', 'WNG-010': 'Hinge damper rotor'}
 
 OPEN_ITEMS = [
-    '**Foam on the Jacobs ShopBot (D-203):** assumed, not confirmed. Ask the staff and book the ShopBot training before the first cut (6 Jan). Write the CAM toolpaths (two core halves, fin fairings) from `s5010.dat` and `wing.py`. If foam is refused, the backup is the hot wire at workspace W: buy the K09-L G11 + H05 gear (about $62.55, re-price first), which is not in BOM-A.',
+    '**Foam on the Jacobs ShopBot (D-203):** assumed, not confirmed. Ask the staff and book the ShopBot training before the first cut (from 26 Jan, `SCHEDULE-A.md` B1; Jacobs reopens 19 Jan, assumed, and hands-on trainings run only early in the term). Write the CAM toolpaths (two core halves, fin fairings) from `s5010.dat` and `wing.py`. If foam is refused, the backup is the hot wire at workspace W: buy the K09-L G11 + H05 gear (about $62.55, re-price first), which is not in BOM-A.',
     '**STL files, print orientation and slicer settings for every printed part:** not in the repo for concept A (only K09-L G3 PRINT-LIST). The guide gives the CAD wall thicknesses and an `EST` orientation; export the STLs from `a_model.py`.',
     '**S5010 gauge and backup hot-wire templates:** not generated for concept A (`redesign/manufacturing/hotwire.py` is K09-L). The airfoil file is `redesign/subsystems/wing/s5010.dat`.',
-    '**Fin rib length (resolved, D-200):** the CAD draws 215.5 mm (x 70.5-286.0 mm); the part mass (now 14.1 g) and BOM R09 (2 x 0.2155 m) follow the drawing.',
+    '**Fin rib length (resolved, D-200):** the CAD draws 215.5 mm (x 70.5-286.0 mm); the part mass (now %.1f g) and BOM %s (2 x 0.2155 m) follow the drawing.' % (m.PARTS['FIN-002-R']['mass_g'], RIB_B),
     '**Motor screws (resolved, T-023 F-8):** the X2216 V3 uses the supplied SunnySky X-mount with 4 countersunk M3 screws; the cup screws are 4 x M3x14 SHCS + 4 x M3 nyloc per motor from BOM R05 (propulsion.py PRP-006). Prop adapters ship with the motor (SunnySky page, BOM P01); the X-mount and adapter contents are to be confirmed on receipt.',
     '**Motor direction change:** the ESC configuration steps (BLHeli_S, DShot) are not written for concept A; swapping two phase leads reverses a brushless motor (EST).',
     '**Pitot tube route:** the silicone tube from the probe (right) to the sensor board (left, 0.45 m away) is not designed in the CAD (HARNESS-ENCLOSED D-199.2).',
@@ -321,7 +404,7 @@ OPEN_ITEMS = [
     '**Hub socket coupon pull test:** still open (ARMS s5, s7): do not fly before it is run.',
     '**Epoxy brand and pot life:** BOM R05 epoxy is `EST` (bought locally). Cure times are K09-L practice, read the label.',
     '**Servo centre pulse, screw torques, shrink-tube sizes, solder temperature:** not in the repo; `EST` or "per vendor sheet".',
-    '**EVA/PE foot-pad foam:** no BOM line (R03 text names "foot pads"); the pad size is the CAD 12 x 15 x 30 mm.',
+    '**EVA/PE foot-pad foam:** no BOM line (R03 text names "foot pads"); the pad size is the CAD 12 x 15 x 33 mm (D-277; was 30 mm).',
     '**Flight card for concept A:** not written (the K09-L card is `team/H3/FLIGHT-CARD.md`).',
 ]
 

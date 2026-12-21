@@ -1,0 +1,312 @@
+- remove: bom.items[r09]
+- set: description
+  value: Four canted motors (SunnySky X2216 880KV, APC 9x4.5MR props) on two continuous carbon arm tubes through a machined 6061 hub, a 0.95 m span XPS-foam wing (Selig S5010, drawn wing area 0.2262 m2,
+    NP 45.9 mm) with a glass skin, two elevons and fixed trailing-edge strips, two fin tubes that double as the four landing feet. 4S 2800 mAh pack on an XT90, battery current through the Kakute H743-Wing
+    sensor, 8 V servo rail. Sits on the fin tips nose-up for hover. Built from the team's own CAD (DBF-Combined redesign/qp/A/cad, D-283, 1.963 kg EST predicted; 0 failing claims at predicted mass; stall
+    17.88 vs 18 m/s thin; FC vibration 25.11 vs 30 m/s2, gain margin 2.13, pitch use 0.50 of 0.60, roll gains x 0.95 (D-282), damper fluid 40,000 cSt (D-283)). Nothing built or flown.
+- set: bom.items[p02].verified.by
+  value: W35-S2 web check (U20.8)
+- set: bom.items[p02].verified.date
+  value: '2026-12-08'
+- set: bom.items[p02].verified.method
+  value: webfetch
+- add: bom.items[p02].verified.evidence
+  value: 'https://www.readymaderc.com/products/details/86771-apc-multirotor-9x4-5-2-blade-4-pack-with-adapter-rings read 2026-12-08: 9.40 USD, in stock'
+- set: bom.items[w02].verified.by
+  value: W35-S2 web check (U20.8)
+- set: bom.items[w02].verified.date
+  value: '2026-12-08'
+- set: bom.items[w02].verified.method
+  value: webfetch
+- add: bom.items[w02].verified.evidence
+  value: 'https://www.readymaderc.com/products/details/86179-toolkitrc-m6ac-charger read 2026-12-08: 63.34 USD, backorder Dec 2026'
+- set: bom.items[w03].verified.by
+  value: W35-S2 web check (U20.8)
+- set: bom.items[w03].verified.date
+  value: '2026-12-08'
+- set: bom.items[w03].verified.method
+  value: webfetch
+- add: bom.items[w03].verified.evidence
+  value: 'https://www.readymaderc.com/products/details/tbs-lipo-battery-bag read 2026-12-08: 7.61 USD, backorder Dec 2026'
+- set: bom.items[w08].verified.by
+  value: W35-S2 web check (U20.8)
+- set: bom.items[w08].verified.date
+  value: '2026-12-08'
+- set: bom.items[w08].verified.method
+  value: webfetch
+- add: bom.items[w08].verified.evidence
+  value: 'https://www.readymaderc.com/products/details/strix-battery-strap-20-300-mm-2pcs read 2026-12-08: 1.99 USD, in stock'
+- set: bom.items[v01].verified.by
+  value: W35-S2 web check (U20.8)
+- set: bom.items[v01].verified.date
+  value: '2026-12-08'
+- set: bom.items[v01].verified.method
+  value: webfetch
+- add: bom.items[v01].verified.evidence
+  value: 'https://www.readymaderc.com/products/details/85660-radiomaster-pocket-radio-controller-expresslrs-elrs-2-4ghz-charcoal-mode-2 read 2026-12-08: 76.99 USD, in stock'
+- set: bom.items[m01].verified.by
+  value: W35-S2 web check (U20.8)
+- set: bom.items[m01].verified.date
+  value: '2026-12-08'
+- set: bom.items[m01].verified.method
+  value: webfetch
+- add: bom.items[m01].verified.evidence
+  value: 'https://www.readymaderc.com/products/details/85975-emax-es3054-hv-high-voltage-17g-metal-gear-digital-servo read 2026-12-08: 13.99 USD, in stock'
+- set: bom.items[r02].verified.by
+  value: W35-S2 web check (U20.8)
+- set: bom.items[r02].verified.date
+  value: '2026-12-08'
+- set: bom.items[r02].verified.method
+  value: webfetch
+- add: bom.items[r02].verified.evidence
+  value: 'https://www.readymaderc.com/products/details/86475-carbon-fiber-tube-16mm-x-14mm-1m-long read 2026-12-08: 27.46 USD, in stock (1 left)'
+- set: bom.items[r08].verified.by
+  value: W35-S2 web check (U20.8)
+- set: bom.items[r08].verified.date
+  value: '2026-12-08'
+- set: bom.items[r08].verified.method
+  value: webfetch
+- add: bom.items[r08].verified.evidence
+  value: 'https://www.readymaderc.com/products/details/carbon-fiber-tube-12mm-x-10mm-1m-long read 2026-12-08: 12.26 USD, in stock'
+- set: bom.items[r07].verified.by
+  value: W35-S2 web check (U20.8)
+- set: bom.items[r07].verified.date
+  value: '2026-12-08'
+- set: bom.items[r07].verified.method
+  value: webfetch
+- add: bom.items[r07].verified.evidence
+  value: 'https://www.readymaderc.com/collections/airplanes/build-and-repair-parts/glue-and-epoxy read 2026-12-08: 13.98 USD, in stock (M5T 8.49 + M1100G 5.49)'
+- set: bom.items[g01].verified.by
+  value: W35-S2 web check (U20.8)
+- set: bom.items[g01].verified.date
+  value: '2026-12-08'
+- set: bom.items[g01].verified.method
+  value: webfetch
+- add: bom.items[g01].verified.evidence
+  value: 'https://www.readymaderc.com/products/details/toolkitrc-wm150-watt-meter read 2026-12-08: 35.31 USD, in stock'
+- set: assembly.sequence[0].note
+  value: 'A1: Wing core on the bench | ShopBot the S5010 core (245 x 950 mm) in two halves; bond; CF bulkheads in; wet-lay the glass skin. | Check: Core straight within 1 mm, no twist (EST); weigh: CAD
+    105.7 g with skin tape'
+- add: assembly.sequence[0].tool
+  value: ShopBot CNC + end mills, S5010 gauge, glass cloth, epoxy, nitrile gloves, squeegee
+- set: assembly.sequence[1].note
+  value: 'B1: Cage unit: motors, props, dock | Dock the finished cage unit (motors and props on, B1a / B1b) on the wing from below; bond the centre node. | Check: Props: UR + LL = MRP clockwise; UL + LR
+    = MR counter-clockwise (seen from thrust side)'
+- add: assembly.sequence[1].tool
+  value: hex key, threadlocker, caliper, epoxy (clamps), tape to mark prop direction
+- set: assembly.sequence[2].note
+  value: 'A2b: Cut and mark the spar (bench) | Cut the 12x10 spar to 950 mm; on the bench, mark the centre line (475 mm from each end) and the plug marks on the outside. | Check: Spar 950 mm +-1 mm; centre
+    mark 475 mm from both ends; marks at 175 and 95 mm from each end'
+- add: assembly.sequence[2].tool
+  value: tube cutter or saw, sandpaper, steel rule, fine marker, masking tape
+- set: assembly.sequence[3].note
+  value: 'A3: Centre plug into the spar (bench) | Push the centre plug into the bare spar from the right end with the pusher until its tape stop meets the spar end (465 mm). | Check: Tape stop at the spar
+    end = plug centre on the 475 mm mark; plug OD 9.8 mm, 20 mm long; CAD 1.2 g'
+- add: assembly.sequence[3].tool
+  value: printer (PETG), pusher (8 mm rod or the 8x6 strut offcut) with a masking-tape stop, epoxy, caliper
+- set: assembly.sequence[4].note
+  value: 'A4: Right plugs into the spar (bench) | From the right end: the strut-clamp plug to its stop (165 mm), then the rib-saddle plug (85 mm). | Check: Plug centres 175 mm and 95 mm from the right end
+    (+-1 mm); CAD 1.2 g each'
+- add: assembly.sequence[4].tool
+  value: pusher with tape stops at 165 and 85 mm, epoxy
+- set: assembly.sequence[5].note
+  value: 'A5: Left plugs into the spar (bench), cure | Same from the left end (stops 165 and 85 mm); check from both ends with a rod; cure 24 h. | Check: From each end a rod stops at 85 mm (the rib-saddle
+    plug face); spar + 5 plugs CAD 58.5 g'
+- add: assembly.sequence[5].tool
+  value: pusher, epoxy, steel rule
+- set: assembly.sequence[6].note
+  value: 'A2: Spar with plugs into the core | T-077 p8: AFTER the cage dock (B1). Push the cured spar with its plugs from the right tip through the core bore, the bulkheads, the strut clamps and the centre-node
+    sleeve; bond it. | Check: Spar ends flush with both core tips (+-1 mm): the plugs are then at their stations; wing CAD 164.2 g'
+- add: assembly.sequence[6].tool
+  value: epoxy, mixing cups, gloves, steel rule
+- set: assembly.sequence[7].note
+  value: 'B2a: Phase-lead raceways | Print both raceways; lower each into its foam groove from above (before the tray). | Check: Raceway seats in the groove without force; weigh: CAD 1.8 g each'
+- add: assembly.sequence[7].tool
+  value: printer (PETG), bench dry-fit, no glue yet
+- set: assembly.sequence[8].note
+  value: 'B2b1: Hub conduit UR | Print conduit UR; lower from above onto its sleeve and its raceway window. | Check: Conduit docks over the 4.8 mm exit hole and on the raceway window; CAD 0.8-1.3 g'
+- add: assembly.sequence[8].tool
+  value: printer (PETG), caliper
+- set: assembly.sequence[9].note
+  value: 'B2b2: Hub conduit UL | Print conduit UL; lower from above onto its sleeve and its raceway window. | Check: Conduit docks over the 4.8 mm exit hole and on the raceway window; CAD 0.8-1.3 g'
+- add: assembly.sequence[9].tool
+  value: printer (PETG), caliper
+- set: assembly.sequence[10].note
+  value: 'B2b3: Hub conduit LR | Print conduit LR; raise from below onto its sleeve and its raceway window. | Check: Conduit docks over the 4.8 mm exit hole and on the raceway window; CAD 0.8-1.3 g'
+- add: assembly.sequence[10].tool
+  value: printer (PETG), caliper
+- set: assembly.sequence[11].note
+  value: 'B2b4: Hub conduit LL | Print conduit LL; raise from below onto its sleeve and its raceway window. | Check: Conduit docks over the 4.8 mm exit hole and on the raceway window; CAD 0.8-1.3 g'
+- add: assembly.sequence[11].tool
+  value: printer (PETG), caliper
+- set: assembly.sequence[12].note
+  value: 'B3: Pack tray | Lower the printed tray into the core slot; bond it to the hub aft face. | Check: Tray sits flat on the hub pad, raceways not pinched; CAD 3.8 g'
+- add: assembly.sequence[12].tool
+  value: epoxy, clamps or tape, caliper
+- set: assembly.sequence[13].note
+  value: 'B4: Hinge damper units | Assemble each damper, fill it with 40,000 cSt silicone (Flash Point FPR040000), set it in its core notch at the elevon tip. | Check: Rotor turns with a slow, even drag;
+    no fluid leaks after 10 min; CAD 2.0 g + 0.5 g'
+- add: assembly.sequence[13].tool
+  value: printer, syringe, 40,000 cSt silicone (Flash Point FPR040000), silicone O-ring / cord, wipes
+- set: assembly.sequence[14].note
+  value: 'C1: Fin ribs | Cut two 25x23 carbon ribs to 215.5 mm (T-077 p8, D-226); push each in from aft between its two fin bulkheads; flox; strap. | Check: Rib length 215.5 mm (CAD); CAD mass 26.0 g each
+    (25x23 x 215.5 mm x 1.6 g/cm3)'
+- add: assembly.sequence[14].tool
+  value: tube cutter, sandpaper, epoxy, calipers
+- set: assembly.sequence[15].note
+  value: 'C1a: Rib fairings | Cut two XPS half-round blisters (x 70.5 to 176.25 mm, R 13.9 mm); bond each over the rib and its strap on the upper skin. | Check: Half-round R 13.9 mm about the rib axis (rib
+    12.5 + strap 0.2 + 1.2 mm wall), blends to the skin; CAD 0.6 g (EST)'
+- add: assembly.sequence[15].tool
+  value: knife and sanding block (or the ShopBot with the core job), sandpaper, foam-safe CA or epoxy, tape
+- set: assembly.sequence[16].note
+  value: 'C1b: Lower rib fairings | Cut two XPS half-round blisters for the underside of the 25 mm rib; bond each on the lower skin from below (T-077 p8). | Check: Same section as C1a, mirrored; CAD 0.4
+    g (EST)'
+- add: assembly.sequence[16].tool
+  value: knife and sanding block, foam-safe CA, tape
+- set: assembly.sequence[17].note
+  value: 'C2: Right elevon with balance strip | Cut the elevons; bond a 10.0 g lead strip + 2 tabs on each nose (T-077 p8); tape-hinge; push them in. | Check: Lead strip 10 x 0.83 x 106 mm = 10.0 g each
+    (T-077 p8 flutter re-run, T077p8_data/flutter_p8.md); elevon 12.4 g EST with the glass skin (D-271); both strips within 0.3 g'
+- add: assembly.sequence[17].tool
+  value: lead sheet 1.3 mm, snips, knife, epoxy, hinge tape, 0.1 g scale
+- set: assembly.sequence[18].note
+  value: 'C2c: Left elevon with balance strip | Same as C2 for the left elevon: strip weighed, rotor flange bonded at neutral, pushed in from aft, swing check. | Check: Both lead strips within 0.3 g of
+    each other; left elevon swings +-21 deg freely'
+- add: assembly.sequence[18].tool
+  value: as C2
+- set: assembly.sequence[19].note
+  value: 'C2a: Upper lens caps | Print the two upper caps; lower each over the strip window on the upper skin; bond the flange. | Check: Cap wall 0.6 mm; clearance to the lead at the stop 0.5 mm or more;
+    CAD 3.8 g'
+- add: assembly.sequence[19].tool
+  value: printer (vase mode), epoxy, tape
+- set: assembly.sequence[20].note
+  value: 'C2b: Lower lens caps | Print the two lower caps; raise each onto the lower skin; bond; check the stops both ways. | Check: Elevon stops at +-21 deg; CAD 3.8 g each'
+- add: assembly.sequence[20].tool
+  value: printer (vase mode), epoxy, tape
+- set: assembly.sequence[21].note
+  value: 'C3: Fin fairing, right | Machine a 3 mm XPS fairing 387 mm long on the ShopBot (hot wire as the backup); tape it; slide it on from outboard; bond with foam-safe CA. | Check: Fairing 3 mm thick,
+    387 mm tall (T-084), 4 mm elliptical leading edge; CAD 9.0 g'
+- add: assembly.sequence[21].tool
+  value: 'ShopBot (face an XPS slab to 3 mm, then profile; backup: hot wire), tape, sandpaper, foam-safe CA'
+- set: assembly.sequence[22].note
+  value: 'C4: Fin fairing, left | Same as C3 for the left fin: slide the fairing on from outboard. | Check: Fairings match: both 8.4 g within 0.3 g'
+- add: assembly.sequence[22].tool
+  value: as C3
+- set: assembly.sequence[23].note
+  value: 'C5: Fin root fittings | Machine two 6061 root fittings; bond each plug into its rib end from aft; it takes the fin tube in C6. | Check: Ring bore 16.2 mm, ring OD 18.2 x 38 mm; plug OD 22.8 /
+    ID 20.8 x 31 mm slides into the 25x23 rib with about 0.1 mm per side; end plate 2.0 mm; CAD 12.0 g each (drawn volume x 2.70 g/cm3; weigh, record)'
+- add: assembly.sequence[23].tool
+  value: Tormach 440 (Jacobs metal shop) or knee mill, 1/8 in and 1/4 in end mills, boring head, epoxy, caliper, Scotch-Brite + acetone
+- set: assembly.sequence[24].note
+  value: 'C6: Fin tubes | Cut two 16x14 fin tubes to 387.4 mm; drop each through its block; bond; keep them vertical. | Check: Tube 387.4 mm (T-084), centre at x 294 mm, y +-380 mm; vertical within 1 degree;
+    CAD 29.2 g each'
+- add: assembly.sequence[24].tool
+  value: tube cutter, epoxy, square / plumb, calipers
+- set: assembly.sequence[25].note
+  value: 'C7: Upper shoes | Print four foot shoes; slide the two upper ones on the top tube ends from above and bond. | Check: Shoe plate faces aft; ring on the tube; CAD 4.3 g (Onyx, printed_mass.json)'
+- add: assembly.sequence[25].tool
+  value: printer (PETG), epoxy
+- set: assembly.sequence[26].note
+  value: 'C8: Lower shoes | Raise the two lower shoes onto the bottom tube ends from below and bond. | Check: All four plates coplanar within 1 mm (EST)'
+- add: assembly.sequence[26].tool
+  value: epoxy
+- set: assembly.sequence[27].note
+  value: 'C9: Foot pads | Cut four EVA/PE pads 12 x 15 x 33 mm (D-277: was 30 mm); slide each on from aft onto its shoe plate and press on. | Check: Pad 12 x 15 x 33 mm, flat; weigh: CAD 0.77 g each'
+- add: assembly.sequence[27].tool
+  value: 'knife, double-sided tape (CAD: pad PSA)'
+- set: assembly.sequence[28].note
+  value: 'D1: Servos in their pockets | Drop the two EMAX ES3054HV servos into the core pockets from above; fix them. | Check: Servo 28.4 x 26.7 x 13.0 mm (servodatabase); weigh: 20.5 g each'
+- add: assembly.sequence[28].tool
+  value: servo tester, screwdriver, foam-safe CA or epoxy dab
+- set: assembly.sequence[29].note
+  value: 'D2: Servo arms | Drill the arm hole 1.90 mm at 8.5 mm; centre each servo with the tester; press the arm on the spline so it sits level. | Check: Arm hole 1.90 mm, 8.5 mm from the shaft (CAD D-271;
+    window 7.8-8.97 mm); arm 1.0 g'
+- add: assembly.sequence[29].tool
+  value: servo tester, 1.90 mm metric drill, calipers
+- set: assembly.sequence[30].note
+  value: 'D3: Horns on the elevons | Cut a 2.2 mm slot through each elevon, push the printed horn rib down into it and bond it; tape over the slot. | Check: Horn hole directly above the hinge line (x 183.75
+    mm), 9.155 mm up from the hinge axis (CAD D-212 rev 3); printed horn core 0.73 g + 2 CF cheeks 0.29 g (CAD, D-271)'
+- add: assembly.sequence[30].tool
+  value: 'slot guide, 2 mm saw / hot wire, #58 drill (1.067 mm), 0.5 mm CF sheet (T2) cheeks, 1080 glass (T3), epoxy, scale'
+- set: assembly.sequence[31].note
+  value: 'D4: Pushrods | Bend-test one rod; Z-bend the 1.83 mm DuBro 2-56 rod into the 1.90 mm arm hole; set the Kwik-Link cheeks over the horn blade. | Check: Pushrod + Kwik-Link 1.94 g (CAD); rod test
+    at 99 N passed; clevis cheeks straddle the horn blade'
+- add: assembly.sequence[31].tool
+  value: Z-bend pliers, small pliers, calipers, 7.9 kg weight or spring scale
+- set: assembly.sequence[32].note
+  value: 'D2a: Z-bend keepers and arm screws | Lay the printed keeper on the arm over the Z-bend; fit the M2 x 8 screw through keeper and arm into the output shaft; snug, threadlocker. | Check: Rod free
+    to swing under the keeper bridge; it cannot lift more than 0.3 mm; arm cannot be pulled off'
+- add: assembly.sequence[32].tool
+  value: small screwdriver, threadlocker
+- set: assembly.sequence[33].note
+  value: 'D5: Clevis pin, right | Press the 1.0 x 4.4 mm clevis pin through the cheeks and the horn hole from outboard. | Check: Pin flush, free to pivot; CAD 0.03 g'
+- add: assembly.sequence[33].tool
+  value: tweezers, small pliers
+- set: assembly.sequence[34].note
+  value: 'D5b: Clevis pin, left | Press the left clevis pin in along y from outboard; run each elevon through its full travel. | Check: Both elevons move +-20 deg smoothly, equal throw'
+- add: assembly.sequence[34].tool
+  value: tweezers, servo tester
+- set: assembly.sequence[35].note
+  value: 'E1: Pitot probe | Lines on the barbs first (outside the wing); then slide the pitot into its left leading-edge groove from the front; bond it. | Check: Pitot EST 160 x 3 mm with its plastic block
+    (RMRC publishes no size); weigh: CAD 5.0 g'
+- add: assembly.sequence[35].tool
+  value: caliper
+- set: assembly.sequence[36].note
+  value: 'E2: FC / ESC / GPS / RX bosses (R2) | Print the pads on their 4 breakaway carriers; bond one carrier at a time on the skin; snip the rails (no plate). | Check: FC posts on the 80 x 80 mm pad square
+    (x 27 / 107, y -35 / -115), ESC bosses on 20 x 20; CAD mass in printed_mass.json'
+- add: assembly.sequence[36].tool
+  value: printer (PETG), tweezers, flush cutters, fine file
+- set: assembly.sequence[37].note
+  value: 'E3: ESC on its bosses | Set the 4-in-1 ESC on its four bosses and foam pads (20 x 20 mm pattern), motor pads outboard. | Check: ESC 20.0 g; seated on all four bosses'
+- add: assembly.sequence[37].tool
+  value: foam tape (VHB-class), tweezers, 0.1 g scale
+- set: assembly.sequence[38].note
+  value: 'E3e: FC on its soft mount | Bond the wedges; stack the spacers and the FC on the carrier, arrow aft, and fit its four M2 screws (the E3a screws) first; trim the four silicone 30A pads on tape
+    until the 7b tap (FC on) reads about 31 Hz; bond them with RTV silicone, cure 24 h, re-tap (acceptance), do the 3 mm displacement proof, fit the two slack safety loops (D-274, T-135). | Check: FC on
+    the carrier on 4 inclined RTV-bonded pads (pad axis 35.26 deg above horizontal toward the pad centre, 6.35 mm long, section trimmed to the band; drawn 2.87 mm square, EST); post-cure 7b tap: translations
+    29.3-32.5 Hz (32.5-35.8 Hz only with measured zeta <= 0.07), zeta 0.035-0.14, taken with the FC and its screws on; displacement proof 3 mm along each of x, y, z, 60 s each, no peel or gap; 2 glass-yarn
+    safety loops slack about 10 mm; FC 28 g (vendor, with USB extender); arrow aft'
+- add: assembly.sequence[38].tool
+  value: CA (foam-safe) for the wedges, Permatex clear RTV silicone 80050 (S2), double-sided foam tape (VHB-class, stock) for the trim, clean dry cloth, sharp blade + steel rule, tweezers, 0.1 g scale,
+    35 deg gauge block, 3 mm feeler or ruler gauge, 10 mm drill shank or hex key (loop spacer), thin epoxy (T4) for the loop splices
+- set: assembly.sequence[39].note
+  value: 'E3f: RX and GPS | Set the RX and the GPS on their bosses and pads (GPS y +27.5 to +52.5 mm, RX y -52.5 to -39.5 mm). | Check: RX 4.6 g, GPS 13.5 g; GPS has sky view (nothing metal above it)'
+- add: assembly.sequence[39].tool
+  value: foam tape, tweezers
+- set: assembly.sequence[40].note
+  value: 'E3g: Airspeed board | Seat the airspeed board dry in its left-tip pocket at x 69-84 mm, ports forward; it comes out again for the lines in E3d. | Check: Board 15 x 15 mm sits flat in the pocket;
+    ports face forward'
+- add: assembly.sequence[40].tool
+  value: tweezers
+- set: assembly.sequence[41].note
+  value: 'E3a: FC screws | The four M2 screws (stock 8 or 10 mm, per hole) down through the FC board and the spacers into the thin nuts under the carrier plate (never into the wing bosses) were fitted in
+    E3e before the taps; check them here (the bench acceptance tap is the post-cure tap in E3e, taken with these screws in and before the FC leads are soldered in E3b / E3h; the flight acceptance is TP-10b
+    7b on the finished, wired airframe and governs). | Check: Screws snug; FC does not rock on the carrier; the carrier still moves freely on its pads'
+- add: assembly.sequence[41].tool
+  value: small screwdriver, tweezers (hold the nuts)
+- set: assembly.sequence[42].note
+  value: 'E3d: Pitot lines | Lay the two lines (on the barbs since E1) up over the spar; lift the board, push them on its ports, re-seat it; tape the pockets. | Check: Blow gently into the pitot tip: the
+    airspeed reading rises; no kink in either line'
+- add: assembly.sequence[42].tool
+  value: scissors, hinge tape
+- set: assembly.sequence[43].note
+  value: 'E3c: Anti-slip pad | Stick the 100 x 30 x 1 mm silicone pad on the tray floor. | Check: Pad 100 x 30 x 1.0 mm; CAD 3.5 g (EST)'
+- add: assembly.sequence[43].tool
+  value: knife, scissors
+- set: assembly.sequence[44].note
+  value: 'E4: Flight pack in the tray | Lay the RDQ 2800 mAh 4S pack in the tray against the lip; the strap goes on next. | Check: Pack 105 x 35 x 29 mm, 270 g; no swelling or dents; resting near 15.2 V
+    (4 x 3.8 V, EST)'
+- add: assembly.sequence[44].tool
+  value: 0.1 g scale, TBS LiPo bag
+- set: assembly.sequence[45].note
+  value: 'E4a: XT90 female | Dry-fit the XT90 female on the pack XT90 male to set the tail route; tape it; UNPLUG it again. | Check: Polarity: red to +, black to -; pack unplugged when done'
+- add: assembly.sequence[45].tool
+  value: multimeter, foam tape, cable ties
+- set: assembly.sequence[46].note
+  value: 'E5: Pack straps | Pass each of the two straps round the tray plate and over the pack and close the buckle. | Check: Pack does not move when you shake the aircraft; XT90 still unplugged'
+- add: assembly.sequence[46].tool
+  value: two pack straps (W08), hands only
+- set: assembly.sequence[47].note
+  value: 'E7: Bay cover | Print the bay cover; lower it over the FC (annex on the left) and the ESC; foam tape and two ties. | Check: Cover and FC annex (with its aft roof over the carrier and RX, D-272)
+    fit; leads and antennas drop into the bottom-open slots; CAD AVN-008 mass in printed_mass.json (14.6 g with the T-092 annex)'
+- add: assembly.sequence[47].tool
+  value: printer, foam tape, ties

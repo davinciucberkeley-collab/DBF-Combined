@@ -1,0 +1,9 @@
+// FIN-004-R fairing, wing.py:1321-1323 + seats 1363 (FIN-001-R tube slot = filled tube r 8.0 at (x 294.00, y 380.00), full length) and 1363 (FIN-003-R ring: disc r 9.10, z +-19.0) + rib groove wing.py:1364 (cylinder along x on (y 383.00, z 0), r 14.00, x 183.75..294.00). GER-001 shoe notches not built.
+sketch s1(top_plane) { const p1 = polygon([[294.0000,381.5000],[188.0500,381.5000],[187.3554,381.4772],[186.6819,381.4095],[186.0500,381.2990],[185.4788,381.1491],[184.9858,380.9642],[184.5859,380.7500],[184.2912,380.5130],[184.1108,380.2605],[184.0500,380.0000],[184.1108,379.7395],[184.2912,379.4870],[184.5859,379.2500],[184.9858,379.0358],[185.4788,378.8509],[186.0500,378.7010],[186.6819,378.5905],[187.3554,378.5228],[188.0500,378.5000],[294.0000,378.5000]]); }
+const b1 = new Extrude(s1, 387.4000, { operation: "new", direction: "symmetric" });
+sketch s2(top_plane) { const p2 = circle(294.0000, 380.0000, 8.0000); }
+const b2 = new Extrude(s2, 389.4000, { operation: "cut", direction: "symmetric", target: b1 });
+sketch s3(top_plane) { const p3 = circle(294.0000, 380.0000, 9.1000); }
+const b3 = new Extrude(s3, 38.0000, { operation: "cut", direction: "symmetric", target: b2 });
+sketch s4(right_plane) { const p4 = circle(383.0000, 0, 14.0000); }
+const b4 = new Extrude(s4, 294.0000, { operation: "cut", direction: "forward", target: b3 });

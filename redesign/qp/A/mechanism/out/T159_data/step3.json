@@ -1,0 +1,39 @@
+[
+ {
+  "tag": "p_empty",
+  "props": {},
+  "http": 201,
+  "resp": {
+   "addedCount": 1,
+   "objectIds": [
+    "4395d28c-be50-5fbf-aeec-9d76eb608e0f"
+   ]
+  }
+ },
+ {
+  "tag": "p_density",
+  "props": {
+   "density": 1129.4
+  },
+  "http": 201,
+  "resp": {
+   "addedCount": 1,
+   "objectIds": [
+    "4395d28c-be50-5fbf-aeec-9d76eb608e0f"
+   ]
+  }
+ },
+ {
+  "tag": "p_unknown",
+  "props": {
+   "zzz": 1
+  },
+  "http": 201,
+  "resp": {
+   "addedCount": 1,
+   "objectIds": [
+    "4395d28c-be50-5fbf-aeec-9d76eb608e0f"
+   ]
+  }
+ }
+]

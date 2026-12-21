@@ -1,0 +1,79 @@
+# Baseline check
+
+**Result:** FAIL (concept-a-reborn)
+
+## concept-a-reborn  (`designs/concept-a-reborn`)
+
+Known results: 105 (FAIL 14, SKIP 91). Unchanged: 72. Regressions: 33. Improvements: 29.
+
+### Regressions
+
+| check_id | status | message | reason |
+|---|---|---|---|
+| T1.kinematic_link | SKIP | pose down (-21°): 6 pair(s) not checked — linkage path not modelled: mec-003-l, mec-003-r, mec-004-l, mec-004-r, mec-009-l, mec-009-r, … | not in baseline |
+| T1.kinematic_link | SKIP | pose up (21°): 10 pair(s) not checked — linkage path not modelled: mec-003-l, mec-003-r, mec-004-l, mec-004-r, mec-005-l, mec-005-r, … | not in baseline |
+| T1.kinematic_link | SKIP | range max of E-WNG-10 (21°): 5 pair(s) not checked — linkage path not modelled: mec-003-r, mec-004-r, mec-005-r, mec-009-r, wng-006-r, wng-009-r, … | not in baseline |
+| T1.kinematic_link | SKIP | range max of E-WNG-11 (21°): 5 pair(s) not checked — linkage path not modelled: mec-003-l, mec-004-l, mec-005-l, mec-009-l, wng-006-l, wng-009-l, … | not in baseline |
+| T1.kinematic_link | SKIP | range min of E-WNG-10 (-21°): 3 pair(s) not checked — linkage path not modelled: mec-003-r, mec-004-r, mec-009-r, wng-009-r, wng-010-r | not in baseline |
+| T1.kinematic_link | SKIP | range min of E-WNG-11 (-21°): 3 pair(s) not checked — linkage path not modelled: mec-003-l, mec-004-l, mec-009-l, wng-009-l, wng-010-l | not in baseline |
+| T1.kinematic_link | SKIP | sweep E-WNG-10 -6°: 4 pair(s) not checked — linkage path not modelled: mec-003-r, mec-004-r, mec-005-r, mec-009-r, wng-009-r, wng-010-r | not in baseline |
+| T1.kinematic_link | SKIP | sweep E-WNG-10 9°: 4 pair(s) not checked — linkage path not modelled: mec-003-r, mec-004-r, mec-005-r, mec-009-r, wng-009-r, wng-010-r | not in baseline |
+| T1.kinematic_link | SKIP | sweep E-WNG-11 -6°: 4 pair(s) not checked — linkage path not modelled: mec-003-l, mec-004-l, mec-005-l, mec-009-l, wng-009-l, wng-010-l | not in baseline |
+| T1.kinematic_link | SKIP | sweep E-WNG-11 9°: 4 pair(s) not checked — linkage path not modelled: mec-003-l, mec-004-l, mec-005-l, mec-009-l, wng-009-l, wng-010-l | not in baseline |
+| T2.joint_load | SKIP | E-AVN-07: carries 1.2 N; rating is a placeholder, not checked | not in baseline |
+| T2.joint_load | SKIP | E-AVN-15: carries 0.2 N; rating is a placeholder, not checked | not in baseline |
+| T2.joint_load | SKIP | E-AVN-16: carries 0.1 N; rating is a placeholder, not checked | not in baseline |
+| T2.joint_load | SKIP | E-AVN-17: carries 0.0 N; rating is a placeholder, not checked | not in baseline |
+| T2.joint_load | SKIP | E-AVN-18: carries 0.6 N; rating is a placeholder, not checked | not in baseline |
+| T2.joint_load | SKIP | E-MEC-10: carries 0.1 N; rating is a placeholder, not checked | not in baseline |
+| T2.sim_drop_loads | SKIP | E-AVN-07: carries 0.7 N; rating is a placeholder, not checked | not in baseline |
+| T2.sim_drop_loads | SKIP | E-AVN-15: carries 0.0 N; rating is a placeholder, not checked | not in baseline |
+| T2.sim_drop_loads | SKIP | E-AVN-16: carries 0.0 N; rating is a placeholder, not checked | not in baseline |
+| T2.sim_drop_loads | SKIP | E-AVN-17: carries 0.0 N; rating is a placeholder, not checked | not in baseline |
+| T2.sim_drop_loads | SKIP | E-AVN-18: carries 1.6 N; rating is a placeholder, not checked | not in baseline |
+| T2.sim_drop_loads | SKIP | E-MEC-10: carries 0.2 N; rating is a placeholder, not checked | not in baseline |
+| T9.claim.CL-A-ESC-I | FAIL | calculation CALC-A-ESC-REQ raised TypeError: esc_required() got an unexpected keyword argument 'v_limit' | not in baseline |
+| T9.claim.CL-A-MOTOR-I | FAIL | calculation CALC-A-MOTOR-I raised TypeError: motor_current_capped() got an unexpected keyword argument 'v_limit' | not in baseline |
+| T9.claim.CL-A-PROP-RPM | FAIL | calculation CALC-A-MOTOR-I raised TypeError: motor_current_capped() got an unexpected keyword argument 'v_limit' | not in baseline |
+| T9.claim.CL-A-TW-FRESH-GATE | FAIL | calculation CALC-A-TW-GATE raised TypeError: tw_at() got an unexpected keyword argument 'v_limit' | not in baseline |
+| T9.claim.CL-A-TW-FRESH-PRED | FAIL | calculation CALC-A-TW-PRED raised TypeError: tw_at() got an unexpected keyword argument 'v_limit' | not in baseline |
+| T9.claim.CL-A-TW-SAG-GATE | FAIL | calculation CALC-A-TW-GATE raised TypeError: tw_at() got an unexpected keyword argument 'v_limit' | not in baseline |
+| T9.claim.CL-A-TW-SAG-PRED | FAIL | calculation CALC-A-TW-PRED raised TypeError: tw_at() got an unexpected keyword argument 'v_limit' | not in baseline |
+| T9.claim.CL-A-WINDOW-GATE | FAIL | calculation CALC-A-TW-GATE raised TypeError: tw_at() got an unexpected keyword argument 'v_limit' | not in baseline |
+| T9.claim.CL-A-WINDOW-MASS-STATIC | SKIP | calc function 'window_mass_static' is not registered | not in baseline |
+| T9.claim.CL-A-WINDOW-MASS | FAIL | calculation CALC-A-WINDOW-MASS raised TypeError: window_mass() got an unexpected keyword argument 'v_limit' | not in baseline |
+| T9.claim.CL-A-WINDOW-PRED | FAIL | calculation CALC-A-TW-PRED raised TypeError: tw_at() got an unexpected keyword argument 'v_limit' | not in baseline |
+
+### Other changes (not improvements: this design also has regressions; do not lock these in yet)
+
+| check_id | status | message | reason |
+|---|---|---|---|
+| T1.attachment_contact | FAIL | E-PWR-04: parts are 3.0 mm apart (tolerance 2.0 mm) | no longer present |
+| T1.kinematic_link | SKIP | pose down (-21°): 4 pair(s) not checked — linkage path not modelled: mec-003-l, mec-003-r, mec-004-l, mec-004-r, wng-009-l, wng-009-r, … | no longer present |
+| T1.kinematic_link | SKIP | pose up (21°): 8 pair(s) not checked — linkage path not modelled: mec-003-l, mec-003-r, mec-004-l, mec-004-r, mec-005-l, mec-005-r, … | no longer present |
+| T1.kinematic_link | SKIP | range max of E-WNG-10 (21°): 4 pair(s) not checked — linkage path not modelled: mec-003-r, mec-004-r, mec-005-r, wng-006-r, wng-009-r, wng-010-r | no longer present |
+| T1.kinematic_link | SKIP | range max of E-WNG-11 (21°): 4 pair(s) not checked — linkage path not modelled: mec-003-l, mec-004-l, mec-005-l, wng-006-l, wng-009-l, wng-010-l | no longer present |
+| T1.kinematic_link | SKIP | range min of E-WNG-10 (-21°): 2 pair(s) not checked — linkage path not modelled: mec-003-r, mec-004-r, wng-009-r, wng-010-r | no longer present |
+| T1.kinematic_link | SKIP | range min of E-WNG-11 (-21°): 2 pair(s) not checked — linkage path not modelled: mec-003-l, mec-004-l, wng-009-l, wng-010-l | no longer present |
+| T1.kinematic_link | SKIP | sweep E-WNG-10 -6°: 3 pair(s) not checked — linkage path not modelled: mec-003-r, mec-004-r, mec-005-r, wng-009-r, wng-010-r | no longer present |
+| T1.kinematic_link | SKIP | sweep E-WNG-10 9°: 3 pair(s) not checked — linkage path not modelled: mec-003-r, mec-004-r, mec-005-r, wng-009-r, wng-010-r | no longer present |
+| T1.kinematic_link | SKIP | sweep E-WNG-11 -6°: 3 pair(s) not checked — linkage path not modelled: mec-003-l, mec-004-l, mec-005-l, wng-009-l, wng-010-l | no longer present |
+| T1.kinematic_link | SKIP | sweep E-WNG-11 9°: 3 pair(s) not checked — linkage path not modelled: mec-003-l, mec-004-l, mec-005-l, wng-009-l, wng-010-l | no longer present |
+| T2.joint_load | SKIP | E-AVN-11: carries 0.2 N; rating is a placeholder, not checked | no longer present |
+| T2.joint_load | SKIP | E-MEC-09: carries 0.0 N; rating is a placeholder, not checked | no longer present |
+| T2.sim_drop_loads | SKIP | E-AVN-11: carries 0.0 N; rating is a placeholder, not checked | no longer present |
+| T2.sim_drop_loads | SKIP | E-MEC-09: carries 0.1 N; rating is a placeholder, not checked | no longer present |
+| T9.claim.CL-A-CRUISE-AVAIL | FAIL | margin -3.7%: 194.17926650590363 against >= 201.57756293265368 | no longer present |
+| T9.claim.CL-A-CUTS-REQUIRED | FAIL | margin -964.5%: 442.8237623053517 against <= 41.6 | no longer present |
+| T9.claim.CL-A-ELEVON-TORSION-FOAM | FAIL | margin -507.8%: 521.5 against <= 85.8 | no longer present |
+| T9.claim.CL-A-HORN-BEARING-STALL | FAIL | margin -103.1%: 40.62 against <= 20.0 | no longer present |
+| T9.claim.CL-A-HORN-RIB-FOAM-HOLD | FAIL | margin -420.5%: 446.6 against <= 85.8 | no longer present |
+| T9.claim.CL-A-HORN-RIB-FOAM-STALL | FAIL | margin -1012.0%: 954.1 against <= 85.8 | no longer present |
+| T9.claim.CL-A-LINKAGE-FREEPLAY | FAIL | margin -28.0%: 1.28 against <= 1.0 | no longer present |
+| T9.claim.CL-A-MASS-GATE-ROOM | FAIL | margin -30.5%: 1.9183274319999999 against <= 1.47 | no longer present |
+| T9.claim.CL-A-MASS-PRED | FAIL | margin -30.5%: 1.9183274319999999 against <= 1.47 | no longer present |
+| T9.claim.CL-A-PITCH-USE | FAIL | margin -18.3%: 0.71 against <= 0.6 | no longer present |
+| T9.claim.CL-A-VIB-FC | FAIL | margin -524.0%: 187.2 against <= 30.0 | no longer present |
+| T9.claim.CL-A-VIB-GM-SHIFT | FAIL | margin -49.0%: 1.02 against >= 2.0 | no longer present |
+| T9.claim.CL-A-VIB-GM | FAIL | margin -45.0%: 1.1 against >= 2.0 | no longer present |
+| T9.claim.CL-A-VIB-IN-BAND | FAIL | margin -3 abs: 3 against <= 0 | no longer present |

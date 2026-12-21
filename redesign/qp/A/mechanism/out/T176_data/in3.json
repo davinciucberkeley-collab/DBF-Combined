@@ -1,0 +1,7 @@
+{
+ "sk_bogus_opt": "sketch s(front_plane) { const r = rect(20,20); }\nsketch s2(front_plane, { bogus: 1 }) { const r = rect(10,10); }\nconst L = loft([s, s2]);\n",
+ "sk_offset_obj": "sketch s(front_plane) { const r = rect(20,20); }\nsketch s2(front_plane, { offset: 30 }) { const r = rect(10,10); }\nconst L = loft([s, s2]);\n",
+ "sk_offset_30mm": "sketch s(front_plane) { const r = rect(20,20); }\nsketch s2(front_plane, { offset: 30mm }) { const r = rect(10,10); }\nconst L = loft([s, s2]);\n",
+ "sk_num30": "sketch s(front_plane) { const r = rect(20,20); }\nsketch s2(front_plane, 30) { const r = rect(10,10); }\nconst L = loft([s, s2]);\n",
+ "sk_perp_known": "sketch s(front_plane) { const r = rect(-10,20,20,20); }\nsketch s2(top_plane) { const r = rect(-10,20,20,20); }\nconst L = loft([s, s2]);\n"
+}

@@ -1,0 +1,30 @@
+| candidate | cfg | sweep 1 / 0.5 % | window 0.5 % | worst case (0.5 %) | n > 30 | n > 25.5 | GM x1.0 pit/rll/yaw | GM x0.8 | GM x1.2 | min GM | pass (30 / 2.0) | 15 % margin |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| A G1 dx120 phi35 | fly | geo zeta0.035 G1 | 9.08 / 17.40 | 1.41 | nominal al6061 pad stiff hi 6025 rpm | 0 | 0 | 6.06/2.26/2.16 | 6.25/3.38/2.37 | 3.32/2.16/2.16 | 2.16 | YES | YES |
+| A G1 dx120 phi35 | fly | geo zeta0.07 G1 | 9.73 / 18.63 | 1.55 | nominal al6061 pad stiff hi 6025 rpm | 0 | 0 | 5.61/2.26/2.16 | 6.25/3.32/2.37 | 3.27/2.16/2.16 | 2.16 | YES | YES |
+| A G1 dx120 phi35 | fly | geo zeta0.1 G1 | 10.56 / 20.21 | 1.72 | nominal al6061 pad stiff hi 6025 rpm | 0 | 0 | 5.36/2.23/2.16 | 6.25/3.32/2.37 | 3.27/2.16/2.16 | 2.16 | YES | YES |
+| A G1 dx120 phi35 | fly | geo zeta0.14 G1 | 11.95 / 22.87 | 2.03 | nominal al6061 pad stiff hi 6025 rpm | 0 | 0 | 5.12/2.23/2.16 | 6.25/3.27/2.37 | 3.38/2.16/2.16 | 2.16 | YES | YES |
+| A G1 dx120 phi35 | fwd | geo zeta0.035 G1 | 3.24 / 5.51 | 1.00 | nominal petg rigid+rot kd 10900 rpm | 0 | 0 | 7.52/2.44/2.44 | 6.45/3.82/2.19 | 4.12/2.33/2.44 | 2.19 | YES | YES |
+| A G1 dx120 phi35 | fwd | geo zeta0.07 G1 | 3.91 / 6.64 | 1.12 | nominal petg rigid+rot kd 10900 rpm | 0 | 0 | 6.86/2.44/2.44 | 6.45/3.76/2.19 | 3.88/2.30/2.44 | 2.19 | YES | YES |
+| A G1 dx120 phi35 | fwd | geo zeta0.1 G1 | 4.68 / 7.93 | 1.27 | nominal petg rigid+rot kd 10900 rpm | 0 | 0 | 6.45/2.41/2.44 | 6.45/3.76/2.19 | 3.82/2.30/2.44 | 2.19 | YES | YES |
+| A G1 dx120 phi35 | fwd | geo zeta0.14 G1 | 5.85 / 9.92 | 1.53 | nominal petg rigid+rot kd 10900 rpm | 0 | 0 | 6.16/2.41/2.44 | 6.45/3.70/2.19 | 3.82/2.30/2.44 | 2.19 | YES | YES |
+| A G3 dx120 phi50 | fly | geo zeta0.035 G3 | 24.52 / 47.54 | 3.16 | nominal al6061 pad stiff hi 6025 rpm | 3 | 3 | 10.23/2.72/2.16 | 6.25/3.76/2.37 | 7.52/2.85/2.16 | 2.16 | no | no |
+| A G3 dx120 phi50 | fly | geo zeta0.07 G3 | 25.23 / 48.90 | 3.32 | nominal al6061 pad stiff hi 6025 rpm | 3 | 4 | 9.92/2.72/2.16 | 6.25/3.76/2.37 | 7.41/2.85/2.16 | 2.16 | no | no |
+| A G3 dx120 phi50 | fly | geo zeta0.1 G3 | 26.17 / 50.69 | 3.51 | nominal al6061 pad stiff hi 6025 rpm | 3 | 6 | 9.62/2.68/2.16 | 6.25/3.76/2.37 | 7.29/2.85/2.16 | 2.16 | no | no |
+| A G3 dx120 phi50 | fly | geo zeta0.14 G3 | 27.81 / 53.81 | 3.85 | nominal al6061 pad stiff hi 6025 rpm | 6 | 6 | 9.33/2.68/2.16 | 6.25/3.76/2.37 | 7.18/2.85/2.16 | 2.16 | no | no |
+| A G3 dx120 phi50 | fwd | geo zeta0.035 G3 | 7.42 / 12.90 | 2.37 | nominal petg rigid+rot kd 10900 rpm | 0 | 0 | 10.88/2.94/2.44 | 6.45/4.25/2.19 | 8.25/3.03/2.44 | 2.19 | YES | YES |
+| A G3 dx120 phi50 | fwd | geo zeta0.07 G3 | 8.17 / 14.16 | 2.48 | nominal petg rigid+rot kd 10900 rpm | 0 | 0 | 10.88/2.94/2.44 | 6.45/4.25/2.19 | 8.00/3.03/2.44 | 2.19 | YES | YES |
+| A G3 dx120 phi50 | fwd | geo zeta0.1 G3 | 9.09 / 15.73 | 2.62 | nominal petg rigid+rot kd 10900 rpm | 0 | 0 | 10.88/2.94/2.44 | 6.45/4.25/2.19 | 7.88/3.03/2.44 | 2.19 | YES | YES |
+| A G3 dx120 phi50 | fwd | geo zeta0.14 G3 | 10.60 / 18.29 | 2.86 | nominal petg rigid+rot kd 10900 rpm | 0 | 0 | 10.88/2.94/2.44 | 6.45/4.25/2.19 | 7.76/3.03/2.44 | 2.19 | YES | YES |
+| A G5 dx120 phi42 | fly | geo zeta0.035 G5 | 18.15 / 35.11 | 2.46 | nominal al6061 pad stiff hi 6025 rpm | 3 | 3 | 8.38/2.60/2.16 | 6.25/3.70/2.37 | 5.61/2.72/2.16 | 2.16 | no | no |
+| A G5 dx120 phi42 | fly | geo zeta0.07 G5 | 18.85 / 36.44 | 2.61 | nominal al6061 pad stiff hi 6025 rpm | 3 | 3 | 7.88/2.60/2.16 | 6.25/3.70/2.37 | 5.44/2.72/2.16 | 2.16 | no | no |
+| A G5 dx120 phi42 | fly | geo zeta0.1 G5 | 19.77 / 38.19 | 2.80 | nominal al6061 pad stiff hi 6025 rpm | 3 | 3 | 7.64/2.60/2.16 | 6.25/3.65/2.37 | 5.28/2.72/2.16 | 2.16 | no | no |
+| A G5 dx120 phi42 | fly | geo zeta0.14 G5 | 21.36 / 41.23 | 3.12 | nominal al6061 pad stiff hi 6025 rpm | 3 | 6 | 7.29/2.60/2.16 | 6.25/3.65/2.37 | 5.28/2.72/2.16 | 2.16 | no | no |
+| A G5 dx120 phi42 | fwd | geo zeta0.035 G5 | 5.82 / 10.07 | 1.82 | nominal petg rigid+rot kd 10900 rpm | 0 | 0 | 9.92/2.85/2.44 | 6.45/4.19/2.19 | 6.35/2.89/2.44 | 2.19 | YES | YES |
+| A G5 dx120 phi42 | fwd | geo zeta0.07 G5 | 6.54 / 11.30 | 1.92 | nominal petg rigid+rot kd 10900 rpm | 0 | 0 | 9.48/2.81/2.44 | 6.45/4.19/2.19 | 6.06/2.89/2.44 | 2.19 | YES | YES |
+| A G5 dx120 phi42 | fwd | geo zeta0.1 G5 | 7.43 / 12.79 | 2.06 | nominal petg rigid+rot kd 10900 rpm | 0 | 0 | 9.05/2.81/2.44 | 6.45/4.12/2.19 | 5.88/2.89/2.44 | 2.19 | YES | YES |
+| A G5 dx120 phi42 | fwd | geo zeta0.14 G5 | 8.84 / 15.19 | 2.30 | nominal petg rigid+rot kd 10900 rpm | 0 | 0 | 8.64/2.81/2.44 | 6.45/4.12/2.19 | 5.79/2.89/2.44 | 2.19 | YES | YES |
+| A MIX G3 | fly | geo zeta0.22 MIX sil0.07 | 31.96 / 61.76 | 4.67 | nominal al6061 pad stiff hi 6025 rpm | 6 | 6 | 8.77/2.68/2.16 | 6.25/3.76/2.37 | 7.07/2.85/2.16 | 2.16 | no | no |
+| A MIX G3 | fly | geo zeta0.24 MIX sil0.15 | 33.11 / 63.96 | 4.89 | nominal al6061 pad stiff hi 6025 rpm | 6 | 6 | 8.77/2.68/2.16 | 6.25/3.70/2.37 | 7.07/2.85/2.16 | 2.16 | no | no |
+| A MIX G3 | fwd | geo zeta0.22 MIX sil0.07 | 14.13 / 24.33 | 3.53 | nominal petg rigid+rot kd 10900 rpm | 0 | 0 | 10.55/2.89/2.44 | 6.45/4.25/2.19 | 7.52/3.03/2.44 | 2.19 | YES | YES |
+| A MIX G3 | fwd | geo zeta0.24 MIX sil0.15 | 15.07 / 25.94 | 3.73 | nominal petg rigid+rot kd 10900 rpm | 0 | 1 | 10.55/2.89/2.44 | 6.45/4.19/2.19 | 7.52/3.03/2.44 | 2.19 | YES | no |

@@ -8,7 +8,7 @@
  "engine": "CYCLES",
  "device": "GPU",
  "samples": 64,
- "render_s": 17.0,
+ "render_s": 19.17,
  "explode": 0.0,
  "camera": {
   "preset": "closeup",
@@ -17,11 +17,12 @@
   "ortho": false,
   "lens_mm": 70,
   "location_m": [
-   -0.5425,
-   0.5165,
-   0.3779
+   -1.1969,
+   0.8423,
+   0.6006
   ],
   "fit": [
+   "CGE-002-A",
    "CGE-003-UR",
    "PRP-001-UR",
    "PRP-006-UR",
@@ -38,88 +39,103 @@
  },
  "caption": {
   "title": "Propulsion station (upper right)",
-  "sub": "X2216 on a canted cup at the end of a CF arm, APC 9x4.5MR prop on its adapter and spinner nut"
+  "sub": "X2216 on a canted cup at the end of a CF arm, APC 9x4.5MRP prop on its adapter with an M5 nyloc nut"
  },
  "subject_px": [
-  145,
-  277,
-  1549,
-  1035
+  251,
+  251,
+  1245,
+  747
  ],
  "callouts": [
   {
    "item": "PRP-001-UR",
-   "x": 751.0,
-   "y": 562.5,
+   "x": 522.5,
+   "y": 371.0,
    "title": "PRP-001-UR",
    "text": "SunnySky X2216 880KV",
    "detail": null,
    "role": "context",
    "occluded": false,
    "world_m": [
-    -0.125,
-    0.2347,
-    0.1626
+    -0.1269,
+    0.2345,
+    0.1637
    ]
   },
   {
    "item": "PRP-002-UR",
-   "x": 721.4,
-   "y": 476.5,
+   "x": 504.4,
+   "y": 327.0,
    "title": "PRP-002-UR",
-   "text": "APC 9x4.5MR prop (real blade)",
+   "text": "APC 9x4.5MRP prop (real blade)",
    "detail": null,
    "role": "context",
    "occluded": false,
    "world_m": [
-    -0.1416,
-    0.2517,
-    0.1881
+    -0.1422,
+    0.251,
+    0.1906
    ]
   },
   {
    "item": "PRP-004-UR",
-   "x": 877.0,
-   "y": 560.9,
+   "x": 569.2,
+   "y": 369.0,
    "title": "PRP-004-UR",
    "text": "Prop adapter",
    "detail": null,
    "role": "context",
    "occluded": false,
    "world_m": [
-    -0.1452,
-    0.2221,
-    0.1669
+    -0.1451,
+    0.2227,
+    0.1676
    ]
   },
   {
    "item": "PRP-005-UR",
-   "x": 893.8,
-   "y": 530.6,
+   "x": 576.8,
+   "y": 358.5,
    "title": "PRP-005-UR",
-   "text": "Spinner nut",
+   "text": "M5 nyloc nut",
    "detail": null,
    "role": "context",
    "occluded": false,
    "world_m": [
-    -0.1485,
+    -0.1487,
     0.221,
-    0.1734
+    0.1729
    ]
   },
   {
    "item": "CGE-003-UR",
-   "x": 612.9,
-   "y": 532.6,
+   "x": 465.3,
+   "y": 360.6,
    "title": "CGE-003-UR",
    "text": "Canted motor cup (17 deg)",
    "detail": null,
    "role": "context",
    "occluded": false,
    "world_m": [
-    -0.0987,
-    0.247,
-    0.1623
+    -0.0985,
+    0.246,
+    0.1625
+   ]
+  },
+  {
+   "item": "CGE-002-A",
+   "x": 875.5,
+   "y": 554.4,
+   "title": "CGE-002-A",
+   "text": "Arm 10 x 8 CF tube, one piece cup to cup",
+   "detail": null,
+   "role": "context",
+   "occluded": false,
+   "world_m": [
+    -0.0895,
+    0.0225,
+    0.0159
    ]
   }
  ],
@@ -132,24 +148,38 @@
    "mass_g": 43.3,
    "subsystem": "cage",
    "bbox_px": [
-    1224,
-    767,
-    1549,
-    999
+    789,
+    506,
+    968,
+    619
+   ]
+  },
+  {
+   "id": "CGE-002-A",
+   "role": "context",
+   "name": "Arm tube A 10x8 x 0.5525 m, ONE continuous tube from motor cup to motor cup through the hub (D-202; UR + LL)",
+   "status": "MODELLED",
+   "mass_g": 25.0,
+   "subsystem": "cage",
+   "bbox_px": [
+    479,
+    347,
+    1245,
+    747
    ]
   },
   {
    "id": "CGE-003-UR",
    "role": "context",
-   "name": "Motor cup (UR; QP-4 FIXES 5 -> 4 g, EST, +0.3 g lead collar and hole D-198)",
+   "name": "Motor cup (UR; printed SOLID, 100 % infill PETG, 14.96 g from the CAD volume, T-135 N-M2; the mass roll-up reads printed_mass.json, not this placeholder)",
    "status": "MODELLED",
-   "mass_g": 8.96,
+   "mass_g": 14.96,
    "subsystem": "cage",
    "bbox_px": [
-    551,
-    402,
-    781,
-    624
+    438,
+    306,
+    554,
+    411
    ]
   },
   {
@@ -160,10 +190,10 @@
    "mass_g": 8.6,
    "subsystem": "cage",
    "bbox_px": [
-    1073,
-    685,
-    1410,
-    903
+    737,
+    475,
+    892,
+    575
    ]
   },
   {
@@ -174,10 +204,10 @@
    "mass_g": 10.2,
    "subsystem": "cage",
    "bbox_px": [
-    145,
-    895,
-    1361,
-    1035
+    251,
+    566,
+    857,
+    624
    ]
   },
   {
@@ -188,10 +218,10 @@
    "mass_g": 67.5,
    "subsystem": "propulsion",
    "bbox_px": [
-    655,
-    445,
-    888,
-    605
+    482,
+    325,
+    581,
+    391
    ]
   },
   {
@@ -202,10 +232,10 @@
    "mass_g": 9.2,
    "subsystem": "propulsion",
    "bbox_px": [
-    592,
-    417,
-    797,
-    622
+    456,
+    313,
+    546,
+    403
    ]
   },
   {
@@ -216,10 +246,10 @@
    "mass_g": 3.6,
    "subsystem": "propulsion",
    "bbox_px": [
-    796,
-    479,
-    933,
-    576
+    539,
+    338,
+    594,
+    378
    ]
   },
   {
@@ -230,10 +260,10 @@
    "mass_g": 1.4,
    "subsystem": "propulsion",
    "bbox_px": [
-    872,
-    506,
-    930,
-    557
+    568,
+    348,
+    593,
+    368
    ]
   },
   {
@@ -244,10 +274,10 @@
    "mass_g": 11.06,
    "subsystem": "propulsion",
    "bbox_px": [
-    350,
-    277,
-    1254,
-    724
+    352,
+    251,
+    759,
+    454
    ]
   },
   {
@@ -258,10 +288,10 @@
    "mass_g": null,
    "subsystem": "harness",
    "bbox_px": [
-    597,
-    477,
-    1438,
-    875
+    458,
+    339,
+    895,
+    556
    ]
   }
  ],
@@ -276,7 +306,9 @@
   "AVN-009-S",
   "AVN-009-T",
   "AVN-010",
-  "CGE-002-A",
+  "AVN-011",
+  "AVN-012",
+  "AVN-013",
   "CGE-002-B",
   "CGE-003-LL",
   "CGE-003-LR",
@@ -306,6 +338,7 @@
   "E-HRN-10",
   "E-HRN-11",
   "E-HRN-12",
+  "E-HRN-13",
   "E-HRN-14",
   "E-HRN-15",
   "FIN-001-L",
@@ -357,6 +390,8 @@
   "MEC-005-R",
   "MEC-008-L",
   "MEC-008-R",
+  "MEC-009-L",
+  "MEC-009-R",
   "PRP-001-LL",
   "PRP-001-LR",
   "PRP-001-UL",
@@ -400,7 +435,10 @@
   "WNG-013-L",
   "WNG-013-R",
   "WNG-014-L",
-  "WNG-014-R"
+  "WNG-014-R",
+  "WNG-015-L",
+  "WNG-015-R",
+  "WNG-016"
  ],
  "clipped": [],
  "legend": [

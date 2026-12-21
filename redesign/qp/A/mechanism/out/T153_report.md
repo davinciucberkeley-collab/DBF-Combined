@@ -1,0 +1,13 @@
+# T-153 report (fixes for docs/audits/2026-12-08-ready-for-review-pass.md), 2026-12-08
+
+Checks: `python -I tools/ledger_audit.py` 0 errors; `python -I redesign/qp/A/proofs/run_all.py` OK, graph.json fails 0 (114 claims); `python -I redesign/qp/A/bom_a.py` total $1,991.56, margin $8.44, 19 of 58 lines unverified. No task statuses changed. Nothing committed.
+
+| Finding | What changed |
+|---|---|
+| T-110 stale evidence, missing .refresh_work logs | docs/task-ledger.md row T-110: evidence now cites cad/out/ASSEMBLY.md (77 / 137 / 0), REPORT.md, glb/glb_report.json (all exist); 77/129/0 marked as 2026-12-02; allowable marked UNVERIFIED; AM-098 review "not accepted", M-1 and M-5 listed as without closure note. Not done: the closure table itself (needs tracing in a_build_steps.py; not attempted). |
+| T-112 stale / conflicting counts | Row T-112: "67 of 67 drawing sheets", 326 vs 320 and 110 vs 114 conflicts noted, 11 stale targets noted, no screenshots recorded. Not done: re-running refresh.py (forbidden here), regenerating counts. |
+| T-129 no visual for topics 3, 4, 9 | Checked highlights/ and redesign/site/assets: nothing fits. DEMO-INDEX.md already says "No visual yet" for 3, 4, 9, left unchanged. Row T-129 now says the criterion is not met and the index counts are stale. |
+| T-130 stale 134 / mass / claims | docs/integration/team-handoffs.md updated (137 STEPs, whole STEP 27,490,993 / lite 13,864,269 bytes, cad_mass 1.71424 kg and Ixx/Iyy/Izz, 114 claims, graph 605 nodes / 1,315 edges, 1.963 kg, 27.53 mm, mfg_strategy 58 lines, $1,991.56). "Current by fingerprint" replaced; refresh --check for step not re-run. Row T-130 text corrected. step/README.md and davinci-step-parts.csv still stale (not edited, outside brief). |
+| T-138 BOM W02 verified | redesign/qp/A/BOM-A.csv line 6: flag EST, status unverified, note added; price unchanged. Row T-138 gains coverage gaps and charger re-read. Not done: re-opening pack and other vendor pages. |
+| T-139 file older than D-278 | tools/sensitivity_a.py: added `--out <stem>` (lines 26-30). The re-run finished after about 20 minutes (over the 10-minute guide; I wrongly thought it was killed): docs/audits/2026-12-05-sensitivity-2026-12-08.md/.json exist (13 claims under 5 %, +2 %/+3 % mass flips CRUISE-AVAIL and STALL-PRED). Row T-139 and the CHANGE-LOG row quote both files' numbers. CHANGE-LOG.md: appended row "D-277 correction (T-153)" with the same numbers. |
+| T-140 withdrawn levers hidden | Row T-140 evidence: "D-277 as corrected (levers 3 and 4 kept; 1 and 2 withdrawn)", reviews and D277_sims cited (all exist). Not done: "superseded by D-278 / D-281" header in knowledge/margin-recovery-2026-12-05.md (outside the listed outputs). |

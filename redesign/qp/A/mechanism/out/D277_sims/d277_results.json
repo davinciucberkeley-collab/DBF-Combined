@@ -1,0 +1,326 @@
+{
+ "D277_FWDCG_RQ4": {
+  "mass": 1.949,
+  "pitch_use_15": 0.87,
+  "elevon_max_deg": 20.0,
+  "t_elevon_sat_s": 0.45,
+  "t_to_1.3Vs_s": 10.2,
+  "alt_peak_abs": 93.1,
+  "alt_max_gain": 42.2,
+  "u_max": 0.812,
+  "t_cap_run_s": 0.0,
+  "t_ge85_s": 0,
+  "roll_max_abs_after_fwdone": 40.6,
+  "touch_in_flight": false
+ },
+ "D277_FWDCG_T074": {
+  "mass": 1.949,
+  "pitch_use_15": 0.73,
+  "elevon_max_deg": 11.0,
+  "t_elevon_sat_s": 0,
+  "t_to_1.3Vs_s": 10.2,
+  "alt_peak_abs": 93.2,
+  "alt_max_gain": 42.3,
+  "u_max": 0.812,
+  "t_cap_run_s": 0.0,
+  "t_ge85_s": 0,
+  "roll_max_abs_after_fwdone": 0.7,
+  "touch_in_flight": false
+ },
+ "D277_NP44_T074": {
+  "mass": 1.949,
+  "pitch_use_15": 0.46,
+  "elevon_max_deg": 7.0,
+  "t_elevon_sat_s": 0,
+  "t_to_1.3Vs_s": 10.4,
+  "alt_peak_abs": 94.5,
+  "alt_max_gain": 43.4,
+  "u_max": 0.806,
+  "t_cap_run_s": 0.0,
+  "t_ge85_s": 0,
+  "roll_max_abs_after_fwdone": 0.8,
+  "touch_in_flight": false
+ },
+ "D277_RQ4": {
+  "mass": 1.949,
+  "pitch_use_15": 0.77,
+  "elevon_max_deg": 19.7,
+  "t_elevon_sat_s": 0.05,
+  "t_to_1.3Vs_s": 10.4,
+  "alt_peak_abs": 94.4,
+  "alt_max_gain": 43.3,
+  "u_max": 0.808,
+  "t_cap_run_s": 0.0,
+  "t_ge85_s": 0,
+  "roll_max_abs_after_fwdone": 40.8,
+  "touch_in_flight": false
+ },
+ "D277_RQ4b": {
+  "mass": 1.949,
+  "pitch_use_15": 0.77,
+  "elevon_max_deg": 19.7,
+  "t_elevon_sat_s": 0.05,
+  "t_to_1.3Vs_s": 10.4,
+  "alt_peak_abs": 94.4,
+  "alt_max_gain": 43.2,
+  "u_max": 0.808,
+  "t_cap_run_s": 0.0,
+  "t_ge85_s": 0,
+  "roll_max_abs_after_fwdone": 40.8,
+  "touch_in_flight": false
+ },
+ "D277_RQ5": {
+  "mass": 1.949,
+  "pitch_use_15": 0.67,
+  "elevon_max_deg": 15.3,
+  "t_elevon_sat_s": 0,
+  "t_to_1.3Vs_s": 10.4,
+  "alt_peak_abs": 93.6,
+  "alt_max_gain": 42.6,
+  "u_max": 0.808,
+  "t_cap_run_s": 0.0,
+  "t_ge85_s": 0,
+  "roll_max_abs_after_fwdone": 19.6,
+  "touch_in_flight": false
+ },
+ "D277_RQ5b": {
+  "mass": 1.949,
+  "pitch_use_15": 0.67,
+  "elevon_max_deg": 15.5,
+  "t_elevon_sat_s": 0,
+  "t_to_1.3Vs_s": 10.4,
+  "alt_peak_abs": 94.6,
+  "alt_max_gain": 43.4,
+  "u_max": 0.809,
+  "t_cap_run_s": 0.0,
+  "t_ge85_s": 0,
+  "roll_max_abs_after_fwdone": 19.9,
+  "touch_in_flight": false
+ },
+ "D277_T074": {
+  "mass": 1.949,
+  "pitch_use_15": 0.57,
+  "elevon_max_deg": 8.6,
+  "t_elevon_sat_s": 0,
+  "t_to_1.3Vs_s": 10.3,
+  "alt_peak_abs": 93.5,
+  "alt_max_gain": 42.4,
+  "u_max": 0.808,
+  "t_cap_run_s": 0.0,
+  "t_ge85_s": 0,
+  "roll_max_abs_after_fwdone": 0.8,
+  "touch_in_flight": false
+ },
+ "D277_T074_lua": {
+  "mass": 1.949,
+  "pitch_use_15": 0.48,
+  "elevon_max_deg": 7.2,
+  "t_elevon_sat_s": 0,
+  "t_to_1.3Vs_s": 8.6,
+  "alt_peak_abs": 104.1,
+  "alt_max_gain": 52.9,
+  "u_max": 0.906,
+  "t_cap_run_s": 0.1,
+  "t_ge85_s": 0.1,
+  "roll_max_abs_after_fwdone": 0.7,
+  "touch_in_flight": false
+ },
+ "D277_T074_lua_fresh": {
+  "mass": 1.949,
+  "pitch_use_15": 0.57,
+  "elevon_max_deg": 8.6,
+  "t_elevon_sat_s": 0,
+  "t_to_1.3Vs_s": 10.2,
+  "alt_peak_abs": 94.0,
+  "alt_max_gain": 42.9,
+  "u_max": 0.811,
+  "t_cap_run_s": 0.0,
+  "t_ge85_s": 0,
+  "roll_max_abs_after_fwdone": 0.8,
+  "touch_in_flight": false
+ },
+ "D277_T074_lua_nobatt": {
+  "mass": 1.949,
+  "pitch_use_15": 0.57,
+  "elevon_max_deg": 8.6,
+  "t_elevon_sat_s": 0,
+  "t_to_1.3Vs_s": 10.2,
+  "alt_peak_abs": 93.4,
+  "alt_max_gain": 42.3,
+  "u_max": 0.808,
+  "t_cap_run_s": 0.0,
+  "t_ge85_s": 0,
+  "roll_max_abs_after_fwdone": 0.8,
+  "touch_in_flight": false
+ },
+ "D277_T074b": {
+  "mass": 1.949,
+  "pitch_use_15": 0.59,
+  "elevon_max_deg": 8.9,
+  "t_elevon_sat_s": 0,
+  "t_to_1.3Vs_s": 10.4,
+  "alt_peak_abs": 94.4,
+  "alt_max_gain": 43.2,
+  "u_max": 0.808,
+  "t_cap_run_s": 0.0,
+  "t_ge85_s": 0,
+  "roll_max_abs_after_fwdone": 0.7,
+  "touch_in_flight": false
+ },
+ "D277_T074c": {
+  "mass": 1.949,
+  "pitch_use_15": 0.57,
+  "elevon_max_deg": 8.6,
+  "t_elevon_sat_s": 0,
+  "t_to_1.3Vs_s": 10.2,
+  "alt_peak_abs": 93.5,
+  "alt_max_gain": 42.3,
+  "u_max": 0.808,
+  "t_cap_run_s": 0.0,
+  "t_ge85_s": 0,
+  "roll_max_abs_after_fwdone": 0.8,
+  "touch_in_flight": false
+ },
+ "D277_TU09_T074": {
+  "mass": 1.949,
+  "pitch_use_15": 0.78,
+  "elevon_max_deg": 18.4,
+  "t_elevon_sat_s": 0,
+  "t_to_1.3Vs_s": 10.4,
+  "alt_peak_abs": 94.2,
+  "alt_max_gain": 43.2,
+  "u_max": 0.808,
+  "t_cap_run_s": 0.0,
+  "t_ge85_s": 0,
+  "roll_max_abs_after_fwdone": 40.8,
+  "touch_in_flight": false
+ },
+ "D277_Z5": {
+  "mass": 1.949,
+  "pitch_use_15": 0.53,
+  "elevon_max_deg": 8.1,
+  "t_elevon_sat_s": 0,
+  "t_to_1.3Vs_s": 8.7,
+  "alt_peak_abs": 97.6,
+  "alt_max_gain": 46.5,
+  "u_max": 0.853,
+  "t_cap_run_s": 0.0,
+  "t_ge85_s": 0.1,
+  "roll_max_abs_after_fwdone": 0.8,
+  "touch_in_flight": false,
+  "tipped_over": false,
+  "qland_sink_peak": 0.3
+ },
+ "D277_Z5_lua": {
+  "mass": 1.949,
+  "pitch_use_15": 0.52,
+  "elevon_max_deg": 7.8,
+  "t_elevon_sat_s": 0,
+  "t_to_1.3Vs_s": 8.3,
+  "alt_peak_abs": 108.5,
+  "alt_max_gain": 57.3,
+  "u_max": 0.822,
+  "t_cap_run_s": 0.0,
+  "t_ge85_s": 0,
+  "roll_max_abs_after_fwdone": 0.7,
+  "touch_in_flight": false,
+  "tipped_over": false,
+  "qland_sink_peak": 0.3
+ },
+ "D277_Z5b": {
+  "mass": 1.949,
+  "pitch_use_15": 0.51,
+  "elevon_max_deg": 7.8,
+  "t_elevon_sat_s": 0,
+  "t_to_1.3Vs_s": 8.7,
+  "alt_peak_abs": 96.8,
+  "alt_max_gain": 45.8,
+  "u_max": 0.853,
+  "t_cap_run_s": 0.0,
+  "t_ge85_s": 0.1,
+  "roll_max_abs_after_fwdone": 0.8,
+  "touch_in_flight": false,
+  "tipped_over": false,
+  "qland_sink_peak": 0.3
+ },
+ "D277_belly5": {
+  "files": [
+   "result.json"
+  ],
+  "tag": "D277_belly5",
+  "armed": true,
+  "mode_after_arm": 18,
+  "reached_alt": true,
+  "mode_hold": 19
+ },
+ "D277_h60": {
+  "files": [
+   "result.json"
+  ],
+  "tag": "D277_h60",
+  "armed": true,
+  "mode_after_arm": 18,
+  "reached_alt": true,
+  "mode_hold": 19
+ },
+ "D277_h60s2": {
+  "files": [
+   "result.json"
+  ],
+  "tag": "D277_h60s2",
+  "armed": true,
+  "mode_after_arm": 18,
+  "reached_alt": true,
+  "mode_hold": 19
+ },
+ "D277_h60s3": {
+  "files": [
+   "result.json"
+  ],
+  "tag": "D277_h60s3",
+  "armed": true,
+  "mode_after_arm": 18,
+  "reached_alt": true,
+  "mode_hold": 19
+ },
+ "D277_h70": {
+  "files": [
+   "result.json"
+  ],
+  "tag": "D277_h70",
+  "armed": true,
+  "mode_after_arm": 18,
+  "reached_alt": true,
+  "mode_hold": 19
+ },
+ "D277_h70s2": {
+  "files": [
+   "result.json"
+  ],
+  "tag": "D277_h70s2",
+  "armed": true,
+  "mode_after_arm": 18,
+  "reached_alt": true,
+  "mode_hold": 19
+ },
+ "D277_h80": {
+  "files": [
+   "result.json"
+  ],
+  "tag": "D277_h80",
+  "armed": true,
+  "mode_after_arm": 18,
+  "reached_alt": true,
+  "mode_hold": 19
+ },
+ "D277_h90": {
+  "files": [
+   "result.json"
+  ],
+  "tag": "D277_h90",
+  "armed": true,
+  "mode_after_arm": 18,
+  "reached_alt": true,
+  "mode_hold": 19
+ }
+}

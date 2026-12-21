@@ -1,0 +1,8 @@
+D279_belly5 lean 28.6 umax 0.767 t_ge85 0.0 floor 0.0 posmax 3.7 yawmax 7.2 cap_s 0.0
+D279_h60 lean 11.4 umax 0.776 t_ge85 0.0 floor 0.0 posmax 1.25 yawmax 10.0 cap_s 0.0
+D279_h60s2 lean 17.9 umax 0.77 t_ge85 0.0 floor 0.0 posmax 2.69 yawmax 11.1 cap_s 0.0
+D279_h60s3 lean 18.7 umax 0.8 t_ge85 0.0 floor 0.0 posmax 2.54 yawmax 13.2 cap_s 0.0
+D279_h70 lean 11.0 umax 0.781 t_ge85 0.0 floor 0.0 posmax 1.16 yawmax 10.0 cap_s 0.0
+D279_h70s2 lean 14.7 umax 0.771 t_ge85 0.0 floor 0.0 posmax 2.3 yawmax 10.5 cap_s 0.0
+D279_h80 lean 11.6 umax 0.785 t_ge85 0.0 floor 0.0 posmax 1.16 yawmax 9.6 cap_s 0.0
+D279_h90 lean 11.8 umax 0.77 t_ge85 0.0 floor 0.0 posmax 1.18 yawmax 7.7 cap_s 0.0

@@ -1,0 +1,14 @@
+fwd | zeta0.15 K6 | GM x1.0 4.25/2.44/2.44 | x0.8 6.35/3.65/2.19 | x1.2 2.64/2.37/2.44 | n sweep>30: 0 | top2 [(10.81, 'nominal', 'petg', 'rigid+rot', 'kd', 10900.0), (10.5, 'nominal', 'petg', 'rigid+rot', 'nom', 11250.0)]
+fwd | zeta0.2 K7 | GM x1.0 4.25/2.41/2.44 | x0.8 6.35/3.59/2.19 | x1.2 3.03/2.37/2.44 | n sweep>30: 0 | top2 [(13.59, 'nominal', 'petg', 'rigid+rot', 'kd', 10900.0), (13.25, 'nominal', 'petg', 'rigid+rot', 'nom', 11250.0)]
+fwd | zeta0.3 K6 risk zeta0.30 | GM x1.0 4.39/2.41/2.44 | x0.8 6.35/3.48/2.19 | x1.2 3.82/2.44/2.44 | n sweep>30: 0 | top2 [(19.43, 'nominal', 'petg', 'rigid+rot', 'kd', 10900.0), (18.99, 'nominal', 'petg', 'rigid+rot', 'nom', 11250.0)]
+fwd | zeta0.15 K6 risk f x0.9 | GM x1.0 2.60/2.26/2.44 | x0.8 6.25/3.43/2.19 | x1.2 2.00/2.13/2.44 | n sweep>30: 0 | top2 [(9.44, 'nominal', 'petg', 'rigid+rot', 'kd', 10900.0), (9.19, 'nominal', 'petg', 'rigid+rot', 'nom', 11250.0)]
+fwd | zeta0.15 K6 risk f x1.1 | GM x1.0 5.97/2.56/2.44 | x0.8 6.35/3.76/2.19 | x1.2 3.76/2.56/2.44 | n sweep>30: 0 | top2 [(12.26, 'nominal', 'petg', 'rigid+rot', 'kd', 10900.0), (11.9, 'nominal', 'petg', 'rigid+rot', 'nom', 11250.0)]
+fwd | zeta0.1 K6 risk zeta0.10 | GM x1.0 4.45/2.44/2.44 | x0.8 6.25/3.65/2.19 | x1.2 2.33/2.37/2.44 | n sweep>30: 0 | top2 [(8.24, 'nominal', 'petg', 'rigid+rot', 'kd', 10900.0), (7.97, 'nominal', 'petg', 'rigid+rot', 'nom', 11250.0)]
+fwd D185 flags 28 of 72 mass 1.9305
+fly | zeta0.15 K6 | GM x1.0 3.54/2.23/2.16 | x0.8 6.06/3.22/2.37 | x1.2 2.44/2.19/2.16 | n sweep>30: 0 | top2 [(24.15, 'nominal', 'al6061', 'pad stiff', 'hi', 6025.0), (24.01, 'nominal', 'al6061', 'pad stiff', 'hi', 6025.0)]
+fly | zeta0.2 K7 | GM x1.0 3.54/2.23/2.16 | x0.8 6.06/3.22/2.37 | x1.2 2.94/2.23/2.16 | n sweep>30: 0 | top2 [(28.2, 'nominal', 'al6061', 'pad stiff', 'hi', 6025.0), (28.04, 'nominal', 'al6061', 'pad stiff', 'hi', 6025.0)]
+fly | zeta0.3 K6 risk zeta0.30 | GM x1.0 3.65/2.23/2.16 | x0.8 6.06/3.13/2.37 | x1.2 3.76/2.26/2.16 | n sweep>30: 10 | top2 [(39.72, 'lower', 'petg', 'rigid+rot', 'hi', 11325.0), (37.97, 'nominal', 'petg', 'rigid+rot', 'nom', 11000.0)]
+fly | zeta0.15 K6 risk f x0.9 | GM x1.0 2.19/2.06/2.16 | x0.8 6.06/3.08/2.37 | x1.2 1.94/2.00/2.16 | n sweep>30: 0 | top2 [(20.25, 'nominal', 'al6061', 'pad stiff', 'hi', 6025.0), (20.13, 'nominal', 'al6061', 'pad stiff', 'hi', 6025.0)]
+fly | zeta0.15 K6 risk f x1.1 | GM x1.0 5.04/2.37/2.16 | x0.8 6.06/3.38/2.37 | x1.2 3.38/2.37/2.16 | n sweep>30: 0 | top2 [(28.57, 'nominal', 'al6061', 'pad stiff', 'hi', 6025.0), (28.41, 'nominal', 'al6061', 'pad stiff', 'hi', 6025.0)]
+fly | zeta0.1 K6 risk zeta0.10 | GM x1.0 3.59/2.26/2.16 | x0.8 6.06/3.27/2.37 | x1.2 1.97/2.19/2.16 | n sweep>30: 0 | top2 [(20.72, 'nominal', 'al6061', 'pad stiff', 'hi', 6025.0), (20.6, 'nominal', 'al6061', 'pad stiff', 'hi', 6025.0)]
+fly D185 flags 42 of 72 mass 1.9305

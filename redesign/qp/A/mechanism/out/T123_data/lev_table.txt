@@ -1,0 +1,16 @@
+L0 flying baseline (nominal group)            kd  sweep 9.58/13.84 win 4.95/5.07 GM pit 8.00 rll 8.12 yaw 2.16
+L0 flying baseline (nominal group)            nom sweep 10.14/14.50 win 5.08/5.15 GM pit 7.88 rll 8.77 yaw 2.16
+L0 flying baseline (nominal group)            hi  sweep 32.54/61.22 win 5.85/5.86 GM pit 6.86 rll 9.77 yaw 2.19
+L1 flying + FC mount f x0.8                   kd  sweep 7.45/10.75 win 3.81/3.89 GM pit 6.16 rll 8.00 yaw 2.16
+L1 flying + FC mount f x0.8                   nom sweep 7.91/11.31 win 3.91/3.96 GM pit 5.44 rll 8.64 yaw 2.16
+L1 flying + FC mount f x0.8                   hi  sweep 24.24/45.60 win 4.44/4.44 GM pit 4.81 rll 9.62 yaw 2.16
+L2 flying + FC at s+0.150                     kd  sweep 11.57/16.42 win 5.16/5.19 GM pit 9.92 rll 8.12 yaw 2.16
+L2 flying + FC at s+0.150                     nom sweep 11.66/17.17 win 5.27/5.32 GM pit 11.05 rll 8.77 yaw 2.16
+L2 flying + FC at s+0.150                     hi  sweep 29.24/54.45 win 5.84/5.85 GM pit 9.62 rll 9.77 yaw 2.16
+L3 flying + pack on the opposite tray face    kd  sweep 9.79/14.10 win 5.02/5.07 GM pit 7.88 rll 8.12 yaw 2.23
+L3 flying + pack on the opposite tray face    nom sweep 10.41/14.96 win 5.19/5.19 GM pit 7.76 rll 8.77 yaw 2.26
+L3 flying + pack on the opposite tray face    hi  sweep 32.45/59.98 win 6.15/6.16 GM pit 6.65 rll 9.77 yaw 2.26
+flying: cases with sweep > 30: 13 of 72
+Counter({'rigid+rot': 8, 'pad stiff': 2, 'pad soft ': 1, 'pad nom (': 1, 'pad nom, ': 1})
+Counter({'nominal/al6061': 8, 'lower/petg': 3, 'nominal/petg': 2})
+nominal-group flying 0.5%: [('kd', 13.84), ('nom', 14.5), ('hi', 61.22)]

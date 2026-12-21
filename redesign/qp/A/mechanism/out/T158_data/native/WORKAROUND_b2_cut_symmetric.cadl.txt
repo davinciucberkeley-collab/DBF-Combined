@@ -1,0 +1,4 @@
+sketch s(front_plane) { const r = rect(20, 20); }
+const body = new Extrude(s, 10, { operation: "new", direction: "forward" });
+sketch h(front_plane) { const c = circle(0, 0, 3); }
+const c1 = new Extrude(h, 6, { operation: "cut", direction: "symmetric", target: body });

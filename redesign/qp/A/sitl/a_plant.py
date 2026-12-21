@@ -38,7 +38,9 @@ TURB = cfg.get("turb", 0.0)                                             # OU tur
 HOLD = cfg.get("hold_s", 60.0); ALT_TRIG = cfg.get("alt_trigger", 18.0); SETTLE = cfg.get('settle', 15.0); RAMP = 4.0
 CDW, CDF = cfg.get("cd_wing", 2.0), cfg.get("cd_fin", 2.0)              # plate Cd (sizing 2.0-2.05)
 ARM = cfg.get("arm", 1.0); WING_S = cfg.get("wing_s", 1.0); FIN_S = cfg.get("fin_s", 1.0); PORT = 9002 + 10 * cfg.get("inst", 0)
-S_W, B_W, C_W = 0.22 * WING_S, 0.90, 0.245; A_FIN = 2 * 0.36 * 0.12 * FIN_S
+# D-278 (T-143c): span, chord and DRAWN planform area from the CAD (planform_a: common.B, common.C, common.wing_area_drawn()); were the typed 0.22 x WING_S, 0.90, 0.245
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); import planform_a as _pf
+S_W, B_W, C_W = _pf.S * WING_S, _pf.B, _pf.C; A_FIN = 2 * 0.36 * 0.12 * FIN_S
 CG_AFT = 0.0246                                                         # CG aft of LE (sizing section 6); replaced by the CAD value below (cad=1, default)
 CADM = None
 if cfg.get("cad", 1):                                                   # QP-4 7.2 #2: the as-drawn aircraft (sitl/cad_mass.py -> cad_mass.json)
@@ -66,7 +68,8 @@ if FWD:
     ELV_FAIL = cfg.get("elv_scale_fail", 1.0)
 
 # ---- mass properties from the sizing mass table (g, x aft of LE, y, z); positions relative to CG, x forward
-items = [(220, 0.095, 0, 0), (36, 0.24, 0.45, 0), (260, -0.040, 0.19, 0.13), (32, -0.085, 0.19, 0.13), (40, 0.050, 0.19, 0.0),
+items = [(220, 0.095, 0, 0), (36, 0.24, _pf.SEMI, 0),   # D-278: tip lump at the semispan (was typed 0.45)
+         (260, -0.040, 0.19, 0.13), (32, -0.085, 0.19, 0.13), (40, 0.050, 0.19, 0.0),
          (232, -0.020, 0, 0), (110, 0.060, 0, 0), (30, 0.200, 0.30, 0), (120, -0.020, 0.19, 0.13), (35, 0.100, 0, 0)]
 tot = sum(i[0] for i in items); kk = M * 1000.0 / tot
 Ixx = Iyy = Izz = 0.0

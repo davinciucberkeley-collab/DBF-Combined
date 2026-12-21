@@ -1,0 +1,11 @@
+FIN-003-R V 4452.979 step 2326.643 (+91.3907%) ext nat [48.1, 24.585, 38.0] step [18.2, 24.6, 38.0] dext 29.900 solids 1 MISS/INFO
+FIN-009-R V 5082.847 step 2887.368 (+76.0374%) ext nat [110.0, 40.0, 23.703] step [110.0, 40.0, 23.703] dext 0.000 solids 3 MISS/INFO
+FIN-005-R V 3030.061 step 3030.375 (-0.0104%) ext nat [175.801, 27.0, 23.663] step [175.801, 27.0, 23.663] dext 0.000 solids 1 PASS
+AVN-010 V 1544.662 step 1544.674 (-0.0008%) ext nat [86.0, 169.0, 5.619] step [86.0, 169.0, 5.619] dext 0.000 solids 14 PASS
+WNG-008-RL V 2939.564 step 2939.531 (+0.0011%) ext nat [42.75, 116.0, 6.479] step [42.75, 116.0, 6.479] dext 0.000 solids 1 PASS
+WNG-008-RU V 2913.615 step None (n/a) ext nat [44.75, 116.0, 7.021] step [44.75, 116.0, 7.021] dext 0.000 solids 1 MISS/INFO
+WNG-006-R V 75860.411 step 76529.452 (-0.8742%) ext nat [61.25, 309.0, 8.637] step [61.509, 309.0, 9.831] dext 1.194 solids 1 MISS/INFO
+CGE-008 V 10538.722 step 10427.716 (+1.0645%) ext nat [65.2, 112.0, 23.5] step [65.2, 112.0, 23.5] dext 0.000 solids 1 MISS/INFO
+FIN-003-R+seat V 2330.901 step 2326.643 (+0.1830%) ext nat [18.2, 24.585, 38.0] step [18.2, 24.6, 38.0] dext 0.015 solids 1 MISS/INFO
+FIN-009-R V 5082.770 step 2887.368 (+76.0347%) ext nat [110.0, 40.0, 23.703] step [110.0, 40.0, 23.703] dext 0.000 solids 2 MISS/INFO
+FIN-009-R V 7283.259 step 2887.368 (+152.2456%) ext nat [110.0, 40.0, 23.703] step [110.0, 40.0, 23.703] dext 0.000 solids 2 MISS/INFO

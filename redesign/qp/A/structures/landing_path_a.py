@@ -1,7 +1,7 @@
 """T-064r F1/F10: every part on the CAD foot load path, checked on CAD dimensions at the loads of the rigid-body landing sim.
     python -I landing_path_a.py [--legacy] [--quick] > out.txt          (about 2-3 min; --quick = fewer cases)
 Categories: rigid-body dynamics (landing_a.py force histories, CAD ground plane and CG) + hand-calculation part checks (statics, beam / tube / bond theory).  No FEA.
-Load path (CAD, redesign/qp/A/cad/amodel): foot pad GER-002 (EVA/PE 12x15x30, PSA to the shoe plate) -> shoe GER-001 (PETG: plate 5.5x21x15, ring 12 long on the fin tube, epoxy)
+Load path (CAD, redesign/qp/A/cad/amodel): foot pad GER-002 (EVA/PE 12x15x33 since D-277, was 30; PSA to the shoe plate) -> shoe GER-001 (PETG: plate 5.5x21x15, ring 12 long on the fin tube, epoxy)
 -> fin tube FIN-001 16x14 -> root block FIN-003 (PETG: ring 60 long on the tube, socket 19x19 over x 0.255-0.286) -> rib FIN-002 14x12 -> saddle FIN-005 (PETG: socket
 over x 0.0665-0.0905, ring 60 long on the spar) -> spar WNG-002 12x10.  Dimensions are read from wing.py / electrical.py / common.py; the few that are only in the build
 code (shoe plate, pad box) are taken from electrical.py build_landing and checked against the stub-built part boxes below.

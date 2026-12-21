@@ -1,0 +1,12 @@
+// HRN-003-R phase-lead raceway (printed), electrical.py:574-579: x-prism of two nested rects (outer y 14.2000..23.8000, z -0.6000..6.0000; interior y 14.8000..23.2000, z 0.0000..5.4000; RW_* common.py:144-145) from x -61.2000 to 22.5000 (common.py:147), front wall box x -61.8000..-61.2000, window cuts x -60.8000..-54.3000 (CD_WX electrical.py:436): upper y 14.8000..19.6000 z 5.3999..6.0001; lower y 18.4000..23.2000 z -0.6001..0.0001 (RW_YU/RW_YL common.py:148, CD_HW electrical.py:428).
+// Own origin: x=0 at the window start (world x -60.8000); right_plane sketch (x,y) = world (y,z); forward = +x. Windows are cut first from the origin plane (forward), then the wall (solid, reverse 1.0000) is added and the interior reopened for the 0.4000 mm in front of the origin (cut reverse): this avoids a cut that starts off the plane.
+sketch s(right_plane) { const o = rect(14.2000, -0.6000, 9.6000, 6.6000); const i = rect(14.8000, 0.0000, 8.4000, 5.4000); }
+const body = new Extrude(s, 83.3000, { operation: "new", direction: "forward" });
+sketch u(right_plane) { const r = rect(14.8000, 5.3999, 4.8000, 0.6002); }
+const w1 = new Extrude(u, 6.5000, { operation: "cut", direction: "forward", target: body });
+sketch l(right_plane) { const r = rect(18.4000, -0.6001, 4.8000, 0.6002); }
+const w2 = new Extrude(l, 6.5000, { operation: "cut", direction: "forward", target: w1 });
+sketch f(right_plane) { const r = rect(14.2000, -0.6000, 9.6000, 6.6000); }
+const wall = new Extrude(f, 1.0000, { operation: "add", direction: "reverse", target: w2 });
+sketch k(right_plane) { const r = rect(14.8000, 0.0000, 8.4000, 5.4000); }
+const open = new Extrude(k, 0.4000, { operation: "cut", direction: "reverse", target: wall });

@@ -1,0 +1,3 @@
+C6b arms 10x8 + pack -10 mm + isolator 30 Hz zeta 0.3 at s+0.075
+C6b arms 10x8 + pack -10 mm + isolator 30 Hz zeta 0.2 at s+0.075
+C6b arms 10x8 + pack -10 mm + isolator 45 Hz zeta 0.3 at s+0.075

@@ -1,0 +1,3340 @@
+{
+ "generated_by": "tools/sensitivity_a.py",
+ "graph": "redesign/qp/A/proofs/out/graph.json",
+ "reproduction": {
+  "calculated_claims_compared": 52,
+  "max_abs_diff_value": 0.0,
+  "worst_claim": null,
+  "max_rel_diff_value": 0.0,
+  "max_abs_diff_margin": 0.0
+ },
+ "counts": {
+  "claims_with_numeric_limit": 100,
+  "calculated": 44,
+  "stored": 56,
+  "est_inputs_numeric": 83,
+  "est_inputs_swept": 36,
+  "est_inputs_no_calculated_claim": 47,
+  "est_non_numeric_skipped": 13,
+  "est_zero_skipped": 0,
+  "claims_without_est_input": 15
+ },
+ "claims": [
+  {
+   "id": "CL-A-MASS-PRED",
+   "title": "Predicted take-off mass against the 20 kg team carry figure (AM-103)",
+   "unit": "kg",
+   "value": 1.978813818181818,
+   "op": "<=",
+   "limit": 20.0,
+   "limit_ref": "P:req.mass_carry_kg",
+   "margin": 0.901059309090909,
+   "kind": "calculated",
+   "n_est_inputs": 4,
+   "source": null,
+   "param_note": ""
+  },
+  {
+   "id": "CL-A-MASS-GATE-ROOM",
+   "title": "Predicted mass against the flyable mass (largest mass with a +-5 % transition window, spin cap)",
+   "unit": "kg",
+   "value": 1.978813818181818,
+   "op": "<=",
+   "limit": 2.1626657587105003,
+   "limit_ref": "CL-A-WINDOW-MASS",
+   "margin": 0.08501172212496898,
+   "kind": "calculated",
+   "n_est_inputs": 20,
+   "source": null,
+   "param_note": ""
+  },
+  {
+   "id": "CL-A-MASS-USER",
+   "title": "Predicted mass against the 25 kg user cap",
+   "unit": "kg",
+   "value": 1.978813818181818,
+   "op": "<=",
+   "limit": 25.0,
+   "limit_ref": "P:req.mass_user_max_kg",
+   "margin": 0.9208474472727272,
+   "kind": "calculated",
+   "n_est_inputs": 4,
+   "source": null,
+   "param_note": ""
+  },
+  {
+   "id": "CL-A-STRUCT-MASS",
+   "title": "Structure mass (CAD groups, with the EST cuts)",
+   "unit": "g",
+   "value": 483.6,
+   "op": "<=",
+   "limit": 494.0,
+   "limit_ref": "P:req.structure_ceiling_g",
+   "margin": 0.021052631578947323,
+   "kind": "calculated",
+   "n_est_inputs": 2,
+   "source": null,
+   "param_note": ""
+  },
+  {
+   "id": "CL-A-CG",
+   "title": "CG aft of the leading edge, CAD as drawn",
+   "unit": "mm",
+   "value": 22.96220599215979,
+   "op": ">=",
+   "limit": 19.0,
+   "limit_ref": "P:req.cg_lo_mm",
+   "margin": 0.2085371574820943,
+   "kind": "stored",
+   "n_est_inputs": 0,
+   "source": "P:mass.cg_x_mm",
+   "param_note": "cad_mass.json cg_x_m, aft of the wing leading edge"
+  },
+  {
+   "id": "CL-A-CG-HI",
+   "title": "CG aft limit of the design band",
+   "unit": "mm",
+   "value": 22.96220599215979,
+   "op": "<=",
+   "limit": 30.35,
+   "limit_ref": "P:req.cg_hi_mm",
+   "margin": 0.24341990141153902,
+   "kind": "stored",
+   "n_est_inputs": 0,
+   "source": "P:mass.cg_x_mm",
+   "param_note": "cad_mass.json cg_x_m, aft of the wing leading edge"
+  },
+  {
+   "id": "CL-A-CG-TRIM-AFT",
+   "title": "CG at the aft end of the pack trim travel",
+   "unit": "mm",
+   "value": 27.52982779540788,
+   "op": "<=",
+   "limit": 30.75,
+   "limit_ref": "P:req.cg_hard_aft_mm",
+   "margin": 0.10472104730380881,
+   "kind": "calculated",
+   "n_est_inputs": 6,
+   "source": null,
+   "param_note": ""
+  },
+  {
+   "id": "CL-A-CG-TRIM-FWD",
+   "title": "CG at the forward end of the pack trim travel",
+   "unit": "mm",
+   "value": 22.96220599215979,
+   "op": ">=",
+   "limit": 19.0,
+   "limit_ref": "P:req.cg_lo_mm",
+   "margin": 0.2085371574820943,
+   "kind": "calculated",
+   "n_est_inputs": 6,
+   "source": null,
+   "param_note": ""
+  },
+  {
+   "id": "CL-A-SM",
+   "title": "Static margin at the CAD CG",
+   "unit": "% chord",
+   "value": 9.362364901159268,
+   "op": ">=",
+   "limit": 5.0,
+   "limit_ref": "P:req.sm_min_pct",
+   "margin": 0.8724729802318535,
+   "kind": "calculated",
+   "n_est_inputs": 4,
+   "source": null,
+   "param_note": ""
+  },
+  {
+   "id": "CL-A-CG-LATERAL",
+   "title": "Lateral CG offset (CAD)",
+   "unit": "mm",
+   "value": 3.5732697871943255,
+   "op": "<=",
+   "limit": 5.0,
+   "limit_ref": "P:req.cg_lateral_max_mm",
+   "margin": 0.2853460425611349,
+   "kind": "stored",
+   "n_est_inputs": 0,
+   "source": "P:mass.cg_y_mm",
+   "param_note": "cad_mass.json cg_y_m (lateral)"
+  },
+  {
+   "id": "CL-A-TW-FRESH-GATE",
+   "title": "Hover T/W fresh at the 1.47 kg reference mass (former gate, D-273) (spin cap)",
+   "unit": "-",
+   "value": 3.060750388838406,
+   "op": ">=",
+   "limit": 2.0,
+   "limit_ref": "P:req.tw_fresh_min",
+   "margin": 0.530375194419203,
+   "kind": "calculated",
+   "n_est_inputs": 18,
+   "source": null,
+   "param_note": ""
+  },
+  {
+   "id": "CL-A-TW-SAG-GATE",
+   "title": "Hover T/W sagged pack at the 1.47 kg reference mass (former gate, D-273) (spin cap)",
+   "unit": "-",
+   "value": 2.7033321983881256,
+   "op": ">=",
+   "limit": 1.6,
+   "limit_ref": "P:req.tw_sag_min",
+   "margin": 0.6895826239925784,
+   "kind": "calculated",
+   "n_est_inputs": 18,
+   "source": null,
+   "param_note": ""
+  },
+  {
+   "id": "CL-A-TW-FRESH-PRED",
+   "title": "Hover T/W fresh at the predicted mass (spin cap)",
+   "unit": "-",
+   "value": 2.2737374432358295,
+   "op": ">=",
+   "limit": 2.0,
+   "limit_ref": "P:req.tw_fresh_min",
+   "margin": 0.13686872161791475,
+   "kind": "calculated",
+   "n_est_inputs": 20,
+   "source": null,
+   "param_note": ""
+  },
+  {
+   "id": "CL-A-TW-SAG-PRED",
+   "title": "Hover T/W sagged pack at the predicted mass (spin cap)",
+   "unit": "-",
+   "value": 2.0082224487808853,
+   "op": ">=",
+   "limit": 1.6,
+   "limit_ref": "P:req.tw_sag_min",
+   "margin": 0.25513903048805325,
+   "kind": "calculated",
+   "n_est_inputs": 20,
+   "source": null,
+   "param_note": ""
+  },
+  {
+   "id": "CL-A-WINDOW-PRED",
+   "title": "Transition entry window at the predicted mass (spin cap)",
+   "unit": "%",
+   "value": 9.418376180844346,
+   "op": ">=",
+   "limit": 5.0,
+   "limit_ref": "P:req.window_min_pct",
+   "margin": 0.8836752361688692,
+   "kind": "calculated",
+   "n_est_inputs": 20,
+   "source": null,
+   "param_note": ""
+  },
+  {
+   "id": "CL-A-WINDOW-GATE",
+   "title": "Transition entry window at the 1.47 kg reference mass (former gate, D-273) (spin cap)",
+   "unit": "%",
+   "value": 23.84040776400896,
+   "op": ">=",
+   "limit": 5.0,
+   "limit_ref": "P:req.window_min_pct",
+   "margin": 3.7680815528017915,
+   "kind": "calculated",
+   "n_est_inputs": 18,
+   "source": null,
+   "param_note": ""
+  },
+  {
+   "id": "CL-A-WINDOW-MASS",
+   "title": "Largest mass with a +-5 % window (spin cap)",
+   "unit": "kg",
+   "value": 2.1626657587105003,
+   "op": ">=",
+   "limit": 1.978813818181818,
+   "limit_ref": "CL-A-MASS-PRED",
+   "margin": 0.09291017620728456,
+   "kind": "calculated",
+   "n_est_inputs": 20,
+   "source": null,
+   "param_note": ""
+  },
+  {
+   "id": "CL-A-MOTOR-I",
+   "title": "One motor at the scheduled spin cap (Lua, D-277; 1.0 on a sagged pack), winding current, worst resting voltage",
+   "unit": "A",
+   "value": 18.658148032042327,
+   "op": "<=",
+   "limit": 24.94,
+   "limit_ref": "P:req.motor_rating_a",
+   "margin": 0.2518785873278939,
+   "kind": "calculated",
+   "n_est_inputs": 15,
+   "source": null,
+   "param_note": ""
+  },
+  {
+   "id": "CL-A-PROP-RPM",
+   "title": "One motor at the scheduled spin cap (D-277), worst resting pack voltage: prop rpm",
+   "unit": "rpm",
+   "value": 11523.692087035102,
+   "op": "<=",
+   "limit": 11667.0,
+   "limit_ref": "P:req.prop_rpm_max",
+   "margin": 0.01228318444886412,
+   "kind": "calculated",
+   "n_est_inputs": 15,
+   "source": null,
+   "param_note": ""
+  },
+  {
+   "id": "CL-A-ESC-I",
+   "title": "ESC channel and connector current required (1.25 x uncapped peak)",
+   "unit": "A",
+   "value": 25.63640997916614,
+   "op": "<=",
+   "limit": 35.0,
+   "limit_ref": "P:req.esc_rating_a",
+   "margin": 0.26753114345239604,
+   "kind": "calculated",
+   "n_est_inputs": 16,
+   "source": null,
+   "param_note": ""
+  },
+  {
+   "id": "CL-A-CRUISE-NEED",
+   "title": "Cruise time the mission needs (300 m reference lap)",
+   "unit": "s",
+   "value": 201.57756293265368,
+   "op": "<=",
+   "limit": 210.0,
+   "limit_ref": null,
+   "margin": 0.040106843177839635,
+   "kind": "calculated",
+   "n_est_inputs": 8,
+   "source": null,
+   "param_note": ""
+  },
+  {
+   "id": "CL-A-CRUISE-AVAIL",
+   "title": "Cruise time to BATT_LOW at the predicted mass",
+   "unit": "s",
+   "value": 203.36034493712373,
+   "op": ">=",
+   "limit": 201.57756293265368,
+   "limit_ref": "CL-A-CRUISE-NEED",
+   "margin": 0.008844149014072916,
+   "kind": "calculated",
+   "n_est_inputs": 31,
+   "source": null,
+   "param_note": ""
+  },
+  {
+   "id": "CL-A-FENCE",
+   "title": "Any-direction bound after a cruise BATT_LOW",
+   "unit": "m",
+   "value": 226.22284711454228,
+   "op": "<=",
+   "limit": 240.0,
+   "limit_ref": "P:req.fence_bound_m",
+   "margin": 0.05740480368940718,
+   "kind": "calculated",
+   "n_est_inputs": 11,
+   "source": null,
+   "param_note": ""
+  },
+  {
+   "id": "CL-A-STALL",
+   "title": "1.3 x clean stall speed at the 1.47 kg reference mass (former gate, D-273)",
+   "unit": "m/s",
+   "value": 15.47097021974478,
+   "op": "<=",
+   "limit": 18.0,
+   "limit_ref": "P:mission.cruise_ms",
+   "margin": 0.14050165445862334,
+   "kind": "calculated",
+   "n_est_inputs": 7,
+   "source": null,
+   "param_note": ""
+  },
+  {
+   "id": "CL-A-STALL-PRED",
+   "title": "1.3 x clean stall speed at the predicted take-off mass",
+   "unit": "m/s",
+   "value": 17.94987175177749,
+   "op": "<=",
+   "limit": 18.0,
+   "limit_ref": "P:mission.cruise_ms",
+   "margin": 0.0027849026790283363,
+   "kind": "calculated",
+   "n_est_inputs": 9,
+   "source": null,
+   "param_note": ""
+  },
+  {
+   "id": "CL-A-YAW-MODEL",
+   "title": "Hover yaw authority (model) at +-0.10 throttle",
+   "unit": "N m",
+   "value": 0.363139266754344,
+   "op": ">=",
+   "limit": 0.35,
+   "limit_ref": "P:req.yaw_pass_nm",
+   "margin": 0.037540762155268616,
+   "kind": "calculated",
+   "n_est_inputs": 7,
+   "source": null,
+   "param_note": ""
+  },
+  {
+   "id": "CL-A-YAW-R2",
+   "title": "Hover yaw authority (model) against the R2 floor",
+   "unit": "N m",
+   "value": 0.363139266754344,
+   "op": ">=",
+   "limit": 0.3,
+   "limit_ref": "P:req.yaw_r2_nm",
+   "margin": 0.21046422251448002,
+   "kind": "calculated",
+   "n_est_inputs": 7,
+   "source": null,
+   "param_note": ""
+  },
+  {
+   "id": "CL-A-YAW-Q",
+   "title": "Rotor reaction Q (model)",
+   "unit": "N mm",
+   "value": 59.7,
+   "op": ">=",
+   "limit": 55.0,
+   "limit_ref": "P:req.yaw_q_min_nmm",
+   "margin": 0.0854545454545455,
+   "kind": "stored",
+   "n_est_inputs": 0,
+   "source": "P:yaw.q_model_nmm",
+   "param_note": "D184.md: model rotor reaction Q 59.7 N mm (EST until bench M3)"
+  },
+  {
+   "id": "CL-A-WIND-LEAN",
+   "title": "Belly-on hover lean at 5 m/s (SITL max)",
+   "unit": "deg",
+   "value": 28.6,
+   "op": "<=",
+   "limit": 40.0,
+   "limit_ref": "P:req.lean_max_deg",
+   "margin": 0.285,
+   "kind": "stored",
+   "n_est_inputs": 0,
+   "source": "P:sim.lean_belly_5ms_deg",
+   "param_note": "D-282 (T-156, 2026-12-08): 8 hover wind runs D282_h* with roll gains x 0.95 (mechanism/out/D282_sims/sitl_d282_hover.log; sitl/runs/D282_*/result.json summary): worst lean 28.6 deg (D282_belly5; 8 runs lean 11.1-28.6), u max 0.767-0.801, 0 s at u >= 0.85 and 0 s at the cap in all 8. Before: T-145 (D-280): re-run at NP 45.9 mm EST (mechanism/out/D280_sims/hover_d280_wsum.txt, latdir_d280.txt): belly5 lean 28.6 deg, unchanged; 8 / 8 hover runs lean 11.0-28.6, u max 0.767-0.800, 0 s at u >= 0.85. Before: T-144 (AM-120), 2026-12-06, D-279 sim round (mechanism/out/D279_sims/REPORT.md): span 0.95 m, strips, S 0.2262, 1.9625 kg, flying CG 27.53 mm (forward 22.96), NP 47 mm EST, current A.param, D279_belly5: lean 28.6 deg, u max 0.767, 0 s >= 0.85, 0 s at the cap (D277 28.2 / 0.761; hover_d279_wsum.txt). Before: T-142 (AM-118), 2026-12-05, D-277 sim round (mechanism/out/D277_sims/REPORT.md): D277_belly5 at 1.949 kg, flying CG 26.92 mm, current A.param: lean 28.2 deg, u max 0.761, 0 s >= 0.85 (mechanism/out/D277_sims/hover_d277_wsum.txt). Before: T-136 (AM-115), 2026-12-05, D-275 re-run: D275_belly5 at 1.949 kg, flying CG 26.87 mm, current A.param (Q_M_SPIN_MIN 0.23 loaded; INS_HNTCH skipped by the runner): lean 28.1 deg, u max 0.761, 0 s >= 0.85 (mechanism/out/D275_sims/hover_d275_wsum.txt). Before: T-123c (audit m3), 2026-12-04, re-pointed to the D-272 run: D272_belly5 at 1.934 kg, flying CG 27.76 mm: lean 28.1 deg, u max 0.759, 0 s >= 0.85 (mechanism/out/D272_sims/hover_d272_wsum.txt). Before: D-267 (T-109): T109F_belly5 at the new flying CG 26.87 mm, 1.918 kg: 28.2 deg (mechanism/out/T109_data/hover_t109_wsum.txt). AM-077: AM077_belly5 at 1.918 kg, CG 24.16 mm: 28.3 deg (unchanged). Before: D-258 (AM-062): belly into wind, 5 m/s mean + 1 m/s turbulence, 1.881 kg, CG 23.49 mm, arm 1.2, cant 17, X2216 hover thrust model on the worst pack (run AP8_belly5, mechanism/out/T101_data/sitl_batch_AP8.txt); was 31.5 (SITL.md s70, MN2212 era)"
+  },
+  {
+   "id": "CL-A-WIND-OUTPUT",
+   "title": "Longest time any motor is at or above 0.85 output, 4 m/s turbulence hover (SITL, 1.881 kg predicted, X2216, worst pack; D-258)",
+   "unit": "s",
+   "value": 0.0,
+   "op": "<=",
+   "limit": 0.5,
+   "limit_ref": "P:req.motor_ge85_s_max",
+   "margin": 1.0,
+   "kind": "stored",
+   "n_est_inputs": 0,
+   "source": "P:sim.wind_ge85_s",
+   "param_note": "D-282 (T-156, 2026-12-08): 8 hover wind runs D282_h* with roll gains x 0.95 (mechanism/out/D282_sims/sitl_d282_hover.log; sitl/runs/D282_*/result.json summary): 0 s at u >= 0.85 in all 8 runs. Before: T-145 (D-280): re-run at NP 45.9 mm EST (mechanism/out/D280_sims/hover_d280_wsum.txt, latdir_d280.txt): 0 s at u >= 0.85 in all 8 runs. Before: T-144 (AM-120), 2026-12-06, D-279 sim round (mechanism/out/D279_sims/REPORT.md): span 0.95 m, strips, S 0.2262, 1.9625 kg, flying CG 27.53 mm (forward 22.96), NP 47 mm EST, current A.param, the eight D279_h* / belly5 runs (4 m/s + 1 m/s turbulence): 0 s >= 0.85 in all (hover_d279_wsum.txt). Before: T-142 (AM-118), 2026-12-05, D-277 sim round (mechanism/out/D277_sims/REPORT.md): the eight D277_h* / belly5 runs (4 m/s + 1 m/s turbulence, 1.949 kg, CG 26.92 mm, current A.param): 0 s >= 0.85 in all, u max 0.761-0.791 (mechanism/out/D277_sims/hover_d277_wsum.txt). Before: T-136 (AM-115), 2026-12-05, D-275 re-run: the seven D275_h* runs (4 m/s + 1 m/s turbulence, 1.949 kg, CG 26.87 mm, current A.param): 0 s >= 0.85 in all, u max 0.763-0.792 (mechanism/out/D275_sims/hover_d275_wsum.txt). Before: T-123c (audit m3), 2026-12-04, re-pointed to the D-272 runs: the seven D272_h* runs (4 m/s + 1 m/s turbulence, 1.934 kg, CG 27.76 mm): 0 s >= 0.85 in all, u max 0.760-0.787 (mechanism/out/D272_sims/hover_d272_wsum.txt). Before: D-267 (T-109): the seven T109F_h* runs at the flying CG 26.87 mm, 1.918 kg: 0 s >= 0.85 in all, peak 0.756-0.782 (mechanism/out/T109_data/hover_t109_wsum.txt). AM-077: the seven AM077_h* runs at 1.918 kg, CG 24.16 mm, Rm 0.106: 0 s >= 0.85 in all, peak 0.757-0.783. Before: D-258 (AM-062): seven D-195 cases re-run (4 m/s mean, turbulence 1.0 m/s, from 60-90 deg, seeds 1-3, arm 1.2, cant 17) at 1.881 kg, CG 23.49 mm, X2216 + APC 9x4.5MR hover thrust (a_plant x2216_hover, prop_a.full at 14.92 V rest x 0.93 derate x 0.97 hot; below duty 0.5 thrust ~ duty^2 EST): longest time >= 0.85 is 0 s in all seven, peak output 0.738-0.761 (runs AP8_h60/h60s2/h60s3/h70/h70s2/h80/h90); was 0.20 s at 1.455 kg with the MN2212 table (D-195)"
+  },
+  {
+   "id": "CL-A-WIND-CAP",
+   "title": "Time any motor is at full output (the 0.90 cap line), 4 m/s turbulence hover (SITL, 1.881 kg, X2216, worst pack; D-258)",
+   "unit": "s",
+   "value": 0.0,
+   "op": "<=",
+   "limit": 0.0,
+   "limit_ref": "P:req.motor_cap_s_max",
+   "margin": 0.0,
+   "kind": "stored",
+   "n_est_inputs": 0,
+   "source": "P:sim.wind_cap_s",
+   "param_note": "D-282 (T-156, 2026-12-08): 8 hover wind runs D282_h* with roll gains x 0.95 (mechanism/out/D282_sims/sitl_d282_hover.log; sitl/runs/D282_*/result.json summary): t_cap_s 0.0 in all 8 runs. Before: T-145 (D-280): re-run at NP 45.9 mm EST (mechanism/out/D280_sims/hover_d280_wsum.txt, latdir_d280.txt): 0 s at the cap in all 8 runs. Before: T-144 (AM-120), 2026-12-06, D-279 sim round (mechanism/out/D279_sims/REPORT.md): span 0.95 m, strips, S 0.2262, 1.9625 kg, flying CG 27.53 mm (forward 22.96), NP 47 mm EST, current A.param, D279 hover runs: t_cap_s 0 in all eight (hover_d279_wsum.txt). Before: AM-077: AM077_h* runs: no sample at the 0.94 cap. Before: D-258: same seven AP8_h* runs: no sample at full output (the 0.90 cap line of D-192; Q_M_SPIN_MAX is 1.0 since T-083)"
+  },
+  {
+   "id": "CL-A-CNBETA",
+   "title": "Directional stability Cn_beta in cruise (18 m/s, flying CG 26.87 mm, 1.949 kg, D-275; fins + wing + propeller estimate)",
+   "unit": "1/rad",
+   "value": 0.188,
+   "op": ">=",
+   "limit": 0.03,
+   "limit_ref": "P:req.cn_beta_min",
+   "margin": 5.266666666666667,
+   "kind": "stored",
+   "n_est_inputs": 0,
+   "source": "P:sim.cn_beta",
+   "param_note": "T-145 (D-280): re-run at NP 45.9 mm EST (mechanism/out/D280_sims/hover_d280_wsum.txt, latdir_d280.txt): Cn_beta 0.1876 (latdir_a.py 18 27.53 0.3 1.9625), dutch roll 9.09 rad/s, zeta 0.149, unchanged (the model has no NP input). Before: T-144 (AM-120), 2026-12-06, D-279 sim round (mechanism/out/D279_sims/REPORT.md): span 0.95 m, strips, S 0.2262, 1.9625 kg, flying CG 27.53 mm (forward 22.96), NP 47 mm EST, current A.param, latdir_a.py 18 m/s, CG 27.53 mm, 1.9625 kg: Cn_beta 0.1876 (model 0.2111, propeller -0.0235; D277 0.2042); spiral doubling 2.77 s; Dutch roll wn 9.09, zeta 0.149 (latdir_d279.txt). Before: T-142 (AM-118), 2026-12-05, D-277 sim round (mechanism/out/D277_sims/REPORT.md): latdir_a.py 18 m/s, CG 26.92 mm, 1.949 kg: Cn_beta 0.2042 (model 0.2296, propeller -0.0254); spiral doubling 2.70 s; Dutch roll wn 9.19 rad/s, zeta 0.149 (mechanism/out/D277_sims/latdir_d277.txt). Before: T-136 (AM-115), 2026-12-05, D-275 re-run: latdir_a.py 18 m/s, CG 26.87 mm, 1.949 kg: Cn_beta 0.2043 (model 0.2296, propeller -0.0253); spiral root +0.2568 1/s (doubling 2.70 s); Dutch roll wn 9.19 rad/s, zeta 0.149 (mechanism/out/D275_sims/latdir_d275.txt). Before: T-123c (audit m3), 2026-12-04, re-pointed to the D-272 run: latdir_a.py 18 m/s, CG 27.76 mm, 1.934 kg: Cn_beta 0.2032 (model 0.2287, propeller -0.0256); spiral root +0.254 1/s (doubling 2.7 s); Dutch roll wn 9.21 rad/s, zeta 0.150 (mechanism/out/D272_sims/latdir_d272.txt, REPORT.md). Before: D-267 (T-109): latdir_a.py 18 m/s, CG 26.87 mm, 1.918 kg: 0.204 (fins 0.230, props -0.025); spiral time to double 2.74 s; dutch roll wn 9.31 rad/s, zeta 0.150 (mechanism/out/T109_data/latdir_t109.txt). AM-077: latdir_a.py 18 m/s, CG 24.16 mm, 1.918 kg: 0.208 (fins 0.233, props -0.025); spiral time to double 2.77 s (mechanism/out/AM077_data/latdir_am077.txt). Before: D-260 (AM-065): sitl/latdir_a.py at 18 m/s, CG 23.49 mm: fins from a_aero.airframe central differences 0.233 (the model has no wing Cn_beta), propeller estimate -0.024 (kp 0.3 per rad on disc area, 4 discs 0.10 m ahead of the CG; kp 0-0.6 gives 0.233-0.185); output mechanism/out/T101_data/latdir_a_18.json"
+  },
+  {
+   "id": "CL-A-TIPOVER",
+   "title": "Static tip-over angle on the fin tips",
+   "unit": "deg",
+   "value": 30.77,
+   "op": ">=",
+   "limit": 30.0,
+   "limit_ref": "P:req.tipover_min_deg",
+   "margin": 0.025666666666666654,
+   "kind": "stored",
+   "n_est_inputs": 0,
+   "source": "P:sim.tipover_deg",
+   "param_note": "T-145 (D-280, 2026-12-06): re-run by the T-141 method (mechanism/out/T145_data/tipover_t145.txt): a static geometry formula with no span input; the stored basis-A value 30.765 deg is unchanged, basis B (current cad_mass.json, CG z 6.78 mm) edge toward CG 30.725 / 31.197 / 30.833 deg at fwd trim / flying / forward stop (was 30.717 / 31.189 / 30.825 with CG z 6.84); the script types CG x 20.96 mm. Not STALE any more. Old note: D-277 (T-141): 33 mm foot pad, X_GROUND 0.3375 -> 0.3405, recomputed with the T-084 method (static tip-over atan((z_edge - cg_z) / (x_ground - cg_x)), landing_a.static formula, no sim; script and output mechanism/out/T141_data/tipover_t141.py / .txt): T-084 basis (drawn fwd trim end CG x 20.96 mm, cg_z 6.48 mm, pad edge z 196.7 mm) 31.003 -> 30.765 deg (reproduces the T-084 31.00 with the 30 mm pad, -0.079 deg per mm); at the current cad_mass.json CG z 6.84 mm: 30.72 deg at CG x 20.96 mm, 31.19 deg at the flying CG x 26.87 mm (was 31.43); pad-centre toward-CG bound 29.92 deg at 20.96 mm (below 30; it was 30.15) and 30.38 at 26.87 mm. Was: T-084 tipover_t084.txt: minimum 31.00 deg (drawn CG, forward trim end 20.96 mm; pivot the outer pad edge z 196.7 mm on the CG z side, D-215); pad-centre value 31.07 (landing_a.static); was SIZING-A 33.2 EST, and the drawn pads gave 29.2 (T-066)"
+  },
+  {
+   "id": "CL-A-ROLL-141",
+   "title": "Peak roll rate in SITL at cruise speed, D-255 configuration A1 (RLL2SRV_RMAX 45, 1.881 kg, EST; D-195 106.9 deg/s at 1.455 kg kept as a record)",
+   "unit": "deg/s",
+   "value": 61.6,
+   "op": ">=",
+   "limit": 44.8,
+   "limit_ref": "P:req.roll_min_degs",
+   "margin": 0.3750000000000001,
+   "kind": "stored",
+   "n_est_inputs": 0,
+   "source": "P:sim.roll_a1_peak_degs",
+   "param_note": "D-282 (T-156, 2026-12-08): roll gains x 0.95 (A.param Q_A_RAT_RLL_P 0.19 / I 0.2375 / D 0.00285): D282_TU09_T074 peak roll rate 61.6 deg/s (limit >= 44.8) (mechanism/out/D282_sims/sitl_d282_roll.log; metric mechanism/out/T133_sitl/roll_metric.py on sitl/runs/D282_TU09_T074). Before: T-145 (D-280): D280_TU09_T074 at NP 45.9: peak 61.8 deg/s (same as D279; record kept) (mechanism/out/D280_sims/roll_d280.txt). Before: T-144 (AM-120), 2026-12-06, D-279 sim round (mechanism/out/D279_sims/REPORT.md): span 0.95 m, strips, S 0.2262, 1.9625 kg, flying CG 27.53 mm (forward 22.96), NP 47 mm EST, current A.param, D279_TU09_T074 (1.9625 kg, CG 27.53 mm, same arguments as T101TU09_T074): peak 61.8 deg/s (roll_d279.txt), below the stored 62.4 record, so the lower value is kept (T-133 policy). Before: T-123c (audit M3), 2026-12-04: D-255 configuration A1 evidence, SITL run T101TU09_T074 (A1 trim, cruise 18 m/s, RLL2SRV_RMAX 45, TCONST 0.9, 1.881 kg, CG 23.49 mm): peak roll rate after the gust start 62.4 deg/s (docs/audits/2026-11-24-review-D255.md row 'A1 peak roll rate 62 deg/s'; A1RQ4 63.0; mechanism/out/T101_data/sitl_T101TU09_T074/case.fwd.csv). EST: the plant aero and elevon effectiveness are estimates; one sample; NOT re-run at the D-272 mass 1.934 kg / CG 27.76 mm (a re-run needs a sim round: Dillon)"
+  },
+  {
+   "id": "CL-A-ROLL-GATE",
+   "title": "Category B: time for a 60 deg bank change in SITL at cruise speed, D-255 configuration A1 (D-255 definition, 1.881 kg, EST; D-195 106.4 deg/s at 1.47 kg kept as a record)",
+   "unit": "s",
+   "value": 1.47,
+   "op": "<=",
+   "limit": 1.7,
+   "limit_ref": "P:req.roll_change_max_s",
+   "margin": 0.13529411764705881,
+   "kind": "stored",
+   "n_est_inputs": 0,
+   "source": "P:sim.roll_a1_bank_change_s",
+   "param_note": "D-282 (T-156, 2026-12-08): roll gains x 0.95: D282_TU09_T074 60 deg bank change 1.47 s (limit <= 1.7; D281 with the old gains 1.37 s) (mechanism/out/D282_sims/sitl_d282_roll.log; roll_metric.py). The slower 1.50 s record of the 2026-12-04 D-255 run is replaced by the current-configuration run value 1.47 s. Before: T-145 (D-280): D280_TU09_T074 at NP 45.9: 60 deg change 1.47 s (D279 1.42; the slower 1.50 s record is kept, T-133 policy) (mechanism/out/D280_sims/roll_d280.txt). Before: T-144 (AM-120), 2026-12-06, D-279 sim round (mechanism/out/D279_sims/REPORT.md): span 0.95 m, strips, S 0.2262, 1.9625 kg, flying CG 27.53 mm (forward 22.96), NP 47 mm EST, current A.param, D279_TU09_T074: 60 deg change 1.42 s (roll_d279.txt); the stored slower record 1.50 s is kept (T-133 policy). Before: T-123c (audit M3), 2026-12-04: same run T101TU09_T074, time for the bank to fall 60 deg from its value at the commanded reversal (definition fixed in D-255 after review-D255 fix 1): 1.50 s against the 1.7 s Category B line. NOTE (review-D255): measured command-to-command (reversal command to bank reaching the commanded -30 deg) the same run gives 1.81 s, which is ABOVE 1.7 s; the claim uses the D-255 definition and the other reading is stated here, not hidden. EST, 1.881 kg, CG 23.49 mm, one sample"
+  },
+  {
+   "id": "CL-A-PITCH-USE",
+   "title": "Elevon pitch use in transition (share of the 15 deg basis; the 0.60 line is 9 deg)",
+   "unit": "-",
+   "value": 0.5,
+   "op": "<=",
+   "limit": 0.6,
+   "limit_ref": "P:req.pitch_use_max",
+   "margin": 0.16666666666666663,
+   "kind": "stored",
+   "n_est_inputs": 0,
+   "source": "P:sim.pitch_use_15_worst",
+   "param_note": "D-282 (T-152, AM-134), 2026-12-08: the same transition / pitch set re-run with INS_HNTCH_* loaded and the D-282 roll gains (P 0.19, I 0.2375, D 0.00285) (mechanism/out/D282_sims/sitl_d282.log, d282_results.json, side_by_side_d282.md): plain transition D282_T074 / b / c 0.50 / 0.49 / 0.50, pitch-over D282_Z5 / Z5b 0.45 / 0.47, worst governing 0.50 (was 0.51 in D281_sims at the old roll gains and in D280_sims); 16 runs exit 0, 0 s elevon saturation, no tip-over. Earlier record: T-145 (D-280, AM-120), 2026-12-06: same 24-run set at NP 45.9 mm EST (a_aero NP_X 0.0459), 1.9625 kg, flying CG 27.53 mm (forward 22.96), span 0.95 m, S 0.2262 (mechanism/out/D280_sims/, d280_results.json): worst plain transition D280_T074 / b / c 0.51 / 0.49 / 0.51 (D279 at NP 47: 0.53 / 0.53 / 0.53; margin 0.09 of 0.60), Z5 / Z5b 0.45 / 0.44, Z5_lua 0.43, T074_lua 0.41; gust RQ4 / RQ4b elevon 17.9 / 18.6 deg, saturation 0 s; RQ5 14.1 / 14.0 deg (0.60 / 0.59). Forward stop (22.96 mm) T074 0.63 and RQ4 0.82 at the stop (0.2 s saturation): FAIL, informational. One sample per case (D280 run: INS_HNTCH skipped by the runner). UPDATE D-281 round (T-151A, AM-126, 2026-12-08, mechanism/out/D281_sims/REPORT.md): the runner now loads the INS_HNTCH_* / INS_HNTC2_* lines of A.param (NOTCH1=1) and the 24-run set was re-run with the notch on: pitch use worst 0.51 (D280 0.51), limit 0.60; the SITL plant has no structural vibration, so vibration rejection is covered only by the FE / gain-margin model and bench test TP-10b. The Lua hold-on-bad-reading branch was exercised in SITL (6 V injection: message at sim 57.13 s, Q_M_SPIN_MAX held 1.0; on recovery the cap fell to 0.929 within 1.1 s; REPORT.md); limit by design: a wrong reading inside the plausible band (12.0-17.2 V) is not detected. D-282 (roll gains x 0.95): these transition / pitch cases were NOT re-run with the new roll gains (only the roll case and the 8 hover runs, mechanism/out/D282_sims). Before: T-144 (AM-120), 2026-12-06, D-279 sim round (mechanism/out/D279_sims/REPORT.md): span 0.95 m, strips, S 0.2262, 1.9625 kg, flying CG 27.53 mm (forward 22.96), NP 47 mm EST, current A.param, worst plain transition D279_T074 / b / c 0.53 / 0.53 / 0.53 (D277 0.57 / 0.59 / 0.57; margin 0.07 of 0.60), Z5 / Z5b 0.48 / 0.51, with the script cap 1.0 Z5_lua 0.49 and T074_lua 0.43; gust RQ4 / RQ4b elevon 18.6 / 18.6 deg, saturation 0 s; RQ5 14.5 / 14.8 deg. Forward stop (22.96 mm) T074 0.69 and RQ4 0.85 at the stop (0.25 s saturation): FAIL, informational. NP 47 mm is EST (band 43-48). One sample per case (INS_HNTCH skipped by the runner). Before: T-142 (AM-118), 2026-12-05, D-277 sim round (mechanism/out/D277_sims/REPORT.md): 1.949 kg, flying CG 26.92 mm, NP 47 mm EST, current A.param (INS_HNTCH skipped by the runner), run_d277.sh: worst plain transition D277_T074 / T074b / T074c 0.57 / 0.59 / 0.57 (worst 0.59 of 0.60: margin 0.01, one noise band; D275 0.57), Z5 / Z5b 0.53 / 0.51 at the sag with the static cap 0.94, with the script cap 1.0 Z5_lua 0.52 and T074_lua 0.48. Cruise gust RQ4 / RQ4b elevon 19.7 / 19.7 deg, saturation 0.05 / 0.05 s (below the 20 deg stop); RQ5 / RQ5b 15.3 / 15.5 deg. Forward stop (CG 22.32 mm) T074 0.73 and RQ4 0.87 at the stop (0.45 s saturation): FAIL, informational. One sample per case, EST plant. Before: T-136 (AM-115), 2026-12-05, D-275 re-run (run_d275.sh; 1.949 kg = CL-A-MASS-PRED, flying CG 26.87 mm = CL-A-CG-TRIM-AFT, NP 47 mm EST, current A.param: Q_M_SPIN_MIN 0.23 and INS_HNTC2 loaded; INS_HNTCH_BW 30 is skipped by the SITL runners, REPORT.md s2): worst transition D275_T074 / T074b / T074c 0.57 / 0.57 / 0.57, Z5 / Z5b 0.51 / 0.53 (mechanism/out/D275_sims/d275_results.json, table.txt). Cruise gust RQ4 / RQ4b elevon 19.7 / 19.6 deg, saturation 0.1 / 0.05 s (below the 20 deg stop); RQ5 / RQ5b 15.3 / 15.5 deg. Forward stop (CG 22.26 mm) T074 0.72 and RQ4 0.87 at the stop (0.5 s saturation): FAIL, informational. One sample per case, scatter about 0.03, so margin 0.03 is one noise band. Before: D-274 (T-133 review fixes M4, 2026-12-05): worst of the transition runs re-run with the D-274 A.param (INS_HNTC2 notch, Q_A_RAT_RLL_FLTD 20; 1.934 kg, CG 27.76 mm, NP 47 mm EST): T133_T074 0.55, T074b 0.55, T074c 0.54, Z5 0.51, Z5b 0.52 (mechanism/out/T133_sitl.md, T133_sitl/compare_fwd.json); the D272 values below gave 0.54. D-272 (T-115): NP 47 mm EST, 1.935 kg (CL-A-MASS-PRED), pack at the 29 mm aft stop (flying CG 28.15 mm = CL-A-CG-TRIM-AFT, cg=28.15 in the SITL); CORRECTION 2026-12-04 (T-123c, audit m4): the proof-chain values are 1.934 kg and CL-A-CG-TRIM-AFT 27.76 mm (the 28.15 / 1.935 carried from T114-116_review.md); the D272_sims run (REPORT.md) at 1.934 kg / 27.76 mm gives 0.54 / 0.54 / 0.53 (T074) and 0.52 / 0.51 (Z5), the same 0.54; at the forward stop (CG 23.12 mm) 0.68, FAIL, informational; A.param PTCH2SRV_RMAX_UP 26 / TCONST 0.8 / RLL 0.6, Q_TAILSIT_RAT_FW 10: T074 0.54 / 0.54 / 0.53, Z5 0.52 / 0.51; cruise gust RQ4 18.8 deg, 0 s at the 20 deg stop (mechanism/out/T115_data/sitl_t115/t115_results.json, t115_*). Repeat scatter about 0.03, so margin 0.06 is about two noise bands: the NP is measured at TP-11. At NP 51.1 (cited high) T-109 gave 0.72 (not re-run at D-272). Was 0.58 at D-267 (T-109, CG 26.87, 1.918 kg)', est=True), 'elevon_stop_deg': V(20.0, 'deg', 'SRC-A-FIXES2', 'FIXES2 s3.1: control authority 20 deg (stop 21 deg)"
+  },
+  {
+   "id": "CL-A-FLUTTER-ELEVON-NOM",
+   "title": "Elevon flutter onset with the hinge damper, nominal 25 C (lowest of kd / nom / hi)",
+   "unit": "m/s",
+   "value": 40.0,
+   "op": ">=",
+   "limit": 28.799999999999997,
+   "limit_ref": "CL-A-FLUTTER-LINE",
+   "margin": 0.388888888888889,
+   "kind": "calculated",
+   "n_est_inputs": 3,
+   "source": null,
+   "param_note": ""
+  },
+  {
+   "id": "CL-A-FLUTTER-ELEVON-HOT",
+   "title": "Elevon flutter onset with the hinge damper, hot 50 C (lowest of kd / nom / hi)",
+   "unit": "m/s",
+   "value": 36.5,
+   "op": ">=",
+   "limit": 28.799999999999997,
+   "limit_ref": "CL-A-FLUTTER-LINE",
+   "margin": 0.2673611111111112,
+   "kind": "calculated",
+   "n_est_inputs": 3,
+   "source": null,
+   "param_note": ""
+  },
+  {
+   "id": "CL-A-FLUTTER-ELEVON-COLD",
+   "title": "Elevon flutter onset with the hinge damper, cold 0 C (lowest of kd / nom / hi)",
+   "unit": "m/s",
+   "value": 42.0,
+   "op": ">=",
+   "limit": 28.799999999999997,
+   "limit_ref": "CL-A-FLUTTER-LINE",
+   "margin": 0.4583333333333335,
+   "kind": "calculated",
+   "n_est_inputs": 3,
+   "source": null,
+   "param_note": ""
+  },
+  {
+   "id": "CL-A-FLUTTER-WING",
+   "title": "Wing bending-torsion flutter speed, lowest case (fins off, kd corner)",
+   "unit": "m/s",
+   "value": 32.5,
+   "op": ">=",
+   "limit": 28.799999999999997,
+   "limit_ref": "CL-A-FLUTTER-LINE",
+   "margin": 0.12847222222222232,
+   "kind": "calculated",
+   "n_est_inputs": 4,
+   "source": null,
+   "param_note": ""
+  },
+  {
+   "id": "CL-A-DIVERGENCE",
+   "title": "Torsional divergence speed (kd corner, EA 0.10 c aft)",
+   "unit": "m/s",
+   "value": 118.0,
+   "op": ">=",
+   "limit": 28.799999999999997,
+   "limit_ref": "CL-A-FLUTTER-LINE",
+   "margin": 3.0972222222222228,
+   "kind": "stored",
+   "n_est_inputs": 0,
+   "source": "P:sim.divergence_ms",
+   "param_note": "D-278 (T-143c): flutter_a.q_div at span 0.95 m, CLa 3.916 (Helmbold, drawn S), kd GJ 4.48, e/c 0.10 = 118 m/s, T143_data/flutter_wing_t143.md (was 128). Old: FLUTTER.md verdict: divergence 286-383 / 181-242 / 128-171 m/s; lowest, kd, e/c 0.10"
+  },
+  {
+   "id": "CL-A-REVERSAL",
+   "title": "Control reversal speed, 3-D lift basis (kd corner)",
+   "unit": "m/s",
+   "value": 33.8,
+   "op": ">=",
+   "limit": 28.799999999999997,
+   "limit_ref": "CL-A-FLUTTER-LINE",
+   "margin": 0.17361111111111113,
+   "kind": "calculated",
+   "n_est_inputs": 3,
+   "source": null,
+   "param_note": ""
+  },
+  {
+   "id": "CL-A-GUST-N",
+   "title": "Gust load factor at VD 24 (U 4 m/s)",
+   "unit": "g",
+   "value": 2.74,
+   "op": "<=",
+   "limit": 3.4,
+   "limit_ref": "P:req.n_limit",
+   "margin": 0.19411764705882345,
+   "kind": "stored",
+   "n_est_inputs": 0,
+   "source": "P:sim.gust_n_vd",
+   "param_note": "D-280 (T-145E, 2026-12-06): structures_a.py run in full at span 0.95 m, 1.9625 kg (cad_mass.json), CAD part table D279 (redesign/qp/A/structures/structures_run.md; previous file mechanism/out/T145_data/structures_run_before.md). s2 gust U 4 m/s at VD 24: n 2.74 (stall line 3.11); was 2.73 / 3.04 at 1.9611 kg (D-278 in-memory run). Old: (was 2.73) D-278 (T-143c): structures_a.py s2 re-run at span 0.95 m, S 0.22136, 1.9611 kg: gust U 4 m/s at VD 24, n 2.73 (stall line 3.04; was 2.71 / 3.16 at 0.90 m and 1.8796 kg). Old: structures_run.md s2 (T-084 rerun, 1.8796 kg): gust U 4 m/s at VD 24, n 2.71 (stall line 3.16); was 3.01 / 3.96 in iter3_run.md (MN2212 era)"
+  },
+  {
+   "id": "CL-A-MS-SPAR",
+   "title": "Spar 12x10 root bending, MS at 1.5 x n 3.4",
+   "unit": "-",
+   "value": 1.7,
+   "op": ">=",
+   "limit": 0.0,
+   "limit_ref": "P:req.ms_min",
+   "margin": 1.7,
+   "kind": "stored",
+   "n_est_inputs": 0,
+   "source": "P:struct.ms_spar",
+   "param_note": "D-280 (T-145E, 2026-12-06): structures_a.py run in full at span 0.95 m, 1.9625 kg (cad_mass.json), CAD part table D279 (redesign/qp/A/structures/structures_run.md; previous file mechanism/out/T145_data/structures_run_before.md). s3 row 1: unrelieved ult x fitting 11.4 N m, 129.5 MPa vs 350, MS +1.70 (unchanged); tip deflection 9.2 mm of 475 mm (1.9 %, limit 5 %). The run_all warning 'stored 1.7 against 1.966 computed' was the stress transcribed in proofs/explain_a.py (118 MPa, the 1.8796 kg / 0.90 m value): the stored 1.70 was right, the transcription was fixed. Old: (was 1.70) D-278 (T-143c): structures_a.py sections 1-3 re-run in memory (mechanism/out/T143_data/structures_s1_s3_t143.md) at span 0.95 m, drawn S 0.22136 m2 and the predicted mass 1.9611 kg (cad_mass.json): unrelieved ult x fitting 11.4 N m, 129 vs 350 MPa, tip deflection 9.2 mm of 475 mm (1.9 %); was 1.98 at 0.90 m and 1.8796 kg (the span and mass change are not separated). Old: AM-071 (audit M-7): structures_run.md s3 row 1, spar 12x10 root bending, ult x fitting, unrelieved 10.3 N m at 1.8796 kg, 118 vs 350 MPa; was 2.73 (iter2, 1.50 kg, 4.78 N m)"
+  },
+  {
+   "id": "CL-A-MS-BOND",
+   "title": "Fin node FIN-005 / FIN-009 bonds and straps (N1-N6), MS",
+   "unit": "-",
+   "value": 0.11,
+   "op": ">=",
+   "limit": 0.0,
+   "limit_ref": "P:req.ms_min",
+   "margin": 0.11,
+   "kind": "stored",
+   "n_est_inputs": 0,
+   "source": "P:struct.ms_bond_thin",
+   "param_note": "T-151D (2026-12-08, mechanism/out/T151D_report.md s3): t083_path.py (copy t151d_path.py, D279 inputs: 0.95 m, 1.9625 kg, CG 27.53 / 22.96 mm) re-run at zeta 0.05: N4a RF x 2.23 = 1.11 (fly) and 1.11 (fwd) (path_t151d_fly_z005.txt, path_t151d_fwd_z005.txt), MS +0.11 unchanged, limit RF >= 1: PASS (thin); the landing demand itself was not re-run (D279 demand_d279_* is the input); the row at zeta 0.10 stays 0.94 (D279 file), outside the claim. Before: AM-071 (audit M-7): the PETG rib saddle no longer exists (D-226 fin node); structures_run.md s6 fin node FIN-005 / FIN-009 / straps N1-N6, min RF 1.11 at pad zeta 0.05 (x2.23) -> MS +0.11; was 0.34 (iter2 saddle)"
+  },
+  {
+   "id": "CL-A-MS-ARM",
+   "title": "Motor arm 10x8 under a 30 N prop strike, MS",
+   "unit": "-",
+   "value": 0.2,
+   "op": ">=",
+   "limit": 0.0,
+   "limit_ref": "P:req.ms_min",
+   "margin": 0.2,
+   "kind": "stored",
+   "n_est_inputs": 0,
+   "source": "P:struct.ms_arm_strike",
+   "param_note": "T-115 / D-272: arm 10x8 prop strike, 9.8 N m, 291 MPa vs 350 (arm_cup_checks.md re-run with the real 10x8 section: ARM = 0.010 / 0.008); was 0.82 at 12x10; PREVIOUS NOTE: AM-071 (audit M-7): structures_run.md s4 mount table, arm 12x10 prop strike 30 N at lever 0.246 + 0.080 m = 9.8 N m, 192 vs 350 MPa (t083_cup_checks.md +0.82); was 1.41 (iter2)"
+  },
+  {
+   "id": "CL-A-MS-CUP-HEADPULL",
+   "title": "Motor cup head pull-through (PETG) at the 0.90 cap thrust + 1P, MS",
+   "unit": "-",
+   "value": 14.82,
+   "op": ">=",
+   "limit": 0.0,
+   "limit_ref": "P:req.ms_min",
+   "margin": 14.82,
+   "kind": "stored",
+   "n_est_inputs": 0,
+   "source": "P:struct.ms_cup_op_headpull",
+   "param_note": "arm_cup_checks.md: cup head pull-through at the 0.90 cap thrust + 1P, 1.26 vs 20 MPa"
+  },
+  {
+   "id": "CL-A-MS-CUP-STRIKE",
+   "title": "Motor cup head pull-through under the 30 N transverse prop strike, MS",
+   "unit": "-",
+   "value": 1.53,
+   "op": ">=",
+   "limit": 0.0,
+   "limit_ref": "P:req.ms_min",
+   "margin": 1.53,
+   "kind": "stored",
+   "n_est_inputs": 0,
+   "source": "P:struct.ms_cup_headpull_strike",
+   "param_note": "T-115: arm_cup_checks.md S2 head pull-through 7.9 vs 20 MPa; was 1.55; PREVIOUS NOTE: arm_cup_checks.md: cup head pull-through under the 30 N transverse prop strike, 7.8 vs 20 MPa (PETG bearing EST)"
+  },
+  {
+   "id": "CL-A-MS-CUP-PLATE",
+   "title": "Motor cup plate bending past the sleeve end under the strike, MS",
+   "unit": "-",
+   "value": 0.36,
+   "op": ">=",
+   "limit": 0.0,
+   "limit_ref": "P:req.ms_min",
+   "margin": 0.36,
+   "kind": "stored",
+   "n_est_inputs": 0,
+   "source": "P:struct.ms_cup_plate_strike",
+   "param_note": "T-115: arm_cup_checks.md S2 plate cantilever bending 6.97 vs 9.5 MPa (cup sleeve OD 15.8 / bore 10.2); was 0.49 (stale, the checks file had +0.36 before T-115 too); PREVIOUS NOTE: arm_cup_checks.md: cup plate cantilever bending past the sleeve end under the strike, 6.4 vs 9.5 MPa (interlayer EST)"
+  },
+  {
+   "id": "CL-A-MS-CUP-HOLE",
+   "title": "Motor cup screw-hole bearing under a blade-stop torque, MS",
+   "unit": "-",
+   "value": 0.39,
+   "op": ">=",
+   "limit": 0.0,
+   "limit_ref": "P:req.ms_min",
+   "margin": 0.39,
+   "kind": "stored",
+   "n_est_inputs": 0,
+   "source": "P:struct.ms_cup_screw_hole_s3",
+   "param_note": "T-115: arm_cup_checks.md S3 hole bearing 14.37 vs 20 MPa; unchanged; PREVIOUS NOTE: arm_cup_checks.md: hole bearing under a blade-stop torque 2.4 N m, 14.4 vs 20 MPa (EST, friction ignored)"
+  },
+  {
+   "id": "CL-A-MS-CUP-BOND",
+   "title": "Motor cup to arm bond under strike torsion + torque, MS",
+   "unit": "-",
+   "value": 1.14,
+   "op": ">=",
+   "limit": 0.0,
+   "limit_ref": "P:req.ms_min",
+   "margin": 1.14,
+   "kind": "stored",
+   "n_est_inputs": 0,
+   "source": "P:struct.ms_cup_bond_strike",
+   "param_note": "T-115: arm_cup_checks.md cup-to-arm bond 0.94 vs 2.0 MPa on the 10 mm tube; was 1.88; PREVIOUS NOTE: arm_cup_checks.md: cup-to-arm bond, strike torsion + torque couple, 0.69 vs 2.0 MPa (EST)"
+  },
+  {
+   "id": "CL-A-MS-ARM-BLADE",
+   "title": "Motor arm 10x8 root bending with the blade-offset strike lever, MS",
+   "unit": "-",
+   "value": 0.2,
+   "op": ">=",
+   "limit": 0.0,
+   "limit_ref": "P:req.ms_min",
+   "margin": 0.2,
+   "kind": "stored",
+   "n_est_inputs": 0,
+   "source": "P:struct.ms_arm_strike_blade",
+   "param_note": "T-115 / D-272: arm 10x8 root bending with the blade offset, 291 vs 350 MPa; was 0.82; PREVIOUS NOTE: arm_cup_checks.md: arm root bending with the blade offset (30 N x 0.326 m = 9.8 N m), 192 vs 350 MPa"
+  },
+  {
+   "id": "CL-A-MS-FATIGUE-HUBWALL",
+   "title": "Hub arm-socket wall, 2000 cycles to the cap thrust, MS",
+   "unit": "-",
+   "value": 0.64,
+   "op": ">=",
+   "limit": 0.0,
+   "limit_ref": "P:req.ms_min",
+   "margin": 0.64,
+   "kind": "stored",
+   "n_est_inputs": 0,
+   "source": "P:struct.ms_fatigue_hub_wall",
+   "param_note": "T-115: arm_cup_checks.md hub arm-socket wall, 0 -> cap cycles 6.11 vs 10 MPa (the hub socket wall now sits on the 12 mm doubler / 10 mm tube); was 1.17 (stale: the checks file gave +0.64 before T-115); PREVIOUS NOTE: arm_cup_checks.md: hub arm-socket wall, 2000 cycles 0 to cap, 6 mm patch, 4.6 vs 10 MPa (knock-down EST)"
+  },
+  {
+   "id": "CL-A-MS-FATIGUE-ARM",
+   "title": "Arm tube bending amplitude at 4e6 cycles of 1P, MS",
+   "unit": "-",
+   "value": 8.87,
+   "op": ">=",
+   "limit": 0.0,
+   "limit_ref": "P:req.ms_min",
+   "margin": 8.87,
+   "kind": "stored",
+   "n_est_inputs": 0,
+   "source": "P:struct.ms_fatigue_arm",
+   "param_note": "T-115: arm tube 10x8 bending amplitude 14.2 vs 140 MPa at 4e6 cycles; was 15.32; PREVIOUS NOTE: arm_cup_checks.md: arm tube bending amplitude 8.6 vs 140 MPa at 4e6 cycles (knock-down 0.40 EST)"
+  },
+  {
+   "id": "CL-A-MS-RIB",
+   "title": "Fin rib 25x23 under the landing foot loads (R1, R2), MS",
+   "unit": "-",
+   "value": 0.025,
+   "op": ">=",
+   "limit": 0.0,
+   "limit_ref": "P:req.ms_min",
+   "margin": 0.025,
+   "kind": "stored",
+   "n_est_inputs": 0,
+   "source": "P:struct.ms_rib_torsion",
+   "param_note": "T-144 (AM-120), 2026-12-06, D-279 sim round (mechanism/out/D279_sims/REPORT.md): span 0.95 m, strips, S 0.2262, 1.9625 kg, flying CG 27.53 mm (forward 22.96), NP 47 mm EST, current A.param, the T-083 R1 / R2 rows re-run themselves (demand_d279.py + path_d279.py, copies of the T-083 scripts, 33 mm pad, 37.5 N, 22 mm, 1.9625 kg, part table D-279, CG 27.53 mm): min RF x2.23 over zeta 0.02 / 0.05 / 0.10 = 1.025 (R1 = R2) -> MS +0.025 (T-083 1.06; forward stop 1.04); zeta 0.02: 1.09, 0.05: 1.06 (D279_sims/strength_d279_fly_*.json). Thin, 2.5 %. Before: T-142 review M-1 (docs/audits/2026-12-06-T142-review.md), 2026-12-06: stored margin scaled like-for-like, EST: the T-083 R1 / R2 minimum RF 1.06 (30 mm pad) x 1.09 / 1.11 (same s5 envelope method on the 33 mm pad / on the 30 mm pad, D277_sims/rib_d277.txt and REPORT.md s3) = 1.04 -> MS +0.04. The R1 / R2 rows themselves are not re-run on the 33 mm pad (foot lever arm +3 mm). Cross-check only, different station (rib at x 70.5 mm): min rib-root RF 1.09 at zeta 0.02 mu 0.4. Before: AM-071 (audit M-7): rib is 25x23 since D-226; structures_run.md s6 rib FIN-002 R1 / R2 min RF 1.06 over pad zeta 0.02-0.10 (x2.23, tau 30 MPa EST) -> MS +0.06; was 0.60 (iter2 rib 14x12, 15 N foot)"
+  },
+  {
+   "id": "CL-A-MS-FIN",
+   "title": "Fin tube 16x14 in-plane bending at the foot load, MS",
+   "unit": "-",
+   "value": 1.9,
+   "op": ">=",
+   "limit": 0.0,
+   "limit_ref": "P:req.ms_min",
+   "margin": 1.9,
+   "kind": "stored",
+   "n_est_inputs": 0,
+   "source": "P:struct.ms_fin_inplane",
+   "param_note": "D-280 (T-145E, 2026-12-06): structures_a.py run in full at span 0.95 m, 1.9625 kg (cad_mass.json), CAD part table D279 (redesign/qp/A/structures/structures_run.md; previous file mechanism/out/T145_data/structures_run_before.md). s5 envelope: worst peak foot load at pad zeta <= 0.05 is now 60 N (zeta 0.05, mu 0.30; was 57 N) at 37.5 N plateau / 22 mm / 33 mm pad: 60 N x 0.1937 m = 11.62 N m -> 120.5 MPa (78.8 MPa x 11.62 / 7.6 N m) vs 350 -> MS +1.90 (same scaling, EST); was 2.06 / 114.5 MPa. Old: (was 2.06) AM-071 (audit M-7): iter2 fin tube 16x14 (same tube) in-plane, 78.8 MPa at 42 N x 0.18 m = 7.6 N m, scaled to the current worst foot load at pad zeta <= 0.05, 57 N (structures_run.md s5 envelope), at the fin length FIN_H 0.1937 m (T-084): 11.0 N m -> 114.5 MPa vs 350 -> MS +2.06 (stress linear in moment, EST); was 3.44"
+  },
+  {
+   "id": "CL-A-MS-PACK-CRASH",
+   "title": "Bridge under pack + hub at the 12 g crash, MS (pack retention)",
+   "unit": "-",
+   "value": 5.24,
+   "op": ">=",
+   "limit": 0.0,
+   "limit_ref": "P:req.ms_min",
+   "margin": 5.24,
+   "kind": "stored",
+   "n_est_inputs": 0,
+   "source": "P:struct.ms_bridge_crash",
+   "param_note": "AM-071 (audit M-7): structures_run.md s4 mount table, bridge 16x14, pack + hub + tray + doublers at 12 g crash (355 g, 5.4 N m), 56 vs 350 MPa; was 2.87 (iter2 12x10). Old note: the D-206 16x14 bridge is stiffer and stronger, so this stands as a lower bound"
+  },
+  {
+   "id": "CL-A-BRIDGE-TORSION-F2",
+   "title": "Bridge 16x14 torsion shear, F2 motor fault at the CFRP factor (bridge alone)",
+   "unit": "MPa",
+   "value": 22.650142768377208,
+   "op": "<=",
+   "limit": 30.0,
+   "limit_ref": "P:struct.cf_shear_mpa",
+   "margin": 0.24499524105409307,
+   "kind": "calculated",
+   "n_est_inputs": 5,
+   "source": null,
+   "param_note": ""
+  },
+  {
+   "id": "CL-A-BRIDGE-TORSION-S2",
+   "title": "Bridge 16x14 torsion shear, 30 N prop strike in the disc plane (factor 1.0, bridge alone)",
+   "unit": "MPa",
+   "value": 23.827232070206115,
+   "op": "<=",
+   "limit": 30.0,
+   "limit_ref": "P:struct.cf_shear_mpa",
+   "margin": 0.2057589309931295,
+   "kind": "calculated",
+   "n_est_inputs": 5,
+   "source": null,
+   "param_note": ""
+  },
+  {
+   "id": "CL-A-LANDING-STROKE",
+   "title": "Landing crush stroke at 1.2 m/s on the fin-tip feet",
+   "unit": "mm",
+   "value": 20.35,
+   "op": "<=",
+   "limit": 22.0,
+   "limit_ref": "P:struct.landing_stroke_max_mm",
+   "margin": 0.07499999999999994,
+   "kind": "stored",
+   "n_est_inputs": 0,
+   "source": "P:struct.landing_stroke_mm",
+   "param_note": "T-144 (AM-120), 2026-12-06, D-279 sim round (mechanism/out/D279_sims/REPORT.md): span 0.95 m, strips, S 0.2262, 1.9625 kg, flying CG 27.53 mm (forward 22.96), NP 47 mm EST, current A.param, land_d279.py (80 landing runs, 1.9625 kg, 33 mm pad X_GROUND 0.3405, usable 22 mm, part table rebuilt from the D-279 CAD; land_d279.txt): flying CG 27.53 mm worst corner Fp 37.5 N / zeta 0.02: 20.35 mm vs 22 usable (PASS, margin 1.65 mm, 7.5 %; D277 20.23); forward stop 20.86 mm (D277 20.77). Rigid-body, foam plateau and zeta unmeasured (TP-3): EST. Before: T-142 (AM-118), 2026-12-05, D-277 sim round (mechanism/out/D277_sims/REPORT.md): land_d277.py (80 landing runs, 1.949 kg, 33 mm pad X_GROUND 0.3405, usable stroke 22 mm, rib 25x23, part table rebuilt from the current CAD; D277_sims/land_d277.txt): at the FLYING CG 26.92 mm the worst corner of the accepted foam region (Fp 37.5-39.0 N, zeta 0.02-0.05) is Fp 37.5 N / zeta 0.02: stroke 20.23 mm against 22 mm usable (PASS, margin 1.77 mm, 8 %), n 8.90 g, tilt 2.67 deg; forward stop (CG 22.32 mm) 20.77 mm (PASS vs 22). For information against the old 20 mm both would exceed it. The 22 of 33 mm is the D-243 2/3 convention, EST; TP-3 measures it. Foam plateau and zeta unmeasured: EST. Before: T-136 (AM-115), 2026-12-05, D-275 re-run (land_d275.py, 80 landing runs, 1.949 kg = CL-A-MASS-PRED, rib 25x23, part table rebuilt from the current CAD; mechanism/out/D275_sims/land_d275.txt, REPORT.md): at the FLYING CG 26.87 mm the worst corner of the accepted foam region (Fp 37.5-39.0 N, zeta 0.02-0.05) is Fp 37.5 N / zeta 0.02: stroke 20.08 mm against 20 mm available (FAILS by 0.08 mm), n 8.90 g, tilt 2.76 deg; the other three corners 17.67 / 19.36 / 17.03 mm. At the forward stop (CG 22.26 mm) 20.14 mm (also over; not a flight configuration). Rigid-body model, foam plateau and zeta unmeasured (TP-3): EST. Before: T-123c (audit M2), 2026-12-04, re-pointed to the D-272 run (land_d272.py, 80 landing runs, 1.934 kg, rib 25x23; mechanism/out/D272_sims/land_d272.txt, REPORT.md): at the FLYING CG 27.76 mm the worst corner of the accepted foam region (Fp 37.5-39.0 N, zeta 0.02-0.05) is Fp 37.5 N / zeta 0.02: stroke 19.96 mm of 20 (margin 0.04 mm, 0.2 %), n 8.96 g, tilt 2.68 deg; the other three corners 17.52 / 19.19 / 16.89 mm. FAIL at the FORWARD pack stop (CG 23.12 mm): Fp 37.5 N / zeta 0.02 gives 20.07 mm > 20 (the forward stop is not a flight configuration, TEST-PLAN-O4B D-272 paragraph; not a claim). Rigid-body model, foam plateau and zeta unmeasured (TP-3), one model run per corner: EST. Records follow. Before: D-267 (T-109): land_t109.py at 1.918 kg, Fp 37.5 N, zeta 0.05: worst 17.55 mm (as-drawn CG 22.73 mm; 17.36 at the new flying CG 26.87 mm); at zeta 0.02 19.90 mm of 20; all 8 corners PASS (mechanism/out/T109_data/land_t109.txt). AM-077: land_am077.py at 1.918 kg (T097 part table scaled, EST), Fp 37.5 N, zeta 0.05: worst 17.53 mm (as-drawn CG 22.73 mm; 17.44 at the flying CG 24.16 mm); at zeta 0.02 19.91 mm of 20 (mechanism/out/AM077_data/land_am077.txt). Before: AR-016 record run, 1.881 kg EST, rib 25x23, Fp 37.5 N, zeta 0.05: worst stroke 17.2 mm of 20 (n 10.76 g, tilt 2.3 deg). Holds ONLY inside the accepted foam region Fp 37.5-39.0 N AND zeta 0.02-0.05 (D-243); outside it the stroke reaches 20.2-20.6 mm (FAIL, e.g. zeta 0.01) or 30 / 31.5 N bottom the stroke. Foam plateau and zeta unmeasured: TP-3"
+  },
+  {
+   "id": "CL-A-FOAM-SPAR-BOND",
+   "title": "Foam shear around the spar, bond over |y| <= 0.20 m (FIXES2 rule), MS at 103 kPa basis",
+   "unit": "-",
+   "value": 0.48,
+   "op": ">=",
+   "limit": 0.0,
+   "limit_ref": "P:req.ms_min",
+   "margin": 0.48,
+   "kind": "stored",
+   "n_est_inputs": 0,
+   "source": "P:struct.foam_ms_spar_bond",
+   "param_note": "foam_103.md: spar bond zone, FIXES2 rule |y| <= 0.20 m, 58 kPa vs 86 (shear 86 kPa EST)"
+  },
+  {
+   "id": "CL-A-FOAM-FIN-SLOT",
+   "title": "Foam bearing at the fin slot, MS at 103 kPa",
+   "unit": "-",
+   "value": 0.81,
+   "op": ">=",
+   "limit": 0.0,
+   "limit_ref": "P:req.ms_min",
+   "margin": 0.81,
+   "kind": "stored",
+   "n_est_inputs": 0,
+   "source": "P:struct.foam_ms_fin_slot",
+   "param_note": "foam_103.md: bearing at the fin slot, 57 vs 103 kPa (compressive 103 kPa, data sheet)"
+  },
+  {
+   "id": "CL-A-FOAM-TRAY",
+   "title": "Pack tray on the LE slot floor, 12 g crash, quarter floor carrying, MS at 103 kPa",
+   "unit": "-",
+   "value": 0.36,
+   "op": ">=",
+   "limit": 0.0,
+   "limit_ref": "P:req.ms_min",
+   "margin": 0.36,
+   "kind": "stored",
+   "n_est_inputs": 0,
+   "source": "P:struct.foam_ms_tray_quarter",
+   "param_note": "foam_103.md: pack tray, 12 g crash, a quarter of the slot floor carrying, 76 vs 103 kPa"
+  },
+  {
+   "id": "CL-A-FOAM-SERVO",
+   "title": "Servo stalled into the stop, epoxy on four pocket walls, MS (shear)",
+   "unit": "-",
+   "value": 0.73,
+   "op": ">=",
+   "limit": 0.0,
+   "limit_ref": "P:req.ms_min",
+   "margin": 0.73,
+   "kind": "stored",
+   "n_est_inputs": 0,
+   "source": "P:struct.foam_ms_servo_stall",
+   "param_note": "foam_103.md: servo stalled into the stop, epoxy on four walls, 50 vs 86 kPa (shear EST)"
+  },
+  {
+   "id": "CL-A-FOAM-CAP-PEEL",
+   "title": "Stop reaction peeling a lens cap off the tape skin, MS on the foam (tension)",
+   "unit": "-",
+   "value": 0.37,
+   "op": ">=",
+   "limit": 0.0,
+   "limit_ref": "P:req.ms_min",
+   "margin": 0.37,
+   "kind": "stored",
+   "n_est_inputs": 0,
+   "source": "P:struct.foam_ms_cap_peel",
+   "param_note": "foam_103.md: stop reaction peeling a lens cap, 94 vs 129 kPa (tension EST; tape-skin peel has no allowable)"
+  },
+  {
+   "id": "CL-A-VIB-LOW",
+   "title": "Highest strongly coupled mode below the rotor bands (hi corner)",
+   "unit": "Hz",
+   "value": 54.0,
+   "op": "<=",
+   "limit": 96.45833333333334,
+   "limit_ref": "CL-A-VIB-LOW-LIMIT",
+   "margin": 0.44017278617710587,
+   "kind": "calculated",
+   "n_est_inputs": 3,
+   "source": null,
+   "param_note": ""
+  },
+  {
+   "id": "CL-A-VIB-HIGH",
+   "title": "Lowest strongly coupled mode above the rotor bands (kd corner, fin f1)",
+   "unit": "Hz",
+   "value": 404.0,
+   "op": ">=",
+   "limit": 327.72,
+   "limit_ref": "CL-A-VIB-HIGH-LIMIT",
+   "margin": 0.23275967289149263,
+   "kind": "calculated",
+   "n_est_inputs": 3,
+   "source": null,
+   "param_note": ""
+  },
+  {
+   "id": "CL-A-VIB-FC",
+   "title": "Flight-controller vibration, worst of the forced-response sweep",
+   "unit": "m/s2",
+   "value": 25.11,
+   "op": "<=",
+   "limit": 30.0,
+   "limit_ref": "P:req.vibe_max_ms2",
+   "margin": 0.163,
+   "kind": "calculated",
+   "n_est_inputs": 2,
+   "source": null,
+   "param_note": ""
+  },
+  {
+   "id": "CL-A-VIB-GM",
+   "title": "Rate-loop gain margin, minimum over axes and corners (nominal modes)",
+   "unit": "-",
+   "value": 2.13,
+   "op": ">=",
+   "limit": 2.0,
+   "limit_ref": "P:req.gm_min",
+   "margin": 0.06499999999999995,
+   "kind": "calculated",
+   "n_est_inputs": 2,
+   "source": null,
+   "param_note": ""
+  },
+  {
+   "id": "CL-A-HORN-RIB-FOAM-HOLD",
+   "title": "Foam shear beside the horn rib in the glass-skinned elevon at 1.5 x VD hold (x 2.156), rib strapped to the skin cell (D-271; foam-only FE value kept as the superseded record)",
+   "unit": "kPa",
+   "value": 11.57,
+   "op": "<=",
+   "limit": 85.8,
+   "limit_ref": "P:linkage.foam_shear_kpa",
+   "margin": 0.8651515151515151,
+   "kind": "stored",
+   "n_est_inputs": 0,
+   "source": "P:linkage.rib_foam_hold_kpa",
+   "param_note": "D-271: horn rib strapped to the 2-ply glass skin cell, so the foam beside it strains only with the cell twist (Bredt-Batho cell + foam in parallel, G_skin 3.0 GPa EST, t 2 x 0.05 mm, foam E 10 MPa), hold x 2.156; superseded foam-only beam-on-foundation value 441 kPa (tape skin not credited)"
+  },
+  {
+   "id": "CL-A-HORN-RIB-FOAM-STALL",
+   "title": "Foam shear beside the horn rib in the glass-skinned elevon at the 56.9 N servo stall force (x 1.4375), D-271",
+   "unit": "kPa",
+   "value": 53.82,
+   "op": "<=",
+   "limit": 85.8,
+   "limit_ref": "P:linkage.foam_shear_kpa",
+   "margin": 0.3727272727272727,
+   "kind": "stored",
+   "n_est_inputs": 0,
+   "source": "P:linkage.rib_foam_stall_kpa",
+   "param_note": "D-271: same glass-cell foam share at the whole stall torque, x 1.4375; superseded foam-only value 980 kPa"
+  },
+  {
+   "id": "CL-A-ELEVON-TORSION-FOAM",
+   "title": "Elevon foam shear in the glass-skin closed cell (foam share of the torsion beside the horn), 1.5 x VD hold (x 2.156), D-271",
+   "unit": "kPa",
+   "value": 11.57,
+   "op": "<=",
+   "limit": 85.8,
+   "limit_ref": "P:linkage.foam_shear_kpa",
+   "margin": 0.8651515151515151,
+   "kind": "stored",
+   "n_est_inputs": 0,
+   "source": "P:linkage.elevon_torsion_hold_kpa",
+   "param_note": "D-271: elevon foam shear in the glass-skinned closed cell (foam share of the twist), outboard share 0.51 of the VD hinge moment, x 2.156; superseded foam-only Saint-Venant value 522 kPa (tape skin not credited)"
+  },
+  {
+   "id": "CL-A-HORN-BLADE-HOLD",
+   "title": "Printed horn blade bending at 1.5 x VD hold (x 2.156), printed lying flat (in-layer)",
+   "unit": "MPa",
+   "value": 6.74,
+   "op": "<=",
+   "limit": 20.0,
+   "limit_ref": "P:linkage.petg_allow_mpa",
+   "margin": 0.663,
+   "kind": "stored",
+   "n_est_inputs": 0,
+   "source": "P:linkage.blade_root_hold_mpa",
+   "param_note": "horn blade governing section, in-layer, x 2.156"
+  },
+  {
+   "id": "CL-A-HORN-BLADE-STALL",
+   "title": "Printed horn blade bending at the 56.9 N stall force (x 1.4375)",
+   "unit": "MPa",
+   "value": 14.99,
+   "op": "<=",
+   "limit": 20.0,
+   "limit_ref": "P:linkage.petg_allow_mpa",
+   "margin": 0.2505,
+   "kind": "stored",
+   "n_est_inputs": 0,
+   "source": "P:linkage.blade_root_stall_mpa",
+   "param_note": "horn blade governing section at 56.9 N, x 1.4375"
+  },
+  {
+   "id": "CL-A-HORN-BEARING-HOLD",
+   "title": "Clevis pin bearing on the 0.5 mm CF cheeks of the horn head at 1.5 x VD hold (x 2.156), PETG core ignored (D-271)",
+   "unit": "MPa",
+   "value": 36.77,
+   "op": "<=",
+   "limit": 220.0,
+   "limit_ref": "P:linkage.cf_bearing_allow_mpa",
+   "margin": 0.8328636363636364,
+   "kind": "stored",
+   "n_est_inputs": 0,
+   "source": "P:linkage.bearing_hold_mpa",
+   "param_note": "D-271: 1.0 mm clevis pin bearing on the two 0.5 mm CF cheeks (PETG ignored), x 2.156; superseded PETG-only 18.4 MPa"
+  },
+  {
+   "id": "CL-A-HORN-BEARING-STALL",
+   "title": "Clevis pin bearing on the 0.5 mm CF cheeks of the horn head at the 56.9 N servo stall force (x 1.4375), PETG core ignored (D-271)",
+   "unit": "MPa",
+   "value": 81.82,
+   "op": "<=",
+   "limit": 220.0,
+   "limit_ref": "P:linkage.cf_bearing_allow_mpa",
+   "margin": 0.6280909090909091,
+   "kind": "stored",
+   "n_est_inputs": 0,
+   "source": "P:linkage.bearing_stall_mpa",
+   "param_note": "D-271: same on the CF cheeks at 56.9 N, x 1.4375; superseded PETG-only 40.9 MPa"
+  },
+  {
+   "id": "CL-A-ROD-LEG-STALL",
+   "title": "Z-bend leg: yield needed at 1.5 x the 56.9 N stall force, rod lifted against the keeper (e 2.21 mm), vs the A228 music-wire allowable",
+   "unit": "MPa",
+   "value": 512.0,
+   "op": "<=",
+   "limit": 1580.0,
+   "limit_ref": "P:linkage.a228_allow_mpa",
+   "margin": 0.6759493670886076,
+   "kind": "stored",
+   "n_est_inputs": 0,
+   "source": "P:linkage.rod_yield_req_mpa",
+   "param_note": "Z-bend leg yield needed at 1.5 x 56.9 N with the curved-wire factor 1.625, rod lifted against the keeper (e 2.21 mm with the 1.83 mm rod, D-269; 1.9 mm with the old 1.2 mm rod, review r3 m-3); stall basis: 0.440 N m at 8 V (AM-071), valid with the Kakute H743-Wing Vx jumper at 8 V (6 V default; 8.4 V not available)"
+  },
+  {
+   "id": "CL-A-ROD-COLUMN-STALL",
+   "title": "Pushrod as a beam-column at 1.5 x the servo stall force, load entering off-axis at the Z-bend (rod lifted against the keeper), vs the A228 music-wire allowable",
+   "unit": "MPa",
+   "value": 347.0,
+   "op": "<=",
+   "limit": 1580.0,
+   "limit_ref": "P:linkage.a228_allow_mpa",
+   "margin": 0.7803797468354431,
+   "kind": "stored",
+   "n_est_inputs": 0,
+   "source": "P:linkage.rod_column_sigma_mpa",
+   "param_note": "D-269: whole pushrod as a beam-column (pinned-pinned, L 43.25 mm, d 1.8 mm, E 200 GPa EST): axial force 1.5 x the 56.9 N stall force entering 2.2 mm off the rod axis at the Z-bend end; peak sigma = F/A + M_max c / I, M_max from the exact solution M0 sin(k(L-x))/sin(kL); Euler load 579 N (linkage_loads_check.py rod_column)"
+  },
+  {
+   "id": "CL-A-HORN-SHEAROUT-STALL",
+   "title": "Horn hole shear-out on the CF cheeks (1.97 mm ligament) at the 56.9 N stall force (x 1.4375); allowable CF 30 MPa EST (D-271)",
+   "unit": "MPa",
+   "value": 20.8,
+   "op": "<=",
+   "limit": 30.0,
+   "limit_ref": "P:linkage.shearout_allow_mpa",
+   "margin": 0.30666666666666664,
+   "kind": "stored",
+   "n_est_inputs": 0,
+   "source": "P:linkage.shearout_stall_mpa",
+   "param_note": "D-271: horn hole shear-out on the CF cheeks F / (2 x 1.0 mm x e), ligament 1.97 mm, at 56.9 N, x 1.4375; superseded PETG-only 10.4 MPa"
+  },
+  {
+   "id": "CL-A-ELEVON-SKIN-HOLD",
+   "title": "Elevon 2-ply glass skin shear (closed cell, q = T / 2A) at 1.5 x VD hold (x 2.156); allowable 25 MPa EST (D-271)",
+   "unit": "MPa",
+   "value": 3.38,
+   "op": "<=",
+   "limit": 25.0,
+   "limit_ref": "P:linkage.skin_shear_allow_mpa",
+   "margin": 0.8648,
+   "kind": "stored",
+   "n_est_inputs": 0,
+   "source": "P:linkage.elevon_skin_hold_mpa",
+   "param_note": "D-271: skin shear q = T / (2 A), tau = q / t in the 2-ply 1080 glass cell (A 246.0 mm2, t 2 x 0.05 mm), hold x 2.156"
+  },
+  {
+   "id": "CL-A-ELEVON-SKIN-STALL",
+   "title": "Elevon 2-ply glass skin shear at the 56.9 N servo stall force (whole stall torque into the outboard stop, x 1.4375); allowable 25 MPa EST (D-271)",
+   "unit": "MPa",
+   "value": 15.74,
+   "op": "<=",
+   "limit": 25.0,
+   "limit_ref": "P:linkage.skin_shear_allow_mpa",
+   "margin": 0.3704,
+   "kind": "stored",
+   "n_est_inputs": 0,
+   "source": "P:linkage.elevon_skin_stall_mpa",
+   "param_note": "D-271: same skin shear at the whole stall torque F_stall x 9.155 mm, x 1.4375"
+  },
+  {
+   "id": "CL-A-HORN-STRAP-STALL",
+   "title": "Horn rib strap bond (2 laps x 8 mm x 52.7 mm x 2 edges) at the 56.9 N stall force plus the hole-height couple (x 1.4375); allowable 5 MPa EST (D-271)",
+   "unit": "MPa",
+   "value": 0.06,
+   "op": "<=",
+   "limit": 5.0,
+   "limit_ref": "P:linkage.strap_allow_mpa",
+   "margin": 0.9880000000000001,
+   "kind": "stored",
+   "n_est_inputs": 0,
+   "source": "P:linkage.strap_stall_mpa",
+   "param_note": "D-271: horn strap bond at stall, (F + F h / L_rib) x 1.4375 = 104.9 N over 2 laps x 8 mm x 52.5 mm x 2 edges = 1680 mm2"
+  },
+  {
+   "id": "CL-A-KEEPER-BRIDGE-STALL",
+   "title": "Keeper bridge (MEC-008) bending at the 56.9 N stall force (x 1.4375), rod lifted against the keeper; allowable PETG 20 MPa EST",
+   "unit": "MPa",
+   "value": 16.22,
+   "op": "<=",
+   "limit": 20.0,
+   "limit_ref": "P:linkage.petg_allow_mpa",
+   "margin": 0.18900000000000006,
+   "kind": "stored",
+   "n_est_inputs": 0,
+   "source": "P:linkage.keeper_bridge_stall_mpa",
+   "param_note": "keeper bridge (MEC-008, 0.8 x 3.1 mm section, 2.0 mm cantilever) bending at the 56.9 N stall force, rod lifted (e 2.21 mm), V = F e / L (L 43.25 mm), x 1.4375; allowable is the printed PETG 20 MPa EST; creep and preload loss '-'"
+  },
+  {
+   "id": "CL-A-SERVO-SPEED",
+   "title": "Elevon servo speed margin: loaded rate over the 152 deg/s of the +-11 deg, 2.2 Hz roll sinusoid (AR-005, 6.0 V pair)",
+   "unit": "-",
+   "value": 1.385,
+   "op": ">=",
+   "limit": 1.0,
+   "limit_ref": "P:linkage.servo_speed_margin_min",
+   "margin": 0.385,
+   "kind": "stored",
+   "n_est_inputs": 0,
+   "source": "P:linkage.servo_speed_margin_r2",
+   "param_note": "D-283 (T-156): damper at 40,000 cSt (T151B_data/t151b_mid_raw.json: speed margin R2, 6.0 V pair, 1.3850 at 40,000 cSt, was 1.4135 at 35,000); value regenerated from linkage_loads_check.json by python -I mechanism/linkage_loads_check.py after the damper_slew_nm change. AR-005: loaded elevon rate (210.6 deg/s at 40,000 cSt, T-157 from linkage_loads_check.json elevon_rate_loaded_deg_s, was 191.6 at 35,000 cSt; 6.0 V pair, stall 0.333 N m, 0.13 s / 60 deg, linear torque-speed line, end-point load 0.151 N m + preload + damper torque from wing.DMP_C (40,000 cSt, x3.2 = 40,000 / 12,500, D-283; was 35,000 cSt, x2.8, D-271 / D-272 review M3); was 231 deg/s, 1.52 with the 12,500 cSt damper) over the 152 deg/s needed for +-11 deg at the 2.2 Hz crossover (EST); the 8 V EST stall case (1.61) is not used (8 V speed unpublished)"
+  },
+  {
+   "id": "CL-A-LINKAGE-FREEPLAY",
+   "title": "Elevon linkage free play from the hole clearances and the Z-bend freedom (clevis cheek holes '-')",
+   "unit": "deg",
+   "value": 0.863,
+   "op": "<=",
+   "limit": 1.0,
+   "limit_ref": "P:linkage.free_play_guide_deg",
+   "margin": 0.137,
+   "kind": "stored",
+   "n_est_inputs": 0,
+   "source": "P:linkage.free_play_deg",
+   "param_note": "D-271: arm hole 1.90 mm (0.071 mm on the 1.83 mm rod) + horn hole #58 1.067 mm (0.067 mm on the 1.0 mm pin) over the 9.155 mm horn + Z-bend freedom; clevis cheek holes '-'; was 1.239 deg at 0.1 + 0.1 mm"
+  },
+  {
+   "id": "CL-A-VIB-GM-SHIFT",
+   "title": "Rate-loop gain margin with the cage modes shifted +-20 %",
+   "unit": "-",
+   "value": 2.13,
+   "op": ">=",
+   "limit": 2.0,
+   "limit_ref": "P:req.gm_min",
+   "margin": 0.06499999999999995,
+   "kind": "calculated",
+   "n_est_inputs": 3,
+   "source": null,
+   "param_note": ""
+  },
+  {
+   "id": "CL-A-SERVO-FACTOR",
+   "title": "Servo torque factor at 8 V, 25 C (ES3054HV)",
+   "unit": "-",
+   "value": 1.60853988447759,
+   "op": ">=",
+   "limit": 1.5,
+   "limit_ref": "P:req.servo_factor_min",
+   "margin": 0.07235992298506,
+   "kind": "calculated",
+   "n_est_inputs": 9,
+   "source": null,
+   "param_note": ""
+  },
+  {
+   "id": "CL-A-SERVO-COLD",
+   "title": "Servo torque factor at 8 V, damper at 0 C, real arm ratio",
+   "unit": "-",
+   "value": 1.5439741523655879,
+   "op": ">=",
+   "limit": 1.5,
+   "limit_ref": "P:req.servo_factor_min",
+   "margin": 0.02931610157705859,
+   "kind": "calculated",
+   "n_est_inputs": 9,
+   "source": null,
+   "param_note": ""
+  },
+  {
+   "id": "CL-A-SERVO-RATIO",
+   "title": "Servo stall torque over the hinge moment at VD (A-P11 wording)",
+   "unit": "-",
+   "value": 2.913907284768212,
+   "op": ">=",
+   "limit": 1.5,
+   "limit_ref": "P:req.servo_ratio_min",
+   "margin": 0.9426048565121414,
+   "kind": "calculated",
+   "n_est_inputs": 9,
+   "source": null,
+   "param_note": ""
+  },
+  {
+   "id": "CL-A-COST-TOTAL",
+   "title": "BOM total incl. tax, shipping, FAA and crash reserve (by its definition, AM-018)",
+   "unit": "USD",
+   "value": 1982.9368375,
+   "op": "<=",
+   "limit": 2000.0,
+   "limit_ref": "P:req.budget_usd",
+   "margin": 0.008531581250000045,
+   "kind": "calculated",
+   "n_est_inputs": 8,
+   "source": null,
+   "param_note": ""
+  },
+  {
+   "id": "CL-A-SCHED-SLACK",
+   "title": "Slack between the end of F06 and 2027-04-30 (baseline)",
+   "unit": "d",
+   "value": 2,
+   "op": ">=",
+   "limit": 0,
+   "limit_ref": null,
+   "margin": 2,
+   "kind": "calculated",
+   "n_est_inputs": 10,
+   "source": null,
+   "param_note": ""
+  },
+  {
+   "id": "CL-A-SCHED-F01",
+   "title": "Latest-safe F01 start minus the planned start (16 Feb, AM-037)",
+   "unit": "d",
+   "value": 2,
+   "op": ">=",
+   "limit": 0,
+   "limit_ref": null,
+   "margin": 2,
+   "kind": "calculated",
+   "n_est_inputs": 10,
+   "source": null,
+   "param_note": ""
+  },
+  {
+   "id": "CL-A-SCHED-F01-DATE",
+   "title": "Days from the planned F01 start (16 Feb) to the 2027-02-18 trigger",
+   "unit": "d",
+   "value": 2,
+   "op": ">=",
+   "limit": 0,
+   "limit_ref": null,
+   "margin": 2,
+   "kind": "calculated",
+   "n_est_inputs": 10,
+   "source": null,
+   "param_note": ""
+  },
+  {
+   "id": "CL-A-BOX-FIT",
+   "title": "Packed box against the 1.2 x 0.5 x 0.4 m car-trunk box",
+   "unit": "-",
+   "value": 1.0,
+   "op": "<=",
+   "limit": 1.0,
+   "limit_ref": null,
+   "margin": 0.0,
+   "kind": "calculated",
+   "n_est_inputs": 2,
+   "source": null,
+   "param_note": ""
+  },
+  {
+   "id": "CL-A-COLL-COUNT",
+   "title": "Part overlaps deeper than the tolerance (neutral, +-20, +-21 deg)",
+   "unit": "-",
+   "value": 0,
+   "op": "<=",
+   "limit": 0,
+   "limit_ref": null,
+   "margin": 0.0,
+   "kind": "stored",
+   "n_est_inputs": 0,
+   "source": "P:cad3d.n_over_tol",
+   "param_note": "cad/out/report_d212r3_pose21.json (neutral and +-21 deg) + report_d212r3_pose20.json (+-20 deg), both D-212 rev 3: overlaps deeper than the tolerance"
+  },
+  {
+   "id": "CL-A-COLL-DEPTH",
+   "title": "Deepest part overlap at any reachable pose",
+   "unit": "mm",
+   "value": 0.034,
+   "op": "<=",
+   "limit": 0.05,
+   "limit_ref": "P:req.coll_tol_mm",
+   "margin": 0.32,
+   "kind": "stored",
+   "n_est_inputs": 0,
+   "source": "P:cad3d.max_depth_mm",
+   "param_note": "deepest overlap at any reachable pose: 0.034 mm static at neutral and +-21 deg (report_d212r3_pose21.json, D-212 rev 3; was 0.042 mm in the pre-D-212 report_pose21.json); the +-20 deg poses (report_d212r3_pose20.json, rev 3) show 0 hits over tolerance, static identical"
+  },
+  {
+   "id": "CL-A-WIRE-ENDS",
+   "title": "Wire ends not seated in a part",
+   "unit": "-",
+   "value": 0,
+   "op": "<=",
+   "limit": 0,
+   "limit_ref": null,
+   "margin": 0.0,
+   "kind": "stored",
+   "n_est_inputs": 0,
+   "source": "P:cad3d.wire_ends_open",
+   "param_note": "report.json wire_ends: wire ends not seated in a part (strand count: see wire_inventory.json, 44 strands in the T-099 GLB probe)"
+  },
+  {
+   "id": "CL-A-WIRE-FOLDS",
+   "title": "Wire folds (kinks)",
+   "unit": "-",
+   "value": 0,
+   "op": "<=",
+   "limit": 0,
+   "limit_ref": null,
+   "margin": 0.0,
+   "kind": "stored",
+   "n_est_inputs": 0,
+   "source": "P:cad3d.wire_kinks",
+   "param_note": "report.json kinks (wire folds)"
+  },
+  {
+   "id": "CL-A-ASSY-STEPS",
+   "title": "Plan steps (all 77 of a_assembly_plan.py, main + bench + spar-plug runs) that pass the assembly sweep",
+   "unit": "-",
+   "value": 77,
+   "op": ">=",
+   "limit": 77,
+   "limit_ref": "P:cad3d.assy_steps",
+   "margin": 0.0,
+   "kind": "stored",
+   "n_est_inputs": 0,
+   "source": "P:cad3d.assy_steps_ok",
+   "param_note": "T-123c (audit m2): rows of cad/out/ASSEMBLY.md (every plan step) whose path is ok with no blocking pair and nothing unsupported; computed from the generated table. Previously the count of assembly.json + assembly_bench.json steps with no blocking pair (60)"
+  },
+  {
+   "id": "CL-A-ASSY-PARTS",
+   "title": "Parts placed by the build sequence",
+   "unit": "-",
+   "value": 137,
+   "op": ">=",
+   "limit": 137,
+   "limit_ref": "P:cad3d.parts",
+   "margin": 0.0,
+   "kind": "stored",
+   "n_est_inputs": 0,
+   "source": "P:cad3d.assy_parts_placed",
+   "param_note": "assembly.json parts placed (computed; current a_assembly run per T-099 gates record: 129 of 129)"
+  }
+ ],
+ "flips": [
+  {
+   "input": "P:mass.growth_factor",
+   "change": 0.05,
+   "claim": "CL-A-CRUISE-AVAIL",
+   "margin_before": 0.008844149014072916,
+   "margin_after": -0.11876582929759931,
+   "value_after": 177.63703650316805
+  },
+  {
+   "input": "P:mass.growth_factor",
+   "change": 0.05,
+   "claim": "CL-A-STALL-PRED",
+   "margin_before": 0.0027849026790283363,
+   "margin_after": -0.02184140053196061,
+   "value_after": 18.39314520957529
+  },
+  {
+   "input": "P:mass.growth_factor",
+   "change": 0.1,
+   "claim": "CL-A-MASS-GATE-ROOM",
+   "margin_before": 0.08501172212496898,
+   "margin_after": -0.006487105662534494,
+   "value_after": 2.1766952000000006
+  },
+  {
+   "input": "P:mass.growth_factor",
+   "change": 0.1,
+   "claim": "CL-A-WINDOW-PRED",
+   "margin_before": 0.8836752361688692,
+   "margin_after": -0.06451009916472845,
+   "value_after": 4.677449504176358
+  },
+  {
+   "input": "P:mass.growth_factor",
+   "change": 0.1,
+   "claim": "CL-A-WINDOW-MASS",
+   "margin_before": 0.09291017620728456,
+   "margin_after": -0.006445294357014404,
+   "value_after": 2.1626657587105003
+  },
+  {
+   "input": "P:mass.growth_factor",
+   "change": 0.1,
+   "claim": "CL-A-CRUISE-AVAIL",
+   "margin_before": 0.008844149014072916,
+   "margin_after": -0.23938828271925314,
+   "value_after": 153.32225630747354
+  },
+  {
+   "input": "P:mass.growth_factor",
+   "change": 0.1,
+   "claim": "CL-A-STALL-PRED",
+   "margin_before": 0.0027849026790283363,
+   "margin_after": -0.045888017599094034,
+   "value_after": 18.825984316783693
+  },
+  {
+   "input": "P:prop.rm_ohm",
+   "change": 0.1,
+   "claim": "CL-A-CRUISE-AVAIL",
+   "margin_before": 0.008844149014072916,
+   "margin_after": -0.0014849158647790043,
+   "value_after": 201.2782372114715
+  },
+  {
+   "input": "P:prop.derate",
+   "change": -0.1,
+   "claim": "CL-A-MASS-GATE-ROOM",
+   "margin_before": 0.08501172212496898,
+   "margin_after": -0.01665364208336792,
+   "value_after": 1.978813818181818
+  },
+  {
+   "input": "P:prop.derate",
+   "change": -0.1,
+   "claim": "CL-A-WINDOW-PRED",
+   "margin_before": 0.8836752361688692,
+   "margin_after": -0.16481630370914252,
+   "value_after": 4.175918481454287
+  },
+  {
+   "input": "P:prop.derate",
+   "change": -0.1,
+   "claim": "CL-A-WINDOW-MASS",
+   "margin_before": 0.09291017620728456,
+   "margin_after": -0.016380841413444012,
+   "value_after": 1.94639918283945
+  },
+  {
+   "input": "P:prop.derate",
+   "change": -0.1,
+   "claim": "CL-A-CRUISE-AVAIL",
+   "margin_before": 0.008844149014072916,
+   "margin_after": -0.17810248424789074,
+   "value_after": 165.67609820571252
+  },
+  {
+   "input": "P:prop.derate",
+   "change": -0.05,
+   "claim": "CL-A-CRUISE-AVAIL",
+   "margin_before": 0.008844149014072916,
+   "margin_after": -0.07972841088660083,
+   "value_after": 185.50610416963943
+  },
+  {
+   "input": "P:prop.hot_sag",
+   "change": -0.1,
+   "claim": "CL-A-MASS-GATE-ROOM",
+   "margin_before": 0.08501172212496898,
+   "margin_after": -0.01665364208336792,
+   "value_after": 1.978813818181818
+  },
+  {
+   "input": "P:prop.hot_sag",
+   "change": -0.1,
+   "claim": "CL-A-WINDOW-PRED",
+   "margin_before": 0.8836752361688692,
+   "margin_after": -0.16481630370914252,
+   "value_after": 4.175918481454287
+  },
+  {
+   "input": "P:prop.hot_sag",
+   "change": -0.1,
+   "claim": "CL-A-WINDOW-MASS",
+   "margin_before": 0.09291017620728456,
+   "margin_after": -0.016380841413444012,
+   "value_after": 1.94639918283945
+  },
+  {
+   "input": "P:prop.spin_cap",
+   "change": 0.05,
+   "claim": "CL-A-PROP-RPM",
+   "margin_before": 0.01228318444886412,
+   "margin_after": -0.028166150956519143,
+   "value_after": 11995.614483209709
+  },
+  {
+   "input": "P:prop.spin_cap",
+   "change": 0.1,
+   "claim": "CL-A-PROP-RPM",
+   "margin_before": 0.01228318444886412,
+   "margin_after": -0.06611709671560306,
+   "value_after": 12438.388167380941
+  },
+  {
+   "input": "P:prop.v_limit",
+   "change": 0.05,
+   "claim": "CL-A-PROP-RPM",
+   "margin_before": 0.01228318444886412,
+   "margin_after": -0.019969219995194874,
+   "value_after": 11899.980889683939
+  },
+  {
+   "input": "P:prop.v_limit",
+   "change": 0.1,
+   "claim": "CL-A-PROP-RPM",
+   "margin_before": 0.01228318444886412,
+   "margin_after": -0.038661677420950016,
+   "value_after": 12118.065790470224
+  },
+  {
+   "input": "P:prop.esc_eff",
+   "change": -0.1,
+   "claim": "CL-A-CRUISE-AVAIL",
+   "margin_before": 0.008844149014072916,
+   "margin_after": -0.11709778793184111,
+   "value_after": 177.97327621654844
+  },
+  {
+   "input": "P:prop.esc_eff",
+   "change": -0.05,
+   "claim": "CL-A-CRUISE-AVAIL",
+   "margin_before": 0.008844149014072916,
+   "margin_after": -0.050812557960307286,
+   "value_after": 191.33489133264072
+  },
+  {
+   "input": "P:prop.ctrl_margin",
+   "change": 0.05,
+   "claim": "CL-A-CRUISE-AVAIL",
+   "margin_before": 0.008844149014072916,
+   "margin_after": -0.04782972261158853,
+   "value_after": 191.93616401286482
+  },
+  {
+   "input": "P:prop.ctrl_margin",
+   "change": 0.1,
+   "claim": "CL-A-CRUISE-AVAIL",
+   "margin_before": 0.008844149014072916,
+   "margin_after": -0.10450359423724997,
+   "value_after": 180.51198308860592
+  },
+  {
+   "input": "P:mission.s_m2",
+   "change": -0.1,
+   "claim": "CL-A-STALL-PRED",
+   "margin_before": 0.0027849026790283363,
+   "margin_after": -0.051157008213581615,
+   "value_after": 18.92082614784447
+  },
+  {
+   "input": "P:mission.s_m2",
+   "change": -0.05,
+   "claim": "CL-A-STALL-PRED",
+   "margin_before": 0.0027849026790283363,
+   "margin_after": -0.02312110222380702,
+   "value_after": 18.416179840028526
+  },
+  {
+   "input": "P:mission.hover_s",
+   "change": 0.05,
+   "claim": "CL-A-CRUISE-AVAIL",
+   "margin_before": 0.008844149014072916,
+   "margin_after": -0.04782972261158853,
+   "value_after": 191.93616401286482
+  },
+  {
+   "input": "P:mission.hover_s",
+   "change": 0.1,
+   "claim": "CL-A-CRUISE-AVAIL",
+   "margin_before": 0.008844149014072916,
+   "margin_after": -0.10450359423724997,
+   "value_after": 180.51198308860592
+  },
+  {
+   "input": "P:mission.trans_wh_ref",
+   "change": 0.05,
+   "claim": "CL-A-CRUISE-AVAIL",
+   "margin_before": 0.008844149014072916,
+   "margin_after": -0.002015939568857864,
+   "value_after": 201.1711947473438
+  },
+  {
+   "input": "P:mission.trans_wh_ref",
+   "change": 0.1,
+   "claim": "CL-A-CRUISE-AVAIL",
+   "margin_before": 0.008844149014072916,
+   "margin_after": -0.012876028151788503,
+   "value_after": 198.9820445575639
+  },
+  {
+   "input": "P:mission.cruise_w_ref",
+   "change": 0.05,
+   "claim": "CL-A-CRUISE-AVAIL",
+   "margin_before": 0.008844149014072916,
+   "margin_after": -0.03919604855802572,
+   "value_after": 193.6765189877369
+  },
+  {
+   "input": "P:mission.cruise_w_ref",
+   "change": 0.1,
+   "claim": "CL-A-CRUISE-AVAIL",
+   "margin_before": 0.008844149014072916,
+   "margin_after": -0.08286895544175193,
+   "value_after": 184.87304085193065
+  },
+  {
+   "input": "P:mission.trans_exp",
+   "change": 0.1,
+   "claim": "CL-A-CRUISE-AVAIL",
+   "margin_before": 0.008844149014072916,
+   "margin_after": -0.0034716922637545527,
+   "value_after": 200.8777476668739
+  },
+  {
+   "input": "P:mission.cruise_exp",
+   "change": 0.05,
+   "claim": "CL-A-CRUISE-AVAIL",
+   "margin_before": 0.008844149014072916,
+   "margin_after": -0.001855925498576223,
+   "value_after": 201.2034499936661
+  },
+  {
+   "input": "P:mission.cruise_exp",
+   "change": 0.1,
+   "claim": "CL-A-CRUISE-AVAIL",
+   "margin_before": 0.008844149014072916,
+   "margin_after": -0.012442512120466091,
+   "value_after": 199.06943166265012
+  },
+  {
+   "input": "P:yaw.cant_term_ref_nm",
+   "change": -0.1,
+   "claim": "CL-A-YAW-MODEL",
+   "margin_before": 0.037540762155268616,
+   "margin_after": -0.04574474263168689,
+   "value_after": 0.33398934007890957
+  },
+  {
+   "input": "P:yaw.cant_term_ref_nm",
+   "change": -0.05,
+   "claim": "CL-A-YAW-MODEL",
+   "margin_before": 0.037540762155268616,
+   "margin_after": -0.004101990238208897,
+   "value_after": 0.34856430341662686
+  },
+  {
+   "input": "P:servo.stall_72_nm",
+   "change": -0.1,
+   "claim": "CL-A-SERVO-FACTOR",
+   "margin_before": 0.07235992298506,
+   "margin_after": -0.034876069313445925,
+   "value_after": 1.447685896029831
+  },
+  {
+   "input": "P:servo.stall_72_nm",
+   "change": -0.1,
+   "claim": "CL-A-SERVO-COLD",
+   "margin_before": 0.02931610157705859,
+   "margin_after": -0.07361550858064729,
+   "value_after": 1.389576737129029
+  },
+  {
+   "input": "P:servo.stall_72_nm",
+   "change": -0.05,
+   "claim": "CL-A-SERVO-COLD",
+   "margin_before": 0.02931610157705859,
+   "margin_after": -0.022149703501794644,
+   "value_after": 1.466775444747308
+  },
+  {
+   "input": "P:servo.hinge_vd_nm",
+   "change": 0.05,
+   "claim": "CL-A-SERVO-COLD",
+   "margin_before": 0.02931610157705859,
+   "margin_after": -0.007310739191486319,
+   "value_after": 1.4890338912127705
+  },
+  {
+   "input": "P:servo.hinge_vd_nm",
+   "change": 0.1,
+   "claim": "CL-A-SERVO-FACTOR",
+   "margin_before": 0.07235992298506,
+   "margin_after": -0.009644710039726778,
+   "value_after": 1.4855329349404098
+  },
+  {
+   "input": "P:servo.hinge_vd_nm",
+   "change": 0.1,
+   "claim": "CL-A-SERVO-COLD",
+   "margin_before": 0.02931610157705859,
+   "margin_after": -0.041420511904339076,
+   "value_after": 1.4378692321434914
+  },
+  {
+   "input": "P:servo.arm_mm",
+   "change": 0.05,
+   "claim": "CL-A-SERVO-COLD",
+   "margin_before": 0.02931610157705859,
+   "margin_after": -0.019698950878991983,
+   "value_after": 1.470451573681512
+  },
+  {
+   "input": "P:servo.arm_mm",
+   "change": 0.1,
+   "claim": "CL-A-SERVO-COLD",
+   "margin_before": 0.02931610157705859,
+   "margin_after": -0.06425808947540146,
+   "value_after": 1.4036128657868978
+  },
+  {
+   "input": "P:servo.horn_mm",
+   "change": -0.1,
+   "claim": "CL-A-SERVO-COLD",
+   "margin_before": 0.02931610157705859,
+   "margin_after": -0.07361550858064729,
+   "value_after": 1.389576737129029
+  },
+  {
+   "input": "P:servo.horn_mm",
+   "change": -0.05,
+   "claim": "CL-A-SERVO-COLD",
+   "margin_before": 0.02931610157705859,
+   "margin_after": -0.022149703501794644,
+   "value_after": 1.466775444747308
+  },
+  {
+   "input": "P:sched.p_fly",
+   "change": -0.1,
+   "claim": "CL-A-SCHED-SLACK",
+   "margin_before": 2,
+   "margin_after": -6,
+   "value_after": -6
+  },
+  {
+   "input": "P:sched.p_fly",
+   "change": -0.1,
+   "claim": "CL-A-SCHED-F01",
+   "margin_before": 2,
+   "margin_after": -6,
+   "value_after": -6
+  },
+  {
+   "input": "P:sched.p_fly",
+   "change": -0.05,
+   "claim": "CL-A-SCHED-SLACK",
+   "margin_before": 2,
+   "margin_after": -3,
+   "value_after": -3
+  },
+  {
+   "input": "P:sched.p_fly",
+   "change": -0.05,
+   "claim": "CL-A-SCHED-F01",
+   "margin_before": 2,
+   "margin_after": -3,
+   "value_after": -3
+  },
+  {
+   "input": "ASM-A-CLMAX",
+   "change": -0.1,
+   "claim": "CL-A-STALL-PRED",
+   "margin_before": 0.0027849026790283363,
+   "margin_after": -0.051157008213581615,
+   "value_after": 18.92082614784447
+  },
+  {
+   "input": "ASM-A-CLMAX",
+   "change": -0.05,
+   "claim": "CL-A-STALL-PRED",
+   "margin_before": 0.0027849026790283363,
+   "margin_after": -0.02312110222380702,
+   "value_after": 18.416179840028526
+  }
+ ],
+ "mass_sweep": [
+  {
+   "family": "mass via P:mass.basic_cad_kg",
+   "mass_change": 0.01,
+   "scale_on_input": 1.0099999999999998,
+   "mass_kg": 1.9986019563636361,
+   "flips": [
+    "CL-A-CRUISE-AVAIL",
+    "CL-A-STALL-PRED"
+   ]
+  },
+  {
+   "family": "mass via P:mass.basic_cad_kg",
+   "mass_change": 0.02,
+   "scale_on_input": 1.0199999999999998,
+   "mass_kg": 2.0183900945454543,
+   "flips": [
+    "CL-A-CRUISE-AVAIL",
+    "CL-A-STALL-PRED"
+   ]
+  },
+  {
+   "family": "mass via P:mass.basic_cad_kg",
+   "mass_change": 0.03,
+   "scale_on_input": 1.0299999999999998,
+   "mass_kg": 2.0381782327272724,
+   "flips": [
+    "CL-A-CRUISE-AVAIL",
+    "CL-A-STALL-PRED"
+   ]
+  },
+  {
+   "family": "mass via P:mass.basic_cad_kg",
+   "mass_change": 0.05,
+   "scale_on_input": 1.05,
+   "mass_kg": 2.077754509090909,
+   "flips": [
+    "CL-A-CRUISE-AVAIL",
+    "CL-A-STALL-PRED"
+   ]
+  },
+  {
+   "family": "mass via P:mass.growth_factor",
+   "mass_change": 0.01,
+   "scale_on_input": 1.01,
+   "mass_kg": 1.9986019563636361,
+   "flips": [
+    "CL-A-CRUISE-AVAIL",
+    "CL-A-STALL-PRED"
+   ]
+  },
+  {
+   "family": "mass via P:mass.growth_factor",
+   "mass_change": 0.02,
+   "scale_on_input": 1.0199999999999998,
+   "mass_kg": 2.0183900945454543,
+   "flips": [
+    "CL-A-CRUISE-AVAIL",
+    "CL-A-STALL-PRED"
+   ]
+  },
+  {
+   "family": "mass via P:mass.growth_factor",
+   "mass_change": 0.03,
+   "scale_on_input": 1.0299999999999998,
+   "mass_kg": 2.0381782327272724,
+   "flips": [
+    "CL-A-CRUISE-AVAIL",
+    "CL-A-STALL-PRED"
+   ]
+  },
+  {
+   "family": "mass via P:mass.growth_factor",
+   "mass_change": 0.05,
+   "scale_on_input": 1.05,
+   "mass_kg": 2.077754509090909,
+   "flips": [
+    "CL-A-CRUISE-AVAIL",
+    "CL-A-STALL-PRED"
+   ]
+  }
+ ],
+ "breakeven": [
+  {
+   "claim": "CL-A-CRUISE-AVAIL",
+   "margin": 0.008844149014072916,
+   "n_inputs": 31,
+   "breakeven": [
+    {
+     "input": "P:mass.growth_factor",
+     "change": 0.00375
+    },
+    {
+     "input": "P:prop.derate",
+     "change": -0.005625
+    },
+    {
+     "input": "P:prop.esc_eff",
+     "change": -0.008125
+    }
+   ],
+   "mass_breakeven": 0.00375
+  },
+  {
+   "claim": "CL-A-STALL-PRED",
+   "margin": 0.0027849026790283363,
+   "n_inputs": 9,
+   "breakeven": [
+    {
+     "input": "P:mass.growth_factor",
+     "change": 0.005625
+    },
+    {
+     "input": "P:mission.s_m2",
+     "change": -0.005625
+    },
+    {
+     "input": "ASM-A-CLMAX",
+     "change": -0.005625
+    }
+   ],
+   "mass_breakeven": 0.005625
+  },
+  {
+   "claim": "CL-A-PROP-RPM",
+   "margin": 0.01228318444886412,
+   "n_inputs": 15,
+   "breakeven": [
+    {
+     "input": "P:prop.spin_cap",
+     "change": 0.015625
+    },
+    {
+     "input": "P:prop.v_limit",
+     "change": 0.025625000000000002
+    },
+    {
+     "input": "P:prop.rm_ohm",
+     "change": -0.10875
+    }
+   ],
+   "mass_breakeven": null
+  },
+  {
+   "claim": "CL-A-SCHED-SLACK",
+   "margin": 2,
+   "n_inputs": 10,
+   "breakeven": [
+    {
+     "input": "P:sched.p_fly",
+     "change": -0.028124999999999997
+    },
+    {
+     "input": "P:sched.repair_days",
+     "change": 0.27312500000000006
+    },
+    {
+     "input": "P:sched.redo",
+     "change": 0.303125
+    }
+   ],
+   "mass_breakeven": null
+  },
+  {
+   "claim": "CL-A-SCHED-F01",
+   "margin": 2,
+   "n_inputs": 10,
+   "breakeven": [
+    {
+     "input": "P:sched.p_fly",
+     "change": -0.028124999999999997
+    },
+    {
+     "input": "P:sched.repair_days",
+     "change": 0.27312500000000006
+    },
+    {
+     "input": "P:sched.redo",
+     "change": 0.303125
+    }
+   ],
+   "mass_breakeven": null
+  },
+  {
+   "claim": "CL-A-SERVO-COLD",
+   "margin": 0.02931610157705859,
+   "n_inputs": 9,
+   "breakeven": [
+    {
+     "input": "P:servo.stall_72_nm",
+     "change": -0.028749999999999998
+    },
+    {
+     "input": "P:servo.horn_mm",
+     "change": -0.028749999999999998
+    },
+    {
+     "input": "P:servo.arm_mm",
+     "change": 0.029375
+    }
+   ],
+   "mass_breakeven": null
+  },
+  {
+   "claim": "CL-A-YAW-MODEL",
+   "margin": 0.037540762155268616,
+   "n_inputs": 7,
+   "breakeven": [
+    {
+     "input": "P:yaw.cant_term_ref_nm",
+     "change": -0.045625
+    },
+    {
+     "input": "P:yaw.q_model_nmm",
+     "change": -0.18375
+    }
+   ],
+   "mass_breakeven": null
+  },
+  {
+   "claim": "CL-A-SERVO-FACTOR",
+   "margin": 0.07235992298506,
+   "n_inputs": 9,
+   "breakeven": [
+    {
+     "input": "P:servo.stall_72_nm",
+     "change": -0.0675
+    },
+    {
+     "input": "P:servo.hinge_vd_nm",
+     "change": 0.0875
+    },
+    {
+     "input": "P:servo.damper_slew_nm",
+     "change": 0.42125
+    }
+   ],
+   "mass_breakeven": null
+  },
+  {
+   "claim": "CL-A-MASS-GATE-ROOM",
+   "margin": 0.08501172212496898,
+   "n_inputs": 20,
+   "breakeven": [
+    {
+     "input": "P:prop.derate",
+     "change": -0.085625
+    },
+    {
+     "input": "P:prop.hot_sag",
+     "change": -0.085625
+    },
+    {
+     "input": "P:mass.growth_factor",
+     "change": 0.093125
+    }
+   ],
+   "mass_breakeven": 0.093125
+  },
+  {
+   "claim": "CL-A-WINDOW-PRED",
+   "margin": 0.8836752361688692,
+   "n_inputs": 20,
+   "breakeven": [
+    {
+     "input": "P:prop.derate",
+     "change": -0.085625
+    },
+    {
+     "input": "P:prop.hot_sag",
+     "change": -0.085625
+    },
+    {
+     "input": "P:mass.growth_factor",
+     "change": 0.093125
+    }
+   ],
+   "mass_breakeven": 0.093125
+  },
+  {
+   "claim": "CL-A-WINDOW-MASS",
+   "margin": 0.09291017620728456,
+   "n_inputs": 20,
+   "breakeven": [
+    {
+     "input": "P:prop.derate",
+     "change": -0.085625
+    },
+    {
+     "input": "P:prop.hot_sag",
+     "change": -0.085625
+    },
+    {
+     "input": "P:mass.growth_factor",
+     "change": 0.093125
+    }
+   ],
+   "mass_breakeven": 0.093125
+  },
+  {
+   "claim": "CL-A-TW-FRESH-PRED",
+   "margin": 0.13686872161791475,
+   "n_inputs": 20,
+   "breakeven": [
+    {
+     "input": "P:prop.derate",
+     "change": -0.120625
+    },
+    {
+     "input": "P:mass.growth_factor",
+     "change": 0.13687500000000002
+    }
+   ],
+   "mass_breakeven": 0.13687500000000002
+  },
+  {
+   "claim": "CL-A-FENCE",
+   "margin": 0.05740480368940718,
+   "n_inputs": 11,
+   "breakeven": [
+    {
+     "input": "P:mission.runout_m",
+     "change": 0.14687499999999998
+    }
+   ],
+   "mass_breakeven": null
+  },
+  {
+   "claim": "CL-A-TW-SAG-PRED",
+   "margin": 0.25513903048805325,
+   "n_inputs": 20,
+   "breakeven": [
+    {
+     "input": "P:prop.derate",
+     "change": -0.20375000000000001
+    },
+    {
+     "input": "P:prop.hot_sag",
+     "change": -0.20375000000000001
+    },
+    {
+     "input": "P:mass.growth_factor",
+     "change": 0.255625
+    }
+   ],
+   "mass_breakeven": 0.255625
+  },
+  {
+   "claim": "CL-A-BRIDGE-TORSION-S2",
+   "margin": 0.2057589309931295,
+   "n_inputs": 5,
+   "breakeven": [
+    {
+     "input": "P:struct.cf_shear_mpa",
+     "change": -0.20625000000000002
+    }
+   ],
+   "mass_breakeven": null
+  },
+  {
+   "claim": "CL-A-MOTOR-I",
+   "margin": 0.2518785873278939,
+   "n_inputs": 15,
+   "breakeven": [
+    {
+     "input": "P:prop.spin_cap",
+     "change": 0.20937499999999998
+    },
+    {
+     "input": "P:req.motor_rating_a",
+     "change": -0.2525
+    }
+   ],
+   "mass_breakeven": null
+  },
+  {
+   "claim": "CL-A-YAW-R2",
+   "margin": 0.21046422251448002,
+   "n_inputs": 7,
+   "breakeven": [
+    {
+     "input": "P:yaw.cant_term_ref_nm",
+     "change": -0.21687499999999998
+    }
+   ],
+   "mass_breakeven": null
+  },
+  {
+   "claim": "CL-A-SM",
+   "margin": 0.8724729802318535,
+   "n_inputs": 4,
+   "breakeven": [
+    {
+     "input": "ASM-A-NP",
+     "change": -0.23312500000000003
+    }
+   ],
+   "mass_breakeven": null
+  },
+  {
+   "claim": "CL-A-BRIDGE-TORSION-F2",
+   "margin": 0.24499524105409307,
+   "n_inputs": 5,
+   "breakeven": [
+    {
+     "input": "P:struct.cf_shear_mpa",
+     "change": -0.245
+    }
+   ],
+   "mass_breakeven": null
+  },
+  {
+   "claim": "CL-A-STALL",
+   "margin": 0.14050165445862334,
+   "n_inputs": 7,
+   "breakeven": [
+    {
+     "input": "P:mission.s_m2",
+     "change": -0.26187499999999997
+    },
+    {
+     "input": "ASM-A-CLMAX",
+     "change": -0.26187499999999997
+    }
+   ],
+   "mass_breakeven": null
+  },
+  {
+   "claim": "CL-A-WINDOW-GATE",
+   "margin": 3.7680815528017915,
+   "n_inputs": 18,
+   "breakeven": [
+    {
+     "input": "P:prop.derate",
+     "change": -0.32062500000000005
+    },
+    {
+     "input": "P:prop.hot_sag",
+     "change": -0.32062500000000005
+    }
+   ],
+   "mass_breakeven": null
+  },
+  {
+   "claim": "CL-A-TW-FRESH-GATE",
+   "margin": 0.530375194419203,
+   "n_inputs": 18,
+   "breakeven": [
+    {
+     "input": "P:prop.derate",
+     "change": -0.34687500000000004
+    }
+   ],
+   "mass_breakeven": null
+  },
+  {
+   "claim": "CL-A-TW-SAG-GATE",
+   "margin": 0.6895826239925784,
+   "n_inputs": 18,
+   "breakeven": [
+    {
+     "input": "P:prop.derate",
+     "change": -0.40875000000000006
+    },
+    {
+     "input": "P:prop.hot_sag",
+     "change": -0.40875000000000006
+    }
+   ],
+   "mass_breakeven": null
+  },
+  {
+   "claim": "CL-A-SERVO-RATIO",
+   "margin": 0.9426048565121414,
+   "n_inputs": 9,
+   "breakeven": [
+    {
+     "input": "P:servo.stall_72_nm",
+     "change": -0.485625
+    }
+   ],
+   "mass_breakeven": null
+  },
+  {
+   "claim": "CL-A-MASS-PRED",
+   "margin": 0.901059309090909,
+   "n_inputs": 4,
+   "breakeven": [],
+   "mass_breakeven": null
+  },
+  {
+   "claim": "CL-A-MASS-USER",
+   "margin": 0.9208474472727272,
+   "n_inputs": 4,
+   "breakeven": [],
+   "mass_breakeven": null
+  },
+  {
+   "claim": "CL-A-STRUCT-MASS",
+   "margin": 0.021052631578947323,
+   "n_inputs": 2,
+   "breakeven": [],
+   "mass_breakeven": null
+  },
+  {
+   "claim": "CL-A-CG-TRIM-AFT",
+   "margin": 0.10472104730380881,
+   "n_inputs": 6,
+   "breakeven": [],
+   "mass_breakeven": -0.41375000000000006
+  },
+  {
+   "claim": "CL-A-CG-TRIM-FWD",
+   "margin": 0.2085371574820943,
+   "n_inputs": 6,
+   "breakeven": [],
+   "mass_breakeven": null
+  },
+  {
+   "claim": "CL-A-ESC-I",
+   "margin": 0.26753114345239604,
+   "n_inputs": 16,
+   "breakeven": [],
+   "mass_breakeven": null
+  },
+  {
+   "claim": "CL-A-CRUISE-NEED",
+   "margin": 0.040106843177839635,
+   "n_inputs": 8,
+   "breakeven": [],
+   "mass_breakeven": null
+  },
+  {
+   "claim": "CL-A-FLUTTER-ELEVON-NOM",
+   "margin": 0.388888888888889,
+   "n_inputs": 3,
+   "breakeven": [],
+   "mass_breakeven": null
+  },
+  {
+   "claim": "CL-A-FLUTTER-ELEVON-HOT",
+   "margin": 0.2673611111111112,
+   "n_inputs": 3,
+   "breakeven": [],
+   "mass_breakeven": null
+  },
+  {
+   "claim": "CL-A-FLUTTER-ELEVON-COLD",
+   "margin": 0.4583333333333335,
+   "n_inputs": 3,
+   "breakeven": [],
+   "mass_breakeven": null
+  },
+  {
+   "claim": "CL-A-FLUTTER-WING",
+   "margin": 0.12847222222222232,
+   "n_inputs": 4,
+   "breakeven": [],
+   "mass_breakeven": null
+  },
+  {
+   "claim": "CL-A-REVERSAL",
+   "margin": 0.17361111111111113,
+   "n_inputs": 3,
+   "breakeven": [],
+   "mass_breakeven": null
+  },
+  {
+   "claim": "CL-A-VIB-LOW",
+   "margin": 0.44017278617710587,
+   "n_inputs": 3,
+   "breakeven": [],
+   "mass_breakeven": null
+  },
+  {
+   "claim": "CL-A-VIB-HIGH",
+   "margin": 0.23275967289149263,
+   "n_inputs": 3,
+   "breakeven": [],
+   "mass_breakeven": null
+  },
+  {
+   "claim": "CL-A-VIB-FC",
+   "margin": 0.163,
+   "n_inputs": 2,
+   "breakeven": [],
+   "mass_breakeven": null
+  },
+  {
+   "claim": "CL-A-VIB-GM",
+   "margin": 0.06499999999999995,
+   "n_inputs": 2,
+   "breakeven": [],
+   "mass_breakeven": null
+  },
+  {
+   "claim": "CL-A-VIB-GM-SHIFT",
+   "margin": 0.06499999999999995,
+   "n_inputs": 3,
+   "breakeven": [],
+   "mass_breakeven": null
+  },
+  {
+   "claim": "CL-A-COST-TOTAL",
+   "margin": 0.008531581250000045,
+   "n_inputs": 8,
+   "breakeven": [],
+   "mass_breakeven": null
+  },
+  {
+   "claim": "CL-A-SCHED-F01-DATE",
+   "margin": 2,
+   "n_inputs": 10,
+   "breakeven": [],
+   "mass_breakeven": null
+  },
+  {
+   "claim": "CL-A-BOX-FIT",
+   "margin": 0.0,
+   "n_inputs": 2,
+   "breakeven": [],
+   "mass_breakeven": null
+  }
+ ],
+ "thin": [
+  {
+   "id": "CL-A-BOX-FIT",
+   "title": "Packed box against the 1.2 x 0.5 x 0.4 m car-trunk box",
+   "unit": "-",
+   "value": 1.0,
+   "op": "<=",
+   "limit": 1.0,
+   "limit_ref": null,
+   "margin": 0.0,
+   "kind": "calculated",
+   "n_est_inputs": 2,
+   "source": null,
+   "param_note": ""
+  },
+  {
+   "id": "CL-A-ASSY-STEPS",
+   "title": "Plan steps (all 77 of a_assembly_plan.py, main + bench + spar-plug runs) that pass the assembly sweep",
+   "unit": "-",
+   "value": 77,
+   "op": ">=",
+   "limit": 77,
+   "limit_ref": "P:cad3d.assy_steps",
+   "margin": 0.0,
+   "kind": "stored",
+   "n_est_inputs": 0,
+   "source": "P:cad3d.assy_steps_ok",
+   "param_note": "T-123c (audit m2): rows of cad/out/ASSEMBLY.md (every plan step) whose path is ok with no blocking pair and nothing unsupported; computed from the generated table. Previously the count of assembly.json + assembly_bench.json steps with no blocking pair (60)"
+  },
+  {
+   "id": "CL-A-ASSY-PARTS",
+   "title": "Parts placed by the build sequence",
+   "unit": "-",
+   "value": 137,
+   "op": ">=",
+   "limit": 137,
+   "limit_ref": "P:cad3d.parts",
+   "margin": 0.0,
+   "kind": "stored",
+   "n_est_inputs": 0,
+   "source": "P:cad3d.assy_parts_placed",
+   "param_note": "assembly.json parts placed (computed; current a_assembly run per T-099 gates record: 129 of 129)"
+  },
+  {
+   "id": "CL-A-STALL-PRED",
+   "title": "1.3 x clean stall speed at the predicted take-off mass",
+   "unit": "m/s",
+   "value": 17.94987175177749,
+   "op": "<=",
+   "limit": 18.0,
+   "limit_ref": "P:mission.cruise_ms",
+   "margin": 0.0027849026790283363,
+   "kind": "calculated",
+   "n_est_inputs": 9,
+   "source": null,
+   "param_note": ""
+  },
+  {
+   "id": "CL-A-COST-TOTAL",
+   "title": "BOM total incl. tax, shipping, FAA and crash reserve (by its definition, AM-018)",
+   "unit": "USD",
+   "value": 1982.9368375,
+   "op": "<=",
+   "limit": 2000.0,
+   "limit_ref": "P:req.budget_usd",
+   "margin": 0.008531581250000045,
+   "kind": "calculated",
+   "n_est_inputs": 8,
+   "source": null,
+   "param_note": ""
+  },
+  {
+   "id": "CL-A-CRUISE-AVAIL",
+   "title": "Cruise time to BATT_LOW at the predicted mass",
+   "unit": "s",
+   "value": 203.36034493712373,
+   "op": ">=",
+   "limit": 201.57756293265368,
+   "limit_ref": "CL-A-CRUISE-NEED",
+   "margin": 0.008844149014072916,
+   "kind": "calculated",
+   "n_est_inputs": 31,
+   "source": null,
+   "param_note": ""
+  },
+  {
+   "id": "CL-A-PROP-RPM",
+   "title": "One motor at the scheduled spin cap (D-277), worst resting pack voltage: prop rpm",
+   "unit": "rpm",
+   "value": 11523.692087035102,
+   "op": "<=",
+   "limit": 11667.0,
+   "limit_ref": "P:req.prop_rpm_max",
+   "margin": 0.01228318444886412,
+   "kind": "calculated",
+   "n_est_inputs": 15,
+   "source": null,
+   "param_note": ""
+  },
+  {
+   "id": "CL-A-STRUCT-MASS",
+   "title": "Structure mass (CAD groups, with the EST cuts)",
+   "unit": "g",
+   "value": 483.6,
+   "op": "<=",
+   "limit": 494.0,
+   "limit_ref": "P:req.structure_ceiling_g",
+   "margin": 0.021052631578947323,
+   "kind": "calculated",
+   "n_est_inputs": 2,
+   "source": null,
+   "param_note": ""
+  },
+  {
+   "id": "CL-A-TIPOVER",
+   "title": "Static tip-over angle on the fin tips",
+   "unit": "deg",
+   "value": 30.77,
+   "op": ">=",
+   "limit": 30.0,
+   "limit_ref": "P:req.tipover_min_deg",
+   "margin": 0.025666666666666654,
+   "kind": "stored",
+   "n_est_inputs": 0,
+   "source": "P:sim.tipover_deg",
+   "param_note": "T-145 (D-280, 2026-12-06): re-run by the T-141 method (mechanism/out/T145_data/tipover_t145.txt): a static geometry formula with no span input; the stored basis-A value 30.765 deg is unchanged, basis B (current cad_mass.json, CG z 6.78 mm) edge toward CG 30.725 / 31.197 / 30.833 deg at fwd trim / flying / forward stop (was 30.717 / 31.189 / 30.825 with CG z 6.84); the script types CG x 20.96 mm. Not STALE any more. Old note: D-277 (T-141): 33 mm foot pad, X_GROUND 0.3375 -> 0.3405, recomputed with the T-084 method (static tip-over atan((z_edge - cg_z) / (x_ground - cg_x)), landing_a.static formula, no sim; script and output mechanism/out/T141_data/tipover_t141.py / .txt): T-084 basis (drawn fwd trim end CG x 20.96 mm, cg_z 6.48 mm, pad edge z 196.7 mm) 31.003 -> 30.765 deg (reproduces the T-084 31.00 with the 30 mm pad, -0.079 deg per mm); at the current cad_mass.json CG z 6.84 mm: 30.72 deg at CG x 20.96 mm, 31.19 deg at the flying CG x 26.87 mm (was 31.43); pad-centre toward-CG bound 29.92 deg at 20.96 mm (below 30; it was 30.15) and 30.38 at 26.87 mm. Was: T-084 tipover_t084.txt: minimum 31.00 deg (drawn CG, forward trim end 20.96 mm; pivot the outer pad edge z 196.7 mm on the CG z side, D-215); pad-centre value 31.07 (landing_a.static); was SIZING-A 33.2 EST, and the drawn pads gave 29.2 (T-066)"
+  },
+  {
+   "id": "CL-A-SERVO-COLD",
+   "title": "Servo torque factor at 8 V, damper at 0 C, real arm ratio",
+   "unit": "-",
+   "value": 1.5439741523655879,
+   "op": ">=",
+   "limit": 1.5,
+   "limit_ref": "P:req.servo_factor_min",
+   "margin": 0.02931610157705859,
+   "kind": "calculated",
+   "n_est_inputs": 9,
+   "source": null,
+   "param_note": ""
+  },
+  {
+   "id": "CL-A-YAW-MODEL",
+   "title": "Hover yaw authority (model) at +-0.10 throttle",
+   "unit": "N m",
+   "value": 0.363139266754344,
+   "op": ">=",
+   "limit": 0.35,
+   "limit_ref": "P:req.yaw_pass_nm",
+   "margin": 0.037540762155268616,
+   "kind": "calculated",
+   "n_est_inputs": 7,
+   "source": null,
+   "param_note": ""
+  },
+  {
+   "id": "CL-A-CRUISE-NEED",
+   "title": "Cruise time the mission needs (300 m reference lap)",
+   "unit": "s",
+   "value": 201.57756293265368,
+   "op": "<=",
+   "limit": 210.0,
+   "limit_ref": null,
+   "margin": 0.040106843177839635,
+   "kind": "calculated",
+   "n_est_inputs": 8,
+   "source": null,
+   "param_note": ""
+  }
+ ],
+ "danger": [
+  {
+   "input": "P:mass.growth_factor",
+   "kind": "parameter",
+   "value": 1.1174,
+   "unit": "-",
+   "n_dependent_claims": 9,
+   "flips_10": [
+    "CL-A-CRUISE-AVAIL",
+    "CL-A-MASS-GATE-ROOM",
+    "CL-A-STALL-PRED",
+    "CL-A-WINDOW-MASS",
+    "CL-A-WINDOW-PRED"
+   ],
+   "flips_5": [
+    "CL-A-CRUISE-AVAIL",
+    "CL-A-STALL-PRED"
+   ],
+   "min_breakeven": 0.00375,
+   "note": "MASS-GATE s7: predicted = basic x 1.1174 / (1 - overrun_frac) (was + 48 g; AM-230, D-286; growth by maturity, ASM-A3-MGA)",
+   "source": "SRC-A-MASSGATE",
+   "settle": "weigh-in only (W-1 / T-A-WEIGH); component data sheet masses can narrow it but not settle it"
+  },
+  {
+   "input": "P:prop.derate",
+   "kind": "parameter",
+   "value": 0.93,
+   "unit": "-",
+   "n_dependent_claims": 12,
+   "flips_10": [
+    "CL-A-CRUISE-AVAIL",
+    "CL-A-MASS-GATE-ROOM",
+    "CL-A-WINDOW-MASS",
+    "CL-A-WINDOW-PRED"
+   ],
+   "flips_5": [
+    "CL-A-CRUISE-AVAIL"
+   ],
+   "min_breakeven": 0.005625,
+   "note": "prop_a.py DER: BOARD R3 derate, real thrust = 0.93 x APC table; a guess until bench M1",
+   "source": "SRC-A-PROPA",
+   "settle": "bench only (static thrust stand, M1): the vendor table is what the 0.93 is measured against"
+  },
+  {
+   "input": "P:prop.hot_sag",
+   "kind": "parameter",
+   "value": 0.97,
+   "unit": "-",
+   "n_dependent_claims": 8,
+   "flips_10": [
+    "CL-A-MASS-GATE-ROOM",
+    "CL-A-WINDOW-MASS",
+    "CL-A-WINDOW-PRED"
+   ],
+   "flips_5": [],
+   "min_breakeven": 0.085625,
+   "note": "mission_gate_a.py: hot x0.97 on the sag case",
+   "source": "SRC-A-MGATE",
+   "settle": "partly datasheet (pack internal resistance and C rating), final value bench (hot pack under load)"
+  },
+  {
+   "input": "P:sched.p_fly",
+   "kind": "parameter",
+   "value": 0.72,
+   "unit": "-",
+   "n_dependent_claims": 3,
+   "flips_10": [
+    "CL-A-SCHED-F01",
+    "CL-A-SCHED-SLACK"
+   ],
+   "flips_5": [
+    "CL-A-SCHED-F01",
+    "CL-A-SCHED-SLACK"
+   ],
+   "min_breakeven": 0.028124999999999997,
+   "note": "flyable fraction, low end of 72-81 % (DECISION.md l.175, a K09-L basis; RFS wind unmeasured)",
+   "source": "SRC-A-SCHEDPY",
+   "settle": "neither: flying-weather fraction, only history or a later flight log"
+  },
+  {
+   "input": "P:servo.stall_72_nm",
+   "kind": "parameter",
+   "value": 0.44,
+   "unit": "N m",
+   "n_dependent_claims": 3,
+   "flips_10": [
+    "CL-A-SERVO-COLD",
+    "CL-A-SERVO-FACTOR"
+   ],
+   "flips_5": [
+    "CL-A-SERVO-COLD"
+   ],
+   "min_breakeven": 0.028749999999999998,
+   "note": "AM-071 (audit M-2): ES3054HV at 8.0 V (Kakute H743-Wing Vx jumper 8 V; the board has no 7.2 V setting), linear between 3.4 kgf cm at 6.0 V and 4.7 at 8.4 V (EST); key name kept from the 7.2 V basis (was 0.397)",
+   "source": "SRC-A-FIXES2",
+   "settle": "partly datasheet (vendor torque at 6.0 and 8.4 V; 8.0 V is interpolated), final value bench stall test at 8 V"
+  },
+  {
+   "input": "P:servo.hinge_vd_nm",
+   "kind": "parameter",
+   "value": 0.151,
+   "unit": "N m",
+   "n_dependent_claims": 3,
+   "flips_10": [
+    "CL-A-SERVO-COLD",
+    "CL-A-SERVO-FACTOR"
+   ],
+   "flips_5": [
+    "CL-A-SERVO-COLD"
+   ],
+   "min_breakeven": 0.04,
+   "note": "FIXES2 s2: hinge moment at VD, +-20 deg (0.146 x 0.31 / 0.30)",
+   "source": "SRC-A-FIXES2",
+   "settle": "calculation from aero hinge moment; settled by a hinge-moment bench or flight test"
+  },
+  {
+   "input": "P:mission.s_m2",
+   "kind": "parameter",
+   "value": 0.2262,
+   "unit": "m2",
+   "n_dependent_claims": 2,
+   "flips_10": [
+    "CL-A-STALL-PRED"
+   ],
+   "flips_5": [
+    "CL-A-STALL-PRED"
+   ],
+   "min_breakeven": 0.005625,
+   "note": "D-278 (T-143c): drawn planform, common.wing_area_drawn(), D-278 (span 0.95 m, chord to the hinge 0.18375 m, elevons |y| 0.04-0.35, fixed trailing-edge strips |y| 0.403-0.475 and the centre strip WNG-016 |y| <= 0.0395 (D-279, T-143e) at full chord 0.245 m; the gap 0.35-0.403 aft of the hinge and the 0.5 mm elevon end clearances are not counted). The old 0.22 m2 (mission_gate_a.py S, SIZING-A s2) was the B x C rectangle (0.9 x 0.245 = 0.2205); the drawn 0.90 m wing was 0.2034 m2. Follows env A_SPAN.",
+   "source": "SRC-A-MGATE",
+   "settle": "unclear: needs a person to decide"
+  },
+  {
+   "input": "ASM-A-CLMAX",
+   "kind": "assumption",
+   "value": 0.75,
+   "unit": "-",
+   "n_dependent_claims": 2,
+   "flips_10": [
+    "CL-A-STALL-PRED"
+   ],
+   "flips_5": [
+    "CL-A-STALL-PRED"
+   ],
+   "min_breakeven": 0.005625,
+   "note": "EST in MISSION s1 (SIZING-A s2); D-195: S5010 2-D CFD stall 11 deg (Mat Yazik et al., abstract) with CLa 3.74 /rad and alpha0 -0.52 deg gives 0.75, consistent; no measured S5010 CLmax found (airfoiltools unreachable 2026-11-15); the measured stall replaces it before airspeed limits are frozen",
+   "source": "ASM-A-CLMAX",
+   "settle": "bench / test only"
+  },
+  {
+   "input": "P:prop.esc_eff",
+   "kind": "parameter",
+   "value": 0.98,
+   "unit": "-",
+   "n_dependent_claims": 1,
+   "flips_10": [
+    "CL-A-CRUISE-AVAIL"
+   ],
+   "flips_5": [
+    "CL-A-CRUISE-AVAIL"
+   ],
+   "min_breakeven": 0.008125,
+   "note": "prop_a.py hover: input power = V I / 0.98",
+   "source": "SRC-A-PROPA",
+   "settle": "datasheet / vendor efficiency curve if published; otherwise bench"
+  },
+  {
+   "input": "P:prop.ctrl_margin",
+   "kind": "parameter",
+   "value": 1.1,
+   "unit": "-",
+   "n_dependent_claims": 1,
+   "flips_10": [
+    "CL-A-CRUISE-AVAIL"
+   ],
+   "flips_5": [
+    "CL-A-CRUISE-AVAIL"
+   ],
+   "min_breakeven": 0.008125,
+   "note": "prop_a.py hover: x 1.10 control margin (MISSION s4)",
+   "source": "SRC-A-PROPA",
+   "settle": "design choice (control headroom), not measurable; set by the team"
+  },
+  {
+   "input": "P:mission.hover_s",
+   "kind": "parameter",
+   "value": 161.7,
+   "unit": "s",
+   "n_dependent_claims": 1,
+   "flips_10": [
+    "CL-A-CRUISE-AVAIL"
+   ],
+   "flips_5": [
+    "CL-A-CRUISE-AVAIL"
+   ],
+   "min_breakeven": 0.008125,
+   "note": "D-273 (AM-105): hover phases at the A.param settings, landing in QLAND after the back-transition (qland-mode.html, read 2026-12-02: descends at Q_WP_SPD_DN to Q_LAND_FINAL_ALT, then Q_LAND_FINAL_SPD; landed after motors at minimum 5 s): climb 0-50 m 25 s (A2) + hold 35 s (A2 EST) + descent 50-6 m at Q_WP_SPD_DN 1.2 m/s 36.7 s + final 6 m at Q_LAND_FINAL_SPD 0.3 m/s 20 s + landing detection 5 s + go-around 40 s; was 180 s with a 1 m/s descent and a 30 s landing hover not matching A.param",
+   "source": "SRC-A-MGATE",
+   "settle": "plan and sim result (A.param timings), settled by the flight-test card, not a part"
+  },
+  {
+   "input": "P:mission.cruise_w_ref",
+   "kind": "parameter",
+   "value": 179.9,
+   "unit": "W",
+   "n_dependent_claims": 1,
+   "flips_10": [
+    "CL-A-CRUISE-AVAIL"
+   ],
+   "flips_5": [
+    "CL-A-CRUISE-AVAIL"
+   ],
+   "min_breakeven": 0.009375000000000001,
+   "note": "D-278 (T-143c) re-derived with the repo polar (mission_gate_a.py aero(), D-255 method): P = q S (CD0 + CL^2 / (pi AR e)) V / (0.26 x 0.76), CD0 0.0356 held constant with S (repo convention; EST), e 0.8, rho 1.20, mass 1.37 kg, 18 m/s; AR 3.990 (B 0.95 m, S 0.22620 m2 drawn planform) gives 159.6 W at 17 m/s x power ratio P(18)/P(17) 1.1270. Was 180.4 W (161 W x 1.1207, AR 3.68, S 0.22; the same formula reproduces 180.2 W there, the 161 was rounded).",
+   "source": "SRC-A-MGATE",
+   "settle": "flight test only (cruise power at 1.37 kg, 18 m/s); eta_p is EST"
+  },
+  {
+   "input": "P:prop.spin_cap",
+   "kind": "parameter",
+   "value": 0.94,
+   "unit": "-",
+   "n_dependent_claims": 11,
+   "flips_10": [
+    "CL-A-PROP-RPM"
+   ],
+   "flips_5": [
+    "CL-A-PROP-RPM"
+   ],
+   "min_breakeven": 0.015625,
+   "note": "AM-071 (audit M-3): A.param Q_M_SPIN_MAX 0.94 holds one saturated motor on a fresh pack at or below the APC MR limit 105,000 / 9 in = 11,667 rpm (apcprop.com rpm limits, read 2026-11-29 by the AM-070 audit; CL-A-PROP-RPM); was 0.993 (the duty at which four motors reach Q_M_BAT_CURR_MAX 72 A, T-083)",
+   "source": "SRC-A-PROPA",
+   "settle": "design setting (A.param Q_M_SPIN_MAX), not a measurement: the APC rpm limit is a published vendor figure; the thrust it costs is bench (M1)"
+  },
+  {
+   "input": "P:prop.v_limit",
+   "kind": "parameter",
+   "value": 15.64,
+   "unit": "V",
+   "n_dependent_claims": 11,
+   "flips_10": [
+    "CL-A-PROP-RPM"
+   ],
+   "flips_5": [
+    "CL-A-PROP-RPM"
+   ],
+   "min_breakeven": 0.025625000000000002,
+   "note": "D-277 (T-141, AM-117; 2 % margin by the T-141 review M-4): voltage constant of the Lua schedule sitl/lua/spin_cap.lua: Q_M_SPIN_MAX = clamp(V_limit / V_rest, 0.90, 1.0), V_rest = battery:voltage_resting_estimate(0). DERIVATION (prop_a.py model, APC PER3_9x45MR static rows, Kv 880, Rm 0.106, I0 0.5 A, pack R 30 mohm EST, one motor at duty d + three at hover 1.50 kg): the fresh pack (16.8 V) reaches the APC MR suggestion 105,000 / 9 in = 11,667 rpm at d = 0.9543, i.e. V_limit(exact) = 0.9543 x 16.8 = 16.03 V (rpm 11,524 at 0.94, 12,118 at 1.0, 20.5 A at 1.0). The value used gives 2.0 % rpm margin for the error of the resting-voltage estimate: the duty at which the fresh pack is 2 % under (11,434 rpm) is 0.9310 x 16.8 = 15.64 V. Schedule (loaded rpm / duty): 16.8 V 0.931 11,433; 16.4 V 0.954 11,411; 16.0 V 0.978 11,387; 15.64 V and below 1.0, 11,363 at 15.64 V, 10,895 at the 14.92 V sag, 8,902 at 12 V. The model rpm falls monotonically along the schedule, so the maximum scheduled rpm is the fresh-pack 11,433. STATIC FALLBACK (script not loaded / stopped before any write): A.param Q_M_SPIN_MAX 0.94 = prop.spin_cap, 11,524 rpm (+1.2 %, the AM-071 margin; it has no resting-voltage estimator in the path, so the 2 % estimator margin is not needed; it is judged in CL-A-PROP-RPM as the worst of script and fallback), static-cap window mass 1.971 kg (CL-A-WINDOW-MASS-STATIC)",
+   "source": "SRC-A-PROPA",
+   "settle": "design setting of the Lua schedule (D-277): V_limit = 0.94 x 16.8 V; the APC rpm limit is a published vendor figure; the thrust it costs is bench (M1)"
+  },
+  {
+   "input": "P:servo.horn_mm",
+   "kind": "parameter",
+   "value": 9.155,
+   "unit": "mm",
+   "n_dependent_claims": 3,
+   "flips_10": [
+    "CL-A-SERVO-COLD"
+   ],
+   "flips_5": [
+    "CL-A-SERVO-COLD"
+   ],
+   "min_breakeven": 0.028749999999999998,
+   "note": "D-212 rev 2: horn hole 9.155 mm directly above the hinge axis (CAD HORN_R = ROD_Z - HINGE_Z; was 12.9 mm on the 44 deg line, FIXES2 s1.3)",
+   "source": "SRC-A-FIXES2",
+   "settle": "drawing value (CAD): checkable on the printed part, no vendor sheet needed"
+  },
+  {
+   "input": "P:servo.arm_mm",
+   "kind": "parameter",
+   "value": 8.5,
+   "unit": "mm",
+   "n_dependent_claims": 3,
+   "flips_10": [
+    "CL-A-SERVO-COLD"
+   ],
+   "flips_5": [
+    "CL-A-SERVO-COLD"
+   ],
+   "min_breakeven": 0.029375,
+   "note": "D-212 rev 2: servo arm hole 8.5 mm (CAD ARM_R; was 12 mm, FIXES2 s1.3); arm hole row of the ES3054HV arm not published",
+   "source": "SRC-A-FIXES2",
+   "settle": "vendor drawing for the servo arm hole row not published; measure the arm on arrival"
+  },
+  {
+   "input": "P:mission.trans_wh_ref",
+   "kind": "parameter",
+   "value": 1.56,
+   "unit": "Wh",
+   "n_dependent_claims": 1,
+   "flips_10": [
+    "CL-A-CRUISE-AVAIL"
+   ],
+   "flips_5": [
+    "CL-A-CRUISE-AVAIL"
+   ],
+   "min_breakeven": 0.041249999999999995,
+   "note": "mission_gate_a.py Etr at 1.37 kg",
+   "source": "SRC-A-MGATE",
+   "settle": "unclear: needs a person to decide"
+  },
+  {
+   "input": "P:mission.cruise_exp",
+   "kind": "parameter",
+   "value": 0.58,
+   "unit": "-",
+   "n_dependent_claims": 1,
+   "flips_10": [
+    "CL-A-CRUISE-AVAIL"
+   ],
+   "flips_5": [
+    "CL-A-CRUISE-AVAIL"
+   ],
+   "min_breakeven": 0.041874999999999996,
+   "note": "Pcruise scales as (m / 1.37)^0.58",
+   "source": "SRC-A-MGATE",
+   "settle": "unclear: needs a person to decide"
+  },
+  {
+   "input": "P:yaw.cant_term_ref_nm",
+   "kind": "parameter",
+   "value": 0.201,
+   "unit": "N m",
+   "n_dependent_claims": 2,
+   "flips_10": [
+    "CL-A-YAW-MODEL"
+   ],
+   "flips_5": [
+    "CL-A-YAW-MODEL"
+   ],
+   "min_breakeven": 0.045625,
+   "note": "bench_analysis.py: SIZING-A s4 cant term 0.201 N m (EST) at arm x1, cant 14 deg",
+   "source": "SRC-A-BENCH",
+   "settle": "bench only (TP yaw-authority test); hand estimate now"
+  },
+  {
+   "input": "P:mission.trans_exp",
+   "kind": "parameter",
+   "value": 1.5,
+   "unit": "-",
+   "n_dependent_claims": 1,
+   "flips_10": [
+    "CL-A-CRUISE-AVAIL"
+   ],
+   "flips_5": [],
+   "min_breakeven": 0.07250000000000001,
+   "note": "Etr scales as (m / 1.37)^1.5",
+   "source": "SRC-A-MGATE",
+   "settle": "unclear: needs a person to decide"
+  },
+  {
+   "input": "P:prop.rm_ohm",
+   "kind": "parameter",
+   "value": 0.106,
+   "unit": "ohm",
+   "n_dependent_claims": 12,
+   "flips_10": [
+    "CL-A-CRUISE-AVAIL"
+   ],
+   "flips_5": [],
+   "min_breakeven": 0.085625,
+   "note": "AM-071 (audit M-4): effective motor resistance = winding 89 mohm (SunnySky X2216 V3 880KV page, read 2026-11-21) + two phase-lead extensions in series, 2 x 0.419 m mean (EXPOSED-WIRING.md E-HRN-02..05 0.502-0.537 m minus the 0.10 m stock lead) x 20.4 mohm/m (M22759/32-18, 6.23 ohm / 1000 ft, AM-071 vendor scout) = 17.1 mohm; was 0.089 (leads not modelled)",
+   "source": "SRC-A-PROPA",
+   "settle": "datasheet for the winding (vendor page) plus wire lengths from CAD: settleable before ordering; lead resistance confirmed by a bench ohm reading"
+  },
+  {
+   "input": "P:mass.overrun_frac",
+   "kind": "parameter",
+   "value": 0.032,
+   "unit": "-",
+   "n_dependent_claims": 9,
+   "flips_10": [],
+   "flips_5": [],
+   "min_breakeven": 0.10187500000000001,
+   "note": "MASS-GATE s4: build overrun 3.2 % (K09-L ratio 84 / 2,600). Basis: of predicted mass (AM-230, D-286); was of the 1.47 kg gate (47.04 g). m = basic x growth / (1 - 0.032)",
+   "source": "SRC-A-MASSGATE",
+   "settle": "bench / test only"
+  },
+  {
+   "input": "P:prop.i0_a",
+   "kind": "parameter",
+   "value": 0.5,
+   "unit": "A",
+   "n_dependent_claims": 12,
+   "flips_10": [],
+   "flips_5": [],
+   "min_breakeven": 0.11125,
+   "note": "prop_a.py I0 (T-083): SunnySky page 0.5 A at 10 V (read 2026-11-21); used at all voltages (EST); bench step M1 measures it",
+   "source": "SRC-A-PROPA",
+   "settle": "bench / test only"
+  },
+  {
+   "input": "P:servo.damper_slew_cold_nm",
+   "kind": "parameter",
+   "value": 0.053626,
+   "unit": "N m",
+   "n_dependent_claims": 3,
+   "flips_10": [],
+   "flips_5": [],
+   "min_breakeven": 0.111875,
+   "note": "D-283 (T-156): 40,000 cSt fluid, 0 C: 1.71 x 0.03136 = 0.0536256 N m (t151b_mid_raw.json servo 40000 damper_slew_cold_nm 0.053625599999999995; stored at 5 significant digits as 0.053626). Before: D-271: damper at 0 C = 1.71 x the 25 C value (PDMS viscosity-temperature coefficient VTC 0.60 = 1 - eta(99 C) / eta(38 C), Dow XIAMETER PMX-0210 data sheet (galindberg.se copy, read 2026-12-02), Arrhenius fit E/R 1739 K -> eta(0 C) / eta(25 C) = 1.71; was x2 EST): 1.71 x 0.02744 = 0.04692 N m",
+   "source": "SRC-A-FIXES2",
+   "settle": "unclear: needs a person to decide"
+  },
+  {
+   "input": "P:mission.settle_s",
+   "kind": "parameter",
+   "value": 15.0,
+   "unit": "s",
+   "n_dependent_claims": 3,
+   "flips_10": [],
+   "flips_5": [],
+   "min_breakeven": 0.119375,
+   "note": "MISSION s2: settle to 17 m/s (A2 EST)",
+   "source": "SRC-A-MISSION",
+   "settle": "unclear: needs a person to decide"
+  },
+  {
+   "input": "P:mission.runout_m",
+   "kind": "parameter",
+   "value": 94.0,
+   "unit": "m",
+   "n_dependent_claims": 1,
+   "flips_10": [],
+   "flips_5": [],
+   "min_breakeven": 0.14687499999999998,
+   "note": "any-direction run-out after cruise BATT_LOW: L/2 + 51 + 94 (mission_gate_a.py)",
+   "source": "SRC-A-MGATE",
+   "settle": "unclear: needs a person to decide"
+  },
+  {
+   "input": "P:yaw.q_model_nmm",
+   "kind": "parameter",
+   "value": 59.7,
+   "unit": "N mm",
+   "n_dependent_claims": 2,
+   "flips_10": [],
+   "flips_5": [],
+   "min_breakeven": 0.18375,
+   "note": "D184.md: model rotor reaction Q 59.7 N mm (EST until bench M3)",
+   "source": "SRC-A-D184",
+   "settle": "bench / test only"
+  },
+  {
+   "input": "P:struct.cf_shear_mpa",
+   "kind": "parameter",
+   "value": 30.0,
+   "unit": "MPa",
+   "n_dependent_claims": 2,
+   "flips_10": [],
+   "flips_5": [],
+   "min_breakeven": 0.20625000000000002,
+   "note": "fea_arm.py ALLOW cf_shear (EST, no coupon)",
+   "source": "SRC-A-D206BR",
+   "settle": "bench / test only"
+  },
+  {
+   "input": "ASM-A-NP",
+   "kind": "assumption",
+   "value": 45.9,
+   "unit": "mm",
+   "n_dependent_claims": 1,
+   "flips_10": [],
+   "flips_5": [],
+   "min_breakeven": 0.23312500000000003,
+   "note": "D-280 (T-145, AM-120): the D-265 method re-run on the DRAWN planform at 0.95 m with strips WNG-015 and WNG-016 (S 0.2262; mechanism/out/T145_data/aero_t145.json, np_d280.txt): VLM wing NP 55.3 mm, CLa 3.621 per rad, band 45.2-49.7 mm (old rectangle 46.3-51.1, the script gives 46.3 where D-265 printed 46.2); point at the same position in the band as 47 was in 46.2-51.1 (0.163) = 45.9 mm; design band lower end = 45.2 minus the same 2.2 mm allowance = 43.0. VLM spanwise resolution 8 / 16: wing NP 55.9 / 55.3 mm (finer than 16 is numerically singular on the tapered model). EST. Previous basis, D-265 (AM-084): VLM wing NP 56.8 mm (AeroSandbox, aero_am084.json) with the propeller normal force of Ribner NACA Rep 819 and Leng et al. AIAA 2019-1331 at the prop plane x -121 mm gives 46-51 mm (AM084_data/SCOUT-PROP-NORMAL-FORCE*.md); 47 mm taken (arms, pods and hub ahead not modelled). Was 38.2 from the uncited a_p = 4 x 0.6 pi R^2 rule. Measured on the aircraft by the trim-elevon gradient (TP-11).",
+   "source": "ASM-A-NP",
+   "settle": "bench / test only"
+  },
+  {
+   "input": "P:req.motor_rating_a",
+   "kind": "parameter",
+   "value": 24.94,
+   "unit": "A",
+   "n_dependent_claims": 1,
+   "flips_10": [],
+   "flips_5": [],
+   "min_breakeven": 0.2525,
+   "note": "AM-071 (audit m-4): the A-P16 line I_MOTOR_MAX of prop_a.py = 26.8 A (SunnySky X2216 V3 880KV 450 W max continuous / 16.8 V; 32 A / 30 s; sunnyskyusa.com read 2026-11-21) x 12.1 / 13 margin; was 26.8. The page gives power, not a continuous current: EST",
+   "source": "SRC-A-REQ",
+   "settle": "unclear: needs a person to decide"
+  },
+  {
+   "input": "P:mission.climb_wh_ref",
+   "kind": "parameter",
+   "value": 0.29,
+   "unit": "Wh",
+   "n_dependent_claims": 1,
+   "flips_10": [],
+   "flips_5": [],
+   "min_breakeven": 0.26375000000000004,
+   "note": "Ecl at 1.37 kg",
+   "source": "SRC-A-MGATE",
+   "settle": "unclear: needs a person to decide"
+  },
+  {
+   "input": "P:sched.repair_days",
+   "kind": "parameter",
+   "value": 11,
+   "unit": "d",
+   "n_dependent_claims": 3,
+   "flips_10": [],
+   "flips_5": [],
+   "min_breakeven": 0.27312500000000006,
+   "note": "crash repair loop after F04 (K09-L CR1 10.5 d rounded up)",
+   "source": "SRC-A-SCHEDPY",
+   "settle": "unclear: needs a person to decide"
+  },
+  {
+   "input": "P:prop.rp_ohm",
+   "kind": "parameter",
+   "value": 0.03,
+   "unit": "ohm",
+   "n_dependent_claims": 11,
+   "flips_10": [],
+   "flips_5": [],
+   "min_breakeven": 0.3,
+   "note": "prop_a.py rp: pack resistance 30 mohm EST (SIZING-A)",
+   "source": "SRC-A-PROPA",
+   "settle": "partly datasheet (pack internal resistance, if the vendor lists it), final value bench"
+  },
+  {
+   "input": "P:sched.redo",
+   "kind": "parameter",
+   "value": 3,
+   "unit": "mornings",
+   "n_dependent_claims": 3,
+   "flips_10": [],
+   "flips_5": [],
+   "min_breakeven": 0.303125,
+   "note": "F04 repeated after the repair",
+   "source": "SRC-A-SCHEDPY",
+   "settle": "unclear: needs a person to decide"
+  },
+  {
+   "input": "P:servo.damper_slew_nm",
+   "kind": "parameter",
+   "value": 0.03136,
+   "unit": "N m",
+   "n_dependent_claims": 3,
+   "flips_10": [],
+   "flips_5": [],
+   "min_breakeven": 0.42125,
+   "note": "D-283 (T-156): 40,000 cSt fluid: 0.0098 N m x 40,000 / 12,500 = 0.03136 N m (t151b_mid_raw.json servo 40000 damper_slew_nm 0.03136; mechanism/out/T151B_report.md; c proportional to viscosity, EST). Before: FIXES2 s2: damper at servo slew, 25 C, 0.0098 N m with the 12,500 cSt fluid (no-load slew 8.0-9.5 rad/s, a bounding basis); x2.8 = 0.02744 for the 35,000 cSt fluid (D-271, T-114: DMP_C x2.8, c proportional to viscosity, EST)",
+   "source": "SRC-A-FIXES2",
+   "settle": "bench / test only"
+  },
+  {
+   "input": "P:sched.p_fly_sens",
+   "kind": "parameter",
+   "value": 0.6,
+   "unit": "-",
+   "n_dependent_claims": 3,
+   "flips_10": [],
+   "flips_5": [],
+   "min_breakeven": null,
+   "note": "sensitivity, SCHEDULE-A.md basis table",
+   "source": "SRC-A-SCHEDPY",
+   "settle": "unclear: needs a person to decide"
+  }
+ ],
+ "failing": [],
+ "breakeven_non_estimated": {
+  "CL-A-STRUCT-MASS": [
+   {
+    "input": "P:req.structure_ceiling_g",
+    "change": -0.021249999999999998
+   }
+  ],
+  "CL-A-CRUISE-NEED": [
+   {
+    "input": "P:mission.leg_ref_m",
+    "change": 0.07250000000000001
+   },
+   {
+    "input": "P:mission.laps",
+    "change": 0.079375
+   },
+   {
+    "input": "P:mission.bank_deg",
+    "change": -0.091875
+   },
+   {
+    "input": "P:env.g_ms2",
+    "change": -0.108125
+   },
+   {
+    "input": "P:mission.cruise_ms",
+    "change": -0.13125
+   },
+   {
+    "input": "P:mission.goaround_laps",
+    "change": 0.15812500000000002
+   },
+   {
+    "input": "P:mission.runin_laps",
+    "change": 0.31625000000000003
+   }
+  ],
+  "CL-A-COST-TOTAL": [
+   {
+    "input": "P:req.budget_usd",
+    "change": -0.00875
+   },
+   {
+    "input": "P:cost.tax",
+    "change": 0.09875
+   }
+  ],
+  "CL-A-BOX-FIT": []
+ },
+ "est_unused": [
+  "P:linkage.a228_allow_mpa",
+  "P:linkage.bearing_hold_mpa",
+  "P:linkage.bearing_stall_mpa",
+  "P:linkage.blade_root_hold_mpa",
+  "P:linkage.blade_root_stall_mpa",
+  "P:linkage.cf_bearing_allow_mpa",
+  "P:linkage.elevon_skin_hold_mpa",
+  "P:linkage.elevon_skin_stall_mpa",
+  "P:linkage.elevon_torsion_hold_kpa",
+  "P:linkage.f_hold_n",
+  "P:linkage.f_stall_n",
+  "P:linkage.foam_shear_kpa",
+  "P:linkage.free_play_deg",
+  "P:linkage.keeper_bridge_stall_mpa",
+  "P:linkage.petg_allow_mpa",
+  "P:linkage.rib_foam_hold_kpa",
+  "P:linkage.rib_foam_stall_kpa",
+  "P:linkage.rod_column_sigma_mpa",
+  "P:linkage.rod_yield_req_mpa",
+  "P:linkage.servo_speed_margin_r2",
+  "P:linkage.shearout_allow_mpa",
+  "P:linkage.shearout_stall_mpa",
+  "P:linkage.skin_shear_allow_mpa",
+  "P:linkage.strap_allow_mpa",
+  "P:linkage.strap_stall_mpa",
+  "P:mass.est_cuts_g",
+  "P:mission.clmax",
+  "P:sim.cn_beta",
+  "P:sim.roll_a1_bank_change_s",
+  "P:sim.roll_a1_peak_degs",
+  "P:sim.vib_inband_corners",
+  "P:struct.foam_ms_cap_peel",
+  "P:struct.foam_ms_servo_stall",
+  "P:struct.foam_ms_spar_bond",
+  "P:struct.landing_stroke_mm",
+  "P:struct.ms_arm_strike",
+  "P:struct.ms_arm_strike_blade",
+  "P:struct.ms_bond_thin",
+  "P:struct.ms_cup_bond_strike",
+  "P:struct.ms_cup_headpull_strike",
+  "P:struct.ms_cup_op_headpull",
+  "P:struct.ms_cup_plate_strike",
+  "P:struct.ms_cup_screw_hole_s3",
+  "P:struct.ms_fatigue_arm",
+  "P:struct.ms_fatigue_hub_wall",
+  "P:struct.ms_fin_inplane",
+  "P:struct.ms_rib_torsion"
+ ],
+ "est_non_numeric": [
+  "P:cost.reserve_ship_usd",
+  "P:cost.ship_usd",
+  "P:mass.itemised_g_growth",
+  "P:mass.structure_groups_g",
+  "P:prop.apc_table",
+  "P:sched.gates",
+  "P:sched.recess",
+  "P:sched.start",
+  "P:sim.flutter_cold_ms",
+  "P:sim.gm_nominal",
+  "P:sim.gm_shifted",
+  "P:sim.gm_shifted_up",
+  "P:sim.vib_fc_ms2"
+ ],
+ "est_zero": [],
+ "settings": {
+  "step": 0.005,
+  "range": 0.5,
+  "resolution": 0.001,
+  "sweep": [
+   -0.1,
+   -0.05,
+   0.05,
+   0.1
+  ],
+  "mass_sweep": [
+   0.01,
+   0.02,
+   0.03,
+   0.05
+  ],
+  "pass_margin": 0.02
+ },
+ "evaluation_errors": 0
+}

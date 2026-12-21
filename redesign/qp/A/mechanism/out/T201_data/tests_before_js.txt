@@ -1,0 +1,4 @@
+C:\Users\dillo\AppData\Local\Python\pythoncore-3.14-64\Lib\subprocess.py:577: CalledProcessError
+=========================== short test summary info ===========================
+FAILED tests/test_claim_detail_js.py::test_claim_status_helper_pairs_status_with_numbers
+1 failed, 1 passed in 0.55s

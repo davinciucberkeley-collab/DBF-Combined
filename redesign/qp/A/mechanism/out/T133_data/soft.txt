@@ -1,0 +1,6 @@
+bridge+strut EI x1.00 | nominal/al6061/pad stiff/hi: B 100.4 Hz, K0 62.1, G1 z0.14 22.8 | nominal/al6061/rigid+rot/hi: B 100.3 Hz, K0 60.8, G1 z0.14 22.3 | lower/petg/rigid+rot/kd: B 81.8 Hz, K0 51.8, G1 z0.14 15.5
+bridge+strut EI x0.70 | nominal/al6061/pad stiff/hi: B 99.0 Hz, K0 30.6, G1 z0.14 11.2 | nominal/al6061/rigid+rot/hi: B 98.9 Hz, K0 27.2, G1 z0.14 10.0 | lower/petg/rigid+rot/kd: B 80.5 Hz, K0 51.8, G1 z0.14 15.6
+bridge+strut EI x0.50 | nominal/al6061/pad stiff/hi: B 97.7 Hz, K0 15.4, G1 z0.14 5.6 | nominal/al6061/rigid+rot/hi: B 97.5 Hz, K0 14.0, G1 z0.14 5.1 | lower/petg/rigid+rot/kd: B 79.2 Hz, K0 51.6, G1 z0.14 15.6
+bridge+strut EI x0.35 | nominal/al6061/pad stiff/hi: B 96.1 Hz, K0 10.4, G1 z0.14 3.8 | nominal/al6061/rigid+rot/hi: B 96.0 Hz, K0 14.5, G1 z0.14 4.3 | lower/petg/rigid+rot/kd: B 77.8 Hz, K0 55.0, G1 z0.14 17.0
+bridge+strut EI x0.25 | nominal/al6061/pad stiff/hi: B 94.6 Hz, K0 8.0, G1 z0.14 2.9 | nominal/al6061/rigid+rot/hi: B 94.4 Hz, K0 15.7, G1 z0.14 4.7 | lower/petg/rigid+rot/kd: B 76.4 Hz, K0 59.1, G1 z0.14 18.2
+bridge+strut EI x0.15 | nominal/al6061/pad stiff/hi: B 92.1 Hz, K0 7.6, G1 z0.14 2.2 | nominal/al6061/rigid+rot/hi: B 91.9 Hz, K0 16.4, G1 z0.14 4.9 | lower/petg/rigid+rot/kd: B 74.3 Hz, K0 59.1, G1 z0.14 18.3

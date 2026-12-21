@@ -1,0 +1,6 @@
+// GER-001-UR foot shoe (Onyx), electrical.py:1559-1562: ring tube('Z', (XFIN_T,YFIN,FIN_H-0.012), 0.012, ro 0.0105, ri FIN_OD/2 = 8.0) height 12; cap cylinder r 10.5 h 3 on the ring top (not bored); plate box x XFIN_T+0.0080..+0.0135, y YFIN +-0.0105, z FIN_H-0.012..FIN_H+0.003 (all mm; own origin = fin tube axis at the ring bottom).
+// One Revolve (ring + cap, axis native z) then the box added with a symmetric Extrude on front_plane (sketch x = repo x offset from the axis, sketch y = z).
+sketch s(front_plane) { const p = polygon([[8.0000,0],[10.5000,0],[10.5000,15.0000],[0,15.0000],[0,12.0000],[8.0000,12.0000]]); }
+const body = new Revolve(s, [0,0,1], 360, { operation: "new", direction: "forward" });
+sketch b(front_plane) { const r = rect(8.0000, 0, 5.5000, 15.0000); }
+const plate = new Extrude(b, 21.0000, { operation: "add", direction: "symmetric", target: body });

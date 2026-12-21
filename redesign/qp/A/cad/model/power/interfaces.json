@@ -4,13 +4,13 @@
  "parts": [
   {
    "id": "PWR-001",
-   "name": "Pack RDQ Series 2800 mAh 4S 100C, XT60 as sold re-terminated to XT90 male (107 x 33 x 46 mm, 270 g, T-077; the XT90 male swap mass is not added: EST < 1 g)",
+   "name": "Pack RDQ Series 2800 mAh 4S 100C, XT60 as sold re-terminated to an XT90 male (BOM W10 pigtail cut to 25 mm and lap-spliced, AM-071 review N-6) (107 x 33 x 46 mm, 270 g, T-077; + 3.4 g EST: XT90 male 4.5 g - XT60 3.0 g + 2 x 25 mm of 12 AWG at 38 g/m)",
    "subsystem": "power",
    "status": "MODELLED",
-   "mass_g": 270.0,
+   "mass_g": 273.4,
    "material": "LiPo",
    "cg_xyz_m": [
-    -0.027,
+    -0.0349,
     0.0013,
     0.0318
    ],
@@ -20,13 +20,13 @@
   },
   {
    "id": "PWR-002",
-   "name": "Pack straps x2: 20 mm webbing with buckle, each about 244 mm (inner loop 214 mm + 30 mm overlap, EST), at y +-35 mm, each a closed loop round the tray plate (front and aft edges) and the pack; BOM W08 STRIX 20 x 300 mm covers each loop (second strap price \"-\"); mass scaled 5.5 g x length / 300 mm per strap, EST (11 g if both are used uncut)",
+   "name": "Pack straps x2: 20 mm webbing with buckle, each about 266 mm (inner loop 236 mm + 30 mm overlap, EST), at y +-35 mm, each a closed loop round the tray plate (front and aft edges) and the pack; BOM W08 STRIX 20 x 300 mm covers each loop (second strap price \"-\"); mass scaled 5.5 g x length / 300 mm per strap, EST (11 g if both are used uncut)",
    "subsystem": "power",
    "status": "MODELLED",
-   "mass_g": 8.9,
+   "mass_g": 9.7,
    "material": "nylon webbing + plastic buckle",
    "cg_xyz_m": [
-    -0.0269,
+    -0.0214,
     0.0,
     0.032
    ],
@@ -41,7 +41,7 @@
    "mass_g": 3.5,
    "material": "silicone rubber",
    "cg_xyz_m": [
-    -0.028,
+    -0.036,
     0.0,
     0.0085
    ],

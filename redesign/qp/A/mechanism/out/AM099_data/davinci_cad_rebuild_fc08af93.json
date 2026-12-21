@@ -1,0 +1,88 @@
+{
+ "usage_before": {
+  "usd": 49.060351,
+  "events": 1093,
+  "asOf": "2026-11-09T07:22:13.141Z"
+ },
+ "old_objects": 142,
+ "uploads": {},
+ "delete_failures": [],
+ "commit": 201,
+ "root": "62159f43-4617-54d7-a021-8bc31648877b",
+ "whole": "a90770c2-9925-51c8-8c0a-75ea85a8ac84",
+ "subs": {
+  "avionics": "52b01212-8bbe-5443-8794-4cdf80b8c57e",
+  "cage": "09007706-7070-5979-a949-c6356238f2ba",
+  "fins": "d6ec0726-2708-5156-b7e1-da9aea97617f",
+  "harness": "6f2addd7-4405-5099-9f53-4602a994ff5a",
+  "landing": "484e025a-e5d4-5571-ab9f-ef1294bd21fd",
+  "mechanisms": "79b0b7f4-dfc3-5938-ad0e-71ed73301e41",
+  "power": "c0245b84-7382-5a2d-b0c4-de1c4950ae30",
+  "propulsion": "0e6cb86e-8d1d-5a3a-8909-57a90e5ece1d",
+  "wing": "f792e1f2-db83-5ca2-9f83-4b5a780f14e7"
+ },
+ "count_check": [
+  [
+   "Whole aircraft (one STEP, 129 parts)",
+   0,
+   1
+  ],
+  [
+   "avionics geometry (12 parts)",
+   0,
+   12
+  ],
+  [
+   "cage geometry (23 parts)",
+   0,
+   23
+  ],
+  [
+   "fins geometry (16 parts)",
+   0,
+   16
+  ],
+  [
+   "harness geometry (7 parts)",
+   0,
+   7
+  ],
+  [
+   "landing geometry (8 parts)",
+   0,
+   8
+  ],
+  [
+   "mechanisms geometry (14 parts)",
+   0,
+   14
+  ],
+  [
+   "power geometry (3 parts)",
+   0,
+   3
+  ],
+  [
+   "propulsion geometry (21 parts)",
+   0,
+   21
+  ],
+  [
+   "wing geometry (25 parts)",
+   0,
+   25
+  ]
+ ],
+ "cad_roots": [
+  [
+   "62159f43-4617-54d7-a021-8bc31648877b",
+   10
+  ]
+ ],
+ "geometries": 130,
+ "usage_after": {
+  "usd": 49.060351,
+  "events": 1093,
+  "asOf": "2026-11-09T07:22:13.141Z"
+ }
+}

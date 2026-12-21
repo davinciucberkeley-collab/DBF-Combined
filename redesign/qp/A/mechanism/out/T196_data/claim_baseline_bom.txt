@@ -1,0 +1,65 @@
+## plane claim check
+T9 FAIL
+T9.claim.CL-A-CG-TRIM-AFT WARN: stored 27.52982779540788, recomputes to 27.587345995893223
+T9.claim.CL-A-TW-FRESH-GATE FAIL: calculation CALC-A-TW-GATE raised TypeError: tw_at() got an unexpected keyword argument 'v_limit'
+T9.claim.CL-A-TW-SAG-GATE FAIL: calculation CALC-A-TW-GATE raised TypeError: tw_at() got an unexpected keyword argument 'v_limit'
+T9.claim.CL-A-TW-FRESH-PRED FAIL: calculation CALC-A-TW-PRED raised TypeError: tw_at() got an unexpected keyword argument 'v_limit'
+T9.claim.CL-A-TW-SAG-PRED FAIL: calculation CALC-A-TW-PRED raised TypeError: tw_at() got an unexpected keyword argument 'v_limit'
+T9.claim.CL-A-WINDOW-PRED FAIL: calculation CALC-A-TW-PRED raised TypeError: tw_at() got an unexpected keyword argument 'v_limit'
+T9.claim.CL-A-WINDOW-GATE FAIL: calculation CALC-A-TW-GATE raised TypeError: tw_at() got an unexpected keyword argument 'v_limit'
+T9.claim.CL-A-WINDOW-MASS-STATIC SKIP: calc function 'window_mass_static' is not registered
+T9.claim.CL-A-WINDOW-MASS FAIL: calculation CALC-A-WINDOW-MASS raised TypeError: window_mass() got an unexpected keyword argument 'v_limit'
+T9.claim.CL-A-MOTOR-I FAIL: calculation CALC-A-MOTOR-I raised TypeError: motor_current_capped() got an unexpected keyword argument 'v_limit'
+T9.claim.CL-A-PROP-RPM FAIL: calculation CALC-A-MOTOR-I raised TypeError: motor_current_capped() got an unexpected keyword argument 'v_limit'
+T9.claim.CL-A-ESC-I FAIL: calculation CALC-A-ESC-REQ raised TypeError: esc_required() got an unexpected keyword argument 'v_limit'
+T9.claim.CL-A-HORN-RIB-COUPON SKIP: no calculation: proposed, not verified
+T9.claim.CL-A-HORN-STALL-STEP SKIP: no calculation: proposed, not verified
+T9.claim.CL-A-ELEVON-TORSION-COUPON SKIP: no calculation: proposed, not verified
+T9.claim.CL-A-HORN-STALL-BENCH SKIP: no calculation: proposed, not verified
+note: 41 PASS recomputed, 58 PASS read from source (stored results checked against their limits, analyses not re-run)
+exit 0
+## plane baseline check
+| T1.kinematic_link | SKIP | sweep E-WNG-10 9°: 3 pair(s) not checked — linkage path not modelled: mec-003-r, mec-004-r, mec-005-r, wng-009-r, wng-010-r | no longer present |
+| T1.kinematic_link | SKIP | sweep E-WNG-11 -6°: 3 pair(s) not checked — linkage path not modelled: mec-003-l, mec-004-l, mec-005-l, wng-009-l, wng-010-l | no longer present |
+| T1.kinematic_link | SKIP | sweep E-WNG-11 9°: 3 pair(s) not checked — linkage path not modelled: mec-003-l, mec-004-l, mec-005-l, wng-009-l, wng-010-l | no longer present |
+| T2.joint_load | SKIP | E-AVN-11: carries 0.2 N; rating is a placeholder, not checked | no longer present |
+| T2.joint_load | SKIP | E-MEC-09: carries 0.0 N; rating is a placeholder, not checked | no longer present |
+| T2.joint_rf | SKIP | E-AVN-04: CT-TAPE-FOAM has no rated_load_n in standards/connection-types.yaml and the joint states none (pending a sourced rating) | no longer present |
+| T2.joint_rf | SKIP | E-AVN-05: CT-TAPE-FOAM has no rated_load_n in standards/connection-types.yaml and the joint states none (pending a sourced rating) | no longer present |
+| T2.joint_rf | SKIP | E-AVN-06: CT-TAPE-FOAM has no rated_load_n in standards/connection-types.yaml and the joint states none (pending a sourced rating) | no longer present |
+| T2.joint_rf | SKIP | E-AVN-07: RF 32.18 (rating 7.1 N, joint value / load 0.2 N at 4.5g) vs min 1.0; not judged: the joint's rating is derived, pending a sourced value | no longer present |
+| T2.joint_rf | SKIP | E-AVN-13: CT-TAPE-FOAM has no rated_load_n in standards/connection-types.yaml and the joint states none (pending a sourced rating) | no longer present |
+| T2.joint_rf | SKIP | E-AVN-15: RF 3015.45 (rating 3726 N, joint value / load 1.2 N at 4.5g) vs min 1.0; not judged: the joint's rating is derived, pending a sourced value | no longer present |
+| T2.joint_rf | SKIP | E-AVN-16: RF 71552.97 (rating 3726 N, joint value / load 0.1 N at 4.5g) vs min 1.0; not judged: the joint's rating is derived, pending a sourced value | no longer present |
+| T2.joint_rf | SKIP | E-AVN-17: RF 205932.93 (rating 3726 N, joint value / load 0.0 N at 4.5g) vs min 1.0; not judged: the joint's rating is derived, pending a sourced value | no longer present |
+| T2.joint_rf | SKIP | E-MEC-09: CT-CLEVIS has no rated_load_n in standards/connection-types.yaml and the joint states none (pending a sourced rating) | no longer present |
+| T2.joint_rf | SKIP | E-MEC-11: RF 887.92 (rating 38.4 N, joint value / load 0.0 N at 4.5g) vs min 1.0; not judged: the joint's rating is derived, pending a sourced value | no longer present |
+| T2.sim_drop_loads | SKIP | E-AVN-11: carries 0.0 N; rating is a placeholder, not checked | no longer present |
+| T2.sim_drop_loads | SKIP | E-MEC-09: carries 0.1 N; rating is a placeholder, not checked | no longer present |
+| T3.dynamic_modes | SKIP | no main wing found among declared lifting_surface components | no longer present |
+| T7.transport.packed-airframe | FAIL | group packed-airframe: [438, 489, 900] mm does not fit the [1200, 500, 400] mm transport box | no longer present |
+| T8.bom.verified.b03 | FAIL | b03: not verified | no longer present |
+| T8.bom.verified.g05 | FAIL | g05: not verified | no longer present |
+| T8.bom.verified.r01 | FAIL | r01: not verified | no longer present |
+| T8.bom.verified.r05 | FAIL | r05: not verified | no longer present |
+| T8.bom.verified.r12 | FAIL | r12: not verified | no longer present |
+| T8.bom.verified.w07 | FAIL | w07: not verified | no longer present |
+| T9.claim.CL-A-CRUISE-AVAIL | FAIL | margin -3.7%: 194.17926650590363 against >= 201.57756293265368 | no longer present |
+| T9.claim.CL-A-CUTS-REQUIRED | FAIL | margin -964.5%: 442.8237623053517 against <= 41.6 | no longer present |
+| T9.claim.CL-A-ELEVON-TORSION-FOAM | FAIL | margin -507.8%: 521.5 against <= 85.8 | no longer present |
+| T9.claim.CL-A-HORN-BEARING-STALL | FAIL | margin -103.1%: 40.62 against <= 20.0 | no longer present |
+| T9.claim.CL-A-HORN-RIB-FOAM-HOLD | FAIL | margin -420.5%: 446.6 against <= 85.8 | no longer present |
+| T9.claim.CL-A-HORN-RIB-FOAM-STALL | FAIL | margin -1012.0%: 954.1 against <= 85.8 | no longer present |
+| T9.claim.CL-A-LINKAGE-FREEPLAY | FAIL | margin -28.0%: 1.28 against <= 1.0 | no longer present |
+| T9.claim.CL-A-MASS-GATE-ROOM | FAIL | margin -30.5%: 1.9183274319999999 against <= 1.47 | no longer present |
+| T9.claim.CL-A-MASS-PRED | FAIL | margin -30.5%: 1.9183274319999999 against <= 1.47 | no longer present |
+| T9.claim.CL-A-PITCH-USE | FAIL | margin -18.3%: 0.71 against <= 0.6 | no longer present |
+| T9.claim.CL-A-STALL-PRED | SKIP | calc function 'stall_pred' is not registered | no longer present |
+| T9.claim.CL-A-VIB-FC | FAIL | margin -524.0%: 187.2 against <= 30.0 | no longer present |
+| T9.claim.CL-A-VIB-GM-SHIFT | FAIL | margin -49.0%: 1.02 against >= 2.0 | no longer present |
+| T9.claim.CL-A-VIB-GM | FAIL | margin -45.0%: 1.1 against >= 2.0 | no longer present |
+| T9.claim.CL-A-VIB-IN-BAND | FAIL | margin -3 abs: 3 against <= 0 | no longer present |
+exit 0
+## plane bom cost
+total $1408.32 (57 lines costed; 0 without cost; 11 unverified)
+exit 0

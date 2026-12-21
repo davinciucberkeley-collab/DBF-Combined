@@ -1,0 +1,4 @@
+C tie1e6 | fly
+C tie5e+05 K6 | fly
+C tie2e+06 K6 | fly
+C tie1e6 K0K6 | fwd

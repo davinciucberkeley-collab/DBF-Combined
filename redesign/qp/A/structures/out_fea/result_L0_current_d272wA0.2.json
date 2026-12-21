@@ -1,0 +1,407 @@
+{
+ "info": {
+  "level": 0,
+  "nodes": 342738,
+  "elements": 212284,
+  "dof_free": 983976,
+  "rbe3_nodes": 3102,
+  "fixed_nodes": 14746,
+  "t_mesh": 15.8,
+  "t_assemble": 50.2,
+  "t_factor": 0.0,
+  "t_solve": 84.6,
+  "equilibrium_err": [
+   1.4e-10,
+   2.79e-11,
+   1.31e-10,
+   7.48e-13,
+   2.12e-13,
+   5.41e-13
+  ]
+ },
+ "checks": {
+  "tip_defl_1N_mm": 0.18149028835055833,
+  "tip_defl_beam_clamped_at_mouth_mm": 0.1955628923127803,
+  "mid_axial_1N_MPa": 2.0816065408289077,
+  "mid_axial_beam_MPa": 2.107062612056807
+ },
+ "cases": [
+  {
+   "case": "F1 hover/transition at the spin cap, pitch-over, 1P",
+   "flight": true,
+   "regions": {
+    "doubler": {
+     "label": "Carbon doubler 14 x 12 over the lead exit (CFRP)",
+     "axial": 42.571899644326294,
+     "hoop": 5.835094485605124,
+     "shear": 10.683008557093304,
+     "at": [
+      4.99,
+      46.93,
+      -0.88
+     ]
+    },
+    "tube_hub": {
+     "label": "Arm tube inside the hub sleeve (CFRP; rigid-hub support: see fea_hub.py for this zone) (not judged here: inside s 42 mm, see fea_hub.py)"
+    },
+    "tube_root": {
+     "label": "Arm tube from s 36 mm (judged start) to 30 mm past the sleeve exit (CFRP)",
+     "axial": 72.45234560528826,
+     "hoop": 5.339563114545049,
+     "shear": 5.7157044092191525,
+     "at": [
+      4.56,
+      47.11,
+      -1.7
+     ]
+    },
+    "tube_mid": {
+     "label": "Arm tube, free span (CFRP)",
+     "axial": 45.4966775491182,
+     "hoop": 0.053759869405908475,
+     "shear": 0.909869951581304,
+     "at": [
+      -4.61,
+      62.13,
+      1.51
+     ]
+    },
+    "tube_tip": {
+     "label": "Arm tube in and near the cup (CFRP)",
+     "axial": 11.623610484045436,
+     "hoop": 1.0680663203983594,
+     "shear": 1.2019199067450461,
+     "at": [
+      -4.07,
+      236.27,
+      2.65
+     ]
+    },
+    "cup": {
+     "label": "Motor cup (PETG)",
+     "p1": 2.458623638463127,
+     "vm": 2.1165024811488165,
+     "p1_p99": 0.7647494706446453,
+     "at": [
+      -4.35,
+      279.75,
+      7.69
+     ]
+    }
+   }
+  },
+  {
+   "case": "F2 uncapped motor fault + pitch-over + 1P",
+   "flight": true,
+   "regions": {
+    "doubler": {
+     "label": "Carbon doubler 14 x 12 over the lead exit (CFRP)",
+     "axial": 46.3525513641122,
+     "hoop": 6.3529517411112995,
+     "shear": 11.630443900496594,
+     "at": [
+      4.99,
+      46.93,
+      -0.88
+     ]
+    },
+    "tube_hub": {
+     "label": "Arm tube inside the hub sleeve (CFRP; rigid-hub support: see fea_hub.py for this zone) (not judged here: inside s 42 mm, see fea_hub.py)"
+    },
+    "tube_root": {
+     "label": "Arm tube from s 36 mm (judged start) to 30 mm past the sleeve exit (CFRP)",
+     "axial": 78.88433074462348,
+     "hoop": 5.8128459793775455,
+     "shear": 6.222924687571744,
+     "at": [
+      4.56,
+      47.11,
+      -1.7
+     ]
+    },
+    "tube_mid": {
+     "label": "Arm tube, free span (CFRP)",
+     "axial": 49.50731069654093,
+     "hoop": 0.05745953776294068,
+     "shear": 0.9963627446443414,
+     "at": [
+      -4.61,
+      62.13,
+      1.51
+     ]
+    },
+    "tube_tip": {
+     "label": "Arm tube in and near the cup (CFRP)",
+     "axial": 12.417133891009467,
+     "hoop": 1.121305364943603,
+     "shear": 1.2887967394775859,
+     "at": [
+      -4.07,
+      236.27,
+      2.65
+     ]
+    },
+    "cup": {
+     "label": "Motor cup (PETG)",
+     "p1": 2.5393158786414407,
+     "vm": 2.184437747499776,
+     "p1_p99": 0.7887146094722941,
+     "at": [
+      -4.35,
+      279.75,
+      7.69
+     ]
+    }
+   }
+  },
+  {
+   "case": "S2 prop strike 30 N transverse at the prop plane (ground handling, not flight)",
+   "flight": false,
+   "regions": {
+    "doubler": {
+     "label": "Carbon doubler 14 x 12 over the lead exit (CFRP)",
+     "axial": 102.30388819861837,
+     "hoop": 14.318921694628827,
+     "shear": 27.06032649774115,
+     "at": [
+      -1.32,
+      46.93,
+      -4.89
+     ]
+    },
+    "tube_hub": {
+     "label": "Arm tube inside the hub sleeve (CFRP; rigid-hub support: see fea_hub.py for this zone) (not judged here: inside s 42 mm, see fea_hub.py)"
+    },
+    "tube_root": {
+     "label": "Arm tube from s 36 mm (judged start) to 30 mm past the sleeve exit (CFRP)",
+     "axial": 171.16470490424197,
+     "hoop": 13.019096313503201,
+     "shear": 20.980663674944367,
+     "at": [
+      -0.72,
+      47.09,
+      -4.81
+     ]
+    },
+    "tube_mid": {
+     "label": "Arm tube, free span (CFRP)",
+     "axial": 107.97295443860298,
+     "hoop": 0.3936777808508053,
+     "shear": 13.84398874002415,
+     "at": [
+      -1.44,
+      62.04,
+      -4.64
+     ]
+    },
+    "tube_tip": {
+     "label": "Arm tube in and near the cup (CFRP)",
+     "axial": 34.07387347890857,
+     "hoop": 3.3920785439396144,
+     "shear": 3.1871055431022395,
+     "at": [
+      -4.72,
+      251.04,
+      1.16
+     ]
+    },
+    "cup": {
+     "label": "Motor cup (PETG)",
+     "p1": 9.976663737104339,
+     "vm": 11.304040244407163,
+     "p1_p99": 3.430782651409785,
+     "at": [
+      -4.35,
+      279.75,
+      7.69
+     ]
+    }
+   }
+  },
+  {
+   "case": "S3 blade stop, torque 30 N x 80 mm about the shaft (ground handling, not flight)",
+   "flight": false,
+   "regions": {
+    "doubler": {
+     "label": "Carbon doubler 14 x 12 over the lead exit (CFRP)",
+     "axial": 35.300080043562694,
+     "hoop": 4.910868583955158,
+     "shear": 8.956572555941575,
+     "at": [
+      -1.32,
+      46.93,
+      -4.89
+     ]
+    },
+    "tube_hub": {
+     "label": "Arm tube inside the hub sleeve (CFRP; rigid-hub support: see fea_hub.py for this zone) (not judged here: inside s 42 mm, see fea_hub.py)"
+    },
+    "tube_root": {
+     "label": "Arm tube from s 36 mm (judged start) to 30 mm past the sleeve exit (CFRP)",
+     "axial": 59.11832762246599,
+     "hoop": 4.374244554658708,
+     "shear": 5.099374045444447,
+     "at": [
+      -0.72,
+      47.09,
+      -4.81
+     ]
+    },
+    "tube_mid": {
+     "label": "Arm tube, free span (CFRP)",
+     "axial": 40.42171201219169,
+     "hoop": 0.5054312987574296,
+     "shear": 0.27295198224075506,
+     "at": [
+      1.33,
+      235.31,
+      4.67
+     ]
+    },
+    "tube_tip": {
+     "label": "Arm tube in and near the cup (CFRP)",
+     "axial": 49.34123876641294,
+     "hoop": 5.141146252055091,
+     "shear": 4.968402094513374,
+     "at": [
+      -2.86,
+      251.08,
+      -3.93
+     ]
+    },
+    "cup": {
+     "label": "Motor cup (PETG)",
+     "p1": 6.8981557800449735,
+     "vm": 6.470604813144056,
+     "p1_p99": 1.8328732176010623,
+     "at": [
+      -0.8,
+      251.37,
+      5.02
+     ]
+    }
+   }
+  },
+  {
+   "case": "S1 prop strike 30 N along the shaft (ground handling, not flight)",
+   "flight": false,
+   "regions": {
+    "doubler": {
+     "label": "Carbon doubler 14 x 12 over the lead exit (CFRP)",
+     "axial": 101.00153909337669,
+     "hoop": 13.783877851711877,
+     "shear": 25.492979488542876,
+     "at": [
+      4.99,
+      46.93,
+      -0.88
+     ]
+    },
+    "tube_hub": {
+     "label": "Arm tube inside the hub sleeve (CFRP; rigid-hub support: see fea_hub.py for this zone) (not judged here: inside s 42 mm, see fea_hub.py)"
+    },
+    "tube_root": {
+     "label": "Arm tube from s 36 mm (judged start) to 30 mm past the sleeve exit (CFRP)",
+     "axial": 172.41380512450763,
+     "hoop": 12.934206538643714,
+     "shear": 13.50357854328034,
+     "at": [
+      4.56,
+      47.11,
+      -1.7
+     ]
+    },
+    "tube_mid": {
+     "label": "Arm tube, free span (CFRP)",
+     "axial": 107.75940334474606,
+     "hoop": 0.0453330708430713,
+     "shear": 2.2875124008490975,
+     "at": [
+      -4.61,
+      62.13,
+      1.51
+     ]
+    },
+    "tube_tip": {
+     "label": "Arm tube in and near the cup (CFRP)",
+     "axial": 20.09555654896786,
+     "hoop": 1.2102293463663192,
+     "shear": 2.4469873770321358,
+     "at": [
+      4.6,
+      236.37,
+      -1.56
+     ]
+    },
+    "cup": {
+     "label": "Motor cup (PETG)",
+     "p1": 1.7811803942142985,
+     "vm": 1.2639907450428562,
+     "p1_p99": 0.5123206973078586,
+     "at": [
+      -5.06,
+      251.39,
+      0.69
+     ]
+    }
+   }
+  }
+ ],
+ "bonds": {
+  "F1 hover/transition at the spin cap, pitch-over, 1P": {
+   "cup": {
+    "shear": 1.071329338054215,
+    "peel": 0.6375338569732973,
+    "shear_p99": 0.53865299106412,
+    "shear_mean": 0.10308713948671024,
+    "n_points": 10075
+   }
+  },
+  "F2 uncapped motor fault + pitch-over + 1P": {
+   "cup": {
+    "shear": 1.097827598282636,
+    "peel": 0.67434306563812,
+    "shear_p99": 0.5446211194551714,
+    "shear_mean": 0.10624646992828776,
+    "n_points": 10075
+   }
+  },
+  "S2 prop strike 30 N transverse at the prop plane (ground handling, not flight)": {
+   "cup": {
+    "shear": 6.143994790238038,
+    "peel": 4.031681156098863,
+    "shear_p99": 3.5921618962494906,
+    "shear_mean": 0.5251188946892803,
+    "n_points": 10075
+   }
+  },
+  "S3 blade stop, torque 30 N x 80 mm about the shaft (ground handling, not flight)": {
+   "cup": {
+    "shear": 2.9276827655876536,
+    "peel": 4.794799843978639,
+    "shear_p99": 1.949770800952469,
+    "shear_mean": 0.5151695039461842,
+    "n_points": 10075
+   }
+  },
+  "S1 prop strike 30 N along the shaft (ground handling, not flight)": {
+   "cup": {
+    "shear": 0.6627802914430914,
+    "peel": 1.2010661811619026,
+    "shear_p99": 0.38834414500548337,
+    "shear_mean": 0.09615986979380381,
+    "n_points": 10075
+   }
+  }
+ },
+ "loads": {
+  "T_CAP": 11.702841291689328,
+  "Q_CAP": 0.17158073587106012,
+  "T_UNC": 12.817903822072912,
+  "Q_UNC": 0.18751821433428126,
+  "F_1P": 0.96,
+  "M_GYRO_Nm": 0.15585417928984918,
+  "I_ROT": 5.30644198e-05,
+  "PITCH_RATE": 3.0
+ }
+}

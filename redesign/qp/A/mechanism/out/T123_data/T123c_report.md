@@ -1,0 +1,24 @@
+# T-123c report (final, 2026-12-04)
+
+Runs: before = T123c_runall_before.txt / T123c_bom_before.txt; after = T123c_runall_after.txt / T123c_bom_after.txt.
+run_all: exit 0 before and after, "fails 0", "OK: every stored number re-computes"; plain-English warning (18 claims, A-P15) gone; claims 591 -> 597 nodes.
+bom_a: exit 0 before and after, total 1,997.65, margin 2.35, G7 still FAIL (+30 % margin -110.14). ledger_audit: 0 errors.
+A first run_all mid-task showed CL-A-COST-TOTAL failing (2,003 USD) because another agent had a temporary BOM-A.csv edit; it was reverted, the final runs are clean. Before the final run `git diff --stat redesign/qp/A/BOM-A.csv redesign/qp/A/cad` showed my BOM notes, exposed_wire_table.py and EXPOSED-WIRING.md, plus `cad/amodel/common.py` (not mine, a CAD param that does not enter run_all).
+Not run: tools/refresh.py, any redesign/site generator. Nothing committed.
+
+| Finding | Status | Files changed | Old -> new (source) | Claim before / after |
+|---|---|---|---|---|
+| M1 | DONE (text) | redesign/qp/A/TEST-PLAN-O4B.md (new paragraph after D-272 paragraph); REQUIREMENTS-A.md A-P4 | forward flying-CG limit >= 26 mm EST: 23.12 + (0.68-0.60)/(0.68-0.54) x 4.64 = 25.77 mm (D272 REPORT.md); landing corner gives 26.07 mm; fin-tube ballast action. TP-10b and vibration text untouched; guide untouched | no claim; a SITL point at 26 mm would confirm (needs sim round) |
+| M2 | DONE | proofs/gen_params_a.py, claims_a2_struct.py, explain_a.py, claims_a0_base.py (SRC-A-D272SIMS) | 17.55 -> 19.96 mm (land_d272.txt, CG 27.76, Fp 37.5, zeta 0.02, 1.934 kg); forward stop 20.07 mm FAIL stated in note, card, TEST-PLAN | PASS +12 % -> PASS +0.2 % (0.04 mm margin) |
+| M3 | DONE | gen_params_a.py (roll_a1_peak_degs 62.4, roll_a1_bank_change_s 1.50, req.roll_change_max_s 1.7; D-195 values kept), claims_a1_flight.py, explain_a.py, claims_a0_base.py (SRC-A-D255A1), REQUIREMENTS-A A-P11 | ROLL-141 106.9 -> 62.4 deg/s; ROLL-GATE 106.4 deg/s -> 1.50 s <= 1.7 s (review-D255.md, T101TU09_T074). CAUTION: command-to-command the same run is 1.81 s, which misses 1.7 s; the pass rests on the D-255 definition, stated in the claim note. 1.881 kg, CG 23.49, EST; re-run at 1.934 kg needs Dillon | PASS / PASS -> PASS / PASS |
+| M4 | DONE | gen_params_a.py sched.start, claims_a3_program.py text | start 2027-02-08 -> 2027-02-16 (SCHEDULE-A.md AM-037 table) | slack 11 d / F01 10 d / date 10 d -> +2 / +2 / +2 d (PASS); SENS -5 -> -13 d (no limit) |
+| M5 | DONE (card text) | explain_a.py | "under $1,800, $200 cushion" -> $2,000 hard budget; G7 stated as failing | unchanged; price lookups and ShopBot not done (not card text) |
+| M8 | DONE | claims_a1_flight.py (STALL-PRED how), explain_a.py (card), REQUIREMENTS-A.md A-P6 / A-D2 / A-U1 bracket notes | "FAIL" text -> passes 17.99 vs 18.00; 208.6 s -> 214.9 s at 1.934 kg; $1,939.17 -> $1,997.65 / +$2.35 | unchanged (passes) |
+| m1 | DONE | REQUIREMENTS-A.md | dated bracket notes: A-D1 W01, A-P16 0.94 and sensor 90 A, A-P17 notch 115, A-P11 elevon y 0.35, A-P13 flutter now computed, A-P4 27.76, A-P9 CG basis. A-P16 "0.90" left as record | none |
+| m2 | DONE | gen_params_a.py, claims_a3_program.py | CL-A-ASSY-STEPS: count of ASSEMBLY.md rows with path ok, no blocking pair, nothing unsupported, limit = plan step count stated in BUILD-GUIDE-A.md header (read only) | 60 vs 60 -> 77 vs 77 |
+| m3 | PARTIAL | gen_params_a.py | re-pointed to D272_sims: cn_beta 0.204 -> 0.203, lean 28.2 -> 28.1, wind peak 0.783 -> 0.787, wind notes. NOT done (no D-272 file exists): tip-over 31.00 (CG 20.96), ms_spar and gust n (1.8796 kg), vibration band edges | all still PASS |
+| m4 | DONE (non-guide records) | params/CHANGE-LOG.md (appended correction row), gen_params_a.py and claims_a1_flight.py (28.15/1.935 -> 27.76/1.934), cad/exposed_wire_table.py (generator string; EXPOSED-WIRING.md regenerated, header only changed), MISSION.md (s4 dated note), claims how text, BOM-A.csv notes R05 (cant 17), R11 (10.5 g), R15 (R09 qty 0) | as stated | none. Guide :189 / :1246 / :2534 left to the guide's owner |
+| m6 | DONE | explain_a.py (18 cards, A-P15 plain statement), claims_a1_flight.py (MASS-PRED informational note) | CL-A-MASS-PRED kept, noted informational (limit 20 kg vacuous) | run_all warning gone |
+| ORDER-1 | DONE | redesign/qp/A/ORDER-1.csv (rerun of mechanism/out/AM071_data/build_order1.py, which reads BOM-A.csv), SCHEDULE-A.md (3 Order 1 figures + reconcile note) | V07 $34.95 -> $21.30 (Amazon); Order 1 $953.76 -> $930.71 (goods 824.75, tax 84.54, ship 21.42); Order 1 + remainder 1,066.94 = 1,997.65 | reconcile PASS |
+
+Noticed, not changed: explain_a.py CL-A-COST-BUDGET card body is a copy of the fence card; REQ_PLAIN A-P1 / A-D3 / A-P4 still carry old 1.47 kg / 19-26 mm wording; SCHEDULE-A.md option rows B, B+, C (T-103 figures) not recomputed; M5 vendor price checks and ShopBot confirmation not done.

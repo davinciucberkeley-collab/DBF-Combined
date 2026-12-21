@@ -1,0 +1,5 @@
+{
+ "asm3": "const spar = importPart(external(\"6c658919-11cd-50f7-b108-10644b1b98af\"));\nconst armA = importPart(external(\"e1f33203-54cf-5df4-b8ab-6dff552a6c66\"));\nconst armB = importPart(external(\"e1f33203-54cf-5df4-b8ab-6dff552a6c66\"));\nspar.place({ at: [60, 0, 0] });\narmA.place({ at: [-84.5, 0, 0], rotate: [34.3803, 0, 0] });\narmB.place({ at: [-71.5, 0, 0], rotate: [-34.3803, 0, 0] });",
+ "asm_one": "const spar = importPart(external(\"6c658919-11cd-50f7-b108-10644b1b98af\"));\nspar.place({ at: [60, 0, 0] });",
+ "rot_order": "const a = importPart(external(\"e1f33203-54cf-5df4-b8ab-6dff552a6c66\"));\na.place({ at: [0, 100, 0], rotate: [90, 0, 0] });"
+}

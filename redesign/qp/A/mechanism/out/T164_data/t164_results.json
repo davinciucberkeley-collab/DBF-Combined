@@ -1,0 +1,370 @@
+{
+ "parts": {
+  "WNG-002": {
+   "id": "2e96df32-04a8-5069-a101-b0ebf785b25e",
+   "name": "WNG-002 wing spar tube",
+   "src": "redesign/qp/A/mechanism/out/T154_data/native/WNG-002_spar.cadl.txt",
+   "http": 201,
+   "expected_V_mm3": 32829.64323001333,
+   "resp": null
+  },
+  "CGE-002-A": {
+   "id": "71a8c502-1e23-5a3e-8580-4df185ce7290",
+   "name": "CGE-002-A arm tube",
+   "src": "redesign/qp/A/mechanism/out/T154_data/native/CGE-002_arm_tube.cadl.txt",
+   "http": 201,
+   "expected_V_mm3": 15622.134956652892,
+   "resp": null
+  },
+  "CGE-002-B": {
+   "id": "9afe496e-35c2-51d8-83ee-7870f4456555",
+   "name": "CGE-002-B arm tube",
+   "src": "redesign/qp/A/mechanism/out/T154_data/native/CGE-002_arm_tube.cadl.txt",
+   "http": 201,
+   "expected_V_mm3": 15622.134956652892,
+   "resp": null
+  },
+  "FIN-001-L": {
+   "id": "31805633-6d19-52c4-8970-e411fea54460",
+   "name": "FIN-001-L fin tube",
+   "src": "redesign/qp/A/mechanism/out/T154_data/native/FIN-001_fin_tube.cadl.txt",
+   "http": 201,
+   "expected_V_mm3": 18255.794910010285,
+   "resp": null
+  },
+  "FIN-001-R": {
+   "id": "29963600-3fa2-5ea8-b62f-7ff6be7daad7",
+   "name": "FIN-001-R fin tube",
+   "src": "redesign/qp/A/mechanism/out/T154_data/native/FIN-001_fin_tube.cadl.txt",
+   "http": 201,
+   "expected_V_mm3": 18255.794910010285,
+   "resp": null
+  },
+  "WNG-003-C": {
+   "id": "efcff0a4-76bf-5529-915e-8c9dd8defafc",
+   "name": "WNG-003-C centre plug",
+   "src": "redesign/qp/A/mechanism/out/T158_data/native/WNG-003-C.cadl.txt",
+   "http": 201,
+   "expected_V_mm3": 1257.265,
+   "resp": null
+  },
+  "WNG-004-R": {
+   "id": "94236b06-5dac-5357-8187-3920420eb28b",
+   "name": "WNG-004-R plug",
+   "src": "redesign/qp/A/mechanism/out/T158_data/native/WNG-004-R.cadl.txt",
+   "http": 201,
+   "expected_V_mm3": 1257.265,
+   "resp": null
+  },
+  "WNG-004-L": {
+   "id": "4fb84901-d749-5af5-a1e8-de7d58615b0f",
+   "name": "WNG-004-L plug",
+   "src": "redesign/qp/A/mechanism/out/T158_data/native/WNG-004-L.cadl.txt",
+   "http": 201,
+   "expected_V_mm3": 1257.265,
+   "resp": null
+  },
+  "WNG-005-R": {
+   "id": "c83643dd-7425-54b1-a175-bf0fd0e11869",
+   "name": "WNG-005-R plug",
+   "src": "redesign/qp/A/mechanism/out/T158_data/native/WNG-005-R.cadl.txt",
+   "http": 201,
+   "expected_V_mm3": 1257.265,
+   "resp": null
+  },
+  "WNG-005-L": {
+   "id": "f1bff524-39ef-56c8-9187-5917cb853979",
+   "name": "WNG-005-L plug",
+   "src": "redesign/qp/A/mechanism/out/T158_data/native/WNG-005-L.cadl.txt",
+   "http": 201,
+   "expected_V_mm3": 1257.265,
+   "resp": null
+  },
+  "FIN-002-R": {
+   "id": "0fbf5366-0ad4-5b94-8916-d7619e2d9808",
+   "name": "FIN-002-R fin part",
+   "src": "redesign/qp/A/mechanism/out/T158_data/native/FIN-002-R.cadl.txt",
+   "http": 201,
+   "expected_V_mm3": 16248.317,
+   "resp": null
+  },
+  "FIN-002-L": {
+   "id": "c07c8e3b-f58e-5850-9b60-cd7a04060d04",
+   "name": "FIN-002-L fin part",
+   "src": "redesign/qp/A/mechanism/out/T158_data/native/FIN-002-L.cadl.txt",
+   "http": 201,
+   "expected_V_mm3": 16248.317,
+   "resp": null
+  },
+  "CGE-010-C": {
+   "id": "ec8fa821-b66b-542a-98a7-405532988b24",
+   "name": "CGE-010-C small plug",
+   "src": "redesign/qp/A/mechanism/out/T158_data/native/CGE-010-C.cadl.txt",
+   "http": 201,
+   "expected_V_mm3": 265.072,
+   "resp": null
+  },
+  "CGE-010-LL": {
+   "id": "62a404b8-250f-5b95-97e5-861ce30c7383",
+   "name": "CGE-010-LL small plug",
+   "src": "redesign/qp/A/mechanism/out/T158_data/native/CGE-010-LL.cadl.txt",
+   "http": 201,
+   "expected_V_mm3": 91.892,
+   "resp": null
+  },
+  "CGE-005-R": {
+   "id": "4dd0733f-4794-5ded-8ac1-f8aac4952e64",
+   "name": "CGE-005-R part",
+   "src": "redesign/qp/A/mechanism/out/T158_data/native/CGE-005-R.cadl.txt",
+   "http": 201,
+   "expected_V_mm3": 6376.378,
+   "resp": null
+  },
+  "CGE-005-L": {
+   "id": "73bf0a6b-6e05-5fc5-b5e3-632dcda2c732",
+   "name": "CGE-005-L part",
+   "src": "redesign/qp/A/mechanism/out/T158_data/native/CGE-005-L.cadl.txt",
+   "http": 201,
+   "expected_V_mm3": 6376.378,
+   "resp": null
+  },
+  "CGE-009-LL": {
+   "id": "c16ed8a8-d0ad-593c-b24d-70412aedc0c1",
+   "name": "CGE-009-LL doubler (taper, exit hole)",
+   "src": "redesign/qp/A/mechanism/out/T158_data/native/CGE-009-LL_with_hole.cadl.txt",
+   "http": 201,
+   "expected_V_mm3": 1049.7295208016496,
+   "resp": null
+  },
+  "CGE-009-UR": {
+   "id": "0dcabd9d-2a6a-5f26-863c-dec4148d3f4e",
+   "name": "CGE-009-UR doubler (taper, exit hole)",
+   "src": "redesign/qp/A/mechanism/out/T158_data/native/CGE-009-UR_with_hole.cadl.txt",
+   "http": 201,
+   "expected_V_mm3": 1049.732568495155,
+   "resp": null
+  },
+  "CGE-010-LR": {
+   "id": "3706b2ba-4c03-5ec4-a2a3-7573826e106d",
+   "name": "CGE-010-LR small plug",
+   "src": "redesign/qp/A/mechanism/out/T158_data/native/CGE-010-LR.cadl.txt",
+   "http": 201,
+   "expected_V_mm3": 88.35729338221293,
+   "resp": null
+  },
+  "CGE-010-UL": {
+   "id": "1fd36b9e-686a-59a3-bda2-d0632f7a3a54",
+   "name": "CGE-010-UL small plug",
+   "src": "redesign/qp/A/mechanism/out/T158_data/native/CGE-010-UL.cadl.txt",
+   "http": 201,
+   "expected_V_mm3": 88.35729338221293,
+   "resp": null
+  },
+  "CGE-010-UR": {
+   "id": "8bc33509-bcd7-53ad-9e27-2e7847c8d680",
+   "name": "CGE-010-UR small plug",
+   "src": "redesign/qp/A/mechanism/out/T158_data/native/CGE-010-UR.cadl.txt",
+   "http": 201,
+   "expected_V_mm3": 91.89158511750146,
+   "resp": null
+  },
+  "CGE-004": {
+   "id": "86f9d945-7335-55e9-a9de-f55981a779da",
+   "name": "CGE-004 tube part",
+   "src": "redesign/qp/A/mechanism/out/T158_data/native/CGE-004.cadl.txt",
+   "http": 201,
+   "expected_V_mm3": 5380.136593300298,
+   "resp": null
+  },
+  "GER-002-UR": {
+   "id": "ac5f7cdd-780e-5a94-bdfe-d36e651b36b6",
+   "name": "GER-002-UR gear part",
+   "src": "redesign/qp/A/mechanism/out/T158_data/native/GER-002-UR.cadl.txt",
+   "http": 201,
+   "expected_V_mm3": 5940.0,
+   "resp": null
+  },
+  "GER-002-UL": {
+   "id": "a4440487-2e0d-5117-82b6-2066589b11af",
+   "name": "GER-002-UL gear part",
+   "src": "redesign/qp/A/mechanism/out/T158_data/native/GER-002-UL.cadl.txt",
+   "http": 201,
+   "expected_V_mm3": 5940.0,
+   "resp": null
+  },
+  "GER-002-LR": {
+   "id": "4884dc19-a26e-5201-ae16-c53dcfb7a318",
+   "name": "GER-002-LR gear part",
+   "src": "redesign/qp/A/mechanism/out/T158_data/native/GER-002-LR.cadl.txt",
+   "http": 201,
+   "expected_V_mm3": 5940.0,
+   "resp": null
+  },
+  "GER-002-LL": {
+   "id": "d1b08278-fd06-5a5e-bb42-61ba85207c12",
+   "name": "GER-002-LL gear part",
+   "src": "redesign/qp/A/mechanism/out/T158_data/native/GER-002-LL.cadl.txt",
+   "http": 201,
+   "expected_V_mm3": 5940.0,
+   "resp": null
+  },
+  "WNG-009-R": {
+   "id": "05670b5f-4805-5efb-b6cf-0ebad559a4b4",
+   "name": "WNG-009-R part",
+   "src": "redesign/qp/A/mechanism/out/T158_data/native/WNG-009-R.cadl.txt",
+   "http": 201,
+   "expected_V_mm3": 1120.4152477817736,
+   "resp": null
+  },
+  "WNG-009-L": {
+   "id": "18b73bb8-c2d0-5f94-afae-db023229bf81",
+   "name": "WNG-009-L part",
+   "src": "redesign/qp/A/mechanism/out/T158_data/native/WNG-009-L.cadl.txt",
+   "http": 201,
+   "expected_V_mm3": 1120.4152477817736,
+   "resp": null
+  },
+  "WNG-010-R": {
+   "id": "871e5b0c-9394-510d-a539-67e23ae53b62",
+   "name": "WNG-010-R part",
+   "src": "redesign/qp/A/mechanism/out/T158_data/native/WNG-010-R.cadl.txt",
+   "http": 201,
+   "expected_V_mm3": 365.55572117170834,
+   "resp": null
+  },
+  "WNG-010-L": {
+   "id": "6494e33d-9ef6-5a23-bbd6-fbb89b0c78d1",
+   "name": "WNG-010-L part",
+   "src": "redesign/qp/A/mechanism/out/T158_data/native/WNG-010-L.cadl.txt",
+   "http": 201,
+   "expected_V_mm3": 365.55572117170834,
+   "resp": null
+  },
+  "WNG-015-R": {
+   "id": "2d0f344f-e514-5829-a2cd-3d30fbd2b926",
+   "name": "WNG-015-R tip rib",
+   "src": "redesign/qp/A/mechanism/out/T158_data/native/WNG-015-R.cadl.txt",
+   "http": 201,
+   "expected_V_mm3": 19143.225685800004,
+   "resp": null
+  },
+  "WNG-015-L": {
+   "id": "75a555ff-4625-59ea-b9f0-313d2fc27f52",
+   "name": "WNG-015-L tip rib",
+   "src": "redesign/qp/A/mechanism/out/T158_data/native/WNG-015-L.cadl.txt",
+   "http": 201,
+   "expected_V_mm3": 19143.225685800004,
+   "resp": null
+  },
+  "WNG-016": {
+   "id": "e855f9ef-a395-532f-b894-d09fc27fb653",
+   "name": "WNG-016 rib",
+   "src": "redesign/qp/A/mechanism/out/T158_data/native/WNG-016.cadl.txt",
+   "http": 201,
+   "expected_V_mm3": 21004.430149636348,
+   "resp": null
+  },
+  "FIN-006-R": {
+   "id": "b9d0dc17-fd68-5afd-aafb-1ba97e8a8351",
+   "name": "FIN-006-R fin fitting",
+   "src": "redesign/qp/A/mechanism/out/T161_data/native/FIN-006-R.cadl.txt",
+   "http": 201,
+   "expected_V_mm3": 2868.7885349312696,
+   "resp": null
+  },
+  "FIN-006-L": {
+   "id": "d20da6fc-948e-5cc8-9d9e-b6b8b251eb6c",
+   "name": "FIN-006-L fin fitting",
+   "src": "redesign/qp/A/mechanism/out/T161_data/native/FIN-006-L.cadl.txt",
+   "http": 201,
+   "expected_V_mm3": 2868.7885349312696,
+   "resp": null
+  },
+  "FIN-010-R": {
+   "id": "6a05aa0c-81f7-55bc-b525-52c97423f89e",
+   "name": "FIN-010-R fin fitting",
+   "src": "redesign/qp/A/mechanism/out/T161_data/native/FIN-010-R.cadl.txt",
+   "http": 201,
+   "expected_V_mm3": 2178.9377326771646,
+   "resp": null
+  },
+  "FIN-010-L": {
+   "id": "a3fbd211-375e-5804-ac81-416ef0c08488",
+   "name": "FIN-010-L fin fitting",
+   "src": "redesign/qp/A/mechanism/out/T161_data/native/FIN-010-L.cadl.txt",
+   "http": 201,
+   "expected_V_mm3": 2178.9377326771646,
+   "resp": null
+  },
+  "WNG-013-R": {
+   "id": "c8a8f91e-16f9-5768-ab70-a62fc8738a6e",
+   "name": "WNG-013-R centre bulkhead",
+   "src": "redesign/qp/A/mechanism/out/T161_data/native/WNG-013-R.cadl.txt",
+   "http": 201,
+   "expected_V_mm3": 1584.4295492278375,
+   "resp": null
+  },
+  "WNG-013-L": {
+   "id": "552bf641-2246-5a9d-8f77-4ac43602271b",
+   "name": "WNG-013-L centre bulkhead",
+   "src": "redesign/qp/A/mechanism/out/T161_data/native/WNG-013-L.cadl.txt",
+   "http": 201,
+   "expected_V_mm3": 1587.746383417679,
+   "resp": null
+  }
+ },
+ "usage_before": {
+  "usd": 49.060351,
+  "events": 1093,
+  "asOf": "2026-11-09T07:22:13.141Z"
+ },
+ "create_branch": {
+  "http": 201,
+  "resp": {
+   "branch": {
+    "name": "native-parts-2026-12-09",
+    "sourceBranch": "main",
+    "commit": "b3ef3735d0fbd02d2e95c71b1d30629f2e4b2e76"
+   },
+   "sanitized": false
+  }
+ },
+ "folder": {
+  "id": "92d3e469-f4d9-545b-b7be-bcf67ebac985",
+  "http": 201,
+  "resp": {
+   "addedCount": 1,
+   "objectIds": [
+    "92d3e469-f4d9-545b-b7be-bcf67ebac985"
+   ]
+  }
+ },
+ "readback_done": true,
+ "commit": {
+  "http": 201,
+  "resp": {
+   "created": true,
+   "commit": {
+    "hash": "f61f9eaf7ecf867c1fc1ae2e781dc4363ad5c163",
+    "message": "Native CAD Language parts, validated against the repo CAD (T-158, T-161)",
+    "author": "39cd031b-0eaf-4506-9ebd-e48dd05858ec",
+    "timestamp": "2026-12-09T07:49:18.761Z",
+    "branch": "native-parts-2026-12-09",
+    "stats": {
+     "additions": 40,
+     "modifications": 0,
+     "deletions": 0,
+     "total": 40,
+     "firstParentDiff": true,
+     "computedAt": "2026-12-09T07:49:18.755Z"
+    }
+   }
+  }
+ },
+ "usage_after": {
+  "usd": 49.060351,
+  "events": 1093,
+  "asOf": "2026-11-09T07:22:13.141Z",
+  "http": 200
+ }
+}

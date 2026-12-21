@@ -10,28 +10,28 @@ design, K09-L, follows below as the record (its README, STATUS and HANDOFF descr
 
 ## Concept A (current design, D-182)
 
-| | Value (2026-11-16) | Source |
+| | Value (2026-12-16) | Source |
 |---|---|---|
-| Wing, motors, pack | 0.90 m S5010 flying wing, two fins; 4 x T-Motor MN2212 KV780 with APC 9x4.5MR on 12 x 10 mm carbon arms from a printed hub; 4S 2000 mAh | [qp/README.md](qp/README.md) |
-| Take-off mass, predicted | 1,456 g flat rule / 1,452 g itemised `EST` (target 1,460 g, weigh-in gate 1,470 g); basic 1,261.2 g, CG 20.5 mm aft of LE | [qp/A/MASS-GATE.md](qp/A/MASS-GATE.md), D-200 |
-| Cost | $1,779.47 of $2,000; +$100.05 margin if unverified prices run 30 % over (G7 PASS) | [qp/A/BOM-A.csv](qp/A/BOM-A.csv), [bom_a.py](qp/A/bom_a.py) |
-| 3-D gates | collision 0 at neutral, ±20° and ±21°; assembly 45 steps, 104/104 parts; exposed wire 0.87 strand-m | [qp/A/cad/out/ASSEMBLY.md](qp/A/cad/out/ASSEMBLY.md), [review/QP-5/HARNESS-ENCLOSED.md](review/QP-5/HARNESS-ENCLOSED.md) |
-| Build | 45 steps, 37.7 h hands-on `EST` (cures and print time not counted), written guide for the team | [qp/A/BUILD-GUIDE-A.md](qp/A/BUILD-GUIDE-A.md) |
+| Wing, motors, pack | 0.95 m S5010 flying wing (D-278), two fins; 4 x SunnySky X2216 V3 880KV (D-227) with APC 9x4.5 MR / MRP props on 10 x 8 mm carbon arms through a machined 6061 hub (D-220); 4S 2,800 mAh | [qp/README.md](qp/README.md) |
+| Take-off mass, predicted | 1.979 kg `EST` (1.9788 kg, CL-A-MASS-PRED, D-286; mass is not a gate, D-273); CAD basic 1,714.24 g (no growth); flying CG 27.53 mm aft of LE (CL-A-CG-TRIM-AFT) | [qp/A/proofs/out/CHAIN.md](qp/A/proofs/out/CHAIN.md), [qp/A/params-A.json](qp/A/params-A.json) |
+| Cost | $1,982.94 of $2,000, margin $17.06; G7 (+30 % margin >= $100 AND total <= $1,800): FAIL (total 1,982.94, +30 % margin -56.91) (`bom_a.py`) | [qp/A/BOM-A.csv](qp/A/BOM-A.csv), [bom_a.py](qp/A/bom_a.py) |
+| 3-D gates | assembly 77 steps, 137 of 137 parts placed, 0 blocked; exposed wire 0.608 strand-m (collision figures: not re-read here, see the reports) | [qp/A/cad/out/ASSEMBLY.md](qp/A/cad/out/ASSEMBLY.md), [review/QP-5/HARNESS-ENCLOSED.md](review/QP-5/HARNESS-ENCLOSED.md) |
+| Build | 57.2 h hands-on `EST` (cures and print time not counted), written guide for the team (BUILD-GUIDE-A.md, last section) | [qp/A/BUILD-GUIDE-A.md](qp/A/BUILD-GUIDE-A.md) |
 
 ![Concept A in cruise attitude](showcase/concept-a/renders/hero-iso.webp)
-*Concept A in cruise attitude: a 0.90 m flying wing with two fins and a four-arm motor cage carrying four APC 9x4.5MR
+*Concept A in cruise attitude: a 0.95 m flying wing with two fins and a four-arm motor cage carrying four APC 9x4.5MR
 props. Rendered in Blender from the CAD model in [`qp/A/cad`](qp/A/cad) (real part geometry, no stand-ins).*
 
 **How it flies** ([MP4](showcase/concept-a/animation/a-how-it-flies.mp4), 20 s; the real blades spin and are drawn with a blur fan):
-vertical take-off on the fin tips, 90 degree pitch-over to cruise at 17 m/s, back-transition, landing. Phase timing is illustrative.
+vertical take-off on the fin tips, 90 degree pitch-over to cruise at 17 m/s (film as rendered; the adopted cruise is 18 m/s, D-255), back-transition, landing. Phase timing is illustrative.
 
 **How it is built** ([whole build, MP4](showcase/concept-a/animation/a-build.mp4), about 10 min): the 45 steps of
-[`a_assembly_plan.py`](qp/A/cad/a_assembly_plan.py) in 10 stages, each with a step card (instruction, tools, the check
+[`a_assembly_plan.py`](qp/A/cad/a_assembly_plan.py) in 10 stages (45 steps as rendered; the plan now has 77), each with a step card (instruction, tools, the check
 to make), callouts and a banner where a part is made rather than bought. It follows the written
 [BUILD-GUIDE-A.md](qp/A/BUILD-GUIDE-A.md) step for step. Each part moves along the direction and travel of the
-swept-path check ([`ASSEMBLY.md`](qp/A/cad/out/ASSEMBLY.md): 45 steps, 104 of 104 parts, 0 blocked). Approach
+swept-path check ([`ASSEMBLY.md`](qp/A/cad/out/ASSEMBLY.md): 45 steps, 104 of 104 parts, 0 blocked, as of the film render; now 77 steps, 137 of 137 parts, 0 blocked). Approach
 distances under 70 mm are drawn from 70 mm along the same direction (that extra length is not part of the check).
-One clip per stage:
+One clip per stage. Chapter titles are the film's own; current names are in `site/reel/reel.js:92`.
 
 1. [Wing core and spar](showcase/concept-a/animation/stage-01.mp4) ([still](showcase/concept-a/animation/stage-01.webp))
 2. [Cage unit: motor leads threaded, motors, props](showcase/concept-a/animation/stage-02.mp4) ([still](showcase/concept-a/animation/stage-02.webp))
@@ -49,12 +49,12 @@ One clip per stage:
 | ![hover-pose](showcase/concept-a/renders/hover-pose.webp) <br> Standing nose-up on its four fin-tip feet (take-off and landing pose). | ![exploded](showcase/concept-a/renders/exploded.webp) <br> Exploded view, labelled by subsystem. |
 | ![cutaway-xray](showcase/concept-a/renders/cutaway-xray.webp) <br> X-ray: cage, pack tray, pack, flight controller, ESC and the harness. | ![front](showcase/concept-a/renders/front.webp) <br> Front view (orthographic). |
 | ![side](showcase/concept-a/renders/side.webp) <br> Left side view (orthographic). | ![top](showcase/concept-a/renders/top.webp) <br> Top view (orthographic), nose up. |
-| ![detail-wing](showcase/concept-a/renders/detail-wing.webp) <br> Wing: XPS core (ghosted), carbon spar, plugs, elevons, balance strips, hinge dampers. | ![detail-hub](showcase/concept-a/renders/detail-hub.webp) <br> Hub and cage: printed hub, CF arms, bridge tube, V struts, pack tray. |
-| ![detail-propulsion](showcase/concept-a/renders/detail-propulsion.webp) <br> Propulsion station: MN2212 on a canted cup, APC 9x4.5MR prop, adapter, spinner nut. | ![detail-linkage](showcase/concept-a/renders/detail-linkage.webp) <br> Elevon linkage: servo, arm, pushrod, horn, balance strip, hinge damper. |
-| ![detail-avionics](showcase/concept-a/renders/detail-avionics.webp) <br> Avionics plate, 4-in-1 ESC and pack in the tray. | ![detail-fin](showcase/concept-a/renders/detail-fin.webp) <br> Fin: carbon tube, rib tube on a spar saddle, root block, fairing, shoes and pads. |
+| ![detail-wing](showcase/concept-a/renders/detail-wing.webp) <br> Wing: XPS core (ghosted), carbon spar, plugs, elevons, balance strips, hinge dampers. | ![detail-hub](showcase/concept-a/renders/detail-hub.webp) <br> Hub and cage: machined 6061 hub, CF arms, bridge tube, V struts, pack tray. |
+| ![detail-propulsion](showcase/concept-a/renders/detail-propulsion.webp) <br> Propulsion station: SunnySky X2216 on a canted cup, APC 9x4.5MRP prop, adapter, M5 nyloc nut. | ![detail-linkage](showcase/concept-a/renders/detail-linkage.webp) <br> Elevon linkage: servo, arm, pushrod, horn, balance strip, hinge damper. |
+| ![detail-avionics](showcase/concept-a/renders/detail-avionics.webp) <br> Avionics plate, 4-in-1 ESC and pack in the tray. | ![detail-fin](showcase/concept-a/renders/detail-fin.webp) <br> Fin: carbon tube, rib tube to the CF fin node on the spar, machined root fitting, fairing, shoes and pads. |
 | ![detail-foot](showcase/concept-a/renders/detail-foot.webp) <br> Landing foot: printed shoe and EVA/PE pad. | ![detail-harness](showcase/concept-a/renders/detail-harness.webp) <br> Harness: phase leads inside the arm tubes (arms ghosted), then through hub conduits and raceways under the pack tray to the ESC; servo leads in foam grooves; bay cover ghosted; XT60. |
 
-No transport-box render yet: `qp/A` defines the packed envelope (0.90 x 0.50 x 0.39 m) but has no box CAD. General arrangement:
+No transport-box render yet: `qp/A` defines the packed envelope (0.95 x 0.50 x 0.394 m, D-278) but has no box CAD. General arrangement:
 [showcase/concept-a/drawing/a-sheet.svg](showcase/concept-a/drawing/a-sheet.svg). Regenerate (details in the script docstrings): `showcase/tools/render_showcase.py --root qp/A/cad/model --spec blender/specs/showcase-a.json`, `showcase/animation/render_animation.py --concept a`, `showcase/concept-a/render_build_a.py`,
 then `showcase/concept-a/publish_assets.py`.
 
