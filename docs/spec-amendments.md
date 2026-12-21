@@ -4074,3 +4074,11 @@ Verbatim (Dillon, first asking, then answering "Do you want the relabel with tha
 
 Reading: on slide 10 of both reel copies the heading "Thinnest margins" becomes "Margins we are watching" and the control gain margin row (+6.5 %) is replaced by propeller speed (CL-A-PROP-RPM, +1.2 %), so the rows are stall, propeller speed and cold-servo torque, all under 5 %. Hangar copy changed locally on the pull request 24 branch; pushed only on his go.
 
+## AM-411 — 2026-12-21 — Push both
+
+Verbatim (Dillon, answering "Do you want me to push both (the hangar branch into pull request 24, and redesign/v1), or hold them?"):
+
+> Push both
+
+Reading: the go for one push of the hangar branch std/dillon-sims-dark-plots (pull request 24; description updated for the slide 10 change) and one push of `redesign/v1`. No merge, no new pull request, hangar main not written.
+
