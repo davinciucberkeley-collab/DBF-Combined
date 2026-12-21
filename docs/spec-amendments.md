@@ -3929,3 +3929,13 @@ Verbatim (Dillon), after being told the hangar work is merged, 52 DBF-Combined c
 > push dbf combined and merge
 
 Reading: authorization to push branch redesign/v1 of DBF-Combined to origin and to merge its open pull request (13) into main. This push and this merge only. The private files (knowledge/meeting-2026-12-02-missed-tasks.md, T187 / T192 / T195 / T200 data and reports) and docs/session-log.md stay out, as before.
+
+## AM-394 — 2026-12-20 — Start with the records and the independent review
+
+Verbatim (Dillon), asked what is next and offered a list (1 bring the records up to date, 2 independent review of the ready-for-review work):
+
+> What is next for you to do?
+
+> Yes, start with 1 and 2
+
+Reading: (1) write a current checkpoint in docs/session-state.md and correct ledger statuses that are out of date; (2) have fresh reviewers check the READY FOR REVIEW work, the recent hangar work first. Reviewers report; they do not fix. Nothing is pushed or merged under this instruction.
