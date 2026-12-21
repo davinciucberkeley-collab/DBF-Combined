@@ -3989,3 +3989,13 @@ Verbatim (Dillon):
 > Yes, push it
 
 Reading: push the local commits on redesign/v1 (a80570e3, 048d40af and this record) to origin. This push only; no merge into main.
+
+## AM-401 — 2026-12-21 — Queue update; cruise-time margin options
+
+Verbatim (Dillon), two messages:
+
+> Update the queue
+
+> Lay out the cruise-time margin options
+
+Reading: bring .claude/work-queue.json to the current state (done list last 3 days); then set out the options for the cruise-time margin with their effect and cost, for Dillon to choose. No design change is asked.
