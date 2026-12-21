@@ -4048,3 +4048,11 @@ Verbatim (Dillon, answering "Do you want me to push the hangar branch std/dillon
 
 Reading: the go for one hangar push. The reel commit goes onto the branch of the open hangar pull request 24 (std/dillon-sims-dark-plots) instead of a new pull request; update that pull request's title and description to cover both changes. Hangar main is not written; Tristan merges. This is not a go to push DBF-Combined.
 
+## AM-408 — 2026-12-21 — Push redesign/v1
+
+Verbatim (Dillon, answering "Do you want me to push redesign/v1 to GitHub as well, or hold it?"):
+
+> Yes, push that as well
+
+Reading: the go for one push of `redesign/v1` to origin. No merge into main, no new pull request.
+
