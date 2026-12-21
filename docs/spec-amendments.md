@@ -4064,3 +4064,13 @@ Verbatim (Dillon):
 
 Reading: fresh reviewers (Agent Standard: a new reviewer per batch) check the tasks of 2026-12-21 that only the conductor has checked (T-112 note, T-138, T-139, T-267 to T-275) against their acceptance text and evidence. The conductor checks each finding before recording a verdict; a row goes to VERIFIED COMPLETE only with a clean review. Reviewers change nothing, run no simulation and push nothing.
 
+## AM-410 — 2026-12-21 — Reel slide 10: relabel with the swap
+
+Verbatim (Dillon, first asking, then answering "Do you want the relabel with that swap, or the relabel alone?"):
+
+> Would relabeling it make it not true?
+
+> Relabel it with the swap
+
+Reading: on slide 10 of both reel copies the heading "Thinnest margins" becomes "Margins we are watching" and the control gain margin row (+6.5 %) is replaced by propeller speed (CL-A-PROP-RPM, +1.2 %), so the rows are stall, propeller speed and cold-servo torque, all under 5 %. Hangar copy changed locally on the pull request 24 branch; pushed only on his go.
+
