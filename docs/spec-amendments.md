@@ -4040,3 +4040,11 @@ Verbatim (Dillon):
 
 Reading: bring the hangar's reel (`../dbf-hangar/viewer/reel/`) to the current figures and pictures already in this repository's copy (slide 10 gain margin +6.5 %, cruise row no longer among the thinnest margins after D-288, BOM $1,983.71 / margin $16.29 / Order 1 $926.51, the re-rendered hero and X-ray pictures). On a new branch from the hangar's origin/main, viewer/ only, both trailers; no push and no pull request without his go.
 
+## AM-407 — 2026-12-21 — Push the hangar reel fix into the open pull request
+
+Verbatim (Dillon, answering "Do you want me to push the hangar branch std/dillon-reel-numbers and open a pull request for Tristan, or hold it for now?"):
+
+> Push it and add it to our current PR
+
+Reading: the go for one hangar push. The reel commit goes onto the branch of the open hangar pull request 24 (std/dillon-sims-dark-plots) instead of a new pull request; update that pull request's title and description to cover both changes. Hangar main is not written; Tristan merges. This is not a go to push DBF-Combined.
+
