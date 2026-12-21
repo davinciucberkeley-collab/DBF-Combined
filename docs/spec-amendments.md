@@ -3947,3 +3947,11 @@ Verbatim (Dillon):
 > Yes, push it
 
 Reading: push hangar branch std/dillon-sims-dark-plots (three dark simulation plot pictures, commit d0382ff) to origin and open a pull request against main for Tristan. This push and this pull request only; Tristan merges.
+
+## AM-396 — 2026-12-20 — Close the clean rows among the 54 already reviewed
+
+Verbatim (Dillon):
+
+> Go through the other 54 and close the clean ones
+
+Reading: for each READY FOR REVIEW row that already has an independent review on file, read the review; promote to VERIFIED COMPLETE only where the review passes it and its findings are closed; leave the rest with a note saying what is open.
