@@ -13,6 +13,7 @@ the ledger and the spec are.
 10. Note any lost/changed instruction under "Reconciliation" below. 11. Resume "Next action".
 
 ## CHECKPOINT — 2026-12-20 (hangar redesign merged, DBF-Combined merged; supersedes the checkpoints below)
+- 2026-12-21 (D-288, AM-404, T-273): hover budget 161.7 -> 141.7 s (hold at 50 m 35 -> 15 s, EST); CL-A-CRUISE-AVAIL 231.6 vs 201.6 s (+14.9 %), 0 of 114 fail; sensitivity `docs/audits/2026-12-21-sensitivity.md`; report `redesign/qp/A/mechanism/out/T273_report.md`.
 - Amendments run to AM-394. Ledger: 126 requirements, 264 tasks, audit 0 errors.
 - DBF-Combined: `redesign/v1` pushed and pull request 13 merged into `main` on Dillon's go (AM-393): branch at 2bd798b7, merge commit 41fc33ec, the run on main after the merge passed. `redesign/v1` is long-lived: keep working on it. Later records commits are local until Dillon says push.
 - Hangar (`../dbf-hangar`, Tristan's): pull request 23 (branch std/dillon-ui, head 6bdc50a) merged by Tristan 2026-12-19 (merge commit 05a27e1). It carried the design E home page (dark, magenta accent, capsule menu), matching sub-pages, exploded-view slider, idle return of the home model, the copied Explorer sections (simulations, proof chain, decision story) under viewer/xp, the team reel, dark by default, and the fixes of 2026-12-17 / 18 (T-252 to T-264). Tristan has added commits on main since (stress bar now opens the viewer's Stress mode and cae.html is gone; home lede reworded; Concept A extras tagged): fetch and read origin/main before any further hangar work.

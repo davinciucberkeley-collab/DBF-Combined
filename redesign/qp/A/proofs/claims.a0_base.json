@@ -587,7 +587,7 @@
    "id": "A-D2",
    "type": "requirement",
    "title": "Mission: hover phases at the flight settings, cruise 2 laps + go-around at 18 m/s",
-   "text": "D-273 (AM-105): hover phases from A.param (161.7 s incl. 40 s go-around, QLAND descent), cruise settle + 2 laps + 1 go-around + run-in at 18 m/s (<= 3.5 min), 20 % reserve; cruise to BATT_LOW lasts longer than the mission needs",
+   "text": "D-288 (AM-404): hover budget 141.7 s (15 s hold at 50 m, was 35 s: flight-procedure limit, EST; was 161.7 s, D-273); D-273 (AM-105): hover phases from A.param (incl. 40 s go-around, QLAND descent), cruise settle + 2 laps + 1 go-around + run-in at 18 m/s (<= 3.5 min), 20 % reserve; cruise to BATT_LOW lasts longer than the mission needs",
    "ref": "qp/A/REQUIREMENTS-A.md#a-d2"
   },
   {

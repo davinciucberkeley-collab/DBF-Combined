@@ -40,6 +40,8 @@ Bank 30 deg: R = V^2 / (g tan 30) = 289 / (9.807 x 0.5774) = **51.0 m**. **Leg 1
 
 > **D-273 (AM-105, 2026-12-02): the hover budget is now 161.7 s**, re-derived from the A.param descent settings (landing in QLAND: 50-6 m at `Q_WP_SPD_DN` 1.2 m/s = 36.7 s, 6-0 m at `Q_LAND_FINAL_SPD` 0.3 m/s = 20 s, plus 5 s landing detection, ardupilot.org qland-mode.html read 2026-12-02); climb, hold and go-around unchanged. The 3.0 min was a derived budget, not a requirement (AM-105). The table below is the record.
 
+> **D-288 (AM-404, 2026-12-21): the hover budget is now 141.7 s** (was 161.7 s). Only the hold at 50 m before the forward transition changes, 35 s -> 15 s: the 35 s was an A2 estimate with no derivation; 15 s is a flight-procedure limit (flight card: start the transition within 15 s of reaching 50 m), EST until flown. Phases: climb 0-50 m 25 s + hold 15 s + descent 50-6 m 36.7 s + final 6 m 20 s + landing detection 5 s + go-around 40 s = 141.7 s. A derived budget, not a requirement (AM-105); the aircraft does not change, 20 s of hover energy moves into cruise margin. Status UNVERIFIED / EST. The D-273 note above and the table below are the record.
+
 | Segment | Basis | s |
 |---|---|---|
 | Climb 0-50 m at 2 m/s | A2 | 25 |
@@ -53,7 +55,7 @@ The go-around is inside the energy budget of s4, not the reserve. Wind (D-184, W
 
 ## 4. Reserve and energy (record at the Tattu 2300 mAh 4S, 34.0 Wh nameplate, V; superseded by the 2,800 mAh pack, T-083, see the status note at the top; D-183b: the pack stays, the CNHL 3000 is dropped)
 
-**[T-123c, 2026-12-04 (audit m4): the table below is the Tattu 2300 record (34.0 Wh, usable 24.5 Wh). Current basis: 2.8 Ah x 14.8 V = 41.4 Wh, usable 29.84 Wh (x 0.90 x 0.80); hover 304.1 W at 1.934 kg over 161.7 s; cruise available 214.9 s against 201.6 s needed (CL-A-CRUISE-AVAIL, `params-A.json`, run_all 2026-12-04). D-278 / D-280 (2026-12-06, 0.95 m wing, drawn S 0.2262 m2, predicted 1.979 kg after D-286, 1.9625 kg before): cruise available 203.4 s against 201.6 s needed; 1.3 Vs 17.95 m/s against 18 (S 0.22 m^2 in the stall line above is the older basis).]**
+**[D-288 (2026-12-21) current basis: hover 141.7 s (was 161.7 s), cruise available 231.6 s against 201.6 s needed (CL-A-CRUISE-AVAIL, +14.9 %, run_all 2026-12-21, EST; was 203.4 s before D-288). The 161.7 s and 203.4 s below are the D-273 / D-286 record.]** **[T-123c, 2026-12-04 (audit m4): the table below is the Tattu 2300 record (34.0 Wh, usable 24.5 Wh). Current basis: 2.8 Ah x 14.8 V = 41.4 Wh, usable 29.84 Wh (x 0.90 x 0.80); hover 304.1 W at 1.934 kg over 161.7 s; cruise available 214.9 s against 201.6 s needed (CL-A-CRUISE-AVAIL, `params-A.json`, run_all 2026-12-04). D-278 / D-280 (2026-12-06, 0.95 m wing, drawn S 0.2262 m2, predicted 1.979 kg after D-286, 1.9625 kg before): cruise available 203.4 s against 201.6 s needed; 1.3 Vs 17.95 m/s against 18 (S 0.22 m^2 in the stall line above is the older basis).]**
 
 Reserve 20 % of nameplate and worn-pack floor 0.90 (A2). Usable = 34.0 x 0.90 x 0.80 = **24.5 Wh**. Hover power from `prop_a.py` (APC 9x4.5MR PER3 static data x0.93 derate, cant 16 deg, 3 % download, ESC 0.98, x1.10 control margin); transitions and climb scaled from SIZING-A (1.56 and 0.29 Wh at 1.37 kg, as m^1.5 and m `EST`); cruise 161 W x (m/1.37)^0.58 `EST`. Reproduce: `python -I mission_gate_a.py`.
 

@@ -2,7 +2,7 @@
 window.VIEWER_DATA = {
  "schema": "dbf-viewer/1",
  "dataset": "concept-a",
- "generated": "2026-12-21 07:37 UTC",
+ "generated": "2026-12-21 20:09 UTC",
  "sources": {
   "glb": "redesign/.refresh_work/glb",
   "interfaces": "redesign/.refresh_work/merge/interfaces.json",
@@ -6795,7 +6795,7 @@ window.VIEWER_DATA = {
   {
    "id": "CL-A-CRUISE-AVAIL",
    "title": "Cruise time to BATT_LOW at the predicted mass",
-   "value": 203.36034493712373,
+   "value": 231.62053275223542,
    "unit": "s",
    "limit": {
     "op": ">=",
@@ -6803,8 +6803,8 @@ window.VIEWER_DATA = {
     "resolved": 201.57756293265368
    },
    "status": "UNVERIFIED",
-   "how": "D-273 (AM-102 / AM-105): hover budget re-derived from the A.param QLAND descent (161.7 s, was 180 s). Then TP-1 bench derate (the model uses 0.93 EST), then a logged full-mission flight (FC current sensor, D-262): cruise to BATT_LOW >= 201.6 s on the 300 m reference lap (the flown 150 m course needs about 143 s); BATT_LOW at 790 mAh left of 2800; MISSION.md s4 (energy table there is the Tattu 2300 record; current basis 41.4 Wh, usable 29.84 Wh, 2026-12-04 note); power constants are EST (eta_p 0.26 x 0.76).",
-   "margin": 0.008844149014072916,
+   "how": "D-288 (AM-404, 2026-12-21): hover budget 141.7 s (hold at 50 m before the forward transition 35 s -> 15 s, a flight-procedure limit, EST until flown; a derived budget, not a requirement, AM-105; was 161.7 s with a 35 s hold, D-273). D-273 (AM-102 / AM-105): hover budget re-derived from the A.param QLAND descent (161.7 s, was 180 s). Then TP-1 bench derate (the model uses 0.93 EST), then a logged full-mission flight (FC current sensor, D-262): cruise to BATT_LOW >= 201.6 s on the 300 m reference lap (the flown 150 m course needs about 143 s); BATT_LOW at 790 mAh left of 2800; MISSION.md s4 (energy table there is the Tattu 2300 record; current basis 41.4 Wh, usable 29.84 Wh, 2026-12-04 note); power constants are EST (eta_p 0.26 x 0.76).",
+   "margin": 0.14903925507631516,
    "parts": [
     "PWR-001",
     "PRP-003"

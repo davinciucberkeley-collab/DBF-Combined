@@ -699,10 +699,10 @@
    "note": "20 % reserve"
   },
   "hover_s": {
-   "value": 161.7,
+   "value": 141.7,
    "unit": "s",
    "source": "SRC-A-MGATE",
-   "note": "D-273 (AM-105): hover phases at the A.param settings, landing in QLAND after the back-transition (qland-mode.html, read 2026-12-02: descends at Q_WP_SPD_DN to Q_LAND_FINAL_ALT, then Q_LAND_FINAL_SPD; landed after motors at minimum 5 s): climb 0-50 m 25 s (A2) + hold 35 s (A2 EST) + descent 50-6 m at Q_WP_SPD_DN 1.2 m/s 36.7 s + final 6 m at Q_LAND_FINAL_SPD 0.3 m/s 20 s + landing detection 5 s + go-around 40 s; was 180 s with a 1 m/s descent and a 30 s landing hover not matching A.param",
+   "note": "D-288 (AM-404, 2026-12-21): hover budget 141.7 s = climb 0-50 m 25 s (A2) + hold 15 s (flight-procedure limit: start the transition within 15 s of reaching 50 m; EST until flown; the earlier 35 s hold was an A2 estimate with no derivation) + descent 50-6 m at Q_WP_SPD_DN 1.2 m/s 36.7 s + final 6 m at Q_LAND_FINAL_SPD 0.3 m/s 20 s + landing detection 5 s + go-around 40 s; a derived budget, not a requirement (AM-105); the aircraft does not change, 20 s of hover energy moves into cruise margin; was 161.7 s with a 35 s hold (D-273). D-273 (AM-105): hover phases at the A.param settings, landing in QLAND after the back-transition (qland-mode.html, read 2026-12-02: descends at Q_WP_SPD_DN to Q_LAND_FINAL_ALT, then Q_LAND_FINAL_SPD; landed after motors at minimum 5 s): climb 0-50 m 25 s (A2) + hold 35 s (A2 EST, now 15 s) + descent 50-6 m at Q_WP_SPD_DN 1.2 m/s 36.7 s + final 6 m at Q_LAND_FINAL_SPD 0.3 m/s 20 s + landing detection 5 s + go-around 40 s; was 180 s with a 1 m/s descent and a 30 s landing hover not matching A.param",
    "status": "UNVERIFIED"
   },
   "trans_wh_ref": {

@@ -1329,7 +1329,7 @@
     "m": "kg"
    },
    "outputs": {
-    "cruise_s": 203.36034493712373,
+    "cruise_s": 231.62053275223542,
     "usable_wh": 29.8368,
     "hover_w": 314.62493910441765,
     "cruise_w": 222.66302061600362
@@ -1401,7 +1401,7 @@
     "pack_v": 14.8,
     "floor_frac": 0.9,
     "reserve_frac": 0.8,
-    "hover_s": 161.7,
+    "hover_s": 141.7,
     "trans_wh_ref": 1.56,
     "climb_wh_ref": 0.29,
     "cruise_w_ref": 179.9,
@@ -1480,8 +1480,8 @@
     "PWR-001",
     "PRP-003"
    ],
-   "how": "D-273 (AM-102 / AM-105): hover budget re-derived from the A.param QLAND descent (161.7 s, was 180 s). Then TP-1 bench derate (the model uses 0.93 EST), then a logged full-mission flight (FC current sensor, D-262): cruise to BATT_LOW >= 201.6 s on the 300 m reference lap (the flown 150 m course needs about 143 s); BATT_LOW at 790 mAh left of 2800; MISSION.md s4 (energy table there is the Tattu 2300 record; current basis 41.4 Wh, usable 29.84 Wh, 2026-12-04 note); power constants are EST (eta_p 0.26 x 0.76).",
-   "value": 203.36034493712373
+   "how": "D-288 (AM-404, 2026-12-21): hover budget 141.7 s (hold at 50 m before the forward transition 35 s -> 15 s, a flight-procedure limit, EST until flown; a derived budget, not a requirement, AM-105; was 161.7 s with a 35 s hold, D-273). D-273 (AM-102 / AM-105): hover budget re-derived from the A.param QLAND descent (161.7 s, was 180 s). Then TP-1 bench derate (the model uses 0.93 EST), then a logged full-mission flight (FC current sensor, D-262): cruise to BATT_LOW >= 201.6 s on the 300 m reference lap (the flown 150 m course needs about 143 s); BATT_LOW at 790 mAh left of 2800; MISSION.md s4 (energy table there is the Tattu 2300 record; current basis 41.4 Wh, usable 29.84 Wh, 2026-12-04 note); power constants are EST (eta_p 0.26 x 0.76).",
+   "value": 231.62053275223542
   },
   {
    "id": "CL-A-FENCE",

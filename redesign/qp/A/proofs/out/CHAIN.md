@@ -6,7 +6,7 @@ Parameter files: `redesign/qp/A/params-A.json`
 
 | Requirement | Status | Claims | Smallest margin |
 |---|---|---|---|
-| [A-D2](#a-d2) Mission: hover phases at the flight settings, cruise 2 laps + go-around at 18 m/s | **UNVERIFIED** | 2 | +1% |
+| [A-D2](#a-d2) Mission: hover phases at the flight settings, cruise 2 laps + go-around at 18 m/s | **UNVERIFIED** | 2 | +4% |
 | [A-D3](#a-d3) Carryable mass (about 20 kg); structure <= 494 g | **UNVERIFIED** | 2 | +2% |
 | [A-D8](#a-d8) First tethered hover by 2027-02-18 | **UNVERIFIED** | 2 | — |
 | [A-P1](#a-p1) Flyable mass: predicted mass within the transition-window mass, T/W at that mass | **UNVERIFIED** | 3 | +9% |
@@ -32,7 +32,7 @@ Parameter files: `redesign/qp/A/params-A.json`
 
 ## A-D2
 
-**Mission: hover phases at the flight settings, cruise 2 laps + go-around at 18 m/s** — D-273 (AM-105): hover phases from A.param (161.7 s incl. 40 s go-around, QLAND descent), cruise settle + 2 laps + 1 go-around + run-in at 18 m/s (<= 3.5 min), 20 % reserve; cruise to BATT_LOW lasts longer than the mission needs — **UNVERIFIED**  
+**Mission: hover phases at the flight settings, cruise 2 laps + go-around at 18 m/s** — D-288 (AM-404): hover budget 141.7 s (15 s hold at 50 m, was 35 s: flight-procedure limit, EST; was 161.7 s, D-273); D-273 (AM-105): hover phases from A.param (incl. 40 s go-around, QLAND descent), cruise settle + 2 laps + 1 go-around + run-in at 18 m/s (<= 3.5 min), 20 % reserve; cruise to BATT_LOW lasts longer than the mission needs — **UNVERIFIED**  
 Defined in: qp/A/REQUIREMENTS-A.md#a-d2
 
 - claim **CL-A-CRUISE-NEED** Cruise time the mission needs (300 m reference lap) = **201.6 s** (limit <= 210 s, margin +4%) — **UNVERIFIED**
@@ -56,7 +56,7 @@ Defined in: qp/A/REQUIREMENTS-A.md#a-d2
       - `SRC-A-MISSION` (see above)
     - `runin` ← param `P:mission.runin_laps` = 0.5 — **CHECKED**
       - `SRC-A-MISSION` (see above)
-- claim **CL-A-CRUISE-AVAIL** Cruise time to BATT_LOW at the predicted mass = **203.4 s** (limit >= 201.6 s, margin +1%) — **UNVERIFIED**
+- claim **CL-A-CRUISE-AVAIL** Cruise time to BATT_LOW at the predicted mass = **231.6 s** (limit >= 201.6 s, margin +15%) — **UNVERIFIED**
   - ⚠ uses P:prop.apc_table, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: prop_a.py T: APC 9x4.5MR static rows (apcprop.com PER3_9x45MR.dat, read 2026-11-14 per prop_a.py), rho 1.225, V = 0; AM-071 (audit M-3): the 13,000 / 14,000 rows are the 12,000 row extended at constant CT / CP (EST), so the one-motor case no longer clamps at the table edge)
   - ⚠ uses P:prop.rm_ohm, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: AM-071 (audit M-4): effective motor resistance = winding 89 mohm (SunnySky X2216 V3 880KV page, read 2026-11-21) + two phase-lead extensions in series, 2 x 0.419 m mean (EXPOSED-WIRING.md E-HRN-02..05 0.502-0.537 m minus the 0.10 m stock lead) x 20.4 mohm/m (M22759/32-18, 6.23 ohm / 1000 ft, AM-071 vendor scout) = 17.1 mohm; was 0.089 (leads not modelled))
   - ⚠ uses P:prop.i0_a, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: prop_a.py I0 (T-083): SunnySky page 0.5 A at 10 V (read 2026-11-21); used at all voltages (EST); bench step M1 measures it)
@@ -64,14 +64,14 @@ Defined in: qp/A/REQUIREMENTS-A.md#a-d2
   - ⚠ uses P:prop.esc_eff, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: prop_a.py hover: input power = V I / 0.98)
   - ⚠ uses P:prop.ctrl_margin, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: prop_a.py hover: x 1.10 control margin (MISSION s4))
   - ⚠ uses CL-A-MASS-PRED, which is UNVERIFIED
-  - ⚠ uses P:mission.hover_s, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: D-273 (AM-105): hover phases at the A.param settings, landing in QLAND after the back-transition (qland-mode.html, read 2026-12-02: descends at Q_WP_SPD_DN to Q_LAND_FINAL_ALT, then Q_LAND_FINAL_SPD; landed after motors at minimum 5 s): climb 0-50 m 25 s (A2) + hold 35 s (A2 EST) + descent 50-6 m at Q_WP_SPD_DN 1.2 m/s 36.7 s + final 6 m at Q_LAND_FINAL_SPD 0.3 m/s 20 s + landing detection 5 s + go-around 40 s; was 180 s with a 1 m/s descent and a 30 s landing hover not matching A.param)
+  - ⚠ uses P:mission.hover_s, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: D-288 (AM-404, 2026-12-21): hover budget 141.7 s = climb 0-50 m 25 s (A2) + hold 15 s (flight-procedure limit: start the transition within 15 s of reaching 50 m; EST until flown; the earlier 35 s hold was an A2 estimate with no derivation) + descent 50-6 m at Q_WP_SPD_DN 1.2 m/s 36.7 s + final 6 m at Q_LAND_FINAL_SPD 0.3 m/s 20 s + landing detection 5 s + go-around 40 s; a derived budget, not a requirement (AM-105); the aircraft does not change, 20 s of hover energy moves into cruise margin; was 161.7 s with a 35 s hold (D-273). D-273 (AM-105): hover phases at the A.param settings, landing in QLAND after the back-transition (qland-mode.html, read 2026-12-02: descends at Q_WP_SPD_DN to Q_LAND_FINAL_ALT, then Q_LAND_FINAL_SPD; landed after motors at minimum 5 s): climb 0-50 m 25 s (A2) + hold 35 s (A2 EST, now 15 s) + descent 50-6 m at Q_WP_SPD_DN 1.2 m/s 36.7 s + final 6 m at Q_LAND_FINAL_SPD 0.3 m/s 20 s + landing detection 5 s + go-around 40 s; was 180 s with a 1 m/s descent and a 30 s landing hover not matching A.param)
   - ⚠ uses P:mission.trans_wh_ref, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: mission_gate_a.py Etr at 1.37 kg)
   - ⚠ uses P:mission.climb_wh_ref, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: Ecl at 1.37 kg)
   - ⚠ uses P:mission.cruise_w_ref, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: D-278 (T-143c) re-derived with the repo polar (mission_gate_a.py aero(), D-255 method): P = q S (CD0 + CL^2 / (pi AR e)) V / (0.26 x 0.76), CD0 0.0356 held constant with S (repo convention; EST), e 0.8, rho 1.20, mass 1.37 kg, 18 m/s; AR 3.990 (B 0.95 m, S 0.22620 m2 drawn planform) gives 159.6 W at 17 m/s x power ratio P(18)/P(17) 1.1270. Was 180.4 W (161 W x 1.1207, AR 3.68, S 0.22; the same formula reproduces 180.2 W there, the 161 was rounded).)
   - ⚠ uses P:mission.trans_exp, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: Etr scales as (m / 1.37)^1.5)
   - ⚠ uses P:mission.cruise_exp, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: Pcruise scales as (m / 1.37)^0.58)
   - ⚠ uses CL-A-CRUISE-NEED, which is UNVERIFIED
-  - how to verify: D-273 (AM-102 / AM-105): hover budget re-derived from the A.param QLAND descent (161.7 s, was 180 s). Then TP-1 bench derate (the model uses 0.93 EST), then a logged full-mission flight (FC current sensor, D-262): cruise to BATT_LOW >= 201.6 s on the 300 m reference lap (the flown 150 m course needs about 143 s); BATT_LOW at 790 mAh left of 2800; MISSION.md s4 (energy table there is the Tattu 2300 record; current basis 41.4 Wh, usable 29.84 Wh, 2026-12-04 note); power constants are EST (eta_p 0.26 x 0.76).
+  - how to verify: D-288 (AM-404, 2026-12-21): hover budget 141.7 s (hold at 50 m before the forward transition 35 s -> 15 s, a flight-procedure limit, EST until flown; a derived budget, not a requirement, AM-105; was 161.7 s with a 35 s hold, D-273). D-273 (AM-102 / AM-105): hover budget re-derived from the A.param QLAND descent (161.7 s, was 180 s). Then TP-1 bench derate (the model uses 0.93 EST), then a logged full-mission flight (FC current sensor, D-262): cruise to BATT_LOW >= 201.6 s on the 300 m reference lap (the flown 150 m course needs about 143 s); BATT_LOW at 790 mAh left of 2800; MISSION.md s4 (energy table there is the Tattu 2300 record; current basis 41.4 Wh, usable 29.84 Wh, 2026-12-04 note); power constants are EST (eta_p 0.26 x 0.76).
   - parts: PWR-001, PRP-003
   - calc `CALC-A-ENDURANCE` `redesign/qp/A/proofs/claims_a1_flight.py::endurance()`: `t = (E_usable - E_hover - E_trans - E_climb) / P_cruise; E_usable = Ah x V x 0.90 x 0.80; hover and cruise power from the prop model and the (m / 1.37) scalings` — **CHECKED**
     - `apc_table` ← param `P:prop.apc_table` = table (10 rows) rpm, N, W — **UNVERIFIED**
@@ -108,8 +108,8 @@ Defined in: qp/A/REQUIREMENTS-A.md#a-d2
       - `SRC-A-MGATE` (see above)
     - `reserve_frac` ← param `P:mission.reserve_frac` = 0.8 — **CHECKED**
       - `SRC-A-MGATE` (see above)
-    - `hover_s` ← param `P:mission.hover_s` = 161.7 s — **UNVERIFIED**
-      - ⚠ marked UNVERIFIED in redesign/qp/A/params-A.json: D-273 (AM-105): hover phases at the A.param settings, landing in QLAND after the back-transition (qland-mode.html, read 2026-12-02: descends at Q_WP_SPD_DN to Q_LAND_FINAL_ALT, then Q_LAND_FINAL_SPD; landed after motors at minimum 5 s): climb 0-50 m 25 s (A2) + hold 35 s (A2 EST) + descent 50-6 m at Q_WP_SPD_DN 1.2 m/s 36.7 s + final 6 m at Q_LAND_FINAL_SPD 0.3 m/s 20 s + landing detection 5 s + go-around 40 s; was 180 s with a 1 m/s descent and a 30 s landing hover not matching A.param
+    - `hover_s` ← param `P:mission.hover_s` = 141.7 s — **UNVERIFIED**
+      - ⚠ marked UNVERIFIED in redesign/qp/A/params-A.json: D-288 (AM-404, 2026-12-21): hover budget 141.7 s = climb 0-50 m 25 s (A2) + hold 15 s (flight-procedure limit: start the transition within 15 s of reaching 50 m; EST until flown; the earlier 35 s hold was an A2 estimate with no derivation) + descent 50-6 m at Q_WP_SPD_DN 1.2 m/s 36.7 s + final 6 m at Q_LAND_FINAL_SPD 0.3 m/s 20 s + landing detection 5 s + go-around 40 s; a derived budget, not a requirement (AM-105); the aircraft does not change, 20 s of hover energy moves into cruise margin; was 161.7 s with a 35 s hold (D-273). D-273 (AM-105): hover phases at the A.param settings, landing in QLAND after the back-transition (qland-mode.html, read 2026-12-02: descends at Q_WP_SPD_DN to Q_LAND_FINAL_ALT, then Q_LAND_FINAL_SPD; landed after motors at minimum 5 s): climb 0-50 m 25 s (A2) + hold 35 s (A2 EST, now 15 s) + descent 50-6 m at Q_WP_SPD_DN 1.2 m/s 36.7 s + final 6 m at Q_LAND_FINAL_SPD 0.3 m/s 20 s + landing detection 5 s + go-around 40 s; was 180 s with a 1 m/s descent and a 30 s landing hover not matching A.param
       - `SRC-A-MGATE` (see above)
     - `trans_wh_ref` ← param `P:mission.trans_wh_ref` = 1.56 Wh — **UNVERIFIED**
       - ⚠ marked UNVERIFIED in redesign/qp/A/params-A.json: mission_gate_a.py Etr at 1.37 kg

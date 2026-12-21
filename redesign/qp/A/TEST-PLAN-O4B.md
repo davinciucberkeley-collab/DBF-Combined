@@ -348,6 +348,7 @@ Added 2026-11-23 (T-101); reworded 2026-11-24 for the 0.25 chord after D-250 was
 
 | Item | Value |
 |---|---|
+| Hold at 50 m (D-288, AM-404, 2026-12-21) | Start the forward transition within **15 s** of reaching 50 m (the hover budget 141.7 s assumes a 15 s hold, was 35 s; EST flight-procedure limit until flown). Log the time from 50 m reached to the transition start. |
 | Procedure | After the "Transition FW done" message the pilot switches FBWA -> CRUISE **1.0 s** later (the T-097 harness used 3.0 s; `fw_hold=1.0` in `sitl/run_fwd.py`). Throttle is not held at the entry value beyond that. |
 | Parameter | `TECS_SPDWEIGHT 0.5` (stock default 1.0; 0 = height only, 1 = balanced, 2 = speed only, ArduPilot TECS tuning guide, read 2026-11-23). It is a line in `redesign/qp/A/A.param`. Bench check before flight: read the parameter back from the loaded board (GCS parameter list or parameter dump) and compare with `A.param`; the card is not signed until the dump shows 0.5. |
 | Log | Elevon outputs SERVO5 and SERVO6 (microseconds, convert to degrees about the bench-set trim and endpoints); airspeed (MS4525, BOM V05) and groundspeed; pitch and pitch rate; throttle output and TECS log messages; time stamps of the "Transition FW done" message and the mode change. Keep the BIN log. |

@@ -2,7 +2,7 @@
 window.PROOF_GRAPH = {
  "schema": "proofs/1",
  "meta": {
-  "generated": "2026-12-21 07:32 UTC",
+  "generated": "2026-12-21 20:09 UTC",
   "dataset": "concept-a",
   "ok": true,
   "errors": [],
@@ -872,7 +872,7 @@ window.PROOF_GRAPH = {
    "id": "A-D2",
    "type": "requirement",
    "title": "Mission: hover phases at the flight settings, cruise 2 laps + go-around at 18 m/s",
-   "text": "D-273 (AM-105): hover phases from A.param (161.7 s incl. 40 s go-around, QLAND descent), cruise settle + 2 laps + 1 go-around + run-in at 18 m/s (<= 3.5 min), 20 % reserve; cruise to BATT_LOW lasts longer than the mission needs",
+   "text": "D-288 (AM-404): hover budget 141.7 s (15 s hold at 50 m, was 35 s: flight-procedure limit, EST; was 161.7 s, D-273); D-273 (AM-105): hover phases from A.param (incl. 40 s go-around, QLAND descent), cruise settle + 2 laps + 1 go-around + run-in at 18 m/s (<= 3.5 min), 20 % reserve; cruise to BATT_LOW lasts longer than the mission needs",
    "ref": "qp/A/REQUIREMENTS-A.md#a-d2",
    "defined_in": "redesign/qp/A/proofs/claims.a0_base.json",
    "reasons": [
@@ -3020,7 +3020,7 @@ window.PROOF_GRAPH = {
     "m": "kg"
    },
    "outputs": {
-    "cruise_s": 203.36034493712373,
+    "cruise_s": 231.62053275223542,
     "usable_wh": 29.8368,
     "hover_w": 314.62493910441765,
     "cruise_w": 222.66302061600362
@@ -3092,7 +3092,7 @@ window.PROOF_GRAPH = {
     "pack_v": 14.8,
     "floor_frac": 0.9,
     "reserve_frac": 0.8,
-    "hover_s": 161.7,
+    "hover_s": 141.7,
     "trans_wh_ref": 1.56,
     "climb_wh_ref": 0.29,
     "cruise_w_ref": 179.9,
@@ -3192,8 +3192,8 @@ window.PROOF_GRAPH = {
     "PWR-001",
     "PRP-003"
    ],
-   "how": "D-273 (AM-102 / AM-105): hover budget re-derived from the A.param QLAND descent (161.7 s, was 180 s). Then TP-1 bench derate (the model uses 0.93 EST), then a logged full-mission flight (FC current sensor, D-262): cruise to BATT_LOW >= 201.6 s on the 300 m reference lap (the flown 150 m course needs about 143 s); BATT_LOW at 790 mAh left of 2800; MISSION.md s4 (energy table there is the Tattu 2300 record; current basis 41.4 Wh, usable 29.84 Wh, 2026-12-04 note); power constants are EST (eta_p 0.26 x 0.76).",
-   "value": 203.36034493712373,
+   "how": "D-288 (AM-404, 2026-12-21): hover budget 141.7 s (hold at 50 m before the forward transition 35 s -> 15 s, a flight-procedure limit, EST until flown; a derived budget, not a requirement, AM-105; was 161.7 s with a 35 s hold, D-273). D-273 (AM-102 / AM-105): hover budget re-derived from the A.param QLAND descent (161.7 s, was 180 s). Then TP-1 bench derate (the model uses 0.93 EST), then a logged full-mission flight (FC current sensor, D-262): cruise to BATT_LOW >= 201.6 s on the 300 m reference lap (the flown 150 m course needs about 143 s); BATT_LOW at 790 mAh left of 2800; MISSION.md s4 (energy table there is the Tattu 2300 record; current basis 41.4 Wh, usable 29.84 Wh, 2026-12-04 note); power constants are EST (eta_p 0.26 x 0.76).",
+   "value": 231.62053275223542,
    "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
    "reasons": [
     "uses P:prop.apc_table, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: prop_a.py T: APC 9x4.5MR static rows (apcprop.com PER3_9x45MR.dat, read 2026-11-14 per prop_a.py), rho 1.225, V = 0; AM-071 (audit M-3): the 13,000 / 14,000 rows are the 12,000 row extended at constant CT / CP (EST), so the one-motor case no longer clamps at the table edge)",
@@ -3203,7 +3203,7 @@ window.PROOF_GRAPH = {
     "uses P:prop.esc_eff, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: prop_a.py hover: input power = V I / 0.98)",
     "uses P:prop.ctrl_margin, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: prop_a.py hover: x 1.10 control margin (MISSION s4))",
     "uses CL-A-MASS-PRED, which is UNVERIFIED",
-    "uses P:mission.hover_s, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: D-273 (AM-105): hover phases at the A.param settings, landing in QLAND after the back-transition (qland-mode.html, read 2026-12-02: descends at Q_WP_SPD_DN to Q_LAND_FINAL_ALT, then Q_LAND_FINAL_SPD; landed after motors at minimum 5 s): climb 0-50 m 25 s (A2) + hold 35 s (A2 EST) + descent 50-6 m at Q_WP_SPD_DN 1.2 m/s 36.7 s + final 6 m at Q_LAND_FINAL_SPD 0.3 m/s 20 s + landing detection 5 s + go-around 40 s; was 180 s with a 1 m/s descent and a 30 s landing hover not matching A.param)",
+    "uses P:mission.hover_s, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: D-288 (AM-404, 2026-12-21): hover budget 141.7 s = climb 0-50 m 25 s (A2) + hold 15 s (flight-procedure limit: start the transition within 15 s of reaching 50 m; EST until flown; the earlier 35 s hold was an A2 estimate with no derivation) + descent 50-6 m at Q_WP_SPD_DN 1.2 m/s 36.7 s + final 6 m at Q_LAND_FINAL_SPD 0.3 m/s 20 s + landing detection 5 s + go-around 40 s; a derived budget, not a requirement (AM-105); the aircraft does not change, 20 s of hover energy moves into cruise margin; was 161.7 s with a 35 s hold (D-273). D-273 (AM-105): hover phases at the A.param settings, landing in QLAND after the back-transition (qland-mode.html, read 2026-12-02: descends at Q_WP_SPD_DN to Q_LAND_FINAL_ALT, then Q_LAND_FINAL_SPD; landed after motors at minimum 5 s): climb 0-50 m 25 s (A2) + hold 35 s (A2 EST, now 15 s) + descent 50-6 m at Q_WP_SPD_DN 1.2 m/s 36.7 s + final 6 m at Q_LAND_FINAL_SPD 0.3 m/s 20 s + landing detection 5 s + go-around 40 s; was 180 s with a 1 m/s descent and a 30 s landing hover not matching A.param)",
     "uses P:mission.trans_wh_ref, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: mission_gate_a.py Etr at 1.37 kg)",
     "uses P:mission.climb_wh_ref, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: Ecl at 1.37 kg)",
     "uses P:mission.cruise_w_ref, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: D-278 (T-143c) re-derived with the repo polar (mission_gate_a.py aero(), D-255 method): P = q S (CD0 + CL^2 / (pi AR e)) V / (0.26 x 0.76), CD0 0.0356 held constant with S (repo convention; EST), e 0.8, rho 1.20, mass 1.37 kg, 18 m/s; AR 3.990 (B 0.95 m, S 0.22620 m2 drawn planform) gives 159.6 W at 17 m/s x power ratio P(18)/P(17) 1.1270. Was 180.4 W (161 W x 1.1207, AR 3.68, S 0.22; the same formula reproduces 180.2 W there, the 161 was rounded).)",
@@ -3212,7 +3212,7 @@ window.PROOF_GRAPH = {
     "uses CL-A-CRUISE-NEED, which is UNVERIFIED"
    ],
    "status": "UNVERIFIED",
-   "margin": 0.008844149014072916,
+   "margin": 0.14903925507631516,
    "importance": 1
   },
   {
@@ -9682,12 +9682,12 @@ window.PROOF_GRAPH = {
    "type": "parameter",
    "title": "mission.hover_s",
    "file": "redesign/qp/A/params-A.json",
-   "value": 161.7,
+   "value": 141.7,
    "unit": "s",
    "source": "SRC-A-MGATE",
-   "note": "D-273 (AM-105): hover phases at the A.param settings, landing in QLAND after the back-transition (qland-mode.html, read 2026-12-02: descends at Q_WP_SPD_DN to Q_LAND_FINAL_ALT, then Q_LAND_FINAL_SPD; landed after motors at minimum 5 s): climb 0-50 m 25 s (A2) + hold 35 s (A2 EST) + descent 50-6 m at Q_WP_SPD_DN 1.2 m/s 36.7 s + final 6 m at Q_LAND_FINAL_SPD 0.3 m/s 20 s + landing detection 5 s + go-around 40 s; was 180 s with a 1 m/s descent and a 30 s landing hover not matching A.param",
+   "note": "D-288 (AM-404, 2026-12-21): hover budget 141.7 s = climb 0-50 m 25 s (A2) + hold 15 s (flight-procedure limit: start the transition within 15 s of reaching 50 m; EST until flown; the earlier 35 s hold was an A2 estimate with no derivation) + descent 50-6 m at Q_WP_SPD_DN 1.2 m/s 36.7 s + final 6 m at Q_LAND_FINAL_SPD 0.3 m/s 20 s + landing detection 5 s + go-around 40 s; a derived budget, not a requirement (AM-105); the aircraft does not change, 20 s of hover energy moves into cruise margin; was 161.7 s with a 35 s hold (D-273). D-273 (AM-105): hover phases at the A.param settings, landing in QLAND after the back-transition (qland-mode.html, read 2026-12-02: descends at Q_WP_SPD_DN to Q_LAND_FINAL_ALT, then Q_LAND_FINAL_SPD; landed after motors at minimum 5 s): climb 0-50 m 25 s (A2) + hold 35 s (A2 EST, now 15 s) + descent 50-6 m at Q_WP_SPD_DN 1.2 m/s 36.7 s + final 6 m at Q_LAND_FINAL_SPD 0.3 m/s 20 s + landing detection 5 s + go-around 40 s; was 180 s with a 1 m/s descent and a 30 s landing hover not matching A.param",
    "reasons": [
-    "marked UNVERIFIED in redesign/qp/A/params-A.json: D-273 (AM-105): hover phases at the A.param settings, landing in QLAND after the back-transition (qland-mode.html, read 2026-12-02: descends at Q_WP_SPD_DN to Q_LAND_FINAL_ALT, then Q_LAND_FINAL_SPD; landed after motors at minimum 5 s): climb 0-50 m 25 s (A2) + hold 35 s (A2 EST) + descent 50-6 m at Q_WP_SPD_DN 1.2 m/s 36.7 s + final 6 m at Q_LAND_FINAL_SPD 0.3 m/s 20 s + landing detection 5 s + go-around 40 s; was 180 s with a 1 m/s descent and a 30 s landing hover not matching A.param"
+    "marked UNVERIFIED in redesign/qp/A/params-A.json: D-288 (AM-404, 2026-12-21): hover budget 141.7 s = climb 0-50 m 25 s (A2) + hold 15 s (flight-procedure limit: start the transition within 15 s of reaching 50 m; EST until flown; the earlier 35 s hold was an A2 estimate with no derivation) + descent 50-6 m at Q_WP_SPD_DN 1.2 m/s 36.7 s + final 6 m at Q_LAND_FINAL_SPD 0.3 m/s 20 s + landing detection 5 s + go-around 40 s; a derived budget, not a requirement (AM-105); the aircraft does not change, 20 s of hover energy moves into cruise margin; was 161.7 s with a 35 s hold (D-273). D-273 (AM-105): hover phases at the A.param settings, landing in QLAND after the back-transition (qland-mode.html, read 2026-12-02: descends at Q_WP_SPD_DN to Q_LAND_FINAL_ALT, then Q_LAND_FINAL_SPD; landed after motors at minimum 5 s): climb 0-50 m 25 s (A2) + hold 35 s (A2 EST, now 15 s) + descent 50-6 m at Q_WP_SPD_DN 1.2 m/s 36.7 s + final 6 m at Q_LAND_FINAL_SPD 0.3 m/s 20 s + landing detection 5 s + go-around 40 s; was 180 s with a 1 m/s descent and a 30 s landing hover not matching A.param"
    ],
    "status": "UNVERIFIED",
    "importance": 1

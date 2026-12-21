@@ -4015,3 +4015,20 @@ Verbatim (Dillon):
 > I need to step away for a while, is there anything else you can do while I am away?
 
 Reading: carry on with queue items that need no decision from him (standing rules AM-028, proceed with recommendations): the repository reel copy brought to the hangar wording and the slide 10 margin, the receiver price carried into the BOM, a read of Tristan's new hangar commits against the chosen design, the December close-out report, the pack lookup already running. Nothing pushed, no simulation round, no purchase, no pack choice, no film render, no hangar push.
+
+## AM-404 — 2026-12-21 — Cruise-time margin: trim the hover allowance
+
+Verbatim (Dillon, answering "Which cruise-time lever should I work up next: trimming the hover allowance, or measuring first?"):
+
+> Trim hover allowance
+
+Reading: Dillon's decision on the cruise-time lever. Work up the hover-time budget of CALC-A-ENDURANCE (161.7 s, D-273) phase by phase, trim only a phase whose basis allows it, state the new figure as an estimate with the flight procedure it commits the team to, carry it through the proof chain and the current-state documents (decision D-288). No simulation round, no purchase, no push.
+
+## AM-405 — 2026-12-21 — Film re-render allowed
+
+Verbatim (Dillon):
+
+> Also, feel free to rerender the film and mark it up to date
+
+Reading: the go for one build-film re-render (standing rule: none without his go) and for `refresh.py --accept film` afterwards. Render after the D-288 change so the film carries the current state; check frames before accepting.
+
