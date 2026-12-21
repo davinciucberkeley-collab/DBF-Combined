@@ -3921,3 +3921,11 @@ Verbatim (Dillon):
 > Yes, push both
 
 Reading: push hangar branch std/dillon-ui (Pictures page grid) to origin for pull request 23, and update and push the preview site copy. These two pushes only.
+
+## AM-393 — 2026-12-20 — Push DBF-Combined and merge
+
+Verbatim (Dillon), after being told the hangar work is merged, 52 DBF-Combined commits are unpushed and pull request 13 is open:
+
+> push dbf combined and merge
+
+Reading: authorization to push branch redesign/v1 of DBF-Combined to origin and to merge its open pull request (13) into main. This push and this merge only. The private files (knowledge/meeting-2026-12-02-missed-tasks.md, T187 / T192 / T195 / T200 data and reports) and docs/session-log.md stay out, as before.
