@@ -60,6 +60,10 @@ User constraint AM-037 (verbatim, `docs/spec-amendments.md`): "Realistically, we
 | F06 | Full mission flights | 21-28 Apr | **yes** | |
 | END | Deadline | 30 Apr | | **slack +2 d (baseline)** |
 
+### Risk note 2026-12-21 (T-276, review R6 T-138-2): transmitter backorder
+
+The Radiomaster Pocket TX (BOM V01, Order 1 line O1-13) was read as on backorder to January 2027 on the RMRC page on 2026-12-21 (`knowledge/order-risk-2026-12-21.md`). TP-2 (failsafe test) and S1 (SITL with the Pocket TX) need the TX; go/no-go is Fri 2027-01-29 (D-248). Action open: find a second source or a different ELRS radio. No order has been placed; Order 1 is on hold (AM-140). BOM-A.csv and ORDER-1.csv still show V01 as verified from 2026-11-14 (not edited here).
+
 ### Order split (December versus after the bench decision)
 
 Lines from `BOM-A.csv` and `ORDER-1.csv`, prices include 10.25 % tax, shipping per `bom_a.py` (RMRC / Amazon / Local $0 in the model, real RMRC rate "-"; splitting adds $0 in the model). "At risk" = worst case with nothing returned (return policies not read, "-"). Case (i) = TP-1 / TP-2 fails and the prop / motor choice is reopened (AM-016): only the size-sensitive lines are lost. Case (ii) = the reopen ends in fallback concept B: the airframe and mechanism lines bought are lost too (the electronics, charger, test gear and printed-part PETG are reused).

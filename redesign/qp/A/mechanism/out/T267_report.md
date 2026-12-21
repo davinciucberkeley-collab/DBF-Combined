@@ -1,6 +1,6 @@
 # T-267 report (T-218 / T-112 / T-129 follow-up), 2026-12-21
 
-Status at this write: Job 1 DONE. Job 2 PARTLY done (refresh and counts done; screenshots NOT yet taken). Job 3 NOT yet done. Updated below as work finishes.
+Status (rewritten 2026-12-21, T-276, review R7): Job 1 DONE, Job 2 DONE, Job 3 DONE; the "NOT yet" lines in the Job 2 and Job 3 sections below are superseded by the "completed" sections. Screenshots: the first set held the dark theme only (the two light files were copies of the dark ones, review R7 finding 1); the light files were re-taken in T-276 (`redesign/qp/A/mechanism/out/T276_data/shots.txt`). Note on counts: "All 114" is the proof-chain page; the Explorer front page shows "Claims 88", which counts the claims linked to parts, a different count. `refresh.py --check` was clean at 2026-12-21 00:39 and is stale again after later edits.
 
 ## Job 1, T-218 still pictures: DONE
 - Found: `redesign/blender/specs/showcase-a.json` (the spec render_showcase.py reads) was stale: make_showcase_a.py had the F10 fix but the JSON had not been regenerated. First full render (15 figures, ~20 min) therefore still showed the old labels (seen on the contact sheet).
@@ -16,10 +16,10 @@ Status at this write: Job 1 DONE. Job 2 PARTLY done (refresh and counts done; sc
 - `python -I tools/refresh.py --check` before: exit 1, 3 stale (status, bibliography, explorer), saved `T112_data/refresh_check_before.txt`. Film and sims not stale.
 - Run: `python -I tools/refresh.py --only status bibliography explorer` (log `T112_data/refresh_run.txt`): rebuilt all three. After: exit 0, "everything is up to date (21 targets)", saved `T112_data/refresh_check_after.txt`.
 - (a) Title check: run `python -I tools/make_bibliography.py` (output `T112_data/bibliography_run.txt`): "title check: PASS (364 titles ...)"; 349 usable sources + 15 not usable (747 files scanned). Historical: the X7X8X9.md dry run found 313 usable + 13 not usable = 326 sources (before the lead rule that titles unreviewed pages from site and URL path), so the ledger's 326 was the scan count at the time; the fix-record's "PASS 320" has no report under explorer-text-2026-12-02/ that shows a run printing 320 (grep for "320" there finds nothing), so which one was the PASS figure at the time cannot be shown from those reports; the number today is 364 titles (349 + 15). The source grew after 12-02.
-- (b) Claims: graph.json (meta generated 2026-12-11 05:56 UTC) has 114 claim nodes: 81 UNVERIFIED, 29 CHECKED, 4 PROPOSED. The built page's "All N" filter text: NOT yet read (see left).
-- Screenshots (light/dark, front page and proof chain, 1440x810): NOT yet taken.
+- (b) Claims: graph.json (meta generated 2026-12-11 05:56 UTC) has 114 claim nodes: 81 UNVERIFIED, 29 CHECKED, 4 PROPOSED. The built page's "All N" filter text is read in "Job 2 completed" below (All 114 on the proof-chain page).
+- Screenshots (light/dark, front page and proof chain, 1440x810): taken later, see "Job 2 completed".
 
-## Job 3, T-129 demo index: NOT yet done
+## Job 3, T-129 demo index: done (see "Job 3 completed")
 (Job 3 final state is below; the Job 2 text above that says "not yet" is superseded by this block.)
 
 ## Job 2 completed

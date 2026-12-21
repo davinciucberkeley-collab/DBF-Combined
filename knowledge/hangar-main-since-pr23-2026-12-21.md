@@ -9,7 +9,7 @@ Line numbers below are origin/main (378d740) unless a commit is named.
 - Only 13 files under `viewer/` differ between 05a27e1 and origin/main (plus 30 flight JSON files under viewer/xp/assets/sims3d, each only losing a local `cmd_file` path). `git diff --stat 05a27e1 origin/main -- viewer` lists: README.md, app.js, cae.html (deleted), cae.js (deleted), film.js, home.css, home.html, home.js, index.html, lib.js, pictures.js, skin.css, tools.js.
 - "Parts rail, inspector and toolbar rebuilt in Dillon's components" (378d740, 2026-12-19) is a brief only: that commit adds `briefs: U20.16-2b ...` and touches no file under viewer/. The Studio shell and Aircraft-stage work (U20.16 Steps 1, 2a) appear in main only as briefs and reviews (3ba8be2, e60c05a, 1e427bd, 34ed745, e457b79, ad68ba5, 378d740 are briefs/review commits); no viewer/ file changed for them. So visitors see no Studio rebuild yet on main. (Read from git log; not run.)
 - Most of the "since PR 23" viewer changes were merged into the same integration before the PR merge commit was made on main: b15471c (main merge of integration W36-1) includes review fixes S3-S7 as commits after 05a27e1 on the integration branch. They are all counted below because they sit after 05a27e1.
-- Commit count 05a27e1..origin/main: 47 non-merge commits touching anything; 13 touch viewer/ (listed in Q1).
+- Commit count 05a27e1..origin/main: 47 non-merge commits touching anything; 11 touch viewer/ (`git log --oneline --no-merges 05a27e1..origin/main -- viewer/`, listed in Q1). Corrected 2026-12-21 (T-276, review R7): this line said 13.
 
 ## Q1. Commits touching viewer/, grouped by theme
 
@@ -44,7 +44,7 @@ Non-viewer commits since 05a27e1 (counted for context, not detailed): BOM re-ver
 
 ## Q2. Design E features on origin/main
 
-Count: KEPT 11, CHANGED 4, REMOVED 3 (REMOVED items are things Tristan's fixes took away; none of Dillon's design-E look was removed). Evidence for "unchanged since 05a27e1": `git diff 05a27e1 origin/main` shows no change to home.css (line 57 only), skin.css (line 124 only), film.css, theme.js, home-first.js, xp/*.css and reel/* beyond the files named in Q1.
+Count: KEPT 10, CHANGED 5, REMOVED 3 (recounted from the table below, 18 rows; corrected 2026-12-21, T-276, review R7: was KEPT 11, CHANGED 4) (REMOVED items are things Tristan's fixes took away; none of Dillon's design-E look was removed). Evidence for "unchanged since 05a27e1": `git diff 05a27e1 origin/main` shows no change to home.css (line 57 only), skin.css (line 124 only), film.css, theme.js, home-first.js, xp/*.css and reel/* beyond the files named in Q1.
 
 | Feature | Status | Evidence on origin/main |
 |---|---|---|

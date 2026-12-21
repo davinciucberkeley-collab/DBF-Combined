@@ -25,6 +25,8 @@ Sensitivity: 37 flips in the +-5/10 % sweep; max value diff 0.
 - `python -I tools/sensitivity_a.py --out docs/audits/2026-12-21-sensitivity` -> 0 (`T273_data/sensitivity_stdout.txt`)
 
 ## Reel slide 10 (bar --v)
+*Correction 2026-12-21 (T-276, review R6): the cruise row was removed from the reel slide by the conductor, not moved to the bottom with --v:100 as the paragraph below says (`git diff 54a66da9~1 54a66da9 -- redesign/site/reel/index.html`).*
+
 Existing rows use --v = margin % x 12.5 (0.28 -> 3.5, 0.88 -> 11, 2.9 -> 36.25, 6.5 -> 81.25). Cruise at +14.9 % would be 186, above 100, so I set --v:100 (cap) and moved the row to the bottom, because the list is ranked thinnest first and cruise is no longer among the thinnest (aria-label reordered too). Slide headline ("None fail, but stall speed passes by only 0.28 %") still true. Not rendered; check the bar visually.
 
 ## Not done / notes

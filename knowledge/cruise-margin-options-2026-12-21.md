@@ -4,6 +4,8 @@ What-if on CALC-A-ENDURANCE (claim CL-A-CRUISE-AVAIL) at the D-286 state. Genera
 
 ```
 need 201.6 s; base m 1.9788 kg pack 2.80 Ah 14.8 V floor 0.90 reserve 0.80 hover 161.7 s ctrl 1.10 derate 0.93 esc 0.98
+
+> Superseded in part, 2026-12-21 (T-276): D-288 chose the hover lever (hover budget 161.7 -> 141.7 s). The baseline is now 231.6 s (+14.9 %), see `redesign/qp/A/mechanism/out/T273_data/cruise_options.txt`. The headline below (+0.9 % nominal, -12.1 % in the both case) is the D-286 state, before D-288. The BOM margin is $16.29 (T-270), not $17.06.
 case                                           nominal         mass+3%         thrust-3%       both
 baseline                                         203.4 ( +0.9%)   187.7 ( -6.9%)   192.9 ( -4.3%)   177.1 (-12.1%)
 mass -20 g                                       208.7 ( +3.6%)   193.1 ( -4.2%)   198.3 ( -1.6%)   182.5 ( -9.5%)

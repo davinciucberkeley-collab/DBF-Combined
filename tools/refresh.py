@@ -178,7 +178,7 @@ TARGETS = {
                                A + '/mechanism/out/T097_data/**', A + '/structures/fea_arm.py', A + '/proofs/claims.a*.json'],
                        after=['gate_build', 'fingerprint'], soft=['gate_build', 'fingerprint'], outs=['redesign/showcase/concept-a/animation/a-build.mp4'], est=80,
                        manual=True,           # standing rule (Dillon): no film re-render until he says go; run by hand, then --accept film (T-125b M2)
-                       what='build film (15.5 min) and stage clips (MANUAL: no re-render until Dillon says go; then --accept film)',
+                       what='build film (17.1 min) and stage clips (MANUAL: no re-render until Dillon says go; then --accept film)',
                        cmds=[[PY, 'redesign/showcase/concept-a/render_build_a.py'], py('redesign/showcase/concept-a/publish_assets.py')]),
     'sims':       dict(inputs=[A + '/A.param', A + '/sitl/a_plant.py', A + '/sitl/a_aero.py', A + '/sitl/run_fwd.py', A + '/sitl/cad_mass.json',
                                A + '/structures/landing_a.py'], manual=True, est=240,

@@ -1,6 +1,8 @@
 # 4S 3.0 to 3.3 Ah flight-pack options, 2026-12-21 (T-269)
 
-Scout file, same fallback layout as knowledge/pack-upsize-2026-12-02.md (T-116) and knowledge/cruise-margin-options-2026-12-21.md (no TEMPLATE file exists). Date read for every URL: 2026-12-21. No option is picked; the conductor decides. "—" = the page does not state it. "not read" = the page blocked (403 / 429) or was not opened. Scripts: `C:\Users\dillo\AppData\Local\Temp\claude\s\138491285484\scratchpad\t269\pack_calc.py` (cruise, stall; calls `endurance()` as `tools/cruise_options_a.py` does) and the margin run described under Budget. No design file, BOM, params or CAD was edited.
+> Superseded in part, 2026-12-21 (T-276): the cruise figures below are at the D-286 state (hover 161.7 s), before D-288 (hover 141.7 s; baseline now 231.6 s), so each is about 28 s lower than today's. Candidate 1's price currency is not stated on the page (a New Zealand shop), so its cost verdict (overrun of the margin) is unconfirmed. The BOM margin is $16.29 (T-270), not $17.06. Fit, mass and stall conclusions are unchanged.
+
+Scout file, same fallback layout as knowledge/pack-upsize-2026-12-02.md (T-116) and knowledge/cruise-margin-options-2026-12-21.md (no TEMPLATE file exists). Date read for every URL: 2026-12-21. No option is picked; the conductor decides. "—" = the page does not state it. "not read" = the page blocked (403 / 429) or was not opened. Scripts: the pack_calc script (cruise, stall) was written in a scratchpad and was not kept, so the cruise and stall columns cannot be regenerated from the repository as they stand (it called `endurance()` as `tools/cruise_options_a.py` does; stall column checked by hand in review R6) and the margin run described under Budget. No design file, BOM, params or CAD was edited.
 
 ## Question
 Which real, in-production 4S (14.8 V nominal) standard LiPo packs of 3.0 to 3.3 Ah could replace the W01 flight pack (RDQ 2800 mAh 100C, 270 g, 107 x 33 x 46 mm), and what does each cost us in space, current, money, CG, cruise time and stall margin?
@@ -19,7 +21,7 @@ Short answer for the record: only one of the eight packs read has a body short e
 | Tray / strap parts | CGE-008 tray (PETG, plate x -57..+19.2, lips at the trim ends), PWR-002 two outboard straps (|y| 35, closed loops round plate + pack, x-z plane), PWR-003 silicone pad 100 x 30 x 1.0 | BUILD-GUIDE-A.md:1250, 2477; electrical.py:619-621 |
 | Strap length | inner loop perimeter 236 mm (current CAD) vs BOM W08 strap 300 mm (20 x 300 mm, 5.5 g, 2 pcs) | fit_check output; BOM-A.csv:12 (W08) |
 | Battery current need | Q_M_BAT_CURR_MAX 72 A (the duty at which four motors reach it set Q_M_SPIN_MAX; now 0.94); connector XT90 (90 A = 1.25 x 72 A) | REQUIREMENTS-A.md:54 (A-P16 row); params-A.json:570 note; BOM-A.csv:5 note ("A-P16 needs >= 1.25 x 72 A = 90 A burst") |
-| Hover / cruise current (model) | hover 314.6 W = 21.3 A at 14.8 V; cruise 222.7 W = 15.0 A (scout arithmetic from `endurance()` outputs, EST) | pack_calc.py output |
+| Hover / cruise current (model) | hover 314.6 W = 21.3 A at 14.8 V; cruise 222.7 W = 15.0 A (scout arithmetic from `endurance()` outputs, EST) | pack_calc output (script not kept) |
 | Pack resistance in the models | 30 mohm EST (not a pack datasheet value); none of the pages read states a resistance | params-A.json:537 |
 | Current pack rating | 100C x 2.8 Ah = 280 A (BOM calls it 100C) | BOM-A.csv:5 |
 | Budget | margin $17.06 of $2,000 (total 1,982.94 = spend 1,634.47 + crash reserve 348.47) | CLAUDE.md; reproduced by loading `redesign/qp/A/bom_a.py` read-only (`totals()`: goods 1408.30, tax 144.35, ship 76.82) |

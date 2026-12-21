@@ -4056,3 +4056,11 @@ Verbatim (Dillon, answering "Do you want me to push redesign/v1 to GitHub as wel
 
 Reading: the go for one push of `redesign/v1` to origin. No merge into main, no new pull request.
 
+## AM-409 — 2026-12-21 — Independent review of the 21 December work
+
+Verbatim (Dillon):
+
+> Do the independent review
+
+Reading: fresh reviewers (Agent Standard: a new reviewer per batch) check the tasks of 2026-12-21 that only the conductor has checked (T-112 note, T-138, T-139, T-267 to T-275) against their acceptance text and evidence. The conductor checks each finding before recording a verdict; a row goes to VERIFIED COMPLETE only with a clean review. Reviewers change nothing, run no simulation and push nothing.
+
