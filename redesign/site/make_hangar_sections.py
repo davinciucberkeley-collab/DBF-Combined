@@ -131,7 +131,8 @@ def main():
     os.makedirs(OUT)
     w = lambda name, text: io.open(os.path.join(OUT, name), 'w', encoding='utf-8', newline='\n').write(text)
     w('index.html', doc); w('xp.css', XP_CSS); w('xp.js', XP_JS)
-    pics = sorted(set(p.split('?')[0] for p in re.findall(r'(?:src|href|data-lightbox)="(assets/[^"]+)"', s)))
+    # srcset too: the dark version of each themed plot is named only there, and the hangar opens dark (review R1 2026-12-20, finding 1)
+    pics = sorted(set(p.split('?')[0] for p in re.findall(r'(?:src|srcset|href|data-lightbox)="(assets/[^"]+)"', s)))
     for f in FILES + pics:
         src = os.path.join(HERE, f)
         if not os.path.isfile(src): print('MISSING', f); continue
