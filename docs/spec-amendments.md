@@ -3963,3 +3963,11 @@ Verbatim (Dillon):
 > Yes, run the sensitivity sweep again
 
 Reading: go-ahead for one re-run of the proof-chain sensitivity sweep (tools/sensitivity_a.py, T-139) at the current D-286 state (1.9788 kg). This run only; no other simulation round.
+
+## AM-398 — 2026-12-21 — Push the records, finish the desk-work tasks, re-import Concept A into the hangar
+
+Verbatim (Dillon):
+
+> Yes, do 1,2, and 3
+
+Reading (the three items offered just before): 1 = push the local records commits on redesign/v1 to origin; 2 = finish the open tasks that are desk work only (T-129 demo index, T-112 Explorer stale and counts, T-138 order-risk coverage, T-218 two still pictures re-rendered, a real review for T-153, T-161, T-162, T-163, T-229); 3 = re-import Concept A into the hangar at the current state and open it as a pull request for Tristan (Tristan merges; never hangar main). No merge into DBF-Combined main is asked.
