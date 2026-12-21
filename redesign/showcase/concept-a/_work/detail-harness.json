@@ -8,7 +8,7 @@
  "engine": "CYCLES",
  "device": "GPU",
  "samples": 64,
- "render_s": 23.92,
+ "render_s": 27.9,
  "explode": 0.0,
  "camera": {
   "preset": "iso",
@@ -38,7 +38,7 @@
  },
  "caption": {
   "title": "Wiring harness routing",
-  "sub": "Phase leads run inside the arm tubes, printed hub conduits and a raceway under the tray, then a foam ditch and the bay cover (ghosted); servo leads in foam grooves"
+  "sub": "Phase leads run inside the arm tubes, printed conduits at the hub (HRN-004) and a raceway under the tray, then a foam ditch and the bay cover (ghosted); servo leads in foam grooves"
  },
  "subject_px": [
   222,
@@ -67,7 +67,7 @@
    "x": 737.3,
    "y": 477.6,
    "title": "E-HRN-04",
-   "text": "ESC leads, lower right motor",
+   "text": "Phase leads, lower right motor",
    "detail": "bend >= 4 mm",
    "role": "context",
    "occluded": false,

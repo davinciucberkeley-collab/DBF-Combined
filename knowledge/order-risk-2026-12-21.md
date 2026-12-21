@@ -1,0 +1,54 @@
+# Order 1 desk check, open lines (T-138b)
+
+Scout, 2026-12-21. Follow-up to knowledge/order-risk-2026-12-05.md (T-138): same method (vendor's own page, fetched in this run, quoted), same "—" = page does not state. Nothing bought, edited or prepared. Requests carried only the product URL or a part-number search. BOM price column is `redesign/qp/A/BOM-A.csv` / `ORDER-1.csv`.
+
+## Table
+
+| Line | Our files say (file:line) | Vendor page, read 2026-12-21 (URL) | Price today vs BOM | Stock | Verdict |
+|---|---|---|---|---|---|
+| V02 RP3 V2 ELRS RX | ELRS 2.4 GHz RX paired with V01, $22.83 (`BOM-A.csv:15`, `ORDER-1.csv:16`); on FC SERIAL6 | https://www.readymaderc.com/products/details/85670-radiomaster-rp3-expresslrs-2-4ghz-nano-receiver-v2 : "$23.53"; "4.6g (Including two antennas)"; 22 x 13 x 4 mm; "ExpressLRS v3.0 pre-installed"; 2.404-2.479 GHz; bus "CRSF" with CRSF wire, no pinout; "Working Voltage: 5V"; "bind effortlessly via a bind phrase"; "Compatible with 2.4GHz ExpressLRS modules and transmitters" | $23.53 vs $22.83 (+$0.70; BOM was corrected on 2026-12-09 from 23.08, so RMRC moved again) | In Stock | DIFFERS on price (+$0.70, order total +0.70 per unit). Pocket pairing: PAGE DOES NOT STATE (page says "compatible with ELRS transmitters" only) |
+| V01 Pocket TX (binding side of V02) | $76.99 (`BOM-A.csv:14`) | https://www.readymaderc.com/products/details/85660-radiomaster-pocket-radio-controller-expresslrs-elrs-2-4ghz-charcoal-mode-2 : "$76.99"; "Internal RF: ELRS 2.4GHz"; 2.400-2.480 GHz; "ExpressLRS ISM FW pre-installed" (no version); bind method "—" | $76.99 vs $76.99 | "Backorder", "Availability Date: January 2027" (auto estimate "may not be accurate") | DIFFERS on stock: BOM says verified in stock; page shows backorder to Jan 2027. TX is needed for TP-2 (arm / failsafe test) |
+| W10 / O1-11 XT90 pigtails | 3 male + 3 female, 12 AWG 10 cm, 90 A, $12.99 (`BOM-A.csv:55`, `ORDER-1.csv:12`) | https://www.readymaderc.com/products/details/86593-xt90-male-female-adapters-with-12awg-10cm-leads : "$12.99"; 3 male + 3 female XT90; "12AWG high-strand silicone"; "10cm"; "90A continuous, 120A peak burst"; gold-plated brass contacts, high-temp nylon housing; "About 18g per pigtail" (fetch-tool wording, ambiguous) | $12.99 vs $12.99 | In Stock | MATCHES (price, count, gauge, length, 90 A). Note: 18 g per pigtail as read looks high for 10 cm of 12 AWG plus an XT90 (EST); not compared with the mass our model uses |
+| W11 / O1-12 wire 12 AWG | 1 m red + 1 m black, qty 2, $4.29 each (`BOM-A.csv:56`, `ORDER-1.csv:13`) | red https://www.readymaderc.com/products/details/premium-silicone-wire-12ga-red-1m : "$4.29", "Only 10 left", "12 gauge", "Sold in 1 meter sections", "multi-strand", strand count "—", current rating "—". Black https://www.readymaderc.com/products/details/premium-silicone-wire-12ga-black-1m : "$4.29", "Only 10 left", "12 awg", "1m" | $4.29 vs $4.29 (both) | Only 10 left each (BOM note said 1-3 left on 2026-11-29: improved) | MATCHES. Strand count and ampacity PAGE DOES NOT STATE (BOM does not rely on them beyond 12 AWG) |
+| W01 / O1-04 RDQ 4S 2800 mAh pack | 270 g (`gen_params_a.py:127`); 107 x 33 x 46 mm (`mechanism/out/T077_data/fit_check.py:1`, `cad/amodel/wing.py:867`); XT60; $54.99 (`BOM-A.csv:5`, `ORDER-1.csv:5`) | https://www.racedayquads.com/products/rdq-series-11-1v-4s-2800mah-100c-lipo-battery-xt60 : HTTP 429 (Retry-After 60) on 3 fetches in this run; alternate RDQ host path and wrekd.com copy also 429. Only a web-search summary (not a page read): $48.99, in stock, SKU RDQ2800-14.8-100, 107 x 33 x 46 mm, JST-XH balance 35 mm, XT60 lead 80 mm, 270 g (+/- 1 %); the same search summary says another RDQ listing shows $35.99 / $14.49 and WREKD copy "COMING SOON" | BOM $54.99 vs snippet $48.99 (snippet, not evidence) | snippet: in stock | PAGE NOT REACHABLE. Snippet agrees with our dimensions and mass; the search result titled the same product "RDQ Series 14.8V 4S 2800mAh" (so 4S is consistent with that title, but the page was not opened) |
+| GetFPV pack page | cited in BOM-A.csv:17 note for V04 and as alt pack source | https://www.getfpv.com/batteries/mini-quad-batteries/rdq-series-2800mah-4s-100c-lipo-battery-xt60.html and https://www.getfpv.com/rdq-series-2800mah-4s-100c-lipo-battery-xt60.html : HTTP 403 (second URL 403 on 2026-12-05 and again via this run's other variant; the first URL variant 403 now) | — | — | PAGE NOT REACHABLE (blocks automated reading; no manufacturer data sheet exists beyond RDQ's own page, which is rate-limited). Search summary only: GetFPV no longer ships lithium by air |
+| FC carrier hole pattern | 25 x 25 mm M2: `cad/amodel/electrical.py:630` (FC_HOLES), `:641` (37 mm plate covers it), `:986` | Not re-fetched this run: the Holybro overview page (opened 2026-12-05 in the earlier report) is the vendor statement "25 x 25mm, M2 hole"; RMRC page "25 mm x 25 mm (M2 Holes)" (earlier report). Our code comment at `electrical.py:624` says the vendor gives only 45 x 30 x 13.5 mm and the 25 x 25 pattern | — | — | MATCHES (the 12-05 report confirms the vendor pattern; our files use 25 x 25; no 30.5 mm value found in `amodel/*.py` by grep). Carrier-side: the carrier is our own CF plate, so only the FC side is vendor data. Hole diameter PAGE DOES NOT STATE (drawn 2.2 mm clearance, `electrical.py:630`). Not re-read from Holybro this run |
+| Carbon tube density | 1600 kg/m3: `cad/amodel/common.py:218` ("rho 1600, STRUCTURES"); also `wing.py:1055-1059`; sheet 1.6 g/cm3 `electrical.py:989` | RMRC tube listing (read 2026-12-05, earlier report): no mass per metre or density for any size. Not re-fetched this run. No vendor page in this run states density | — | — | PAGE DOES NOT STATE (assumption lives at `common.py:218`, found; it is a design assumption labelled STRUCTURES, not a vendor value; check by weighing a 1 m tube on arrival, as O1-20 scale allows) |
+| X-mount mass (PRP-006) | 9.2 g, area x 3 mm x 2.70 g/cm3 + 4 x 0.45 + 4 x 1.05 g screws, "aluminium EST": `cad/amodel/propulsion.py:177`, area calc `:163-169` | https://www.readymaderc.com/products/details/sunny-sky-x2216-brushless-motor-short-shaft-880kv : "Weight: 67.5g"; "1 x X Mount Bracket with Screws"; "1 x Propeller Collet Adapter"; no mass for either. SunnySky own page fetch: HTTP 429 this run (earlier 12-05 read also stated no accessory mass) | motor $22.99 vs BOM $22.99 (`ORDER-1.csv:2`) | In Stock | PAGE DOES NOT STATE mount mass, adapter mass, material, or whether 67.5 g includes leads. Material (aluminium) and 9.2 g stay a CALC/EST. Prop adapter PRP-004 likewise |
+
+## Counts per verdict (9 lines)
+- MATCHES: 3 (W10 XT90 pigtails, W11 wire, FC carrier hole pattern)
+- DIFFERS: 2 (V02 RP3 V2 price +$0.70; V01 Pocket TX on backorder to Jan 2027)
+- PAGE DOES NOT STATE: 2 (carbon density, X-mount / adapter mass); RP3-to-Pocket pairing is also not stated (inside the V02 row)
+- PAGE NOT REACHABLE: 2 (RDQ pack page, GetFPV pack page)
+
+## What could hurt the order
+1. Pocket TX (V01) is on backorder with availability January 2027 (RMRC page, 2026-12-21), while the BOM and ORDER-1 say verified. Without a TX, TP-2 (throttle and failsafe on the FC) cannot run; go/no-go is 2027-01-29 (CLAUDE.md). Order timing needs a second source or a different radio.
+2. RDQ pack page still unreadable (429 on every attempt); price, stock and 4S identity stay unconfirmed from the vendor page. A search summary shows $48.99 against our $54.99, so the BOM price may be high, but it is not evidence. The pack blocks all powered tests.
+3. RP3 V2 price rose to $23.53 (+$0.70 over the BOM); small, but it is the second move since 2026-12-09, so the $17.06 margin on the BOM total is the thing to watch.
+4. X-mount and adapter masses and the 67.5 g motor definition remain unstated by any vendor page; keep the weigh-on-arrival check (W-1, D-276).
+5. Carbon tube density 1600 kg/m3 is our assumption; a 1 m tube weighed on arrival is the check.
+6. Stock on 12 AWG wire is now 10 left (was 1-3): no longer a risk.
+
+## Not checked
+- Holybro Kakute pattern page was not re-fetched this run (relied on the 2026-12-05 report); hole diameter not stated.
+- The mass our model uses for the XT90 pigtails (W10) versus the page's "about 18g per pigtail": not compared.
+- RP3 V2 CRSF pinout against the FC UART connector, and ELRS firmware version match with the Pocket (neither page states a version for the Pocket): not checked.
+- RDQ pack page, GetFPV page, SunnySky own page (429 this run): not read. The curl fallback against the RDQ rate limit was blocked by the permission system and not retried.
+- Shipping rates (RMRC rates $0 in `bom_a.py`).
+- Other BOM lines from the 12-05 report (charger M6AC, GPS connector, ESC bidirectional DShot, servo rail): not re-read.
+
+## Sources opened (2026-12-21)
+- https://www.readymaderc.com/products/details/85670-radiomaster-rp3-expresslrs-2-4ghz-nano-receiver-v2 : price, stock, weight, size, ELRS v3.0, CRSF, bind phrase.
+- https://www.readymaderc.com/products/details/85660-radiomaster-pocket-radio-controller-expresslrs-elrs-2-4ghz-charcoal-mode-2 : price, backorder Jan 2027, internal ELRS 2.4 GHz.
+- https://www.readymaderc.com/products/details/86593-xt90-male-female-adapters-with-12awg-10cm-leads : price, contents, gauge, length, 90 A / 120 A.
+- https://www.readymaderc.com/products/details/premium-silicone-wire-12ga-red-1m : price, 10 left, 12 gauge.
+- https://www.readymaderc.com/products/details/premium-silicone-wire-12ga-black-1m : price, 10 left, 12 awg.
+- https://www.readymaderc.com/products/details/sunny-sky-x2216-brushless-motor-short-shaft-880kv : price, in stock, 67.5 g, accessories without masses.
+- Not opened (429 / 403): racedayquads.com (two URLs), wrekd.com, getfpv.com (two URLs), sunnyskyusa.com.
+- Web search (summary only, not a page): RDQ 4S 2800 mAh listing details.
+- Repo: `redesign/qp/A/BOM-A.csv`, `ORDER-1.csv`, `cad/amodel/propulsion.py`, `cad/amodel/electrical.py`, `cad/amodel/common.py`, `knowledge/order-risk-2026-12-05.md`, `docs/audits/2026-12-08-ready-for-review-pass.md`, `docs/audits/2026-12-20-R4a-closure-T110-T169.md`.
+
+## Addition by the conductor, 2026-12-21: RDQ pack page read in a browser
+
+The RDQ pack page that returned HTTP 429 to the scout opened in a normal browser (https://www.racedayquads.com/products/rdq-series-11-1v-4s-2800mah-100c-lipo-battery-xt60, read 2026-12-21). The page states: regular price $54.99, "In stock", capacity 2800 mAh, 100C, dimensions 107x33x46 mm, discharge lead XT60 80 mm, balance lead JST-XH 35 mm, weight 270 g (+/- 1 %), SKU G25011CN1Z. Against our files (270 g, 107 x 33 x 46 mm, XT60, $54.99): MATCHES on every property. The $48.99 in the search summary above is not on the page. Verdict counts become: MATCHES 4, DIFFERS 2, PAGE DOES NOT STATE 2, PAGE NOT REACHABLE 1 (GetFPV, the alternate source only; not tried in the browser).

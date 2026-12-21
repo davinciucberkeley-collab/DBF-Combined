@@ -8,7 +8,7 @@
  "engine": "CYCLES",
  "device": "GPU",
  "samples": 64,
- "render_s": 19.17,
+ "render_s": 22.97,
  "explode": 0.0,
  "camera": {
   "preset": "closeup",

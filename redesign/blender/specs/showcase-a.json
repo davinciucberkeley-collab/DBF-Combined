@@ -662,7 +662,7 @@
     },
     {
      "item": "E-HRN-04",
-     "text": "ESC leads, lower right motor"
+     "text": "Phase leads, lower right motor"
     },
     {
      "item": "E-HRN-07",
@@ -695,7 +695,7 @@
    },
    "caption": {
     "title": "Wiring harness routing",
-    "sub": "Phase leads run inside the arm tubes, printed hub conduits and a raceway under the tray, then a foam ditch and the bay cover (ghosted); servo leads in foam grooves"
+    "sub": "Phase leads run inside the arm tubes, printed conduits at the hub (HRN-004) and a raceway under the tray, then a foam ditch and the bay cover (ghosted); servo leads in foam grooves"
    }
   }
  ]

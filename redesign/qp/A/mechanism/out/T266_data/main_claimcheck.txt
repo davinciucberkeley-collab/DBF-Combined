@@ -1,0 +1,19 @@
+T9 SKIP
+T9.claim.CL-A-MASS-PRED WARN: stored 1.9625317759999998, recomputes to 1.978819776
+T9.claim.CL-A-MASS-GATE-ROOM WARN: stored 1.9625317759999998, recomputes to 1.978819776
+T9.claim.CL-A-MASS-USER WARN: stored 1.9625317759999998, recomputes to 1.978819776
+T9.claim.CL-A-CG-TRIM-AFT WARN: stored 27.52982779540788, recomputes to 27.587345995893223
+T9.claim.CL-A-TW-FRESH-GATE WARN: stored 3.060750388838406, recomputes to 2.2735235328915904
+T9.claim.CL-A-TW-SAG-GATE WARN: stored 2.7033321983881256, recomputes to 2.008033517751665
+T9.claim.CL-A-TW-FRESH-PRED WARN: stored 2.292601386950719, recomputes to 2.2737305974813835
+T9.claim.CL-A-TW-SAG-PRED WARN: stored 2.0248835612384726, recomputes to 2.008216402437321
+T9.claim.CL-A-WINDOW-PRED WARN: stored 9.827661137502053, recomputes to 9.418226976286382
+T9.claim.CL-A-WINDOW-GATE WARN: stored 23.84040776400896, recomputes to 9.413713730730805
+T9.claim.CL-A-CRUISE-AVAIL WARN: stored 207.73985547736297, recomputes to 203.35875028330503
+T9.claim.CL-A-STALL WARN: stored 15.47097021974478, recomputes to 17.950716161979983
+T9.claim.CL-A-STALL-PRED SKIP: calc function 'stall_pred' is not registered
+T9.claim.CL-A-HORN-RIB-COUPON SKIP: no calculation: proposed, not verified
+T9.claim.CL-A-HORN-STALL-STEP SKIP: no calculation: proposed, not verified
+T9.claim.CL-A-ELEVON-TORSION-COUPON SKIP: no calculation: proposed, not verified
+T9.claim.CL-A-HORN-STALL-BENCH SKIP: no calculation: proposed, not verified
+note: 40 PASS recomputed, 58 PASS read from source (stored results checked against their limits, analyses not re-run)

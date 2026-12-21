@@ -1,0 +1,22 @@
+defaulted to vendor group (domain not on a list): apcprop.com, camelcamelcamel.com, cdn.rocketryforum.com, celedon.solutions, charlesriverrc.org, china-amass.net, components101.com, ecb.europa.eu, lindinger.at, linkedin.com, permatex.com, robu-prod-media.s3.ap-south-1.amazonaws.com, servodatabase.com, skygeek.com, static.markforged.com
+  43  by kind: Research papers and reports
+  22  by kind: Standards and regulations
+  17  by kind: Airfoil and aero data
+  29  by kind: Autopilot and ArduPilot docs
+  30  by kind: Component data sheets and vendor specs
+ 158  by kind: Suppliers and prices
+  50  by kind: Tools and services
+ 349  by kind: TOTAL usable sources (747 files scanned, 614 raw URL strings)
+  42  by subsystem: propulsion
+  57  by subsystem: wing / aero
+ 119  by subsystem: structures
+  18  by subsystem: landing gear
+ 106  by subsystem: flight control
+  98  by subsystem: avionics
+  62  by subsystem: power
+  71  by subsystem: mechanisms
+  41  by subsystem: general
+ 614  by subsystem: TOTAL rows (a source counts under each subsystem it serves)
+  15  not usable (listed last)
+title check: PASS (364 titles: under 3 words, 'read' start and status phrases all 0)
+note: 5 title-table entries were not cited by any scanned file

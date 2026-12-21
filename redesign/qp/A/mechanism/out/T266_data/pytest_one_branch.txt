@@ -1,0 +1,29 @@
+F                                                                        [100%]
+================================== FAILURES ===================================
+___________________ test_claims_json_carries_graph_numbers ____________________
+
+    def test_claims_json_carries_graph_numbers():
+        """T-194: each exported claim carries the claims graph's value, limit, margin, margin_abs and unit unchanged."""
+        from hangar.design import load_design, DESIGNS_DIR
+        from hangar.claims.graph import load_claims
+        import hangar.index as index_mod
+        d = load_design(DESIGNS_DIR / "concept-a-reborn" / "plane.yaml")
+        g = load_claims(d)
+        res = {r.id: r for r in g.recompute()}
+        out = {c["id"]: c for c in index_mod.claims_json(d)["claims"]}
+        assert out
+        for cid, c in out.items():
+            r = res[cid]
+            assert (c["value"], c["limit"], c["margin"], c["margin_abs"]) == (r.value, r.limit, r.margin, r.margin_abs)
+            assert c["computed_status"] == r.status   # T-201: same run as the numbers
+            assert c["status"] == g.nodes[cid].get("status")   # stored status kept separate
+            assert c["unit"] == g.nodes[cid].get("unit", "")
+        c = out["CL-A-MASS-PRED"]
+>       assert c["limit"]["op"] == "<=" and isinstance(c["limit"]["value"], (int, float)) and c["unit"] == "kg"   # no fixed limit or sign: both moved with the PR #16 re-import and with mtow_g 1470 -> 1979 (dde1797, D171)
+               ^^^^^^^^^^^^^^^^
+E       TypeError: 'NoneType' object is not subscriptable
+
+tests\test_build_index_design.py:249: TypeError
+=========================== short test summary info ===========================
+FAILED tests/test_build_index_design.py::test_claims_json_carries_graph_numbers
+1 failed in 3.68s

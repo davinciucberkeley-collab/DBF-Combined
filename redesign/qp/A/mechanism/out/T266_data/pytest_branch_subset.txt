@@ -1,0 +1,42 @@
+.............F......................................s.................   [100%]
+================================== FAILURES ===================================
+___________________ test_claims_json_carries_graph_numbers ____________________
+
+    def test_claims_json_carries_graph_numbers():
+        """T-194: each exported claim carries the claims graph's value, limit, margin, margin_abs and unit unchanged."""
+        from hangar.design import load_design, DESIGNS_DIR
+        from hangar.claims.graph import load_claims
+        import hangar.index as index_mod
+        d = load_design(DESIGNS_DIR / "concept-a-reborn" / "plane.yaml")
+        g = load_claims(d)
+        res = {r.id: r for r in g.recompute()}
+        out = {c["id"]: c for c in index_mod.claims_json(d)["claims"]}
+        assert out
+        for cid, c in out.items():
+            r = res[cid]
+            assert (c["value"], c["limit"], c["margin"], c["margin_abs"]) == (r.value, r.limit, r.margin, r.margin_abs)
+            assert c["computed_status"] == r.status   # T-201: same run as the numbers
+            assert c["status"] == g.nodes[cid].get("status")   # stored status kept separate
+            assert c["unit"] == g.nodes[cid].get("unit", "")
+        c = out["CL-A-MASS-PRED"]
+>       assert c["limit"]["op"] == "<=" and isinstance(c["limit"]["value"], (int, float)) and c["unit"] == "kg"   # no fixed limit or sign: both moved with the PR #16 re-import and with mtow_g 1470 -> 1979 (dde1797, D171)
+               ^^^^^^^^^^^^^^^^
+E       TypeError: 'NoneType' object is not subscriptable
+
+tests\test_build_index_design.py:249: TypeError
+============================== warnings summary ===============================
+tests/test_build_index_design.py::test_rows_json_written_and_aligned
+tests/test_build_index_design.py::test_scorecard_json_unchanged_by_rows
+tests/test_build_index_design.py::test_rows_json_failure_does_not_break_index
+tests/test_build_index_design.py::test_rows_have_text
+tests/test_build_index_design.py::test_bom_json_none_without_bom_and_entry_key
+tests/test_build_index_design.py::test_design_links_exported_unchanged_or_none
+tests/test_build_index_design.py::test_claims_key_in_entries
+tests/test_claims.py::test_validate_adds_tier_9_on_full_runs_only
+  C:\Users\dillo\Downloads\Berkeley\Fall\Capstone\dbf-hangar\.venv\Lib\site-packages\trimesh\triangles.py:302: RuntimeWarning: invalid value encountered in divide
+    center_mass = integrated[1:4] / volume
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/test_build_index_design.py::test_claims_json_carries_graph_numbers
+1 failed, 68 passed, 1 skipped, 1 deselected, 8 warnings in 56.29s

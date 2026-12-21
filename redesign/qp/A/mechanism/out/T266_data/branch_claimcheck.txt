@@ -1,0 +1,19 @@
+T9 FAIL
+T9.claim.CL-A-MASS-PRED FAIL: calculation CALC-A-MASS-PRED raised TypeError: mass_pred() missing 1 required positional argument: 'gate'
+T9.claim.CL-A-MASS-GATE-ROOM FAIL: calculation CALC-A-MASS-PRED raised TypeError: mass_pred() missing 1 required positional argument: 'gate'
+T9.claim.CL-A-MASS-USER FAIL: calculation CALC-A-MASS-PRED raised TypeError: mass_pred() missing 1 required positional argument: 'gate'
+T9.claim.CL-A-CG-TRIM-AFT WARN: stored 27.52982779540788, recomputes to 27.587345995893223
+T9.claim.CL-A-TW-FRESH-GATE WARN: stored 3.060750388838406, recomputes to 2.2735235328915904
+T9.claim.CL-A-TW-SAG-GATE WARN: stored 2.7033321983881256, recomputes to 2.008033517751665
+T9.claim.CL-A-TW-FRESH-PRED SKIP: input CL-A-MASS-PRED has no confirmed value
+T9.claim.CL-A-TW-SAG-PRED SKIP: input CL-A-MASS-PRED has no confirmed value
+T9.claim.CL-A-WINDOW-PRED SKIP: input CL-A-MASS-PRED has no confirmed value
+T9.claim.CL-A-WINDOW-GATE WARN: stored 23.84040776400896, recomputes to 9.413713730730805
+T9.claim.CL-A-CRUISE-AVAIL SKIP: input CL-A-MASS-PRED has no confirmed value
+T9.claim.CL-A-STALL WARN: stored 15.47097021974478, recomputes to 17.950716161979983
+T9.claim.CL-A-STALL-PRED SKIP: input CL-A-MASS-PRED has no confirmed value
+T9.claim.CL-A-HORN-RIB-COUPON SKIP: no calculation: proposed, not verified
+T9.claim.CL-A-HORN-STALL-STEP SKIP: no calculation: proposed, not verified
+T9.claim.CL-A-ELEVON-TORSION-COUPON SKIP: no calculation: proposed, not verified
+T9.claim.CL-A-HORN-STALL-BENCH SKIP: no calculation: proposed, not verified
+note: 40 PASS recomputed, 58 PASS read from source (stored results checked against their limits, analyses not re-run)

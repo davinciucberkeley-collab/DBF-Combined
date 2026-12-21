@@ -1,8 +1,8 @@
 # Bibliography: external sources used for concept A
 
-Generated 2026-12-16 from commit `49260139` by `python -I tools/make_bibliography.py`. Do not edit by hand; regenerate.
+Generated 2026-12-21 from commit `1b61b327` by `python -I tools/make_bibliography.py`. Do not edit by hand; regenerate.
 
-**345 sources** in two views (by kind, by subsystem). 15 entries whose page could not be used are listed last. Titles and status come from the reviewed table `docs/audits/explorer-text-2026-12-02/bib_titles.json`.
+**349 sources** in two views (by kind, by subsystem). 15 entries whose page could not be used are listed last. Titles and status come from the reviewed table `docs/audits/explorer-text-2026-12-02/bib_titles.json`.
 
 | Kind (By kind view) | Sources |
 |---|---|
@@ -12,25 +12,25 @@ Generated 2026-12-16 from commit `49260139` by `python -I tools/make_bibliograph
 | Autopilot and ArduPilot docs | 29 |
 | Component data sheets and vendor specs | 30 |
 | Suppliers and prices | 158 |
-| Tools and services | 46 |
-| **Total** | **345** |
+| Tools and services | 50 |
+| **Total** | **349** |
 
 | Subsystem (By subsystem view) | Source rows |
 |---|---|
 | propulsion | 42 |
 | wing / aero | 57 |
-| structures | 118 |
+| structures | 119 |
 | landing gear | 18 |
 | flight control | 106 |
 | avionics | 98 |
 | power | 62 |
 | mechanisms | 71 |
-| general | 38 |
+| general | 41 |
 
 ## How the list was built
 
-- Scanned 740 git-tracked text files: `redesign/qp/A` (no `runs/`, `*_data/`, logs or CSV dumps; JSON only for claims and params), `redesign/params/CHANGE-LOG.md`, `docs/` (not `docs/archive`, not `MASTER_PROJECT_SPEC.md`), `redesign/site/*.py` and `app.html`. `archive/` and K09-L-only folders are not scanned.
-- Found 609 distinct raw http(s) URL strings. Merging http/https/www variants and trailing-slash variants, stripping trailing punctuation, fragments and tracking queries, and dropping links to our own repo, localhost, 127.0.0.1, claude.ai and placeholders (438 occurrences dropped) leaves the URL entries. Formal citations without a URL are added as their own entries: NACA reports and TNs, AIAA papers, MIL standards, ASTM, ISO, FAA, 14 CFR, and the author names Ribner, Leng et al., Raymer, Drela and Selig.
+- Scanned 747 git-tracked text files: `redesign/qp/A` (no `runs/`, `*_data/`, logs or CSV dumps; JSON only for claims and params), `redesign/params/CHANGE-LOG.md`, `docs/` (not `docs/archive`, not `MASTER_PROJECT_SPEC.md`), `redesign/site/*.py` and `app.html`. `archive/` and K09-L-only folders are not scanned.
+- Found 614 distinct raw http(s) URL strings. Merging http/https/www variants and trailing-slash variants, stripping trailing punctuation, fragments and tracking queries, and dropping links to our own repo, localhost, 127.0.0.1, claude.ai and placeholders (439 occurrences dropped) leaves the URL entries. Formal citations without a URL are added as their own entries: NACA reports and TNs, AIAA papers, MIL standards, ASTM, ISO, FAA, 14 CFR, and the author names Ribner, Leng et al., Raymer, Drela and Selig.
 - Title: the reviewed title in `docs/audits/explorer-text-2026-12-02/bib_titles.json` (read from the page, or from the vendor / supplier name). Repo wording is not used as a title. Any status note inside a reviewed title (not usable, unconfirmed, read date, repo remarks) moves to the Status column.
 - Status: the read date (2026-12-01 or 2026-12-02 for the reviewed entries) and any qualifier (citation only, number unconfirmed, ...). Entries whose page could not be used are listed in the last section, with the reason.
 - Subsystem: each citing line is matched to the subsystem words it contains (propulsion, wing / aero, structures, landing gear, flight control, avionics, power, mechanisms); if none match, the citing file's subsystem applies, and otherwise `general`. A source is listed under every subsystem that cites it; `general` is dropped when a source has a specific subsystem. Papers and standards are listed first within each subsystem.
@@ -367,7 +367,7 @@ Generated 2026-12-16 from commit `49260139` by `python -I tools/make_bibliograph
 | [Zoro: zoro select flat stock al 6061 1 x 4 in 1 ft 61f1x4 12](https://zoro.com/zoro-select-flat-stock-al-6061-1-x-4-in-1-ft-61f1x4-12/i/G0792933) | unreviewed: title from the URL path, page not opened | `redesign/qp/A/mechanism/out/T086_report.md` |
 | [Zoro: zoro select foam sheet water resistant closed cell 12 in w 12 in l 12 in thick black zusa](https://zoro.com/zoro-select-foam-sheet-water-resistant-closed-cell-12-in-w-12-in-l-12-in-thick-black-zusa-eva-4/i/G7273578) | unreviewed: title from the URL path, page not opened | `redesign/qp/A/TEST-PLAN-O4B.md` |
 
-### Tools and services (46)
+### Tools and services (50)
 
 | Title | Status | Used in |
 |---|---|---|
@@ -376,9 +376,11 @@ Generated 2026-12-16 from commit `49260139` by `python -I tools/make_bibliograph
 | [ArduPilot source: AP_MotorsMulticopter.cpp (motor-output parameters, master; raw file)](https://raw.githubusercontent.com/ArduPilot/ardupilot/master/libraries/AP_Motors/AP_MotorsMulticopter.cpp) | read 2026-12-02 | `redesign/qp/A/mechanism/out/T076_o4b_analysis.md` |
 | [ArduPilot source: AP_Scripting.cpp (scripting parameters, master)](https://raw.githubusercontent.com/ArduPilot/ardupilot/master/libraries/AP_Scripting/AP_Scripting.cpp) | read 2026-12-02 | `redesign/qp/A/mechanism/out/T076_o4b_analysis.md` |
 | [ArduPilot source: AP_Scripting/docs/docs.lua (Lua scripting API reference, master)](https://raw.githubusercontent.com/ArduPilot/ardupilot/master/libraries/AP_Scripting/docs/docs.lua) | read 2026-12-02 | `redesign/qp/A/mechanism/out/T076_o4b_analysis.md` |
-| [cdn.jsdelivr.net product page, cited in 2026-12-16-hangar-ui-audit.md](https://cdn.jsdelivr.net) | unreviewed: page not opened; title from the site and the citing file) | `docs/audits/2026-12-16-hangar-ui-audit.md` |
+| [cdn.jsdelivr.net product page, cited in 2026-12-16-hangar-ui-audit.md](https://cdn.jsdelivr.net) | unreviewed: page not opened; title from the site and the citing file) | `docs/audits/2026-12-16-hangar-ui-audit.md`, `redesign/site/make_hangar_sections.py` |
+| [cdn.jsdelivr.net: @fontsource variable](https://cdn.jsdelivr.net/npm/@fontsource-variable/archivo/index.css) | unreviewed: title from the URL path, page not opened | `redesign/site/make_hangar_sections.py` |
+| [cdn.jsdelivr.net: ibm plex mono](https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono/400.css) | unreviewed: title from the URL path, page not opened | `redesign/site/make_hangar_sections.py` |
 | [Concept A build animation video (a-build.mp4, Explorer site asset)](https://davinciucberkeley-collab.github.io/DBF-Combined/redesign/site/assets/animation/build/a-build.mp4?v=20261202a) | read 2026-12-02 | `redesign/site/app.html` |
-| [Concept A Explorer (project GitHub Pages site, davinciucberkeley-collab)](https://davinciucberkeley-collab.github.io/DBF-Combined/redesign/site) | read 2026-12-02 | `docs/audits/2026-11-23-T104-layout-plan.md`, `docs/integration/explorer-merge-proposal.md`, `redesign/qp/A/mechanism/out/T194_report.md` |
+| [Concept A Explorer (project GitHub Pages site, davinciucberkeley-collab)](https://davinciucberkeley-collab.github.io/DBF-Combined/redesign/site) | read 2026-12-02 | `docs/audits/2026-11-23-T104-layout-plan.md`, `docs/integration/explorer-merge-proposal.md`, `redesign/qp/A/mechanism/out/T194_report.md`, `redesign/site/make_hangar_sections.py` |
 | [Davinci documentation: Add objects (API reference)](https://docs.davinci-app.com/api-reference/content/add-objects.md) | read 2026-12-02 | `docs/integration/davinci-research.md` |
 | [Davinci documentation: Agent Tools](https://docs.davinci-app.com/pages/editor/agent/agent-tools.md) | read 2026-12-02 | `docs/integration/davinci-research.md` |
 | [Davinci documentation: Code (objects)](https://docs.davinci-app.com/pages/modeling/objects/code.md) | read 2026-12-02 | `docs/integration/davinci-research.md` |
@@ -401,6 +403,8 @@ Generated 2026-12-16 from commit `49260139` by `python -I tools/make_bibliograph
 | [Davinci Public API v2, OpenAPI 3.1 specification (davinci-public.v2.yaml)](https://docs.davinci-app.com/openapi/davinci-public.v2.yaml) | read 2026-12-02 | `docs/integration/davinci-research.md` |
 | [davinciucberkeley-collab.github.io: DBF Combined](https://davinciucberkeley-collab.github.io/DBF-Combined/redesign/site/assets/animation) | unreviewed: title from the URL path, page not opened | `redesign/site/make_hangar_film_index.py` |
 | [davinciucberkeley-collab.github.io: DBF Combined](https://davinciucberkeley-collab.github.io/DBF-Combined/redesign/site/reel) | unreviewed: title from the URL path, page not opened | `docs/task-ledger.md` |
+| [davinciucberkeley-collab.github.io: dbf hangar](https://davinciucberkeley-collab.github.io/dbf-hangar/home.html) | unreviewed: title from the URL path, page not opened | `docs/audits/2026-12-20-R3-records-review.md`, `docs/session-state.md` |
+| [davinciucberkeley-collab.github.io: dbf hangar preview](https://davinciucberkeley-collab.github.io/dbf-hangar-preview/home.html) | unreviewed: title from the URL path, page not opened | `docs/task-ledger.md` |
 | [docs.davinci-app.com product page, cited in davinci-native-rebuild.md](https://docs.davinci-app.com/pages/modeling/objects/geometry.md) | unreviewed: page not opened; title from the site and the citing file) | `docs/integration/davinci-native-rebuild.md` |
 | [docs.davinci-app.com: release notes](https://docs.davinci-app.com/pages/release-notes/v5.0.0.md) | unreviewed: title from the URL path, page not opened | `docs/integration/davinci-native-rebuild.md` |
 | [GitHub: awesome design md](https://github.com/voltagent/awesome-design-md) | unreviewed: title from the URL path, page not opened | `docs/spec-amendments.md` |
@@ -529,7 +533,7 @@ Generated 2026-12-16 from commit `49260139` by `python -I tools/make_bibliograph
 | [tapplastics.com: Pultruded Carbon Rods Tubes.pdf](https://tapplastics.com/image/pdf/Pultruded_Carbon_Rods__Tubes.pdf) | Suppliers and prices | unreviewed: title from the URL path, page not opened | `docs/engineering-decisions.md` |
 | [USComposites: US Composites 635 thin epoxy + 556 hardener 2:1, 16 + 8 oz](https://uscomposites.com/prices.html) | Suppliers and prices | unreviewed: BOM-A line T4 item name, page not opened | `redesign/site/app.html` |
 
-### Structures (118)
+### Structures (119)
 
 | Title | Kind | Status | Used in |
 |---|---|---|---|
@@ -649,6 +653,7 @@ Generated 2026-12-16 from commit `49260139` by `python -I tools/make_bibliograph
 | [Zoro: zoro select flat al 6061 2 x 2 12 in 1 ft 61f2x25 12](https://zoro.com/zoro-select-flat-al-6061-2-x-2-12-in-1-ft-61f2x25-12/i/G0529051) | Suppliers and prices | unreviewed: title from the URL path, page not opened | `redesign/qp/A/mechanism/out/T086_report.md` |
 | [Zoro: zoro select flat stock al 6061 1 x 4 in 1 ft 61f1x4 12](https://zoro.com/zoro-select-flat-stock-al-6061-1-x-4-in-1-ft-61f1x4-12/i/G0792933) | Suppliers and prices | unreviewed: title from the URL path, page not opened | `redesign/qp/A/mechanism/out/T086_report.md` |
 | [Zoro: zoro select foam sheet water resistant closed cell 12 in w 12 in l 12 in thick black zusa](https://zoro.com/zoro-select-foam-sheet-water-resistant-closed-cell-12-in-w-12-in-l-12-in-thick-black-zusa-eva-4/i/G7273578) | Suppliers and prices | unreviewed: title from the URL path, page not opened | `redesign/qp/A/TEST-PLAN-O4B.md` |
+| [davinciucberkeley-collab.github.io: dbf hangar preview](https://davinciucberkeley-collab.github.io/dbf-hangar-preview/home.html) | Tools and services | unreviewed: title from the URL path, page not opened | `docs/task-ledger.md` |
 | [docs.davinci-app.com: release notes](https://docs.davinci-app.com/pages/release-notes/v5.0.0.md) | Tools and services | unreviewed: title from the URL path, page not opened | `docs/integration/davinci-native-rebuild.md` |
 | [Rodrigues et al., Mechanical, Fatigue, and Thermal Characterization of ASA, Nylon 12, PC, and PC-ABS Manufactured by Fused Filament Fabrication (FFF), Polymers (MDPI), 2026](https://api.crossref.org/works/10.3390/polym18020302) | Tools and services | read 2026-12-02 | `redesign/qp/A/structures/arm_cup_checks.md`, `redesign/qp/A/structures/arm_cup_checks.py` |
 
@@ -1032,7 +1037,7 @@ Generated 2026-12-16 from commit `49260139` by `python -I tools/make_bibliograph
 | [davinciucberkeley-collab.github.io: DBF Combined](https://davinciucberkeley-collab.github.io/DBF-Combined/redesign/site/reel) | Tools and services | unreviewed: title from the URL path, page not opened | `docs/task-ledger.md` |
 | [Rodrigues et al., Mechanical, Fatigue, and Thermal Characterization of ASA, Nylon 12, PC, and PC-ABS Manufactured by Fused Filament Fabrication (FFF), Polymers (MDPI), 2026](https://api.crossref.org/works/10.3390/polym18020302) | Tools and services | read 2026-12-02 | `redesign/qp/A/structures/arm_cup_checks.md`, `redesign/qp/A/structures/arm_cup_checks.py` |
 
-### General (38)
+### General (41)
 
 | Title | Kind | Status | Used in |
 |---|---|---|---|
@@ -1053,7 +1058,9 @@ Generated 2026-12-16 from commit `49260139` by `python -I tools/make_bibliograph
 | [ReadyMadeRC: search for micro sd](https://readymaderc.com/search?q=micro+sd) | Suppliers and prices | unreviewed: title from the URL path, page not opened | `docs/audits/2026-11-29-AM071-vendor-scout.md` |
 | [ReadyMadeRC: shipping returns](https://readymaderc.com/pages/shipping-returns) | Suppliers and prices | unreviewed: title from the URL path, page not opened | `docs/audits/2026-11-20-T082-budget.md` |
 | [RMRC: ToolkitRC WM150 watt meter](https://readymaderc.com/products/details/toolkitrc-wm150-watt-meter) | Suppliers and prices | unreviewed: BOM-A line G01 item name, page not opened | `redesign/site/app.html` |
-| [cdn.jsdelivr.net product page, cited in 2026-12-16-hangar-ui-audit.md](https://cdn.jsdelivr.net) | Tools and services | unreviewed: page not opened; title from the site and the citing file) | `docs/audits/2026-12-16-hangar-ui-audit.md` |
+| [cdn.jsdelivr.net product page, cited in 2026-12-16-hangar-ui-audit.md](https://cdn.jsdelivr.net) | Tools and services | unreviewed: page not opened; title from the site and the citing file) | `docs/audits/2026-12-16-hangar-ui-audit.md`, `redesign/site/make_hangar_sections.py` |
+| [cdn.jsdelivr.net: @fontsource variable](https://cdn.jsdelivr.net/npm/@fontsource-variable/archivo/index.css) | Tools and services | unreviewed: title from the URL path, page not opened | `redesign/site/make_hangar_sections.py` |
+| [cdn.jsdelivr.net: ibm plex mono](https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono/400.css) | Tools and services | unreviewed: title from the URL path, page not opened | `redesign/site/make_hangar_sections.py` |
 | [Concept A build animation video (a-build.mp4, Explorer site asset)](https://davinciucberkeley-collab.github.io/DBF-Combined/redesign/site/assets/animation/build/a-build.mp4?v=20261202a) | Tools and services | read 2026-12-02 | `redesign/site/app.html` |
 | [Davinci documentation: Add objects (API reference)](https://docs.davinci-app.com/api-reference/content/add-objects.md) | Tools and services | read 2026-12-02 | `docs/integration/davinci-research.md` |
 | [Davinci documentation: Agent Tools](https://docs.davinci-app.com/pages/editor/agent/agent-tools.md) | Tools and services | read 2026-12-02 | `docs/integration/davinci-research.md` |
@@ -1069,6 +1076,7 @@ Generated 2026-12-16 from commit `49260139` by `python -I tools/make_bibliograph
 | [Davinci documentation: Usage, Plans, And Billing](https://docs.davinci-app.com/pages/browser/usage-plans-billing/overview.md) | Tools and services | read 2026-12-02 | `docs/integration/davinci-research.md` |
 | [Davinci Public API v2, OpenAPI 3.1 specification (davinci-public.v2.yaml)](https://docs.davinci-app.com/openapi/davinci-public.v2.yaml) | Tools and services | read 2026-12-02 | `docs/integration/davinci-research.md` |
 | [davinciucberkeley-collab.github.io: DBF Combined](https://davinciucberkeley-collab.github.io/DBF-Combined/redesign/site/assets/animation) | Tools and services | unreviewed: title from the URL path, page not opened | `redesign/site/make_hangar_film_index.py` |
+| [davinciucberkeley-collab.github.io: dbf hangar](https://davinciucberkeley-collab.github.io/dbf-hangar/home.html) | Tools and services | unreviewed: title from the URL path, page not opened | `docs/audits/2026-12-20-R3-records-review.md`, `docs/session-state.md` |
 | [docs.davinci-app.com product page, cited in davinci-native-rebuild.md](https://docs.davinci-app.com/pages/modeling/objects/geometry.md) | Tools and services | unreviewed: page not opened; title from the site and the citing file) | `docs/integration/davinci-native-rebuild.md` |
 | [Google Fonts CSS: IBM Plex Mono, IBM Plex Sans and Newsreader web fonts (css2 request used by the Explorer page)](https://fonts.googleapis.com/css2?family=IBM+Plex+Mono%3Awght%40400%3B500&family=IBM+Plex+Sans%3Awght%40400%3B500%3B600&family=Newsreader%3Aopsz%2Cwght%406..72%2C400%3B6..72%2C500%3B6..72%2C600&display=swap) | Tools and services | read 2026-12-02 | `redesign/site/app.html` |
 | [Google Fonts CSS: IBM Plex Sans and IBM Plex Mono web fonts (css2 request)](https://fonts.googleapis.com/css2?family=IBM+Plex+Sans%3Awght%40400%3B500%3B600&family=IBM+Plex+Mono%3Awght%40400%3B500&display=swap) | Tools and services | read 2026-12-02 | `docs/status/weekly-2026-11-23.html` |

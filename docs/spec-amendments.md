@@ -3971,3 +3971,13 @@ Verbatim (Dillon):
 > Yes, do 1,2, and 3
 
 Reading (the three items offered just before): 1 = push the local records commits on redesign/v1 to origin; 2 = finish the open tasks that are desk work only (T-129 demo index, T-112 Explorer stale and counts, T-138 order-risk coverage, T-218 two still pictures re-rendered, a real review for T-153, T-161, T-162, T-163, T-229); 3 = re-import Concept A into the hangar at the current state and open it as a pull request for Tristan (Tristan merges; never hangar main). No merge into DBF-Combined main is asked.
+
+## AM-399 — 2026-12-21 — Delete the merged / closed hangar branches
+
+Verbatim (Dillon), first a question, then the instruction:
+
+> Quick question, if Tristan merged some of our previous work, are there any branches in the hangar repo that we don't need anymore?
+
+> Yes delete the already merged/closed branches
+
+Reading: delete from the hangar's GitHub repository the eight branches of ours whose commits are all on main (std/dillon-ui, design/concept-a-reborn/reimport-d283, design/concept-a-reborn/prices-mass-d286, std/team-reel, std/dillon-bom-verified, std/dillon-joint-detail, std/dillon-claim-detail, std/dillon-design-links). Keep std/dillon-sims-dark-plots (pull request 24 open) and Tristan's branches. This reverses the 'branch stays' note on pull requests 17 to 22.

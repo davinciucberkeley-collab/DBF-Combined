@@ -1,0 +1,4 @@
+STALE status            0 s  Status page: inputs changed since 2026-12-16 20:54
+STALE bibliography      5 s  bibliography (docs/BIBLIOGRAPHY.md and the Docs page): inputs changed since 2026-12-16 20:54
+STALE explorer         44 s  Explorer page (cache tags from file content, then index.html from app.html): inputs changed since 2026-12-16 20:55
+refresh: 3 stale, about 51 s to rebuild (predicted from measured durations, est where never built; not run); run python -I tools/refresh.py

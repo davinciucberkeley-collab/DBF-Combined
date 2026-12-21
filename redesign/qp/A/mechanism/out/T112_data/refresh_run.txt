@@ -1,0 +1,4 @@
+RUN   status        Status page (about 0 s)
+RUN   bibliography  bibliography (docs/BIBLIOGRAPHY.md and the Docs page) (about 5 s)
+RUN   explorer      Explorer page (cache tags from file content, then index.html from app.html) (about 44 s)
+refresh: rebuilt status, bibliography, explorer; still stale: none

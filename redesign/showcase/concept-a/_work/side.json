@@ -8,7 +8,7 @@
  "engine": "CYCLES",
  "device": "GPU",
  "samples": 64,
- "render_s": 123.99,
+ "render_s": 262.56,
  "explode": 0.0,
  "camera": {
   "preset": "side",
