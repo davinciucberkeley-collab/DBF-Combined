@@ -4032,3 +4032,11 @@ Verbatim (Dillon):
 
 Reading: the go for one build-film re-render (standing rule: none without his go) and for `refresh.py --accept film` afterwards. Render after the D-288 change so the film carries the current state; check frames before accepting.
 
+## AM-406 — 2026-12-21 — Fix the hangar reel copy
+
+Verbatim (Dillon):
+
+> Fix the hangar reel copy
+
+Reading: bring the hangar's reel (`../dbf-hangar/viewer/reel/`) to the current figures and pictures already in this repository's copy (slide 10 gain margin +6.5 %, cruise row no longer among the thinnest margins after D-288, BOM $1,983.71 / margin $16.29 / Order 1 $926.51, the re-rendered hero and X-ray pictures). On a new branch from the hangar's origin/main, viewer/ only, both trailers; no push and no pull request without his go.
+
