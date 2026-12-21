@@ -3981,3 +3981,11 @@ Verbatim (Dillon), first a question, then the instruction:
 > Yes delete the already merged/closed branches
 
 Reading: delete from the hangar's GitHub repository the eight branches of ours whose commits are all on main (std/dillon-ui, design/concept-a-reborn/reimport-d283, design/concept-a-reborn/prices-mass-d286, std/team-reel, std/dillon-bom-verified, std/dillon-joint-detail, std/dillon-claim-detail, std/dillon-design-links). Keep std/dillon-sims-dark-plots (pull request 24 open) and Tristan's branches. This reverses the 'branch stays' note on pull requests 17 to 22.
+
+## AM-400 — 2026-12-21 — Push the new records commits
+
+Verbatim (Dillon):
+
+> Yes, push it
+
+Reading: push the local commits on redesign/v1 (a80570e3, 048d40af and this record) to origin. This push only; no merge into main.
