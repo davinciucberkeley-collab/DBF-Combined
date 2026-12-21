@@ -3939,3 +3939,11 @@ Verbatim (Dillon), asked what is next and offered a list (1 bring the records up
 > Yes, start with 1 and 2
 
 Reading: (1) write a current checkpoint in docs/session-state.md and correct ledger statuses that are out of date; (2) have fresh reviewers check the READY FOR REVIEW work, the recent hangar work first. Reviewers report; they do not fix. Nothing is pushed or merged under this instruction.
+
+## AM-395 — 2026-12-20 — Push the missing plot pictures and open a pull request
+
+Verbatim (Dillon):
+
+> Yes, push it
+
+Reading: push hangar branch std/dillon-sims-dark-plots (three dark simulation plot pictures, commit d0382ff) to origin and open a pull request against main for Tristan. This push and this pull request only; Tristan merges.
