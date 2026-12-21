@@ -3955,3 +3955,11 @@ Verbatim (Dillon):
 > Go through the other 54 and close the clean ones
 
 Reading: for each READY FOR REVIEW row that already has an independent review on file, read the review; promote to VERIFIED COMPLETE only where the review passes it and its findings are closed; leave the rest with a note saying what is open.
+
+## AM-397 — 2026-12-20 — Re-run the sensitivity sweep
+
+Verbatim (Dillon):
+
+> Yes, run the sensitivity sweep again
+
+Reading: go-ahead for one re-run of the proof-chain sensitivity sweep (tools/sensitivity_a.py, T-139) at the current D-286 state (1.9788 kg). This run only; no other simulation round.
