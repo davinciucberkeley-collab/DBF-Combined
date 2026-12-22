@@ -4130,3 +4130,11 @@ Verbatim (Dillon, answering the list of next steps: 1 independent review of the 
 > Do 1 to 3
 
 Reading: (1) a fresh reviewer checks the T-280 batch, the home-page load message (hangar commit 614199f, pull request 25), section 7 of docs/DEMO-INDEX.md and the conductor's corrections after R8 and R10; (2) the check results on hangar pull requests 24 and 25 are read and recorded; (3) the weekly card is opened in the page and its rendering checked. No simulation, no purchase, no push without his go.
+
+## AM-418 — 2026-12-21 — Make both home-page message fixes
+
+Verbatim (Dillon, answering "Do you want me to make both fixes on the hangar branch, local only until you say push?"):
+
+> Yes, make both fixes
+
+Reading: on hangar branch std/dillon-home-load-message the load-failure message is shortened so it does not wrap over the Assembled / Exploded slider at phone width (R11-6), and it is announced as an alert to screen readers (R11-4). viewer/ only, both trailers, local only: no push without his go.
