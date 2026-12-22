@@ -13,10 +13,10 @@ the ledger and the spec are.
 10. Note any lost/changed instruction under "Reconciliation" below. 11. Resume "Next action".
 
 ## CHECKPOINT — 2026-12-22 (AM-435 to AM-442: hangar rows settled, cleanup batch 4; supersedes the checkpoints below)
-- Amendments run to AM-442. Ledger: 126 requirements, 283 tasks (214 verified), audit 0 errors. Design state D-288 unchanged.
+- Amendments run to AM-443. Ledger: 126 requirements, 283 tasks (214 verified), audit 0 errors. Design state D-288 unchanged.
 - Done: hangar rows answered by Dillon (T-243, T-244, T-251, T-253, T-254, T-255 verified; T-233, T-258 explicitly deferred; T-261 cause of the red checks read, row still open); cleanup batch 4 (`docs/repository-audit.md`).
 - Pushed: `redesign/v1` at 9441f416 (AM-441). Not pushed: the AM-442 cleanup commit. Hangar pull requests 24 and 25 wait on Tristan.
-- Waiting on Dillon: Order 1 (early January); delete the preview repository at his laptop (AM-440); the 196 raw simulator logs dated 2026-12-05 to 12-09 (2.15 GB, not in his approval); hand-offs.
+- Waiting on Dillon: Order 1 (early January); delete the preview repository at his laptop (AM-440); hand-offs.
 - **Next action on resume:** nothing is running; act only on a new instruction.
 
 ## CHECKPOINT — 2026-12-21 late (AM-414: four next steps; supersedes the checkpoints below)

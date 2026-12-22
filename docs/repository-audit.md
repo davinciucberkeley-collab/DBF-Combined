@@ -331,3 +331,5 @@ Working-tree disk size of the two worktrees was not measured (`du` took over 3 m
 | `docs/session-state.md` | 273 lines of checkpoints 2026-11-24 to 2026-12-20 moved unchanged to `docs/archive/session-state-history-2026-11-24-to-12-20.md`, pointer left | recovery procedure, newest checkpoints, approval gate and reconciliation kept | 332 -> 63 lines before the new checkpoint |
 
 Checks after: `python -I tools/ledger_audit.py` 0 errors; `python -I tools/refresh.py --check` result in the commit message of this batch. The Explorer is kept (AM-442).
+
+Addendum 2026-12-22 (AM-443): 171 raw simulator logs dated 2026-12-05 to 2026-12-08 deleted (1,871,847,424 B; counted 171 before, every run keeps its summary); the 25 dated 2026-12-09 are kept (279,310,336 B), the runs at 1.9788 kg.

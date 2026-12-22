@@ -4339,3 +4339,13 @@ Verbatim (Dillon, answering "Do you want me to do all six as recommended, or onl
 > Do all six as recommended and keep the explorer
 
 Reading: (1) delete the Python cache folders; (2) keep redesign/.refresh_work; (3) delete the untracked raw simulator logs redesign/qp/A/sitl/runs/*/logs/*.BIN, every run keeping its summary file; (4) stop tracking the three raw logs under redesign/qp/A/mechanism/out/T076_data/s4b_failed_sleep/, files and reports kept; (5) compare the leftover folder .claude/worktrees/agent-a738e3f4799ad7786 with branch ui-redesign-survey and delete it only if identical; (6) move the old checkpoints of docs/session-state.md to an archive file with a pointer. The Explorer is kept.
+
+## AM-443 — 2026-12-22 — Delete the 171 older raw logs, keep the 25
+
+Verbatim (Dillon, two messages; the second answers "Do you want me to delete the 171 older logs and keep the 25 from 9 December, or delete all 196?"):
+
+> Is there a point in keeping those 196
+
+> Delete the 171 and keep the 25
+
+Reading: the 171 raw simulator logs dated 2026-12-05 to 2026-12-08 under redesign/qp/A/sitl/runs are deleted; the 25 dated 2026-12-09 (runs at 1.9788 kg) are kept.
