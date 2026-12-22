@@ -4315,3 +4315,11 @@ Verbatim (Dillon, three messages in order; the second after being told no artifa
 > That's what I meant, I can still view the updated hangar on my laptop without the preview, and we can make a new preview from that correct?
 
 Reading: the public repository davinciucberkeley-collab/dbf-hangar-preview is to be deleted; unmerged hangar work is viewed on Dillon's laptop, and a new preview can be made later from the hangar branch. State 2026-12-22: NOT deleted; the GitHub sign-in used here has no permission to delete repositories (scopes gist, read:org, repo, workflow), and the conductor does not widen its own sign-in.
+
+## AM-440 — 2026-12-22 — Preview repository deletion: later, at the laptop
+
+Verbatim (Dillon, after being given the command that adds the delete permission to the GitHub sign-in on his laptop):
+
+> I will do that later, mark that for me to do when I am back at my laptop
+
+Reading: the deletion of davinciucberkeley-collab/dbf-hangar-preview waits until Dillon is at his laptop; it is marked in the queue as his item (run `gh auth refresh -h github.com -s delete_repo`, then tell the conductor, or delete it in GitHub's Settings page).
