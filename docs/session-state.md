@@ -12,6 +12,13 @@ the ledger and the spec are.
 7. This file. 8. Active task + unfinished deps. 9. Compare plan vs requirements (`python -I tools/ledger_audit.py`).
 10. Note any lost/changed instruction under "Reconciliation" below. 11. Resume "Next action".
 
+## CHECKPOINT — 2026-12-21 night (AM-412: five next steps; supersedes the checkpoints below)
+- Amendments run to AM-412. Ledger: 126 requirements, 278 tasks (205 verified), audit 0 errors. Design state D-288: 0 of 114 failing, cruise 231.6 vs 201.6 s, BOM $1,983.71.
+- Done today: review R8 of T-276 / T-278 (0 major), transmitter lookup T-277 (`knowledge/2026-12-21-transmitter-second-source.md`), closure check R9 (10 hangar rows promoted, 20 kept), demo visuals for topics 4 and 9 (highlights s13 to s15), program report `docs/audits/2026-12-21-AM111-report.md` (T-279).
+- Not pushed: today's commits on `redesign/v1`; hangar local commit on std/dillon-sims-dark-plots (reel footer date). Each push needs Dillon's go.
+- Waiting on Dillon: Order 1 and the transmitter seller; DaVinci sign-in in the browser pane for the topic 3 screenshot; hand-offs; R9 kept rows (fix or accept). Waiting on Tristan: pull request 24, mass formula (T-266).
+- **Next action on resume:** nothing is running; act only on a new instruction. Candidates: fresh review of T-246 to T-250, T-277, T-279; DEMO-INDEX sections 5, 7, 8 rewrite.
+
 ## CHECKPOINT — 2026-12-20 (hangar redesign merged, DBF-Combined merged; supersedes the checkpoints below)
 - 2026-12-21 (D-288, AM-404, T-273): hover budget 161.7 -> 141.7 s (hold at 50 m 35 -> 15 s, EST); CL-A-CRUISE-AVAIL 231.6 vs 201.6 s (+14.9 %), 0 of 114 fail; sensitivity `docs/audits/2026-12-21-sensitivity.md`; report `redesign/qp/A/mechanism/out/T273_report.md`.
 - Amendments run to AM-394. Ledger: 126 requirements, 264 tasks, audit 0 errors.

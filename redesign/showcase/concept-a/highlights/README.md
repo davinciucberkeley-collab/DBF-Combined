@@ -45,5 +45,8 @@ Source A = `redesign/showcase/concept-a/animation/a-build.mp4` (976.8 s, 1280x72
 | s10-landing-d267-1918kg.png | `redesign/site/assets/sims/landing_d267_1918kg-light.png` | Landing sim plot, two of ten cases, 1.918 kg | VALIDATED RESULT (stored run, `mechanism/out/T109_data/land_t109_plot.py`; D-267 mass, predates D-272) |
 | s11-sitl-Z5-1881kg.png | `redesign/site/assets/sims/sitl_Z5_gb0_1881kg-light.png` | SITL Z5 flight plot, 1.881 kg | VALIDATED RESULT (stored run T097_Z5; 1.881 kg baseline, predates D-272) |
 | s12-fea-arm-along.png | `redesign/site/assets/fea/fea-arm-along-light.png` | Arm FEA along the tube | VALIDATED RESULT (stored FEA output, run current_am084) |
+| s13-refresh-measured-times.png | made by `make_s13_refresh_times.py` from `tools/refresh_stamps.json` | Measured rebuild time of 19 refresh targets (2026-12-21) | MEASURED (build times of the tooling, not an aircraft result) |
+| s14-hangar-home-concept-a.png | screenshot of https://davinciucberkeley-collab.github.io/dbf-hangar/home.html, 2026-12-21, 1440 x 810 | Hangar home page, concept A | SCREENSHOT (Hangar main; shows cruise 203.4 s, older than D-288) |
+| s15-hangar-viewer-concept-a.png | screenshot of .../dbf-hangar/index.html#m=designs, 2026-12-21, 1440 x 810 | Plane Studio Design mode on concept-a-reborn | SCREENSHOT (Hangar main; design data older than D-286, re-import not done) |
 
 "Validated" means a stored simulation or analysis output. No physical test has been run (nothing is built). Sim-based stills are baseline records at older masses; a D-272 sim round exists (`mechanism/out/D272_sims/`) but its plots were not cut here.

@@ -39,7 +39,7 @@ User constraint AM-037 (verbatim, `docs/spec-amendments.md`): "Realistically, we
 | O1 | Order 1 (`ORDER-1.csv`, $926.51 EST on 2026-12-21 (V02 23.53, T-270; $925.73 on 2026-12-09, was $925.54 before the P04 / V02 price fix, T-189, $925.76 before the V07 23.97 fix, T-202), ON HOLD by Dillon (AM-140); $930.71 EST (T-123c 2026-12-04, rebuilt from `BOM-A.csv`; was $953.76 with V07 at the superseded SparkFun $34.95, $887.25 before D-262), the TP-1 / TP-2 kit, X2216 motors first: RMRC backorder) | 1-4 Dec (approval) | **yes** (motor lead time "-") | no |
 | O1b | Order 1b: config-independent main lines + R15 rib tube (see split below) | 1-11 Dec (with or just after O1) | no | no |
 | O2 | Parts arrive; incoming weigh-in against the mass table (scale G02) | 7-22 Dec EST | no | no |
-| S1 | >= 10 h SITL on A with the Pocket TX (A-D9) | 9 Dec - 15 Jan | no | no |
+| S1 | >= 10 h SITL on A with the Pocket TX (A-D9; TX on backorder to January 2027, see "Transmitter" note below) | 9 Dec - 15 Jan | no | no |
 | WN1 | RFS anemometer mornings x 3 (R-WIND-MEASURE; G05 $12.99 is in Order 1b) | 21 Dec - 15 Jan | no | no |
 | FC0 | Optional, fabrication-free: H743-Wing firmware, `A.param` load (no Lua script, D-256), ELRS bind, on USB power, 2 people, about 6 h `EST`. The current-limiter and sensor checks (TP-2) need the soldered power input, so they stay in the bench week | 28 Dec - 15 Jan | no (saves unknown hours, not credited) | no |
 | - | Winter break, Jacobs closed (18 Dec - 18 Jan): **no printing, soldering, cutting, stand building** | 19 Dec - 18 Jan | | none |
@@ -106,7 +106,7 @@ Go / no-go and bench decision: **29 Jan 2027** (was 15 Dec; the 28 Dec latest-sa
 | O1 | Order 1 (`ORDER-1.csv`, rebuilt T-090 2026-11-22 from `BOM-A.csv`, rebuilt again D-262 2026-11-30 with `mechanism/out/AM071_data/build_order1.py`; **$930.71** (T-123c 2026-12-04; $953.76 until V07 moved to Amazon at $21.30, D-272) incl. 10.25 % tax and $21.42 shipping EST (Amazon, Local, RDQ, RMRC, Wiremasters), 24 lines (+ W11 12 AWG, V06 18650 cells, V07 microSD; W05 cut, W07 ETFE); was $887.25 / 21 lines, plan only, nothing bought): the TP-1 / TP-2 bench kit (4 SunnySky X2216 V3 880KV, APC 9x4.5MR, SpeedyBee ESC, 2 RDQ 2,800 mAh packs, H743-Wing, TX/RX, WM150, load cell and stand lines, XT90 / wire), plus stock-risk lines (motors BACKORDER to Nov 2026, GPS). No tubes, servos, foam or anemometer. Order 1 + main order ($1,051.92) = BOM total $1,939.17 (T-086 figures; at D-272 prices Order 1 $930.71 + remaining $1,066.94 = $1,997.65). History: the earlier MN2212 plan ($967.90 / $1,123.02) is withdrawn. | 1-4 Dec | no (14 d slack) | `mechanism/out/T090_report.md` |
 | O2 | Order 1 arrives | 7-15 Dec | no | X2216 motors the latest (RMRC backorder, D-228) |
 | M1 | Compliance (TRUST, UC drone program, FAA, AMA) | 16-30 Nov | no | before any RFS request |
-| S1 | >= 10 h SITL on A with the Pocket TX (A-D9) | 9 Dec - 15 Jan | no (slack 30 d) | break is the pilot-training window |
+| S1 | >= 10 h SITL on A with the Pocket TX (A-D9; TX on backorder to January 2027, see the note above) | 9 Dec - 15 Jan | no (slack 30 d) | break is the pilot-training window |
 | B0 | Bench stand build (Jacobs, print fixture), thrust and yaw-hang campaign, `bench_analysis.py` | 10-17 Dec | **yes** | needs the 0.35 N m yaw result |
 | EL1 | Power stack solder, flash, motor map at Jacobs EL | 14-18 Dec | no, but Jacobs shuts 18 Dec | slip costs about 1 week after 19 Jan, inside slack |
 | PR1 | Print cage, mounts, pads (PETG, Jacobs) | 14-18 Dec | no | if missed, print 19-26 Jan |
