@@ -4186,3 +4186,11 @@ Verbatim (Dillon, answering "Do you want me to push the two hangar commits to pu
 > Push both
 
 Reading: the go for one push of hangar branch std/dillon-home-load-message (commits 366b83f and 72aaa70, into pull request 25) and one push of `redesign/v1` (commit 90b4e81f and this record). No merge, hangar main not written.
+
+## AM-425 — 2026-12-21 — Do next steps 1 and 2
+
+Verbatim (Dillon, answering the list of next steps: 1 read the checks on pull request 25's last two commits, 2 independent review of the last fix):
+
+> Do 1 and 2
+
+Reading: (1) the check results on hangar pull request 25 at 72aaa70 are read and recorded; (2) a fresh reviewer checks hangar commits 366b83f and 72aaa70 and ledger row T-283. No push, no simulation, no purchase.
