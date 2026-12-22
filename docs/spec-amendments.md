@@ -4122,3 +4122,11 @@ Verbatim (Dillon):
 > Update the weekly doc artifact with everything I've done since December 9th, there should be a new week tab opened
 
 Reading: Dillon's card on the team weekly-updates artifact is brought up to date with his work from 2026-12-09 to today, in the week tab or tabs it belongs to, including the newly opened week. Only his card is changed; teammates' cards are left alone.
+
+## AM-417 — 2026-12-21 — Do next steps 1 to 3
+
+Verbatim (Dillon, answering the list of next steps: 1 independent review of the last batch, 2 read the checks on pull requests 24 and 25, 3 open the weekly card page and check how it renders):
+
+> Do 1 to 3
+
+Reading: (1) a fresh reviewer checks the T-280 batch, the home-page load message (hangar commit 614199f, pull request 25), section 7 of docs/DEMO-INDEX.md and the conductor's corrections after R8 and R10; (2) the check results on hangar pull requests 24 and 25 are read and recorded; (3) the weekly card is opened in the page and its rendering checked. No simulation, no purchase, no push without his go.
