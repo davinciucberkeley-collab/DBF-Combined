@@ -4250,3 +4250,11 @@ Verbatim (Dillon, answering "Does the card look right, or is something off?" aft
 > Looks right
 
 Reading: Dillon has seen his weekly card rendered in the "Dec 9 → Jan 20" tab and accepts it, including the three commitments carried over from Dec 9. The rendering check is closed by his look, not by the conductor's.
+
+## AM-433 — 2026-12-21 — Push it
+
+Verbatim (Dillon, answering "Do you want me to push `redesign/v1`, or hold it?"):
+
+> Push it
+
+Reading: the go for one push of `redesign/v1` (commits 1f24eb22, 0b8a1f5e, e57b6598 and this record). No merge.
