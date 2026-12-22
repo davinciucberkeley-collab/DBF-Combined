@@ -4266,3 +4266,16 @@ Verbatim (Dillon):
 > The reel slides are good, the team agrees with the rewording
 
 Reading: the teammates have read the reworded team reel slides (slides 2 to 4 describe their work) and agree with the wording; the open item "teammates to re-read reel slides 2 to 4" is closed by Dillon's word. No change to the reel is asked.
+
+## AM-435 — 2026-12-22 — Answers on the hangar rows
+
+Verbatim (Dillon, answering the six numbered hangar items: 1 font loading T-243, 2 exploded view over the labels T-255, 3 line drawing on the last reel slide T-244, 4 mock-up pages T-251 / T-253 / T-254, 5 pull request 23's red checks T-261, 6 re-status of T-233 and T-258 as deferred, superseded):
+
+> 1. I don't want the flash, so if that is not possible to get rid of with the switch, then keep it as is.
+> 2. The overlap is fine so I accept keeping it as is.
+> 3. Can you send me an image?
+> 4. Is there a point in keeping the mockups?
+> 5. Try to find the cause
+> 6. Yes
+
+Reading: 1, the font loading stays as it is unless a switch with no flash is shown to be possible (not tried; kept as is). 2, the overlap at full slider travel is accepted. 3, a picture of the closing slide is sent; no decision yet. 4, a question, answered; no decision yet. 5, the failed runs of pull request 23 are read for the cause. 6, T-233 and T-258 are re-statused as explicitly deferred, superseded.
