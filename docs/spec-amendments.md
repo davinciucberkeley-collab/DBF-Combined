@@ -4210,3 +4210,27 @@ Verbatim (Dillon, answering "Do you want me to push `redesign/v1`, or hold it?")
 > Push it
 
 Reading: the go for one push of `redesign/v1` (commits 62438fdf, 5585d2c0 and this record). No merge.
+
+## AM-428 — 2026-12-21 — Update the queue
+
+Verbatim (Dillon):
+
+> Update the queue
+
+Reading: `.claude/work-queue.json` is brought to the present state (next steps, waiting items, done items of the last 3 days, each dated).
+
+## AM-429 — 2026-12-21 — Order 1 stays on hold; what is needed for the transmitter
+
+Verbatim (Dillon):
+
+> Continue to hold the order, what do you need from me for the transmitter?
+
+Reading: Order 1 ($926.51) stays ON HOLD by Dillon's decision (as AM-140); nothing is ordered. The second half is a question, answered in the conversation; no BOM or seller change is made by it.
+
+## AM-430 — 2026-12-21 — Likely no order until early January; keep waiting on the transmitter
+
+Verbatim (Dillon):
+
+> As of now, it is likely that we will not order until early January, so we will continue to wait
+
+Reading: Order 1 stays ON HOLD, likely until early January 2027. The transmitter stays with the current seller (RMRC, backorder, automatic estimate January 2027): no seller or BOM change. The RMRC page is read again in early January before the order is released.
