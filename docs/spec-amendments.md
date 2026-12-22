@@ -4178,3 +4178,11 @@ Verbatim (Dillon, after the queue update listing two next steps: read the checks
 > Run the next steps
 
 Reading: (1) the check results on hangar pull request 25 at 8226a63 are read and recorded; (2) the R12 edge cases are fixed on hangar branch std/dillon-home-load-message (a late error over an almost-filled page; the "No design" note's timer hiding the alert; a test that a specific message survives). Hangar work stays local until he says push. No simulation, no purchase.
+
+## AM-424 — 2026-12-21 — Push both
+
+Verbatim (Dillon, answering "Do you want me to push the two hangar commits to pull request 25 and push `redesign/v1`, or hold both?"):
+
+> Push both
+
+Reading: the go for one push of hangar branch std/dillon-home-load-message (commits 366b83f and 72aaa70, into pull request 25) and one push of `redesign/v1` (commit 90b4e81f and this record). No merge, hangar main not written.
