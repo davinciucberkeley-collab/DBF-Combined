@@ -4258,3 +4258,11 @@ Verbatim (Dillon, answering "Do you want me to push `redesign/v1`, or hold it?")
 > Push it
 
 Reading: the go for one push of `redesign/v1` (commits 1f24eb22, 0b8a1f5e, e57b6598 and this record). No merge.
+
+## AM-434 — 2026-12-22 — Reel slides accepted by the team
+
+Verbatim (Dillon):
+
+> The reel slides are good, the team agrees with the rewording
+
+Reading: the teammates have read the reworded team reel slides (slides 2 to 4 describe their work) and agree with the wording; the open item "teammates to re-read reel slides 2 to 4" is closed by Dillon's word. No change to the reel is asked.
