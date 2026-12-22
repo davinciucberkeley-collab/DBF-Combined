@@ -4146,3 +4146,11 @@ Verbatim (Dillon, answering "Do you want me to push the hangar commit to pull re
 > Push both
 
 Reading: the go for one push of hangar branch std/dillon-home-load-message (commit f0cea04, into pull request 25) and one push of `redesign/v1` (commits fea093ab, bb8faeac and this record). No merge, hangar main not written.
+
+## AM-420 — 2026-12-21 — Do next steps 1 to 3
+
+Verbatim (Dillon, answering the list of next steps: 1 read the checks on pull request 25's new commit, 2 independent review of today's last changes, 3 clear the remaining small review findings):
+
+> Yes do 1-3
+
+Reading: (1) the check results on hangar pull request 25 at f0cea04 are read and recorded; (2) a fresh reviewer checks the shorter alert message and the conductor's record corrections after R11; (3) the remaining small R11 findings are cleared: a test for the load-failure message, an error while the home page program runs, the stale "0 stale" line and the old dollar figures in docs/DEMO-INDEX.md. Hangar work stays local until he says push. No simulation, no purchase.
