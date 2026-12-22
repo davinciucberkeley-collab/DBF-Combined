@@ -4331,3 +4331,11 @@ Verbatim (Dillon, sent after the cleanup items were laid out and before answerin
 > Also. Push the two commits on redesign/v1
 
 Reading: the go for one push of `redesign/v1` (commits a3495db5, 0d598324 and this record). No merge. The cleanup question stays open.
+
+## AM-442 — 2026-12-22 — Cleanup: all six as recommended, keep the Explorer
+
+Verbatim (Dillon, answering "Do you want me to do all six as recommended, or only some of them?" after the table of six cleanup items and the Explorer recommendation):
+
+> Do all six as recommended and keep the explorer
+
+Reading: (1) delete the Python cache folders; (2) keep redesign/.refresh_work; (3) delete the untracked raw simulator logs redesign/qp/A/sitl/runs/*/logs/*.BIN, every run keeping its summary file; (4) stop tracking the three raw logs under redesign/qp/A/mechanism/out/T076_data/s4b_failed_sleep/, files and reports kept; (5) compare the leftover folder .claude/worktrees/agent-a738e3f4799ad7786 with branch ui-redesign-survey and delete it only if identical; (6) move the old checkpoints of docs/session-state.md to an archive file with a pointer. The Explorer is kept.

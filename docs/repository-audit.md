@@ -318,3 +318,16 @@ Working-tree disk size of the two worktrees was not measured (`du` took over 3 m
 3. `c0caebf4` is itself after batch 2 (the file deletions of 2026-11-19), so it cannot show batch 2. No true pre-cleanup speed baseline exists (s8).
 4. The commands that dominate real time were not re-timed: `collide_a` 1,007 s, `assembly_check` 2,283 s, drawings 227 s, SITL and the Blender films (s8, recorded values). They read A's model, not the moved root material, so no change is expected. The main checkout (4.5 GB working tree, 23 `__pycache__` folders, untracked GLB outputs) was not timed so as not to disturb running work; `git status` there is likely slower than in a fresh worktree.
 5. File count did not fall (15,803 tracked now against 15,319), so no checkout or `git status` gain is claimed. The recovered space is disk space (s7). Cutting the redundancy listed above (98.8 MB of identical-blob copies, 90.3 MB of `mechanism/out` backups) would shrink the checkout, not gate run time.
+
+## Cleanup batch 4 (2026-12-22, AM-442: "Do all six as recommended and keep the explorer")
+
+| Item | Action | Check before | Result |
+|---|---|---|---|
+| Python cache folders | 40 `__pycache__` folders deleted (outside `.git`, `.venv`, `node_modules`) | 0 tracked files in them (`git ls-files`) | 0 left (`find`); size not measured |
+| `redesign/.refresh_work` | kept (decision) | — | — |
+| Raw simulator logs `redesign/qp/A/sitl/runs/*/logs/*.BIN` | 212 files dated up to 2026-12-04 deleted, 2,344,267,776 B (the set in the 2026-12-04 inventory, which is what was approved) | 0 tracked; every run folder holds `case.csv` or `result.json` (0 without) | 196 files dated 2026-12-05 to 2026-12-09 remain (4,495,425,536 B before, so about 2.15 GB left); NOT deleted, they were not in the figure Dillon approved. `redesign/team/F5/transition_sitl.py:221` reads `logs/*.BIN` (another member's area; told to Dillon before the go) |
+| Three tracked logs `redesign/qp/A/mechanism/out/T076_data/s4b_failed_sleep/*/logs/00000001.BIN` (19.3 MB) | `git rm --cached`; ignore line added to `.gitignore`; files stay on disk | cited by `T076_o4b_analysis.md` as the invalid first batch | 3 files on disk, 0 tracked; history not rewritten, so `.git` does not shrink |
+| `.claude/worktrees/agent-a738e3f4799ad7786` (250 MB) | deleted | all 10,207 files hashed (`git hash-object`) against branch `ui-redesign-survey` (e50522cf): 10,206 identical, 0 only in the folder, 1 differing (`tools/opencae-studio/launch_opencae.bat`, identical apart from line endings, `diff --strip-trailing-cr`) | folder gone; branches `ui-redesign-survey` and `worktree-agent-a738e3f4799ad7786` kept |
+| `docs/session-state.md` | 273 lines of checkpoints 2026-11-24 to 2026-12-20 moved unchanged to `docs/archive/session-state-history-2026-11-24-to-12-20.md`, pointer left | recovery procedure, newest checkpoints, approval gate and reconciliation kept | 332 -> 63 lines before the new checkpoint |
+
+Checks after: `python -I tools/ledger_audit.py` 0 errors; `python -I tools/refresh.py --check` result in the commit message of this batch. The Explorer is kept (AM-442).

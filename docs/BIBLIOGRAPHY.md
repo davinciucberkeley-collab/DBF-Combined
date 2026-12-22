@@ -1,6 +1,6 @@
 # Bibliography: external sources used for concept A
 
-Generated 2026-12-22 from commit `0d598324` by `python -I tools/make_bibliography.py`. Do not edit by hand; regenerate.
+Generated 2026-12-22 from commit `9441f416` by `python -I tools/make_bibliography.py`. Do not edit by hand; regenerate.
 
 **352 sources** in two views (by kind, by subsystem). 15 entries whose page could not be used are listed last. Titles and status come from the reviewed table `docs/audits/explorer-text-2026-12-02/bib_titles.json`.
 
@@ -406,7 +406,7 @@ Generated 2026-12-22 from commit `0d598324` by `python -I tools/make_bibliograph
 | [davinciucberkeley-collab.github.io: DBF Combined](https://davinciucberkeley-collab.github.io/DBF-Combined/redesign/site/assets/animation/build/a-build.mp4) | unreviewed: title from the URL path, page not opened | `docs/audits/2026-12-21-R7-review.md` |
 | [davinciucberkeley-collab.github.io: DBF Combined](https://davinciucberkeley-collab.github.io/DBF-Combined/redesign/site/reel) | unreviewed: title from the URL path, page not opened | `docs/task-ledger.md` |
 | [davinciucberkeley-collab.github.io: dbf hangar](https://davinciucberkeley-collab.github.io/dbf-hangar) | unreviewed: title from the URL path, page not opened | `docs/DEMO-INDEX.md` |
-| [davinciucberkeley-collab.github.io: dbf hangar](https://davinciucberkeley-collab.github.io/dbf-hangar/home.html) | unreviewed: title from the URL path, page not opened | `docs/audits/2026-12-20-R3-records-review.md`, `docs/session-state.md` |
+| [davinciucberkeley-collab.github.io: dbf hangar](https://davinciucberkeley-collab.github.io/dbf-hangar/home.html) | unreviewed: title from the URL path, page not opened | `docs/audits/2026-12-20-R3-records-review.md` |
 | [davinciucberkeley-collab.github.io: dbf hangar preview](https://davinciucberkeley-collab.github.io/dbf-hangar-preview/home.html) | unreviewed: title from the URL path, page not opened | `docs/task-ledger.md` |
 | [docs.davinci-app.com product page, cited in davinci-native-rebuild.md](https://docs.davinci-app.com/pages/modeling/objects/geometry.md) | unreviewed: page not opened; title from the site and the citing file) | `docs/integration/davinci-native-rebuild.md` |
 | [docs.davinci-app.com: release notes](https://docs.davinci-app.com/pages/release-notes/v5.0.0.md) | unreviewed: title from the URL path, page not opened | `docs/integration/davinci-native-rebuild.md` |
@@ -1082,7 +1082,7 @@ Generated 2026-12-22 from commit `0d598324` by `python -I tools/make_bibliograph
 | [davinciucberkeley-collab.github.io: DBF Combined](https://davinciucberkeley-collab.github.io/DBF-Combined/redesign/site/assets/animation) | Tools and services | unreviewed: title from the URL path, page not opened | `redesign/site/make_hangar_film_index.py` |
 | [davinciucberkeley-collab.github.io: DBF Combined](https://davinciucberkeley-collab.github.io/DBF-Combined/redesign/site/assets/animation/build/a-build.mp4) | Tools and services | unreviewed: title from the URL path, page not opened | `docs/audits/2026-12-21-R7-review.md` |
 | [davinciucberkeley-collab.github.io: dbf hangar](https://davinciucberkeley-collab.github.io/dbf-hangar) | Tools and services | unreviewed: title from the URL path, page not opened | `docs/DEMO-INDEX.md` |
-| [davinciucberkeley-collab.github.io: dbf hangar](https://davinciucberkeley-collab.github.io/dbf-hangar/home.html) | Tools and services | unreviewed: title from the URL path, page not opened | `docs/audits/2026-12-20-R3-records-review.md`, `docs/session-state.md` |
+| [davinciucberkeley-collab.github.io: dbf hangar](https://davinciucberkeley-collab.github.io/dbf-hangar/home.html) | Tools and services | unreviewed: title from the URL path, page not opened | `docs/audits/2026-12-20-R3-records-review.md` |
 | [docs.davinci-app.com product page, cited in davinci-native-rebuild.md](https://docs.davinci-app.com/pages/modeling/objects/geometry.md) | Tools and services | unreviewed: page not opened; title from the site and the citing file) | `docs/integration/davinci-native-rebuild.md` |
 | [Google Fonts CSS: IBM Plex Mono, IBM Plex Sans and Newsreader web fonts (css2 request used by the Explorer page)](https://fonts.googleapis.com/css2?family=IBM+Plex+Mono%3Awght%40400%3B500&family=IBM+Plex+Sans%3Awght%40400%3B500%3B600&family=Newsreader%3Aopsz%2Cwght%406..72%2C400%3B6..72%2C500%3B6..72%2C600&display=swap) | Tools and services | read 2026-12-02 | `redesign/site/app.html` |
 | [Google Fonts CSS: IBM Plex Sans and IBM Plex Mono web fonts (css2 request)](https://fonts.googleapis.com/css2?family=IBM+Plex+Sans%3Awght%40400%3B500%3B600&family=IBM+Plex+Mono%3Awght%40400%3B500&display=swap) | Tools and services | read 2026-12-02 | `docs/status/weekly-2026-11-23.html` |

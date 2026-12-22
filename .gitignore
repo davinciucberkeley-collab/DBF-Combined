@@ -164,3 +164,6 @@ redesign/qp/A/cad/out/glb/
 redesign/.refresh_work/
 redesign/qp/A/mechanism/out/D279_sims/fea/*.npz
 redesign/qp/A/mechanism/out/D286_sims/fea/*.npz
+
+# raw simulator logs kept on disk only (AM-442)
+redesign/qp/A/mechanism/out/T076_data/s4b_failed_sleep/*/logs/*.BIN
