@@ -4106,3 +4106,19 @@ Verbatim (Dillon, answering the list "1. Review today's unreviewed work. 2. Rewr
 > Do all 4 of those in order
 
 Reading: (1) a fresh reviewer checks T-246 to T-250, T-277 and T-279; (2) sections 5, 7 and 8 of docs/DEMO-INDEX.md are rewritten to the current state from the repo's own sources; (3) for the 20 kept hangar rows, what is ours to fix in the hangar viewer is fixed on a new branch from hangar origin/main (viewer/ only, both trailers, not pushed without his go), and what needs his acceptance is listed for him; (4) the GetFPV page is read again with the Charcoal ELRS variant selected (read only: nothing added to a cart, no form submitted). No simulation, no purchase, no push without his go.
+
+## AM-415 — 2026-12-21 — Push and open the hangar pull request
+
+Verbatim (Dillon, answering "Do you want me to push `redesign/v1` and open a hangar pull request for the home-page fix, or hold them?"):
+
+> Yes
+
+Reading: the go for one push of `redesign/v1` (commit 400a2896 and this record) and for pushing the hangar branch std/dillon-home-load-message (commit 614199f) and opening one pull request from it for Tristan. No merge, hangar main not written.
+
+## AM-416 — 2026-12-21 — Weekly doc: everything since 9 December, new week tab
+
+Verbatim (Dillon):
+
+> Update the weekly doc artifact with everything I've done since December 9th, there should be a new week tab opened
+
+Reading: Dillon's card on the team weekly-updates artifact is brought up to date with his work from 2026-12-09 to today, in the week tab or tabs it belongs to, including the newly opened week. Only his card is changed; teammates' cards are left alone.
