@@ -4303,3 +4303,15 @@ Verbatim (Dillon, answering "Do you want me to push `redesign/v1` to GitHub, or 
 > Push
 
 Reading: the go for one push of `redesign/v1` (commits ee5af07b, cc78b11b, 9fd77066, 206cf177 and this record). No merge.
+
+## AM-439 — 2026-12-22 — Delete the preview site repository
+
+Verbatim (Dillon, three messages in order; the second after being told no artifact copy of the hangar exists, only a local view on this computer and the preview site):
+
+> For the preview site, is there a way to view the changes that we have made since the last merge in the hangar itself, or should we updated the preview site to show the changes we have made to make it able for Tristan to view?
+
+> Let's delete it for now, because I can still view the site as an artifact correct even if it is not merged right?
+
+> That's what I meant, I can still view the updated hangar on my laptop without the preview, and we can make a new preview from that correct?
+
+Reading: the public repository davinciucberkeley-collab/dbf-hangar-preview is to be deleted; unmerged hangar work is viewed on Dillon's laptop, and a new preview can be made later from the hangar branch. State 2026-12-22: NOT deleted; the GitHub sign-in used here has no permission to delete repositories (scopes gist, read:org, repo, workflow), and the conductor does not widen its own sign-in.
