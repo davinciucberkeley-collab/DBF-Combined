@@ -4365,3 +4365,11 @@ Verbatim (Dillon, after the R13 leftovers on the hangar home page's load message
 > Go ahead with them
 
 Reading: the go to fix these on the hangar branch std/dillon-home-load-message, locally. It is not a go to push.
+
+## AM-446 — 2026-12-22 — Push both
+
+Verbatim (Dillon, answering "Do you want me to push the hangar fixes into pull request 25 and push `redesign/v1`, or hold both?"):
+
+> Push both
+
+Reading: the go for one push of hangar branch std/dillon-home-load-message (seven commits after 72aaa70, head 1456504, pull request 25) and one push of `redesign/v1`. No merge.
