@@ -4242,3 +4242,11 @@ Verbatim (Dillon, after being told the DaVinci developer question needs nothing 
 > Lets do the sign ins
 
 Reading: the DaVinci and Claude sign-in pages are opened in the browser pane for Dillon to sign in himself (the conductor enters no password); after that the demo topic 3 screenshot is taken and the weekly card's rendering is checked.
+
+## AM-432 — 2026-12-21 — Weekly card looks right
+
+Verbatim (Dillon, answering "Does the card look right, or is something off?" after being given four things to check on his weekly card):
+
+> Looks right
+
+Reading: Dillon has seen his weekly card rendered in the "Dec 9 → Jan 20" tab and accepts it, including the three commitments carried over from Dec 9. The rendering check is closed by his look, not by the conductor's.
