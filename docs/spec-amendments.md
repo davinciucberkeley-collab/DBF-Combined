@@ -4349,3 +4349,11 @@ Verbatim (Dillon, two messages; the second answers "Do you want me to delete the
 > Delete the 171 and keep the 25
 
 Reading: the 171 raw simulator logs dated 2026-12-05 to 2026-12-08 under redesign/qp/A/sitl/runs are deleted; the 25 dated 2026-12-09 (runs at 1.9788 kg) are kept.
+
+## AM-444 — 2026-12-22 — Push it
+
+Verbatim (Dillon, answering "Do you want me to push `redesign/v1` to GitHub, or hold it?"):
+
+> Push it
+
+Reading: the go for one push of `redesign/v1` (commits 77cd2e39, de52e475 and this record). No merge.
