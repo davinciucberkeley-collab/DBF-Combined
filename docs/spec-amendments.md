@@ -4138,3 +4138,11 @@ Verbatim (Dillon, answering "Do you want me to make both fixes on the hangar bra
 > Yes, make both fixes
 
 Reading: on hangar branch std/dillon-home-load-message the load-failure message is shortened so it does not wrap over the Assembled / Exploded slider at phone width (R11-6), and it is announced as an alert to screen readers (R11-4). viewer/ only, both trailers, local only: no push without his go.
+
+## AM-419 — 2026-12-21 — Push both
+
+Verbatim (Dillon, answering "Do you want me to push the hangar commit to pull request 25 and push `redesign/v1`, or hold both?"):
+
+> Push both
+
+Reading: the go for one push of hangar branch std/dillon-home-load-message (commit f0cea04, into pull request 25) and one push of `redesign/v1` (commits fea093ab, bb8faeac and this record). No merge, hangar main not written.
