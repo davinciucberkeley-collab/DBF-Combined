@@ -4234,3 +4234,11 @@ Verbatim (Dillon):
 > As of now, it is likely that we will not order until early January, so we will continue to wait
 
 Reading: Order 1 stays ON HOLD, likely until early January 2027. The transmitter stays with the current seller (RMRC, backorder, automatic estimate January 2027): no seller or BOM change. The RMRC page is read again in early January before the order is released.
+
+## AM-431 — 2026-12-21 — Do the sign-ins
+
+Verbatim (Dillon, after being told the DaVinci developer question needs nothing from him and that two sign-ins in the browser pane are open items):
+
+> Lets do the sign ins
+
+Reading: the DaVinci and Claude sign-in pages are opened in the browser pane for Dillon to sign in himself (the conductor enters no password); after that the demo topic 3 screenshot is taken and the weekly card's rendering is checked.

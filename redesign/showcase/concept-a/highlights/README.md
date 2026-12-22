@@ -48,5 +48,6 @@ Source A = `redesign/showcase/concept-a/animation/a-build.mp4` (976.8 s, 1280x72
 | s13-refresh-measured-times.png | made by `make_s13_refresh_times.py` from `tools/refresh_stamps.json` | Measured rebuild time of 19 refresh targets (2026-12-21) | MEASURED (build times of the tooling, not an aircraft result) |
 | s14-hangar-home-concept-a.png | screenshot of https://davinciucberkeley-collab.github.io/dbf-hangar/home.html, 2026-12-21, 1440 x 810 | Hangar home page, concept A | SCREENSHOT (Hangar main; shows cruise 203.4 s, older than D-288) |
 | s15-hangar-viewer-concept-a.png | screenshot of .../dbf-hangar/index.html#m=designs, 2026-12-21, 1440 x 810 | Plane Studio Design mode on concept-a-reborn | SCREENSHOT (Hangar main; design data older than D-286, re-import not done) |
+| s16-davinci-concept-a-project.jpg | screenshot of the DaVinci Concept A project, branch concept-a-current, 2026-12-21, 1280 x 800 (signed in by Dillon) | DaVinci model tree: verification layer and CAD geometry, 862 objects | SCREENSHOT (branch holds the 129-part import, older than the present 137-part CAD; tree only, no 3-D view) |
 
 "Validated" means a stored simulation or analysis output. No physical test has been run (nothing is built). Sim-based stills are baseline records at older masses; a D-272 sim round exists (`mechanism/out/D272_sims/`) but its plots were not cut here.
