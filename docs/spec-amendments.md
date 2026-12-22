@@ -4323,3 +4323,11 @@ Verbatim (Dillon, after being given the command that adds the delete permission 
 > I will do that later, mark that for me to do when I am back at my laptop
 
 Reading: the deletion of davinciucberkeley-collab/dbf-hangar-preview waits until Dillon is at his laptop; it is marked in the queue as his item (run `gh auth refresh -h github.com -s delete_repo`, then tell the conductor, or delete it in GitHub's Settings page).
+
+## AM-441 — 2026-12-22 — Push the two commits
+
+Verbatim (Dillon, sent after the cleanup items were laid out and before answering them):
+
+> Also. Push the two commits on redesign/v1
+
+Reading: the go for one push of `redesign/v1` (commits a3495db5, 0d598324 and this record). No merge. The cleanup question stays open.
