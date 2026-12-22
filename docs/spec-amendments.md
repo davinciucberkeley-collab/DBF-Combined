@@ -4357,3 +4357,11 @@ Verbatim (Dillon, answering "Do you want me to push `redesign/v1` to GitHub, or 
 > Push it
 
 Reading: the go for one push of `redesign/v1` (commits 77cd2e39, de52e475 and this record). No merge.
+
+## AM-445 — 2026-12-22 — Fix the small home-page leftovers
+
+Verbatim (Dillon, after the R13 leftovers on the hangar home page's load message were explained: a design named "Hangar", the wording with a last-seen copy on screen, no test for the "No design" note alone, the fixed 6.5 s wait in one test, and a model-load failure while the note is up):
+
+> Go ahead with them
+
+Reading: the go to fix these on the hangar branch std/dillon-home-load-message, locally. It is not a go to push.

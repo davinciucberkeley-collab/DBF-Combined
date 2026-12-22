@@ -1,0 +1,16 @@
+T-285 checks, 2026-12-22, hangar worktree ../dbf-hangar-homefix, branch std/dillon-home-load-message, head 1456504 (7 commits after 72aaa70, local, not pushed)
+
+Browser tests, installed Chrome through a scratch plug-in (Playwright's own Chromium is not installed here):
+  pytest tests/test_viewer_static.py -m slow -k "test_home or test_root" -q   -> 13 passed, 11 deselected
+Plain run:
+  pytest tests/test_tools_js.py tests/test_viewer_static.py tests/test_viewer_publish_safety.py -q -> 25 passed, 24 deselected
+
+Red checks (the test fails when the change is taken out):
+  viewer/home.js and home-first.js from 72aaa70: named-Hangar, saved-copy and model-failure-under-the-note tests fail (conductor; reviewer R14 got the same three)
+  guard `role !== 'alert'` removed from home.js: test_home_model_failure_does_not_replace_a_load_failure_message fails
+    (expected "Some of this page could not load...", got "The 3-D model could not be loaded...")
+  The first version of that test (a sleep in the route handler) passed with the guard removed, so it tested nothing; it was replaced
+  by holding the model request until the failure message is up (commits 43460fc, 1456504).
+
+Not checked: the CI browser (Playwright Chromium), Firefox, Safari, a phone, a screen reader, how the saved-copy message looks at 390 px.
+The two fixes made after review R14 (saved-copy wording, guard test) have not been reviewed.
