@@ -4295,3 +4295,11 @@ Verbatim (Dillon, answering "Do you want me to delete the untracked mock-up fold
 > For 4, go ahead and get rid of them then
 
 Reading: the untracked folders ../dbf-hangar/viewer/mockups/v7, v8 and v9 are deleted; the tracked pictures and animations are the record; rows T-251, T-253 and T-254 are closed. The other untracked mock-up files in that folder were not named and are left.
+
+## AM-438 — 2026-12-22 — Push
+
+Verbatim (Dillon, answering "Do you want me to push `redesign/v1` to GitHub, or hold it?"):
+
+> Push
+
+Reading: the go for one push of `redesign/v1` (commits ee5af07b, cc78b11b, 9fd77066, 206cf177 and this record). No merge.
