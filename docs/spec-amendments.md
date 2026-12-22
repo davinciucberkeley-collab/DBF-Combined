@@ -4279,3 +4279,11 @@ Verbatim (Dillon, answering the six numbered hangar items: 1 font loading T-243,
 > 6. Yes
 
 Reading: 1, the font loading stays as it is unless a switch with no flash is shown to be possible (not tried; kept as is). 2, the overlap at full slider travel is accepted. 3, a picture of the closing slide is sent; no decision yet. 4, a question, answered; no decision yet. 5, the failed runs of pull request 23 are read for the cause. 6, T-233 and T-258 are re-statused as explicitly deferred, superseded.
+
+## AM-436 — 2026-12-22 — The line drawing on the closing reel slide stays
+
+Verbatim (Dillon, after being sent the two pictures of the reel closing slide, 1440 and 390 wide, captured 2026-12-17):
+
+> That is fine to keep for 3
+
+Reading: the line drawing (and the bottom strip) on the reel closing slide stays, including where it runs behind the heading at phone width. The deviation from AM-349 recorded against T-244 is accepted.
