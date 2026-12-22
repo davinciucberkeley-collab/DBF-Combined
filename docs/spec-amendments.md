@@ -4287,3 +4287,11 @@ Verbatim (Dillon, after being sent the two pictures of the reel closing slide, 1
 > That is fine to keep for 3
 
 Reading: the line drawing (and the bottom strip) on the reel closing slide stays, including where it runs behind the heading at phone width. The deviation from AM-349 recorded against T-244 is accepted.
+
+## AM-437 — 2026-12-22 — Delete the mock-up pages
+
+Verbatim (Dillon, answering "Do you want me to delete the untracked mock-up folders (viewer/mockups/v7, v8 and v9 in the hangar folder on this computer) and close those three rows, or leave the folders in place?"):
+
+> For 4, go ahead and get rid of them then
+
+Reading: the untracked folders ../dbf-hangar/viewer/mockups/v7, v8 and v9 are deleted; the tracked pictures and animations are the record; rows T-251, T-253 and T-254 are closed. The other untracked mock-up files in that folder were not named and are left.
