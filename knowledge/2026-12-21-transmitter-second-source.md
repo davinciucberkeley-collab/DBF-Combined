@@ -95,3 +95,24 @@ The scout's fetches were refused; these two pages opened in the desktop browser 
 | GetFPV | https://www.getfpv.com/radiomaster-pocket-radio-cc2500-elrs-2-4ghz.html | from $71.49; the search page shows the range $71.49 to $84.49 over the variants | "Select options for stock status": the stock of the Charcoal ELRS variant was not read (no option was selected) | "18650 Batteries compatible (not included)"; "FREE SAME DAY SHIPPING ... on most orders over $199"; shipping below that: — |
 
 Effect on the budget (EST, arithmetic only; `bom_a.py` rules: tax 10.25 %, a new small-vendor shipping group EST $10.71): at $71.50 the line falls by $5.49, with tax $6.05; a new shipping group adds $10.71 EST; net about +$4.66, which fits the $16.29 margin and would leave about $11.63. Not confirmed: which GetFPV variant carries $71.49 and whether it is in stock; real shipping from either seller; whether the RadioMaster store ships from outside the US (delay and duty unknown). If GetFPV is already a shipping group on the BOM the $10.71 does not apply (not checked here). No BOM line, order file or price was changed.
+
+## Conductor addendum 2, 2026-12-21 evening (AM-414): variant read
+
+Read in the desktop browser pane with the options selected; nothing was added to a cart and no form was sent.
+
+| Seller | Variant | Price | Stock as stated |
+|---|---|---|---|
+| GetFPV (same URL as above) | Charcoal, ExpressLRS 2.4GHz | $84.49 | "Out of Stock" |
+| GetFPV | Transparent, ExpressLRS 2.4GHz | $84.49 | "Out of Stock" |
+| RadioMaster's own store (same URL as above; values from the store's own product data for that page) | Charcoal / ELRS / FCC | $71.50 | marked available |
+| RadioMaster's own store | Transparent / ELRS / FCC | $71.50 | marked available |
+
+This corrects the first addendum: the $71.49 at GetFPV is the CC2500 version, not the ELRS one. GetFPV is therefore not an option today (out of stock, and at $84.49 the net would be about +$18.98 EST with a new shipping group, over the $16.29 margin). The one readable in-stock source of the same radio is RadioMaster's own store at $71.50 (net about +$4.66 EST, as computed above). Still not read: its shipping cost, ship-from country, delivery time and any import charge; "marked available" is the store's flag, not a delivery promise.
+
+## Corrections after review R10, 2026-12-21 (`docs/audits/2026-12-21-R10-review.md`, findings R10-7 to R10-11)
+
+- Receiver V02 is $23.53 on the BOM today (`redesign/qp/A/BOM-A.csv:15`, T-270); the "$22.83 on BOM" in the constraints table is the value before T-270.
+- Zorro row: 151.36 - 91.98 = 59.38 (the table shows 59.37; with tax 65.47, with a shipping group 82.18 at $10.71).
+- "+$46.99" is the cheapest option that was IN STOCK when read; the table also holds a sold-out one at +$30.88 and a discontinued one at +$51.83. Three radios were read at RMRC (TX12 MKII, Zorro, Boxer) and two elsewhere.
+- The $10.71 shipping figure is not a default in `bom_a.py` (a new vendor has no entry there); it is the value the file gives to several small vendors, used here as an EST. The net +$4.66 for the RadioMaster store holds for any shipping up to $22.34. The store sells its battery pair only with a radio ($11.99); that is not netted against BOM line V06 here.
+- No page read confirms that any option binds to the RP3 V2 beyond the receiver page's general ELRS 2.4 GHz statement; the firmware version match was not read.

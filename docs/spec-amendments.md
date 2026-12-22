@@ -4098,3 +4098,11 @@ Verbatim (Dillon, answering "Do you want me to push both commits (redesign/v1, a
 > Push both
 
 Reading: the go for one push of `redesign/v1` (commit eefa778c and this record) and one push of the hangar branch std/dillon-sims-dark-plots (commit 3c3df4d, reel footer date and source comment) into pull request 24. No merge, no new pull request, hangar main not written.
+
+## AM-414 — 2026-12-21 — Do the four next steps in order
+
+Verbatim (Dillon, answering the list "1. Review today's unreviewed work. 2. Rewrite demo index sections 5, 7 and 8. 3. Work through the 20 hangar rows the closure check kept open. 4. Finish the transmitter read."):
+
+> Do all 4 of those in order
+
+Reading: (1) a fresh reviewer checks T-246 to T-250, T-277 and T-279; (2) sections 5, 7 and 8 of docs/DEMO-INDEX.md are rewritten to the current state from the repo's own sources; (3) for the 20 kept hangar rows, what is ours to fix in the hangar viewer is fixed on a new branch from hangar origin/main (viewer/ only, both trailers, not pushed without his go), and what needs his acceptance is listed for him; (4) the GetFPV page is read again with the Charcoal ELRS variant selected (read only: nothing added to a cart, no form submitted). No simulation, no purchase, no push without his go.
