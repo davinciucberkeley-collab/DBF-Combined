@@ -4162,3 +4162,19 @@ Verbatim (Dillon, answering "Do you want me to push the two hangar commits to pu
 > Push both
 
 Reading: the go for one push of hangar branch std/dillon-home-load-message (commits 4cbe855 and 8226a63, into pull request 25) and one push of `redesign/v1` (commit cf103ad1 and this record). No merge, hangar main not written.
+
+## AM-422 — 2026-12-21 — Update the queue
+
+Verbatim (Dillon):
+
+> Update the queue
+
+Reading: `.claude/work-queue.json` is brought to the present state (next steps, waiting items, done items of the last 3 days, each dated).
+
+## AM-423 — 2026-12-21 — Run the next steps
+
+Verbatim (Dillon, after the queue update listing two next steps: read the checks on hangar pull request 25; the home-page message edge cases from review R12):
+
+> Run the next steps
+
+Reading: (1) the check results on hangar pull request 25 at 8226a63 are read and recorded; (2) the R12 edge cases are fixed on hangar branch std/dillon-home-load-message (a late error over an almost-filled page; the "No design" note's timer hiding the alert; a test that a specific message survives). Hangar work stays local until he says push. No simulation, no purchase.
