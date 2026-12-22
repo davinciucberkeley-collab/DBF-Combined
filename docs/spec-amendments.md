@@ -4090,3 +4090,11 @@ Verbatim (Dillon, answering the list "1. Review the fix pass (T-276, T-278). 2. 
 > Do all of those 5 in order
 
 Reading: (1) a fresh reviewer checks T-276 and T-278, including the reel footer date, the Explorer BOM label date and whether any flight-sim input assumes the old 35 s hold; (2) a scout looks up a second seller or another compatible radio for the backordered transmitter and prices it against the BOM margin, with no purchase and no BOM change without his decision; (3) the reviewed R-DEC-05 hangar rows are promoted only where the review is clean and the findings are closed; (4) visuals for demo topics 3, 4 and 9 from existing data, no new simulation; (5) the December program report in the AM-111 six-part form. Nothing is pushed and no simulation round is run without his go.
+
+## AM-413 — 2026-12-21 — Push both
+
+Verbatim (Dillon, answering "Do you want me to push both commits (redesign/v1, and the hangar branch into pull request 24), or hold them?"):
+
+> Push both
+
+Reading: the go for one push of `redesign/v1` (commit eefa778c and this record) and one push of the hangar branch std/dillon-sims-dark-plots (commit 3c3df4d, reel footer date and source comment) into pull request 24. No merge, no new pull request, hangar main not written.
