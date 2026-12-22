@@ -4202,3 +4202,11 @@ Verbatim (Dillon, answering "Do you want me to run the failed Windows job on pul
 > Run it again
 
 Reading: the failed jobs of run 50970912414 on hangar pull request 25 are run again once and the result is read and recorded. No code change, no push.
+
+## AM-427 — 2026-12-21 — Push it
+
+Verbatim (Dillon, answering "Do you want me to push `redesign/v1`, or hold it?"):
+
+> Push it
+
+Reading: the go for one push of `redesign/v1` (commits 62438fdf, 5585d2c0 and this record). No merge.
