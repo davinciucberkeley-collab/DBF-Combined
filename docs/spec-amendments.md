@@ -4194,3 +4194,11 @@ Verbatim (Dillon, answering the list of next steps: 1 read the checks on pull re
 > Do 1 and 2
 
 Reading: (1) the check results on hangar pull request 25 at 72aaa70 are read and recorded; (2) a fresh reviewer checks hangar commits 366b83f and 72aaa70 and ledger row T-283. No push, no simulation, no purchase.
+
+## AM-426 — 2026-12-21 — Run the failed job again
+
+Verbatim (Dillon, answering "Do you want me to run the failed Windows job on pull request 25 again, or leave it for Tristan to see?"):
+
+> Run it again
+
+Reading: the failed jobs of run 50970912414 on hangar pull request 25 are run again once and the result is read and recorded. No code change, no push.
