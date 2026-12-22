@@ -4373,3 +4373,11 @@ Verbatim (Dillon, answering "Do you want me to push the hangar fixes into pull r
 > Push both
 
 Reading: the go for one push of hangar branch std/dillon-home-load-message (seven commits after 72aaa70, head 1456504, pull request 25) and one push of `redesign/v1`. No merge.
+
+## AM-447 — 2026-12-22 — Read the checks when they finish
+
+Verbatim (Dillon, answering "Do you want me to read pull request 25's checks once they finish, or leave that for later?"):
+
+> Yeah, red them once they finish
+
+Reading: "red" is read as "read". The checks of hangar pull request 25 at head 1456504 are watched until they finish and then read.
