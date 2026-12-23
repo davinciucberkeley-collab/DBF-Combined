@@ -4389,3 +4389,17 @@ Verbatim (Dillon):
 > The site repo should be deleted
 
 Reading: Dillon deleted davinciucberkeley-collab/dbf-hangar-preview himself. Checked 2026-12-22: `gh repo view` cannot resolve the repository and https://davinciucberkeley-collab.github.io/dbf-hangar-preview/home.html returns 404. The sign-in used here was not widened (scopes unchanged). The item of AM-439 / AM-440 is closed.
+
+## AM-449 — 2026-12-22 — Local hangar link; push the two commits
+
+Verbatim (Dillon, four messages in order; the first three arrived while the deletion of the preview repository was being recorded):
+
+> Is there anything more I can do at the moment
+
+> Give me a link so I can view the hangar locally
+
+> Or how do I do it
+
+> Push the two commits on redesign/v1
+
+Reading: the hangar is served on his laptop (http://localhost:8770/home.html, launch entry "hangar-viewer", folder ../dbf-hangar/viewer) and the command to start it himself is given. The last message is the go for one push of `redesign/v1` (commits d405f310, 6c6ff064 and this record). No merge.
