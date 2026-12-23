@@ -1,6 +1,6 @@
 # Pre-order audit: state of every finding after the fix pass (T-296)
 
-Date 2026-12-22. Source of the findings: `docs/audits/2026-12-22-preorder-audit.md` section 5; where a lane report and its double-check (V1 to V4) differ, the double-check was used. `A/` = `redesign/qp/A/`. Committed locally 2026-12-23 (AM-453); nothing is bought or pushed. The raw outputs `A/mechanism/out/T286_data/` and `T293_sims/` that the audit reports cite stay on the laptop only.
+Date 2026-12-22. Source of the findings: `docs/audits/2026-12-22-preorder-audit.md` section 5; where a lane report and its double-check (V1 to V4) differ, the double-check was used. `A/` = `redesign/qp/A/`. Committed and pushed 2026-12-23 (AM-453, AM-454); nothing is bought. The raw outputs `A/mechanism/out/T286_data/` and `T293_sims/` that the audit reports cite stay on the laptop only.
 
 **States.** FIXED = changed in this pass, with the file and the check. PARTLY = part changed, the rest named. DECISION Dn = waits for that decision of the audit's section 2 (D16 is new, see 2). HANGAR = belongs to the hangar repo, steps H-1 to H-6, not part of this pass. TEST = only a bench or flight test can close it; the test is written. NOT STARTED = named, not done. NONE NEEDED = the audit asks for no change.
 

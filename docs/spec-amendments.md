@@ -4453,3 +4453,11 @@ Verbatim (Dillon, answering "Do you want me to commit the audit fixes locally, w
 > Commit the working tree changes with a sensible message.
 
 Reading: the go for one local commit on `redesign/v1` of the audit (AM-450 to AM-452) and its fixes (T-296). No push, no merge. Left out: the raw outputs `redesign/qp/A/mechanism/out/T286_data/` and `T293_sims/` (laptop user path), and older untracked files that are not part of this work (the private reel drafts T187, T192, T195, T200, two T236 pictures, the 2 December meeting notes).
+
+## AM-454 — 2026-12-23 — Push the audit fixes
+
+Verbatim (Dillon, answering "Do you want me to push this commit to GitHub: push it, or not now?"):
+
+> Push it
+
+Reading: the go for one push of `redesign/v1` (commit c6d692db and this record). No merge.
