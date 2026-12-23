@@ -1,6 +1,6 @@
 # Bibliography: external sources used for concept A
 
-Generated 2026-12-22 from commit `537c6ce5` by `python -I tools/make_bibliography.py`. Do not edit by hand; regenerate.
+Generated 2026-12-22 from commit `d405f310` by `python -I tools/make_bibliography.py`. Do not edit by hand; regenerate.
 
 **352 sources** in two views (by kind, by subsystem). 15 entries whose page could not be used are listed last. Titles and status come from the reviewed table `docs/audits/explorer-text-2026-12-02/bib_titles.json`.
 
@@ -407,7 +407,7 @@ Generated 2026-12-22 from commit `537c6ce5` by `python -I tools/make_bibliograph
 | [davinciucberkeley-collab.github.io: DBF Combined](https://davinciucberkeley-collab.github.io/DBF-Combined/redesign/site/reel) | unreviewed: title from the URL path, page not opened | `docs/task-ledger.md` |
 | [davinciucberkeley-collab.github.io: dbf hangar](https://davinciucberkeley-collab.github.io/dbf-hangar) | unreviewed: title from the URL path, page not opened | `docs/DEMO-INDEX.md` |
 | [davinciucberkeley-collab.github.io: dbf hangar](https://davinciucberkeley-collab.github.io/dbf-hangar/home.html) | unreviewed: title from the URL path, page not opened | `docs/audits/2026-12-20-R3-records-review.md` |
-| [davinciucberkeley-collab.github.io: dbf hangar preview](https://davinciucberkeley-collab.github.io/dbf-hangar-preview/home.html) | unreviewed: title from the URL path, page not opened | `docs/task-ledger.md` |
+| [davinciucberkeley-collab.github.io: dbf hangar preview](https://davinciucberkeley-collab.github.io/dbf-hangar-preview/home.html) | unreviewed: title from the URL path, page not opened | `docs/spec-amendments.md`, `docs/task-ledger.md` |
 | [docs.davinci-app.com product page, cited in davinci-native-rebuild.md](https://docs.davinci-app.com/pages/modeling/objects/geometry.md) | unreviewed: page not opened; title from the site and the citing file) | `docs/integration/davinci-native-rebuild.md` |
 | [docs.davinci-app.com: release notes](https://docs.davinci-app.com/pages/release-notes/v5.0.0.md) | unreviewed: title from the URL path, page not opened | `docs/integration/davinci-native-rebuild.md` |
 | [GitHub: awesome design md](https://github.com/voltagent/awesome-design-md) | unreviewed: title from the URL path, page not opened | `docs/spec-amendments.md` |

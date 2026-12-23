@@ -4381,3 +4381,11 @@ Verbatim (Dillon, answering "Do you want me to read pull request 25's checks onc
 > Yeah, red them once they finish
 
 Reading: "red" is read as "read". The checks of hangar pull request 25 at head 1456504 are watched until they finish and then read.
+
+## AM-448 — 2026-12-22 — The preview site repository is deleted
+
+Verbatim (Dillon):
+
+> The site repo should be deleted
+
+Reading: Dillon deleted davinciucberkeley-collab/dbf-hangar-preview himself. Checked 2026-12-22: `gh repo view` cannot resolve the repository and https://davinciucberkeley-collab.github.io/dbf-hangar-preview/home.html returns 404. The sign-in used here was not widened (scopes unchanged). The item of AM-439 / AM-440 is closed.
