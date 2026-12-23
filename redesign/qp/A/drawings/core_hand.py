@@ -349,6 +349,8 @@ def analyse(job):
                 r['face'] = 'skin'
                 r['depth'] = 'buried in the CAD (foam %.1f above, floor %.1f below the skin): knife slit to %.1f, press the lead in' % (
                     (smin - z1) if half == 'U' else (z0 - smax), depth_sk[1], depth_sk[1])
+            if f['name'].startswith('pocket for the') and f.get('text'):
+                r['depth'] = f['text']                       # the true section: the x / z range of the slanted groove is only its bounds
             if 'face' not in r:
                 r['face'] = 'split' if r['type'] == 'R' else 'both'
             rows.append(r)

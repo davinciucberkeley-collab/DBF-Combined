@@ -94,7 +94,7 @@
   },
   {
    "id": "HRN-002",
-   "name": "XT90 female + 12 AWG tail (modelled housing; the tail wire mass is in HRN-001, AM-071)",
+   "name": "XT90 male (pins) + 12 AWG tail (modelled housing; the tail wire mass is in HRN-001, AM-071)",
    "subsystem": "harness",
    "status": "MODELLED",
    "mass_g": 4.5,
@@ -114,7 +114,7 @@
    "name": "Harness remainder, bottom-up (D-198): phase-lead extensions, splices, ESC ribbon, sensor leads, servo ties, sleeves / ties / tape / solder - lumped",
    "subsystem": "harness",
    "status": "MODELLED",
-   "mass_g": 87.1,
+   "mass_g": 87.0,
    "material": "copper / silicone",
    "cg_xyz_m": [
     0.03,
@@ -250,7 +250,7 @@
    "part_b": "HRN-002",
    "via": "CT-XT90",
    "owner": "harness",
-   "notes": "pack lead XT90 male (re-terminated by the students from the sold XT60, AM-071 M-1) mated to the aircraft XT90 female (disconnect); both lead pairs run outboard of the plate",
+   "notes": "pack lead XT90 female (sockets; re-terminated by the students from the sold XT60, AM-071 M-1) mated to the aircraft XT90 male (pins; disconnect); both lead pairs run outboard of the plate",
    "wire": {
     "gauge_awg": 12,
     "connector": "XT90",
@@ -273,7 +273,7 @@
    "part_b": "AVN-002",
    "via": "CT-SOLDER-DC",
    "owner": "harness",
-   "notes": "AM-071 C-1: 12 AWG pair from the XT90 female (aircraft tail) to the FC BAT-IN + GND pads (power input of the Kakute current sensor): through the bottom-open cover slot, climbs behind the ESC, crosses over the ESC and the S5 servo lead, down onto the inboard-edge pads (EST layout); enclosed under the cover and its FC annex after the slot",
+   "notes": "AM-071 C-1: 12 AWG pair from the XT90 male (pins, aircraft tail) to the FC BAT-IN + GND pads (power input of the Kakute current sensor): through the bottom-open cover slot, climbs behind the ESC, crosses over the ESC and the right servo lead, down into the gap between the two FC boards onto the pads at the inboard edge of the lower board; enclosed under the cover and its FC annex after the slot",
    "wire": {
     "gauge_awg": 12,
     "connector": "solder + heat-shrink",
@@ -296,7 +296,7 @@
    "part_b": "PRP-003",
    "via": "CT-SOLDER-DC",
    "owner": "harness",
-   "notes": "AM-071 C-1: 12 AWG pair from the FC BAT-OUT + GND pads (sensor output) to the ESC battery pads, solder both ends: out of the inboard edge pads, +y in the central bay, aft over the S5 servo lead and the ESC, down onto the BAT pad; fully under the cover and its FC annex",
+   "notes": "AM-071 C-1: 12 AWG pair from the FC BAT-OUT + GND pads (sensor output) to the ESC battery pads, solder both ends: out of the gap between the two FC boards at the inboard edge, +y in the central bay, aft over the right servo lead and the ESC, down onto the BAT pad; fully under the cover and its FC annex",
    "wire": {
     "gauge_awg": 12,
     "connector": "solder + heat-shrink",
@@ -319,10 +319,10 @@
    "part_b": "HRN-002",
    "via": "CT-SOLDER-DC",
    "owner": "harness",
-   "notes": "D-199: pack power leads (vendor lead, gauge \"-\": the RDQ page was not readable, AM-071) from the pack end face through the tray end-wall notch, down to the skin and along it to the XT90 male; taped on the skin",
+   "notes": "D-199: pack power leads (vendor lead, gauge \"-\": the RDQ page was not readable, AM-071) from the pack end face through the tray end-wall notch, down to the skin and along it to the XT90 female (sockets); taped on the skin",
    "wire": {
     "gauge_awg": "-",
-    "connector": "vendor leads to XT90 male",
+    "connector": "vendor leads to XT90 female",
     "route_id": "R-A-13",
     "support_points": [
      "tray end-wall notch",
@@ -470,7 +470,7 @@
    "part_b": "AVN-002",
    "via": "CT-JST-GH-6",
    "owner": "harness",
-   "notes": "ESC lead to the FC (signals, telemetry): 5 conductors, soldered to the FC pads (the Kakute has pads, not sockets: docs.holybro.com pinout 2026-11-15). AM-071 C-1: the VBAT conductor is removed, the FC is now powered through its BAT-IN pad by the battery pair E-HRN-12 (the 26 AWG strand would have carried the servo-rail input current through a 1.0 mm-pitch contact)",
+   "notes": "ESC lead to the FC: 5 conductors, soldered to the FC pads M1, M2, M3, M4 and the ground pad of the M1 row, leading-edge side of the flight board (the Kakute has no ESC socket). AM-071 C-1: the VBAT conductor is removed, the FC is now powered through its BAT-IN pad by the battery pair E-HRN-12 (the 26 AWG strand would have carried the servo-rail input current through a 1.0 mm-pitch contact)",
    "wire": {
     "gauge_awg": 26,
     "connector": "JST-GH 6-pin",
@@ -489,7 +489,7 @@
    "part_b": "MEC-001-R",
    "via": "CT-SERVO-JR",
    "owner": "harness",
-   "notes": "servo lead R: 3-conductor ribbon, soldered to the FC pad M5/M6 (JR plug cut off; the FC has pads only), laid on the skin to the servo",
+   "notes": "servo lead R: 3-conductor ribbon, soldered to the FC pads M6 (SERVO6), Vx and G of the same row (JR plug cut off; the FC has pads only), laid in its core groove to the servo",
    "wire": {
     "gauge_awg": 26,
     "connector": "JR 3-pin",
@@ -509,7 +509,7 @@
    "part_b": "MEC-001-L",
    "via": "CT-SERVO-JR",
    "owner": "harness",
-   "notes": "servo lead L: 3-conductor ribbon, soldered to the FC pad M5/M6 (JR plug cut off; the FC has pads only), laid on the skin to the servo",
+   "notes": "servo lead L: 3-conductor ribbon, soldered to the FC pads M5 (SERVO5), Vx and G of the same row (JR plug cut off; the FC has pads only), laid in its core groove to the servo",
    "wire": {
     "gauge_awg": 26,
     "connector": "JR 3-pin",
@@ -529,7 +529,7 @@
    "part_b": "AVN-003",
    "via": "CT-JST-GH-4",
    "owner": "harness",
-   "notes": "RX UART (CRSF wire soldered at the RX pads), enclosed under the bay cover and the RX hood (T-022 Q4) lead",
+   "notes": "RX CRSF (4 conductors: FC pads R5, T5 (SERIAL5), 5V and G to the four RX pads, soldered both ends), enclosed under the bay cover lead",
    "wire": {
     "gauge_awg": 28,
     "connector": "CT-JST-GH-4",
@@ -548,7 +548,7 @@
    "part_b": "AVN-004",
    "via": "CT-JST-GH-6",
    "owner": "harness",
-   "notes": "GPS (plug on the GPS board, other end soldered to the FC) lead",
+   "notes": "GPS (plug at both ends: FC socket GPS & I2C1 (JST-GH 6-pin) and the GPS board; if the GPS cable has no GH plug, solder it to a GH pigtail) lead",
    "wire": {
     "gauge_awg": 28,
     "connector": "CT-JST-GH-6",
@@ -567,7 +567,7 @@
    "part_b": "AVN-005",
    "via": "CT-JST-GH-4",
    "owner": "harness",
-   "notes": "airspeed I2C (plug on the MS4525 board, other end soldered to the FC), enclosed under the bay cover, through the window drop and in the core groove (T-022 Q4) lead",
+   "notes": "airspeed I2C (plug at both ends: FC socket I2C2 (JST-GH 4-pin) and the MS4525 board; the extension is spliced in between), enclosed under the bay cover, through the window drop and in the core groove (T-022 Q4) lead",
    "wire": {
     "gauge_awg": 28,
     "connector": "CT-JST-GH-4",

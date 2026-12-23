@@ -10,12 +10,12 @@
   "lo": [
    -0.1517,
    -0.475,
-   -0.2326
+   -0.2053
   ],
   "hi": [
    0.3405,
    0.475,
-   0.2326
+   0.2053
   ]
  },
  "views": {
@@ -162,27 +162,27 @@
     "WNG-007-R": {
      "bbox_px": [
       1024.8,
-      470.1,
+      472.2,
       1173.2,
       504.5
      ],
      "subsystem": "wing",
-     "name": "Elevon balance (D-187 v2, D-205, T-077 p8 R): 10.0 g lead strip 20 mm ahead of the hinge (10 x 0.83 mm x 106 mm; T-077 p8 flutter re-run) + 2 PETG/CF tabs 0.5 g (caps are separate parts WNG-008)"
+     "name": "Elevon balance (D-187 v2, D-205, T-077 p8 R): 10.0 g lead strip 20 mm ahead of the hinge (7.0 x 1.19 mm x 106 mm, three layers of 1/64 in lead sheet; T-077 p8 flutter re-run) + 2 PETG/CF tabs 0.5 g (caps are separate parts WNG-008)"
     },
     "WNG-007-L": {
      "bbox_px": [
       226.8,
-      470.1,
+      472.2,
       375.2,
       504.5
      ],
      "subsystem": "wing",
-     "name": "Elevon balance (D-187 v2, D-205, T-077 p8 L): 10.0 g lead strip 20 mm ahead of the hinge (10 x 0.83 mm x 106 mm; T-077 p8 flutter re-run) + 2 PETG/CF tabs 0.5 g (caps are separate parts WNG-008)"
+     "name": "Elevon balance (D-187 v2, D-205, T-077 p8 L): 10.0 g lead strip 20 mm ahead of the hinge (7.0 x 1.19 mm x 106 mm, three layers of 1/64 in lead sheet; T-077 p8 flutter re-run) + 2 PETG/CF tabs 0.5 g (caps are separate parts WNG-008)"
     },
     "WNG-008-RU": {
      "bbox_px": [
       1017.8,
-      436.8,
+      441.0,
       1180.2,
       499.5
      ],
@@ -192,7 +192,7 @@
     "WNG-008-LU": {
      "bbox_px": [
       219.8,
-      436.8,
+      441.0,
       382.2,
       499.5
      ],
@@ -202,7 +202,7 @@
     "WNG-008-RL": {
      "bbox_px": [
       1017.8,
-      439.6,
+      443.8,
       1180.2,
       499.5
      ],
@@ -212,7 +212,7 @@
     "WNG-008-LL": {
      "bbox_px": [
       219.8,
-      439.6,
+      443.8,
       382.2,
       499.5
      ],
@@ -272,12 +272,12 @@
     "WNG-012": {
      "bbox_px": [
       140.0,
-      499.3,
+      499.7,
       1260.0,
-      503.8
+      502.8
      ],
      "subsystem": "wing",
-     "name": "Cove CF strip, section 6 x 0.5 mm = 3 mm2 (only the area is given, T-071 l.32; width, thickness and product -), y -0.40..+0.40, under the skin on the cove face; mass = volume x 1.55 g/cm3"
+     "name": "Cove CF strip 3 x 1 mm (BOM T5; the 3 mm2 section of T-071 l.32), y -0.40..+0.40, under the skin on the cove face; mass = volume x 1.55 g/cm3"
     },
     "WNG-014-R": {
      "bbox_px": [
@@ -487,7 +487,7 @@
       201.6
      ],
      "subsystem": "cage",
-     "name": "Hub (machined 6061-T6, D-220 / D-221 / D-222: two OCTAGONAL sleeves 16 mm across flats, 1.0 mm wall at the flats, over s +-32 mm of both arm tubes, 38.5 x 20 x 20 mm centre block on the bridge axis to the tray face, 3 mm edge radii, internal radii 1.0 / 0.9 mm at the junctions (OCC mesh, hub_body.py), 0.5 mm sleeve-mouth and lead-exit chamfers, 2 strut sockets, tray flange; hub pockets T-077 p4: block aft of x +15.5 and the 30 mm bond collar (D-220) turned to a cylinder R 9.25 mm about the bridge axis (wall 1.25 mm round the 16 mm bore); mass = drawn volume x 2.70 g/cm3)"
+     "name": "Hub (machined 6061-T6, D-220 / D-221 / D-222: two OCTAGONAL sleeves 14 mm across flats, 1.0 mm wall at the flats, over s +-32 mm of both arm tubes, tube bores drawn 10 mm (12 mm over the doublers, s 11..32 mm), 37.5 x 20 x 20 mm centre block on the bridge axis to the tray face, 3 mm edge radii, internal radii 1.0 / 0.9 mm at the junctions, 0.5 mm sleeve-mouth and lead-exit chamfers, 2 strut sockets, tray flange; hub pockets T-077 p4: block aft of x +15.5 and the 30 mm bond collar (D-220) turned to a cylinder R 9.25 mm about the bridge axis (wall 1.25 mm round the 16 mm bore); final ream and flats: D-289)"
     },
     "CGE-002-A": {
      "bbox_px": [
@@ -521,9 +521,9 @@
     },
     "CGE-003-UR": {
      "bbox_px": [
-      975.1,
+      976.0,
       106.7,
-      1060.4,
+      1061.4,
       146.9
      ],
      "subsystem": "cage",
@@ -611,9 +611,9 @@
     },
     "CGE-003-LL": {
      "bbox_px": [
-      339.6,
+      338.6,
       106.7,
-      424.9,
+      424.0,
       146.9
      ],
      "subsystem": "cage",
@@ -711,9 +711,9 @@
     },
     "PRP-001-UR": {
      "bbox_px": [
-      981.4,
+      995.5,
       58.3,
-      1042.9,
+      1057.0,
       119.1
      ],
      "subsystem": "propulsion",
@@ -721,9 +721,9 @@
     },
     "PRP-006-UR": {
      "bbox_px": [
-      985.4,
+      989.8,
       99.1,
-      1048.6,
+      1053.0,
       134.5
      ],
      "subsystem": "propulsion",
@@ -731,9 +731,9 @@
     },
     "PRP-004-UR": {
      "bbox_px": [
-      986.9,
+      1013.4,
       33.0,
-      1025.0,
+      1051.5,
       72.8
      ],
      "subsystem": "propulsion",
@@ -741,9 +741,9 @@
     },
     "PRP-005-UR": {
      "bbox_px": [
-      995.7,
+      1025.3,
       38.4,
-      1013.1,
+      1042.7,
       48.9
      ],
      "subsystem": "propulsion",
@@ -751,9 +751,9 @@
     },
     "PRP-002-UR": {
      "bbox_px": [
-      861.8,
+      888.4,
       37.7,
-      1150.0,
+      1176.6,
       66.9
      ],
      "subsystem": "propulsion",
@@ -861,9 +861,9 @@
     },
     "PRP-001-LL": {
      "bbox_px": [
-      357.1,
+      343.0,
       58.3,
-      418.6,
+      404.5,
       119.1
      ],
      "subsystem": "propulsion",
@@ -871,9 +871,9 @@
     },
     "PRP-006-LL": {
      "bbox_px": [
-      351.4,
+      347.0,
       99.1,
-      414.6,
+      410.2,
       134.5
      ],
      "subsystem": "propulsion",
@@ -881,9 +881,9 @@
     },
     "PRP-004-LL": {
      "bbox_px": [
-      375.0,
+      348.5,
       33.0,
-      413.1,
+      386.6,
       72.8
      ],
      "subsystem": "propulsion",
@@ -891,9 +891,9 @@
     },
     "PRP-005-LL": {
      "bbox_px": [
-      386.9,
+      357.3,
       38.4,
-      404.3,
+      374.7,
       48.9
      ],
      "subsystem": "propulsion",
@@ -901,9 +901,9 @@
     },
     "PRP-002-LL": {
      "bbox_px": [
-      250.0,
+      223.4,
       37.7,
-      538.2,
+      511.6,
       66.9
      ],
      "subsystem": "propulsion",
@@ -927,7 +927,7 @@
       358.4
      ],
      "subsystem": "power",
-     "name": "Pack RDQ Series 2800 mAh 4S 100C, XT60 as sold re-terminated to an XT90 male (BOM W10 pigtail cut to 25 mm and lap-spliced, AM-071 review N-6) (107 x 33 x 46 mm, 270 g, T-077; + 3.4 g EST: XT90 male 4.5 g - XT60 3.0 g + 2 x 25 mm of 12 AWG at 38 g/m)"
+     "name": "Pack RDQ Series 2800 mAh 4S 100C, XT60 as sold re-terminated to an XT90 female, sockets (BOM W10 pigtail cut to 25 mm and lap-spliced, AM-071 review N-6) (107 x 33 x 46 mm, 270 g, T-077; + 3.4 g EST: XT90 half 4.5 g - XT60 3.0 g + 2 x 25 mm of 12 AWG at 38 g/m)"
     },
     "PWR-003": {
      "bbox_px": [
@@ -957,7 +957,7 @@
       401.8
      ],
      "subsystem": "avionics",
-     "name": "R2 mounting bosses (T-073 R2, T-077 p5): 4 FC bosses 6 x 6 mm on the 25 x 25 pattern with M2 hex-nut pockets, 4 ESC bosses 6 x 6 on the 20 x 20 pattern, 4 GPS corner pads 6 x 6 and 2 RX strip pads 5 x 11 mm (T-073 s.R2 Phase 2: GPS / RX pads), each up to the pad plane ZP (heights from the skin), bonded to the skin, printed PETG 6 x 6 x h (T-070); mass = drawn volume x T-067 basis"
+     "name": "R2 mounting bosses (T-073 R2, T-077 p5): 4 FC pad posts 6 x 6 mm on the 80 mm square, no holes, 4 ESC bosses 6 x 6 on the 20 x 20 pattern, 4 GPS corner pads 6 x 6 and 2 RX strip pads 5 x 11 mm (T-073 s.R2 Phase 2: GPS / RX pads), each up to the pad plane ZP (heights from the skin), bonded to the skin, printed PETG 6 x 6 x h (T-070); mass = drawn volume x T-067 basis"
     },
     "AVN-007": {
      "bbox_px": [
@@ -1003,11 +1003,11 @@
      "bbox_px": [
       563.5,
       292.6,
-      626.5,
-      334.6
+      630.2,
+      335.0
      ],
      "subsystem": "avionics",
-     "name": "Flight controller Holybro Kakute H743-Wing, 45 x 30 x 13.5 mm (V docs.holybro.com kakute-h743-wing, read 2026-11-20), M2 25 x 25 mm, 28 g with USB extender; drawn: PCB 45 x 30 x 1.6 mm (PCB thickness EST, vendor -), corner radius -, hole diameter - (2.2 mm drawn), connector and header outlines and heights - (not drawn; the 13.5 mm overall height is a wiring keep-out), orientation 45 mm along y is my choice; position (T-092, D-239): board centre x 47 mm, y -75 mm (75 mm off the wing centre, left side, hard-mounted); IMU chip position on the board \"-\" (not published)"
+     "name": "Flight controller Holybro Kakute H743-Wing: two 45 x 30 x 1.6 mm boards 7.0 mm apart, 14.6 mm overall, M2 holes 2.2 mm on 25 x 25 mm, 28 g with USB extender (READ, knowledge/2026-12-22-kakute-h743-wing-layout.md); drawn at SCALED positions: lower (power) board with the battery pads, four standoffs, 2 x 5 header, flight board with its 77 pads (names of revision RC04), JST-GH sockets GPS & I2C1, I2C2 and CAN, USB lead socket underneath, IMU, arrow, and the two plugs of the GPS and airspeed leads (plug width EST); corner radius EST 1.5 mm; not drawn because no height or size is published: chips, shunt, SD slot, USB extender board; mounted with the arrow to the left wing tip, top up (AHRS_ORIENTATION 6 = yaw 270); position (T-092, D-239): board centre x 47 mm, y -75 mm (75 mm off the wing centre, left side, on the soft mount)"
     },
     "HWC-001": {
      "bbox_px": [
@@ -1017,7 +1017,7 @@
       333.8
      ],
      "subsystem": "avionics",
-     "name": "FC mounting screws: 4 x M2 pan screw (stock, length per hole 8-10 mm, T-077 p5)"
+     "name": "FC mounting screws: 4 x M2 x 16 pan screw through both FC boards and the standoffs (T-301b; stock length)"
     },
     "HWC-003": {
      "bbox_px": [
@@ -1067,7 +1067,7 @@
       408.1
      ],
      "subsystem": "avionics",
-     "name": "Bay cover (D-198, T-022 Q4): 0.6 mm printed PETG hood over the FC (T-092: now at y -75 under the FC annex, x 22.5-72.2, y -99 to -26.5), ESC and the phase-lead runs from the foam ditch to the ESC pads, with a low annex (RX hood) over the receiver enclosing the RX UART lead; bottom-open slots for the GPS lead, the battery tail and the two antennas"
+     "name": "Bay cover (D-198, T-022 Q4): 0.4 mm printed PETG hood over the FC (T-092: now at y -75 under the FC annex, x 22.5-72.2, y -99 to -26.5), ESC and the phase-lead runs from the foam ditch to the ESC pads, with a low annex (RX hood) over the receiver enclosing the RX UART lead; bottom-open slots for the GPS lead, the battery tail and the two antennas"
     },
     "AVN-006": {
      "bbox_px": [
@@ -1347,14 +1347,14 @@
       381.7
      ],
      "subsystem": "harness",
-     "name": "XT90 female + 12 AWG tail (modelled housing; the tail wire mass is in HRN-001, AM-071)"
+     "name": "XT90 male (pins) + 12 AWG tail (modelled housing; the tail wire mass is in HRN-001, AM-071)"
     }
    }
   },
   "front": {
    "file": "a-front.webp",
    "w": 1400,
-   "h": 722,
+   "h": 645,
    "az_deg": 0,
    "el_deg": 0,
    "r": [
@@ -1368,15 +1368,15 @@
     1.0
    ],
    "cu": 0.0,
-   "cv": -0.0,
+   "cv": 0.0,
    "ortho": true,
    "parts": {
     "WNG-001": {
      "bbox_px": [
       35.0,
-      343.7,
+      305.2,
       1365.0,
-      377.3
+      338.8
      ],
      "subsystem": "wing",
      "name": "Wing core, XPS 25 kg/m3 + tape skin + glue + hinge tape (lumped)"
@@ -1384,9 +1384,9 @@
     "WNG-015-R": {
      "bbox_px": [
       35.0,
-      360.6,
+      322.1,
       135.8,
-      373.0
+      334.5
      ],
      "subsystem": "wing",
      "name": "Fixed trailing-edge strip (R, D-278 / T-143b): XPS 25 kg/m3, the wing aft section (hinge x 183.8 mm to the trailing edge) with its nose on the slanted cove face, bonded to the core cove face, tape skin, no glass; |y| 403..475 mm; EST mass = section 266 mm2 x 72 mm x 25 kg/m3 foam 0.48 g + tape 0.51 g (54 g/m2 EST) + epoxy bond line 0.16 g"
@@ -1394,9 +1394,9 @@
     "WNG-015-L": {
      "bbox_px": [
       1264.2,
-      360.6,
+      322.1,
       1365.0,
-      373.0
+      334.5
      ],
      "subsystem": "wing",
      "name": "Fixed trailing-edge strip (L, D-278 / T-143b): XPS 25 kg/m3, the wing aft section (hinge x 183.8 mm to the trailing edge) with its nose on the slanted cove face, bonded to the core cove face, tape skin, no glass; |y| 403..475 mm; EST mass = section 266 mm2 x 72 mm x 25 kg/m3 foam 0.48 g + tape 0.51 g (54 g/m2 EST) + epoxy bond line 0.16 g"
@@ -1404,9 +1404,9 @@
     "WNG-016": {
      "bbox_px": [
       644.7,
-      360.6,
+      322.1,
       755.3,
-      373.0
+      334.5
      ],
      "subsystem": "wing",
      "name": "Fixed trailing-edge strip, centre (D-279 / T-143e): XPS 25 kg/m3, the wing aft section (hinge x 183.8 mm to the trailing edge) with its nose on the slanted cove face, bonded to the (skinned) core cove face between the two elevons, tape skin, no glass; |y| <= 39.5 mm (the elevon end clearance 0.5 mm inside ELEV_Y0 40 mm); EST mass = section 266 mm2 x 79 mm x 25 kg/m3 foam 0.53 g + tape 0.57 g (54 g/m2 EST, both end faces) + epoxy bond line 0.18 g"
@@ -1414,9 +1414,9 @@
     "WNG-002": {
      "bbox_px": [
       35.0,
-      352.6,
+      314.1,
       1365.0,
-      369.4
+      330.9
      ],
      "subsystem": "wing",
      "name": "Spar, CF tube 12x10 x 0.95 m (D-278: full span B, tip to tip, flush with the core tips)"
@@ -1424,9 +1424,9 @@
     "WNG-003-C": {
      "bbox_px": [
       686.0,
-      354.1,
+      315.6,
       714.0,
-      367.9
+      329.4
      ],
      "subsystem": "wing",
      "name": "Spar plug (centre clamp)"
@@ -1434,9 +1434,9 @@
     "WNG-004-R": {
      "bbox_px": [
       266.0,
-      354.1,
+      315.6,
       294.0,
-      367.9
+      329.4
      ],
      "subsystem": "wing",
      "name": "Spar plug (right strut clamp)"
@@ -1444,9 +1444,9 @@
     "WNG-004-L": {
      "bbox_px": [
       1106.0,
-      354.1,
+      315.6,
       1134.0,
-      367.9
+      329.4
      ],
      "subsystem": "wing",
      "name": "Spar plug (left strut clamp)"
@@ -1454,9 +1454,9 @@
     "WNG-005-R": {
      "bbox_px": [
       154.0,
-      354.1,
+      315.6,
       182.0,
-      367.9
+      329.4
      ],
      "subsystem": "wing",
      "name": "Spar plug (right rib clamp)"
@@ -1464,9 +1464,9 @@
     "WNG-005-L": {
      "bbox_px": [
       1218.0,
-      354.1,
+      315.6,
       1246.0,
-      367.9
+      329.4
      ],
      "subsystem": "wing",
      "name": "Spar plug (left rib clamp)"
@@ -1474,9 +1474,9 @@
     "WNG-006-R": {
      "bbox_px": [
       210.7,
-      359.8,
+      321.3,
       643.3,
-      373.5
+      335.0
      ],
      "subsystem": "wing",
      "name": "Elevon right (D-271: 2 plies 1080 glass + epoxy wet-layup skin on both faces and the nose face, a closed torsion cell; tape hinge on the upper surface only; mass 6.7 g foam + tape + 5.7 g EST glass net of the tape)"
@@ -1484,9 +1484,9 @@
     "WNG-006-L": {
      "bbox_px": [
       756.7,
-      359.8,
+      321.3,
       1189.3,
-      373.5
+      335.0
      ],
      "subsystem": "wing",
      "name": "Elevon left (D-271: glass skin as the right elevon)"
@@ -1494,29 +1494,29 @@
     "WNG-007-R": {
      "bbox_px": [
       226.8,
-      364.4,
+      325.9,
       375.2,
-      366.3
+      327.8
      ],
      "subsystem": "wing",
-     "name": "Elevon balance (D-187 v2, D-205, T-077 p8 R): 10.0 g lead strip 20 mm ahead of the hinge (10 x 0.83 mm x 106 mm; T-077 p8 flutter re-run) + 2 PETG/CF tabs 0.5 g (caps are separate parts WNG-008)"
+     "name": "Elevon balance (D-187 v2, D-205, T-077 p8 R): 10.0 g lead strip 20 mm ahead of the hinge (7.0 x 1.19 mm x 106 mm, three layers of 1/64 in lead sheet; T-077 p8 flutter re-run) + 2 PETG/CF tabs 0.5 g (caps are separate parts WNG-008)"
     },
     "WNG-007-L": {
      "bbox_px": [
       1024.8,
-      364.4,
+      325.9,
       1173.2,
-      366.3
+      327.8
      ],
      "subsystem": "wing",
-     "name": "Elevon balance (D-187 v2, D-205, T-077 p8 L): 10.0 g lead strip 20 mm ahead of the hinge (10 x 0.83 mm x 106 mm; T-077 p8 flutter re-run) + 2 PETG/CF tabs 0.5 g (caps are separate parts WNG-008)"
+     "name": "Elevon balance (D-187 v2, D-205, T-077 p8 L): 10.0 g lead strip 20 mm ahead of the hinge (7.0 x 1.19 mm x 106 mm, three layers of 1/64 in lead sheet; T-077 p8 flutter re-run) + 2 PETG/CF tabs 0.5 g (caps are separate parts WNG-008)"
     },
     "WNG-008-RU": {
      "bbox_px": [
       219.8,
-      350.0,
+      312.1,
       382.2,
-      359.8
+      321.3
      ],
      "subsystem": "wing",
      "name": "Lens cap + stop bosses (R, upper skin): wall 0.6 mm, >= 0.5 mm clearance to the lead at the +-21 deg stop"
@@ -1524,9 +1524,9 @@
     "WNG-008-LU": {
      "bbox_px": [
       1017.8,
-      350.0,
+      312.1,
       1180.2,
-      359.8
+      321.3
      ],
      "subsystem": "wing",
      "name": "Lens cap + stop bosses (L, upper skin): wall 0.6 mm, >= 0.5 mm clearance to the lead at the +-21 deg stop"
@@ -1534,9 +1534,9 @@
     "WNG-008-RL": {
      "bbox_px": [
       219.8,
-      370.5,
+      332.5,
       382.2,
-      379.6
+      340.6
      ],
      "subsystem": "wing",
      "name": "Lens cap + stop bosses (R, lower skin): wall 0.6 mm, >= 0.5 mm clearance to the lead at the +-21 deg stop"
@@ -1544,9 +1544,9 @@
     "WNG-008-LL": {
      "bbox_px": [
       1017.8,
-      370.5,
+      332.5,
       1180.2,
-      379.6
+      340.6
      ],
      "subsystem": "wing",
      "name": "Lens cap + stop bosses (L, lower skin): wall 0.6 mm, >= 0.5 mm clearance to the lead at the +-21 deg stop"
@@ -1554,9 +1554,9 @@
     "WNG-010-R": {
      "bbox_px": [
       185.5,
-      352.7,
+      314.2,
       210.7,
-      368.4
+      329.9
      ],
      "subsystem": "wing",
      "name": "Hinge damper rotor (R): sleeve + flange bonded on the elevon tip"
@@ -1564,9 +1564,9 @@
     "WNG-010-L": {
      "bbox_px": [
       1189.3,
-      352.7,
+      314.2,
       1214.5,
-      368.4
+      329.9
      ],
      "subsystem": "wing",
      "name": "Hinge damper rotor (L): sleeve + flange bonded on the elevon tip"
@@ -1574,9 +1574,9 @@
     "WNG-009-R": {
      "bbox_px": [
       183.4,
-      351.7,
+      313.2,
       209.0,
-      369.5
+      331.0
      ],
      "subsystem": "wing",
      "name": "Hinge damper stator (R): printed housing + pin, 40,000 cSt silicone fluid (D-283; preload strips removed)"
@@ -1584,9 +1584,9 @@
     "WNG-009-L": {
      "bbox_px": [
       1191.0,
-      351.7,
+      313.2,
       1216.6,
-      369.5
+      331.0
      ],
      "subsystem": "wing",
      "name": "Hinge damper stator (L): printed housing + pin, 40,000 cSt silicone fluid (D-283; preload strips removed)"
@@ -1594,9 +1594,9 @@
     "WNG-011": {
      "bbox_px": [
       140.0,
-      343.7,
+      305.2,
       1260.0,
-      377.3
+      338.8
      ],
      "subsystem": "wing",
      "name": "Wing torsion skin: 1 ply 48 g/m2 glass at +-45 deg wet-laid on the core, closed over the leading edge and the cove face, y -0.40..+0.40, wet ply 0.054 mm (EST) drawn as a shell inside the core outline; openings as the core (slots, pockets, windows); mass = shell volume x 1.63 g/cm3 (88 g/m2 / 0.054 mm, T-071 l.24)"
@@ -1604,19 +1604,19 @@
     "WNG-012": {
      "bbox_px": [
       140.0,
-      362.7,
+      325.7,
       1260.0,
-      370.5
+      330.1
      ],
      "subsystem": "wing",
-     "name": "Cove CF strip, section 6 x 0.5 mm = 3 mm2 (only the area is given, T-071 l.32; width, thickness and product -), y -0.40..+0.40, under the skin on the cove face; mass = volume x 1.55 g/cm3"
+     "name": "Cove CF strip 3 x 1 mm (BOM T5; the 3 mm2 section of T-071 l.32), y -0.40..+0.40, under the skin on the cove face; mass = volume x 1.55 g/cm3"
     },
     "WNG-014-R": {
      "bbox_px": [
       140.0,
-      343.7,
+      305.2,
       627.2,
-      377.2
+      338.7
      ],
      "subsystem": "wing",
      "name": "Wing torsion skin plies 2-3 (R, T-077 p8, D-226 / AM-016): 2 more plies of 48 g/m2 glass at +-45 deg wet-laid over ply 1, |y| 0.052..0.400 (the torsion bay between the centre and fin bulkheads plus laps), closed over the LE and the cove face; drawn inside ply 1 (core machined smaller by the total); mass = shell volume x 1.63 g/cm3"
@@ -1624,9 +1624,9 @@
     "WNG-014-L": {
      "bbox_px": [
       772.8,
-      343.7,
+      305.2,
       1260.0,
-      377.2
+      338.7
      ],
      "subsystem": "wing",
      "name": "Wing torsion skin plies 2-3 (L, T-077 p8, D-226 / AM-016): 2 more plies of 48 g/m2 glass at +-45 deg wet-laid over ply 1, |y| 0.052..0.400 (the torsion bay between the centre and fin bulkheads plus laps), closed over the LE and the cove face; drawn inside ply 1 (core machined smaller by the total); mass = shell volume x 1.63 g/cm3"
@@ -1634,9 +1634,9 @@
     "WNG-013-R": {
      "bbox_px": [
       615.3,
-      343.9,
+      305.4,
       616.0,
-      377.1
+      338.6
      ],
      "subsystem": "wing",
      "name": "Centre bulkhead (R, T-077 p8, D-226 s3): 0.5 mm CF sheet (waterjet, BOM T2) cut to the cell inside the 3 skin plies (LE to the cove), y 60.0..60.5 mm, spar hole 12 mm (flox), servo-lead slot and (left) I2C hole; 2-ply 1080 tape lap 8 mm on the skin round the edge; CGE-006 flange bonded on its inboard face. Mass = plate 2.55 g (area x 0.5 mm x 1.6 g/cm3) + tape lap 1.07 g + flange bond line 0.37 g (EST)"
@@ -1644,9 +1644,9 @@
     "WNG-013-L": {
      "bbox_px": [
       784.0,
-      343.9,
+      305.4,
       784.7,
-      377.1
+      338.6
      ],
      "subsystem": "wing",
      "name": "Centre bulkhead (L, T-077 p8, D-226 s3): 0.5 mm CF sheet (waterjet, BOM T2) cut to the cell inside the 3 skin plies (LE to the cove), y -60.0..60.5 mm, spar hole 12 mm (flox), servo-lead slot and (left) I2C hole; 2-ply 1080 tape lap 8 mm on the skin round the edge; CGE-006 flange bonded on its inboard face. Mass = plate 2.55 g (area x 0.5 mm x 1.6 g/cm3) + tape lap 1.07 g + flange bond line 0.37 g (EST)"
@@ -1654,9 +1654,9 @@
     "FIN-001-R": {
      "bbox_px": [
       156.8,
-      89.8,
+      51.3,
       179.2,
-      632.2
+      593.7
      ],
      "subsystem": "fins",
      "name": "Fin tube 16x14 x 0.3874 m (R; T-084: 2 x FIN_H, was 0.36 m)"
@@ -1664,9 +1664,9 @@
     "FIN-001-L": {
      "bbox_px": [
       1220.8,
-      89.8,
+      51.3,
       1243.2,
-      632.2
+      593.7
      ],
      "subsystem": "fins",
      "name": "Fin tube 16x14 x 0.3874 m (L; T-084: 2 x FIN_H, was 0.36 m)"
@@ -1674,9 +1674,9 @@
     "FIN-002-R": {
      "bbox_px": [
       146.3,
-      343.5,
+      305.0,
       181.3,
-      378.5
+      340.0
      ],
      "subsystem": "fins",
      "name": "Fin rib tube 25x23 (R)"
@@ -1684,9 +1684,9 @@
     "FIN-002-L": {
      "bbox_px": [
       1218.7,
-      343.5,
+      305.0,
       1253.7,
-      378.5
+      340.0
      ],
      "subsystem": "fins",
      "name": "Fin rib tube 25x23 (L)"
@@ -1694,9 +1694,9 @@
     "FIN-003-R": {
      "bbox_px": [
       146.6,
-      334.4,
+      295.9,
       181.0,
-      387.6
+      349.1
      ],
      "subsystem": "fins",
      "name": "Fin root fitting (R; T-083b, replaces the PETG root block): machined 6061-T6, ring OD 18.2 / bore 16.2 x 38 mm on the fin tube, plug OD 22.8 / ID 20.8 x 31 mm bonded inside the 25x23 rib end, end plate 2.0 mm x 24.6 mm diameter notched by the fin tube; mass = drawn volume (voxel 0.2 mm) x 2.70 g/cm3"
@@ -1704,9 +1704,9 @@
     "FIN-003-L": {
      "bbox_px": [
       1219.0,
-      334.4,
+      295.9,
       1253.4,
-      387.6
+      349.1
      ],
      "subsystem": "fins",
      "name": "Fin root fitting (L; T-083b, replaces the PETG root block): machined 6061-T6, ring OD 18.2 / bore 16.2 x 38 mm on the fin tube, plug OD 22.8 / ID 20.8 x 31 mm bonded inside the 25x23 rib end, end plate 2.0 mm x 24.6 mm diameter notched by the fin tube; mass = drawn volume (voxel 0.2 mm) x 2.70 g/cm3"
@@ -1714,9 +1714,9 @@
     "FIN-004-R": {
      "bbox_px": [
       165.9,
-      89.8,
+      51.3,
       170.1,
-      632.2
+      593.7
      ],
      "subsystem": "fins",
      "name": "Fin fairing 3 mm XPS + tape (R; T-084: 2 x FIN_H tall, mass scaled from the listed 8.4 g at 0.36 m by height, EST)"
@@ -1724,9 +1724,9 @@
     "FIN-004-L": {
      "bbox_px": [
       1229.9,
-      89.8,
+      51.3,
       1234.1,
-      632.2
+      593.7
      ],
      "subsystem": "fins",
      "name": "Fin fairing 3 mm XPS + tape (L; T-084: 2 x FIN_H tall, mass scaled from the listed 8.4 g at 0.36 m by height, EST)"
@@ -1734,9 +1734,9 @@
     "FIN-006-R": {
      "bbox_px": [
       144.5,
-      341.5,
+      303.0,
       183.1,
-      359.1
+      320.6
      ],
      "subsystem": "fins",
      "name": "Rib fairing, upper (R, T-077 p8): XPS + tape blister over the 25 mm rib and its strap, half-round R 13.9 mm about the rib axis, x 70.5..176.2 (stops 7.5 mm ahead of the hinge, clear of the damper notch), trimmed to the skin; mass EST"
@@ -1744,9 +1744,9 @@
     "FIN-006-L": {
      "bbox_px": [
       1216.9,
-      341.5,
+      303.0,
       1255.5,
-      359.1
+      320.6
      ],
      "subsystem": "fins",
      "name": "Rib fairing, upper (L, T-077 p8): XPS + tape blister over the 25 mm rib and its strap, half-round R 13.9 mm about the rib axis, x 70.5..176.2 (stops 7.5 mm ahead of the hinge, clear of the damper notch), trimmed to the skin; mass EST"
@@ -1754,9 +1754,9 @@
     "FIN-010-R": {
      "bbox_px": [
       148.6,
-      373.1,
+      334.6,
       179.0,
-      380.5
+      342.0
      ],
      "subsystem": "fins",
      "name": "Rib fairing, lower (R, T-077 p8): XPS + tape blister under the 25 mm rib (it stands 0.9..4 mm proud of the lower skin), half-round R 13.9 mm, x 70.5..176.2, trimmed to the skin; mass EST"
@@ -1764,9 +1764,9 @@
     "FIN-010-L": {
      "bbox_px": [
       1221.0,
-      373.1,
+      334.6,
       1251.4,
-      380.5
+      342.0
      ],
      "subsystem": "fins",
      "name": "Rib fairing, lower (L, T-077 p8): XPS + tape blister under the 25 mm rib (it stands 0.9..4 mm proud of the lower skin), half-round R 13.9 mm, x 70.5..176.2, trimmed to the skin; mass EST"
@@ -1774,9 +1774,9 @@
     "FIN-009-R": {
      "bbox_px": [
       135.8,
-      343.9,
+      305.4,
       191.8,
-      377.0
+      338.5
      ],
      "subsystem": "fins",
      "name": "Fin node in-plane plates (R, T-077 p8, D-226 s3): two 0.5 mm CF sheet plates (waterjet, BOM T2) under the upper and lower skin plies, x 58..168, |y - 383| <= 20 mm, bent to the airfoil, notched round the rib; plus the two rib straps (undrawn laminate: 4 plies 0/90 1080 over the rib top and bottom, 8 mm laps on the skin, x 70.5..176). Mass = plates 5.09 (notch EST) + straps 4.08 g (EST)"
@@ -1784,9 +1784,9 @@
     "FIN-009-L": {
      "bbox_px": [
       1208.2,
-      343.9,
+      305.4,
       1264.2,
-      377.0
+      338.5
      ],
      "subsystem": "fins",
      "name": "Fin node in-plane plates (L, T-077 p8, D-226 s3): two 0.5 mm CF sheet plates (waterjet, BOM T2) under the upper and lower skin plies, x 58..168, |y - 383| <= 20 mm, bent to the airfoil, notched round the rib; plus the two rib straps (undrawn laminate: 4 plies 0/90 1080 over the rib top and bottom, 8 mm laps on the skin, x 70.5..176). Mass = plates 5.09 (notch EST) + straps 4.08 g (EST)"
@@ -1794,9 +1794,9 @@
     "FIN-005-R": {
      "bbox_px": [
       144.9,
-      343.9,
+      305.4,
       182.7,
-      377.1
+      338.6
      ],
      "subsystem": "fins",
      "name": "Fin node bulkheads (R, T-077 p8, D-226 s3; replaces the printed rib saddle): two 0.5 mm CF sheet bulkheads (waterjet, BOM T2) at |y| 369.5..370.0 and 396.0..396.5 mm (0.5 mm from the 25 mm rib flanks), cut to the cell inside the 3 skin plies from the LE to x 176, spar holes 12 mm (flox), slotted into the core; rib bonded between them by flox fillets (12 mm wide per flank, EST) over x 70.5..176; 2-ply 1080 tape laps 8 mm on both skins. Mass = plates 5.02 + tape laps 2.07 + flox 2.91 g (EST)"
@@ -1804,9 +1804,9 @@
     "FIN-005-L": {
      "bbox_px": [
       1217.3,
-      343.9,
+      305.4,
       1255.1,
-      377.1
+      338.6
      ],
      "subsystem": "fins",
      "name": "Fin node bulkheads (L, T-077 p8, D-226 s3; replaces the printed rib saddle): two 0.5 mm CF sheet bulkheads (waterjet, BOM T2) at |y| 369.5..370.0 and 396.0..396.5 mm (0.5 mm from the 25 mm rib flanks), cut to the cell inside the 3 skin plies from the LE to x 176, spar holes 12 mm (flox), slotted into the core; rib bonded between them by flox fillets (12 mm wide per flank, EST) over x 70.5..176; 2-ply 1080 tape laps 8 mm on both skins. Mass = plates 5.02 + tape laps 2.07 + flox 2.91 g (EST)"
@@ -1814,19 +1814,19 @@
     "CGE-001": {
      "bbox_px": [
       624.6,
-      327.6,
+      289.1,
       775.4,
-      394.4
+      355.9
      ],
      "subsystem": "cage",
-     "name": "Hub (machined 6061-T6, D-220 / D-221 / D-222: two OCTAGONAL sleeves 16 mm across flats, 1.0 mm wall at the flats, over s +-32 mm of both arm tubes, 38.5 x 20 x 20 mm centre block on the bridge axis to the tray face, 3 mm edge radii, internal radii 1.0 / 0.9 mm at the junctions (OCC mesh, hub_body.py), 0.5 mm sleeve-mouth and lead-exit chamfers, 2 strut sockets, tray flange; hub pockets T-077 p4: block aft of x +15.5 and the 30 mm bond collar (D-220) turned to a cylinder R 9.25 mm about the bridge axis (wall 1.25 mm round the 16 mm bore); mass = drawn volume x 2.70 g/cm3)"
+     "name": "Hub (machined 6061-T6, D-220 / D-221 / D-222: two OCTAGONAL sleeves 14 mm across flats, 1.0 mm wall at the flats, over s +-32 mm of both arm tubes, tube bores drawn 10 mm (12 mm over the doublers, s 11..32 mm), 37.5 x 20 x 20 mm centre block on the bridge axis to the tray face, 3 mm edge radii, internal radii 1.0 / 0.9 mm at the junctions, 0.5 mm sleeve-mouth and lead-exit chamfers, 2 strut sockets, tray flange; hub pockets T-077 p4: block aft of x +15.5 and the 30 mm bond collar (D-220) turned to a cylinder R 9.25 mm about the bridge axis (wall 1.25 mm round the 16 mm bore); final ream and flats: D-289)"
     },
     "CGE-002-A": {
      "bbox_px": [
       376.8,
-      136.8,
+      98.3,
       1023.2,
-      585.2
+      546.7
      ],
      "subsystem": "cage",
      "name": "Arm tube A 10x8 x 0.5525 m, ONE continuous tube from motor cup to motor cup through the hub (D-202; UR + LL)"
@@ -1834,9 +1834,9 @@
     "CGE-002-B": {
      "bbox_px": [
       376.8,
-      136.8,
+      98.3,
       1023.2,
-      585.2
+      546.7
      ],
      "subsystem": "cage",
      "name": "Arm tube B 10x8 x 0.5525 m, ONE continuous tube from motor cup to motor cup through the hub (D-202; LR + UL)"
@@ -1844,19 +1844,19 @@
     "CGE-009-UR": {
      "bbox_px": [
       641.0,
-      316.9,
+      278.4,
       692.0,
-      359.2
+      320.7
      ],
      "subsystem": "cage",
      "name": "Doubler 12x10 x 36 mm (UR), carbon tube sleeve (R08 offcut, T-115) bonded over the arm tube at s 11..47 mm 15 mm past the sleeve end, outer 5 mm tapered (D-202, D-222 P1); mass = revolved volume x 1.6 g/cm3 (STRUCTURES CF basis)"
     },
     "CGE-003-UR": {
      "bbox_px": [
-      339.6,
-      101.9,
-      424.9,
-      183.3
+      338.6,
+      64.8,
+      424.0,
+      146.1
      ],
      "subsystem": "cage",
      "name": "Motor cup (UR; printed SOLID, 100 % infill PETG, 14.96 g from the CAD volume, T-135 N-M2; the mass roll-up reads printed_mass.json, not this placeholder)"
@@ -1864,9 +1864,9 @@
     "CGE-010-UR": {
      "bbox_px": [
       688.7,
-      352.6,
+      314.1,
       692.9,
-      356.8
+      318.3
      ],
      "subsystem": "cage",
      "name": "Pin 3 mm carbon rod x 13 mm (UR) through the arm tube and its sleeve at s +8 mm (D-202)"
@@ -1874,9 +1874,9 @@
     "CGE-009-UL": {
      "bbox_px": [
       708.0,
-      316.9,
+      278.4,
       759.0,
-      359.2
+      320.7
      ],
      "subsystem": "cage",
      "name": "Doubler 12x10 x 36 mm (UL), carbon tube sleeve (R08 offcut, T-115) bonded over the arm tube at s 11..47 mm 15 mm past the sleeve end, outer 5 mm tapered (D-202, D-222 P1); mass = revolved volume x 1.6 g/cm3 (STRUCTURES CF basis)"
@@ -1884,9 +1884,9 @@
     "CGE-003-UL": {
      "bbox_px": [
       976.0,
-      103.3,
+      64.8,
       1061.4,
-      184.6
+      146.1
      ],
      "subsystem": "cage",
      "name": "Motor cup (UL; printed SOLID, 100 % infill PETG, 14.96 g from the CAD volume, T-135 N-M2; the mass roll-up reads printed_mass.json, not this placeholder)"
@@ -1894,9 +1894,9 @@
     "CGE-010-UL": {
      "bbox_px": [
       707.1,
-      352.6,
+      314.1,
       711.3,
-      356.8
+      318.3
      ],
      "subsystem": "cage",
      "name": "Pin 3 mm carbon rod x 13 mm (UL) through the arm tube and its sleeve at s -8 mm (D-202)"
@@ -1904,9 +1904,9 @@
     "CGE-009-LR": {
      "bbox_px": [
       641.0,
-      362.8,
+      324.3,
       692.0,
-      405.1
+      366.6
      ],
      "subsystem": "cage",
      "name": "Doubler 12x10 x 36 mm (LR), carbon tube sleeve (R08 offcut, T-115) bonded over the arm tube at s 11..47 mm 15 mm past the sleeve end, outer 5 mm tapered (D-202, D-222 P1); mass = revolved volume x 1.6 g/cm3 (STRUCTURES CF basis)"
@@ -1914,9 +1914,9 @@
     "CGE-003-LR": {
      "bbox_px": [
       338.6,
-      537.4,
+      498.9,
       424.0,
-      618.7
+      580.2
      ],
      "subsystem": "cage",
      "name": "Motor cup (LR; printed SOLID, 100 % infill PETG, 14.96 g from the CAD volume, T-135 N-M2; the mass roll-up reads printed_mass.json, not this placeholder)"
@@ -1924,9 +1924,9 @@
     "CGE-010-LR": {
      "bbox_px": [
       688.7,
-      365.2,
+      326.7,
       692.9,
-      369.4
+      330.9
      ],
      "subsystem": "cage",
      "name": "Pin 3 mm carbon rod x 13 mm (LR) through the arm tube and its sleeve at s +8 mm (D-202)"
@@ -1934,19 +1934,19 @@
     "CGE-009-LL": {
      "bbox_px": [
       708.0,
-      362.8,
+      324.3,
       759.0,
-      405.1
+      366.6
      ],
      "subsystem": "cage",
      "name": "Doubler 12x10 x 36 mm (LL), carbon tube sleeve (R08 offcut, T-115) bonded over the arm tube at s 11..47 mm 15 mm past the sleeve end, outer 5 mm tapered (D-202, D-222 P1); mass = revolved volume x 1.6 g/cm3 (STRUCTURES CF basis)"
     },
     "CGE-003-LL": {
      "bbox_px": [
-      975.1,
-      538.7,
-      1060.4,
-      620.1
+      976.0,
+      498.9,
+      1061.4,
+      580.2
      ],
      "subsystem": "cage",
      "name": "Motor cup (LL; printed SOLID, 100 % infill PETG, 14.96 g from the CAD volume, T-135 N-M2; the mass roll-up reads printed_mass.json, not this placeholder)"
@@ -1954,9 +1954,9 @@
     "CGE-010-LL": {
      "bbox_px": [
       707.1,
-      365.2,
+      326.7,
       711.3,
-      369.4
+      330.9
      ],
      "subsystem": "cage",
      "name": "Pin 3 mm carbon rod x 13 mm (LL) through the arm tube and its sleeve at s -8 mm (D-202)"
@@ -1964,9 +1964,9 @@
     "CGE-010-C": {
      "bbox_px": [
       697.9,
-      358.9,
+      320.4,
       702.1,
-      363.1
+      324.6
      ],
      "subsystem": "cage",
      "name": "Crossing pin 3 mm carbon rod x 38 mm through both arm tubes and the hub block (D-202)"
@@ -1974,9 +1974,9 @@
     "CGE-004": {
      "bbox_px": [
       688.8,
-      352.6,
+      314.1,
       711.2,
-      375.0
+      336.5
      ],
      "subsystem": "cage",
      "name": "Bridge 16x14 (D-206, torsion; axis z -2 mm; D-202: starts 15 mm aft of the hub axis, bored into the boss)"
@@ -1984,9 +1984,9 @@
     "CGE-005-R": {
      "bbox_px": [
       298.6,
-      355.4,
+      316.9,
       670.3,
-      366.6
+      328.1
      ],
      "subsystem": "cage",
      "name": "V strut 8x6 (R), T-077 p7 (D-225 resize; was 6x4.0, D-219)"
@@ -1994,9 +1994,9 @@
     "CGE-005-L": {
      "bbox_px": [
       729.7,
-      355.4,
+      316.9,
       1101.4,
-      366.6
+      328.1
      ],
      "subsystem": "cage",
      "name": "V strut 8x6 (L), T-077 p7 (D-225 resize; was 6x4.0, D-219)"
@@ -2004,9 +2004,9 @@
     "CGE-006": {
      "bbox_px": [
       616.3,
-      349.7,
+      311.2,
       783.7,
-      377.9
+      339.4
      ],
      "subsystem": "cage",
      "name": "Centre node (T-077 p8, D-226 s3; replaces the printed bridge saddle and the audit T-fitting + 6061 tube + flanges with ONE machined 6061-T6 part, Tormach): octagonal sleeve apothem 7.3 mm (wall 1.15 at the flats) over |y| <= 59.8 mm on the spar, bore 12.3 mm (0.15 mm slip fit, not bonded), end flanges 1.0 mm thick (x 20..120, |z| <= 8, inside the skin) bonded on the centre bulkheads, bridge socket boss OD 20.1, socket 16 mm from x 27.5 to 51.5 (bridge bonded); mass = drawn volume (voxel 0.2 mm) x 2.70 g/cm3"
@@ -2014,9 +2014,9 @@
     "CGE-007-R": {
      "bbox_px": [
       265.3,
-      349.5,
+      311.0,
       338.9,
-      375.7
+      337.2
      ],
      "subsystem": "cage",
      "name": "Strut clamp on spar (R), R4 resized T-077 p7: ring OD 21 x 21, socket OD 12.5 / bore 8 x 27, fillet R 4.0 (mass from printed_mass.json)"
@@ -2024,9 +2024,9 @@
     "CGE-007-L": {
      "bbox_px": [
       1061.1,
-      349.5,
+      311.0,
       1134.7,
-      375.7
+      337.2
      ],
      "subsystem": "cage",
      "name": "Strut clamp on spar (L), R4 resized T-077 p7: ring OD 21 x 21, socket OD 12.5 / bore 8 x 27, fillet R 4.0 (mass from printed_mass.json)"
@@ -2034,59 +2034,59 @@
     "CGE-008": {
      "bbox_px": [
       621.6,
-      319.7,
+      281.2,
       778.4,
-      352.6
+      314.1
      ],
      "subsystem": "cage",
      "name": "Pack tray R1 (T-077: 1.2 mm windowed plate on a 2.0 mm root pad + ribs, 2.0 mm end walls with windows, two 40 x 2.0 mm tabs per lip; mass = drawn solid volume x 1.27, T-067 basis M applied by printed_mass.json when present)"
     },
     "PRP-001-UR": {
      "bbox_px": [
-      357.1,
-      99.8,
-      418.6,
-      164.8
+      343.0,
+      81.9,
+      404.5,
+      146.9
      ],
      "subsystem": "propulsion",
      "name": "Motor SunnySky X2216 V3 880KV short shaft (UR), 67.5 g with 100 mm leads (EST that the page mass includes them)"
     },
     "PRP-006-UR": {
      "bbox_px": [
-      351.4,
-      107.1,
-      414.6,
-      171.7
+      347.0,
+      75.0,
+      410.2,
+      139.6
      ],
      "subsystem": "propulsion",
      "name": "X-mount, SunnySky, supplied with the motor (UR): 34 x 34 cross, 3 mm; 4 x M3 countersunk to the motor, 4 x M3x14 + nyloc to the cup; mass CALC (aluminium EST)"
     },
     "PRP-004-UR": {
      "bbox_px": [
-      375.0,
-      103.0,
-      413.1,
-      143.5
+      348.5,
+      103.2,
+      386.6,
+      143.7
      ],
      "subsystem": "propulsion",
      "name": "Prop adapter, SunnySky (Phi17 x 4 flange + M5 stud 18.5, 3 x M2 on Phi 12) + prop washer Phi 14.8 x 2 (UR); supplied with the motor; mass CALC 6061, EST"
     },
     "PRP-005-UR": {
      "bbox_px": [
-      386.9,
-      111.8,
-      404.3,
-      130.0
+      357.3,
+      116.7,
+      374.7,
+      134.9
      ],
      "subsystem": "propulsion",
      "name": "M5 nyloc nut ISO 10511 (s 8, m 5) on the adapter stud (UR); replaces the supplied bullet nut (size not published); mass CALC steel"
     },
     "PRP-002-UR": {
      "bbox_px": [
-      250.0,
-      15.2,
-      538.2,
-      231.1
+      223.4,
+      15.6,
+      511.6,
+      231.5
      ],
      "subsystem": "propulsion",
      "name": "Prop APC 9x4.5MRP (UR), CW reverse"
@@ -2094,9 +2094,9 @@
     "PRP-001-UL": {
      "bbox_px": [
       995.5,
-      120.4,
+      81.9,
       1057.0,
-      185.4
+      146.9
      ],
      "subsystem": "propulsion",
      "name": "Motor SunnySky X2216 V3 880KV short shaft (UL), 67.5 g with 100 mm leads (EST that the page mass includes them)"
@@ -2104,9 +2104,9 @@
     "PRP-006-UL": {
      "bbox_px": [
       989.8,
-      113.5,
+      75.0,
       1053.0,
-      178.1
+      139.6
      ],
      "subsystem": "propulsion",
      "name": "X-mount, SunnySky, supplied with the motor (UL): 34 x 34 cross, 3 mm; 4 x M3 countersunk to the motor, 4 x M3x14 + nyloc to the cup; mass CALC (aluminium EST)"
@@ -2114,9 +2114,9 @@
     "PRP-004-UL": {
      "bbox_px": [
       1013.4,
-      141.7,
+      103.2,
       1051.5,
-      182.2
+      143.7
      ],
      "subsystem": "propulsion",
      "name": "Prop adapter, SunnySky (Phi17 x 4 flange + M5 stud 18.5, 3 x M2 on Phi 12) + prop washer Phi 14.8 x 2 (UL); supplied with the motor; mass CALC 6061, EST"
@@ -2124,9 +2124,9 @@
     "PRP-005-UL": {
      "bbox_px": [
       1025.3,
-      155.2,
+      116.7,
       1042.7,
-      173.4
+      134.9
      ],
      "subsystem": "propulsion",
      "name": "M5 nyloc nut ISO 10511 (s 8, m 5) on the adapter stud (UL); replaces the supplied bullet nut (size not published); mass CALC steel"
@@ -2134,9 +2134,9 @@
     "PRP-002-UL": {
      "bbox_px": [
       888.4,
-      54.1,
+      15.6,
       1176.6,
-      270.0
+      231.5
      ],
      "subsystem": "propulsion",
      "name": "Prop APC 9x4.5MR (UL), CCW standard"
@@ -2144,9 +2144,9 @@
     "PRP-001-LR": {
      "bbox_px": [
       343.0,
-      536.6,
+      498.1,
       404.5,
-      601.6
+      563.1
      ],
      "subsystem": "propulsion",
      "name": "Motor SunnySky X2216 V3 880KV short shaft (LR), 67.5 g with 100 mm leads (EST that the page mass includes them)"
@@ -2154,9 +2154,9 @@
     "PRP-006-LR": {
      "bbox_px": [
       347.0,
-      543.9,
+      505.4,
       410.2,
-      608.5
+      570.0
      ],
      "subsystem": "propulsion",
      "name": "X-mount, SunnySky, supplied with the motor (LR): 34 x 34 cross, 3 mm; 4 x M3 countersunk to the motor, 4 x M3x14 + nyloc to the cup; mass CALC (aluminium EST)"
@@ -2164,9 +2164,9 @@
     "PRP-004-LR": {
      "bbox_px": [
       348.5,
-      539.8,
+      501.3,
       386.6,
-      580.3
+      541.8
      ],
      "subsystem": "propulsion",
      "name": "Prop adapter, SunnySky (Phi17 x 4 flange + M5 stud 18.5, 3 x M2 on Phi 12) + prop washer Phi 14.8 x 2 (LR); supplied with the motor; mass CALC 6061, EST"
@@ -2174,9 +2174,9 @@
     "PRP-005-LR": {
      "bbox_px": [
       357.3,
-      548.6,
+      510.1,
       374.7,
-      566.8
+      528.3
      ],
      "subsystem": "propulsion",
      "name": "M5 nyloc nut ISO 10511 (s 8, m 5) on the adapter stud (LR); replaces the supplied bullet nut (size not published); mass CALC steel"
@@ -2184,59 +2184,59 @@
     "PRP-002-LR": {
      "bbox_px": [
       223.4,
-      452.0,
+      413.5,
       511.6,
-      667.9
+      629.4
      ],
      "subsystem": "propulsion",
      "name": "Prop APC 9x4.5MR (LR), CCW standard"
     },
     "PRP-001-LL": {
      "bbox_px": [
-      981.4,
-      557.2,
-      1042.9,
-      622.2
+      995.5,
+      498.1,
+      1057.0,
+      563.1
      ],
      "subsystem": "propulsion",
      "name": "Motor SunnySky X2216 V3 880KV short shaft (LL), 67.5 g with 100 mm leads (EST that the page mass includes them)"
     },
     "PRP-006-LL": {
      "bbox_px": [
-      985.4,
-      550.3,
-      1048.6,
-      614.9
+      989.8,
+      505.4,
+      1053.0,
+      570.0
      ],
      "subsystem": "propulsion",
      "name": "X-mount, SunnySky, supplied with the motor (LL): 34 x 34 cross, 3 mm; 4 x M3 countersunk to the motor, 4 x M3x14 + nyloc to the cup; mass CALC (aluminium EST)"
     },
     "PRP-004-LL": {
      "bbox_px": [
-      986.9,
-      578.5,
-      1025.0,
-      619.0
+      1013.4,
+      501.3,
+      1051.5,
+      541.8
      ],
      "subsystem": "propulsion",
      "name": "Prop adapter, SunnySky (Phi17 x 4 flange + M5 stud 18.5, 3 x M2 on Phi 12) + prop washer Phi 14.8 x 2 (LL); supplied with the motor; mass CALC 6061, EST"
     },
     "PRP-005-LL": {
      "bbox_px": [
-      995.7,
-      592.0,
-      1013.1,
-      610.2
+      1025.3,
+      510.1,
+      1042.7,
+      528.3
      ],
      "subsystem": "propulsion",
      "name": "M5 nyloc nut ISO 10511 (s 8, m 5) on the adapter stud (LL); replaces the supplied bullet nut (size not published); mass CALC steel"
     },
     "PRP-002-LL": {
      "bbox_px": [
-      861.8,
-      490.9,
-      1150.0,
-      706.8
+      888.4,
+      413.5,
+      1176.6,
+      629.4
      ],
      "subsystem": "propulsion",
      "name": "Prop APC 9x4.5MRP (LL), CW reverse"
@@ -2244,9 +2244,9 @@
     "PRP-003": {
      "bbox_px": [
       675.5,
-      327.9,
+      289.4,
       724.5,
-      341.6
+      303.1
      ],
      "subsystem": "propulsion",
      "name": "ESC SpeedyBee BLS 35A Mini V2 4-in-1 with leads"
@@ -2254,19 +2254,19 @@
     "PWR-001": {
      "bbox_px": [
       596.5,
-      273.9,
+      235.4,
       774.9,
-      348.4
+      309.9
      ],
      "subsystem": "power",
-     "name": "Pack RDQ Series 2800 mAh 4S 100C, XT60 as sold re-terminated to an XT90 male (BOM W10 pigtail cut to 25 mm and lap-spliced, AM-071 review N-6) (107 x 33 x 46 mm, 270 g, T-077; + 3.4 g EST: XT90 male 4.5 g - XT60 3.0 g + 2 x 25 mm of 12 AWG at 38 g/m)"
+     "name": "Pack RDQ Series 2800 mAh 4S 100C, XT60 as sold re-terminated to an XT90 female, sockets (BOM W10 pigtail cut to 25 mm and lap-spliced, AM-071 review N-6) (107 x 33 x 46 mm, 270 g, T-077; + 3.4 g EST: XT90 half 4.5 g - XT60 3.0 g + 2 x 25 mm of 12 AWG at 38 g/m)"
     },
     "PWR-003": {
      "bbox_px": [
       630.0,
-      348.4,
+      309.9,
       770.0,
-      349.8
+      311.3
      ],
      "subsystem": "power",
      "name": "Anti-slip pad 100 x 30 x 1.0 mm silicone rubber sheet on the tray floor (BOM W09; thickness, size and density EST)"
@@ -2274,9 +2274,9 @@
     "PWR-002": {
      "bbox_px": [
       637.0,
-      277.6,
+      239.1,
       763.0,
-      355.0
+      316.5
      ],
      "subsystem": "power",
      "name": "Pack straps x2: 20 mm webbing with buckle, each about 266 mm (inner loop 236 mm + 30 mm overlap, EST), at y +-35 mm, each a closed loop round the tray plate (front and aft edges) and the pack; BOM W08 STRIX 20 x 300 mm covers each loop (second strap price \"-\"); mass scaled 5.5 g x length / 300 mm per strap, EST (11 g if both are used uncut)"
@@ -2284,19 +2284,19 @@
     "AVN-010": {
      "bbox_px": [
       628.6,
-      341.6,
+      303.1,
       865.2,
-      349.4
+      310.9
      ],
      "subsystem": "avionics",
-     "name": "R2 mounting bosses (T-073 R2, T-077 p5): 4 FC bosses 6 x 6 mm on the 25 x 25 pattern with M2 hex-nut pockets, 4 ESC bosses 6 x 6 on the 20 x 20 pattern, 4 GPS corner pads 6 x 6 and 2 RX strip pads 5 x 11 mm (T-073 s.R2 Phase 2: GPS / RX pads), each up to the pad plane ZP (heights from the skin), bonded to the skin, printed PETG 6 x 6 x h (T-070); mass = drawn volume x T-067 basis"
+     "name": "R2 mounting bosses (T-073 R2, T-077 p5): 4 FC pad posts 6 x 6 mm on the 80 mm square, no holes, 4 ESC bosses 6 x 6 on the 20 x 20 pattern, 4 GPS corner pads 6 x 6 and 2 RX strip pads 5 x 11 mm (T-073 s.R2 Phase 2: GPS / RX pads), each up to the pad plane ZP (heights from the skin), bonded to the skin, printed PETG 6 x 6 x h (T-070); mass = drawn volume x T-067 basis"
     },
     "AVN-007": {
      "bbox_px": [
       746.8,
-      331.3,
+      292.8,
       863.2,
-      339.7
+      301.2
      ],
      "subsystem": "avionics",
      "name": "Solid silicone Shore 30A pads x4 (D-274 / T-133: FC soft mount, replaces the D-272 Sorbothane 30 pads): 2.87 x 2.87 mm x 6.35 mm each (0.25 in sheet, cut into square strips), compression axis inclined 35.26 deg above horizontal pointing toward the pad centroid; E 0.73-1.14 MPa (BS 903 / Gent) from Shore 30A, G = E / 3, EST; cut 3.6 mm and trimmed to the TP-10b 7b band (2.87-3.35 mm); design translation 32.5 Hz, damping ratio 0.035-0.14 (bench gate TP-10b 7b); density 1.2 g/cm3 EST; vendor part and price: BOM S1 (Zoro E-James 2830-1/4P)"
@@ -2304,9 +2304,9 @@
     "AVN-011": {
      "bbox_px": [
       744.0,
-      328.7,
+      290.2,
       866.0,
-      337.8
+      299.3
      ],
      "subsystem": "avionics",
      "name": "FC carrier (T-115 / D-272 sub-decisions D, E): BOM T2 0.5 mm CF sheet, all parts cut from the same sheet: central 37 x 37 mm plate under the FC and four 12 mm arms to the pad tips (cap), each with a T-section web strip (6 mm deep, 0.5 mm, stops 3 mm before the tip) bonded on edge under the cap; 4 M2 holes 2.2 mm on the FC 25 x 25 pattern; first plate mode 381 Hz (E 50 GPa EST, t115_inc12.py); mass = (cap raster area 3076 mm2 + web side area 703 mm2) x 0.5 mm x 1.6 g/cm3"
@@ -2314,9 +2314,9 @@
     "AVN-012": {
      "bbox_px": [
       784.7,
-      325.9,
+      287.4,
       825.3,
-      328.7
+      290.2
      ],
      "subsystem": "avionics",
      "name": "M2 spacers x4 (T-115 / D-272): nylon, OD 4.0 x ID 2.2 x 2.0 mm between the carrier and the FC board (Stage 5: 2 mm standoff); dimensions EST, vendor part and price \"-\""
@@ -2324,39 +2324,39 @@
     "AVN-013": {
      "bbox_px": [
       744.8,
-      329.4,
+      290.9,
       865.2,
-      341.6
+      303.1
      ],
      "subsystem": "avionics",
      "name": "Pad wedges x8 (T-115 / D-272 sub-decision E): printed PETG, four on the FC posts and four under the carrier arm tips, each a trapezoid prism 5.5 mm wide whose face (normal tilted 35.26 deg above horizontal) carries the pad end; mass = drawn volume x 1.27 g/cm3 (EST)"
     },
     "AVN-002": {
      "bbox_px": [
-      773.5,
-      317.1,
+      769.8,
+      266.9,
       836.5,
-      325.9
+      287.4
      ],
      "subsystem": "avionics",
-     "name": "Flight controller Holybro Kakute H743-Wing, 45 x 30 x 13.5 mm (V docs.holybro.com kakute-h743-wing, read 2026-11-20), M2 25 x 25 mm, 28 g with USB extender; drawn: PCB 45 x 30 x 1.6 mm (PCB thickness EST, vendor -), corner radius -, hole diameter - (2.2 mm drawn), connector and header outlines and heights - (not drawn; the 13.5 mm overall height is a wiring keep-out), orientation 45 mm along y is my choice; position (T-092, D-239): board centre x 47 mm, y -75 mm (75 mm off the wing centre, left side, hard-mounted); IMU chip position on the board \"-\" (not published)"
+     "name": "Flight controller Holybro Kakute H743-Wing: two 45 x 30 x 1.6 mm boards 7.0 mm apart, 14.6 mm overall, M2 holes 2.2 mm on 25 x 25 mm, 28 g with USB extender (READ, knowledge/2026-12-22-kakute-h743-wing-layout.md); drawn at SCALED positions: lower (power) board with the battery pads, four standoffs, 2 x 5 header, flight board with its 77 pads (names of revision RC04), JST-GH sockets GPS & I2C1, I2C2 and CAN, USB lead socket underneath, IMU, arrow, and the two plugs of the GPS and airspeed leads (plug width EST); corner radius EST 1.5 mm; not drawn because no height or size is published: chips, shunt, SD slot, USB extender board; mounted with the arrow to the left wing tip, top up (AHRS_ORIENTATION 6 = yaw 270); position (T-092, D-239): board centre x 47 mm, y -75 mm (75 mm off the wing centre, left side, on the soft mount)"
     },
     "HWC-001": {
      "bbox_px": [
       784.8,
-      321.4,
+      270.9,
       825.2,
-      332.0
+      295.5
      ],
      "subsystem": "avionics",
-     "name": "FC mounting screws: 4 x M2 pan screw (stock, length per hole 8-10 mm, T-077 p5)"
+     "name": "FC mounting screws: 4 x M2 x 16 pan screw through both FC boards and the standoffs (T-301b; stock length)"
     },
     "HWC-003": {
      "bbox_px": [
       784.3,
-      329.4,
+      290.9,
       825.7,
-      331.1
+      292.6
      ],
      "subsystem": "avionics",
      "name": "FC mounting nuts: 4 x M2 thin nut (DIN 439 1.2 mm) under the carrier central plate (soft mount: the screws never reach the wing bosses, T-135)"
@@ -2364,9 +2364,9 @@
     "AVN-003": {
      "bbox_px": [
       738.5,
-      336.0,
+      297.5,
       871.5,
-      353.2
+      314.7
      ],
      "subsystem": "avionics",
      "name": "Receiver RP3 V2 ELRS"
@@ -2374,9 +2374,9 @@
     "AVN-004": {
      "bbox_px": [
       626.5,
-      330.8,
+      292.3,
       661.5,
-      341.6
+      303.1
      ],
      "subsystem": "avionics",
      "name": "GPS TBS M10Q + compass"
@@ -2384,9 +2384,9 @@
     "AVN-005": {
      "bbox_px": [
       1277.5,
-      344.9,
+      306.4,
       1298.5,
-      356.1
+      317.6
      ],
      "subsystem": "avionics",
      "name": "Airspeed sensor MS4525 board"
@@ -2394,19 +2394,19 @@
     "AVN-008": {
      "bbox_px": [
       662.3,
-      298.0,
+      259.5,
       872.8,
-      350.0
+      311.5
      ],
      "subsystem": "avionics",
-     "name": "Bay cover (D-198, T-022 Q4): 0.6 mm printed PETG hood over the FC (T-092: now at y -75 under the FC annex, x 22.5-72.2, y -99 to -26.5), ESC and the phase-lead runs from the foam ditch to the ESC pads, with a low annex (RX hood) over the receiver enclosing the RX UART lead; bottom-open slots for the GPS lead, the battery tail and the two antennas"
+     "name": "Bay cover (D-198, T-022 Q4): 0.4 mm printed PETG hood over the FC (T-092: now at y -75 under the FC annex, x 22.5-72.2, y -99 to -26.5), ESC and the phase-lead runs from the foam ditch to the ESC pads, with a low annex (RX hood) over the receiver enclosing the RX UART lead; bottom-open slots for the GPS lead, the battery tail and the two antennas"
     },
     "AVN-006": {
      "bbox_px": [
       1281.7,
-      356.8,
+      318.3,
       1294.3,
-      365.2
+      326.7
      ],
      "subsystem": "avionics",
      "name": "Pitot-static probe (RMRC kit; size not published: EST 166 x 3 mm, measure)"
@@ -2414,9 +2414,9 @@
     "AVN-009-T": {
      "bbox_px": [
       1282.1,
-      345.6,
+      307.1,
       1287.7,
-      363.8
+      325.3
      ],
      "subsystem": "avionics",
      "name": "Pitot line, total pressure: silicone tubing 2 / 4 mm (V RMRC), 36 mm (CAD route)"
@@ -2424,9 +2424,9 @@
     "AVN-009-S": {
      "bbox_px": [
       1288.3,
-      345.6,
+      307.1,
       1293.9,
-      363.8
+      325.3
      ],
      "subsystem": "avionics",
      "name": "Pitot line, static pressure: silicone tubing 2 / 4 mm (V RMRC), 36 mm (CAD route)"
@@ -2434,9 +2434,9 @@
     "MEC-001-R": {
      "bbox_px": [
       401.3,
-      345.8,
+      307.7,
       438.7,
-      369.8
+      331.3
      ],
      "subsystem": "mechanisms",
      "name": "Servo EMAX ES3054HV (R)"
@@ -2444,9 +2444,9 @@
     "MEC-002-R": {
      "bbox_px": [
       414.4,
-      348.8,
+      310.3,
       434.7,
-      351.6
+      313.1
      ],
      "subsystem": "mechanisms",
      "name": "Servo arm (R)"
@@ -2454,9 +2454,9 @@
     "MEC-008-R": {
      "bbox_px": [
       417.2,
-      344.4,
+      305.9,
       434.1,
-      348.8
+      310.3
      ],
      "subsystem": "mechanisms",
      "name": "Z-bend keeper (R), printed PETG: 1.5 mm spacer + 1.0 mm bridge (AM-071 M-2) over the Z-bend, clamped under the arm screw (D-212 rev 3; mass CALC)"
@@ -2464,9 +2464,9 @@
     "HWC-002-R": {
      "bbox_px": [
       417.3,
-      342.2,
+      303.7,
       422.7,
-      355.6
+      317.1
      ],
      "subsystem": "mechanisms",
      "name": "Servo arm screw M2 x 8 pan (R)"
@@ -2474,9 +2474,9 @@
     "MEC-004-R": {
      "bbox_px": [
       430.5,
-      343.8,
+      305.3,
       433.3,
-      372.2
+      333.7
      ],
      "subsystem": "mechanisms",
      "name": "Control horn core (R), printed PETG: head and blade 1.0 mm thick (between the two CF cheeks MEC-009) + 2.0 mm rib through a slot in the elevon, 2.5-55 mm aft of the hinge; hole #58 drilled 1.067 mm through core and cheeks (D-271 T-114; was a 2 mm all-PETG profile, hole reamed 1.1 mm, D-212 rev 3; mass CALC from the drawn volume)"
@@ -2484,9 +2484,9 @@
     "MEC-009-R": {
      "bbox_px": [
       430.5,
-      343.8,
+      305.3,
       433.3,
-      364.8
+      326.3
      ],
      "subsystem": "mechanisms",
      "name": "Horn CF cheeks x2 (R, D-271 T-114): two 0.5 mm CF plates (BOM T2 sheet, waterjet or saw cut), one on each face of the horn head and blade down to the skin line, bonded with epoxy (T4); the bearing and shear-out of the clevis pin hole are carried by the CF, the PETG core is ignored; hole #58 drilled 1.067 mm through the stack; mass CALC from the drawn outline x 1.6 g/cm3"
@@ -2494,9 +2494,9 @@
     "MEC-003-R": {
      "bbox_px": [
       429.2,
-      345.1,
+      306.6,
       434.6,
-      351.3
+      312.8
      ],
      "subsystem": "mechanisms",
      "name": "Pushrod DuBro 2-56 rod 1.83 mm with Z-bend and spring-steel Kwik-Link clevis (R, D-269; link 1 g per DuBro #109 page, rod 45 mm x 1.83 mm steel 0.94 g, CALC; link dimensions not published: clevis drawn EST)"
@@ -2504,9 +2504,9 @@
     "MEC-005-R": {
      "bbox_px": [
       428.8,
-      346.6,
+      308.1,
       435.0,
-      348.0
+      309.5
      ],
      "subsystem": "mechanisms",
      "name": "Clevis pin of the Kwik-Link, drawn 1.0 x 4.4 mm EST (R; D-269: DuBro publishes no pin diameter, caliper on arrival); mass CALC steel"
@@ -2514,9 +2514,9 @@
     "MEC-001-L": {
      "bbox_px": [
       961.3,
-      346.1,
+      307.7,
       998.7,
-      369.8
+      331.3
      ],
      "subsystem": "mechanisms",
      "name": "Servo EMAX ES3054HV (L)"
@@ -2524,9 +2524,9 @@
     "MEC-002-L": {
      "bbox_px": [
       965.3,
-      348.8,
+      310.3,
       985.6,
-      351.6
+      313.1
      ],
      "subsystem": "mechanisms",
      "name": "Servo arm (L)"
@@ -2534,9 +2534,9 @@
     "MEC-008-L": {
      "bbox_px": [
       965.9,
-      344.4,
+      305.9,
       982.8,
-      348.8
+      310.3
      ],
      "subsystem": "mechanisms",
      "name": "Z-bend keeper (L), printed PETG: 1.5 mm spacer + 1.0 mm bridge (AM-071 M-2) over the Z-bend, clamped under the arm screw (D-212 rev 3; mass CALC)"
@@ -2544,9 +2544,9 @@
     "HWC-002-L": {
      "bbox_px": [
       977.3,
-      342.2,
+      303.7,
       982.7,
-      355.6
+      317.1
      ],
      "subsystem": "mechanisms",
      "name": "Servo arm screw M2 x 8 pan (L)"
@@ -2554,9 +2554,9 @@
     "MEC-004-L": {
      "bbox_px": [
       966.7,
-      343.8,
+      305.3,
       969.5,
-      372.2
+      333.7
      ],
      "subsystem": "mechanisms",
      "name": "Control horn core (L), printed PETG: head and blade 1.0 mm thick (between the two CF cheeks MEC-009) + 2.0 mm rib through a slot in the elevon, 2.5-55 mm aft of the hinge; hole #58 drilled 1.067 mm through core and cheeks (D-271 T-114; was a 2 mm all-PETG profile, hole reamed 1.1 mm, D-212 rev 3; mass CALC from the drawn volume)"
@@ -2564,9 +2564,9 @@
     "MEC-009-L": {
      "bbox_px": [
       966.7,
-      343.8,
+      305.3,
       969.5,
-      364.8
+      326.3
      ],
      "subsystem": "mechanisms",
      "name": "Horn CF cheeks x2 (L, D-271 T-114): two 0.5 mm CF plates (BOM T2 sheet, waterjet or saw cut), one on each face of the horn head and blade down to the skin line, bonded with epoxy (T4); the bearing and shear-out of the clevis pin hole are carried by the CF, the PETG core is ignored; hole #58 drilled 1.067 mm through the stack; mass CALC from the drawn outline x 1.6 g/cm3"
@@ -2574,9 +2574,9 @@
     "MEC-003-L": {
      "bbox_px": [
       965.4,
-      345.1,
+      306.6,
       970.8,
-      351.3
+      312.8
      ],
      "subsystem": "mechanisms",
      "name": "Pushrod DuBro 2-56 rod 1.83 mm with Z-bend and spring-steel Kwik-Link clevis (L, D-269; link 1 g per DuBro #109 page, rod 45 mm x 1.83 mm steel 0.94 g, CALC; link dimensions not published: clevis drawn EST)"
@@ -2584,9 +2584,9 @@
     "MEC-005-L": {
      "bbox_px": [
       965.0,
-      346.6,
+      308.1,
       971.2,
-      348.0
+      309.5
      ],
      "subsystem": "mechanisms",
      "name": "Clevis pin of the Kwik-Link, drawn 1.0 x 4.4 mm EST (L; D-269: DuBro publishes no pin diameter, caliper on arrival); mass CALC steel"
@@ -2594,9 +2594,9 @@
     "GER-001-UR": {
      "bbox_px": [
       153.3,
-      85.6,
+      47.1,
       182.7,
-      106.6
+      68.1
      ],
      "subsystem": "landing",
      "name": "Foot shoe (UR; T-077 p8: Markforged X7 Onyx, the T-080 s3.5 / CG-closure s2 recovery, -1 g; mass from printed_mass.json at Onyx 1.20 g/cm3)"
@@ -2604,9 +2604,9 @@
     "GER-002-UR": {
      "bbox_px": [
       157.5,
-      85.6,
+      47.1,
       178.5,
-      102.4
+      63.9
      ],
      "subsystem": "landing",
      "name": "Foot pad EVA/PE 12x15x33 (UR)"
@@ -2614,9 +2614,9 @@
     "GER-001-UL": {
      "bbox_px": [
       1217.3,
-      85.6,
+      47.1,
       1246.7,
-      106.6
+      68.1
      ],
      "subsystem": "landing",
      "name": "Foot shoe (UL; T-077 p8: Markforged X7 Onyx, the T-080 s3.5 / CG-closure s2 recovery, -1 g; mass from printed_mass.json at Onyx 1.20 g/cm3)"
@@ -2624,9 +2624,9 @@
     "GER-001-LR": {
      "bbox_px": [
       153.3,
-      615.4,
+      576.9,
       182.7,
-      636.4
+      597.9
      ],
      "subsystem": "landing",
      "name": "Foot shoe (LR; T-077 p8: Markforged X7 Onyx, the T-080 s3.5 / CG-closure s2 recovery, -1 g; mass from printed_mass.json at Onyx 1.20 g/cm3)"
@@ -2634,9 +2634,9 @@
     "GER-001-LL": {
      "bbox_px": [
       1217.3,
-      615.4,
+      576.9,
       1246.7,
-      636.4
+      597.9
      ],
      "subsystem": "landing",
      "name": "Foot shoe (LL; T-077 p8: Markforged X7 Onyx, the T-080 s3.5 / CG-closure s2 recovery, -1 g; mass from printed_mass.json at Onyx 1.20 g/cm3)"
@@ -2644,9 +2644,9 @@
     "GER-002-UL": {
      "bbox_px": [
       1221.5,
-      85.6,
+      47.1,
       1242.5,
-      102.4
+      63.9
      ],
      "subsystem": "landing",
      "name": "Foot pad EVA/PE 12x15x33 (UL)"
@@ -2654,9 +2654,9 @@
     "GER-002-LR": {
      "bbox_px": [
       157.5,
-      619.6,
+      581.1,
       178.5,
-      636.4
+      597.9
      ],
      "subsystem": "landing",
      "name": "Foot pad EVA/PE 12x15x33 (LR)"
@@ -2664,9 +2664,9 @@
     "GER-002-LL": {
      "bbox_px": [
       1221.5,
-      619.6,
+      581.1,
       1242.5,
-      636.4
+      597.9
      ],
      "subsystem": "landing",
      "name": "Foot pad EVA/PE 12x15x33 (LL)"
@@ -2674,19 +2674,19 @@
     "HRN-002": {
      "bbox_px": [
       596.5,
-      329.6,
+      291.1,
       625.7,
-      343.4
+      304.9
      ],
      "subsystem": "harness",
-     "name": "XT90 female + 12 AWG tail (modelled housing; the tail wire mass is in HRN-001, AM-071)"
+     "name": "XT90 male (pins) + 12 AWG tail (modelled housing; the tail wire mass is in HRN-001, AM-071)"
     }
    }
   },
   "side": {
    "file": "a-side.webp",
    "w": 760,
-   "h": 722,
+   "h": 645,
    "az_deg": 90,
    "el_deg": 0,
    "r": [
@@ -2700,15 +2700,15 @@
     1.0
    ],
    "cu": 0.09441,
-   "cv": -0.0,
+   "cv": 0.0,
    "ortho": true,
    "parts": {
     "WNG-001": {
      "bbox_px": [
       247.8,
-      343.7,
+      305.2,
       505.1,
-      377.3
+      338.8
      ],
      "subsystem": "wing",
      "name": "Wing core, XPS 25 kg/m3 + tape skin + glue + hinge tape (lumped)"
@@ -2716,9 +2716,9 @@
     "WNG-015-R": {
      "bbox_px": [
       498.8,
-      360.6,
+      322.1,
       590.8,
-      373.0
+      334.5
      ],
      "subsystem": "wing",
      "name": "Fixed trailing-edge strip (R, D-278 / T-143b): XPS 25 kg/m3, the wing aft section (hinge x 183.8 mm to the trailing edge) with its nose on the slanted cove face, bonded to the core cove face, tape skin, no glass; |y| 403..475 mm; EST mass = section 266 mm2 x 72 mm x 25 kg/m3 foam 0.48 g + tape 0.51 g (54 g/m2 EST) + epoxy bond line 0.16 g"
@@ -2726,9 +2726,9 @@
     "WNG-015-L": {
      "bbox_px": [
       498.8,
-      360.6,
+      322.1,
       590.8,
-      373.0
+      334.5
      ],
      "subsystem": "wing",
      "name": "Fixed trailing-edge strip (L, D-278 / T-143b): XPS 25 kg/m3, the wing aft section (hinge x 183.8 mm to the trailing edge) with its nose on the slanted cove face, bonded to the core cove face, tape skin, no glass; |y| 403..475 mm; EST mass = section 266 mm2 x 72 mm x 25 kg/m3 foam 0.48 g + tape 0.51 g (54 g/m2 EST) + epoxy bond line 0.16 g"
@@ -2736,9 +2736,9 @@
     "WNG-016": {
      "bbox_px": [
       498.8,
-      360.6,
+      322.1,
       590.8,
-      373.0
+      334.5
      ],
      "subsystem": "wing",
      "name": "Fixed trailing-edge strip, centre (D-279 / T-143e): XPS 25 kg/m3, the wing aft section (hinge x 183.8 mm to the trailing edge) with its nose on the slanted cove face, bonded to the (skinned) core cove face between the two elevons, tape skin, no glass; |y| <= 39.5 mm (the elevon end clearance 0.5 mm inside ELEV_Y0 40 mm); EST mass = section 266 mm2 x 79 mm x 25 kg/m3 foam 0.53 g + tape 0.57 g (54 g/m2 EST, both end faces) + epoxy bond line 0.18 g"
@@ -2746,9 +2746,9 @@
     "WNG-002": {
      "bbox_px": [
       323.4,
-      352.6,
+      314.1,
       340.2,
-      369.4
+      330.9
      ],
      "subsystem": "wing",
      "name": "Spar, CF tube 12x10 x 0.95 m (D-278: full span B, tip to tip, flush with the core tips)"
@@ -2756,9 +2756,9 @@
     "WNG-003-C": {
      "bbox_px": [
       325.0,
-      354.1,
+      315.6,
       338.7,
-      367.9
+      329.4
      ],
      "subsystem": "wing",
      "name": "Spar plug (centre clamp)"
@@ -2766,9 +2766,9 @@
     "WNG-004-R": {
      "bbox_px": [
       325.0,
-      354.1,
+      315.6,
       338.7,
-      367.9
+      329.4
      ],
      "subsystem": "wing",
      "name": "Spar plug (right strut clamp)"
@@ -2776,9 +2776,9 @@
     "WNG-004-L": {
      "bbox_px": [
       325.0,
-      354.1,
+      315.6,
       338.7,
-      367.9
+      329.4
      ],
      "subsystem": "wing",
      "name": "Spar plug (left strut clamp)"
@@ -2786,9 +2786,9 @@
     "WNG-005-R": {
      "bbox_px": [
       325.0,
-      354.1,
+      315.6,
       338.7,
-      367.9
+      329.4
      ],
      "subsystem": "wing",
      "name": "Spar plug (right rib clamp)"
@@ -2796,9 +2796,9 @@
     "WNG-005-L": {
      "bbox_px": [
       325.0,
-      354.1,
+      315.6,
       338.7,
-      367.9
+      329.4
      ],
      "subsystem": "wing",
      "name": "Spar plug (left rib clamp)"
@@ -2806,9 +2806,9 @@
     "WNG-006-R": {
      "bbox_px": [
       504.7,
-      359.8,
+      321.3,
       590.8,
-      373.5
+      335.0
      ],
      "subsystem": "wing",
      "name": "Elevon right (D-271: 2 plies 1080 glass + epoxy wet-layup skin on both faces and the nose face, a closed torsion cell; tape hinge on the upper surface only; mass 6.7 g foam + tape + 5.7 g EST glass net of the tape)"
@@ -2816,69 +2816,69 @@
     "WNG-006-L": {
      "bbox_px": [
       504.7,
-      359.8,
+      321.3,
       590.8,
-      373.5
+      335.0
      ],
      "subsystem": "wing",
      "name": "Elevon left (D-271: glass skin as the right elevon)"
     },
     "WNG-007-R": {
      "bbox_px": [
-      470.1,
-      364.4,
+      472.2,
+      325.9,
       504.5,
-      366.3
+      327.8
      ],
      "subsystem": "wing",
-     "name": "Elevon balance (D-187 v2, D-205, T-077 p8 R): 10.0 g lead strip 20 mm ahead of the hinge (10 x 0.83 mm x 106 mm; T-077 p8 flutter re-run) + 2 PETG/CF tabs 0.5 g (caps are separate parts WNG-008)"
+     "name": "Elevon balance (D-187 v2, D-205, T-077 p8 R): 10.0 g lead strip 20 mm ahead of the hinge (7.0 x 1.19 mm x 106 mm, three layers of 1/64 in lead sheet; T-077 p8 flutter re-run) + 2 PETG/CF tabs 0.5 g (caps are separate parts WNG-008)"
     },
     "WNG-007-L": {
      "bbox_px": [
-      470.1,
-      364.4,
+      472.2,
+      325.9,
       504.5,
-      366.3
+      327.8
      ],
      "subsystem": "wing",
-     "name": "Elevon balance (D-187 v2, D-205, T-077 p8 L): 10.0 g lead strip 20 mm ahead of the hinge (10 x 0.83 mm x 106 mm; T-077 p8 flutter re-run) + 2 PETG/CF tabs 0.5 g (caps are separate parts WNG-008)"
+     "name": "Elevon balance (D-187 v2, D-205, T-077 p8 L): 10.0 g lead strip 20 mm ahead of the hinge (7.0 x 1.19 mm x 106 mm, three layers of 1/64 in lead sheet; T-077 p8 flutter re-run) + 2 PETG/CF tabs 0.5 g (caps are separate parts WNG-008)"
     },
     "WNG-008-RU": {
      "bbox_px": [
-      436.8,
-      350.0,
+      441.0,
+      312.1,
       499.5,
-      359.8
+      321.3
      ],
      "subsystem": "wing",
      "name": "Lens cap + stop bosses (R, upper skin): wall 0.6 mm, >= 0.5 mm clearance to the lead at the +-21 deg stop"
     },
     "WNG-008-LU": {
      "bbox_px": [
-      436.8,
-      350.0,
+      441.0,
+      312.1,
       499.5,
-      359.8
+      321.3
      ],
      "subsystem": "wing",
      "name": "Lens cap + stop bosses (L, upper skin): wall 0.6 mm, >= 0.5 mm clearance to the lead at the +-21 deg stop"
     },
     "WNG-008-RL": {
      "bbox_px": [
-      439.6,
-      370.5,
+      443.8,
+      332.5,
       499.5,
-      379.6
+      340.6
      ],
      "subsystem": "wing",
      "name": "Lens cap + stop bosses (R, lower skin): wall 0.6 mm, >= 0.5 mm clearance to the lead at the +-21 deg stop"
     },
     "WNG-008-LL": {
      "bbox_px": [
-      439.6,
-      370.5,
+      443.8,
+      332.5,
       499.5,
-      379.6
+      340.6
      ],
      "subsystem": "wing",
      "name": "Lens cap + stop bosses (L, lower skin): wall 0.6 mm, >= 0.5 mm clearance to the lead at the +-21 deg stop"
@@ -2886,9 +2886,9 @@
     "WNG-010-R": {
      "bbox_px": [
       497.2,
-      352.7,
+      314.2,
       512.9,
-      368.4
+      329.9
      ],
      "subsystem": "wing",
      "name": "Hinge damper rotor (R): sleeve + flange bonded on the elevon tip"
@@ -2896,9 +2896,9 @@
     "WNG-010-L": {
      "bbox_px": [
       497.2,
-      352.7,
+      314.2,
       512.9,
-      368.4
+      329.9
      ],
      "subsystem": "wing",
      "name": "Hinge damper rotor (L): sleeve + flange bonded on the elevon tip"
@@ -2906,9 +2906,9 @@
     "WNG-009-R": {
      "bbox_px": [
       496.2,
-      351.7,
+      313.2,
       514.0,
-      369.5
+      331.0
      ],
      "subsystem": "wing",
      "name": "Hinge damper stator (R): printed housing + pin, 40,000 cSt silicone fluid (D-283; preload strips removed)"
@@ -2916,9 +2916,9 @@
     "WNG-009-L": {
      "bbox_px": [
       496.2,
-      351.7,
+      313.2,
       514.0,
-      369.5
+      331.0
      ],
      "subsystem": "wing",
      "name": "Hinge damper stator (L): printed housing + pin, 40,000 cSt silicone fluid (D-283; preload strips removed)"
@@ -2926,29 +2926,29 @@
     "WNG-011": {
      "bbox_px": [
       247.8,
-      343.7,
+      305.2,
       505.1,
-      377.3
+      338.8
      ],
      "subsystem": "wing",
      "name": "Wing torsion skin: 1 ply 48 g/m2 glass at +-45 deg wet-laid on the core, closed over the leading edge and the cove face, y -0.40..+0.40, wet ply 0.054 mm (EST) drawn as a shell inside the core outline; openings as the core (slots, pockets, windows); mass = shell volume x 1.63 g/cm3 (88 g/m2 / 0.054 mm, T-071 l.24)"
     },
     "WNG-012": {
      "bbox_px": [
-      499.3,
-      362.7,
-      503.8,
-      370.5
+      499.7,
+      325.7,
+      502.8,
+      330.1
      ],
      "subsystem": "wing",
-     "name": "Cove CF strip, section 6 x 0.5 mm = 3 mm2 (only the area is given, T-071 l.32; width, thickness and product -), y -0.40..+0.40, under the skin on the cove face; mass = volume x 1.55 g/cm3"
+     "name": "Cove CF strip 3 x 1 mm (BOM T5; the 3 mm2 section of T-071 l.32), y -0.40..+0.40, under the skin on the cove face; mass = volume x 1.55 g/cm3"
     },
     "WNG-014-R": {
      "bbox_px": [
       247.9,
-      343.7,
+      305.2,
       505.0,
-      377.2
+      338.7
      ],
      "subsystem": "wing",
      "name": "Wing torsion skin plies 2-3 (R, T-077 p8, D-226 / AM-016): 2 more plies of 48 g/m2 glass at +-45 deg wet-laid over ply 1, |y| 0.052..0.400 (the torsion bay between the centre and fin bulkheads plus laps), closed over the LE and the cove face; drawn inside ply 1 (core machined smaller by the total); mass = shell volume x 1.63 g/cm3"
@@ -2956,9 +2956,9 @@
     "WNG-014-L": {
      "bbox_px": [
       247.9,
-      343.7,
+      305.2,
       505.0,
-      377.2
+      338.7
      ],
      "subsystem": "wing",
      "name": "Wing torsion skin plies 2-3 (L, T-077 p8, D-226 / AM-016): 2 more plies of 48 g/m2 glass at +-45 deg wet-laid over ply 1, |y| 0.052..0.400 (the torsion bay between the centre and fin bulkheads plus laps), closed over the LE and the cove face; drawn inside ply 1 (core machined smaller by the total); mass = shell volume x 1.63 g/cm3"
@@ -2966,9 +2966,9 @@
     "WNG-013-R": {
      "bbox_px": [
       248.1,
-      343.9,
+      305.4,
       504.7,
-      377.1
+      338.6
      ],
      "subsystem": "wing",
      "name": "Centre bulkhead (R, T-077 p8, D-226 s3): 0.5 mm CF sheet (waterjet, BOM T2) cut to the cell inside the 3 skin plies (LE to the cove), y 60.0..60.5 mm, spar hole 12 mm (flox), servo-lead slot and (left) I2C hole; 2-ply 1080 tape lap 8 mm on the skin round the edge; CGE-006 flange bonded on its inboard face. Mass = plate 2.55 g (area x 0.5 mm x 1.6 g/cm3) + tape lap 1.07 g + flange bond line 0.37 g (EST)"
@@ -2976,9 +2976,9 @@
     "WNG-013-L": {
      "bbox_px": [
       248.1,
-      343.9,
+      305.4,
       504.7,
-      377.1
+      338.6
      ],
      "subsystem": "wing",
      "name": "Centre bulkhead (L, T-077 p8, D-226 s3): 0.5 mm CF sheet (waterjet, BOM T2) cut to the cell inside the 3 skin plies (LE to the cove), y -60.0..60.5 mm, spar hole 12 mm (flox), servo-lead slot and (left) I2C hole; 2-ply 1080 tape lap 8 mm on the skin round the edge; CGE-006 flange bonded on its inboard face. Mass = plate 2.55 g (area x 0.5 mm x 1.6 g/cm3) + tape lap 1.07 g + flange bond line 0.37 g (EST)"
@@ -2986,9 +2986,9 @@
     "FIN-001-R": {
      "bbox_px": [
       648.2,
-      89.8,
+      51.3,
       670.6,
-      632.2
+      593.7
      ],
      "subsystem": "fins",
      "name": "Fin tube 16x14 x 0.3874 m (R; T-084: 2 x FIN_H, was 0.36 m)"
@@ -2996,9 +2996,9 @@
     "FIN-001-L": {
      "bbox_px": [
       648.2,
-      89.8,
+      51.3,
       670.6,
-      632.2
+      593.7
      ],
      "subsystem": "fins",
      "name": "Fin tube 16x14 x 0.3874 m (L; T-084: 2 x FIN_H, was 0.36 m)"
@@ -3006,9 +3006,9 @@
     "FIN-002-R": {
      "bbox_px": [
       346.5,
-      343.5,
+      305.0,
       648.2,
-      378.5
+      340.0
      ],
      "subsystem": "fins",
      "name": "Fin rib tube 25x23 (R)"
@@ -3016,9 +3016,9 @@
     "FIN-002-L": {
      "bbox_px": [
       346.5,
-      343.5,
+      305.0,
       648.2,
-      378.5
+      340.0
      ],
      "subsystem": "fins",
      "name": "Fin rib tube 25x23 (L)"
@@ -3026,9 +3026,9 @@
     "FIN-003-R": {
      "bbox_px": [
       646.7,
-      334.4,
+      295.9,
       672.2,
-      387.6
+      349.1
      ],
      "subsystem": "fins",
      "name": "Fin root fitting (R; T-083b, replaces the PETG root block): machined 6061-T6, ring OD 18.2 / bore 16.2 x 38 mm on the fin tube, plug OD 22.8 / ID 20.8 x 31 mm bonded inside the 25x23 rib end, end plate 2.0 mm x 24.6 mm diameter notched by the fin tube; mass = drawn volume (voxel 0.2 mm) x 2.70 g/cm3"
@@ -3036,9 +3036,9 @@
     "FIN-003-L": {
      "bbox_px": [
       646.7,
-      334.4,
+      295.9,
       672.2,
-      387.6
+      349.1
      ],
      "subsystem": "fins",
      "name": "Fin root fitting (L; T-083b, replaces the PETG root block): machined 6061-T6, ring OD 18.2 / bore 16.2 x 38 mm on the fin tube, plug OD 22.8 / ID 20.8 x 31 mm bonded inside the 25x23 rib end, end plate 2.0 mm x 24.6 mm diameter notched by the fin tube; mass = drawn volume (voxel 0.2 mm) x 2.70 g/cm3"
@@ -3046,9 +3046,9 @@
     "FIN-004-R": {
      "bbox_px": [
       505.5,
-      89.8,
+      51.3,
       648.4,
-      632.2
+      593.7
      ],
      "subsystem": "fins",
      "name": "Fin fairing 3 mm XPS + tape (R; T-084: 2 x FIN_H tall, mass scaled from the listed 8.4 g at 0.36 m by height, EST)"
@@ -3056,9 +3056,9 @@
     "FIN-004-L": {
      "bbox_px": [
       505.5,
-      89.8,
+      51.3,
       648.4,
-      632.2
+      593.7
      ],
      "subsystem": "fins",
      "name": "Fin fairing 3 mm XPS + tape (L; T-084: 2 x FIN_H tall, mass scaled from the listed 8.4 g at 0.36 m by height, EST)"
@@ -3066,9 +3066,9 @@
     "FIN-006-R": {
      "bbox_px": [
       346.5,
-      341.5,
+      303.0,
       494.6,
-      359.1
+      320.6
      ],
      "subsystem": "fins",
      "name": "Rib fairing, upper (R, T-077 p8): XPS + tape blister over the 25 mm rib and its strap, half-round R 13.9 mm about the rib axis, x 70.5..176.2 (stops 7.5 mm ahead of the hinge, clear of the damper notch), trimmed to the skin; mass EST"
@@ -3076,9 +3076,9 @@
     "FIN-006-L": {
      "bbox_px": [
       346.5,
-      341.5,
+      303.0,
       494.6,
-      359.1
+      320.6
      ],
      "subsystem": "fins",
      "name": "Rib fairing, upper (L, T-077 p8): XPS + tape blister over the 25 mm rib and its strap, half-round R 13.9 mm about the rib axis, x 70.5..176.2 (stops 7.5 mm ahead of the hinge, clear of the damper notch), trimmed to the skin; mass EST"
@@ -3086,9 +3086,9 @@
     "FIN-010-R": {
      "bbox_px": [
       346.5,
-      373.1,
+      334.6,
       494.6,
-      380.5
+      342.0
      ],
      "subsystem": "fins",
      "name": "Rib fairing, lower (R, T-077 p8): XPS + tape blister under the 25 mm rib (it stands 0.9..4 mm proud of the lower skin), half-round R 13.9 mm, x 70.5..176.2, trimmed to the skin; mass EST"
@@ -3096,9 +3096,9 @@
     "FIN-010-L": {
      "bbox_px": [
       346.5,
-      373.1,
+      334.6,
       494.6,
-      380.5
+      342.0
      ],
      "subsystem": "fins",
      "name": "Rib fairing, lower (L, T-077 p8): XPS + tape blister under the 25 mm rib (it stands 0.9..4 mm proud of the lower skin), half-round R 13.9 mm, x 70.5..176.2, trimmed to the skin; mass EST"
@@ -3106,9 +3106,9 @@
     "FIN-009-R": {
      "bbox_px": [
       329.0,
-      343.9,
+      305.4,
       483.0,
-      377.0
+      338.5
      ],
      "subsystem": "fins",
      "name": "Fin node in-plane plates (R, T-077 p8, D-226 s3): two 0.5 mm CF sheet plates (waterjet, BOM T2) under the upper and lower skin plies, x 58..168, |y - 383| <= 20 mm, bent to the airfoil, notched round the rib; plus the two rib straps (undrawn laminate: 4 plies 0/90 1080 over the rib top and bottom, 8 mm laps on the skin, x 70.5..176). Mass = plates 5.09 (notch EST) + straps 4.08 g (EST)"
@@ -3116,9 +3116,9 @@
     "FIN-009-L": {
      "bbox_px": [
       329.0,
-      343.9,
+      305.4,
       483.0,
-      377.0
+      338.5
      ],
      "subsystem": "fins",
      "name": "Fin node in-plane plates (L, T-077 p8, D-226 s3): two 0.5 mm CF sheet plates (waterjet, BOM T2) under the upper and lower skin plies, x 58..168, |y - 383| <= 20 mm, bent to the airfoil, notched round the rib; plus the two rib straps (undrawn laminate: 4 plies 0/90 1080 over the rib top and bottom, 8 mm laps on the skin, x 70.5..176). Mass = plates 5.09 (notch EST) + straps 4.08 g (EST)"
@@ -3126,9 +3126,9 @@
     "FIN-005-R": {
      "bbox_px": [
       248.1,
-      343.9,
+      305.4,
       494.2,
-      377.1
+      338.6
      ],
      "subsystem": "fins",
      "name": "Fin node bulkheads (R, T-077 p8, D-226 s3; replaces the printed rib saddle): two 0.5 mm CF sheet bulkheads (waterjet, BOM T2) at |y| 369.5..370.0 and 396.0..396.5 mm (0.5 mm from the 25 mm rib flanks), cut to the cell inside the 3 skin plies from the LE to x 176, spar holes 12 mm (flox), slotted into the core; rib bonded between them by flox fillets (12 mm wide per flank, EST) over x 70.5..176; 2-ply 1080 tape laps 8 mm on both skins. Mass = plates 5.02 + tape laps 2.07 + flox 2.91 g (EST)"
@@ -3136,9 +3136,9 @@
     "FIN-005-L": {
      "bbox_px": [
       248.1,
-      343.9,
+      305.4,
       494.2,
-      377.1
+      338.6
      ],
      "subsystem": "fins",
      "name": "Fin node bulkheads (L, T-077 p8, D-226 s3; replaces the printed rib saddle): two 0.5 mm CF sheet bulkheads (waterjet, BOM T2) at |y| 369.5..370.0 and 396.0..396.5 mm (0.5 mm from the 25 mm rib flanks), cut to the cell inside the 3 skin plies from the LE to x 176, spar holes 12 mm (flox), slotted into the core; rib bonded between them by flox fillets (12 mm wide per flank, EST) over x 70.5..176; 2-ply 1080 tape laps 8 mm on both skins. Mass = plates 5.02 + tape laps 2.07 + flox 2.91 g (EST)"
@@ -3146,19 +3146,19 @@
     "CGE-001": {
      "bbox_px": [
       119.7,
-      327.6,
+      289.1,
       201.6,
-      394.4
+      355.9
      ],
      "subsystem": "cage",
-     "name": "Hub (machined 6061-T6, D-220 / D-221 / D-222: two OCTAGONAL sleeves 16 mm across flats, 1.0 mm wall at the flats, over s +-32 mm of both arm tubes, 38.5 x 20 x 20 mm centre block on the bridge axis to the tray face, 3 mm edge radii, internal radii 1.0 / 0.9 mm at the junctions (OCC mesh, hub_body.py), 0.5 mm sleeve-mouth and lead-exit chamfers, 2 strut sockets, tray flange; hub pockets T-077 p4: block aft of x +15.5 and the 30 mm bond collar (D-220) turned to a cylinder R 9.25 mm about the bridge axis (wall 1.25 mm round the 16 mm bore); mass = drawn volume x 2.70 g/cm3)"
+     "name": "Hub (machined 6061-T6, D-220 / D-221 / D-222: two OCTAGONAL sleeves 14 mm across flats, 1.0 mm wall at the flats, over s +-32 mm of both arm tubes, tube bores drawn 10 mm (12 mm over the doublers, s 11..32 mm), 37.5 x 20 x 20 mm centre block on the bridge axis to the tray face, 3 mm edge radii, internal radii 1.0 / 0.9 mm at the junctions, 0.5 mm sleeve-mouth and lead-exit chamfers, 2 strut sockets, tray flange; hub pockets T-077 p4: block aft of x +15.5 and the 30 mm bond collar (D-220) turned to a cylinder R 9.25 mm about the bridge axis (wall 1.25 mm round the 16 mm bore); final ream and flats: D-289)"
     },
     "CGE-002-A": {
      "bbox_px": [
       122.5,
-      136.8,
+      98.3,
       136.5,
-      585.2
+      546.7
      ],
      "subsystem": "cage",
      "name": "Arm tube A 10x8 x 0.5525 m, ONE continuous tube from motor cup to motor cup through the hub (D-202; UR + LL)"
@@ -3166,9 +3166,9 @@
     "CGE-002-B": {
      "bbox_px": [
       140.7,
-      136.8,
+      98.3,
       154.7,
-      585.2
+      546.7
      ],
      "subsystem": "cage",
      "name": "Arm tube B 10x8 x 0.5525 m, ONE continuous tube from motor cup to motor cup through the hub (D-202; LR + UL)"
@@ -3176,9 +3176,9 @@
     "CGE-009-UR": {
      "bbox_px": [
       121.1,
-      316.9,
+      278.4,
       137.9,
-      359.2
+      320.7
      ],
      "subsystem": "cage",
      "name": "Doubler 12x10 x 36 mm (UR), carbon tube sleeve (R08 offcut, T-115) bonded over the arm tube at s 11..47 mm 15 mm past the sleeve end, outer 5 mm tapered (D-202, D-222 P1); mass = revolved volume x 1.6 g/cm3 (STRUCTURES CF basis)"
@@ -3186,9 +3186,9 @@
     "CGE-003-UR": {
      "bbox_px": [
       106.7,
-      101.9,
+      64.8,
       146.9,
-      183.3
+      146.1
      ],
      "subsystem": "cage",
      "name": "Motor cup (UR; printed SOLID, 100 % infill PETG, 14.96 g from the CAD volume, T-135 N-M2; the mass roll-up reads printed_mass.json, not this placeholder)"
@@ -3196,9 +3196,9 @@
     "CGE-010-UR": {
      "bbox_px": [
       119.7,
-      352.6,
+      314.1,
       137.9,
-      356.8
+      318.3
      ],
      "subsystem": "cage",
      "name": "Pin 3 mm carbon rod x 13 mm (UR) through the arm tube and its sleeve at s +8 mm (D-202)"
@@ -3206,9 +3206,9 @@
     "CGE-009-UL": {
      "bbox_px": [
       139.3,
-      316.9,
+      278.4,
       156.1,
-      359.2
+      320.7
      ],
      "subsystem": "cage",
      "name": "Doubler 12x10 x 36 mm (UL), carbon tube sleeve (R08 offcut, T-115) bonded over the arm tube at s 11..47 mm 15 mm past the sleeve end, outer 5 mm tapered (D-202, D-222 P1); mass = revolved volume x 1.6 g/cm3 (STRUCTURES CF basis)"
@@ -3216,9 +3216,9 @@
     "CGE-003-UL": {
      "bbox_px": [
       124.9,
-      103.3,
+      64.8,
       165.1,
-      184.6
+      146.1
      ],
      "subsystem": "cage",
      "name": "Motor cup (UL; printed SOLID, 100 % infill PETG, 14.96 g from the CAD volume, T-135 N-M2; the mass roll-up reads printed_mass.json, not this placeholder)"
@@ -3226,9 +3226,9 @@
     "CGE-010-UL": {
      "bbox_px": [
       138.6,
-      352.6,
+      314.1,
       156.1,
-      356.8
+      318.3
      ],
      "subsystem": "cage",
      "name": "Pin 3 mm carbon rod x 13 mm (UL) through the arm tube and its sleeve at s -8 mm (D-202)"
@@ -3236,9 +3236,9 @@
     "CGE-009-LR": {
      "bbox_px": [
       139.3,
-      362.8,
+      324.3,
       156.1,
-      405.1
+      366.6
      ],
      "subsystem": "cage",
      "name": "Doubler 12x10 x 36 mm (LR), carbon tube sleeve (R08 offcut, T-115) bonded over the arm tube at s 11..47 mm 15 mm past the sleeve end, outer 5 mm tapered (D-202, D-222 P1); mass = revolved volume x 1.6 g/cm3 (STRUCTURES CF basis)"
@@ -3246,9 +3246,9 @@
     "CGE-003-LR": {
      "bbox_px": [
       124.9,
-      537.4,
+      498.9,
       165.1,
-      618.7
+      580.2
      ],
      "subsystem": "cage",
      "name": "Motor cup (LR; printed SOLID, 100 % infill PETG, 14.96 g from the CAD volume, T-135 N-M2; the mass roll-up reads printed_mass.json, not this placeholder)"
@@ -3256,9 +3256,9 @@
     "CGE-010-LR": {
      "bbox_px": [
       138.6,
-      365.2,
+      326.7,
       156.1,
-      369.4
+      330.9
      ],
      "subsystem": "cage",
      "name": "Pin 3 mm carbon rod x 13 mm (LR) through the arm tube and its sleeve at s +8 mm (D-202)"
@@ -3266,9 +3266,9 @@
     "CGE-009-LL": {
      "bbox_px": [
       121.1,
-      362.8,
+      324.3,
       137.9,
-      405.1
+      366.6
      ],
      "subsystem": "cage",
      "name": "Doubler 12x10 x 36 mm (LL), carbon tube sleeve (R08 offcut, T-115) bonded over the arm tube at s 11..47 mm 15 mm past the sleeve end, outer 5 mm tapered (D-202, D-222 P1); mass = revolved volume x 1.6 g/cm3 (STRUCTURES CF basis)"
@@ -3276,9 +3276,9 @@
     "CGE-003-LL": {
      "bbox_px": [
       106.7,
-      538.7,
+      498.9,
       146.9,
-      620.1
+      580.2
      ],
      "subsystem": "cage",
      "name": "Motor cup (LL; printed SOLID, 100 % infill PETG, 14.96 g from the CAD volume, T-135 N-M2; the mass roll-up reads printed_mass.json, not this placeholder)"
@@ -3286,9 +3286,9 @@
     "CGE-010-LL": {
      "bbox_px": [
       119.7,
-      365.2,
+      326.7,
       137.9,
-      369.4
+      330.9
      ],
      "subsystem": "cage",
      "name": "Pin 3 mm carbon rod x 13 mm (LL) through the arm tube and its sleeve at s -8 mm (D-202)"
@@ -3296,9 +3296,9 @@
     "CGE-010-C": {
      "bbox_px": [
       119.7,
-      358.9,
+      320.4,
       172.2,
-      363.1
+      324.6
      ],
      "subsystem": "cage",
      "name": "Crossing pin 3 mm carbon rod x 38 mm through both arm tubes and the hub block (D-202)"
@@ -3306,9 +3306,9 @@
     "CGE-004": {
      "bbox_px": [
       159.6,
-      352.6,
+      314.1,
       319.9,
-      375.0
+      336.5
      ],
      "subsystem": "cage",
      "name": "Bridge 16x14 (D-206, torsion; axis z -2 mm; D-202: starts 15 mm aft of the hub axis, bored into the boss)"
@@ -3316,9 +3316,9 @@
     "CGE-005-R": {
      "bbox_px": [
       139.2,
-      355.4,
+      316.9,
       322.9,
-      366.6
+      328.1
      ],
      "subsystem": "cage",
      "name": "V strut 8x6 (R), T-077 p7 (D-225 resize; was 6x4.0, D-219)"
@@ -3326,9 +3326,9 @@
     "CGE-005-L": {
      "bbox_px": [
       139.2,
-      355.4,
+      316.9,
       322.9,
-      366.6
+      328.1
      ],
      "subsystem": "cage",
      "name": "V strut 8x6 (L), T-077 p7 (D-225 resize; was 6x4.0, D-219)"
@@ -3336,9 +3336,9 @@
     "CGE-006": {
      "bbox_px": [
       275.8,
-      349.7,
+      311.2,
       415.8,
-      377.9
+      339.4
      ],
      "subsystem": "cage",
      "name": "Centre node (T-077 p8, D-226 s3; replaces the printed bridge saddle and the audit T-fitting + 6061 tube + flanges with ONE machined 6061-T6 part, Tormach): octagonal sleeve apothem 7.3 mm (wall 1.15 at the flats) over |y| <= 59.8 mm on the spar, bore 12.3 mm (0.15 mm slip fit, not bonded), end flanges 1.0 mm thick (x 20..120, |z| <= 8, inside the skin) bonded on the centre bulkheads, bridge socket boss OD 20.1, socket 16 mm from x 27.5 to 51.5 (bridge bonded); mass = drawn volume (voxel 0.2 mm) x 2.70 g/cm3"
@@ -3346,9 +3346,9 @@
     "CGE-007-R": {
      "bbox_px": [
       293.8,
-      349.5,
+      311.0,
       346.5,
-      375.7
+      337.2
      ],
      "subsystem": "cage",
      "name": "Strut clamp on spar (R), R4 resized T-077 p7: ring OD 21 x 21, socket OD 12.5 / bore 8 x 27, fillet R 4.0 (mass from printed_mass.json)"
@@ -3356,9 +3356,9 @@
     "CGE-007-L": {
      "bbox_px": [
       293.8,
-      349.5,
+      311.0,
       346.5,
-      375.7
+      337.2
      ],
      "subsystem": "cage",
      "name": "Strut clamp on spar (L), R4 resized T-077 p7: ring OD 21 x 21, socket OD 12.5 / bore 8 x 27, fillet R 4.0 (mass from printed_mass.json)"
@@ -3366,9 +3366,9 @@
     "CGE-008": {
      "bbox_px": [
       172.2,
-      319.7,
+      281.2,
       263.5,
-      352.6
+      314.1
      ],
      "subsystem": "cage",
      "name": "Pack tray R1 (T-077: 1.2 mm windowed plate on a 2.0 mm root pad + ribs, 2.0 mm end walls with windows, two 40 x 2.0 mm tabs per lip; mass = drawn solid volume x 1.27, T-067 basis M applied by printed_mass.json when present)"
@@ -3376,9 +3376,9 @@
     "PRP-001-UR": {
      "bbox_px": [
       58.3,
-      99.8,
+      81.9,
       119.1,
-      164.8
+      146.9
      ],
      "subsystem": "propulsion",
      "name": "Motor SunnySky X2216 V3 880KV short shaft (UR), 67.5 g with 100 mm leads (EST that the page mass includes them)"
@@ -3386,9 +3386,9 @@
     "PRP-006-UR": {
      "bbox_px": [
       99.1,
-      107.1,
+      75.0,
       134.5,
-      171.7
+      139.6
      ],
      "subsystem": "propulsion",
      "name": "X-mount, SunnySky, supplied with the motor (UR): 34 x 34 cross, 3 mm; 4 x M3 countersunk to the motor, 4 x M3x14 + nyloc to the cup; mass CALC (aluminium EST)"
@@ -3396,9 +3396,9 @@
     "PRP-004-UR": {
      "bbox_px": [
       33.0,
-      103.0,
+      103.2,
       72.8,
-      143.5
+      143.7
      ],
      "subsystem": "propulsion",
      "name": "Prop adapter, SunnySky (Phi17 x 4 flange + M5 stud 18.5, 3 x M2 on Phi 12) + prop washer Phi 14.8 x 2 (UR); supplied with the motor; mass CALC 6061, EST"
@@ -3406,9 +3406,9 @@
     "PRP-005-UR": {
      "bbox_px": [
       38.4,
-      111.8,
+      116.7,
       48.9,
-      130.0
+      134.9
      ],
      "subsystem": "propulsion",
      "name": "M5 nyloc nut ISO 10511 (s 8, m 5) on the adapter stud (UR); replaces the supplied bullet nut (size not published); mass CALC steel"
@@ -3416,9 +3416,9 @@
     "PRP-002-UR": {
      "bbox_px": [
       37.7,
-      15.2,
+      15.6,
       66.9,
-      231.1
+      231.5
      ],
      "subsystem": "propulsion",
      "name": "Prop APC 9x4.5MRP (UR), CW reverse"
@@ -3426,9 +3426,9 @@
     "PRP-001-UL": {
      "bbox_px": [
       76.5,
-      120.4,
+      81.9,
       137.3,
-      185.4
+      146.9
      ],
      "subsystem": "propulsion",
      "name": "Motor SunnySky X2216 V3 880KV short shaft (UL), 67.5 g with 100 mm leads (EST that the page mass includes them)"
@@ -3436,9 +3436,9 @@
     "PRP-006-UL": {
      "bbox_px": [
       117.3,
-      113.5,
+      75.0,
       152.7,
-      178.1
+      139.6
      ],
      "subsystem": "propulsion",
      "name": "X-mount, SunnySky, supplied with the motor (UL): 34 x 34 cross, 3 mm; 4 x M3 countersunk to the motor, 4 x M3x14 + nyloc to the cup; mass CALC (aluminium EST)"
@@ -3446,9 +3446,9 @@
     "PRP-004-UL": {
      "bbox_px": [
       51.2,
-      141.7,
+      103.2,
       91.0,
-      182.2
+      143.7
      ],
      "subsystem": "propulsion",
      "name": "Prop adapter, SunnySky (Phi17 x 4 flange + M5 stud 18.5, 3 x M2 on Phi 12) + prop washer Phi 14.8 x 2 (UL); supplied with the motor; mass CALC 6061, EST"
@@ -3456,9 +3456,9 @@
     "PRP-005-UL": {
      "bbox_px": [
       56.6,
-      155.2,
+      116.7,
       67.1,
-      173.4
+      134.9
      ],
      "subsystem": "propulsion",
      "name": "M5 nyloc nut ISO 10511 (s 8, m 5) on the adapter stud (UL); replaces the supplied bullet nut (size not published); mass CALC steel"
@@ -3466,9 +3466,9 @@
     "PRP-002-UL": {
      "bbox_px": [
       55.9,
-      54.1,
+      15.6,
       85.1,
-      270.0
+      231.5
      ],
      "subsystem": "propulsion",
      "name": "Prop APC 9x4.5MR (UL), CCW standard"
@@ -3476,9 +3476,9 @@
     "PRP-001-LR": {
      "bbox_px": [
       76.5,
-      536.6,
+      498.1,
       137.3,
-      601.6
+      563.1
      ],
      "subsystem": "propulsion",
      "name": "Motor SunnySky X2216 V3 880KV short shaft (LR), 67.5 g with 100 mm leads (EST that the page mass includes them)"
@@ -3486,9 +3486,9 @@
     "PRP-006-LR": {
      "bbox_px": [
       117.3,
-      543.9,
+      505.4,
       152.7,
-      608.5
+      570.0
      ],
      "subsystem": "propulsion",
      "name": "X-mount, SunnySky, supplied with the motor (LR): 34 x 34 cross, 3 mm; 4 x M3 countersunk to the motor, 4 x M3x14 + nyloc to the cup; mass CALC (aluminium EST)"
@@ -3496,9 +3496,9 @@
     "PRP-004-LR": {
      "bbox_px": [
       51.2,
-      539.8,
+      501.3,
       91.0,
-      580.3
+      541.8
      ],
      "subsystem": "propulsion",
      "name": "Prop adapter, SunnySky (Phi17 x 4 flange + M5 stud 18.5, 3 x M2 on Phi 12) + prop washer Phi 14.8 x 2 (LR); supplied with the motor; mass CALC 6061, EST"
@@ -3506,9 +3506,9 @@
     "PRP-005-LR": {
      "bbox_px": [
       56.6,
-      548.6,
+      510.1,
       67.1,
-      566.8
+      528.3
      ],
      "subsystem": "propulsion",
      "name": "M5 nyloc nut ISO 10511 (s 8, m 5) on the adapter stud (LR); replaces the supplied bullet nut (size not published); mass CALC steel"
@@ -3516,9 +3516,9 @@
     "PRP-002-LR": {
      "bbox_px": [
       55.9,
-      452.0,
+      413.5,
       85.1,
-      667.9
+      629.4
      ],
      "subsystem": "propulsion",
      "name": "Prop APC 9x4.5MR (LR), CCW standard"
@@ -3526,9 +3526,9 @@
     "PRP-001-LL": {
      "bbox_px": [
       58.3,
-      557.2,
+      498.1,
       119.1,
-      622.2
+      563.1
      ],
      "subsystem": "propulsion",
      "name": "Motor SunnySky X2216 V3 880KV short shaft (LL), 67.5 g with 100 mm leads (EST that the page mass includes them)"
@@ -3536,9 +3536,9 @@
     "PRP-006-LL": {
      "bbox_px": [
       99.1,
-      550.3,
+      505.4,
       134.5,
-      614.9
+      570.0
      ],
      "subsystem": "propulsion",
      "name": "X-mount, SunnySky, supplied with the motor (LL): 34 x 34 cross, 3 mm; 4 x M3 countersunk to the motor, 4 x M3x14 + nyloc to the cup; mass CALC (aluminium EST)"
@@ -3546,9 +3546,9 @@
     "PRP-004-LL": {
      "bbox_px": [
       33.0,
-      578.5,
+      501.3,
       72.8,
-      619.0
+      541.8
      ],
      "subsystem": "propulsion",
      "name": "Prop adapter, SunnySky (Phi17 x 4 flange + M5 stud 18.5, 3 x M2 on Phi 12) + prop washer Phi 14.8 x 2 (LL); supplied with the motor; mass CALC 6061, EST"
@@ -3556,9 +3556,9 @@
     "PRP-005-LL": {
      "bbox_px": [
       38.4,
-      592.0,
+      510.1,
       48.9,
-      610.2
+      528.3
      ],
      "subsystem": "propulsion",
      "name": "M5 nyloc nut ISO 10511 (s 8, m 5) on the adapter stud (LL); replaces the supplied bullet nut (size not published); mass CALC steel"
@@ -3566,9 +3566,9 @@
     "PRP-002-LL": {
      "bbox_px": [
       37.7,
-      490.9,
+      413.5,
       66.9,
-      706.8
+      629.4
      ],
      "subsystem": "propulsion",
      "name": "Prop APC 9x4.5MRP (LL), CW reverse"
@@ -3576,9 +3576,9 @@
     "PRP-003": {
      "bbox_px": [
       341.6,
-      327.9,
+      289.4,
       390.6,
-      341.6
+      303.1
      ],
      "subsystem": "propulsion",
      "name": "ESC SpeedyBee BLS 35A Mini V2 4-in-1 with leads"
@@ -3586,19 +3586,19 @@
     "PWR-001": {
      "bbox_px": [
       172.9,
-      273.9,
+      235.4,
       358.4,
-      348.4
+      309.9
      ],
      "subsystem": "power",
-     "name": "Pack RDQ Series 2800 mAh 4S 100C, XT60 as sold re-terminated to an XT90 male (BOM W10 pigtail cut to 25 mm and lap-spliced, AM-071 review N-6) (107 x 33 x 46 mm, 270 g, T-077; + 3.4 g EST: XT90 male 4.5 g - XT60 3.0 g + 2 x 25 mm of 12 AWG at 38 g/m)"
+     "name": "Pack RDQ Series 2800 mAh 4S 100C, XT60 as sold re-terminated to an XT90 female, sockets (BOM W10 pigtail cut to 25 mm and lap-spliced, AM-071 review N-6) (107 x 33 x 46 mm, 270 g, T-077; + 3.4 g EST: XT90 half 4.5 g - XT60 3.0 g + 2 x 25 mm of 12 AWG at 38 g/m)"
     },
     "PWR-003": {
      "bbox_px": [
       176.4,
-      348.4,
+      309.9,
       218.4,
-      349.8
+      311.3
      ],
      "subsystem": "power",
      "name": "Anti-slip pad 100 x 30 x 1.0 mm silicone rubber sheet on the tray floor (BOM W09; thickness, size and density EST)"
@@ -3606,9 +3606,9 @@
     "PWR-002": {
      "bbox_px": [
       169.6,
-      277.6,
+      239.1,
       266.2,
-      355.0
+      316.5
      ],
      "subsystem": "power",
      "name": "Pack straps x2: 20 mm webbing with buckle, each about 266 mm (inner loop 236 mm + 30 mm overlap, EST), at y +-35 mm, each a closed loop round the tray plate (front and aft edges) and the pack; BOM W08 STRIX 20 x 300 mm covers each loop (second strap price \"-\"); mass scaled 5.5 g x length / 300 mm per strap, EST (11 g if both are used uncut)"
@@ -3616,19 +3616,19 @@
     "AVN-010": {
      "bbox_px": [
       281.4,
-      341.6,
+      303.1,
       401.8,
-      349.4
+      310.9
      ],
      "subsystem": "avionics",
-     "name": "R2 mounting bosses (T-073 R2, T-077 p5): 4 FC bosses 6 x 6 mm on the 25 x 25 pattern with M2 hex-nut pockets, 4 ESC bosses 6 x 6 on the 20 x 20 pattern, 4 GPS corner pads 6 x 6 and 2 RX strip pads 5 x 11 mm (T-073 s.R2 Phase 2: GPS / RX pads), each up to the pad plane ZP (heights from the skin), bonded to the skin, printed PETG 6 x 6 x h (T-070); mass = drawn volume x T-067 basis"
+     "name": "R2 mounting bosses (T-073 R2, T-077 p5): 4 FC pad posts 6 x 6 mm on the 80 mm square, no holes, 4 ESC bosses 6 x 6 on the 20 x 20 pattern, 4 GPS corner pads 6 x 6 and 2 RX strip pads 5 x 11 mm (T-073 s.R2 Phase 2: GPS / RX pads), each up to the pad plane ZP (heights from the skin), bonded to the skin, printed PETG 6 x 6 x h (T-070); mass = drawn volume x T-067 basis"
     },
     "AVN-007": {
      "bbox_px": [
       283.4,
-      331.3,
+      292.8,
       399.9,
-      339.7
+      301.2
      ],
      "subsystem": "avionics",
      "name": "Solid silicone Shore 30A pads x4 (D-274 / T-133: FC soft mount, replaces the D-272 Sorbothane 30 pads): 2.87 x 2.87 mm x 6.35 mm each (0.25 in sheet, cut into square strips), compression axis inclined 35.26 deg above horizontal pointing toward the pad centroid; E 0.73-1.14 MPa (BS 903 / Gent) from Shore 30A, G = E / 3, EST; cut 3.6 mm and trimmed to the TP-10b 7b band (2.87-3.35 mm); design translation 32.5 Hz, damping ratio 0.035-0.14 (bench gate TP-10b 7b); density 1.2 g/cm3 EST; vendor part and price: BOM S1 (Zoro E-James 2830-1/4P)"
@@ -3636,9 +3636,9 @@
     "AVN-011": {
      "bbox_px": [
       280.8,
-      328.7,
+      290.2,
       401.8,
-      337.8
+      299.3
      ],
      "subsystem": "avionics",
      "name": "FC carrier (T-115 / D-272 sub-decisions D, E): BOM T2 0.5 mm CF sheet, all parts cut from the same sheet: central 37 x 37 mm plate under the FC and four 12 mm arms to the pad tips (cap), each with a T-section web strip (6 mm deep, 0.5 mm, stops 3 mm before the tip) bonded on edge under the cap; 4 M2 holes 2.2 mm on the FC 25 x 25 pattern; first plate mode 381 Hz (E 50 GPa EST, t115_inc12.py); mass = (cap raster area 3076 mm2 + web side area 703 mm2) x 0.5 mm x 1.6 g/cm3"
@@ -3646,9 +3646,9 @@
     "AVN-012": {
      "bbox_px": [
       293.3,
-      325.9,
+      287.4,
       333.9,
-      328.7
+      290.2
      ],
      "subsystem": "avionics",
      "name": "M2 spacers x4 (T-115 / D-272): nylon, OD 4.0 x ID 2.2 x 2.0 mm between the carrier and the FC board (Stage 5: 2 mm standoff); dimensions EST, vendor part and price \"-\""
@@ -3656,9 +3656,9 @@
     "AVN-013": {
      "bbox_px": [
       281.5,
-      329.4,
+      290.9,
       401.8,
-      341.6
+      303.1
      ],
      "subsystem": "avionics",
      "name": "Pad wedges x8 (T-115 / D-272 sub-decision E): printed PETG, four on the FC posts and four under the carrier arm tips, each a trapezoid prism 5.5 mm wide whose face (normal tilted 35.26 deg above horizontal) carries the pad end; mass = drawn volume x 1.27 g/cm3 (EST)"
@@ -3666,29 +3666,29 @@
     "AVN-002": {
      "bbox_px": [
       292.6,
-      317.1,
-      334.6,
-      325.9
+      266.9,
+      335.0,
+      287.4
      ],
      "subsystem": "avionics",
-     "name": "Flight controller Holybro Kakute H743-Wing, 45 x 30 x 13.5 mm (V docs.holybro.com kakute-h743-wing, read 2026-11-20), M2 25 x 25 mm, 28 g with USB extender; drawn: PCB 45 x 30 x 1.6 mm (PCB thickness EST, vendor -), corner radius -, hole diameter - (2.2 mm drawn), connector and header outlines and heights - (not drawn; the 13.5 mm overall height is a wiring keep-out), orientation 45 mm along y is my choice; position (T-092, D-239): board centre x 47 mm, y -75 mm (75 mm off the wing centre, left side, hard-mounted); IMU chip position on the board \"-\" (not published)"
+     "name": "Flight controller Holybro Kakute H743-Wing: two 45 x 30 x 1.6 mm boards 7.0 mm apart, 14.6 mm overall, M2 holes 2.2 mm on 25 x 25 mm, 28 g with USB extender (READ, knowledge/2026-12-22-kakute-h743-wing-layout.md); drawn at SCALED positions: lower (power) board with the battery pads, four standoffs, 2 x 5 header, flight board with its 77 pads (names of revision RC04), JST-GH sockets GPS & I2C1, I2C2 and CAN, USB lead socket underneath, IMU, arrow, and the two plugs of the GPS and airspeed leads (plug width EST); corner radius EST 1.5 mm; not drawn because no height or size is published: chips, shunt, SD slot, USB extender board; mounted with the arrow to the left wing tip, top up (AHRS_ORIENTATION 6 = yaw 270); position (T-092, D-239): board centre x 47 mm, y -75 mm (75 mm off the wing centre, left side, on the soft mount)"
     },
     "HWC-001": {
      "bbox_px": [
       293.5,
-      321.4,
+      270.9,
       333.8,
-      332.0
+      295.5
      ],
      "subsystem": "avionics",
-     "name": "FC mounting screws: 4 x M2 pan screw (stock, length per hole 8-10 mm, T-077 p5)"
+     "name": "FC mounting screws: 4 x M2 x 16 pan screw through both FC boards and the standoffs (T-301b; stock length)"
     },
     "HWC-003": {
      "bbox_px": [
       293.3,
-      329.4,
+      290.9,
       333.9,
-      331.1
+      292.6
      ],
      "subsystem": "avionics",
      "name": "FC mounting nuts: 4 x M2 thin nut (DIN 439 1.2 mm) under the carrier central plate (soft mount: the screws never reach the wing bosses, T-135)"
@@ -3696,9 +3696,9 @@
     "AVN-003": {
      "bbox_px": [
       359.8,
-      336.0,
+      297.5,
       456.0,
-      353.2
+      314.7
      ],
      "subsystem": "avionics",
      "name": "Receiver RP3 V2 ELRS"
@@ -3706,9 +3706,9 @@
     "AVN-004": {
      "bbox_px": [
       289.8,
-      330.8,
+      292.3,
       324.8,
-      341.6
+      303.1
      ],
      "subsystem": "avionics",
      "name": "GPS TBS M10Q + compass"
@@ -3716,9 +3716,9 @@
     "AVN-005": {
      "bbox_px": [
       340.9,
-      344.9,
+      306.4,
       365.4,
-      356.1
+      317.6
      ],
      "subsystem": "avionics",
      "name": "Airspeed sensor MS4525 board"
@@ -3726,19 +3726,19 @@
     "AVN-008": {
      "bbox_px": [
       279.3,
-      298.0,
+      259.5,
       408.1,
-      350.0
+      311.5
      ],
      "subsystem": "avionics",
-     "name": "Bay cover (D-198, T-022 Q4): 0.6 mm printed PETG hood over the FC (T-092: now at y -75 under the FC annex, x 22.5-72.2, y -99 to -26.5), ESC and the phase-lead runs from the foam ditch to the ESC pads, with a low annex (RX hood) over the receiver enclosing the RX UART lead; bottom-open slots for the GPS lead, the battery tail and the two antennas"
+     "name": "Bay cover (D-198, T-022 Q4): 0.4 mm printed PETG hood over the FC (T-092: now at y -75 under the FC annex, x 22.5-72.2, y -99 to -26.5), ESC and the phase-lead runs from the foam ditch to the ESC pads, with a low annex (RX hood) over the receiver enclosing the RX UART lead; bottom-open slots for the GPS lead, the battery tail and the two antennas"
     },
     "AVN-006": {
      "bbox_px": [
       65.8,
-      356.8,
+      318.3,
       309.4,
-      365.2
+      326.7
      ],
      "subsystem": "avionics",
      "name": "Pitot-static probe (RMRC kit; size not published: EST 166 x 3 mm, measure)"
@@ -3746,9 +3746,9 @@
     "AVN-009-T": {
      "bbox_px": [
       303.1,
-      345.6,
+      307.1,
       345.1,
-      363.8
+      325.3
      ],
      "subsystem": "avionics",
      "name": "Pitot line, total pressure: silicone tubing 2 / 4 mm (V RMRC), 36 mm (CAD route)"
@@ -3756,9 +3756,9 @@
     "AVN-009-S": {
      "bbox_px": [
       303.1,
-      345.6,
+      307.1,
       345.1,
-      363.8
+      325.3
      ],
      "subsystem": "avionics",
      "name": "Pitot line, static pressure: silicone tubing 2 / 4 mm (V RMRC), 36 mm (CAD route)"
@@ -3766,9 +3766,9 @@
     "MEC-001-R": {
      "bbox_px": [
       425.6,
-      345.8,
+      307.7,
       465.4,
-      369.8
+      331.3
      ],
      "subsystem": "mechanisms",
      "name": "Servo EMAX ES3054HV (R)"
@@ -3776,9 +3776,9 @@
     "MEC-002-R": {
      "bbox_px": [
       438.9,
-      348.8,
+      310.3,
       450.1,
-      351.6
+      313.1
      ],
      "subsystem": "mechanisms",
      "name": "Servo arm (R)"
@@ -3786,9 +3786,9 @@
     "MEC-008-R": {
      "bbox_px": [
       442.4,
-      344.4,
+      305.9,
       446.8,
-      348.8
+      310.3
      ],
      "subsystem": "mechanisms",
      "name": "Z-bend keeper (R), printed PETG: 1.5 mm spacer + 1.0 mm bridge (AM-071 M-2) over the Z-bend, clamped under the arm screw (D-212 rev 3; mass CALC)"
@@ -3796,9 +3796,9 @@
     "HWC-002-R": {
      "bbox_px": [
       441.9,
-      342.2,
+      303.7,
       447.2,
-      355.6
+      317.1
      ],
      "subsystem": "mechanisms",
      "name": "Servo arm screw M2 x 8 pan (R)"
@@ -3806,9 +3806,9 @@
     "MEC-004-R": {
      "bbox_px": [
       501.6,
-      343.8,
+      305.3,
       582.1,
-      372.2
+      333.7
      ],
      "subsystem": "mechanisms",
      "name": "Control horn core (R), printed PETG: head and blade 1.0 mm thick (between the two CF cheeks MEC-009) + 2.0 mm rib through a slot in the elevon, 2.5-55 mm aft of the hinge; hole #58 drilled 1.067 mm through core and cheeks (D-271 T-114; was a 2 mm all-PETG profile, hole reamed 1.1 mm, D-212 rev 3; mass CALC from the drawn volume)"
@@ -3816,9 +3816,9 @@
     "MEC-009-R": {
      "bbox_px": [
       501.6,
-      343.8,
+      305.3,
       538.7,
-      364.8
+      326.3
      ],
      "subsystem": "mechanisms",
      "name": "Horn CF cheeks x2 (R, D-271 T-114): two 0.5 mm CF plates (BOM T2 sheet, waterjet or saw cut), one on each face of the horn head and blade down to the skin line, bonded with epoxy (T4); the bearing and shear-out of the clevis pin hole are carried by the CF, the PETG core is ignored; hole #58 drilled 1.067 mm through the stack; mass CALC from the drawn outline x 1.6 g/cm3"
@@ -3826,9 +3826,9 @@
     "MEC-003-R": {
      "bbox_px": [
       443.2,
-      345.1,
+      306.6,
       507.2,
-      351.3
+      312.8
      ],
      "subsystem": "mechanisms",
      "name": "Pushrod DuBro 2-56 rod 1.83 mm with Z-bend and spring-steel Kwik-Link clevis (R, D-269; link 1 g per DuBro #109 page, rod 45 mm x 1.83 mm steel 0.94 g, CALC; link dimensions not published: clevis drawn EST)"
@@ -3836,9 +3836,9 @@
     "MEC-005-R": {
      "bbox_px": [
       504.4,
-      346.6,
+      308.1,
       505.8,
-      348.0
+      309.5
      ],
      "subsystem": "mechanisms",
      "name": "Clevis pin of the Kwik-Link, drawn 1.0 x 4.4 mm EST (R; D-269: DuBro publishes no pin diameter, caliper on arrival); mass CALC steel"
@@ -3846,9 +3846,9 @@
     "MEC-001-L": {
      "bbox_px": [
       425.6,
-      346.1,
+      307.7,
       465.4,
-      369.8
+      331.3
      ],
      "subsystem": "mechanisms",
      "name": "Servo EMAX ES3054HV (L)"
@@ -3856,9 +3856,9 @@
     "MEC-002-L": {
      "bbox_px": [
       438.9,
-      348.8,
+      310.3,
       450.1,
-      351.6
+      313.1
      ],
      "subsystem": "mechanisms",
      "name": "Servo arm (L)"
@@ -3866,9 +3866,9 @@
     "MEC-008-L": {
      "bbox_px": [
       442.4,
-      344.4,
+      305.9,
       446.8,
-      348.8
+      310.3
      ],
      "subsystem": "mechanisms",
      "name": "Z-bend keeper (L), printed PETG: 1.5 mm spacer + 1.0 mm bridge (AM-071 M-2) over the Z-bend, clamped under the arm screw (D-212 rev 3; mass CALC)"
@@ -3876,9 +3876,9 @@
     "HWC-002-L": {
      "bbox_px": [
       441.9,
-      342.2,
+      303.7,
       447.2,
-      355.6
+      317.1
      ],
      "subsystem": "mechanisms",
      "name": "Servo arm screw M2 x 8 pan (L)"
@@ -3886,9 +3886,9 @@
     "MEC-004-L": {
      "bbox_px": [
       501.6,
-      343.8,
+      305.3,
       582.1,
-      372.2
+      333.7
      ],
      "subsystem": "mechanisms",
      "name": "Control horn core (L), printed PETG: head and blade 1.0 mm thick (between the two CF cheeks MEC-009) + 2.0 mm rib through a slot in the elevon, 2.5-55 mm aft of the hinge; hole #58 drilled 1.067 mm through core and cheeks (D-271 T-114; was a 2 mm all-PETG profile, hole reamed 1.1 mm, D-212 rev 3; mass CALC from the drawn volume)"
@@ -3896,9 +3896,9 @@
     "MEC-009-L": {
      "bbox_px": [
       501.6,
-      343.8,
+      305.3,
       538.7,
-      364.8
+      326.3
      ],
      "subsystem": "mechanisms",
      "name": "Horn CF cheeks x2 (L, D-271 T-114): two 0.5 mm CF plates (BOM T2 sheet, waterjet or saw cut), one on each face of the horn head and blade down to the skin line, bonded with epoxy (T4); the bearing and shear-out of the clevis pin hole are carried by the CF, the PETG core is ignored; hole #58 drilled 1.067 mm through the stack; mass CALC from the drawn outline x 1.6 g/cm3"
@@ -3906,9 +3906,9 @@
     "MEC-003-L": {
      "bbox_px": [
       443.2,
-      345.1,
+      306.6,
       507.2,
-      351.3
+      312.8
      ],
      "subsystem": "mechanisms",
      "name": "Pushrod DuBro 2-56 rod 1.83 mm with Z-bend and spring-steel Kwik-Link clevis (L, D-269; link 1 g per DuBro #109 page, rod 45 mm x 1.83 mm steel 0.94 g, CALC; link dimensions not published: clevis drawn EST)"
@@ -3916,9 +3916,9 @@
     "MEC-005-L": {
      "bbox_px": [
       504.4,
-      346.6,
+      308.1,
       505.8,
-      348.0
+      309.5
      ],
      "subsystem": "mechanisms",
      "name": "Clevis pin of the Kwik-Link, drawn 1.0 x 4.4 mm EST (L; D-269: DuBro publishes no pin diameter, caliper on arrival); mass CALC steel"
@@ -3926,9 +3926,9 @@
     "GER-001-UR": {
      "bbox_px": [
       644.7,
-      85.6,
+      47.1,
       678.3,
-      106.6
+      68.1
      ],
      "subsystem": "landing",
      "name": "Foot shoe (UR; T-077 p8: Markforged X7 Onyx, the T-080 s3.5 / CG-closure s2 recovery, -1 g; mass from printed_mass.json at Onyx 1.20 g/cm3)"
@@ -3936,9 +3936,9 @@
     "GER-002-UR": {
      "bbox_px": [
       678.3,
-      85.6,
+      47.1,
       724.5,
-      102.4
+      63.9
      ],
      "subsystem": "landing",
      "name": "Foot pad EVA/PE 12x15x33 (UR)"
@@ -3946,9 +3946,9 @@
     "GER-001-UL": {
      "bbox_px": [
       644.7,
-      85.6,
+      47.1,
       678.3,
-      106.6
+      68.1
      ],
      "subsystem": "landing",
      "name": "Foot shoe (UL; T-077 p8: Markforged X7 Onyx, the T-080 s3.5 / CG-closure s2 recovery, -1 g; mass from printed_mass.json at Onyx 1.20 g/cm3)"
@@ -3956,9 +3956,9 @@
     "GER-001-LR": {
      "bbox_px": [
       644.7,
-      615.4,
+      576.9,
       678.3,
-      636.4
+      597.9
      ],
      "subsystem": "landing",
      "name": "Foot shoe (LR; T-077 p8: Markforged X7 Onyx, the T-080 s3.5 / CG-closure s2 recovery, -1 g; mass from printed_mass.json at Onyx 1.20 g/cm3)"
@@ -3966,9 +3966,9 @@
     "GER-001-LL": {
      "bbox_px": [
       644.7,
-      615.4,
+      576.9,
       678.3,
-      636.4
+      597.9
      ],
      "subsystem": "landing",
      "name": "Foot shoe (LL; T-077 p8: Markforged X7 Onyx, the T-080 s3.5 / CG-closure s2 recovery, -1 g; mass from printed_mass.json at Onyx 1.20 g/cm3)"
@@ -3976,9 +3976,9 @@
     "GER-002-UL": {
      "bbox_px": [
       678.3,
-      85.6,
+      47.1,
       724.5,
-      102.4
+      63.9
      ],
      "subsystem": "landing",
      "name": "Foot pad EVA/PE 12x15x33 (UL)"
@@ -3986,9 +3986,9 @@
     "GER-002-LR": {
      "bbox_px": [
       678.3,
-      619.6,
+      581.1,
       724.5,
-      636.4
+      597.9
      ],
      "subsystem": "landing",
      "name": "Foot pad EVA/PE 12x15x33 (LR)"
@@ -3996,9 +3996,9 @@
     "GER-002-LL": {
      "bbox_px": [
       678.3,
-      619.6,
+      581.1,
       724.5,
-      636.4
+      597.9
      ],
      "subsystem": "landing",
      "name": "Foot pad EVA/PE 12x15x33 (LL)"
@@ -4006,12 +4006,12 @@
     "HRN-002": {
      "bbox_px": [
       358.4,
-      329.6,
+      291.1,
       381.7,
-      343.4
+      304.9
      ],
      "subsystem": "harness",
-     "name": "XT90 female + 12 AWG tail (modelled housing; the tail wire mass is in HRN-001, AM-071)"
+     "name": "XT90 male (pins) + 12 AWG tail (modelled housing; the tail wire mass is in HRN-001, AM-071)"
     }
    }
   },

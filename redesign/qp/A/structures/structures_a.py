@@ -12,7 +12,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); QPA = os.path.abspath(os.path
 sys.path.insert(0, HERE)
 # ---- landing_a reads these at import: predicted mass (T-083b tallied 1.873 kg), CAD part-table mass model, 25x23 rib (wing.py RIB_OD / RIB_ID) ----
 _CM = json.load(open(os.path.join(QPA, "sitl", "cad_mass.json")))
-M_PRED = round(_CM["mass_basic_kg"] * 1.1174 + 0.032 * 1.47, 4)     # D-278 (T-143c): predicted mass from cad_mass.json (basic x 1.1174 + 0.032 x 1.47 kg, gen_params_a.py / MASS-GATE s7); was the typed T-084 1.8796 kg (basic 1.6330 kg + 7.0 g undrawn shoe cups)
+M_PRED = round(_CM["mass_basic_kg"] * 1.1174 / (1 - 0.032), 4)     # predicted mass = CAD basic x 1.1174 / (1 - 0.032) (growth, then the D-286 build overrun of 3.2 % of predicted mass)
 os.environ["LAND_MASS_KG"] = str(M_PRED); os.environ["LAND_MASS_MODEL"] = "cad"; os.environ["LAND_RIB_OD"] = "0.025"; os.environ["LAND_RIB_ID"] = "0.023"
 import numpy as np
 import fe_a, landing_a, landing_mass_cad as LM
@@ -75,8 +75,8 @@ tot = 0
 for name, pre in groups:
     v = mg(*pre); tot += v; P(f"| {name} | {v:.1f} | |")
 P(f"| **Total basic (CAD)** | **{tot:.1f}** | cad_mass.json mass_basic_kg {CADMASS['mass_basic_kg']*1000:.1f} g: {'match' if abs(tot-CADMASS['mass_basic_kg']*1000) < 0.5 else 'MISMATCH'} |")
-pred_drawn = tot/1000*1.1174+0.032*1.47
-P(f"\nPredicted = basic x 1.1174 + 0.032 x 1.47 (CALC-A-MASS-PRED, T083b_report.md s4.1): drawn {pred_drawn:.4f} kg; tallied (+7.0 g undrawn shoe cups EST, T-083b) {M_PRED} kg (used for all loads below). MASS-GATE limit {M_GATE} kg: the predicted mass exceeds it by {(M_PRED-M_GATE)*1000:.0f} g (gate not relaxed; build_a reports it, T-083b s6). "
+pred_drawn = tot/1000*1.1174/(1-0.032)
+P(f"\nPredicted = basic x 1.1174 / (1 - 0.032) (D-286): from the part table {pred_drawn:.4f} kg; from cad_mass.json {M_PRED} kg (used for all loads below). MASS-GATE limit {M_GATE} kg: the predicted mass exceeds it by {(M_PRED-M_GATE)*1000:.0f} g (gate not relaxed; build_a reports it, T-083b s6). "
   f"The old bottom-up roll-up (iteration-1 tubes, 'MASS-GATE allocation' column) is replaced by the CAD part table above; the structure-only groups (Wing + Fins + Cage + Hardware) are {mg('WNG')+mg('FIN','GER')+mg('CGE')+mg('HRD'):.0f} g against the frozen 473 g of iter3_run.md (+ D-187 balance lead 21 g = 494 g).")
 
 # FE masses from the CAD part table (every value = a_model.PARTS declared mass)
@@ -120,7 +120,8 @@ sig = M_unrel*FS_ULT*FS_FIT*(SP[0]/2)/I_S
 P(f"| Spar root bending, flight n 3.4 (elliptical lift, inertia relief) | {M_relief:.2f} N m ({M_unrel:.2f} unrelieved) | design uses unrelieved {M_unrel:.2f} limit; relief lumps: wing half {wing_half_kg*1e3:.0f} g at {SEMI/2:.4f}, 2 motor assemblies {2*FEIN['motor_g']:.0f} g at 0.228, arm half {arm_half_kg*1e3:.0f} g at 0.114, fin / rib / feet half {fin_half_kg*1e3:.0f} g at 0.38 |")
 M_hg = 0.5*RHO*8**2*S*2.0/2*SEMI/2
 P(f"| Hover 8 m/s gust broadside (plate Cd 2.0): wing force {0.5*RHO*64*S*2.0:.1f} N, spar root | {M_hg:.2f} N m | below flight case |")
-T_CAP = 13.08                                    # N per motor at the 72 A pack limit, fresh, derate 0.93 (T083 t083_cup_checks.md, prop_a EST; was 0.898 x 9.81 = 8.8 N for the MN2212)
+# stored structures_run.md was made with 13.08 N (72 A pack limit); it is conservative in the thrust rows (more thrust, more load)
+T_CAP = 11.70                                    # N per motor at the 0.94 spin cap, fresh 16.8 V, derate 0.93 (prop_a.full(16.8, 0.94): 12.58 N table x 0.93; audit V4-M6)
 T_LOW = 1.0                                      # N, lower pair (carried from the iteration-1 row, EST)
 M_pitch = Z_M*(2*T_CAP-2*T_LOW)
 P(f"| Cage pitch moment, upper pair at the cap ({T_CAP} N each, T-083 s4) / lower pair {T_LOW} N | {M_pitch:.2f} N m on the bridge | the cap is the bound (A-P8 limit); hover thrust per motor {W/4:.2f} N |")

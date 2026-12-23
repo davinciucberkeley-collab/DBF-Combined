@@ -15,13 +15,18 @@ HOLIDAY = date(2027, 2, 15)        # Presidents' Day (Registrar); no Jacobs / la
 HOURS = dict(bench="TP-1/TP-2 stand build + prints + solder + campaign: 12 h EST (no source; was inside 'B0')",
              precut=8.5, b1=30.0, b2=14.5, checks=12.0)   # 8.5 / 30 / 14.5 / 12 h: SCHEDULE-A Basis (K09-L 82 h x 0.65 = 53 h, EST)
 BENCH_H = 12.0
+# Coupon tests, days as TEST-PLAN-O4B s1 states them (cures not counted; TP-13 to TP-18, TP-21, TP-22 have no stated duration, so they are NOT counted)
+COUPON_DAYS = {"TP-3 + drop rig": 2.0, "TP-4": 1.0, "TP-5": 1.0, "TP-7": 1.5, "TP-8": 1.5, "TP-9": 0.5, "TP-10b": 0.5}
+H_PER_DAY = 6.0                    # team hours in one test day, EST (the plan states days, not hours)
+COUPON_H = sum(COUPON_DAYS.values()) * H_PER_DAY
+ORDER_LAST = date(2027, 1, 8)      # last order date: 7 d lead (EST) puts parts in by 15 Jan (audit E4-7, double-check V2); Order 1 ON HOLD until early Jan 2027
 RATE = 21.0                        # team hours per week in spring (20-22 h/wk EST, SCHEDULE-A Basis)
 MAIN_LEAD = 7                      # d, RMRC / Amazon 5-7 d (K09-L ORDER-PLAN), EST; Zoro / Carbonwebshop "-"
 def f01_start(rate=RATE, scale=1.0, main_after_bench=False):
     """first tethered-hover Monday-or-later date. Hours are worked in sequence from REOPEN (team-hour limited);
     if main_after_bench the build (B1-B3) cannot start before bench decision + MAIN_LEAD."""
     bench_h = (BENCH_H + HOURS["precut"]) * scale
-    build_h = (HOURS["b1"] + HOURS["b2"] + HOURS["checks"]) * scale
+    build_h = (HOURS["b1"] + HOURS["b2"] + HOURS["checks"] + COUPON_H) * scale
     t_bench = REOPEN + td(days=round(7 * bench_h / rate))
     if main_after_bench:
         gng = REOPEN + td(days=10)                 # decision Fri 29 Jan 2027 (bench stand, print, solder, 2 test days)
@@ -59,6 +64,8 @@ def latest_start(booked, p, crash):
     return s
 if __name__ == "__main__":
     S = f01_start()
+    print("Order 1 on hold until early January 2027; last order date", ORDER_LAST, "; go / no-go 2027-01-29")
+    print("Coupon tests:", " + ".join(f"{k} {v:g}" for k, v in COUPON_DAYS.items()), f"= {sum(COUPON_DAYS.values()):g} days x {H_PER_DAY:g} h = {COUPON_H:g} h (EST)")
     print("Pre-AM-037 plan start of F01 was 2027-02-08 (fabrication in December).  AM-037 plan: fabrication from", REOPEN)
     print("F01 start, hours chain (no main-order wait):", f01_start(), "| main order after bench:", f01_start(main_after_bench=True),
           "| 28 h/wk week 1-3 team:", f01_start(rate=28), "| 18 h/wk:", f01_start(rate=18), "| hours x1.23 (66 h scale):", f01_start(scale=66/53))

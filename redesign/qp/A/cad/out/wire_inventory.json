@@ -20,11 +20,11 @@
    "arm_m": 0.0,
    "race_m": 0.0,
    "groove_m": 0.0,
-   "cover_m": 0.1477,
+   "cover_m": 0.1522,
    "exposed_m": 0.0419,
-   "total_m": 0.1896,
+   "total_m": 0.1941,
    "min_bend_mm": 5.0,
-   "total_strand_m": 0.379
+   "total_strand_m": 0.388
   },
   {
    "edge": "E-HRN-15",
@@ -33,11 +33,11 @@
    "arm_m": 0.0,
    "race_m": 0.0,
    "groove_m": 0.0,
-   "cover_m": 0.1175,
+   "cover_m": 0.1185,
    "exposed_m": 0.0,
-   "total_m": 0.1175,
-   "min_bend_mm": 5.25,
-   "total_strand_m": 0.235
+   "total_m": 0.1185,
+   "min_bend_mm": 4.76,
+   "total_strand_m": 0.237
   },
   {
    "edge": "E-HRN-13",
@@ -69,14 +69,14 @@
    "edge": "E-HRN-02",
    "strands": 3,
    "dia_mm": 1.52,
-   "arm_m": 0.2913,
-   "race_m": 0.1314,
-   "groove_m": 0.01,
-   "cover_m": 0.0732,
-   "exposed_m": 0.0089,
+   "arm_m": 0.2915,
+   "race_m": 0.1305,
+   "groove_m": 0.0103,
+   "cover_m": 0.0729,
+   "exposed_m": 0.0096,
    "total_m": 0.5148,
    "min_bend_mm": 4.0,
-   "total_strand_m": 1.544
+   "total_strand_m": 1.545
   },
   {
    "edge": "E-HRN-03",
@@ -108,11 +108,11 @@
    "edge": "E-HRN-05",
    "strands": 3,
    "dia_mm": 1.52,
-   "arm_m": 0.2913,
-   "race_m": 0.1408,
+   "arm_m": 0.2915,
+   "race_m": 0.14,
    "groove_m": 0.01,
    "cover_m": 0.0855,
-   "exposed_m": 0.0089,
+   "exposed_m": 0.0096,
    "total_m": 0.5366,
    "min_bend_mm": 4.0,
    "total_strand_m": 1.61
@@ -124,11 +124,11 @@
    "arm_m": 0.0,
    "race_m": 0.0,
    "groove_m": 0.0,
-   "cover_m": 0.1342,
+   "cover_m": 0.1234,
    "exposed_m": 0.0,
-   "total_m": 0.1342,
+   "total_m": 0.1234,
    "min_bend_mm": 4.0,
-   "total_strand_m": 0.671
+   "total_strand_m": 0.617
   },
   {
    "edge": "E-HRN-07",
@@ -137,11 +137,11 @@
    "arm_m": 0.0,
    "race_m": 0.0,
    "groove_m": 0.2272,
-   "cover_m": 0.1113,
+   "cover_m": 0.1518,
    "exposed_m": 0.0119,
-   "total_m": 0.3503,
+   "total_m": 0.3909,
    "min_bend_mm": 3.0,
-   "total_strand_m": 1.051
+   "total_strand_m": 1.173
   },
   {
    "edge": "E-HRN-08",
@@ -149,12 +149,12 @@
    "dia_mm": 1.2,
    "arm_m": 0.0,
    "race_m": 0.0,
-   "groove_m": 0.1712,
-   "cover_m": 0.0186,
+   "groove_m": 0.1727,
+   "cover_m": 0.0562,
    "exposed_m": 0.0119,
-   "total_m": 0.2016,
+   "total_m": 0.2408,
    "min_bend_mm": 3.0,
-   "total_strand_m": 0.605
+   "total_strand_m": 0.722
   },
   {
    "edge": "E-HRN-09",
@@ -163,11 +163,11 @@
    "arm_m": 0.0,
    "race_m": 0.0,
    "groove_m": 0.0,
-   "cover_m": 0.0607,
+   "cover_m": 0.0454,
    "exposed_m": 0.0,
-   "total_m": 0.0607,
-   "min_bend_mm": 2.5,
-   "total_strand_m": 0.243
+   "total_m": 0.0454,
+   "min_bend_mm": 2.8,
+   "total_strand_m": 0.182
   },
   {
    "edge": "E-HRN-10",
@@ -176,11 +176,11 @@
    "arm_m": 0.0,
    "race_m": 0.0,
    "groove_m": 0.0,
-   "cover_m": 0.1468,
+   "cover_m": 0.0984,
    "exposed_m": 0.0031,
-   "total_m": 0.1499,
+   "total_m": 0.1015,
    "min_bend_mm": 2.5,
-   "total_strand_m": 0.899
+   "total_strand_m": 0.609
   },
   {
    "edge": "E-HRN-11",
@@ -189,18 +189,18 @@
    "arm_m": 0.0,
    "race_m": 0.0,
    "groove_m": 0.4991,
-   "cover_m": 0.1223,
+   "cover_m": 0.0887,
    "exposed_m": 0.0,
-   "total_m": 0.6214,
+   "total_m": 0.5878,
    "min_bend_mm": 4.0,
-   "total_strand_m": 2.486
+   "total_strand_m": 2.351
   }
  ],
  "totals_strand_m": {
-  "ARM": 3.496298529998107,
-  "RACE": 1.5503176660093847,
-  "GROOVE": 3.311918054097742,
-  "COVER": 4.1560947945210565,
-  "EXPOSED": 0.6071869351990757
+  "ARM": 3.497294668894771,
+  "RACE": 1.5451907590355136,
+  "GROOVE": 3.317500999352979,
+  "COVER": 3.8605854328255487,
+  "EXPOSED": 0.6117630965331473
  }
 }

@@ -4,10 +4,10 @@ OWNER: nobody alone. Every name defined here is used by more than one lane (A wi
 registries, so CHANGING A VALUE HERE NEEDS COORDINATION between the lanes that use it (grep the other amodel/*.py files).
 
 Shared constants (lane users): C, B, XH, ELEV_FRAC, ELEV_Y0, ELEV_Y1, ELEV_STOP, ELEV_POSE (A + C edges/assembly), COORDS (A, C),
-SPAR_X, SPAR_OD, SPAR_ID (A), HUB, YM, ZM, R_M, CANT, PHI, ST (A + B + C: frames, motor stations), YFIN, XFIN_T, FIN_H,
+SPAR_X, SPAR_OD, SPAR_ID (A), HUB, YM, ZM, R_M, CANT, CSENSE, PHI, ST (A + B + C: frames, motor stations), YFIN, XFIN_T, FIN_H,
 FIN_OD, FIN_ID (A fins; C landing + pitot), PACK_X, TRIM, TRAY_X1 (A pack tray + C pack/harness), SERVO_Y, SV_Z1 (A servo
 pocket in the core + C servos), XS/NST + PLATE_* + ZP (B ESC and C plate sit on the plate), SUBS.
-Shared helpers: rot_to_axang, matmul3, motor_R, station, mrot, mworld, zu, zl, tube_g, P/PARTS, E/EDGES, STACK, WIRE, en, ELEC.
+Shared helpers: rot_to_axang, matmul3, motor_R, cant_yaw_sum, station, mrot, mworld, zu, zl, tube_g, P/PARTS, E/EDGES, STACK, WIRE, en, ELEC.
 
 Frame: metres, x aft from the wing LE, y right, z up in cruise.
 Labels in comments: DOC = number from an A document (file named), V = vendor page read 2026-11-15, EST = estimate /
@@ -46,6 +46,7 @@ HUB = (-0.069 + CAGE_DX, 0.0, 0.0)                    # D-205: hub 6 mm aft (DOC
 YM, ZM = 0.228, 0.156                       # DOC: motors at y 0.228 / z 0.156
 R_M = math.hypot(YM, ZM)                    # 0.2762 (DOC radius 0.276)
 CANT = 17.0                                 # D-189 (was 16, D-184): yaw authority 0.3465 -> 0.363 N m
+CSENSE = {'UR': -1, 'LL': -1, 'UL': 1, 'LR': 1}   # D-289: lean direction of each motor, so that the sideways thrust adds to the reaction torque of its propeller (UR, LL turn clockwise, UL, LR counter-clockwise, seen from above in hover); K09-L had the same fix (D-52)
 YFIN, XFIN_T, FIN_H = 0.38, 0.294, 0.1937   # DOC: fins at y 380, tube at x 0.294, z +-0.18. T-084 (A-P9, option T3 of docs/audits/2026-11-19-T068-decision.md s4, chosen over T2'): fin tube ends +13.7 mm (z +-0.1937), so the pad centre FIN_H - 3 mm = 0.1907 m equals the T-083 demand pad z (demand_t083.json zf 0.19073) and the pad outer edge FIN_H + 3 mm = 0.1967 m gives static tip-over 31.00 deg (edge toward the CG) at the drawn forward trim CG (mechanism/out/T084_report.md s1)
 FIN_OD, FIN_ID = 0.016, 0.014               # DOC 16x14 tube
 T115_PACK_DX = -0.008                         # T-115 / D-272 sub-decision A (conductor 2026-12-02): pack 8 mm FORWARD (CAD -x; the design value -0.010 is 2 mm more than clears: at -0.010 the pack front x -55.5 enters the upper hub conduits HRN-004-UR/UL, rear face x -54.1, z up to 24.5, 136 mm3 each, proxy_collide). Hub conduits not moved. Sign evidence: sitl/cad_mass.py "x forward = -x_cad"; FE x = CAD x (mechanism/out/T085_data/t085_modes.py XP = 0.5 (PACK_X[0] + PACK_X[1]); T115_data/t115_s5.py E2 pack x = XP - 10e-3). Pack front -53.5 mm, 0.6 mm clear of the conduits; TRIM_FWD 6 -> 0.6 mm below
@@ -77,7 +78,7 @@ def matmul3(A, Bm):
 
 
 def motor_R(st):
-    return matmul3(fk.rot_matrix('X', PHI[st]), fk.rot_matrix('Y', CANT))
+    return matmul3(fk.rot_matrix('X', PHI[st]), fk.rot_matrix('Y', CANT * CSENSE[st]))
 
 
 # D-202: opposite arms are ONE continuous 12x10 tube each, crossing at the hub. Tube A (UR-LL) lies at x = HUB_x - 6.5 mm, tube B (UL-LR) at HUB_x + 6.5 mm
@@ -92,6 +93,17 @@ SIG = {'UR': 1, 'UL': 1, 'LR': -1, 'LL': -1}                        # D-202 phas
 
 def station(st):
     return (HUB[0] + XOFF[st], ST[st][0] * YM, ST[st][1] * ZM)
+
+
+def cant_yaw_sum():
+    """Sum over the four stations of the yaw moment per newton of thrust (m) that the motor cant makes about the hover vertical through the hub (the x axis; up is the nose, -x, so positive is counter-clockwise seen from above).
+    Thrust acts along the motor axis (motor frame -x) at station(st). Equal thrust on all four must give about 0 (D-289); all four leaning the same way gives -4 R_M sin(CANT)."""
+    tot = 0.0
+    for st in ST:
+        R, s = motor_R(st), station(st)
+        ny, nz = -R[1][0], -R[2][0]            # thrust direction = R (-1, 0, 0)
+        tot -= (s[1] - HUB[1]) * nz - (s[2] - HUB[2]) * ny
+    return tot
 
 
 def mrot(st):

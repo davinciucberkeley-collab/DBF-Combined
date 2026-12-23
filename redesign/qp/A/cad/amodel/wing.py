@@ -184,7 +184,7 @@ SKIN_Y = 0.40                               # m, skin spans y -0.40..+0.40 (T-07
 SKIN_AREAL = 0.088                          # kg/m2: 48 g/m2 cloth + 40 g/m2 resin (T-071_wing_skin.md l.24, l.67)
 SKIN_T = 0.000054                           # m, wet ply thickness 0.054 mm (EST, T-071 l.24; no wet lay-up coupon)
 SKIN_RHO = SKIN_AREAL / SKIN_T / 1000.0     # g/cm3 = 1.63 (areal density / thickness)
-STRIP_W, STRIP_TH = 0.006, 0.0005           # cove CF strip: only the 3 mm2 section is given (T-071 l.32, l.69); width 6 mm x 0.5 mm is MY split of it (width, thickness and product "-")
+STRIP_W, STRIP_TH = 0.003, 0.001            # cove CF strip: 3 x 1 mm as bought (BOM T5), the 3 mm2 section of T-071 l.32, l.69
 STRIP_RHO = 1.55                            # g/cm3 (T-071 l.69)
 
 
@@ -357,25 +357,36 @@ def _in_poly(X, Z, l_):
 
 
 def cn_volume_m3(h=0.0002):
-    """Drawn volume of the centre node CGE-006 by a voxel sum (pitch 0.2 mm): octagonal sleeve |y| <= CN_Y - 0.2 mm, two end flanges, bridge socket boss (x CN_SK_X0..SPAR_X),
-    minus the 12.3 mm spar bore and the bridge socket (16 mm to x BR_X1)."""
-    import numpy as np
-    xs = np.arange(CN_FL_X[0] - 0.001 + h / 2, CN_FL_X[1] + 0.001, h); zs = np.arange(-0.013 + h / 2, 0.013, h)
-    X, Zg = np.meshgrid(xs, zs, indexing='ij')
-    oc = np.maximum(np.maximum(np.abs(X - SPAR_X), np.abs(Zg)), (np.abs(X - SPAR_X) + np.abs(Zg)) / math.sqrt(2.0)) <= CN_SLV_A
-    bore = (X - SPAR_X) ** 2 + Zg ** 2 < (CN_BORE / 2) ** 2
-    fl = _in_poly(X, Zg, flange_loop())
+    """Drawn volume of the centre node CGE-006: octagonal sleeve |y| <= CN_Y - 0.2 mm, two end flanges, bridge socket boss (x CN_SK_X0..SPAR_X),
+    minus the 12.3 mm spar bore and the bridge socket (16 mm to x BR_X1). T-301b: exact in y and x on slices in z of about h, with the slice borders on every edge of the outline (was a 0.2 mm voxel
+    sum, which moved by 2 % with its grid); the OpenCASCADE solid of the part is 13,632.6 mm3 (T-302c)."""
+    a, c, rb, fl = CN_SLV_A, CN_SLV_A * math.sqrt(2.0), CN_BORE / 2, flange_loop()
     ye = CN_Y - 0.0002
+    zb = {s * v for s in (1, -1) for v in (a, c - a, rb)} | {BR_Z + s * v for s in (1, -1) for v in (CN_SK_RO, BR_RO)} | {q[1] for q in fl}
+    zb = sorted(zb)
     tot = 0.0
-    for y in np.arange(-ye + h / 2, ye, h):
-        m = oc.copy()
-        if abs(y) >= ye - CN_FL_T:
-            m |= fl
-        rb = y * y + (Zg - BR_Z) ** 2
-        m |= (rb <= CN_SK_RO ** 2) & (X >= CN_SK_X0) & (X <= SPAR_X)
-        m &= ~bore
-        m &= ~((rb < BR_RO ** 2) & (X >= CN_SK_X0 - 0.001) & (X <= BR_X1))
-        tot += float(np.count_nonzero(m)) * h ** 3
+    for z0, z1 in zip(zb, zb[1:]):
+        n = max(1, int(math.ceil((z1 - z0) / h)))
+        dz = (z1 - z0) / n
+        for k in range(n):
+            z = z0 + (k + 0.5) * dz
+            oc = min(a, c - abs(z)) if abs(z) < a else -1.0                  # half width of the octagon, of the bore, half length along y of the boss and of the socket
+            bo = math.sqrt(rb * rb - z * z) if abs(z) < rb else 0.0
+            r2 = (z - BR_Z) ** 2
+            boss = math.sqrt(max(CN_SK_RO ** 2 - r2, 0.0))
+            sock = math.sqrt(max(BR_RO ** 2 - r2, 0.0))
+            cr = sorted(p[0] + (z - p[1]) * (q[0] - p[0]) / (q[1] - p[1]) for p, q in zip(fl, fl[1:] + fl[:1]) if (p[1] > z) != (q[1] > z))        # flange outline
+            br = sorted(set(cr + [SPAR_X - bo, SPAR_X + bo, CN_SK_X0, SPAR_X, BR_X1] + ([SPAR_X - oc, SPAR_X + oc] if oc > 0 else [])))
+            for x0, x1 in zip(br, br[1:]):
+                x = (x0 + x1) / 2
+                if abs(x - SPAR_X) < bo:
+                    continue
+                s = sock if x <= BR_X1 else 0.0
+                if abs(x - SPAR_X) <= oc:
+                    d = ye - s
+                else:
+                    d = (max(boss - s, 0.0) if CN_SK_X0 <= x <= SPAR_X else 0.0) + (CN_FL_T if sum(v < x for v in cr) % 2 else 0.0)
+                tot += 2 * d * (x1 - x0) * dz
     return tot
 
 
@@ -427,8 +438,9 @@ def centre_bulkhead_masses():
 # D-187 (FLUTTER.md): elevon mass balance, 10.7 g lead on a 30 mm horn ahead of the hinge, per elevon (EST)
 BAL_YC, BAL_W = 0.285, 0.106                # QP-4 FIXES D-187 v2: lead STRIP centre y, length (spanwise y 0.232-0.338; clear of the servo pocket edge y 0.2225 and the elevon tip 0.35)
 BAL_ARM_DY = 0.035                          # two horn tabs at BAL_YC +- this
-BAL_REACH, BAL_L, BAL_T = 0.020, 0.010, 0.0013 * 10.0 / 15.6   # T-077 p8: lead 12.8 -> 10.0 g (CG-closure s2 row 1; flutter re-run mechanism/out/T077p8_data/flutter_p8.md: damped cases B-E pass, worst E kd onset 29.5 >= 28.8 m/s; undamped A fails as it did at 12.8 g). D-205: lead fallback 15.6 -> 12.8 g (D-195 fallback, flutter case F); was 1.3 mm. Lead centre 20 mm ahead of the hinge axis; strip 10 x 1.3 mm section x 106 mm = 15.6 g at 11.34 g/cm3 (FIXES.md: fits the section to 2 mm of skin poke, printed lens caps)
-BAL_DZ = -0.0033                            # lead centre z below the hinge axis: D-193 S5010 (8.6 mm deep at the hinge): -3.3 mm balances the +-21 deg sweep so lead pokes ~3.0 mm through BOTH skins (was -6.0 mm in the 16.8 mm placeholder section; at -6.0 on S5010 the lower cap would poke 5.7 mm)
+BAL_REACH, BAL_L, BAL_T = 0.020, 0.0070, 0.00119   # lead centre 20 mm ahead of the hinge axis; strip 7.0 x 1.19 mm (three layers of 1/64 in lead sheet, E3-6) x BAL_W. 10.0 g is the flutter case T-077 p8 (mechanism/out/T077p8_data/flutter_p8.md: damped cases B-E pass, worst E kd onset 29.5 >= 28.8 m/s; undamped A fails)
+BAL_LEAD_G = BAL_L * BAL_T * BAL_W * 11.34e6    # g, lead 11.34 g/cm3: 10.01 g
+BAL_DZ = -0.0033                            # lead centre z below the hinge axis: D-193 S5010 (8.6 mm deep at the hinge): -3.3 mm balances the +-21 deg sweep so lead pokes about 2.6 mm through BOTH skins (cad/out/STOP_CHECK.md) (was -6.0 mm in the 16.8 mm placeholder section; at -6.0 on S5010 the lower cap would poke 5.7 mm)
 BAL_ARM_W, BAL_ARM_T = 0.006, 0.0012        # horn arm (CF-reinforced PETG strip) width, thickness
 HINGE_Z = zu(XH)
 
@@ -557,7 +569,7 @@ def cap_profile(side):
     ho = [ho[0] * (i / float(n0)) for i in range(n0)] + ho + [ho[-1] * (1 - (i + 1) / float(n1)) for i in range(n1)]
     # D-194: the aft ramp must not run on over the elevon nose (the cap is fixed on the core; at the stop and in the static check the ramp end hung 0.45 mm
     # into the elevon, lower side x 185 vs hinge 183.75): cut the shell 4.0 mm ahead of the hinge line: the elevon's lower nose corner (9 mm below the hinge axis) swings 3.2 mm
-    # forward at +21 deg and grazed the cap end by 0.22 mm at a 0.6 mm cut. Nothing needed is lost (lead / tab envelope ends at x 172, boss reach 176.4).
+    # forward at +21 deg and grazed the cap end by 0.22 mm at a 0.6 mm cut. Nothing needed is lost (lead / tab envelope ends at x 173, boss reach 175.5).
     xcut = XH - 0.0040
     if xs[-1] > xcut:
         k = max(i for i, x in enumerate(xs) if x <= xcut)
@@ -704,7 +716,7 @@ DBL_STAG = 0.015                            # D-222 P1: doubler runs 15 mm past 
 DBL_TAPER = 0.005                           # D-222 P1: outer end tapered over about 5 mm (audit); tip wall 0.2 mm (EST, ply drop-off)
 CB, R_CB = 0.010, 0.003                     # centre block half width / height 10 mm; 3 mm radii on its four x-parallel edges
 BLK_AFT = HUB_X1 - HUB[0] - (TUBE_DX + SLV_R)   # D-207: the centre block runs aft to the tray face (no separate bridge boss): the bridge bore goes into the block; this removes the boss/block junction that could not be filleted (the boss r 9.5 left 0.5 mm of block face) and puts sleeve B well inside the block (10 mm)
-BLK_X = (-(TUBE_DX + SLV_R), TUBE_DX + SLV_R + BLK_AFT)   # block x range relative to HUB_x: -14.0 .. +24.0 mm (to the tray face)
+BLK_X = (-(TUBE_DX + SLV_R), TUBE_DX + SLV_R + BLK_AFT)   # block x range relative to HUB_x: -13.5 .. +24.0 mm (to the tray face)
 BLK_Z = BR_Z                                # D-207: block centred on the bridge axis (z -2 mm) so the bridge boss sits 0.5 mm inside it all round
 R_BR = 0.0095                               # D-207: bridge boss radius 9.5 mm about the bridge axis (1.5 mm wall round the 16 mm bore, as the sleeves; D-206: 10.0, tangent to the block sides)
 COL_X1 = 0.045                              # D-220: bonded bridge bore >= 30 mm: the collar runs aft to a mouth 45 mm aft of the hub axis (floor at +15: 30 mm engagement; escalation s3.2 'mouth about x 45, COL_E about 21')
@@ -753,7 +765,7 @@ def _ut_yz(phi_deg, u, t):
 
 
 def hub_core_volume_m3(h=0.00025):
-    """Drawn volume (m3) of the D-202 hub core: centre block (rounded edges) + two sleeves + bridge boss, minus the tube bores (12 mm; 14 mm over the doublers), the bridge bore with its
+    """Drawn volume (m3) of the D-202 hub core: centre block (rounded edges) + two sleeves + bridge boss, minus the tube bores (diameter ARM_OD; 2 x DBL_RO over the doublers), the bridge bore with its
     45 deg conical corner, the five 3 mm pins and the four 4.8 mm lead exits. Integrated on a regular grid of pitch h (0.25 mm; error well under 0.1 g); the strut sockets, webs and the
     tray pad are added analytically in hub_mass_g."""
     import numpy as np
@@ -999,7 +1011,7 @@ if HAS_STRIP16:      # D-279 (T-143e)
     _sf16 = strip15_mass_parts(STRIP16_L, 2)
     P('WNG-016', 'Fixed trailing-edge strip, centre (D-279 / T-143e): XPS 25 kg/m3, the wing aft section (hinge x %.1f mm to the trailing edge) with its nose on the slanted cove face, bonded to the (skinned) core cove face between the two elevons, tape skin, no glass; |y| <= %.1f mm (the elevon end clearance %.1f mm inside ELEV_Y0 %.0f mm); EST mass = section %.0f mm2 x %.0f mm x 25 kg/m3 foam %.2f g + tape %.2f g (%.0f g/m2 EST, both end faces) + epoxy bond line %.2f g' % (XH * 1e3, STRIP16_Y1 * 1e3, GAP_Y * 1e3, ELEV_Y0 * 1e3, abs(_poly_area(strip15_loop())) * 1e6, STRIP16_L * 1e3, _sf16[0], _sf16[1], STRIP15_TAPE_GM2, _sf16[2]), 'wing', round(sum(_sf16), 2), 'XPS foam 25 kg/m3 + packing tape + epoxy')
 P('WNG-011', 'Wing torsion skin: 1 ply 48 g/m2 glass at +-45 deg wet-laid on the core, closed over the leading edge and the cove face, y -0.40..+0.40, wet ply 0.054 mm (EST) drawn as a shell inside the core outline; openings as the core (slots, pockets, windows); mass = shell volume x %.2f g/cm3 (88 g/m2 / 0.054 mm, T-071 l.24)' % SKIN_RHO, 'wing', round(skin_mass_g(), 1), 'glass cloth 48 g/m2 + epoxy')
-P('WNG-012', 'Cove CF strip, section %.0f x %.1f mm = 3 mm2 (only the area is given, T-071 l.32; width, thickness and product -), y -0.40..+0.40, under the skin on the cove face; mass = volume x 1.55 g/cm3' % (STRIP_W * 1e3, STRIP_TH * 1e3), 'wing', round(strip_mass_g(), 1), 'CFRP strip')
+P('WNG-012', 'Cove CF strip %.0f x %.0f mm (BOM T5; the 3 mm2 section of T-071 l.32), y -0.40..+0.40, under the skin on the cove face; mass = volume x 1.55 g/cm3' % (STRIP_W * 1e3, STRIP_TH * 1e3), 'wing', round(strip_mass_g(), 1), 'CFRP strip')
 for s_ in 'RL':
     P('WNG-014-' + s_, 'Wing torsion skin plies 2-%d (%s, T-077 p8, D-226 / AM-016): %d more plies of 48 g/m2 glass at +-45 deg wet-laid over ply 1, |y| %.3f..%.3f (the torsion bay between the centre and fin bulkheads plus laps), closed over the LE and the cove face; drawn inside ply 1 (core machined smaller by the total); mass = shell volume x %.2f g/cm3' % (SKIN_N, s_, SKIN_N - 1, SKN2_Y[0], SKN2_Y[1], SKIN_RHO), 'wing', round(ply_mass_g(), 1), 'glass cloth 48 g/m2 + epoxy')
     _cb = centre_bulkhead_masses()
@@ -1018,7 +1030,7 @@ ELEV_MASS_G = round(6.7 + ELEV_GLASS_DM_G, 1)   # 12.4 g EST
 P('WNG-006-R', 'Elevon right (D-271: 2 plies 1080 glass + epoxy wet-layup skin on both faces and the nose face, a closed torsion cell; tape hinge on the upper surface only; mass 6.7 g foam + tape + 5.7 g EST glass net of the tape)', 'wing', ELEV_MASS_G, 'XPS foam + 1080 glass / epoxy skin')   # 8.5 - 0.73 (foam 4.4 g x 5/30) + 0.26 (10 mm more span); D-193 S5010: aft-section area 410 -> 247 mm2 (CALC) x 0.309 m x 25 kg/m3 = -1.26 g per elevon
 P('WNG-006-L', 'Elevon left (D-271: glass skin as the right elevon)', 'wing', ELEV_MASS_G, 'XPS foam + 1080 glass / epoxy skin')
 for s_ in 'RL':
-    P('WNG-007-' + s_, 'Elevon balance (D-187 v2, D-205, T-077 p8 %s): 10.0 g lead strip 20 mm ahead of the hinge (10 x %.2f mm x 106 mm; T-077 p8 flutter re-run) + 2 PETG/CF tabs 0.5 g (caps are separate parts WNG-008)' % (s_, BAL_T * 1e3), 'wing', 10.5, 'lead + PETG/CF')
+    P('WNG-007-' + s_, 'Elevon balance (D-187 v2, D-205, T-077 p8 %s): %.1f g lead strip %.0f mm ahead of the hinge (%.1f x %.2f mm x %.0f mm, three layers of 1/64 in lead sheet; T-077 p8 flutter re-run) + 2 PETG/CF tabs 0.5 g (caps are separate parts WNG-008)' % (s_, BAL_LEAD_G, BAL_REACH * 1e3, BAL_L * 1e3, BAL_T * 1e3, BAL_W * 1e3), 'wing', round(BAL_LEAD_G + 0.5, 1), 'lead + PETG/CF')
     for sd in 'UL':      # FIXES2: lens caps with the mechanical stop bosses (mass from the drawn volume, PETG 1.27 g/cm3)
         P('WNG-008-%s%s' % (s_, sd), 'Lens cap + stop bosses (%s, %s skin): wall %.1f mm, >= %.1f mm clearance to the lead at the +-%.0f deg stop' % (s_, 'upper' if sd == 'U' else 'lower', CAP_WALL * 1e3, CAP_CLR * 1e3, ELEV_STOP),
           'wing', round(cap_mass_g(sd), 1), 'PETG (printed)')
@@ -1046,7 +1058,7 @@ for s in 'RL':
     P('FIN-006-' + s, 'Rib fairing, upper (%s, T-077 p8): XPS + tape blister over the 25 mm rib and its strap, half-round R %.1f mm about the rib axis, x %.1f..%.1f (stops 7.5 mm ahead of the hinge, clear of the damper notch), trimmed to the skin; mass EST' % (s, RIBF_R * 1e3, RIB_X0 * 1e3, RIBF_X1 * 1e3), 'fins', 0.6, 'XPS foam + tape')
     P('FIN-010-' + s, 'Rib fairing, lower (%s, T-077 p8): XPS + tape blister under the 25 mm rib (it stands 0.9..4 mm proud of the lower skin), half-round R %.1f mm, x %.1f..%.1f, trimmed to the skin; mass EST' % (s, RIBF_R * 1e3, RIB_X0 * 1e3, RIBF_X1 * 1e3), 'fins', 0.4, 'XPS foam + tape')
 # cage (allocation 135; STRUCTURES iteration 2: 122 g)
-P('CGE-001', 'Hub (machined 6061-T6, D-220 / D-221 / D-222: two OCTAGONAL sleeves 16 mm across flats, 1.0 mm wall at the flats, over s +-32 mm of both arm tubes, 38.5 x 20 x 20 mm centre block on the bridge axis to the tray face, 3 mm edge radii, internal radii %.1f / %.1f mm at the junctions (OCC mesh, hub_body.py), 0.5 mm sleeve-mouth and lead-exit chamfers, 2 strut sockets, tray flange; hub pockets T-077 p4: block aft of x +15.5 and the 30 mm bond collar (D-220) turned to a cylinder R %.2f mm about the bridge axis (wall %.2f mm round the 16 mm bore); mass = drawn volume x 2.70 g/cm3)' % (HUB_FIL, HUB_FIL_A, POCKET_R * 1e3, POCKET_R * 1e3 - BR_RO * 1e3), 'cage', round(hub_mass_g(), 1), 'Al 6061-T6 (machined)')
+P('CGE-001', 'Hub (machined 6061-T6, D-220 / D-221 / D-222: two OCTAGONAL sleeves %.0f mm across flats, %.1f mm wall at the flats, over s +-%.0f mm of both arm tubes, tube bores drawn %.0f mm (%.0f mm over the doublers, s %.0f..%.0f mm), %.1f x %.0f x %.0f mm centre block on the bridge axis to the tray face, 3 mm edge radii, internal radii %.1f / %.1f mm at the junctions, 0.5 mm sleeve-mouth and lead-exit chamfers, 2 strut sockets, tray flange; hub pockets T-077 p4: block aft of x +15.5 and the 30 mm bond collar (D-220) turned to a cylinder R %.2f mm about the bridge axis (wall %.2f mm round the 16 mm bore); final ream and flats: D-289)' % (2e3 * SLV_R, 1e3 * (SLV_R - DBL_RO), SLV_L * 1e3, ARM_OD * 1e3, 2e3 * DBL_RO, DBL_S0 * 1e3, SLV_L * 1e3, (BLK_X[1] - BLK_X[0]) * 1e3, 2e3 * CB, 2e3 * CB, HUB_FIL, HUB_FIL_A, POCKET_R * 1e3, POCKET_R * 1e3 - BR_RO * 1e3), 'cage', round(hub_mass_g(), 1), 'Al 6061-T6 (machined)')
 for t_ in 'AB':
     P('CGE-002-' + t_, 'Arm tube %s 10x8 x %.4f m, ONE continuous tube from motor cup to motor cup through the hub (D-202; %s)' % (t_, 2 * TUBE_HL, 'UR + LL' if t_ == 'A' else 'LR + UL'), 'cage', round(tube_g(2 * TUBE_HL, ARM_OD, ARM_ID), 1), 'CFRP tube')
 for s in ST:
@@ -1266,7 +1278,7 @@ def build_wing(ctx):
     sk = ctx.part('WNG-011', rgb=(0.75, 0.85, 0.80))
     sk.prism('Y', -SKIN_Y, [o_, i_], 2 * SKIN_Y, name='glass skin shell 1 ply +-45 deg, 0.054 mm (EST)')
     stp = ctx.part('WNG-012', rgb=(0.1, 0.1, 0.1))
-    stp.prism('Y', -SKIN_Y, [strip_loop()], 2 * SKIN_Y, name='cove CF strip 6 x 0.5 mm (3 mm2; width / thickness EST)')
+    stp.prism('Y', -SKIN_Y, [strip_loop()], 2 * SKIN_Y, name='cove CF strip %.0f x %.0f mm (BOM T5)' % (STRIP_W * 1e3, STRIP_TH * 1e3))
     # AM-084: no WNG-001 <- WNG-011 seat: the core is drawn inside the skin (build_wing core segments)
     ctx.seat('WNG-001', 'WNG-012', 'cove strip pocket under the skin')
     # T-077 p8 (D-226): skin plies 2..SKIN_N over the torsion bay (WNG-014-R/L) and the centre bulkheads (WNG-013-R/L)
@@ -1404,7 +1416,7 @@ def build_cage(ctx):
     # D-207: the outer body (centre block with its 3 mm edge radii + both sleeves + the 2.0 / 1.5 mm junction fillets) is ONE mesh body from the OpenCASCADE geometry of fea_hub.staged_fillet
     # (amodel/hub_body.py, cached in hub_body_cache.npz): the fusionkit prism / loft kinds cannot fillet. Every bore, pin hole, lead exit and the bridge bore are still cut below.
     r_ = hub_outer()
-    hub.mesh(r_['verts'], r_['tris'], name='hub outer body, machined 6061: centre block 38.5 x 20 x 20 mm on the bridge axis to the tray face, 3 mm edge radii, two octagonal sleeves (16 mm across flats) over s +-32 mm, junction radii %.1f / %.1f mm (OpenCASCADE; D-220, D-221 s7.1, D-222 P2)' % (HUB_FIL, HUB_FIL_A))
+    hub.mesh(r_['verts'], r_['tris'], name='hub outer body, machined 6061: centre block %.1f x %.0f x %.0f mm on the bridge axis to the tray face, 3 mm edge radii, two octagonal sleeves (%.0f mm across flats) over s +-%.0f mm, junction radii %.1f / %.1f mm (OpenCASCADE; D-220, D-221 s7.1, D-222 P2)' % ((BLK_X[1] - BLK_X[0]) * 1e3, 2e3 * CB, 2e3 * CB, 2e3 * SLV_R, SLV_L * 1e3, HUB_FIL, HUB_FIL_A))
     hub.box(HUB_PAD[0], HUB_PAD[1], name='hub tray pad flange (D-208: inboard of the raceway notches, |y| <= 13.6)')
     for sy_ in (1, -1):                          # D-199: the raceway notches also clear the hub body beside the flange (the UR / UL conduits pass here)
         ya_, yb_ = sorted((sy_ * PADN_Y[0], sy_ * PADN_Y[1]))
@@ -1466,7 +1478,7 @@ def build_cage(ctx):
         cup.revolve('Y', (0.0, 0.0035, 0.0), cup_step_cone_profile(), name='sleeve-to-collar cone 1.5 mm, r 7.9 -> 7.0 (D-272 review M1)')
         cup.cut_cylinder('X', (-0.0128, PH_Y, 0.0), 0.0085, PH_HOLE_R, name='phase-lead hole 4.8 mm (D-198)')
         ctx.seat('CGE-003-' + st, 'CGE-002-' + T, 'arm tube end in the cup sleeve')
-        ctx.seat('CGE-001', 'CGE-009-' + st, 'doubler bore in the sleeve (14 mm over s 11..24)')
+        ctx.seat('CGE-001', 'CGE-009-' + st, 'doubler bore in the sleeve (%.0f mm over s %.0f..%.0f)' % (2e3 * DBL_RO, DBL_S0 * 1e3, SLV_L * 1e3))
         c_, s_ = math.cos(math.radians(TUBE_PHI[T])), math.sin(math.radians(TUBE_PHI[T]))
         pn = ctx.part('CGE-010-' + st, at=(PIN_X0[st], sg * PIN_S * c_, sg * PIN_S * s_), rgb=(0.1, 0.1, 0.1))
         pn.cylinder('X', (0.0, 0.0, 0.0), PIN_L[st], PIN_D / 2, name='pin 3 mm carbon rod')

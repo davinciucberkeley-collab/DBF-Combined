@@ -2,9 +2,8 @@
 
     blender -b --factory-startup --python-exit-code 1 -P render_drawings_blender.py -- <jobs.json> <work dir>
 
-For each drawing job: the part solid exactly as the shop STL (manufacturing/blender_mesh.py union(): bodies united with the EXACT
-boolean, shop cuts subtracted), moved from the aircraft frame into the part's design frame (inverse of the component matrix),
-in mm. Writes <work>/<id>.stl, four orthographic line renders <work>/<id>_<view>.png (Freestyle: visible edges black, hidden
+For each drawing job: the part solid as the collision gate builds it (redesign/blender/blender_backend.py:
+every cut in the job subtracted and verified, bodies united), in the part's design frame, in mm. Writes <work>/<id>.stl, four orthographic line renders <work>/<id>_<view>.png (Freestyle: visible edges black, hidden
 edges dashed grey; white faces) and <work>/<id>.json (bounding box and the mm -> pixel mapping of each view).
 """
 import json
@@ -12,8 +11,10 @@ import math
 import os
 import sys
 
+import bmesh
 import bpy
 from mathutils import Matrix, Vector
+from mathutils.geometry import intersect_ray_tri
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REDESIGN = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
@@ -102,20 +103,73 @@ def clear_parts():
             bpy.data.meshes.remove(me)
 
 
-def same_local_cuts(a, b, tol=1e-7):
-    """True when parts a and b have the same cut shapes at the same poses relative to their own part frame (cuts are
-    [shape, world matrix] pairs)."""
-    ca, cb = a.get('cuts') or [], b.get('cuts') or []
-    if len(ca) != len(cb):
-        return False
-    Ai, Bi = Matrix(a['matrix']).inverted(), Matrix(b['matrix']).inverted()
-    for (sa, ma), (sb, mb) in zip(ca, cb):
-        if json.dumps(sa, sort_keys=True) != json.dumps(sb, sort_keys=True):
-            return False
-        ra, rb = Ai @ Matrix(ma), Bi @ Matrix(mb)
-        if max(abs(ra[i][j] - rb[i][j]) for i in range(4) for j in range(4)) > tol:
-            return False
-    return True
+def solid(job):
+    """(triangles, non-manifold count) of one part in its DESIGN frame (mm), cut and united by the collision gate's own code
+    (blender_backend.py: every cut verified, MANIFOLD union, no overlap added). Design frame, not the aircraft pose, so identical
+    parts give identical files (the old exact union in the aircraft pose lost the holes of one motor cup of four)."""
+    clear_parts()
+    bb = blender_mesh.bb
+    Mi = Matrix(job['matrix']).inverted()
+    be = bb.BlenderBackend()
+    pid = job['id']
+    be.shapes_of[pid] = [blender_mesh.cs.shape_from_json(s) for s in job['bodies']]
+    be.cuts[pid] = [(blender_mesh.cs.shape_from_json(s), [[round(v, 9) for v in row] for row in (Mi @ Matrix(M))]) for s, M in job.get('cuts') or []]
+    me = bpy.data.meshes.new(pid)
+    if len(be.shapes_of[pid]) == 1 and not be.cuts[pid]:          # nothing to combine: the body as it is
+        bm = bmesh.new()
+        bb.BUILDERS[be.shapes_of[pid][0].kind](bm, be.shapes_of[pid][0])
+        bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-9)
+        bmesh.ops.recalc_face_normals(bm, faces=bm.faces)          # some single bodies are drawn inside out
+        bm.to_mesh(me)
+        bm.free()
+    ob = bpy.data.objects.new(pid, me)
+    bpy.context.scene.collection.objects.link(ob)
+    before = len(bb.BlenderBackend.CUT_FAILURES)
+    be._apply_cuts(pid, ob)
+    if len(bb.BlenderBackend.CUT_FAILURES) > before:
+        raise RuntimeError('cut not verified: %s' % bb.BlenderBackend.CUT_FAILURES[before:])
+    bm = bmesh.new()
+    bm.from_mesh(ob.data)
+    bmesh.ops.triangulate(bm, faces=bm.faces)
+    bm.to_mesh(ob.data)
+    bm.free()
+    tris = [[tuple(1000.0 * c for c in ob.data.vertices[i].co) for i in p.vertices] for p in ob.data.polygons]
+    nm = blender_mesh.non_manifold(ob.data)
+    clear_parts()
+    return tris, nm
+
+
+def hole_spans(job, tris):
+    """{cut feature index: [t0, t1]} for every assembly hole: the stretch of its axis (from 'start', mm) along which this part has
+    material round it. 16 rays just outside the hole wall, inside/outside by crossing pairs. The CAD's cutter is as long as the
+    neighbour part (a 290 mm strut); the hole is only as deep as this part."""
+    out = {}
+    T = [tuple(Vector(p) for p in t) for t in tris]
+    for i, f in enumerate(job['cut_features']):
+        if not f.get('asm') or f.get('clear'):
+            continue
+        a, s = Vector(f['axis']).normalized(), Vector(f['start'])
+        u = a.orthogonal().normalized()
+        v = a.cross(u)
+        lo, hi = [], []
+        for k in range(16):
+            ang = 2 * math.pi * k / 16 + 0.137
+            o = s + (f['d_out'] / 2 + 0.05) * (math.cos(ang) * u + math.sin(ang) * v) - 2000.0 * a
+            hits = []
+            for p0, p1, p2 in T:
+                q = intersect_ray_tri(p0, p1, p2, a, o, True)
+                if q is not None and (q - o).dot(a) > 0:
+                    hits.append((q - o).dot(a) - 2000.0)
+            hits.sort()
+            hits = [h for n, h in enumerate(hits) if not n or h - hits[n - 1] > 1e-5]
+            for t0, t1 in zip(hits[::2], hits[1::2]):
+                t0, t1 = max(t0, 0.0), min(t1, f['length'])
+                if t1 - t0 > 0.05:
+                    lo.append(t0)
+                    hi.append(t1)
+        if lo:
+            out[i] = [min(lo), max(hi)]
+    return out
 
 
 def look(cam, centre, d, right, up, dist):
@@ -135,25 +189,17 @@ def main():
     only = set(argv[2].split(',')) if len(argv) > 2 and argv[2] else None
     bpy.ops.wm.read_factory_settings(use_empty=True)
     scn, mat, cam = setup_scene()
+    failed = []
     for job in jobs:
         if only and job['id'] not in only:
             continue
         try:
-            tris, nm, nb = blender_mesh.union(job)
-            if nm and nb > 1:                      # bodies touching only along an edge: retry with a 0.01 mm overlap (as make_shop_files)
-                clear_parts()
-                t2, nm2, _ = blender_mesh.union(job, blender_mesh.GROW_MM)
-                if nm2 < nm:
-                    tris, nm = t2, nm2
-        except Exception as e:  # keep going; compose reports the gap
+            loc, nm = solid(job)
+        except Exception as e:  # keep going so every failure is listed; exit 1 at the end
+            failed.append(job['id'])
             print('drw %-12s FAILED %s: %s' % (job['id'], type(e).__name__, e))
             clear_parts()
             continue
-        M = Matrix(job['matrix'])
-        M.translation = M.translation * 1000.0
-        Mi = M.inverted()
-        loc = [[tuple(Mi @ Vector(p)) for p in t] for t in tris]
-        clear_parts()
         mesh_ops.write_stl(os.path.join(work, job['id'] + '.stl'), loc, job['id'] + ' design frame mm')
         verts, faces, idx = [], [], {}
         for t in loc:
@@ -175,7 +221,7 @@ def main():
         hi = Vector([max(v[i] for v in verts) for i in range(3)])
         c = (lo + hi) / 2
         ext = hi - lo
-        meta = dict(id=job['id'], lo=list(lo), hi=list(hi), non_manifold=nm, views={})
+        meta = dict(id=job['id'], lo=list(lo), hi=list(hi), non_manifold=nm, views={}, hole_spans=hole_spans(job, loc))
         span = max(ext) * 1.12 + 2.0
         dist = max(ext) * 3 + 50
         cam.data.clip_end = dist * 4
@@ -208,32 +254,20 @@ def main():
         meta['stl'] = {job['members'][0]: job['id'] + '.stl'}
         for mj in job.get('member_jobs') or []:          # the other printed members (mirror images included): STL only
             try:
-                t_, n_, b_ = blender_mesh.union(mj)
-                if n_ and b_ > 1:
-                    clear_parts()
-                    t2, n2, _ = blender_mesh.union(mj, blender_mesh.GROW_MM)
-                    if n2 < n_:
-                        t_, n_ = t2, n2
-                Mm = Matrix(mj['matrix'])
-                Mm.translation = Mm.translation * 1000.0
-                Mmi = Mm.inverted()
-                mloc = [[tuple(Mmi @ Vector(p)) for p in t] for t in t_]
-                if n_ > nm and Matrix(mj['matrix']).to_3x3().determinant() > 0 and \
-                        json.dumps(mj['bodies'], sort_keys=True) == json.dumps(job['bodies'], sort_keys=True) and \
-                        same_local_cuts(job, mj):
-                    # same design-frame geometry as the representative, only placed differently: the exact boolean failed in this
-                    # pose (floating point), so write the representative's design-frame mesh (the shop part is the same file)
-                    print('drw %-12s member %s: union open (%d edges) in its pose; same geometry as %s, its mesh used' % (job['id'], mj['id'], n_, job['members'][0]))
-                    mloc, n_ = loc, nm
-                mesh_ops.write_stl(os.path.join(work, mj['id'] + '.stl'), mloc, mj['id'] + ' design frame mm')
-                meta['stl'][mj['id']] = mj['id'] + '.stl'
+                mloc, n_ = solid(mj)
+                fn = mj['id'] + '_member.stl'                  # not <id>.stl: a drawing id can equal the id of another member (WNG-008-LU)
+                mesh_ops.write_stl(os.path.join(work, fn), mloc, mj['id'] + ' design frame mm')
+                meta['stl'][mj['id']] = fn
                 meta.setdefault('member_non_manifold', {})[mj['id']] = n_
             except Exception as e:
+                failed.append(mj['id'])
                 print('drw %-12s member %s FAILED %s: %s' % (job['id'], mj['id'], type(e).__name__, e))
             clear_parts()
         json.dump(meta, open(os.path.join(work, job['id'] + '.json'), 'w'))
-        print('drw %-12s ok  %d tris, non-manifold %d, %.1f x %.1f x %.1f mm' % (job['id'], len(tris), nm, ext[0], ext[1], ext[2]))
+        print('drw %-12s ok  %d tris, non-manifold %d, %.1f x %.1f x %.1f mm' % (job['id'], len(loc), nm, ext[0], ext[1], ext[2]))
         clear_parts()
+    if failed:
+        raise SystemExit('stage 2: FAILED %s' % ', '.join(failed))
 
 
 main()

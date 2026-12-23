@@ -46,7 +46,7 @@
    "title": "lowest",
    "script": "redesign/qp/A/proofs/claims_a2_struct.py",
    "function": "lowest",
-   "equation": "min over the three wing corners (kd / nom / hi) of the lowest onset over the K grid 0.01-20 N m/rad, read from structures/fixes2_cdamp.md (p-method, 600 K points, V <= 60 m/s); not re-run",
+   "equation": "min over the three wing corners (kd / nom / hi) of the lowest onset over the K grid 0.01-20 N m/rad, read from the file named by the parameter (p-method K sweep, 40,000 cSt fluid); not re-run",
    "inputs": {
     "x": "P:sim.flutter_nom_ms"
    },
@@ -54,13 +54,13 @@
     "ASM-A-RELIABLE"
    ],
    "outputs": {
-    "v_ms": 40.0
+    "v_ms": 39.5
    },
    "input_values": {
     "x": [
-     40.0,
-     43.0,
-     48.0
+     39.5,
+     42.5,
+     47.5
     ]
    }
   },
@@ -88,11 +88,11 @@
     "WNG-010-R",
     "WNG-010-L"
    ],
-   "how": "E1 coupon (FIXES2 s8): ring-down damping c >= 7.1e-4 N m s/rad at 25 C, c(50 C) >= 4.0e-4; the model holds for every K from 0.01 to 20 N m/rad, so free play does not matter while the damper is filled and sealed (O-rings BOM R13, fill checked every preflight).",
+   "how": "TP-22 (TEST-PLAN-O4B.md): damping c 2.0e-3 to 3.6e-3 N m s/rad at 25 C and at least 1.2e-3 at about 50 C, each elevon; below 8.9e-4 the model flutters under 28.8 m/s (audit E2-3). O-rings BOM R13, fill checked every preflight.",
    "assumes": [
     "ASM-A-RELIABLE"
    ],
-   "value": 40.0
+   "value": 39.5
   },
   {
    "id": "CALC-A-FLUTTER-ELEVON-HOT",
@@ -100,7 +100,7 @@
    "title": "lowest",
    "script": "redesign/qp/A/proofs/claims_a2_struct.py",
    "function": "lowest",
-   "equation": "min over the three wing corners (kd / nom / hi) of the lowest onset over the K grid 0.01-20 N m/rad, read from structures/fixes2_cdamp.md (p-method, 600 K points, V <= 60 m/s); not re-run",
+   "equation": "min over the three wing corners (kd / nom / hi) of the lowest onset over the K grid 0.01-20 N m/rad, read from the file named by the parameter (p-method K sweep, 40,000 cSt fluid); not re-run",
    "inputs": {
     "x": "P:sim.flutter_hot_ms"
    },
@@ -114,8 +114,8 @@
    "input_values": {
     "x": [
      36.5,
-     39.5,
-     43.5
+     39.0,
+     43.0
     ]
    }
   },
@@ -143,7 +143,7 @@
     "WNG-010-R",
     "WNG-010-L"
    ],
-   "how": "E1 coupon (FIXES2 s8): ring-down damping c >= 7.1e-4 N m s/rad at 25 C, c(50 C) >= 4.0e-4; the model holds for every K from 0.01 to 20 N m/rad, so free play does not matter while the damper is filled and sealed (O-rings BOM R13, fill checked every preflight).",
+   "how": "TP-22 (TEST-PLAN-O4B.md): damping c 2.0e-3 to 3.6e-3 N m s/rad at 25 C and at least 1.2e-3 at about 50 C, each elevon; below 8.9e-4 the model flutters under 28.8 m/s (audit E2-3). O-rings BOM R13, fill checked every preflight.",
    "assumes": [
     "ASM-A-DAMPER-T",
     "ASM-A-RELIABLE"
@@ -156,7 +156,7 @@
    "title": "lowest",
    "script": "redesign/qp/A/proofs/claims_a2_struct.py",
    "function": "lowest",
-   "equation": "min over the three wing corners (kd / nom / hi) of the lowest onset over the K grid 0.01-20 N m/rad, read from structures/fixes2_cdamp.md (p-method, 600 K points, V <= 60 m/s); not re-run",
+   "equation": "min over the three wing corners (kd / nom / hi) of the lowest onset over the K grid 0.01-20 N m/rad, read from the file named by the parameter (p-method K sweep, 40,000 cSt fluid); not re-run",
    "inputs": {
     "x": "P:sim.flutter_cold_ms"
    },
@@ -165,13 +165,13 @@
     "ASM-A-RELIABLE"
    ],
    "outputs": {
-    "v_ms": 42.0
+    "v_ms": 41.0
    },
    "input_values": {
     "x": [
-     42.0,
-     45.5,
-     51.5
+     41.0,
+     44.5,
+     50.5
     ]
    }
   },
@@ -199,12 +199,12 @@
     "WNG-010-R",
     "WNG-010-L"
    ],
-   "how": "E1 coupon (FIXES2 s8): ring-down damping c >= 7.1e-4 N m s/rad at 25 C, c(50 C) >= 4.0e-4; the model holds for every K from 0.01 to 20 N m/rad, so free play does not matter while the damper is filled and sealed (O-rings BOM R13, fill checked every preflight).",
+   "how": "TP-22 (TEST-PLAN-O4B.md): damping c 2.0e-3 to 3.6e-3 N m s/rad at 25 C and at least 1.2e-3 at about 50 C, each elevon; below 8.9e-4 the model flutters under 28.8 m/s (audit E2-3). O-rings BOM R13, fill checked every preflight.",
    "assumes": [
     "ASM-A-DAMPER-T",
     "ASM-A-RELIABLE"
    ],
-   "value": 42.0
+   "value": 41.0
   },
   {
    "id": "CALC-A-FLUTTER-HALF-READ",
@@ -212,7 +212,7 @@
    "title": "Stored result: Elevon flutter onset with a half-filled (leaking) damper, kd corner",
    "script": "redesign/qp/A/proofs/claims_a2_struct.py",
    "function": "read_value",
-   "equation": "min onset, half of the hot damper c, kd corner; read from structures/fixes2_cdamp.md, not re-run",
+   "equation": "lowest onset with the damper half filled, kd corner; read from docs/audits/2026-12-22-audit-verification-V4.md S1-3, not re-run",
    "inputs": {
     "v": "P:sim.flutter_half_kd_ms"
    },
@@ -220,10 +220,10 @@
     "ASM-A-RELIABLE"
    ],
    "outputs": {
-    "v": 30.0
+    "v": 29.0
    },
    "input_values": {
-    "v": 30.0
+    "v": 29.0
    }
   },
   {
@@ -243,12 +243,12 @@
     "WNG-010-R",
     "WNG-010-L"
    ],
-   "how": "Fault case, no limit stated: seal with the two O-rings (BOM R13) and check the fill at every preflight (FIXES2 s1.3, s9).",
+   "how": "Onset is between 28.5 and 29.0 m/s (0.5 m/s grid) on spar and tape stiffness only, so it is not shown to clear the 28.8 line. With the calculated skin stiffness it is 46.5. The wing twist test decides. Seal with the two O-rings (BOM R13) and check the fill at every preflight.",
    "assumes": [
     "ASM-A-RELIABLE"
    ],
-   "note": "Fault case, not a requirement. D-278 (T-143c): 28.5 m/s at span 0.95 m (onset at K 0.26 N m/rad, T143_data/flutter_d28full_t143.md), BELOW the 28.8 m/s (1.2 VD) line by 1.0 %: reported, not tuned; was 30.0 at 0.90 m. D-195: 33.0 m/s (kd; nom 35.0, hi 39.0), all above the 28.8 line; the lighter 6.7 g elevon removed the old 0.3 m/s shortfall. Recorded without a limit on purpose: the mitigation is the seal and the preflight check.",
-   "value": 30.0
+   "note": "Fault case, no limit: a limit waits for a run on a finer speed grid (E2-17). The skin stiffness is calculated, not measured.",
+   "value": 29.0
   },
   {
    "id": "CALC-A-FLUTTER-WING",
@@ -256,31 +256,29 @@
    "title": "wing flutter lowest",
    "script": "redesign/qp/A/proofs/claims_a2_struct.py",
    "function": "wing_flutter_lowest",
-   "equation": "min over kd / nom / hi of the base case and of the fins-off sensitivity (Ritz + strip Theodorsen, balance lumps on the wing); read from FIXES s1.3, not re-run",
+   "equation": "min over kd / nom (hi not run) of the base case and of the fins-off sensitivity (Ritz + strip Theodorsen, CAD wing mass, stiffness per span zone); 100 means no onset up to 100 m/s; read from docs/audits/2026-12-22-audit-verification-V4.md S1-3, not re-run",
    "inputs": {
     "base": "P:sim.wing_flutter_ms",
     "nofin": "P:sim.wing_flutter_nofin_ms"
    },
    "outputs": {
-    "v_ms": 32.5
+    "v_ms": 91.1
    },
    "input_values": {
     "base": [
-     41.5,
-     44.8,
-     51.0
+     91.2,
+     91.1
     ],
     "nofin": [
-     32.5,
-     39.1,
-     45.7
+     100.0,
+     100.0
     ]
    }
   },
   {
    "id": "CL-A-FLUTTER-WING",
    "type": "claim",
-   "title": "Wing bending-torsion flutter speed, lowest case (fins off, kd corner)",
+   "title": "Wing bending-torsion flutter speed, lowest case (fin on the tip, nominal corner)",
    "calc": "CALC-A-FLUTTER-WING",
    "output": "v_ms",
    "unit": "m/s",
@@ -297,8 +295,9 @@
     "FIN-001-R",
     "FIN-001-L"
    ],
-   "how": "Tap / ground-vibration test with the fin on one tip (12 Hz and 44 Hz modes); FLUTTER.md open item 3.",
-   "value": 32.5
+   "how": "Wing twist test (TEST-PLAN-O4B.md): 0.36 deg or less at 1.96 N m over y 0.052 to 0.40. The skin stiffness in this result is calculated, not measured; the twist test decides.",
+   "note": "Without the skin stiffness (spar and tape only) the fin-on case is 39.3 m/s and the fins-off case 25.9 m/s, under the 28.8 m/s line: without the skin this claim FAILS.",
+   "value": 91.1
   },
   {
    "id": "CALC-A-DIVERGENCE-READ",
@@ -306,7 +305,7 @@
    "title": "Stored result: Torsional divergence speed (kd corner, EA 0.10 c aft)",
    "script": "redesign/qp/A/proofs/claims_a2_struct.py",
    "function": "read_value",
-   "equation": "Ritz / Bredt GJ model, FLUTTER.md verdict (lowest of 128-171 m/s at e/c 0.10); read, not re-run",
+   "equation": "flutter_a.q_div at span 0.95 m, kd GJ 4.48 N m2, e/c 0.10 (mechanism/out/T143_data/flutter_wing_t143.md); read, not re-run",
    "inputs": {
     "v": "P:sim.divergence_ms"
    },
@@ -335,7 +334,7 @@
     "WNG-001",
     "WNG-002"
    ],
-   "how": "Torsion coupon (FLUTTER.md): measured GJ >= 2 N m2; divergence needs only > 0.2 N m2.",
+   "how": "Wing twist test (TEST-PLAN-O4B.md): 0.36 deg or less at 1.96 N m, GJ about 109 N m2 from y 0.052 to 0.40. Divergence alone needs only > 0.2 N m2.",
    "value": 118.0
   },
   {
@@ -344,7 +343,7 @@
    "title": "lowest",
    "script": "redesign/qp/A/proofs/claims_a2_struct.py",
    "function": "lowest",
-   "equation": "min over kd / nom (3-D lift basis, y 0.04-0.35, e/c 0.10); read from FIXES s1.3, not re-run",
+   "equation": "min over kd / nom (3-D lift basis, y 0.04-0.35, e/c 0.10); read from mechanism/out/T143_data/flutter_wing_t143.md, not re-run",
    "inputs": {
     "x": "P:sim.reversal_3d_ms"
    },
@@ -377,7 +376,7 @@
     "WNG-006-L"
    ],
    "how": "Measure elevon effectiveness vs airspeed on the first cruise sorties.",
-   "note": "The board ruled the 3-D basis (BOARD QP-4 s3). On the 2-D strip bound the same speeds are 28 / 32 m/s (kd / nom), 28 below the 28.8 line: 'marginal on the 2-D bound' (FLUTTER.md, FIXES s1.3).",
+   "note": "The board ruled the 3-D basis (BOARD QP-4 s3). On the 2-D strip bound the speeds are 26.7 / 30.3 m/s (kd / nom): the kd value is below the 28.8 line, so this claim FAILS on that basis.",
    "value": 33.8
   },
   {
@@ -386,7 +385,7 @@
    "title": "Stored result: Gust load factor at VD 24 (U 4 m/s)",
    "script": "redesign/qp/A/proofs/claims_a2_struct.py",
    "function": "read_value",
-   "equation": "structures_run.md s2 C1 table, T-084 rerun (ASM-C1-UDE-D-FRAC half rule); read, not recomputed",
+   "equation": "structures_run.md s2 C1 table (ASM-C1-UDE-D-FRAC half rule); read, not recomputed",
    "inputs": {
     "v": "P:sim.gust_n_vd"
    },
@@ -414,7 +413,7 @@
    "parts": [
     "WNG-002"
    ],
-   "how": "Airspeed limit VD 24 m/s on the flight card; the wing stalls before n 5.03 (stall line 3.16, structures_run.md s2).",
+   "how": "Airspeed limit VD 24 m/s on the flight card; the wing stalls at n 3.11 (structures_run.md s2).",
    "value": 2.74
   },
   {
@@ -423,7 +422,7 @@
    "title": "Stored result: Spar 12x10 root bending, MS at 1.5 x n 3.4",
    "script": "redesign/qp/A/proofs/claims_a2_struct.py",
    "function": "read_value",
-   "equation": "MS = allowable / design stress - 1 from structures/structures_run.md, iter2_margins.md (fin tube, scaled) or arm_cup_checks.md (stress already carries the factors); read, not re-run",
+   "equation": "MS = allowable / design stress - 1 from the file named by the parameter (stress already carries the factors); read, not re-run",
    "inputs": {
     "v": "P:struct.ms_spar"
    },
@@ -451,7 +450,7 @@
    "parts": [
     "WNG-002"
    ],
-   "how": "Re-run qp/A/structures/iter2_run.py or arm_cup_checks.py (1.5 x limit, CF corner values kd / nom / hi); coupon test of the thinnest bond and of the motor cup before the wing is cut.",
+   "how": "Coupon tests TP-4, TP-5 and TP-7 (TEST-PLAN-O4B.md) before the parts are bonded or printed; re-run the script of the source file after a geometry change.",
    "value": 1.7
   },
   {
@@ -460,7 +459,7 @@
    "title": "Stored result: Fin node FIN-005 / FIN-009 bonds and straps (N1-N6), MS",
    "script": "redesign/qp/A/proofs/claims_a2_struct.py",
    "function": "read_value",
-   "equation": "MS = allowable / design stress - 1 from structures/structures_run.md, iter2_margins.md (fin tube, scaled) or arm_cup_checks.md (stress already carries the factors); read, not re-run",
+   "equation": "MS = allowable / design stress - 1 from the file named by the parameter (stress already carries the factors); read, not re-run",
    "inputs": {
     "v": "P:struct.ms_bond_thin"
    },
@@ -490,7 +489,7 @@
     "FIN-005-L",
     "WNG-002"
    ],
-   "how": "Re-run qp/A/structures/iter2_run.py or arm_cup_checks.py (1.5 x limit, CF corner values kd / nom / hi); coupon test of the thinnest bond and of the motor cup before the wing is cut.",
+   "how": "Coupon tests TP-4, TP-5 and TP-7 (TEST-PLAN-O4B.md) before the parts are bonded or printed; re-run the script of the source file after a geometry change.",
    "value": 0.11
   },
   {
@@ -499,7 +498,7 @@
    "title": "Stored result: Motor arm 10x8 under a 30 N prop strike, MS",
    "script": "redesign/qp/A/proofs/claims_a2_struct.py",
    "function": "read_value",
-   "equation": "MS = allowable / design stress - 1 from structures/structures_run.md, iter2_margins.md (fin tube, scaled) or arm_cup_checks.md (stress already carries the factors); read, not re-run",
+   "equation": "MS = allowable / design stress - 1 from the file named by the parameter (stress already carries the factors); read, not re-run",
    "inputs": {
     "v": "P:struct.ms_arm_strike"
    },
@@ -528,30 +527,30 @@
     "CGE-002-A",
     "CGE-002-B"
    ],
-   "how": "Re-run qp/A/structures/iter2_run.py or arm_cup_checks.py (1.5 x limit, CF corner values kd / nom / hi); coupon test of the thinnest bond and of the motor cup before the wing is cut.",
+   "how": "Coupon tests TP-4, TP-5 and TP-7 (TEST-PLAN-O4B.md) before the parts are bonded or printed; re-run the script of the source file after a geometry change.",
    "value": 0.2
   },
   {
    "id": "CALC-A-MS-CUP-HEADPULL-READ",
    "type": "calculation",
-   "title": "Stored result: Motor cup head pull-through (PETG) at the 0.90 cap thrust + 1P, MS",
+   "title": "Stored result: Motor cup PETG under the M3 nyloc nuts in the 30 N prop strike, MS",
    "script": "redesign/qp/A/proofs/claims_a2_struct.py",
    "function": "read_value",
-   "equation": "MS = allowable / design stress - 1 from structures/structures_run.md, iter2_margins.md (fin tube, scaled) or arm_cup_checks.md (stress already carries the factors); read, not re-run",
+   "equation": "MS = allowable / design stress - 1 from the file named by the parameter (stress already carries the factors); read, not re-run",
    "inputs": {
-    "v": "P:struct.ms_cup_op_headpull"
+    "v": "P:struct.ms_cup_headpull_strike"
    },
    "outputs": {
-    "v": 14.82
+    "v": 14.45
    },
    "input_values": {
-    "v": 14.82
+    "v": 14.45
    }
   },
   {
    "id": "CL-A-MS-CUP-HEADPULL",
    "type": "claim",
-   "title": "Motor cup head pull-through (PETG) at the 0.90 cap thrust + 1P, MS",
+   "title": "Motor cup PETG under the M3 nyloc nuts in the 30 N prop strike, MS",
    "calc": "CALC-A-MS-CUP-HEADPULL-READ",
    "output": "v",
    "unit": "-",
@@ -568,30 +567,30 @@
     "CGE-003-LR",
     "CGE-003-LL"
    ],
-   "how": "Re-run qp/A/structures/iter2_run.py or arm_cup_checks.py (1.5 x limit, CF corner values kd / nom / hi); coupon test of the thinnest bond and of the motor cup before the wing is cut.",
-   "value": 14.82
+   "how": "Coupon tests TP-4, TP-5 and TP-7 (TEST-PLAN-O4B.md) before the parts are bonded or printed; re-run the script of the source file after a geometry change.",
+   "value": 14.45
   },
   {
    "id": "CALC-A-MS-CUP-STRIKE-READ",
    "type": "calculation",
-   "title": "Stored result: Motor cup head pull-through under the 30 N transverse prop strike, MS",
+   "title": "Stored result: Motor cup stress under the 30 N prop strike, MS: lower of the layer strength (0.75 EST of 9.5 MPa) and the in-layer FE (0.66 of 20 MPa)",
    "script": "redesign/qp/A/proofs/claims_a2_struct.py",
    "function": "read_value",
-   "equation": "MS = allowable / design stress - 1 from structures/structures_run.md, iter2_margins.md (fin tube, scaled) or arm_cup_checks.md (stress already carries the factors); read, not re-run",
+   "equation": "MS = allowable / design stress - 1 from the file named by the parameter (stress already carries the factors); read, not re-run",
    "inputs": {
-    "v": "P:struct.ms_cup_headpull_strike"
+    "v": "P:struct.ms_cup_plate_strike"
    },
    "outputs": {
-    "v": 1.53
+    "v": 0.33
    },
    "input_values": {
-    "v": 1.53
+    "v": 0.33
    }
   },
   {
    "id": "CL-A-MS-CUP-STRIKE",
    "type": "claim",
-   "title": "Motor cup head pull-through under the 30 N transverse prop strike, MS",
+   "title": "Motor cup stress under the 30 N prop strike, MS: lower of the layer strength (0.75 EST of 9.5 MPa) and the in-layer FE (0.66 of 20 MPa)",
    "calc": "CALC-A-MS-CUP-STRIKE-READ",
    "output": "v",
    "unit": "-",
@@ -608,70 +607,30 @@
     "CGE-003-LR",
     "CGE-003-LL"
    ],
-   "how": "Re-run qp/A/structures/iter2_run.py or arm_cup_checks.py (1.5 x limit, CF corner values kd / nom / hi); coupon test of the thinnest bond and of the motor cup before the wing is cut.",
-   "value": 1.53
-  },
-  {
-   "id": "CALC-A-MS-CUP-PLATE-READ",
-   "type": "calculation",
-   "title": "Stored result: Motor cup plate bending past the sleeve end under the strike, MS",
-   "script": "redesign/qp/A/proofs/claims_a2_struct.py",
-   "function": "read_value",
-   "equation": "MS = allowable / design stress - 1 from structures/structures_run.md, iter2_margins.md (fin tube, scaled) or arm_cup_checks.md (stress already carries the factors); read, not re-run",
-   "inputs": {
-    "v": "P:struct.ms_cup_plate_strike"
-   },
-   "outputs": {
-    "v": 0.36
-   },
-   "input_values": {
-    "v": 0.36
-   }
-  },
-  {
-   "id": "CL-A-MS-CUP-PLATE",
-   "type": "claim",
-   "title": "Motor cup plate bending past the sleeve end under the strike, MS",
-   "calc": "CALC-A-MS-CUP-PLATE-READ",
-   "output": "v",
-   "unit": "-",
-   "limit": {
-    "op": ">=",
-    "ref": "P:req.ms_min"
-   },
-   "verifies": [
-    "A-P13"
-   ],
-   "parts": [
-    "CGE-003-UR",
-    "CGE-003-UL",
-    "CGE-003-LR",
-    "CGE-003-LL"
-   ],
-   "how": "Re-run qp/A/structures/iter2_run.py or arm_cup_checks.py (1.5 x limit, CF corner values kd / nom / hi); coupon test of the thinnest bond and of the motor cup before the wing is cut.",
-   "value": 0.36
+   "how": "Coupon tests TP-4, TP-5 and TP-7 (TEST-PLAN-O4B.md) before the parts are bonded or printed; re-run the script of the source file after a geometry change.",
+   "value": 0.33
   },
   {
    "id": "CALC-A-MS-CUP-HOLE-READ",
    "type": "calculation",
-   "title": "Stored result: Motor cup screw-hole bearing under a blade-stop torque, MS",
+   "title": "Stored result: Motor cup screw-hole bearing on four M3 at 12 mm from the axes under a 2.4 N m blade stop, MS",
    "script": "redesign/qp/A/proofs/claims_a2_struct.py",
    "function": "read_value",
-   "equation": "MS = allowable / design stress - 1 from structures/structures_run.md, iter2_margins.md (fin tube, scaled) or arm_cup_checks.md (stress already carries the factors); read, not re-run",
+   "equation": "MS = allowable / design stress - 1 from the file named by the parameter (stress already carries the factors); read, not re-run",
    "inputs": {
     "v": "P:struct.ms_cup_screw_hole_s3"
    },
    "outputs": {
-    "v": 0.39
+    "v": 7.33
    },
    "input_values": {
-    "v": 0.39
+    "v": 7.33
    }
   },
   {
    "id": "CL-A-MS-CUP-HOLE",
    "type": "claim",
-   "title": "Motor cup screw-hole bearing under a blade-stop torque, MS",
+   "title": "Motor cup screw-hole bearing on four M3 at 12 mm from the axes under a 2.4 N m blade stop, MS",
    "calc": "CALC-A-MS-CUP-HOLE-READ",
    "output": "v",
    "unit": "-",
@@ -688,8 +647,8 @@
     "CGE-003-LR",
     "CGE-003-LL"
    ],
-   "how": "Re-run qp/A/structures/iter2_run.py or arm_cup_checks.py (1.5 x limit, CF corner values kd / nom / hi); coupon test of the thinnest bond and of the motor cup before the wing is cut.",
-   "value": 0.39
+   "how": "Coupon tests TP-4, TP-5 and TP-7 (TEST-PLAN-O4B.md) before the parts are bonded or printed; re-run the script of the source file after a geometry change.",
+   "value": 7.33
   },
   {
    "id": "CALC-A-MS-CUP-BOND-READ",
@@ -697,7 +656,7 @@
    "title": "Stored result: Motor cup to arm bond under strike torsion + torque, MS",
    "script": "redesign/qp/A/proofs/claims_a2_struct.py",
    "function": "read_value",
-   "equation": "MS = allowable / design stress - 1 from structures/structures_run.md, iter2_margins.md (fin tube, scaled) or arm_cup_checks.md (stress already carries the factors); read, not re-run",
+   "equation": "MS = allowable / design stress - 1 from the file named by the parameter (stress already carries the factors); read, not re-run",
    "inputs": {
     "v": "P:struct.ms_cup_bond_strike"
    },
@@ -730,7 +689,7 @@
     "CGE-002-A",
     "CGE-002-B"
    ],
-   "how": "Re-run qp/A/structures/iter2_run.py or arm_cup_checks.py (1.5 x limit, CF corner values kd / nom / hi); coupon test of the thinnest bond and of the motor cup before the wing is cut.",
+   "how": "Coupon tests TP-4, TP-5 and TP-7 (TEST-PLAN-O4B.md) before the parts are bonded or printed; re-run the script of the source file after a geometry change.",
    "value": 1.14
   },
   {
@@ -739,7 +698,7 @@
    "title": "Stored result: Motor arm 10x8 root bending with the blade-offset strike lever, MS",
    "script": "redesign/qp/A/proofs/claims_a2_struct.py",
    "function": "read_value",
-   "equation": "MS = allowable / design stress - 1 from structures/structures_run.md, iter2_margins.md (fin tube, scaled) or arm_cup_checks.md (stress already carries the factors); read, not re-run",
+   "equation": "MS = allowable / design stress - 1 from the file named by the parameter (stress already carries the factors); read, not re-run",
    "inputs": {
     "v": "P:struct.ms_arm_strike_blade"
    },
@@ -768,16 +727,16 @@
     "CGE-002-A",
     "CGE-002-B"
    ],
-   "how": "Re-run qp/A/structures/iter2_run.py or arm_cup_checks.py (1.5 x limit, CF corner values kd / nom / hi); coupon test of the thinnest bond and of the motor cup before the wing is cut.",
+   "how": "Coupon tests TP-4, TP-5 and TP-7 (TEST-PLAN-O4B.md) before the parts are bonded or printed; re-run the script of the source file after a geometry change.",
    "value": 0.2
   },
   {
    "id": "CALC-A-MS-FATIGUE-HUBWALL-READ",
    "type": "calculation",
-   "title": "Stored result: Hub arm-socket wall, 2000 cycles to the cap thrust, MS",
+   "title": "Stored result: Hub arm-socket wall, 2000 cycles to the cap thrust, MS (PETG allowable, conservative for 6061)",
    "script": "redesign/qp/A/proofs/claims_a2_struct.py",
    "function": "read_value",
-   "equation": "MS = allowable / design stress - 1 from structures/structures_run.md, iter2_margins.md (fin tube, scaled) or arm_cup_checks.md (stress already carries the factors); read, not re-run",
+   "equation": "MS = allowable / design stress - 1 from the file named by the parameter (stress already carries the factors); read, not re-run",
    "inputs": {
     "v": "P:struct.ms_fatigue_hub_wall"
    },
@@ -791,7 +750,7 @@
   {
    "id": "CL-A-MS-FATIGUE-HUBWALL",
    "type": "claim",
-   "title": "Hub arm-socket wall, 2000 cycles to the cap thrust, MS",
+   "title": "Hub arm-socket wall, 2000 cycles to the cap thrust, MS (PETG allowable, conservative for 6061)",
    "calc": "CALC-A-MS-FATIGUE-HUBWALL-READ",
    "output": "v",
    "unit": "-",
@@ -805,7 +764,7 @@
    "parts": [
     "CGE-001"
    ],
-   "how": "Re-run qp/A/structures/iter2_run.py or arm_cup_checks.py (1.5 x limit, CF corner values kd / nom / hi); coupon test of the thinnest bond and of the motor cup before the wing is cut.",
+   "how": "Coupon tests TP-4, TP-5 and TP-7 (TEST-PLAN-O4B.md) before the parts are bonded or printed; re-run the script of the source file after a geometry change.",
    "value": 0.64
   },
   {
@@ -814,7 +773,7 @@
    "title": "Stored result: Arm tube bending amplitude at 4e6 cycles of 1P, MS",
    "script": "redesign/qp/A/proofs/claims_a2_struct.py",
    "function": "read_value",
-   "equation": "MS = allowable / design stress - 1 from structures/structures_run.md, iter2_margins.md (fin tube, scaled) or arm_cup_checks.md (stress already carries the factors); read, not re-run",
+   "equation": "MS = allowable / design stress - 1 from the file named by the parameter (stress already carries the factors); read, not re-run",
    "inputs": {
     "v": "P:struct.ms_fatigue_arm"
    },
@@ -843,7 +802,7 @@
     "CGE-002-A",
     "CGE-002-B"
    ],
-   "how": "Re-run qp/A/structures/iter2_run.py or arm_cup_checks.py (1.5 x limit, CF corner values kd / nom / hi); coupon test of the thinnest bond and of the motor cup before the wing is cut.",
+   "how": "Coupon tests TP-4, TP-5 and TP-7 (TEST-PLAN-O4B.md) before the parts are bonded or printed; re-run the script of the source file after a geometry change.",
    "value": 8.87
   },
   {
@@ -852,15 +811,15 @@
    "title": "Stored result: Fin rib 25x23 under the landing foot loads (R1, R2), MS",
    "script": "redesign/qp/A/proofs/claims_a2_struct.py",
    "function": "read_value",
-   "equation": "MS = allowable / design stress - 1 from structures/structures_run.md, iter2_margins.md (fin tube, scaled) or arm_cup_checks.md (stress already carries the factors); read, not re-run",
+   "equation": "MS = allowable / design stress - 1 from the file named by the parameter (stress already carries the factors); read, not re-run",
    "inputs": {
     "v": "P:struct.ms_rib_torsion"
    },
    "outputs": {
-    "v": 0.025
+    "v": 0.028
    },
    "input_values": {
-    "v": 0.025
+    "v": 0.028
    }
   },
   {
@@ -881,8 +840,8 @@
     "FIN-002-R",
     "FIN-002-L"
    ],
-   "how": "Re-run qp/A/structures/iter2_run.py or arm_cup_checks.py (1.5 x limit, CF corner values kd / nom / hi); coupon test of the thinnest bond and of the motor cup before the wing is cut.",
-   "value": 0.025
+   "how": "Coupon tests TP-4, TP-5 and TP-7 (TEST-PLAN-O4B.md) before the parts are bonded or printed; re-run the script of the source file after a geometry change.",
+   "value": 0.028
   },
   {
    "id": "CALC-A-MS-FIN-READ",
@@ -890,7 +849,7 @@
    "title": "Stored result: Fin tube 16x14 in-plane bending at the foot load, MS",
    "script": "redesign/qp/A/proofs/claims_a2_struct.py",
    "function": "read_value",
-   "equation": "MS = allowable / design stress - 1 from structures/structures_run.md, iter2_margins.md (fin tube, scaled) or arm_cup_checks.md (stress already carries the factors); read, not re-run",
+   "equation": "MS = allowable / design stress - 1 from the file named by the parameter (stress already carries the factors); read, not re-run",
    "inputs": {
     "v": "P:struct.ms_fin_inplane"
    },
@@ -919,7 +878,7 @@
     "FIN-001-R",
     "FIN-001-L"
    ],
-   "how": "Re-run qp/A/structures/iter2_run.py or arm_cup_checks.py (1.5 x limit, CF corner values kd / nom / hi); coupon test of the thinnest bond and of the motor cup before the wing is cut.",
+   "how": "Coupon tests TP-4, TP-5 and TP-7 (TEST-PLAN-O4B.md) before the parts are bonded or printed; re-run the script of the source file after a geometry change.",
    "value": 1.9
   },
   {
@@ -928,7 +887,7 @@
    "title": "Stored result: Bridge under pack + hub at the 12 g crash, MS (pack retention)",
    "script": "redesign/qp/A/proofs/claims_a2_struct.py",
    "function": "read_value",
-   "equation": "MS = allowable / design stress - 1 from structures/structures_run.md, iter2_margins.md (fin tube, scaled) or arm_cup_checks.md (stress already carries the factors); read, not re-run",
+   "equation": "MS = allowable / design stress - 1 from the file named by the parameter (stress already carries the factors); read, not re-run",
    "inputs": {
     "v": "P:struct.ms_bridge_crash"
    },
@@ -959,7 +918,7 @@
     "CGE-008",
     "PWR-001"
    ],
-   "how": "Re-run qp/A/structures/iter2_run.py or arm_cup_checks.py (1.5 x limit, CF corner values kd / nom / hi); coupon test of the thinnest bond and of the motor cup before the wing is cut.",
+   "how": "Coupon tests TP-4, TP-5 and TP-7 (TEST-PLAN-O4B.md) before the parts are bonded or printed; re-run the script of the source file after a geometry change.",
    "value": 5.24
   },
   {
@@ -981,12 +940,12 @@
     "m": "N m"
    },
    "outputs": {
-    "tau_mpa": 22.650142768377208
+    "tau_mpa": 26.74479100339277
    },
    "input_values": {
     "od": 16.0,
     "idd": 14.0,
-    "m": 4.37,
+    "m": 5.16,
     "k": 1.725
    }
   },
@@ -1037,8 +996,8 @@
     "CGE-001",
     "CGE-006"
    ],
-   "how": "python -I qp/A/structures/bridge_torsion_d206.py; hub FEA run d206 (fea_hub.py) shows the bridge field; a torsion coupon on the 16x14 offcut would replace the 30 MPa EST.",
-   "value": 22.650142768377208
+   "how": "Roll moment 5.16 N m from the X2216 load set (T293_report.md S1-7). A torsion coupon on the 16x14 offcut would replace the 30 MPa EST.",
+   "value": 26.74479100339277
   },
   {
    "id": "CL-A-BRIDGE-TORSION-S2",
@@ -1068,15 +1027,15 @@
    "title": "Stored result: Landing crush stroke at 1.2 m/s on the fin-tip feet",
    "script": "redesign/qp/A/proofs/claims_a2_struct.py",
    "function": "read_value",
-   "equation": "land_d277.py (80 landing runs, 1.949 kg, 33 mm pad, stroke 22 mm, rib 25x23), mechanism/out/D277_sims/land_d277.txt (D-275 record: D275_sims/land_d275.txt; D-272 record: D272_sims/land_d272.txt)",
+   "equation": "land_d286.py (80 landing runs, 1.9788 kg, flying CG 27.53 mm, 33 mm pad), mechanism/out/D286_sims/land_d286.txt; read, not re-run",
    "inputs": {
     "v": "P:struct.landing_stroke_mm"
    },
    "outputs": {
-    "v": 20.35
+    "v": 20.52
    },
    "input_values": {
-    "v": 20.35
+    "v": 20.52
    }
   },
   {
@@ -1103,52 +1062,8 @@
     "GER-002-LR",
     "GER-002-LL"
    ],
-   "how": "TP-3 drop test of the feet at 1.2 m/s on the built aircraft, with the foam plateau and damping measured; D-277: 22 mm usable on the 33 mm pad (was 20 mm on the 30 mm pad). D-279 (T-144, 2026-12-06): same 80-run set at 1.9625 kg, flying CG 27.53 mm: 20.35 mm vs 22 mm usable, PASS, margin 1.65 mm (7.5 %); forward stop 20.86 mm (D279_sims/land_d279.txt). Before: D-277 (T-142, 2026-12-05): worst corner of the accepted foam region (Fp 37.5-39.0 N, zeta 0.02-0.05) with the 33 mm pad, 1.949 kg, flying CG 26.92 mm: 20.23 mm (Fp 37.5 N, zeta 0.02) vs 22 mm usable, PASS, margin 1.77 mm (8 %); forward stop (CG 22.32 mm) 20.77 mm; against the old 20 mm both would fail (for information). Before: D-275 (30 mm-pad run) (T-136, 2026-12-05): worst corner of the accepted foam region (Fp 37.5-39.0 N, zeta 0.02-0.05) at the flying CG 26.87 mm and 1.949 kg, from the D-275 run: 20.08 mm (Fp 37.5 N, zeta 0.02), FAILS the 20 mm by 0.08 mm; the zeta 0.05 corner is 17.67 mm; forward stop (CG 22.26 mm) 20.14 mm. Before: T-123c (audit M2, 2026-12-04): worst corner at the flying CG 27.76 mm and 1.934 kg, from the D-272 run: 19.96 mm (Fp 37.5 N, zeta 0.02), margin 0.04 mm (0.2 %); the favourable corner (zeta 0.05) is 17.52 mm. FAIL at the forward pack stop (CG 23.12 mm): 20.07 mm, which is why the forward stop is not a flight configuration. Outside the region the stroke bottoms (20.2-20.6 mm, FAIL). Foam plateau and zeta unmeasured (TP-3): EST.",
-   "value": 20.35
-  },
-  {
-   "id": "CALC-A-FOAM-SPAR-BOND-READ",
-   "type": "calculation",
-   "title": "Stored result: Foam shear around the spar, bond over |y| <= 0.20 m (FIXES2 rule), MS at 103 kPa basis",
-   "script": "redesign/qp/A/proofs/claims_a2_struct.py",
-   "function": "read_value",
-   "equation": "MS from structures/foam_103.md (compressive 103 kPa data sheet; tension 129 / shear 86 EST); read, not re-run",
-   "inputs": {
-    "v": "P:struct.foam_ms_spar_bond"
-   },
-   "assumes": [
-    "ASM-A-FOAM-ALLOW"
-   ],
-   "outputs": {
-    "v": 0.48
-   },
-   "input_values": {
-    "v": 0.48
-   }
-  },
-  {
-   "id": "CL-A-FOAM-SPAR-BOND",
-   "type": "claim",
-   "title": "Foam shear around the spar, bond over |y| <= 0.20 m (FIXES2 rule), MS at 103 kPa basis",
-   "calc": "CALC-A-FOAM-SPAR-BOND-READ",
-   "output": "v",
-   "unit": "-",
-   "limit": {
-    "op": ">=",
-    "ref": "P:req.ms_min"
-   },
-   "verifies": [
-    "A-P13"
-   ],
-   "parts": [
-    "WNG-001",
-    "WNG-002"
-   ],
-   "how": "Weigh and test a FOAMULAR 150 block (M11); pull coupon for the cap bond (E1 step 5): tape-skin peel has no allowable.",
-   "assumes": [
-    "ASM-A-FOAM-ALLOW"
-   ],
-   "value": 0.48
+   "how": "TP-3: foam force-stroke curve and drop test at 1.2 m/s. 22 mm usable of the 33 mm pad is a 2/3 convention, not measured. Foam plateau and damping are EST (accepted region Fp 37.5-39.0 N, zeta 0.02-0.05). With the pack at the forward stop (not a flight position) 20.96 mm.",
+   "value": 20.52
   },
   {
    "id": "CALC-A-FOAM-FIN-SLOT-READ",
@@ -1156,7 +1071,7 @@
    "title": "Stored result: Foam bearing at the fin slot, MS at 103 kPa",
    "script": "redesign/qp/A/proofs/claims_a2_struct.py",
    "function": "read_value",
-   "equation": "MS from structures/foam_103.md (compressive 103 kPa data sheet; tension 129 / shear 86 EST); read, not re-run",
+   "equation": "MS from structures/foam_103.py (compressive 103 kPa data sheet; tension 129 / shear 86 EST), output file named by the parameter; read, not re-run",
    "inputs": {
     "v": "P:struct.foam_ms_fin_slot"
    },
@@ -1195,7 +1110,7 @@
    "title": "Stored result: Pack tray on the LE slot floor, 12 g crash, quarter floor carrying, MS at 103 kPa",
    "script": "redesign/qp/A/proofs/claims_a2_struct.py",
    "function": "read_value",
-   "equation": "MS from structures/foam_103.md (compressive 103 kPa data sheet; tension 129 / shear 86 EST); read, not re-run",
+   "equation": "MS from structures/foam_103.py (compressive 103 kPa data sheet; tension 129 / shear 86 EST), output file named by the parameter; read, not re-run",
    "inputs": {
     "v": "P:struct.foam_ms_tray_quarter"
    },
@@ -1234,7 +1149,7 @@
    "title": "Stored result: Servo stalled into the stop, epoxy on four pocket walls, MS (shear)",
    "script": "redesign/qp/A/proofs/claims_a2_struct.py",
    "function": "read_value",
-   "equation": "MS from structures/foam_103.md (compressive 103 kPa data sheet; tension 129 / shear 86 EST); read, not re-run",
+   "equation": "MS from structures/foam_103.py (compressive 103 kPa data sheet; tension 129 / shear 86 EST), output file named by the parameter; read, not re-run",
    "inputs": {
     "v": "P:struct.foam_ms_servo_stall"
    },
@@ -1242,10 +1157,10 @@
     "ASM-A-FOAM-ALLOW"
    ],
    "outputs": {
-    "v": 0.73
+    "v": 0.51
    },
    "input_values": {
-    "v": 0.73
+    "v": 0.51
    }
   },
   {
@@ -1271,7 +1186,7 @@
    "assumes": [
     "ASM-A-FOAM-ALLOW"
    ],
-   "value": 0.73
+   "value": 0.51
   },
   {
    "id": "CALC-A-FOAM-CAP-PEEL-READ",
@@ -1279,7 +1194,7 @@
    "title": "Stored result: Stop reaction peeling a lens cap off the tape skin, MS on the foam (tension)",
    "script": "redesign/qp/A/proofs/claims_a2_struct.py",
    "function": "read_value",
-   "equation": "MS from structures/foam_103.md (compressive 103 kPa data sheet; tension 129 / shear 86 EST); read, not re-run",
+   "equation": "MS from structures/foam_103.py (compressive 103 kPa data sheet; tension 129 / shear 86 EST), output file named by the parameter; read, not re-run",
    "inputs": {
     "v": "P:struct.foam_ms_cap_peel"
    },
@@ -1287,10 +1202,10 @@
     "ASM-A-FOAM-ALLOW"
    ],
    "outputs": {
-    "v": 0.37
+    "v": 0.19
    },
    "input_values": {
-    "v": 0.37
+    "v": 0.19
    }
   },
   {
@@ -1313,11 +1228,11 @@
     "WNG-008-LU",
     "WNG-008-LL"
    ],
-   "how": "Weigh and test a FOAMULAR 150 block (M11); pull coupon for the cap bond (E1 step 5): tape-skin peel has no allowable.",
+   "how": "Weigh and test a FOAMULAR 150 block (M11); pull coupon for the cap bond (E1 step 5): tape-skin peel has no allowable. The foam-to-spar bond claim was retired: slip fit, not a load path since D-226.",
    "assumes": [
     "ASM-A-FOAM-ALLOW"
    ],
-   "value": 0.37
+   "value": 0.19
   },
   {
    "id": "CALC-A-VIB-LOW-LIMIT",
@@ -1367,7 +1282,7 @@
    "verifies": [
     "A-P10"
    ],
-   "how": "Lowest hover 1P 113 Hz (6,789 rpm, X2216, 1.8796 kg; structures_run.md s4), 20 % separation rule (A-P10(a)); band 94-321 Hz.",
+   "how": "Lowest hover 1P 116 Hz (6,945 rpm, structures_run.md s4), 20 % separation rule (A-P10(a)); band 96-328 Hz.",
    "value": 96.45833333333334
   },
   {
@@ -1380,7 +1295,7 @@
    "verifies": [
     "A-P10"
    ],
-   "how": "Highest 2P 268 Hz (hover lean, 8,028 rpm; cruise 2P 248 Hz; structures_run.md s4), 20 % separation rule (A-P10(a)); band 94-321 Hz.",
+   "how": "Highest 2P 273 Hz (hover lean, 8,193 rpm, structures_run.md s4), 20 % separation rule (A-P10(a)); band 96-328 Hz.",
    "value": 327.72
   },
   {
@@ -1445,7 +1360,7 @@
     "CGE-004",
     "WNG-002"
    ],
-   "how": "Tap test of the built cage (T-A-TAP): modes within +-20 % of FE or re-tune. Margin is 17 % at the hi corner (81 vs 94 Hz), 43 % at kd (structures_run.md s4). This claim alone does NOT show D-185 (a) met: see CL-A-VIB-IN-BAND.",
+   "how": "Tap test of the built cage (T-A-TAP): modes within +-20 % of FE or re-tune. This claim alone does NOT show D-185 (a) met: see CL-A-VIB-IN-BAND.",
    "value": 54.0
   },
   {
@@ -1466,7 +1381,7 @@
     "FIN-001-R",
     "FIN-001-L"
    ],
-   "how": "Fin tap test at build (T-A-TAP): lowest strong mode above the band 438-532 Hz in FE (structures_run.md s4).",
+   "how": "Fin tap test at build (T-A-TAP): lowest strong mode above the band 404 to 490 Hz in FE (structures_run.md s4).",
    "value": 404.0
   },
   {
@@ -1502,7 +1417,7 @@
     "CGE-004",
     "WNG-002"
    ],
-   "how": "CARRIED FAIL (T-066 M-1, T-085, D-236): structures_run.md s4 spar-only model has a strong mode (cy 0.52) at 201 / 215 / 244 Hz inside the 94-321 Hz band; the upgraded model (T085_report.md s3.1) has the governing strong mode at 94.6-108.7 Hz (cx 0.74-0.85, cy 1.12-1.35) at kd / nom / hi, 23 of 24 pad / tray / hub / cell bound groups fail, the one passing group by 0.1 Hz. No limit relaxed, band and 0.5 coupling rule unchanged. TP-10b (T-A-TAP) on the built airframe decides; routes in T085_report.md s7.",
+   "how": "CARRIED FAIL of the mode-placement rule D-185 (a), which wants 0 (information only since AM-106). T151D_report.md s2: the strong mode is at 96.1 / 98.7 / 104.2 Hz (kd / nom / hi); 3 of 3 corners are in the older T-085 band, 2 of 3 in the current band 96-328 Hz (kd is 0.36 Hz under the edge); the worse count is stored. TP-10b (T-A-TAP) on the built airframe decides.",
    "value": 3
   },
   {
@@ -1557,7 +1472,7 @@
    "title": "lowest",
    "script": "redesign/qp/A/proofs/claims_a2_struct.py",
    "function": "lowest",
-   "equation": "smallest gain margin over pitch / roll / yaw x kd / nom / hi at the nominal mode frequencies (fu_cage.py, T-089 rebuild: X2216 / APC 9x4.5MR plant, T-085 FE, 1.8796 kg inertia, 24 bound groups); the iter3_run.md MN2212 values (2.19 min) are superseded",
+   "equation": "smallest gain margin over pitch / roll / yaw x kd / nom / hi at the nominal mode frequencies (fu_cage.py, T-089 rebuild: X2216 / APC 9x4.5MR plant, T-085 FE, 1.9625 kg inertia, D-282 roll gains, T156_report.md)",
    "inputs": {
     "x": "P:sim.gm_nominal"
    },
@@ -1597,7 +1512,7 @@
     "CGE-004",
     "CGE-002-A"
    ],
-   "how": "D-274 (T-133 phase 2): FC on the drawn T-arm carrier with four inclined silicone Shore 30A pads 2.865 x 2.865 x 6.35 mm (32.5 Hz EST), INS_HNTC2 fixed notch 120 Hz / BW 40 / 30 dB and Q_A_RAT_RLL_FLTD 20 (A.param); 72 FE bound cases x nine bench-band rows (mount zeta 0.035-0.14, frequency x0.9-x1.1) x both pack stops (T133_screen.md Phase 2, T133_data/p3.json). T-135 (audit N-M4 / N-M6): re-judged over the TP-10b 7b bench band rows (p3 band rows + six D30b rows) WITH the throttle-tracking INS_HNTCH modelled (fu_cage.hntch_bank, throttle points 0.42-1.00; below 0.42 (down to Q_M_SPIN_MIN 0.23), where the notch fades, is not run): BW 40 failed (roll 1.97 at modes -20 %, throttle 0.42), so INS_HNTCH_BW 40 -> 30 (filters only, gains unchanged): PASSES, minimum 2.03 nominal (roll, D30 x0.9, throttle 0.42), 2.06 at -20 %, 2.09 at +20 % (T133_data/t135_gm_bw30.json). Was (run p3, INS_HNTCH not modelled): minimum 2.06 (roll, Gent variant, mount frequency x0.9, zeta 0.14), pitch 2.30, yaw 2.09. The fixed notch removes the pitch cliff where the hub-pitch mode meets the mount pitch-rotation resonance; roll FLTD 20 lifts the 35 Hz roll mode margin. Re-run with the TP-10b 7b measured mount frequencies. History: T-092 (D-239): FC hard-mounted 75 mm off the wing centre gave pitch GM 2.52-4.00 on the beam FE (T091_report.md). T-089 (D-237 proposed): FAILS on the rebuilt model (pitch 1.13-1.36, roll 2.68-2.81, yaw 2.44-2.48; limit 2.0, D-191 method unchanged). The pitch loop at P 0.12 / D 0.0012 / FLTD 60 has too little margin against the first symmetric wing-flap / cage mode (26.7-29.6 Hz at kd / nom / hi, pitch gain 0.23-0.25 of the rigid gain; the limiting closed-loop pole is at 27-33 Hz, T089_report.md s2) with the X2216 thrust (TFULL 14.17 N per motor) and the heavier 1.88 kg airframe; the 94-109 Hz mode is not the limit. Re-run with the built-cage tap-test frequencies (T-A-TAP) and, if the built mode is as modelled, re-tune the pitch rate gains or add a notch before flight (T089_report.md s2, illustrative sensitivities only); hard-mounted FC.",
+   "how": "Refined run with the pack aft and the predicted mass: 2.014 (pitch), 0.7 % above the limit (T293 S1-5). D-274 (T-133 phase 2): FC on the drawn T-arm carrier with four inclined silicone Shore 30A pads 2.865 x 2.865 x 6.35 mm (32.5 Hz EST), INS_HNTC2 fixed notch 120 Hz / BW 40 / 30 dB and Q_A_RAT_RLL_FLTD 20 (A.param); 72 FE bound cases x nine bench-band rows (mount zeta 0.035-0.14, frequency x0.9-x1.1) x both pack stops (T133_screen.md Phase 2, T133_data/p3.json). T-135 (audit N-M4 / N-M6): re-judged over the TP-10b 7b bench band rows (p3 band rows + six D30b rows) WITH the throttle-tracking INS_HNTCH modelled (fu_cage.hntch_bank, throttle points 0.42-1.00; below 0.42 (down to Q_M_SPIN_MIN 0.23), where the notch fades, is not run): BW 40 failed (roll 1.97 at modes -20 %, throttle 0.42), so INS_HNTCH_BW 40 -> 30 (filters only, gains unchanged): PASSES, minimum 2.03 nominal (roll, D30 x0.9, throttle 0.42), 2.06 at -20 %, 2.09 at +20 % (T133_data/t135_gm_bw30.json). Was (run p3, INS_HNTCH not modelled): minimum 2.06 (roll, Gent variant, mount frequency x0.9, zeta 0.14), pitch 2.30, yaw 2.09. The fixed notch removes the pitch cliff where the hub-pitch mode meets the mount pitch-rotation resonance; roll FLTD 20 lifts the 35 Hz roll mode margin. Re-run with the TP-10b 7b measured mount frequencies. History: T-092 (D-239): FC hard-mounted 75 mm off the wing centre gave pitch GM 2.52-4.00 on the beam FE (T091_report.md). T-089 (D-237 proposed): FAILS on the rebuilt model (pitch 1.13-1.36, roll 2.68-2.81, yaw 2.44-2.48; limit 2.0, D-191 method unchanged). The pitch loop at P 0.12 / D 0.0012 / FLTD 60 has too little margin against the first symmetric wing-flap / cage mode (26.7-29.6 Hz at kd / nom / hi, pitch gain 0.23-0.25 of the rigid gain; the limiting closed-loop pole is at 27-33 Hz, T089_report.md s2) with the X2216 thrust (TFULL 14.17 N per motor) and the heavier 1.88 kg airframe; the 94-109 Hz mode is not the limit. Re-run with the built-cage tap-test frequencies (T-A-TAP) and, if the built mode is as modelled, re-tune the pitch rate gains or add a notch before flight (T089_report.md s2, illustrative sensitivities only); hard-mounted FC.",
    "value": 2.13
   },
   {
@@ -1683,7 +1598,7 @@
     "WNG-006-R",
     "WNG-006-L"
    ],
-   "how": "NOT SHOWN BY ANALYSIS; superseded by the test claims CL-A-HORN-RIB-COUPON, CL-A-HORN-STALL-STEP, CL-A-ELEVON-TORSION-COUPON and CL-A-HORN-STALL-BENCH (test node T-A-HORN-RIB) once those tests have run and pass (route to A-P13, review r3 M-1). Gate: E1 horn-rib coupon, a 100 mm span of tape-skinned elevon with the printed horn bonded in its slot, both ends clamped 50 mm either side of the rib; pull the horn hole along the chord with 2.156 x 17.05 = 36.8 N for 30 s (pass: no crack, no slip, < 0.5 deg set; local result only: in flight the elevon continues ~160 mm outboard), then the 56.9 N stall step (pass: no crack, hole elongation <= 0.1 mm). Bench stall test on the aircraft (BUILD D5b): endpoints set to +-20 deg, then drive one servo into the stop for 5 s and inspect horn, rib, elevon and stop. Fallback if these fail: a spanwise CF torsion tube along the hinge line (trade table D-212 rev 3, row J).",
+   "how": "The allowable is EST: the test claims CL-A-HORN-RIB-COUPON, CL-A-HORN-STALL-STEP, CL-A-ELEVON-TORSION-COUPON and CL-A-HORN-STALL-BENCH decide (TEST-PLAN-O4B.md TP-16 to TP-18: 36.8 N / 30 s, 56.9 N / 5 s, 0.166 N m / 30 s then 0.521 N m / 5 s, stall of the built elevon against a fixture that holds the horn). Fallback if they fail: a spanwise CF torsion tube along the hinge line (trade table D-212 rev 3, row J).",
    "assumes": [
     "ASM-A-FOAM-ALLOW"
    ],
@@ -1733,7 +1648,7 @@
     "WNG-006-R",
     "WNG-006-L"
    ],
-   "how": "NOT SHOWN BY ANALYSIS; superseded by the test claims CL-A-HORN-RIB-COUPON, CL-A-HORN-STALL-STEP, CL-A-ELEVON-TORSION-COUPON and CL-A-HORN-STALL-BENCH (test node T-A-HORN-RIB) once those tests have run and pass (route to A-P13, review r3 M-1). Gate: E1 horn-rib coupon, a 100 mm span of tape-skinned elevon with the printed horn bonded in its slot, both ends clamped 50 mm either side of the rib; pull the horn hole along the chord with 2.156 x 17.05 = 36.8 N for 30 s (pass: no crack, no slip, < 0.5 deg set; local result only: in flight the elevon continues ~160 mm outboard), then the 56.9 N stall step (pass: no crack, hole elongation <= 0.1 mm). Bench stall test on the aircraft (BUILD D5b): endpoints set to +-20 deg, then drive one servo into the stop for 5 s and inspect horn, rib, elevon and stop. Fallback if these fail: a spanwise CF torsion tube along the hinge line (trade table D-212 rev 3, row J).",
+   "how": "The allowable is EST: the test claims CL-A-HORN-RIB-COUPON, CL-A-HORN-STALL-STEP, CL-A-ELEVON-TORSION-COUPON and CL-A-HORN-STALL-BENCH decide (TEST-PLAN-O4B.md TP-16 to TP-18: 36.8 N / 30 s, 56.9 N / 5 s, 0.166 N m / 30 s then 0.521 N m / 5 s, stall of the built elevon against a fixture that holds the horn). Fallback if they fail: a spanwise CF torsion tube along the hinge line (trade table D-212 rev 3, row J).",
    "assumes": [
     "ASM-A-FOAM-ALLOW"
    ],
@@ -1783,7 +1698,7 @@
     "WNG-006-R",
     "WNG-006-L"
    ],
-   "how": "NOT SHOWN BY ANALYSIS; superseded by the test claims CL-A-HORN-RIB-COUPON, CL-A-HORN-STALL-STEP, CL-A-ELEVON-TORSION-COUPON and CL-A-HORN-STALL-BENCH (test node T-A-HORN-RIB) once those tests have run and pass (route to A-P13, review r3 M-1). Gate: E1 horn-rib coupon, a 100 mm span of tape-skinned elevon with the printed horn bonded in its slot, both ends clamped 50 mm either side of the rib; pull the horn hole along the chord with 2.156 x 17.05 = 36.8 N for 30 s (pass: no crack, no slip, < 0.5 deg set; local result only: in flight the elevon continues ~160 mm outboard), then the 56.9 N stall step (pass: no crack, hole elongation <= 0.1 mm). Bench stall test on the aircraft (BUILD D5b): endpoints set to +-20 deg, then drive one servo into the stop for 5 s and inspect horn, rib, elevon and stop. Fallback if these fail: a spanwise CF torsion tube along the hinge line (trade table D-212 rev 3, row J).",
+   "how": "The allowable is EST: the test claims CL-A-HORN-RIB-COUPON, CL-A-HORN-STALL-STEP, CL-A-ELEVON-TORSION-COUPON and CL-A-HORN-STALL-BENCH decide (TEST-PLAN-O4B.md TP-16 to TP-18: 36.8 N / 30 s, 56.9 N / 5 s, 0.166 N m / 30 s then 0.521 N m / 5 s, stall of the built elevon against a fixture that holds the horn). Fallback if they fail: a spanwise CF torsion tube along the hinge line (trade table D-212 rev 3, row J).",
    "assumes": [
     "ASM-A-FOAM-ALLOW"
    ],
@@ -1833,7 +1748,7 @@
     "WNG-006-R",
     "WNG-006-L"
    ],
-   "how": "NOT SHOWN BY ANALYSIS; superseded by the test claims CL-A-HORN-RIB-COUPON, CL-A-HORN-STALL-STEP, CL-A-ELEVON-TORSION-COUPON and CL-A-HORN-STALL-BENCH (test node T-A-HORN-RIB) once those tests have run and pass (route to A-P13, review r3 M-1). Gate: E1 horn-rib coupon, a 100 mm span of tape-skinned elevon with the printed horn bonded in its slot, both ends clamped 50 mm either side of the rib; pull the horn hole along the chord with 2.156 x 17.05 = 36.8 N for 30 s (pass: no crack, no slip, < 0.5 deg set; local result only: in flight the elevon continues ~160 mm outboard), then the 56.9 N stall step (pass: no crack, hole elongation <= 0.1 mm). Bench stall test on the aircraft (BUILD D5b): endpoints set to +-20 deg, then drive one servo into the stop for 5 s and inspect horn, rib, elevon and stop. Fallback if these fail: a spanwise CF torsion tube along the hinge line (trade table D-212 rev 3, row J).",
+   "how": "The allowable is EST: the test claims CL-A-HORN-RIB-COUPON, CL-A-HORN-STALL-STEP, CL-A-ELEVON-TORSION-COUPON and CL-A-HORN-STALL-BENCH decide (TEST-PLAN-O4B.md TP-16 to TP-18: 36.8 N / 30 s, 56.9 N / 5 s, 0.166 N m / 30 s then 0.521 N m / 5 s, stall of the built elevon against a fixture that holds the horn). Fallback if they fail: a spanwise CF torsion tube along the hinge line (trade table D-212 rev 3, row J).",
    "assumes": [
     "ASM-A-PETG-ALLOW"
    ],
@@ -1883,7 +1798,7 @@
     "WNG-006-R",
     "WNG-006-L"
    ],
-   "how": "NOT SHOWN BY ANALYSIS; superseded by the test claims CL-A-HORN-RIB-COUPON, CL-A-HORN-STALL-STEP, CL-A-ELEVON-TORSION-COUPON and CL-A-HORN-STALL-BENCH (test node T-A-HORN-RIB) once those tests have run and pass (route to A-P13, review r3 M-1). Gate: E1 horn-rib coupon, a 100 mm span of tape-skinned elevon with the printed horn bonded in its slot, both ends clamped 50 mm either side of the rib; pull the horn hole along the chord with 2.156 x 17.05 = 36.8 N for 30 s (pass: no crack, no slip, < 0.5 deg set; local result only: in flight the elevon continues ~160 mm outboard), then the 56.9 N stall step (pass: no crack, hole elongation <= 0.1 mm). Bench stall test on the aircraft (BUILD D5b): endpoints set to +-20 deg, then drive one servo into the stop for 5 s and inspect horn, rib, elevon and stop. Fallback if these fail: a spanwise CF torsion tube along the hinge line (trade table D-212 rev 3, row J).",
+   "how": "The allowable is EST: the test claims CL-A-HORN-RIB-COUPON, CL-A-HORN-STALL-STEP, CL-A-ELEVON-TORSION-COUPON and CL-A-HORN-STALL-BENCH decide (TEST-PLAN-O4B.md TP-16 to TP-18: 36.8 N / 30 s, 56.9 N / 5 s, 0.166 N m / 30 s then 0.521 N m / 5 s, stall of the built elevon against a fixture that holds the horn). Fallback if they fail: a spanwise CF torsion tube along the hinge line (trade table D-212 rev 3, row J).",
    "assumes": [
     "ASM-A-PETG-ALLOW"
    ],
@@ -1933,7 +1848,7 @@
     "WNG-006-R",
     "WNG-006-L"
    ],
-   "how": "NOT SHOWN BY ANALYSIS; superseded by the test claims CL-A-HORN-RIB-COUPON, CL-A-HORN-STALL-STEP, CL-A-ELEVON-TORSION-COUPON and CL-A-HORN-STALL-BENCH (test node T-A-HORN-RIB) once those tests have run and pass (route to A-P13, review r3 M-1). Gate: E1 horn-rib coupon, a 100 mm span of tape-skinned elevon with the printed horn bonded in its slot, both ends clamped 50 mm either side of the rib; pull the horn hole along the chord with 2.156 x 17.05 = 36.8 N for 30 s (pass: no crack, no slip, < 0.5 deg set; local result only: in flight the elevon continues ~160 mm outboard), then the 56.9 N stall step (pass: no crack, hole elongation <= 0.1 mm). Bench stall test on the aircraft (BUILD D5b): endpoints set to +-20 deg, then drive one servo into the stop for 5 s and inspect horn, rib, elevon and stop. Fallback if these fail: a spanwise CF torsion tube along the hinge line (trade table D-212 rev 3, row J).",
+   "how": "The allowable is EST: the test claims CL-A-HORN-RIB-COUPON, CL-A-HORN-STALL-STEP, CL-A-ELEVON-TORSION-COUPON and CL-A-HORN-STALL-BENCH decide (TEST-PLAN-O4B.md TP-16 to TP-18: 36.8 N / 30 s, 56.9 N / 5 s, 0.166 N m / 30 s then 0.521 N m / 5 s, stall of the built elevon against a fixture that holds the horn). Fallback if they fail: a spanwise CF torsion tube along the hinge line (trade table D-212 rev 3, row J).",
    "assumes": [
     "ASM-A-PETG-ALLOW"
    ],
@@ -1983,7 +1898,7 @@
     "WNG-006-R",
     "WNG-006-L"
    ],
-   "how": "NOT SHOWN BY ANALYSIS; superseded by the test claims CL-A-HORN-RIB-COUPON, CL-A-HORN-STALL-STEP, CL-A-ELEVON-TORSION-COUPON and CL-A-HORN-STALL-BENCH (test node T-A-HORN-RIB) once those tests have run and pass (route to A-P13, review r3 M-1). Gate: E1 horn-rib coupon, a 100 mm span of tape-skinned elevon with the printed horn bonded in its slot, both ends clamped 50 mm either side of the rib; pull the horn hole along the chord with 2.156 x 17.05 = 36.8 N for 30 s (pass: no crack, no slip, < 0.5 deg set; local result only: in flight the elevon continues ~160 mm outboard), then the 56.9 N stall step (pass: no crack, hole elongation <= 0.1 mm). Bench stall test on the aircraft (BUILD D5b): endpoints set to +-20 deg, then drive one servo into the stop for 5 s and inspect horn, rib, elevon and stop. Fallback if these fail: a spanwise CF torsion tube along the hinge line (trade table D-212 rev 3, row J).",
+   "how": "The allowable is EST: the test claims CL-A-HORN-RIB-COUPON, CL-A-HORN-STALL-STEP, CL-A-ELEVON-TORSION-COUPON and CL-A-HORN-STALL-BENCH decide (TEST-PLAN-O4B.md TP-16 to TP-18: 36.8 N / 30 s, 56.9 N / 5 s, 0.166 N m / 30 s then 0.521 N m / 5 s, stall of the built elevon against a fixture that holds the horn). Fallback if they fail: a spanwise CF torsion tube along the hinge line (trade table D-212 rev 3, row J).",
    "assumes": [
     "ASM-A-PETG-ALLOW"
    ],
@@ -2397,7 +2312,7 @@
     "WNG-006-R",
     "WNG-006-L"
    ],
-   "how": "E1 coupon: 100 mm tape-skinned elevon span, horn bonded in the slot, clamps 50 mm each side of the rib; 36.8 N along the chord for 30 s. Value = held load / 36.8 N, pass >= 1.0 with no crack, no slip, set < 0.5 deg. Local result only (clamps 50 mm from the rib, ~160 mm of elevon in flight). Supersedes CL-A-HORN-RIB-FOAM-HOLD once run and passed.",
+   "how": "TP-16: 100 mm of the real 2-ply glass elevon with rib, horn and clevis pin, clamps 50 mm each side of the rib; 36.8 N along the chord for 30 s. Value = held load / 36.8 N, pass >= 1.0 with no crack, no slip, set < 0.5 deg. Local result only (about 160 mm of elevon in flight).",
    "value": "-"
   },
   {
@@ -2420,13 +2335,13 @@
     "WNG-006-R",
     "WNG-006-L"
    ],
-   "how": "After the 36.8 N step, 56.9 N (the servo stall force, 0.440 N m at 8 V / (8.5 mm x 0.910)) along the chord for 5 s. Value = hole elongation measured with a 1.2 mm pin gauge, pass <= 0.1 mm with no crack and set < 0.5 deg. Record what yields first. Supersedes CL-A-HORN-RIB-FOAM-STALL and CL-A-HORN-BEARING-STALL once run and passed; the 1.4375 scatter factor is not in the coupon (one coupon): run 3 coupons, lowest governs.",
+   "how": "TP-16, after the 36.8 N step: 56.9 N (servo stall, 0.440 N m at 8 V / (8.5 mm x 0.910)) along the chord for 5 s. Value = hole growth, pass <= 0.1 mm (a 1.17 mm pin must not enter) with no crack and set < 0.5 deg. 3 coupons, lowest governs.",
    "value": "-"
   },
   {
    "id": "CL-A-ELEVON-TORSION-COUPON",
    "type": "claim",
-   "title": "Elevon-section torsion coupon: torque held over the required 0.161 N m (2.156 x the 74.65 N mm outboard hinge moment at VD)",
+   "title": "Elevon-section torsion coupon: torque held over the TP-17 step 1 load 0.166 N m (the requirement is 2.156 x 74.65 N mm = 0.161 N m)",
    "unit": "-",
    "limit": {
     "op": ">=",
@@ -2439,13 +2354,13 @@
     "WNG-006-R",
     "WNG-006-L"
    ],
-   "how": "A tape-skinned elevon section about 160 mm long, root clamped, torque applied through the horn hole path (horn force x 9.155 mm) to 0.161 N m held 30 s. Value = held torque / 0.161 N m, pass >= 1.0 with no tape debond or crack and twist set < 0.5 deg at the trailing edge. Supersedes CL-A-ELEVON-TORSION-FOAM (foam only, tape skin not credited) once run and passed. If it fails: the spanwise CF tube (trade row J).",
+   "how": "TP-17: about 160 mm of the real 2-ply glass elevon, root clamped, torque through the horn hole (force x 9.155 mm): 0.166 N m for 30 s, then 0.521 N m for 5 s, one specimen 0.75 N m. Value = held torque / 0.166 N m, pass >= 1.0 with no crack or debond and twist set < 0.5 deg.",
    "value": "-"
   },
   {
    "id": "CL-A-HORN-STALL-BENCH",
    "type": "claim",
-   "title": "Bench stall test on the built aircraft: 56.9 N for 5 s into the 21 deg stop, hole elongation",
+   "title": "Stall test of each built elevon: 56.9 N for 5 s against a fixture that holds the horn, hole growth",
    "unit": "mm",
    "limit": {
     "op": "<=",
@@ -2464,7 +2379,7 @@
     "MEC-001-R",
     "MEC-001-L"
    ],
-   "how": "BUILD D5b: endpoints temporarily set past the stop, servo at 8 V driven into the +21 deg stop (smallest arm lever, 56.9 N) for 5 s, each elevon. Value = hole elongation (1.2 mm pin gauge), pass <= 0.1 mm with no crack in horn, rib, slot tape or stop, and trailing-edge set < 0.5 deg. Then the endpoints go back to +-20 deg.",
+   "how": "TP-18: servo at 8 V stalled against a fixture that holds the horn, never against the balance tab, which cannot carry the stop load (audit E2-2). Value = hole growth, pass <= 0.1 mm (1.17 mm pin) with no crack in horn, rib, slot tape or keeper and trailing-edge set < 0.5 deg.",
    "value": "-"
   },
   {
@@ -2508,7 +2423,7 @@
     "MEC-008-R",
     "MEC-008-L"
    ],
-   "how": "BASIS = FLUTTER (review r3 m-7): the 1 deg limit is the SERVO.md s4 flutter guide, the only sourced number; a control-precision limit has none. BUILD D5b / E1: measure the BUILT trailing-edge free play with the servo powered at neutral (dial gauge, +-0.05 mm); the budget excludes servo gear backlash and the clevis cheek holes (both '-'). The hinge damper (FIXES2 s1) removes the linear flutter dependence on K, but a free-play limit cycle is nonlinear and not covered, so a measured value above 1 deg stays a FAIL; the +-20 deg endpoints (1 deg short of the 21 deg stop) prevent a servo-driven stall only.",
+   "how": "BASIS = FLUTTER (review r3 m-7): the 1 deg limit is the SERVO.md s4 flutter guide, the only sourced number; a control-precision limit has none. BUILD D5b / TP-15: measure the BUILT trailing-edge free play with the servo powered at neutral (dial gauge, +-0.05 mm); the budget excludes servo gear backlash and the clevis cheek holes (both '-'). The hinge damper (FIXES2 s1) removes the linear flutter dependence on K, but a free-play limit cycle is nonlinear and not covered, so a measured value above 1 deg stays a FAIL; the +-20 deg endpoints (1 deg short of the 21 deg stop) prevent a servo-driven stall only.",
    "value": 0.863
   },
   {
@@ -2530,8 +2445,8 @@
     "CGE-004",
     "CGE-002-A"
    ],
-   "how": "D-274 (T-133 phase 2): FC on the drawn T-arm carrier with four inclined silicone Shore 30A pads 2.865 x 2.865 x 6.35 mm (32.5 Hz EST), INS_HNTC2 fixed notch 120 Hz / BW 40 / 30 dB and Q_A_RAT_RLL_FLTD 20 (A.param); 72 FE bound cases x nine bench-band rows (mount zeta 0.035-0.14, frequency x0.9-x1.1) x both pack stops (T133_screen.md Phase 2, T133_data/p3.json). PASSES with every flexible mode shifted -20 % / +20 % (run p3, firmware notch Q, both pad-modulus variants): minimum 2.13 (yaw +20 %; -20 % minimum 2.16). History: T-092 (D-239) FC hard-mounted off-centre (T091_report.md). T-089 (D-237 proposed): FAILS on the rebuilt model with the modes shifted -20 % and +20 % (min 1.05, pitch +20 %); the 9-17 Hz / 21-43 Hz window of iter3_run.md belonged to the iteration-2 cage and is superseded. Tap test of the built cage (T-A-TAP) gives the real frequencies; re-tune the rate loop if the built mode is in the modelled range (T089_report.md s2).",
-   "note": "History: D-191 (CLAIMS-FIX s4, iteration-2 cage / MN2212, superseded by T-089 above): with the QP-3 gains (pitch P 0.15 / D 0.002 / FLTD 40) the minimum was 1.64 (1.56 at cant 17); pitch P 0.12 / D 0.0012 / FLTD 60 and yaw P 0.37 give 2.03 (roll, kd corner, modes -20 %; pitch 2.33).",
+   "how": "Refined run with the pack aft and the predicted mass: 2.014 (pitch), 0.7 % above the limit (T293 S1-5). D-274 (T-133 phase 2): FC on the drawn T-arm carrier with four inclined silicone Shore 30A pads 2.865 x 2.865 x 6.35 mm (32.5 Hz EST), INS_HNTC2 fixed notch 120 Hz / BW 40 / 30 dB and Q_A_RAT_RLL_FLTD 20 (A.param); 72 FE bound cases x nine bench-band rows (mount zeta 0.035-0.14, frequency x0.9-x1.1) x both pack stops (T133_screen.md Phase 2, T133_data/p3.json). PASSES with every flexible mode shifted -20 % / +20 % (run p3, firmware notch Q, both pad-modulus variants): minimum 2.13 (yaw +20 %; -20 % minimum 2.16). History: T-092 (D-239) FC hard-mounted off-centre (T091_report.md). T-089 (D-237 proposed): FAILS on the rebuilt model with the modes shifted -20 % and +20 % (min 1.05, pitch +20 %); the 9-17 Hz / 21-43 Hz window of iter3_run.md belonged to the iteration-2 cage and is superseded. Tap test of the built cage (T-A-TAP) gives the real frequencies; re-tune the rate loop if the built mode is in the modelled range (T089_report.md s2).",
+   "note": "Values from the D-282 run (roll rate gains x 0.95) at 1.9625 kg; the same on the 300-point grid at 1.9788 kg (D286_sims/gm_d286.json).",
    "value": 2.13
   },
   {
@@ -2590,7 +2505,7 @@
     "MEC-004-R",
     "MEC-004-L"
    ],
-   "how": "M12: measure the rail under two-servo load (8 V jumper set (AM-071); at 6.0 V the factor is 1.30 and fails); E1 measures the hinge and damper torque.",
+   "how": "TP-2: Vx jumper at 8 V, >= 7.8 V under two-servo load; at 6.0 V the factor fails.",
    "value": 1.60853988447759
   },
   {
@@ -2615,11 +2530,11 @@
     "MEC-004-R",
     "MEC-004-L"
    ],
-   "how": "E1 step 6: ring-down at 0 C; confirm the slew + VD hinge-moment bounding case on the bench.",
+   "how": "TP-22: damper torque at the servo slew rate at about 0 C <= 0.0536 N m.",
    "assumes": [
     "ASM-A-DAMPER-T"
    ],
-   "note": "Equal arms (the SERVO.md convention) give 1.47, 2 % short; FIXES2 s2 reported 1.58 with a 12 mm arm and 12.9 mm horn; D-212 rev 2 (arm hole 8.5 mm, horn hole 9.155 mm over the hinge) gives 1.58 again, and the solved linkage gearing at +-20 deg (0.906 to 0.929) now matches the 8.5 / 9.155 ratio the claim assumes. Bounding case: VD hinge moment, full slew and 0 C together.",
+   "note": "Bounding case: VD hinge moment, full slew and 0 C together, real arm ratio 9.155 / 8.5.",
    "value": 1.5439741523655879
   },
   {

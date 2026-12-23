@@ -1,7 +1,7 @@
 """Concept A proof chain, part 3: cost (G7, budget), schedule, transport, 3-D gates.
 
-Cost re-computes the BOM roll-up (bom_a.py arithmetic) from the 42 BOM-A.csv rows held in params-A.json; the schedule re-runs
-schedule_a.py's model. The 3-D gate counts are read from the stored collision and assembly outputs (cad/out/*.json): the Blender
+Cost re-computes the BOM roll-up (bom_a.py arithmetic) from the BOM-A.csv rows held in params-A.json; the schedule re-runs
+schedule_a.py's gate model from the start date in params-A.json (the plan without the coupon tests). The 3-D gate counts are read from the stored collision and assembly outputs (cad/out/*.json): the Blender
 collision run and the sweep are not re-run here. Run via run_all.py.
 """
 import sys
@@ -38,7 +38,7 @@ def bom_cost(rows, tax, faa, ship, bump, tubes, rship, budget):
 
 
 kit.claim("CL-A-COST-TOTAL", "BOM total incl. tax, shipping, FAA and crash reserve (by its definition, AM-018)", calc="CALC-A-COST", output="total_usd", unit="USD", limit=("<=", "P:req.budget_usd"),
-          verifies=["A-U1"], how="python -I qp/A/bom_a.py (reads BOM-A.csv): $1,999.12, margin +$0.88 (2026-11-22). AM-013: the only budget gate is the total incl. crash reserve <= $2,000.")
+          verifies=["A-U1"], how="python -I qp/A/bom_a.py (reads BOM-A.csv) gives the same total and margin. AM-013: the only budget gate is the total incl. crash reserve <= $2,000.")
 kit.claim("CL-A-COST-MARGIN30", "Margin to $2,000 if the unverified lines run 30 % over (information only, AM-013)", calc="CALC-A-COST", output="margin_30_usd", unit="USD",
           verifies=["A-U1"], how="python -I qp/A/bom_a.py; the board G7 rule (margin >= $100 at +30 %) is information only since AM-013.")
 kit.claim("CL-A-COST-BUDGET", "BOM total with the unverified lines +30 % (information only, AM-013)", calc="CALC-A-COST", output="total_30_usd", unit="USD",
@@ -88,13 +88,13 @@ def schedule(gates, start, deadline, repair, redo, recess, booked, p, p_sens, re
 
 
 kit.claim("CL-A-SCHED-SLACK", "Slack between the end of F06 and 2027-04-30 (baseline)", calc="CALC-A-SCHED", output="slack_days", unit="d", limit=(">=", 0),
-          verifies=["A-U2"], how="python -I qp/A/schedule_a.py; baseline 4 booked mornings a week, p 0.72, one crash loop; AM-037 plan (T-123c, 2026-12-04): F01 starts Tue 16 Feb 2027, F06 ends 28 Apr, slack +2 d (SCHEDULE-A.md AM-037 table; was 8 Feb start, 19 Apr, 11 d). Flyable fraction is EST (RFS wind unmeasured); Jacobs reopening 19 Jan is ASSUMED.")
+          verifies=["A-U2"], how="Input is the plan WITHOUT the coupon tests. With 48 h EST of coupon tests (schedule_a.py, T-304) F01 moves to 2 Mar 2027 and the slack is -11 d. Decision open (audit E4-6). Basis: F01 starts Tue 16 Feb 2027, 4 booked mornings a week, p 0.72 EST, one crash loop, F06 ends 28 Apr; Jacobs reopening 19 Jan is ASSUMED.")
 kit.claim("CL-A-SCHED-F01", "Latest-safe F01 start minus the planned start (16 Feb, AM-037)", calc="CALC-A-SCHED", output="f01_slack_days", unit="d", limit=(">=", 0),
-          verifies=["A-D8"], how="schedule_a.py latest_start(): 18 Feb on the baseline (planned start 16 Feb, AM-037, T-123c 2026-12-04); re-plan when the main order is not placed by 28 Dec.")
+          verifies=["A-D8"], how="Input is the plan WITHOUT the coupon tests. With 48 h EST of coupon tests (schedule_a.py, T-304) F01 moves to 2 Mar 2027 and the slack is -11 d. Decision open (audit E4-6). Latest safe start 18 Feb against the planned 16 Feb.")
 kit.claim("CL-A-SCHED-F01-DATE", "Days from the planned F01 start (16 Feb) to the 2027-02-18 trigger", calc="CALC-A-SCHED", output="f01_to_req_days", unit="d", limit=(">=", 0),
-          verifies=["A-D8"], how="First tethered hover 16-21 Feb (AM-037 plan; was 8-13 Feb); trigger 2027-02-18 (BOARD QP-3 R4).")
+          verifies=["A-D8"], how="Input is the plan WITHOUT the coupon tests. With 48 h EST of coupon tests (schedule_a.py, T-304) F01 moves to 2 Mar 2027 and the slack is -11 d. Decision open (audit E4-6). First tethered hover 16-21 Feb against the 2027-02-18 trigger (BOARD QP-3 R4).")
 kit.claim("CL-A-SCHED-SENS", "Slack at p 0.60 (sensitivity, not the baseline)", calc="CALC-A-SCHED", output="slack_sens_days", unit="d",
-          how="schedule_a.py with p 0.60.", note="Sensitivity, no limit stated: SCHEDULE-A.md lists p 0.60 as a sensitivity; it ends 13 days after the deadline from the AM-037 start (16 Feb) with 4 booked mornings and one crash loop (T-123c, 2026-12-04; was 5 days from the superseded 8 Feb start).")
+          how="Input is the plan WITHOUT the coupon tests. With 48 h EST of coupon tests (schedule_a.py, T-304) F01 moves to 2 Mar 2027 and the slack is -11 d. Decision open (audit E4-6).", note="Sensitivity, no limit stated: at p 0.60 the plan ends 13 days after the deadline from the 16 Feb start, with 4 booked mornings and one crash loop.")
 
 
 # ================================================================ transport

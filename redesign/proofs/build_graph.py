@@ -413,6 +413,8 @@ class Build:
             if n["type"] == "claim":
                 if n.get("how"):
                     out.append(f"{pad}  - how to verify: {n['how']}")
+                if n.get("note") and not any(n["note"] in r for r in n.get("reasons", [])):
+                    out.append(f"{pad}  - note: {n['note']}")
                 if n.get("parts"):
                     out.append(f"{pad}  - parts: {', '.join(n['parts'])}")
             if n["type"] == "calculation":

@@ -11,8 +11,8 @@
    "material": "Al / Cu / NdFeB",
    "cg_xyz_m": [
     -0.1141,
-    0.2229,
-    0.1635
+    0.2331,
+    0.1485
    ],
    "make_or_buy": "buy",
    "electrical": "sink",
@@ -27,8 +27,8 @@
    "material": "nylon-glass composite",
    "cg_xyz_m": [
     -0.1401,
-    0.2184,
-    0.17
+    0.2376,
+    0.142
    ],
    "make_or_buy": "buy",
    "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)"
@@ -104,8 +104,8 @@
    "material": "Al / Cu / NdFeB",
    "cg_xyz_m": [
     -0.1141,
-    -0.2229,
-    -0.1635
+    -0.2331,
+    -0.1485
    ],
    "make_or_buy": "buy",
    "electrical": "sink",
@@ -120,8 +120,8 @@
    "material": "nylon-glass composite",
    "cg_xyz_m": [
     -0.1401,
-    -0.2184,
-    -0.17
+    -0.2376,
+    -0.142
    ],
    "make_or_buy": "buy",
    "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)"
@@ -151,8 +151,8 @@
    "material": "6061 aluminium (EST)",
    "cg_xyz_m": [
     -0.1361,
-    0.2191,
-    0.169
+    0.2369,
+    0.143
    ],
    "make_or_buy": "buy",
    "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)"
@@ -166,8 +166,8 @@
    "material": "steel + nylon",
    "cg_xyz_m": [
     -0.1458,
-    0.2174,
-    0.1715
+    0.2386,
+    0.1405
    ],
    "make_or_buy": "buy",
    "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)"
@@ -181,8 +181,8 @@
    "material": "aluminium (material not stated, EST) + steel screws",
    "cg_xyz_m": [
     -0.0957,
-    0.2261,
-    0.1588
+    0.2299,
+    0.1532
    ],
    "make_or_buy": "buy",
    "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)"
@@ -286,8 +286,8 @@
    "material": "6061 aluminium (EST)",
    "cg_xyz_m": [
     -0.1361,
-    -0.2191,
-    -0.169
+    -0.2369,
+    -0.143
    ],
    "make_or_buy": "buy",
    "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)"
@@ -301,8 +301,8 @@
    "material": "steel + nylon",
    "cg_xyz_m": [
     -0.1458,
-    -0.2174,
-    -0.1715
+    -0.2386,
+    -0.1405
    ],
    "make_or_buy": "buy",
    "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)"
@@ -316,8 +316,8 @@
    "material": "aluminium (material not stated, EST) + steel screws",
    "cg_xyz_m": [
     -0.0957,
-    -0.2261,
-    -0.1588
+    -0.2299,
+    -0.1532
    ],
    "make_or_buy": "buy",
    "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)"

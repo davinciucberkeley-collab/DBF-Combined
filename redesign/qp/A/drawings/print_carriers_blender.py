@@ -1,40 +1,48 @@
 """print_carriers_blender.py - AVN-010 print set: the 14 R2 bosses / pads joined by thin breakaway carriers, one carrier per pattern.
 
-    blender -b --factory-startup -P redesign/qp/A/drawings/print_carriers_blender.py -- <in AVN-010.stl> <out AVN-010-carriers.stl>
+    blender -b --factory-startup -P redesign/qp/A/drawings/print_carriers_blender.py -- <in AVN-010.stl> <out AVN-010-carriers.stl> <pads.json>
 
 Why (2026-12-02, D-268): AVN-010 is 14 separate pads bonded to the skin. As one STL it was 14 loose pieces whose bases sit at
 different heights (they follow the curved skin), so it could not lie flat on a bed, and the build step asked the team to bond 14
-loose pads "at their CAD places" with nothing to locate them. All 14 tops lie on the pad plane (z 13.88 mm), so the set is printed
-UPSIDE DOWN on that plane and each pattern is tied by 2 x 0.8 mm rails at the pad plane, joined to the pad SIDES (0.5 mm into the
-side, clear of the 2.2 mm holes and 4.2 mm nut pockets). The team bonds one carrier at a time (its screw pattern held exactly),
-then snips the rails flush after the glue cures. The carriers are a print aid only: nothing changes in the aircraft CAD.
-Clash screen (aircraft frame, every CAD part mesh against the rails): only parts fitted AFTER step E2 (ESC, FC foam pads, M2
-screws, receiver) touch them, so the carriers are off the aircraft before those go in.
-Groups (pad centres, mm, aircraft frame, from the CAD features of AVN-010): FC 25 x 25, ESC 20 x 20, GPS 16 x 16, RX 15 apart.
+loose pads "at their CAD places" with nothing to locate them. All tops lie on the pad plane, so the set is printed UPSIDE DOWN on
+that plane and each pattern is tied by 2 x 0.8 mm rails at the pad plane, joined to the pad SIDES (0.5 mm into the side). The team
+bonds one carrier at a time (its pattern held exactly), then snips the rails flush after the glue cures. The carriers are a print
+aid only: nothing changes in the aircraft CAD.
+
+The pad places are NOT typed here: pads.json is the list of AVN-010 bodies from the CAD ([name, lo, hi] in the part frame, mm),
+written by compose_drawings.py. A pattern = the first word of the body name (FC, ESC, GPS, RX). Within a pattern, pads in one row
+or column are tied to the next one. compose_drawings.py stops the build if the piece count is not the expected one.
 """
+import json
 import sys
 
 import bpy
 import bmesh
 
 argv = sys.argv[sys.argv.index('--') + 1:]
-SRC, DST = argv[0], argv[1]
-Z1, T, W, EMBED = 13.88, 0.8, 2.0, 0.5            # pad plane, rail thickness, rail width, rail embed into the pad side (mm)
-HALF = {'FC': 3.0, 'ESC': 3.0, 'GPS': 3.0, 'RX': (2.5, 5.5)}   # pad half sizes (x, y) in mm
-GROUPS = {'FC': ([34.5, 59.5], [-87.5, -62.5]), 'ESC': ([74.5, 94.5], [-10.0, 10.0]), 'GPS': ([34.5, 50.5], [32.0, 48.0])}
+SRC, DST, PADS = argv[0], argv[1], argv[2]
+T, W, EMBED = 0.8, 2.0, 0.5                       # rail thickness, rail width, rail embed into the pad side (mm)
+with open(PADS, encoding='utf-8') as fh:
+    BODIES = json.load(fh)
+Z1 = max(hi[2] for _n, _lo, hi in BODIES)         # the pad plane
 
 
 def rails():
+    groups = {}
+    for name, lo, hi in BODIES:
+        assert abs(hi[2] - Z1) < 0.01, 'pad not on the pad plane: %s' % name
+        groups.setdefault(name.split()[0], []).append((lo, hi))
     out = []
-    for g, (xs, ys) in GROUPS.items():
-        h = HALF[g]
-        (x0, x1), (y0, y1) = xs, ys
-        for y in (y0, y1):                                         # rails along x between the two pads of a row
-            out.append((x0 + h - EMBED, y - W / 2, x1 - h + EMBED, y + W / 2))
-        for x in (x0, x1):                                         # rails along y between the two pads of a column
-            out.append((x - W / 2, y0 + h - EMBED, x + W / 2, y1 - h + EMBED))
-    hx, _hy = HALF['RX']
-    out.append((90.5 + hx - EMBED, -46.0 - W / 2, 105.5 - hx + EMBED, -46.0 + W / 2))   # RX: one rail between the two strips
+    for pads in groups.values():
+        for i, j in ((0, 1), (1, 0)):             # rails along x (pads in one row), then along y (pads in one column)
+            rows = {}
+            for lo, hi in pads:
+                rows.setdefault(round((lo[j] + hi[j]) / 2, 1), []).append((lo, hi))
+            for c, row in rows.items():
+                row.sort(key=lambda p: p[0][i])
+                for (_l0, h0), (l1, _h1) in zip(row, row[1:]):
+                    r = (h0[i] - EMBED, c - W / 2, l1[i] + EMBED, c + W / 2)
+                    out.append(r if i == 0 else (r[1], r[0], r[3], r[2]))
     return out
 
 

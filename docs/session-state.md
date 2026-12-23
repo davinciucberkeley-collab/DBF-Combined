@@ -12,6 +12,24 @@ the ledger and the spec are.
 7. This file. 8. Active task + unfinished deps. 9. Compare plan vs requirements (`python -I tools/ledger_audit.py`).
 10. Note any lost/changed instruction under "Reconciliation" below. 11. Resume "Next action".
 
+## CHECKPOINT — 2026-12-22 night (AM-452, T-296: audit fixes that need no decision; supersedes the checkpoints below)
+- Design state **D-289** (`redesign/params/CHANGE-LOG.md`). Every finding with its state: `docs/audits/2026-12-22-audit-fixes.md`. Five fresh reviews: `docs/audits/2026-12-22-audit-fixes-review-1.md` to `-5.md`. Ledger rows T-296 to T-310.
+- Results: run_all 113 claims, 0 failing; the three 3-D gates pass on the final CAD files (137 parts, 0 overlaps over 0.05 mm, 77 build steps, 0 blocked); 54 of 54 drawings, 37 of 37 print files; build guide, STEP files, wire table and mass rebuilt (predicted 1.9782 kg, flying CG 27.51 mm). T-296, T-308 and T-310 are READY FOR REVIEW.
+- Stale on purpose in `python -I tools/refresh.py --check`: `sims`, `design_checks` and `film` (run by hand only; not run, not accepted), and `replays` and `explorer`, which follow them. The simulation round is decision D9 (`docs/audits/2026-12-22-WP5-simulation-plan.md`, written, not run).
+- Waiting on Dillon: D1 to D15 of `docs/audits/2026-12-22-preorder-audit.md` section 2, and D16 (schedule -11 days with 48 h EST of coupon tests). D11 (battery sockets on the packs) was applied as recommended and needs his yes. The aircraft is still not ready to order.
+- Committed locally on `redesign/v1` 2026-12-23 (AM-453); not pushed, nothing bought. Left untracked: `redesign/qp/A/mechanism/out/T286_data/` and `T293_sims/` (laptop user path in 47 files; strip it before any commit), the private reel drafts and the 2 December meeting notes.
+- **Next action on resume:** act on Dillon's decisions; then the simulation round if he approves D9.
+
+## CHECKPOINT — 2026-12-22 evening (AM-450, AM-451: pre-order audit done; superseded by the checkpoint above)
+- Amendments run to AM-451. Ledger: 126 requirements, 294 tasks (222 verified), audit 0 errors. Design state D-288 unchanged: **nothing was fixed**, no design, CAD, BOM, parameter or hangar file changed.
+- Done: audit T-286 with lanes T-287 to T-294 and the Opus 5.6 extra-high double-check T-295 (164 findings checked, 0 wrong, 57 corrected, 22 added). Consolidated report with the fix list: `docs/audits/2026-12-22-preorder-audit.md` (decisions D1 to D15, work packages WP-1 to WP-10, hangar steps H-0 to H-6).
+- Verdict: not ready to order. Before money: cruise drag (E1-1), hover watts unmeasured (E1-2), budget ($1,991.90 today, missing items not counted), flight pack sold out, pad foam, trunk not measured. Before build or power-up: motor cant (flip UR and LL), `A.param` (orientation 6, receiver pads, servo endpoints, ESC type), print file CGE-003-LL.stl, hub / spar / lead text, battery sheet 4.35 V, entry window against the 110 m fence.
+- Not committed, not pushed: the AM-451 amendment and seal, ledger rows, this file, all `docs/audits/2026-12-22-*` audit files, `redesign/qp/A/mechanism/out/T286_data/`, `T293_report.md`, `T293_sims/`. Before a commit: strip the laptop user path from 47 raw output files there, or leave those folders out.
+- Left on disk: hangar checkout `../dbf-hangar-audit` (clean, main 378d740; `git worktree remove` when no longer needed) and scratch hangar copies in the session scratch folder. `../dbf-hangar-reimport` still holds the uncommitted D-286 re-import; the audit says to discard it and re-import after the fixes.
+- Waiting on Dillon: decisions D1 to D15 of the report (cruise answer, bench test first, budget removals, pack source, trunk measurement, transition height and leg, a simulation round for the implementing agent, hangar target); who implements (he said a separate Opus agent); the hand reads (Amazon, Zoro, RaceDayQuads lines in the report section 6).
+- AM-452 (2026-12-22): Dillon said to start a separate Opus session on the fixes that need no decision from him; ledger row T-296; that session shares this checkout and owns the source edits.
+- **Next action on resume:** nothing is running; act only on a new instruction. Do not implement the fixes in this session unless Dillon says so (AM-450).
+
 ## CHECKPOINT — 2026-12-22 (AM-435 to AM-442: hangar rows settled, cleanup batch 4; supersedes the checkpoints below)
 - Amendments run to AM-443. Ledger: 126 requirements, 283 tasks (214 verified), audit 0 errors. Design state D-288 unchanged.
 - Done: hangar rows answered by Dillon (T-243, T-244, T-251, T-253, T-254, T-255 verified; T-233, T-258 explicitly deferred; T-261 cause of the red checks read, row still open); cleanup batch 4 (`docs/repository-audit.md`).

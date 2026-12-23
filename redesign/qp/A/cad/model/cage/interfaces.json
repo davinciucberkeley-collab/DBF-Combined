@@ -4,7 +4,7 @@
  "parts": [
   {
    "id": "CGE-001",
-   "name": "Hub (machined 6061-T6, D-220 / D-221 / D-222: two OCTAGONAL sleeves 16 mm across flats, 1.0 mm wall at the flats, over s +-32 mm of both arm tubes, 38.5 x 20 x 20 mm centre block on the bridge axis to the tray face, 3 mm edge radii, internal radii 1.0 / 0.9 mm at the junctions (OCC mesh, hub_body.py), 0.5 mm sleeve-mouth and lead-exit chamfers, 2 strut sockets, tray flange; hub pockets T-077 p4: block aft of x +15.5 and the 30 mm bond collar (D-220) turned to a cylinder R 9.25 mm about the bridge axis (wall 1.25 mm round the 16 mm bore); mass = drawn volume x 2.70 g/cm3)",
+   "name": "Hub (machined 6061-T6, D-220 / D-221 / D-222: two OCTAGONAL sleeves 14 mm across flats, 1.0 mm wall at the flats, over s +-32 mm of both arm tubes, tube bores drawn 10 mm (12 mm over the doublers, s 11..32 mm), 37.5 x 20 x 20 mm centre block on the bridge axis to the tray face, 3 mm edge radii, internal radii 1.0 / 0.9 mm at the junctions, 0.5 mm sleeve-mouth and lead-exit chamfers, 2 strut sockets, tray flange; hub pockets T-077 p4: block aft of x +15.5 and the 30 mm bond collar (D-220) turned to a cylinder R 9.25 mm about the bridge axis (wall 1.25 mm round the 16 mm bore); final ream and flats: D-289)",
    "subsystem": "cage",
    "status": "MODELLED",
    "mass_g": 43.3,
@@ -56,8 +56,8 @@
    "material": "PETG (printed)",
    "cg_xyz_m": [
     -0.0901,
-    0.2257,
-    0.1565
+    0.2276,
+    0.1537
    ],
    "make_or_buy": "make",
    "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)"
@@ -191,8 +191,8 @@
    "material": "PETG (printed)",
    "cg_xyz_m": [
     -0.0901,
-    -0.2257,
-    -0.1565
+    -0.2276,
+    -0.1537
    ],
    "make_or_buy": "make",
    "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)"
@@ -322,7 +322,7 @@
    "name": "Centre node (T-077 p8, D-226 s3; replaces the printed bridge saddle and the audit T-fitting + 6061 tube + flanges with ONE machined 6061-T6 part, Tormach): octagonal sleeve apothem 7.3 mm (wall 1.15 at the flats) over |y| <= 59.8 mm on the spar, bore 12.3 mm (0.15 mm slip fit, not bonded), end flanges 1.0 mm thick (x 20..120, |z| <= 8, inside the skin) bonded on the centre bulkheads, bridge socket boss OD 20.1, socket 16 mm from x 27.5 to 51.5 (bridge bonded); mass = drawn volume (voxel 0.2 mm) x 2.70 g/cm3",
    "subsystem": "cage",
    "status": "MODELLED",
-   "mass_g": 36.3,
+   "mass_g": 36.8,
    "material": "Al 6061-T6 (machined)",
    "cg_xyz_m": [
     0.0561,

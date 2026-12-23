@@ -21,13 +21,13 @@ NAME = {
     "E-HRN-04": ("Phase leads, motor LR to ESC", "same as E-HRN-02"),
     "E-HRN-05": ("Phase leads, motor LL to ESC", "same as E-HRN-02"),
     "E-HRN-06": ("ESC signal ribbon, ESC to FC", "-"),
-    "E-HRN-07": ("Servo lead R, FC pad S5 to servo", "last run from the groove to the servo boot: the servo pocket stays open for the +-20 deg arm sweep (D-199.2 #8)"),
-    "E-HRN-08": ("Servo lead L, FC pad S6 to servo", "same as E-HRN-07"),
+    "E-HRN-07": ("Servo lead R, FC pad M6 (SERVO6) to servo", "last run from the groove to the servo boot: the servo pocket stays open for the +-20 deg arm sweep (D-199.2 #8)"),
+    "E-HRN-08": ("Servo lead L, FC pad M5 (SERVO5) to servo", "same as E-HRN-07"),
     "E-HRN-09": ("RX CRSF / UART lead", "-  (enclosed under the bay cover and its aft annex roof (D-272, RX hood deleted); D-199.2 #5 counted the notch exit, the D-240 routing has no exposed run)"),
     "E-HRN-10": ("GPS lead", "leaves the plug inboard through a low bottom-open slot (D-199.2 #7)"),
     "E-HRN-11": ("Airspeed I2C lead, FC to MS4525 board", "-  (cover, window drop and core groove)"),
-    "E-HRN-12": ("Battery tail, XT90 female to FC BAT-IN / GND (12 AWG, D-262)", "the XT90 pair must stay outboard of the pack end (field disconnect); the tail lies on the plate and enters the cover through a bottom-open slot (D-199.2 #2)"),
-    "E-HRN-13": ("Vendor pack power leads (gauge -), pack face to XT90 male (D-262 splice)", "vendor leads, taped to the skin; not ours to bury (D-199.2 #3)"),
+    "E-HRN-12": ("Battery tail, XT90 male (pins) to FC BAT-IN / GND (12 AWG, D-262)", "the XT90 pair must stay outboard of the pack end (field disconnect); the tail lies on the plate and enters the cover through a bottom-open slot (D-199.2 #2)"),
+    "E-HRN-13": ("Vendor pack power leads (gauge -), pack face to XT90 female (sockets) (D-262 splice)", "vendor leads, taped to the skin; not ours to bury (D-199.2 #3)"),
     "E-HRN-15": ("Power pair, FC BAT-OUT / GND to ESC BAT pads (12 AWG, D-262)", "-  (under the bay cover)"),
     "E-HRN-14": ("Pack balance lead", "vendor lead, taped to the skin (D-199.2 #4)"),
 }
@@ -61,6 +61,7 @@ def main():
                                                        d["totals_strand_m"]["GROOVE"], d["totals_strand_m"]["COVER"]),
               "",
               "Pitot: the pitot lines AVN-009-T / AVN-009-S are drawn (E3d, 39 mm each); they are tubes, not wires, and are not in this table.",
+              "Not drawn: the USB extender lead of the flight controller (vendor part, size not published). Fitted in step E3e, stays under the bay cover; length \u2014.",
               "Earlier counts (9.09, 4.27 strand-m at D-198; 0.87 at D-199; 1.02 quoted in the Explorer) are superseded by this table.",
               ""]
     txt = "\n".join(lines)

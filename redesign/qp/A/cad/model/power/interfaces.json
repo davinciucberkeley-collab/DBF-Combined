@@ -4,7 +4,7 @@
  "parts": [
   {
    "id": "PWR-001",
-   "name": "Pack RDQ Series 2800 mAh 4S 100C, XT60 as sold re-terminated to an XT90 male (BOM W10 pigtail cut to 25 mm and lap-spliced, AM-071 review N-6) (107 x 33 x 46 mm, 270 g, T-077; + 3.4 g EST: XT90 male 4.5 g - XT60 3.0 g + 2 x 25 mm of 12 AWG at 38 g/m)",
+   "name": "Pack RDQ Series 2800 mAh 4S 100C, XT60 as sold re-terminated to an XT90 female, sockets (BOM W10 pigtail cut to 25 mm and lap-spliced, AM-071 review N-6) (107 x 33 x 46 mm, 270 g, T-077; + 3.4 g EST: XT90 half 4.5 g - XT60 3.0 g + 2 x 25 mm of 12 AWG at 38 g/m)",
    "subsystem": "power",
    "status": "MODELLED",
    "mass_g": 273.4,

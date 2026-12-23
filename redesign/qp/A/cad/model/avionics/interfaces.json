@@ -4,7 +4,7 @@
  "parts": [
   {
    "id": "AVN-010",
-   "name": "R2 mounting bosses (T-073 R2, T-077 p5): 4 FC bosses 6 x 6 mm on the 25 x 25 pattern with M2 hex-nut pockets, 4 ESC bosses 6 x 6 on the 20 x 20 pattern, 4 GPS corner pads 6 x 6 and 2 RX strip pads 5 x 11 mm (T-073 s.R2 Phase 2: GPS / RX pads), each up to the pad plane ZP (heights from the skin), bonded to the skin, printed PETG 6 x 6 x h (T-070); mass = drawn volume x T-067 basis",
+   "name": "R2 mounting bosses (T-073 R2, T-077 p5): 4 FC pad posts 6 x 6 mm on the 80 mm square, no holes, 4 ESC bosses 6 x 6 on the 20 x 20 pattern, 4 GPS corner pads 6 x 6 and 2 RX strip pads 5 x 11 mm (T-073 s.R2 Phase 2: GPS / RX pads), each up to the pad plane ZP (heights from the skin), bonded to the skin, printed PETG 6 x 6 x h (T-070); mass = drawn volume x T-067 basis",
    "subsystem": "avionics",
    "status": "MODELLED",
    "mass_g": 1.27,
@@ -19,15 +19,15 @@
   },
   {
    "id": "AVN-002",
-   "name": "Flight controller Holybro Kakute H743-Wing, 45 x 30 x 13.5 mm (V docs.holybro.com kakute-h743-wing, read 2026-11-20), M2 25 x 25 mm, 28 g with USB extender; drawn: PCB 45 x 30 x 1.6 mm (PCB thickness EST, vendor -), corner radius -, hole diameter - (2.2 mm drawn), connector and header outlines and heights - (not drawn; the 13.5 mm overall height is a wiring keep-out), orientation 45 mm along y is my choice; position (T-092, D-239): board centre x 47 mm, y -75 mm (75 mm off the wing centre, left side, hard-mounted); IMU chip position on the board \"-\" (not published)",
+   "name": "Flight controller Holybro Kakute H743-Wing: two 45 x 30 x 1.6 mm boards 7.0 mm apart, 14.6 mm overall, M2 holes 2.2 mm on 25 x 25 mm, 28 g with USB extender (READ, knowledge/2026-12-22-kakute-h743-wing-layout.md); drawn at SCALED positions: lower (power) board with the battery pads, four standoffs, 2 x 5 header, flight board with its 77 pads (names of revision RC04), JST-GH sockets GPS & I2C1, I2C2 and CAN, USB lead socket underneath, IMU, arrow, and the two plugs of the GPS and airspeed leads (plug width EST); corner radius EST 1.5 mm; not drawn because no height or size is published: chips, shunt, SD slot, USB extender board; mounted with the arrow to the left wing tip, top up (AHRS_ORIENTATION 6 = yaw 270); position (T-092, D-239): board centre x 47 mm, y -75 mm (75 mm off the wing centre, left side, on the soft mount)",
    "subsystem": "avionics",
    "status": "MODELLED",
    "mass_g": 28.0,
    "material": "PCB",
    "cg_xyz_m": [
-    0.0475,
-    -0.0726,
-    0.0263
+    0.0468,
+    -0.0722,
+    0.0312
    ],
    "make_or_buy": "buy",
    "electrical": "bus",
@@ -188,7 +188,7 @@
   },
   {
    "id": "AVN-008",
-   "name": "Bay cover (D-198, T-022 Q4): 0.6 mm printed PETG hood over the FC (T-092: now at y -75 under the FC annex, x 22.5-72.2, y -99 to -26.5), ESC and the phase-lead runs from the foam ditch to the ESC pads, with a low annex (RX hood) over the receiver enclosing the RX UART lead; bottom-open slots for the GPS lead, the battery tail and the two antennas",
+   "name": "Bay cover (D-198, T-022 Q4): 0.4 mm printed PETG hood over the FC (T-092: now at y -75 under the FC annex, x 22.5-72.2, y -99 to -26.5), ESC and the phase-lead runs from the foam ditch to the ESC pads, with a low annex (RX hood) over the receiver enclosing the RX UART lead; bottom-open slots for the GPS lead, the battery tail and the two antennas",
    "subsystem": "avionics",
    "status": "MODELLED",
    "mass_g": 14.6,
@@ -203,15 +203,15 @@
   },
   {
    "id": "HWC-001",
-   "name": "FC mounting screws: 4 x M2 pan screw (stock, length per hole 8-10 mm, T-077 p5)",
+   "name": "FC mounting screws: 4 x M2 x 16 pan screw through both FC boards and the standoffs (T-301b; stock length)",
    "subsystem": "avionics",
    "status": "MODELLED",
-   "mass_g": 1.08,
+   "mass_g": 2.08,
    "material": "A2 stainless",
    "cg_xyz_m": [
     0.047,
     -0.075,
-    0.0253
+    0.0293
    ],
    "make_or_buy": "buy",
    "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)"
@@ -430,12 +430,12 @@
    "via": "CT-HW-SEATED",
    "owner": "avionics",
    "hardware": true,
-   "notes": "four M2 screws through the board, the spacers and the carrier plate (hardware of E-AVN-03; T-115)",
+   "notes": "four M2 screws through the flight board, the standoffs, the power board, the spacers and the carrier plate (hardware of E-AVN-03; T-115, T-301b)",
    "joint_stack": {
-    "fastener": "M2 pan screw (stock 6..25 mm, per hole)",
+    "fastener": "M2 x 16 pan screw",
     "count": 4,
     "grade": "A2-70",
-    "hole": "board hole 2.2 mm clearance (EST)",
+    "hole": "board hole 2.2 mm clearance (READ)",
     "insert": "none",
     "engagement_mm": 1.2,
     "min_engagement_mm": 1.0,
@@ -456,7 +456,7 @@
    "hardware": true,
    "notes": "screw threads into the nut (shortest stock length that reaches the nut bottom)",
    "joint_stack": {
-    "fastener": "M2 x 25 pan screw into M2 thin nut",
+    "fastener": "M2 x 16 pan screw into M2 thin nut",
     "count": 4,
     "grade": "A2-70",
     "hole": "nut thread",

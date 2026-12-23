@@ -5,8 +5,8 @@ Derivatives Y_beta, L_beta, N_beta, L_p, N_r(fin) come from the SITL aero model 
   wing Clr = CL/3 (rectangular unswept wing: dL(y) = q c CL 2 r y / V  ->  Cl = (c b / 3 S) CL r_hat = CL/3 r_hat),
   wing Cnp = -CL/8 (classical unswept-wing textbook estimate, induced drag tilt; source not opened, EST),
   wing Cnr = -CD0/3 (profile drag, same strip integral; EST).
-Propellers (4 x APC 9x4.5MR, disc 0.041 m2 each, about 0.10 m ahead of the CG in cruise) act as a forward fin: dN/dbeta = -4 kp q A_disc x_p,
-kp = prop normal-force slope per rad on disc area, EST 0.3 (range 0-0.6 reported). Inertias from cad_mass.json (Ixz not available: 0, '-'). Not modelled: a roll arm on the fin side force (the plant's Cl_beta is CLB only) and the
+Propellers (4 x APC 9x4.5MR, disc 0.041 m2 each, hub position from cad_mass.json prop_hub_x_aft_of_LE_m, about 0.15 m ahead of the CG) act as a forward fin: dN/dbeta = -4 kp q A_disc x_p,
+kp = prop normal-force slope per rad on disc area, EST 0.3 (range 0-0.6 reported). Inertias from cad_mass.json, scaled by M / mass_basic_kg (EST: same mass spread; Ixz not available: 0, '-'). Not modelled: a roll arm on the fin side force (the plant's Cl_beta is CLB only) and the
 induced-drag part of wing Cn_r; see D-260 for the bound.
 Pass lines (A-P15): Cn_beta >= 0.03 /rad; no spiral divergence (spiral root < 0), else its time to double is reported."""
 import sys, os, math, json
@@ -18,8 +18,9 @@ CG = (float(sys.argv[2]) if len(sys.argv) > 2 else 23.49) * 1e-3
 KP = float(sys.argv[3]) if len(sys.argv) > 3 else 0.3
 M = float(sys.argv[4]) if len(sys.argv) > 4 else 1.881; G = 9.80665   # AM-077: optional 4th arg mass kg (default 1.881, the D-260 run)
 A.set_cg(CG)
-cm = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "cad_mass.json")))["I_cad_axes_kgm2"]
-IXX, IZZ = cm["Ixx"], cm["Izz"]
+cad = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "cad_mass.json")))
+KI = M / cad["mass_basic_kg"]
+IXX, IZZ = KI*cad["I_cad_axes_kgm2"]["Ixx"], KI*cad["I_cad_axes_kgm2"]["Izz"]
 
 def trim():
     a, d = 0.1, 0.0
@@ -50,7 +51,7 @@ CL = M*G/(q*S); CD0 = A.CD0
 Cnb_model = Nv*V/(q*S*b); Clb_model = Lv*V/(q*S*b); Cyb_model = Yv*V/(q*S)
 Clp = Lp*2*V/(q*S*b*b); Cnp_model = Np*2*V/(q*S*b*b); Clr_model = Lr*2*V/(q*S*b*b); Cnr_model = Nr*2*V/(q*S*b*b)
 Clr = Clr_model + CL/3; Cnp = Cnp_model - CL/8; Cnr = Cnr_model - CD0/3
-XP = abs(-0.075 - CG) + 0.0   # props: hub plane x -0.075 m in the CAD frame (landing_a ITEMS), ahead of the CG
+XP = CG - cad["prop_hub_x_aft_of_LE_m"]   # prop hub arm ahead of the CG, from the CAD export
 AD = math.pi*(9*0.0254/2)**2
 Cnb_prop = -4*KP*AD*XP/(S*b); Cyb_prop = 4*KP*AD/S * (-1)
 Cnb = Cnb_model + Cnb_prop; Cyb = Cyb_model + Cyb_prop; Clb = Clb_model

@@ -79,15 +79,15 @@
   },
   {
    "id": "WNG-012",
-   "name": "Cove CF strip, section 6 x 0.5 mm = 3 mm2 (only the area is given, T-071 l.32; width, thickness and product -), y -0.40..+0.40, under the skin on the cove face; mass = volume x 1.55 g/cm3",
+   "name": "Cove CF strip 3 x 1 mm (BOM T5; the 3 mm2 section of T-071 l.32), y -0.40..+0.40, under the skin on the cove face; mass = volume x 1.55 g/cm3",
    "subsystem": "wing",
    "status": "MODELLED",
    "mass_g": 3.7,
    "material": "CFRP strip",
    "cg_xyz_m": [
-    0.1812,
+    0.181,
     0.0,
-    -0.004
+    -0.0039
    ],
    "make_or_buy": "make",
    "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)"
@@ -274,13 +274,13 @@
   },
   {
    "id": "WNG-007-R",
-   "name": "Elevon balance (D-187 v2, D-205, T-077 p8 R): 10.0 g lead strip 20 mm ahead of the hinge (10 x 0.83 mm x 106 mm; T-077 p8 flutter re-run) + 2 PETG/CF tabs 0.5 g (caps are separate parts WNG-008)",
+   "name": "Elevon balance (D-187 v2, D-205, T-077 p8 R): 10.0 g lead strip 20 mm ahead of the hinge (7.0 x 1.19 mm x 106 mm, three layers of 1/64 in lead sheet; T-077 p8 flutter re-run) + 2 PETG/CF tabs 0.5 g (caps are separate parts WNG-008)",
    "subsystem": "wing",
    "status": "MODELLED",
    "mass_g": 10.5,
    "material": "lead + PETG/CF",
    "cg_xyz_m": [
-    0.1661,
+    0.1662,
     0.285,
     -0.003
    ],
@@ -292,12 +292,12 @@
    "name": "Lens cap + stop bosses (R, upper skin): wall 0.6 mm, >= 0.5 mm clearance to the lead at the +-21 deg stop",
    "subsystem": "wing",
    "status": "MODELLED",
-   "mass_g": 3.69,
+   "mass_g": 3.5,
    "material": "PETG (printed)",
    "cg_xyz_m": [
-    0.1581,
+    0.16,
     0.285,
-    0.0057
+    0.0054
    ],
    "make_or_buy": "make",
    "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)"
@@ -307,12 +307,12 @@
    "name": "Lens cap + stop bosses (R, lower skin): wall 0.6 mm, >= 0.5 mm clearance to the lead at the +-21 deg stop",
    "subsystem": "wing",
    "status": "MODELLED",
-   "mass_g": 3.72,
+   "mass_g": 3.45,
    "material": "PETG (printed)",
    "cg_xyz_m": [
-    0.1602,
+    0.1616,
     0.285,
-    -0.0111
+    -0.0109
    ],
    "make_or_buy": "make",
    "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)"
@@ -349,13 +349,13 @@
   },
   {
    "id": "WNG-007-L",
-   "name": "Elevon balance (D-187 v2, D-205, T-077 p8 L): 10.0 g lead strip 20 mm ahead of the hinge (10 x 0.83 mm x 106 mm; T-077 p8 flutter re-run) + 2 PETG/CF tabs 0.5 g (caps are separate parts WNG-008)",
+   "name": "Elevon balance (D-187 v2, D-205, T-077 p8 L): 10.0 g lead strip 20 mm ahead of the hinge (7.0 x 1.19 mm x 106 mm, three layers of 1/64 in lead sheet; T-077 p8 flutter re-run) + 2 PETG/CF tabs 0.5 g (caps are separate parts WNG-008)",
    "subsystem": "wing",
    "status": "MODELLED",
    "mass_g": 10.5,
    "material": "lead + PETG/CF",
    "cg_xyz_m": [
-    0.1661,
+    0.1662,
     -0.285,
     -0.003
    ],
@@ -367,12 +367,12 @@
    "name": "Lens cap + stop bosses (L, upper skin): wall 0.6 mm, >= 0.5 mm clearance to the lead at the +-21 deg stop",
    "subsystem": "wing",
    "status": "MODELLED",
-   "mass_g": 3.69,
+   "mass_g": 3.5,
    "material": "PETG (printed)",
    "cg_xyz_m": [
-    0.1581,
+    0.16,
     -0.285,
-    0.0057
+    0.0054
    ],
    "make_or_buy": "make",
    "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)"
@@ -382,12 +382,12 @@
    "name": "Lens cap + stop bosses (L, lower skin): wall 0.6 mm, >= 0.5 mm clearance to the lead at the +-21 deg stop",
    "subsystem": "wing",
    "status": "MODELLED",
-   "mass_g": 3.72,
+   "mass_g": 3.45,
    "material": "PETG (printed)",
    "cg_xyz_m": [
-    0.1602,
+    0.1616,
     -0.285,
-    -0.0111
+    -0.0109
    ],
    "make_or_buy": "make",
    "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)"

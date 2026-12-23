@@ -9,7 +9,7 @@
    "redesign/qp/A/cad/out/assembly_bench.json",
    "redesign/qp/A/cad/out/assembly_spar.json"
   ],
-  "inputs_sha256_16": "b3893896fa8bd1ec"
+  "inputs_sha256_16": "3bc66c2d3fd1b65c"
  },
  "notes": [
   "kind: marker = no parts; bench = the 16 D-202 cage-frame bench steps; main = the rest (the 4 spar-plug bench steps A2b, A3, A4, A5 are kind main with bench true and run spar-bench).",
@@ -568,8 +568,8 @@
   {
    "n": 22,
    "id": "B1b",
-   "title": "Props on (bench)",
-   "text": "Bench (F1 split): props on (adapter, prop, washer, M5 nyloc); rotation marked",
+   "title": "Props dry-fit (bench)",
+   "text": "Bench (F1 split): props dry-fitted (adapter, prop, washer, M5 nyloc), rotation marked, taken off and bagged",
    "kind": "marker",
    "bench": false,
    "bench_run": null,
@@ -586,8 +586,8 @@
   {
    "n": 23,
    "id": "B1",
-   "title": "Cage unit: motors, props, dock",
-   "text": "Cage unit (hub, arms, cups, bridge with the machined centre node CGE-006 bonded on it, struts, strut clamps, motors, props) built on the bench, docked from below BEFORE the spar (T-077 p8, D-226: the centre node sleeve is a closed bore): sleeve, socket boss and end flanges rise into their open-below core channels, the flanges beside the centre bulkheads",
+   "title": "Cage unit: motors, dock",
+   "text": "Cage unit (hub, arms, cups, bridge with the machined centre node CGE-006 bonded on it, struts, strut clamps, motors; props off, marked and bagged) built on the bench, docked from below BEFORE the spar (T-077 p8, D-226: the centre node sleeve is a closed bore): sleeve, socket boss and end flanges rise into their open-below core channels, the flanges beside the centre bulkheads",
    "kind": "main",
    "bench": false,
    "bench_run": null,
@@ -1871,7 +1871,7 @@
    "n": 67,
    "id": "E3b",
    "title": "Solder the ESC ribbon and servo leads",
-   "text": "LAY: solder the ESC signal ribbon to the FC (at y -75 mm, T-092 / D-239) and the servo leads to the FC pads S5 / S6 (every lead stays under the cover or in a groove); the RX, GPS and airspeed leads follow in E3h",
+   "text": "LAY: solder the ESC signal ribbon to the FC (at y -75 mm, T-092 / D-239) and the servo leads to the FC pads M5 (left) and M6 (right) (every lead stays under the cover or in a groove); the RX, GPS and airspeed leads follow in E3h",
    "kind": "marker",
    "bench": false,
    "bench_run": null,
@@ -1893,7 +1893,7 @@
    "n": 68,
    "id": "E3h",
    "title": "Solder the RX, GPS and airspeed leads",
-   "text": "LAY (F19 split): solder the RX CRSF lead, the GPS lead and the airspeed I2C lead to the FC (JST plugs on the sensor ends)",
+   "text": "LAY (F19 split): solder the RX lead to the FC; plug in the GPS and airspeed leads (JST plugs at both ends)",
    "kind": "marker",
    "bench": false,
    "bench_run": null,
@@ -1941,7 +1941,7 @@
    "n": 70,
    "id": "E4p",
    "title": "Re-terminate the packs to XT90",
-   "text": "Bench (AM-071): re-terminate both RDQ packs from XT60 to XT90 male (W10 pigtail lap-spliced), one lead at a time, polarity checked",
+   "text": "Bench (AM-071): re-terminate both RDQ packs from XT60 to XT90 sockets (female) (W10 pigtail lap-spliced), one lead at a time, polarity checked",
    "kind": "marker",
    "bench": false,
    "bench_run": null,
@@ -1984,8 +1984,8 @@
   {
    "n": 72,
    "id": "E4a",
-   "title": "XT90 female",
-   "text": "XT90 female with its 12 AWG tail dry-fitted to the pack lead XT90 male, then unplugged until the first power-up after E7 with the props off (AM-078 C-2; the CAD draws the mated flight position) (AM-071; plugs on from aft, taped on the skin; tail soldered to the FC BAT-IN / GND pads after)",
+   "title": "XT90 pins on the aircraft tail",
+   "text": "XT90 pins (male) with their 12 AWG tail dry-fitted to the pack lead XT90 sockets, then unplugged until the first power-up in E7 with the props off (AM-078 C-2; the CAD draws the mated flight position) (AM-071; plugs on from aft, taped on the skin; tail soldered to the FC BAT-IN / GND pads after)",
    "kind": "main",
    "bench": false,
    "bench_run": null,
@@ -2011,7 +2011,7 @@
    "n": 73,
    "id": "E4b",
    "title": "Pack leads and balance lead",
-   "text": "LAY: mate the pack XT90 male (re-terminated in E4p, AM-071) to the XT90 female (E4a) (dry-fit in E4a, unplugged again); the vendor pack power leads (E-HRN-13) and balance lead (E-HRN-14) come on the pack and are taped to the skin along their route, the balance plug on the pack top",
+   "text": "LAY: mate the pack XT90 sockets (female, re-terminated in E4p, AM-071) to the aircraft XT90 pins (E4a) (dry-fit in E4a, unplugged again); the vendor pack power leads (E-HRN-13) and balance lead (E-HRN-14) come on the pack and are taped to the skin along their route, the balance plug on the pack top",
    "kind": "marker",
    "bench": false,
    "bench_run": null,

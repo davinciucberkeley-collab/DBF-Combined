@@ -1,6 +1,6 @@
 # Concept A engineering drawings
 
-Generated from the CAD by `drawings/make_drawings_a.py` (commit 3c39380e, 2026-12-09). One sheet per distinct made part; mirror pairs and identical parts share a sheet. Every dimension is the CAD value; feature names that say EST are estimates. Re-run after any CAD change. All sheets: [DRAWINGS-A.pdf](DRAWINGS-A.pdf).
+Generated from the CAD by `drawings/make_drawings_a.py` (commit cf3d1e3b, 2026-12-23). One sheet per distinct made part; mirror pairs and identical parts share a sheet. Every dimension is the CAD value; feature names that say EST are estimates. Re-run after any CAD change. All sheets: [DRAWINGS-A.pdf](DRAWINGS-A.pdf).
 
 | Drawing | Parts (qty) | Material | Size mm (design frame) | Sheets |
 |---|---|---|---|---|
@@ -8,7 +8,7 @@ Generated from the CAD by `drawings/make_drawings_a.py` (commit 3c39380e, 2026-1
 | [AVN-010](AVN-010.pdf) | AVN-010 (1) | PETG (printed) | 86.0 x 169.0 x 5.6 | 1 sheet(s), 8 features |
 | [AVN-011](AVN-011.pdf) | AVN-011 (1) | CFRP sheet | 86.4 x 87.1 x 6.5 | 1 sheet(s), 10 features |
 | [AVN-013](AVN-013.pdf) | AVN-013 (1) | PETG (printed) | 85.9 x 85.9 x 8.7 | 1 sheet(s), 2 features |
-| [CGE-001](CGE-001.pdf) | CGE-001 (1) | Al 6061-T6 (machined) | 58.5 x 107.8 x 47.7 | 1 sheet(s), 17 features |
+| [CGE-001](CGE-001.pdf) | CGE-001 (1) | Al 6061-T6 (machined) | 58.5 x 107.8 x 47.7 | 2 sheet(s), 17 features |
 | [CGE-002-A](CGE-002-A.pdf) | CGE-002-A (1) | CFRP tube | 10.0 x 552.5 x 10.0 | 1 sheet(s), 4 features |
 | [CGE-002-B](CGE-002-B.pdf) | CGE-002-B (1) | CFRP tube | 10.0 x 552.5 x 10.0 | 1 sheet(s), 4 features |
 | [CGE-003](CGE-003.pdf) | CGE-003-UR, CGE-003-LL, CGE-003-LR, CGE-003-UL (4) | PETG (printed) | 19.9 x 48.3 x 33.0 | 1 sheet(s), 15 features |
@@ -25,8 +25,8 @@ Generated from the CAD by `drawings/make_drawings_a.py` (commit 3c39380e, 2026-1
 | [FIN-002](FIN-002.pdf) | FIN-002-R, FIN-002-L (2) | CFRP tube | 215.5 x 25.0 x 25.0 | 1 sheet(s), 1 features |
 | [FIN-003](FIN-003.pdf) | FIN-003-R, FIN-003-L (2) | Al 6061-T6 (machined) | 48.1 x 24.6 x 38.0 | 1 sheet(s), 8 features |
 | [FIN-004](FIN-004.pdf) | FIN-004-R, FIN-004-L (2) | XPS foam + tape | 110.0 x 3.0 x 387.4 | 1 sheet(s), 9 features |
-| [FIN-005-L](FIN-005-L.pdf) | FIN-005-L (1) | CF fabric laminate (cut sheet) + glass tape + flox | 175.8 x 27.0 x 23.7 | 1 sheet(s), 6 features |
-| [FIN-005-R](FIN-005-R.pdf) | FIN-005-R (1) | CF fabric laminate (cut sheet) + glass tape + flox | 175.8 x 27.0 x 23.7 | 1 sheet(s), 5 features |
+| [FIN-005-L](FIN-005-L.pdf) | FIN-005-L (1) | CF fabric laminate (cut sheet) + glass tape + flox | 175.8 x 27.0 x 23.7 | 1 sheet(s), 5 features |
+| [FIN-005-R](FIN-005-R.pdf) | FIN-005-R (1) | CF fabric laminate (cut sheet) + glass tape + flox | 175.8 x 27.0 x 23.7 | 1 sheet(s), 4 features |
 | [FIN-006](FIN-006.pdf) | FIN-006-R, FIN-006-L (2) | XPS foam + tape | 105.8 x 27.8 x 13.4 | 1 sheet(s), 3 features |
 | [FIN-009](FIN-009.pdf) | FIN-009-R, FIN-009-L (2) | CF fabric laminate (cut sheet) + glass tape | 110.0 x 40.0 x 23.7 | 1 sheet(s), 3 features |
 | [FIN-010](FIN-010.pdf) | FIN-010-R, FIN-010-L (2) | XPS foam + tape | 105.8 x 27.8 x 13.4 | 1 sheet(s), 3 features |
@@ -46,13 +46,13 @@ Generated from the CAD by `drawings/make_drawings_a.py` (commit 3c39380e, 2026-1
 | [WNG-004](WNG-004.pdf) | WNG-004-R, WNG-004-L (2) | PETG (printed) | 9.8 x 20.0 x 9.8 | 1 sheet(s), 1 features |
 | [WNG-005](WNG-005.pdf) | WNG-005-R, WNG-005-L (2) | PETG (printed) | 9.8 x 20.0 x 9.8 | 1 sheet(s), 1 features |
 | [WNG-006](WNG-006.pdf) | WNG-006-R, WNG-006-L (2) | XPS foam + 1080 glass / epoxy skin | 61.5 x 309.0 x 9.8 | 1 sheet(s), 2 features |
-| [WNG-007](WNG-007.pdf) | WNG-007-R, WNG-007-L (2) | lead + PETG/CF | 24.6 x 106.0 x 1.4 | 1 sheet(s), 2 features |
-| [WNG-008-LL](WNG-008-LL.pdf) | WNG-008-LL, WNG-008-RL (2) | PETG (printed) | 42.8 x 116.0 x 6.5 | 1 sheet(s), 5 features |
-| [WNG-008-LU](WNG-008-LU.pdf) | WNG-008-RU, WNG-008-LU (2) | PETG (printed) | 44.8 x 116.0 x 7.0 | 1 sheet(s), 5 features |
+| [WNG-007](WNG-007.pdf) | WNG-007-R, WNG-007-L (2) | lead + PETG/CF | 23.1 x 106.0 x 1.4 | 1 sheet(s), 2 features |
+| [WNG-008-LL](WNG-008-LL.pdf) | WNG-008-LL, WNG-008-RL (2) | PETG (printed) | 39.8 x 116.0 x 5.8 | 1 sheet(s), 5 features |
+| [WNG-008-LU](WNG-008-LU.pdf) | WNG-008-RU, WNG-008-LU (2) | PETG (printed) | 41.8 x 116.0 x 6.6 | 1 sheet(s), 5 features |
 | [WNG-009](WNG-009.pdf) | WNG-009-R, WNG-009-L (2) | PETG + silicone | 12.7 x 18.3 x 12.7 | 1 sheet(s), 3 features |
 | [WNG-010](WNG-010.pdf) | WNG-010-R, WNG-010-L (2) | PETG (printed) | 11.2 x 18.0 x 11.2 | 1 sheet(s), 2 features |
 | [WNG-011](WNG-011.pdf) | WNG-011 (1) | glass cloth 48 g/m2 + epoxy | 183.8 x 800.0 x 24.0 | 3 sheet(s), 79 features |
-| [WNG-012](WNG-012.pdf) | WNG-012 (1) | CFRP strip | 3.2 x 800.0 x 5.6 | 3 sheet(s), 80 features |
+| [WNG-012](WNG-012.pdf) | WNG-012 (1) | CFRP strip | 2.3 x 800.0 x 3.1 | 3 sheet(s), 80 features |
 | [WNG-013-L](WNG-013-L.pdf) | WNG-013-L (1) | CF fabric laminate (cut sheet) + glass tape | 183.3 x 0.5 x 23.7 | 1 sheet(s), 3 features |
 | [WNG-013-R](WNG-013-R.pdf) | WNG-013-R (1) | CF fabric laminate (cut sheet) + glass tape | 183.3 x 0.5 x 23.7 | 1 sheet(s), 3 features |
 | [WNG-014](WNG-014.pdf) | WNG-014-R, WNG-014-L (2) | glass cloth 48 g/m2 + epoxy | 183.6 x 348.0 x 23.9 | 3 sheet(s), 79 features |
@@ -66,14 +66,14 @@ One STL per printed part (mirror images have their own file), in mm, in the part
 | Part | STL | Drawing | Material | CAD mass g | Size mm | Pieces | Open edges |
 |---|---|---|---|---|---|---|---|
 | AVN-008 | [AVN-008.stl](stl/AVN-008.stl) | [AVN-008](AVN-008.pdf) | PETG (printed) | 14.6 | 92.0 x 150.3 x 37.1 | 1 | 0 |
-| AVN-010 | [AVN-010-carriers.stl](stl/AVN-010-carriers.stl) | [AVN-010](AVN-010.pdf) | PETG (printed) | 1.27 | 86.0 x 169.0 x 5.6 | **13: CHECK (a body is not attached)** | 0 |
-| AVN-013 | [AVN-013.stl](stl/AVN-013.stl) | [AVN-013](AVN-013.pdf) | PETG (printed) | 0.35 | 85.9 x 85.9 x 8.7 | **8: CHECK (a body is not attached)** | 0 |
-| CGE-003-LL | [CGE-003-LL.stl](stl/CGE-003-LL.stl) | [CGE-003](CGE-003.pdf) | PETG (printed) | 14.96 | 19.9 x 48.3 x 33.0 | 1 | 7 |
-| CGE-003-LR | [CGE-003-LR.stl](stl/CGE-003-LR.stl) | [CGE-003](CGE-003.pdf) | PETG (printed) | 14.96 | 19.9 x 48.3 x 33.0 | 1 | 9 |
-| CGE-003-UL | [CGE-003-UL.stl](stl/CGE-003-UL.stl) | [CGE-003](CGE-003.pdf) | PETG (printed) | 14.96 | 19.9 x 48.3 x 33.0 | 1 | 16 |
-| CGE-003-UR | [CGE-003-UR.stl](stl/CGE-003-UR.stl) | [CGE-003](CGE-003.pdf) | PETG (printed) | 14.96 | 19.9 x 48.3 x 33.0 | 1 | 16 |
-| CGE-007-L | [CGE-007-L.stl](stl/CGE-007-L.stl) | [CGE-007](CGE-007.pdf) | PETG (printed) | 6.34 | 37.7 x 52.6 x 18.7 | 1 | 6 |
-| CGE-007-R | [CGE-007-R.stl](stl/CGE-007-R.stl) | [CGE-007](CGE-007.pdf) | PETG (printed) | 6.34 | 37.7 x 52.6 x 18.7 | 1 | 7 |
+| AVN-010 | [AVN-010-carriers.stl](stl/AVN-010-carriers.stl) | [AVN-010](AVN-010.pdf) | PETG (printed) | 1.27 | 86.0 x 169.0 x 5.6 | 4 (4 carriers by design (one per pad pattern, D-268)) | 0 |
+| AVN-013 | [AVN-013.stl](stl/AVN-013.stl) | [AVN-013](AVN-013.pdf) | PETG (printed) | 0.35 | 85.9 x 85.9 x 8.7 | 8 (8 separate wedges by design) | 0 |
+| CGE-003-LL | [CGE-003-LL.stl](stl/CGE-003-LL.stl) | [CGE-003](CGE-003.pdf) | PETG (printed) | 14.96 | 19.9 x 48.3 x 33.0 | 1 | 0 |
+| CGE-003-LR | [CGE-003-LR.stl](stl/CGE-003-LR.stl) | [CGE-003](CGE-003.pdf) | PETG (printed) | 14.96 | 19.9 x 48.3 x 33.0 | 1 | 0 |
+| CGE-003-UL | [CGE-003-UL.stl](stl/CGE-003-UL.stl) | [CGE-003](CGE-003.pdf) | PETG (printed) | 14.96 | 19.9 x 48.3 x 33.0 | 1 | 0 |
+| CGE-003-UR | [CGE-003-UR.stl](stl/CGE-003-UR.stl) | [CGE-003](CGE-003.pdf) | PETG (printed) | 14.96 | 19.9 x 48.3 x 33.0 | 1 | 0 |
+| CGE-007-L | [CGE-007-L.stl](stl/CGE-007-L.stl) | [CGE-007](CGE-007.pdf) | PETG (printed) | 6.34 | 37.7 x 52.6 x 18.7 | 1 | 0 |
+| CGE-007-R | [CGE-007-R.stl](stl/CGE-007-R.stl) | [CGE-007](CGE-007.pdf) | PETG (printed) | 6.34 | 37.7 x 52.6 x 18.7 | 1 | 0 |
 | CGE-008 | [CGE-008.stl](stl/CGE-008.stl) | [CGE-008](CGE-008.pdf) | PETG (printed) | 13.3 | 65.2 x 112.0 x 23.5 | 1 | 0 |
 | GER-001-LL | [GER-001-LL.stl](stl/GER-001-LL.stl) | [GER-001](GER-001.pdf) | Onyx (Markforged X7, printed) | 4.3 | 24.0 x 21.0 x 15.0 | 1 | 0 |
 | GER-001-LR | [GER-001-LR.stl](stl/GER-001-LR.stl) | [GER-001](GER-001.pdf) | Onyx (Markforged X7, printed) | 4.3 | 24.0 x 21.0 x 15.0 | 1 | 0 |
@@ -94,11 +94,11 @@ One STL per printed part (mirror images have their own file), in mm, in the part
 | WNG-004-R | [WNG-004-R.stl](stl/WNG-004-R.stl) | [WNG-004](WNG-004.pdf) | PETG (printed) | 1.42 | 9.8 x 20.0 x 9.8 | 1 | 0 |
 | WNG-005-L | [WNG-005-L.stl](stl/WNG-005-L.stl) | [WNG-005](WNG-005.pdf) | PETG (printed) | 1.42 | 9.8 x 20.0 x 9.8 | 1 | 0 |
 | WNG-005-R | [WNG-005-R.stl](stl/WNG-005-R.stl) | [WNG-005](WNG-005.pdf) | PETG (printed) | 1.42 | 9.8 x 20.0 x 9.8 | 1 | 0 |
-| WNG-008-LL | [WNG-008-LL.stl](stl/WNG-008-LL.stl) | [WNG-008-LL](WNG-008-LL.pdf) | PETG (printed) | 3.72 | 42.8 x 116.0 x 6.5 | 1 | 5 |
-| WNG-008-RL | [WNG-008-RL.stl](stl/WNG-008-RL.stl) | [WNG-008-LL](WNG-008-LL.pdf) | PETG (printed) | 3.72 | 42.8 x 116.0 x 6.5 | 1 | 0 |
-| WNG-008-LU | [WNG-008-LU.stl](stl/WNG-008-LU.stl) | [WNG-008-LU](WNG-008-LU.pdf) | PETG (printed) | 3.69 | 44.8 x 116.0 x 7.0 | 1 | 0 |
-| WNG-008-RU | [WNG-008-RU.stl](stl/WNG-008-RU.stl) | [WNG-008-LU](WNG-008-LU.pdf) | PETG (printed) | 3.69 | 44.8 x 116.0 x 7.0 | 1 | 0 |
-| WNG-009-L | [WNG-009-L.stl](stl/WNG-009-L.stl) | [WNG-009](WNG-009.pdf) | PETG + silicone | 2.0 | 12.7 x 18.3 x 12.7 | 1 | 6 |
+| WNG-008-LL | [WNG-008-LL.stl](stl/WNG-008-LL.stl) | [WNG-008-LL](WNG-008-LL.pdf) | PETG (printed) | 3.45 | 39.8 x 116.0 x 5.8 | 1 | 0 |
+| WNG-008-RL | [WNG-008-RL.stl](stl/WNG-008-RL.stl) | [WNG-008-LL](WNG-008-LL.pdf) | PETG (printed) | 3.45 | 39.8 x 116.0 x 5.8 | 1 | 0 |
+| WNG-008-LU | [WNG-008-LU.stl](stl/WNG-008-LU.stl) | [WNG-008-LU](WNG-008-LU.pdf) | PETG (printed) | 3.5 | 41.8 x 116.0 x 6.6 | 1 | 0 |
+| WNG-008-RU | [WNG-008-RU.stl](stl/WNG-008-RU.stl) | [WNG-008-LU](WNG-008-LU.pdf) | PETG (printed) | 3.5 | 41.8 x 116.0 x 6.6 | 1 | 0 |
+| WNG-009-L | [WNG-009-L.stl](stl/WNG-009-L.stl) | [WNG-009](WNG-009.pdf) | PETG + silicone | 2.0 | 12.7 x 18.3 x 12.7 | 1 | 0 |
 | WNG-009-R | [WNG-009-R.stl](stl/WNG-009-R.stl) | [WNG-009](WNG-009.pdf) | PETG + silicone | 2.0 | 12.7 x 18.3 x 12.7 | 1 | 0 |
-| WNG-010-L | [WNG-010-L.stl](stl/WNG-010-L.stl) | [WNG-010](WNG-010.pdf) | PETG (printed) | 0.47 | 11.2 x 18.0 x 11.2 | 1 | 3 |
-| WNG-010-R | [WNG-010-R.stl](stl/WNG-010-R.stl) | [WNG-010](WNG-010.pdf) | PETG (printed) | 0.47 | 11.2 x 18.0 x 11.2 | 1 | 12 |
+| WNG-010-L | [WNG-010-L.stl](stl/WNG-010-L.stl) | [WNG-010](WNG-010.pdf) | PETG (printed) | 0.47 | 11.2 x 18.0 x 11.2 | 1 | 0 |
+| WNG-010-R | [WNG-010-R.stl](stl/WNG-010-R.stl) | [WNG-010](WNG-010.pdf) | PETG (printed) | 0.47 | 11.2 x 18.0 x 11.2 | 1 | 0 |

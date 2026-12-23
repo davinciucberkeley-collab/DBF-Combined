@@ -23,11 +23,11 @@
     "budget": "P:req.budget_usd"
    },
    "outputs": {
-    "total_usd": 1983.7085875,
-    "total_30_usd": 2057.67917125,
-    "margin_usd": 16.29141249999998,
-    "margin_30_usd": -57.679171249999854,
-    "reserve_usd": 348.4660875,
+    "total_usd": 1991.9001625,
+    "total_30_usd": 2100.0835262500004,
+    "margin_usd": 8.099837499999921,
+    "margin_30_usd": -100.08352625000043,
+    "reserve_usd": 346.96668750000003,
     "shipping_usd": 76.82000000000001
    },
    "input_values": {
@@ -69,7 +69,7 @@
       "power",
       "RMRC",
       1.0,
-      63.34,
+      68.33,
       false
      ],
      [
@@ -149,7 +149,7 @@
       "avionics",
       "RMRC",
       1.0,
-      129.01,
+      134.17,
       false
      ],
      [
@@ -225,14 +225,6 @@
       false
      ],
      [
-      "R09",
-      "airframe",
-      "RMRC",
-      0.0,
-      15.36,
-      false
-     ],
-     [
       "R14",
       "airframe",
       "RMRC",
@@ -254,7 +246,7 @@
       "Amazon",
       1.0,
       12.99,
-      false
+      true
      ],
      [
       "R05",
@@ -310,7 +302,7 @@
       "Amazon",
       1.0,
       12.99,
-      false
+      true
      ],
      [
       "B03",
@@ -398,7 +390,7 @@
       "Amazon",
       1.0,
       14.99,
-      false
+      true
      ],
      [
       "T7",
@@ -406,7 +398,7 @@
       "Amazon",
       1.0,
       23.79,
-      false
+      true
      ],
      [
       "T8",
@@ -414,7 +406,7 @@
       "Amazon",
       1.0,
       24.69,
-      false
+      true
      ],
      [
       "T9",
@@ -422,7 +414,7 @@
       "Amazon",
       1.0,
       13.99,
-      false
+      true
      ],
      [
       "T10",
@@ -437,7 +429,7 @@
       "airframe",
       "Carbonwebshop",
       1.0,
-      50.09,
+      48.73,
       false
      ],
      [
@@ -565,7 +557,6 @@
     "tubes": [
      "R02",
      "R08",
-     "R09",
      "R10",
      "R15",
      "R16"
@@ -592,8 +583,8 @@
    "verifies": [
     "A-U1"
    ],
-   "how": "python -I qp/A/bom_a.py (reads BOM-A.csv): $1,999.12, margin +$0.88 (2026-11-22). AM-013: the only budget gate is the total incl. crash reserve <= $2,000.",
-   "value": 1983.7085875
+   "how": "python -I qp/A/bom_a.py (reads BOM-A.csv) gives the same total and margin. AM-013: the only budget gate is the total incl. crash reserve <= $2,000.",
+   "value": 1991.9001625
   },
   {
    "id": "CL-A-COST-MARGIN30",
@@ -606,7 +597,7 @@
     "A-U1"
    ],
    "how": "python -I qp/A/bom_a.py; the board G7 rule (margin >= $100 at +30 %) is information only since AM-013.",
-   "value": -57.679171249999854
+   "value": -100.08352625000043
   },
   {
    "id": "CL-A-COST-BUDGET",
@@ -619,7 +610,7 @@
     "A-U1"
    ],
    "how": "python -I qp/A/bom_a.py; information only since AM-013; Makers Pass outside the budget (user, memory).",
-   "value": 2057.67917125
+   "value": 2100.0835262500004
   },
   {
    "id": "CALC-A-SCHED",
@@ -683,7 +674,7 @@
    "verifies": [
     "A-U2"
    ],
-   "how": "python -I qp/A/schedule_a.py; baseline 4 booked mornings a week, p 0.72, one crash loop; AM-037 plan (T-123c, 2026-12-04): F01 starts Tue 16 Feb 2027, F06 ends 28 Apr, slack +2 d (SCHEDULE-A.md AM-037 table; was 8 Feb start, 19 Apr, 11 d). Flyable fraction is EST (RFS wind unmeasured); Jacobs reopening 19 Jan is ASSUMED.",
+   "how": "Input is the plan WITHOUT the coupon tests. With 48 h EST of coupon tests (schedule_a.py, T-304) F01 moves to 2 Mar 2027 and the slack is -11 d. Decision open (audit E4-6). Basis: F01 starts Tue 16 Feb 2027, 4 booked mornings a week, p 0.72 EST, one crash loop, F06 ends 28 Apr; Jacobs reopening 19 Jan is ASSUMED.",
    "value": 2
   },
   {
@@ -700,7 +691,7 @@
    "verifies": [
     "A-D8"
    ],
-   "how": "schedule_a.py latest_start(): 18 Feb on the baseline (planned start 16 Feb, AM-037, T-123c 2026-12-04); re-plan when the main order is not placed by 28 Dec.",
+   "how": "Input is the plan WITHOUT the coupon tests. With 48 h EST of coupon tests (schedule_a.py, T-304) F01 moves to 2 Mar 2027 and the slack is -11 d. Decision open (audit E4-6). Latest safe start 18 Feb against the planned 16 Feb.",
    "value": 2
   },
   {
@@ -717,7 +708,7 @@
    "verifies": [
     "A-D8"
    ],
-   "how": "First tethered hover 16-21 Feb (AM-037 plan; was 8-13 Feb); trigger 2027-02-18 (BOARD QP-3 R4).",
+   "how": "Input is the plan WITHOUT the coupon tests. With 48 h EST of coupon tests (schedule_a.py, T-304) F01 moves to 2 Mar 2027 and the slack is -11 d. Decision open (audit E4-6). First tethered hover 16-21 Feb against the 2027-02-18 trigger (BOARD QP-3 R4).",
    "value": 2
   },
   {
@@ -727,8 +718,8 @@
    "calc": "CALC-A-SCHED",
    "output": "slack_sens_days",
    "unit": "d",
-   "how": "schedule_a.py with p 0.60.",
-   "note": "Sensitivity, no limit stated: SCHEDULE-A.md lists p 0.60 as a sensitivity; it ends 13 days after the deadline from the AM-037 start (16 Feb) with 4 booked mornings and one crash loop (T-123c, 2026-12-04; was 5 days from the superseded 8 Feb start).",
+   "how": "Input is the plan WITHOUT the coupon tests. With 48 h EST of coupon tests (schedule_a.py, T-304) F01 moves to 2 Mar 2027 and the slack is -11 d. Decision open (audit E4-6).",
+   "note": "Sensitivity, no limit stated: at p 0.60 the plan ends 13 days after the deadline from the 16 Feb start, with 4 booked mornings and one crash loop.",
    "value": -13
   },
   {

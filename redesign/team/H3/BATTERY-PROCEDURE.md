@@ -1,3 +1,5 @@
+**STOP: this sheet is for the retired K09-L packs (4.35 V per cell). Concept A packs are 4.20 V per cell: use [redesign/qp/A/flight/BATTERY-SHEET-A.md](../../qp/A/flight/BATTERY-SHEET-A.md).**
+
 # H3 battery handling and charging procedure: 4S 6500 mAh packs
 
 Revision H3-R1, 2026-11-13. Status `PROPOSED`; no pack has arrived. Owner H3 (with E2). Requirement `R-BATT-HANDLING`: packs are stored and carried at storage charge (3.80-3.85 V per cell) in a LiPo bag; charged attended on a non-flammable

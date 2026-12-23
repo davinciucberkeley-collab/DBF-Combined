@@ -15,7 +15,7 @@ Model (mm, N, MPa; hub frame: x = hub axis (thrust is -x), y = span, z = up, ori
   - phase-lead exits: a 4.8 mm hole through the tube wall and the sleeve wall at s = +-S_HOLE on each tube, on the tangential face
     (the neutral axis of thrust bending);
   - support: the bridge bore is fixed (the strut sockets, tray and saddle are left out: every net load goes into the bridge: conservative).
-Loads: for each motor, thrust along its axis n(st) (mrot = rotX(PHI) rotY(CANT), as the CAD), shaft torque by spin direction (MRP:
+Loads: for each motor, thrust along its axis n(st) (mrot = rotX(PHI) rotY(CANT x CSENSE), as the CAD), shaft torque by spin direction (MRP:
 UR, LL clockwise), the gyroscopic moment I w x Omega for a body rate about y or z (both signs), 1P; carried from the motor base point to
 the stub end exactly (force + moment). Combinations: every thrust pattern with each motor at idle (0) or at the spin cap (16), x torque
 sign x gyro axis/sign x 1P direction. Ground cases: 30 N strike on one prop (3 directions) and the blade stop.
@@ -332,7 +332,8 @@ def D_tube(u):
 
 # ---------------- loads ----------------
 def motor_frame(st):
-    phi = math.radians(C.PHI[st]); cant = math.radians(C.CANT)
+    # D-289: the FE results stored before 2026-12-22 used the old lean (+CANT) on UR and LL
+    phi = math.radians(C.PHI[st]); cant = math.radians(C.CANT * C.CSENSE[st])
     rx = np.array([[1, 0, 0], [0, math.cos(phi), -math.sin(phi)], [0, math.sin(phi), math.cos(phi)]])
     ry = np.array([[math.cos(cant), 0, math.sin(cant)], [0, 1, 0], [-math.sin(cant), 0, math.cos(cant)]])
     R = rx @ ry

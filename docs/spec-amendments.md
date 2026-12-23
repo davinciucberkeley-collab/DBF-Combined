@@ -4429,3 +4429,27 @@ His answers to the four questions asked before starting (question in brackets, a
 > [Should the audit re-read the seller pages now (price and stock, read only, nothing ordered)?] Re-read all lines now (Recommended)
 
 Reading: an audit only (tasks T-286 to T-294). Every place the hangar reports a failing, warning, stale, skipped or unchecked row for concept A is in scope, on hangar main and on the uncommitted D-286 re-import. Fixes are diagnosed and written down with their owner, not applied; an Opus agent applies them later. Hangar core fixes are specified as pull requests for Tristan. Simulations older than the current design state are re-run by an Opus agent, outputs to new names (this is the go for that simulation round). Every BOM seller page is re-read now; nothing is ordered. No design file, hangar design file or hangar code is changed by this audit.
+
+## AM-451 — 2026-12-22 — A separate Opus 5.6 agent double-checks the findings
+
+Verbatim (Dillon, sent while the audit agents of AM-450 were running):
+
+> Also, run all checks by a separate opus 5.6 agent on extra as well to double check your findings
+
+Reading: "on extra" is read as extra-high reasoning effort. After the audit lanes report, a fresh Opus 5.6 reviewer at extra-high effort, which took no part in the lanes, re-runs the checks and tests every finding against its source (task T-295). If the volume needs more than one such reviewer, each takes a separate batch. Findings it cannot confirm are marked so in the final report.
+
+## AM-452 — 2026-12-22 — Start a separate session on the audit fixes that need no decision
+
+Verbatim (Dillon, answering "Do you want me to start an Opus session now on the fixes that need no decision from you (parameter file, shop text, cant flip, claims, test plan), or wait until you have gone through decisions D1–D15 in the report?"):
+
+> Yes, start a session on the fixes that need no decision from me
+
+Reading: a separate Opus session implements the fixes of `docs/audits/2026-12-22-preorder-audit.md` that need none of decisions D1 to D15 (task T-296). It stops and asks before the cruise-drag answer (D1), budget changes (D3), the pack source (D4), transition height and racetrack leg (D8), any simulation round (D9) and every hangar step (H-1 to H-6). This is not a go for a commit, a push, a purchase or a simulation round. The audit session itself still implements nothing (AM-450).
+
+## AM-453 — 2026-12-23 — Commit the audit fixes
+
+Verbatim (Dillon, answering "Do you want me to commit the audit fixes locally, without pushing: commit, or not now?"):
+
+> Commit the working tree changes with a sensible message.
+
+Reading: the go for one local commit on `redesign/v1` of the audit (AM-450 to AM-452) and its fixes (T-296). No push, no merge. Left out: the raw outputs `redesign/qp/A/mechanism/out/T286_data/` and `T293_sims/` (laptop user path), and older untracked files that are not part of this work (the private reel drafts T187, T192, T195, T200, two T236 pictures, the 2 December meeting notes).

@@ -1,5 +1,6 @@
 """check_build_guide_stock.py - BUILD-GUIDE-A.md tube stock vs CAD (wing.py / common.py) and BOM-A.csv (T-123b, audit C2).
-    python -I redesign/qp/A/check_build_guide_stock.py      (exit 1 on any mismatch)"""
+    python -I redesign/qp/A/check_build_guide_stock.py      (exit 1 on any mismatch)
+    An optional argument names another guide file to check."""
 import csv, math, os, re, sys
 sys.dont_write_bytecode = True
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -7,7 +8,7 @@ sys.path.insert(0, os.path.join(HERE, 'cad'))
 import a_model as m                                  # CAD constants (wing.py, common.py)
 from amodel.common import tube_g                     # CF density 1600 kg/m3 used by the CAD
 BOM = {r['id']: r for r in csv.DictReader(open(os.path.join(HERE, 'BOM-A.csv'), encoding='utf-8'))}
-G = open(os.path.join(HERE, 'BUILD-GUIDE-A.md'), encoding='utf-8').read().split('\n')
+G = open(sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, 'BUILD-GUIDE-A.md'), encoding='utf-8').read().split('\n')
 sz = lambda o, i: '%dx%d' % (round(o * 1e3), round(i * 1e3))
 EXP = {'Arm tubes': sz(m.ARM_OD, m.ARM_ID), 'Doublers': sz(2 * m.DBL_RO, m.ARM_OD),
        'V struts': sz(m.STRUT_OD, m.STRUT_ID), 'Fin ribs': sz(m.RIB_OD, m.RIB_ID)}
@@ -57,5 +58,37 @@ for n, ln in enumerate(G, 1):
     for g in re.findall(r'Weigh the two arm tubes: ([\d.]+) g', ln):
         if abs(float(g) - 2 * arm_g) > 1.0:
             err.append('L%d (d) arm pair %s g vs %.2f g computed' % (n, g, 2 * arm_g))
+# (e) tube cut list: the spar is cut to B; every piece and each BOM tube line's total fit the stock bought
+used, spar, on = {}, [], False
+for n, ln in enumerate(G, 1):
+    if ln.startswith('#'):
+        on = ln.startswith('### Tube cut list')
+    c = [x.strip() for x in ln.split('|')]
+    b = re.search(r'\b(R\d\d)\b', c[2]) if on and len(c) > 5 else None
+    if not b:
+        continue
+    b = b.group(1)
+    r = BOM.get(b)
+    s_ = re.search(r'(\d+(?:\.\d+)?) m\b', r['item']) if r else None
+    if not s_:
+        err.append('L%d (e) %s: no BOM row with a stock length in m' % (n, b))
+        continue
+    stock_mm = float(s_.group(1)) * 1e3
+    lens = [max(float(v) for v in x.split('-')) for x in c[3].split('/')]
+    qtys = [int(x) for x in c[4].split('+')]
+    if len(lens) != len(qtys) or max(lens) > stock_mm:
+        err.append('L%d (e) %s: lengths %s / qty %s do not fit %.0f mm stock' % (n, b, c[3], c[4], stock_mm))
+    used[b] = used.get(b, 0.0) + sum(l * q for l, q in zip(lens, qtys))
+    if c[1].startswith('Spar'):
+        spar.append((n, lens[0]))
+if not spar:
+    err.append('(e) no spar row in the tube cut list')
+for n, l in spar:
+    if abs(l - m.B * 1e3) > 0.5:
+        err.append('L%d (e) spar cut %.1f mm, CAD B %.1f mm' % (n, l, m.B * 1e3))
+for b, t in used.items():
+    have = int(BOM[b]['qty']) * float(re.search(r'(\d+(?:\.\d+)?) m\b', BOM[b]['item']).group(1)) * 1e3
+    if t > have:
+        err.append('(e) %s: cuts total %.1f mm, stock %s x = %.0f mm' % (b, t, BOM[b]['qty'], have))
 print('\n'.join(err) if err else 'PASS: stock %s, arm %.2f g' % (EXP, arm_g))
 sys.exit(1 if err else 0)

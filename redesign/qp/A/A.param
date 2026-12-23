@@ -1,13 +1,15 @@
 # Concept A (scaled quad tailsitter, J6 board D-182) - ArduPilot Plane parameter file, DRAFT QP-2-R1 (owner F4 / B3, 2026-11-14; D-183 props/pack, D-184 arm x1.2 + cant 16 deg; D-189 cant 17, D-191 pitch and yaw rate gains)
 # QP-4 FIXES 2026-11-15: Q_WVANE_ENABLE 0 (turbulence test failed); elevon span y 0.04-0.35 (SERVO5/6 MIN/MAX still to be bench-set for +-20 deg); balance D-187 v2 in cad/a_model.py. SITL (FIXES.md) re-run on roll rate, transition at 1.43 / 1.50 kg, back-transition (pilot yaw, vane off).
-# QP-4 fold-in 2026-11-15 (BOARD QP-3 s1 item 10, s3 D-186): harmonic notch re-based on hover 1P 100-119 Hz and set to the throttle reference until M4 confirms bidirectional DShot; BDMASK 0 until then; FC hard-mounted; leg 150 m; Q_WVANE conditional. SITL was NOT re-run on this edit (the SITL runner skips INS_HNTCH / SERVO_BLH lines).
+# QP-4 fold-in 2026-11-15 (BOARD QP-3 s1 item 10, s3 D-186): harmonic notch re-based on hover 1P 100-119 Hz and set to the throttle reference until M4 confirms bidirectional DShot; BDMASK 0 until then; FC on silicone pads (D-274; was hard-mounted); leg 150 m; Q_WVANE conditional. SITL was NOT re-run on this edit (the SITL runner skips INS_HNTCH / SERVO_BLH lines).
 # Status: PROPOSED, starting set only. Not loaded on hardware. SITL ran a hover-only JSON model of A (qp/A/sitl/SITL-A.md);
 #   gains and hover limits below are tuned on that EST model, so every one is a bench-test starting value, not a result.
 # Derived from subsystems/flight-software/K09L.param R11 (names checked there against ArduPlane 4.7.x, SITL 4.7.3-beta1).
 #   A-specific changes are marked "A:". Lines kept from K09-L carry the K09-L lesson in the comment.
-# O4b basis (AM-071, 2026-11-30): 1.915 kg EST, SunnySky X2216 V3 880KV, APC 9x4.5MR, 4S RDQ 2800 mAh, Kakute H743-Wing (D-259), cruise 18 m/s (D-255), Vs 13.65 m/s (CLmax 0.75 EST, rho 1.20).
+# O4b basis (AM-071, 2026-11-30): 1.979 kg EST (D-286), SunnySky X2216 V3 880KV, APC 9x4.5MR, 4S RDQ 2800 mAh, Kakute H743-Wing (D-259), cruise 18 m/s (D-255), Vs 13.81 m/s (1.3 Vs 17.95, CL-A-STALL-PRED in proofs/out/CHAIN.md; CLmax 0.75 EST, rho 1.20).
 #   Older comments below that name the MN2212, the Tattu 2300, 17 m/s or 1.50 kg are history; the value on each line is the O4b value. History: redesign/params/CHANGE-LOG.md.
 # Board-only lines (not in SITL): SERVO_BLH_BDMASK, SERVO_BLH_POLES. BATT_VOLT_MULT / BATT_AMP_PERVLT are the H743-Wing values (D-259); SERIALn and RC maps are confirmed at the FC0 bench step.
+# Firmware (audit E4-12): ArduPlane 4.7.4 for KakuteH7-Wing if stable by the flash day, else 4.7.3. Load this file, reboot, load it again, reboot, then read every line back.
+#   INS_HNTC2 must read MODE 0, FREQ 120, HMNCS 1.
 # Frame: x aft, y right, z up in cruise. Hover copter frame: forward = belly, right = right wing, down = tail. Motor map as K09-L.
 
 # ---------------------------------------------------------------- 1 Frame: copter-motor tailsitter (K09-L unchanged)
@@ -29,7 +31,7 @@ SERVO1_FUNCTION,33
 SERVO2_FUNCTION,34
 SERVO3_FUNCTION,35
 SERVO4_FUNCTION,36
-# elevons (K09-L map). QP-4: the drawn elevon is y 0.04-0.34 m with +-20 deg stops (BOARD s1 item 3); SERVO5/6 MIN/MAX below are K09-L pulse values: set them so full travel = +-20 deg when the servo is calibrated (bench), and re-run SITL with the 20 deg stop
+# elevons (K09-L map). QP-4: the drawn elevon is y 0.04-0.34 m with +-20 deg stops (BOARD s1 item 3); SERVO5/6 MIN/MAX: see the START note below; re-run SITL with the 20 deg stop
 # BUILD NOTE (AM-071, audit M-2): elevon servo EMAX ES3054HV (6.0-8.4 V, 20.5 g). SET THE KAKUTE H743-WING Vx JUMPER TO 8 V before the servos are plugged in (6 V default, 8 V by jumper, 6 A;
 #   docs.holybro.com kakute-h743-wing overview, read 2026-11-29). The torque claims use 0.440 N m at 8 V (EST); at the 6 V default the torque factor is 1.31 < 1.5 (fails A-P11).
 SERVO5_FUNCTION,77
@@ -40,21 +42,20 @@ Q_M_PWM_TYPE,5
 SERVO_BLH_BDMASK,0
 # 14 poles: X2216 is a 12N14P outrunner (EST: count the magnets on arrival). Only used with bidirectional DShot rpm
 SERVO_BLH_POLES,14
-SERVO_DSHOT_ESC,1
+# 2 = BLHeli_S (ArduPilot SRV_Channels.cpp; audit E4-15)
+SERVO_DSHOT_ESC,2
+# SERVO5/6 1280 / 1720 are START values (audit E4-10). First servo power-up with the pushrods OFF; the bench step sets the final values for +-20 deg.
 SERVO5_REVERSED,1
 SERVO5_TRIM,1500
-SERVO5_MIN,1003
-SERVO5_MAX,1976
+SERVO5_MIN,1280
+SERVO5_MAX,1720
 SERVO6_REVERSED,0
 SERVO6_TRIM,1500
-SERVO6_MIN,1024
-SERVO6_MAX,1997
+SERVO6_MIN,1280
+SERVO6_MAX,1720
 MIXING_GAIN,0.65
 
 # ---------------------------------------------------------------- 2 Motors and thrust
-# A: spin cap 0.90, REQUIRED (D-183): APC 9x4.5MR uncapped full duty is 13.0 A (14.3 A one motor at 1.50 kg) vs the 13 A / 180 s rating; at 0.90 one motor is 12.1 A phase / 10.9 A bus (prop_a.py).
-#   SITL: with this cap the hover cases in wind never need more than the numbers in SITL-A.md; K09-L lesson: the motor has no burst rating
-# T-083: Q_M_SPIN_MAX 1.0: the X2216 needs no motor-current cap (one motor 20.1 A fresh vs the 24.9 A EST line); a 0.90 cap would cut the sag window to +4.6 % (no download, prop_a --sched at 1.912 kg). Was 0.90 (MN2212, A-P16).
 # AM-071 (audit M-3): 0.94. One motor saturated on a fresh pack reaches 12,285 rpm (prop_a.py with the APC 12,000 rpm row extended at constant CT / CP, EST; was hidden by the table clamp) against the APC MR limit
 #   105,000 / 9 in = 11,667 rpm (apcprop.com rpm limits, read by the AM-070 audit 2026-11-29). 0.94 holds 11,667 even with no phase-lead resistance; sag T/W and the transition window stay in limits (claims).
 Q_M_SPIN_MAX,0.94
@@ -64,7 +65,8 @@ Q_M_SPIN_MAX,0.94
 SCR_ENABLE,1
 SCR_HEAP_SIZE,100000
 SCR_VM_I_COUNT,10000
-# A: pack limit. sizing_a.py peak pack current 41 A (4 x 10.3 A table at 100 %); no limiter needed below that - EST
+# Pack limit 72 A. Peak 4 x 18.66 A = 75 A is motor winding current (prop_a.py, CL-A-MOTOR-I: one motor at the cap, three hovering; not all four at once).
+#   All four at the cap, pack current 4 x duty x I / 0.98 (prop_a.full, EST): 61 A fresh, 60 A at 14.92 V, 65 A worst (15.64 V). Below 72 A: no cut in the thrust-to-weight claims.
 Q_M_BAT_CURR_MAX,72
 Q_M_BAT_IDX,0
 Q_M_BAT_CURR_TC,1
@@ -114,8 +116,8 @@ Q_A_RATE_Y_MAX,90
 #   With P 0.25 / D 0.004, gyro filter 40 Hz and D filter 32 Hz the pitch loop is unstable or has gain margin 1.0-1.7 over the three property corners and zeta 0.3-1 % (the
 #   lag of the motor, gyro and D filters turns the 12-15 Hz mode into a pole). Lower P, D and LESS lag restore it (pitch 15 / 0.002 / FLTD 40 + gyro 60: min gain margin 2.8; roll 0.20 / 0.003 / 32 + gyro 60: 2.5).
 #   D-191 (CLAIMS-FIX): with the tap-test tolerance +-20 % on the cage modes the 0.15 / 0.002 / 40 set had pitch GM 1.56-1.64 (< 2). Pitch P 0.12 / D 0.0012 / FLTD 60 (gyro 60 kept): GM 2.33 over every corner, damping, thrust scale and mode shift of 0.8-1.2 (sitl/fu_cage.py; structures/iter3_run.md); rigid crossover 2.2 Hz (was 2.6), PM 54 deg (was 56), Ms 2.2 (was 2.7).
-#   QP-4 / D-186: the FC stays on the wing-centre plate as drawn, HARD-MOUNTED (thin foam tape), NOT on the 5 mm gel pads (their stiffness is unknown; a gel mode could sit in the rate band or on hover 1P). Gel only if its frequency is measured at 40-70 Hz.
-#   REQUIRES the flight controller hard-mounted on the wing spar (C4: spar centre; D-239/D-240: 75 mm left of centre, y -75 mm, to cut the 27-30 Hz wing-flap pickup: model result, T-091; unconfirmed until T-A-TAP / tether), not on the cage hub: with the IMU on the hub the yaw (8-10 Hz) and roll (29-35 Hz) loops are unstable at zeta <= 1 % with any of these settings.
+#   FC mount (D-274, T-133 / T-135): carrier plate on four silicone Shore 30A pads, trimmed to the 29.3-32.5 Hz bench band (TP-10b 7b).
+#   The mount sits on the wing, 75 mm left of centre (y -75 mm, D-239), not on the cage hub.
 # D-282 (2026-12-08, AM-127 / AM-130): roll rate gains x 0.95: P 0.20 -> 0.19, I 0.25 -> 0.2375, D 0.003 -> 0.00285 (FLTD 20 unchanged; pitch and yaw unchanged).
 #   Why: the vibration re-run at 1.9625 kg and the current CAD inertia gave a roll-axis, hi-corner gain-margin minimum of 1.99988 (stored 300-point scan; 1.9968 refined) against the limit 2.0 (mechanism/out/T151D_report.md, T151D_data/t151d_compare_full.txt, T151D_data/t152_rollgain_stdout.txt).
 #   With the x 0.95 roll gains over all 432 cases the minimum is 2.127 (T151D_data/t152_rll095.json). SITL: roll case D282_TU09_T074 peak roll rate 61.6 deg/s (limit >= 44.8), 60 deg bank change 1.47 s (limit <= 1.7; was 1.37 s);
@@ -172,10 +174,10 @@ Q_TAILSIT_ANGLE,70
 Q_TAILSIT_ANG_VT,0
 Q_TAILSIT_THR_VT,55
 Q_TAILSIT_GSCMSK,1
-# AM-071 (m-1): disk loading 1.915 kg / (4 x pi x 0.1143^2 m2) = 11.7 kg/m2 (was 6.7 at 1.23 kg); inert while Q_TAILSIT_GSCMSK is 1
+# AM-071 (m-1): disk loading 1.979 kg EST (D-286) / (4 x pi x 0.1143^2 m2) = 12.1 kg/m2; the value below is from 1.915 kg; inert while Q_TAILSIT_GSCMSK is 1
 Q_TAILSIT_DSKLD,11.7
 # Q-assist: OFF in angle and altitude (K09-L: assist adds no lift on the same motors and bypasses the 35 deg/s clamp); speed assist below 16 m/s
-# AM-071 (M-6, review N-3): 16 = 1.16 Vs (Vs 13.77 m/s at 1.915 kg), below AIRSPEED_MIN 17; was 13, below the stall speed
+# AM-071 (M-6, review N-3): 16 = 1.16 Vs (Vs 13.81 m/s at 1.979 kg EST, D-286), below AIRSPEED_MIN 17; was 13, below the stall speed
 Q_ASSIST_SPEED,16
 Q_ASSIST_ALT,0
 Q_ASSIST_ANGLE,0
@@ -183,15 +185,15 @@ Q_ASSIST_ANGLE,0
 Q_TRANS_FAIL,15
 Q_TRANS_FAIL_ACT,1
 
-# ---------------------------------------------------------------- 5 Fixed wing (O4b: cruise 18 m/s (D-255), Vs 13.75 m/s at the predicted 1.9625 kg EST (D-280; CLmax 0.75, rho 1.20, S 0.2262 m2 drawn planform, was 0.22 m2 at AM-071); 1.3 Vs 17.88 m/s)
+# ---------------------------------------------------------------- 5 Fixed wing (O4b: cruise 18 m/s (D-255), Vs 13.81 m/s at the predicted 1.9788 kg EST (D-286; CLmax 0.75, rho 1.20, S 0.2262 m2 drawn planform, was 0.22 m2 at AM-071); 1.3 Vs 17.95 m/s)
 # T-101 D-255 (AM-059): cruise 18 m/s (cuts the elevon cruise trim about 1 deg; with the pack at the aft end of its tray slot, CG 23.49 mm, pitch use 0.59 worst of the four C3 cases).
 #   Margin to the THR_MAX 68 ceiling shrinks: level speed at the ceiling 18.5-18.8 m/s (above); SITL A1 settled at 18.1-18.3 m/s (0.2-0.7 m/s headroom). Checked on the first cruise logs (duty, M8 / TP-11).
 AIRSPEED_CRUISE,18
-# integer parameter (14.5 read back as 14 in SITL). AM-071 (M-6): 17 = 1.23 Vs at 1.915 kg (ArduPlane: about 20 % above the level stall speed = 16.5); above the 45 deg bank stall 16.4 m/s; was 16
+# integer parameter (14.5 read back as 14 in SITL). AM-071 (M-6): 17 = 1.23 Vs at 1.979 kg (ArduPlane: about 20 % above the level stall speed = 16.5); above the 45 deg bank stall 16.4 m/s; was 16
 AIRSPEED_MIN,17
 # D-255: 20 (was 18 = the new cruise); below the maximum level speed is not required, VD 24 m/s (A-P13) bounds it
 AIRSPEED_MAX,20
-# AM-071 (M-6, review N-3): 14.0 = Vs 13.77 m/s at the predicted 1.915 kg (CLmax 0.75 EST, rho 1.20, S 0.22) rounded up ~2 % (ArduPlane: slightly above the true stall speed); was 12.2 (1.50 kg)
+# AM-071 (M-6, review N-3): 14.0 = about 1 % above Vs 13.81 m/s at the predicted 1.979 kg (D-286; CLmax 0.75 EST) (ArduPlane: slightly above the true stall speed); was 12.2 (1.50 kg)
 AIRSPEED_STALL,14.0
 # QP-3: servo-gain scaling speed = cruise (was 15, left from the 15 m/s draft). Not tested separately in SITL (FBWA / CRUISE flew stable at 17 m/s with the stock gains, elevon peak 8.6 deg)
 # AM-071 (m-2): = cruise 18 (D-255); was 17
@@ -247,6 +249,7 @@ INS_HNTCH_HMNCS,3
 #   ENABLE 1 = Enabled; MODE 0 = Fixed (values 0 Fixed, 1 Throttle, 2 RPM Sensor, 3 ESC Telemetry, 4 Dynamic FFT, 5 Second RPM Sensor); FREQ = "center frequency for static notches", range 10-495 Hz;
 #   BW range 5-250 Hz (firmware Q = sqrt(2^oct) / (2^oct - 1), oct = 2 log2(FREQ / (FREQ - BW/2)): Q 2.73 for 120 / 40; libraries/Filter/NotchFilter.cpp calculate_A_and_Q, ArduPilot master on GitHub, read 2026-12-05); ATT range 5-50 dB (> 40 dB "hard notch"); HMNCS bitmask bit 0 = 1st harmonic only; OPTS 0 = single notch (no double / triple, no multi-source).
 #   The GM model (sitl/fu_cage.py A_PARAM_D191 "notch2", t133_filt.nt: firmware Q (fu_cage.ap_notch_q), depth = 10^(-ATT/20); T-133 p3) carries this notch; on hardware read the INS_HNTC2_* values back after loading (the sub-parameters appear after ENABLE 1, so load the file twice and reboot; the SITL defaults load accepted all seven, T133_sitl.md); the throttle-tracking INS_HNTCH bank above IS in the GM model since T-135 (sitl/fu_cage.py hntch_bank, BW 30, throttle points 0.42-1.00; below 0.42 down to Q_M_SPIN_MIN 0.23, where the notch fades, is not run).
+# After loading twice with reboots, read back: MODE 0, FREQ 120, HMNCS 1 (4.7.3 can load this bank wrong; audit E4-12).
 INS_HNTC2_ENABLE,1
 INS_HNTC2_MODE,0
 INS_HNTC2_FREQ,120
@@ -258,6 +261,8 @@ INS_LOG_BAT_MASK,1
 INS_LOG_BAT_OPT,5
 
 # ---------------------------------------------------------------- 6 Battery and failsafes (K09-L lessons)
+# Flight values: BATT_MONITOR 4, THR_FAILSAFE 1, FENCE_ENABLE 1. The D-286 simulation runs had all three off (sitl/run_fwd.py).
+#   Later T-293 runs (1.9788 kg) simulated low battery, radio loss and fence breach; results and fails: mechanism/out/T293_report.md.
 BATT_MONITOR,4
 # AM-071 (audit C-1): the pack current must pass the FC sensor: pack -> XT90 -> FC BAT-IN, FC BAT-OUT -> ESC battery pads (cad electrical.py E-HRN-12 / E-HRN-15). Wired straight to the ESC the
 #   sensor reads about 0 A and BATT_LOW_MAH / BATT_CRT_MAH / Q_M_BAT_CURR_MAX never act.
@@ -267,10 +272,10 @@ BATT_VOLT_MULT,18.18
 BATT_AMP_PERVLT,36.36
 # O4b: one RDQ 2800 mAh 4S 100C pack in flight (T-083); two packs are bought, flown one at a time
 BATT_CAPACITY,2800
-# T-083: Q_M_BAT_CURR_MAX 72 A = XT90 90 A / 1.25 (A-P16); four X2216 V3 on the APC 9x4.5MR draw 73 A at full duty on a fresh pack (prop_a.py EST), so it binds only there (duty 0.993).
+# T-083: Q_M_BAT_CURR_MAX 72 A = XT90 90 A / 1.25 (A-P16); four X2216 V3 on the APC 9x4.5MR draw 73 A at full duty on a fresh pack (prop_a.py EST); with the spin cap they stay below 72 A (see the pack limit note in section 2).
 # T-083: BATT_CAPACITY 2800 (O4b RDQ 2800 pack; was 2300 stale). BATT_LOW_MAH 790 = 2800 - 0.72 x 2800 (784, rounded up); BATT_CRT_MAH 420 = 345 x 2800 / 2300.
 # remaining-capacity triggers (was, 2300 pack): usable = 0.90 worn-pack floor x 0.80 (20 % reserve) = 72 % of 2300 = 1656 mAh, so BATT_LOW fires at 2300 - 1656 = 644, set 650 mAh left (28 %).
-#   That budget covers hover 180 s incl the 40 s go-around, two transitions, climb and 4.71 min of cruise at 1.396 kg (MISSION.md s4) (3.41 min needed). Critical at 15 % = 345 mAh
+#   Critical at 15 % = 345 mAh (2300 pack). Current hover budget: 141.7 s (D-288).
 BATT_LOW_MAH,790
 BATT_CRT_MAH,420
 BATT_LOW_VOLT,14.4
@@ -280,9 +285,12 @@ BATT_FS_VOLTSRC,1
 BATT_FS_LOW_ACT,6
 BATT_FS_CRT_ACT,4
 BATT_ARM_VOLT,16.0
-SERIAL6_PROTOCOL,23
+# ELRS receiver on pads R5 / T5 (UART5 with DMA); pad R6 is a timer input (audit E4-3).
+SERIAL5_PROTOCOL,23
+SERIAL6_PROTOCOL,-1
 RSSI_TYPE,3
 RC_OPTIONS,8480
+# Flight value (see the note at BATT_MONITOR).
 THR_FAILSAFE,1
 # K09-L S7: RC loss declared 1.0 s after the last frame, QLAND in Q modes within 1.2 s
 RC_FS_TIMEOUT,1.0
@@ -320,6 +328,7 @@ RC9_OPTION,31
 ARMING_RUDDER,0
 # fence: K09-L S9 lesson, in a Q mode a breach starts RTL = a forward transition at hover throttle, and the mode switch is refused during recovery.
 #   A: 110 m ceiling unchanged (the mission is 31 m climb, sizing_a.py); the flight card must say a breach is a pitch-over
+# Flight value (see the note at BATT_MONITOR).
 FENCE_ENABLE,1
 FENCE_TYPE,3
 FENCE_ACTION,1
@@ -327,10 +336,13 @@ FENCE_ALT_MAX,110
 # QP-4 7.2 #2: radius 240 m (BOARD s1 item 7; was 250). SITL as-drawn: far point 126 m + the cruise-failsafe run-out, see review/QP-4/ASDRAWN.md
 FENCE_RADIUS,240
 FENCE_MARGIN,10
-AHRS_ORIENTATION,0
-# IMU offset (T-092, D-239): FC hard-mounted 75 mm off the wing centre, left side. Board centre taken as the IMU position (the IMU chip position on the Kakute H743-Wing is "-", not published: +-10 mm EST).
+# 6 = yaw 270: board arrow toward the left wing tip. The two props-off tilt tests in build step E3h decide the value.
+#   Other mounting angles: 0 arrow to the leading edge, 2 right tip, 4 trailing edge, 6 left tip (audit E4-1).
+AHRS_ORIENTATION,6
+# IMU offset (T-092, D-239): FC (on its silicone pads, D-274) 75 mm off the wing centre, left side. Board centre taken as the IMU position; scaled from the Holybro drawing the chip is 2.7 mm further left (y -77.7 mm, EST): use it when INS_POS is reset.
 # Body frame x forward (= -x CAD, LE side), y right (= +y CAD, servo R), z down (= -z CAD), relative to the CAD CG (sitl/cad_mass.json, 2026-11-23: x 22.05 mm aft of the LE, y -3.32 mm, z 6.56 mm; board centre x 47.0, y -75.0, z 17.68 mm, redesign/qp/A/cad/amodel/electrical.py FC_*).
 # ArduPilot reference point of INS_POS: assumed relative to the CG (ArduPilot parameter text not re-read this session: verify against the firmware version before flight). Re-measure with the as-built CG (T-A-CG-BREADBOARD).
+# The values below were set for CG x 22.05 mm; the flying CG is 27.51 mm. Reset them from the measured CG and IMU position (TEST-PLAN-O4B.md TP-2, before the first powered test).
 INS_POS1_X,-0.0250
 INS_POS1_Y,-0.0717
 INS_POS1_Z,-0.0111

@@ -49,7 +49,7 @@ hub = tuple(sum(m.mworld(st, (-0.0475, 0.0, 0.0))[k] for st in m.ST) / 4.0 for k
 # elevon hinge inertia (one elevon, about the hinge axis): foam + tape 8.5 g plate (ce wide), balance horn + lead
 ce = m.C - m.XH
 Ih_elevon = mass_of("WNG-006-R") * ce * ce / 3
-lead_kg = (m.PARTS["WNG-007-R"]["mass_g"] - 0.5) / 1000   # D-205: lead from the part table (12.8 g; QP-4 FIXES D-187 v2 was 15.6 g), 20 mm ahead of the hinge; 2 tabs 0.5 g (11 mm), 2 caps 1.0 g sit on the wing, not the elevon
+lead_kg = (m.PARTS["WNG-007-R"]["mass_g"] - 0.5) / 1000   # lead from the part table (10.0 g), 20 mm ahead of the hinge; 2 tabs 0.5 g (11 mm), 2 caps 1.0 g sit on the wing, not the elevon
 vx, vz = m.BAL_REACH, m.HINGE_Z - (m.HINGE_Z + m.BAL_DZ)
 Ih_bal = 0.0005 * 0.011 ** 2 + lead_kg * (vx * vx + vz * vz)
 # elevon CG offset from the hinge (+ aft) with and without the balance
@@ -62,7 +62,7 @@ out = dict(mass_basic_kg=M, cg_x_m=X[0], cg_y_m=X[1], cg_z_m=X[2],
            prop_hub_x_aft_of_LE_m=hub[0], motor_station_y=m.YM, motor_station_z=m.ZM, x_ground_m=m.X_GROUND, fin_y_m=m.YFIN, fin_h_m=m.FIN_H,
            elevon=dict(hinge_inertia_one_elevon_kgm2=Ih_elevon, hinge_inertia_balance_one_kgm2=Ih_bal, hinge_inertia_total_kgm2=Ih_elevon + Ih_bal,
                        cg_aft_of_hinge_unbalanced_m=cg_off_unbal, cg_aft_of_hinge_balanced_m=cg_off_bal, y0=m.ELEV_Y0, y1=m.ELEV_Y1, lim_deg=m.ELEV_LIM,
-                       balance_mass_each_g=m.PARTS["WNG-007-R"]["mass_g"]),   # FIXES2: 16.1 g (lead 15.6 + tabs 0.5); caps are WNG-008, damper WNG-009/010,
+                       balance_mass_each_g=m.PARTS["WNG-007-R"]["mass_g"]),   # lead 10.0 + tabs 0.5 g; caps are WNG-008, damper WNG-009/010,
            pack_x_m=list(m.PACK_X), trim_m=m.TRIM, trim_fwd_m=m.TRIM_FWD)
 json.dump(out, open(os.path.join(HERE, "cad_mass.json"), "w"), indent=1)
 sys.path.insert(0, os.path.join(HERE, ".."))

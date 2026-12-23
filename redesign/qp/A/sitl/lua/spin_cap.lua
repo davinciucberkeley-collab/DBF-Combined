@@ -60,7 +60,8 @@ local function update()
     return update, UPDATE_MS
   end
   if bad then bad = false; gcs:send_text(6, "spin_cap: battery reading good again") end
-  local dt = last_ms and (now - last_ms) * 0.001 or 0.0
+  -- dt is capped so a held bad reading cannot be followed by a step in the cap (audit E4-16)
+  local dt = last_ms and math.min((now - last_ms) * 0.001, 2 * UPDATE_MS * 0.001) or 0.0
   last_ms = now
   if vf == nil then vf = v else vf = vf + (v - vf) * dt / (FILT_TAU_S + dt) end
   local target = cap_of(vf)

@@ -1,5 +1,5 @@
 {
- "bodies": 626,
+ "bodies": 711,
  "defects": [
   "MEC-004-L body \"horn rib 2.0 mm PETG through the elevon, 2.5-55 mm aft of the hinge line (D-271: the rib below the skin is the full 2 mm)\": zero-width spike / repeated point in a loop (removed in the export)",
   "MEC-004-R body \"horn rib 2.0 mm PETG through the elevon, 2.5-55 mm aft of the hinge line (D-271: the rib below the skin is the full 2 mm)\": zero-width spike / repeated point in a loop (removed in the export)",
@@ -20,9 +20,9 @@
     {
      "a": "HWC-001",
      "at_mm": [
-      58.53,
-      -62.76,
-      22.19
+      59.76,
+      -61.53,
+      22.29
      ],
      "b": "HWC-003",
      "bodies": [
@@ -58,19 +58,6 @@
       "AVN-006 \"total-pressure outlet barb on the block rear face (EST position and OD 2.0)\" x AVN-009-T \"silicone tubing 2 / 4 mm along the CAD route (D-208)\" 0.02 mm"
      ],
      "depth_mm": 0.017
-    },
-    {
-     "a": "E-HRN-08#1",
-     "at_mm": [
-      64.45,
-      -78.9,
-      13.25
-     ],
-     "b": "E-HRN-08#2",
-     "bodies": [
-      "E-HRN-08 \"wire strand 1 (1.2 mm)\" x E-HRN-08 \"wire strand 2 (1.2 mm)\" 0.02 mm"
-     ],
-     "depth_mm": 0.021
     },
     {
      "a": "AVN-005",
@@ -152,7 +139,7 @@
    ]
   }
  ],
- "seconds": 429.4,
+ "seconds": 1054.6,
  "skipped": [
   [
    "HRD-001",

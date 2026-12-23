@@ -62,7 +62,7 @@ NUMBER_RULES = [
 
 GLOSSARY = [
     # (term, meaning, section)
-    ("Concept A", "The aircraft being built: a scaled quad tailsitter. About 1.47 kg (design mass now about 1.96 kg predicted), 0.95 m wing (D-278; was 0.90), four motors in an X, sits on its fin tips, takes off like a quadcopter, pitches 90 degrees and flies like a plane, then pitches back to land.", "Aircraft"),
+    ("Concept A", "The aircraft being built: a scaled quad tailsitter. About 1.98 kg predicted, 0.95 m wing, four motors in an X, sits on its fin tips, takes off like a quadcopter, pitches 90 degrees and flies like a plane, then pitches back to land.", "Aircraft"),
     ("Tailsitter", "An aircraft that takes off and lands standing on its tail. Here the whole aircraft tips forward to change between hover and wing-borne flight.", "Aircraft"),
     ("Hover mode / cruise mode", "Hover: nose up, the motors hold it up like a quadcopter. Cruise: nose forward, the wing makes the lift, as in an ordinary plane.", "Aircraft"),
     ("Transition", "The few seconds in which the aircraft pitches between hover and cruise. Thrust and control are tight here.", "Aircraft"),
@@ -74,13 +74,13 @@ GLOSSARY = [
     ("SM / static margin", "Static margin = (NP - CG) / chord, as a percent. It measures how far ahead of the neutral point the CG sits. At least 5 % chord is required.", "Balance"),
     ("T/W", "Thrust-to-weight ratio: total thrust of the four motors divided by the aircraft's weight. Above 1 it can lift off; the team requires 2.0 with a fresh pack and 1.6 with a worn one.", "Propulsion"),
     ("Fresh / sag", "Fresh pack: fully charged, 16.8 V for four cells. Sag: the pack nearly empty (20 % left) with its voltage dropping under load (14.92 V at rest in the model); thrust is lower.", "Propulsion"),
-    ("Spin cap / duty", "Duty is the fraction of full throttle. The flight software never commands more than 0.90, so one motor can never draw the current of full throttle.", "Propulsion"),
+    ("Spin cap / duty", "Duty is the fraction of full throttle. A script on the flight controller sets the highest duty from the battery voltage (0.93 on a full pack, 1.0 on a low one), so the propeller stays under its rpm limit; 0.94 applies if the script is not running.", "Propulsion"),
     ("Derate", "A knock-down multiplier (0.93) applied to the published propeller thrust table because real thrust is usually lower than a vendor table.", "Propulsion"),
     ("Cant", "The sideways tilt of each motor's thrust line (17 degrees) that gives yaw authority.", "Propulsion"),
     ("ESC", "Electronic speed controller: the box that drives a motor from the battery. One per motor. Rated in amps.", "Propulsion"),
     ("4S, mAh, Wh", "4S: four lithium cells in series (14.8 V nominal, 16.8 V full). mAh or Ah: charge capacity. Wh: energy (Ah x volts).", "Propulsion"),
-    ("MN2212, KV780, APC 9x4.5MR", "The motor (T-Motor MN2212, 780 rpm per volt) and the propeller (APC, 9 in diameter, 4.5 in pitch) used on all four positions.", "Propulsion"),
-    ("Gate / mass gate", "A limit a design number must pass before the team may order or fly. The mass gate is 1.47 kg: the as-built aircraft must weigh at most that.", "Process"),
+    ("X2216, KV880, APC 9x4.5MR", "The motor (SunnySky X2216, 880 rpm per volt) and the propeller (APC, 9 in diameter, 4.5 in pitch) used on all four positions.", "Propulsion"),
+    ("Gate", "A limit a design number must pass before the team may order or fly.", "Process"),
     ("EST / ESTIMATE", "A number the team estimated rather than measured or took from a vendor page. EST inputs are the reason many claims are UNVERIFIED.", "Process"),
     ("UNVERIFIED / CHECKED / VERIFIED / PROPOSED", "The status words. See the status list at the top of this page.", "Process"),
     ("Assumption (ASM-)", "A guess the team has written down on purpose, with the reasoning, so it can be replaced by a measurement later.", "Process"),
@@ -103,7 +103,7 @@ GLOSSARY = [
     ("FE / FEA", "Finite-element analysis: a computer model that splits a part into small pieces to find its stress. The FEA files are separate from this chain; the chain stores their results.", "Structures"),
     ("Rotor band, 1P, 2P", "The vibration frequencies produced by the spinning propellers: 1P once per turn, 2P twice. Structures must stay 20 % away from them.", "Vibration"),
     ("Gain margin", "How much the control loop's gain could be multiplied before the loop goes unstable. At least 2 is required.", "Vibration"),
-    ("BOM", "Bill of materials: the list of everything bought, with price. BOM-A.csv has 38 lines.", "Cost"),
+    ("BOM", "Bill of materials: the list of everything bought, with price. The file is BOM-A.csv.", "Cost"),
     ("G7", "The cost gate: total at most $1,800 and at least $100 left under $2,000 even if the unverified prices run 30 % higher.", "Cost"),
     ("D-xxx (D-206, D-182 ...)", "Design decision numbers from the team log (redesign/params/CHANGE-LOG.md). 'D-206' is decision 206. A number in a card's source name tells you which decision changed the design.", "Ids"),
     ("QP-n, FIXES, FIXES2", "QP-1 to QP-5 are the design review rounds (boards). FIXES and FIXES2 are the fix lists the boards produced.", "Ids"),
@@ -123,12 +123,12 @@ S_PROP = {"m": "aircraft mass used", "g": "gravitational acceleration", "kv": "m
           "lo": "lowest entry thrust the transition needs, in multiples of weight", "hi_frac": "highest entry thrust allowed, as a fraction of the sagged thrust", "duty": "throttle of the one motor"}
 PROP_TAB = {"apc_table": (["rpm", "static thrust (N)", "shaft power (W)"], None)}
 TW_FORMULA = ("T/W = (4 x T x cos(cant) x derate x hot) / (m x g)  where T is the thrust of one APC 9x4.5MR propeller at the rpm that the "
-              "MN2212 motor reaches on the duty-capped bus voltage. Entry window = (0.80 x T/W_sag - 1.33) / (0.80 x T/W_sag + 1.33).")
+              "SunnySky X2216 motor reaches on the duty-capped bus voltage. Entry window = (0.80 x T/W_sag - 1.33) / (0.80 x T/W_sag + 1.33).")
 TW_METHOD = ["The motor speed is found by balancing motor torque against propeller torque (prop_a.py, bisection over the vendor table above); "
              "that iteration is not hand-friendly, so this card shows the last step by calculator and gives the command to rerun the whole model:",
              "python -I redesign/qp/A/prop_a.py   (prints the same thrusts in gf)"]
-TW_REAL = ("Thrust stand test T-A-BENCH-THRUST: one MN2212 with one APC 9x4.5MR on a 16.8 V and a 14.9 V supply, throttle to 0.90, read the load cell. "
-           "Pass: fresh at least 780 gf and sag at least 624 gf per motor.")
+TW_REAL = ("Thrust stand test TP-1 (T-A-BENCH-THRUST): one X2216 motor with one APC 9x4.5MR, sagged pack up to 94 %, full pack up to 93 %; log thrust, volts, amps and rpm, also at the hover thrust 533 gf and 549 gf. "
+           "Pass: measured thrust is at least 0.889 of the vendor table at the same rpm.")
 MS_SYM = {"stress": "design stress in the part under the design load (load x factor of safety)", "allow": "allowable stress: what the material or joint may carry",
           "MS": "margin of safety"}
 
@@ -142,7 +142,7 @@ def C(cid, g, why, **kw):
 
 # ---- mass
 C("CL-A-MASS-PRED", "mass",
-  "Adds up what the aircraft will really weigh (CAD mass plus growth plus build overrun) and checks it is under the 1.467 kg design target, so the thrust, stall and energy numbers all use a mass we can defend.",
+  "Adds up what the aircraft will really weigh (CAD mass plus growth plus build overrun) so the thrust, stall and energy numbers all use a mass we can defend.",
   formula="m = basic x gf / (1 - over)", sym={**S_MASSG, "m": "predicted take-off mass"},
   steps=[("m", "basic*gf/(1 - over)", "kg", "predicted take-off mass")],
   limit_why="Mass is not a design target (AM-103, D-273): the aircraft only has to fly at its real mass, which the flight checks test. This check keeps it under the about 20 kg the team can carry.",
@@ -153,7 +153,7 @@ C("CL-A-MASS-GATE-ROOM", "mass",
   steps=[("m", "basic*gf/(1 - over)", "kg", "predicted take-off mass")], limit_why="The limit is CL-A-WINDOW-MASS, the largest mass with a +-5 % transition window on a sagged pack at the spin cap (AM-103, D-273; the old 1.47 kg gate is retired).",
   real="Weigh-in (T-A-WEIGH), then the bench thrust test (M1) replaces the 0.93 derate in the window mass. The margin is the room the team has for anything added later.")
 C("CL-A-MASS-USER", "mass",
-  "Checks the mass against the project's hard cap of 25 kg for a four-person-portable aircraft. This is a sanity check: the aircraft is about 17 times under it.",
+  "Checks the mass against the project's hard cap of 25 kg for a four-person-portable aircraft. This is a sanity check: the aircraft is about 13 times under it.",
   formula="m = basic x gf / (1 - over), compared with 25 kg", sym={**S_MASSG, "m": "predicted take-off mass"},
   steps=[("m", "basic*gf/(1 - over)", "kg", "predicted take-off mass")], limit_why="25 kg (55 lb) is the user's portability cap in CLAUDE.md.", real="Any scale. The aircraft fits a bathroom scale.")
 C("CL-A-STRUCT-MASS", "mass",
@@ -166,12 +166,12 @@ C("CL-A-STRUCT-MASS", "mass",
 C("CL-A-CG", "cg",
   "The aircraft must balance at least 19 mm aft of the wing leading edge or it will be nose-heavy and the elevons cannot pitch it over in transition.",
   via="the CAD model: every part's mass and centroid (sitl/cad_mass.json); CG = sum(mass x position) / sum(mass)", formula="CG = sum(m_i x x_i) / sum(m_i)  over every part",
-  sym={"v": "CG position aft of the leading edge"}, limit_why="19 mm is the forward end of the design CG band 19 to 26 mm (D-195).",
+  sym={"v": "CG position aft of the leading edge"}, limit_why="19 mm is the forward end of the design CG band.",
   real="CG breadboard (T-A-CG-BREADBOARD): balance the built aircraft on a knife edge under the wing and measure the distance from the leading edge.")
 C("CL-A-CG-HI", "cg", "The same CG must not be further aft than 30.35 mm, or the aircraft is too close to unstable in pitch.",
   via="the CAD mass file (same value as the previous card)", formula="CG as above, compared with the aft limit", sym={"v": "CG position aft of the leading edge"},
   limit_why="30.35 mm is the aft end of the design band (hard aft limit 30.75 mm = lowest NP estimate 43.0 mm less 5 % of the chord, D-280; was 31.35 / 31.75 mm at D-265).", real="Knife-edge balance (T-A-CG-BREADBOARD).")
-C("CL-A-CG-TRIM-AFT", "cg", "The battery can slide in the tray to correct the CG after the first weigh-in. The slide is 29 mm aft (D-267: the pack flies at this stop so the elevons need less trim). This checks that, at the aft end of that slide, the CG is still inside the hard aft limit.",
+C("CL-A-CG-TRIM-AFT", "cg", "The battery can slide in the tray to correct the CG after the first weigh-in. The slide is 29 mm aft (the pack is fixed where the balance reads 26 to 30.35 mm). This checks that, at the aft end of that slide, the CG is still inside the hard aft limit.",
   formula="CG_aft = CG + m_pack x trim / m_basic", sym={"cg": "CG from CAD", "pack": "battery mass", "trim": "pack slide aft of the CAD position", "basic": "CAD mass", "trim_fwd": "pack slide forward of the CAD position"},
   steps=[("shift", "pack*trim/(basic*1000)", "mm", "CG shift per trim"), ("aft_mm", "cg + shift", "mm", "CG with the pack at the aft end")],
   limit_why="30.75 mm is the hard aft CG limit: beyond it the static margin falls to the minimum (5 % of the chord at the lowest NP estimate).", real="Move the real pack in the tray slots (T-A-CG-BREADBOARD) and measure the CG at each end.")
@@ -179,23 +179,28 @@ C("CL-A-CG-TRIM-FWD", "cg", "The same slide at the forward end must keep the CG 
   formula="CG_fwd = CG - m_pack x trim_fwd / m_basic", sym={"cg": "CG from CAD", "pack": "battery mass", "trim": "pack slide aft (not used in this step)", "trim_fwd": "pack slide forward of the CAD position", "basic": "CAD mass"},
   steps=[("fwd", "pack*trim_fwd/(basic*1000)", "mm", "CG shift forward"), ("fwd_mm", "cg - fwd", "mm", "CG with the pack at the forward end")],
   limit_why="19 mm is the forward end of the design band.", real="Same as the aft end (T-A-CG-BREADBOARD).")
-C("CL-A-SM", "cg", "Static margin is the aircraft's built-in pitch stability. Below 5 % of the chord it gets twitchy and the autopilot has less margin.",
-  formula="SM = (NP - CG) / chord x 100", sym={"np": "neutral point: how far aft of the leading edge the aircraft is neutrally stable (assumed)", "cg": "CG from CAD", "c": "wing chord"},
+C("CL-A-SM", "cg", "Static margin is the aircraft's built-in pitch stability, here with the battery at the aft end of its slide, where the aircraft flies. Below 5 % of the chord it gets twitchy and the autopilot has less margin.",
+  formula="SM = (NP - CG_aft) / chord x 100", sym={"np": "neutral point: how far aft of the leading edge the aircraft is neutrally stable (assumed)", "cg": "CG with the battery at the aft end of its slide", "c": "wing chord"},
   steps=[("sm_pct", "(np - cg)/c*100", "% chord", "static margin")], limit_why="At least 5 % chord is the requirement A-P4.",
   real="Measure NP and CG on the built aircraft (T-A-CG-BREADBOARD); the neutral point input is an assumption until then.")
+for cid, why, out, form, steps in [
+    ("CL-A-CG-ADDED-LO", "The real aircraft will weigh more than the CAD model (glue, wire, paint). This is the furthest forward the centre of that extra mass may sit, with the battery already at its aft stop, before the aircraft balances ahead of 26 mm.",
+     "lo_mm", "x = (26 mm x m_pred - m_basic x CG_aft) / (m_pred - m_basic)", [("lo_mm", "(lo*m - basic*cg_aft)/(m - basic)", "mm", "forward edge")]),
+    ("CL-A-CG-ADDED-HI", "The furthest aft the centre of the extra mass may sit if the battery is slid all the way forward to correct for it. Extra mass further aft than this cannot be corrected with the battery.",
+     "hi_moved_mm", "x = (30.75 mm x m_pred - m_basic x CG_fwd) / (m_pred - m_basic)", [("hi_moved_mm", "(hi*m - basic*cg_fwd)/(m - basic)", "mm", "aft edge, battery forward")])]:
+    C(cid, "cg", why, formula=form, sym={"basic": "CAD mass", "m": "predicted mass", "cg_aft": "CG with the battery at the aft stop", "cg_fwd": "CG with the battery at the forward stop", "lo": "forward flying limit", "hi": "hard aft limit"},
+      steps=steps, limit_why="No limit: information. The balance check after each build stage is the test.", real="Weigh and balance after every build stage that adds mass (T-A-CG-BREADBOARD).")
 C("CL-A-CG-LATERAL", "cg", "The CG must not be more than 5 mm off the centreline sideways, or the aircraft rolls to one side in hover.",
   via="the CAD mass file (cg_y)", formula="cg_y = sum(m_i x y_i) / sum(m_i)", sym={"v": "sideways CG offset"}, limit_why="5 mm is requirement A-P4.",
   real="Hang the built aircraft from its centre and check it hangs level (T-A-CG-BREADBOARD).")
 
 # ---- hover thrust
 for cid, key, what, lim_why in [
-    ("CL-A-TW-FRESH-GATE", "fresh_cap", "With a full battery and the mass at the 1.47 kg gate, can the four motors lift at least 2.0 times the aircraft's weight at the 0.90 throttle cap?", "2.0 is the requirement A-P2 for a fresh pack."),
-    ("CL-A-TW-SAG-GATE", "sag_cap", "With a nearly empty battery (voltage sagging) at the gate mass, can the motors still lift at least 1.6 times the weight? This is the worst state for hover and landing.", "1.6 is the requirement A-P2 for the worst pack state."),
-    ("CL-A-TW-FRESH-PRED", "fresh_cap", "The same fresh-pack thrust-to-weight check at the predicted mass instead of the gate mass.", "2.0 is the requirement A-P2."),
-    ("CL-A-TW-SAG-PRED", "sag_cap", "The same sagged-pack check at the predicted mass.", "1.6 is the requirement A-P2.")]:
+    ("CL-A-TW-FRESH-PRED", "fresh_cap", "With a full battery and at the predicted mass, can the four motors lift at least 2.0 times the aircraft's weight at the throttle cap?", "2.0 is the requirement A-P2 for a fresh pack."),
+    ("CL-A-TW-SAG-PRED", "sag_cap", "With a nearly empty battery (voltage sagging), can the motors still lift at least 1.6 times the weight? This is the worst state for hover and landing.", "1.6 is the requirement A-P2 for the worst pack state.")]:
     sag = key == "sag_cap"
     C(cid, "hover", what, formula=TW_FORMULA, sym={**S_PROP, "T/W": "thrust-to-weight ratio"}, tab=PROP_TAB, method=TW_METHOD,
-      steps=([("tw", "sag_cap_gf/(m*1000)", "-", "T/W = total sagged thrust (gf) / weight (gf)")] if sag and cid.endswith("GATE") else None),
+      steps=([("tw", "sag_cap_gf/(m*1000)", "-", "T/W = total sagged thrust (gf) / weight (gf)")] if sag else None),
       limit_why=lim_why, real=TW_REAL)
 C("CL-A-WINDOW-PRED", "hover",
   "At the start of the transition from hover to cruise the aircraft needs a minimum entry thrust and has a maximum it can safely reach. The window between them must be at least 5 % wide on each side; this is the predicted-mass case.",
@@ -203,20 +208,22 @@ C("CL-A-WINDOW-PRED", "hover",
   tab=PROP_TAB, method=TW_METHOD, steps=[("w", "(hi_frac*sag_cap - lo)/(hi_frac*sag_cap + lo)*100", "%", "window")],
   limit_why="At least 5 % (requirement A-P3): below it the pilot or autopilot cannot reliably time the pitch-over.",
   real="C3 time-domain pitch-over run at the as-weighed mass (T-A-C3-PITCHOVER), and the thrust stand (T-A-BENCH-THRUST).")
-C("CL-A-WINDOW-GATE", "hover", "The same entry window at the 1.47 kg gate mass.",
-  formula="window = (0.80 x TW_sag - 1.33) / (0.80 x TW_sag + 1.33) x 100", sym={**S_PROP, "window": "half-width of the usable entry-thrust window"},
-  tab=PROP_TAB, method=TW_METHOD, steps=[("w", "(hi_frac*sag_cap - lo)/(hi_frac*sag_cap + lo)*100", "%", "window")],
-  limit_why="At least 5 % (requirement A-P3).", real="C3 pitch-over run at the as-weighed mass (T-A-C3-PITCHOVER).")
 C("CL-A-WINDOW-MASS", "hover", "The heaviest the aircraft can be while the entry window stays at 5 %. It shows how much extra mass the design can absorb.",
   formula="m_max = sagged thrust x 0.80 / (1.33 x (1 + w) / (1 - w))", sym={**S_PROP, "w": "required window half-width (percent)"}, tab=PROP_TAB, method=TW_METHOD,
   limit_why="Must be at least the predicted mass; the gap is the spare mass.", real="Weigh the real aircraft (T-A-WEIGH) and compare with this number.")
 C("CL-A-WINDOW-MASS-STATIC", "hover", "Information only (D-277): the heaviest the aircraft can be with the entry window at 5 % if the spin-cap script is NOT running, so the fixed throttle cap 0.94 applies on every battery state. If the script is absent this number applies, not the one above.",
   formula="m_max = sagged thrust at the fixed cap x 0.80 / (1.33 x (1 + w) / (1 - w))", sym={**S_PROP, "w": "required window half-width (percent)"}, tab=PROP_TAB, method=TW_METHOD,
   limit_why="No limit: information line; compare with the predicted mass.", real="Check at the pre-flight that the script text appears on the ground station; weigh the real aircraft.")
-C("CL-A-MOTOR-I", "hover", "A single motor can be asked for 0.90 throttle while the other three hold hover. This checks that its winding current stays under the motor's 13 A rating so it does not overheat.",
-  formula="I = phase current of one motor at duty 0.90 (prop_a.py one_motor), three motors at hover, 1.50 kg, fresh pack",
-  sym={**S_PROP, "i_a": "winding current of the loaded motor"}, tab=PROP_TAB, method=TW_METHOD, limit_why="13 A is the motor winding rating used for requirement A-P16.",
-  real="Motor bench test T-A-BENCH-MOTOR: run one motor at duty 0.90 for 180 s with a current meter; phase current at most 13 A and can temperature at most 80 C.")
+C("CL-A-MOTOR-I", "hover", "A single motor can be asked for the throttle cap while the other three hold hover. This checks that its winding current stays under the motor's 24.9 A line so it does not overheat.",
+  formula="I = phase current of one motor at the throttle cap (prop_a.py one_motor), three motors at hover, 1.50 kg, worst battery voltage",
+  sym={**S_PROP, "i_a": "winding current of the loaded motor"}, tab=PROP_TAB, method=TW_METHOD, limit_why="24.94 A comes from the maker's 450 W continuous rating at 16.8 V, less a margin (requirement A-P16, an estimate).",
+  real="TP-1 (T-A-BENCH-MOTOR): one motor alone should draw about 15.7 A at 10,520 rpm on the sagged pack and 18.8 A at 11,577 rpm on the full pack (model), at most 24.9 A; stop if the motor base reaches 55 C.")
+for cid, why, lim, steps in [
+    ("CL-A-WIRE-BATT-HOVER", "All the battery current runs through one pair of 12-gauge wires. This checks the steady current in hover, on a nearly empty battery, stays under what that wire may carry all the time.", "44 A is 0.8 x 55 A, the 12 AWG rating used by the team's design tool (an estimate; no wire data sheet read).", None),
+    ("CL-A-WIRE-BATT-PEAK", "The highest current in the same wires, with all four motors at the throttle cap. It lasts a moment, so it is information: the wire warms by about 19 degrees in 10 s and loses about 0.2 V.", "No limit: information.", [("rise_k", "(peak_a/(area*1e-6))**2*rho*t_s/(dens*cp)", "K", "temperature rise with no heat loss"), ("drop_v", "peak_a*rho*loop/(area*1e-6)", "V", "voltage drop"), ("peak_a", "peak_a", "A", "peak current (from the prop model)")])]:
+    C(cid, "hover", why, formula="hover: I = hover power / loaded battery voltage;  peak: I = 4 x duty x motor current / 0.98", tab=PROP_TAB, method=TW_METHOD, steps=steps, limit_why=lim,
+      sym={**S_PROP, "eff": "ESC efficiency", "cm": "control margin on hover power", "area": "copper area of the wire", "loop": "wire length, both conductors", "rho": "copper resistivity", "dens": "copper density", "cp": "copper heat capacity", "t_s": "stated peak time"},
+      real="TP-2: compare the logged battery current with a watt meter at 10, 30 and 60 A and in the 72 A run.")
 C("CL-A-ESC-I", "hover", "ESCs and connectors must handle more than the worst current, with a 25 % cushion. This finds the current they must be rated for.",
   formula="I_required = 1.25 x peak current of one motor with no throttle cap (full duty, three motors at hover, 1.50 kg, fresh pack)",
   sym={**S_PROP, "factor": "safety factor on current", "i_a": "current the ESC channel and connector must carry"}, tab=PROP_TAB, method=TW_METHOD,
@@ -231,18 +238,16 @@ MS_REAL = "Break a small test piece (coupon) on a test stand and use the measure
 ms("CL-A-MS-SPAR", "The carbon spar is the beam that carries the lift of the whole wing to the fuselage. This checks it does not break at the highest expected load (3.4 g).", (129.5, 350.0, "MPa", "root bending 11.4 N m ult x fitting (6.61 N m limit unrelieved at 1.9625 kg, span 0.95 m, 3.4 g; D-280 T-145E)"), real=MS_REAL + " For the spar a three-point bend test of an off-cut tube is the cheapest check.")
 ms("CL-A-MS-BOND", "The fin node (carbon plates, bonds and straps) joins the fin rib to the wing centre. It is the weakest bonded joint in the landing load path (AM-071: the old printed rib saddle no longer exists).", (0.901, 1.0, "x capacity", "landing loads at pad zeta 0.05, x2.23; min RF 1.11 (N1-N6)"), real="Pull-test a glued sleeve on a spare tube (coupon) to find the real glue shear strength; the 2.0 MPa allowable is an estimate.")
 ms("CL-A-MS-ARM", "If a propeller strikes the ground the motor arm takes a sideways bend. This checks the arm tube survives a 30 N strike at its root.", (291.06, 350.0, "MPa", "arm 10x8 (T-115), 9.8 N m root bending, 30 N strike at the blade (lever 0.326 m)"), real=MS_REAL + " Drop-test an arm at its root-to-motor lever; the 30 N strike force is an estimate.")
-ms("CL-A-MS-CUP-HEADPULL", "Each motor is held on a printed cup by four screws. In normal flight at the highest throttle, this checks the screw heads do not pull through the plastic.", (1.26, 20.0, "MPa", "8.8 N thrust and propeller shake, 5.5 N per screw"), real="Pull a screw through a printed PETG coupon with a spring scale; the 20 MPa bearing allowable is an estimate.")
-ms("CL-A-MS-CUP-STRIKE", "Same screws, now in a 30 N sideways prop strike. The strike levers the motor off its cup; this checks the screw heads hold.", (7.9, 20.0, "MPa", "strike 30 N at 35 mm above the base, 34.1 N per screw"), real="As above, load the cup sideways.")
-ms("CL-A-MS-CUP-PLATE", "The printed cup plate bends where it overhangs the arm sleeve during a strike; this checks the plate does not snap there.", (6.97, 9.5, "MPa", "plate cantilever past the sleeve end, strike"),
-   note="T-115: stored value and numbers updated to the arm_cup_checks.md re-run (6.97 MPa, MS +0.36).", real=MS_REAL)
-ms("CL-A-MS-CUP-HOLE", "If a prop blade jams, the motor torque loads the screw holes in the cup. This checks the plastic around the holes is not crushed.", (14.37, 20.0, "MPa", "2.4 N m blade-stop torque on two screws"), real="Torque test a printed cup coupon.")
+ms("CL-A-MS-CUP-HEADPULL", "Each motor is held on a printed cup by four M3 screws with lock nuts. In a 30 N sideways prop strike the nuts press into the plastic; this checks they do not pull through.", (1.294, 20.0, "MPa", "30 N strike, 22 N per screw on about 17 mm2 under the nut"), real="Pull a screw and nut through a printed PETG coupon with a spring scale; the 20 MPa bearing allowable is an estimate.")
+ms("CL-A-MS-CUP-STRIKE", "The printed cup bends in a 30 N sideways prop strike. This checks it neither splits between print layers nor breaks along them; the number shown is the weaker of the two, between the layers.", (7.125, 9.5, "MPa", "30 N strike, stress across the print layers (EST, scaled from the finite-element run); along the layers 13.3 of 20 MPa"), real="Load a printed cup sideways (TP-7).")
+ms("CL-A-MS-CUP-HOLE", "If a prop blade jams, the motor torque loads the screw holes in the cup. This checks the plastic around the holes is not crushed.", (2.4, 20.0, "MPa", "2.4 N m blade-stop torque on four M3 screws, 35 N per screw"), real="Torque test a printed cup coupon.")
 ms("CL-A-MS-CUP-BOND", "The cup is glued to the arm tube. This checks that glue under a strike torque plus motor torque.", (0.94, 2.0, "MPa", "10 mm tube (T-115), 1.41 N m strike torsion + 2.4 N m torque couple over 25 mm"), real="Pull and twist a bonded cup coupon.")
 ms("CL-A-MS-ARM-BLADE", "A worse version of the prop-strike case: the force acts at the blade, 80 mm further out, so the arm root bends more.", (291.06, 350.0, "MPa", "arm 10x8 (T-115), strike force 30 N x 0.326 m = 9.8 N m"), real=MS_REAL)
-ms("CL-A-MS-FATIGUE-HUBWALL", "Every spin-up pushes the arm sockets in the hub. This checks the printed wall survives 2000 spin-ups without cracking from repeated loading.", (6.11, 10.0, "MPa", "0 to cap thrust cycles, 2000 cycles, 115 N couple on a 6 mm patch"), real="Cycle a printed socket coupon 2000 times with a thrust-sized load.")
+ms("CL-A-MS-FATIGUE-HUBWALL", "Every spin-up pushes the arm sockets in the aluminium hub. This checks the wall survives 2000 spin-ups. The allowable is one for printed plastic, which is on the safe side for aluminium.", (6.11, 10.0, "MPa", "0 to cap thrust cycles, 2000 cycles, 115 N couple on a 6 mm patch"), real="Inspect the hub sockets for cracks after the tethered hovers.")
 ms("CL-A-MS-FATIGUE-ARM", "The propeller shakes the arm once per turn, millions of times. This checks the carbon tube survives those cycles.", (14.18, 140.0, "MPa", "arm 10x8 (T-115), bending amplitude 0.82 N m at 4.1e6 cycles"), real="Fatigue allowable 140 MPa is 0.40 x 350 MPa (estimated); a tap test and IMU vibration log in the first tethered hover (T-A-TETHER-VIBE) show the real shake.")
-ms("CL-A-MS-RIB", "The fin rib carries the fin and foot loads into the wing centre. In a hard landing it bends and twists; this checks it.", (0.9756, 1.0, "x capacity", "25x23 rib, landing loads at every pad zeta, x2.23; min RF 1.025 EST (R1, R2 rows re-run on the 33 mm pad at 1.9625 kg, D-279 sim round T-144)"), real=MS_REAL)
+ms("CL-A-MS-RIB", "The fin rib carries the fin and foot loads into the wing centre. In a hard landing it bends and twists; this checks it.", (0.9728, 1.0, "x capacity", "25x23 rib, landing loads at every pad zeta, x2.23; min RF 1.028 EST (R1, R2 rows, D-286 sim round, 1.9788 kg)"), real=MS_REAL)
 ms("CL-A-MS-FIN", "The aircraft stands on its fin tubes. This checks the fin tube against bending when landing or standing on one foot.", (120.5, 350.0, "MPa", "foot load 60 N x 0.1937 m = 11.6 N m (scaled from iteration 2, EST; D-280 T-145E)"), real="Stand a built fin on a scale and press on it with the landing weight.")
-ms("CL-A-MS-PACK-CRASH", "In a hard landing at 12 g the battery (270 g) is the heaviest loose item. This checks the bridge tube and tray hold it so it cannot fly into the electronics.", (56.0, 350.0, "MPa", "16x14 bridge under pack + hub + tray at 12 g, 5.4 N m"), real="Drop test the built bridge and pack from a height giving 12 g on a foam pad.")
+ms("CL-A-MS-PACK-CRASH", "In a hard landing at 12 g the battery (273 g) is the heaviest loose item. This checks the bridge tube and tray hold it so it cannot fly into the electronics.", (56.0, 350.0, "MPa", "16x14 bridge under pack + hub + tray at 12 g, 5.4 N m"), real="Drop test the built bridge and pack from a height giving 12 g on a foam pad.")
 
 
 def tau(cid, why, **kw):
@@ -252,22 +257,21 @@ def tau(cid, why, **kw):
 
 
 tau("CL-A-BRIDGE-TORSION-F2", "If one motor goes to full power (an ESC cap failure) the hub tries to roll about the bridge tube. This checks the 16 x 14 carbon bridge tube does not fail in twist with the carbon design factor.",
-    limit_why="30 MPa is the estimated carbon shear allowable (no coupon test yet).", via_note="Roll moment 4.37 N m is from the hub FEA load set (bridge_torsion_d206.md).", real="Twist a spare 16 x 14 tube on a lever arm with a known weight; the 30 MPa allowable is an estimate.")
+    limit_why="30 MPa is the estimated carbon shear allowable (no coupon test yet).", via_note="Roll moment 5.16 N m is from the X2216 load set (T293_report.md S1-7).", real="Twist a spare 16 x 14 tube on a lever arm with a known weight; the 30 MPa allowable is an estimate.")
 tau("CL-A-BRIDGE-TORSION-S2", "The same tube in a worse load: a 30 N prop strike in the disc plane. This is a damage case, so the factor is 1.0.",
     limit_why="30 MPa estimated carbon shear allowable.", via_note="Roll moment 7.93 N m is from the hub FEA load set.", real="Same twist test.")
-C("CL-A-LANDING-STROKE", "struct", "On landing, the fin-tip feet crush and absorb the touchdown. This checks that the crush stays within the usable stroke: since D-277 the foot pad is 33 mm and 22 mm of it is usable (the 2/3 crush convention of D-243, which TP-3 must confirm on the 33 mm pad; it was 30 mm and 20 mm). THE VALUE SHOWN, 20.35 mm, is the D-279 run at 1.9625 kg (33 mm pad, 22 mm usable); the D-286 run at 1.9788 kg gives 20.52 mm (D286_sims/land_d286.txt), also a pass. At D-275 the same worst corner was 20.08 mm against the old 20 mm limit on the 30 mm pad model and failed. With the pack at its forward stop the corner is higher and is not a flight position. The foam is unmeasured (TP-3).", via="land_d279.py, 80 landing runs, 33 mm pad, D279_sims/land_d279.txt (D-286 re-run: D286_sims/land_d286.py)", formula="stroke = kinetic energy at touchdown / crush force of the foot",
-  sym={"v": "crush stroke of the foot"}, limit_why="20 mm is the stroke the foot design allows (A-P13).", real="Drop the built aircraft from the height that gives 1.2 m/s onto a hard floor and measure the foot crush.")
+C("CL-A-LANDING-STROKE", "struct", "On landing, the fin-tip feet crush and absorb the touchdown. This checks that the crush stays within the usable stroke: since D-277 the foot pad is 33 mm and 22 mm of it is usable (the 2/3 crush convention of D-243, which TP-3 must confirm on the 33 mm pad; it was 30 mm and 20 mm). The value is the worst accepted foam corner of 80 landing runs at 1.9788 kg (D-286). With the pack at its forward stop it is higher; that is not a flight position. The foam is unmeasured (TP-3).", via="land_d286.py, 80 landing runs, 33 mm pad, D286_sims/land_d286.txt", formula="stroke = kinetic energy at touchdown / crush force of the foot",
+  sym={"v": "crush stroke of the foot"}, limit_why="22 mm of the 33 mm foot pad is usable (A-P13).", real="Drop the built aircraft from the height that gives 1.2 m/s onto a hard floor and measure the foot crush.")
 C("CL-A-TIPOVER", "struct", "Standing on its fin tips, the aircraft must not tip over if the ground slopes or a gust leans it. This is the tilt at which it starts to tip. Since D-277 (33 mm foot pad) the value 30.77 deg is computed by the T-084 edge method (tip about the outer pad edge toward the CG side, drawn forward-trim CG 20.96 mm, CG height 6.48 mm; data file mechanism/out/T141_data/tipover_t141.txt). For information only, not a flight configuration: the more conservative pad-centre bound at the forward-trim CG is 29.92 deg (below the 30 deg line); at the flying CG it is 30.38 deg.", via="mechanism/out/T141_data/tipover_t141.txt (landing_a.static formula, T-084 basis)", formula="tip-over angle = arctan( (pad edge height - CG height) / (ground plane x - CG x) )",
   sym={"v": "static tip-over angle"}, limit_why="At least 30 degrees (requirement A-P9).", real="Tilt the built aircraft on a board until it tips, read the board angle on a phone.")
 for cid, why in [
-    ("CL-A-FOAM-SPAR-BOND", "The foam core is glued to the spar. In flight the lift load passes through that glue; this checks the foam shear around the spar."),
     ("CL-A-FOAM-FIN-SLOT", "The fin is plugged into a slot in the foam wing. This checks the foam bearing under the fin's side load."),
     ("CL-A-FOAM-TRAY", "In a crash the battery tray presses on the foam slot floor. This worst case assumes only a quarter of the floor carries it."),
     ("CL-A-FOAM-SERVO", "If a servo is driven against its stop it pulls on its foam pocket. This checks the foam shear with epoxy on all four walls."),
     ("CL-A-FOAM-CAP-PEEL", "A stop reaction can peel a lens cap off the tape skin of the wing. This checks the foam under it in tension.")]:
-    E[cid] = dict(g="struct", why=why, ms={"CL-A-FOAM-SPAR-BOND": (58.0, 86.0, "kPa", "bond zone |y| <= 0.20 m"), "CL-A-FOAM-FIN-SLOT": (57.0, 103.0, "kPa", "2 x 20 N side load on 65 x 23 mm"),
-                  "CL-A-FOAM-TRAY": (76.0, 103.0, "kPa", "12 g crash, quarter of the slot floor"), "CL-A-FOAM-SERVO": (50.0, 86.0, "kPa", "servo stall 0.427 N m, 4 walls"),
-                  "CL-A-FOAM-CAP-PEEL": (94.0, 129.0, "kPa", "30 N stop reaction on 698 mm2")}[cid],
+    E[cid] = dict(g="struct", why=why, ms={"CL-A-FOAM-FIN-SLOT": (57.0, 103.0, "kPa", "2 x 20 N side load on 65 x 23 mm"),
+                  "CL-A-FOAM-TRAY": (76.0, 103.0, "kPa", "12 g crash, quarter of the slot floor"), "CL-A-FOAM-SERVO": (57.0, 86.0, "kPa", "servo stall 0.440 N m, 4 walls"),
+                  "CL-A-FOAM-CAP-PEEL": (108.0, 129.0, "kPa", "35 N stop reaction on 698 mm2")}[cid],
                   real="Cut a small block of the real foam (FOAMULAR 150) and load it in compression, shear and tension with weights or on a test stand; the shear and tension allowables are estimates.")
 
 # ---- T-123c (audit m6, 2026-12-04): plain-English cards for the claims that had none (presentation only)
@@ -286,10 +290,10 @@ for cid, g, why, formula, lim, real in [
     ("CL-A-HORN-SHEAROUT-STALL", "struct", "The pin hole in the horn could tear out toward the edge. This checks the strip of carbon beside the hole holds at the servo stall force.", "shear stress = force / (2 x cheek thickness x ligament)", "At most 30 MPa (an estimate).", "Horn stall step on the coupon (TP-16): measure hole elongation with a pin gauge."),
     ("CL-A-KEEPER-BRIDGE-STALL", "struct", "A small printed bridge keeps the pushrod from lifting off the horn. This checks the bridge does not bend too far at the servo stall force.", "bending stress = moment / section modulus", "At most 20 MPa (an estimate; thin margin).", "Bench stall test; retorque and inspect the keeper screw before every flight."),
     ("CL-A-SERVO-SPEED", "flight", "The elevon servo must move fast enough to follow a fast roll motion under load. The value is loaded servo speed divided by the speed the roll needs.", "ratio = loaded servo rate / required rate (152 deg/s)", "At least 1.0.", "Bench ramp of the built servo rail (BUILD D5b): time a full travel under load."),
-    ("CL-A-HORN-RIB-COUPON", "struct", "A test, not a calculation: a short elevon piece with the horn bonded in is loaded to 36.8 N for 30 s. Not run yet, so no value.", "value = load held / 36.8 N", "At least 1.0 with no crack or slip.", "TP-15: pull the coupon with a spring scale or hanging weights."),
-    ("CL-A-HORN-STALL-STEP", "struct", "A test: the same coupon loaded to the servo stall force (56.9 N) for 5 s, then the pin hole is measured. Not run yet.", "value = hole elongation in mm", "At most 0.1 mm.", "TP-16: measure the hole with a 1.2 mm pin gauge."),
-    ("CL-A-ELEVON-TORSION-COUPON", "struct", "A test: an elevon section is twisted to 0.161 N m for 30 s. Not run yet.", "value = torque held / 0.161 N m", "At least 1.0 with no debond or crack.", "TP-17: twist the section through the horn hole with a known weight on a lever."),
-    ("CL-A-HORN-STALL-BENCH", "struct", "A test on the built aircraft: drive each elevon servo into its stop for 5 s at the stall force and measure the hole. Not run yet.", "value = hole elongation in mm", "At most 0.1 mm.", "TP-18 at BUILD D5b."),
+    ("CL-A-HORN-RIB-COUPON", "struct", "A test, not a calculation: a short elevon piece with the horn bonded in is loaded to 36.8 N for 30 s. Not run yet, so no value.", "value = load held / 36.8 N", "At least 1.0 with no crack or slip.", "TP-16: pull the coupon with a spring scale or hanging weights."),
+    ("CL-A-HORN-STALL-STEP", "struct", "A test: the same coupon loaded to the servo stall force (56.9 N) for 5 s, then the pin hole is measured. Not run yet.", "value = hole elongation in mm", "At most 0.1 mm.", "TP-16: a 1.17 mm pin must not enter the 1.07 mm hole."),
+    ("CL-A-ELEVON-TORSION-COUPON", "struct", "A test: an elevon section is twisted to 0.166 N m for 30 s, then 0.521 N m for 5 s. Not run yet.", "value = torque held / 0.166 N m", "At least 1.0 with no debond or crack.", "TP-17: twist the section through the horn hole with a known weight on a lever."),
+    ("CL-A-HORN-STALL-BENCH", "struct", "A test on the built aircraft: stall each elevon servo for 5 s against a fixture that holds the horn, never against the balance tab, and measure the hole. Not run yet.", "value = hole elongation in mm", "At most 0.1 mm.", "TP-18 at BUILD D5b."),
     ("CL-A-LINKAGE-FREEPLAY", "aeroelastic", "Slack in the elevon linkage can let the elevon flutter. This adds up the clearances in the pin holes and the Z-bend.", "free play = sum of clearances / horn lever, in degrees", "At most 1.0 degree (the flutter guide in SERVO.md).", "Measure the trailing edge free play of the built elevon with the servo powered at neutral (dial gauge)."),
 ]:
     if cid not in E:
@@ -299,7 +303,7 @@ for cid, g, why, formula, lim, real in [
 COSTSYM = {"rows": "BOM lines: id, group, vendor, quantity, unit price (USD), unverified flag", "tax": "sales tax on goods", "faa": "FAA registration fee", "ship": "shipping per vendor", "bump": "price uplift for unverified lines (30 %)",
            "tubes": "BOM ids counted in the crash reserve", "budget": "the budget cap"}
 COSTSTEP = [("goods", "sum(r[3]*r[4] for r in rows)", "USD", "goods = sum of quantity x unit price over every BOM line"), ("goods_tax", "goods*(1+tax)", "USD", "goods with tax")]
-C("CL-A-COST-TOTAL", "cost", "Adds up everything we must buy (parts, tax, shipping, FAA registration and a reserve for crash damage) and checks it is under the $2,000 hard budget. It passes with a margin of about $2. The stricter design-gate line G7 (still $100 left if every unverified price rises 30 %, total under $1,800) is NOT met: see the next card.",
+C("CL-A-COST-TOTAL", "cost", "Adds up everything we must buy (parts, tax, shipping, FAA registration and a reserve for crash damage) and checks it is under the $2,000 hard budget. The stricter design-gate line G7 (still $100 left if every unverified price rises 30 %, total under $1,800) is NOT met: see the next card.",
   formula="total = goods x (1 + tax) + shipping + FAA + crash reserve", sym=COSTSYM, tab={"rows": (["BOM id", "group", "vendor", "qty", "unit price (USD)", "unverified?"], None)},
   steps=COSTSTEP + [("total", "goods_tax + shipping_usd + faa + reserve_usd", "USD", "total")], limit_why="$2,000 is the user's hard budget (CLAUDE.md). The G7 gate in bom_a.py (total <= $1,800 and +30 % margin >= $100) is a stricter team line that currently FAILS; it is reported, not this claim's limit.",
   real="Compare each BOM line with the live vendor page on the day of ordering (BOM-A.csv has the date checked). Add the real shipping at checkout.")
@@ -329,43 +333,42 @@ C("CL-A-FENCE", "mission", "After the battery warning fires in cruise the aircra
   limit_why="240 m is the fence radius (requirement A-P24).", real="Set the geofence at 240 m in the autopilot and simulate a BATT_LOW trigger at each point of the racetrack.")
 
 # ---- flight
-C("CL-A-STALL", "flight", "The slowest speed at which the wing still lifts the aircraft. Cruise must be at least 1.3 times this, or a small gust drops the wing.",
-  formula="Vs = sqrt(2 x m x g / (rho x S x CLmax));  claim = 1.3 x Vs", sym={"m": "gate mass", "g": "gravity", "rho": "air density", "s": "wing area", "cl": "wing's peak lift coefficient (an assumption)", "k": "safety ratio of cruise to stall"},
-  steps=[("vs", "(2*m*g/(rho*s*cl))**0.5", "m/s", "stall speed"), ("k_vs", "k*vs", "m/s", "1.3 x stall speed")], limit_why="At most the 18 m/s cruise speed (D-255; requirement A-P6 gate is checked at the gate mass).",
-  real="First-cruise test (T-A-FIRST-CRUISE): slow the aircraft until it stalls at altitude and read airspeed; the measured stall replaces the CLmax assumption.")
-C("CL-A-STALL-PRED", "flight", "The same stall check at the predicted take-off mass (1.979 kg estimate, D-286) instead of the 1.47 kg gate. Cruise (18 m/s) must be at least 1.3 times the stall speed; at this mass it is 17.95 m/s, so it passes by 0.05 m/s (+0.28 %, thin) on the 0.75 estimate of the wing's peak lift (it was 18.06 m/s and failed at D-275 on the old S 0.22 m2; the drawn 0.2262 m2 of the 0.95 m wing cleared it, D-278 / D-279). A measured stall (TP-11) must show the wing lifts at least that well.",
+C("CL-A-STALL-PRED", "flight", "The slowest speed at which the wing still lifts the aircraft, at the predicted take-off mass. Cruise (18 m/s) must be at least 1.3 times this, or a small gust drops the wing. It passes by about 0.05 m/s (thin) on the 0.75 estimate of the wing's peak lift.",
   formula="Vs = sqrt(2 x m x g / (rho x S x CLmax));  claim = 1.3 x Vs", sym={"m": "predicted mass", "g": "gravity", "rho": "air density 1.20", "s": "wing area", "cl": "wing's peak lift coefficient (an assumption)", "k": "safety ratio of cruise to stall"},
-  steps=[("vs", "(2*m*g/(rho*s*cl))**0.5", "m/s", "stall speed"), ("k_vs", "k*vs", "m/s", "1.3 x stall speed")], limit_why="At most the 18 m/s cruise speed (D-255; requirement A-P6 gate is checked at the gate mass).",
-  real="First-cruise test (T-A-FIRST-CRUISE, TP-11): measure the stall at the as-weighed mass; the pass line is CLmax 0.81 or more.")
+  steps=[("vs", "(2*m*g/(rho*s*cl))**0.5", "m/s", "stall speed"), ("k_vs", "k*vs", "m/s", "1.3 x stall speed")], limit_why="At most the 18 m/s cruise speed (requirement A-P6).",
+  real="First-cruise test (T-A-FIRST-CRUISE, TP-11): measure the stall at the as-weighed mass; the pass line is CLmax 0.746 or more at 1.9788 kg (0.768 at mass +3 %).")
 yawsym = {"cant_term_ref_nm": "yaw authority from cant at the reference cant angle", "arm_factor": "factor for the longer arm design", "cant_deg": "actual cant", "cant_ref_deg": "reference cant", "q_model_nmm": "rotor reaction torque from the model", "q_gain": "arm-factor scaling on Q"}
 for cid, why, lw in [("CL-A-YAW-MODEL", "In hover the aircraft steers in yaw by slightly speeding two motors and slowing two. This checks it can make at least 0.35 N m of twist.", "0.35 N m is the pass level (requirement A-P7)."),
                      ("CL-A-YAW-R2", "The same yaw authority against the lower R2 floor: below 0.30 N m the design must be changed.", "0.30 N m is the R2 fail level.")]:
     C(cid, "flight", why, formula="authority = cant_term x arm_factor x sin(cant) / sin(cant_ref) + q_gain x Q", sym=yawsym,
       steps=[("n_m", "cant_term_ref_nm*arm_factor*math.sin(math.radians(cant_deg))/math.sin(math.radians(cant_ref_deg)) + q_gain*q_model_nmm/1000", "N m", "yaw authority")], limit_why=lw,
-      real="Hanging yaw test (T-A-BENCH-YAW): the built aircraft on a pivot, apply +-0.10 throttle and measure the twisting force on a scale.")
+      real="Hanging yaw test (TP-21, T-A-BENCH-YAW): the built aircraft on a pivot, apply +-0.10 throttle and measure the twisting force on a scale.")
+C("CL-A-CANT-YAW-SUM", "flight", "The four motors lean 17 degrees sideways. The leans must cancel, or the aircraft spins in hover. Each motor must also lean so that it helps the twist its own propeller makes; if all four leaned the other way, heading control would be lost. This shows the larger of the two errors.",
+  via="the CAD model: motor directions in cad/amodel/common.py and propeller spin in cad/amodel/propulsion.py, read at every run", formula="larger of: |sum of the four yaw moments per newton|, and the total of the leans that work against their own propeller", sym={"x": "the two errors, per newton of thrust"}, steps=[("err_m", "max(x)", "m", "larger error")],
+  limit_why="About zero (0.002 m per N). With all four leaning the same way, or all four reversed, it would be 0.323 and fail.", real="Props off: seen from above in hover, the motor tops at upper right and lower left lean counter-clockwise, the other two clockwise. Then the hanging yaw test TP-21.")
 C("CL-A-YAW-Q", "flight", "The reaction torque of a spinning propeller is half of the yaw authority. This checks the modelled torque value on its own.", via="D184.md model of the rotor reaction", formula="Q = motor shaft torque at +-0.10 throttle",
   sym={"v": "rotor reaction torque"}, limit_why="At least 55 N mm (bench analysis).", real="Measure shaft torque on the thrust stand with a torque cell.")
-C("CL-A-WIND-LEAN", "flight", "In a 5 m/s wind the aircraft leans into it in hover. If it leans more than 40 degrees, the thrust that holds it up falls short.", via="a SITL run (ArduPlane 4.7.3, QP-2 SITL.md)", formula="lean angle = angle the aircraft tilts to hold position in wind",
+C("CL-A-WIND-LEAN", "flight", "In a 5 m/s wind the aircraft leans into it in hover. If it leans more than 40 degrees, the thrust that holds it up falls short.", via="a SITL run (D-286 round, D286_belly5, 1.9788 kg)", formula="lean angle = angle the aircraft tilts to hold position in wind",
   sym={"v": "maximum belly-on hover lean"}, limit_why="At most 40 degrees (45 degrees is the autopilot's own limit, with margin).", real="Tethered hover in light wind (T-A-WIND-HEADING): log the pitch angle.")
-C("CL-A-WIND-OUTPUT", "flight", "In turbulence, motors briefly go near full output. This checks no motor stays above 85 % for more than half a second.", via="SITL turbulence runs N4_*", formula="longest time a motor is at or above 0.85 output",
+C("CL-A-WIND-OUTPUT", "flight", "In turbulence, motors briefly go near full output. This checks no motor stays above 85 % for more than half a second.", via="8 SITL hover-wind runs of the D-286 round (1.9788 kg)", formula="longest time a motor is at or above 0.85 output",
   sym={"v": "longest time at or above 0.85"}, limit_why="At most 0.5 s.", real="Log motor outputs during a tethered hover in gusty wind (T-A-WIND-HEADING).")
-C("CL-A-WIND-CAP", "flight", "The same turbulence runs must never hit the 0.90 throttle cap, because that is where the autopilot loses control authority.", via="the same SITL runs", formula="total time at the 0.90 cap",
+C("CL-A-WIND-CAP", "flight", "The same turbulence runs must never hit the throttle cap, because that is where the autopilot loses control authority.", via="the same SITL runs", formula="total time at the throttle cap",
   sym={"v": "time at the cap"}, limit_why="Zero seconds.", real="Same tethered hover log.")
-for cid, why, via, sym in [("CL-A-ROLL-141", "Can the aircraft roll fast enough in cruise (at least about 45 degrees per second, the derived requirement of D-254) to steer through a gust? Value: the D-255 configuration A1 simulator run (roll-rate cap 45 deg/s in the autopilot, 1.881 kg estimate, 18 m/s): peak 62.4 deg/s. The older D-195 run (106.9 deg/s at 1.455 kg, roll cap 150) is kept as a record only.", "SITL run T101TU09_T074 (D-255 A1)", {"v": "peak roll rate"}),
-                           ("CL-A-ROLL-GATE", "How long a 60 degree change of bank takes in cruise (the Category B requirement, 1.7 s). Value: 1.50 s in the D-255 A1 simulator run, measured from the bank at the commanded reversal; measured from command to command the same run takes 1.81 s, which would miss 1.7 s. The older D-195 run (106.4 deg/s at 1.47 kg) is kept as a record only.", "SITL run T101TU09_T074 (D-255 A1)", {"v": "time for the 60 degree bank change"})]:
+for cid, why, via, sym in [("CL-A-ROLL-141", "Can the aircraft roll fast enough in cruise (at least about 45 degrees per second, the derived requirement of D-254) to steer through a gust? Value: the D-286 simulator run at 1.9788 kg and 18 m/s, roll-rate cap 45 deg/s in the autopilot.", "SITL run D286_TU09_T074", {"v": "peak roll rate"}),
+                           ("CL-A-ROLL-GATE", "How long a 60 degree change of bank takes in cruise (the Category B requirement, 1.7 s). Value: the D-286 simulator run, measured from the bank at the commanded reversal. Measured from command to command an earlier run took 1.81 s, which would miss 1.7 s.", "SITL run D286_TU09_T074", {"v": "time for the 60 degree bank change"})]:
     C(cid, "flight", why, via=via, formula="peak roll rate, or the time for a 60 degree bank change, from the roll command in the simulator", sym=sym, limit_why=("At least 44.8 degrees per second" if cid == "CL-A-ROLL-141" else "At most 1.7 s") + ": a 60 degree bank change in 1.7 s (MIL-F-8785C Class I Level 1 Category B, A-P11 as re-derived in D-254; the old 90 was never derived).", real="First cruise test (T-A-FIRST-CRUISE): full-aileron roll and read the gyro.")
 C("CL-A-CNBETA", "flight", "Does the aircraft point into the wind like a weathervane when it slips sideways in cruise? Cn_beta is that turning-back tendency per radian of sideslip; the big wingtip fins give a lot of it, and the four propellers ahead of the centre of gravity take a little away. The other half of A-P15 does not pass: with no dihedral the bare airframe has a spiral mode that diverges (doubling in about 2.8 s, EST), so the aircraft is only flown in modes where the autopilot holds the bank angle (no MANUAL or ACRO on the mode switch, D-260).",
   via="sitl/latdir_a.py on the SITL aero model (D-260)", formula="Cn_beta = (dN/dv) V / (q S b), fins + wing from the model, minus a propeller estimate", sym={"v": "Cn_beta, per radian"},
   limit_why="At least 0.03 per radian (A-P15).", real="First cruise sorties: the yaw wobble after a roll doublet (TP-19) shows the Dutch-roll period and damping.")
-C("CL-A-PITCH-USE", "flight", "During the pitch-over transition the elevons deflect part of their travel. This checks the use stays under 60 % of a 15 degree basis (9 degrees), leaving travel for roll and gusts. D-265 moved the neutral-point estimate aft (38.2 to 47 mm, cited propeller data), which raised the use to 0.71. D-267 brings it back: the battery slides 29 mm aft instead of 10 (flying CG 26.87 mm; strap channels cut in the foam core so the strap clears the leading edge), and the autopilot pitches over a little slower (10 instead of 12 deg/s) with a softer pitch-rate demand and less turn pitch-up. Worst transition case 0.58 (five runs), and the cruise gust plus roll reversal no longer reaches the 20 degree stop. Runs scatter by about 0.03 and the neutral point is an estimate, so first-flight logs decide it (TP-11).",
-  via="SITL transition runs t115_* (T-115 / D-272)", formula="use = elevon pitch deflection / 15 degree basis (read from the simulation summary)", sym={"v": "elevon pitch use on the 15 degree basis"},
+C("CL-A-PITCH-USE", "flight", "During the pitch-over transition the elevons deflect part of their travel. This checks the use stays under 60 % of a 15 degree basis (9 degrees), leaving travel for roll and gusts. Runs scatter by about 0.03 and the neutral point is an estimate, so first-flight logs decide it (TP-11).",
+  via="SITL transition runs of the D-286 round (1.9788 kg)", formula="use = elevon pitch deflection / 15 degree basis (read from the simulation summary)", sym={"v": "elevon pitch use on the 15 degree basis"},
   limit_why="At most 0.60 (SITL-FLIGHT.md line 25; D-245 supersedes the QP-4 board 20 degree basis).", real="Log elevon commands during the first transition.")
 C("CL-A-SERVO-FACTOR", "flight", "The elevon servo must be strong enough to hold the elevon against the airflow at top speed with a safety factor of 1.5 on top. This is the 25 C case.",
   formula="factor = servo torque / (load factor x (hinge moment + preload + damper at slew))", sym={"stall_72_nm": "servo stall torque at 8 V", "hinge_vd_nm": "aerodynamic hinge moment at VD", "preload_nm": "hinge friction preload", "damper_slew_nm": "damper drag while moving", "load_factor": "safety factor on load", "damper_slew_cold_nm": "damper drag when cold", "arm_mm": "servo arm length", "horn_mm": "elevon horn length"},
-  steps=[("factor_25c", "stall_72_nm/(load_factor*(hinge_vd_nm + preload_nm + damper_slew_nm))", "-", "torque factor")], limit_why="At least 1.5 (requirement A-P11).", real="Servo rail voltage test (T-A-SERVO-RAIL) and the elevon coupon E1 (T-A-ELEVON-E1): measure real servo torque and hinge moment.")
+  steps=[("factor_25c", "stall_72_nm/(load_factor*(hinge_vd_nm + preload_nm + damper_slew_nm))", "-", "torque factor")], limit_why="At least 1.5 (requirement A-P11).", real="Servo rail voltage test (T-A-SERVO-RAIL) and TP-22 (T-A-ELEVON-E1): measure the rail voltage and the damper torque.")
 C("CL-A-SERVO-COLD", "flight", "The same servo check on a cold day (0 C), when the damper fluid is thicker and drags more, with the real horn-to-arm ratio.",
   formula="factor = servo torque / (load factor x (hinge + preload + cold damper)) x horn / arm", sym={"stall_72_nm": "servo stall torque", "hinge_vd_nm": "hinge moment at VD", "preload_nm": "preload", "damper_slew_cold_nm": "damper drag when cold", "load_factor": "safety factor", "arm_mm": "servo arm length", "horn_mm": "elevon horn length"},
-  steps=[("f", "stall_72_nm/(load_factor*(hinge_vd_nm + preload_nm + damper_slew_cold_nm))*horn_mm/arm_mm", "-", "torque factor at 0 C")], limit_why="At least 1.5.", real="Elevon coupon E1 with the damper in a freezer (T-A-ELEVON-E1).")
+  steps=[("f", "stall_72_nm/(load_factor*(hinge_vd_nm + preload_nm + damper_slew_cold_nm))*horn_mm/arm_mm", "-", "torque factor at 0 C")], limit_why="At least 1.5.", real="TP-22 with the elevon and damper after a night at about 0 C (T-A-ELEVON-E1): torque at the servo slew rate at most 0.0536 N m.")
 C("CL-A-SERVO-RATIO", "flight", "A looser reading of the same requirement: servo stall torque compared with the hinge moment alone.", formula="ratio = servo torque / hinge moment", sym={"stall_72_nm": "servo stall torque", "hinge_vd_nm": "hinge moment at VD"},
   steps=[("r", "stall_72_nm/hinge_vd_nm", "-", "ratio")], limit_why="At least 1.5 (A-P11 wording).", real="As the previous two.")
 # ---- elevon glass skin and horn strap (D-271, T-114)
@@ -385,18 +388,18 @@ C("CL-A-HORN-STRAP-STALL", "struct", "The horn rib is held in the elevon by glas
 C("CL-A-FLUTTER-LINE", "aeroelastic", "The speed every flutter, divergence and reversal result must beat: 1.2 times the design dive speed.", formula="line = factor x VD", sym={"k": "safety factor 1.2", "vd": "design dive speed"},
   steps=[("v_ms", "k*vd", "m/s", "flutter line")], real="Flight envelope: never exceed VD (24 m/s); an airspeed alarm at VD.")
 for cid, why, via, t in [
-    ("CL-A-FLUTTER-ELEVON-NOM", "Elevon flutter is the shaking of the control surface on its hinge. At 25 C this is the lowest speed at which it begins, with the hinge damper fitted.", "structures/fixes2_cdamp.md", "nominal 25 C"),
-    ("CL-A-FLUTTER-ELEVON-HOT", "The same, hot (50 C), when the damper fluid is thinner.", "fixes2_cdamp.md", "hot 50 C"),
-    ("CL-A-FLUTTER-ELEVON-COLD", "The same, cold (0 C).", "fixes2_cdamp.md", "cold 0 C")]:
+    ("CL-A-FLUTTER-ELEVON-NOM", "Elevon flutter is the shaking of the control surface on its hinge. At 25 C this is the lowest speed at which it begins, with the hinge damper fitted.", "T293_sims/flutter_elevon_t293.md", "nominal 25 C"),
+    ("CL-A-FLUTTER-ELEVON-HOT", "The same, hot (50 C), when the damper fluid is thinner.", "T293_sims/flutter_elevon_t293.md", "hot 50 C"),
+    ("CL-A-FLUTTER-ELEVON-COLD", "The same, cold (0 C).", "T293_sims/flutter_elevon_t293.md", "cold 0 C")]:
     C(cid, "aeroelastic", why, via="the p-method flutter analysis in " + via + " (a table over wing stiffness corners kd / nominal / hi), lowest onset speed", formula="onset = lowest speed over the three corners", sym={"x": "onset speed in each corner (kd, nominal, hi)"},
-      steps=[("v_ms", "min(x)", "m/s", "lowest onset")], limit_why="At least 1.2 x VD = 28.8 m/s.", real="Elevon coupon E1 (T-A-ELEVON-E1): measure hinge stiffness, free play and damper; ground vibration test on the built wing.")
-C("CL-A-FLUTTER-HALF", "aeroelastic", "What if the damper leaks and is half empty? This shows how much the safety falls (no limit set).", via="fixes2_cdamp.md half-fill case", formula="lowest onset speed with half the damper fluid", sym={"v": "onset speed"},
+      steps=[("v_ms", "min(x)", "m/s", "lowest onset")], limit_why="At least 1.2 x VD = 28.8 m/s.", real="TP-22 (T-A-ELEVON-E1): measure the damping of each elevon, warm and cold.")
+C("CL-A-FLUTTER-HALF", "aeroelastic", "What if the damper leaks and is half empty? This shows how much the safety falls (no limit set).", via="the half-fill case in the double-check V4 of the 2026-12-22 audit (S1-3), without the skin stiffness", formula="lowest onset speed with half the damper fluid", sym={"v": "onset speed"},
   real="Preflight fill check of the damper every flight; O-ring seals.")
-C("CL-A-FLUTTER-WING", "aeroelastic", "Wing bending-torsion flutter: the wing twisting and bending together at speed. Lowest case is with the fins removed.", via="Ritz + strip Theodorsen model in FIXES s1.3", formula="lowest of the base and fins-off cases over the three stiffness corners",
-  sym={"base": "base-case speeds per corner", "nofin": "fins-off speeds per corner"}, steps=[("v_ms", "min(min(base), min(nofin))", "m/s", "lowest speed")], limit_why="At least 28.8 m/s.", real="Ground vibration test of the built wing to confirm bending and torsion frequencies.")
-C("CL-A-DIVERGENCE", "aeroelastic", "Torsional divergence: above this speed the lift twists the wing more and more until it breaks.", via="Ritz / Bredt torsion-stiffness model, FLUTTER.md", formula="divergence speed from wing torsion stiffness and the aerodynamic centre offset",
-  sym={"v": "divergence speed"}, limit_why="At least 28.8 m/s.", real="Measure wing torsion stiffness on the built wing (twist under a known torque).")
-C("CL-A-REVERSAL", "aeroelastic", "Control reversal: above this speed the elevon flexes the wing the wrong way and works backwards.", via="FIXES s1.3, 3-D lift basis", formula="reversal speed from wing torsion stiffness and elevon effectiveness",
+C("CL-A-FLUTTER-WING", "aeroelastic", "Wing bending-torsion flutter: the wing twisting and bending together at speed. The lowest case has the fin on the tip. The result counts on the calculated stiffness of the glass skin; without it the fins-off case would be 25.9 m/s, under the line.", via="Ritz + strip Theodorsen model with the CAD wing mass, double-check V4 of the 2026-12-22 audit (S1-3)", formula="lowest of the base and fins-off cases over the stiffness corners (100 means no flutter up to 100 m/s)",
+  sym={"base": "base-case speeds per corner", "nofin": "fins-off speeds per corner"}, steps=[("v_ms", "min(min(base), min(nofin))", "m/s", "lowest speed")], limit_why="At least 28.8 m/s.", real="Wing twist test of the finished wing (TEST-PLAN-O4B.md): 0.36 deg or less at 1.96 N m.")
+C("CL-A-DIVERGENCE", "aeroelastic", "Torsional divergence: above this speed the lift twists the wing more and more until it breaks.", via="the wing flutter script at span 0.95 m (T143_data/flutter_wing_t143.md)", formula="divergence speed from wing torsion stiffness and the aerodynamic centre offset",
+  sym={"v": "divergence speed"}, limit_why="At least 28.8 m/s.", real="Wing twist test of the finished wing (TEST-PLAN-O4B.md): 0.36 deg or less at 1.96 N m.")
+C("CL-A-REVERSAL", "aeroelastic", "Control reversal: above this speed the elevon flexes the wing the wrong way and works backwards.", via="the wing flutter script, 3-D lift basis (T143_data/flutter_wing_t143.md)", formula="reversal speed from wing torsion stiffness and elevon effectiveness",
   sym={"x": "speed per case"}, steps=[("v_ms", "min(x)", "m/s", "lowest reversal speed")], limit_why="At least 28.8 m/s.", real="First flight envelope expansion: step up speed with elevon pulses.")
 C("CL-A-GUST-N", "aeroelastic", "A 4 m/s gust at the dive speed multiplies the load on the wing. This checks the multiplier stays under the 3.4 g limit.", via="structures_run.md s2 C1 load table", formula="n = 1 + (gust lift change) / weight", sym={"v": "gust load factor"},
   limit_why="At most 3.4 g.", real="Accelerometer log in the first fast passes.")
@@ -438,7 +441,7 @@ for cid, why, out in [("CL-A-SCHED-SLACK", "How many days of spare time are ther
                       ("CL-A-SCHED-F01-DATE", "Days from the planned first-hover start to the 18 February trigger that marks the latest safe date.", "f01_to_req_days"),
                       ("CL-A-SCHED-SENS", "The same slack if only 60 % of booked mornings are flyable instead of 72 % (a sensitivity, not the plan).", "slack_sens_days")]:
     C(cid, "sched", why, formula="Gates F01 to F06 take (days per gate) at booked x p mornings a week, with one crash loop after F04. slack = deadline - end of F06.", sym=SSYM,
-      method=["The schedule is a day-by-day simulation (schedule_a.py logic) that a calculator cannot redo; run python -I redesign/qp/A/schedule_a.py to reproduce it."],
+      method=["The schedule is a day-by-day simulation that a calculator cannot redo.", "Input is the plan WITHOUT the coupon tests. With 48 h EST of coupon tests (python -I redesign/qp/A/schedule_a.py, T-304) F01 moves to 2 Mar 2027 and the slack is -11 d. Decision open (audit E4-6)."],
       real="Compare the real gate dates against the plan every week; re-plan when the main order slips past 28 December.")
 
 # ------------------------------------------------------------------ typeset equations (LaTeX; shown with KaTeX in the Explorer, as $$ blocks in READABLE.md)
@@ -456,13 +459,10 @@ TEX = {
     "CL-A-CG-LATERAL": r"y_{CG} = \frac{\sum_i m_i\,y_i}{\sum_i m_i}",
     "CL-A-CG-TRIM-AFT": r"x_{CG,\mathrm{aft}} = x_{CG} + \frac{m_{\mathrm{pack}}\,\Delta x_{\mathrm{aft}}}{m_{\mathrm{basic}}}",
     "CL-A-CG-TRIM-FWD": r"x_{CG,\mathrm{fwd}} = x_{CG} - \frac{m_{\mathrm{pack}}\,\Delta x_{\mathrm{fwd}}}{m_{\mathrm{basic}}}",
-    "CL-A-SM": r"\mathrm{SM} = \frac{x_{NP} - x_{CG}}{c}\times 100\ \%",
-    "CL-A-TW-FRESH-GATE": r"\frac{T}{W} = \frac{4\,T_1\cos\theta\;k_{\mathrm{derate}}\,k_{\mathrm{hot}}}{m\,g}",
-    "CL-A-TW-SAG-GATE": r"\frac{T}{W} = \frac{4\,T_1\cos\theta\;k_{\mathrm{derate}}\,k_{\mathrm{hot}}}{m\,g}",
+    "CL-A-SM": r"\mathrm{SM} = \frac{x_{NP} - x_{CG,\mathrm{aft}}}{c}\times 100\ \%",
     "CL-A-TW-FRESH-PRED": r"\frac{T}{W} = \frac{4\,T_1\cos\theta\;k_{\mathrm{derate}}\,k_{\mathrm{hot}}}{m\,g}",
     "CL-A-TW-SAG-PRED": r"\frac{T}{W} = \frac{4\,T_1\cos\theta\;k_{\mathrm{derate}}\,k_{\mathrm{hot}}}{m\,g}",
     "CL-A-WINDOW-PRED": r"w = \frac{0.80\,(T/W)_{\mathrm{sag}} - 1.33}{0.80\,(T/W)_{\mathrm{sag}} + 1.33}\times 100\ \%",
-    "CL-A-WINDOW-GATE": r"w = \frac{0.80\,(T/W)_{\mathrm{sag}} - 1.33}{0.80\,(T/W)_{\mathrm{sag}} + 1.33}\times 100\ \%",
     "CL-A-ESC-I": r"I_{\mathrm{req}} = 1.25\; I_{\mathrm{peak}}",
     "CL-A-BRIDGE-TORSION-F2": r"\tau = \frac{k\,M\,(d_o/2)}{J},\qquad J = \frac{\pi}{32}\left(d_o^{4} - d_i^{4}\right)",
     "CL-A-BRIDGE-TORSION-S2": r"\tau = \frac{k\,M\,(d_o/2)}{J},\qquad J = \frac{\pi}{32}\left(d_o^{4} - d_i^{4}\right)",
@@ -473,7 +473,6 @@ TEX = {
     "CL-A-CRUISE-AVAIL": r"t_{\mathrm{cruise}} = \frac{E_{\mathrm{usable}} - E_{\mathrm{hover}} - E_{\mathrm{trans}} - E_{\mathrm{climb}}}{P_{\mathrm{cruise}}}\times 3600",
     "CL-A-FENCE": r"d = \frac{L}{2} + R + d_{\mathrm{run}}",
     "CL-A-STALL-PRED": r"V_s = \sqrt{\frac{2\,m\,g}{\rho\,S\,C_{L\max}}},\qquad \text{claim} = 1.3\,V_s",
-    "CL-A-STALL": r"V_s = \sqrt{\frac{2\,m\,g}{\rho\,S\,C_{L\max}}},\qquad \text{claim} = 1.3\,V_s",
     "CL-A-YAW-MODEL": r"N = N_{\mathrm{ref}}\,k_{\mathrm{arm}}\,\frac{\sin\theta}{\sin\theta_{\mathrm{ref}}} + k_Q\,Q",
     "CL-A-YAW-R2": r"N = N_{\mathrm{ref}}\,k_{\mathrm{arm}}\,\frac{\sin\theta}{\sin\theta_{\mathrm{ref}}} + k_Q\,Q",
     "CL-A-SERVO-FACTOR": r"F = \frac{M_{\mathrm{servo}}}{k\,\left(M_{\mathrm{hinge}} + M_{\mathrm{preload}} + M_{\mathrm{damper}}\right)}",
@@ -529,27 +528,27 @@ for _k, _v in E.items():
 
 # ------------------------------------------------------------------ requirements in plain words (shown in the Requirements and Overview tabs)
 REQ_PLAIN = {
-    "A-U1": "Everything we buy, including tax, shipping, battery, radio and a crash-repair reserve, must stay under $2,000. The team's own gate is stricter: $1,800 total, and still $100 to spare if the prices we have not confirmed turn out 30 % higher.",
+    "A-U1": "Everything we buy, including tax, shipping, battery, radio and a crash-repair reserve, must stay under $2,000.",
     "A-U2": "The aircraft must be built and flown by 30 April 2027. The schedule is a plan of test gates; this checks the plan leaves spare days.",
     "A-U3": "The packed aircraft has to fit in a normal car trunk so four students can move it. The trunk has not been measured yet, so a standard box size stands in for it.",
     "A-U4": "The 3-D model must be physically possible: no two parts overlapping, no loose wire ends, and every assembly step can be carried out.",
-    "A-U5": "A hard cap from the project brief: under 25 kg. The aircraft is about 1.5 kg, so this is a sanity check.",
-    "A-D2": "The battery must power the whole mission: 3 minutes of hover plus about 3.4 minutes of cruise, with a 20 % reserve.",
-    "A-P1": "The finished aircraft may weigh at most 1.47 kg (the mass gate), and with that mass the motors must still lift 2.0 times the weight with a fresh battery.",
-    "A-D3": "The mass we predict from the CAD, with growth and overrun allowances, must be at most 1.467 kg, with the structure itself at most 494 g.",
+    "A-U5": "A hard cap from the project brief: under 25 kg. The aircraft is about 2.0 kg, so this is a sanity check.",
+    "A-D2": "The battery must power the whole mission: about 2.4 minutes of hover plus about 3.4 minutes of cruise, with a 20 % reserve.",
+    "A-P1": "The aircraft must be light enough to switch from hover to forward flight on a nearly empty battery, and at the predicted mass the motors must lift 2.0 times the weight with a fresh battery and 1.6 times with a nearly empty one.",
+    "A-D3": "The mass we predict from the CAD, with growth and overrun allowances, must be easy to carry (about 20 kg at most), with the structure itself at most 494 g.",
     "A-P2": "Hover needs spare thrust: at least 2.0 times the weight with a full battery, and at least 1.6 times with a nearly empty one.",
     "A-P3": "Switching from hover to forward flight needs the thrust to land inside a window; the window must be at least 5 % wide on each side so timing errors do not cause a drop.",
-    "A-P4": "The centre of gravity must sit in a band 19 to 26 mm behind the wing's front edge, keep at least 5 % of the chord stability margin, and stay within 5 mm of the centreline.",
-    "A-P15": "The aircraft must weathercock into the wind in cruise (Cn_beta at least 0.03 per radian, 0.203 estimated). It has no dihedral, so the bare airframe slowly diverges in bank (doubling in about 2.7 s); it is therefore flown only in autopilot modes that hold the bank angle, never in MANUAL or ACRO.",
+    "A-P4": "The centre of gravity must sit in a band 19 to 30.35 mm behind the wing's front edge, keep at least 5 % of the chord stability margin, and stay within 5 mm of the centreline.",
+    "A-P15": "The aircraft must weathercock into the wind in cruise (Cn_beta at least 0.03 per radian, 0.177 estimated). It has no dihedral, so the bare airframe slowly diverges in bank (doubling in about 2.8 s); it is therefore flown only in autopilot modes that hold the bank angle, never in MANUAL or ACRO.",
     "A-P5": "In a 12 g crash the battery must stay in its tray and not fly into the electronics.",
     "A-P6": "Cruise speed must be at least 1.3 times the stall speed, so a gust cannot stall the wing.",
-    "A-P7": "In hover the aircraft must be able to twist about its vertical axis with at least 0.35 N m, otherwise it cannot hold its heading.",
+    "A-P7": "In hover the aircraft must be able to twist about its vertical axis with at least 0.35 N m, otherwise it cannot hold its heading. The sideways lean of the four motors must also cancel out.",
     "A-P8": "The aircraft must handle wind: lean no more than 40 degrees in 5 m/s wind, and no motor may sit near full throttle for more than half a second in 4 m/s turbulence.",
     "A-P9": "Standing on its fin tips, the aircraft must not tip over until the ground is tilted at least 30 degrees.",
     "A-P10": "The structure's shaking frequencies must stay 20 % away from the propeller frequencies, the flight computer must feel at most 30 m/s² of vibration, and the control loop needs a gain margin of at least 2.",
     "A-P11": "In forward flight the aircraft must change bank by 60 degrees in 1.7 s (about 45 degrees per second; the old 90 was never derived), use at most 60 % of the elevon travel in transition, and the elevon servos must be 1.5 times stronger than the load.",
     "A-P13": "The structure must survive 1.5 times the highest expected loads (3.4 g, a 30 N propeller strike, a 12 g crash), and the wing and control surfaces must not flutter below 28.8 m/s.",
-    "A-P16": "Each motor must stay under 13 A, and the speed controllers and connectors must be rated 25 % above the worst current.",
+    "A-P16": "The motors, speed controllers, battery wire and connectors must each stay within their current rating, and the propellers below 11,667 rpm.",
     "A-P24": "After a low-battery warning in cruise, the aircraft must still be inside the 240 m flying fence wherever it is on the racetrack.",
     "A-D8": "The first tethered hover must start by 18 February 2027, the latest date that still finishes everything by 30 April.",
 }

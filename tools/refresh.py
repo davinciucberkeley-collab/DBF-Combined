@@ -3,7 +3,7 @@ drawings, videos, build instructions, simulations, etc. auto update"). Dependenc
 
     python -I tools/refresh.py --check          # seconds: list every output that is out of date and why (exit 1 if any)
     python -I tools/refresh.py                  # FULL VALIDATION: rebuild everything out of date, gates included, in dependency order; the MANUAL targets (sims, film) are reported, never run
-    python -I tools/refresh.py --quick          # CHEAP ONLY: the 'quick' group (fingerprint, proofs, cad_mass, wire_table, status, bibliography,
+    python -I tools/refresh.py --quick          # CHEAP ONLY: the 'quick' group (model, fingerprint, proofs, cad_mass, wire_table, status, bibliography,
                                                 #   viewer_data, build_guide, replays, explorer); never the gates, Blender or STEP targets (and, as always, never the manual sims / film)
     python -I tools/refresh.py --force          # full regeneration: every NON-MANUAL target, stale or not; manual targets (sims, film) are still not run (with --quick: the quick group only)
     python -I tools/refresh.py --only drawings  # target names and/or named groups (gates, heavy, quick, full); forced (a manual one is only reported, SKIP); unknown names are an error;
@@ -96,7 +96,14 @@ def FP_CMD(out):
 # name: dict(inputs=[globs or @tokens], cmds=[argv lists], after=[targets], soft=[after entries that only order], outs=[globs],
 #            est=minutes, manual=bool, locks=[names], what=text)
 TARGETS = {
-    'fingerprint': dict(inputs=CAD + [A + '/cad/amodel/*.npz', A + '/cad/a_model.py', 'tools/cad_fingerprint.py'] + FUSION_CORE,
+    # model: build_a.py writes cad/model/** (part names and masses on the sheets, viewer data and guide come from its interfaces.json).
+    # It reads the amodel sources, never cad/model/**, and fingerprint (which does read cad/model/**) follows it: no loop. proofs/out/graph.json
+    # (read for mass_budget.json) is left out of the inputs on purpose: proofs follows fingerprint, which follows this target.
+    'model':      dict(inputs=[A + '/cad/amodel/*.py', A + '/cad/amodel/*.npz', A + '/cad/amodel/*.json', A + '/cad/a_model.py', A + '/cad/gen_interfaces.py',
+                               A + '/cad/build_a.py', A + '/params-A.json', 'redesign/fusion/check.py'] + FUSION_CORE,
+                       cmds=[py(A + '/cad/build_a.py')], outs=[A + '/cad/model/mass_budget.json', A + '/cad/model/modules.txt', A + '/cad/model/*/interfaces.json'],
+                       est=1, what='CAD model files cad/model/** (part names, masses, interfaces) from the amodel sources'),
+    'fingerprint': dict(after=['model'], soft=['model'], inputs=CAD + [A + '/cad/amodel/*.npz', A + '/cad/a_model.py', 'tools/cad_fingerprint.py'] + FUSION_CORE,
                         cmds=[FP_CMD(W + '/fingerprint.json')], outs=[W + '/fingerprint.json'], est=1,
                         what='per-part geometry / appearance / properties digests of the CAD (early cutoff for the targets below)'),
     'cad_mass':   dict(inputs=[GEO, PRO, CON, A + '/sitl/cad_mass.py', A + '/cad/build_a.py'] + FUSION_CORE, cmds=[py(A + '/sitl/cad_mass.py')],
@@ -117,9 +124,9 @@ TARGETS = {
                        cmds=[py(A + '/cad/collide_glb_a.py')], after=['glb', 'fingerprint'], soft=['glb', 'fingerprint'],
                        outs=[A + '/cad/out/glb/glb_report.json'], est=10,
                        what='3-D gate: exported model interference + wire ends (collide_glb_a)'),
-    'wire_table': dict(inputs=[GEO, A + '/cad/exposed_wire_table.py', A + '/cad/out/wire_inventory.json'] + FUSION_CORE,
-                       cmds=[py(A + '/cad/exposed_wire_table.py')], after=['gate_cad', 'fingerprint'], soft=['gate_cad', 'fingerprint'],
-                       outs=[A + '/cad/out/EXPOSED-WIRING.md'], est=1, what='exposed wiring table'),
+    'wire_table': dict(inputs=[GEO, A + '/cad/wire_inventory.py', A + '/cad/exposed_wire_table.py'] + FUSION_CORE,
+                       cmds=[py(A + '/cad/wire_inventory.py'), py(A + '/cad/exposed_wire_table.py')], after=['gate_cad', 'fingerprint'], soft=['gate_cad', 'fingerprint'],
+                       outs=[A + '/cad/out/wire_inventory.json', A + '/cad/out/EXPOSED-WIRING.md'], est=1, what='wire inventory and exposed wiring table'),
     'viewer_data': dict(inputs=[GEO, APP, PRO, CON, SITE + '/assets/concept-a.glb', A + '/cad/model/mass_budget.json', A + '/proofs/out/graph.json',
                                 A + '/cad/parts_links_a.py', A + '/cad/viewer_data_a.py', 'redesign/interfaces/*.py'],
                         after=['glb', 'proofs', 'fingerprint'], soft=['fingerprint'], outs=[SITE + '/data/viewer-data.json'], est=3,
@@ -139,12 +146,13 @@ TARGETS = {
                              py('tools/mesh_to_step.py', W + '/step/whole_lite.json', W + '/step/concept-a-whole-lite.step', 'Concept A whole aircraft (lite)'),
                              blender('tools/blender_decimate_whole.py', W + '/step/mesh', W + '/step/whole_full.json', '1.0', '100000000'),
                              py('tools/mesh_to_step.py', W + '/step/whole_full.json', W + '/step/concept-a-whole.step', 'Concept A whole aircraft'),
-                             [PY, '-I', '-c', "import glob,os,shutil; d='%s/cad/step'; [os.remove(f) for f in glob.glob(d+'/parts/*.step')];"
+                             [PY, '-I', '-c', "import glob,os,shutil; d='%s/cad/step'; [os.remove(f) for f in glob.glob(d+'/parts/*.step') if not f.endswith('-solid.step')];"
                               " [shutil.copy(f, d+'/parts/') for f in glob.glob('%s/step/step/*.step')]; shutil.copy('%s/step/step_check.csv', d+'/parts/');"
                               " [shutil.copy('%s/step/'+n, d) for n in ('concept-a-whole.step','concept-a-whole-lite.step')]" % (A, W, W, W)]]),
     'proofs':     dict(inputs=[A + '/proofs/*.py', A + '/params-A.json', A + '/A.param', A + '/sitl/cad_mass.json', A + '/REQUIREMENTS-A.md',
-                               A + '/BOM-A.csv', A + '/mechanism/out/T109_data/t109_results.json'],
-                       after=['cad_mass'], outs=[A + '/proofs/out/graph.json'], est=2,
+                               A + '/BOM-A.csv', A + '/mechanism/out/T109_data/t109_results.json',
+                               A + '/cad/amodel/*.py', A + '/cad/out/wire_inventory.json', A + '/cad/out/report.json'],     # read by gen_params_a.py
+                       after=['cad_mass', 'wire_table', 'gate_cad'], soft=['gate_cad'], outs=[A + '/proofs/out/graph.json'], est=2,
                        what='proof chain + plain-English cards (run_all; strict FAILs are reported, not fatal)',
                        cmds=[py(A + '/proofs/run_all.py'), py(A + '/proofs/render_readable_a.py'), py(SITE + '/make_proof_embed.py')],
                        ok_codes={0: (0, 1)}),     # command 0 only: run_all.py exits 1 on a reported strict FAIL; render / embed (1, 2) must exit 0. Route chosen: per-command codes,
@@ -183,6 +191,11 @@ TARGETS = {
     'sims':       dict(inputs=[A + '/A.param', A + '/sitl/a_plant.py', A + '/sitl/a_aero.py', A + '/sitl/run_fwd.py', A + '/sitl/cad_mass.json',
                                A + '/structures/landing_a.py'], manual=True, est=240,
                        what='SITL flight / hover / landing rounds (MANUAL: ask Dillon first; then --accept sims)'),
+    # audit S1-8: hand-run checks behind typed values in the claims; a change to the motor model, mass, parameters or linkage must show as stale
+    'design_checks': dict(inputs=[A + '/structures/structures_a.py', A + '/structures/foam_103.py', A + '/structures/arm_cup_checks.py',
+                                  A + '/structures/bridge_torsion_d206.py', A + '/structures/flutter_a.py', A + '/mechanism/*.py',
+                                  A + '/prop_a.py', A + '/sitl/cad_mass.json', A + '/params-A.json'], manual=True, est=240,
+                          what='structure, flutter and linkage checks (MANUAL: run by hand, then --accept design_checks)'),
     'replays':    dict(inputs=[A + '/sims3d/out/*.json', SITE + '/make_replays_view.py', SITE + '/make_sims_view.py', A + '/mechanism/out/T097_results.json'],
                        after=['sims'], est=1, what='Simulations page and 3-D replays', cmds=[py(SITE + '/make_sims_view.py')]),
     'status':     dict(inputs=[SITE + '/sync_status_a.py', 'docs/task-ledger.md', 'redesign/params/CHANGE-LOG.md', A + '/bom_a.py', A + '/BOM-A.csv'], est=1,
@@ -206,7 +219,7 @@ TARGETS = {
 
 # groups usable with --only; 'quick' is also what --quick runs
 GROUPS = {
-    'quick': ['fingerprint', 'proofs', 'cad_mass', 'wire_table', 'status', 'bom', 'bibliography', 'viewer_data', 'build_guide', 'build_sequence', 'replays', 'explorer'],
+    'quick': ['model', 'fingerprint', 'proofs', 'cad_mass', 'wire_table', 'status', 'bom', 'bibliography', 'viewer_data', 'build_guide', 'build_sequence', 'replays', 'explorer'],
     'gates': ['gate_cad', 'gate_build', 'gate_glb'],
     'heavy': ['gate_cad', 'gate_build', 'gate_glb', 'glb', 'drawings', 'ga_sheet', 'film', 'step'],
 }

@@ -2389,7 +2389,7 @@ SHORT = {'WNG-001': 'Wing core (XPS, glass skin)', 'WNG-002': 'Spar, CF 12x10, 9
          'FIN-001': 'Fin tube, CF 16x14, 387.4 mm', 'GER-001': 'Foot shoe (PETG)', 'GER-002': 'Foot pad (EVA/PE)', 'MEC-001': 'Servo EMAX ES3054HV', 'MEC-002': 'Servo arm',
          'HWC-002': 'Arm screw M2x8', 'MEC-004': 'Control horn', 'MEC-003': 'Pushrod + clevis', 'MEC-005': 'Clevis pin', 'AVN-006': 'Pitot probe', 'AVN-001': 'Avionics plate (PETG)',
          'HWC-003': 'M2 thin nuts', 'AVN-007': 'Foam-tape pads', 'AVN-002': 'Flight controller Kakute H743-Wing', 'AVN-003': 'Receiver RP3', 'AVN-004': 'GPS + compass',
-         'AVN-005': 'Airspeed board', 'HWC-001': 'FC screws M2 (8-10 mm)', 'PWR-003': 'Anti-slip pad', 'PWR-001': 'Pack RDQ 2800 mAh 4S', 'HRN-002': 'XT90 female + 12 AWG tail', 'PWR-002': 'Pack strap',
+         'AVN-005': 'Airspeed board', 'HWC-001': 'FC screws M2 x 16', 'PWR-003': 'Anti-slip pad', 'PWR-001': 'Pack RDQ 2800 mAh 4S', 'HRN-002': 'XT90 male (pins) + 12 AWG tail', 'PWR-002': 'Pack strap',
          'AVN-008': 'Bay cover (PETG)', 'AVN-009': 'Pitot line (silicone)', 'AVN-010': 'R2 mounting bosses', 'CGE-009': 'Arm doubler, CF 12x10', 'CGE-010': 'Pin, 3 mm CF rod',
          'FIN-009': 'Fin-node plates (CF sheet)', 'FIN-010': 'Rib fairing, lower (XPS)', 'MEC-008': 'Z-bend keeper (PETG)', 'PRP-006': 'Motor X-mount', 'WNG-011': 'Glass skin, ply 1',
          'WNG-012': 'Cove CF strip', 'WNG-013': 'Centre bulkhead (CF sheet)', 'WNG-014': 'Glass skin, plies 2-3', 'WNG-015': 'Trailing-edge strip, outboard (fixed)', 'WNG-016': 'Trailing-edge strip, centre (fixed)'}

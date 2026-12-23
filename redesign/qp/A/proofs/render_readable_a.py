@@ -363,7 +363,7 @@ def build_card(c):
         "passes": None if c.get("margin") is None else c["margin"] >= 0,
         "plain": plain_result(c, lv, c.get("margin"), bool(ms)) or (("No pass / fail limit: this number feeds " + "; ".join(users_of_claim(c["id"])) + ".") if users_of_claim(c["id"]) else "No pass / fail limit: informational."),
         "status_words": (X.STATUS_FAIL_WORDS if c.get("margin") is not None and c["margin"] < 0 else dict(X.STATUS_WORDS).get(c["status"], "")), "why_status": why_status, "reasons": c.get("reasons", []),
-        "reqs": reqs, "real": ex.get("real", ""), "tests": tests, "how": c.get("how", ""), "parts": c.get("parts", []), "equation_raw": calc.get("equation", ""),
+        "reqs": reqs, "real": ex.get("real", ""), "tests": tests, "how": c.get("how", ""), "note": c.get("note") or "", "parts": c.get("parts", []), "equation_raw": calc.get("equation", ""),
         "defined_in": c.get("defined_in", ""), "script": calc.get("script", ""),
     }
     card["sec"] = make_sections(card, ex, inputs, tests)
@@ -470,6 +470,7 @@ def md_card(k):
     L += ["", "**6. How to check it in real life.** " + (k["real"] or "—")]
     for t in k["tests"]:
         L.append(f"- Planned test `{t['id']}` ({t['state']}): {t['title']}. {t['procedure']}")
+    L += [f"- {name}: {k[key]}" for name, key in (("Chain text", "how"), ("Note", "note")) if k[key]]
     L.append("")
     return L
 

@@ -47,17 +47,14 @@ LIVE = [
         "{P:mission.leg_m} / 2 + {C:CALC-A-CRUISE-NEED|radius_m} + {P:mission.runout_m}")]),
     ("CALC-A-CUTS", [("x_g", "g",
         "{P:mass.est_cuts_g} - ({P:req.mass_target_kg} - {C:CALC-A-MASS-PRED|m_kg}) / {P:mass.growth_factor}")]),
-    ("CALC-A-STALL", [
-        ("vs_ms", "m/s", "sqrt(2 * {P:req.mass_gate_kg} * {P:env.g_ms2} / ({P:env.rho_kgm3} * {P:mission.s_m2} * {A:ASM-A-CLMAX}))"),
-        ("k_vs_ms", "m/s", "{P:req.cruise_ratio} * {C:CALC-A-STALL|vs_ms}")]),
     ("CALC-A-STALL-PRED", [
         ("vs_ms", "m/s", "sqrt(2 * {C:CALC-A-MASS-PRED|m_kg} * {P:env.g_ms2} / ({P:env.rho_kgm3} * {P:mission.s_m2} * {A:ASM-A-CLMAX}))"),
         ("k_vs_ms", "m/s", "{P:req.cruise_ratio} * {C:CALC-A-STALL-PRED|vs_ms}")]),
-    ("CALC-A-SM", [("sm_pct", "", "({A:ASM-A-NP} - {P:mass.cg_x_mm}) / {P:cg.chord_mm} * 100")]),
     ("CALC-A-CG-TRIM", [
         ("shift_mm", "mm", "{P:mass.pack_g} * {P:mass.pack_trim_mm} / {P:mass.basic_cad_kg}"),
         ("fwd_mm", "mm", "{P:mass.cg_x_mm} - {P:mass.pack_g} * {P:mass.pack_trim_fwd_mm} / {P:mass.basic_cad_kg}"),
         ("aft_mm", "mm", "{P:mass.cg_x_mm} + {C:CALC-A-CG-TRIM|shift_mm}")]),
+    ("CALC-A-SM", [("sm_pct", "", "({A:ASM-A-NP} - {C:CALC-A-CG-TRIM|aft_mm}) / {P:cg.chord_mm} * 100")]),
     ("CALC-A-YAW", [("n_m", "N m",
         "{P:yaw.cant_term_ref_nm} * {P:yaw.arm_factor} * sin({D:yaw.cant_deg}) / sin({D:yaw.cant_ref_deg})"
         " + {P:yaw.q_gain} * {P:yaw.q_model_nmm}")]),
@@ -80,6 +77,8 @@ SKIP_REASON = {
     "window_mass": "solves for the window-edge mass numerically (prop_a.py); numeric search",
     "motor_current_capped": "motor and prop operating point solve at the duty cap; iterative",
     "esc_required": "depends on the iterated motor-current solve (CALC-A-MOTOR-I); not closed form",
+    "battery_wire": "tabulated prop model and a pack-voltage iteration (prop_a.py); not closed form",
+    "cg_added_mass": "closed form, not yet written as a live equation; stored result",
     "structure_mass": "sums CAD group masses over part lists (array logic)",
     "wing_flutter_lowest": "minimum over corners and sensitivity runs of FE results (array logic over stored results)",
     "lowest": "minimum over a set of stored corner results (array logic, not one equation)",
@@ -105,7 +104,7 @@ def load_key():
 
 # run 9 (AM-099): objects whose equations changed get new ids (DaVinci has no object update, and a delete + re-post under the same id
 # in one commit left the old object): key + "#r9".
-REV = {"CL-A-SM", "CL-A-WINDOW-PRED", "CL-A-WINDOW-GATE", "CL-A-CNBETA", "CL-A-VIB-LOW-LIMIT", "CALC-A-VIB-LOW-LIMIT|f_hz"}
+REV = {"CL-A-SM", "CL-A-WINDOW-PRED", "CL-A-CNBETA", "CL-A-VIB-LOW-LIMIT", "CALC-A-VIB-LOW-LIMIT|f_hz"}
 
 
 def oid(kind, key):

@@ -15,8 +15,8 @@ KT = 60/(2*math.pi*KV)
 # rpm: (thrust N, shaft W) from the APC file, V = 0
 T = {5000:(2.674,20.063),6000:(3.859,34.224),7000:(5.264,53.842),8000:(6.892,79.836),9000:(8.746,113.149),
      10000:(10.830,154.758),11000:(13.149,205.680),12000:(15.706,266.981),
-     # AM-071 (audit M-3): rows above the APC file's last row (12,000) extended at constant CT / CP (thrust ~ n^2, power ~ n^3), EST; before this the solver clamped at 12,000
-     13000:(15.706*(13/12)**2,266.981*(13/12)**3),14000:(15.706*(14/12)**2,266.981*(14/12)**3)}
+     # vendor rows of PER3_9x45MR.dat v2022-0915 (copy: mechanism/out/T286_data/E1/src/per3.dat); the file goes on past 14,000
+     13000:(18.507,339.781),14000:(21.559,425.273)}
 def prop(n):
     ks = sorted(T); n = max(ks[0], min(ks[-1], n))
     for a, b in zip(ks, ks[1:]):

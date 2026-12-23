@@ -1,43 +1,59 @@
-"""A bench analysis: turns stand logs into pass/fail lines.
-   python -I bench_analysis.py LOG.csv [LOG2.csv ...]
-   python -I bench_analysis.py --selftest   (synthetic data from the maker table; checks the script only)
-stdlib only. Columns: DATASHEET-TEMPLATE.csv. condition: zero_start | zero_end | fresh | sag | hold.
-Every limit carries its source; EST = estimate. Rows are grouped by (motor, prop). Exit 1 if any FAIL.
+"""A bench analysis: turns stand logs into pass/fail lines for the X2216 880KV + APC 9x4.5MR and the four arms.
+   python -I bench_analysis.py LOG.csv [LOG2.csv ...] [--mass WEIGHED_KG]
+   python -I bench_analysis.py --selftest   (synthetic data; checks the script only)
+stdlib only. Columns: DATASHEET-TEMPLATE.csv. condition: zero_start | zero_end | fresh | sag | hold | arm.
+A row counts only with a run value and one of these conditions; a log with no such row exits 2.
+sag = pack at 14.92 V rest; its highest-throttle rows give the derate. arm rows: arm, tap_hz, defl_mm (at 0.90 kg).
+Every limit carries its source; EST = estimate. Motor rows are grouped by (motor, prop).
+Exit 1 if any FAIL, else 2 if the derate is OPEN or a log is empty, else 0.
 """
-import csv, math, sys, tempfile, os
+import contextlib, csv, io, json, math, os, sys, tempfile
 
 G = 9.80665
-# ---- limits (source) ----------------------------------------------------------------------------
-GATE_KG = 1.47                      # D-190 mass gate (was 1.50, BOARD C5): +-5 % window holds to 1.478 kg at cant 17
-CANT = math.radians(17)             # D-189 (was 16 in D-184, 14 in BOARD C1): arm x1.2 + cant 17 deg
-N_MOT = 4
-TW_FRESH, TW_SAG = 2.0, 1.6         # BOARD s2 gates
-T_FRESH = TW_FRESH * GATE_KG * 1000 / (N_MOT * math.cos(CANT))   # 769 gf per motor at 1.47 kg, cant 17
-T_SAG = TW_SAG * GATE_KG * 1000 / (N_MOT * math.cos(CANT))       # 615 gf per motor at 1.47 kg, cant 17
-T_R3 = 1201.0                       # BOARD R3 derate 0.93 x 1292 gf (APC 9x4.5MR model, one motor on the stand, 16.8 V; D-183)
-# D-183: the T9545 is sold out; prop is APC 9x4.5MR (CW) / 9x4.5MRP (CCW). MAKER = model rows, NOT maker data: APC PER3_9x45MR.dat
-# static rows (https://www.apcprop.com/files/PER3_9x45MR.dat, 2026-11-14) through Kv 780, Rm 0.173, I0 0.5 A (EST), one motor on a
-# 16.8 V pack with R 30 mohm EST, throttle = duty (linear-voltage EST).  Tuple = (gf, bus A, rpm).  prop_a.py rebuilds it.
-MAKER = {50: (378, 2.4, 5875), 65: (612, 4.8, 7451), 75: (789, 7.0, 8456), 85: (981, 9.6, 9420), 100: (1292, 14.6, 10792)}  # A = BUS current (watt meter) = phase A x duty
-RPM100 = MAKER[100][2]
-MN_I_MAX = 13.0                     # maker: 13 A / 180 s
-SPIN_MAX_I = 10.9                   # prop_a.py: bus A of one motor at the 0.90 duty cap (12.1 A phase), three at hover, 1.50 kg, fresh
-T_HOVER = 396.0                     # hover thrust per motor at the 1.47 kg gate: 1470 / (4 cos 17 x 0.97), prop_a.py (404 gf at 1.50 kg, 402 at cant 16)
-P_HOVER = 47.6 / 0.98 * 1.15       # prop_a.py (cant 17, 1.47 kg) motor input 47.6 W at x0.93 derate, /0.98 ESC, +15 % (TEST-PLAN-QP1 hover_current_tol) = 55.9 W
-# Yaw: SIZING-A s4 authority = 1.2 x (cant term + Q); cant term 0.201 N m (EST), wind moment 0.178 N m.
-# ratio >= 1.5  <=>  Q >= 1.5 x 0.178 / 1.2 - 0.201/1.2 ... computed below from these two numbers.
-# D-184 / D-189 (review/QP-2/WIND.md s5, review/QP-4/CLAIMS-FIX.md s2): arm x1.2 and cant 17 deg: cant term 0.201 x 1.2 x sin17/sin14 = 0.291 N m (EST); authority at +-0.10 throttle
-#   = cant term + 1.2 Q (model Q 59.7 N mm: 0.291 + 0.072 = 0.363; at cant 16 it was 0.3465, WIND.md about 0.35 with Q = 65).  Pass line 0.35 N m, fail line 0.30 (5 m/s card reopened).
-CANT_TERM, WIND_M = 0.201 * 1.2 * math.sin(math.radians(17)) / math.sin(math.radians(14)), 0.178
-Q_MIN_NMM = 55.0                    # WIND.md s5: the rotor-reaction pass line Q >= 55 N mm stays
+# ---- design values (../params-A.json) ------------------------------------------------------------
+with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "params-A.json"), encoding="utf-8") as _fh:
+    _P = json.load(_fh)
+
+
+def p(group, key):
+    return _P[group][key]["value"]
+
+
+M_PRED = round(p("mass", "basic_cad_kg") * p("mass", "growth_factor") / (1 - p("mass", "overrun_frac")), 4)   # 1.9788 kg (proof chain)
+CANT = math.radians(p("prop", "cant_deg"))
+T_HOVER = M_PRED * 1000 / (4 * math.cos(CANT) * p("prop", "download"))   # 533 gf per motor
+T_HOVER3 = 1.03 * T_HOVER                                                # 549 gf, mass +3 %
+I_MAX = p("req", "motor_rating_a")                                       # 24.94 A phase
+APC = p("prop", "apc_table")                                             # [rpm, N, W] at 1.225 kg/m3
+# ---- limits (source) ------------------------------------------------------------------------------
+DER_PASS, DER_FAIL = 0.889, 0.855   # audit-verification-V2 E4-5 (reference 10,209 rpm, 1,151 gf, 14.92 V rest)
+I_30S = 32.0                        # maker, 32 A for 30 s (prop_a.py header)
+TAP_HZ, TAP_SPREAD = (23.0, 35.0), 0.08   # audit-verification-V2 E2-8
+DEFL_MAX, DEFL_CLAMP = 2.9, 1.6     # mm at 0.90 kg at the motor; V2 E2-8
+# Yaw: SIZING-A s4 cant term (EST) scaled to arm x1.2 and cant 17 (D-184 / D-189); wind moment 0.178 N m.
+CANT_TERM = p("yaw", "cant_term_ref_nm") * p("yaw", "arm_factor") * math.sin(CANT) / math.sin(math.radians(p("yaw", "cant_ref_deg")))
+WIND_M, Q_GAIN = 0.178, p("yaw", "q_gain")
+Q_MIN_NMM = 55.0                    # WIND.md s5 rotor-reaction pass line
 AUTH_PASS, AUTH_FAIL = 0.35, 0.30   # N m yaw authority at +-0.10 throttle, WIND.md s5
-V_SAG = 13.6                        # prop_a.py: 4 motors saturated, pack at 3.73 V/cell rest, R 30 mohm EST
-D_IN = {"9545": 9.5, "9045": 9.0, "1045": 10.0, "9x45MR": 9.0, "APC9x45MR": 9.0}
-CT_BAND = (0.10, 0.125)             # APC 9x4.5MR static CT 0.114-0.118 (PER3 file); band is EST
-R1_T, R1_I = 1100.0, 25.0           # BOARD R1; X2212 page 25 A / 30 s
-R1_SAG = 872.0                      # 1.6 x 2180 g / 4 (BOARD s1 item 2 mass) EST
 ZERO_DRIFT = 0.005                  # H1 GT-01
 CAN_STOP = 80.0                     # TEST-PLAN-QP1 interim stop
+BASE_STOP = 55.0                    # motor base, EST (TEST-PLAN-O4B TP-1)
+I_TOL = 0.10                        # motor current vs model at the same rpm (TEST-PLAN-O4B TP-1)
+RPM_MAX = p("req", "prop_rpm_max")   # APC MR limit
+CONDITIONS = ("zero_start", "zero_end", "fresh", "sag", "hold", "arm")
+
+
+def table_gf(rpm):
+    """APC thrust at rpm: nearest table row scaled by rpm^2"""
+    n, newtons, _ = min(APC, key=lambda r: abs(r[0] - rpm))
+    return newtons * (rpm / n) ** 2 / G * 1000
+
+
+def model_a(rpm):
+    """model motor current at rpm: APC shaft power from the nearest row (x rpm^3), Kv and I0 (prop_a.py, EST)"""
+    n, _, watts = min(APC, key=lambda r: abs(r[0] - rpm))
+    kt = 60 / (2 * math.pi * p("prop", "kv"))
+    return watts * (rpm / n) ** 3 / (rpm * 2 * math.pi / 60) / kt + p("prop", "i0_a")
 
 
 def f(x):
@@ -63,12 +79,12 @@ def load(paths):
     for p in paths:
         with open(p, newline="", encoding="utf-8") as fh:
             for r in csv.DictReader(fh):
-                if not r.get("run"):
+                if not r.get("run") or r.get("condition") not in CONDITIONS:
                     continue
                 r["_rho"] = rho(r)
                 T = f(r["thrust_gf"])
                 r["_T"] = None if T is None else T * 1.225 / r["_rho"]   # H1: T_corr = T x 1.225/rho
-                for k in ("throttle_pct", "hold_s", "torque_gf_100mm", "rpm_telem", "rpm_audio", "v_esc", "i_a", "can_c", "esc_c"):
+                for k in ("throttle_pct", "hold_s", "torque_gf_100mm", "rpm_telem", "rpm_audio", "v_esc", "i_a", "can_c", "base_c", "tap_hz", "defl_mm"):
                     r["_" + k] = f(r.get(k))
                 out.append(r)
     return out
@@ -77,10 +93,6 @@ def load(paths):
 def mean(v):
     v = [x for x in v if x is not None]
     return sum(v) / len(v) if v else None
-
-
-def at(rows, cond, thr):
-    return [r for r in rows if r["condition"] == cond and r["_throttle_pct"] is not None and abs(r["_throttle_pct"] - thr) < 0.5]
 
 
 def interp(x, xs, ys):
@@ -99,133 +111,165 @@ lines = []
 
 
 def line(tag, name, value, limit, ok, src):
-    res = "NOT RUN" if ok is None else ("PASS" if ok else "FAIL")
+    res = ok if isinstance(ok, str) else "NOT RUN" if ok is None else ("PASS" if ok else "FAIL")
     lines.append((tag, res, name, value, limit, src))
 
 
-def analyse(key, rows):
-    motor, prop = key
-    fresh = [r for r in rows if r["condition"] == "fresh"]
-    sag = [r for r in rows if r["condition"] == "sag"]
-    r100 = at(rows, "fresh", 100)
-    T100 = mean([r["_T"] for r in r100])
-    I100 = mean([r["_i_a"] for r in r100])
-    V100 = mean([r["_v_esc"] for r in r100])
-    tag = f"{motor}+{prop}"
-    zs, ze = at(rows, "zero_start", 0), at(rows, "zero_end", 0)
-    if zs and ze and T100:
-        d = abs(mean([r["_T"] for r in ze]) - mean([r["_T"] for r in zs]))
-        line(tag, "Zero drift start to end", f"{d:.1f} gf = {100*d/T100:.2f} % of 100 % thrust", f"<= {100*ZERO_DRIFT:.1f} %", d <= ZERO_DRIFT * T100, "H1 GT-01")
+def derate(tag, rows, mass):
+    pts = [r for r in rows if r["condition"] == "sag" and r["_T"] and (r["_rpm_telem"] or r["_rpm_audio"]) and r["_throttle_pct"]]
+    limit = f">= {DER_PASS}; {DER_FAIL} to {DER_PASS} only if weighed mass <= {M_PRED} kg"
+    if not pts:
+        line(tag, "Thrust derate factor", "no sag row with throttle, thrust and rpm", limit, "OPEN", "V2 E4-5")
+        return
+    top = [r for r in pts if r["_throttle_pct"] >= max(q["_throttle_pct"] for q in pts) - 0.5]
+    rpm = mean([r["_rpm_telem"] or r["_rpm_audio"] for r in top])
+    k = mean([r["_T"] / table_gf(r["_rpm_telem"] or r["_rpm_audio"]) for r in top])
+    got = f"{k:.3f} ({mean([r['_T'] for r in top]):.0f} gf / {table_gf(rpm):.0f} gf at {rpm:.0f} rpm, {rd(mean([r['_v_esc'] for r in top]), 2)} V)"
+    if k >= DER_PASS:
+        res = True
+    elif k < DER_FAIL:
+        res = False
     else:
-        line(tag, "Zero drift start to end", "no zero_start / zero_end rows", "<= 0.5 %", None, "H1 GT-01")
+        res = "OPEN" if mass is None else mass <= M_PRED
+        got += "; give --mass" if mass is None else f"; weighed {mass} kg, team reviews"
+    line(tag, "Thrust derate factor", got, limit, res, "V2 E4-5; APC table in params-A.json")
+
+
+def analyse(key, rows, mass):
+    tag = f"{key[0]}+{key[1]}"
+    ok = "X2216" in key[0].upper() and "9X45MR" in key[1].upper().replace(".", "")
+    line(tag, "Parts under test", tag, "X2216 880KV + APC 9x4.5MR / MRP", ok, "D-227, D-183")
+    zs, ze = ([r for r in rows if r["condition"] == c] for c in ("zero_start", "zero_end"))
+    tmax = max([r["_T"] or 0 for r in rows])
+    limit = f"<= {100*ZERO_DRIFT:.1f} %"
+    if zs and ze and tmax:
+        d = abs(mean([r["_T"] for r in ze]) - mean([r["_T"] for r in zs]))
+        line(tag, "Zero drift start to end", f"{d:.1f} gf = {100*d/tmax:.2f} % of max thrust", limit, d <= ZERO_DRIFT * tmax, "H1 GT-01")
+    else:
+        line(tag, "Zero drift start to end", "no zero_start / zero_end rows", limit, None, "H1 GT-01")
     mx = max([r["_can_c"] or 0 for r in rows])
     line(tag, "Can temperature never above stop", f"max {mx:.0f} C", f"<= {CAN_STOP:.0f} C", mx <= CAN_STOP, "TEST-PLAN-QP1 QP-P19")
+    base = max([r["_base_c"] for r in rows if r["_base_c"] is not None], default=None)
+    line(tag, "Motor base temperature", f"max {rd(base)} C", f"<= {BASE_STOP:.0f} C (EST)", None if base is None else base <= BASE_STOP, "TEST-PLAN-O4B TP-1")
+    rpm = max([r["_rpm_telem"] or r["_rpm_audio"] or 0 for r in rows])
+    line(tag, "Highest rpm", f"{rpm:.0f} rpm" if rpm else "no rpm", f"<= {RPM_MAX:.0f} rpm", rpm <= RPM_MAX if rpm else None, "CL-A-PROP-RPM")
+    top = []
+    for c in ("sag", "fresh"):
+        pts = [r for r in rows if r["condition"] == c and r["_i_a"] and r["_throttle_pct"] and (r["_rpm_telem"] or r["_rpm_audio"])]
+        top += [r for r in pts if r["_throttle_pct"] >= max(q["_throttle_pct"] for q in pts) - 0.5]
+    err = [r["_i_a"] * 100 / r["_throttle_pct"] / model_a(r["_rpm_telem"] or r["_rpm_audio"]) - 1 for r in top]
+    worst = max(err, key=abs, default=None)
+    line(tag, "Motor current vs model, top-throttle sag and fresh rows", "no row with current and rpm" if worst is None else f"{100*worst:+.1f} %", f"within {100*I_TOL:.0f} %", None if worst is None else abs(worst) <= I_TOL, "prop_a.py model (EST); meter A / throttle")
+    derate(tag, rows, mass)
 
-    if motor.upper().startswith("MN2212"):
-        line(tag, "Fresh thrust 100 % >= T/W 2.0 at 1.47 kg gate", f"{rd(T100)} gf", f">= {T_FRESH:.0f} gf", None if T100 is None else T100 >= T_FRESH, "BOARD C5; 2.0 x 1470 / (4 cos 17)")
-        line(tag, "Fresh thrust 100 % >= 1201 gf (R3)", f"{rd(T100)} gf", f">= {T_R3:.0f} gf", None if T100 is None else T100 >= T_R3, "BOARD R3 (0.93 x APC model 1292); fail = resize once")
-        if sag and at(rows, "sag", 100):
-            Ts = mean([r["_T"] for r in at(rows, "sag", 100)])
-            Vs = mean([r["_v_esc"] for r in at(rows, "sag", 100)])
-            line(tag, "Sag thrust 100 % (pack at 20 % rest, 3.73 V/cell) >= T/W 1.6", f"{rd(Ts)} gf at {rd(Vs,2)} V", f">= {T_SAG:.0f} gf", None if Ts is None else Ts >= T_SAG, "BOARD C5; 1.6 x 1470 / (4 cos 17)")
-        elif T100 and V100:
-            est = T100 * (V_SAG / V100) ** 2 * 0.97
-            line(tag, "Sag thrust ESTIMATED from fresh (T ~ V^2, hot x0.97); a sag-pack run replaces it", f"{est:.0f} gf at {V_SAG} V", f">= {T_SAG:.0f} gf", est >= T_SAG, "SIZING-A s3 (EST)")
-        else:
-            line(tag, "Sag thrust", "no data", f">= {T_SAG:.0f} gf", None, "BOARD C5")
-        if T100:
-            line(tag, "Prop derate: measured / APC-model 1292 gf at 100 % (one-motor stand)", f"{T100/MAKER[100][0]:.3f}", ">= 0.93 (1201 / 1292)", T100 / MAKER[100][0] >= 0.93, "APC model; BOARD R3")
-            for thr in (50, 65, 75, 85):
-                T = mean([r["_T"] for r in at(rows, "fresh", thr)])
-                if T:
-                    line(tag, f"  row {thr} %: measured / model {MAKER[thr][0]} gf", f"{T/MAKER[thr][0]:.3f}", "info", True, "APC model")
-        thr_x = [r["_throttle_pct"] for r in fresh]
-        Tx = [r["_T"] for r in fresh]
-        pw = [(r["_v_esc"] * r["_i_a"]) if r["_v_esc"] and r["_i_a"] else None for r in fresh]
-        ix = [r["_i_a"] for r in fresh]
-        hov = interp(T_HOVER, Tx, thr_x) if Tx else None
-        if hov is not None:
-            P = interp(hov, thr_x, pw)
-            I = interp(hov, thr_x, ix)
-            line(tag, f"Hover point {T_HOVER:.0f} gf: throttle {hov:.0f} %, current {rd(I,2)} A", f"{rd(P,1)} W", f"<= {P_HOVER:.1f} W (model +15 %)", None if P is None else P <= P_HOVER, "prop_a.py (EST)")
-        else:
-            line(tag, "Hover point", "thrust rows do not bracket 396 gf", "", None, "SIZING-A s3")
-        line(tag, "One-motor full-duty current, 100 % fresh 16.8 V", f"{rd(I100,1)} A", f"<= {MN_I_MAX} A (maker 13 A / 180 s; prop_a.py predicts 14.6 on the stand, over: the 0.90 cap is the fix)", None if I100 is None else I100 <= MN_I_MAX, "maker page; prop_a.py")
-        I90 = mean([r["_i_a"] for r in at(rows, "fresh", 90)] + [r["_i_a"] for r in at(rows, "hold", 90)])
-        line(tag, "Current at 90 % (Q_M_SPIN_MAX 0.90 cap)", f"{rd(I90,1)} A", f"<= {MN_I_MAX} A (sizing {SPIN_MAX_I})", None if I90 is None else I90 <= MN_I_MAX, "prop_a.py")
-        hold = [r for r in rows if r["condition"] == "hold" and (r["_hold_s"] or 0) >= 180]
-        if hold:
-            ih = max(r["_i_a"] or 0 for r in hold)
-            ch = max(r["_can_c"] or 0 for r in hold)
-            line(tag, "180 s hold at 90 %: peak current, can temp", f"{ih:.1f} A, {ch:.0f} C", f"<= {MN_I_MAX} A and <= {CAN_STOP:.0f} C", ih <= MN_I_MAX and ch <= CAN_STOP, "maker 13 A / 180 s; QP-P19")
-        else:
-            line(tag, "180 s hold at 90 %: peak current, can temp", "no hold row with hold_s >= 180", f"<= {MN_I_MAX} A", None, "maker 13 A / 180 s")
-        D = D_IN.get(prop, 9.5) * 0.0254
-        te = mean([r["_rpm_telem"] for r in r100])
-        au = mean([r["_rpm_audio"] for r in r100])
-        rpm = te or au
-        if rpm and T100:
-            n = rpm / 60
-            CT = (T100 / 1000 * G) / (r100[0]["_rho"] * n * n * D ** 4)
-            line(tag, f"rpm at 100 % ({'telemetry' if te else 'audio'}) vs APC model {RPM100}", f"{rpm:.0f} rpm ({100*(rpm-RPM100)/RPM100:+.1f} %)", "info", True, "APC model")
-            line(tag, "Static CT from measured thrust and rpm", f"{CT:.3f}", f"{CT_BAND[0]}-{CT_BAND[1]} (EST band)", CT_BAND[0] <= CT <= CT_BAND[1], "APC PER3 static CT 0.115")
-            if te and au:
-                line(tag, "Telemetry vs audio-FFT rpm", f"{100*(te-au)/au:+.1f} %", "within 3 %", abs(te - au) / au <= 0.03, "H1 GT-01 cross-check")
-            line(tag, "Model rpm within 5 % of measured (FAIL = model or I0 is wrong)", f"{abs(rpm-RPM100)/RPM100*100:.1f} % apart", "<= 5 %", abs(rpm - RPM100) / RPM100 <= 0.05, "prop_a.py (EST)")
-        else:
-            line(tag, "rpm column check", "no rpm at 100 %", "", None, "SIZING-A s3")
-        tq = [(r["_T"], r["_torque_gf_100mm"]) for r in fresh if r["_torque_gf_100mm"] is not None and r["_T"]]
-        Qgf = interp(T_HOVER, [a for a, b in tq], [b for a, b in tq]) if tq else None
-        if Qgf is not None:
-            Q = Qgf / 1000 * G * 0.100 * 1000
-            line(tag, f"Rotor reaction torque Q at {T_HOVER:.0f} gf (prop_a.py predicts 58-60 N mm; sizing EST 65)", f"{Q:.1f} N mm; Q/T {Q/(T_HOVER/1000*G):.1f} mm", f">= {Q_MIN_NMM:.0f} N mm", Q >= Q_MIN_NMM, "SIZING-A s4 with the D-184 cant term (WIND.md s5)")
-            ratio = (CANT_TERM + 1.2 * Q / 1000) / WIND_M
-            line(tag, f"Hover yaw ratio rebuilt with measured Q (cant term {CANT_TERM:.3f} N m at arm 1.2 / cant 17 stays EST)", f"{ratio:.2f}", ">= 1.5", ratio >= 1.5, "SIZING-A s4; hanging test still decides arm and Cd")
-            auth = CANT_TERM + 1.2 * Q / 1000
-            line(tag, f"Yaw authority at +-0.10 throttle from measured Q (fail < {AUTH_FAIL}: 5 m/s card reopened; model Q 59.7 N mm gives 0.363)", f"{auth:.3f} N m", f">= {AUTH_PASS} N m", auth >= AUTH_PASS, "WIND.md s5; the hanging yaw test at cant 16, arm 0.228 m is the real measurement")
-        else:
-            line(tag, "Rotor reaction torque Q", "no torque_gf_100mm rows bracketing 396 gf", f">= {Q_MIN_NMM:.0f} N mm", None, "SIZING-A s4")
-    else:
-        line(tag, "R1 price of the motor", "15.99 (ORDER-LIST O5)", "<= $25", True, "BOARD R1")
-        line(tag, "R1 fresh thrust 100 % on 4S", f"{rd(T100)} gf", f">= {R1_T:.0f} gf", None if T100 is None else T100 >= R1_T, "BOARD R1 / s4")
-        line(tag, "R1 peak current within maker 25 A / 30 s (hold <= 10 s)", f"{rd(I100,1)} A", f"<= {R1_I} A", None if I100 is None else I100 <= R1_I, "RMRC X2212 page")
-        if sag and at(rows, "sag", 100):
-            Ts = mean([r["_T"] for r in at(rows, "sag", 100)])
-            line(tag, "R1 sag thrust (EST target for B at 2.18 kg)", f"{rd(Ts)} gf", f">= {R1_SAG:.0f} gf", None if Ts is None else Ts >= R1_SAG, "BOARD s1 item 2 (EST)")
-        else:
-            line(tag, "R1 sag thrust", "no sag run", f">= {R1_SAG:.0f} gf", None, "BOARD s1 item 2 (EST)")
-        line(tag, "R1 second half: B re-priced margin at +30 % >= $150", "not a bench quantity: cost owner re-runs bom_qp1.py", ">= $150", None, "BOARD R1")
+    for gf in (T_HOVER, T_HOVER3):
+        got = None
+        for cond in ("hold", "sag", "fresh"):
+            c = [r for r in rows if r["condition"] == cond and r["_T"]]
+            v, a, n = (interp(gf, [r["_T"] for r in c], [r[k] for r in c]) for k in ("_v_esc", "_i_a", "_rpm_telem"))
+            n = n or interp(gf, [r["_T"] for r in c], [r["_rpm_audio"] for r in c])
+            if v is not None and a is not None:
+                got = f"{gf:.0f} gf, {v:.2f} V, {a:.2f} A, {rd(n)} rpm, {v*a:.1f} W ({cond} rows)"
+                break
+        line(tag, f"Record at {gf:.0f} gf: thrust, V, A, rpm, W", got or "rows do not bracket it", "no pass line: waits for decision D1, cruise drag", "INFO" if got else None, "V1 E1-8")
+
+    # watt meter reads bus current; phase = bus / throttle (linear-voltage EST, prop_a.py)
+    amps = [(r["_i_a"] * 100 / r["_throttle_pct"], r) for r in rows if r["_i_a"] and r["_throttle_pct"]]
+    for name, limit_a, sel in (("Peak motor (phase) current", I_MAX, amps), ("Peak current of rows held 30 s or less", I_30S, [x for x in amps if (x[1]["_hold_s"] or 0) <= 30])):
+        peak = max([a for a, r in sel], default=None)
+        line(tag, name, f"{rd(peak, 2)} A", f"<= {limit_a} A", None if peak is None else peak <= limit_a, "params-A.json motor_rating_a" if limit_a == I_MAX else "maker 32 A / 30 s")
+
+    tq = [r for r in rows if r["_torque_gf_100mm"] is not None and r["_T"]]
+    Qgf = interp(T_HOVER, [r["_T"] for r in tq], [r["_torque_gf_100mm"] for r in tq])
+    if Qgf is None:
+        line(tag, "Rotor reaction torque Q", f"no torque_gf_100mm rows bracketing {T_HOVER:.0f} gf", f">= {Q_MIN_NMM:.0f} N mm", None, "SIZING-A s4")
+        return
+    Q = Qgf / 1000 * G * 0.100 * 1000
+    auth = CANT_TERM + Q_GAIN * Q / 1000
+    line(tag, f"Rotor reaction torque Q at {T_HOVER:.0f} gf", f"{Q:.1f} N mm", f">= {Q_MIN_NMM:.0f} N mm", Q >= Q_MIN_NMM, "WIND.md s5")
+    line(tag, f"Hover yaw ratio with measured Q (cant term {CANT_TERM:.3f} N m, EST)", f"{auth/WIND_M:.2f}", ">= 1.5", auth / WIND_M >= 1.5, "SIZING-A s4")
+    line(tag, f"Yaw authority at +-0.10 throttle (below {AUTH_FAIL}: 5 m/s card reopened)", f"{auth:.3f} N m", f">= {AUTH_PASS} N m", auth >= AUTH_PASS, "WIND.md s5")
+
+
+def arms(rows):
+    hz = {r["arm"]: r["_tap_hz"] for r in rows if r["_tap_hz"] is not None}
+    limit = f"{TAP_HZ[0]:.0f} to {TAP_HZ[1]:.0f} Hz"
+    for name, v in hz.items():
+        line(f"arm {name}", "Tap frequency", f"{v:.1f} Hz", limit, TAP_HZ[0] <= v <= TAP_HZ[1], "V2 E2-8")
+    spread = (max(hz.values()) - min(hz.values())) / min(hz.values()) if len(hz) == 4 else None
+    line("arms", "Four arms within 8 % of each other", "needs four arms" if spread is None else f"{100*spread:.1f} %", "<= 8 % (max - min) / min", None if spread is None else spread <= TAP_SPREAD, "V2 E2-8")
+    for r in rows:
+        d = r["_defl_mm"]
+        if d is None:
+            continue
+        low = d < DEFL_CLAMP
+        line(f"arm {r['arm']}", "Deflection, 0.90 kg at the motor", f"{d:.2f} mm" + (": check the clamp" if low else ""), f"<= {DEFL_MAX} mm (below {DEFL_CLAMP}: check the clamp)", None if low else d <= DEFL_MAX, "V2 E2-8")
+
+
+def report(paths, mass):
+    lines.clear()
+    rows = []
+    for path in paths or [""]:
+        got = load([path]) if path else []
+        if not got:
+            print(f"OPEN: no usable row in {path or '(no log given)'}: each row needs a run value and a condition from {', '.join(CONDITIONS)}")
+            return 2
+        rows += got
+    groups = {}
+    for r in rows:
+        if r["condition"] != "arm":
+            groups.setdefault((r["motor"], r["prop"]), []).append(r)
+    for k, v in groups.items():
+        analyse(k, v, mass)
+    arm_rows = [r for r in rows if r["condition"] == "arm"]
+    if arm_rows:
+        arms(arm_rows)
+    print("| Config | Result | Check | Measured | Limit | Source |\n|---|---|---|---|---|---|")
+    for l in lines:
+        print("| " + " | ".join(l) + " |")
+    n = {k: sum(1 for l in lines if l[1] == k) for k in ("PASS", "FAIL", "OPEN", "NOT RUN")}
+    print("\n" + ", ".join(f"{v} {k}" for k, v in n.items()))
+    return 1 if n["FAIL"] else 2 if n["OPEN"] else 0
+
+
+def selftest():
+    hdr = "run,condition,motor,prop,throttle_pct,hold_s,thrust_gf,rpm_telem,v_esc,i_a,can_c,base_c,ambient_c,pressure_hpa,rh_pct,arm,tap_hz,defl_mm\n"
+    path = os.path.join(tempfile.mkdtemp(), "selftest.csv")
+
+    def log(k=0.93, prop="9x4.5MR", rpm=10209, amp=1.0, base=45):
+        m, air = f"X2216,{prop}", "15,1013.25,0"
+        rows = [f"1,zero_start,{m},0,5,0.5,,16.8,0,25,25,{air},,,\n", f"1,zero_end,{m},0,5,1.0,,16.8,0,25,25,{air},,,\n"]
+        rows += [f"1,sag,{m},{thr},3,{table_gf(n)*k:.1f},{n},{v},{model_a(n)*thr/100*amp:.2f},45,{base},{air},,,\n" for thr, n, v in ((50, 7000, 14.6), (94, rpm, 13.9))]
+        rows += [f"1,arm,,,,,,,,,,,,,,{a},{hz},2.4\n" for a, hz in zip("ABCD", (28, 29, 28.5, 29.5))]
+        return "".join(rows)
+
+    cases = [("good X2216 data", log(), 0), ("thrust 20 % low", log(k=0.93 * 0.8), 1), ("factor 0.87, no weighed mass", log(k=0.87), 2)]
+    cases += [(f"prop written {n}", log(prop=n), 0) for n in ("APC 9x4.5MR", "9x45MR", "9x4.5MRP")]
+    cases += [("wrong prop", log(prop="10x4.5MR"), 1), ("motor base 56 C", log(base=56), 1), ("rpm 11,700", log(rpm=11700), 1),
+              ("current 15 % high", log(amp=1.15), 1), ("current 15 % low", log(amp=0.85), 1), ("empty log", "", 2)]
+    bad = 0
+    for name, text, want in cases:
+        with open(path, "w") as fh:
+            fh.write(hdr + text)
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            got = report([path], None)
+        print(f"{name}: exit {got}, expected {want}, {'ok' if got == want else 'WRONG'}")
+        if got != want:
+            bad += 1
+            print(out.getvalue())
+    return 1 if bad else 0
 
 
 def main(argv):
     if "--selftest" in argv:
-        path = os.path.join(tempfile.mkdtemp(), "selftest.csv")
-        hdr = "test_id,date,run,condition,motor,prop,esc,throttle_pct,hold_s,thrust_gf,torque_gf_100mm,rpm_telem,rpm_audio,v_esc,i_a,can_c,esc_c,ambient_c,pressure_hpa,rh_pct,notes\n"
-        rows = [hdr, "S,d,1,zero_start,MN2212,9545,e,0,5,0.5,0,0,0,16.8,0,25,25,20,1013,50,\n",
-                "S,d,1,zero_end,MN2212,9545,e,0,5,1.0,0,0,0,16.8,0,25,25,20,1013,50,\n"]
-        for thr, (T, I, rpm) in MAKER.items():
-            rows.append(f"S,d,1,fresh,MN2212,9545,e,{thr},3,{T*0.96:.0f},{T*0.96*0.15:.1f},{rpm*0.88:.0f},{rpm*0.88:.0f},16.2,{I*1.05:.1f},40,45,20,1013,50,\n")
-        rows.append("S,d,2,fresh,MN2212,9545,e,90,3,1030,,8900,8900,16.2,11.4,40,45,20,1013,50,\n")
-        rows.append("S,d,3,hold,MN2212,9545,e,90,180,1030,,8900,8900,16.0,11.4,70,60,20,1013,50,\n")
-        rows.append("S,d,4,sag,MN2212,9545,e,100,2,800,,8700,8700,13.6,11.5,55,55,20,1013,50,\n")
-        rows.append("S,d,1,fresh,X2212,1045,e,100,2,1180,,0,0,16.2,17.5,40,45,20,1013,50,\n")
-        with open(path, "w") as fh:
-            fh.write("".join(rows))
-        argv = [path]
-    rows = load([a for a in argv if not a.startswith("--")])
-    groups = {}
-    for r in rows:
-        groups.setdefault((r["motor"], r["prop"]), []).append(r)
-    for k, v in groups.items():
-        analyse(k, v)
-    print("| Config | Result | Check | Measured | Limit | Source |\n|---|---|---|---|---|---|")
-    for l in lines:
-        print("| " + " | ".join(l) + " |")
-    nf = sum(1 for l in lines if l[1] == "FAIL")
-    nn = sum(1 for l in lines if l[1] == "NOT RUN")
-    npass = sum(1 for l in lines if l[1] == "PASS")
-    print(f"\n{npass} PASS, {nf} FAIL, {nn} NOT RUN")
-    return 1 if nf else 0
+        return selftest()
+    argv, mass = list(argv), None
+    if "--mass" in argv:
+        i = argv.index("--mass")
+        mass = float(argv[i + 1])
+        del argv[i:i + 2]
+    return report(argv, mass)
 
 
 if __name__ == "__main__":
