@@ -4403,3 +4403,29 @@ Verbatim (Dillon, four messages in order; the first three arrived while the dele
 > Push the two commits on redesign/v1
 
 Reading: the hangar is served on his laptop (http://localhost:8770/home.html, launch entry "hangar-viewer", folder ../dbf-hangar/viewer) and the command to start it himself is given. The last message is the go for one push of `redesign/v1` (commits d405f310, 6c6ff064 and this record). No merge.
+
+## AM-450 — 2026-12-22 — Push it
+
+Verbatim (Dillon, answering "Do you want me to push that one follow-up commit on `redesign/v1`, or hold it?"):
+
+> Push it
+
+Reading: the go for one push of `redesign/v1` (commit edc24ba3 and this record). No merge.
+
+## AM-450 — 2026-12-22 — Audit the current design; find and diagnose, do not fix
+
+Verbatim (Dillon):
+
+> Run an audit on the current aircraft design. There are still failures in the hangar, I want to get to a place where the hangar has not failures, and the design is as verified as it possibly can be before ordering parts and building. Feel free to use multiple agents for the audit. Come back to me with results and what fixes to make, don't implement them yourself, as that will be delegated to an opus agent, just find all the problem and diagnose how to fix them, then a different agent will implement them. Do you have any questions before you begin?
+
+His answers to the four questions asked before starting (question in brackets, answer verbatim):
+
+> [Where in the hangar do you see the failures you want gone?] All of them
+
+> [May the fix list include hangar core changes, written as pull requests for Tristan?] Yes, as pull requests (Recommended)
+
+> [May the audit run checks and simulations, or only read stored results?] Re-run the stale sims but use an opus agent instead of fable
+
+> [Should the audit re-read the seller pages now (price and stock, read only, nothing ordered)?] Re-read all lines now (Recommended)
+
+Reading: an audit only (tasks T-286 to T-294). Every place the hangar reports a failing, warning, stale, skipped or unchecked row for concept A is in scope, on hangar main and on the uncommitted D-286 re-import. Fixes are diagnosed and written down with their owner, not applied; an Opus agent applies them later. Hangar core fixes are specified as pull requests for Tristan. Simulations older than the current design state are re-run by an Opus agent, outputs to new names (this is the go for that simulation round). Every BOM seller page is re-read now; nothing is ordered. No design file, hangar design file or hangar code is changed by this audit.
