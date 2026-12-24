@@ -4461,3 +4461,11 @@ Verbatim (Dillon, answering "Do you want me to push this commit to GitHub: push 
 > Push it
 
 Reading: the go for one push of `redesign/v1` (commit c6d692db and this record). No merge.
+
+## AM-455 — 2026-12-23 — Commit and push the bibliography fix
+
+Verbatim (Dillon, answering "Do you want the bibliography fix committed and pushed to `redesign/v1`: yes, push it, or not now?"):
+
+> Yes, push it
+
+Reading: the go for one local commit of the bibliography fix (the bibliography, its reviewed title list with NACA TN 2960 added, the Explorer page files and the rebuild log) and one push of `redesign/v1`. No merge. Done by the audit conductor session: the fix session (T-296) was idle and did not receive the message.
