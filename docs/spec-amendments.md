@@ -4571,3 +4571,11 @@ Verbatim (Dillon, answering "Commit the 51 script files and 8 record files on re
 > Commit the working tree changes with a sensible message.
 
 Reading: the go for one local commit on `redesign/v1` of the 51 files of T-438 and the 8 record files. No push, no pull request, no merge. The other raw simulation files and the older untracked files stay out.
+
+## AM-466 — 2026-12-26 — Push the flight-judging scripts
+
+Verbatim (Dillon, answering "Should I push this commit to redesign/v1 on GitHub?"):
+
+> Push it
+
+Reading: the go for one push of `redesign/v1` with commit 77892b98 and this record. No pull request, no merge, no purchase.
