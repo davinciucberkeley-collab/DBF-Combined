@@ -13,15 +13,15 @@ the ledger and the spec are.
 10. Note any lost/changed instruction under "Reconciliation" below. 11. Resume "Next action".
 
 ## CHECKPOINT — 2026-12-25 (AM-458 to AM-461, T-330 to T-437: the audit decisions are worked in; supersedes the checkpoints below)
-- **Report with every result, every miss and every open question: `docs/audits/2026-12-24-decision-fixes.md`.** Design state **D-312** (`redesign/params/CHANGE-LOG.md`). Committed locally on 2026-12-26 (AM-462); nothing pushed or bought; no film render.
+- **Report with every result, every miss and every open question: `docs/audits/2026-12-24-decision-fixes.md`.** Design state **D-312** (`redesign/params/CHANGE-LOG.md`). Committed (3997ffe1, AM-462) and pushed (AM-463) on 2026-12-26; nothing bought; no film render.
 - **Settled:** 1.981 kg EST, flying CG 27.06 mm (24.0 to 30.35), heaviest 2.02 kg; parts list $1,999.54 in two orders; cruise 18.5 m/s, 75 m legs, 25 deg of bank, fence 215 m, start 50 m downwind of home; wind read at 2 m: 2.0 m/s with a transition, 2.5 hover only, 1.0 for the first level flight; three scripts on the card (`redesign/qp/A/sitl/lua/`: `spin_cap.lua` b94f2f71, `landing.lua` 141c78c1, `entry.lua` c986ac13; the last round FN7b flew 2b17fba2, the difference is mode position 2 only, T-435).
 - **Last flight round FN7b:** 809 flights, 786 count, 734 keep every line, 52 miss one, each named (`redesign/qp/A/mechanism/out/T353_table/final_FN7b.md`). **Proof chain:** 4 of 134 claims fail (CL-A-FENCE, CL-A-TURN-MEDIAN, CL-A-WIND-OUTPUT, CL-A-WIND-CAP): all four are named flights of that round, none is tuned away.
 - **3-D gates** pass on the final CAD (25 December, 01:32 to 03:03; build order once more at 16:21). All pages, STEP files and the drawing sheet are rebuilt from it; only film, `sims` and `design_checks` stay marked old in `tools/refresh.py`, on purpose. A refresh call takes 3 to 8 minutes now, most of it reading files.
 - **Scripts that changed the texts once and must not run again:** listed in `redesign/qp/A/mechanism/out/T352_tip/prep/TODO-final.md`; originals of the texts are not kept in the repo.
 - **Contain the laptop user path, strip before any commit:** the raw folders `T336_sims`, `T347_sims`, `T351_trim`, `T352_tip`, `T353_table`, `T354_limits`, `T346_sims`, `A/cad/out/_gate_*.log`, `A/cad/out/glb/glb_report.json`, and the review pages T-385 to T-437.
-- **Waiting on Dillon:** the list "Waiting on Dillon" in the report (flying field, first order, schedule, two risks after a lost GPS, vetoes on D-290 to D-312), then the push.
+- **Waiting on Dillon:** the list "Waiting on Dillon" in the report (flying field, first order, schedule, two risks after a lost GPS, vetoes on D-290 to D-312).
 - **Prepared, not written:** a new status paragraph for `CLAUDE.md` (`docs/audits/2026-12-25-claude-md-status-text.md`); that file is Dillon's.
-- **Next action on resume:** ask Dillon about the push; then the first order after his hand read of the prices. The hangar steps (T-311) are with their own session.
+- **Next action on resume:** the first order after his hand read of the prices. The hangar steps (T-311) are with their own session.
 
 ## CHECKPOINT — 2026-12-22 night (AM-452, T-296: audit fixes that need no decision; superseded by the checkpoint above)
 - Design state **D-289** (`redesign/params/CHANGE-LOG.md`). Every finding with its state: `docs/audits/2026-12-22-audit-fixes.md`. Five fresh reviews: `docs/audits/2026-12-22-audit-fixes-review-1.md` to `-5.md`. Ledger rows T-296 to T-310.

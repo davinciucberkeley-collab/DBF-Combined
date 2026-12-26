@@ -4543,3 +4543,11 @@ Verbatim (Dillon, answering "Should I commit this work to the branch redesign/v1
 > Commit the working tree changes with a sensible message.
 
 Reading: the go for one local commit on `redesign/v1` of the work under AM-458 to AM-461 (T-311 to T-437, D-290 to D-312). No push, no pull request, no merge, no purchase. Left out: the raw simulation folders (T286_data, T293_sims, T336 to T354 folders under `redesign/qp/A/mechanism/out/`; some hold the laptop user path), except the eight result files that the proof chain names, and the older untracked files that AM-453 left out (T187, T192, T195, T200, two T236 pictures, the 2 December meeting notes).
+
+## AM-463 — 2026-12-26 — Push the decision work
+
+Verbatim (Dillon, answering "Should I push this commit to redesign/v1 on GitHub?"):
+
+> Push it
+
+Reading: the go for one push of `redesign/v1` with commit 3997ffe1 and this record. No pull request, no merge, no purchase.
