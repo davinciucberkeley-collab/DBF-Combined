@@ -4551,3 +4551,23 @@ Verbatim (Dillon, answering "Should I push this commit to redesign/v1 on GitHub?
 > Push it
 
 Reading: the go for one push of `redesign/v1` with commit 3997ffe1 and this record. No pull request, no merge, no purchase.
+
+## AM-464 — 2026-12-26 — Prepare the flight-judging scripts for the repository
+
+Verbatim (Dillon, answering "Should I clean the flight-judging scripts and prepare them for the repository?"):
+
+> Prepare them
+
+Verbatim (Dillon, answering "May I edit env.sh and test_t421.py and add one .gitattributes file?"):
+
+> Yes, make these edits
+
+Reading: remove the laptop paths, test the scripts, show Dillon the list. No commit and no push in this step; both need a new yes. The judging rules themselves stay as they are.
+
+## AM-465 — 2026-12-26 — Commit the flight-judging scripts
+
+Verbatim (Dillon, answering "Commit the 51 script files and 8 record files on redesign/v1, without pushing?"):
+
+> Commit the working tree changes with a sensible message.
+
+Reading: the go for one local commit on `redesign/v1` of the 51 files of T-438 and the 8 record files. No push, no pull request, no merge. The other raw simulation files and the older untracked files stay out.

@@ -1,0 +1,29 @@
+card HOV=2.5 HW=2.0 LO=1.30 HI=1.44 MF=2.02 RM=1.37 FP=15.65 RT=14 ENT=1
+judge results_t353.py:6f470147 final_t353.py:7d07b9f8 hover_t353.py:89af2daf 
+files sitl/lua/landing.lua:2ded3064 sitl/lua/spin_cap.lua:b94f2f71 sitl/lua/entry.lua:890b8e56 A.param:e4661c08 params-A.json:31d47f5c sitl/run_fwd.py:b1ac12a6 sitl/pilot_turn.py:d90957d2 sitl/run_case.py:246f7c6a sitl/a_plant.py:ad481d18 sitl/a_aero.py:159b6ca1 sitl/a_apc_data.py:611a3fe7 prop_a.py:85ab39c8 sitl/cad_mass.json:df04908e sitl/planform_a.json:caadbe6c planform_a.py:3f7498fa prep/t436h_list.txt:c7b995c4 run_t436.sh:150dc514 
+T436_same_lb1_mid_d_a0_s1 exit 0 wall 437 s
+T436_old_lbd_0 exit 0 wall 446 s
+T436_old_lbd_calm exit 0 wall 454 s
+T436_home_lbt_20_h1 exit 0 wall 476 s
+T436_home_lbd_0_h1 exit 0 wall 492 s
+T436_home_lbt_20_h15 exit 0 wall 494 s
+T436_home_lb2d_0_h1 exit 0 wall 495 s
+T436_home_lbdh_340_h1 exit 0 wall 498 s
+T436_home_lbd_calm_h15 exit 0 wall 501 s
+T436_home_lbd_calm_h1 exit 0 wall 503 s
+T436_home_lbd_0_h15 exit 0 wall 504 s
+T436_home_lb2d_0_h15 exit 0 wall 507 s
+T436_home_lbdh_340_h15 exit 0 wall 513 s
+T436_home_snx_w_h2 exit 0 wall 572 s
+T436_home_snx_w_h15 exit 0 wall 584 s
+T436_home_snx_h2 exit 0 wall 590 s
+T436_home_snx_h15 exit 0 wall 602 s
+T436_same_lb1_mid_t_a20_s1 exit 0 wall 268 s
+T436_same_lb2_high_t_a340_s1 exit 0 wall 270 s
+T436_same_lb1_mid_t_a340_s1 exit 0 wall 271 s
+T436_same_snx_rtl_w exit 0 wall 275 s
+T436_same_lb2_mid_d_a0_s2 exit 0 wall 279 s
+T436_same_snx_rtl exit 0 wall 279 s
+T436_same_lb1_high_d_a20_s2 exit 0 wall 280 s
+T436_same_lb1_mid_d_a340_s2 exit 0 wall 285 s
+t436 ALL DONE, files unchanged

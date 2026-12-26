@@ -1,0 +1,7 @@
+# The judging scripts are compared by md5 and the run scripts need bash: keep their line endings on every computer (T-438).
+T336_sims/*.sh text eol=lf
+T352_tip/*.sh text eol=lf
+T352_tip/prep/*_list.txt -text
+T353_table/*.py text eol=lf
+T353_table/expected_*.txt text eol=lf
+T353_table/*.tar.xz -text

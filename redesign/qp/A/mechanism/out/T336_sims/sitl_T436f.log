@@ -1,0 +1,23 @@
+card HOV=2.5 HW=2.0 LO=1.30 HI=1.44 MF=2.02 RM=1.37 FP=15.65 RT=14 ENT=1
+judge results_t353.py:6f470147 final_t353.py:7d07b9f8 hover_t353.py:89af2daf 
+files sitl/lua/landing.lua:2ded3064 sitl/lua/spin_cap.lua:b94f2f71 sitl/lua/entry.lua:890b8e56 A.param:e4661c08 params-A.json:31d47f5c sitl/run_fwd.py:b1ac12a6 sitl/pilot_turn.py:d90957d2 sitl/run_case.py:246f7c6a sitl/a_plant.py:ad481d18 sitl/a_aero.py:159b6ca1 sitl/a_apc_data.py:611a3fe7 prop_a.py:85ab39c8 sitl/cad_mass.json:df04908e sitl/planform_a.json:caadbe6c planform_a.py:3f7498fa prep/t436f_list.txt:bdf5316b run_t436.sh:150dc514 
+T436_st_w54_hi_w0_s3 exit 0 wall 401 s
+T436_st_w54_lo exit 0 wall 402 s
+T436_st_w54_hi_w20_s1 exit 0 wall 404 s
+T436_st_w54_w0_s3 exit 0 wall 405 s
+T436_st_w54_hi exit 0 wall 405 s
+T436_st_w54_fwd exit 0 wall 406 s
+T436_st_w54_lo_w exit 0 wall 411 s
+T436_st_w75_hi exit 0 wall 411 s
+T436_st_w75_fwd exit 0 wall 412 s
+T436_st_w75_hi_w20_s1 exit 0 wall 414 s
+T436_st_w86_hi_w0_s3 exit 0 wall 414 s
+T436_st_w75_hi_w0_s3 exit 0 wall 414 s
+T436_st_w86_hi exit 0 wall 415 s
+T436_st_w75_calm exit 0 wall 415 s
+T436_st_w86_fwd exit 0 wall 416 s
+T436_st_w75_m_w exit 0 wall 417 s
+T436_st_w86_calm exit 0 wall 418 s
+T436_st_w75_lo exit 0 wall 421 s
+T436_st_w75_lo_w exit 0 wall 421 s
+t436 ALL DONE, files unchanged

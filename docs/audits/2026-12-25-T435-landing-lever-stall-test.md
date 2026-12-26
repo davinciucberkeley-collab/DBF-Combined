@@ -59,6 +59,8 @@ Round: `T352/run_t436.sh`, list `T352/prep/t436h_list.txt`, log `A/mechanism/out
 | New script, SB up in the first 1 to 2 s, while the nose still comes up | 7 | the same way home, but the nose drops back once: in 6 of 7 one motor at full for up to 0.8 s (0) and over 0.85 for 0.7 to 1.25 s (0.5), lean 63 to 79 deg (40); 8 m of height lost at most, down to 41 m. **Named miss.** The card says: leave both levers alone |
 | The same landings without a lever | 9 | as in round FN7b: 8 keep every line; `snx_rtl_w` (three faults in 6 s) has one motor at full for 0.25 s, a named miss since FN7b (0.05 s there) |
 
+**Flown again (T-438, 2026-12-26):** three of the 25 flights, five times each, from a clean copy of the repository. The simulator does not fly exactly the same flight twice. `T436_home_lbd_calm_h1`, the one of the 7 early flights that was clean, tips back too in 1 of the 5 (lean 74 deg, one motor at full for 0.3 s): so the named miss belongs to all 7. `T436_home_snx_h15` has a motor over 0.85 for 0.40 to 0.55 s (line 0.5; 0.50 in the round), over the line in 2 of 5. `T436_same_snx_rtl_w` keeps its named miss in 5 of 5; its lean is 30 to 36 deg (line 40).
+
 The pack is not enough for the long way home: 931 mAh from the fence, 1,129 to 1,256 from 285 to 333 m (these flights), 790 left at the warning. Under 420 mAh the aircraft lands where it is. In these flights the warning was set by hand on a pack with more left, so that this end was not flown.
 
 ## Stall test
