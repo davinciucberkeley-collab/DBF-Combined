@@ -54,13 +54,13 @@
     "ASM-A-RELIABLE"
    ],
    "outputs": {
-    "v_ms": 39.5
+    "v_ms": 38.5
    },
    "input_values": {
     "x": [
-     39.5,
-     42.5,
-     47.5
+     38.5,
+     41.5,
+     46.5
     ]
    }
   },
@@ -88,11 +88,11 @@
     "WNG-010-R",
     "WNG-010-L"
    ],
-   "how": "TP-22 (TEST-PLAN-O4B.md): damping c 2.0e-3 to 3.6e-3 N m s/rad at 25 C and at least 1.2e-3 at about 50 C, each elevon; below 8.9e-4 the model flutters under 28.8 m/s (audit E2-3). O-rings BOM R13, fill checked every preflight.",
+   "how": "TP-22 (TEST-PLAN-O4B.md): damping c 2.0e-3 to 3.6e-3 N m s/rad at 25 C and at least 1.2e-3 at about 50 C, each elevon; below 8.9e-4 the model flutters under 28.8 m/s (audit E2-3). seal strips from the BOM S1 silicone sheet, fill checked every preflight.",
    "assumes": [
     "ASM-A-RELIABLE"
    ],
-   "value": 39.5
+   "value": 38.5
   },
   {
    "id": "CALC-A-FLUTTER-ELEVON-HOT",
@@ -109,13 +109,13 @@
     "ASM-A-RELIABLE"
    ],
    "outputs": {
-    "v_ms": 36.5
+    "v_ms": 34.5
    },
    "input_values": {
     "x": [
-     36.5,
-     39.0,
-     43.0
+     34.5,
+     37.0,
+     40.0
     ]
    }
   },
@@ -143,12 +143,12 @@
     "WNG-010-R",
     "WNG-010-L"
    ],
-   "how": "TP-22 (TEST-PLAN-O4B.md): damping c 2.0e-3 to 3.6e-3 N m s/rad at 25 C and at least 1.2e-3 at about 50 C, each elevon; below 8.9e-4 the model flutters under 28.8 m/s (audit E2-3). O-rings BOM R13, fill checked every preflight.",
+   "how": "TP-22 (TEST-PLAN-O4B.md): damping c 2.0e-3 to 3.6e-3 N m s/rad at 25 C and at least 1.2e-3 at about 50 C, each elevon; below 8.9e-4 the model flutters under 28.8 m/s (audit E2-3). seal strips from the BOM S1 silicone sheet, fill checked every preflight.",
    "assumes": [
     "ASM-A-DAMPER-T",
     "ASM-A-RELIABLE"
    ],
-   "value": 36.5
+   "value": 34.5
   },
   {
    "id": "CALC-A-FLUTTER-ELEVON-COLD",
@@ -165,11 +165,11 @@
     "ASM-A-RELIABLE"
    ],
    "outputs": {
-    "v_ms": 41.0
+    "v_ms": 41.5
    },
    "input_values": {
     "x": [
-     41.0,
+     41.5,
      44.5,
      50.5
     ]
@@ -199,12 +199,12 @@
     "WNG-010-R",
     "WNG-010-L"
    ],
-   "how": "TP-22 (TEST-PLAN-O4B.md): damping c 2.0e-3 to 3.6e-3 N m s/rad at 25 C and at least 1.2e-3 at about 50 C, each elevon; below 8.9e-4 the model flutters under 28.8 m/s (audit E2-3). O-rings BOM R13, fill checked every preflight.",
+   "how": "TP-22 (TEST-PLAN-O4B.md): damping c 2.0e-3 to 3.6e-3 N m s/rad at 25 C and at least 1.2e-3 at about 50 C, each elevon; below 8.9e-4 the model flutters under 28.8 m/s (audit E2-3). seal strips from the BOM S1 silicone sheet, fill checked every preflight.",
    "assumes": [
     "ASM-A-DAMPER-T",
     "ASM-A-RELIABLE"
    ],
-   "value": 41.0
+   "value": 41.5
   },
   {
    "id": "CALC-A-FLUTTER-HALF-READ",
@@ -212,7 +212,7 @@
    "title": "Stored result: Elevon flutter onset with a half-filled (leaking) damper, kd corner",
    "script": "redesign/qp/A/proofs/claims_a2_struct.py",
    "function": "read_value",
-   "equation": "lowest onset with the damper half filled, kd corner; read from docs/audits/2026-12-22-audit-verification-V4.md S1-3, not re-run",
+   "equation": "lowest onset with the damper half filled, kd corner; read from docs/audits/2026-12-24-T346-structure-reruns.md s8",
    "inputs": {
     "v": "P:sim.flutter_half_kd_ms"
    },
@@ -220,10 +220,10 @@
     "ASM-A-RELIABLE"
    ],
    "outputs": {
-    "v": 29.0
+    "v": 27.0
    },
    "input_values": {
-    "v": 29.0
+    "v": 27.0
    }
   },
   {
@@ -243,12 +243,12 @@
     "WNG-010-R",
     "WNG-010-L"
    ],
-   "how": "Onset is between 28.5 and 29.0 m/s (0.5 m/s grid) on spar and tape stiffness only, so it is not shown to clear the 28.8 line. With the calculated skin stiffness it is 46.5. The wing twist test decides. Seal with the two O-rings (BOM R13) and check the fill at every preflight.",
+   "how": "Onset is 27.0 m/s (0.5 m/s grid) on spar and tape stiffness only, which is under the 28.8 line. With the calculated skin stiffness it is 37.0. The wing twist test decides. Seal with two strips cut from the silicone sheet (BOM S1) and check the fill at every preflight.",
    "assumes": [
     "ASM-A-RELIABLE"
    ],
    "note": "Fault case, no limit: a limit waits for a run on a finer speed grid (E2-17). The skin stiffness is calculated, not measured.",
-   "value": 29.0
+   "value": 27.0
   },
   {
    "id": "CALC-A-FLUTTER-WING",
@@ -816,10 +816,10 @@
     "v": "P:struct.ms_rib_torsion"
    },
    "outputs": {
-    "v": 0.028
+    "v": 0.01
    },
    "input_values": {
-    "v": 0.028
+    "v": 0.01
    }
   },
   {
@@ -841,7 +841,7 @@
     "FIN-002-L"
    ],
    "how": "Coupon tests TP-4, TP-5 and TP-7 (TEST-PLAN-O4B.md) before the parts are bonded or printed; re-run the script of the source file after a geometry change.",
-   "value": 0.028
+   "value": 0.01
   },
   {
    "id": "CALC-A-MS-FIN-READ",
@@ -940,12 +940,12 @@
     "m": "N m"
    },
    "outputs": {
-    "tau_mpa": 26.74479100339277
+    "tau_mpa": 15.238311153095877
    },
    "input_values": {
     "od": 16.0,
     "idd": 14.0,
-    "m": 5.16,
+    "m": 2.94,
     "k": 1.725
    }
   },
@@ -996,8 +996,8 @@
     "CGE-001",
     "CGE-006"
    ],
-   "how": "Roll moment 5.16 N m from the X2216 load set (T293_report.md S1-7). A torsion coupon on the 16x14 offcut would replace the 30 MPa EST.",
-   "value": 26.74479100339277
+   "how": "Roll moment 2.94 N m from the X2216 load set with the corrected motor cant (T-346 s3). A torsion coupon on the 16x14 offcut would replace the 30 MPa EST.",
+   "value": 15.238311153095877
   },
   {
    "id": "CL-A-BRIDGE-TORSION-S2",
@@ -1024,24 +1024,24 @@
   {
    "id": "CALC-A-LANDING-STROKE-READ",
    "type": "calculation",
-   "title": "Stored result: Landing crush stroke at 1.2 m/s on the fin-tip feet",
+   "title": "Stored result: Landing crush stroke at 1.2 m/s sink and 0.70 m/s of side drift on the fin-tip feet, forward flying CG limit",
    "script": "redesign/qp/A/proofs/claims_a2_struct.py",
    "function": "read_value",
-   "equation": "land_d286.py (80 landing runs, 1.9788 kg, flying CG 27.53 mm, 33 mm pad), mechanism/out/D286_sims/land_d286.txt; read, not re-run",
+   "equation": "landing runs at 1.9810 kg, CG 24.0 mm, 33 mm pad (mechanism/out/T351_trim/land_cg240_v0.65.txt, docs/audits/2026-12-24-T337-landing.md); read, not re-run",
    "inputs": {
     "v": "P:struct.landing_stroke_mm"
    },
    "outputs": {
-    "v": 20.52
+    "v": 21.45
    },
    "input_values": {
-    "v": 20.52
+    "v": 21.45
    }
   },
   {
    "id": "CL-A-LANDING-STROKE",
    "type": "claim",
-   "title": "Landing crush stroke at 1.2 m/s on the fin-tip feet",
+   "title": "Landing crush stroke at 1.2 m/s sink and 0.70 m/s of side drift on the fin-tip feet, forward flying CG limit",
    "calc": "CALC-A-LANDING-STROKE-READ",
    "output": "v",
    "unit": "mm",
@@ -1062,8 +1062,9 @@
     "GER-002-LR",
     "GER-002-LL"
    ],
-   "how": "TP-3: foam force-stroke curve and drop test at 1.2 m/s. 22 mm usable of the 33 mm pad is a 2/3 convention, not measured. Foam plateau and damping are EST (accepted region Fp 37.5-39.0 N, zeta 0.02-0.05). With the pack at the forward stop (not a flight position) 20.96 mm.",
-   "value": 20.52
+   "how": "TP-3: foam force-stroke curve and drop test at 1.2 m/s. 22 mm usable of the 33 mm pad is a 2/3 convention, not measured. Foam plateau and damping are EST (accepted region Fp 37.5-39.0 N, zeta 0.02-0.05). At 0.65 m/s: 21.22 mm, 21.08 mm at the flying CG 27.06 mm, 21.38 mm with the pack at the forward stop (21.57 mm, not a flight position). Peak foot force 59.1 N: over the 56 N line of TP-3, so the load-path rows were run again at this mass (T-337); a measured pad curve decides. At 0.91 m/s of side drift, the largest without the landing script, 21.87 mm.",
+   "note": "The flight card asks for 0.5 m/s of drift or less; 0.70 covers the largest simulated drift with the landing script (D-293, D-294).",
+   "value": 21.45
   },
   {
    "id": "CALC-A-FOAM-FIN-SLOT-READ",
@@ -1101,7 +1102,7 @@
     "FIN-003-R",
     "FIN-003-L"
    ],
-   "how": "Weigh and test a FOAMULAR 150 block (M11); pull coupon for the cap bond (E1 step 5): tape-skin peel has no allowable.",
+   "how": "Weigh and test a FOAMULAR 150 block (M11); pull coupon for the cap bond (TEST-PLAN-O4B.md TP-18b): with no spreading, one wedge alone would see 0.78 MPa against 0.129.",
    "value": 0.81
   },
   {
@@ -1140,7 +1141,7 @@
     "CGE-008",
     "PWR-001"
    ],
-   "how": "Weigh and test a FOAMULAR 150 block (M11); pull coupon for the cap bond (E1 step 5): tape-skin peel has no allowable.",
+   "how": "Weigh and test a FOAMULAR 150 block (M11); pull coupon for the cap bond (TEST-PLAN-O4B.md TP-18b): with no spreading, one wedge alone would see 0.78 MPa against 0.129.",
    "value": 0.36
   },
   {
@@ -1182,7 +1183,7 @@
     "MEC-001-R",
     "MEC-001-L"
    ],
-   "how": "Weigh and test a FOAMULAR 150 block (M11); pull coupon for the cap bond (E1 step 5): tape-skin peel has no allowable.",
+   "how": "Weigh and test a FOAMULAR 150 block (M11); pull coupon for the cap bond (TEST-PLAN-O4B.md TP-18b): with no spreading, one wedge alone would see 0.78 MPa against 0.129.",
    "assumes": [
     "ASM-A-FOAM-ALLOW"
    ],
@@ -1191,7 +1192,7 @@
   {
    "id": "CALC-A-FOAM-CAP-PEEL-READ",
    "type": "calculation",
-   "title": "Stored result: Stop reaction peeling a lens cap off the tape skin, MS on the foam (tension)",
+   "title": "Stored result: Stop reaction pulling a lens cap off the skinned foam, load spread over the bond, MS on the foam (tension)",
    "script": "redesign/qp/A/proofs/claims_a2_struct.py",
    "function": "read_value",
    "equation": "MS from structures/foam_103.py (compressive 103 kPa data sheet; tension 129 / shear 86 EST), output file named by the parameter; read, not re-run",
@@ -1202,16 +1203,16 @@
     "ASM-A-FOAM-ALLOW"
    ],
    "outputs": {
-    "v": 0.19
+    "v": 0.38
    },
    "input_values": {
-    "v": 0.19
+    "v": 0.38
    }
   },
   {
    "id": "CL-A-FOAM-CAP-PEEL",
    "type": "claim",
-   "title": "Stop reaction peeling a lens cap off the tape skin, MS on the foam (tension)",
+   "title": "Stop reaction pulling a lens cap off the skinned foam, load spread over the bond, MS on the foam (tension)",
    "calc": "CALC-A-FOAM-CAP-PEEL-READ",
    "output": "v",
    "unit": "-",
@@ -1228,11 +1229,11 @@
     "WNG-008-LU",
     "WNG-008-LL"
    ],
-   "how": "Weigh and test a FOAMULAR 150 block (M11); pull coupon for the cap bond (E1 step 5): tape-skin peel has no allowable. The foam-to-spar bond claim was retired: slip fit, not a load path since D-226.",
+   "how": "Weigh and test a FOAMULAR 150 block (M11); pull coupon for the cap bond (TEST-PLAN-O4B.md TP-18b): with no spreading, one wedge alone would see 0.78 MPa against 0.129. The foam-to-spar bond claim was retired: slip fit, not a load path since D-226.",
    "assumes": [
     "ASM-A-FOAM-ALLOW"
    ],
-   "value": 0.19
+   "value": 0.38
   },
   {
    "id": "CALC-A-VIB-LOW-LIMIT",
@@ -1426,21 +1427,21 @@
    "title": "highest",
    "script": "redesign/qp/A/proofs/claims_a2_struct.py",
    "function": "highest",
-   "equation": "worst FC acceleration (sum of axes) over 6,000-11,415 rpm, U 1.0 g mm per rotor, zeta 1 % and 0.5 %, kd / nom / hi; T-089: T-085 upgraded model (wing cell, tray, hub joint, 24 bound groups), mechanism/out/T089_data/t089_fvib.py; the spar-only values of structures_run.md s4 were 22.7-26.6",
+   "equation": "worst FC acceleration (sum of axes) over 6,000-11,415 rpm, U 1.0 g mm per rotor, zeta 1 % and 0.5 %, kd / nom / hi; T-347: 432 cases on the settled CAD at 1.9810 kg, mechanism/out/T347_sims; model T-085 (wing cell, tray, hub joint); the spar-only values of structures_run.md s4 were 22.7-26.6",
    "inputs": {
     "x": "P:sim.vib_fc_ms2"
    },
    "outputs": {
-    "a_ms2": 25.11
+    "a_ms2": 25.36
    },
    "input_values": {
     "x": [
-     9.48,
-     15.72,
-     8.61,
-     13.84,
-     13.12,
-     25.11
+     9.83,
+     16.72,
+     10.04,
+     17.15,
+     13.28,
+     25.36
     ]
    }
   },
@@ -1463,8 +1464,8 @@
     "AVN-010",
     "AVN-007"
    ],
-   "how": "D-274 (T-133 phase 2): FC on the drawn T-arm carrier with four inclined silicone Shore 30A pads 2.865 x 2.865 x 6.35 mm (32.5 Hz EST), INS_HNTC2 fixed notch 120 Hz / BW 40 / 30 dB and Q_A_RAT_RLL_FLTD 20 (A.param); 72 FE bound cases x nine bench-band rows (mount zeta 0.035-0.14, frequency x0.9-x1.1) x both pack stops (T133_screen.md Phase 2, T133_data/p3.json). T-135 (audit N-M6): judged over the TP-10b 7b BENCH BAND only (translations 29.3-32.5 Hz at zeta 0.035-0.14; 32.5-35.8 Hz only at zeta <= 0.07): 32 rows (p3 + T133_data/t135_d30b.json), both variants, both stops: worst 25.26 m/s2 (D30 zeta 0.07 x1.1, flying stop, 6,025 rpm; D30b worst 25.01). The p3 value 29.79 (zeta 0.14 x1.1) lies outside the bench band and is not accepted on the built mount. Was (run p3, all rows): worst 29.79, nominal row 20.66, forward stop worst 12.31. Residual risk: the governing case is family B (hub-pitch / wing-bending mode about 100 Hz) hit by 1P at the sweep start 6,025 rpm (below the lowest hover 1P 6,789 rpm; lower rpm in descent / landing not analysed); T-135 (N-M5): the T-133 spin-up figure (88.9-208 m/s2 at 1,025 rpm) was a 2P artefact (prop_a.prop clamps rpm at the 5,000 rpm row) and is withdrawn; with the corrected thrust law the 1P unbalance on the mount and a 36 Hz structural mode gives up to 231 m/s2 steady state at 1,725-2,600 rpm, so Q_M_SPIN_MIN 0.15 -> 0.23 (A.param) keeps the minimum-flight rpm at 2,842-3,217 (at most 6.6 m/s2) and armed idle at 1,236-1,406 (at most 8.0 m/s2); the band is crossed in spin-up only (information, T133_data/t135_env2.txt, T135_report.md s4). Pad modulus and damping are EST: TP-10b step 7b (mount modes 29.3-35.8 Hz, zeta <= 0.14) on the built airframe is the gate, then IMU VIBE < 30 m/s2 in the first tethered hover (T-A-TETHER-VIBE). Was T-123a: 66.34 FAIL (Sorbothane 30, 39 Hz, zeta 0.40, pack at the flying stop). History, T-089 (D-237): FAILS on the upgraded model. The governing 94.6-108.7 Hz wing-flap / cage-bounce mode (T-085) is excited at its 1P resonance 5,676-6,521 rpm, below the lowest operating rpm 6,789, so the sweep (6,000-11,415 rpm) catches its flank: 82.7-97.9 m/s2 at zeta 1 %, 157-187 at 0.5 %; inside the operating window 6,789-8,028 rpm the same runs read 19.3-32.9 m/s2 (T089_report.md s3). Spar-only model (structures_run.md s4, no mode there): 22.7-26.6. IMU VIBE < 30 m/s2 in the first tethered hover (T-A-TETHER-VIBE) and the tap test (T-A-TAP) decide. Conservative method (modes summed in absolute value, sum of axes, four rotors in worst phase, zeta a guess); limit unchanged.",
-   "value": 25.11
+   "how": "T-347 (2026-12-24, 1.9810 kg, settled CAD): worst 25.36 m/s2 at 6,025 rpm, pack at the flying stop. Earlier record: D-274 (T-133 phase 2): FC on the drawn T-arm carrier with four inclined silicone Shore 30A pads 2.865 x 2.865 x 6.35 mm (32.5 Hz EST), INS_HNTC2 fixed notch 120 Hz / BW 40 / 30 dB and Q_A_RAT_RLL_FLTD 20 (A.param); 72 FE bound cases x nine bench-band rows (mount zeta 0.035-0.14, frequency x0.9-x1.1) x both pack stops (T133_screen.md Phase 2, T133_data/p3.json). T-135 (audit N-M6): judged over the TP-10b 7b BENCH BAND only (translations 29.3-32.5 Hz at zeta 0.035-0.14; 32.5-35.8 Hz only at zeta <= 0.07): 32 rows (p3 + T133_data/t135_d30b.json), both variants, both stops: worst 25.26 m/s2 (D30 zeta 0.07 x1.1, flying stop, 6,025 rpm; D30b worst 25.01). The p3 value 29.79 (zeta 0.14 x1.1) lies outside the bench band and is not accepted on the built mount. Was (run p3, all rows): worst 29.79, nominal row 20.66, forward stop worst 12.31. Residual risk: the governing case is family B (hub-pitch / wing-bending mode about 100 Hz) hit by 1P at the sweep start 6,025 rpm (below the lowest hover 1P 6,789 rpm; lower rpm in descent / landing not analysed); T-135 (N-M5): the T-133 spin-up figure (88.9-208 m/s2 at 1,025 rpm) was a 2P artefact (prop_a.prop clamps rpm at the 5,000 rpm row) and is withdrawn; with the corrected thrust law the 1P unbalance on the mount and a 36 Hz structural mode gives up to 231 m/s2 steady state at 1,725-2,600 rpm, so Q_M_SPIN_MIN 0.15 -> 0.23 (A.param) keeps the minimum-flight rpm at 2,842-3,217 (at most 6.6 m/s2) and armed idle at 1,236-1,406 (at most 8.0 m/s2); the band is crossed in spin-up only (information, T133_data/t135_env2.txt, T135_report.md s4). Pad modulus and damping are EST: TP-10b step 7b (mount modes 29.3-35.8 Hz, zeta <= 0.14) on the built airframe is the gate, then IMU VIBE < 30 m/s2 in the first tethered hover (T-A-TETHER-VIBE). Was T-123a: 66.34 FAIL (Sorbothane 30, 39 Hz, zeta 0.40, pack at the flying stop). History, T-089 (D-237): FAILS on the upgraded model. The governing 94.6-108.7 Hz wing-flap / cage-bounce mode (T-085) is excited at its 1P resonance 5,676-6,521 rpm, below the lowest operating rpm 6,789, so the sweep (6,000-11,415 rpm) catches its flank: 82.7-97.9 m/s2 at zeta 1 %, 157-187 at 0.5 %; inside the operating window 6,789-8,028 rpm the same runs read 19.3-32.9 m/s2 (T089_report.md s3). Spar-only model (structures_run.md s4, no mode there): 22.7-26.6. IMU VIBE < 30 m/s2 in the first tethered hover (T-A-TETHER-VIBE) and the tap test (T-A-TAP) decide. Conservative method (modes summed in absolute value, sum of axes, four rotors in worst phase, zeta a guess); limit unchanged.",
+   "value": 25.36
   },
   {
    "id": "CALC-A-VIB-GM",
@@ -1472,24 +1473,24 @@
    "title": "lowest",
    "script": "redesign/qp/A/proofs/claims_a2_struct.py",
    "function": "lowest",
-   "equation": "smallest gain margin over pitch / roll / yaw x kd / nom / hi at the nominal mode frequencies (fu_cage.py, T-089 rebuild: X2216 / APC 9x4.5MR plant, T-085 FE, 1.9625 kg inertia, D-282 roll gains, T156_report.md)",
+   "equation": "smallest gain margin over pitch / roll / yaw x kd / nom / hi at the nominal mode frequencies (T-347 / T-369: 432 cases, X2216 / APC 9x4.5MR plant, T-085 FE at 1.9810 kg, torque of the leaning motors, D-282 roll gains, 20 Hz pitch D filter D-296)",
    "inputs": {
     "x": "P:sim.gm_nominal"
    },
    "outputs": {
-    "gm": 2.13
+    "gm": 2.37
    },
    "input_values": {
     "x": [
-     2.33,
-     2.23,
-     2.13,
-     2.48,
-     2.26,
-     2.13,
+     3.1,
+     3.05,
+     3.03,
+     2.9,
+     2.6,
      2.37,
-     2.16,
-     2.16
+     2.44,
+     2.44,
+     2.4
     ]
    }
   },
@@ -1512,8 +1513,8 @@
     "CGE-004",
     "CGE-002-A"
    ],
-   "how": "Refined run with the pack aft and the predicted mass: 2.014 (pitch), 0.7 % above the limit (T293 S1-5). D-274 (T-133 phase 2): FC on the drawn T-arm carrier with four inclined silicone Shore 30A pads 2.865 x 2.865 x 6.35 mm (32.5 Hz EST), INS_HNTC2 fixed notch 120 Hz / BW 40 / 30 dB and Q_A_RAT_RLL_FLTD 20 (A.param); 72 FE bound cases x nine bench-band rows (mount zeta 0.035-0.14, frequency x0.9-x1.1) x both pack stops (T133_screen.md Phase 2, T133_data/p3.json). T-135 (audit N-M4 / N-M6): re-judged over the TP-10b 7b bench band rows (p3 band rows + six D30b rows) WITH the throttle-tracking INS_HNTCH modelled (fu_cage.hntch_bank, throttle points 0.42-1.00; below 0.42 (down to Q_M_SPIN_MIN 0.23), where the notch fades, is not run): BW 40 failed (roll 1.97 at modes -20 %, throttle 0.42), so INS_HNTCH_BW 40 -> 30 (filters only, gains unchanged): PASSES, minimum 2.03 nominal (roll, D30 x0.9, throttle 0.42), 2.06 at -20 %, 2.09 at +20 % (T133_data/t135_gm_bw30.json). Was (run p3, INS_HNTCH not modelled): minimum 2.06 (roll, Gent variant, mount frequency x0.9, zeta 0.14), pitch 2.30, yaw 2.09. The fixed notch removes the pitch cliff where the hub-pitch mode meets the mount pitch-rotation resonance; roll FLTD 20 lifts the 35 Hz roll mode margin. Re-run with the TP-10b 7b measured mount frequencies. History: T-092 (D-239): FC hard-mounted 75 mm off the wing centre gave pitch GM 2.52-4.00 on the beam FE (T091_report.md). T-089 (D-237 proposed): FAILS on the rebuilt model (pitch 1.13-1.36, roll 2.68-2.81, yaw 2.44-2.48; limit 2.0, D-191 method unchanged). The pitch loop at P 0.12 / D 0.0012 / FLTD 60 has too little margin against the first symmetric wing-flap / cage mode (26.7-29.6 Hz at kd / nom / hi, pitch gain 0.23-0.25 of the rigid gain; the limiting closed-loop pole is at 27-33 Hz, T089_report.md s2) with the X2216 thrust (TFULL 14.17 N per motor) and the heavier 1.88 kg airframe; the 94-109 Hz mode is not the limit. Re-run with the built-cage tap-test frequencies (T-A-TAP) and, if the built mode is as modelled, re-tune the pitch rate gains or add a notch before flight (T089_report.md s2, illustrative sensitivities only); hard-mounted FC.",
-   "value": 2.13
+   "how": "D-296 (2026-12-24): pitch 3.03, roll 2.37, yaw 2.40. The older pitch margins (2.667 at D-286, 2.094 on the CAD of 2026-12-24) were about 12 % too high because the code did not count the 17 deg lean of the motors; the right value of the second was 1.856, a fail. The older smallest margins 2.13 and 2.119 were roll, where the code was 12 % too low. The pitch margin is cured by the 20 Hz pitch D filter. Rests on the modelled frame and pads (EST): TP-10b decides. Earlier record: D-274 (T-133 phase 2): FC on the drawn T-arm carrier with four inclined silicone Shore 30A pads 2.865 x 2.865 x 6.35 mm (32.5 Hz EST), INS_HNTC2 fixed notch 120 Hz / BW 40 / 30 dB and Q_A_RAT_RLL_FLTD 20 (A.param); 72 FE bound cases x nine bench-band rows (mount zeta 0.035-0.14, frequency x0.9-x1.1) x both pack stops (T133_screen.md Phase 2, T133_data/p3.json). T-135 (audit N-M4 / N-M6): re-judged over the TP-10b 7b bench band rows (p3 band rows + six D30b rows) WITH the throttle-tracking INS_HNTCH modelled (fu_cage.hntch_bank, throttle points 0.42-1.00; below 0.42 (down to Q_M_SPIN_MIN 0.23), where the notch fades, is not run): BW 40 failed (roll 1.97 at modes -20 %, throttle 0.42), so INS_HNTCH_BW 40 -> 30 (filters only, gains unchanged): PASSES, minimum 2.03 nominal (roll, D30 x0.9, throttle 0.42), 2.06 at -20 %, 2.09 at +20 % (T133_data/t135_gm_bw30.json). Was (run p3, INS_HNTCH not modelled): minimum 2.06 (roll, Gent variant, mount frequency x0.9, zeta 0.14), pitch 2.30, yaw 2.09. The fixed notch removes the pitch cliff where the hub-pitch mode meets the mount pitch-rotation resonance; roll FLTD 20 lifts the 35 Hz roll mode margin. Re-run with the TP-10b 7b measured mount frequencies. History: T-092 (D-239): FC hard-mounted 75 mm off the wing centre gave pitch GM 2.52-4.00 on the beam FE (T091_report.md). T-089 (D-237 proposed): FAILS on the rebuilt model (pitch 1.13-1.36, roll 2.68-2.81, yaw 2.44-2.48; limit 2.0, D-191 method unchanged). The pitch loop at P 0.12 / D 0.0012 / FLTD 60 has too little margin against the first symmetric wing-flap / cage mode (26.7-29.6 Hz at kd / nom / hi, pitch gain 0.23-0.25 of the rigid gain; the limiting closed-loop pole is at 27-33 Hz, T089_report.md s2) with the X2216 thrust (TFULL 14.17 N per motor) and the heavier 1.88 kg airframe; the 94-109 Hz mode is not the limit. Re-run with the built-cage tap-test frequencies (T-A-TAP) and, if the built mode is as modelled, re-tune the pitch rate gains or add a notch before flight (T089_report.md s2, illustrative sensitivities only); hard-mounted FC.",
+   "value": 2.37
   },
   {
    "id": "CALC-A-VIB-GM-SHIFT",
@@ -1527,30 +1528,30 @@
     "hi": "P:sim.gm_shifted_up"
    },
    "outputs": {
-    "gm": 2.13
+    "gm": 2.16
    },
    "input_values": {
     "lo": [
-     4.39,
-     3.48,
-     2.6,
-     3.38,
-     2.64,
-     2.13,
-     2.26,
-     2.37,
-     2.37
+     3.1,
+     3.05,
+     3.0,
+     5.05,
+     3.43,
+     2.56,
+     2.16,
+     2.36,
+     2.44
     ],
     "hi": [
-     2.68,
-     2.68,
-     3.22,
-     2.52,
-     2.48,
-     2.52,
-     2.16,
+     3.1,
+     3.05,
+     3.0,
+     2.72,
+     2.64,
+     2.64,
      2.44,
-     2.48
+     2.22,
+     2.22
     ]
    }
   },
@@ -2445,9 +2446,9 @@
     "CGE-004",
     "CGE-002-A"
    ],
-   "how": "Refined run with the pack aft and the predicted mass: 2.014 (pitch), 0.7 % above the limit (T293 S1-5). D-274 (T-133 phase 2): FC on the drawn T-arm carrier with four inclined silicone Shore 30A pads 2.865 x 2.865 x 6.35 mm (32.5 Hz EST), INS_HNTC2 fixed notch 120 Hz / BW 40 / 30 dB and Q_A_RAT_RLL_FLTD 20 (A.param); 72 FE bound cases x nine bench-band rows (mount zeta 0.035-0.14, frequency x0.9-x1.1) x both pack stops (T133_screen.md Phase 2, T133_data/p3.json). PASSES with every flexible mode shifted -20 % / +20 % (run p3, firmware notch Q, both pad-modulus variants): minimum 2.13 (yaw +20 %; -20 % minimum 2.16). History: T-092 (D-239) FC hard-mounted off-centre (T091_report.md). T-089 (D-237 proposed): FAILS on the rebuilt model with the modes shifted -20 % and +20 % (min 1.05, pitch +20 %); the 9-17 Hz / 21-43 Hz window of iter3_run.md belonged to the iteration-2 cage and is superseded. Tap test of the built cage (T-A-TAP) gives the real frequencies; re-tune the rate loop if the built mode is in the modelled range (T089_report.md s2).",
-   "note": "Values from the D-282 run (roll rate gains x 0.95) at 1.9625 kg; the same on the 300-point grid at 1.9788 kg (D286_sims/gm_d286.json).",
-   "value": 2.13
+   "how": "D-296 (2026-12-24): lowest 2.16 (yaw, modes -20 %, kd corner), roll 2.56, pitch 3.00. Earlier record: D-274 (T-133 phase 2): FC on the drawn T-arm carrier with four inclined silicone Shore 30A pads 2.865 x 2.865 x 6.35 mm (32.5 Hz EST), INS_HNTC2 fixed notch 120 Hz / BW 40 / 30 dB and Q_A_RAT_RLL_FLTD 20 (A.param); 72 FE bound cases x nine bench-band rows (mount zeta 0.035-0.14, frequency x0.9-x1.1) x both pack stops (T133_screen.md Phase 2, T133_data/p3.json). PASSES with every flexible mode shifted -20 % / +20 % (run p3, firmware notch Q, both pad-modulus variants): minimum 2.13 (yaw +20 %; -20 % minimum 2.16). History: T-092 (D-239) FC hard-mounted off-centre (T091_report.md). T-089 (D-237 proposed): FAILS on the rebuilt model with the modes shifted -20 % and +20 % (min 1.05, pitch +20 %); the 9-17 Hz / 21-43 Hz window of iter3_run.md belonged to the iteration-2 cage and is superseded. Tap test of the built cage (T-A-TAP) gives the real frequencies; re-tune the rate loop if the built mode is in the modelled range (T089_report.md s2).",
+   "note": "Values from T-347, T-365 and T-369 at 1.9810 kg (docs/audits/2026-12-24-T347-vibration-gain.md).",
+   "value": 2.16
   },
   {
    "id": "CALC-A-SERVO",

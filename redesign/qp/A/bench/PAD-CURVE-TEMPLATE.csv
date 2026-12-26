@@ -1,0 +1,13 @@
+# EXAMPLE ONLY, ALL VALUES EST. NOT A MEASUREMENT. Replace with the TP-3 record before using any result.
+# Pad curve for structures/landing_a.py --pad-curve (one pad, first crush; lines starting with # are skipped).
+# Block assumed: XPS (Owens Corning FOAMULAR 150), 33 mm high, 19 x 19 mm = 361 mm2 (EST choice).
+# Plateau: 361 mm2 x 103 kPa = 37.2 N. 103 kPa is the data sheet compressive minimum (ASTM D1621), structures/foam_103.md.
+# The shape (knee at 10 % of 33 mm, slope after it, densification, unload branch) is EST: no crush curve is in the repo.
+# unload_force_n is optional (delete the column to unload along the initial slope).
+stroke_mm,force_n,unload_force_n
+0,0,0
+3.3,37.2,0
+8,37.5,0
+14,38.5,0
+18,41,4
+22,50,50

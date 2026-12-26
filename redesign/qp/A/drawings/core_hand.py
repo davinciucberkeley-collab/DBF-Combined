@@ -90,7 +90,7 @@ def half_outline(half):
 
 
 # ----------------------------------------------------------------------------- cuts
-NICE = {'WNG-002': 'spar bore 12 mm (spar WNG-002)', 'FIN-002': 'fin rib tube channel 14 mm (FIN-002)', 'CGE-004': 'bridge tube 16 mm (CGE-004)',
+NICE = {'WNG-002': 'spar bore 12 mm (spar WNG-002)', 'FIN-002': 'fin rib tube channel 25 mm (FIN-002)', 'CGE-004': 'bridge tube 16 mm (CGE-004)',
         'CGE-005': 'V strut 6 mm (CGE-005)', 'CGE-006': 'bridge saddle (CGE-006)', 'CGE-007': 'strut clamp (CGE-007)', 'FIN-005': 'rib saddle (FIN-005)',
         'CGE-008': 'pack tray (CGE-008)', 'HRN-003': 'phase-lead raceway (HRN-003)', 'HWC-001': 'FC screw tips (HWC-001)', 'HWC-003': 'FC nuts (HWC-003)',
         'MEC-001': 'servo body (MEC-001)'}
@@ -531,6 +531,8 @@ def sheet_overview(fig, job, cuts, rows):
     notes = ['CHECKS AND CARE',
              'Count: the CAD has %d cuts in the core; %d of them lie inside a bigger cut and %d remove no foam (last sheets list each one). The rest make the %d lines of the cut table.'
              % (len(cuts), n_in, n_out, len(rows)),
+             'Bores that take a tube: the CAD spar bore is 12.0 mm, the tube outside diameter. Foam needs a small oversize for the epoxy (EST 0.2 mm): cut a test bore in scrap first (BUILD-GUIDE-A A2). '
+             'Other tube channels: the same rule, measured tube OD + 0.2 mm (EST), test bore first.',
              'Thin edge: the upper half is only %.1f mm thick at the hinge (x %.0f). Cut the aft edge last and keep it supported on the board.' % (zu(XH), XH),
              'The 1:1 sections (sheets near the end) are cut from the CAD shop mesh: print at 100 %, cut one out and hold it against the core at its y to check depths and shapes.',
              'Pockets for bought parts (servo, airspeed board, pitot): the CAD sizes are vendor sizes, some EST. Fit each pocket to the real part before you go to full depth.']

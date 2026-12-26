@@ -22,8 +22,11 @@ from mathutils import Matrix      # noqa: E402
 import blender_backend as bb      # noqa: E402
 import cad_source as cs           # noqa: E402
 
-jobs_path, out = sys.argv[sys.argv.index('--') + 1:][:2]
-res = {}
+bb.SEG = int(os.environ.get('REF_SEG') or bb.SEG)      # T-339: finer circles for the true-solid check; unset = the gate's own
+
+argv = sys.argv[sys.argv.index('--') + 1:]
+jobs_path, out = argv[:2]
+res, boxes = {}, {}
 for job in json.load(open(jobs_path, encoding='utf-8')):
     if job['family'] != 'print':
         continue
@@ -49,6 +52,33 @@ for job in json.load(open(jobs_path, encoding='utf-8')):
         bm = bmesh.new()
         bm.from_mesh(ob.data)
         res[pid] = abs(bm.calc_volume(signed=True)) * 1e9
+        pts = [ob.matrix_world @ v.co for v in bm.verts]
+        if len(argv) > 2:          # box without loose slivers under 0.1 mm3 (not cut, not in the true solid)
+            seen, pts = set(), []
+            bm.verts.index_update()
+            for v0 in bm.verts:
+                if v0.index in seen:
+                    continue
+                seen.add(v0.index)
+                part, stack = [], [v0]
+                while stack:
+                    v = stack.pop()
+                    part.append(v)
+                    for e in v.link_edges:
+                        w = e.other_vert(v)
+                        if w.index not in seen:
+                            seen.add(w.index)
+                            stack.append(w)
+                faces = {f for v in part for f in v.link_faces}
+                six = 0.0
+                for fc in faces:
+                    q = [l.vert.co for l in fc.loops]
+                    six += sum(q[0].dot(q[i].cross(q[i + 1])) for i in range(1, len(q) - 1))
+                if abs(six) / 6 * 1e9 >= 0.1:
+                    pts += [ob.matrix_world @ v.co for v in part]
+        boxes[pid] = [min(p[i] for p in pts) * 1e3 for i in range(3)] + [max(p[i] for p in pts) * 1e3 for i in range(3)]
         bm.free()
 json.dump(res, open(out, 'w', encoding='utf-8'), indent=1, sort_keys=True)
+if len(argv) > 2:          # optional third argument (T-339): bounding boxes, mm, aircraft frame
+    json.dump(boxes, open(argv[2], 'w', encoding='utf-8'), indent=1, sort_keys=True)
 print('ref volumes: %d printed parts' % len(res))

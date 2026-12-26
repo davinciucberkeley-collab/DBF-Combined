@@ -76,6 +76,7 @@ counts these edges as declared-pending, not missing. Move each one into `edges` 
 | `joint_stack` | if `via.method = fastened` | table below |
 | `motion` | if `via.method = hinged` | `{"axis": "Y", "range_deg": [-25, 25]}` |
 | `wire` | if `via.kind = electrical` (not on `method: radio`) | table below |
+| `term_a`, `term_b` | if `part_a` = `part_b` (a wire only) | names of the two drawn bodies of the part where the wire starts and stops, for example a pack's cells and its own balance plug. They must differ; each names exactly one body. `fusion/check.py` checks that every drawn strand starts on the first and stops on the second, to within the wire radius + 0.5 mm. `stowed` is not allowed on such a wire (T-350, tests in `test_same_part_wire.py`) |
 | `signal_only` | optional, electrical | `true` on a lead that carries no power (ESC signal); the power-path check skips it |
 | `stowed` | optional, transport | `true` on a transport edge whose flight part is removed for transport and stored in the box (props, pitot boom in the tray). The part stays at its flight station in CAD, so `fusion/check.py` does not touch-check the edge and exempts the part from the box-overlap check (CR-A5-10, D-31) |
 

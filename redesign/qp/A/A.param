@@ -1,11 +1,11 @@
 # Concept A (scaled quad tailsitter, J6 board D-182) - ArduPilot Plane parameter file, DRAFT QP-2-R1 (owner F4 / B3, 2026-11-14; D-183 props/pack, D-184 arm x1.2 + cant 16 deg; D-189 cant 17, D-191 pitch and yaw rate gains)
 # QP-4 FIXES 2026-11-15: Q_WVANE_ENABLE 0 (turbulence test failed); elevon span y 0.04-0.35 (SERVO5/6 MIN/MAX still to be bench-set for +-20 deg); balance D-187 v2 in cad/a_model.py. SITL (FIXES.md) re-run on roll rate, transition at 1.43 / 1.50 kg, back-transition (pilot yaw, vane off).
-# QP-4 fold-in 2026-11-15 (BOARD QP-3 s1 item 10, s3 D-186): harmonic notch re-based on hover 1P 100-119 Hz and set to the throttle reference until M4 confirms bidirectional DShot; BDMASK 0 until then; FC on silicone pads (D-274; was hard-mounted); leg 150 m; Q_WVANE conditional. SITL was NOT re-run on this edit (the SITL runner skips INS_HNTCH / SERVO_BLH lines).
+# QP-4 fold-in 2026-11-15 (BOARD QP-3 s1 item 10, s3 D-186): harmonic notch re-based on hover 1P 100-119 Hz and set to the throttle reference until M4 confirms bidirectional DShot; BDMASK 0 until then; FC on silicone pads (D-274; was hard-mounted); leg 120 m (D-290; was 150 m); Q_WVANE conditional. SITL was NOT re-run on this edit (the SITL runner skips INS_HNTCH / SERVO_BLH lines).
 # Status: PROPOSED, starting set only. Not loaded on hardware. SITL ran a hover-only JSON model of A (qp/A/sitl/SITL-A.md);
 #   gains and hover limits below are tuned on that EST model, so every one is a bench-test starting value, not a result.
 # Derived from subsystems/flight-software/K09L.param R11 (names checked there against ArduPlane 4.7.x, SITL 4.7.3-beta1).
 #   A-specific changes are marked "A:". Lines kept from K09-L carry the K09-L lesson in the comment.
-# O4b basis (AM-071, 2026-11-30): 1.979 kg EST (D-286), SunnySky X2216 V3 880KV, APC 9x4.5MR, 4S RDQ 2800 mAh, Kakute H743-Wing (D-259), cruise 18 m/s (D-255), Vs 13.81 m/s (1.3 Vs 17.95, CL-A-STALL-PRED in proofs/out/CHAIN.md; CLmax 0.75 EST, rho 1.20).
+# O4b basis (AM-071, 2026-11-30): 1.981 kg EST (D-292), SunnySky X2216 V3 880KV, APC 9x4.5MR, 4S RDQ 2800 mAh, Kakute H743-Wing (D-259), cruise 18.5 m/s (D-300), Vs 13.82 m/s (1.3 Vs 17.96, CL-A-STALL-PRED in proofs/out/CHAIN.md; CLmax 0.75 EST, rho 1.20).
 #   Older comments below that name the MN2212, the Tattu 2300, 17 m/s or 1.50 kg are history; the value on each line is the O4b value. History: redesign/params/CHANGE-LOG.md.
 # Board-only lines (not in SITL): SERVO_BLH_BDMASK, SERVO_BLH_POLES. BATT_VOLT_MULT / BATT_AMP_PERVLT are the H743-Wing values (D-259); SERIALn and RC maps are confirmed at the FC0 bench step.
 # Firmware (audit E4-12): ArduPlane 4.7.4 for KakuteH7-Wing if stable by the flash day, else 4.7.3. Load this file, reboot, load it again, reboot, then read every line back.
@@ -60,8 +60,11 @@ MIXING_GAIN,0.65
 #   105,000 / 9 in = 11,667 rpm (apcprop.com rpm limits, read by the AM-070 audit 2026-11-29). 0.94 holds 11,667 even with no phase-lead resistance; sag T/W and the transition window stay in limits (claims).
 Q_M_SPIN_MAX,0.94
 # D-277 (T-141, AM-117): the 0.94 above is now the STATIC FALLBACK (script not loaded or stopped before its first write). sitl/lua/spin_cap.lua writes Q_M_SPIN_MAX = clamp(15.64 V / V_rest, 0.90, 1.0) (RAM only): 0.931 on a fresh pack (model 11,433 rpm, 2.0 % under the APC 11,667 rpm suggestion), 1.0 at 15.64 V and below (sag 14.92 V: 10,895 rpm). The static 0.94 stays (11,524 rpm, +1.2 %, AM-071 margin; no voltage estimator in its path); CL-A-PROP-RPM is judged at the worst of script and fallback.
-#   IF THE SCRIPT IS NOT RUNNING (GCS text "spin_cap.lua loaded" / "spin_cap V .. cap .." absent) the thrust-window numbers of the schedule do NOT apply; the static-cap window does (CL-A-WINDOW-MASS-STATIC, 1.9705 kg nominal vs predicted 1.979 kg since D-286 (was 1.9625 kg, +0.4 %): the static-cap window is now 0.4 % BELOW the predicted mass; fly only with the script loaded). Pre-flight go/no-go: script loaded. Bad battery reading while armed: the script HOLDS the last cap.
+#   IF THE SCRIPT IS NOT RUNNING (GCS text "spin_cap.lua loaded" / "spin_cap V .. cap .." absent) the thrust-window numbers of the schedule do NOT apply; the fixed-cap limit does (CL-A-WINDOW-MASS-STATIC, 2.00 kg on a used pack, D-297); fly only with the script loaded). Pre-flight go/no-go: script loaded. Bad battery reading while armed: the script HOLDS the last cap.
 #   Parameters added for the script (copy the file to the SD card APM/scripts/): SCR_ENABLE 1, SCR_HEAP_SIZE 100000 (Kakute H743 has the RAM; check the free heap at the first boot, TP-2), SCR_VM_I_COUNT 10000 (ArduPilot default, explicit).
+#   D-294 (T-352): second script, sitl/lua/landing.lua (automatic landings: wing edge into the wind, lean cap 3 deg on the ground and 10 deg while braking, fence breach only reported; it never stops a motor). Same card folder, no extra parameter.
+#   It writes eight parameters in RAM only (list in its header); only SCR_USER1, the switch for the stall test, goes back to 0 in storage. Since T-428 (D-309) it also takes the aircraft to QHOVER when the GPS is lost. IF "landing.lua loaded" IS MISSING: no flight (T-352: without it 1 of 8 landings at 3 m/s and 13 of 40 at 4 m/s fell over).
+#   D-307 (T-421), D-312: third script, sitl/lua/entry.lua (sets the thrust of the forward transition from the hover throttle and changes the modes; position 2 lands). SCR_USER2 1 = stall test, goes back to 0 in storage. Same card folder. In RAM only: FLTMODE2 and FLTMODE3, for 1.1 s Q_M_THST_HOVER and Q_THROTTLE_EXPO, and after a break-off within 4 s of CRUISE Q_TAILSIT_ANG_VT, 75 then 60 deg for at most 5 s (D-310); a 75 or 60 left behind is put back to 32 at the start. IF "entry.lua loaded" IS MISSING: hover flight only.
 SCR_ENABLE,1
 SCR_HEAP_SIZE,100000
 SCR_VM_I_COUNT,10000
@@ -86,8 +89,12 @@ Q_M_SPIN_ARM,0.10
 # A: expo 0.55, a fit of the maker's table (u 0.5 / 0.65 / 0.75 / 0.85 -> 0.32 / 0.52 / 0.66 / 0.81 of full thrust gives expo 0.72 / 0.58 / 0.49 / 0.33); K09-L 0.65. EST
 Q_M_THST_EXPO,0.55
 # A: hover in thrust space is 0.36 fresh (0.46 on the sagged pack); start in between, learned in flight
-Q_M_THST_HOVER,0.42
-Q_M_HOVER_LEARN,2
+# D-296 (T-372, 2026-12-24): 0.42 -> 0.343, the hover throttle read in the simulator at 1.981 kg (EST until the first hover flight), and learning off. While the controller learns, the same stick gives up to 7 % more or less thrust, and the
+#   entry window is only about +-5 % wide; landing.lua also compares the throttle with this value. First hover flight: set Q_M_HOVER_LEARN 2, hover 60 s in calm air, land, read Q_M_THST_HOVER, set Q_M_HOVER_LEARN 0, then set the stick mark
+Q_M_THST_HOVER,0.343
+Q_M_HOVER_LEARN,0
+# D-296 (T-371): 0.5 (default) -> 0.7. After the hand-over back to hover the height controller closes the throttle while the wing still carries weight; at 0.5 the motors then had almost no pitch control, the nose fell 56 deg behind its target and swung through vertical at 113 deg/s
+Q_A_THR_MIX_MAX,0.7
 # fixed-wing throttle limit. QP-3 follow-up 1 (SITL-FLIGHT.md Follow-ups): the FC passes THR_MAX straight to the motor duty (SITL read-back: 80 -> 0.800, 60 -> 0.600), so 80 gave a
 #   FRESH-pack level speed of 22.0 m/s (a_aero / fu_level.py, confirmed 21.9 m/s in SITL) = the structures VD 22, 1.2 x VC above the 17.6 m/s that VD 22 allows (VH <= VD / 1.25) and above AIRSPEED_MAX 18.
 #   QP-4: D-186 ruling THR_MAX 68 + FWD_BAT 16.8 / 13.2 accepted; condition: the first cruise logs duty at 17 m/s (M8); above 0.65 fresh -> THR_MAX 70 + VD 25 only once the elevon stop is 20 deg (hinge ratio about 1.85 EST), else a higher-pitch prop (C7). VD is 24 (flutter / divergence estimate required before the wing is cut, G8).
@@ -95,7 +102,14 @@ Q_M_HOVER_LEARN,2
 #   is the same on every pack. 68: ceiling duty 0.68 fresh, 0.77 at 14.92 V rest, 0.87 at 13.2 V rest; level speed 18.7-18.8 m/s fresh (the maximum over pack states), 18.6-18.7 sagged, 18.5 empty;
 #   17 m/s needs duty 0.62 fresh / 0.70 sagged, so the margin to the ceiling is 0.06-0.07 on every pack state and the climb at 17 m/s is 2.2-3.2 m/s (EST). SITL with compensation on (THR_MAX 66, SIM_BATT_VOLTAGE 14.92 / 16.8):
 #   ceiling duty 0.750 / 0.660 as predicted (0.743 / 0.660), CRUISE held 17.2 m/s at duty 0.705 sagged / 0.621 fresh. C1 VD 24 (VH 18.8 x 1.25 = 23.5): REQUIRED, see STRUCTURES / SITL-FLIGHT follow-up 1. EST until C7 / thrust stand
-THR_MAX,68
+# D-290 (AM-458, 2026-12-24): 68 -> 66. With the audited drag (0.0336 m2) the level speed at the ceiling is 18.8 m/s, under VD / 1.25 = 19.2 m/s, and 18.05 m/s with the highest drag estimate.
+# D-290 (T-336, 2026-12-24): 68 -> 66 -> 70. 66 left out the voltage lost in the pack resistance. With it, 70 gives 19.1 m/s at middle drag on a fresh pack (limit 19.2 = VD / 1.25)
+#   and 18.1 m/s at the high drag estimate on a sagged pack with hot motors (need 18.0). EST until the first cruise log.
+THR_MAX,70
+# D-302 (T-407, 2026-12-24): was not set, so ArduPlane used its stock 45. The speed and height controller starts from this throttle (AP_TECS.cpp:1172) and builds on it (:765). Level flight at 18.5 m/s needs 67 (middle drag, 0.75 motor duty at 14.92 V;
+#   low drag 63, high 70, simulated). At every switch to CRUISE the motors fell to 0.50: the first 0.4 s are the throttle stick, which no setting changes; from then on it was this value, 45. The nose dropped: 10.3 m lost (limit 10) and 12.5 deg angle of attack (the wing gives its most lift at 12.3).
+#   EST until the first level flight: then write the throttle read in level flight at 18.5 m/s here, and that reading + 4 in THR_MAX. The return to hover does not use it while Q_TAILSIT_THR_VT is set (tailsitter.cpp:308).
+TRIM_THROTTLE,67
 FWD_BAT_VOLT_MAX,16.8
 FWD_BAT_VOLT_MIN,13.2
 FWD_BAT_IDX,0
@@ -105,7 +119,14 @@ THR_MIN,10
 # A: lean limit 45 deg (D-184 keeps it; board C2 "Q_ANGLE_MAX about 45"). In ArduPlane 4.7.3-beta1 SITL there is NO Q_ANGLE_MAX (read back: absent); the limit is
 #   Q_A_ANGLE_MAX in degrees (stock 30, K09-L left it at 30). Sizing: lean 29 deg at 5 m/s broadside, 47 deg at 7 m/s. SITL-A.md shows what the cases need
 Q_A_ANGLE_MAX,45
-# Q_LOIT_ANG_MAX (stock 15) and Q_P_NE_* are left at the stock values: raising Q_LOIT_ANG_MAX to 40 changed nothing in SITL, and Q_P_NE_VEL_I 1.5 / Q_P_NE_POS_P 1.0
+# D-290 (T-336): hover angle gains written out: 4.5 = firmware default; earlier simulator runs used 6.0 from the simulator's own default file.
+Q_A_ANG_RLL_P,4.5
+Q_A_ANG_PIT_P,4.5
+# D-299 (T-387, T-388, 2026-12-24): speed gain of the position hold 0.7 (stock) -> 1.7. At stock the hold is weak and badly damped (32 to 41 deg phase margin, linear model posloop.py): a gust pushes the aircraft off its spot and it
+#   swings back at up to 0.9 m/s, sometimes just as the feet touch (limit 0.5 m/s belly to back, A-P9). At 1.7 no landing of 72 passed 0.5 m/s (worst 0.45), with a perfect GPS, one like the M10 and one a step worse; 1.4: 1 of 72, 0.51; 2.0 breaks the lean limit in the hover.
+#   To be checked and tuned in the hover tests (TEST-PLAN-O4B). Dillon may veto.
+Q_P_NE_VEL_P,1.7
+# Q_LOIT_ANG_MAX (stock 15) and the other Q_P_NE_* are left at the stock values: raising Q_LOIT_ANG_MAX to 40 changed nothing in SITL, and Q_P_NE_VEL_I 1.5 / Q_P_NE_POS_P 1.0
 #   made the 5 m/s belly hover oscillate (lean 31-35 deg, yaw 11 deg). Position hold at 29 deg lean is an open tuning item (SITL-A.md)
 # hover body-rate limits (deg/s), K09-L values
 Q_A_RATE_R_MAX,120
@@ -128,10 +149,14 @@ Q_A_RAT_RLL_D,0.00285
 # D-274 (T-133 phase 1d, F14): roll D-term filter 32 -> 20 Hz. With the silicone FC mount (roll rotation 69-84 Hz over the bench band) the roll GM is set by a 35 Hz structural mode (lim 34.9 Hz); FLTD 20 lifts roll GM 1.91 -> 2.13 (mechanism/out/T133_screen.md 1d.3-1d.4). Changes the D-191 roll tuning basis: SITL / handling claims to re-check (T133_report.md s4).
 #   Parameter: "Roll axis rate controller derivative frequency in Hz", range 5-100 Hz (https://ardupilot.org/plane/docs/parameters.html, read 2026-12-05). Was 32.
 Q_A_RAT_RLL_FLTD,20
-Q_A_RAT_PIT_P,0.12
-Q_A_RAT_PIT_I,0.25
-Q_A_RAT_PIT_D,0.0012
-Q_A_RAT_PIT_FLTD,60
+# D-290 (audit S1-5): pitch rate gains x 0.95: P 0.12 -> 0.114, I 0.25 -> 0.2375, D 0.0012 -> 0.00114 (FLTD 60 unchanged).
+#   Why: with the pack at the aft stop and the FE masses grown to 1.9788 kg the lowest pitch gain margin was 2.014 against 2.0 on the 8 worst tasks (mechanism/out/T293_report.md S1-5).
+Q_A_RAT_PIT_P,0.114
+Q_A_RAT_PIT_I,0.2375
+Q_A_RAT_PIT_D,0.00114
+# D-296 (T-365, T-369, 2026-12-24): 60 -> 20 Hz, as roll. The leaning motors give 1.12 N m per N m of demand in pitch; the margin model had 1.00, so the pitch gain margin was 1.86 at 88 Hz, not 2.09 (limit 2.0). With 20 Hz it is 3.01 in the worst of 432 cases;
+#   the slow phase margin stays (54.4 -> 54.2 deg). Lower gains (x 0.85: 2.18) were flown and dropped: the aircraft swings further past vertical at the hand-over back to hover
+Q_A_RAT_PIT_FLTD,20
 # yaw: A's yaw authority comes from cant 17 deg (D-189) + arm x1.2 + reaction (model 0.363 N m at +-0.10 throttle EST; the hanging yaw test must confirm >= 0.35, fail < 0.30). P 0.37 (was 0.40, D-191): the longer yaw lever of cant 17 raised the loop gain 4.8 %; 0.37 restores the gain margin (fu_cage.py: 2.09 with the cage modes +-20 %)
 Q_A_RAT_YAW_P,0.37
 Q_A_RAT_YAW_I,0.04
@@ -150,18 +175,21 @@ Q_LAND_FINAL_ALT,6
 #   and landed edge-on. It acts only in position-controlled Q modes with the yaw stick centred for 2 s; the pilot yaw stick overrides. FLIGHT CARD: before the pitch-over yaw the belly to the flight
 #   heading and go QLOITER -> QSTABILIZE -> FBWA within 2 s, otherwise the aircraft turns edge-on first and the back-transition ends up crosswind (2.2-2.4 s at the 0.90 cap at 5 m/s, SITL)
 # QP-4 FIXES 2026-11-15 (D6/B3): Q_WVANE_ENABLE BACK TO 0. The turbulence condition above FAILED (ASDRAWN.md s2.5: heading excursion 15.4-23.7 deg at gain 1, 11.4-19.4 at gain 0.5, limit 15, 5 of 7 runs over). Per D-184 the heading in a hover is the pilot's yaw stick (wing edge into the wind within +-10 deg) and the QLOITER -> QSTABILIZE -> FBWA card applies; no automatic weathervane. Gain and speed limit kept at their values so a later re-test only has to set ENABLE 3.
+#   D-294 (T-352): 0 stays the value for every mode a pilot flies. In an automatic landing (QLAND, QRTL) sitl/lua/landing.lua sets 3 and puts 0 back afterwards.
 Q_WVANE_ENABLE,0
 Q_WVANE_GAIN,1
 Q_WVANE_SPD_MAX,2
 
 # ---------------------------------------------------------------- 4 Transition (K09-L lessons, A numbers where they exist)
 # pitch-over rate cap 12 deg/s (K09-L B3 entry law, A's sizing used the same 12 deg/s to 70 deg). QP-3 SITL ran the entry (held throttle, 1.0 s pre-climb in QSTABILIZE, then FBWA):
+#   D-307 (T-421): entry thrust 1.30 to 1.44 x weight up to 2.02 kg, set at 1.37 by sitl/lua/entry.lua, always on a pack of at least 15.65 V at rest. Under 1.30 the wing comes down stalled (12 to 20 deg at the stall speed); over 1.44 motor 2 stays at 0.85 or more for longer than 0.5 s. Older numbers follow.
 #   transmitter throttle override = static T/W 1.33-1.42 at the sag state (window centre 1.38 at 1.50 kg, 1.44 at 1.381 kg); at the learnt Q_M_THST_HOVER about 0.46-0.51 in SITL that is a
 #   stick of about 1790-1800 us. The K09-L ratio 1.285 x learnt hover throttle gives T/W 1.285 = BELOW A's 1.33 low edge (still flew, but see SITL-FLIGHT.md). Pre-climb 0 raises elevon use from 0.53 to 0.91
 # T-109 / D-267: 10 deg/s (was 12) halves the nose-down overshoot after the CRUISE switch that set the peak elevon (SITL NP 47 EST, CG 26.87, 1.918 kg: T074 pitch use 0.57-0.58 x3 vs 0.58-0.61 at 12;
 #   altitude peak 94.4-95.4 m vs fence 110, gain 43-44 m; 1.3 Vs at 10.1-10.3 s). 9 deg/s gave 0.55 but gain 49.5 m / peak 100.7 m, rejected. Evidence mechanism/out/T109_data/t109_results.json
-Q_TAILSIT_RAT_FW,10
-# inert while RAT_FW is set (K09-L); kept from the 12 deg/s sizing (70 / (11.667 / 2) = 12 deg/s); RAT_FW 10 governs
+#   D-304 (T-415, T-416): 10 -> 14: the wing gets out of the stall earlier
+Q_TAILSIT_RAT_FW,14
+# inert while RAT_FW is set (K09-L); kept from the 12 deg/s sizing (70 / (11.667 / 2) = 12 deg/s); RAT_FW governs
 Q_TRANSITION_MS,11667
 # K09-L R8: boost must be SET to 0 (class 1 does not get the tailsitter defaults); throttle held through the pitch-over
 Q_A_ANGLE_BOOST,0
@@ -169,28 +197,46 @@ Q_THROTTLE_EXPO,0.2
 # back-transition pitch-up rate and throttle (K09-L: slower pitch-up balloons more, stage A S5a); A: unverified, stage B needed
 # QP-3 follow-up 3: 30 deg/s put the motors at the 0.90 cap for 0.56 s at the 1.50 kg gate (no wind, 17 m/s entry). 24: no cap in 0 and 5 m/s head wind (peak duty 0.88 / 0.81, balloon 6.2 / 5.4 m,
 #   pitch-up 8 s, 102 m of travel to 3 m/s against 82). 18: peak 0.83, 126 m of travel. Do NOT lower Q_TAILSIT_THR_VT (40: 3-5 s at the cap, lean 64 deg). Entry speed 15 instead of 17 changed nothing (0.26 s at cap)
-Q_TAILSIT_RAT_VT,24
+#   D-295 (T-351 / T-354, 2026-12-24): 24 -> 30. With the hand-over at 32 deg (D-290) and the elevon share below (Q_TAILSIT_VT_P_P 0.5) the motors stay under 0.81 at 28 and 30 deg/s and the pitch use falls: high drag, CG 24.0 mm
+#   0.683 / 0.665 / 0.626 / 0.603 / 0.589 at 18 / 20 / 24 / 28 / 30 deg/s, limit 0.60 (runs T352_cg240_*, T352_r28_*, T352_r30_*). The 30 deg/s fail above was at a hand-over of 70 deg.
+Q_TAILSIT_RAT_VT,30
 Q_TAILSIT_ANGLE,70
-Q_TAILSIT_ANG_VT,0
-Q_TAILSIT_THR_VT,55
+# D-290 (T-336, T-342): 0 (= 70 deg) -> 32. The wing stalls before the elevons bring the nose to 70 deg; the hover controller has to take over early (runs T336_tr136 and T336_btA).
+#   It works as a timer: every simulated hand-over ends by "timeout" with the nose at 7 to 22 deg, never by reaching this angle. Time = (this angle - commanded pitch at the switch) / Q_TAILSIT_RAT_VT x 1.5 (tailsitter.cpp): 1.1 to 1.7 s in the flights. 25 gave 0.9 s from the circle, too short to roll level (T342_r60).
+#   The number 32 also stands in sitl/lua/entry.lua (SOFT_0); mechanism/out/T353_table/test_entry_run.py checks that both are the same (T-431 F1).
+Q_TAILSIT_ANG_VT,32
+# D-295 (T-354): 1 (firmware default) -> 0.5. After the hand-over to the hover the elevons copy the pitch command of the motors (tailsitter.cpp lines 440-441); this is their share. At 1 the pitch use went to 0.72 in the
+#   back-transition and 0.79 after a failsafe, limit 0.60; at 0.5 it is 0.57 and 0.56 (runs T352_pp0.5_*), the motors do a little more. 0.7 still gave 0.61. Dillon may veto.
+Q_TAILSIT_VT_P_P,0.5
+# D-298 (T-383, T-384, 2026-12-24; cause corrected by review T-385): 55 -> 68. For the 1.1 to 1.7 s before the hand-over the throttle is fixed at this value. The nose drops 27 to 34 deg/s at the hand-over in every return.
+#   At 55 the aircraft with the high drag estimate also sinks there (1.0 to 1.6 m/s), so the height controller adds thrust on all motors on top of the pitch correction: in wind about 1 return in 10 held a motor over 0.85 for
+#   0.55 to 0.65 s (limit 0.5) or passed the pitch use limit 0.60 (runs FN4_k*). At 68 it climbs a little instead: every return of T383, T384 and FN5 passes. 62 is also enough, 75 climbs 2 m more for no need. Dillon may veto.
+Q_TAILSIT_THR_VT,68
 Q_TAILSIT_GSCMSK,1
 # AM-071 (m-1): disk loading 1.979 kg EST (D-286) / (4 x pi x 0.1143^2 m2) = 12.1 kg/m2; the value below is from 1.915 kg; inert while Q_TAILSIT_GSCMSK is 1
 Q_TAILSIT_DSKLD,11.7
-# Q-assist: OFF in angle and altitude (K09-L: assist adds no lift on the same motors and bypasses the 35 deg/s clamp); speed assist below 16 m/s
-# AM-071 (M-6, review N-3): 16 = 1.16 Vs (Vs 13.81 m/s at 1.979 kg EST, D-286), below AIRSPEED_MIN 17; was 13, below the stall speed
-Q_ASSIST_SPEED,16
+# Q-assist: OFF in angle and altitude (K09-L: assist adds no lift on the same motors and bypasses the 35 deg/s clamp); speed assist below 14 m/s
+# AM-071 (M-6, review N-3): 16 = 1.16 Vs (Vs 13.81 m/s at 1.981 kg EST, D-292), below AIRSPEED_MIN 17; was 13, below the stall speed
+# D-295 (T-358, T-360): 16 -> 14 = 1.01 Vs. At 16 the hover assist held the motors over 0.85 output for up to 0.95 s after the forward hand-over (limit 0.5 s, A-P8)
+# D-305 (T-413): 14 -> 10. The assist works on the reading: with a sensor 10 to 25 % low it stayed on after the hand-over and held all four motors at 0.89 to 0.91 for 0.55 to 1.0 s (limit 0.5). It is also the speed at which RTL changes from wing to motors, now 13 (AIRSPEED_MIN - 2, quadplane.cpp:2430)
+Q_ASSIST_SPEED,10
 Q_ASSIST_ALT,0
 Q_ASSIST_ANGLE,0
 # failed transition: QRTL after 15 s (K09-L)
 Q_TRANS_FAIL,15
 Q_TRANS_FAIL_ACT,1
 
-# ---------------------------------------------------------------- 5 Fixed wing (O4b: cruise 18 m/s (D-255), Vs 13.81 m/s at the predicted 1.9788 kg EST (D-286; CLmax 0.75, rho 1.20, S 0.2262 m2 drawn planform, was 0.22 m2 at AM-071); 1.3 Vs 17.95 m/s)
+# ---------------------------------------------------------------- 5 Fixed wing (O4b: cruise 18 m/s (D-255), Vs 13.81 m/s at the predicted 1.981 kg EST (D-292; CLmax 0.75, rho 1.20, S 0.2262 m2 drawn planform, was 0.22 m2 at AM-071); 1.3 Vs 17.95 m/s)
 # T-101 D-255 (AM-059): cruise 18 m/s (cuts the elevon cruise trim about 1 deg; with the pack at the aft end of its tray slot, CG 23.49 mm, pitch use 0.59 worst of the four C3 cases).
-#   Margin to the THR_MAX 68 ceiling shrinks: level speed at the ceiling 18.5-18.8 m/s (above); SITL A1 settled at 18.1-18.3 m/s (0.2-0.7 m/s headroom). Checked on the first cruise logs (duty, M8 / TP-11).
-AIRSPEED_CRUISE,18
-# integer parameter (14.5 read back as 14 in SITL). AM-071 (M-6): 17 = 1.23 Vs at 1.979 kg (ArduPlane: about 20 % above the level stall speed = 16.5); above the 45 deg bank stall 16.4 m/s; was 16
-AIRSPEED_MIN,17
+#   Level speed at the THR_MAX ceiling (70, D-290): 19.14 m/s at middle drag, 18.08 m/s at high drag with a sagged pack (CL-A-LEVEL-SPEED-*). Checked on the first cruise logs (duty, M8 / TP-11).
+# D-300 (T-390, 2026-12-24): 18 -> 18.5. At 18 the turns fell under the stall margin lines (steady turn 1.21, lowest moment 1.12 x the stall speed in the turn). FLIGHT_OPTIONS 8 makes CRUISE hold this speed whatever the throttle stick does
+#   (flown with the stick moved, T390_*stick*). 19 was flown too and rejected: motors over 0.85 for 4.8 to 7.2 s at high drag. First level flight THR_MAX 70, after it the reading + 4, at most 75 (FLIGHT-CARD-A). Dillon may veto.
+AIRSPEED_CRUISE,18.5
+FLIGHT_OPTIONS,8
+# integer parameter (14.5 read back as 14 in SITL). AM-071 (M-6): 17 = 1.23 Vs at 1.981 kg (ArduPlane: about 20 % above the level stall speed = 16.5); above the 45 deg bank stall 16.4 m/s; was 16
+# D-301 (T-393, 2026-12-24): 17 -> 15. With a sensor that reads low the autopilot believes the aircraft is slower than this, holds full throttle and dives to gain speed without looking at the height ("underspeed", AP_TECS.cpp 647-675,
+#   1003-1004). At 17 that ended in the ground from 10 % low (high drag, THR_MAX 70); at 16 between 15 and 20 %, at 15 between 20 and 30 % (T393_lo*). What the lower value gives away: docs/audits/2026-12-24-T393-airspeed-fence-bank.md. Dillon may veto.
+AIRSPEED_MIN,15
 # D-255: 20 (was 18 = the new cruise); below the maximum level speed is not required, VD 24 m/s (A-P13) bounds it
 AIRSPEED_MAX,20
 # AM-071 (M-6, review N-3): 14.0 = about 1 % above Vs 13.81 m/s at the predicted 1.979 kg (D-286; CLmax 0.75 EST) (ArduPlane: slightly above the true stall speed); was 12.2 (1.50 kg)
@@ -198,7 +244,10 @@ AIRSPEED_STALL,14.0
 # QP-3: servo-gain scaling speed = cruise (was 15, left from the 15 m/s draft). Not tested separately in SITL (FBWA / CRUISE flew stable at 17 m/s with the stock gains, elevon peak 8.6 deg)
 # AM-071 (m-2): = cruise 18 (D-255); was 17
 SCALING_SPEED,18
-ROLL_LIMIT_DEG,45
+# D-300 (T-392, T-393, 2026-12-24): 45 -> 25, one bank limit for laps and returns. 45 and 35 fell under the turn margins; at 30 three of nine fence returns in 3 m/s at the hand touch 1.11 to 1.12 of 1.12, at 25 none of nine. Dillon may veto.
+ROLL_LIMIT_DEG,25
+# D-306 (T-414): was not set (0). FBWA held the nose level for the second between the hand-over and the switch to CRUISE; level flight needs about 7 deg, so the aircraft was sinking when CRUISE started
+PTCH_TRIM_DEG,3
 PTCH_LIM_MAX_DEG,20
 PTCH_LIM_MIN_DEG,-10
 # D-254 / D-255: roll-rate demand cap = the derived cruise roll requirement (MIL-F-8785C Class I L1 Cat B, 60 deg in 1.7 s, about 45 deg/s); was 150.
@@ -217,7 +266,20 @@ PTCH2SRV_TCONST,0.8
 # T-109 / D-267: turn compensation 0.6 (default 1.0). The RQ4 gust case peaked at the 20 deg stop from turn pitch-up in a ~40 deg bank plus roll differential;
 #   0.6 gives 19.0-19.3 deg, 0 s at the stop (SITL). TECS holds height in the turn. Flight tune at TP-11.
 PTCH2SRV_RLL,0.6
-# QP-3 follow-up 1: climb attainable at 17 m/s at the THR_MAX 68 ceiling is 2.8-3.2 m/s fresh, 2.2-2.5 m/s at 13.2 V rest (EST); the cap follows the worst state
+# D-290 (T-336): fixed-wing rate gains and L1 period written out so the simulator and the aircraft fly the same: firmware defaults of ArduPlane 4.7.3-beta1, read back in the simulator.
+#   Old values in the simulator (its own default file): roll P 0.141 I 0.2125 FF 0.553, pitch P 0.310 I 0.2125 FF 1.407, IMAX 0.889, NAVL1_PERIOD 14. A.param had none of them.
+RLL_RATE_P,0.08
+RLL_RATE_I,0.15
+RLL_RATE_D,0
+RLL_RATE_FF,0.345
+RLL_RATE_IMAX,0.666
+PTCH_RATE_P,0.04
+PTCH_RATE_I,0.15
+PTCH_RATE_D,0
+PTCH_RATE_FF,0.345
+PTCH_RATE_IMAX,0.666
+NAVL1_PERIOD,17
+# QP-3 follow-up 1: climb attainable at 17 m/s at the old THR_MAX 68 ceiling was 2.8-3.2 m/s fresh, 2.2-2.5 m/s at 13.2 V rest (EST); the cap follows the worst state
 TECS_CLMB_MAX,2
 TECS_SINK_MAX,2.5
 # T-101 / D-251 C3 control: pitch weights height over speed so TECS does not chop throttle after CRUISE handover; SITL pitch use at the 0.25 chord 0.554-0.651 (AR-017, T101_results.json C3 runs T101C3_*); default 1.0; verify on bench param dump, TP-19.
@@ -237,7 +299,9 @@ INS_GYRO_FILTER,60
 #   MODE 3 only after M4 confirms rpm on the Kakute (then also SERVO_BLH_BDMASK 15). Base 105 Hz at hover throttle (6,272 rpm at the 1.50 kg gate) with REF 0.42 = Q_M_THST_HOVER, BW 30 (was 40; T-135, see below), harmonics 1st + 2nd; final values from the first IMU FFT. Cruise 1P is 122-127 Hz (7,300-7,600 rpm)
 INS_HNTCH_ENABLE,1
 INS_HNTCH_MODE,1
-INS_HNTCH_REF,0.42
+# D-296 (T-375, 2026-12-24): 0.42 -> 0.343 = Q_M_THST_HOVER. The notch centre is FREQ x sqrt(throttle / REF), never under FREQ (AP_Vehicle::update_throttle_notch): with 0.42 and a hover throttle of 0.343 it stayed at 115 Hz while the motors went faster.
+#   Margins with REF 0.34 and 0.42 at 0.30 to 0.75 throttle: pitch 3.01 or more, roll 2.37, yaw 2.16 (mechanism/out/T347_sims/gm_t375.txt). First hover flight: REF = the learned hover throttle, FREQ = the 1P line of the FFT.
+INS_HNTCH_REF,0.343
 # AM-071 (m-7): hover 1P at 1.881 kg is 7,050 rpm = 117.5 Hz (prop_a.py, derate 0.93); base 115 Hz (was 105 Hz at the 1.50 kg gate); the throttle reference tracks it
 INS_HNTCH_FREQ,115
 # T-135 (N-M4, 2026-12-05): BW 40 -> 30. With the throttle-tracking law modelled (AP_Vehicle::update_throttle_notch, HarmonicNotchFilter, read 2026-12-05; sitl/fu_cage.py hntch_bank)
@@ -275,7 +339,7 @@ BATT_CAPACITY,2800
 # T-083: Q_M_BAT_CURR_MAX 72 A = XT90 90 A / 1.25 (A-P16); four X2216 V3 on the APC 9x4.5MR draw 73 A at full duty on a fresh pack (prop_a.py EST); with the spin cap they stay below 72 A (see the pack limit note in section 2).
 # T-083: BATT_CAPACITY 2800 (O4b RDQ 2800 pack; was 2300 stale). BATT_LOW_MAH 790 = 2800 - 0.72 x 2800 (784, rounded up); BATT_CRT_MAH 420 = 345 x 2800 / 2300.
 # remaining-capacity triggers (was, 2300 pack): usable = 0.90 worn-pack floor x 0.80 (20 % reserve) = 72 % of 2300 = 1656 mAh, so BATT_LOW fires at 2300 - 1656 = 644, set 650 mAh left (28 %).
-#   Critical at 15 % = 345 mAh (2300 pack). Current hover budget: 141.7 s (D-288).
+#   Critical at 15 % = 345 mAh (2300 pack). Current hover budget: 136.7 s (D-300).
 BATT_LOW_MAH,790
 BATT_CRT_MAH,420
 BATT_LOW_VOLT,14.4
@@ -302,10 +366,13 @@ Q_RTL_MODE,2
 RTL_ALTITUDE,50
 Q_RTL_ALT,50
 Q_FW_LND_APR_RAD,60
-RTL_RADIUS,60
-# QP-3 follow-up 4: the cruise BATT_LOW action (BATT_FS_LOW_ACT 6, loiter to Q_RTL_ALT then QLAND) circles at this radius about the trigger point; 40 m (bank 36 deg at 17 m/s, stall 13.6 m/s) cut the
-#   outward excursion from 70 to 49 m (SITL, 1.50 kg); the racetrack keeps R 51 m (flight card). QP-4 / BOARD s3: leg <= 150 m (any-direction bound L/2 + 51 + 94 = 220 m vs 240 m, MISSION.md s2), not 200 m
-WP_LOITER_RAD,40
+# D-300: 60 -> 75, the turn radius at 18.5 m/s and 25 deg (74.9 m = V^2 / (g tan 25))
+RTL_RADIUS,75
+# Low battery in cruise (BATT_FS_LOW_ACT 6): the aircraft circles down to Q_RTL_ALT at this radius, then QLAND. D-290 (T-342): 40 -> 60. At 40 m the bank is 44 deg; QLAND then hands over to the hover
+#   controller while the aircraft is still rolling level, and it rolled over and hit the ground (run T336_n_batt50). At 60 m the bank is 30 deg. With Q_TAILSIT_ANG_VT 32 it loses 3 m (T342_r60a32, T342_battL_high32).
+#   Distance from the trigger point: 97.8 m at 60 m against 101.1 m at 40 m, no wind (same runs). Any-direction bound: CL-A-FENCE.
+# D-300: 60 -> 75, as RTL_RADIUS
+WP_LOITER_RAD,75
 Q_TRANS_DECEL,2.0
 FS_EKF_THRESH,0.8
 
@@ -313,8 +380,10 @@ FS_EKF_THRESH,0.8
 # K09-L R9 slot order on CH6: QSTABILIZE, FBWA, CRUISE, QHOVER, RTL, QLOITER
 FLTMODE_CH,6
 FLTMODE1,17
-FLTMODE2,5
-FLTMODE3,7
+# D-307 (T-422 E3, 2026-12-25): 5 (FBWA) -> 19 (QLOITER), like position 3. D-312 (T-435): sitl/lua/entry.lua makes it QLAND, the landing, after 1 s in a hover, and FBWA while disarmed (tilt test) and in the stall test (SCR_USER2 1); in forward flight it is QLOITER. A script that was never loaded or stopped by itself: this position starts no transition. After any script error: QLOITER only.
+FLTMODE2,19
+# D-307 (T-421, 2026-12-25): 7 (CRUISE) -> 19 (QLOITER). sitl/lua/entry.lua flies the forward transition. It makes this position QSTABILIZE when the hover throttle, the pack and the height are good, and CRUISE in forward flight; in RAM only. IF "entry.lua loaded" IS MISSING this position does nothing: hover flight only.
+FLTMODE3,19
 FLTMODE4,18
 FLTMODE5,11
 FLTMODE6,19
@@ -331,10 +400,15 @@ ARMING_RUDDER,0
 # Flight value (see the note at BATT_MONITOR).
 FENCE_ENABLE,1
 FENCE_TYPE,3
+# D-301 (T-393, 2026-12-24): stock 1 refuses every mode change while the aircraft returns from a breach, the pilot's and the low battery landing's (system.cpp set_mode). 0: the pilot and the battery landing always win.
+FENCE_OPTIONS,0
 FENCE_ACTION,1
 FENCE_ALT_MAX,110
 # QP-4 7.2 #2: radius 240 m (BOARD s1 item 7; was 250). SITL as-drawn: far point 126 m + the cruise-failsafe run-out, see review/QP-4/ASDRAWN.md
-FENCE_RADIUS,240
+# D-300 (T-393, 2026-12-24): 240 -> 200 m. The aircraft goes on past the line before it comes back; downwind with battery and radio gone it reached 317 m at 200, 338 m at 220 (hand wind 3 m/s, 25 deg bank), circle kept clear 350 m.
+#   180 is too tight: a normal lap crossed it (T393_br_f180_b25_up20).
+# D-300 (T-401, 2026-12-24): 200 -> 215, with the start of the transition 50 m downwind of home. Normal flights reach 201 m, a breach with battery and radio lost overshoots by up to 113 m: more than 5 % of room on both sides of a 350 m clear circle.
+FENCE_RADIUS,215
 FENCE_MARGIN,10
 # 6 = yaw 270: board arrow toward the left wing tip. The two props-off tilt tests in build step E3h decide the value.
 #   Other mounting angles: 0 arrow to the leading edge, 2 right tip, 4 trailing edge, 6 left tip (audit E4-1).
@@ -342,7 +416,7 @@ AHRS_ORIENTATION,6
 # IMU offset (T-092, D-239): FC (on its silicone pads, D-274) 75 mm off the wing centre, left side. Board centre taken as the IMU position; scaled from the Holybro drawing the chip is 2.7 mm further left (y -77.7 mm, EST): use it when INS_POS is reset.
 # Body frame x forward (= -x CAD, LE side), y right (= +y CAD, servo R), z down (= -z CAD), relative to the CAD CG (sitl/cad_mass.json, 2026-11-23: x 22.05 mm aft of the LE, y -3.32 mm, z 6.56 mm; board centre x 47.0, y -75.0, z 17.68 mm, redesign/qp/A/cad/amodel/electrical.py FC_*).
 # ArduPilot reference point of INS_POS: assumed relative to the CG (ArduPilot parameter text not re-read this session: verify against the firmware version before flight). Re-measure with the as-built CG (T-A-CG-BREADBOARD).
-# The values below were set for CG x 22.05 mm; the flying CG is 27.51 mm. Reset them from the measured CG and IMU position (TEST-PLAN-O4B.md TP-2, before the first powered test).
+# The values below were set for CG x 22.05 mm; the flying CG is 27.06 mm (D-292). Reset them from the measured CG and IMU position (TEST-PLAN-O4B.md TP-2, before the first powered test).
 INS_POS1_X,-0.0250
 INS_POS1_Y,-0.0717
 INS_POS1_Z,-0.0111

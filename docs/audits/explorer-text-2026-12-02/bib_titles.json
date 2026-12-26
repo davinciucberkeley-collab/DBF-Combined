@@ -423,6 +423,25 @@
   "read": "2026-12-02",
   "evidence": "opened https://ndbc.noaa.gov/station_page.php?station=aamc1"
  },
+ "https://harborfreight.com/02-oz-removable-threadlock-96059.html": {
+  "title": "Harbor Freight, 0.2 oz removable threadlocker (item 96059), product page",
+  "status": "ok",
+  "subsystems": [
+   "build and tools"
+  ],
+  "read": "2026-12-22",
+  "evidence": "repo: docs/audits/2026-12-22-seller-pages-3.md:27 and :135 (page read, price 3.99); 403 on 2026-12-24 (docs/audits/2026-12-24-bom-prices-a.md:40)"
+ },
+ "14 CFR 23.1505": {
+  "title": "US FAA, 14 CFR 23.1505 Airspeed limitations (2015 annual edition, Amdt. 23-62)",
+  "status": "ok",
+  "subsystems": [
+   "flight control",
+   "mission and site"
+  ],
+  "read": "2026-12-25",
+  "evidence": "opened https://anthonygarvan.github.io/allregs/html/sections/14CFR23.1505.html (section heading; a mirror of the 2015 edition, not the FAA site)"
+ },
  "14 CFR 25.341": {
   "title": "US FAA, 14 CFR 25.341 Gust and turbulence loads (eCFR)",
   "status": "ok",

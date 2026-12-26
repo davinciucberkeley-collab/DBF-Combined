@@ -1,0 +1,10 @@
+new (D-289) | F1 | roll 2.726 N m | tau 8.19 MPa | x 1.725 = 14.13 vs 30
+new (D-289) | F2 | roll 2.937 N m | tau 8.82 MPa | x 1.725 = 15.22 vs 30
+new (D-289) | S1 | roll 2.423 N m | tau 7.28 MPa | x 1.000 = 7.28 vs 30
+new (D-289) | S2 | roll 7.926 N m | tau 23.81 MPa | x 1.000 = 23.81 vs 30
+new (D-289) | S3 | roll 2.295 N m | tau 6.90 MPa | x 1.000 = 6.90 vs 30
+old (all +) | F1 | roll 4.795 N m | tau 14.41 MPa | x 1.725 = 24.86 vs 30
+old (all +) | F2 | roll 5.156 N m | tau 15.49 MPa | x 1.725 = 26.72 vs 30
+old (all +) | S1 | roll 2.423 N m | tau 7.28 MPa | x 1.000 = 7.28 vs 30
+old (all +) | S2 | roll 7.926 N m | tau 23.81 MPa | x 1.000 = 23.81 vs 30
+old (all +) | S3 | roll 2.295 N m | tau 6.90 MPa | x 1.000 = 6.90 vs 30

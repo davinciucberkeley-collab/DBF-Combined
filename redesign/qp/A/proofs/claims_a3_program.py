@@ -29,7 +29,7 @@ def bom_cost(rows, tax, faa, ship, bump, tubes, rship, budget):
     def total(b):
         goods = sum(q * u * (1 + (b if unv else 0)) for _, _, _, q, u, unv in rows)
         f = 1 + b
-        air = line("R01") * f + sum(r[3] * r[4] for r in rows if r[0] in tubes) + 0.5 * line("R03") * f
+        air = line("R01") * f + sum(n * line(i) for i, n in tubes) + 0.5 * line("R03") * f
         reserve = (line("W01") + line("P01") + line("M01") + air) * (1 + tax) + sum(rship)
         return goods * (1 + tax) + shipping + faa + reserve, reserve
     t0, r0 = total(0.0)
@@ -46,15 +46,16 @@ kit.claim("CL-A-COST-BUDGET", "BOM total with the unverified lines +30 % (inform
 
 
 # ================================================================ schedule
-def _run(gates, start, repair, redo, recess, booked, p, crash):
+def _run(gates, start, repair, redo, recess, booked, p, crash, closed=()):
+    shut = [(date.fromisoformat(a), date.fromisoformat(b)) for a, b in closed]           # closed days do not count in the repair when it waits for the shop
     r0, r1 = (date.fromisoformat(x) for x in recess)
 
-    def rate(d):
-        return (booked + (1 if r0 <= d <= r1 else 0)) * p
+    def rate(d, q):
+        return (booked + (1 if r0 <= d <= r1 else 0)) * q
 
-    def advance(d, need):
+    def advance(d, need, q):
         while need > 0:
-            r = rate(d)
+            r = rate(d, q)
             if need <= r:
                 return d + td(days=round(7 * need / r))
             need -= r
@@ -62,19 +63,23 @@ def _run(gates, start, repair, redo, recess, booked, p, crash):
         return d
     d, end = start, start
     for i, n in enumerate(gates):
-        d = advance(d, n)
+        q = p[i] if isinstance(p, (list, tuple)) else p         # share of flyable mornings, per gate (D-300)
+        d = advance(d, n, q)
         end = d
         if crash and i == 3:                                   # after F04: repair loop, then F04 repeated
-            d += td(days=repair)
-            d = advance(d, redo)
+            n = repair
+            while n > 0:
+                n -= 0 if any(a <= d <= b for a, b in shut) else 1
+                d += td(days=1)
+            d = advance(d, redo, q)
             end = d
     return end
 
 
-@kit.calc("CALC-A-SCHED", equation="schedule_a.py: gates F01-F06 at booked x p mornings a week, one crash loop after F04; slack = deadline - end of F06; latest-safe F01 start by search",
+@kit.calc("CALC-A-SCHED", equation="schedule_a.py: gates F01-F06 at booked x p mornings a week, p per gate from the wind limit of the flight card, one crash loop after F04; slack = deadline - end of F06; latest-safe F01 start by search",
           inputs={"gates": "P:sched.gates", "start": "P:sched.start", "deadline": "P:sched.deadline", "repair": "P:sched.repair_days", "redo": "P:sched.redo",
-                  "recess": "P:sched.recess", "booked": "P:sched.booked", "p": "P:sched.p_fly", "p_sens": "P:sched.p_fly_sens", "req_f01": "P:sched.latest_safe_f01"})
-def schedule(gates, start, deadline, repair, redo, recess, booked, p, p_sens, req_f01):
+                  "recess": "P:sched.recess", "booked": "P:sched.booked", "p": "P:sched.p_fly", "p_sens": "P:sched.p_fly_sens", "req_f01": "P:sched.latest_safe_f01", "closed": "P:sched.closed"})
+def schedule(gates, start, deadline, repair, redo, recess, booked, p, p_sens, req_f01, closed):
     s, dl = date.fromisoformat(start), date.fromisoformat(deadline)
     end = _run(gates, s, repair, redo, recess, booked, p, True)
     late = s
@@ -84,17 +89,20 @@ def schedule(gates, start, deadline, repair, redo, recess, booked, p, p_sens, re
         late += td(days=1)
     end_sens = _run(gates, s, repair, redo, recess, booked, p_sens, True)
     return {"slack_days": (dl - end).days, "f01_slack_days": (late - s).days, "f01_to_req_days": (date.fromisoformat(req_f01) - s).days,
-            "slack_sens_days": (dl - end_sens).days}
+            "slack_sens_days": (dl - end_sens).days, "slack_wait_days": (dl - _run(gates, s, repair, redo, recess, booked, p, True, closed)).days}
 
 
 kit.claim("CL-A-SCHED-SLACK", "Slack between the end of F06 and 2027-04-30 (baseline)", calc="CALC-A-SCHED", output="slack_days", unit="d", limit=(">=", 0),
-          verifies=["A-U2"], how="Input is the plan WITHOUT the coupon tests. With 48 h EST of coupon tests (schedule_a.py, T-304) F01 moves to 2 Mar 2027 and the slack is -11 d. Decision open (audit E4-6). Basis: F01 starts Tue 16 Feb 2027, 4 booked mornings a week, p 0.72 EST, one crash loop, F06 ends 28 Apr; Jacobs reopening 19 Jan is ASSUMED.")
-kit.claim("CL-A-SCHED-F01", "Latest-safe F01 start minus the planned start (16 Feb, AM-037)", calc="CALC-A-SCHED", output="f01_slack_days", unit="d", limit=(">=", 0),
-          verifies=["A-D8"], how="Input is the plan WITHOUT the coupon tests. With 48 h EST of coupon tests (schedule_a.py, T-304) F01 moves to 2 Mar 2027 and the slack is -11 d. Decision open (audit E4-6). Latest safe start 18 Feb against the planned 16 Feb.")
-kit.claim("CL-A-SCHED-F01-DATE", "Days from the planned F01 start (16 Feb) to the 2027-02-18 trigger", calc="CALC-A-SCHED", output="f01_to_req_days", unit="d", limit=(">=", 0),
-          verifies=["A-D8"], how="Input is the plan WITHOUT the coupon tests. With 48 h EST of coupon tests (schedule_a.py, T-304) F01 moves to 2 Mar 2027 and the slack is -11 d. Decision open (audit E4-6). First tethered hover 16-21 Feb against the 2027-02-18 trigger (BOARD QP-3 R4).")
-kit.claim("CL-A-SCHED-SENS", "Slack at p 0.60 (sensitivity, not the baseline)", calc="CALC-A-SCHED", output="slack_sens_days", unit="d",
-          how="Input is the plan WITHOUT the coupon tests. With 48 h EST of coupon tests (schedule_a.py, T-304) F01 moves to 2 Mar 2027 and the slack is -11 d. Decision open (audit E4-6).", note="Sensitivity, no limit stated: at p 0.60 the plan ends 13 days after the deadline from the 16 Feb start, with 4 booked mornings and one crash loop.")
+          verifies=["A-U2"], how="Plan: 40 team hours a week (AM-458 D16), 48 h EST of coupon tests included, main order after TP-1 on 22 Jan, one repair set made before Jacobs closes on 20 Mar. If the main order waits for 29 Jan the plan ends 4 days late; everything ordered at once gives +11 d (schedule_a.py). Basis: F01 starts Wed 17 Feb 2027, 5 booked mornings a week, 66 % of them under the hover wind limit of 2.5 m/s (F01, F02) and 58 % under the limit for flights with a transition (F03 to F06), EST, one crash loop, F06 ends 27 Apr. With 4 mornings a week it ends 11 May, 11 days late. Five mornings take 51 to 55 team hours a week in the flight weeks, more than the 40 of AM-458 D16 (T-411, docs: SCHEDULE-A.md). Jacobs reopening 19 Jan is ASSUMED.")
+kit.claim("CL-A-SCHED-F01", "Latest-safe F01 start minus the planned start (17 Feb, AM-037)", calc="CALC-A-SCHED", output="f01_slack_days", unit="d", limit=(">=", 0),
+          verifies=["A-D8"], how="Plan: 40 team hours a week (AM-458 D16), 48 h EST of coupon tests included, main order after TP-1 on 22 Jan, one repair set made before Jacobs closes on 20 Mar. If the main order waits for 29 Jan the plan ends 4 days late; everything ordered at once gives +11 d (schedule_a.py). Latest safe start 20 Feb against the planned 17 Feb.")
+kit.claim("CL-A-SCHED-F01-DATE", "Days from the planned F01 start (17 Feb) to the 2027-02-18 trigger", calc="CALC-A-SCHED", output="f01_to_req_days", unit="d", limit=(">=", 0),
+          verifies=["A-D8"], how="Plan: 40 team hours a week (AM-458 D16), 48 h EST of coupon tests included, main order after TP-1 on 22 Jan, one repair set made before Jacobs closes on 20 Mar. If the main order waits for 29 Jan the plan ends 4 days late; everything ordered at once gives +11 d (schedule_a.py). First tethered hover 17-22 Feb against the 2027-02-18 trigger (BOARD QP-3 R4).")
+kit.claim("CL-A-SCHED-SENS", "Slack if only 45 % of the mornings are calm enough for a transition (sensitivity, not the baseline)", calc="CALC-A-SCHED", output="slack_sens_days", unit="d",
+          how="Plan: 40 team hours a week (AM-458 D16), 48 h EST of coupon tests included, main order after TP-1 on 22 Jan, one repair set made before Jacobs closes on 20 Mar. If the main order waits for 29 Jan the plan ends 4 days late; everything ordered at once gives +11 d (schedule_a.py).", note="Sensitivity, no limit stated: 45 % is the share of Oakland mornings at 1.5 m/s or less. The plan then ends 9 days after the deadline; a sixth booked morning a week brings it back to 1 day before.")
+
+kit.claim("CL-A-SCHED-REPAIR-WAITS", "Slack if the crash repair waits for Jacobs to open again on 29 March (information)", calc="CALC-A-SCHED", output="slack_wait_days", unit="d",
+          how="Cut and print one repair set (arms, cups, ribs, feet) before Sat 20 Mar and agree on a room for gluing. Without that the plan ends 5 days late; 6 booked mornings a week or ordering everything at once bring it back in (schedule_a.py).", note="Information, no limit: it shows what the plan depends on. Review T-342 B3.")
 
 
 # ================================================================ transport
@@ -104,6 +112,18 @@ def box_fit(box, lim):
     return max(a / b for a, b in zip(sorted(box, reverse=True), sorted(lim, reverse=True)))
 
 
+@kit.calc("CALC-A-SEDAN", equation="per sedan: max(span / inside width, span / (0.95 x lid opening width), length / floor length, height / inside height, height / (0.95 x lid opening height)), aircraft flat with the span across the car; worst of the three mid-size cars, and how many of all seven fit",
+          inputs={"box": "P:box.packed_m", "cars": "P:box.sedan", "cut": "P:box.sedan_opening_factor", "n_mid": "P:box.sedan_mid"})
+def sedan_fit(box, cars, cut, n_mid):
+    span, length, height = (v / 0.0254 for v in sorted(box, reverse=True))
+    q = [max(span / w, span / (cut * ow), length / fl, height / h, height / (cut * oh)) for _, w, fl, h, ow, oh in cars]
+    return {"ratio": max(q[:n_mid]), "worst_all": max(q), "n_fit": sum(x <= 1.0 for x in q)}
+
+
+kit.claim("CL-A-SEDAN-FIT", "Packed aircraft against the trunks of three mid-size sedans (Camry, Accord, Altima), worst dimension (1.0 = just fits)", calc="CALC-A-SEDAN", output="ratio", unit="-", limit=("<=", 1.0),
+          verifies=["A-U3"], how="Try a 0.95 x 0.50 x 0.39 m cardboard box in the car that will be used.", note="Trunk sizes come from a secondary site and are mostly estimates; its own 5 % allowance is taken off the lid openings. Of the compact cars only the Civic fits; Sentra, Elantra and Corolla do not (CL-A-SEDAN-COUNT).")
+kit.claim("CL-A-SEDAN-COUNT", "How many of seven common sedans take the packed aircraft, with the 5 % allowance (information)", calc="CALC-A-SEDAN", output="n_fit", unit="-",
+          how="Try the cardboard box in the car that will be used.", note="Information, no limit: Camry, Accord, Altima and Civic fit. The Sentra is 0.9 % and the Elantra 2.1 % over at the lid opening with the allowance; the Corolla is 0.4 in too narrow inside.")
 kit.claim("CL-A-BOX-FIT", "Packed box against the 1.2 x 0.5 x 0.4 m car-trunk box", calc="CALC-A-BOX", output="ratio", unit="-", limit=("<=", 1.0),
           verifies=["A-U3"], assumes=["ASM-A-TRUNK"], how="Measure the team's car trunk opening and floor (subsystems/transport/CAR-FIT.md procedure) and the packed aircraft with props on.",
           note="limit 1.0 = the C3(a) box limit; the width 0.50 m sits exactly on the 0.50 m limit (ratio 1.00).")

@@ -5,7 +5,8 @@ so the hangar serves them itself under its own header and look (AM-329, AM-330).
 
 Writes VIEWER_DIR/xp/: index.html (app.html with every other section emptied, the Explorer's own bars removed and the
 hangar header added), the Explorer's stylesheets and page programs (unchanged but for one line of site.js, see below), and only the data those three sections
-read. Nothing is re-computed: the numbers, tables, plots and recorded runs are the Explorer's files, byte for byte.
+read. Nothing is re-computed: the numbers, tables, plots and recorded runs are the Explorer's files, byte for byte
+(the flight records lose one key, the path of the run folder on the computer that made them).
 Re-run after tools/refresh.py whenever the Explorer changes. Generated: do not edit xp/ by hand (xp.css and xp.js,
 the header's own style and program, are written from this file too).
 """
@@ -138,12 +139,23 @@ def main():
         if not os.path.isfile(src): print('MISSING', f); continue
         os.makedirs(os.path.dirname(os.path.join(OUT, f)), exist_ok=True); shutil.copyfile(src, os.path.join(OUT, f))
     for t in TREES: shutil.copytree(os.path.join(HERE, t), os.path.join(OUT, t))
+    # the recorded flights name the run folder on the computer that made them (meta.setup.cfg.cmd_file): no page reads it, so it is not copied (hangar T215, T219)
+    n_cmd = 0; sims = os.path.join(OUT, 'assets', 'sims3d')
+    for f in sorted(os.listdir(sims)):
+        if not f.endswith('.json'): continue
+        old = io.open(os.path.join(sims, f), encoding='utf-8', newline='').read()
+        new, n = re.subn(r'"cmd_file":\s*"(?:[^"\\]|\\.)*",\s*', '', old); n_cmd += n
+        if n: io.open(os.path.join(sims, f), 'w', encoding='utf-8', newline='').write(new)
     # the one change to a copied program: the aircraft section is emptied, so its 3-D viewer is not started
     js = io.open(os.path.join(OUT, 'site.js'), encoding='utf-8').read(); assert js.count('\nstartViewer();\n') == 1
     w('site.js', js.replace('\nstartViewer();\n', '\n// startViewer();   (not started in the hangar copy: the aircraft section is not copied)\n'))
+    # nothing in the copy may name a personal folder
+    bad = [os.path.relpath(os.path.join(r, f), OUT) for r, _, fs in os.walk(OUT) for f in fs if f.endswith(('.html', '.js', '.json', '.css', '.txt'))
+           and re.search(r'[A-Za-z]:[\\/]+Users[\\/]|/home/\w|/Users/\w', io.open(os.path.join(r, f), encoding='utf-8', errors='replace').read())]
+    if bad: raise SystemExit('personal folder path in the copy: ' + ', '.join(bad))
     size = sum(os.path.getsize(os.path.join(r, f)) for r, _, fs in os.walk(OUT) for f in fs)
-    print('xp/: index.html %d bytes; emptied %s; %d pictures; cross-references: %d to hangar pages, %d to the Explorer; %.1f MB in all'
-          % (len(doc), ', '.join(dropped), len(pics), n_else[0], n_else[1], size / 1e6))
+    print('xp/: index.html %d bytes; emptied %s; %d pictures; cross-references: %d to hangar pages, %d to the Explorer; %d run-folder paths left out; %.1f MB in all'
+          % (len(doc), ', '.join(dropped), len(pics), n_else[0], n_else[1], n_cmd, size / 1e6))
 
 if __name__ == '__main__':
     main()

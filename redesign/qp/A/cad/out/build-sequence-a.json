@@ -9,7 +9,7 @@
    "redesign/qp/A/cad/out/assembly_bench.json",
    "redesign/qp/A/cad/out/assembly_spar.json"
   ],
-  "inputs_sha256_16": "3bc66c2d3fd1b65c"
+  "inputs_sha256_16": "b78a0f684c526e6b"
  },
  "notes": [
   "kind: marker = no parts; bench = the 16 D-202 cage-frame bench steps; main = the rest (the 4 spar-plug bench steps A2b, A3, A4, A5 are kind main with bench true and run spar-bench).",
@@ -17,14 +17,14 @@
   "direction: unit vector in the CAD frame (z up, mm); null if the step has no rigid insertion path."
  ],
  "counts": {
-  "steps": 77,
-  "main": 48,
+  "steps": 78,
+  "main": 49,
   "bench": 16,
   "marker": 13,
   "spar_bench": 4,
-  "unique_parts": 137,
-  "part_entries": 162,
-  "with_gate_result": 64
+  "unique_parts": 138,
+  "part_entries": 163,
+  "with_gate_result": 65
  },
  "steps": [
   {
@@ -1127,7 +1127,7 @@
    "n": 40,
    "id": "C2",
    "title": "Right elevon with balance strip",
-   "text": "Right elevon with its balance horn on from aft (horn and lead enter the core pocket; tape hinge after)",
+   "text": "Right elevon with its two carbon stop tabs and lead strip on from aft (tabs and lead enter the core pocket; tape hinge after)",
    "kind": "main",
    "bench": false,
    "bench_run": null,
@@ -1155,7 +1155,7 @@
    "n": 41,
    "id": "C2c",
    "title": "Left elevon with balance strip",
-   "text": "Left elevon with its balance horn on from aft (F12 split: one elevon per step)",
+   "text": "Left elevon with its two carbon stop tabs and lead strip on from aft (F12 split: one elevon per step)",
    "kind": "main",
    "bench": false,
    "bench_run": null,
@@ -1939,6 +1939,32 @@
   },
   {
    "n": 70,
+   "id": "E3i",
+   "title": "Pack forward block",
+   "text": "Pack forward block (XPS, T-335) lowered on the tray plate ahead of the pack position, taped, bonded after the weigh-in",
+   "kind": "main",
+   "bench": false,
+   "bench_run": null,
+   "run": "main",
+   "parts": [
+    "PWR-004"
+   ],
+   "component_ids": [
+    "pwr-004"
+   ],
+   "direction": [
+    0,
+    0,
+    -1
+   ],
+   "travel_mm": 30,
+   "electrical_edges": null,
+   "thread_before": null,
+   "worst_mm": 0.0,
+   "path_clear": true
+  },
+  {
+   "n": 71,
    "id": "E4p",
    "title": "Re-terminate the packs to XT90",
    "text": "Bench (AM-071): re-terminate both RDQ packs from XT60 to XT90 sockets (female) (W10 pigtail lap-spliced), one lead at a time, polarity checked",
@@ -1956,10 +1982,10 @@
    "path_clear": null
   },
   {
-   "n": 71,
+   "n": 72,
    "id": "E4",
    "title": "Flight pack in the tray",
-   "text": "Pack into the tray",
+   "text": "Pack into the tray, front face against the block (35 mm aft of the forward stop, nominal flying position)",
    "kind": "main",
    "bench": false,
    "bench_run": null,
@@ -1982,7 +2008,7 @@
    "path_clear": true
   },
   {
-   "n": 72,
+   "n": 73,
    "id": "E4a",
    "title": "XT90 pins on the aircraft tail",
    "text": "XT90 pins (male) with their 12 AWG tail dry-fitted to the pack lead XT90 sockets, then unplugged until the first power-up in E7 with the props off (AM-078 C-2; the CAD draws the mated flight position) (AM-071; plugs on from aft, taped on the skin; tail soldered to the FC BAT-IN / GND pads after)",
@@ -2008,7 +2034,7 @@
    "path_clear": true
   },
   {
-   "n": 73,
+   "n": 74,
    "id": "E4b",
    "title": "Pack leads and balance lead",
    "text": "LAY: mate the pack XT90 sockets (female, re-terminated in E4p, AM-071) to the aircraft XT90 pins (E4a) (dry-fit in E4a, unplugged again); the vendor pack power leads (E-HRN-13) and balance lead (E-HRN-14) come on the pack and are taped to the skin along their route, the balance plug on the pack top",
@@ -2030,7 +2056,7 @@
    "path_clear": null
   },
   {
-   "n": 74,
+   "n": 75,
    "id": "E5",
    "title": "Pack straps",
    "text": "Two pack straps (y +-35 mm), each passed round the tray plate front edge and aft end and closed over the pack (FLEXIBLE: no rigid insertion path exists, travel 0, so a_assembly runs no sweep and no pair check for this step; the fitted position is covered only by the static collide_a check of the finished model; the threading is by hand; D-224 rung 3a: the bridge tube and the hub collar are not enclosed)",
@@ -2052,7 +2078,7 @@
    "path_clear": true
   },
   {
-   "n": 75,
+   "n": 76,
    "id": "E6a",
    "title": "Solder the battery path",
    "text": "LAY (F23 split): solder the battery tail to the FC BAT-IN / GND pads (E-HRN-12) and the FC BAT-OUT / GND pads to the ESC BAT pads (E-HRN-15, AM-071 C-1)",
@@ -2073,7 +2099,7 @@
    "path_clear": null
   },
   {
-   "n": 76,
+   "n": 77,
    "id": "E6",
    "title": "Solder the phase leads",
    "text": "LAY: solder the 12 phase leads (free ends fed out of the ditch in B2c) to the ESC motor pads; the battery path is soldered in E6a",
@@ -2096,7 +2122,7 @@
    "path_clear": null
   },
   {
-   "n": 77,
+   "n": 78,
    "id": "E7",
    "title": "Bay cover",
    "text": "Bay cover (with the T-092 FC annex over the FC at y -75 mm) lowered over the FC and ESC onto the skin (the GPS lead and the battery tail drop into the bottom-open slots, the two antennas into the slots of the annex aft wall at x 114.5 (D-272: the RX hood is deleted, the RX sits under the aft annex roof); the RX UART and I2C leads and the phase bundles are already inside), foam tape + two ties",

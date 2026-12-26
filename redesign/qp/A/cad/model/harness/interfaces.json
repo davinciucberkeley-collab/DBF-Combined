@@ -7,7 +7,7 @@
    "name": "Phase-lead raceway (D-199, R): closed 0.6 mm PETG channel under the tray plate, hub pad slot to the tray end, two bundles side by side",
    "subsystem": "harness",
    "status": "MODELLED",
-   "mass_g": 1.43,
+   "mass_g": 1.91,
    "material": "PETG (printed)",
    "cg_xyz_m": [
     -0.0204,
@@ -22,7 +22,7 @@
    "name": "Phase-lead raceway (D-199, L): closed 0.6 mm PETG channel under the tray plate, hub pad slot to the tray end, two bundles side by side",
    "subsystem": "harness",
    "status": "MODELLED",
-   "mass_g": 1.43,
+   "mass_g": 1.91,
    "material": "PETG (printed)",
    "cg_xyz_m": [
     -0.0204,
@@ -37,7 +37,7 @@
    "name": "Hub conduit (D-199, D-202, UR): 0.6 mm PETG tunnel over the 4.8 mm tube exit hole, aft run, sideways step, then the drop / rise into the raceway window",
    "subsystem": "harness",
    "status": "MODELLED",
-   "mass_g": 0.98,
+   "mass_g": 1.05,
    "material": "PETG (printed)",
    "cg_xyz_m": [
     -0.0659,
@@ -52,7 +52,7 @@
    "name": "Hub conduit (D-199, D-202, UL): 0.6 mm PETG tunnel over the 4.8 mm tube exit hole, aft run, sideways step, then the drop / rise into the raceway window",
    "subsystem": "harness",
    "status": "MODELLED",
-   "mass_g": 0.72,
+   "mass_g": 0.77,
    "material": "PETG (printed)",
    "cg_xyz_m": [
     -0.0612,
@@ -67,7 +67,7 @@
    "name": "Hub conduit (D-199, D-202, LR): 0.6 mm PETG tunnel over the 4.8 mm tube exit hole, aft run, sideways step, then the drop / rise into the raceway window",
    "subsystem": "harness",
    "status": "MODELLED",
-   "mass_g": 0.9,
+   "mass_g": 0.99,
    "material": "PETG (printed)",
    "cg_xyz_m": [
     -0.0607,
@@ -117,9 +117,9 @@
    "mass_g": 87.0,
    "material": "copper / silicone",
    "cg_xyz_m": [
-    0.03,
-    0.0,
-    0.02
+    0.0068,
+    -0.0124,
+    0.0124
    ],
    "make_or_buy": "make",
    "mass_proxy": true,
@@ -340,9 +340,11 @@
   {
    "id": "E-HRN-14",
    "part_a": "PWR-001",
-   "part_b": "HRN-002",
+   "part_b": "PWR-001",
    "via": "CT-SOLDER-DC",
    "owner": "harness",
+   "term_a": "pack cells",
+   "term_b": "JST-XH 5-pin plug",
    "notes": "D-199: pack balance lead (5 conductors, EST 1.2 mm bundle) from the end face over the top edge to the JST-XH plug on the pack top",
    "wire": {
     "gauge_awg": 26,

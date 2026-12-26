@@ -11,6 +11,8 @@ Stored claims (value read from a parameter that holds a sim / FE / report result
 their baseline value; they are listed with their margin so a re-run can be planned.
 """
 import importlib.util
+import os
+from concurrent.futures import ProcessPoolExecutor
 import json
 import math
 import sys
@@ -109,6 +111,9 @@ def is_stored(c):
     return calc is None or calc["function"] == "read_value"
 
 
+MEMO = {}
+
+
 class Ev:
     def __init__(self, over=None):
         self.over, self.cache, self.errors = over or {}, {}, 0
@@ -128,7 +133,10 @@ class Ev:
             return self.cache[cid]
         c = N[cid]
         used = {a: self.val(r) for a, r in c["inputs"].items()}
-        res = load_fn(c["script"], c["function"])(**used)
+        key = (cid, tuple((a, v if isnum(v) else id(v)) for a, v in used.items()))      # the calculations are pure: same inputs, same result
+        if key not in MEMO:
+            MEMO[key] = load_fn(c["script"], c["function"])(**used)
+        res = MEMO[key]
         if not isinstance(res, dict):
             res = {next(iter(c["outputs"]) if c.get("outputs") else "value"): res}
         self.cache[cid] = res
@@ -309,6 +317,18 @@ def solve_margin(fam, c, target):
     return out
 
 
+def _be_job(pid):
+    """break-even of one estimated input over its passing claims (runs in a worker process)"""
+    return break_even(fam_scale(pid), [c for c in CALCULATED if pid in DEPS[c["id"]] and BASE_M[c["id"]][2] is not None and BASE_M[c["id"]][2] >= 0])
+
+
+def _ne_job(a):
+    """break-even of one non-estimated input for one claim (runs in a worker process)"""
+    pid, cid = a
+    v0 = N[pid]["value"]
+    return break_even({"name": pid, "inputs": {pid}, "apply": lambda d: {pid: v0 * (1 + d)}}, [N[cid]]).get(cid)
+
+
 # ------------------------------------------------------------------ run
 def main():
     # 0. reproduction
@@ -372,9 +392,8 @@ def main():
     # break-even
     be = {}      # claim -> list of (family, d)
     be_by_input = {}
-    for pid, fam in fams.items():
-        dep_claims = [c for c in CALCULATED if pid in DEPS[c["id"]] and BASE_M[c["id"]][2] is not None and BASE_M[c["id"]][2] >= 0]
-        r = break_even(fam, dep_claims)
+    pool = ProcessPoolExecutor(max_workers=min(8, max(1, (os.cpu_count() or 2) - 6)))      # leaves cores for the simulator
+    for pid, r in zip(fams, pool.map(_be_job, list(fams))):
         be_by_input[pid] = r
         for cid, d in r.items():
             be.setdefault(cid, []).append((pid, d))
@@ -428,16 +447,11 @@ def main():
     for c in CALCULATED:
         if BASE_M[c["id"]][2] is None or BASE_M[c["id"]][2] < 0 or be.get(c["id"]) or BASE_M[c["id"]][2] > 0.06:
             continue
-        lst = []
-        for pid in sorted(DEPS[c["id"]]):
-            v0 = N[pid].get("value")
-            if pid in EST or not isnum(v0) or v0 == 0:
-                continue
-            fam = {"name": pid, "inputs": {pid}, "apply": (lambda p, v: (lambda d: {p: v * (1 + d)}))(pid, v0)}
-            r = break_even(fam, [c])
-            if c["id"] in r:
-                lst.append((pid, r[c["id"]]))
+        pids = [pid for pid in sorted(DEPS[c["id"]]) if pid not in EST and isnum(N[pid].get("value")) and N[pid]["value"] != 0]
+        lst = [(pid, d) for pid, d in zip(pids, pool.map(_ne_job, [(pid, c["id"]) for pid in pids])) if d is not None]
         noest[c["id"]] = sorted(lst, key=lambda x: abs(x[1]))
+
+    pool.shutdown()
 
     # 3. thin claims
     drivers = {}
@@ -513,9 +527,11 @@ MANUAL = {
     "P:servo.stall_72_nm": "partly datasheet (vendor torque at 6.0 and 8.4 V; 8.0 V is interpolated), final value bench stall test at 8 V",
     "P:prop.esc_eff": "datasheet / vendor efficiency curve if published; otherwise bench",
     "P:prop.ctrl_margin": "design choice (control headroom), not measurable; set by the team",
-    "P:mission.hover_s": "plan and sim result (A.param timings), settled by the flight-test card, not a part",
+    "P:mission.hold_s": "flight-procedure limit, settled by the flight-test card, not a part",
+    "P:mission.goaround_s": "flight-test log only",
+    "P:mission.climb_ms": "flight-test log only",
+    "P:mission.back_gain_m": "simulation result, then the flight log",
     "P:yaw.cant_term_ref_nm": "bench only (TP yaw-authority test); hand estimate now",
-    "P:mission.cruise_w_ref": "flight test only (cruise power at 1.37 kg, 18 m/s); eta_p is EST",
     "P:servo.horn_mm": "drawing value (CAD): checkable on the printed part, no vendor sheet needed",
     "P:servo.arm_mm": "vendor drawing for the servo arm hole row not published; measure the arm on arrival",
     "P:servo.hinge_vd_nm": "calculation from aero hinge moment; settled by a hinge-moment bench or flight test",

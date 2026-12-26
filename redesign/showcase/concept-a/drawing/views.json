@@ -47,7 +47,7 @@
       505.1
      ],
      "subsystem": "wing",
-     "name": "Wing core, XPS 25 kg/m3 + tape skin + glue + hinge tape (lumped)"
+     "name": "Wing core, XPS 25 kg/m3, bare foam under the glass skin (|y| <= 400 mm) + tape skin on the two tips only (|y| > 400 mm, 4.0 g, put on after the glass has cured) + hinge tape; glue has no mass of its own: weigh it on the first core (T-335, E3-8)"
     },
     "WNG-015-R": {
      "bbox_px": [
@@ -164,20 +164,20 @@
       1024.8,
       472.2,
       1173.2,
-      504.5
+      526.1
      ],
      "subsystem": "wing",
-     "name": "Elevon balance (D-187 v2, D-205, T-077 p8 R): 10.0 g lead strip 20 mm ahead of the hinge (7.0 x 1.19 mm x 106 mm, three layers of 1/64 in lead sheet; T-077 p8 flutter re-run) + 2 PETG/CF tabs 0.5 g (caps are separate parts WNG-008)"
+     "name": "Elevon balance and stop tabs (D-187 v2, D-205, T-077 p8, T-335 R): 9.9 g lead strip 20 mm ahead of the hinge (7.0 x 1.19 mm x 106 mm, three layers of 1/64 in lead sheet, two slots 1.2 x 3.5 mm for the tabs) + 2 carbon stop tabs on edge (1.0 mm in y = two layers of BOM T2 0.5 mm sheet, 4.0 mm deep, 15 mm into the elevon) 0.44 g + 2 epoxy-flock ties 3 mm wide between the glass skins 0.58 g (caps are separate parts WNG-008)"
     },
     "WNG-007-L": {
      "bbox_px": [
       226.8,
       472.2,
       375.2,
-      504.5
+      526.1
      ],
      "subsystem": "wing",
-     "name": "Elevon balance (D-187 v2, D-205, T-077 p8 L): 10.0 g lead strip 20 mm ahead of the hinge (7.0 x 1.19 mm x 106 mm, three layers of 1/64 in lead sheet; T-077 p8 flutter re-run) + 2 PETG/CF tabs 0.5 g (caps are separate parts WNG-008)"
+     "name": "Elevon balance and stop tabs (D-187 v2, D-205, T-077 p8, T-335 L): 9.9 g lead strip 20 mm ahead of the hinge (7.0 x 1.19 mm x 106 mm, three layers of 1/64 in lead sheet, two slots 1.2 x 3.5 mm for the tabs) + 2 carbon stop tabs on edge (1.0 mm in y = two layers of BOM T2 0.5 mm sheet, 4.0 mm deep, 15 mm into the elevon) 0.44 g + 2 epoxy-flock ties 3 mm wide between the glass skins 0.58 g (caps are separate parts WNG-008)"
     },
     "WNG-008-RU": {
      "bbox_px": [
@@ -187,7 +187,7 @@
       499.5
      ],
      "subsystem": "wing",
-     "name": "Lens cap + stop bosses (R, upper skin): wall 0.6 mm, >= 0.5 mm clearance to the lead at the +-21 deg stop"
+     "name": "Lens cap + stop bosses (R, upper skin): wall 0.6 mm, 2.2 mm over a 24 mm wide band at each boss (T-335), >= 0.5 mm clearance to the lead and tabs at the +-21 deg stop"
     },
     "WNG-008-LU": {
      "bbox_px": [
@@ -197,7 +197,7 @@
       499.5
      ],
      "subsystem": "wing",
-     "name": "Lens cap + stop bosses (L, upper skin): wall 0.6 mm, >= 0.5 mm clearance to the lead at the +-21 deg stop"
+     "name": "Lens cap + stop bosses (L, upper skin): wall 0.6 mm, 2.2 mm over a 24 mm wide band at each boss (T-335), >= 0.5 mm clearance to the lead and tabs at the +-21 deg stop"
     },
     "WNG-008-RL": {
      "bbox_px": [
@@ -207,7 +207,7 @@
       499.5
      ],
      "subsystem": "wing",
-     "name": "Lens cap + stop bosses (R, lower skin): wall 0.6 mm, >= 0.5 mm clearance to the lead at the +-21 deg stop"
+     "name": "Lens cap + stop bosses (R, lower skin): wall 0.6 mm, 2.2 mm over a 24 mm wide band at each boss (T-335), >= 0.5 mm clearance to the lead and tabs at the +-21 deg stop"
     },
     "WNG-008-LL": {
      "bbox_px": [
@@ -217,7 +217,7 @@
       499.5
      ],
      "subsystem": "wing",
-     "name": "Lens cap + stop bosses (L, lower skin): wall 0.6 mm, >= 0.5 mm clearance to the lead at the +-21 deg stop"
+     "name": "Lens cap + stop bosses (L, lower skin): wall 0.6 mm, 2.2 mm over a 24 mm wide band at each boss (T-335), >= 0.5 mm clearance to the lead and tabs at the +-21 deg stop"
     },
     "WNG-010-R": {
      "bbox_px": [
@@ -347,7 +347,7 @@
       648.2
      ],
      "subsystem": "fins",
-     "name": "Fin rib tube 25x23 (R)"
+     "name": "Fin rib tube 25x23 (R; blue as the BOM R15 listing says, shade EST)"
     },
     "FIN-002-L": {
      "bbox_px": [
@@ -357,7 +357,7 @@
       648.2
      ],
      "subsystem": "fins",
-     "name": "Fin rib tube 25x23 (L)"
+     "name": "Fin rib tube 25x23 (L; blue as the BOM R15 listing says, shade EST)"
     },
     "FIN-003-R": {
      "bbox_px": [
@@ -704,7 +704,7 @@
       621.6,
       172.2,
       778.4,
-      263.5
+      274.7
      ],
      "subsystem": "cage",
      "name": "Pack tray R1 (T-077: 1.2 mm windowed plate on a 2.0 mm root pad + ribs, 2.0 mm end walls with windows, two 40 x 2.0 mm tabs per lip; mass = drawn solid volume x 1.27, T-067 basis M applied by printed_mass.json when present)"
@@ -922,7 +922,7 @@
     "PWR-001": {
      "bbox_px": [
       625.1,
-      172.9,
+      221.9,
       803.5,
       358.4
      ],
@@ -932,22 +932,32 @@
     "PWR-003": {
      "bbox_px": [
       630.0,
-      176.4,
+      225.4,
       770.0,
-      218.4
+      267.4
      ],
      "subsystem": "power",
-     "name": "Anti-slip pad 100 x 30 x 1.0 mm silicone rubber sheet on the tray floor (BOM W09; thickness, size and density EST)"
+     "name": "Anti-slip pad 100 x 30 x 1.0 mm on the tray floor (BOM W09, non-slip shelf liner since D-291; thickness EST, mass EST as silicone sheet 1.15 g/cm3: weigh the liner)"
+    },
+    "PWR-004": {
+     "bbox_px": [
+      637.0,
+      172.9,
+      763.0,
+      221.2
+     ],
+     "subsystem": "power",
+     "name": "Pack forward block (T-335, E2-14): XPS 25 kg/m3, offcut of the wing foam (BOM R01, $0), 34.5 x 90 x 20 mm, bonded on the tray plate ahead of the pack at its flying position (35 mm aft of the forward stop); stops the pack sliding forward; mass = drawn volume x 25 kg/m3"
     },
     "PWR-002": {
      "bbox_px": [
       637.0,
       169.6,
       763.0,
-      266.2
+      277.4
      ],
      "subsystem": "power",
-     "name": "Pack straps x2: 20 mm webbing with buckle, each about 266 mm (inner loop 236 mm + 30 mm overlap, EST), at y +-35 mm, each a closed loop round the tray plate (front and aft edges) and the pack; BOM W08 STRIX 20 x 300 mm covers each loop (second strap price \"-\"); mass scaled 5.5 g x length / 300 mm per strap, EST (11 g if both are used uncut)"
+     "name": "Pack straps x2: 20 mm webbing with buckle, each cut to 282 mm (inner loop 228 mm, the rest is overlap, EST), at y +-35 mm, each a closed loop round the tray plate, the front edge of the foam block and the pack; buckle not drawn; BOM W08 STRIX 20 x 300 mm covers each loop; mass scaled 5.5 g x length / 300 mm per strap, EST (11 g if both are used uncut)"
     },
     "AVN-010": {
      "bbox_px": [
@@ -987,7 +997,7 @@
       333.9
      ],
      "subsystem": "avionics",
-     "name": "M2 spacers x4 (T-115 / D-272): nylon, OD 4.0 x ID 2.2 x 2.0 mm between the carrier and the FC board (Stage 5: 2 mm standoff); dimensions EST, vendor part and price \"-\""
+     "name": "M2 spacers x4 (T-115 / D-272, D-291): printed PETG, OD 4.0 x ID 2.2 x 2.0 mm between the carrier and the FC board (Stage 5: 2 mm standoff)"
     },
     "AVN-013": {
      "bbox_px": [
@@ -1277,7 +1287,7 @@
       724.5
      ],
      "subsystem": "landing",
-     "name": "Foot pad EVA/PE 12x15x33 (UR)"
+     "name": "Foot pad 12x15x33 (UR; foam and block area open until TP-3: kneeling pad T7 or XPS R01)"
     },
     "GER-001-UL": {
      "bbox_px": [
@@ -1317,7 +1327,7 @@
       724.5
      ],
      "subsystem": "landing",
-     "name": "Foot pad EVA/PE 12x15x33 (UL)"
+     "name": "Foot pad 12x15x33 (UL; foam and block area open until TP-3: kneeling pad T7 or XPS R01)"
     },
     "GER-002-LR": {
      "bbox_px": [
@@ -1327,7 +1337,7 @@
       724.5
      ],
      "subsystem": "landing",
-     "name": "Foot pad EVA/PE 12x15x33 (LR)"
+     "name": "Foot pad 12x15x33 (LR; foam and block area open until TP-3: kneeling pad T7 or XPS R01)"
     },
     "GER-002-LL": {
      "bbox_px": [
@@ -1337,7 +1347,7 @@
       724.5
      ],
      "subsystem": "landing",
-     "name": "Foot pad EVA/PE 12x15x33 (LL)"
+     "name": "Foot pad 12x15x33 (LL; foam and block area open until TP-3: kneeling pad T7 or XPS R01)"
     },
     "HRN-002": {
      "bbox_px": [
@@ -1379,7 +1389,7 @@
       338.8
      ],
      "subsystem": "wing",
-     "name": "Wing core, XPS 25 kg/m3 + tape skin + glue + hinge tape (lumped)"
+     "name": "Wing core, XPS 25 kg/m3, bare foam under the glass skin (|y| <= 400 mm) + tape skin on the two tips only (|y| > 400 mm, 4.0 g, put on after the glass has cured) + hinge tape; glue has no mass of its own: weigh it on the first core (T-335, E3-8)"
     },
     "WNG-015-R": {
      "bbox_px": [
@@ -1494,62 +1504,62 @@
     "WNG-007-R": {
      "bbox_px": [
       226.8,
-      325.9,
+      322.4,
       375.2,
-      327.8
+      333.9
      ],
      "subsystem": "wing",
-     "name": "Elevon balance (D-187 v2, D-205, T-077 p8 R): 10.0 g lead strip 20 mm ahead of the hinge (7.0 x 1.19 mm x 106 mm, three layers of 1/64 in lead sheet; T-077 p8 flutter re-run) + 2 PETG/CF tabs 0.5 g (caps are separate parts WNG-008)"
+     "name": "Elevon balance and stop tabs (D-187 v2, D-205, T-077 p8, T-335 R): 9.9 g lead strip 20 mm ahead of the hinge (7.0 x 1.19 mm x 106 mm, three layers of 1/64 in lead sheet, two slots 1.2 x 3.5 mm for the tabs) + 2 carbon stop tabs on edge (1.0 mm in y = two layers of BOM T2 0.5 mm sheet, 4.0 mm deep, 15 mm into the elevon) 0.44 g + 2 epoxy-flock ties 3 mm wide between the glass skins 0.58 g (caps are separate parts WNG-008)"
     },
     "WNG-007-L": {
      "bbox_px": [
       1024.8,
-      325.9,
+      322.4,
       1173.2,
-      327.8
+      333.9
      ],
      "subsystem": "wing",
-     "name": "Elevon balance (D-187 v2, D-205, T-077 p8 L): 10.0 g lead strip 20 mm ahead of the hinge (7.0 x 1.19 mm x 106 mm, three layers of 1/64 in lead sheet; T-077 p8 flutter re-run) + 2 PETG/CF tabs 0.5 g (caps are separate parts WNG-008)"
+     "name": "Elevon balance and stop tabs (D-187 v2, D-205, T-077 p8, T-335 L): 9.9 g lead strip 20 mm ahead of the hinge (7.0 x 1.19 mm x 106 mm, three layers of 1/64 in lead sheet, two slots 1.2 x 3.5 mm for the tabs) + 2 carbon stop tabs on edge (1.0 mm in y = two layers of BOM T2 0.5 mm sheet, 4.0 mm deep, 15 mm into the elevon) 0.44 g + 2 epoxy-flock ties 3 mm wide between the glass skins 0.58 g (caps are separate parts WNG-008)"
     },
     "WNG-008-RU": {
      "bbox_px": [
       219.8,
-      312.1,
+      309.8,
       382.2,
       321.3
      ],
      "subsystem": "wing",
-     "name": "Lens cap + stop bosses (R, upper skin): wall 0.6 mm, >= 0.5 mm clearance to the lead at the +-21 deg stop"
+     "name": "Lens cap + stop bosses (R, upper skin): wall 0.6 mm, 2.2 mm over a 24 mm wide band at each boss (T-335), >= 0.5 mm clearance to the lead and tabs at the +-21 deg stop"
     },
     "WNG-008-LU": {
      "bbox_px": [
       1017.8,
-      312.1,
+      309.8,
       1180.2,
       321.3
      ],
      "subsystem": "wing",
-     "name": "Lens cap + stop bosses (L, upper skin): wall 0.6 mm, >= 0.5 mm clearance to the lead at the +-21 deg stop"
+     "name": "Lens cap + stop bosses (L, upper skin): wall 0.6 mm, 2.2 mm over a 24 mm wide band at each boss (T-335), >= 0.5 mm clearance to the lead and tabs at the +-21 deg stop"
     },
     "WNG-008-RL": {
      "bbox_px": [
       219.8,
-      332.5,
+      334.4,
       382.2,
-      340.6
+      342.8
      ],
      "subsystem": "wing",
-     "name": "Lens cap + stop bosses (R, lower skin): wall 0.6 mm, >= 0.5 mm clearance to the lead at the +-21 deg stop"
+     "name": "Lens cap + stop bosses (R, lower skin): wall 0.6 mm, 2.2 mm over a 24 mm wide band at each boss (T-335), >= 0.5 mm clearance to the lead and tabs at the +-21 deg stop"
     },
     "WNG-008-LL": {
      "bbox_px": [
       1017.8,
-      332.5,
+      334.4,
       1180.2,
-      340.6
+      342.8
      ],
      "subsystem": "wing",
-     "name": "Lens cap + stop bosses (L, lower skin): wall 0.6 mm, >= 0.5 mm clearance to the lead at the +-21 deg stop"
+     "name": "Lens cap + stop bosses (L, lower skin): wall 0.6 mm, 2.2 mm over a 24 mm wide band at each boss (T-335), >= 0.5 mm clearance to the lead and tabs at the +-21 deg stop"
     },
     "WNG-010-R": {
      "bbox_px": [
@@ -1679,7 +1689,7 @@
       340.0
      ],
      "subsystem": "fins",
-     "name": "Fin rib tube 25x23 (R)"
+     "name": "Fin rib tube 25x23 (R; blue as the BOM R15 listing says, shade EST)"
     },
     "FIN-002-L": {
      "bbox_px": [
@@ -1689,7 +1699,7 @@
       340.0
      ],
      "subsystem": "fins",
-     "name": "Fin rib tube 25x23 (L)"
+     "name": "Fin rib tube 25x23 (L; blue as the BOM R15 listing says, shade EST)"
     },
     "FIN-003-R": {
      "bbox_px": [
@@ -2269,7 +2279,17 @@
       311.3
      ],
      "subsystem": "power",
-     "name": "Anti-slip pad 100 x 30 x 1.0 mm silicone rubber sheet on the tray floor (BOM W09; thickness, size and density EST)"
+     "name": "Anti-slip pad 100 x 30 x 1.0 mm on the tray floor (BOM W09, non-slip shelf liner since D-291; thickness EST, mass EST as silicone sheet 1.15 g/cm3: weigh the liner)"
+    },
+    "PWR-004": {
+     "bbox_px": [
+      637.0,
+      283.3,
+      763.0,
+      311.3
+     ],
+     "subsystem": "power",
+     "name": "Pack forward block (T-335, E2-14): XPS 25 kg/m3, offcut of the wing foam (BOM R01, $0), 34.5 x 90 x 20 mm, bonded on the tray plate ahead of the pack at its flying position (35 mm aft of the forward stop); stops the pack sliding forward; mass = drawn volume x 25 kg/m3"
     },
     "PWR-002": {
      "bbox_px": [
@@ -2279,7 +2299,7 @@
       316.5
      ],
      "subsystem": "power",
-     "name": "Pack straps x2: 20 mm webbing with buckle, each about 266 mm (inner loop 236 mm + 30 mm overlap, EST), at y +-35 mm, each a closed loop round the tray plate (front and aft edges) and the pack; BOM W08 STRIX 20 x 300 mm covers each loop (second strap price \"-\"); mass scaled 5.5 g x length / 300 mm per strap, EST (11 g if both are used uncut)"
+     "name": "Pack straps x2: 20 mm webbing with buckle, each cut to 282 mm (inner loop 228 mm, the rest is overlap, EST), at y +-35 mm, each a closed loop round the tray plate, the front edge of the foam block and the pack; buckle not drawn; BOM W08 STRIX 20 x 300 mm covers each loop; mass scaled 5.5 g x length / 300 mm per strap, EST (11 g if both are used uncut)"
     },
     "AVN-010": {
      "bbox_px": [
@@ -2319,7 +2339,7 @@
       290.2
      ],
      "subsystem": "avionics",
-     "name": "M2 spacers x4 (T-115 / D-272): nylon, OD 4.0 x ID 2.2 x 2.0 mm between the carrier and the FC board (Stage 5: 2 mm standoff); dimensions EST, vendor part and price \"-\""
+     "name": "M2 spacers x4 (T-115 / D-272, D-291): printed PETG, OD 4.0 x ID 2.2 x 2.0 mm between the carrier and the FC board (Stage 5: 2 mm standoff)"
     },
     "AVN-013": {
      "bbox_px": [
@@ -2609,7 +2629,7 @@
       63.9
      ],
      "subsystem": "landing",
-     "name": "Foot pad EVA/PE 12x15x33 (UR)"
+     "name": "Foot pad 12x15x33 (UR; foam and block area open until TP-3: kneeling pad T7 or XPS R01)"
     },
     "GER-001-UL": {
      "bbox_px": [
@@ -2649,7 +2669,7 @@
       63.9
      ],
      "subsystem": "landing",
-     "name": "Foot pad EVA/PE 12x15x33 (UL)"
+     "name": "Foot pad 12x15x33 (UL; foam and block area open until TP-3: kneeling pad T7 or XPS R01)"
     },
     "GER-002-LR": {
      "bbox_px": [
@@ -2659,7 +2679,7 @@
       597.9
      ],
      "subsystem": "landing",
-     "name": "Foot pad EVA/PE 12x15x33 (LR)"
+     "name": "Foot pad 12x15x33 (LR; foam and block area open until TP-3: kneeling pad T7 or XPS R01)"
     },
     "GER-002-LL": {
      "bbox_px": [
@@ -2669,7 +2689,7 @@
       597.9
      ],
      "subsystem": "landing",
-     "name": "Foot pad EVA/PE 12x15x33 (LL)"
+     "name": "Foot pad 12x15x33 (LL; foam and block area open until TP-3: kneeling pad T7 or XPS R01)"
     },
     "HRN-002": {
      "bbox_px": [
@@ -2711,7 +2731,7 @@
       338.8
      ],
      "subsystem": "wing",
-     "name": "Wing core, XPS 25 kg/m3 + tape skin + glue + hinge tape (lumped)"
+     "name": "Wing core, XPS 25 kg/m3, bare foam under the glass skin (|y| <= 400 mm) + tape skin on the two tips only (|y| > 400 mm, 4.0 g, put on after the glass has cured) + hinge tape; glue has no mass of its own: weigh it on the first core (T-335, E3-8)"
     },
     "WNG-015-R": {
      "bbox_px": [
@@ -2826,62 +2846,62 @@
     "WNG-007-R": {
      "bbox_px": [
       472.2,
-      325.9,
-      504.5,
-      327.8
+      322.4,
+      526.1,
+      333.9
      ],
      "subsystem": "wing",
-     "name": "Elevon balance (D-187 v2, D-205, T-077 p8 R): 10.0 g lead strip 20 mm ahead of the hinge (7.0 x 1.19 mm x 106 mm, three layers of 1/64 in lead sheet; T-077 p8 flutter re-run) + 2 PETG/CF tabs 0.5 g (caps are separate parts WNG-008)"
+     "name": "Elevon balance and stop tabs (D-187 v2, D-205, T-077 p8, T-335 R): 9.9 g lead strip 20 mm ahead of the hinge (7.0 x 1.19 mm x 106 mm, three layers of 1/64 in lead sheet, two slots 1.2 x 3.5 mm for the tabs) + 2 carbon stop tabs on edge (1.0 mm in y = two layers of BOM T2 0.5 mm sheet, 4.0 mm deep, 15 mm into the elevon) 0.44 g + 2 epoxy-flock ties 3 mm wide between the glass skins 0.58 g (caps are separate parts WNG-008)"
     },
     "WNG-007-L": {
      "bbox_px": [
       472.2,
-      325.9,
-      504.5,
-      327.8
+      322.4,
+      526.1,
+      333.9
      ],
      "subsystem": "wing",
-     "name": "Elevon balance (D-187 v2, D-205, T-077 p8 L): 10.0 g lead strip 20 mm ahead of the hinge (7.0 x 1.19 mm x 106 mm, three layers of 1/64 in lead sheet; T-077 p8 flutter re-run) + 2 PETG/CF tabs 0.5 g (caps are separate parts WNG-008)"
+     "name": "Elevon balance and stop tabs (D-187 v2, D-205, T-077 p8, T-335 L): 9.9 g lead strip 20 mm ahead of the hinge (7.0 x 1.19 mm x 106 mm, three layers of 1/64 in lead sheet, two slots 1.2 x 3.5 mm for the tabs) + 2 carbon stop tabs on edge (1.0 mm in y = two layers of BOM T2 0.5 mm sheet, 4.0 mm deep, 15 mm into the elevon) 0.44 g + 2 epoxy-flock ties 3 mm wide between the glass skins 0.58 g (caps are separate parts WNG-008)"
     },
     "WNG-008-RU": {
      "bbox_px": [
       441.0,
-      312.1,
+      309.8,
       499.5,
       321.3
      ],
      "subsystem": "wing",
-     "name": "Lens cap + stop bosses (R, upper skin): wall 0.6 mm, >= 0.5 mm clearance to the lead at the +-21 deg stop"
+     "name": "Lens cap + stop bosses (R, upper skin): wall 0.6 mm, 2.2 mm over a 24 mm wide band at each boss (T-335), >= 0.5 mm clearance to the lead and tabs at the +-21 deg stop"
     },
     "WNG-008-LU": {
      "bbox_px": [
       441.0,
-      312.1,
+      309.8,
       499.5,
       321.3
      ],
      "subsystem": "wing",
-     "name": "Lens cap + stop bosses (L, upper skin): wall 0.6 mm, >= 0.5 mm clearance to the lead at the +-21 deg stop"
+     "name": "Lens cap + stop bosses (L, upper skin): wall 0.6 mm, 2.2 mm over a 24 mm wide band at each boss (T-335), >= 0.5 mm clearance to the lead and tabs at the +-21 deg stop"
     },
     "WNG-008-RL": {
      "bbox_px": [
       443.8,
-      332.5,
+      334.4,
       499.5,
-      340.6
+      342.8
      ],
      "subsystem": "wing",
-     "name": "Lens cap + stop bosses (R, lower skin): wall 0.6 mm, >= 0.5 mm clearance to the lead at the +-21 deg stop"
+     "name": "Lens cap + stop bosses (R, lower skin): wall 0.6 mm, 2.2 mm over a 24 mm wide band at each boss (T-335), >= 0.5 mm clearance to the lead and tabs at the +-21 deg stop"
     },
     "WNG-008-LL": {
      "bbox_px": [
       443.8,
-      332.5,
+      334.4,
       499.5,
-      340.6
+      342.8
      ],
      "subsystem": "wing",
-     "name": "Lens cap + stop bosses (L, lower skin): wall 0.6 mm, >= 0.5 mm clearance to the lead at the +-21 deg stop"
+     "name": "Lens cap + stop bosses (L, lower skin): wall 0.6 mm, 2.2 mm over a 24 mm wide band at each boss (T-335), >= 0.5 mm clearance to the lead and tabs at the +-21 deg stop"
     },
     "WNG-010-R": {
      "bbox_px": [
@@ -3011,7 +3031,7 @@
       340.0
      ],
      "subsystem": "fins",
-     "name": "Fin rib tube 25x23 (R)"
+     "name": "Fin rib tube 25x23 (R; blue as the BOM R15 listing says, shade EST)"
     },
     "FIN-002-L": {
      "bbox_px": [
@@ -3021,7 +3041,7 @@
       340.0
      ],
      "subsystem": "fins",
-     "name": "Fin rib tube 25x23 (L)"
+     "name": "Fin rib tube 25x23 (L; blue as the BOM R15 listing says, shade EST)"
     },
     "FIN-003-R": {
      "bbox_px": [
@@ -3367,7 +3387,7 @@
      "bbox_px": [
       172.2,
       281.2,
-      263.5,
+      274.7,
       314.1
      ],
      "subsystem": "cage",
@@ -3585,7 +3605,7 @@
     },
     "PWR-001": {
      "bbox_px": [
-      172.9,
+      221.9,
       235.4,
       358.4,
       309.9
@@ -3595,23 +3615,33 @@
     },
     "PWR-003": {
      "bbox_px": [
-      176.4,
+      225.4,
       309.9,
-      218.4,
+      267.4,
       311.3
      ],
      "subsystem": "power",
-     "name": "Anti-slip pad 100 x 30 x 1.0 mm silicone rubber sheet on the tray floor (BOM W09; thickness, size and density EST)"
+     "name": "Anti-slip pad 100 x 30 x 1.0 mm on the tray floor (BOM W09, non-slip shelf liner since D-291; thickness EST, mass EST as silicone sheet 1.15 g/cm3: weigh the liner)"
+    },
+    "PWR-004": {
+     "bbox_px": [
+      172.9,
+      283.3,
+      221.2,
+      311.3
+     ],
+     "subsystem": "power",
+     "name": "Pack forward block (T-335, E2-14): XPS 25 kg/m3, offcut of the wing foam (BOM R01, $0), 34.5 x 90 x 20 mm, bonded on the tray plate ahead of the pack at its flying position (35 mm aft of the forward stop); stops the pack sliding forward; mass = drawn volume x 25 kg/m3"
     },
     "PWR-002": {
      "bbox_px": [
       169.6,
       239.1,
-      266.2,
+      277.4,
       316.5
      ],
      "subsystem": "power",
-     "name": "Pack straps x2: 20 mm webbing with buckle, each about 266 mm (inner loop 236 mm + 30 mm overlap, EST), at y +-35 mm, each a closed loop round the tray plate (front and aft edges) and the pack; BOM W08 STRIX 20 x 300 mm covers each loop (second strap price \"-\"); mass scaled 5.5 g x length / 300 mm per strap, EST (11 g if both are used uncut)"
+     "name": "Pack straps x2: 20 mm webbing with buckle, each cut to 282 mm (inner loop 228 mm, the rest is overlap, EST), at y +-35 mm, each a closed loop round the tray plate, the front edge of the foam block and the pack; buckle not drawn; BOM W08 STRIX 20 x 300 mm covers each loop; mass scaled 5.5 g x length / 300 mm per strap, EST (11 g if both are used uncut)"
     },
     "AVN-010": {
      "bbox_px": [
@@ -3651,7 +3681,7 @@
       290.2
      ],
      "subsystem": "avionics",
-     "name": "M2 spacers x4 (T-115 / D-272): nylon, OD 4.0 x ID 2.2 x 2.0 mm between the carrier and the FC board (Stage 5: 2 mm standoff); dimensions EST, vendor part and price \"-\""
+     "name": "M2 spacers x4 (T-115 / D-272, D-291): printed PETG, OD 4.0 x ID 2.2 x 2.0 mm between the carrier and the FC board (Stage 5: 2 mm standoff)"
     },
     "AVN-013": {
      "bbox_px": [
@@ -3941,7 +3971,7 @@
       63.9
      ],
      "subsystem": "landing",
-     "name": "Foot pad EVA/PE 12x15x33 (UR)"
+     "name": "Foot pad 12x15x33 (UR; foam and block area open until TP-3: kneeling pad T7 or XPS R01)"
     },
     "GER-001-UL": {
      "bbox_px": [
@@ -3981,7 +4011,7 @@
       63.9
      ],
      "subsystem": "landing",
-     "name": "Foot pad EVA/PE 12x15x33 (UL)"
+     "name": "Foot pad 12x15x33 (UL; foam and block area open until TP-3: kneeling pad T7 or XPS R01)"
     },
     "GER-002-LR": {
      "bbox_px": [
@@ -3991,7 +4021,7 @@
       597.9
      ],
      "subsystem": "landing",
-     "name": "Foot pad EVA/PE 12x15x33 (LR)"
+     "name": "Foot pad 12x15x33 (LR; foam and block area open until TP-3: kneeling pad T7 or XPS R01)"
     },
     "GER-002-LL": {
      "bbox_px": [
@@ -4001,7 +4031,7 @@
       597.9
      ],
      "subsystem": "landing",
-     "name": "Foot pad EVA/PE 12x15x33 (LL)"
+     "name": "Foot pad 12x15x33 (LL; foam and block area open until TP-3: kneeling pad T7 or XPS R01)"
     },
     "HRN-002": {
      "bbox_px": [

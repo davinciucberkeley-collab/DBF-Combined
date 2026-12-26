@@ -252,7 +252,7 @@ def _pad(part, x, y, z, name, s=1.6 * MM, h=0.25 * MM):
     part.box((x - s / 2, y - s / 2, z), (x + s / 2, y + s / 2, z + h), name=name)
 
 
-RHO_STEEL, RHO_PA66, RHO_BRASS = 7.9, 1.14, 8.5          # g/cm3 ISO / catalogue (A2 stainless 7.9, nylon PA66 1.14)
+RHO_STEEL, RHO_BRASS = 7.9, 8.5          # g/cm3 ISO / catalogue (A2 stainless 7.9)
 
 
 def _g_screw(d, L, dk, k, rho=RHO_STEEL):
@@ -608,8 +608,8 @@ LEAD_PITCH = 10.0 * MM                      # EST XT90 pin pitch (AM-071; was 7.
 XT90_W, XT90_H = 20.8 * MM, 9.9 * MM        # EST, measure on arrival (AM-071 M-1): no Amass XT90 drawing was readable (china-amass XT90-2+2-F-SPEC.pdf has no text dimensions); the retailer figures are a search-snippet body footprint of about 20.8 x 9.9 mm (docs/audits/2026-11-29-AM071-vendor-scout.md s3, page not opened) and rotorama.com "pair 20 x 15 x 8 mm" (opened, conflicting: not used); caliper the XT90 pigtails (BOM W10) on arrival
 XT90_L = 15.0 * MM                          # EST, measure on arrival: each half 15 mm so a mated pair is 30 mm (scout s3 snippet "about 29-31 mm long", page not opened)
 XT90_CH = 2.0 * MM                          # EST keying chamfer on the lower corners (XT60 value kept; measure on arrival)
-BAL_X = PACK_X[1] - 0.0009                  # D-199: balance lead leaves the end face at x 6.6 mm (2.5 mm aft of the nearer power lead, wires 3.0 / 1.2 mm)
-PACK_XL = PACK_X[1] - 0.0050                            # EST: power leads leave the pack end face in its aft 10 mm (x -2.5..7.5), clear of the 25 mm strap (x -27.5..-2.5)   # T-077: 1.0 mm forward of 2.5 so the 3.0 mm power strand clears the balance lead (pack end now x 6.5, was 7.5)
+BAL_X = PACK_X_FLY[1] - 0.0009                  # D-199: balance lead leaves the end face 0.9 mm ahead of the pack's aft face, x 13.6 mm with the pack as flown (wires 3.0 / 1.2 mm)
+PACK_XL = PACK_X_FLY[1] - 0.0050                            # EST: power leads leave the pack end face 5 mm ahead of its aft face, x 9.5 mm with the pack as flown; the 3.0 mm power strand clears the balance lead (T-077)
 PACK_ZL = PACK_Z0 + PACK_H / 2              # lead exit height: mid thickness (EST)
 LEAD_Y1 = 0.0635                            # EST: leads leave the end face (y +52.5 mm) 11 mm, then run aft on the skin outboard of the plate (half width 55)
 _xt0 = 0.085 + AV_DX + 0.024 - 2 * XT90_L   # pack half (female, sockets) starts here (EST), aircraft half (male, pins) to _xt0 + 2 XT90_L; AM-071: the 30 mm XT90 pair (was 24 mm) starts 6 mm further forward so the aircraft half's back face stays at x 94 and the battery-tail geometry through the cover slot (x 101) is unchanged
@@ -617,8 +617,29 @@ XT_Z = max(zu(x) for x in (_xt0, _xt0 + 2 * XT90_L)) + XT90_H / 2 + 0.0002      
 STRAP_W, STRAP_T = 20 * MM, 1.6 * MM        # D-199: BOM W08 = STRIX Non-Slip Battery Strap 20 x 300 mm (V readymaderc, 2026-11-15; was 25 mm hook-and-loop EST); thickness EST
 STRAP_YC = 0.035                            # T-077 p4 (D-224 rung 3a): two straps at y +-35 mm (20 mm wide: y 25..45), outboard of the hub collar (|y| <= 12) and of the raceway / conduits (|y| <= 24.2), inboard of the end walls (|y| 54)
 STRAP_XI = (TRAY_X0 - 0.0003, TRAY_X1 + 0.0003)      # inner faces of the fore and aft legs: 0.3 mm outside the tray plate front (hub aft face, x -57) and aft end (x -2.8): each strap is a closed loop round the whole plate + pack, in the x-z plane
+# T-335 (E2-14): block that fills the space ahead of the pack, so the pack cannot slide forward (12 g on 273 g = 32 N, E2-14): one XPS offcut of the wing foam, on the tray plate top, ahead of the pack
+BLOCK_X = (PACK_X[0], PACK_X[0] + TRIM_FLY - 0.0005)    # from the forward-stop face of the pack (x -53.5, 0.6 mm behind the hub conduits) to 0.5 mm ahead of the flying pack: TRIM_FLY - 0.5 = 34.5 mm long
+BLOCK_HY, BLOCK_H = 0.045, 0.020                        # |y| <= 45 mm (inside the end walls |y| 54; the strap legs run outside the tray, the conduits end at x -54.1), 20 mm high above the plate top (z 8..28)
+STRAP_ZLIP = 0.0183                         # aft leg stands straight up to here: rear lip tab top (z 18.0, amodel/wing.py) + 0.3 mm
 STRAP_ZB = 0.0059                           # inner face of the bottom run: 0.1 mm under the root pad underside (z 6.0), 0.9 mm under the plate (6.8)
 STRAP_ZT = 0.0580                           # inner face of the top run: pack top (z 55.0) + 3.0 mm so the balance lead (drawn up to z 56.8 at the pack top edge) passes under it (first try 56.5 gave 0.27 mm overlap)
+STRAP_CUT = 0.282                           # each strap cut to 282 mm (EST): the loop below + about 50 mm of overlap under the buckle; BOM W08 is 300 mm long
+
+
+def strap_loop(t=0.0):
+    """T-349b N3: closed (x, z) line of one pack strap, counter-clockwise, t outside its inner face. A tight strap runs straight from edge to edge: under the plate, up the aft end past the rear lip,
+    over the balance lead at the pack's aft top edge, along the pack top (3 mm above it, room for the balance lead), over the pack's front top edge, down over the foam block's front edge to the plate front."""
+    xf, xa = STRAP_XI; zk = 0.008 + BLOCK_H + 0.0003; x1, z1 = PACK_X_FLY[0] - 0.0003, PACK_Z0 + PACK_H + 0.0003
+    pts = [(xf, STRAP_ZB), (xa, STRAP_ZB), (xa, STRAP_ZLIP), (BAL_X + 0.0015, STRAP_ZT), (xf + (x1 - xf) * (STRAP_ZT - zk) / (z1 - zk), STRAP_ZT), (xf, zk)]
+    if not t: return pts
+    out = []
+    for i, p in enumerate(pts):                                             # every edge moved out by t, corners where the moved edges meet
+        a, c = pts[i - 1], pts[(i + 1) % len(pts)]; n = []
+        for q, r in ((a, p), (p, c)): L = math.hypot(r[0] - q[0], r[1] - q[1]); n.append(((r[1] - q[1]) / L, (q[0] - r[0]) / L))
+        k = t / (1 + n[0][0] * n[1][0] + n[0][1] * n[1][1]); out.append((p[0] + k * (n[0][0] + n[1][0]), p[1] + k * (n[0][1] + n[1][1])))
+    return out
+
+
 X_GROUND = 0.3405                           # D-277 (T-141): pad aft face; pad 33 mm DOC (was 30 mm, X_GROUND 0.3375): pad runs from the shoe plate face XFIN_T + 0.0135 = 0.3075 to here; usable crush 22 mm (was 20)
 FC_DX = float(os.environ.get('A_FC_DX', '0.0'))                     # T-115 sub-decision B2: FC (and carrier) shift aft, m (trial)
 FC_X0 = 0.032 + FC_DX                                                  # T-077 p5 (R2, D-224 3b): Kakute H743-Wing board front edge. Board 45 x 30 mm, M2 holes on 25 x 25 mm (READ, knowledge/2026-12-22-kakute-h743-wing-layout.md): the orientation (45 mm along y, 30 along x, centre x 47 = 13 mm forward of the old stack centre) is my choice, so that the pack-side phase bundles can pass over it and the x room is that of the old 30 mm stack
@@ -640,7 +661,7 @@ SB_E, SB_FT, SB_ZETA = 1.142e6, 32.5, 0.14       # D-274 (T-133): Pa E of silico
 CAR_T, CAR_W, CAR_RHO = 0.0005, 0.012, 1.6  # carrier: BOM T2 0.5 mm CF sheet, 12 mm wide T-section arms (cap + web of the same sheet), 1.6 g/cm3
 CAR_PL = 0.037                              # central plate 37 x 37 mm under the FC (covers the 25 x 25 M2 pattern with 6 mm margin)
 CAR_S0 = 0.020                              # strip start (distance from the FC centre along the strip axis, inside the central plate)
-SPC_H, SPC_OD, SPC_ID = 0.002, 0.004, 0.0022   # four M2 spacers between the carrier and the board (Stage 5: 2 mm standoff); OD 4.0 / ID 2.2 mm drawn, nylon, vendor part "-"
+SPC_H, SPC_OD, SPC_ID = 0.002, 0.004, 0.0022   # four M2 spacers between the carrier and the board (Stage 5: 2 mm standoff); OD 4.0 / ID 2.2 mm drawn, printed PETG (D-291)
 SB_ZC = ZP + SB_Z0 + SB_RISE + WG_HALF * math.cos(SB_PHI) + 0.0005     # carrier cap underside (the carrier wedge top is 0.5 mm under it at its face)
 FC_MASS_G = 28.0                            # AVN-002 (28 g with USB extender)
 SB_CX = FC_CX + 0.020                        # pad centroid x
@@ -1020,18 +1041,19 @@ M_STRAP = 5.5                               # V 5.5 g each: readymaderc STRIX No
 # ------------------------------------------------------------------ parts
 # power / avionics
 P('PWR-001', 'Pack RDQ Series 2800 mAh 4S 100C, XT60 as sold re-terminated to an XT90 female, sockets (BOM W10 pigtail cut to 25 mm and lap-spliced, AM-071 review N-6) (107 x 33 x 46 mm, 270 g, T-077; + 3.4 g EST: XT90 half 4.5 g - XT60 3.0 g + 2 x 25 mm of 12 AWG at 38 g/m)', 'power', 273.4, 'LiPo', 'buy', 'source')
-STRAP_LOOP = 2 * ((STRAP_XI[1] - STRAP_XI[0]) + (STRAP_ZT - STRAP_ZB))    # CALC: inner perimeter of one drawn loop (corner radii ignored), 2 straps
-STRAP_NEED = STRAP_LOOP + 0.030                                          # + 30 mm buckle overlap (EST)
-P('PWR-002', 'Pack straps x2: 20 mm webbing with buckle, each about %.0f mm (inner loop %.0f mm + 30 mm overlap, EST), at y +-35 mm, each a closed loop round the tray plate (front and aft edges) and the pack; BOM W08 STRIX 20 x 300 mm covers each loop (second strap price "-"); mass scaled 5.5 g x length / 300 mm per strap, EST (11 g if both are used uncut)' % (STRAP_NEED * 1e3, STRAP_LOOP * 1e3), 'power', round(2 * M_STRAP * STRAP_NEED / 0.300, 1), 'nylon webbing + plastic buckle', 'buy')
+_sl = strap_loop(); STRAP_LOOP = sum(math.dist(_sl[i - 1], _sl[i]) for i in range(len(_sl)))    # CALC: inner perimeter of one drawn loop
+P('PWR-002', 'Pack straps x2: 20 mm webbing with buckle, each cut to %.0f mm (inner loop %.0f mm, the rest is overlap, EST), at y +-35 mm, each a closed loop round the tray plate, the front edge of the foam block and the pack; buckle not drawn; BOM W08 STRIX 20 x 300 mm covers each loop; mass scaled 5.5 g x length / 300 mm per strap, EST (11 g if both are used uncut)' % (STRAP_CUT * 1e3, STRAP_LOOP * 1e3), 'power', round(2 * M_STRAP * STRAP_CUT / 0.300, 1), 'nylon webbing + plastic buckle', 'buy')
 PAD_M = round(0.100 * 0.030 * PAD_T * 1.15 * 1e6, 1)     # g: 100 x 30 x 1 mm, silicone rubber 1.15 g/cm3 (EST)
-P('PWR-003', 'Anti-slip pad 100 x 30 x 1.0 mm silicone rubber sheet on the tray floor (BOM W09; thickness, size and density EST)', 'power', PAD_M, 'silicone rubber', 'buy')
+P('PWR-003', 'Anti-slip pad 100 x 30 x 1.0 mm on the tray floor (BOM W09, non-slip shelf liner since D-291; thickness EST, mass EST as silicone sheet 1.15 g/cm3: weigh the liner)', 'power', PAD_M, 'non-slip shelf liner (foamed PVC on mesh, EST)', 'buy')
+BLOCK_G = round((BLOCK_X[1] - BLOCK_X[0]) * 2 * BLOCK_HY * BLOCK_H * 25.0 * 1000.0, 2)     # g: drawn volume x 25 kg/m3
+P('PWR-004', 'Pack forward block (T-335, E2-14): XPS 25 kg/m3, offcut of the wing foam (BOM R01, $0), %.1f x %.0f x %.0f mm, bonded on the tray plate ahead of the pack at its flying position (%.0f mm aft of the forward stop); stops the pack sliding forward; mass = drawn volume x 25 kg/m3' % ((BLOCK_X[1] - BLOCK_X[0]) * 1e3, 2 * BLOCK_HY * 1e3, BLOCK_H * 1e3, TRIM_FLY * 1e3), 'power', BLOCK_G, 'XPS foam 25 kg/m3')
 P('AVN-010', 'R2 mounting bosses (T-073 R2, T-077 p5): 4 FC pad posts 6 x 6 mm on the 80 mm square, no holes, 4 ESC bosses 6 x 6 on the 20 x 20 pattern, 4 GPS corner pads 6 x 6 and 2 RX strip pads 5 x 11 mm (T-073 s.R2 Phase 2: GPS / RX pads), each up to the pad plane ZP (heights from the skin), bonded to the skin, printed PETG 6 x 6 x h (T-070); mass = drawn volume x T-067 basis', 'avionics', 4.0, 'PETG (printed)')   # replaces AVN-001 (plate 17.91 g)
 P('AVN-002', 'Flight controller Holybro Kakute H743-Wing: two 45 x 30 x 1.6 mm boards 7.0 mm apart, 14.6 mm overall, M2 holes 2.2 mm on 25 x 25 mm, 28 g with USB extender (READ, knowledge/2026-12-22-kakute-h743-wing-layout.md); drawn at SCALED positions: lower (power) board with the battery pads, four standoffs, 2 x 5 header, flight board with its 77 pads (names of revision RC04), JST-GH sockets GPS & I2C1, I2C2 and CAN, USB lead socket underneath, IMU, arrow, and the two plugs of the GPS and airspeed leads (plug width EST); corner radius EST 1.5 mm; not drawn because no height or size is published: chips, shunt, SD slot, USB extender board; mounted with the arrow to the left wing tip, top up (AHRS_ORIENTATION 6 = yaw 270); position (T-092, D-239): board centre x 47 mm, y -75 mm (75 mm off the wing centre, left side, on the soft mount)', 'avionics', 28.0, 'PCB', 'buy', 'bus')
 if FC_SOFT:
     P('AVN-007', 'Solid silicone Shore 30A pads x4 (D-274 / T-133: FC soft mount, replaces the D-272 Sorbothane 30 pads): %.2f x %.2f mm x %.2f mm each (0.25 in sheet, cut into square strips), compression axis inclined %.2f deg above horizontal pointing toward the pad centroid; E 0.73-1.14 MPa (BS 903 / Gent) from Shore 30A, G = E / 3, EST; cut 3.6 mm and trimmed to the TP-10b 7b band (2.87-3.35 mm); design translation 32.5 Hz, damping ratio 0.035-0.14 (bench gate TP-10b 7b); density %.1f g/cm3 EST; vendor part and price: BOM S1 (Zoro E-James 2830-1/4P)' % (SB_S * 1e3, SB_S * 1e3, SB_L * 1e3, math.degrees(SB_PHI), SB_RHO), 'avionics', round(4 * SB_S * SB_S * SB_L * 1e6 * SB_RHO, 3), 'silicone rubber Shore 30A', 'buy')
     P('AVN-011', 'FC carrier (T-115 / D-272 sub-decisions D, E): BOM T2 0.5 mm CF sheet, all parts cut from the same sheet: central 37 x 37 mm plate under the FC and four 12 mm arms to the pad tips (cap), each with a T-section web strip (%.0f mm deep, 0.5 mm, stops %.0f mm before the tip) bonded on edge under the cap; 4 M2 holes 2.2 mm on the FC 25 x 25 pattern; first plate mode 381 Hz (E 50 GPa EST, t115_inc12.py); mass = (cap raster area %.0f mm2 + web side area %.0f mm2) x 0.5 mm x 1.6 g/cm3' % (CAR_HW * 1e3, CAR_WSTOP * 1e3, CAR_AREA * 1e6, CAR_WEB_AREA * 1e6), 'avionics', round(CAR_G, 2), 'CFRP sheet', 'make')
     P('AVN-013', 'Pad wedges x8 (T-115 / D-272 sub-decision E): printed PETG, four on the FC posts and four under the carrier arm tips, each a trapezoid prism %.1f mm wide whose face (normal tilted %.2f deg above horizontal) carries the pad end; mass = drawn volume x 1.27 g/cm3 (EST)' % (WG_W * 1e3, math.degrees(SB_PHI)), 'avionics', round(wedge_mass_g(), 3), 'PETG (printed)', 'make')
-    P('AVN-012', 'M2 spacers x4 (T-115 / D-272): nylon, OD 4.0 x ID 2.2 x 2.0 mm between the carrier and the FC board (Stage 5: 2 mm standoff); dimensions EST, vendor part and price "-"', 'avionics', round(4 * math.pi / 4 * (SPC_OD ** 2 - SPC_ID ** 2) * SPC_H * 1e6 * 1.14, 3), 'PA66 (nylon)', 'buy')
+    P('AVN-012', 'M2 spacers x4 (T-115 / D-272, D-291): printed PETG, OD 4.0 x ID 2.2 x 2.0 mm between the carrier and the FC board (Stage 5: 2 mm standoff)', 'avionics', round(4 * math.pi / 4 * (SPC_OD ** 2 - SPC_ID ** 2) * SPC_H * 1e6 * 1.27, 3), 'PETG (printed)', 'make')
 else:
     P('AVN-007', 'Foam-tape pads x4 (FC hard mount, 3.0 mm)', 'avionics', 1.0, 'VHB-class foam tape', 'buy')
 P('AVN-003', 'Receiver RP3 V2 ELRS', 'avionics', 4.6, 'PCB', 'buy', 'sink')       # V 4.6 g with antennas (readymaderc 85670)
@@ -1061,15 +1083,15 @@ for s_ in ST:
 # landing
 for s in ST:
     P('GER-001-' + s, 'Foot shoe (%s; T-077 p8: Markforged X7 Onyx, the T-080 s3.5 / CG-closure s2 recovery, -1 g; mass from printed_mass.json at Onyx 1.20 g/cm3)' % s, 'landing', 1.4, 'Onyx (Markforged X7, printed)')
-    P('GER-002-' + s, 'Foot pad EVA/PE 12x15x33 (%s)' % s, 'landing', 0.77, 'EVA / PE foam')
+    P('GER-002-' + s, 'Foot pad 12x15x33 (%s; foam and block area open until TP-3: kneeling pad T7 or XPS R01)' % s, 'landing', 0.77, 'foam, chosen by TP-3 (mass EST for EVA / PE)')
 # harness: XT90 male half, pins (modelled), remaining lump
 P('HRN-002', 'XT90 male (pins) + 12 AWG tail (modelled housing; the tail wire mass is in HRN-001, AM-071)', 'harness', M_XT90_F, 'copper / silicone / nylon', 'buy', 'bus', carried=True)
 P('HRN-001', 'Harness remainder (wire, connectors, ties, tubing; MASS-GATE avionics 110 g less itemised parts) - lumped',
-  'harness', None, 'copper / silicone', cg=[0.030, 0.0, 0.020], mass_proxy=True, carried=True)
+  'harness', None, 'copper / silicone', mass_proxy=True, carried=True)      # T-349b N1: no typed cg; the drawn lump stands at HRN_CG
 HRD_BASE_G = 30.0                           # QP-4 FIXES 37 -> 30 g (before this round)
 HRD_C_MODELLED_G = round(M_FC_SET + 2 * M_ARM_SCREW, 2)    # lane C hardware now drawn (lanes A and B subtract theirs)
 P('HRD-001', 'Hardware: screws, nuts, epoxy fillets, paint (MASS-GATE 40 g less rib saddles) - lumped, less modelled sets', 'assembly',
-  round(HRD_BASE_G - HRD_C_MODELLED_G, 2), 'steel / epoxy', cg=[0.100, 0.0, 0.0], mass_proxy=True, carried=True)
+  round(HRD_BASE_G - HRD_C_MODELLED_G, 2), 'steel / epoxy', mass_proxy=True, carried=True)      # T-349b N1: no typed cg; the drawn lump stands at HRD_X
 HRN_BASE_G = 106.0                          # old MASS-GATE avionics allocation (110 g less itemised parts): superseded by the bottom-up list below (D-198)
 PARTS['HRN-001']['mass_g'] = 0.0            # set after phase_route() exists, see HRN_ITEMS
 
@@ -1078,10 +1100,11 @@ PARTS['HRN-001']['mass_g'] = 0.0            # set after phase_route() exists, se
 # power
 E(en('PWR'), 'PWR-002', 'CGE-008', 'CT-STRAP-VELCRO', 'power', 'two buckle straps at y +-35 mm, each a closed loop round the whole tray plate and the pack: over the pack top, round the plate front edge (hub aft face) and aft end, under the plate (D-224 rung 3a; the bridge tube and the hub collar are not enclosed)',
   retention=dict(item='20 mm strap', count=2, load_n=38.8), field_joint=True)
-E(en('PWR'), 'PWR-001', 'CGE-008', 'CT-STRAP-VELCRO', 'power', 'pack sits on the anti-slip pad PWR-003 on the tray floor, between the integral lips; strap PWR-002 holds it',
+E(en('PWR'), 'PWR-001', 'CGE-008', 'CT-STRAP-VELCRO', 'power', 'pack sits on the anti-slip pad PWR-003 on the tray floor, between the block PWR-004 and the rear lip; strap PWR-002 holds it',
   retention=dict(item='anti-slip pad + strap', count=1), field_joint=True)
 E(en('PWR'), 'PWR-003', 'CGE-008', 'CT-TAPE-FOAM', 'power', 'pad stuck on the tray plate (adhesive-backed sheet, EST)')
 E(en('PWR'), 'PWR-002', 'PWR-001', 'CT-STRAP-VELCRO', 'power', 'strap bears on the pack top face')
+E(en('PWR'), 'PWR-004', 'CGE-008', EPX, 'power', 'pack forward block bonded on the tray plate top; its aft face stops the pack 0.5 mm ahead of the flying position (T-335, E2-14)')
 # avionics
 E(en('AVN'), 'AVN-010', 'WNG-001', CA, 'avionics', 'R2 bosses and pads: bases follow the upper skin (same vertices as the core), bonded with CA / epoxy; no plate (T-073 R2)')
 if FC_SOFT:
@@ -1178,7 +1201,8 @@ EDGES.append(dict(id='E-HRN-13', part_a='PWR-001', part_b='HRN-002', via='CT-SOL
                   wire=WIRE('-', 'vendor leads to XT90 female', 'R-A-13', ['tray end-wall notch', 'tape on the skin'], 6, 'vendor heat-shrink'),
                   current_a=dict(cont=19.9, peak=72)))
 ELEC['E-HRN-13'] = 0.0063
-EDGES.append(dict(id='E-HRN-14', part_a='PWR-001', part_b='HRN-002', via='CT-SOLDER-DC', owner='harness',
+EDGES.append(dict(id='E-HRN-14', part_a='PWR-001', part_b='PWR-001', via='CT-SOLDER-DC', owner='harness',   # T-350: the pack's own lead, from its cells to its own balance plug; fusion/check.py tests both ends against these two bodies
+                  term_a='pack cells', term_b='JST-XH 5-pin plug',
                   notes='D-199: pack balance lead (5 conductors, EST 1.2 mm bundle) from the end face over the top edge to the JST-XH plug on the pack top',
                   wire=WIRE(26, 'JST-XH 5-pin', 'R-A-14', ['pack top'], 4, 'vendor lead')))
 ELEC['E-HRN-14'] = 0.0012
@@ -1226,7 +1250,7 @@ def _lead_path(k):
 
 def build_power(ctx):
     pk = ctx.part('PWR-001', rgb=(0.15, 0.15, 0.6))
-    pk.prism('Y', -PACK_L / 2, [_rrect(PACK_X[0], PACK_Z0, PACK_X[1], PACK_Z0 + PACK_H, PACK_R, 4)], PACK_L, name='pack cells (shrink-wrapped pouch)')
+    pk.prism('Y', -PACK_L / 2, [_rrect(PACK_X_FLY[0], PACK_Z0, PACK_X_FLY[1], PACK_Z0 + PACK_H, PACK_R, 4)], PACK_L, name='pack cells (shrink-wrapped pouch)')
     # D-199: the vendor power leads are drawn as wires (E-HRN-13, harness build) so they follow the skin and are counted in the exposure inventory
     yc = LEAD_Y1
     pk.prism('X', _xt0, [_xt90_loop(yc, XT_Z)], XT90_L, name='XT90 female housing, sockets (EST dimensions, measure on arrival)')
@@ -1236,14 +1260,14 @@ def build_power(ctx):
     pts = [(bx, PACK_L / 2, PACK_ZL), (bx, PACK_L / 2 + 0.0015, PACK_ZL), (bx, PACK_L / 2 + 0.0015, zt + 0.0006), (bx, 0.017, zt + 0.0006)]
     # balance lead drawn as a wire (E-HRN-14, harness build, D-199)
     pk.box((bx - 2.9 * MM, 0.017 - 14.8 * MM, zt), (bx + 2.9 * MM, 0.017, zt + 9.8 * MM - 2.6 * MM), name='JST-XH 5-pin plug (EST height; V octopart 14.8 x 5.7 mm)')   # housing 14.8 x 5.7 V (octopart/JST XHP-5 listing 2026-11-15); height listing 9.8 mm is the mounted height: 7.2 EST drawn
-    pd = ctx.part('PWR-003', rgb=(0.35, 0.35, 0.38))
-    pd.box((PACK_X[0] + 0.0025, -0.050, 0.008), (PACK_X[0] + 0.0325, 0.050, 0.008 + PAD_T), name='anti-slip pad 100 x 30 x 1.0 mm (EST)')
+    pd = ctx.part('PWR-003', rgb=(0.08, 0.08, 0.08))
+    pd.box((PACK_X_FLY[0] + 0.0025, -0.050, 0.008), (PACK_X_FLY[0] + 0.0325, 0.050, 0.008 + PAD_T), name='anti-slip pad 100 x 30 x 1.0 mm (EST)')
+    blk = ctx.part('PWR-004', rgb=(0.85, 0.85, 0.80))
+    blk.box((BLOCK_X[0], -BLOCK_HY, 0.008), (BLOCK_X[1], BLOCK_HY, 0.008 + BLOCK_H), name='pack forward block (XPS, T-335)')
     # strap loop: axis x, ring around tray + pack
     ctx_strap = ctx.part('PWR-002', rgb=(0.1, 0.1, 0.1))
-    xf_, xa_ = STRAP_XI
     for sy_ in (1, -1):                           # D-224 rung 3a: two straps, each a rounded ring in the x-z plane round the plate (front / aft edges) and the pack, y +-35 +- 10
-        ctx_strap.prism('Y', sy_ * STRAP_YC - STRAP_W / 2, [_rrect(xf_ - STRAP_T, STRAP_ZB - STRAP_T, xa_ + STRAP_T, STRAP_ZT + STRAP_T, 0.0012, 3),
-                                                              [(xf_, STRAP_ZB), (xa_, STRAP_ZB), (xa_, STRAP_ZT), (xf_, STRAP_ZT)]], STRAP_W, name='strap loop %s' % ('+y' if sy_ > 0 else '-y'))
+        ctx_strap.prism('Y', sy_ * STRAP_YC - STRAP_W / 2, [strap_loop(STRAP_T), strap_loop()], STRAP_W, name='strap loop %s' % ('+y' if sy_ > 0 else '-y'))
 
 
 def rx_antenna_paths():
@@ -1991,7 +2015,56 @@ def _route_centroid(pts):
 _ci, _li = _route_centroid(bat_in_route()[0])
 _co, _lo = _route_centroid(bat_out_route()[0])
 BAT_PATH_G = round(2 * (_li + _lo) * WIRE_G_PER_M[12], 1)
-BAT_PATH_CG = [(_ci[k] * _li + _co[k] * _lo) / (_li + _lo) for k in range(3)]    # CAD centroid of the two 12 AWG pairs (the rest of HRN-001 sits at the lump position below)
+BAT_PATH_CG = [(_ci[k] * _li + _co[k] * _lo) / (_li + _lo) for k in range(3)]    # CAD centroid of the two 12 AWG pairs
+
+
+def _pts_after(pts, d):
+    """The polyline from the point d metres along it to its end."""
+    for i in range(len(pts) - 1):
+        L = math.dist(pts[i], pts[i + 1])
+        if d <= L:
+            return [tuple(pts[i][k] + (pts[i + 1][k] - pts[i][k]) * d / L for k in range(3))] + list(pts[i + 1:])
+        d -= L
+    return pts[-2:]
+
+
+def hrn_rows():
+    """T-335 (docs/audits/2026-12-24-harness-cg-check.md s1, s2, s5): the HRN_ITEMS rows as point masses, each on its own drawn route: [(row, g, (x, y, z))], one entry per route segment, so that the rows also give the spread (own inertia).
+    Phase extensions start 80 mm along the route (100 mm of stock lead, which is in the motor mass, less the 20 mm splice overlap). Splices sit at that start. The 5.0 g row has no route: mean of the other rows."""
+    g = [v for _n, v in HRN_ITEMS]
+    out = []
+
+    def routes(row, mass, lines):                       # split a row over its routes by length
+        segs = [(math.dist(a, b), tuple((a[k] + b[k]) / 2 for k in range(3))) for l in lines for a, b in zip(l, l[1:])]
+        tot = sum(L for L, _c in segs)
+        out.extend((row, mass * L / tot, c) for L, c in segs)
+    cl = lambda ps: [ps[0]]                             # centre line of the bundle; every *_strands function returns (centre line, strands)
+    ph = [_pts_after(phase_path(st, ESC_PADS[st][0], ESC_PADS[st][1], ESC_TOP + 0.002)[0], LEAD_L - 0.020) for st in ST]
+    routes('phase extensions', g[0], ph)
+    for p in ph:
+        out.append(('phase splices', g[1] / 4, tuple(p[0])))
+    bi, bo = bat_in_route()[0], bat_out_route()[0]
+    routes('battery pairs', g[2], [bi, bo])
+    for p in (bi[0], bi[-1], bo[0], bo[-1]):              # 2 XT90 cups, 2 + 2 FC pads, 2 ESC pads
+        out.append(('power joints', g[3] / 4, tuple(p)))
+    routes('ESC signal', g[4], cl(esc_strands()))
+    routes('RX and GPS leads', g[5], cl(uart_strands()) + cl(gps_strands()))
+    routes('airspeed lead', g[6], cl(i2c_strands()))
+    sr, sl = cl(servo_strands(1)), cl(servo_strands(-1))
+    routes('groove ties', g[7], sr + sl)
+    for sts, e in ((sr, SERVO_EXT_R), (sl, SERVO_EXT_L)):   # the extension is the first e metres from the FC pads
+        for l in sts:
+            keep = max(0.0, _plen(l) - e)
+            routes('servo lead extensions', g[8] * e / (SERVO_EXT_R + SERVO_EXT_L) / len(sts), [_pts_after(list(l)[::-1], keep)])
+    M_ = sum(r[1] for r in out)
+    out.append(('sleeves, ties, tape, solder', g[9], tuple(sum(r[1] * r[2][k] for r in out) / M_ for k in range(3))))
+    assert abs(sum(r[1] for r in out) - sum(g)) < 1e-6
+    return out
+
+
+HRN_ROWS = hrn_rows()
+HRN_CG = tuple(sum(r[1] * r[2][k] for r in HRN_ROWS) / sum(r[1] for r in HRN_ROWS) for k in range(3))
+HRD_X = 0.088                               # T-335: epoxy, screws and paint lump at the contact-area mean of the CAD joints, x 88 mm (docs/audits/2026-12-24-harness-cg-check.md s4; was typed at 100 mm without a source)
 PARTS['HRN-001']['name'] = 'Harness remainder, bottom-up (D-198): phase-lead extensions, splices, ESC ribbon, sensor leads, servo ties, sleeves / ties / tape / solder - lumped'
 
 
@@ -2004,8 +2077,7 @@ def _wire_l(ctx, eid, ps):
 def build_harness(ctx):
     build_raceway(ctx)
     h = ctx.part('HRN-001', proxy=True)
-    _f = BAT_PATH_G / PARTS['HRN-001']['mass_g']                 # AM-071: the 12 AWG battery pairs are lumped in HRN-001: the lump sits at the weighted CG of the old lump (x 31, y 0, z 5) and the pairs' centroid
-    h.cylinder('X', ((0.031 * (1 - _f) + BAT_PATH_CG[0] * _f) - 0.001, BAT_PATH_CG[1] * _f, 0.005 * (1 - _f) + BAT_PATH_CG[2] * _f), 0.002, 0.001, name='harness lump (CG includes the 12 AWG battery pairs, AM-071)')
+    h.cylinder('X', (HRN_CG[0] - 0.001, HRN_CG[1], HRN_CG[2]), 0.002, 0.001, name='harness lump at the mass centroid of its rows (hrn_rows, T-335)')
     z_pad = ESC_TOP + 0.002
     bx, by = ESC_PADS['BAT']
     # XT90 male half, pins (mated to the female, sockets, on the pack lead); AM-071 C-1: the 12 AWG pairs run to the FC BAT-IN / GND pads (E-HRN-12) and from the FC BAT-OUT / GND pads to the ESC battery pads (E-HRN-15)
@@ -2028,7 +2100,7 @@ def build_harness(ctx):
         y1 = LEAD_Y1 + k * LEAD_PITCH / 2
         sk = lambda x_: zu(x_) + LEAD_D / 2 + 0.0024            # on the skin, taped (chord of the convex skin under the arcs: 0.9 mm of lift)
         wp = [(xk, PACK_L / 2 - 0.0001, PACK_ZL), (xk, y1, PACK_ZL), (xk, y1, sk(xk) + 0.002)]
-        wp += [(x_, y1, sk(x_)) for x_ in (0.003, 0.015, 0.027, 0.039, 0.051, 0.057)]      # T-077 p5 3b: the XT pair is 15 mm further forward; AM-071: the 30 mm XT90 pair starts at x 64 (back face of the pack half), last skin waypoint 7 mm before it
+        wp += [(x_, y1, sk(x_)) for x_ in (0.003, 0.015, 0.027, 0.039, 0.051, 0.057) if x_ > PACK_XL + 0.012]      # T-077 p5 3b: the XT pair is 15 mm further forward; AM-071: the 30 mm XT90 pair starts at x 64 (back face of the pack half), last skin waypoint 7 mm before it
         wp += [(_xt0, y1, XT_Z)]
         Pk, rk = _smooth(wp, [0.004, 0.005] + [0.04] * (len(wp) - 3))
         leads.append((Pk, rk))
@@ -2110,7 +2182,7 @@ def build_assembly(ctx):
             bcuts_.pop(pid_, None)
             for s_, m_, _n, _shop in sk_.cuts:
                 ctx.backend.cut(sk_, s_, m_)
-    hw.cylinder('X', (0.100, 0.0, 0.0), 0.002, 0.001, name='hardware lump')
+    hw.cylinder('X', (HRD_X - 0.001, 0.0, 0.0), 0.002, 0.001, name='hardware lump')
     comps = ctx.components
     for e in EDGES:
         via = e['via']

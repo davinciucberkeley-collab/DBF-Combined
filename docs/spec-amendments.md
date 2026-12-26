@@ -4469,3 +4469,77 @@ Verbatim (Dillon, answering "Do you want the bibliography fix committed and push
 > Yes, push it
 
 Reading: the go for one local commit of the bibliography fix (the bibliography, its reviewed title list with NACA TN 2960 added, the Explorer page files and the rebuild log) and one push of `redesign/v1`. No merge. Done by the audit conductor session: the fix session (T-296) was idle and did not receive the message.
+
+## AM-456 — 2026-12-24 — Hangar first
+
+Verbatim (Dillon, asked "Is there still anything else that needs to be fixed from the audit", then answering "Which remaining audit work should start first?" with the choices "Hangar first" and "Small fixes first"):
+
+> Hangar first
+
+Reading: start the hangar steps H-1 to H-5 of `docs/audits/2026-12-22-preorder-audit.md` section 4 before the small no-decision fixes (task T-311), in a separate Opus session as for AM-452. The hangar target is the recommended one of D10 (no unexplained failure; Dillon may change it). Hangar core changes are prepared as pull requests for Tristan. This is not a go to push a branch, open a pull request, merge, or delete the waiting D-286 re-import in `../dbf-hangar-reimport`: the session asks first.
+
+## AM-457 — 2026-12-24 — Explain the open decisions
+
+Verbatim (Dillon, sent while AM-456 was being set up):
+
+> Explain all of the things waiting on my decision
+
+Reading: a direct question. Answer in the conversation with every open decision (D1 to D14 and D16; D15 is done), its options and the recommendation, from section 2 of the audit report and `docs/audits/2026-12-22-audit-fixes.md`. No file is changed by the answer.
+
+## AM-458 — 2026-12-24 — Dillon's answers to the audit decisions
+
+Verbatim (Dillon, answering the list of open decisions D1 to D14 and D16 of `docs/audits/2026-12-22-preorder-audit.md` section 2 as explained to him under AM-457):
+
+> D1: b, D2: recommend, D8: Recommended, D9: go through whatever sims are required to get the best result, D3: We can't count on borrowing anything, if needed, look into revising the design to achieve the budget requirement, D4: Keep the current flight pack as we have time to wait for a restock, but look into potential other options. D5: If they perform the same and are the same cost then go for the one that is in stock. D6: Keep with the current one but research alternatives to have ready. D14: Buy if possible. D7: use standard sedan sizing. D12: We have not started any of that yet. D13: Assume we can, we will check after break. D16: The team will have around 10 hours per person to put towards the project each week at the minimum. D11: confirm. Is that all you need?
+
+Reading, one line per decision:
+
+- **D1 = (b):** close the cruise shortfall by re-deriving the mission need (a derived requirement, ours to set), not by fin fillets and arm fairings. The audited drag goes into the parameters in the same change, so no claim passes on the old low figure. Mission numbers stay provisional until the bench test of D2 gives hover watts.
+- **D2 = as recommended:** the TP-1 bench set (one motor, propellers, ESC, one pack, charger, watt meter, scale) is ordered first; airframe materials are held until TP-1 and D1 are settled. Dillon places every order; this is not a purchase by an agent.
+- **D8 = as recommended:** transition start height 35 m, racetrack leg 120 m.
+- **D9:** the go for the simulation rounds needed to reach the best result after these changes (the ask-first rule of AM-033 is met for these rounds). The standing compute rule still applies: one round per settled design state where that is enough.
+- **D3:** nothing may be counted as borrowed. Every missing line goes into the BOM at a read price. If the total then exceeds $2,000, the design is revised until it meets the budget; the budget stays a hard limit.
+- **D4:** keep flight pack W01 and wait for the restock; research alternatives and keep them ready.
+- **D5:** buy the colour that is in stock (Crush Blue), on the condition that it is the same radio at the same price.
+- **D6:** keep the chosen damper fluid; research alternatives of the same viscosity to have ready.
+- **D14:** buy the third servo if the budget allows it.
+- **D7:** show the trunk fit against a standard sedan trunk (cited dimensions) in place of a measurement.
+- **D12:** FAA registration, TRUST and Remote ID are not started. They become open items owned by Dillon. The flying field is not named, so whether the Remote ID module must be bought is open: asked of Dillon.
+- **D13:** assume Jacobs can print, cut and test as planned; marked as an assumption, to be checked after the winter break.
+- **D16:** at least 10 hours per person per week, 40 team hours a week for four people; the schedule is re-run with that.
+- **D11:** confirmed: sockets on the packs, pins on the aircraft.
+- **D10** (not mentioned): the recommended target stands, as taken under AM-456.
+
+Not a go for: a purchase, a commit, a push, a pull request, or a film re-render.
+
+## AM-459 — 2026-12-24 — Flying field not decided
+
+Verbatim (Dillon, answering "Which flying field will you use, and is it an FAA-recognized (FRIA) site?"):
+
+> Not decided yet
+
+Reading: the field stays open (D12). Until Dillon names a field that is an FAA-recognized site, the Remote ID module ($44.09, price from the audit, to be re-read) is carried in the BOM as a reserved line that counts toward the $2,000 limit, and is released if the field turns out to be such a site. Team decision within the budget constraint; Dillon may veto.
+
+## AM-460 — 2026-12-24 — Simulations may run freely while Dillon is away
+
+Verbatim (Dillon):
+
+> For D9, I will be away from my laptop for a while starting in in a couple hours, so feel free to run whatever sims you please
+
+Reading: widens the D9 go of AM-458. While Dillon is away from the laptop, any simulation the team judges useful may run on it (SITL flight, hover, transition, landing, failsafe and wind cases, finite-element and vibration sweeps, flutter, gain-margin scans), not only the smallest set; long runs are best placed in that window. Unchanged: a target is never accepted without being run, results are reported against their limits with each fail named, and this is not a go for a film re-render, a purchase, a commit or a push. Questions for Dillon are collected for his return rather than blocking the runs.
+
+## AM-461 — 2026-12-24 — Dillon is away: the simulation runs may start
+
+Verbatim (Dillon):
+
+> I am now stepping away so feel free to start the sims when you see fit
+
+Reading: the leaving signal that AM-460 waited for. The long simulation runs may start on the laptop at the team's timing; the team's timing is after the CAD batch (harness mass on its routes, T-318; pack tray travel) and the three 3-D gates on the changed files, so the runs use the corrected mass, CG and inertia. Unchanged from AM-460: nothing is accepted without being run, each result is reported against its limit with each fail named, questions for Dillon are collected for his return, and this is not a go for a film re-render, a purchase, a commit, a push or a pull request.
+
+## AM-462 — 2026-12-26 — Commit the decision work
+
+Verbatim (Dillon, answering "Should I commit this work to the branch redesign/v1, without pushing it?"):
+
+> Commit the working tree changes with a sensible message.
+
+Reading: the go for one local commit on `redesign/v1` of the work under AM-458 to AM-461 (T-311 to T-437, D-290 to D-312). No push, no pull request, no merge, no purchase. Left out: the raw simulation folders (T286_data, T293_sims, T336 to T354 folders under `redesign/qp/A/mechanism/out/`; some hold the laptop user path), except the eight result files that the proof chain names, and the older untracked files that AM-453 left out (T187, T192, T195, T200, two T236 pictures, the 2 December meeting notes).

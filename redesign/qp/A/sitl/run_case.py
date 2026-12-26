@@ -1,6 +1,7 @@
 """Run one A hover case: ArduPlane SITL (JSON backend) + a_plant.py, then summarise. Run with the venv python that has pymavlink.
 usage: run_case.py <tag> [key=value ...]
   keys: wind (m/s) from (deg, wind FROM direction; belly faces 0) mass gust gust_at turb hold thrust_scale cant seed mode
+        T-336: fence=0 lua=0 pack=fwd|fly
         P:NAME=VALUE  -> override a parameter in the SITL defaults
 Environment: SCR = folder holding sitl/ (ArduPlane.elf + cyg*.dll), src/quadplane.parm. Outputs in runs/<tag>/ next to this file."""
 import json, math, os, subprocess, sys, time
@@ -14,13 +15,13 @@ kv = dict(a.split("=", 1) for a in sys.argv[2:] if not a.startswith("P:"))
 pov = dict(a[2:].split("=", 1) for a in sys.argv[2:] if a.startswith("P:"))
 run = os.path.join(HERE, "runs", tag); os.makedirs(run, exist_ok=True)
 for f in os.listdir(run):
-    if f in ("eeprom.bin", "mav.parm") or f.endswith(".log"):
+    if f in ("eeprom.bin", "mav.parm", "result.json", "case.csv") or f.endswith(".log"):      # T-404 m4: an old result must not be judged in place of a flight that was killed
         try: os.remove(os.path.join(run, f))
         except OSError: pass
 
 # ---- SITL defaults: A.param minus board-only names, plus SIM-only overrides (listed in SITL-A.md)
 PARAM = os.path.join(HERE, "..", "A.param")
-SKIP = ("SERVO_BLH", "SERVO_DSHOT", "SERIAL", "RSSI", "INS_HNTCH", "INS_LOG", "BATT_", "ARSPD_", "COMPASS", "INS_POS", "GPS1_POS",
+SKIP = ("SERVO_BLH", "SERVO_DSHOT", "SERIAL", "RSSI", "INS_HNTCH", "INS_LOG", "BATT_VOLT_MULT", "BATT_AMP_PERVLT", "ARSPD_", "COMPASS", "INS_POS", "GPS1_POS",
         "AHRS_ORIENTATION", "RC9_OPTION", "RC5_OPTION", "RC_OPTIONS", "FLTMODE_CH", "FLTMODE", "Q_M_PWM_TYPE", "BRD_", "INITIAL_MODE")
 # T-151A optional: NOTCH1=1 in the environment loads the INS_HNTCH_* bank from A.param (default: skipped, as before)
 if os.environ.get("NOTCH1") == "1": SKIP = tuple(p for p in SKIP if p != "INS_HNTCH")
@@ -31,10 +32,17 @@ for ln in open(PARAM, encoding="utf-8"):
     k, v = [x.strip() for x in s.split(",", 1)]
     if any(k.startswith(p) for p in SKIP): continue
     lines.append((k, v))
-over = dict(Q_M_PWM_TYPE=0, BATT_MONITOR=0, ARSPD_TYPE=0, ARMING_CHECK=0, FLTMODE_CH=6, FLTMODE1=17, FLTMODE2=5, FLTMODE3=7, FLTMODE4=18,
-            FLTMODE5=11, FLTMODE6=19, SERVO5_MIN=1000, SERVO5_MAX=2000, SERVO6_MIN=1000, SERVO6_MAX=2000, SIM_SPEEDUP=1, FENCE_ENABLE=0,
-            THR_FAILSAFE=0, FS_GCS_ENABL=0, SIM_RC_FAIL=0, RNGFND1_TYPE=0, EK3_ENABLE=1)
+# T-336 (audit E4-9): fence, throttle failsafe and battery monitor from A.param in every run, as in flight. Only the analog scaling (BATT_VOLT_MULT, BATT_AMP_PERVLT) follows the simulated sensor.
+# T-404 m9: ARMING_CHECK=0 does nothing in 4.7 (ARMING_SKIPCHK now); the arm command carries the force code
+over = dict(Q_M_PWM_TYPE=0, BATT_VOLT_MULT=10.1, BATT_AMP_PERVLT=17, SIM_BATT_VOLTAGE=float(kv.get("vrest", 14.92)), ARSPD_TYPE=0, ARMING_CHECK=0, FLTMODE_CH=6, FLTMODE1=17, FLTMODE2=5, FLTMODE3=7, FLTMODE4=18,
+            FLTMODE5=11, FLTMODE6=19, SERVO5_MIN=1000, SERVO5_MAX=2000, SERVO6_MIN=1000, SERVO6_MAX=2000, SIM_SPEEDUP=1,
+            FS_GCS_ENABL=0, SIM_RC_FAIL=0, RNGFND1_TYPE=0, EK3_ENABLE=1)
+if kv.get("fence", "1") == "0": over["FENCE_ENABLE"] = 0
 over.update(pov)
+_sl = os.path.join(run, "scripts", "spin_cap.lua")          # T-336: the spin-cap schedule flies on the aircraft, so it is on by default (lua=0 switches it off)
+if kv.get("lua", "1") == "1":
+    os.makedirs(os.path.dirname(_sl), exist_ok=True); open(_sl, "w", newline="\n").write(open(os.path.join(HERE, "lua", "spin_cap.lua"), encoding="utf-8").read())
+elif os.path.exists(_sl): os.remove(_sl)
 d = {k: v for k, v in lines}; d.update({k: str(v) for k, v in over.items()})
 dfile = os.path.join(run, "A_sitl.parm")
 open(dfile, "w").write("\n".join(f"{k} {v}" for k, v in d.items()) + "\n")
@@ -45,6 +53,8 @@ cfg = dict(out=os.path.join(run, "case"), wind=float(kv.get("wind", 0)), wind_fr
            fin_s=float(kv.get("fin_s", 1)), inst=int(kv.get("inst", 0)))
 for _k, _f in (("x2216_hover", int), ("vrest", float)):      # AM-062 (D-258) opt-in: X2216 hover thrust model in a_plant (needs A_MOTOR=x2216), pack rest voltage
     if _k in kv: cfg[_k] = _f(kv[_k])
+if "pack" in kv: cfg["pack"] = kv["pack"]
+if "prof" in kv: cfg["wind_prof"] = int(kv["prof"])        # T-392: wind= is the hand reading at 2 m, stronger with height
 if "cg" in kv: cfg["cg_aft"] = float(kv["cg"]) * 1e-3     # T-101 AM-061 opt-in: CG aft of the LE, mm (a_plant re-references the aero arms); default = cad_mass.json
 INST = int(kv.get("inst", 0))
 plant = subprocess.Popen([sys.executable, os.path.join(HERE, "a_plant.py"), json.dumps(cfg)], stdout=open(os.path.join(run, "plant.log"), "w"),
@@ -91,7 +101,7 @@ try:
     res["readback"] = {k: getp(k) for k in ("Q_ANGLE_MAX", "Q_A_ANGLE_MAX", "Q_LOIT_ANG_MAX", "Q_M_SPIN_MAX", "Q_M_THST_EXPO", "Q_A_RAT_RLL_P",
                                             "Q_A_RAT_YAW_P", "Q_FRAME_CLASS", "Q_TAILSIT_ENABLE", "Q_WVANE_ENABLE", "Q_A_ANGLE_BOOST", "Q_TAILSIT_DSKLD",
                                             "Q_P_NE_VEL_I", "Q_P_NE_VEL_IMAX", "Q_P_NE_VEL_D", "Q_P_ACC_XY_P", "Q_P_ACC_XY_I", "Q_PILOT_ACCEL", "Q_PILOT_SPD_UP", "Q_LOIT_ANG_MAX", "Q_P_NE_POS_P", "Q_P_NE_VEL_P", "Q_TAILSIT_MOTMX")}
-    run_for(30)                                              # EKF settle
+    run_for(30); ok = run_for(90, lambda: any("EKF3 active" in e[1] for e in events)); res["estimator_ready"] = ok; assert ok, "main estimator never in use"; run_for(3)      # T-403: as on the ground of the real aircraft (pre-arm check), see run_fwd.py settle()
     m.mav.command_long_send(m.target_system, m.target_component, 400, 0, 1, 21196, 0, 0, 0, 0, 0)
     run_for(5, lambda: st["armed"])
     rc[5] = 1556; run_for(3)                                  # R9 slot 4 = QHOVER

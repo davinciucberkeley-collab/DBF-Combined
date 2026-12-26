@@ -19,9 +19,9 @@ Packs come with XT60 and are re-terminated to XT90 (A-P16). **Sockets (female) o
 - [ ] Look first: no puffing, dent, damaged lead or balance plug.
 - [ ] In the LiPo bag, on a non-flammable surface, sand within reach, attended, never in a car.
 - [ ] Pack between 10 and 45 C [2].
-- [ ] ToolkitRC M6AC charger (BOM W02), mode **LiPo balance charge**, 4S, balance lead in. Screen shows 4 cells and 4.20 V.
-- [ ] Current **2.8 A** (1C of 2,800 mAh, EST). The pack's own maximum charge rate is "-": read the label and never exceed it.
-- [ ] Adapter from the charger to XT90: none named in the BOM ("-").
+- [ ] ToolkitRC M450 charger (BOM W02), mode **LiPo balance charge**, 4S, balance lead in. Screen shows 4 cells and 4.20 V.
+- [ ] Current **2.8 A** (1C of 2,800 mAh, EST; the 50 W charger gives about 2.8 A at 16.8 V, CALC). The pack's own maximum charge rate is "-": read the label and never exceed it.
+- [ ] Charge lead: the charger output is XT60. Solder one lead: XT60 (W15) to the third XT90 pigtail with pins (W10). Check the polarity with the multimeter before the first charge.
 - [ ] Log pack id, mAh in, cell voltages.
 
 ## Store and carry
@@ -40,7 +40,7 @@ Packs come with XT60 and are re-terminated to XT90 (A-P16). **Sockets (female) o
 | Full 4S pack (4 cells) | 16.8 V | PAR |
 
 - One full pack per flight. Never re-fly a part-used pack [2].
-- Ammo can (**rubber gasket removed, so it vents**) and sand bucket 5 m from the pilot. The sand bucket is not a BOM line: bring one.
+- Ammo can (**rubber gasket removed, so it vents**) and the opened sand bag (C10) 5 m from the pilot.
 - After landing: unplug, check for heat or puffing, bag it, log mAh used.
 
 ## Damaged pack, crash or fire

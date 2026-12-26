@@ -4,10 +4,10 @@
  "parts": [
   {
    "id": "WNG-001",
-   "name": "Wing core, XPS 25 kg/m3 + tape skin + glue + hinge tape (lumped)",
+   "name": "Wing core, XPS 25 kg/m3, bare foam under the glass skin (|y| <= 400 mm) + tape skin on the two tips only (|y| > 400 mm, 4.0 g, put on after the glass has cured) + hinge tape; glue has no mass of its own: weigh it on the first core (T-335, E3-8)",
    "subsystem": "wing",
    "status": "MODELLED",
-   "mass_g": 105.7,
+   "mass_g": 84.2,
    "material": "XPS foam 25 kg/m3 + packing tape",
    "cg_xyz_m": [
     0.0868,
@@ -172,7 +172,7 @@
    "name": "Spar plug (centre clamp)",
    "subsystem": "wing",
    "status": "MODELLED",
-   "mass_g": 1.42,
+   "mass_g": 1.59,
    "material": "PETG (printed)",
    "cg_xyz_m": [
     0.06,
@@ -187,7 +187,7 @@
    "name": "Spar plug (right strut clamp)",
    "subsystem": "wing",
    "status": "MODELLED",
-   "mass_g": 1.42,
+   "mass_g": 1.59,
    "material": "PETG (printed)",
    "cg_xyz_m": [
     0.06,
@@ -202,7 +202,7 @@
    "name": "Spar plug (left strut clamp)",
    "subsystem": "wing",
    "status": "MODELLED",
-   "mass_g": 1.42,
+   "mass_g": 1.59,
    "material": "PETG (printed)",
    "cg_xyz_m": [
     0.06,
@@ -217,7 +217,7 @@
    "name": "Spar plug (right rib clamp)",
    "subsystem": "wing",
    "status": "MODELLED",
-   "mass_g": 1.42,
+   "mass_g": 1.59,
    "material": "PETG (printed)",
    "cg_xyz_m": [
     0.06,
@@ -232,7 +232,7 @@
    "name": "Spar plug (left rib clamp)",
    "subsystem": "wing",
    "status": "MODELLED",
-   "mass_g": 1.42,
+   "mass_g": 1.59,
    "material": "PETG (printed)",
    "cg_xyz_m": [
     0.06,
@@ -274,45 +274,45 @@
   },
   {
    "id": "WNG-007-R",
-   "name": "Elevon balance (D-187 v2, D-205, T-077 p8 R): 10.0 g lead strip 20 mm ahead of the hinge (7.0 x 1.19 mm x 106 mm, three layers of 1/64 in lead sheet; T-077 p8 flutter re-run) + 2 PETG/CF tabs 0.5 g (caps are separate parts WNG-008)",
+   "name": "Elevon balance and stop tabs (D-187 v2, D-205, T-077 p8, T-335 R): 9.9 g lead strip 20 mm ahead of the hinge (7.0 x 1.19 mm x 106 mm, three layers of 1/64 in lead sheet, two slots 1.2 x 3.5 mm for the tabs) + 2 carbon stop tabs on edge (1.0 mm in y = two layers of BOM T2 0.5 mm sheet, 4.0 mm deep, 15 mm into the elevon) 0.44 g + 2 epoxy-flock ties 3 mm wide between the glass skins 0.58 g (caps are separate parts WNG-008)",
    "subsystem": "wing",
    "status": "MODELLED",
-   "mass_g": 10.5,
-   "material": "lead + PETG/CF",
+   "mass_g": 10.91,
+   "material": "lead + CFRP sheet + epoxy / flock",
    "cg_xyz_m": [
-    0.1662,
+    0.1659,
     0.285,
-    -0.003
+    -0.00307
    ],
    "make_or_buy": "make",
    "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)"
   },
   {
    "id": "WNG-008-RU",
-   "name": "Lens cap + stop bosses (R, upper skin): wall 0.6 mm, >= 0.5 mm clearance to the lead at the +-21 deg stop",
+   "name": "Lens cap + stop bosses (R, upper skin): wall 0.6 mm, 2.2 mm over a 24 mm wide band at each boss (T-335), >= 0.5 mm clearance to the lead and tabs at the +-21 deg stop",
    "subsystem": "wing",
    "status": "MODELLED",
-   "mass_g": 3.5,
+   "mass_g": 6.51,
    "material": "PETG (printed)",
    "cg_xyz_m": [
-    0.16,
+    0.1599,
     0.285,
-    0.0054
+    0.006
    ],
    "make_or_buy": "make",
    "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)"
   },
   {
    "id": "WNG-008-RL",
-   "name": "Lens cap + stop bosses (R, lower skin): wall 0.6 mm, >= 0.5 mm clearance to the lead at the +-21 deg stop",
+   "name": "Lens cap + stop bosses (R, lower skin): wall 0.6 mm, 2.2 mm over a 24 mm wide band at each boss (T-335), >= 0.5 mm clearance to the lead and tabs at the +-21 deg stop",
    "subsystem": "wing",
    "status": "MODELLED",
-   "mass_g": 3.45,
+   "mass_g": 6.29,
    "material": "PETG (printed)",
    "cg_xyz_m": [
-    0.1616,
+    0.1613,
     0.285,
-    -0.0109
+    -0.0114
    ],
    "make_or_buy": "make",
    "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)"
@@ -349,45 +349,45 @@
   },
   {
    "id": "WNG-007-L",
-   "name": "Elevon balance (D-187 v2, D-205, T-077 p8 L): 10.0 g lead strip 20 mm ahead of the hinge (7.0 x 1.19 mm x 106 mm, three layers of 1/64 in lead sheet; T-077 p8 flutter re-run) + 2 PETG/CF tabs 0.5 g (caps are separate parts WNG-008)",
+   "name": "Elevon balance and stop tabs (D-187 v2, D-205, T-077 p8, T-335 L): 9.9 g lead strip 20 mm ahead of the hinge (7.0 x 1.19 mm x 106 mm, three layers of 1/64 in lead sheet, two slots 1.2 x 3.5 mm for the tabs) + 2 carbon stop tabs on edge (1.0 mm in y = two layers of BOM T2 0.5 mm sheet, 4.0 mm deep, 15 mm into the elevon) 0.44 g + 2 epoxy-flock ties 3 mm wide between the glass skins 0.58 g (caps are separate parts WNG-008)",
    "subsystem": "wing",
    "status": "MODELLED",
-   "mass_g": 10.5,
-   "material": "lead + PETG/CF",
+   "mass_g": 10.91,
+   "material": "lead + CFRP sheet + epoxy / flock",
    "cg_xyz_m": [
-    0.1662,
+    0.1659,
     -0.285,
-    -0.003
+    -0.00307
    ],
    "make_or_buy": "make",
    "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)"
   },
   {
    "id": "WNG-008-LU",
-   "name": "Lens cap + stop bosses (L, upper skin): wall 0.6 mm, >= 0.5 mm clearance to the lead at the +-21 deg stop",
+   "name": "Lens cap + stop bosses (L, upper skin): wall 0.6 mm, 2.2 mm over a 24 mm wide band at each boss (T-335), >= 0.5 mm clearance to the lead and tabs at the +-21 deg stop",
    "subsystem": "wing",
    "status": "MODELLED",
-   "mass_g": 3.5,
+   "mass_g": 6.51,
    "material": "PETG (printed)",
    "cg_xyz_m": [
-    0.16,
+    0.1599,
     -0.285,
-    0.0054
+    0.006
    ],
    "make_or_buy": "make",
    "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)"
   },
   {
    "id": "WNG-008-LL",
-   "name": "Lens cap + stop bosses (L, lower skin): wall 0.6 mm, >= 0.5 mm clearance to the lead at the +-21 deg stop",
+   "name": "Lens cap + stop bosses (L, lower skin): wall 0.6 mm, 2.2 mm over a 24 mm wide band at each boss (T-335), >= 0.5 mm clearance to the lead and tabs at the +-21 deg stop",
    "subsystem": "wing",
    "status": "MODELLED",
-   "mass_g": 3.45,
+   "mass_g": 6.29,
    "material": "PETG (printed)",
    "cg_xyz_m": [
-    0.1616,
+    0.1613,
     -0.285,
-    -0.0109
+    -0.0114
    ],
    "make_or_buy": "make",
    "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)"
@@ -620,7 +620,7 @@
    "part_b": "WNG-006-R",
    "via": "CT-EPOXY",
    "owner": "wing",
-   "notes": "balance horn root bonded to the elevon nose face (D-187)"
+   "notes": "two carbon stop tabs run 15 mm into flock-epoxy pockets in the elevon, tied to both glass skins (T-335, was a butt bond on the nose face, D-187)"
   },
   {
    "id": "E-WNG-30R",
@@ -628,7 +628,7 @@
    "part_b": "WNG-001",
    "via": "CT-EPOXY",
    "owner": "wing",
-   "notes": "lens cap flange bonded on the tape skin over the strip window; the stop bosses pass through the window to the tab (FIXES2)"
+   "notes": "lens cap flange bonded on the glass skin over the strip window; the stop bosses pass through the window to the tab (FIXES2)"
   },
   {
    "id": "E-WNG-31R",
@@ -636,7 +636,7 @@
    "part_b": "WNG-001",
    "via": "CT-EPOXY",
    "owner": "wing",
-   "notes": "lens cap flange bonded on the tape skin over the strip window; the stop bosses pass through the window to the tab (FIXES2)"
+   "notes": "lens cap flange bonded on the glass skin over the strip window; the stop bosses pass through the window to the tab (FIXES2)"
   },
   {
    "id": "E-WNG-4R",
@@ -668,7 +668,7 @@
    "part_b": "WNG-006-L",
    "via": "CT-EPOXY",
    "owner": "wing",
-   "notes": "balance horn root bonded to the elevon nose face (D-187)"
+   "notes": "two carbon stop tabs run 15 mm into flock-epoxy pockets in the elevon, tied to both glass skins (T-335, was a butt bond on the nose face, D-187)"
   },
   {
    "id": "E-WNG-30L",
@@ -676,7 +676,7 @@
    "part_b": "WNG-001",
    "via": "CT-EPOXY",
    "owner": "wing",
-   "notes": "lens cap flange bonded on the tape skin over the strip window; the stop bosses pass through the window to the tab (FIXES2)"
+   "notes": "lens cap flange bonded on the glass skin over the strip window; the stop bosses pass through the window to the tab (FIXES2)"
   },
   {
    "id": "E-WNG-31L",
@@ -684,7 +684,7 @@
    "part_b": "WNG-001",
    "via": "CT-EPOXY",
    "owner": "wing",
-   "notes": "lens cap flange bonded on the tape skin over the strip window; the stop bosses pass through the window to the tab (FIXES2)"
+   "notes": "lens cap flange bonded on the glass skin over the strip window; the stop bosses pass through the window to the tab (FIXES2)"
   },
   {
    "id": "E-WNG-4L",

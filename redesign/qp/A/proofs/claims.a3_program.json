@@ -23,12 +23,12 @@
     "budget": "P:req.budget_usd"
    },
    "outputs": {
-    "total_usd": 1991.9001625,
-    "total_30_usd": 2100.0835262500004,
-    "margin_usd": 8.099837499999921,
-    "margin_30_usd": -100.08352625000043,
-    "reserve_usd": 346.96668750000003,
-    "shipping_usd": 76.82000000000001
+    "total_usd": 1999.5440125000002,
+    "total_30_usd": 2124.6981587500004,
+    "margin_usd": 0.4559874999997646,
+    "margin_30_usd": -124.6981587500004,
+    "reserve_usd": 299.2835625,
+    "shipping_usd": 88.94000000000001
    },
    "input_values": {
     "rows": [
@@ -67,18 +67,18 @@
      [
       "W02",
       "power",
-      "RMRC",
+      "MotionRC",
       1.0,
-      68.33,
+      39.99,
       false
      ],
      [
       "W03",
       "power",
-      "RMRC",
-      2.0,
-      7.61,
-      false
+      "RDQ",
+      1.0,
+      7.49,
+      true
      ],
      [
       "W04",
@@ -101,8 +101,8 @@
       "power",
       "Local",
       1.0,
-      6.0,
-      true
+      3.99,
+      false
      ],
      [
       "W07",
@@ -110,7 +110,7 @@
       "Wiremasters",
       20.0,
       0.31,
-      false
+      true
      ],
      [
       "W08",
@@ -123,15 +123,15 @@
      [
       "W09",
       "power",
-      "Amazon",
+      "DollarTree",
       1.0,
-      2.0,
-      true
+      1.25,
+      false
      ],
      [
       "V01",
       "avionics",
-      "RMRC",
+      "MotionRC",
       1.0,
       76.99,
       false
@@ -149,7 +149,7 @@
       "avionics",
       "RMRC",
       1.0,
-      134.17,
+      130.85,
       false
      ],
      [
@@ -171,9 +171,9 @@
      [
       "V06",
       "avionics",
-      "RMRC",
+      "MotionRC",
       1.0,
-      14.99,
+      13.39,
       false
      ],
      [
@@ -188,7 +188,7 @@
       "M01",
       "mechanisms",
       "RMRC",
-      2.0,
+      3.0,
       13.99,
       false
      ],
@@ -205,7 +205,7 @@
       "airframe",
       "Local",
       1.0,
-      45.0,
+      30.98,
       true
      ],
      [
@@ -251,9 +251,9 @@
      [
       "R05",
       "airframe",
-      "Amazon",
+      "RMRC",
       1.0,
-      10.0,
+      12.32,
       true
      ],
      [
@@ -261,7 +261,7 @@
       "airframe",
       "RMRC",
       1.0,
-      13.98,
+      8.99,
       false
      ],
      [
@@ -277,7 +277,7 @@
       "ground_test",
       "Amazon",
       1.0,
-      45.15,
+      9.99,
       true
      ],
      [
@@ -305,27 +305,11 @@
       true
      ],
      [
-      "B03",
-      "ground_test",
-      "Amazon",
-      1.0,
-      9.99,
-      false
-     ],
-     [
-      "B04",
-      "ground_test",
-      "Amazon",
-      1.0,
-      15.0,
-      true
-     ],
-     [
       "R11",
       "airframe",
       "Local",
       1.0,
-      10.0,
+      11.99,
       true
      ],
      [
@@ -335,14 +319,6 @@
       1.0,
       10.99,
       false
-     ],
-     [
-      "R13",
-      "airframe",
-      "Amazon",
-      1.0,
-      6.0,
-      true
      ],
      [
       "T1",
@@ -385,30 +361,6 @@
       false
      ],
      [
-      "T6",
-      "ground_test",
-      "Amazon",
-      1.0,
-      14.99,
-      true
-     ],
-     [
-      "T7",
-      "ground_test",
-      "Amazon",
-      1.0,
-      23.79,
-      true
-     ],
-     [
-      "T8",
-      "ground_test",
-      "Amazon",
-      1.0,
-      24.69,
-      true
-     ],
-     [
       "T9",
       "ground_test",
       "Amazon",
@@ -427,10 +379,10 @@
      [
       "R15",
       "airframe",
-      "Carbonwebshop",
-      1.0,
-      48.73,
-      false
+      "eBay",
+      2.0,
+      19.5,
+      true
      ],
      [
       "T11",
@@ -487,6 +439,246 @@
       1.0,
       5.37,
       false
+     ],
+     [
+      "V08",
+      "avionics",
+      "RDQ",
+      1.0,
+      36.99,
+      false
+     ],
+     [
+      "R17",
+      "airframe",
+      "AMain",
+      1.0,
+      7.15,
+      true
+     ],
+     [
+      "R18",
+      "airframe",
+      "Local",
+      2.0,
+      1.99,
+      false
+     ],
+     [
+      "W12",
+      "power",
+      "RMRC",
+      4.0,
+      0.79,
+      false
+     ],
+     [
+      "W13",
+      "power",
+      "RMRC",
+      1.0,
+      1.46,
+      true
+     ],
+     [
+      "W14",
+      "power",
+      "RMRC",
+      1.0,
+      4.99,
+      false
+     ],
+     [
+      "W15",
+      "power",
+      "RMRC",
+      1.0,
+      5.49,
+      true
+     ],
+     [
+      "W16",
+      "power",
+      "RMRC",
+      1.0,
+      2.09,
+      true
+     ],
+     [
+      "W17",
+      "power",
+      "DollarTree",
+      1.0,
+      1.5,
+      false
+     ],
+     [
+      "W18",
+      "power",
+      "DollarTree",
+      1.0,
+      1.5,
+      false
+     ],
+     [
+      "G06",
+      "ground_test",
+      "Local",
+      1.0,
+      11.99,
+      true
+     ],
+     [
+      "G07",
+      "ground_test",
+      "Amazon",
+      1.0,
+      10.49,
+      true
+     ],
+     [
+      "G08",
+      "ground_test",
+      "Amazon",
+      1.0,
+      9.99,
+      true
+     ],
+     [
+      "G09",
+      "ground_test",
+      "Local",
+      1.0,
+      6.99,
+      true
+     ],
+     [
+      "G10",
+      "ground_test",
+      "Local",
+      1.0,
+      5.99,
+      true
+     ],
+     [
+      "G11",
+      "ground_test",
+      "Local",
+      1.0,
+      13.98,
+      true
+     ],
+     [
+      "T7",
+      "airframe",
+      "DollarTree",
+      1.0,
+      1.5,
+      true
+     ],
+     [
+      "C09",
+      "ground_test",
+      "DollarTree",
+      4.0,
+      1.5,
+      true
+     ],
+     [
+      "C10",
+      "ground_test",
+      "Local",
+      1.0,
+      5.68,
+      true
+     ],
+     [
+      "C11",
+      "ground_test",
+      "DollarTree",
+      1.0,
+      4.5,
+      true
+     ],
+     [
+      "C12",
+      "airframe",
+      "Local",
+      1.0,
+      10.55,
+      true
+     ],
+     [
+      "C01",
+      "airframe",
+      "USComposites",
+      1.0,
+      5.95,
+      false
+     ],
+     [
+      "C02",
+      "airframe",
+      "USComposites",
+      1.0,
+      3.95,
+      false
+     ],
+     [
+      "C03",
+      "airframe",
+      "USComposites",
+      10.0,
+      0.5,
+      false
+     ],
+     [
+      "C04",
+      "airframe",
+      "DollarTree",
+      4.0,
+      1.5,
+      false
+     ],
+     [
+      "C05",
+      "airframe",
+      "Local",
+      1.0,
+      9.99,
+      true
+     ],
+     [
+      "C06",
+      "airframe",
+      "DollarTree",
+      1.0,
+      10.75,
+      true
+     ],
+     [
+      "C07",
+      "ground_test",
+      "Local",
+      1.0,
+      20.64,
+      true
+     ],
+     [
+      "C08",
+      "airframe",
+      "Local",
+      1.0,
+      2.0,
+      true
+     ],
+     [
+      "C13",
+      "airframe",
+      "DollarTree",
+      1.0,
+      2.75,
+      true
      ]
     ],
     "tax": 0.1025,
@@ -497,40 +689,28 @@
       2.99
      ],
      [
-      "Alcobra",
-      10.71
-     ],
-     [
       "Amazon",
       0.0
      ],
      [
-      "Carbonwebshop",
-      25.0
+      "DollarTree",
+      0.0
      ],
      [
       "Local",
       0.0
      ],
      [
-      "Prusa",
-      10.71
+      "MotionRC",
+      0.0
      ],
      [
       "RDQ",
-      10.71
+      21.42
      ],
      [
       "RMRC",
-      0.0
-     ],
-     [
-      "SparkFun",
-      8.0
-     ],
-     [
-      "TMotor",
-      0.0
+      21.42
      ],
      [
       "USComposites",
@@ -550,16 +730,31 @@
      ],
      [
       "eBay",
-      8.95
+      4.99
      ]
     ],
     "bump": 0.3,
     "tubes": [
-     "R02",
-     "R08",
-     "R10",
-     "R15",
-     "R16"
+     [
+      "R02",
+      1.0
+     ],
+     [
+      "R08",
+      2.0
+     ],
+     [
+      "R10",
+      1.0
+     ],
+     [
+      "R15",
+      1.0
+     ],
+     [
+      "R16",
+      2.0
+     ]
     ],
     "rship": [
      10.71,
@@ -584,7 +779,7 @@
     "A-U1"
    ],
    "how": "python -I qp/A/bom_a.py (reads BOM-A.csv) gives the same total and margin. AM-013: the only budget gate is the total incl. crash reserve <= $2,000.",
-   "value": 1991.9001625
+   "value": 1999.5440125000002
   },
   {
    "id": "CL-A-COST-MARGIN30",
@@ -597,7 +792,7 @@
     "A-U1"
    ],
    "how": "python -I qp/A/bom_a.py; the board G7 rule (margin >= $100 at +30 %) is information only since AM-013.",
-   "value": -100.08352625000043
+   "value": -124.6981587500004
   },
   {
    "id": "CL-A-COST-BUDGET",
@@ -610,7 +805,7 @@
     "A-U1"
    ],
    "how": "python -I qp/A/bom_a.py; information only since AM-013; Makers Pass outside the budget (user, memory).",
-   "value": 2100.0835262500004
+   "value": 2124.6981587500004
   },
   {
    "id": "CALC-A-SCHED",
@@ -618,7 +813,7 @@
    "title": "schedule",
    "script": "redesign/qp/A/proofs/claims_a3_program.py",
    "function": "schedule",
-   "equation": "schedule_a.py: gates F01-F06 at booked x p mornings a week, one crash loop after F04; slack = deadline - end of F06; latest-safe F01 start by search",
+   "equation": "schedule_a.py: gates F01-F06 at booked x p mornings a week, p per gate from the wind limit of the flight card, one crash loop after F04; slack = deadline - end of F06; latest-safe F01 start by search",
    "inputs": {
     "gates": "P:sched.gates",
     "start": "P:sched.start",
@@ -629,13 +824,15 @@
     "booked": "P:sched.booked",
     "p": "P:sched.p_fly",
     "p_sens": "P:sched.p_fly_sens",
-    "req_f01": "P:sched.latest_safe_f01"
+    "req_f01": "P:sched.latest_safe_f01",
+    "closed": "P:sched.closed"
    },
    "outputs": {
-    "slack_days": 2,
-    "f01_slack_days": 2,
-    "f01_to_req_days": 2,
-    "slack_sens_days": -13
+    "slack_days": 3,
+    "f01_slack_days": 3,
+    "f01_to_req_days": 1,
+    "slack_sens_days": -9,
+    "slack_wait_days": -5
    },
    "input_values": {
     "gates": [
@@ -646,7 +843,7 @@
      5,
      3
     ],
-    "start": "2027-02-16",
+    "start": "2027-02-17",
     "deadline": "2027-04-30",
     "repair": 11,
     "redo": 3,
@@ -654,10 +851,34 @@
      "2027-03-22",
      "2027-03-26"
     ],
-    "booked": 4,
-    "p": 0.72,
-    "p_sens": 0.6,
-    "req_f01": "2027-02-18"
+    "booked": 5,
+    "p": [
+     0.66,
+     0.66,
+     0.58,
+     0.58,
+     0.58,
+     0.58
+    ],
+    "p_sens": [
+     0.66,
+     0.66,
+     0.45,
+     0.45,
+     0.45,
+     0.45
+    ],
+    "req_f01": "2027-02-18",
+    "closed": [
+     [
+      "2027-02-13",
+      "2027-02-15"
+     ],
+     [
+      "2027-03-20",
+      "2027-03-28"
+     ]
+    ]
    }
   },
   {
@@ -674,13 +895,13 @@
    "verifies": [
     "A-U2"
    ],
-   "how": "Input is the plan WITHOUT the coupon tests. With 48 h EST of coupon tests (schedule_a.py, T-304) F01 moves to 2 Mar 2027 and the slack is -11 d. Decision open (audit E4-6). Basis: F01 starts Tue 16 Feb 2027, 4 booked mornings a week, p 0.72 EST, one crash loop, F06 ends 28 Apr; Jacobs reopening 19 Jan is ASSUMED.",
-   "value": 2
+   "how": "Plan: 40 team hours a week (AM-458 D16), 48 h EST of coupon tests included, main order after TP-1 on 22 Jan, one repair set made before Jacobs closes on 20 Mar. If the main order waits for 29 Jan the plan ends 4 days late; everything ordered at once gives +11 d (schedule_a.py). Basis: F01 starts Wed 17 Feb 2027, 5 booked mornings a week, 66 % of them under the hover wind limit of 2.5 m/s (F01, F02) and 58 % under the limit for flights with a transition (F03 to F06), EST, one crash loop, F06 ends 27 Apr. With 4 mornings a week it ends 11 May, 11 days late. Five mornings take 51 to 55 team hours a week in the flight weeks, more than the 40 of AM-458 D16 (T-411, docs: SCHEDULE-A.md). Jacobs reopening 19 Jan is ASSUMED.",
+   "value": 3
   },
   {
    "id": "CL-A-SCHED-F01",
    "type": "claim",
-   "title": "Latest-safe F01 start minus the planned start (16 Feb, AM-037)",
+   "title": "Latest-safe F01 start minus the planned start (17 Feb, AM-037)",
    "calc": "CALC-A-SCHED",
    "output": "f01_slack_days",
    "unit": "d",
@@ -691,13 +912,13 @@
    "verifies": [
     "A-D8"
    ],
-   "how": "Input is the plan WITHOUT the coupon tests. With 48 h EST of coupon tests (schedule_a.py, T-304) F01 moves to 2 Mar 2027 and the slack is -11 d. Decision open (audit E4-6). Latest safe start 18 Feb against the planned 16 Feb.",
-   "value": 2
+   "how": "Plan: 40 team hours a week (AM-458 D16), 48 h EST of coupon tests included, main order after TP-1 on 22 Jan, one repair set made before Jacobs closes on 20 Mar. If the main order waits for 29 Jan the plan ends 4 days late; everything ordered at once gives +11 d (schedule_a.py). Latest safe start 20 Feb against the planned 17 Feb.",
+   "value": 3
   },
   {
    "id": "CL-A-SCHED-F01-DATE",
    "type": "claim",
-   "title": "Days from the planned F01 start (16 Feb) to the 2027-02-18 trigger",
+   "title": "Days from the planned F01 start (17 Feb) to the 2027-02-18 trigger",
    "calc": "CALC-A-SCHED",
    "output": "f01_to_req_days",
    "unit": "d",
@@ -708,19 +929,30 @@
    "verifies": [
     "A-D8"
    ],
-   "how": "Input is the plan WITHOUT the coupon tests. With 48 h EST of coupon tests (schedule_a.py, T-304) F01 moves to 2 Mar 2027 and the slack is -11 d. Decision open (audit E4-6). First tethered hover 16-21 Feb against the 2027-02-18 trigger (BOARD QP-3 R4).",
-   "value": 2
+   "how": "Plan: 40 team hours a week (AM-458 D16), 48 h EST of coupon tests included, main order after TP-1 on 22 Jan, one repair set made before Jacobs closes on 20 Mar. If the main order waits for 29 Jan the plan ends 4 days late; everything ordered at once gives +11 d (schedule_a.py). First tethered hover 17-22 Feb against the 2027-02-18 trigger (BOARD QP-3 R4).",
+   "value": 1
   },
   {
    "id": "CL-A-SCHED-SENS",
    "type": "claim",
-   "title": "Slack at p 0.60 (sensitivity, not the baseline)",
+   "title": "Slack if only 45 % of the mornings are calm enough for a transition (sensitivity, not the baseline)",
    "calc": "CALC-A-SCHED",
    "output": "slack_sens_days",
    "unit": "d",
-   "how": "Input is the plan WITHOUT the coupon tests. With 48 h EST of coupon tests (schedule_a.py, T-304) F01 moves to 2 Mar 2027 and the slack is -11 d. Decision open (audit E4-6).",
-   "note": "Sensitivity, no limit stated: at p 0.60 the plan ends 13 days after the deadline from the 16 Feb start, with 4 booked mornings and one crash loop.",
-   "value": -13
+   "how": "Plan: 40 team hours a week (AM-458 D16), 48 h EST of coupon tests included, main order after TP-1 on 22 Jan, one repair set made before Jacobs closes on 20 Mar. If the main order waits for 29 Jan the plan ends 4 days late; everything ordered at once gives +11 d (schedule_a.py).",
+   "note": "Sensitivity, no limit stated: 45 % is the share of Oakland mornings at 1.5 m/s or less. The plan then ends 9 days after the deadline; a sixth booked morning a week brings it back to 1 day before.",
+   "value": -9
+  },
+  {
+   "id": "CL-A-SCHED-REPAIR-WAITS",
+   "type": "claim",
+   "title": "Slack if the crash repair waits for Jacobs to open again on 29 March (information)",
+   "calc": "CALC-A-SCHED",
+   "output": "slack_wait_days",
+   "unit": "d",
+   "how": "Cut and print one repair set (arms, cups, ribs, feet) before Sat 20 Mar and agree on a room for gluing. Without that the plan ends 5 days late; 6 booked mornings a week or ordering everything at once bring it back in (schedule_a.py).",
+   "note": "Information, no limit: it shows what the plan depends on. Review T-342 B3.",
+   "value": -5
   },
   {
    "id": "CALC-A-BOX",
@@ -737,12 +969,12 @@
     "ASM-A-TRUNK"
    ],
    "outputs": {
-    "ratio": 1.0
+    "ratio": 0.996
    },
    "input_values": {
     "box": [
      0.95,
-     0.5,
+     0.498,
      0.394
     ],
     "lim": [
@@ -751,6 +983,121 @@
      0.4
     ]
    }
+  },
+  {
+   "id": "CALC-A-SEDAN",
+   "type": "calculation",
+   "title": "sedan fit",
+   "script": "redesign/qp/A/proofs/claims_a3_program.py",
+   "function": "sedan_fit",
+   "equation": "per sedan: max(span / inside width, span / (0.95 x lid opening width), length / floor length, height / inside height, height / (0.95 x lid opening height)), aircraft flat with the span across the car; worst of the three mid-size cars, and how many of all seven fit",
+   "inputs": {
+    "box": "P:box.packed_m",
+    "cars": "P:box.sedan",
+    "cut": "P:box.sedan_opening_factor",
+    "n_mid": "P:box.sedan_mid"
+   },
+   "outputs": {
+    "ratio": 0.9351562646118167,
+    "worst_all": 1.0360547036883547,
+    "n_fit": 4
+   },
+   "input_values": {
+    "box": [
+     0.95,
+     0.498,
+     0.394
+    ],
+    "cars": [
+     [
+      "Toyota Camry 2025+",
+      44.5,
+      39.0,
+      20.7,
+      44.9,
+      18.5
+     ],
+     [
+      "Honda Accord 2023+",
+      42.5,
+      39.4,
+      18.5,
+      43.3,
+      18.0
+     ],
+     [
+      "Nissan Altima 2019+",
+      40.9,
+      42.9,
+      20.5,
+      42.1,
+      21.7
+     ],
+     [
+      "Honda Civic 2022+",
+      40.0,
+      39.4,
+      22.4,
+      42.1,
+      18.5
+     ],
+     [
+      "Nissan Sentra 2020+",
+      40.0,
+      35.0,
+      19.0,
+      39.0,
+      17.0
+     ],
+     [
+      "Hyundai Elantra 2021+",
+      40.0,
+      28.0,
+      17.0,
+      44.5,
+      16.0
+     ],
+     [
+      "Toyota Corolla 2020+",
+      37.0,
+      35.0,
+      17.0,
+      38.0,
+      17.0
+     ]
+    ],
+    "cut": 0.95,
+    "n_mid": 3
+   }
+  },
+  {
+   "id": "CL-A-SEDAN-FIT",
+   "type": "claim",
+   "title": "Packed aircraft against the trunks of three mid-size sedans (Camry, Accord, Altima), worst dimension (1.0 = just fits)",
+   "calc": "CALC-A-SEDAN",
+   "output": "ratio",
+   "unit": "-",
+   "limit": {
+    "op": "<=",
+    "value": 1.0
+   },
+   "verifies": [
+    "A-U3"
+   ],
+   "how": "Try a 0.95 x 0.50 x 0.39 m cardboard box in the car that will be used.",
+   "note": "Trunk sizes come from a secondary site and are mostly estimates; its own 5 % allowance is taken off the lid openings. Of the compact cars only the Civic fits; Sentra, Elantra and Corolla do not (CL-A-SEDAN-COUNT).",
+   "value": 0.9351562646118167
+  },
+  {
+   "id": "CL-A-SEDAN-COUNT",
+   "type": "claim",
+   "title": "How many of seven common sedans take the packed aircraft, with the 5 % allowance (information)",
+   "calc": "CALC-A-SEDAN",
+   "output": "n_fit",
+   "unit": "-",
+   "how": "Try the cardboard box in the car that will be used.",
+   "note": "Information, no limit: Camry, Accord, Altima and Civic fit. The Sentra is 0.9 % and the Elantra 2.1 % over at the lid opening with the allowance; the Corolla is 0.4 in too narrow inside.",
+   "value": 4
   },
   {
    "id": "CL-A-BOX-FIT",
@@ -771,7 +1118,7 @@
     "ASM-A-TRUNK"
    ],
    "note": "limit 1.0 = the C3(a) box limit; the width 0.50 m sits exactly on the 0.50 m limit (ratio 1.00).",
-   "value": 1.0
+   "value": 0.996
   },
   {
    "id": "CALC-A-COLL-COUNT-READ",
@@ -936,10 +1283,10 @@
     "v": "P:cad3d.assy_steps_ok"
    },
    "outputs": {
-    "v": 77
+    "v": 78
    },
    "input_values": {
-    "v": 77
+    "v": 78
    }
   },
   {
@@ -957,7 +1304,7 @@
     "A-U4"
    ],
    "how": "python -I qp/A/cad/a_assembly.py: 0 blocked, 0 unsupported, no wire laid before its ends. Definition (T-123c, audit m2): every plan step, including the steps that place no part, counted from cad/out/ASSEMBLY.md; the limit is the step count the build guide states (77), so a step dropped from the sweep fails the claim. Was 60 against 60 (T-099 gates record: 66 steps).",
-   "value": 77
+   "value": 78
   },
   {
    "id": "CALC-A-ASSY-PARTS-READ",
@@ -970,10 +1317,10 @@
     "v": "P:cad3d.assy_parts_placed"
    },
    "outputs": {
-    "v": 137
+    "v": 138
    },
    "input_values": {
-    "v": 137
+    "v": 138
    }
   },
   {
@@ -991,7 +1338,7 @@
     "A-U4"
    ],
    "how": "a_assembly.py: 129 of 129 parts placed (T-099 gates record 2026-11-23), none missing from the sequence.",
-   "value": 137
+   "value": 138
   }
  ]
 }

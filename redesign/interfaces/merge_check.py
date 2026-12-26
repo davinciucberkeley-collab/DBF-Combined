@@ -13,6 +13,8 @@ marked "structural": false (ties, wire channels, labels, pitot tubing) do not co
 check; a part flagged "carried": true (harness bundle, label, consumables) held only by them is not floating, any
 other part held only by them is; 'unpowered' follows power-carrying wires from
 part_a (supply) to part_b (load), skipping "signal_only" leads and radio links; method "radio" (no wire block).
+
+T-350 (2026-12-24): a wire may have both ends on one part if term_a and term_b name two different drawn bodies of it.
 Python 3 stdlib only.
 """
 import argparse
@@ -197,6 +199,13 @@ def _check_schema(g):
                 g.add('WARN', 'no-cg', pid, 'cg_xyz_m missing on a %s part' % p.get('status'))
 
 
+def two_terminations(e):
+    """True if the edge names two different drawn bodies, term_a and term_b, as its ends (a pack's balance lead starts at its
+    cells and stops at its own plug). fusion/check.py same_part_ends then checks that the drawn wire really ends on them."""
+    a, b = (e[k].strip().lower() if isinstance(e.get(k), str) else '' for k in ('term_a', 'term_b'))
+    return bool(a and b and a != b)
+
+
 def _check_edges(g):
     for eid, e in g.edges.items():
         miss = [f for f in _missing(e, EDGE_FIELDS) if f != 'notes'] + (['notes'] if 'notes' not in e else [])
@@ -205,9 +214,13 @@ def _check_edges(g):
         for side in ('part_a', 'part_b'):
             if e.get(side) and e[side] not in g.parts:
                 g.add('ERROR', 'dangling', eid, '%s "%s" is not declared by any subsystem' % (side, e[side]))
-        if e.get('part_a') == e.get('part_b'):
-            g.add('ERROR', 'schema', eid, 'edge connects a part to itself')
         ct = g.ctypes.get(e.get('via'))
+        if e.get('part_a') == e.get('part_b') and not (ct and ct['kind'] == 'electrical' and ct['method'] not in WIRELESS
+                                                       and two_terminations(e)):
+            g.add('ERROR', 'schema', eid, 'edge connects a part to itself (allowed only for a wire that names two different '
+                  'terminations of the part in term_a and term_b)')
+        elif e.get('part_a') == e.get('part_b') and e.get('stowed'):
+            g.add('ERROR', 'schema', eid, 'a wire with both ends on one part may not be marked stowed (that skips the check of its ends)')
         if ct is None:
             g.add('ERROR', 'dangling', eid, 'via "%s" is not a known connection type' % e.get('via'))
             continue
@@ -320,7 +333,7 @@ def _check_electrical(g):
             if p is not None and not p.get('electrical'):
                 g.add('WARN', 'electrical', eid, '%s has no "electrical" role (source|bus|sink)' % p['id'])
         a, b = e.get('part_a'), e.get('part_b')
-        if a in adj and b in adj:
+        if a in adj and b in adj and a != b:       # a part's lead to itself connects it to nothing
             adj[a].add(b)
             adj[b].add(a)
             if g.carries_power(e):

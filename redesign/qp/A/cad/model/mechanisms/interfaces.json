@@ -98,7 +98,7 @@
    "name": "Z-bend keeper (R), printed PETG: 1.5 mm spacer + 1.0 mm bridge (AM-071 M-2) over the Z-bend, clamped under the arm screw (D-212 rev 3; mass CALC)",
    "subsystem": "mechanisms",
    "status": "MODELLED",
-   "mass_g": 0.07,
+   "mass_g": 0.1,
    "material": "PETG (printed)",
    "cg_xyz_m": [
     0.1405,
@@ -219,7 +219,7 @@
    "name": "Z-bend keeper (L), printed PETG: 1.5 mm spacer + 1.0 mm bridge (AM-071 M-2) over the Z-bend, clamped under the arm screw (D-212 rev 3; mass CALC)",
    "subsystem": "mechanisms",
    "status": "MODELLED",
-   "mass_g": 0.07,
+   "mass_g": 0.1,
    "material": "PETG (printed)",
    "cg_xyz_m": [
     0.1405,

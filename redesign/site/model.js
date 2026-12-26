@@ -31,7 +31,7 @@ function index(data) {
   for (const p of data.parts || []) { parts.set(p.id, p); edgesByPart.set(p.id, []); claimsByPart.set(p.id, []); }
   for (const e of data.edges || []) {
     edges.set(e.id, e);
-    for (const id of [e.part_a, e.part_b]) if (edgesByPart.has(id)) edgesByPart.get(id).push(e);
+    for (const id of new Set([e.part_a, e.part_b])) if (edgesByPart.has(id)) edgesByPart.get(id).push(e);
   }
   for (const c of data.claims || []) for (const id of c.parts || []) if (claimsByPart.has(id)) claimsByPart.get(id).push(c);
   return { data, parts, edges, edgesByPart, claimsByPart, ctypes: data.connection_types || {} };

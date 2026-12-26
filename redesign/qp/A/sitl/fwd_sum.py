@@ -65,8 +65,9 @@ def landing(f, res, t0, label):
     it = next((i for i in range(i0, len(T)) if f["touch"][i] > 0), None)
     if it is None: out["touchdown"] = None; return out
     out["t_touch"] = T[it]
-    out["sink_ms"] = round(-f["vu"][it], 2); out["sink_peak_last1s_ms"] = round(max(-f["vu"][j] for j in range(max(i0, it - 20), it + 1)), 2)
-    out["lean_deg_at_touch"] = round(90 - f["pitch"][it], 1); out["lateral_speed_ms"] = round(math.hypot(f["vn"][it], f["ve"][it]), 2)
+    ip = next((k for k in range(max(1, it - 15), it) if f["vu"][k] - f["vu"][k - 1] > 0.08), it) - 1      # last sample before contact (T-353: was read after it)
+    out["sink_ms"] = round(-f["vu"][ip], 2); out["sink_peak_last1s_ms"] = round(max(-f["vu"][j] for j in range(max(i0, it - 20), it + 1)), 2)
+    out["lean_deg_at_touch"] = round(90 - f["pitch"][it], 1); out["lateral_speed_ms"] = round(math.hypot(f["vn"][ip], f["ve"][ip]), 2)
     out["drift_m_from_qland_start"] = round(math.hypot(f["pn"][it] - f["pn"][i0], f["pe"][it] - f["pe"][i0]), 1)
     j = min(len(T) - 1, it + 100)
     out["lean_max_next5s"] = round(max(90 - f["pitch"][k] for k in range(it, j + 1)), 1); out["lean_final"] = round(90 - f["pitch"][-1], 1)
@@ -124,7 +125,7 @@ def summarize(tag):
             o["back"]["hdg_belly_at_qland"] = round(f["hdg_belly"][iq], 0)
     elif c == "roll":
         o = trans(f, res); mk = res["marks"]; T = f["t"]; ia, ib = idx(T, mk["t_roll0"]), idx(T, mk["t_roll3"])
-        pr = [math.degrees(f["p"][i]) for i in range(ia, ib)]; el = [0.5 * abs(f["dl"][i] - f["dr"][i]) for i in range(ia, ib)]
+        pr = [f["p"][i] for i in range(ia, ib)]; el = [0.5 * abs(f["dl"][i] - f["dr"][i]) for i in range(ia, ib)]
         o["roll"] = dict(p_peak_deg_s=round(max(abs(x) for x in pr), 0), diff_elevon_peak_deg=round(max(el), 1), roll_peak_deg=round(max(abs(f["roll"][i] - 180.0 if abs(f["roll"][i]) > 90 else f["roll"][i]) for i in range(ia, ib)), 0),
                          elevon_max_deg=round(max(max(abs(f["dl"][i]), abs(f["dr"][i])) for i in range(ia, ib)), 1), alt_min=round(min(f["alt"][ia:ib]), 1), V_min=round(min(f["V"][ia:ib]), 1))
     elif c == "wvane":

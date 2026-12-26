@@ -40,8 +40,8 @@
 <line class="ga-hid" x1="248.9" y1="88.3" x2="130.0" y2="88.3"/>
 <line class="ga-hid" x1="818.3" y1="681.9" x2="818.3" y2="800.8"/>
 <line class="ga-hid" x1="74.0" y1="183.2" x2="542.0" y2="183.2"/>
-<g transform="translate(308.0,163.9)"><circle class="ga-cgc" r="6"/><path class="ga-cgf" d="M0,0 L6,0 A6,6 0 0 0 0,-6 Z M0,0 L-6,0 A6,6 0 0 0 0,6 Z"/></g>
-<text class="ga-cgl" x="317.0" y="156.9" text-anchor="start">CG</text>
+<g transform="translate(308.0,163.3)"><circle class="ga-cgc" r="6"/><path class="ga-cgf" d="M0,0 L6,0 A6,6 0 0 0 0,-6 Z M0,0 L-6,0 A6,6 0 0 0 0,6 Z"/></g>
+<text class="ga-cgl" x="317.0" y="156.3" text-anchor="start">CG</text>
 <line class="ga-ext" x1="189.4" y1="79.1" x2="189.4" y2="40.0"/>
 <line class="ga-ext" x1="426.6" y1="79.1" x2="426.6" y2="40.0"/>
 <line class="ga-dim" x1="189.4" y1="44.0" x2="426.6" y2="44.0" marker-start="url(#ga0-a)" marker-end="url(#ga0-a)"/>
@@ -89,7 +89,7 @@
 <text class="ga-note" x="640.0" y="368.4" text-anchor="start">Hover: nose up on the four fin-tip feet; props cant 17°.</text>
 <text class="ga-note" x="640.0" y="383.4" text-anchor="start">Elevon panels at y 41–350 mm each side.</text>
 <text class="ga-note" x="640.0" y="398.4" text-anchor="start">Dashed: prop disc, hidden spar. Blue: dimension, mm.</text>
-<text class="ga-note" x="640.0" y="413.4" text-anchor="start">Geometry: qp/A/cad CAD build, 137 parts.</text>
+<text class="ga-note" x="640.0" y="413.4" text-anchor="start">Geometry: qp/A/cad CAD build, 138 parts.</text>
 <rect class="ga-tb" x="48.0" y="872.0" width="1104.0" height="46.0"/>
 <path class="ga-bar" d="M62.0,898.0 h260.0 M62.0,894.0 v8 M192.0,894.0 v8 M322.0,894.0 v8" />
 <text class="ga-tbv" x="62.0" y="914.0" text-anchor="start">0</text>
@@ -100,7 +100,7 @@
 <text class="ga-tbv" x="350.0" y="908.0" text-anchor="start">General arrangement · three views, one scale</text>
 <line class="ga-tbl" x1="668.0" y1="872.0" x2="668.0" y2="918.0"/>
 <text class="ga-tbk" x="678.0" y="888.0" text-anchor="start">REV</text>
-<text class="ga-tbv" x="678.0" y="906.0" text-anchor="start">D-289</text>
+<text class="ga-tbv" x="678.0" y="906.0" text-anchor="start">D-312</text>
 <line class="ga-tbl" x1="758.0" y1="872.0" x2="758.0" y2="918.0"/>
 <text class="ga-tbk" x="768.0" y="888.0" text-anchor="start">SCALE</text>
 <text class="ga-tbv" x="768.0" y="906.0" text-anchor="start">bar · 520 px/m</text>
@@ -109,7 +109,7 @@
 <text class="ga-tbv" x="888.0" y="906.0" text-anchor="start">mm</text>
 <line class="ga-tbl" x1="942.0" y1="872.0" x2="942.0" y2="918.0"/>
 <text class="ga-tbk" x="952.0" y="888.0" text-anchor="start">DATE</text>
-<text class="ga-tbv" x="952.0" y="906.0" text-anchor="start">2026-12-22</text>
+<text class="ga-tbv" x="952.0" y="906.0" text-anchor="start">2026-12-25</text>
 <line class="ga-tbl" x1="1052.0" y1="872.0" x2="1052.0" y2="918.0"/>
 <text class="ga-tbk" x="1062.0" y="888.0" text-anchor="start">STATUS</text>
 <text class="ga-tbv" x="1062.0" y="906.0" text-anchor="start">PROPOSED</text>

@@ -5,9 +5,9 @@
 --   (the 2 % covers the error of the resting-voltage estimate); a pack at or below 15.64 V rest gets 1.0 (model rpm 11,363 at 15.64 V, 10,895 at the 14.92 V sag).
 --   Derivation and numbers: redesign/qp/A/proofs/gen_params_a.py prop.v_limit (prop_a.py model; the exact rpm-limit voltage is 16.03 V = 0.9543 x 16.8 V).
 --   The model rpm falls monotonically along the schedule as the pack voltage falls, so the maximum steady rpm is the fresh-pack value.
--- Why: with a static 0.94 the sagged pack loses thrust it could give; the window mass rises 1.971 -> 2.163 kg (CL-A-WINDOW-MASS).
+-- Why: with a static 0.94 the sagged pack loses thrust it could give; the heaviest aircraft that flies the transition is 2.02 kg with the script (CL-A-WINDOW-MASS, D-297).
 -- FALLBACK: if this script is not loaded or stops, the static A.param Q_M_SPIN_MAX 0.94 applies after the next boot (model 11,524 rpm fresh, +1.2 %, safe at every voltage).
---   THEN THE THRUST-WINDOW NUMBERS OF THE SCHEDULE DO NOT APPLY: the static-cap window mass 1.971 kg does (CL-A-WINDOW-MASS-STATIC). Pre-flight go/no-go: the GCS text "spin_cap.lua loaded" and "spin_cap V .. cap .." every 10 s.
+--   THEN THE THRUST-WINDOW NUMBERS OF THE SCHEDULE DO NOT APPLY: the fixed-cap limit 2.00 kg does (CL-A-WINDOW-MASS-STATIC, D-297). Pre-flight go/no-go: the GCS text "spin_cap.lua loaded" and "spin_cap V .. cap .." every 10 s.
 --   If it stops after writing 1.0 in flight the value stays in RAM; that is rpm-safe because the resting voltage only falls within a flight (a pack swap reboots the FC).
 --   Bad reading / unhealthy battery: while ARMED the last cap is HELD (no step in flight); on the ground, or before the first good reading, the cap is STATIC_CAP; it recovers on the next good reading.
 -- API names as used by the retired script (read 2026-11-19, AP_Scripting docs.lua; ArduPilot Lua scripting docs https://ardupilot.org/plane/docs/common-lua-scripts.html):

@@ -2,10 +2,18 @@
 window.PROOF_GRAPH = {
  "schema": "proofs/1",
  "meta": {
-  "generated": "2026-12-23 06:35 UTC",
+  "generated": "2026-12-26 01:51 UTC",
   "dataset": "concept-a",
-  "ok": true,
-  "errors": [],
+  "ok": false,
+  "errors": [
+   "STRICT A-P6: CL-A-TURN-MEDIAN: FAILS: margin -1.2% (1.195 x stall vs >= 1.21 x stall)",
+   "STRICT A-P8: CL-A-WIND-LEAN is UNVERIFIED",
+   "STRICT A-P24: CL-A-FENCE: FAILS: margin -5.0% (225.7 m vs <= 215 m)",
+   "STRICT CL-A-FENCE: FAILS: margin -5.0% (225.7 m vs <= 215 m)",
+   "STRICT CL-A-TURN-MEDIAN: FAILS: margin -1.2% (1.195 x stall vs >= 1.21 x stall)",
+   "STRICT CL-A-WIND-OUTPUT: FAILS: margin -30.0% (0.65 s vs <= 0.5 s)",
+   "STRICT CL-A-WIND-CAP: FAILS: margin -0.2 s abs (0.2 s vs <= 0 s)"
+  ],
   "warnings": [
    "CL-A-HORN-RIB-COUPON: has a limit, but its value '-' is not a number, so pass / fail is not judged",
    "CL-A-HORN-STALL-STEP: has a limit, but its value '-' is not a number, so pass / fail is not judged",
@@ -14,21 +22,21 @@ window.PROOF_GRAPH = {
   ],
   "counts": {
    "by_type": {
-    "source": 58,
+    "source": 68,
     "assumption": 10,
     "requirement": 23,
     "test": 16,
-    "calculation": 93,
-    "claim": 113,
-    "parameter": 238,
-    "part": 68
+    "calculation": 111,
+    "claim": 134,
+    "parameter": 278,
+    "part": 70
    },
    "by_status": {
-    "CHECKED": 327,
-    "UNVERIFIED": 272,
+    "CHECKED": 356,
+    "UNVERIFIED": 334,
     "PROPOSED": 20
    },
-   "fails": 0
+   "fails": 7
   },
   "files": [
    "redesign/qp/A/proofs/claims.a0_base.json",
@@ -55,7 +63,7 @@ window.PROOF_GRAPH = {
    "where": "Hard constraints: $2,000, 2027-04-30, one car trunk, < 25 kg, 3-D physics simulation (user wording; computed as interference + swept insertion checks)",
    "defined_in": "redesign/qp/A/proofs/claims.a0_base.json",
    "status": "CHECKED",
-   "importance": 20
+   "importance": 27
   },
   {
    "id": "SRC-A-REQ",
@@ -67,7 +75,7 @@ window.PROOF_GRAPH = {
    "where": "limits of A-U1 ... A-D12; status PROPOSED, owner A2",
    "defined_in": "redesign/qp/A/proofs/claims.a0_base.json",
    "status": "CHECKED",
-   "importance": 65
+   "importance": 78
   },
   {
    "id": "SRC-A-MASSGATE",
@@ -79,7 +87,7 @@ window.PROOF_GRAPH = {
    "where": "s1 verdict, s4 overrun, s5 CG, s7 QP-4 FIXES2 update",
    "defined_in": "redesign/qp/A/proofs/claims.a0_base.json",
    "status": "CHECKED",
-   "importance": 14
+   "importance": 19
   },
   {
    "id": "SRC-A-MISSION",
@@ -91,7 +99,7 @@ window.PROOF_GRAPH = {
    "where": "s1 speeds, s2 racetrack",
    "defined_in": "redesign/qp/A/proofs/claims.a0_base.json",
    "status": "CHECKED",
-   "importance": 5
+   "importance": 12
   },
   {
    "id": "SRC-A-MGATE",
@@ -103,7 +111,7 @@ window.PROOF_GRAPH = {
    "where": "items list, stall, T/W, energy and cruise-to-BATT_LOW lines",
    "defined_in": "redesign/qp/A/proofs/claims.a0_base.json",
    "status": "CHECKED",
-   "importance": 16
+   "importance": 18
   },
   {
    "id": "SRC-A-PROPA",
@@ -115,7 +123,7 @@ window.PROOF_GRAPH = {
    "where": "static rows of apcprop.com PER3_9x45MR.dat (read 2026-11-14 by the file's author), SunnySky page Kv / Rm; I0, pack R and the 0.93 derate are estimates",
    "defined_in": "redesign/qp/A/proofs/claims.a0_base.json",
    "status": "CHECKED",
-   "importance": 12
+   "importance": 14
   },
   {
    "id": "SRC-A-BENCH",
@@ -154,16 +162,28 @@ window.PROOF_GRAPH = {
    "importance": 3
   },
   {
+   "id": "SRC-A-SEDAN",
+   "type": "source",
+   "title": "Sedan trunk sizes (scout note 2026-12-24)",
+   "kind": "repo",
+   "url": "redesign/../knowledge/2026-12-24-sedan-trunk-and-faa.md",
+   "checked": "2026-11-15",
+   "where": "Part 1 tables; aggregator pages S1 to S6, partly estimates",
+   "defined_in": "redesign/qp/A/proofs/claims.a0_base.json",
+   "status": "CHECKED",
+   "importance": 2
+  },
+  {
    "id": "SRC-A-SCHEDPY",
    "type": "source",
    "title": "schedule_a.py (schedule model)",
    "kind": "code",
    "url": "redesign/qp/A/schedule_a.py",
    "checked": "2026-11-15",
-   "where": "gates 2/5/4/3/5/3, p 0.72, crash loop 11 d, deadline 30 Apr",
+   "where": "gates 2/5/4/3/5/3, share of flyable mornings per gate 0.66 / 0.58, crash loop 11 d, deadline 30 Apr",
    "defined_in": "redesign/qp/A/proofs/claims.a0_base.json",
    "status": "CHECKED",
-   "importance": 4
+   "importance": 5
   },
   {
    "id": "SRC-A-CADMASS",
@@ -175,7 +195,7 @@ window.PROOF_GRAPH = {
    "where": "mass_basic_kg, cg_x_m, cg_y_m (written by sitl/cad_mass.py from the CAD part table)",
    "defined_in": "redesign/qp/A/proofs/claims.a0_base.json",
    "status": "CHECKED",
-   "importance": 20
+   "importance": 26
   },
   {
    "id": "SRC-A-COLL",
@@ -403,7 +423,7 @@ window.PROOF_GRAPH = {
    "where": "Phase 2 specification and review fixes; data T133_data/p3.json, p3_table.txt, mk_p3.py (p2 = history, notch q 3.0); FEA-lite beam FE + linear control + modal forced response, A_FC_SOFT=0 + mount lump; pad modulus and damping EST, TP-10b step 7b is the gate",
    "defined_in": "redesign/qp/A/proofs/claims.a0_base.json",
    "status": "CHECKED",
-   "importance": 2
+   "importance": 0
   },
   {
    "id": "SRC-A-T115",
@@ -427,7 +447,7 @@ window.PROOF_GRAPH = {
    "where": "minimum over the drawn and tallied CG and both pack-trim ends; pivot = outer pad edge on the CG z side (D-215 s4)",
    "defined_in": "redesign/qp/A/proofs/claims.a0_base.json",
    "status": "CHECKED",
-   "importance": 1
+   "importance": 0
   },
   {
    "id": "SRC-A-D195",
@@ -472,7 +492,7 @@ window.PROOF_GRAPH = {
    "kind": "file",
    "url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/redesign/qp/A/sitl/latdir_a.py",
    "checked": "2026-11-15",
-   "where": "Cn_beta 0.17652 /rad at 18 m/s, CG 27.53 mm, 1.9788 kg (fins + wing 0.21112, propellers -0.03460); spiral +0.245 /s (time to double 2.8 s), Dutch roll 8.22 rad/s, zeta 0.153; run 2026-12-22 after E1-11 (T-307b)",
+   "where": "Cn_beta 0.17626 /rad at 18 m/s, CG 27.06 mm, 1.9810 kg (fins + wing 0.21075, propellers -0.03449); spiral +0.250 /s (time to double 2.8 s), Dutch roll 8.00 rad/s, zeta 0.174; run 2026-12-24 after E1-11 (T-307b)",
    "defined_in": "redesign/qp/A/proofs/claims.a0_base.json",
    "status": "CHECKED",
    "importance": 1
@@ -499,7 +519,7 @@ window.PROOF_GRAPH = {
    "where": "1.949 kg, flying CG 26.92 mm (forward stop 22.32 mm), 33 mm foot pad (usable 22 mm), voltage-scheduled spin cap spin_cap.lua: transition, hover wind, roll, latdir, Lua read-back, 80 landing runs (land_d277.txt), rib envelope (rib_d277.txt), vibration added range 11,400-11,667 rpm (sweep_d277.py)",
    "defined_in": "redesign/qp/A/proofs/claims.a0_base.json",
    "status": "CHECKED",
-   "importance": 1
+   "importance": 0
   },
   {
    "id": "SRC-A-D275SIMS",
@@ -526,6 +546,66 @@ window.PROOF_GRAPH = {
    "importance": 0
   },
   {
+   "id": "SRC-A-T335",
+   "type": "source",
+   "title": "T-335 CAD batch: tray, stop tab, lens caps (2026-12-24)",
+   "kind": "file",
+   "url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/docs/audits/2026-12-24-T335-cad-batch.md",
+   "checked": "2026-12-24",
+   "where": "stop force at servo stall 22.7 N per boss, cap pads, pull on the foam (structures/stop_tab_a.py)",
+   "defined_in": "redesign/qp/A/proofs/claims.a0_base.json",
+   "status": "CHECKED",
+   "importance": 1
+  },
+  {
+   "id": "SRC-A-T346",
+   "type": "source",
+   "title": "T-346 bridge torsion and elevon flutter on the settled CAD (2026-12-24)",
+   "kind": "file",
+   "url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/docs/audits/2026-12-24-T346-structure-reruns.md",
+   "checked": "2026-12-24",
+   "where": "bridge torsion with the corrected motor cant; elevon flutter with the new balance strip and the elevon CG and inertia from the drawn section",
+   "defined_in": "redesign/qp/A/proofs/claims.a0_base.json",
+   "status": "CHECKED",
+   "importance": 5
+  },
+  {
+   "id": "SRC-A-T337",
+   "type": "source",
+   "title": "T-337 landing runs on the settled aircraft (2026-12-24)",
+   "kind": "file",
+   "url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/docs/audits/2026-12-24-T337-landing.md",
+   "checked": "2026-12-24",
+   "where": "1.9810 kg, CG 27.04 and 21.57 mm: 2 x 80 landing runs and the x 2.23 load-path rows",
+   "defined_in": "redesign/qp/A/proofs/claims.a0_base.json",
+   "status": "CHECKED",
+   "importance": 5
+  },
+  {
+   "id": "SRC-A-FN5",
+   "type": "source",
+   "title": "Final simulator round of 2026-12-24 and 25 (T-356, T-430: rounds FN7 and its supplement, 809 flights)",
+   "kind": "file",
+   "url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/docs/audits/2026-12-24-decision-fixes.md",
+   "checked": "2026-12-24",
+   "where": "about 250 flights on the settled files, 1.9810 kg and the heaviest aircraft of the card; per-limit table mechanism/out/T353_table/final_FN7b.json",
+   "defined_in": "redesign/qp/A/proofs/claims.a0_base.json",
+   "status": "CHECKED",
+   "importance": 0
+  },
+  {
+   "id": "SRC-A-T347",
+   "type": "source",
+   "title": "T-347 vibration and gain margin on the settled aircraft (2026-12-24)",
+   "kind": "file",
+   "url": "https://github.com/davinciucberkeley-collab/DBF-Combined/blob/redesign/v1/docs/audits/2026-12-24-T347-vibration-gain.md",
+   "checked": "2026-12-24",
+   "where": "432 cases at 1.9810 kg",
+   "defined_in": "redesign/qp/A/proofs/claims.a0_base.json",
+   "status": "CHECKED",
+   "importance": 3
+  },
+  {
    "id": "SRC-A-D286SIMS",
    "type": "source",
    "title": "D-286 sim round (D286_sims/REPORT.md, T-207)",
@@ -535,7 +615,7 @@ window.PROOF_GRAPH = {
    "where": "1.9788 kg, flying CG 27.53 mm, NP 45.9 mm EST, D-282 roll gains: transition, hover wind, roll, 80 landing runs, fin-rib rows; review docs/audits/2026-12-10-T207-T210-review.md",
    "defined_in": "redesign/qp/A/proofs/claims.a0_base.json",
    "status": "CHECKED",
-   "importance": 10
+   "importance": 3
   },
   {
    "id": "SRC-A-T293",
@@ -547,7 +627,7 @@ window.PROOF_GRAPH = {
    "where": "bridge torsion, foam at stall, elevon flutter with the CAD wing mass; outputs in T293_sims/",
    "defined_in": "redesign/qp/A/proofs/claims.a0_base.json",
    "status": "CHECKED",
-   "importance": 6
+   "importance": 1
   },
   {
    "id": "SRC-A-T115CUP",
@@ -562,6 +642,42 @@ window.PROOF_GRAPH = {
    "importance": 1
   },
   {
+   "id": "SRC-A-PARAM",
+   "type": "source",
+   "title": "Flight controller settings (A.param)",
+   "kind": "file",
+   "url": "redesign/qp/A/A.param",
+   "checked": "2026-12-24",
+   "where": "THR_MAX, FWD_BAT_VOLT_MAX, landing speeds, fence",
+   "defined_in": "redesign/qp/A/proofs/claims.a0_base.json",
+   "status": "CHECKED",
+   "importance": 12
+  },
+  {
+   "id": "SRC-A-AERO",
+   "type": "source",
+   "title": "Aerodynamic model of the flight simulation (a_aero.py)",
+   "kind": "code",
+   "url": "redesign/qp/A/sitl/a_aero.py",
+   "checked": "2026-11-15",
+   "where": "S5010 zero-lift angle, lift slope",
+   "defined_in": "redesign/qp/A/proofs/claims.a0_base.json",
+   "status": "CHECKED",
+   "importance": 5
+  },
+  {
+   "id": "SRC-A-APCFWD",
+   "type": "source",
+   "title": "APC 9x4.5MR at forward speed (a_apc_data.py)",
+   "kind": "code",
+   "url": "redesign/qp/A/sitl/a_apc_data.py",
+   "checked": "2026-11-15",
+   "where": "PER3_9x45MR.dat of apcprop.com, downloaded 2026-11-15",
+   "defined_in": "redesign/qp/A/proofs/claims.a0_base.json",
+   "status": "CHECKED",
+   "importance": 5
+  },
+  {
    "id": "SRC-A-V1",
    "type": "source",
    "title": "Double-check V1 of the 2026-12-22 audit",
@@ -571,7 +687,7 @@ window.PROOF_GRAPH = {
    "where": "H1-1 cant sense, E1-5 added-mass rule, E1-6 static margin",
    "defined_in": "redesign/qp/A/proofs/claims.a0_base.json",
    "status": "CHECKED",
-   "importance": 1
+   "importance": 7
   },
   {
    "id": "SRC-A-V2",
@@ -586,6 +702,18 @@ window.PROOF_GRAPH = {
    "importance": 2
   },
   {
+   "id": "SRC-A-RAYCHEM",
+   "type": "source",
+   "title": "Raychem wire technical reference: conductor sizes, resistance, current-carrying capacity",
+   "kind": "web",
+   "url": "https://www.hep.ucl.ac.uk/~mp/ELECTRONICS/Raychem_wire_tech_ref.pdf",
+   "checked": "2026-12-24",
+   "where": "p. 1 table: 12 AWG 37/28, 2.01 ohm per 1000 ft tin-plated, 37.5 A; 60 C rise, single wire in free air at 40 C",
+   "defined_in": "redesign/qp/A/proofs/claims.a0_base.json",
+   "status": "CHECKED",
+   "importance": 1
+  },
+  {
    "id": "SRC-A-V3",
    "type": "source",
    "title": "Double-check V3 of the 2026-12-22 audit",
@@ -595,7 +723,7 @@ window.PROOF_GRAPH = {
    "where": "s6 item 2: battery wire 12 AWG, 44 A steady",
    "defined_in": "redesign/qp/A/proofs/claims.a0_base.json",
    "status": "CHECKED",
-   "importance": 1
+   "importance": 0
   },
   {
    "id": "SRC-A-V4",
@@ -607,7 +735,7 @@ window.PROOF_GRAPH = {
    "where": "S1-2 foam, S1-3 flutter with the CAD mass and zone stiffness, S1-7 bridge",
    "defined_in": "redesign/qp/A/proofs/claims.a0_base.json",
    "status": "CHECKED",
-   "importance": 2
+   "importance": 1
   },
   {
    "id": "SRC-A-CADCOMMON",
@@ -619,7 +747,7 @@ window.PROOF_GRAPH = {
    "where": "CSENSE, motor_R, cant_yaw_sum()",
    "defined_in": "redesign/qp/A/proofs/claims.a0_base.json",
    "status": "CHECKED",
-   "importance": 1
+   "importance": 7
   },
   {
    "id": "SRC-A-CADELEC",
@@ -744,9 +872,9 @@ window.PROOF_GRAPH = {
   {
    "id": "ASM-A-CLMAX",
    "type": "assumption",
-   "title": "Clean CLmax 0.75",
-   "text": "Wing section CLmax 0.75 sets every stall number",
-   "basis": "EST. Measured section data exist: UIUC wind-tunnel tests of the S5010 give section CLmax 1.137 at Re 201,500 and 1.165 at Re 302,300 (https://m-selig.ae.illinois.edu/pd/pub/lsat/vol2/, read 2026-12-22, audit E1-10). For the trimmed wing the range is 0.75 to 0.91 (EST; a rough hand-laid skin lowers it). The value stays 0.75; TP-11 decides",
+   "title": "Clean CLmax 0.75, trimmed wing",
+   "text": "CLmax 0.75 of the trimmed wing (elevons up as far as the balance needs) sets every stall number",
+   "basis": "EST. Measured section data exist: UIUC wind-tunnel tests of the S5010 give section CLmax 1.137 at Re 201,500 and 1.165 at Re 302,300 (https://m-selig.ae.illinois.edu/pd/pub/lsat/vol2/, read 2026-12-22, audit E1-10). For the trimmed wing the range is 0.75 to 0.91 (EST; a rough hand-laid skin lowers it). The value stays 0.75; TP-11 decides. The flight simulation is more careful: its wing has 0.726 with straight elevons and 0.54 trimmed (sitl/a_aero.py, T-435, 2026-12-25), so the simulated flights do not lean on this value",
    "value": 0.75,
    "unit": "-",
    "defined_in": "redesign/qp/A/proofs/claims.a0_base.json",
@@ -754,7 +882,7 @@ window.PROOF_GRAPH = {
     "assumption marked UNVERIFIED by its author"
    ],
    "status": "UNVERIFIED",
-   "importance": 1
+   "importance": 3
   },
   {
    "id": "ASM-A-NP",
@@ -866,8 +994,8 @@ window.PROOF_GRAPH = {
    "id": "ASM-A-RELIABLE",
    "type": "assumption",
    "title": "Cap and damper drag and damper leak mitigations hold",
-   "text": "A half-filled damper (onset between 28.5 and 29.0 m/s at the kd corner on spar and tape stiffness only) is excluded by O-rings and a preflight fill check",
-   "basis": "FIXES2 s1.3 and s9 item 2: a leaking damper loses the margin; seal with the BOM R13 O-rings, check the fill every preflight",
+   "text": "A half-filled damper (onset 27.0 m/s at the kd corner on spar and tape stiffness only) is excluded by O-rings and a preflight fill check",
+   "basis": "FIXES2 s1.3 and s9 item 2: a leaking damper loses the margin; seal with a strip cut from the BOM S1 silicone sheet, check the fill every preflight",
    "defined_in": "redesign/qp/A/proofs/claims.a0_base.json",
    "reasons": [
     "assumption marked UNVERIFIED by its author"
@@ -895,7 +1023,7 @@ window.PROOF_GRAPH = {
    "id": "A-U2",
    "type": "requirement",
    "title": "Built and flight-tested by 2027-04-30",
-   "text": "Built and flight-tested by 2027-04-30 on the baseline schedule (4 booked mornings a week, p 0.72, one crash loop)",
+   "text": "Built and flight-tested by 2027-04-30 on the baseline schedule (5 booked mornings a week, 66 % of them flyable for hover and 58 % for flights with a transition, one crash loop)",
    "ref": "qp/A/REQUIREMENTS-A.md#a-u2",
    "defined_in": "redesign/qp/A/proofs/claims.a0_base.json",
    "reasons": [
@@ -913,11 +1041,12 @@ window.PROOF_GRAPH = {
    "ref": "qp/A/REQUIREMENTS-A.md#a-u3",
    "defined_in": "redesign/qp/A/proofs/claims.a0_base.json",
    "reasons": [
+    "CL-A-SEDAN-FIT is UNVERIFIED",
     "CL-A-BOX-FIT is UNVERIFIED"
    ],
    "status": "UNVERIFIED",
    "fails": false,
-   "importance": 3
+   "importance": 5
   },
   {
    "id": "A-U4",
@@ -955,17 +1084,19 @@ window.PROOF_GRAPH = {
   {
    "id": "A-D2",
    "type": "requirement",
-   "title": "Mission: hover phases at the flight settings, cruise 2 laps + go-around at 18 m/s",
-   "text": "D-288 (AM-404): hover budget 141.7 s (15 s hold at 50 m, was 35 s: flight-procedure limit, EST; was 161.7 s, D-273); D-273 (AM-105): hover phases from A.param (incl. 40 s go-around, QLAND descent), cruise settle + 2 laps + 1 go-around + run-in at 18 m/s (<= 3.5 min), 20 % reserve; cruise to BATT_LOW lasts longer than the mission needs",
+   "title": "Mission: hover phases at the flight settings, cruise 2 laps + go-around at 18.5 m/s",
+   "text": "D-290 and D-300 (AM-458): hover budget 136.6 s (climb to 35 m, 15 s hold, descent from laps at 45 m, one 40 s go-around; EST until flown), cruise settle + 2 laps + 1 go-around + run-in on 75 m legs with 25 deg turns at 18.5 m/s (132.3 s, <= 3.5 min), 20 % reserve; cruise to BATT_LOW lasts longer than the mission needs",
    "ref": "qp/A/REQUIREMENTS-A.md#a-d2",
    "defined_in": "redesign/qp/A/proofs/claims.a0_base.json",
    "reasons": [
     "CL-A-CRUISE-NEED is UNVERIFIED",
-    "CL-A-CRUISE-AVAIL is UNVERIFIED"
+    "CL-A-CRUISE-AVAIL is UNVERIFIED",
+    "CL-A-CRUISE-AVAIL-HIGH is UNVERIFIED",
+    "CL-A-LEVEL-SPEED-HIGH-DRAG is UNVERIFIED"
    ],
    "status": "UNVERIFIED",
    "fails": false,
-   "importance": 7
+   "importance": 15
   },
   {
    "id": "A-P1",
@@ -1017,32 +1148,34 @@ window.PROOF_GRAPH = {
    "id": "A-P3",
    "type": "requirement",
    "title": "Transition window >= +-5 %",
-   "text": "Transition entry window >= +-5 % of the weight-ratio entry thrust: entry >= 1.33 W, <= 0.80 x T/W sag",
+   "text": "Transition entry window >= +-5 % of the weight-ratio entry thrust, checked twice: static sizing (entry >= 1.33 W, <= 0.80 x T/W sag) for the mass limit, and simulated at the wind limit of the flight card (2.0 m/s read at 2 m, growing with height, D-300) with every flight limit met for the throttle to fly (1.30 to 1.44 W on a pack of at least 15.65 V at rest, D-307). The thrust is set by the script entry.lua at 1.37 W: the window has to reach +-5 % and at least twice the setting error of the script (2.3 %, EST) to each side",
    "ref": "qp/A/REQUIREMENTS-A.md#a-p3",
    "defined_in": "redesign/qp/A/proofs/claims.a0_base.json",
    "reasons": [
     "CL-A-WINDOW-PRED is UNVERIFIED",
+    "CL-A-WINDOW-WIND is UNVERIFIED",
     "CL-A-WINDOW-MASS is UNVERIFIED"
    ],
    "status": "UNVERIFIED",
    "fails": false,
-   "importance": 7
+   "importance": 9
   },
   {
    "id": "A-P4",
    "type": "requirement",
    "title": "CG band, static margin, lateral CG",
-   "text": "CG 19-30.35 mm aft of LE, hard aft 30.75 mm, forward flying limit 26 mm (EST), static margin >= 5 % chord, lateral CG <= 5 mm. The pack is placed where the balance reads 26 to 30.35 mm (TEST-PLAN-O4B.md Flight settings)",
+   "text": "CG 19-30.35 mm aft of LE, hard aft 30.75 mm, forward flying limit 24.0 mm (simulated, D-293), static margin >= 5 % chord, lateral CG <= 5 mm. The pack is placed where the balance reads 24 to 30.35 mm (TEST-PLAN-O4B.md Flight settings)",
    "ref": "qp/A/REQUIREMENTS-A.md#a-p4",
    "defined_in": "redesign/qp/A/proofs/claims.a0_base.json",
    "reasons": [
     "CL-A-CG-TRIM-AFT is UNVERIFIED",
     "CL-A-CG-TRIM-FWD is UNVERIFIED",
+    "CL-A-CG-FLY is UNVERIFIED",
     "CL-A-SM is UNVERIFIED"
    ],
    "status": "UNVERIFIED",
    "fails": false,
-   "importance": 13
+   "importance": 15
   },
   {
    "id": "A-P5",
@@ -1062,15 +1195,17 @@ window.PROOF_GRAPH = {
    "id": "A-P6",
    "type": "requirement",
    "title": "Stall: 1.3 Vs below cruise",
-   "text": "Clean stall: 1.3 Vs <= cruise (18 m/s) at the predicted mass",
+   "text": "Clean stall: 1.3 Vs <= cruise (18.5 m/s) at the predicted mass",
    "ref": "qp/A/REQUIREMENTS-A.md#a-p6",
    "defined_in": "redesign/qp/A/proofs/claims.a0_base.json",
    "reasons": [
+    "CL-A-TURN-MEDIAN: FAILS: margin -1.2% (1.195 x stall vs >= 1.21 x stall)",
+    "CL-A-TURN-LOWEST is UNVERIFIED",
     "CL-A-STALL-PRED is UNVERIFIED"
    ],
    "status": "UNVERIFIED",
-   "fails": false,
-   "importance": 5
+   "fails": true,
+   "importance": 11
   },
   {
    "id": "A-P7",
@@ -1092,31 +1227,32 @@ window.PROOF_GRAPH = {
    "id": "A-P8",
    "type": "requirement",
    "title": "Wind limits",
-   "text": "<= 4 m/s mean, gust <= 6.4 m/s (D-192; was 5 / 8); hover lean <= Q_A_ANGLE_MAX 45 deg (40 deg with margin); no motor above 85 % output for more than 0.5 s and none at full output",
+   "text": "Read 2 m above open ground, mean of 60 s: hover-only flights <= 2.5 m/s, highest reading 4.1 m/s (D-301; was 4 / 6.4, D-192); flights with a transition <= 2.0 m/s, highest 3.3 m/s (D-300); hover lean <= Q_A_ANGLE_MAX 45 deg (40 deg with margin); no motor above 85 % output for more than 0.5 s wherever the motors steer, 1.0 s right after the forward hand-over where they only push; none at full output in any phase (D-295)",
    "ref": "qp/A/REQUIREMENTS-A.md#a-p8",
    "defined_in": "redesign/qp/A/proofs/claims.a0_base.json",
    "reasons": [
-    "CL-A-WIND-LEAN is CHECKED",
-    "CL-A-WIND-OUTPUT is CHECKED",
-    "CL-A-WIND-CAP is CHECKED"
+    "CL-A-WIND-LEAN is UNVERIFIED",
+    "CL-A-WIND-OUTPUT: FAILS: margin -30.0% (0.65 s vs <= 0.5 s)",
+    "CL-A-WIND-CAP: FAILS: margin -0.2 s abs (0.2 s vs <= 0 s)"
    ],
-   "status": "CHECKED",
-   "fails": false,
+   "status": "UNVERIFIED",
+   "fails": true,
    "importance": 7
   },
   {
    "id": "A-P9",
    "type": "requirement",
-   "title": "Fin-tip landing tip-over >= 30 deg",
-   "text": "Static tip-over angle >= 30 deg on the fin tips",
+   "title": "Fin-tip landing: tip-over angle, and standing after an automatic landing in wind",
+   "text": "Static tip-over angle >= 30 deg on the fin tips; after every automatic landing in wind up to the card limit the aircraft stands, largest lean after contact <= static angle / 1.5 (D-294)",
    "ref": "qp/A/REQUIREMENTS-A.md#a-p9",
    "defined_in": "redesign/qp/A/proofs/claims.a0_base.json",
    "reasons": [
-    "CL-A-TIPOVER is CHECKED"
+    "CL-A-TIPOVER is UNVERIFIED",
+    "CL-A-LAND-UPRIGHT is UNVERIFIED"
    ],
-   "status": "CHECKED",
+   "status": "UNVERIFIED",
    "fails": false,
-   "importance": 3
+   "importance": 7
   },
   {
    "id": "A-P10",
@@ -1139,10 +1275,13 @@ window.PROOF_GRAPH = {
    "id": "A-P11",
    "type": "requirement",
    "title": "Cruise control authority",
-   "text": "Roll: 60 deg bank change <= 1.7 s (about 45 deg/s) within +-20 deg; pitch use <= 0.60 of 15 deg; servo torque factor >= 1.5 at the 8 V rail",
+   "text": "Roll: 60 deg bank change <= 1.7 s (about 45 deg/s) within +-20 deg; pitch use <= 0.60 of 15 deg in every flight phase; servo torque factor >= 1.5 at the 8 V rail",
    "ref": "qp/A/REQUIREMENTS-A.md#a-p11",
    "defined_in": "redesign/qp/A/proofs/claims.a0_base.json",
    "reasons": [
+    "CL-A-ROLL-141 is UNVERIFIED",
+    "CL-A-ROLL-GATE is UNVERIFIED",
+    "CL-A-PITCH-USE is UNVERIFIED",
     "CL-A-SERVO-SPEED is UNVERIFIED",
     "CL-A-SERVO-FACTOR is UNVERIFIED",
     "CL-A-SERVO-COLD is UNVERIFIED",
@@ -1160,6 +1299,9 @@ window.PROOF_GRAPH = {
    "ref": "qp/A/REQUIREMENTS-A.md#a-p13",
    "defined_in": "redesign/qp/A/proofs/claims.a0_base.json",
    "reasons": [
+    "CL-A-LEVEL-SPEED is UNVERIFIED",
+    "CL-A-LEVEL-SPEED-RULE is UNVERIFIED",
+    "CL-A-SPEED-HELD is UNVERIFIED",
     "CL-A-FLUTTER-ELEVON-NOM is UNVERIFIED",
     "CL-A-FLUTTER-ELEVON-HOT is UNVERIFIED",
     "CL-A-FLUTTER-ELEVON-COLD is UNVERIFIED",
@@ -1198,7 +1340,7 @@ window.PROOF_GRAPH = {
    ],
    "status": "UNVERIFIED",
    "fails": false,
-   "importance": 95
+   "importance": 107
   },
   {
    "id": "A-P15",
@@ -1208,9 +1350,9 @@ window.PROOF_GRAPH = {
    "ref": "qp/A/REQUIREMENTS-A.md#a-p15",
    "defined_in": "redesign/qp/A/proofs/claims.a0_base.json",
    "reasons": [
-    "CL-A-CNBETA is CHECKED"
+    "CL-A-CNBETA is UNVERIFIED"
    ],
-   "status": "CHECKED",
+   "status": "UNVERIFIED",
    "fails": false,
    "importance": 3
   },
@@ -1235,14 +1377,15 @@ window.PROOF_GRAPH = {
    "id": "A-P24",
    "type": "requirement",
    "title": "Fence and run-out",
-   "text": "Any-direction bound after a cruise BATT_LOW inside the 240 m fence",
+   "text": "Every normal flight stays inside the fence (`FENCE_RADIUS`); with battery and radio both lost on the way out the aircraft stays inside the 350 m clear circle of the flight card. Transition and first turn into the wind",
    "ref": "qp/A/REQUIREMENTS-A.md#a-p24",
    "defined_in": "redesign/qp/A/proofs/claims.a0_base.json",
    "reasons": [
-    "CL-A-FENCE is UNVERIFIED"
+    "CL-A-FENCE: FAILS: margin -5.0% (225.7 m vs <= 215 m)",
+    "CL-A-CLEAR-CIRCLE is UNVERIFIED"
    ],
    "status": "UNVERIFIED",
-   "fails": false,
+   "fails": true,
    "importance": 5
   },
   {
@@ -1270,7 +1413,7 @@ window.PROOF_GRAPH = {
     "CL-A-WINDOW-PRED"
    ],
    "state": "planned",
-   "procedure": "TEST-PLAN-O4B.md TP-1: about 14.9 V rest up to 94 %, fresh pack (16.8 V rest) up to 93 % only; log gf, A, V, rpm. Record thrust, V, A and rpm at the hover thrust 533 gf and 549 gf. Derate 0.889 or more passes; 0.855 to 0.889 only if the weighed mass is at or below 1.9788 kg; below 0.855 fails. The watts line is open (decision D1)",
+   "procedure": "TEST-PLAN-O4B.md TP-1: about 14.9 V rest up to 94 %, fresh pack (16.8 V rest) up to 93 % only; log gf, A, V, rpm. Record thrust, V, A and rpm at the hover thrust 533 gf and 549 gf. Derate 0.889 or more passes; 0.855 to 0.889 only if the weighed mass is at or below 1.981 kg; below 0.855 fails. The watts line is open (decision D1)",
    "defined_in": "redesign/qp/A/proofs/claims.a0_base.json",
    "status": "PROPOSED",
    "importance": 3
@@ -1340,7 +1483,7 @@ window.PROOF_GRAPH = {
   {
    "id": "T-A-FREEPLAY",
    "type": "test",
-   "title": "TP-15 (TEST-PLAN-O4B.md, T-094): elevon linkage free play, dial gauge or laser pointer at the trailing edge, bench coupon then built elevon",
+   "title": "TP-15 (TEST-PLAN-O4B.md, T-094): elevon linkage free play, dial gauge or long pointer at the trailing edge, bench coupon then built elevon",
    "verifies": [
     "CL-A-LINKAGE-FREEPLAY"
    ],
@@ -1406,7 +1549,7 @@ window.PROOF_GRAPH = {
    "procedure": "Weigh each part and assembly as built, then the aircraft (TEST-PLAN-O4B.md W-1 and the weigh-and-balance rule); the flying limit is CL-A-WINDOW-MASS with the spin-cap script",
    "defined_in": "redesign/qp/A/proofs/claims.a0_base.json",
    "status": "PROPOSED",
-   "importance": 13
+   "importance": 18
   },
   {
    "id": "T-A-CG-BREADBOARD",
@@ -1415,16 +1558,17 @@ window.PROOF_GRAPH = {
    "verifies": [
     "CL-A-CG",
     "CL-A-CG-HI",
+    "CL-A-CG-FLY",
     "CL-A-SM",
     "CL-A-CG-LATERAL",
     "CL-A-CG-ADDED-LO",
     "CL-A-CG-ADDED-HI"
    ],
    "state": "planned",
-   "procedure": "Weigh and balance after every build stage that adds mass (TEST-PLAN-O4B.md Flight settings). Pack where the balance reads 26 to 30.35 mm aft of the leading edge, strapped tight; hard aft limit 30.75 mm; no transition outside the band",
+   "procedure": "Weigh and balance after every build stage that adds mass (TEST-PLAN-O4B.md Flight settings). Pack where the balance reads 24 to 30.35 mm aft of the leading edge, strapped tight; hard aft limit 30.75 mm; no transition outside the band",
    "defined_in": "redesign/qp/A/proofs/claims.a0_base.json",
    "status": "PROPOSED",
-   "importance": 6
+   "importance": 7
   },
   {
    "id": "T-A-TAP",
@@ -1464,7 +1608,7 @@ window.PROOF_GRAPH = {
     "CL-A-STALL-PRED"
    ],
    "state": "planned",
-   "procedure": "Roll: 60 deg bank change <= 1.7 s. Stall (TEST-PLAN-O4B.md TP-11): measured CLmax 0.746 or more at 1.9788 kg, 0.768 at mass +3 %; it replaces 0.75",
+   "procedure": "Roll: 60 deg bank change <= 1.7 s. Stall (TEST-PLAN-O4B.md TP-11): measured CLmax 0.747 or more at 1.981 kg, 0.769 at mass +3 %; it replaces 0.75",
    "defined_in": "redesign/qp/A/proofs/claims.a0_base.json",
    "status": "PROPOSED",
    "importance": 2
@@ -1474,13 +1618,14 @@ window.PROOF_GRAPH = {
    "type": "test",
    "title": "C3 time-domain pitch-over run at the as-weighed mass",
    "verifies": [
-    "CL-A-WINDOW-PRED"
+    "CL-A-WINDOW-PRED",
+    "CL-A-WINDOW-WIND"
    ],
    "state": "planned",
    "procedure": "The run at the as-weighed mass must show an entry window of +-5 % or more",
    "defined_in": "redesign/qp/A/proofs/claims.a0_base.json",
    "status": "PROPOSED",
-   "importance": 1
+   "importance": 2
   },
   {
    "id": "T-A-WIND-HEADING",
@@ -1488,13 +1633,14 @@ window.PROOF_GRAPH = {
    "title": "Tethered hover, heading hold, vane off, light turbulence (M9)",
    "verifies": [
     "CL-A-WIND-OUTPUT",
-    "CL-A-WIND-LEAN"
+    "CL-A-WIND-LEAN",
+    "CL-A-LAND-UPRIGHT"
    ],
    "state": "planned",
    "procedure": "BOARD QP-4 s7: heading excursion > 15 deg imposes the 4 m/s card; log motor output (peak <= 0.85)",
    "defined_in": "redesign/qp/A/proofs/claims.a0_base.json",
    "status": "PROPOSED",
-   "importance": 2
+   "importance": 3
   },
   {
    "id": "CALC-A-MASS-PRED",
@@ -1512,16 +1658,16 @@ window.PROOF_GRAPH = {
     "basic": "kg"
    },
    "outputs": {
-    "m_kg": 1.9782135619834709
+    "m_kg": 1.9810289944214876
    },
    "input_values": {
-    "basic": 1.71372,
+    "basic": 1.716159,
     "gf": 1.1174,
     "over": 0.032
    },
    "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
    "status": "CHECKED",
-   "importance": 13
+   "importance": 18
   },
   {
    "id": "CALC-A-CUTS",
@@ -1544,12 +1690,12 @@ window.PROOF_GRAPH = {
     "ASM-A-CUTS"
    ],
    "outputs": {
-    "x_g": 496.41793626585905
+    "x_g": 498.93756436503287
    },
    "input_values": {
     "cuts": 41.6,
     "target": 1.47,
-    "m": 1.9782135619834709,
+    "m": 1.9810289944214876,
     "gf": 1.1174
    },
    "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
@@ -1607,34 +1753,34 @@ window.PROOF_GRAPH = {
    ],
    "how": "Weigh-in (T-A-WEIGH): weigh foam, printed parts and epoxy first, then the aircraft with pack. AM-103 / D-273: mass is not a design target; the aircraft must fly at its real mass (CL-A-MASS-GATE-ROOM, CL-A-TW-*-PRED, CL-A-STALL-PRED, CL-A-CRUISE-AVAIL) and stay carryable (team figure about 20 kg, user cap 25 kg).",
    "note": "INFORMATIONAL: the 20 kg limit is far away; the mass checks that bind are CL-A-MASS-GATE-ROOM (flyable mass), CL-A-STALL-PRED and CL-A-CRUISE-AVAIL. Kept because other claims reference the predicted mass.",
-   "value": 1.9782135619834709,
+   "value": 1.9810289944214876,
    "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
    "reasons": [
     "uses P:mass.growth_factor, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: MASS-GATE s7: predicted = basic x 1.1174 / (1 - overrun_frac) (was + 48 g; AM-230, D-286; growth by maturity, ASM-A3-MGA))",
     "uses P:mass.overrun_frac, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: MASS-GATE s4: build overrun 3.2 % (K09-L ratio 84 / 2,600). Basis: of predicted mass (AM-230, D-286); was of the 1.47 kg gate (47.04 g). m = basic x growth / (1 - 0.032))"
    ],
    "status": "UNVERIFIED",
-   "margin": 0.9010893219008265,
-   "importance": 12
+   "margin": 0.9009485502789257,
+   "importance": 17
   },
   {
    "id": "CL-A-MASS-GATE-ROOM",
    "type": "claim",
-   "title": "Predicted mass against the flyable mass (largest mass with a +-5 % transition window, spin cap)",
+   "title": "Predicted mass against the heaviest aircraft that flies the transition within every limit",
    "calc": "CALC-A-MASS-PRED",
    "output": "m_kg",
    "unit": "kg",
    "limit": {
     "op": "<=",
     "ref": "CL-A-WINDOW-MASS",
-    "resolved": 2.1626657587105003
+    "resolved": 2.02
    },
    "verifies": [
     "A-P1"
    ],
    "how": "As-built weigh-in against the window mass, then the C3 pitch-over at the as-weighed mass (T-A-C3-PITCHOVER); bench TP-1 thrust replaces the 0.93 derate.",
-   "note": "The limit is physical: the largest mass that keeps the +-5 % transition entry window (A-P3; D-273, AM-103).",
-   "value": 1.9782135619834709,
+   "note": "The limit is physical: the heaviest simulated aircraft that keeps every limit over the +-5 % entry window (A-P3; D-273, D-297). The predicted mass already holds 11.7 % growth and the 3.2 % build overrun.",
+   "value": 1.9810289944214876,
    "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
    "reasons": [
     "uses P:mass.growth_factor, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: MASS-GATE s7: predicted = basic x 1.1174 / (1 - overrun_frac) (was + 48 g; AM-230, D-286; growth by maturity, ASM-A3-MGA))",
@@ -1642,7 +1788,7 @@ window.PROOF_GRAPH = {
     "uses CL-A-WINDOW-MASS, which is UNVERIFIED"
    ],
    "status": "UNVERIFIED",
-   "margin": 0.08528927597069363,
+   "margin": 0.01929257701906555,
    "importance": 1
   },
   {
@@ -1661,14 +1807,14 @@ window.PROOF_GRAPH = {
     "A-U5"
    ],
    "how": "Weigh-in.",
-   "value": 1.9782135619834709,
+   "value": 1.9810289944214876,
    "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
    "reasons": [
     "uses P:mass.growth_factor, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: MASS-GATE s7: predicted = basic x 1.1174 / (1 - overrun_frac) (was + 48 g; AM-230, D-286; growth by maturity, ASM-A3-MGA))",
     "uses P:mass.overrun_frac, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: MASS-GATE s4: build overrun 3.2 % (K09-L ratio 84 / 2,600). Basis: of predicted mass (AM-230, D-286); was of the 1.47 kg gate (47.04 g). m = basic x growth / (1 - 0.032))"
    ],
    "status": "UNVERIFIED",
-   "margin": 0.9208714575206612,
+   "margin": 0.9207588402231406,
    "importance": 1
   },
   {
@@ -1706,11 +1852,12 @@ window.PROOF_GRAPH = {
    "title": "cg trim",
    "script": "redesign/qp/A/proofs/claims_a1_flight.py",
    "function": "cg_trim",
-   "equation": "ends = CG - m_pack x trim_fwd / m_basic, CG + m_pack x trim / m_basic",
+   "equation": "ends = CG - m_pack x trim_fwd / m_basic, CG + m_pack x trim / m_basic; flying CG = CG + m_pack x fly / m_basic",
    "inputs": {
     "cg": "P:mass.cg_x_mm",
-    "pack": "P:mass.pack_g",
+    "pack": "P:mass.pack_slide_g",
     "trim": "P:mass.pack_trim_mm",
+    "fly": "P:mass.pack_trim_fly_mm",
     "trim_fwd": "P:mass.pack_trim_fwd_mm",
     "basic": "P:mass.basic_cad_kg"
    },
@@ -1719,20 +1866,22 @@ window.PROOF_GRAPH = {
     "basic": "kg"
    },
    "outputs": {
-    "shift_mm": 4.626543425997246,
-    "fwd_mm": 22.878916042293955,
-    "aft_mm": 27.5054594682912
+    "shift_mm": 5.784487334798233,
+    "fwd_mm": 21.586384203022142,
+    "aft_mm": 27.370871537820374,
+    "fly_mm": 27.0581965467502
    },
    "input_values": {
-    "cg": 22.878916042293955,
-    "pack": 273.4,
-    "trim": 29.0,
+    "cg": 21.586384203022142,
+    "pack": 268.3,
+    "trim": 37.0,
+    "fly": 35.0,
     "trim_fwd": 0.0,
-    "basic": 1.71372
+    "basic": 1.716159
    },
    "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
    "status": "CHECKED",
-   "importance": 5
+   "importance": 6
   },
   {
    "id": "CALC-A-SM",
@@ -1740,10 +1889,10 @@ window.PROOF_GRAPH = {
    "title": "static margin",
    "script": "redesign/qp/A/proofs/claims_a1_flight.py",
    "function": "static_margin",
-   "equation": "SM = (NP - CG_aft) / chord x 100, CG_aft = CG with the pack at the aft end of its travel",
+   "equation": "SM = (NP - CG_fly) / chord x 100, CG_fly = CG with the pack where it is flown",
    "inputs": {
     "np": "ASM-A-NP",
-    "cg": "CL-A-CG-TRIM-AFT",
+    "cg": "CL-A-CG-FLY",
     "c": "P:cg.chord_mm"
    },
    "units": {
@@ -1754,11 +1903,11 @@ window.PROOF_GRAPH = {
     "ASM-A-NP"
    ],
    "outputs": {
-    "sm_pct": 7.5079757272280805
+    "sm_pct": 7.690532021734612
    },
    "input_values": {
     "np": 45.9,
-    "cg": 27.5054594682912,
+    "cg": 27.0581965467502,
     "c": 245.0
    },
    "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
@@ -1771,10 +1920,11 @@ window.PROOF_GRAPH = {
    "title": "cg added mass",
    "script": "redesign/qp/A/proofs/claims_a1_flight.py",
    "function": "cg_added_mass",
-   "equation": "added mass = m_pred - m_basic (growth + build overrun). Its centre x puts the CG on a limit when x = (limit x m_pred - m_basic x CG_basic) / (m_pred - m_basic); CG_basic with the pack at its aft stop (lo_mm, hi_mm) or at its forward stop (hi_moved_mm)",
+   "equation": "added mass = m_pred - m_basic (growth + build overrun). Its centre x puts the CG on a limit when x = (limit x m_pred - m_basic x CG_basic) / (m_pred - m_basic); CG_basic with the pack where it is flown (lo_fixed_mm, hi_fixed_mm), at its aft stop (lo_mm) or at its forward stop (hi_moved_mm)",
    "inputs": {
     "basic": "P:mass.basic_cad_kg",
     "m": "CL-A-MASS-PRED",
+    "cg_fly": "CL-A-CG-FLY",
     "cg_aft": "CL-A-CG-TRIM-AFT",
     "cg_fwd": "CL-A-CG-TRIM-FWD",
     "lo": "P:req.cg_fly_fwd_mm",
@@ -1783,21 +1933,24 @@ window.PROOF_GRAPH = {
    "units": {
     "basic": "kg",
     "m": "kg",
+    "cg_fly": "mm",
     "cg_aft": "mm",
     "cg_fwd": "mm"
    },
    "outputs": {
-    "added_kg": 0.26449356198347096,
-    "lo_mm": 16.245751236239066,
-    "hi_mm": 51.77219032593118,
-    "hi_moved_mm": 81.7487233671985
+    "added_kg": 0.2648699944214876,
+    "lo_mm": 2.1592794604409513,
+    "lo_fixed_mm": 4.1851790009759515,
+    "hi_fixed_mm": 54.67011876001208,
+    "hi_moved_mm": 90.12336071937457
    },
    "input_values": {
-    "basic": 1.71372,
-    "m": 1.9782135619834709,
-    "cg_aft": 27.5054594682912,
-    "cg_fwd": 22.878916042293955,
-    "lo": 26.0,
+    "basic": 1.716159,
+    "m": 1.9810289944214876,
+    "cg_fly": 27.0581965467502,
+    "cg_aft": 27.370871537820374,
+    "cg_fwd": 21.586384203022142,
+    "lo": 24.0,
     "hi": 30.75
    },
    "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
@@ -1815,10 +1968,10 @@ window.PROOF_GRAPH = {
     "v": "P:mass.cg_x_mm"
    },
    "outputs": {
-    "v": 22.878916042293955
+    "v": 21.586384203022142
    },
    "input_values": {
-    "v": 22.878916042293955
+    "v": 21.586384203022142
    },
    "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
    "status": "CHECKED",
@@ -1845,11 +1998,11 @@ window.PROOF_GRAPH = {
     "WNG-001",
     "WNG-002"
    ],
-   "how": "Weigh and balance after every build stage that adds mass; pack where the balance reads 26 to 30.35 mm (TEST-PLAN-O4B.md Flight settings).",
-   "value": 22.878916042293955,
+   "how": "Weigh and balance after every build stage that adds mass; pack where the balance reads 24 to 30.35 mm (TEST-PLAN-O4B.md Flight settings).",
+   "value": 21.586384203022142,
    "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
    "status": "CHECKED",
-   "margin": 0.20415347591020816,
+   "margin": 0.1361254843695864,
    "importance": 1
   },
   {
@@ -1863,10 +2016,10 @@ window.PROOF_GRAPH = {
     "v": "P:mass.cg_x_mm"
    },
    "outputs": {
-    "v": 22.878916042293955
+    "v": 21.586384203022142
    },
    "input_values": {
-    "v": 22.878916042293955
+    "v": 21.586384203022142
    },
    "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
    "status": "CHECKED",
@@ -1892,10 +2045,10 @@ window.PROOF_GRAPH = {
     "CGE-008"
    ],
    "how": "Balance of the built aircraft. Band 19 to 30.35 mm; hard aft limit 30.75 mm = lowest neutral-point estimate 43.0 mm less 5 % of the 245 mm chord (D-280). The neutral point is unmeasured: TP-11 trim gradient.",
-   "value": 22.878916042293955,
+   "value": 21.586384203022142,
    "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
    "status": "CHECKED",
-   "margin": 0.24616421606939196,
+   "margin": 0.2887517560783479,
    "importance": 1
   },
   {
@@ -1918,14 +2071,15 @@ window.PROOF_GRAPH = {
     "CGE-008"
    ],
    "how": "Slide the pack to the aft slot stop and re-measure CG (M5).",
-   "value": 27.5054594682912,
+   "value": 27.370871537820374,
    "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
    "reasons": [
-    "uses P:mass.pack_g, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: CAD part PWR-001: 270 g listing (BOM W01) + 3.4 g EST for the XT90 conversion (cad/amodel/electrical.py))"
+    "uses P:mass.pack_slide_g, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: the part of PWR-001 that slides with the trim: cells and balance plug; the XT90 half on its lead stays taped on the skin. From cad_mass.json: (flying CG - forward-stop CG) x basic mass / trim_fly_m)",
+    "uses P:mass.pack_trim_fly_mm, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: D-292 (T-335): pack position as flown, aft of the forward stop; a foam block ahead of the pack holds it there (PWR-004), cut to length at the weigh-in; cad_mass.json trim_fly_m)"
    ],
    "status": "UNVERIFIED",
-   "margin": 0.10551351322630245,
-   "importance": 4
+   "margin": 0.10989035649364637,
+   "importance": 3
   },
   {
    "id": "CL-A-CG-TRIM-FWD",
@@ -1947,19 +2101,54 @@ window.PROOF_GRAPH = {
     "CGE-008"
    ],
    "how": "Slide the pack to the forward slot stop and re-measure CG (M5).",
-   "value": 22.878916042293955,
+   "value": 21.586384203022142,
    "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
    "reasons": [
-    "uses P:mass.pack_g, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: CAD part PWR-001: 270 g listing (BOM W01) + 3.4 g EST for the XT90 conversion (cad/amodel/electrical.py))"
+    "uses P:mass.pack_slide_g, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: the part of PWR-001 that slides with the trim: cells and balance plug; the XT90 half on its lead stays taped on the skin. From cad_mass.json: (flying CG - forward-stop CG) x basic mass / trim_fly_m)",
+    "uses P:mass.pack_trim_fly_mm, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: D-292 (T-335): pack position as flown, aft of the forward stop; a foam block ahead of the pack holds it there (PWR-004), cut to length at the weigh-in; cad_mass.json trim_fly_m)"
    ],
    "status": "UNVERIFIED",
-   "margin": 0.20415347591020816,
+   "margin": 0.1361254843695864,
    "importance": 3
+  },
+  {
+   "id": "CL-A-CG-FLY",
+   "type": "claim",
+   "title": "Flying CG (pack where it is flown), forward flying limit",
+   "calc": "CALC-A-CG-TRIM",
+   "output": "fly_mm",
+   "unit": "mm",
+   "limit": {
+    "op": ">=",
+    "ref": "P:req.cg_fly_fwd_mm",
+    "resolved": 24.0
+   },
+   "verifies": [
+    "A-P4"
+   ],
+   "parts": [
+    "PWR-001",
+    "PWR-004",
+    "CGE-008",
+    "HRN-001"
+   ],
+   "how": "Balance the finished aircraft and set the pack where it reads 24 to 30.35 mm; then cut the foam block to length (TEST-PLAN-O4B.md Flight settings).",
+   "note": "New in D-292: until then no claim tested the forward limit, and the wire harness was one lump in the wrong place, which hid 1.9 mm (docs/audits/2026-12-24-harness-cg-check.md).",
+   "value": 27.0581965467502,
+   "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
+   "reasons": [
+    "uses P:mass.pack_slide_g, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: the part of PWR-001 that slides with the trim: cells and balance plug; the XT90 half on its lead stays taped on the skin. From cad_mass.json: (flying CG - forward-stop CG) x basic mass / trim_fly_m)",
+    "uses P:mass.pack_trim_fly_mm, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: D-292 (T-335): pack position as flown, aft of the forward stop; a foam block ahead of the pack holds it there (PWR-004), cut to length at the weigh-in; cad_mass.json trim_fly_m)",
+    "uses P:req.cg_fly_fwd_mm, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: A-P4: forward flying limit 24.0 mm (D-293): the most forward CG at which every simulated flight limit was met, still air, the wind limit of the flight card and high drag; was 26 mm, EST between two D-272 points)"
+   ],
+   "status": "UNVERIFIED",
+   "margin": 0.12742485611459164,
+   "importance": 4
   },
   {
    "id": "CL-A-SM",
    "type": "claim",
-   "title": "Static margin at the flying CG (pack at the aft end of its travel)",
+   "title": "Static margin at the flying CG",
    "calc": "CALC-A-SM",
    "output": "sm_pct",
    "unit": "% chord",
@@ -1975,20 +2164,20 @@ window.PROOF_GRAPH = {
     "WNG-001",
     "PWR-001"
    ],
-   "how": "At the lowest neutral-point estimate, 43.0 mm, the same CG gives (43.0 - 27.51) / 245 = 6.3 %. The neutral point is measured by the trim gradient (TP-11).",
+   "how": "At the lowest neutral-point estimate, 43.0 mm, the same CG gives about 6.3 % ((43.0 - flying CG) / 245). The neutral point is measured by the trim gradient (TP-11).",
    "assumes": [
     "ASM-A-NP"
    ],
-   "value": 7.5079757272280805,
+   "value": 7.690532021734612,
    "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
    "reasons": [
     "uses ASM-A-NP, which is UNVERIFIED (assumption marked UNVERIFIED by its author)",
     "uses ASM-A-NP, which is UNVERIFIED (assumption marked UNVERIFIED by its author)",
-    "uses CL-A-CG-TRIM-AFT, which is UNVERIFIED",
+    "uses CL-A-CG-FLY, which is UNVERIFIED",
     "uses ASM-A-NP, which is UNVERIFIED (assumption marked UNVERIFIED by its author)"
    ],
    "status": "UNVERIFIED",
-   "margin": 0.5015951454456161,
+   "margin": 0.5381064043469224,
    "importance": 1
   },
   {
@@ -2002,15 +2191,16 @@ window.PROOF_GRAPH = {
     "PWR-001",
     "CGE-008"
    ],
-   "how": "Weigh and balance after every build stage that adds mass; pack where the balance reads 26 to 30.35 mm (TEST-PLAN-O4B.md Flight settings). Added mass centred ahead of this edge puts the CG forward of 26 mm with no pack travel left: ballast in the fin tubes. The shop rule in TEST-PLAN-O4B.md is tighter: it is rounded inward and uses the 30.35 mm operating limit.",
+   "how": "Weigh and balance after every build stage that adds mass; pack where the balance reads 24 to 30.35 mm (TEST-PLAN-O4B.md Flight settings). Added mass centred ahead of this edge puts the CG forward of 24.0 mm with no pack travel left: ballast in the fin tubes. The shop rule in TEST-PLAN-O4B.md is tighter: it is rounded inward and uses the 30.35 mm operating limit.",
    "note": "Information, no limit: where the added mass will sit is not known, the weigh-and-balance gate is the test.",
-   "value": 16.245751236239066,
+   "value": 2.1592794604409513,
    "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
    "reasons": [
     "uses CL-A-MASS-PRED, which is UNVERIFIED",
+    "uses CL-A-CG-FLY, which is UNVERIFIED",
     "uses CL-A-CG-TRIM-AFT, which is UNVERIFIED",
     "uses CL-A-CG-TRIM-FWD, which is UNVERIFIED",
-    "uses P:req.cg_fly_fwd_mm, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: A-P4: forward flying limit 26 mm (EST, linear between two D-272 SITL points, TEST-PLAN-O4B.md Flight settings))"
+    "uses P:req.cg_fly_fwd_mm, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: A-P4: forward flying limit 24.0 mm (D-293): the most forward CG at which every simulated flight limit was met, still air, the wind limit of the flight card and high drag; was 26 mm, EST between two D-272 points)"
    ],
    "status": "UNVERIFIED",
    "importance": 1
@@ -2026,15 +2216,16 @@ window.PROOF_GRAPH = {
     "PWR-001",
     "CGE-008"
    ],
-   "how": "Weigh and balance after every build stage that adds mass; pack where the balance reads 26 to 30.35 mm (TEST-PLAN-O4B.md Flight settings). This edge uses the 30.75 mm hard limit. The shop rule in TEST-PLAN-O4B.md is tighter: it is rounded inward and uses the 30.35 mm operating limit. With the pack left at the aft stop the aft edge is hi_mm of the same calculation, about 51 mm. Growth on the made wing, fin and foot parts alone sits at about 149 mm (double-check V1, E1-5): the pack cannot correct that.",
+   "how": "Weigh and balance after every build stage that adds mass; pack where the balance reads 24 to 30.35 mm (TEST-PLAN-O4B.md Flight settings). This edge uses the 30.75 mm hard limit. The shop rule in TEST-PLAN-O4B.md is tighter: it is rounded inward and uses the 30.35 mm operating limit. With the pack left where it is flown the aft edge is hi_fixed_mm of the same calculation. Growth on the made wing, fin and foot parts alone sits at about 149 mm (double-check V1, E1-5): the pack cannot correct that.",
    "note": "Information, no limit: where the added mass will sit is not known, the weigh-and-balance gate is the test.",
-   "value": 81.7487233671985,
+   "value": 90.12336071937457,
    "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
    "reasons": [
     "uses CL-A-MASS-PRED, which is UNVERIFIED",
+    "uses CL-A-CG-FLY, which is UNVERIFIED",
     "uses CL-A-CG-TRIM-AFT, which is UNVERIFIED",
     "uses CL-A-CG-TRIM-FWD, which is UNVERIFIED",
-    "uses P:req.cg_fly_fwd_mm, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: A-P4: forward flying limit 26 mm (EST, linear between two D-272 SITL points, TEST-PLAN-O4B.md Flight settings))"
+    "uses P:req.cg_fly_fwd_mm, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: A-P4: forward flying limit 24.0 mm (D-293): the most forward CG at which every simulated flight limit was met, still air, the wind limit of the flight card and high drag; was 26 mm, EST between two D-272 points)"
    ],
    "status": "UNVERIFIED",
    "importance": 1
@@ -2050,10 +2241,10 @@ window.PROOF_GRAPH = {
     "v": "P:mass.cg_y_mm"
    },
    "outputs": {
-    "v": 3.6216663165511287
+    "v": 4.188469133687496
    },
    "input_values": {
-    "v": 3.6216663165511287
+    "v": 4.188469133687496
    },
    "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
    "status": "CHECKED",
@@ -2075,10 +2266,10 @@ window.PROOF_GRAPH = {
     "A-P4"
    ],
    "how": "Hang the built aircraft on its spar centre; lateral CG <= 5 mm.",
-   "value": 3.6216663165511287,
+   "value": 4.188469133687496,
    "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
    "status": "CHECKED",
-   "margin": 0.27566673668977426,
+   "margin": 0.16230617326250077,
    "importance": 1
   },
   {
@@ -2111,13 +2302,13 @@ window.PROOF_GRAPH = {
     "m": "kg"
    },
    "outputs": {
-    "fresh_cap": 2.2744273712698626,
-    "sag_cap": 2.0088318106797756,
-    "fresh_unc": 2.5273417130405496,
-    "sag_unc": 2.0088318106797756,
-    "window_cap_pct": 9.433410776773389,
-    "window_unc_pct": 9.433410776773389,
-    "sag_cap_gf": 3973.8983316305444
+    "fresh_cap": 2.27119496194273,
+    "sag_cap": 2.005976864963282,
+    "fresh_unc": 2.5237498626128843,
+    "sag_unc": 2.005976864963282,
+    "window_cap_pct": 9.362928474314359,
+    "window_unc_pct": 9.362928474314359,
+    "sag_cap_gf": 3973.898331630978
    },
    "input_values": {
     "apc_table": [
@@ -2187,7 +2378,7 @@ window.PROOF_GRAPH = {
     "g": 9.807,
     "lo": 1.33,
     "hi_frac": 0.8,
-    "m": 1.9782135619834709
+    "m": 1.9810289944214876
    },
    "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
    "status": "CHECKED",
@@ -2216,7 +2407,7 @@ window.PROOF_GRAPH = {
     "PRP-001-LL"
    ],
    "how": "Bench thrust stand (M1): per-motor thrust at the 0.94 spin cap on a fresh and a sagged pack (bench_analysis.py); model uses APC static data x 0.93 derate (a guess until M1).",
-   "value": 2.2744273712698626,
+   "value": 2.27119496194273,
    "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
    "reasons": [
     "uses P:prop.apc_table, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: prop_a.py T: APC 9x4.5MR static rows of the vendor file PER3_9x45MR.dat (apcprop.com, read 2026-11-14; 13,000 and 14,000 rows from the saved copy mechanism/out/T286_data/E1/src/per3.dat, E1-13), rho 1.225, V = 0)",
@@ -2230,7 +2421,7 @@ window.PROOF_GRAPH = {
     "uses CL-A-MASS-PRED, which is UNVERIFIED"
    ],
    "status": "UNVERIFIED",
-   "margin": 0.1372136856349313,
+   "margin": 0.13559748097136493,
    "importance": 1
   },
   {
@@ -2257,7 +2448,7 @@ window.PROOF_GRAPH = {
     "PWR-001"
    ],
    "how": "Bench thrust stand (M1): per-motor thrust at the 0.94 spin cap on a fresh and a sagged pack (bench_analysis.py); model uses APC static data x 0.93 derate (a guess until M1).",
-   "value": 2.0088318106797756,
+   "value": 2.005976864963282,
    "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
    "reasons": [
     "uses P:prop.apc_table, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: prop_a.py T: APC 9x4.5MR static rows of the vendor file PER3_9x45MR.dat (apcprop.com, read 2026-11-14; 13,000 and 14,000 rows from the saved copy mechanism/out/T286_data/E1/src/per3.dat, E1-13), rho 1.225, V = 0)",
@@ -2271,7 +2462,7 @@ window.PROOF_GRAPH = {
     "uses CL-A-MASS-PRED, which is UNVERIFIED"
    ],
    "status": "UNVERIFIED",
-   "margin": 0.2555198816748597,
+   "margin": 0.2537355406020511,
    "importance": 1
   },
   {
@@ -2295,8 +2486,8 @@ window.PROOF_GRAPH = {
     "PRP-001-LR",
     "PRP-001-LL"
    ],
-   "how": "Thrust limits only (1.33 W low, 0.80 x T/W sag high). Under the 110 m altitude fence only about +-2.8 % is usable from a 50 m start, which FAILS 5 % (V4 M1); waits for decisions D8 / D9. C3 time-domain pitch-over run at the as-weighed mass (T-A-C3-PITCHOVER).",
-   "value": 9.433410776773389,
+   "how": "Thrust limits only (1.33 W low, 0.80 x T/W sag high): this sizing sets the flying mass limit. The throttle to fly comes from the simulated window, CL-A-WINDOW-WIND. C3 time-domain pitch-over run at the as-weighed mass (T-A-C3-PITCHOVER).",
+   "value": 9.362928474314359,
    "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
    "reasons": [
     "uses P:prop.apc_table, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: prop_a.py T: APC 9x4.5MR static rows of the vendor file PER3_9x45MR.dat (apcprop.com, read 2026-11-14; 13,000 and 14,000 rows from the saved copy mechanism/out/T286_data/E1/src/per3.dat, E1-13), rho 1.225, V = 0)",
@@ -2310,7 +2501,62 @@ window.PROOF_GRAPH = {
     "uses CL-A-MASS-PRED, which is UNVERIFIED"
    ],
    "status": "UNVERIFIED",
-   "margin": 0.8866821553546778,
+   "margin": 0.8725856948628717,
+   "importance": 1
+  },
+  {
+   "id": "CALC-A-WINDOW-WIND",
+   "type": "calculation",
+   "title": "window wind",
+   "script": "redesign/qp/A/proofs/claims_a1_flight.py",
+   "function": "window_wind",
+   "equation": "half width of the simulated entry window = (hi - lo) / (hi + lo) x 100",
+   "inputs": {
+    "lo": "P:sim.entry_wind_lo_w",
+    "hi": "P:sim.entry_wind_hi_w"
+   },
+   "outputs": {
+    "pct": 5.1094890510948865
+   },
+   "input_values": {
+    "lo": 1.3,
+    "hi": 1.44
+   },
+   "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
+   "status": "CHECKED",
+   "importance": 1
+  },
+  {
+   "id": "CL-A-WINDOW-WIND",
+   "type": "claim",
+   "title": "Transition entry window at the wind limit of the flight card (2.0 m/s read at 2 m, growing with height), simulated with every flight limit met",
+   "calc": "CALC-A-WINDOW-WIND",
+   "output": "pct",
+   "unit": "%",
+   "limit": {
+    "op": ">=",
+    "ref": "P:req.window_min_pct",
+    "resolved": 5.0
+   },
+   "verifies": [
+    "A-P3"
+   ],
+   "parts": [
+    "PRP-001-UR",
+    "PRP-001-UL",
+    "PRP-001-LR",
+    "PRP-001-LL"
+   ],
+   "how": "The script sitl/lua/entry.lua sets the thrust at 1.37 x weight from the hover throttle it has just measured (D-307) and refuses a pack under 15.6 V at rest. Thrust stand: its factor to 1 % (entry_factor.py). First three transitions in still air: climb speed one second after the switch 2.5 to 3.0 m/s; the logs show the motor time at 0.85 output or more before the hand-over.",
+   "note": "D-300, D-304, D-307. Lower end 1.30 x weight: below it the wing comes down stalled. Upper end 1.44, flown; at 1.46 one flight in ten has 0.75 s: above it motor 2 stays at 0.85 or more for longer than 0.5 s. Both flown in the last round at 1.981 and 2.02 kg with the wind from ahead and 20 deg to each side.",
+   "value": 5.1094890510948865,
+   "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
+   "reasons": [
+    "uses P:sim.entry_wind_lo_w, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: docs/audits/2026-12-24-T354-phase-limits.md: lowest entry thrust flown and passed, still air, high drag and 2.0 m/s of wind (read at 2 m, growing with height) up to 20 deg off the heading)",
+    "uses P:sim.entry_wind_hi_w, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: docs/audits/2026-12-24-T354-phase-limits.md: highest entry thrust that keeps every limit in 2.0 m/s of wind (read at 2 m, growing with height) up to 20 deg off the heading)"
+   ],
+   "status": "UNVERIFIED",
+   "margin": 0.0218978102189773,
    "importance": 1
   },
   {
@@ -2340,7 +2586,7 @@ window.PROOF_GRAPH = {
     "w": "P:req.window_min_pct"
    },
    "outputs": {
-    "m_kg": 2.1626657587105003
+    "m_kg": 2.162665758710736
    },
    "input_values": {
     "apc_table": [
@@ -2414,7 +2660,7 @@ window.PROOF_GRAPH = {
    },
    "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
    "status": "CHECKED",
-   "importance": 2
+   "importance": 1
   },
   {
    "id": "CALC-A-WINDOW-MASS-STATIC",
@@ -2443,7 +2689,7 @@ window.PROOF_GRAPH = {
     "w": "P:req.window_min_pct"
    },
    "outputs": {
-    "m_kg": 1.9705084672025048
+    "m_kg": 1.9705084672027802
    },
    "input_values": {
     "apc_table": [
@@ -2517,18 +2763,58 @@ window.PROOF_GRAPH = {
    },
    "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
    "status": "CHECKED",
+   "importance": 0
+  },
+  {
+   "id": "CALC-A-MASS-FLOWN",
+   "type": "calculation",
+   "title": "mass flown",
+   "script": "redesign/qp/A/proofs/claims_a1_flight.py",
+   "function": "mass_flown",
+   "equation": "heaviest simulated aircraft that keeps every limit in the whole entry window at the wind limit of the flight card",
+   "inputs": {
+    "m": "P:sim.mass_limit_fly_kg"
+   },
+   "outputs": {
+    "m_kg": 2.02
+   },
+   "input_values": {
+    "m": 2.02
+   },
+   "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
+   "status": "CHECKED",
+   "importance": 2
+  },
+  {
+   "id": "CALC-A-MASS-FLOWN-STATIC",
+   "type": "calculation",
+   "title": "mass flown static",
+   "script": "redesign/qp/A/proofs/claims_a1_flight.py",
+   "function": "mass_flown_static",
+   "equation": "the same with the fixed motor cap 0.94",
+   "inputs": {
+    "m": "P:sim.mass_limit_static_kg"
+   },
+   "outputs": {
+    "m_kg": 2.0
+   },
+   "input_values": {
+    "m": 2.0
+   },
+   "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
+   "status": "CHECKED",
    "importance": 1
   },
   {
-   "id": "CL-A-WINDOW-MASS-STATIC",
+   "id": "CL-A-WINDOW-MASS-THRUST",
    "type": "claim",
-   "title": "Largest mass with a +-5 % window with the STATIC cap 0.94 (script not running; information, D-277)",
-   "calc": "CALC-A-WINDOW-MASS-STATIC",
+   "title": "Largest mass by total thrust alone (superseded by CL-A-WINDOW-MASS; information)",
+   "calc": "CALC-A-WINDOW-MASS",
    "output": "m_kg",
    "unit": "kg",
-   "how": "If spin_cap.lua is not running (GCS text absent) the thrust-window numbers of the schedule do not apply and this static-cap window does (1.971 kg nominal; since D-286 the predicted mass is 1.979 kg, 0.4 % above it): fly only with the script confirmed loaded, or accept this smaller window.",
-   "note": "INFORMATIONAL, no limit stated (T-141 review M-4): the fallback state of the Lua schedule; compare CL-A-MASS-PRED.",
-   "value": 1.9705084672025048,
+   "how": "Not a flying limit. Bench TP-1 thrust replaces the 0.93 derate.",
+   "note": "INFORMATIONAL (D-297): compares total thrust with weight only; no off-centre balance point, no side wind, no steering share.",
+   "value": 2.162665758710736,
    "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
    "reasons": [
     "uses P:prop.apc_table, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: prop_a.py T: APC 9x4.5MR static rows of the vendor file PER3_9x45MR.dat (apcprop.com, read 2026-11-14; 13,000 and 14,000 rows from the saved copy mechanism/out/T286_data/E1/src/per3.dat, E1-13), rho 1.225, V = 0)",
@@ -2544,36 +2830,46 @@ window.PROOF_GRAPH = {
    "importance": 1
   },
   {
+   "id": "CL-A-WINDOW-MASS-STATIC",
+   "type": "claim",
+   "title": "Heaviest aircraft that flies the transition with the STATIC cap 0.94 (script not running; information, D-277, D-297)",
+   "calc": "CALC-A-MASS-FLOWN-STATIC",
+   "output": "m_kg",
+   "unit": "kg",
+   "how": "If spin_cap.lua is not running (GCS text absent) the thrust-window numbers of the schedule do not apply and this static-cap window does (flown in the simulator at 14.9 V at rest). Fly only with the script confirmed loaded.",
+   "note": "INFORMATIONAL, no limit stated (T-141 review M-4): the fallback state of the Lua schedule; compare CL-A-MASS-PRED.",
+   "value": 2.0,
+   "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
+   "reasons": [
+    "uses P:sim.mass_limit_static_kg, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: docs/audits/2026-12-24-T370-mass-limit.md: the same with the fixed motor cap 0.94 (spin_cap.lua not running), flights T379_*)"
+   ],
+   "status": "UNVERIFIED",
+   "importance": 1
+  },
+  {
    "id": "CL-A-WINDOW-MASS",
    "type": "claim",
-   "title": "Largest mass with a +-5 % window (spin cap)",
-   "calc": "CALC-A-WINDOW-MASS",
+   "title": "Heaviest aircraft that flies the transition within every limit, at the wind limit of the flight card",
+   "calc": "CALC-A-MASS-FLOWN",
    "output": "m_kg",
    "unit": "kg",
    "limit": {
     "op": ">=",
     "ref": "CL-A-MASS-PRED",
-    "resolved": 1.9782135619834709
+    "resolved": 1.9810289944214876
    },
    "verifies": [
     "A-P3"
    ],
-   "how": "Bench TP-1 thrust replaces the 0.93 derate; the weighed mass is compared with this number.",
-   "value": 2.1626657587105003,
+   "how": "Weigh-in: the built mass is compared with this number (go / no-go table of the flight card). Bench TP-1 thrust replaces the 0.93 derate, then the flights are repeated.",
+   "value": 2.02,
    "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
    "reasons": [
-    "uses P:prop.apc_table, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: prop_a.py T: APC 9x4.5MR static rows of the vendor file PER3_9x45MR.dat (apcprop.com, read 2026-11-14; 13,000 and 14,000 rows from the saved copy mechanism/out/T286_data/E1/src/per3.dat, E1-13), rho 1.225, V = 0)",
-    "uses P:prop.rm_ohm, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: AM-071 (audit M-4): effective motor resistance = winding 89 mohm (SunnySky X2216 V3 880KV page, read 2026-11-21) + two phase-lead extensions in series, 2 x 0.419 m mean (EXPOSED-WIRING.md E-HRN-02..05 0.502-0.537 m minus the 0.10 m stock lead) x 20.4 mohm/m (M22759/32-18, 6.23 ohm / 1000 ft, AM-071 vendor scout) = 17.1 mohm; was 0.089 (leads not modelled))",
-    "uses P:prop.i0_a, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: prop_a.py I0 (T-083): SunnySky page 0.5 A at 10 V (read 2026-11-21); used at all voltages (EST); bench step M1 measures it)",
-    "uses P:prop.rp_ohm, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: prop_a.py rp: pack resistance 30 mohm EST (SIZING-A))",
-    "uses P:prop.derate, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: prop_a.py DER: BOARD R3 derate, real thrust = 0.93 x APC table; a guess until bench M1)",
-    "uses P:prop.hot_sag, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: mission_gate_a.py: hot x0.97 on the sag case)",
-    "uses P:prop.spin_cap, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: AM-071 (audit M-3): A.param Q_M_SPIN_MAX 0.94 holds one saturated motor on a fresh pack at or below the APC MR limit 105,000 / 9 in = 11,667 rpm (apcprop.com rpm limits, read 2026-11-29 by the AM-070 audit; CL-A-PROP-RPM); was 0.993 (the duty at which four motors reach Q_M_BAT_CURR_MAX 72 A, T-083))",
-    "uses P:prop.v_limit, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: D-277 (T-141, AM-117; 2 % margin by the T-141 review M-4): voltage constant of the Lua schedule sitl/lua/spin_cap.lua: Q_M_SPIN_MAX = clamp(V_limit / V_rest, 0.90, 1.0), V_rest = battery:voltage_resting_estimate(0). DERIVATION (prop_a.py model, APC PER3_9x45MR static rows, Kv 880, Rm 0.106, I0 0.5 A, pack R 30 mohm EST, one motor at duty d + three at hover 1.50 kg): the fresh pack (16.8 V) reaches the APC MR suggestion 105,000 / 9 in = 11,667 rpm at d = 0.9543, i.e. V_limit(exact) = 0.9543 x 16.8 = 16.03 V (rpm 11,524 at 0.94, 12,118 at 1.0, 20.5 A at 1.0). The value used gives 2.0 % rpm margin for the error of the resting-voltage estimate: the duty at which the fresh pack is 2 % under (11,434 rpm) is 0.9310 x 16.8 = 15.64 V. Schedule (loaded rpm / duty): 16.8 V 0.931 11,433; 16.4 V 0.954 11,411; 16.0 V 0.978 11,387; 15.64 V and below 1.0, 11,363 at 15.64 V, 10,895 at the 14.92 V sag, 8,902 at 12 V. The model rpm falls monotonically along the schedule, so the maximum scheduled rpm is the fresh-pack 11,433. STATIC FALLBACK (script not loaded / stopped before any write): A.param Q_M_SPIN_MAX 0.94 = prop.spin_cap, 11,524 rpm (+1.2 %, the AM-071 margin; it has no resting-voltage estimator in the path, so the 2 % estimator margin is not needed; it is judged in CL-A-PROP-RPM as the worst of script and fallback), static-cap window mass 1.971 kg (CL-A-WINDOW-MASS-STATIC))",
+    "uses P:sim.mass_limit_fly_kg, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: docs/audits/2026-12-24-T370-mass-limit.md: heaviest built aircraft that keeps every limit from 1.30 to 1.44 x weight in 2.0 m/s of wind (read at 2 m, growing with height) up to 20 deg off the heading, CG and thrust line as drawn; forward transition on a fresh pack (15.65 V at rest), return on a used one (14.92 V))",
     "uses CL-A-MASS-PRED, which is UNVERIFIED"
    ],
    "status": "UNVERIFIED",
-   "margin": 0.09324180173049011,
+   "margin": 0.019672102573083723,
    "importance": 2
   },
   {
@@ -2603,8 +2899,8 @@ window.PROOF_GRAPH = {
     "m": "kg"
    },
    "outputs": {
-    "i_a": 18.658148032042327,
-    "rpm": 11523.692087035102,
+    "i_a": 18.658148032094893,
+    "rpm": 11523.692087052028,
     "v_at_max_i": 16.8,
     "v_at_max_rpm": 16.8,
     "static_cap_governs_i": 1.0,
@@ -2709,7 +3005,7 @@ window.PROOF_GRAPH = {
     "m": "kg"
    },
    "outputs": {
-    "i_a": 25.63893161311935
+    "i_a": 25.63893161344041
    },
    "input_values": {
     "apc_table": [
@@ -2806,7 +3102,7 @@ window.PROOF_GRAPH = {
     "PRP-003"
    ],
    "how": "TP-1: one motor alone draws about 15.7 A on the sagged pack at 94 % and 18.8 A on the fresh pack at 93 % (model, EST); limit 24.94 A, motor base stop at 55 C. The value here has the other three motors at hover.",
-   "value": 18.658148032042327,
+   "value": 18.658148032094893,
    "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
    "reasons": [
     "uses P:prop.apc_table, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: prop_a.py T: APC 9x4.5MR static rows of the vendor file PER3_9x45MR.dat (apcprop.com, read 2026-11-14; 13,000 and 14,000 rows from the saved copy mechanism/out/T286_data/E1/src/per3.dat, E1-13), rho 1.225, V = 0)",
@@ -2819,7 +3115,7 @@ window.PROOF_GRAPH = {
     "uses P:req.motor_rating_a, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: AM-071 (audit m-4): the A-P16 line I_MOTOR_MAX of prop_a.py = 26.8 A (SunnySky X2216 V3 880KV 450 W max continuous / 16.8 V; 32 A / 30 s; sunnyskyusa.com read 2026-11-21) x 12.1 / 13 margin; was 26.8. The page gives power, not a continuous current: EST)"
    ],
    "status": "UNVERIFIED",
-   "margin": 0.2518785873278939,
+   "margin": 0.2518785873257862,
    "importance": 1
   },
   {
@@ -2845,7 +3141,7 @@ window.PROOF_GRAPH = {
    ],
    "how": "TP-1 / TP-2: rpm by audio FFT at a fresh pack (duty 0.94) and at a sagged pack (scheduled duty 1.0) <= 11,667 (APC MR limit 105,000 / 9 in); the claim is the maximum over resting voltages 12.0-16.8 V in the model (D-277: script 11,433 at 16.8 V with the 2 % margin, static fallback 11,524, judged at the worst of the two).",
    "note": "Without a cap the case is about 12,290 rpm (EST), over the APC limit.",
-   "value": 11523.692087035102,
+   "value": 11523.692087052028,
    "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
    "reasons": [
     "uses P:prop.apc_table, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: prop_a.py T: APC 9x4.5MR static rows of the vendor file PER3_9x45MR.dat (apcprop.com, read 2026-11-14; 13,000 and 14,000 rows from the saved copy mechanism/out/T286_data/E1/src/per3.dat, E1-13), rho 1.225, V = 0)",
@@ -2857,7 +3153,7 @@ window.PROOF_GRAPH = {
     "uses P:prop.v_limit, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: D-277 (T-141, AM-117; 2 % margin by the T-141 review M-4): voltage constant of the Lua schedule sitl/lua/spin_cap.lua: Q_M_SPIN_MAX = clamp(V_limit / V_rest, 0.90, 1.0), V_rest = battery:voltage_resting_estimate(0). DERIVATION (prop_a.py model, APC PER3_9x45MR static rows, Kv 880, Rm 0.106, I0 0.5 A, pack R 30 mohm EST, one motor at duty d + three at hover 1.50 kg): the fresh pack (16.8 V) reaches the APC MR suggestion 105,000 / 9 in = 11,667 rpm at d = 0.9543, i.e. V_limit(exact) = 0.9543 x 16.8 = 16.03 V (rpm 11,524 at 0.94, 12,118 at 1.0, 20.5 A at 1.0). The value used gives 2.0 % rpm margin for the error of the resting-voltage estimate: the duty at which the fresh pack is 2 % under (11,434 rpm) is 0.9310 x 16.8 = 15.64 V. Schedule (loaded rpm / duty): 16.8 V 0.931 11,433; 16.4 V 0.954 11,411; 16.0 V 0.978 11,387; 15.64 V and below 1.0, 11,363 at 15.64 V, 10,895 at the 14.92 V sag, 8,902 at 12 V. The model rpm falls monotonically along the schedule, so the maximum scheduled rpm is the fresh-pack 11,433. STATIC FALLBACK (script not loaded / stopped before any write): A.param Q_M_SPIN_MAX 0.94 = prop.spin_cap, 11,524 rpm (+1.2 %, the AM-071 margin; it has no resting-voltage estimator in the path, so the 2 % estimator margin is not needed; it is judged in CL-A-PROP-RPM as the worst of script and fallback), static-cap window mass 1.971 kg (CL-A-WINDOW-MASS-STATIC))"
    ],
    "status": "UNVERIFIED",
-   "margin": 0.01228318444886412,
+   "margin": 0.012283184447413388,
    "importance": 1
   },
   {
@@ -2879,7 +3175,7 @@ window.PROOF_GRAPH = {
     "PRP-003"
    ],
    "how": "Compare the SpeedyBee BLS 35A Mini V2 page (35 A continuous per channel) with 1.25 x the one-motor current at full duty.",
-   "value": 25.63893161311935,
+   "value": 25.63893161344041,
    "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
    "reasons": [
     "uses P:prop.apc_table, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: prop_a.py T: APC 9x4.5MR static rows of the vendor file PER3_9x45MR.dat (apcprop.com, read 2026-11-14; 13,000 and 14,000 rows from the saved copy mechanism/out/T286_data/E1/src/per3.dat, E1-13), rho 1.225, V = 0)",
@@ -2891,7 +3187,7 @@ window.PROOF_GRAPH = {
     "uses P:prop.v_limit, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: D-277 (T-141, AM-117; 2 % margin by the T-141 review M-4): voltage constant of the Lua schedule sitl/lua/spin_cap.lua: Q_M_SPIN_MAX = clamp(V_limit / V_rest, 0.90, 1.0), V_rest = battery:voltage_resting_estimate(0). DERIVATION (prop_a.py model, APC PER3_9x45MR static rows, Kv 880, Rm 0.106, I0 0.5 A, pack R 30 mohm EST, one motor at duty d + three at hover 1.50 kg): the fresh pack (16.8 V) reaches the APC MR suggestion 105,000 / 9 in = 11,667 rpm at d = 0.9543, i.e. V_limit(exact) = 0.9543 x 16.8 = 16.03 V (rpm 11,524 at 0.94, 12,118 at 1.0, 20.5 A at 1.0). The value used gives 2.0 % rpm margin for the error of the resting-voltage estimate: the duty at which the fresh pack is 2 % under (11,434 rpm) is 0.9310 x 16.8 = 15.64 V. Schedule (loaded rpm / duty): 16.8 V 0.931 11,433; 16.4 V 0.954 11,411; 16.0 V 0.978 11,387; 15.64 V and below 1.0, 11,363 at 15.64 V, 10,895 at the 14.92 V sag, 8,902 at 12 V. The model rpm falls monotonically along the schedule, so the maximum scheduled rpm is the fresh-pack 11,433. STATIC FALLBACK (script not loaded / stopped before any write): A.param Q_M_SPIN_MAX 0.94 = prop.spin_cap, 11,524 rpm (+1.2 %, the AM-071 margin; it has no resting-voltage estimator in the path, so the 2 % estimator margin is not needed; it is judged in CL-A-PROP-RPM as the worst of script and fallback), static-cap window mass 1.971 kg (CL-A-WINDOW-MASS-STATIC))"
    ],
    "status": "UNVERIFIED",
-   "margin": 0.26745909676801854,
+   "margin": 0.26745909675884544,
    "importance": 1
   },
   {
@@ -2930,11 +3226,11 @@ window.PROOF_GRAPH = {
     "m": "kg"
    },
    "outputs": {
-    "hover_a": 22.05612702216116,
-    "peak_a": 64.8640950699676,
+    "hover_a": 22.105016191414556,
+    "peak_a": 64.86409506996861,
     "v_at_peak": 15.64,
-    "drop_v": 0.21066133595231168,
-    "rise_k": 19.147516272689618
+    "drop_v": 0.21066133595231495,
+    "rise_k": 19.147516272690215
    },
    "input_values": {
     "apc_table": [
@@ -3004,7 +3300,7 @@ window.PROOF_GRAPH = {
     "eff": 0.98,
     "cm": 1.1,
     "g": 9.807,
-    "m": 1.9782135619834709,
+    "m": 1.9810289944214876,
     "area": 3.31,
     "loop": 0.625,
     "rho": 1.72e-08,
@@ -3026,7 +3322,7 @@ window.PROOF_GRAPH = {
    "limit": {
     "op": "<=",
     "ref": "P:req.wire12_steady_a",
-    "resolved": 44.0
+    "resolved": 37.5
    },
    "verifies": [
     "A-P16"
@@ -3038,7 +3334,7 @@ window.PROOF_GRAPH = {
     "PRP-003"
    ],
    "how": "TP-2: battery current logged against the WM150 at 10, 30 and 60 A; the hover current is read from the tethered-hover log.",
-   "value": 22.05612702216116,
+   "value": 22.105016191414556,
    "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
    "reasons": [
     "uses P:prop.apc_table, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: prop_a.py T: APC 9x4.5MR static rows of the vendor file PER3_9x45MR.dat (apcprop.com, read 2026-11-14; 13,000 and 14,000 rows from the saved copy mechanism/out/T286_data/E1/src/per3.dat, E1-13), rho 1.225, V = 0)",
@@ -3054,11 +3350,11 @@ window.PROOF_GRAPH = {
     "uses CL-A-MASS-PRED, which is UNVERIFIED",
     "uses P:prop.cu_rho_ohm_m, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: copper at 20 C, recalled, not looked up)",
     "uses P:prop.cu_cp_jkgk, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: copper, recalled, not looked up)",
-    "uses P:prop.wire_peak_s, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: stated peak time for the temperature rise, EST; the longest time at the spin cap in the D-286 runs is 0.1 s (T074_lua))",
-    "uses P:req.wire12_steady_a, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: double-check V3 s6 item 2: 12 AWG, 55 A x 0.8 = 44 A steady (the hangar's rating); no wire data sheet read)"
+    "uses P:prop.wire_peak_s, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: stated peak time for the temperature rise, EST, far above the 0.65 s a motor stays at 0.85 or more in the final round)",
+    "uses P:req.wire12_steady_a, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: Raychem conductor table, 12 AWG: 37.5 A for a 60 C rise, one wire in free air at 40 C ambient. The seller of the bought silicone wire (RMRC, W11) states no rating. Was 44 A (the hangar's 55 A x 0.8, no data sheet))"
    ],
    "status": "UNVERIFIED",
-   "margin": 0.49872438585997364,
+   "margin": 0.4105329015622785,
    "importance": 1
   },
   {
@@ -3075,8 +3371,8 @@ window.PROOF_GRAPH = {
     "PRP-003"
    ],
    "how": "TP-2: the 72 A run (Q_M_BAT_CURR_MAX 72).",
-   "note": "Information, no limit. This peak is above the 44 A steady rating of the wire, and no short-time rating was found. The same calculation gives the voltage drop (drop_v, about 0.2 V) and the temperature rise with no heat loss over a stated 10 s (rise_k, about 19 K).",
-   "value": 64.8640950699676,
+   "note": "Information, no limit. This peak is above the 37.5 A steady rating of the wire, and no short-time rating was found. The same calculation gives the voltage drop (drop_v, about 0.2 V) and the temperature rise with no heat loss over a stated 10 s (rise_k, about 19 K).",
+   "value": 64.86409506996861,
    "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
    "reasons": [
     "uses P:prop.apc_table, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: prop_a.py T: APC 9x4.5MR static rows of the vendor file PER3_9x45MR.dat (apcprop.com, read 2026-11-14; 13,000 and 14,000 rows from the saved copy mechanism/out/T286_data/E1/src/per3.dat, E1-13), rho 1.225, V = 0)",
@@ -3092,7 +3388,7 @@ window.PROOF_GRAPH = {
     "uses CL-A-MASS-PRED, which is UNVERIFIED",
     "uses P:prop.cu_rho_ohm_m, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: copper at 20 C, recalled, not looked up)",
     "uses P:prop.cu_cp_jkgk, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: copper, recalled, not looked up)",
-    "uses P:prop.wire_peak_s, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: stated peak time for the temperature rise, EST; the longest time at the spin cap in the D-286 runs is 0.1 s (T074_lua))"
+    "uses P:prop.wire_peak_s, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: stated peak time for the temperature rise, EST, far above the 0.65 s a motor stays at 0.85 or more in the final round)"
    ],
    "status": "UNVERIFIED",
    "importance": 1
@@ -3103,27 +3399,27 @@ window.PROOF_GRAPH = {
    "title": "cruise need",
    "script": "redesign/qp/A/proofs/claims_a1_flight.py",
    "function": "cruise_need",
-   "equation": "R = V^2 / (g tan(bank)); lap = 2 L_ref + 2 pi R; need = settle + (laps + go-around + run-in) x lap / V",
+   "equation": "R = V^2 / (g tan(bank)); lap = 2 L + 2 pi R; need = settle + (laps + go-around + run-in) x lap / V",
    "inputs": {
     "v": "P:mission.cruise_ms",
     "g": "P:env.g_ms2",
     "bank": "P:mission.bank_deg",
-    "leg": "P:mission.leg_ref_m",
+    "leg": "P:mission.leg_m",
     "settle": "P:mission.settle_s",
     "laps": "P:mission.laps",
     "ga": "P:mission.goaround_laps",
     "runin": "P:mission.runin_laps"
    },
    "outputs": {
-    "need_s": 201.57756293265368,
-    "radius_m": 57.22284711454229,
-    "lap_s": 53.30787512361533
+    "need_s": 132.34168527369462,
+    "radius_m": 74.84016452986606,
+    "lap_s": 33.52619579248418
    },
    "input_values": {
-    "v": 18.0,
+    "v": 18.5,
     "g": 9.807,
-    "bank": 30.0,
-    "leg": 300.0,
+    "bank": 25.0,
+    "leg": 75.0,
     "settle": 15.0,
     "laps": 2.0,
     "ga": 1.0,
@@ -3134,46 +3430,895 @@ window.PROOF_GRAPH = {
    "importance": 4
   },
   {
-   "id": "CALC-A-ENDURANCE",
+   "id": "CALC-A-HOVER-BUDGET",
    "type": "calculation",
-   "title": "endurance",
+   "title": "hover budget",
    "script": "redesign/qp/A/proofs/claims_a1_flight.py",
-   "function": "endurance",
-   "equation": "t = (E_usable - E_hover - E_trans - E_climb) / P_cruise; E_usable = Ah x V x 0.90 x 0.80; hover and cruise power from the prop model and the (m / 1.37) scalings",
+   "function": "hover_budget",
+   "equation": "t = H / v_climb + hold + (H_laps + gain - H_final) / v_down + H_final / v_final + detection + go-around",
    "inputs": {
-    "apc_table": "P:prop.apc_table",
-    "kv": "P:prop.kv",
-    "rm_ohm": "P:prop.rm_ohm",
-    "i0_a": "P:prop.i0_a",
-    "derate": "P:prop.derate",
-    "cant_deg": "P:prop.cant_deg",
-    "download": "P:prop.download",
-    "esc_eff": "P:prop.esc_eff",
-    "ctrl_margin": "P:prop.ctrl_margin",
+    "start_alt_m": "P:mission.start_alt_m",
+    "lap_alt_m": "P:mission.lap_alt_m",
+    "climb_ms": "P:mission.climb_ms",
+    "hold_s": "P:mission.hold_s",
+    "back_gain_m": "P:mission.back_gain_m",
+    "desc_ms": "P:mission.desc_ms",
+    "final_alt_m": "P:mission.final_alt_m",
+    "final_ms": "P:mission.final_ms",
+    "detect_s": "P:mission.detect_s",
+    "goaround_s": "P:mission.goaround_s"
+   },
+   "outputs": {
+    "value": 136.66666666666669
+   },
+   "input_values": {
+    "start_alt_m": 35.0,
+    "lap_alt_m": 45.0,
+    "climb_ms": 2.0,
+    "hold_s": 15.0,
+    "back_gain_m": 8.0,
+    "desc_ms": 1.2,
+    "final_alt_m": 6.0,
+    "final_ms": 0.3,
+    "detect_s": 5.0,
+    "goaround_s": 40.0
+   },
+   "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
+   "status": "CHECKED",
+   "importance": 3
+  },
+  {
+   "id": "CALC-A-DRAG",
+   "type": "calculation",
+   "title": "drag area",
+   "script": "redesign/qp/A/proofs/claims_a1_flight.py",
+   "function": "drag_area",
+   "equation": "drag area = sum of area x Cd over the parts; D = q x drag area + W^2 / (q pi b^2 e)",
+   "inputs": {
+    "items": "P:drag.items",
+    "e": "P:drag.e_oswald",
     "g": "P:env.g_ms2",
-    "m": "CL-A-MASS-PRED",
-    "pack_ah": "P:mission.pack_ah",
-    "pack_v": "P:mission.pack_v",
-    "floor_frac": "P:mission.floor_frac",
-    "reserve_frac": "P:mission.reserve_frac",
-    "hover_s": "P:mission.hover_s",
-    "trans_wh_ref": "P:mission.trans_wh_ref",
-    "climb_wh_ref": "P:mission.climb_wh_ref",
-    "cruise_w_ref": "P:mission.cruise_w_ref",
-    "ref_mass_kg": "P:mission.ref_mass_kg",
-    "trans_exp": "P:mission.trans_exp",
-    "cruise_exp": "P:mission.cruise_exp"
+    "rho": "P:env.rho_kgm3",
+    "s": "P:mission.s_m2",
+    "b": "P:mission.span_m",
+    "v": "P:mission.cruise_ms",
+    "m": "CL-A-MASS-PRED"
    },
    "units": {
     "m": "kg"
    },
    "outputs": {
-    "cruise_s": 231.7734677461722,
-    "usable_wh": 29.8368,
-    "hover_w": 314.4832329941133,
-    "cruise_w": 222.62384322804726
+    "cda_m2": 0.033604742,
+    "cda_low_m2": 0.0238640964,
+    "cda_high_m2": 0.0419308048,
+    "cd0": 0.14856207780725023,
+    "drag_n": 7.711083024392813
    },
    "input_values": {
+    "items": [
+     [
+      "arm tubes 10 mm",
+      0.00877,
+      0.89,
+      1.05,
+      1.2
+     ],
+     [
+      "fin tubes 16 mm behind the 3 mm plate",
+      0.011533,
+      0.5,
+      0.75,
+      0.95
+     ],
+     [
+      "hub sleeves",
+      0.001792,
+      0.5,
+      0.9,
+      1.1
+     ],
+     [
+      "cup plates and motor mounts",
+      0.003586,
+      0.6,
+      0.9,
+      1.2
+     ],
+     [
+      "motors end-on",
+      0.002411,
+      0.4,
+      0.65,
+      0.81
+     ],
+     [
+      "pack, tray, bay cover",
+      0.005164,
+      0.5,
+      0.8,
+      1.05
+     ],
+     [
+      "struts ahead of the wing",
+      0.002808,
+      0.3594,
+      0.611,
+      0.7906
+     ],
+     [
+      "feet",
+      0.00099,
+      0.5,
+      0.9,
+      1.2
+     ],
+     [
+      "wing section on the wing area",
+      0.226196,
+      0.0097,
+      0.0115,
+      0.015
+     ]
+    ],
+    "e": 0.8,
+    "g": 9.807,
+    "rho": 1.2,
+    "s": 0.2262,
+    "b": 0.95,
+    "v": 18.5,
+    "m": 1.9810289944214876
+   },
+   "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
+   "status": "CHECKED",
+   "importance": 1
+  },
+  {
+   "id": "CALC-A-ENDURANCE",
+   "type": "calculation",
+   "title": "endurance",
+   "script": "redesign/qp/A/proofs/claims_a1_flight.py",
+   "function": "endurance",
+   "equation": "t = (E_usable - E_hover - E_trans - E_climb) / P_cruise; E_usable = Ah x V x 0.90 x 0.80; hover power from the static propeller table; cruise power from the drag build-up and the propeller table at forward speed, averaged over the straight legs and the turns",
+   "inputs": {
+    "items": "P:drag.items",
+    "e": "P:drag.e_oswald",
+    "a0": "P:drag.alpha0_deg",
+    "fwd": "P:prop.apc_fwd",
+    "avi": "P:prop.avionics_w",
+    "dia": "P:prop.dia_m",
+    "eff": "P:prop.esc_eff",
+    "kv": "P:prop.kv",
+    "rm": "P:prop.rm_ohm",
+    "i0": "P:prop.i0_a",
+    "der": "P:prop.derate",
+    "cant": "P:prop.cant_deg",
+    "g": "P:env.g_ms2",
+    "rho": "P:env.rho_kgm3",
+    "s": "P:mission.s_m2",
+    "b": "P:mission.span_m",
+    "v": "P:mission.cruise_ms",
+    "m": "CL-A-MASS-PRED",
+    "apc_table": "P:prop.apc_table",
+    "dl": "P:prop.download",
+    "cm": "P:prop.ctrl_margin",
+    "hover_s": "CL-A-HOVER-BUDGET",
+    "bank": "P:mission.bank_deg",
+    "leg": "P:mission.leg_m",
+    "r_turn": "CL-A-CRUISE-RADIUS",
+    "pack_ah": "P:mission.pack_ah",
+    "pack_v": "P:mission.pack_v",
+    "floor_frac": "P:mission.floor_frac",
+    "reserve_frac": "P:mission.reserve_frac",
+    "trans_wh_ref": "P:mission.trans_wh_ref",
+    "climb_wh_ref": "P:mission.climb_wh_ref",
+    "ref_mass_kg": "P:mission.ref_mass_kg",
+    "trans_exp": "P:mission.trans_exp"
+   },
+   "units": {
+    "m": "kg",
+    "hover_s": "s",
+    "r_turn": "m"
+   },
+   "outputs": {
+    "cruise_s": 170.77194979928004,
+    "usable_wh": 29.8368,
+    "hover_w": 315.1478893512242,
+    "cruise_w": 310.7501391309315
+   },
+   "input_values": {
+    "items": [
+     [
+      "arm tubes 10 mm",
+      0.00877,
+      0.89,
+      1.05,
+      1.2
+     ],
+     [
+      "fin tubes 16 mm behind the 3 mm plate",
+      0.011533,
+      0.5,
+      0.75,
+      0.95
+     ],
+     [
+      "hub sleeves",
+      0.001792,
+      0.5,
+      0.9,
+      1.1
+     ],
+     [
+      "cup plates and motor mounts",
+      0.003586,
+      0.6,
+      0.9,
+      1.2
+     ],
+     [
+      "motors end-on",
+      0.002411,
+      0.4,
+      0.65,
+      0.81
+     ],
+     [
+      "pack, tray, bay cover",
+      0.005164,
+      0.5,
+      0.8,
+      1.05
+     ],
+     [
+      "struts ahead of the wing",
+      0.002808,
+      0.3594,
+      0.611,
+      0.7906
+     ],
+     [
+      "feet",
+      0.00099,
+      0.5,
+      0.9,
+      1.2
+     ],
+     [
+      "wing section on the wing area",
+      0.226196,
+      0.0097,
+      0.0115,
+      0.015
+     ]
+    ],
+    "e": 0.8,
+    "a0": -0.52,
+    "fwd": [
+     [
+      4000,
+      [
+       [
+        0.0,
+        0.1148,
+        0.0461
+       ],
+       [
+        0.0223,
+        0.1128,
+        0.0464
+       ],
+       [
+        0.0447,
+        0.1107,
+        0.0465
+       ],
+       [
+        0.067,
+        0.1084,
+        0.0466
+       ],
+       [
+        0.0893,
+        0.106,
+        0.0467
+       ],
+       [
+        0.1117,
+        0.1034,
+        0.0466
+       ],
+       [
+        0.134,
+        0.1006,
+        0.0465
+       ],
+       [
+        0.1563,
+        0.0977,
+        0.0463
+       ],
+       [
+        0.1787,
+        0.0946,
+        0.046
+       ],
+       [
+        0.201,
+        0.0914,
+        0.0456
+       ],
+       [
+        0.2233,
+        0.088,
+        0.0451
+       ],
+       [
+        0.2457,
+        0.0844,
+        0.0445
+       ],
+       [
+        0.268,
+        0.0806,
+        0.0438
+       ],
+       [
+        0.2903,
+        0.0767,
+        0.043
+       ],
+       [
+        0.3126,
+        0.0726,
+        0.042
+       ],
+       [
+        0.335,
+        0.0683,
+        0.041
+       ],
+       [
+        0.3573,
+        0.0638,
+        0.0398
+       ],
+       [
+        0.3796,
+        0.0592,
+        0.0385
+       ],
+       [
+        0.402,
+        0.0545,
+        0.0371
+       ],
+       [
+        0.4243,
+        0.0496,
+        0.0356
+       ],
+       [
+        0.4466,
+        0.0447,
+        0.034
+       ],
+       [
+        0.469,
+        0.0396,
+        0.0322
+       ],
+       [
+        0.4913,
+        0.0345,
+        0.0304
+       ],
+       [
+        0.5136,
+        0.0293,
+        0.0285
+       ],
+       [
+        0.536,
+        0.024,
+        0.0265
+       ],
+       [
+        0.5583,
+        0.0187,
+        0.0245
+       ],
+       [
+        0.5806,
+        0.0133,
+        0.0223
+       ],
+       [
+        0.603,
+        0.008,
+        0.0201
+       ],
+       [
+        0.6253,
+        0.0027,
+        0.0178
+       ]
+      ]
+     ],
+     [
+      6000,
+      [
+       [
+        0.0,
+        0.1152,
+        0.0447
+       ],
+       [
+        0.022,
+        0.1133,
+        0.045
+       ],
+       [
+        0.044,
+        0.1112,
+        0.0452
+       ],
+       [
+        0.066,
+        0.109,
+        0.0453
+       ],
+       [
+        0.088,
+        0.1066,
+        0.0454
+       ],
+       [
+        0.11,
+        0.1041,
+        0.0454
+       ],
+       [
+        0.1319,
+        0.1013,
+        0.0452
+       ],
+       [
+        0.1539,
+        0.0985,
+        0.0451
+       ],
+       [
+        0.1759,
+        0.0955,
+        0.0448
+       ],
+       [
+        0.1979,
+        0.0922,
+        0.0444
+       ],
+       [
+        0.2199,
+        0.0889,
+        0.0439
+       ],
+       [
+        0.2419,
+        0.0854,
+        0.0434
+       ],
+       [
+        0.2639,
+        0.0817,
+        0.0427
+       ],
+       [
+        0.2859,
+        0.0778,
+        0.0419
+       ],
+       [
+        0.3079,
+        0.0738,
+        0.041
+       ],
+       [
+        0.3299,
+        0.0696,
+        0.0399
+       ],
+       [
+        0.3518,
+        0.0653,
+        0.0388
+       ],
+       [
+        0.3738,
+        0.0608,
+        0.0375
+       ],
+       [
+        0.3958,
+        0.0561,
+        0.0361
+       ],
+       [
+        0.4178,
+        0.0514,
+        0.0346
+       ],
+       [
+        0.4398,
+        0.0465,
+        0.033
+       ],
+       [
+        0.4618,
+        0.0416,
+        0.0312
+       ],
+       [
+        0.4838,
+        0.0365,
+        0.0294
+       ],
+       [
+        0.5058,
+        0.0314,
+        0.0275
+       ],
+       [
+        0.5278,
+        0.0263,
+        0.0255
+       ],
+       [
+        0.5498,
+        0.021,
+        0.0234
+       ],
+       [
+        0.5717,
+        0.0158,
+        0.0212
+       ],
+       [
+        0.5937,
+        0.0106,
+        0.0189
+       ],
+       [
+        0.6157,
+        0.0053,
+        0.0165
+       ],
+       [
+        0.6377,
+        0.0001,
+        0.0141
+       ]
+      ]
+     ],
+     [
+      8000,
+      [
+       [
+        0.0,
+        0.1158,
+        0.044
+       ],
+       [
+        0.0224,
+        0.1138,
+        0.0443
+       ],
+       [
+        0.0447,
+        0.1117,
+        0.0445
+       ],
+       [
+        0.0671,
+        0.1094,
+        0.0446
+       ],
+       [
+        0.0894,
+        0.1069,
+        0.0447
+       ],
+       [
+        0.1118,
+        0.1044,
+        0.0447
+       ],
+       [
+        0.1341,
+        0.1016,
+        0.0446
+       ],
+       [
+        0.1565,
+        0.0986,
+        0.0444
+       ],
+       [
+        0.1789,
+        0.0955,
+        0.0441
+       ],
+       [
+        0.2012,
+        0.0922,
+        0.0437
+       ],
+       [
+        0.2236,
+        0.0888,
+        0.0432
+       ],
+       [
+        0.2459,
+        0.0852,
+        0.0426
+       ],
+       [
+        0.2683,
+        0.0814,
+        0.0419
+       ],
+       [
+        0.2906,
+        0.0774,
+        0.041
+       ],
+       [
+        0.313,
+        0.0733,
+        0.0401
+       ],
+       [
+        0.3354,
+        0.069,
+        0.039
+       ],
+       [
+        0.3577,
+        0.0645,
+        0.0377
+       ],
+       [
+        0.3801,
+        0.0598,
+        0.0363
+       ],
+       [
+        0.4024,
+        0.0551,
+        0.0349
+       ],
+       [
+        0.4248,
+        0.0502,
+        0.0333
+       ],
+       [
+        0.4472,
+        0.0452,
+        0.0315
+       ],
+       [
+        0.4695,
+        0.0401,
+        0.0297
+       ],
+       [
+        0.4919,
+        0.035,
+        0.0278
+       ],
+       [
+        0.5142,
+        0.0297,
+        0.0257
+       ],
+       [
+        0.5366,
+        0.0244,
+        0.0235
+       ],
+       [
+        0.5589,
+        0.0191,
+        0.0213
+       ],
+       [
+        0.5813,
+        0.0138,
+        0.0189
+       ],
+       [
+        0.6037,
+        0.0084,
+        0.0165
+       ],
+       [
+        0.626,
+        0.0031,
+        0.014
+       ]
+      ]
+     ],
+     [
+      10000,
+      [
+       [
+        0.0,
+        0.1165,
+        0.0437
+       ],
+       [
+        0.0221,
+        0.1145,
+        0.044
+       ],
+       [
+        0.0441,
+        0.1124,
+        0.0442
+       ],
+       [
+        0.0662,
+        0.1101,
+        0.0443
+       ],
+       [
+        0.0882,
+        0.1077,
+        0.0444
+       ],
+       [
+        0.1103,
+        0.1052,
+        0.0444
+       ],
+       [
+        0.1324,
+        0.1024,
+        0.0443
+       ],
+       [
+        0.1544,
+        0.0995,
+        0.0442
+       ],
+       [
+        0.1765,
+        0.0965,
+        0.0439
+       ],
+       [
+        0.1986,
+        0.0932,
+        0.0435
+       ],
+       [
+        0.2206,
+        0.0899,
+        0.043
+       ],
+       [
+        0.2427,
+        0.0863,
+        0.0424
+       ],
+       [
+        0.2647,
+        0.0826,
+        0.0417
+       ],
+       [
+        0.2868,
+        0.0786,
+        0.0409
+       ],
+       [
+        0.3089,
+        0.0746,
+        0.0399
+       ],
+       [
+        0.3309,
+        0.0703,
+        0.0388
+       ],
+       [
+        0.353,
+        0.0659,
+        0.0376
+       ],
+       [
+        0.3751,
+        0.0613,
+        0.0363
+       ],
+       [
+        0.3971,
+        0.0566,
+        0.0348
+       ],
+       [
+        0.4192,
+        0.0518,
+        0.0332
+       ],
+       [
+        0.4412,
+        0.0469,
+        0.0315
+       ],
+       [
+        0.4633,
+        0.0419,
+        0.0297
+       ],
+       [
+        0.4854,
+        0.0368,
+        0.0277
+       ],
+       [
+        0.5074,
+        0.0316,
+        0.0257
+       ],
+       [
+        0.5295,
+        0.0264,
+        0.0235
+       ],
+       [
+        0.5516,
+        0.0211,
+        0.0213
+       ],
+       [
+        0.5736,
+        0.0158,
+        0.0189
+       ],
+       [
+        0.5957,
+        0.0105,
+        0.0165
+       ],
+       [
+        0.6177,
+        0.0053,
+        0.014
+       ],
+       [
+        0.6398,
+        0.0,
+        0.0114
+       ]
+      ]
+     ]
+    ],
+    "avi": 7.4,
+    "dia": 0.2286,
+    "eff": 0.98,
+    "kv": 880.0,
+    "rm": 0.106,
+    "i0": 0.5,
+    "der": 0.93,
+    "cant": 17.0,
+    "g": 9.807,
+    "rho": 1.2,
+    "s": 0.2262,
+    "b": 0.95,
+    "v": 18.5,
+    "m": 1.9810289944214876,
     "apc_table": [
      [
       5000,
@@ -3226,31 +4371,2427 @@ window.PROOF_GRAPH = {
       425.273
      ]
     ],
-    "kv": 880.0,
-    "rm_ohm": 0.106,
-    "i0_a": 0.5,
-    "derate": 0.93,
-    "cant_deg": 17.0,
-    "download": 0.97,
-    "esc_eff": 0.98,
-    "ctrl_margin": 1.1,
-    "g": 9.807,
-    "m": 1.9782135619834709,
+    "dl": 0.97,
+    "cm": 1.1,
+    "hover_s": 136.66666666666669,
+    "bank": 25.0,
+    "leg": 75.0,
+    "r_turn": 74.84016452986606,
     "pack_ah": 2.8,
     "pack_v": 14.8,
     "floor_frac": 0.9,
     "reserve_frac": 0.8,
-    "hover_s": 141.7,
     "trans_wh_ref": 1.56,
     "climb_wh_ref": 0.29,
-    "cruise_w_ref": 179.9,
     "ref_mass_kg": 1.37,
-    "trans_exp": 1.5,
-    "cruise_exp": 0.58
+    "trans_exp": 1.5
    },
    "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
    "status": "CHECKED",
    "importance": 1
+  },
+  {
+   "id": "CALC-A-ENDURANCE-HIGH",
+   "type": "calculation",
+   "title": "endurance high",
+   "script": "redesign/qp/A/proofs/claims_a1_flight.py",
+   "function": "endurance_high",
+   "equation": "the same energy sum with the high drag column and mass + 3 %; worst: also the hover power measured by the University of Alabama in Huntsville, x (m / m_ref)^1.5",
+   "inputs": {
+    "items": "P:drag.items",
+    "e": "P:drag.e_oswald",
+    "a0": "P:drag.alpha0_deg",
+    "fwd": "P:prop.apc_fwd",
+    "avi": "P:prop.avionics_w",
+    "dia": "P:prop.dia_m",
+    "eff": "P:prop.esc_eff",
+    "kv": "P:prop.kv",
+    "rm": "P:prop.rm_ohm",
+    "i0": "P:prop.i0_a",
+    "der": "P:prop.derate",
+    "cant": "P:prop.cant_deg",
+    "g": "P:env.g_ms2",
+    "rho": "P:env.rho_kgm3",
+    "s": "P:mission.s_m2",
+    "b": "P:mission.span_m",
+    "v": "P:mission.cruise_ms",
+    "m": "CL-A-MASS-PRED",
+    "apc_table": "P:prop.apc_table",
+    "dl": "P:prop.download",
+    "cm": "P:prop.ctrl_margin",
+    "hover_s": "CL-A-HOVER-BUDGET",
+    "bank": "P:mission.bank_deg",
+    "leg": "P:mission.leg_m",
+    "r_turn": "CL-A-CRUISE-RADIUS",
+    "pack_ah": "P:mission.pack_ah",
+    "pack_v": "P:mission.pack_v",
+    "floor_frac": "P:mission.floor_frac",
+    "reserve_frac": "P:mission.reserve_frac",
+    "trans_wh_ref": "P:mission.trans_wh_ref",
+    "climb_wh_ref": "P:mission.climb_wh_ref",
+    "ref_mass_kg": "P:mission.ref_mass_kg",
+    "trans_exp": "P:mission.trans_exp",
+    "hw": "P:mission.hover_w_measured",
+    "hm": "P:mission.hover_w_measured_kg"
+   },
+   "units": {
+    "m": "kg",
+    "hover_s": "s",
+    "r_turn": "m"
+   },
+   "outputs": {
+    "cruise_s": 139.09325507267528,
+    "measured_hover_s": 130.260227167335,
+    "worst_s": 111.73610571338264
+   },
+   "input_values": {
+    "items": [
+     [
+      "arm tubes 10 mm",
+      0.00877,
+      0.89,
+      1.05,
+      1.2
+     ],
+     [
+      "fin tubes 16 mm behind the 3 mm plate",
+      0.011533,
+      0.5,
+      0.75,
+      0.95
+     ],
+     [
+      "hub sleeves",
+      0.001792,
+      0.5,
+      0.9,
+      1.1
+     ],
+     [
+      "cup plates and motor mounts",
+      0.003586,
+      0.6,
+      0.9,
+      1.2
+     ],
+     [
+      "motors end-on",
+      0.002411,
+      0.4,
+      0.65,
+      0.81
+     ],
+     [
+      "pack, tray, bay cover",
+      0.005164,
+      0.5,
+      0.8,
+      1.05
+     ],
+     [
+      "struts ahead of the wing",
+      0.002808,
+      0.3594,
+      0.611,
+      0.7906
+     ],
+     [
+      "feet",
+      0.00099,
+      0.5,
+      0.9,
+      1.2
+     ],
+     [
+      "wing section on the wing area",
+      0.226196,
+      0.0097,
+      0.0115,
+      0.015
+     ]
+    ],
+    "e": 0.8,
+    "a0": -0.52,
+    "fwd": [
+     [
+      4000,
+      [
+       [
+        0.0,
+        0.1148,
+        0.0461
+       ],
+       [
+        0.0223,
+        0.1128,
+        0.0464
+       ],
+       [
+        0.0447,
+        0.1107,
+        0.0465
+       ],
+       [
+        0.067,
+        0.1084,
+        0.0466
+       ],
+       [
+        0.0893,
+        0.106,
+        0.0467
+       ],
+       [
+        0.1117,
+        0.1034,
+        0.0466
+       ],
+       [
+        0.134,
+        0.1006,
+        0.0465
+       ],
+       [
+        0.1563,
+        0.0977,
+        0.0463
+       ],
+       [
+        0.1787,
+        0.0946,
+        0.046
+       ],
+       [
+        0.201,
+        0.0914,
+        0.0456
+       ],
+       [
+        0.2233,
+        0.088,
+        0.0451
+       ],
+       [
+        0.2457,
+        0.0844,
+        0.0445
+       ],
+       [
+        0.268,
+        0.0806,
+        0.0438
+       ],
+       [
+        0.2903,
+        0.0767,
+        0.043
+       ],
+       [
+        0.3126,
+        0.0726,
+        0.042
+       ],
+       [
+        0.335,
+        0.0683,
+        0.041
+       ],
+       [
+        0.3573,
+        0.0638,
+        0.0398
+       ],
+       [
+        0.3796,
+        0.0592,
+        0.0385
+       ],
+       [
+        0.402,
+        0.0545,
+        0.0371
+       ],
+       [
+        0.4243,
+        0.0496,
+        0.0356
+       ],
+       [
+        0.4466,
+        0.0447,
+        0.034
+       ],
+       [
+        0.469,
+        0.0396,
+        0.0322
+       ],
+       [
+        0.4913,
+        0.0345,
+        0.0304
+       ],
+       [
+        0.5136,
+        0.0293,
+        0.0285
+       ],
+       [
+        0.536,
+        0.024,
+        0.0265
+       ],
+       [
+        0.5583,
+        0.0187,
+        0.0245
+       ],
+       [
+        0.5806,
+        0.0133,
+        0.0223
+       ],
+       [
+        0.603,
+        0.008,
+        0.0201
+       ],
+       [
+        0.6253,
+        0.0027,
+        0.0178
+       ]
+      ]
+     ],
+     [
+      6000,
+      [
+       [
+        0.0,
+        0.1152,
+        0.0447
+       ],
+       [
+        0.022,
+        0.1133,
+        0.045
+       ],
+       [
+        0.044,
+        0.1112,
+        0.0452
+       ],
+       [
+        0.066,
+        0.109,
+        0.0453
+       ],
+       [
+        0.088,
+        0.1066,
+        0.0454
+       ],
+       [
+        0.11,
+        0.1041,
+        0.0454
+       ],
+       [
+        0.1319,
+        0.1013,
+        0.0452
+       ],
+       [
+        0.1539,
+        0.0985,
+        0.0451
+       ],
+       [
+        0.1759,
+        0.0955,
+        0.0448
+       ],
+       [
+        0.1979,
+        0.0922,
+        0.0444
+       ],
+       [
+        0.2199,
+        0.0889,
+        0.0439
+       ],
+       [
+        0.2419,
+        0.0854,
+        0.0434
+       ],
+       [
+        0.2639,
+        0.0817,
+        0.0427
+       ],
+       [
+        0.2859,
+        0.0778,
+        0.0419
+       ],
+       [
+        0.3079,
+        0.0738,
+        0.041
+       ],
+       [
+        0.3299,
+        0.0696,
+        0.0399
+       ],
+       [
+        0.3518,
+        0.0653,
+        0.0388
+       ],
+       [
+        0.3738,
+        0.0608,
+        0.0375
+       ],
+       [
+        0.3958,
+        0.0561,
+        0.0361
+       ],
+       [
+        0.4178,
+        0.0514,
+        0.0346
+       ],
+       [
+        0.4398,
+        0.0465,
+        0.033
+       ],
+       [
+        0.4618,
+        0.0416,
+        0.0312
+       ],
+       [
+        0.4838,
+        0.0365,
+        0.0294
+       ],
+       [
+        0.5058,
+        0.0314,
+        0.0275
+       ],
+       [
+        0.5278,
+        0.0263,
+        0.0255
+       ],
+       [
+        0.5498,
+        0.021,
+        0.0234
+       ],
+       [
+        0.5717,
+        0.0158,
+        0.0212
+       ],
+       [
+        0.5937,
+        0.0106,
+        0.0189
+       ],
+       [
+        0.6157,
+        0.0053,
+        0.0165
+       ],
+       [
+        0.6377,
+        0.0001,
+        0.0141
+       ]
+      ]
+     ],
+     [
+      8000,
+      [
+       [
+        0.0,
+        0.1158,
+        0.044
+       ],
+       [
+        0.0224,
+        0.1138,
+        0.0443
+       ],
+       [
+        0.0447,
+        0.1117,
+        0.0445
+       ],
+       [
+        0.0671,
+        0.1094,
+        0.0446
+       ],
+       [
+        0.0894,
+        0.1069,
+        0.0447
+       ],
+       [
+        0.1118,
+        0.1044,
+        0.0447
+       ],
+       [
+        0.1341,
+        0.1016,
+        0.0446
+       ],
+       [
+        0.1565,
+        0.0986,
+        0.0444
+       ],
+       [
+        0.1789,
+        0.0955,
+        0.0441
+       ],
+       [
+        0.2012,
+        0.0922,
+        0.0437
+       ],
+       [
+        0.2236,
+        0.0888,
+        0.0432
+       ],
+       [
+        0.2459,
+        0.0852,
+        0.0426
+       ],
+       [
+        0.2683,
+        0.0814,
+        0.0419
+       ],
+       [
+        0.2906,
+        0.0774,
+        0.041
+       ],
+       [
+        0.313,
+        0.0733,
+        0.0401
+       ],
+       [
+        0.3354,
+        0.069,
+        0.039
+       ],
+       [
+        0.3577,
+        0.0645,
+        0.0377
+       ],
+       [
+        0.3801,
+        0.0598,
+        0.0363
+       ],
+       [
+        0.4024,
+        0.0551,
+        0.0349
+       ],
+       [
+        0.4248,
+        0.0502,
+        0.0333
+       ],
+       [
+        0.4472,
+        0.0452,
+        0.0315
+       ],
+       [
+        0.4695,
+        0.0401,
+        0.0297
+       ],
+       [
+        0.4919,
+        0.035,
+        0.0278
+       ],
+       [
+        0.5142,
+        0.0297,
+        0.0257
+       ],
+       [
+        0.5366,
+        0.0244,
+        0.0235
+       ],
+       [
+        0.5589,
+        0.0191,
+        0.0213
+       ],
+       [
+        0.5813,
+        0.0138,
+        0.0189
+       ],
+       [
+        0.6037,
+        0.0084,
+        0.0165
+       ],
+       [
+        0.626,
+        0.0031,
+        0.014
+       ]
+      ]
+     ],
+     [
+      10000,
+      [
+       [
+        0.0,
+        0.1165,
+        0.0437
+       ],
+       [
+        0.0221,
+        0.1145,
+        0.044
+       ],
+       [
+        0.0441,
+        0.1124,
+        0.0442
+       ],
+       [
+        0.0662,
+        0.1101,
+        0.0443
+       ],
+       [
+        0.0882,
+        0.1077,
+        0.0444
+       ],
+       [
+        0.1103,
+        0.1052,
+        0.0444
+       ],
+       [
+        0.1324,
+        0.1024,
+        0.0443
+       ],
+       [
+        0.1544,
+        0.0995,
+        0.0442
+       ],
+       [
+        0.1765,
+        0.0965,
+        0.0439
+       ],
+       [
+        0.1986,
+        0.0932,
+        0.0435
+       ],
+       [
+        0.2206,
+        0.0899,
+        0.043
+       ],
+       [
+        0.2427,
+        0.0863,
+        0.0424
+       ],
+       [
+        0.2647,
+        0.0826,
+        0.0417
+       ],
+       [
+        0.2868,
+        0.0786,
+        0.0409
+       ],
+       [
+        0.3089,
+        0.0746,
+        0.0399
+       ],
+       [
+        0.3309,
+        0.0703,
+        0.0388
+       ],
+       [
+        0.353,
+        0.0659,
+        0.0376
+       ],
+       [
+        0.3751,
+        0.0613,
+        0.0363
+       ],
+       [
+        0.3971,
+        0.0566,
+        0.0348
+       ],
+       [
+        0.4192,
+        0.0518,
+        0.0332
+       ],
+       [
+        0.4412,
+        0.0469,
+        0.0315
+       ],
+       [
+        0.4633,
+        0.0419,
+        0.0297
+       ],
+       [
+        0.4854,
+        0.0368,
+        0.0277
+       ],
+       [
+        0.5074,
+        0.0316,
+        0.0257
+       ],
+       [
+        0.5295,
+        0.0264,
+        0.0235
+       ],
+       [
+        0.5516,
+        0.0211,
+        0.0213
+       ],
+       [
+        0.5736,
+        0.0158,
+        0.0189
+       ],
+       [
+        0.5957,
+        0.0105,
+        0.0165
+       ],
+       [
+        0.6177,
+        0.0053,
+        0.014
+       ],
+       [
+        0.6398,
+        0.0,
+        0.0114
+       ]
+      ]
+     ]
+    ],
+    "avi": 7.4,
+    "dia": 0.2286,
+    "eff": 0.98,
+    "kv": 880.0,
+    "rm": 0.106,
+    "i0": 0.5,
+    "der": 0.93,
+    "cant": 17.0,
+    "g": 9.807,
+    "rho": 1.2,
+    "s": 0.2262,
+    "b": 0.95,
+    "v": 18.5,
+    "m": 1.9810289944214876,
+    "apc_table": [
+     [
+      5000,
+      2.674,
+      20.063
+     ],
+     [
+      6000,
+      3.859,
+      34.224
+     ],
+     [
+      7000,
+      5.264,
+      53.842
+     ],
+     [
+      8000,
+      6.892,
+      79.836
+     ],
+     [
+      9000,
+      8.746,
+      113.149
+     ],
+     [
+      10000,
+      10.83,
+      154.758
+     ],
+     [
+      11000,
+      13.149,
+      205.68
+     ],
+     [
+      12000,
+      15.706,
+      266.981
+     ],
+     [
+      13000,
+      18.507,
+      339.781
+     ],
+     [
+      14000,
+      21.559,
+      425.273
+     ]
+    ],
+    "dl": 0.97,
+    "cm": 1.1,
+    "hover_s": 136.66666666666669,
+    "bank": 25.0,
+    "leg": 75.0,
+    "r_turn": 74.84016452986606,
+    "pack_ah": 2.8,
+    "pack_v": 14.8,
+    "floor_frac": 0.9,
+    "reserve_frac": 0.8,
+    "trans_wh_ref": 1.56,
+    "climb_wh_ref": 0.29,
+    "ref_mass_kg": 1.37,
+    "trans_exp": 1.5,
+    "hw": 384.0,
+    "hm": 1.9788
+   },
+   "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
+   "status": "CHECKED",
+   "importance": 1
+  },
+  {
+   "id": "CALC-A-LEVEL-SPEED",
+   "type": "calculation",
+   "title": "level speed",
+   "script": "redesign/qp/A/proofs/claims_a1_flight.py",
+   "function": "level_speed",
+   "equation": "speed at which the motor voltage for level flight equals THR_MAX x FWD_BAT_VOLT_MAX x (1 - R_pack x I_pack / V_rest); pack at the start of cruise for the highest speed, sagged pack and hot motors for the lowest",
+   "inputs": {
+    "items": "P:drag.items",
+    "e": "P:drag.e_oswald",
+    "a0": "P:drag.alpha0_deg",
+    "fwd": "P:prop.apc_fwd",
+    "avi": "P:prop.avionics_w",
+    "dia": "P:prop.dia_m",
+    "eff": "P:prop.esc_eff",
+    "kv": "P:prop.kv",
+    "rm": "P:prop.rm_ohm",
+    "i0": "P:prop.i0_a",
+    "der": "P:prop.derate",
+    "cant": "P:prop.cant_deg",
+    "g": "P:env.g_ms2",
+    "rho": "P:env.rho_kgm3",
+    "s": "P:mission.s_m2",
+    "b": "P:mission.span_m",
+    "m": "CL-A-MASS-PRED",
+    "thr": "P:prop.thr_max",
+    "vb": "P:prop.fwd_bat_v",
+    "rp": "P:prop.rp_ohm",
+    "v_fresh": "P:prop.v_cruise_start",
+    "v_sag": "P:prop.v_sag_rest",
+    "hot": "P:prop.hot_sag"
+   },
+   "units": {
+    "m": "kg"
+   },
+   "outputs": {
+    "v_ms": 19.189706088519163,
+    "v_low_drag_ms": 20.325120596739218,
+    "v_high_drag_ms": 18.08143216148163,
+    "v_mid_sag_ms": 18.90541129513299,
+    "v_full_thrust_ms": 19.470695443627772
+   },
+   "input_values": {
+    "items": [
+     [
+      "arm tubes 10 mm",
+      0.00877,
+      0.89,
+      1.05,
+      1.2
+     ],
+     [
+      "fin tubes 16 mm behind the 3 mm plate",
+      0.011533,
+      0.5,
+      0.75,
+      0.95
+     ],
+     [
+      "hub sleeves",
+      0.001792,
+      0.5,
+      0.9,
+      1.1
+     ],
+     [
+      "cup plates and motor mounts",
+      0.003586,
+      0.6,
+      0.9,
+      1.2
+     ],
+     [
+      "motors end-on",
+      0.002411,
+      0.4,
+      0.65,
+      0.81
+     ],
+     [
+      "pack, tray, bay cover",
+      0.005164,
+      0.5,
+      0.8,
+      1.05
+     ],
+     [
+      "struts ahead of the wing",
+      0.002808,
+      0.3594,
+      0.611,
+      0.7906
+     ],
+     [
+      "feet",
+      0.00099,
+      0.5,
+      0.9,
+      1.2
+     ],
+     [
+      "wing section on the wing area",
+      0.226196,
+      0.0097,
+      0.0115,
+      0.015
+     ]
+    ],
+    "e": 0.8,
+    "a0": -0.52,
+    "fwd": [
+     [
+      4000,
+      [
+       [
+        0.0,
+        0.1148,
+        0.0461
+       ],
+       [
+        0.0223,
+        0.1128,
+        0.0464
+       ],
+       [
+        0.0447,
+        0.1107,
+        0.0465
+       ],
+       [
+        0.067,
+        0.1084,
+        0.0466
+       ],
+       [
+        0.0893,
+        0.106,
+        0.0467
+       ],
+       [
+        0.1117,
+        0.1034,
+        0.0466
+       ],
+       [
+        0.134,
+        0.1006,
+        0.0465
+       ],
+       [
+        0.1563,
+        0.0977,
+        0.0463
+       ],
+       [
+        0.1787,
+        0.0946,
+        0.046
+       ],
+       [
+        0.201,
+        0.0914,
+        0.0456
+       ],
+       [
+        0.2233,
+        0.088,
+        0.0451
+       ],
+       [
+        0.2457,
+        0.0844,
+        0.0445
+       ],
+       [
+        0.268,
+        0.0806,
+        0.0438
+       ],
+       [
+        0.2903,
+        0.0767,
+        0.043
+       ],
+       [
+        0.3126,
+        0.0726,
+        0.042
+       ],
+       [
+        0.335,
+        0.0683,
+        0.041
+       ],
+       [
+        0.3573,
+        0.0638,
+        0.0398
+       ],
+       [
+        0.3796,
+        0.0592,
+        0.0385
+       ],
+       [
+        0.402,
+        0.0545,
+        0.0371
+       ],
+       [
+        0.4243,
+        0.0496,
+        0.0356
+       ],
+       [
+        0.4466,
+        0.0447,
+        0.034
+       ],
+       [
+        0.469,
+        0.0396,
+        0.0322
+       ],
+       [
+        0.4913,
+        0.0345,
+        0.0304
+       ],
+       [
+        0.5136,
+        0.0293,
+        0.0285
+       ],
+       [
+        0.536,
+        0.024,
+        0.0265
+       ],
+       [
+        0.5583,
+        0.0187,
+        0.0245
+       ],
+       [
+        0.5806,
+        0.0133,
+        0.0223
+       ],
+       [
+        0.603,
+        0.008,
+        0.0201
+       ],
+       [
+        0.6253,
+        0.0027,
+        0.0178
+       ]
+      ]
+     ],
+     [
+      6000,
+      [
+       [
+        0.0,
+        0.1152,
+        0.0447
+       ],
+       [
+        0.022,
+        0.1133,
+        0.045
+       ],
+       [
+        0.044,
+        0.1112,
+        0.0452
+       ],
+       [
+        0.066,
+        0.109,
+        0.0453
+       ],
+       [
+        0.088,
+        0.1066,
+        0.0454
+       ],
+       [
+        0.11,
+        0.1041,
+        0.0454
+       ],
+       [
+        0.1319,
+        0.1013,
+        0.0452
+       ],
+       [
+        0.1539,
+        0.0985,
+        0.0451
+       ],
+       [
+        0.1759,
+        0.0955,
+        0.0448
+       ],
+       [
+        0.1979,
+        0.0922,
+        0.0444
+       ],
+       [
+        0.2199,
+        0.0889,
+        0.0439
+       ],
+       [
+        0.2419,
+        0.0854,
+        0.0434
+       ],
+       [
+        0.2639,
+        0.0817,
+        0.0427
+       ],
+       [
+        0.2859,
+        0.0778,
+        0.0419
+       ],
+       [
+        0.3079,
+        0.0738,
+        0.041
+       ],
+       [
+        0.3299,
+        0.0696,
+        0.0399
+       ],
+       [
+        0.3518,
+        0.0653,
+        0.0388
+       ],
+       [
+        0.3738,
+        0.0608,
+        0.0375
+       ],
+       [
+        0.3958,
+        0.0561,
+        0.0361
+       ],
+       [
+        0.4178,
+        0.0514,
+        0.0346
+       ],
+       [
+        0.4398,
+        0.0465,
+        0.033
+       ],
+       [
+        0.4618,
+        0.0416,
+        0.0312
+       ],
+       [
+        0.4838,
+        0.0365,
+        0.0294
+       ],
+       [
+        0.5058,
+        0.0314,
+        0.0275
+       ],
+       [
+        0.5278,
+        0.0263,
+        0.0255
+       ],
+       [
+        0.5498,
+        0.021,
+        0.0234
+       ],
+       [
+        0.5717,
+        0.0158,
+        0.0212
+       ],
+       [
+        0.5937,
+        0.0106,
+        0.0189
+       ],
+       [
+        0.6157,
+        0.0053,
+        0.0165
+       ],
+       [
+        0.6377,
+        0.0001,
+        0.0141
+       ]
+      ]
+     ],
+     [
+      8000,
+      [
+       [
+        0.0,
+        0.1158,
+        0.044
+       ],
+       [
+        0.0224,
+        0.1138,
+        0.0443
+       ],
+       [
+        0.0447,
+        0.1117,
+        0.0445
+       ],
+       [
+        0.0671,
+        0.1094,
+        0.0446
+       ],
+       [
+        0.0894,
+        0.1069,
+        0.0447
+       ],
+       [
+        0.1118,
+        0.1044,
+        0.0447
+       ],
+       [
+        0.1341,
+        0.1016,
+        0.0446
+       ],
+       [
+        0.1565,
+        0.0986,
+        0.0444
+       ],
+       [
+        0.1789,
+        0.0955,
+        0.0441
+       ],
+       [
+        0.2012,
+        0.0922,
+        0.0437
+       ],
+       [
+        0.2236,
+        0.0888,
+        0.0432
+       ],
+       [
+        0.2459,
+        0.0852,
+        0.0426
+       ],
+       [
+        0.2683,
+        0.0814,
+        0.0419
+       ],
+       [
+        0.2906,
+        0.0774,
+        0.041
+       ],
+       [
+        0.313,
+        0.0733,
+        0.0401
+       ],
+       [
+        0.3354,
+        0.069,
+        0.039
+       ],
+       [
+        0.3577,
+        0.0645,
+        0.0377
+       ],
+       [
+        0.3801,
+        0.0598,
+        0.0363
+       ],
+       [
+        0.4024,
+        0.0551,
+        0.0349
+       ],
+       [
+        0.4248,
+        0.0502,
+        0.0333
+       ],
+       [
+        0.4472,
+        0.0452,
+        0.0315
+       ],
+       [
+        0.4695,
+        0.0401,
+        0.0297
+       ],
+       [
+        0.4919,
+        0.035,
+        0.0278
+       ],
+       [
+        0.5142,
+        0.0297,
+        0.0257
+       ],
+       [
+        0.5366,
+        0.0244,
+        0.0235
+       ],
+       [
+        0.5589,
+        0.0191,
+        0.0213
+       ],
+       [
+        0.5813,
+        0.0138,
+        0.0189
+       ],
+       [
+        0.6037,
+        0.0084,
+        0.0165
+       ],
+       [
+        0.626,
+        0.0031,
+        0.014
+       ]
+      ]
+     ],
+     [
+      10000,
+      [
+       [
+        0.0,
+        0.1165,
+        0.0437
+       ],
+       [
+        0.0221,
+        0.1145,
+        0.044
+       ],
+       [
+        0.0441,
+        0.1124,
+        0.0442
+       ],
+       [
+        0.0662,
+        0.1101,
+        0.0443
+       ],
+       [
+        0.0882,
+        0.1077,
+        0.0444
+       ],
+       [
+        0.1103,
+        0.1052,
+        0.0444
+       ],
+       [
+        0.1324,
+        0.1024,
+        0.0443
+       ],
+       [
+        0.1544,
+        0.0995,
+        0.0442
+       ],
+       [
+        0.1765,
+        0.0965,
+        0.0439
+       ],
+       [
+        0.1986,
+        0.0932,
+        0.0435
+       ],
+       [
+        0.2206,
+        0.0899,
+        0.043
+       ],
+       [
+        0.2427,
+        0.0863,
+        0.0424
+       ],
+       [
+        0.2647,
+        0.0826,
+        0.0417
+       ],
+       [
+        0.2868,
+        0.0786,
+        0.0409
+       ],
+       [
+        0.3089,
+        0.0746,
+        0.0399
+       ],
+       [
+        0.3309,
+        0.0703,
+        0.0388
+       ],
+       [
+        0.353,
+        0.0659,
+        0.0376
+       ],
+       [
+        0.3751,
+        0.0613,
+        0.0363
+       ],
+       [
+        0.3971,
+        0.0566,
+        0.0348
+       ],
+       [
+        0.4192,
+        0.0518,
+        0.0332
+       ],
+       [
+        0.4412,
+        0.0469,
+        0.0315
+       ],
+       [
+        0.4633,
+        0.0419,
+        0.0297
+       ],
+       [
+        0.4854,
+        0.0368,
+        0.0277
+       ],
+       [
+        0.5074,
+        0.0316,
+        0.0257
+       ],
+       [
+        0.5295,
+        0.0264,
+        0.0235
+       ],
+       [
+        0.5516,
+        0.0211,
+        0.0213
+       ],
+       [
+        0.5736,
+        0.0158,
+        0.0189
+       ],
+       [
+        0.5957,
+        0.0105,
+        0.0165
+       ],
+       [
+        0.6177,
+        0.0053,
+        0.014
+       ],
+       [
+        0.6398,
+        0.0,
+        0.0114
+       ]
+      ]
+     ]
+    ],
+    "avi": 7.4,
+    "dia": 0.2286,
+    "eff": 0.98,
+    "kv": 880.0,
+    "rm": 0.106,
+    "i0": 0.5,
+    "der": 0.93,
+    "cant": 17.0,
+    "g": 9.807,
+    "rho": 1.2,
+    "s": 0.2262,
+    "b": 0.95,
+    "m": 1.9810289944214876,
+    "thr": 70.0,
+    "vb": 16.8,
+    "rp": 0.03,
+    "v_fresh": 16.5,
+    "v_sag": 14.92,
+    "hot": 0.97
+   },
+   "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
+   "status": "CHECKED",
+   "importance": 1
+  },
+  {
+   "id": "CALC-A-LEVEL-SPEED-RULE",
+   "type": "calculation",
+   "title": "level speed rule",
+   "script": "redesign/qp/A/proofs/claims_a1_flight.py",
+   "function": "level_speed_rule",
+   "equation": "as CALC-A-LEVEL-SPEED, each drag estimate with the THR_MAX the flight card gives for it (reading + 4)",
+   "inputs": {
+    "items": "P:drag.items",
+    "e": "P:drag.e_oswald",
+    "a0": "P:drag.alpha0_deg",
+    "fwd": "P:prop.apc_fwd",
+    "avi": "P:prop.avionics_w",
+    "dia": "P:prop.dia_m",
+    "eff": "P:prop.esc_eff",
+    "kv": "P:prop.kv",
+    "rm": "P:prop.rm_ohm",
+    "i0": "P:prop.i0_a",
+    "der": "P:prop.derate",
+    "cant": "P:prop.cant_deg",
+    "g": "P:env.g_ms2",
+    "rho": "P:env.rho_kgm3",
+    "s": "P:mission.s_m2",
+    "b": "P:mission.span_m",
+    "m": "CL-A-MASS-PRED",
+    "thr": "P:prop.thr_rule",
+    "vb": "P:prop.fwd_bat_v",
+    "rp": "P:prop.rp_ohm",
+    "v_fresh": "P:prop.v_cruise_start",
+    "v_sag": "P:prop.v_sag_rest",
+    "hot": "P:prop.hot_sag"
+   },
+   "units": {
+    "m": "kg"
+   },
+   "outputs": {
+    "v_highest_ms": 19.502581486988873,
+    "v_high_drag_ms": 18.996194220020204,
+    "v_mid_sag_ms": 19.150001719580874
+   },
+   "input_values": {
+    "items": [
+     [
+      "arm tubes 10 mm",
+      0.00877,
+      0.89,
+      1.05,
+      1.2
+     ],
+     [
+      "fin tubes 16 mm behind the 3 mm plate",
+      0.011533,
+      0.5,
+      0.75,
+      0.95
+     ],
+     [
+      "hub sleeves",
+      0.001792,
+      0.5,
+      0.9,
+      1.1
+     ],
+     [
+      "cup plates and motor mounts",
+      0.003586,
+      0.6,
+      0.9,
+      1.2
+     ],
+     [
+      "motors end-on",
+      0.002411,
+      0.4,
+      0.65,
+      0.81
+     ],
+     [
+      "pack, tray, bay cover",
+      0.005164,
+      0.5,
+      0.8,
+      1.05
+     ],
+     [
+      "struts ahead of the wing",
+      0.002808,
+      0.3594,
+      0.611,
+      0.7906
+     ],
+     [
+      "feet",
+      0.00099,
+      0.5,
+      0.9,
+      1.2
+     ],
+     [
+      "wing section on the wing area",
+      0.226196,
+      0.0097,
+      0.0115,
+      0.015
+     ]
+    ],
+    "e": 0.8,
+    "a0": -0.52,
+    "fwd": [
+     [
+      4000,
+      [
+       [
+        0.0,
+        0.1148,
+        0.0461
+       ],
+       [
+        0.0223,
+        0.1128,
+        0.0464
+       ],
+       [
+        0.0447,
+        0.1107,
+        0.0465
+       ],
+       [
+        0.067,
+        0.1084,
+        0.0466
+       ],
+       [
+        0.0893,
+        0.106,
+        0.0467
+       ],
+       [
+        0.1117,
+        0.1034,
+        0.0466
+       ],
+       [
+        0.134,
+        0.1006,
+        0.0465
+       ],
+       [
+        0.1563,
+        0.0977,
+        0.0463
+       ],
+       [
+        0.1787,
+        0.0946,
+        0.046
+       ],
+       [
+        0.201,
+        0.0914,
+        0.0456
+       ],
+       [
+        0.2233,
+        0.088,
+        0.0451
+       ],
+       [
+        0.2457,
+        0.0844,
+        0.0445
+       ],
+       [
+        0.268,
+        0.0806,
+        0.0438
+       ],
+       [
+        0.2903,
+        0.0767,
+        0.043
+       ],
+       [
+        0.3126,
+        0.0726,
+        0.042
+       ],
+       [
+        0.335,
+        0.0683,
+        0.041
+       ],
+       [
+        0.3573,
+        0.0638,
+        0.0398
+       ],
+       [
+        0.3796,
+        0.0592,
+        0.0385
+       ],
+       [
+        0.402,
+        0.0545,
+        0.0371
+       ],
+       [
+        0.4243,
+        0.0496,
+        0.0356
+       ],
+       [
+        0.4466,
+        0.0447,
+        0.034
+       ],
+       [
+        0.469,
+        0.0396,
+        0.0322
+       ],
+       [
+        0.4913,
+        0.0345,
+        0.0304
+       ],
+       [
+        0.5136,
+        0.0293,
+        0.0285
+       ],
+       [
+        0.536,
+        0.024,
+        0.0265
+       ],
+       [
+        0.5583,
+        0.0187,
+        0.0245
+       ],
+       [
+        0.5806,
+        0.0133,
+        0.0223
+       ],
+       [
+        0.603,
+        0.008,
+        0.0201
+       ],
+       [
+        0.6253,
+        0.0027,
+        0.0178
+       ]
+      ]
+     ],
+     [
+      6000,
+      [
+       [
+        0.0,
+        0.1152,
+        0.0447
+       ],
+       [
+        0.022,
+        0.1133,
+        0.045
+       ],
+       [
+        0.044,
+        0.1112,
+        0.0452
+       ],
+       [
+        0.066,
+        0.109,
+        0.0453
+       ],
+       [
+        0.088,
+        0.1066,
+        0.0454
+       ],
+       [
+        0.11,
+        0.1041,
+        0.0454
+       ],
+       [
+        0.1319,
+        0.1013,
+        0.0452
+       ],
+       [
+        0.1539,
+        0.0985,
+        0.0451
+       ],
+       [
+        0.1759,
+        0.0955,
+        0.0448
+       ],
+       [
+        0.1979,
+        0.0922,
+        0.0444
+       ],
+       [
+        0.2199,
+        0.0889,
+        0.0439
+       ],
+       [
+        0.2419,
+        0.0854,
+        0.0434
+       ],
+       [
+        0.2639,
+        0.0817,
+        0.0427
+       ],
+       [
+        0.2859,
+        0.0778,
+        0.0419
+       ],
+       [
+        0.3079,
+        0.0738,
+        0.041
+       ],
+       [
+        0.3299,
+        0.0696,
+        0.0399
+       ],
+       [
+        0.3518,
+        0.0653,
+        0.0388
+       ],
+       [
+        0.3738,
+        0.0608,
+        0.0375
+       ],
+       [
+        0.3958,
+        0.0561,
+        0.0361
+       ],
+       [
+        0.4178,
+        0.0514,
+        0.0346
+       ],
+       [
+        0.4398,
+        0.0465,
+        0.033
+       ],
+       [
+        0.4618,
+        0.0416,
+        0.0312
+       ],
+       [
+        0.4838,
+        0.0365,
+        0.0294
+       ],
+       [
+        0.5058,
+        0.0314,
+        0.0275
+       ],
+       [
+        0.5278,
+        0.0263,
+        0.0255
+       ],
+       [
+        0.5498,
+        0.021,
+        0.0234
+       ],
+       [
+        0.5717,
+        0.0158,
+        0.0212
+       ],
+       [
+        0.5937,
+        0.0106,
+        0.0189
+       ],
+       [
+        0.6157,
+        0.0053,
+        0.0165
+       ],
+       [
+        0.6377,
+        0.0001,
+        0.0141
+       ]
+      ]
+     ],
+     [
+      8000,
+      [
+       [
+        0.0,
+        0.1158,
+        0.044
+       ],
+       [
+        0.0224,
+        0.1138,
+        0.0443
+       ],
+       [
+        0.0447,
+        0.1117,
+        0.0445
+       ],
+       [
+        0.0671,
+        0.1094,
+        0.0446
+       ],
+       [
+        0.0894,
+        0.1069,
+        0.0447
+       ],
+       [
+        0.1118,
+        0.1044,
+        0.0447
+       ],
+       [
+        0.1341,
+        0.1016,
+        0.0446
+       ],
+       [
+        0.1565,
+        0.0986,
+        0.0444
+       ],
+       [
+        0.1789,
+        0.0955,
+        0.0441
+       ],
+       [
+        0.2012,
+        0.0922,
+        0.0437
+       ],
+       [
+        0.2236,
+        0.0888,
+        0.0432
+       ],
+       [
+        0.2459,
+        0.0852,
+        0.0426
+       ],
+       [
+        0.2683,
+        0.0814,
+        0.0419
+       ],
+       [
+        0.2906,
+        0.0774,
+        0.041
+       ],
+       [
+        0.313,
+        0.0733,
+        0.0401
+       ],
+       [
+        0.3354,
+        0.069,
+        0.039
+       ],
+       [
+        0.3577,
+        0.0645,
+        0.0377
+       ],
+       [
+        0.3801,
+        0.0598,
+        0.0363
+       ],
+       [
+        0.4024,
+        0.0551,
+        0.0349
+       ],
+       [
+        0.4248,
+        0.0502,
+        0.0333
+       ],
+       [
+        0.4472,
+        0.0452,
+        0.0315
+       ],
+       [
+        0.4695,
+        0.0401,
+        0.0297
+       ],
+       [
+        0.4919,
+        0.035,
+        0.0278
+       ],
+       [
+        0.5142,
+        0.0297,
+        0.0257
+       ],
+       [
+        0.5366,
+        0.0244,
+        0.0235
+       ],
+       [
+        0.5589,
+        0.0191,
+        0.0213
+       ],
+       [
+        0.5813,
+        0.0138,
+        0.0189
+       ],
+       [
+        0.6037,
+        0.0084,
+        0.0165
+       ],
+       [
+        0.626,
+        0.0031,
+        0.014
+       ]
+      ]
+     ],
+     [
+      10000,
+      [
+       [
+        0.0,
+        0.1165,
+        0.0437
+       ],
+       [
+        0.0221,
+        0.1145,
+        0.044
+       ],
+       [
+        0.0441,
+        0.1124,
+        0.0442
+       ],
+       [
+        0.0662,
+        0.1101,
+        0.0443
+       ],
+       [
+        0.0882,
+        0.1077,
+        0.0444
+       ],
+       [
+        0.1103,
+        0.1052,
+        0.0444
+       ],
+       [
+        0.1324,
+        0.1024,
+        0.0443
+       ],
+       [
+        0.1544,
+        0.0995,
+        0.0442
+       ],
+       [
+        0.1765,
+        0.0965,
+        0.0439
+       ],
+       [
+        0.1986,
+        0.0932,
+        0.0435
+       ],
+       [
+        0.2206,
+        0.0899,
+        0.043
+       ],
+       [
+        0.2427,
+        0.0863,
+        0.0424
+       ],
+       [
+        0.2647,
+        0.0826,
+        0.0417
+       ],
+       [
+        0.2868,
+        0.0786,
+        0.0409
+       ],
+       [
+        0.3089,
+        0.0746,
+        0.0399
+       ],
+       [
+        0.3309,
+        0.0703,
+        0.0388
+       ],
+       [
+        0.353,
+        0.0659,
+        0.0376
+       ],
+       [
+        0.3751,
+        0.0613,
+        0.0363
+       ],
+       [
+        0.3971,
+        0.0566,
+        0.0348
+       ],
+       [
+        0.4192,
+        0.0518,
+        0.0332
+       ],
+       [
+        0.4412,
+        0.0469,
+        0.0315
+       ],
+       [
+        0.4633,
+        0.0419,
+        0.0297
+       ],
+       [
+        0.4854,
+        0.0368,
+        0.0277
+       ],
+       [
+        0.5074,
+        0.0316,
+        0.0257
+       ],
+       [
+        0.5295,
+        0.0264,
+        0.0235
+       ],
+       [
+        0.5516,
+        0.0211,
+        0.0213
+       ],
+       [
+        0.5736,
+        0.0158,
+        0.0189
+       ],
+       [
+        0.5957,
+        0.0105,
+        0.0165
+       ],
+       [
+        0.6177,
+        0.0053,
+        0.014
+       ],
+       [
+        0.6398,
+        0.0,
+        0.0114
+       ]
+      ]
+     ]
+    ],
+    "avi": 7.4,
+    "dia": 0.2286,
+    "eff": 0.98,
+    "kv": 880.0,
+    "rm": 0.106,
+    "i0": 0.5,
+    "der": 0.93,
+    "cant": 17.0,
+    "g": 9.807,
+    "rho": 1.2,
+    "s": 0.2262,
+    "b": 0.95,
+    "m": 1.9810289944214876,
+    "thr": [
+     67,
+     71,
+     74
+    ],
+    "vb": 16.8,
+    "rp": 0.03,
+    "v_fresh": 16.5,
+    "v_sag": 14.92,
+    "hot": 0.97
+   },
+   "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
+   "status": "CHECKED",
+   "importance": 2
+  },
+  {
+   "id": "CALC-A-SPEED-HELD",
+   "type": "calculation",
+   "title": "speed held",
+   "script": "redesign/qp/A/proofs/claims_a1_flight.py",
+   "function": "speed_held",
+   "equation": "speed asked for + error of the speed that is held",
+   "inputs": {
+    "v": "P:mission.cruise_ms",
+    "err": "P:prop.speed_err_ms"
+   },
+   "outputs": {
+    "value": 19.0
+   },
+   "input_values": {
+    "v": 18.5,
+    "err": 0.5
+   },
+   "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
+   "status": "CHECKED",
+   "importance": 1
+  },
+  {
+   "id": "CALC-A-SPEED-SLOWEST",
+   "type": "calculation",
+   "title": "speed slowest",
+   "script": "redesign/qp/A/proofs/claims_a1_flight.py",
+   "function": "speed_slowest",
+   "equation": "speed asked for - error of the speed that is held",
+   "inputs": {
+    "v": "P:mission.cruise_ms",
+    "err": "P:prop.speed_err_ms"
+   },
+   "outputs": {
+    "value": 18.0
+   },
+   "input_values": {
+    "v": 18.5,
+    "err": 0.5
+   },
+   "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
+   "status": "CHECKED",
+   "importance": 2
+  },
+  {
+   "id": "CALC-A-VNE",
+   "type": "calculation",
+   "title": "vne",
+   "script": "redesign/qp/A/proofs/claims_a1_flight.py",
+   "function": "vne",
+   "equation": "never-exceed speed = 0.9 x VD (14 CFR 23.1505)",
+   "inputs": {
+    "vd": "P:req.vd_ms",
+    "k": "P:req.vne_over_vd"
+   },
+   "outputs": {
+    "value": 21.6
+   },
+   "input_values": {
+    "vd": 24.0,
+    "k": 0.9
+   },
+   "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
+   "status": "CHECKED",
+   "importance": 3
+  },
+  {
+   "id": "CALC-A-VH-MAX",
+   "type": "calculation",
+   "title": "vh max",
+   "script": "redesign/qp/A/proofs/claims_a1_flight.py",
+   "function": "vh_max",
+   "equation": "highest level speed allowed = VD / 1.25",
+   "inputs": {
+    "vd": "P:req.vd_ms",
+    "k": "P:req.vd_over_vh"
+   },
+   "outputs": {
+    "value": 19.2
+   },
+   "input_values": {
+    "vd": 24.0,
+    "k": 1.25
+   },
+   "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
+   "status": "CHECKED",
+   "importance": 2
   },
   {
    "id": "CALC-A-FENCE",
@@ -3258,22 +6799,15 @@ window.PROOF_GRAPH = {
    "title": "fence bound",
    "script": "redesign/qp/A/proofs/claims_a1_flight.py",
    "function": "fence_bound",
-   "equation": "bound = L/2 + R + run-out (any direction after cruise BATT_LOW)",
+   "equation": "bound = farthest point from home in the simulated flights inside the flight card, without the three cases of the clear circle",
    "inputs": {
-    "leg": "P:mission.leg_m",
-    "r": "CL-A-CRUISE-RADIUS",
-    "runout": "P:mission.runout_m"
-   },
-   "units": {
-    "r": "m"
+    "far": "P:mission.far_m"
    },
    "outputs": {
-    "bound_m": 226.22284711454228
+    "bound_m": 225.7
    },
    "input_values": {
-    "leg": 150.0,
-    "r": 57.22284711454229,
-    "runout": 94.0
+    "far": 225.7
    },
    "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
    "status": "CHECKED",
@@ -3282,7 +6816,7 @@ window.PROOF_GRAPH = {
   {
    "id": "CL-A-CRUISE-NEED",
    "type": "claim",
-   "title": "Cruise time the mission needs (300 m reference lap)",
+   "title": "Cruise time the mission needs (75 m racetrack leg, 25 deg of bank)",
    "calc": "CALC-A-CRUISE-NEED",
    "output": "need_s",
    "unit": "s",
@@ -3294,32 +6828,79 @@ window.PROOF_GRAPH = {
    "verifies": [
     "A-D2"
    ],
-   "how": "Flight card 4b: settle 15 s, 2 laps, 1 go-around, run-in <= 1/2 lap at the cruise speed (18 m/s, D-255); requirement 3.5 min = 210 s (A-D2).",
-   "note": "limit 210 s = the 3.5 min requirement of A-D2 / MISSION s2",
-   "value": 201.57756293265368,
+   "how": "Flight card 4b: settle 15 s, 2 laps, 1 go-around lap, run-in of half a lap at 18.5 m/s; requirement 3.5 min = 210 s (A-D2).",
+   "note": "D-290 (AM-458, D1 and D8): the need is worked out on the lap that is flown: 620 m, 33.5 s (D-300: 75 m legs with 25 deg of bank take the same time as 120 m legs with 30 deg). It was 201.6 s on a 300 m reference lap that nobody was going to fly.",
+   "value": 132.34168527369462,
    "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
    "reasons": [
     "uses P:mission.settle_s, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: MISSION.md s2: settle to trimmed cruise (A2 EST))"
    ],
    "status": "UNVERIFIED",
-   "margin": 0.040106843177839635,
-   "importance": 2
+   "margin": 0.36980149869669227,
+   "importance": 3
   },
   {
    "id": "CL-A-CRUISE-RADIUS",
    "type": "claim",
-   "title": "Turn radius at the cruise speed (18 m/s, D-255), 30 deg bank",
+   "title": "Turn radius at the cruise speed (18.5 m/s) with 25 deg of bank (D-300)",
    "calc": "CALC-A-CRUISE-NEED",
    "output": "radius_m",
    "unit": "m",
-   "how": "R = V^2 / (g tan 30) = 57.2 m at 18 m/s.",
-   "value": 57.22284711454229,
+   "how": "R = V^2 / (g tan 25) = 74.8 m at 18.5 m/s. First laps: read the circle from the GPS track.",
+   "value": 74.84016452986606,
    "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
    "reasons": [
     "uses P:mission.settle_s, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: MISSION.md s2: settle to trimmed cruise (A2 EST))"
    ],
    "status": "UNVERIFIED",
-   "importance": 2
+   "importance": 3
+  },
+  {
+   "id": "CL-A-HOVER-BUDGET",
+   "type": "claim",
+   "title": "Hover time taken from the pack before cruise is counted",
+   "calc": "CALC-A-HOVER-BUDGET",
+   "output": "value",
+   "unit": "s",
+   "parts": [
+    "PWR-001"
+   ],
+   "how": "Climb to 35 m 17.5 s, hold 15 s, descent from 53 m to 6 m 39.2 s, last 6 m 20 s, landing detection 5 s, one go-around 40 s. TP-19: read the times from the first full-mission log.",
+   "note": "Information, no limit: a derived budget (AM-105). The descent starts 8 m above the lap height of 45 m (D-300), kept from the first simulator runs, where the back-transition gained about 8 m; in the final runs it gains under 2 m, so 5 s of this budget are spare.",
+   "value": 136.66666666666669,
+   "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
+   "reasons": [
+    "uses P:mission.climb_ms, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: MISSION s3: vertical climb 2 m/s (A2))",
+    "uses P:mission.hold_s, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: D-288 (AM-404): start the transition within 15 s of reaching the start height; flight-procedure limit)",
+    "uses P:mission.back_gain_m, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: height gained in the back-transition: 97.6 to 105.4 m in run D286_Z5, 108.2 to 115.4 m in D286_Z5_lua (case.fwd.csv, read 2026-12-24))",
+    "uses P:mission.goaround_s, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: MISSION s3: one hover go-around, flight card 4b)"
+   ],
+   "status": "UNVERIFIED",
+   "importance": 3
+  },
+  {
+   "id": "CL-A-DRAG-AREA",
+   "type": "claim",
+   "title": "Cruise drag area of the aircraft without the wing's induced drag (middle estimate)",
+   "calc": "CALC-A-DRAG",
+   "output": "cda_m2",
+   "unit": "m2",
+   "parts": [
+    "CGE-002-A",
+    "FIN-001-L"
+   ],
+   "how": "First level flight (TP-11): throttle, volts and amps at 18.5 m/s give the drag.",
+   "note": "Information, no limit. Range 0.0239 to 0.0419 m2 (D-290). The bare arm tubes and fin tubes make up about half of it. The old figure was 0.0081 m2 and no claim uses it any more.",
+   "value": 0.033604742,
+   "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
+   "reasons": [
+    "uses P:drag.items, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: drag build-up by part, areas from the CAD, coefficients from V1 E1-1 (cited there; hub, cups, struts and feet EST). The claims use the middle column. Replaces CD0 0.0356 (drag area 0.0081 m2, an allowance from before the arms and fins were drawn))",
+    "uses P:drag.e_oswald, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: span efficiency of the induced drag, EST)",
+    "uses P:mission.s_m2, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: D-278 (T-143c): drawn planform, common.wing_area_drawn(), D-278 (span 0.95 m, chord to the hinge 0.18375 m, elevons |y| 0.04-0.35, fixed trailing-edge strips |y| 0.403-0.475 and the centre strip WNG-016 |y| <= 0.0395 (D-279, T-143e) at full chord 0.245 m; the gap 0.35-0.403 aft of the hinge and the 0.5 mm elevon end clearances are not counted). The old 0.22 m2 (mission_gate_a.py S, SIZING-A s2) was the B x C rectangle (0.9 x 0.245 = 0.2205); the drawn 0.90 m wing was 0.2034 m2. Follows env A_SPAN.)",
+    "uses CL-A-MASS-PRED, which is UNVERIFIED"
+   ],
+   "status": "UNVERIFIED",
+   "importance": 1
   },
   {
    "id": "CL-A-CRUISE-AVAIL",
@@ -3331,7 +6912,7 @@ window.PROOF_GRAPH = {
    "limit": {
     "op": ">=",
     "ref": "CL-A-CRUISE-NEED",
-    "resolved": 201.57756293265368
+    "resolved": 132.34168527369462
    },
    "verifies": [
     "A-D2"
@@ -3340,53 +6921,446 @@ window.PROOF_GRAPH = {
     "PWR-001",
     "PRP-003"
    ],
-   "how": "Hover budget 141.7 s with a 15 s hold at 50 m (D-288, a flight-procedure limit, EST until flown). TP-1 replaces the 0.93 derate, then TP-20: cruise from the end of the climb to BATT_LOW >= 201.6 s on the 300 m reference lap (the flown 150 m course needs about 143 s), BATT_LOW at 790 mAh left of 2800. Power constants are EST (eta_p 0.26 x 0.76); the cruise drag waits for decision D1. With the double-check's middle drag the time is about 180 s and this claim FAILS (V1, E1-1).",
-   "value": 231.7734677461722,
+   "how": "TP-1 replaces the 0.93 thrust factor, then TP-20: fly 132.3 s of cruise on the 75 m racetrack and have 1,360 mAh left when back in hover (790 mAh for BATT_LOW, the rest for one go-around, the descent and the landing).",
+   "note": "Provisional until TP-1 measures the hover watts and the first level flight measures the cruise power.",
+   "value": 170.77194979928004,
    "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
    "reasons": [
-    "uses P:prop.apc_table, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: prop_a.py T: APC 9x4.5MR static rows of the vendor file PER3_9x45MR.dat (apcprop.com, read 2026-11-14; 13,000 and 14,000 rows from the saved copy mechanism/out/T286_data/E1/src/per3.dat, E1-13), rho 1.225, V = 0)",
+    "uses P:drag.items, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: drag build-up by part, areas from the CAD, coefficients from V1 E1-1 (cited there; hub, cups, struts and feet EST). The claims use the middle column. Replaces CD0 0.0356 (drag area 0.0081 m2, an allowance from before the arms and fins were drawn))",
+    "uses P:drag.e_oswald, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: span efficiency of the induced drag, EST)",
+    "uses P:prop.apc_fwd, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: APC 9x4.5MR at forward speed: thrust and power coefficients over advance ratio at 4,000 to 10,000 rpm (D-290))",
+    "uses P:prop.avionics_w, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: flight controller, GPS, receiver, servos in cruise: 0.5 A at 14.8 V, EST (sitl/fu_level.py))",
+    "uses P:prop.esc_eff, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: prop_a.py hover: input power = V I / 0.98)",
     "uses P:prop.rm_ohm, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: AM-071 (audit M-4): effective motor resistance = winding 89 mohm (SunnySky X2216 V3 880KV page, read 2026-11-21) + two phase-lead extensions in series, 2 x 0.419 m mean (EXPOSED-WIRING.md E-HRN-02..05 0.502-0.537 m minus the 0.10 m stock lead) x 20.4 mohm/m (M22759/32-18, 6.23 ohm / 1000 ft, AM-071 vendor scout) = 17.1 mohm; was 0.089 (leads not modelled))",
     "uses P:prop.i0_a, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: prop_a.py I0 (T-083): SunnySky page 0.5 A at 10 V (read 2026-11-21); used at all voltages (EST); bench step M1 measures it)",
     "uses P:prop.derate, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: prop_a.py DER: BOARD R3 derate, real thrust = 0.93 x APC table; a guess until bench M1)",
-    "uses P:prop.esc_eff, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: prop_a.py hover: input power = V I / 0.98)",
-    "uses P:prop.ctrl_margin, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: prop_a.py hover: x 1.10 control margin (MISSION s4))",
+    "uses P:mission.s_m2, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: D-278 (T-143c): drawn planform, common.wing_area_drawn(), D-278 (span 0.95 m, chord to the hinge 0.18375 m, elevons |y| 0.04-0.35, fixed trailing-edge strips |y| 0.403-0.475 and the centre strip WNG-016 |y| <= 0.0395 (D-279, T-143e) at full chord 0.245 m; the gap 0.35-0.403 aft of the hinge and the 0.5 mm elevon end clearances are not counted). The old 0.22 m2 (mission_gate_a.py S, SIZING-A s2) was the B x C rectangle (0.9 x 0.245 = 0.2205); the drawn 0.90 m wing was 0.2034 m2. Follows env A_SPAN.)",
     "uses CL-A-MASS-PRED, which is UNVERIFIED",
-    "uses P:mission.hover_s, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: D-288 (AM-404, 2026-12-21): hover budget 141.7 s = climb 0-50 m 25 s (A2) + hold 15 s (flight-procedure limit: start the transition within 15 s of reaching 50 m; EST until flown; the earlier 35 s hold was an A2 estimate with no derivation) + descent 50-6 m at Q_WP_SPD_DN 1.2 m/s 36.7 s + final 6 m at Q_LAND_FINAL_SPD 0.3 m/s 20 s + landing detection 5 s + go-around 40 s; a derived budget, not a requirement (AM-105); the aircraft does not change, 20 s of hover energy moves into cruise margin; was 161.7 s with a 35 s hold (D-273). D-273 (AM-105): hover phases at the A.param settings, landing in QLAND after the back-transition (qland-mode.html, read 2026-12-02: descends at Q_WP_SPD_DN to Q_LAND_FINAL_ALT, then Q_LAND_FINAL_SPD; landed after motors at minimum 5 s): climb 0-50 m 25 s (A2) + hold 35 s (A2 EST, now 15 s) + descent 50-6 m at Q_WP_SPD_DN 1.2 m/s 36.7 s + final 6 m at Q_LAND_FINAL_SPD 0.3 m/s 20 s + landing detection 5 s + go-around 40 s; was 180 s with a 1 m/s descent and a 30 s landing hover not matching A.param)",
+    "uses P:prop.apc_table, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: prop_a.py T: APC 9x4.5MR static rows of the vendor file PER3_9x45MR.dat (apcprop.com, read 2026-11-14; 13,000 and 14,000 rows from the saved copy mechanism/out/T286_data/E1/src/per3.dat, E1-13), rho 1.225, V = 0)",
+    "uses P:prop.ctrl_margin, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: prop_a.py hover: x 1.10 control margin (MISSION s4))",
+    "uses CL-A-HOVER-BUDGET, which is UNVERIFIED",
+    "uses CL-A-CRUISE-RADIUS, which is UNVERIFIED",
     "uses P:mission.trans_wh_ref, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: both transitions at 1.37 kg, EST; taken first from the pack energy (MISSION.md s4); the script line it came from is gone)",
     "uses P:mission.climb_wh_ref, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: climb at 1.37 kg, EST; as trans_wh_ref)",
-    "uses P:mission.cruise_w_ref, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: D-278 (T-143c) re-derived with the repo polar (mission_gate_a.py aero(), D-255 method): P = q S (CD0 + CL^2 / (pi AR e)) V / (0.26 x 0.76), CD0 0.0356 held constant with S (repo convention; EST), e 0.8, rho 1.20, mass 1.37 kg, 18 m/s; AR 3.990 (B 0.95 m, S 0.22620 m2 drawn planform) gives 159.6 W at 17 m/s x power ratio P(18)/P(17) 1.1270. Was 180.4 W (161 W x 1.1207, AR 3.68, S 0.22; the same formula reproduces 180.2 W there, the 161 was rounded).)",
     "uses P:mission.trans_exp, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: transition energy scales as (m / 1.37)^1.5, EST)",
-    "uses P:mission.cruise_exp, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: cruise power scales as (m / 1.37)^0.58, EST)",
     "uses CL-A-CRUISE-NEED, which is UNVERIFIED"
    ],
    "status": "UNVERIFIED",
-   "margin": 0.1497979456354816,
+   "margin": 0.29038669445766946,
+   "importance": 1
+  },
+  {
+   "id": "CL-A-CRUISE-AVAIL-HIGH",
+   "type": "claim",
+   "title": "Cruise time to BATT_LOW with the high drag estimate and 3 % more mass",
+   "calc": "CALC-A-ENDURANCE-HIGH",
+   "output": "cruise_s",
+   "unit": "s",
+   "limit": {
+    "op": ">=",
+    "ref": "CL-A-CRUISE-NEED",
+    "resolved": 132.34168527369462
+   },
+   "verifies": [
+    "A-D2"
+   ],
+   "parts": [
+    "PWR-001",
+    "PRP-003"
+   ],
+   "how": "As CL-A-CRUISE-AVAIL.",
+   "note": "Provisional until TP-1 measures the hover watts and the first level flight measures the cruise power. With the hover power measured in Alabama (384 W at 1.979 kg) in place of the propeller table the time is 140 s at middle drag (+6 % on the need) and 120 s at high drag (9 % short); with 3 % more mass 130 s (2 % short) and 112 s (16 % short). So the bench test TP-1 decides: 79 W per motor or less passes at high drag, 90 W at middle drag; the measured Alabama power is 87 W.",
+   "value": 139.09325507267528,
+   "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
+   "reasons": [
+    "uses P:drag.items, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: drag build-up by part, areas from the CAD, coefficients from V1 E1-1 (cited there; hub, cups, struts and feet EST). The claims use the middle column. Replaces CD0 0.0356 (drag area 0.0081 m2, an allowance from before the arms and fins were drawn))",
+    "uses P:drag.e_oswald, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: span efficiency of the induced drag, EST)",
+    "uses P:prop.apc_fwd, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: APC 9x4.5MR at forward speed: thrust and power coefficients over advance ratio at 4,000 to 10,000 rpm (D-290))",
+    "uses P:prop.avionics_w, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: flight controller, GPS, receiver, servos in cruise: 0.5 A at 14.8 V, EST (sitl/fu_level.py))",
+    "uses P:prop.esc_eff, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: prop_a.py hover: input power = V I / 0.98)",
+    "uses P:prop.rm_ohm, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: AM-071 (audit M-4): effective motor resistance = winding 89 mohm (SunnySky X2216 V3 880KV page, read 2026-11-21) + two phase-lead extensions in series, 2 x 0.419 m mean (EXPOSED-WIRING.md E-HRN-02..05 0.502-0.537 m minus the 0.10 m stock lead) x 20.4 mohm/m (M22759/32-18, 6.23 ohm / 1000 ft, AM-071 vendor scout) = 17.1 mohm; was 0.089 (leads not modelled))",
+    "uses P:prop.i0_a, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: prop_a.py I0 (T-083): SunnySky page 0.5 A at 10 V (read 2026-11-21); used at all voltages (EST); bench step M1 measures it)",
+    "uses P:prop.derate, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: prop_a.py DER: BOARD R3 derate, real thrust = 0.93 x APC table; a guess until bench M1)",
+    "uses P:mission.s_m2, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: D-278 (T-143c): drawn planform, common.wing_area_drawn(), D-278 (span 0.95 m, chord to the hinge 0.18375 m, elevons |y| 0.04-0.35, fixed trailing-edge strips |y| 0.403-0.475 and the centre strip WNG-016 |y| <= 0.0395 (D-279, T-143e) at full chord 0.245 m; the gap 0.35-0.403 aft of the hinge and the 0.5 mm elevon end clearances are not counted). The old 0.22 m2 (mission_gate_a.py S, SIZING-A s2) was the B x C rectangle (0.9 x 0.245 = 0.2205); the drawn 0.90 m wing was 0.2034 m2. Follows env A_SPAN.)",
+    "uses CL-A-MASS-PRED, which is UNVERIFIED",
+    "uses P:prop.apc_table, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: prop_a.py T: APC 9x4.5MR static rows of the vendor file PER3_9x45MR.dat (apcprop.com, read 2026-11-14; 13,000 and 14,000 rows from the saved copy mechanism/out/T286_data/E1/src/per3.dat, E1-13), rho 1.225, V = 0)",
+    "uses P:prop.ctrl_margin, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: prop_a.py hover: x 1.10 control margin (MISSION s4))",
+    "uses CL-A-HOVER-BUDGET, which is UNVERIFIED",
+    "uses CL-A-CRUISE-RADIUS, which is UNVERIFIED",
+    "uses P:mission.trans_wh_ref, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: both transitions at 1.37 kg, EST; taken first from the pack energy (MISSION.md s4); the script line it came from is gone)",
+    "uses P:mission.climb_wh_ref, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: climb at 1.37 kg, EST; as trans_wh_ref)",
+    "uses P:mission.trans_exp, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: transition energy scales as (m / 1.37)^1.5, EST)",
+    "uses P:mission.hover_w_measured, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: hover pack power from the electrical input measured by the University of Alabama in Huntsville on the same propeller (T-Motor MT2216, 900 rpm/V), at 1.9788 kg with the 1.10 control margin (V1 E1-2). Information until TP-1)",
+    "uses CL-A-CRUISE-NEED, which is UNVERIFIED"
+   ],
+   "status": "UNVERIFIED",
+   "margin": 0.051016199355613426,
+   "importance": 1
+  },
+  {
+   "id": "CL-A-LEVEL-SPEED",
+   "type": "claim",
+   "title": "First level flight (THR_MAX 70): highest level speed if the airspeed sensor reads low and the drag is at the low estimate",
+   "calc": "CALC-A-LEVEL-SPEED",
+   "output": "v_low_drag_ms",
+   "unit": "m/s",
+   "limit": {
+    "op": "<=",
+    "ref": "CL-A-VNE",
+    "resolved": 21.6
+   },
+   "verifies": [
+    "A-P13"
+   ],
+   "how": "First cruise log: throttle, volts and airspeed in level flight. The throttle reading sets THR_MAX for the next flight (flight card).",
+   "note": "D-300. This is the fault case: with a sensor that reads right the autopilot holds 18.5 m/s and the ceiling is not reached. THR_MAX 66 for the first flight is withdrawn: at high drag the aircraft could not hold its speed with it.",
+   "value": 20.325120596739218,
+   "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
+   "reasons": [
+    "uses P:drag.items, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: drag build-up by part, areas from the CAD, coefficients from V1 E1-1 (cited there; hub, cups, struts and feet EST). The claims use the middle column. Replaces CD0 0.0356 (drag area 0.0081 m2, an allowance from before the arms and fins were drawn))",
+    "uses P:drag.e_oswald, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: span efficiency of the induced drag, EST)",
+    "uses P:prop.apc_fwd, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: APC 9x4.5MR at forward speed: thrust and power coefficients over advance ratio at 4,000 to 10,000 rpm (D-290))",
+    "uses P:prop.avionics_w, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: flight controller, GPS, receiver, servos in cruise: 0.5 A at 14.8 V, EST (sitl/fu_level.py))",
+    "uses P:prop.esc_eff, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: prop_a.py hover: input power = V I / 0.98)",
+    "uses P:prop.rm_ohm, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: AM-071 (audit M-4): effective motor resistance = winding 89 mohm (SunnySky X2216 V3 880KV page, read 2026-11-21) + two phase-lead extensions in series, 2 x 0.419 m mean (EXPOSED-WIRING.md E-HRN-02..05 0.502-0.537 m minus the 0.10 m stock lead) x 20.4 mohm/m (M22759/32-18, 6.23 ohm / 1000 ft, AM-071 vendor scout) = 17.1 mohm; was 0.089 (leads not modelled))",
+    "uses P:prop.i0_a, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: prop_a.py I0 (T-083): SunnySky page 0.5 A at 10 V (read 2026-11-21); used at all voltages (EST); bench step M1 measures it)",
+    "uses P:prop.derate, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: prop_a.py DER: BOARD R3 derate, real thrust = 0.93 x APC table; a guess until bench M1)",
+    "uses P:mission.s_m2, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: D-278 (T-143c): drawn planform, common.wing_area_drawn(), D-278 (span 0.95 m, chord to the hinge 0.18375 m, elevons |y| 0.04-0.35, fixed trailing-edge strips |y| 0.403-0.475 and the centre strip WNG-016 |y| <= 0.0395 (D-279, T-143e) at full chord 0.245 m; the gap 0.35-0.403 aft of the hinge and the 0.5 mm elevon end clearances are not counted). The old 0.22 m2 (mission_gate_a.py S, SIZING-A s2) was the B x C rectangle (0.9 x 0.245 = 0.2205); the drawn 0.90 m wing was 0.2034 m2. Follows env A_SPAN.)",
+    "uses CL-A-MASS-PRED, which is UNVERIFIED",
+    "uses P:prop.rp_ohm, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: prop_a.py rp: pack resistance 30 mohm EST (SIZING-A))",
+    "uses P:prop.v_cruise_start, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: pack resting voltage when cruise starts: 16.8 - (16.8 - 14.92) x (4.7 Wh / 41.4 Wh) / 0.80, a straight line between the two pack states used here (full, and 20 % left); 4.7 Wh = 18 s hover climb to 35 m, height energy and transition (CALC-A-ENDURANCE terms). A real pack drops faster at first, so this is on the high side)",
+    "uses P:prop.hot_sag, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: mission_gate_a.py: hot x0.97 on the sag case)"
+   ],
+   "status": "UNVERIFIED",
+   "margin": 0.059022194595406634,
+   "importance": 1
+  },
+  {
+   "id": "CL-A-LEVEL-SPEED-RULE",
+   "type": "claim",
+   "title": "Later flights (THR_MAX = first reading + 4): highest level speed if the airspeed sensor reads low, worst of the low and middle drag estimates",
+   "calc": "CALC-A-LEVEL-SPEED-RULE",
+   "output": "v_highest_ms",
+   "unit": "m/s",
+   "limit": {
+    "op": "<=",
+    "ref": "CL-A-VNE",
+    "resolved": 21.6
+   },
+   "verifies": [
+    "A-P13"
+   ],
+   "how": "First level flight: read the throttle at 18.5 m/s, add 4, round down, 75 at most; no wing-borne flight above a reading of 71.",
+   "note": "D-300, docs/audits/2026-12-24-T390-cruise-rule.md. Pack at the start of cruise.",
+   "value": 19.502581486988873,
+   "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
+   "reasons": [
+    "uses P:drag.items, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: drag build-up by part, areas from the CAD, coefficients from V1 E1-1 (cited there; hub, cups, struts and feet EST). The claims use the middle column. Replaces CD0 0.0356 (drag area 0.0081 m2, an allowance from before the arms and fins were drawn))",
+    "uses P:drag.e_oswald, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: span efficiency of the induced drag, EST)",
+    "uses P:prop.apc_fwd, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: APC 9x4.5MR at forward speed: thrust and power coefficients over advance ratio at 4,000 to 10,000 rpm (D-290))",
+    "uses P:prop.avionics_w, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: flight controller, GPS, receiver, servos in cruise: 0.5 A at 14.8 V, EST (sitl/fu_level.py))",
+    "uses P:prop.esc_eff, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: prop_a.py hover: input power = V I / 0.98)",
+    "uses P:prop.rm_ohm, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: AM-071 (audit M-4): effective motor resistance = winding 89 mohm (SunnySky X2216 V3 880KV page, read 2026-11-21) + two phase-lead extensions in series, 2 x 0.419 m mean (EXPOSED-WIRING.md E-HRN-02..05 0.502-0.537 m minus the 0.10 m stock lead) x 20.4 mohm/m (M22759/32-18, 6.23 ohm / 1000 ft, AM-071 vendor scout) = 17.1 mohm; was 0.089 (leads not modelled))",
+    "uses P:prop.i0_a, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: prop_a.py I0 (T-083): SunnySky page 0.5 A at 10 V (read 2026-11-21); used at all voltages (EST); bench step M1 measures it)",
+    "uses P:prop.derate, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: prop_a.py DER: BOARD R3 derate, real thrust = 0.93 x APC table; a guess until bench M1)",
+    "uses P:mission.s_m2, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: D-278 (T-143c): drawn planform, common.wing_area_drawn(), D-278 (span 0.95 m, chord to the hinge 0.18375 m, elevons |y| 0.04-0.35, fixed trailing-edge strips |y| 0.403-0.475 and the centre strip WNG-016 |y| <= 0.0395 (D-279, T-143e) at full chord 0.245 m; the gap 0.35-0.403 aft of the hinge and the 0.5 mm elevon end clearances are not counted). The old 0.22 m2 (mission_gate_a.py S, SIZING-A s2) was the B x C rectangle (0.9 x 0.245 = 0.2205); the drawn 0.90 m wing was 0.2034 m2. Follows env A_SPAN.)",
+    "uses CL-A-MASS-PRED, which is UNVERIFIED",
+    "uses P:prop.thr_rule, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: D-300: THR_MAX from the second flight on = throttle reading of the first level flight + 4, rounded down, at most 75; the readings expected at low / middle / high drag are 63.4, 67.0 and 70.5 (mechanism/out/T352_tip/card390.py))",
+    "uses P:prop.rp_ohm, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: prop_a.py rp: pack resistance 30 mohm EST (SIZING-A))",
+    "uses P:prop.v_cruise_start, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: pack resting voltage when cruise starts: 16.8 - (16.8 - 14.92) x (4.7 Wh / 41.4 Wh) / 0.80, a straight line between the two pack states used here (full, and 20 % left); 4.7 Wh = 18 s hover climb to 35 m, height energy and transition (CALC-A-ENDURANCE terms). A real pack drops faster at first, so this is on the high side)",
+    "uses P:prop.hot_sag, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: mission_gate_a.py: hot x0.97 on the sag case)"
+   ],
+   "status": "UNVERIFIED",
+   "margin": 0.09710270893570036,
+   "importance": 1
+  },
+  {
+   "id": "CL-A-SPEED-HELD",
+   "type": "claim",
+   "title": "Speed held in cruise with the allowed error of the airspeed",
+   "calc": "CALC-A-SPEED-HELD",
+   "output": "value",
+   "unit": "m/s",
+   "limit": {
+    "op": "<=",
+    "ref": "CL-A-VH-MAX",
+    "resolved": 19.2
+   },
+   "verifies": [
+    "A-P13"
+   ],
+   "how": "Airspeed calibration on the first circles, then the airspeed trace of the first cruise log.",
+   "value": 19.0,
+   "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
+   "reasons": [
+    "uses P:prop.speed_err_ms, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: error of the airspeed held against the airspeed asked for, the calibration line of the flight card (D-300))"
+   ],
+   "status": "UNVERIFIED",
+   "margin": 0.01041666666666663,
+   "importance": 1
+  },
+  {
+   "id": "CL-A-SPEED-SLOWEST",
+   "type": "claim",
+   "title": "Slowest true speed in cruise with the allowed error of the airspeed",
+   "calc": "CALC-A-SPEED-SLOWEST",
+   "output": "value",
+   "unit": "m/s",
+   "how": "Airspeed calibration on the first circles (flight card): the reading is right to 0.5 m/s.",
+   "note": "The stall margin is judged at this speed, not at the 18.5 m/s on the display (review T-400, M13).",
+   "value": 18.0,
+   "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
+   "reasons": [
+    "uses P:prop.speed_err_ms, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: error of the airspeed held against the airspeed asked for, the calibration line of the flight card (D-300))"
+   ],
+   "status": "UNVERIFIED",
+   "importance": 2
+  },
+  {
+   "id": "CL-A-VNE",
+   "type": "claim",
+   "title": "Never-exceed speed",
+   "calc": "CALC-A-VNE",
+   "output": "value",
+   "unit": "m/s",
+   "how": "0.9 x VD 24 m/s = 21.6 m/s (14 CFR 23.1505). Flight card: throttle back above it.",
+   "value": 21.6,
+   "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
+   "status": "CHECKED",
+   "importance": 3
+  },
+  {
+   "id": "CL-A-VH-MAX",
+   "type": "claim",
+   "title": "Highest level speed allowed by the design dive speed",
+   "calc": "CALC-A-VH-MAX",
+   "output": "value",
+   "unit": "m/s",
+   "how": "VD 24 m/s / 1.25 = 19.2 m/s (D-186).",
+   "value": 19.2,
+   "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
+   "status": "CHECKED",
+   "importance": 2
+  },
+  {
+   "id": "CL-A-LEVEL-SPEED-HIGH-DRAG",
+   "type": "claim",
+   "title": "Level speed late in the flight at the high drag estimate, THR_MAX by the rule (74)",
+   "calc": "CALC-A-LEVEL-SPEED-RULE",
+   "output": "v_high_drag_ms",
+   "unit": "m/s",
+   "limit": {
+    "op": ">=",
+    "ref": "P:mission.cruise_ms",
+    "resolved": 18.5
+   },
+   "verifies": [
+    "A-D2"
+   ],
+   "how": "First cruise log: the aircraft holds 18.5 m/s with the throttle below the ceiling.",
+   "note": "Pack with 20 % left, hot motors. On the first level flight (THR_MAX 70) the high drag estimate gives about 18.1 m/s at that point, so that flight is one circle and back.",
+   "value": 18.996194220020204,
+   "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
+   "reasons": [
+    "uses P:drag.items, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: drag build-up by part, areas from the CAD, coefficients from V1 E1-1 (cited there; hub, cups, struts and feet EST). The claims use the middle column. Replaces CD0 0.0356 (drag area 0.0081 m2, an allowance from before the arms and fins were drawn))",
+    "uses P:drag.e_oswald, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: span efficiency of the induced drag, EST)",
+    "uses P:prop.apc_fwd, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: APC 9x4.5MR at forward speed: thrust and power coefficients over advance ratio at 4,000 to 10,000 rpm (D-290))",
+    "uses P:prop.avionics_w, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: flight controller, GPS, receiver, servos in cruise: 0.5 A at 14.8 V, EST (sitl/fu_level.py))",
+    "uses P:prop.esc_eff, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: prop_a.py hover: input power = V I / 0.98)",
+    "uses P:prop.rm_ohm, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: AM-071 (audit M-4): effective motor resistance = winding 89 mohm (SunnySky X2216 V3 880KV page, read 2026-11-21) + two phase-lead extensions in series, 2 x 0.419 m mean (EXPOSED-WIRING.md E-HRN-02..05 0.502-0.537 m minus the 0.10 m stock lead) x 20.4 mohm/m (M22759/32-18, 6.23 ohm / 1000 ft, AM-071 vendor scout) = 17.1 mohm; was 0.089 (leads not modelled))",
+    "uses P:prop.i0_a, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: prop_a.py I0 (T-083): SunnySky page 0.5 A at 10 V (read 2026-11-21); used at all voltages (EST); bench step M1 measures it)",
+    "uses P:prop.derate, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: prop_a.py DER: BOARD R3 derate, real thrust = 0.93 x APC table; a guess until bench M1)",
+    "uses P:mission.s_m2, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: D-278 (T-143c): drawn planform, common.wing_area_drawn(), D-278 (span 0.95 m, chord to the hinge 0.18375 m, elevons |y| 0.04-0.35, fixed trailing-edge strips |y| 0.403-0.475 and the centre strip WNG-016 |y| <= 0.0395 (D-279, T-143e) at full chord 0.245 m; the gap 0.35-0.403 aft of the hinge and the 0.5 mm elevon end clearances are not counted). The old 0.22 m2 (mission_gate_a.py S, SIZING-A s2) was the B x C rectangle (0.9 x 0.245 = 0.2205); the drawn 0.90 m wing was 0.2034 m2. Follows env A_SPAN.)",
+    "uses CL-A-MASS-PRED, which is UNVERIFIED",
+    "uses P:prop.thr_rule, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: D-300: THR_MAX from the second flight on = throttle reading of the first level flight + 4, rounded down, at most 75; the readings expected at low / middle / high drag are 63.4, 67.0 and 70.5 (mechanism/out/T352_tip/card390.py))",
+    "uses P:prop.rp_ohm, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: prop_a.py rp: pack resistance 30 mohm EST (SIZING-A))",
+    "uses P:prop.v_cruise_start, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: pack resting voltage when cruise starts: 16.8 - (16.8 - 14.92) x (4.7 Wh / 41.4 Wh) / 0.80, a straight line between the two pack states used here (full, and 20 % left); 4.7 Wh = 18 s hover climb to 35 m, height energy and transition (CALC-A-ENDURANCE terms). A real pack drops faster at first, so this is on the high side)",
+    "uses P:prop.hot_sag, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: mission_gate_a.py: hot x0.97 on the sag case)"
+   ],
+   "status": "UNVERIFIED",
+   "margin": 0.02682130919028129,
    "importance": 1
   },
   {
    "id": "CL-A-FENCE",
    "type": "claim",
-   "title": "Any-direction bound after a cruise BATT_LOW",
+   "title": "Farthest point from home in every simulated flight inside the flight card (without the circle down after a low battery, a fence crossed on purpose and a failed airspeed sensor)",
    "calc": "CALC-A-FENCE",
    "output": "bound_m",
    "unit": "m",
    "limit": {
     "op": "<=",
     "ref": "P:req.fence_bound_m",
-    "resolved": 240.0
+    "resolved": 215.0
    },
    "verifies": [
     "A-P24"
    ],
-   "how": "Racetrack leg 150 m, FENCE_RADIUS 240. Run-out 94 m is EST. With the 110.2 m seen in one 4 m/s wind run the bound is 242.4 m and this claim FAILS; waits for decision D8.",
-   "value": 226.22284711454228,
+   "how": "Flight card: transition into the wind, laps kept centred on home. First turn into the wind, laps with 75 m legs and 25 deg of bank (D-300), FENCE_RADIUS from A.param; the number is the worst flight of the final round.",
+   "note": "Every flight inside the flight card; a lost radio alone is held to this line too (206 m flown). The 350 m circle (CL-A-CLEAR-CIRCLE) counts instead only in the circle down after a low battery (D-303; 26 simulated flights cross the fence there), for a fence crossed on purpose and for an airspeed sensor that fails. A transition with the wind behind is forbidden by the flight card and is not in this number.",
+   "value": 225.7,
    "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
    "reasons": [
-    "uses CL-A-CRUISE-RADIUS, which is UNVERIFIED",
-    "uses P:mission.runout_m, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: any-direction run-out after a cruise BATT_LOW, EST; waits for decision D8 (MISSION.md s2; audit S1-9: 110.2 m measured in one simulated wind case))"
+    "FAILS: margin -5.0% (225.7 m vs <= 215 m)",
+    "uses P:mission.far_m, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: mechanism/out/T353_table/final_FN7b.json (2026-12-24, docs/audits/2026-12-24-decision-fixes.md): 1.9810 kg and the heaviest aircraft of the card (D-297), flying CG 27.06 mm, CG 4.19 mm to the left and 7.03 mm to the back as drawn; farthest point from home over every flight inside the card, FN7_ab2_10_calm. Not in it (see far_breach_m): the circle down after a low battery, flights over the fence on purpose, and a failed airspeed sensor. Longest way after a low-battery warning in cruise 229 m (T430h_glb15_a340_s2). Was leg/2 + radius + a run-out of 110.2 m, which left breaching flights out)"
    ],
    "status": "UNVERIFIED",
-   "margin": 0.05740480368940718,
+   "margin": -0.04976744186046506,
+   "fails": true,
+   "importance": 1
+  },
+  {
+   "id": "CALC-A-CLEAR",
+   "type": "calculation",
+   "title": "clear circle",
+   "script": "redesign/qp/A/proofs/claims_a1_flight.py",
+   "function": "clear_circle",
+   "equation": "farthest simulated point of the three cases of the clear circle",
+   "inputs": {
+    "far": "P:mission.far_breach_m"
+   },
+   "outputs": {
+    "clear_m": 333.9
+   },
+   "input_values": {
+    "far": 333.9
+   },
+   "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
+   "status": "CHECKED",
+   "importance": 1
+  },
+  {
+   "id": "CL-A-CLEAR-CIRCLE",
+   "type": "claim",
+   "title": "Farthest point from home after any fault: battery, radio, GPS or airspeed sensor lost",
+   "calc": "CALC-A-CLEAR",
+   "output": "clear_m",
+   "unit": "m",
+   "limit": {
+    "op": "<=",
+    "ref": "P:req.clear_circle_m",
+    "resolved": 350.0
+   },
+   "verifies": [
+    "A-P24"
+   ],
+   "how": "Flight card: a circle of 350 m around home without people or buildings. The field is not chosen yet.",
+   "note": "D-300. Battery and radio fail 18 m inside the fence with the aircraft flying outward; the autopilot turns it round and lands it.",
+   "value": 333.9,
+   "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
+   "reasons": [
+    "uses P:mission.far_breach_m, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: mechanism/out/T353_table/final_FN7b.json (2026-12-24, docs/audits/2026-12-24-decision-fixes.md): 1.9810 kg and the heaviest aircraft of the card (D-297), flying CG 27.06 mm, CG 4.19 mm to the left and 7.03 mm to the back as drawn; farthest point from home in the circle down after a low battery, with a failed airspeed sensor, and in flights over the fence on purpose, the flights that lose battery and radio on the way out just inside the fence included: FN7_snx_rtl)"
+   ],
+   "status": "UNVERIFIED",
+   "margin": 0.04600000000000006,
+   "importance": 1
+  },
+  {
+   "id": "CALC-A-TURN-MED",
+   "type": "calculation",
+   "title": "turn median",
+   "script": "redesign/qp/A/proofs/claims_a1_flight.py",
+   "function": "turn_median",
+   "equation": "lowest median of (airspeed / stall speed at the flown bank and mass) in the level turns, all flights",
+   "inputs": {
+    "k": "P:sim.turn_med"
+   },
+   "outputs": {
+    "ratio": 1.195
+   },
+   "input_values": {
+    "k": 1.195
+   },
+   "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
+   "status": "CHECKED",
+   "importance": 1
+  },
+  {
+   "id": "CALC-A-TURN-LOW",
+   "type": "calculation",
+   "title": "turn lowest",
+   "script": "redesign/qp/A/proofs/claims_a1_flight.py",
+   "function": "turn_lowest",
+   "equation": "lowest moment of (airspeed / stall speed at the flown bank and mass) in the level turns, all flights",
+   "inputs": {
+    "k": "P:sim.turn_low"
+   },
+   "outputs": {
+    "ratio": 1.132
+   },
+   "input_values": {
+    "k": 1.132
+   },
+   "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
+   "status": "CHECKED",
+   "importance": 1
+  },
+  {
+   "id": "CL-A-TURN-MEDIAN",
+   "type": "claim",
+   "title": "Stall margin in the turns, median of the worst flight",
+   "calc": "CALC-A-TURN-MED",
+   "output": "ratio",
+   "unit": "x stall",
+   "limit": {
+    "op": ">=",
+    "ref": "P:req.turn_med_min",
+    "resolved": 1.21
+   },
+   "verifies": [
+    "A-P6"
+   ],
+   "parts": [
+    "WNG-001"
+   ],
+   "how": "Airspeed and bank in the first laps, after TP-11 has measured the stall speed.",
+   "assumes": [
+    "ASM-A-CLMAX"
+   ],
+   "note": "D-300: ROLL_LIMIT_DEG 25, 18.5 m/s.",
+   "value": 1.195,
+   "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
+   "reasons": [
+    "FAILS: margin -1.2% (1.195 x stall vs >= 1.21 x stall)",
+    "uses P:sim.turn_med, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: mechanism/out/T353_table/final_FN7b.json (2026-12-24, docs/audits/2026-12-24-decision-fixes.md): 1.9810 kg and the heaviest aircraft of the card (D-297), flying CG 27.06 mm, CG 4.19 mm to the left and 7.03 mm to the back as drawn; lowest median over the flights: T430h_gcr2_turn_a20)",
+    "uses ASM-A-CLMAX, which is UNVERIFIED (assumption marked UNVERIFIED by its author)"
+   ],
+   "status": "UNVERIFIED",
+   "margin": -0.012396694214875952,
+   "fails": true,
+   "importance": 1
+  },
+  {
+   "id": "CL-A-TURN-LOWEST",
+   "type": "claim",
+   "title": "Stall margin in the turns, lowest moment of every flight",
+   "calc": "CALC-A-TURN-LOW",
+   "output": "ratio",
+   "unit": "x stall",
+   "limit": {
+    "op": ">=",
+    "ref": "P:req.turn_low_min",
+    "resolved": 1.13
+   },
+   "verifies": [
+    "A-P6"
+   ],
+   "parts": [
+    "WNG-001"
+   ],
+   "how": "As the median. This claim sets the wind limit for flights with a transition (2.0 m/s read at 2 m); a higher measured CLmax raises it.",
+   "assumes": [
+    "ASM-A-CLMAX"
+   ],
+   "note": "D-300, docs/audits/2026-12-24-T390-cruise-rule.md.",
+   "value": 1.132,
+   "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
+   "reasons": [
+    "uses P:sim.turn_low, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: mechanism/out/T353_table/final_FN7b.json (2026-12-24, docs/audits/2026-12-24-decision-fixes.md): 1.9810 kg and the heaviest aircraft of the card (D-297), flying CG 27.06 mm, CG 4.19 mm to the left and 7.03 mm to the back as drawn; lowest moment over the flights: FN7_sd_mf_cg24.0_a340_s5)",
+    "uses ASM-A-CLMAX, which is UNVERIFIED (assumption marked UNVERIFIED by its author)"
+   ],
+   "status": "UNVERIFIED",
+   "margin": 0.0017699115044247805,
    "importance": 1
   },
   {
@@ -3413,11 +7387,11 @@ window.PROOF_GRAPH = {
     "ASM-A-CLMAX"
    ],
    "outputs": {
-    "vs_ms": 13.805499288824477,
-    "k_vs_ms": 17.94714907547182
+    "vs_ms": 13.815319924855448,
+    "k_vs_ms": 17.959915902312083
    },
    "input_values": {
-    "m": 1.9782135619834709,
+    "m": 1.9810289944214876,
     "g": 9.807,
     "rho": 1.2,
     "s": 0.2262,
@@ -3437,7 +7411,7 @@ window.PROOF_GRAPH = {
    "unit": "m/s",
    "limit": {
     "op": "<=",
-    "ref": "P:mission.cruise_ms",
+    "ref": "CL-A-SPEED-SLOWEST",
     "resolved": 18.0
    },
    "verifies": [
@@ -3446,21 +7420,23 @@ window.PROOF_GRAPH = {
    "parts": [
     "WNG-001"
    ],
-   "how": "Thin: it fails from about +1 % mass. TP-11: the measured CLmax must be 0.746 or more at 1.9788 kg (0.768 at mass +3 %) to keep 1.3 Vs <= 18 m/s. UIUC section data suggest 0.75 to 0.91 for the wing (ASM-A-CLMAX).",
+   "how": "TP-11: the measured CLmax must be 0.747 or more at 1.981 kg, 0.750 at 1.99 kg and 0.762 at 2.02 kg to keep 1.3 Vs <= 18.0 m/s. UIUC section data suggest 0.75 to 0.91 for the wing (ASM-A-CLMAX).",
    "assumes": [
     "ASM-A-CLMAX"
    ],
-   "value": 17.94714907547182,
+   "note": "THIN: 0.2 % on an estimated CLmax. Judged at the slowest true speed the calibration allows, 18.0 m/s; at the 18.5 m/s on the display the margin would be 2.9 %. Over 1.99 kg it does not pass on the estimate: until TP-11 has measured CLmax such an aircraft makes the transition in still air only (D-297). The flight simulation is no evidence for 0.75: its wing carries 0.726 with straight elevons and 0.54 trimmed (T-435).",
+   "value": 17.959915902312083,
    "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
    "reasons": [
     "uses ASM-A-CLMAX, which is UNVERIFIED (assumption marked UNVERIFIED by its author)",
     "uses CL-A-MASS-PRED, which is UNVERIFIED",
     "uses P:mission.s_m2, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: D-278 (T-143c): drawn planform, common.wing_area_drawn(), D-278 (span 0.95 m, chord to the hinge 0.18375 m, elevons |y| 0.04-0.35, fixed trailing-edge strips |y| 0.403-0.475 and the centre strip WNG-016 |y| <= 0.0395 (D-279, T-143e) at full chord 0.245 m; the gap 0.35-0.403 aft of the hinge and the 0.5 mm elevon end clearances are not counted). The old 0.22 m2 (mission_gate_a.py S, SIZING-A s2) was the B x C rectangle (0.9 x 0.245 = 0.2205); the drawn 0.90 m wing was 0.2034 m2. Follows env A_SPAN.)",
     "uses ASM-A-CLMAX, which is UNVERIFIED (assumption marked UNVERIFIED by its author)",
-    "uses ASM-A-CLMAX, which is UNVERIFIED (assumption marked UNVERIFIED by its author)"
+    "uses ASM-A-CLMAX, which is UNVERIFIED (assumption marked UNVERIFIED by its author)",
+    "uses CL-A-SPEED-SLOWEST, which is UNVERIFIED"
    ],
    "status": "UNVERIFIED",
-   "margin": 0.0029361624737877573,
+   "margin": 0.0022268943159953697,
    "importance": 1
   },
   {
@@ -3657,18 +7633,18 @@ window.PROOF_GRAPH = {
   {
    "id": "CALC-A-WIND-LEAN-READ",
    "type": "calculation",
-   "title": "Stored result: Belly-on hover lean at 5 m/s (SITL max)",
+   "title": "Stored result: Belly-on hover lean at 5 m/s (largest simulated)",
    "script": "redesign/qp/A/proofs/claims_a1_flight.py",
    "function": "read_value",
-   "equation": "D-286 round (mechanism/out/D286_sims/REPORT.md, 1.9788 kg, flying CG 27.53 mm): run D286_belly5, 5 m/s belly-on, 1 m/s turbulence; read, not re-run",
+   "equation": "final round of 2026-12-24 and 25 (docs/audits/2026-12-24-decision-fixes.md, results table; mechanism/out/T353_table/final_FN7b.json), 1.9810 kg, flying CG 27.06 mm: run FN7_belly5, 5 m/s belly-on, 1 m/s turbulence; read, not re-run",
    "inputs": {
     "v": "P:sim.lean_belly_5ms_deg"
    },
    "outputs": {
-    "v": 28.5
+    "v": 28.6
    },
    "input_values": {
-    "v": 28.5
+    "v": 28.6
    },
    "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
    "status": "CHECKED",
@@ -3677,7 +7653,7 @@ window.PROOF_GRAPH = {
   {
    "id": "CL-A-WIND-LEAN",
    "type": "claim",
-   "title": "Belly-on hover lean at 5 m/s (SITL max)",
+   "title": "Belly-on hover lean at 5 m/s (largest simulated)",
    "calc": "CALC-A-WIND-LEAN-READ",
    "output": "v",
    "unit": "deg",
@@ -3693,27 +7669,30 @@ window.PROOF_GRAPH = {
     "WNG-001"
    ],
    "how": "Tethered hover with the wing edge into the wind; the heading rule keeps the belly out of the wind above 3 m/s.",
-   "value": 28.5,
+   "value": 28.6,
    "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
-   "status": "CHECKED",
-   "margin": 0.2875,
+   "reasons": [
+    "uses P:sim.lean_belly_5ms_deg, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: mechanism/out/T353_table/final_FN7b.json (2026-12-24, docs/audits/2026-12-24-decision-fixes.md): 1.9810 kg and the heaviest aircraft of the card (D-297), flying CG 27.06 mm, CG 4.19 mm to the left and 7.03 mm to the back as drawn; run FN7_belly5. Was 28.5)"
+   ],
+   "status": "UNVERIFIED",
+   "margin": 0.285,
    "importance": 1
   },
   {
    "id": "CALC-A-WIND-OUTPUT-READ",
    "type": "calculation",
-   "title": "Stored result: Longest time any motor is at or above 0.85 output, 4 m/s turbulence hover (SITL, 1.9788 kg)",
+   "title": "Stored result: Longest time any motor is at or above 0.85 output, any flight phase, up to the wind limits of the flight card",
    "script": "redesign/qp/A/proofs/claims_a1_flight.py",
    "function": "read_value",
-   "equation": "D-286 round (mechanism/out/D286_sims/REPORT.md, 1.9788 kg, flying CG 27.53 mm): 8 hover-wind runs, 4 m/s + 1 m/s turbulence; read, not re-run",
+   "equation": "final round of 2026-12-24 and 25 (docs/audits/2026-12-24-decision-fixes.md, results table; mechanism/out/T353_table/final_FN7b.json), 1.9810 kg, flying CG 27.06 mm: worst of all runs and phases, the heaviest aircraft of the card (D-297) included; read, not re-run",
    "inputs": {
     "v": "P:sim.wind_ge85_s"
    },
    "outputs": {
-    "v": 0.0
+    "v": 0.65
    },
    "input_values": {
-    "v": 0.0
+    "v": 0.65
    },
    "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
    "status": "CHECKED",
@@ -3722,7 +7701,7 @@ window.PROOF_GRAPH = {
   {
    "id": "CL-A-WIND-OUTPUT",
    "type": "claim",
-   "title": "Longest time any motor is at or above 0.85 output, 4 m/s turbulence hover (SITL, 1.9788 kg)",
+   "title": "Longest time any motor is at or above 0.85 output, any flight phase, up to the wind limits of the flight card",
    "calc": "CALC-A-WIND-OUTPUT-READ",
    "output": "v",
    "unit": "s",
@@ -3740,29 +7719,34 @@ window.PROOF_GRAPH = {
     "PRP-001-LR",
     "PRP-001-LL"
    ],
-   "how": "Log motor outputs in the tethered turbulence hover at <= 4 m/s mean: no motor above 0.85 for more than 0.5 s, none at full output.",
-   "note": "Highest output in the 8 runs 0.802 (P:sim.wind_peak): reported, not a limit.",
-   "value": 0.0,
+   "how": "Log motor outputs in the tethered hover at the wind limit (2.5 m/s, read at 2 m): no motor above 0.85 for more than 0.5 s, none at full output.",
+   "note": "D-295: until then this claim read the pure hover runs only and left out the mode changes. The same 0.5 s holds after the forward hand-over, because the hover assist steers with the motors there too (review T-355 B1). Highest output in the pure hover runs: P:sim.wind_peak, reported, not a limit.",
+   "value": 0.65,
    "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
-   "status": "CHECKED",
-   "margin": 1.0,
+   "reasons": [
+    "FAILS: margin -30.0% (0.65 s vs <= 0.5 s)",
+    "uses P:sim.wind_ge85_s, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: mechanism/out/T353_table/final_FN7b.json (2026-12-24, docs/audits/2026-12-24-decision-fixes.md): 1.9810 kg and the heaviest aircraft of the card (D-297), flying CG 27.06 mm, CG 4.19 mm to the left and 7.03 mm to the back as drawn; worst of all flights and hover runs, every phase: FN7_ab2_10_calm, return (hover runs 0.00 s). Was 0 s from hover runs only)"
+   ],
+   "status": "UNVERIFIED",
+   "margin": -0.30000000000000004,
+   "fails": true,
    "importance": 1
   },
   {
    "id": "CALC-A-WIND-CAP-READ",
    "type": "calculation",
-   "title": "Stored result: Time any motor is at the spin cap, 4 m/s turbulence hover (SITL, 1.9788 kg)",
+   "title": "Stored result: Time any motor is at full output (the spin cap), any flight phase, up to the wind limits of the flight card",
    "script": "redesign/qp/A/proofs/claims_a1_flight.py",
    "function": "read_value",
-   "equation": "same 8 SITL runs; read, not re-run",
+   "equation": "final round of 2026-12-24 and 25 (docs/audits/2026-12-24-decision-fixes.md, results table; mechanism/out/T353_table/final_FN7b.json), 1.9810 kg, flying CG 27.06 mm: worst of all runs and phases, the heaviest aircraft of the card (D-297) included; read, not re-run",
    "inputs": {
     "v": "P:sim.wind_cap_s"
    },
    "outputs": {
-    "v": 0.0
+    "v": 0.2
    },
    "input_values": {
-    "v": 0.0
+    "v": 0.2
    },
    "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
    "status": "CHECKED",
@@ -3771,7 +7755,7 @@ window.PROOF_GRAPH = {
   {
    "id": "CL-A-WIND-CAP",
    "type": "claim",
-   "title": "Time any motor is at the spin cap, 4 m/s turbulence hover (SITL, 1.9788 kg)",
+   "title": "Time any motor is at full output (the spin cap), any flight phase, up to the wind limits of the flight card",
    "calc": "CALC-A-WIND-CAP-READ",
    "output": "v",
    "unit": "s",
@@ -3789,29 +7773,34 @@ window.PROOF_GRAPH = {
     "PRP-001-LR",
     "PRP-001-LL"
    ],
-   "how": "Log motor outputs in the tethered turbulence hover: no sample at the cap.",
-   "value": 0.0,
+   "how": "Log motor outputs in the tethered turbulence hover and in the first transitions: no sample at the cap.",
+   "value": 0.2,
    "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
-   "status": "CHECKED",
-   "margin": 0.0,
+   "reasons": [
+    "FAILS: margin -0.2 s abs (0.2 s vs <= 0 s)",
+    "uses P:sim.wind_cap_s, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: mechanism/out/T353_table/final_FN7b.json (2026-12-24, docs/audits/2026-12-24-decision-fixes.md): 1.9810 kg and the heaviest aircraft of the card (D-297), flying CG 27.06 mm, CG 4.19 mm to the left and 7.03 mm to the back as drawn; every phase, up to the wind limits of the flight card (belly5: 5 m/s))"
+   ],
+   "status": "UNVERIFIED",
+   "margin": -0.2,
    "margin_abs": true,
+   "fails": true,
    "importance": 1
   },
   {
    "id": "CALC-A-CNBETA-READ",
    "type": "calculation",
-   "title": "Stored result: Directional stability Cn_beta in cruise (18 m/s, CG 27.53 mm, 1.9788 kg; fins + wing + propeller estimate)",
+   "title": "Stored result: Directional stability Cn_beta in cruise (18 m/s, CG 27.06 mm, 1.9810 kg; fins + wing + propeller estimate)",
    "script": "redesign/qp/A/proofs/claims_a1_flight.py",
    "function": "read_value",
-   "equation": "python -I sitl/latdir_a.py 18 27.53 0.3 1.9788: N_v from a_aero.airframe central differences, Cn_beta = N_v V / (q S b), plus -4 kp A_disc x_p / (S b) for the propellers, x_p from the propeller plane; read, not re-run",
+   "equation": "python -I sitl/latdir_a.py 18 27.06 0.3 1.9810: N_v from a_aero.airframe central differences, Cn_beta = N_v V / (q S b), plus -4 kp A_disc x_p / (S b) for the propellers, x_p from the propeller plane; read, not re-run",
    "inputs": {
     "v": "P:sim.cn_beta"
    },
    "outputs": {
-    "v": 0.17652
+    "v": 0.17626
    },
    "input_values": {
-    "v": 0.17652
+    "v": 0.17626
    },
    "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
    "status": "CHECKED",
@@ -3820,7 +7809,7 @@ window.PROOF_GRAPH = {
   {
    "id": "CL-A-CNBETA",
    "type": "claim",
-   "title": "Directional stability Cn_beta in cruise (18 m/s, CG 27.53 mm, 1.9788 kg; fins + wing + propeller estimate)",
+   "title": "Directional stability Cn_beta in cruise (18 m/s, CG 27.06 mm, 1.9810 kg; fins + wing + propeller estimate)",
    "calc": "CALC-A-CNBETA-READ",
    "output": "v",
    "unit": "1/rad",
@@ -3838,10 +7827,13 @@ window.PROOF_GRAPH = {
     "WNG-001"
    ],
    "how": "First cruise sorties: read the yaw response to the TP-19 roll doublets (Dutch roll period about 0.76 s, damping 0.15 EST) from the IMU log.",
-   "value": 0.17652,
+   "value": 0.17626,
    "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
-   "status": "CHECKED",
-   "margin": 4.884,
+   "reasons": [
+    "uses P:sim.cn_beta, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: python -I sitl/latdir_a.py 18 27.06 0.3 1.9810, 2026-12-24: fins + wing 0.21075, propellers -0.03449; propeller slope 0 to 0.6 gives 0.211 to 0.142. Was 0.17652)"
+   ],
+   "status": "UNVERIFIED",
+   "margin": 4.875333333333334,
    "importance": 1
   },
   {
@@ -3850,15 +7842,15 @@ window.PROOF_GRAPH = {
    "title": "Stored result: Static tip-over angle on the fin tips",
    "script": "redesign/qp/A/proofs/claims_a1_flight.py",
    "function": "read_value",
-   "equation": "SIZING-A s4 geometry (feet 0.36 m apart, CG 0.275 m above); read, not recomputed",
+   "equation": "tip about the outer pad edge toward the CG, drawn pads and CG (mechanism/out/T351_trim/tip_2704.txt, 2026-12-24); read, not recomputed",
    "inputs": {
     "v": "P:sim.tipover_deg"
    },
    "outputs": {
-    "v": 30.77
+    "v": 30.74
    },
    "input_values": {
-    "v": 30.77
+    "v": 30.74
    },
    "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
    "status": "CHECKED",
@@ -3887,28 +7879,125 @@ window.PROOF_GRAPH = {
     "FIN-001-R",
     "FIN-001-L"
    ],
-   "how": "Tilt test of the built aircraft on its feet (CG 20-26 mm): tips over at >= 30 deg.",
-   "value": 30.77,
+   "how": "Tilt test of the built aircraft on its feet with the pack at the forward stop: tips over at >= 30 deg.",
+   "note": "Pack at the forward stop, the worst place for the pack; as flown 31.18 deg.",
+   "value": 30.74,
+   "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
+   "reasons": [
+    "uses P:sim.tipover_deg, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: docs/audits/2026-12-24-T352-tip-over.md, mechanism/out/T351_trim/tip_2704.txt: outer pad edge toward the CG, pack at the forward stop (21.57 mm); 30.93 at 24.0 mm, 31.18 as flown. Was 30.77)"
+   ],
+   "status": "UNVERIFIED",
+   "margin": 0.024666666666666615,
+   "importance": 1
+  },
+  {
+   "id": "CALC-A-TIP-LEAN",
+   "type": "calculation",
+   "title": "tip lean",
+   "script": "redesign/qp/A/proofs/claims_a1_flight.py",
+   "function": "tip_lean",
+   "equation": "allowed lean after contact = static tip-over angle / 1.5",
+   "inputs": {
+    "a": "P:sim.tipover_deg",
+    "k": "P:req.tip_lean_factor"
+   },
+   "outputs": {
+    "deg": 20.493333333333332
+   },
+   "input_values": {
+    "a": 30.74,
+    "k": 1.5
+   },
    "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
    "status": "CHECKED",
-   "margin": 0.025666666666666654,
+   "importance": 2
+  },
+  {
+   "id": "CL-A-TIP-LEAN-MAX",
+   "type": "claim",
+   "title": "Largest lean allowed on the ground after a landing",
+   "calc": "CALC-A-TIP-LEAN",
+   "output": "deg",
+   "unit": "deg",
+   "how": "Tilt test as CL-A-TIPOVER.",
+   "value": 20.493333333333332,
+   "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
+   "reasons": [
+    "uses P:sim.tipover_deg, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: docs/audits/2026-12-24-T352-tip-over.md, mechanism/out/T351_trim/tip_2704.txt: outer pad edge toward the CG, pack at the forward stop (21.57 mm); 30.93 at 24.0 mm, 31.18 as flown. Was 30.77)"
+   ],
+   "status": "UNVERIFIED",
+   "importance": 2
+  },
+  {
+   "id": "CALC-A-LAND-UPRIGHT-READ",
+   "type": "calculation",
+   "title": "Stored result: Automatic landing in wind up to the limit of the flight card: largest lean after the feet touch (90 = on its back)",
+   "script": "redesign/qp/A/proofs/claims_a1_flight.py",
+   "function": "read_value",
+   "equation": "final round of 2026-12-24 and 25 (docs/audits/2026-12-24-decision-fixes.md, results table; mechanism/out/T353_table/final_FN7b.json), 1.9810 kg, flying CG 27.06 mm: largest lean from contact to the end of the log over every automatic landing in up to 3 m/s of wind read at 2 m, the heaviest aircraft of the card included; read, not re-run",
+   "inputs": {
+    "v": "P:sim.land_after_deg"
+   },
+   "outputs": {
+    "v": 6.1
+   },
+   "input_values": {
+    "v": 6.1
+   },
+   "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
+   "status": "CHECKED",
+   "importance": 1
+  },
+  {
+   "id": "CL-A-LAND-UPRIGHT",
+   "type": "claim",
+   "title": "Automatic landing in wind up to the limit of the flight card: largest lean after the feet touch (90 = on its back)",
+   "calc": "CALC-A-LAND-UPRIGHT-READ",
+   "output": "v",
+   "unit": "deg",
+   "limit": {
+    "op": "<=",
+    "ref": "CL-A-TIP-LEAN-MAX",
+    "resolved": 20.493333333333332
+   },
+   "verifies": [
+    "A-P9"
+   ],
+   "parts": [
+    "GER-001-UR",
+    "GER-001-UL",
+    "GER-001-LR",
+    "GER-001-LL",
+    "FIN-001-R",
+    "FIN-001-L"
+   ],
+   "how": "TEST-PLAN-O4B.md 2.0b steps 4 to 7: tethered, then free automatic landings with landing.lua, calm first, then 2 to 3 m/s.",
+   "note": "D-294. Rests on the script sitl/lua/landing.lua (wing edge into the wind; lean cap of 3 deg when the ground carries the aircraft, so the autopilot stops pushing and switches the motors off itself). Landings are flown at 2.5 m/s read at 2 m, the limit of a hover-only flight, with the wind growing with height; landings after a transition at 2.0 m/s. Without the script 13 of 40 simulated landings in 4 m/s ended on the back (docs/audits/2026-12-24-T352-tip-over.md) and the flight card allows 2 m/s only.",
+   "value": 6.1,
+   "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
+   "reasons": [
+    "uses P:sim.land_after_deg, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: mechanism/out/T353_table/final_FN7b.json (2026-12-24, docs/audits/2026-12-24-decision-fixes.md): 1.9810 kg and the heaviest aircraft of the card (D-297), flying CG 27.06 mm, CG 4.19 mm to the left and 7.03 mm to the back as drawn; largest lean from first contact to the end of the log over 756 landings, FN7_grip_calm_s2; 0 fell)",
+    "uses CL-A-TIP-LEAN-MAX, which is UNVERIFIED"
+   ],
+   "status": "UNVERIFIED",
+   "margin": 0.7023422251138581,
    "importance": 1
   },
   {
    "id": "CALC-A-ROLL-141-READ",
    "type": "calculation",
-   "title": "Stored result: Peak roll rate in SITL at cruise speed (RLL2SRV_RMAX 45, 1.9788 kg, EST)",
+   "title": "Stored result: Lowest peak roll rate in the simulated bank reversals at cruise speed (RLL2SRV_RMAX 45, 1.9810 kg, EST)",
    "script": "redesign/qp/A/proofs/claims_a1_flight.py",
    "function": "read_value",
-   "equation": "D-286 round (mechanism/out/D286_sims/REPORT.md, 1.9788 kg, flying CG 27.53 mm): run D286_TU09_T074, peak roll rate after the gust start (roll_metric_d286.txt); read, not re-run",
+   "equation": "final round of 2026-12-24 and 25 (docs/audits/2026-12-24-decision-fixes.md, results table; mechanism/out/T353_table/final_FN7b.json), 1.9810 kg, flying CG 27.06 mm: runs FN7_roll100, FN7_roll125, FN7_roll100_high; read, not re-run",
    "inputs": {
     "v": "P:sim.roll_a1_peak_degs"
    },
    "outputs": {
-    "v": 61.8
+    "v": 87.6
    },
    "input_values": {
-    "v": 61.8
+    "v": 87.6
    },
    "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
    "status": "CHECKED",
@@ -3917,7 +8006,7 @@ window.PROOF_GRAPH = {
   {
    "id": "CL-A-ROLL-141",
    "type": "claim",
-   "title": "Peak roll rate in SITL at cruise speed (RLL2SRV_RMAX 45, 1.9788 kg, EST)",
+   "title": "Lowest peak roll rate in the simulated bank reversals at cruise speed (RLL2SRV_RMAX 45, 1.9810 kg, EST)",
    "calc": "CALC-A-ROLL-141-READ",
    "output": "v",
    "unit": "deg/s",
@@ -3934,27 +8023,30 @@ window.PROOF_GRAPH = {
     "WNG-006-L"
    ],
    "how": "Measure the roll rate on the first cruise (T-A-FIRST-CRUISE).",
-   "value": 61.8,
+   "value": 87.6,
    "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
-   "status": "CHECKED",
-   "margin": 0.37946428571428575,
+   "reasons": [
+    "uses P:sim.roll_a1_peak_degs, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: mechanism/out/T353_table/final_FN7b.json (2026-12-24, docs/audits/2026-12-24-decision-fixes.md): 1.9810 kg and the heaviest aircraft of the card (D-297), flying CG 27.06 mm, CG 4.19 mm to the left and 7.03 mm to the back as drawn; lowest peak roll rate of roll100, roll125 (elevons 25 % stronger) and roll100_high (high drag). Was 61.8)"
+   ],
+   "status": "UNVERIFIED",
+   "margin": 0.9553571428571429,
    "importance": 1
   },
   {
    "id": "CALC-A-ROLL-GATE-READ",
    "type": "calculation",
-   "title": "Stored result: Category B: time for a 60 deg bank change in SITL at cruise speed (D-255 definition, 1.9788 kg, EST)",
+   "title": "Stored result: Category B: time for a 60 deg bank change in the simulation at cruise speed (D-255 definition, 1.9810 kg, EST)",
    "script": "redesign/qp/A/proofs/claims_a1_flight.py",
    "function": "read_value",
-   "equation": "D-286 round (mechanism/out/D286_sims/REPORT.md, 1.9788 kg, flying CG 27.53 mm): run D286_TU09_T074, time for the bank to fall 60 deg from its value at the commanded reversal; read, not re-run",
+   "equation": "final round of 2026-12-24 and 25 (docs/audits/2026-12-24-decision-fixes.md, results table; mechanism/out/T353_table/final_FN7b.json), 1.9810 kg, flying CG 27.06 mm: runs FN7_roll100, FN7_roll125, FN7_roll100_high, time for the bank to change 60 deg from its value at the commanded reversal; read, not re-run",
    "inputs": {
     "v": "P:sim.roll_a1_bank_change_s"
    },
    "outputs": {
-    "v": 1.47
+    "v": 1.05
    },
    "input_values": {
-    "v": 1.47
+    "v": 1.05
    },
    "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
    "status": "CHECKED",
@@ -3963,7 +8055,7 @@ window.PROOF_GRAPH = {
   {
    "id": "CL-A-ROLL-GATE",
    "type": "claim",
-   "title": "Category B: time for a 60 deg bank change in SITL at cruise speed (D-255 definition, 1.9788 kg, EST)",
+   "title": "Category B: time for a 60 deg bank change in the simulation at cruise speed (D-255 definition, 1.9810 kg, EST)",
    "calc": "CALC-A-ROLL-GATE-READ",
    "output": "v",
    "unit": "s",
@@ -3979,28 +8071,31 @@ window.PROOF_GRAPH = {
     "WNG-006-R",
     "WNG-006-L"
    ],
-   "how": "The pass rests on the D-255 definition (bank at the commanded reversal). Command to command the D-255 run gave 1.81 s, above 1.7 s (docs/audits/2026-11-24-review-D255.md). One sample. Measure on the first cruise (T-A-FIRST-CRUISE).",
-   "value": 1.47,
+   "how": "The pass rests on the D-255 definition (bank at the commanded reversal). Command to command the D-255 run gave 1.81 s, above 1.7 s (docs/audits/2026-11-24-review-D255.md). Worst of three runs. Measure on the first cruise (T-A-FIRST-CRUISE).",
+   "value": 1.05,
    "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
-   "status": "CHECKED",
-   "margin": 0.13529411764705881,
+   "reasons": [
+    "uses P:sim.roll_a1_bank_change_s, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: mechanism/out/T353_table/final_FN7b.json (2026-12-24, docs/audits/2026-12-24-decision-fixes.md): 1.9810 kg and the heaviest aircraft of the card (D-297), flying CG 27.06 mm, CG 4.19 mm to the left and 7.03 mm to the back as drawn; longest of the three roll runs, 60 deg from the bank at the commanded reversal (D-255 definition). Was 1.47)"
+   ],
+   "status": "UNVERIFIED",
+   "margin": 0.38235294117647056,
    "importance": 1
   },
   {
    "id": "CALC-A-PITCH-USE-READ",
    "type": "calculation",
-   "title": "Stored result: Elevon pitch use in transition (share of the 15 deg basis; the 0.60 line is 9 deg)",
+   "title": "Stored result: Elevon pitch use, worst of all flight phases (mean of the two elevons, share of the 15 deg basis; the 0.60 line is 9 deg)",
    "script": "redesign/qp/A/proofs/claims_a1_flight.py",
    "function": "read_value",
-   "equation": "D-286 round (mechanism/out/D286_sims/REPORT.md, 1.9788 kg, flying CG 27.53 mm): transition runs Z5, Z5b, T074 / b / c, largest mean elevon / 15 deg (fwd_sum.py pitch_use_15); read, not re-run",
+   "equation": "final round of 2026-12-24 and 25 (docs/audits/2026-12-24-decision-fixes.md, results table; mechanism/out/T353_table/final_FN7b.json), 1.9810 kg, flying CG 27.06 mm, 24.0 to 30.75 mm, the heaviest aircraft of the card included; read, not re-run",
    "inputs": {
     "v": "P:sim.pitch_use_15_worst"
    },
    "outputs": {
-    "v": 0.5
+    "v": 0.573
    },
    "input_values": {
-    "v": 0.5
+    "v": 0.573
    },
    "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
    "status": "CHECKED",
@@ -4009,7 +8104,7 @@ window.PROOF_GRAPH = {
   {
    "id": "CL-A-PITCH-USE",
    "type": "claim",
-   "title": "Elevon pitch use in transition (share of the 15 deg basis; the 0.60 line is 9 deg)",
+   "title": "Elevon pitch use, worst of all flight phases (mean of the two elevons, share of the 15 deg basis; the 0.60 line is 9 deg)",
    "calc": "CALC-A-PITCH-USE-READ",
    "output": "v",
    "unit": "-",
@@ -4025,11 +8120,15 @@ window.PROOF_GRAPH = {
     "WNG-006-R",
     "WNG-006-L"
    ],
-   "how": "First transition flight logs the elevon commands (TP-19: peak mean elevon <= 9 deg). The runs scatter by about 0.03 and the neutral point is an estimate; TP-11 measures the trim gradient. With the pack at the forward stop (not a flight position) RQ4 reaches 0.82.",
-   "value": 0.5,
+   "how": "First transition flight logs the elevon commands (TP-19: peak mean elevon <= 9 deg). Repeats scatter by about 0.03 and the neutral point is an estimate, so a repeat can fail when the value is within 0.03 of the line; TP-11 measures the trim gradient.",
+   "note": "D-295: the older value 0.50 came from five runs of the forward transition and left out the same round's 0.72 and the return, up to 0.87. This value is the worst of every run, phase and flying CG from 24.0 to 30.75 mm.",
+   "value": 0.573,
    "defined_in": "redesign/qp/A/proofs/claims.a1_flight.json",
-   "status": "CHECKED",
-   "margin": 0.16666666666666663,
+   "reasons": [
+    "uses P:sim.pitch_use_15_worst, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: mechanism/out/T353_table/final_FN7b.json (2026-12-24, docs/audits/2026-12-24-decision-fixes.md): 1.9810 kg and the heaviest aircraft of the card (D-297), flying CG 27.06 mm, CG 4.19 mm to the left and 7.03 mm to the back as drawn; worst of every flight, phase and CG from 24.0 to 30.75 mm: T430h_b0_cg24.0_high_a350_s2, return. Largest mean of the two elevons over 15 deg. The older 0.50 left out the return and the 0.72 of its own round)"
+   ],
+   "status": "UNVERIFIED",
+   "margin": 0.04500000000000004,
    "importance": 1
   },
   {
@@ -4087,13 +8186,13 @@ window.PROOF_GRAPH = {
     "ASM-A-RELIABLE"
    ],
    "outputs": {
-    "v_ms": 39.5
+    "v_ms": 38.5
    },
    "input_values": {
     "x": [
-     39.5,
-     42.5,
-     47.5
+     38.5,
+     41.5,
+     46.5
     ]
    },
    "defined_in": "redesign/qp/A/proofs/claims.a2_struct.json",
@@ -4125,19 +8224,19 @@ window.PROOF_GRAPH = {
     "WNG-010-R",
     "WNG-010-L"
    ],
-   "how": "TP-22 (TEST-PLAN-O4B.md): damping c 2.0e-3 to 3.6e-3 N m s/rad at 25 C and at least 1.2e-3 at about 50 C, each elevon; below 8.9e-4 the model flutters under 28.8 m/s (audit E2-3). O-rings BOM R13, fill checked every preflight.",
+   "how": "TP-22 (TEST-PLAN-O4B.md): damping c 2.0e-3 to 3.6e-3 N m s/rad at 25 C and at least 1.2e-3 at about 50 C, each elevon; below 8.9e-4 the model flutters under 28.8 m/s (audit E2-3). seal strips from the BOM S1 silicone sheet, fill checked every preflight.",
    "assumes": [
     "ASM-A-RELIABLE"
    ],
-   "value": 39.5,
+   "value": 38.5,
    "defined_in": "redesign/qp/A/proofs/claims.a2_struct.json",
    "reasons": [
     "uses ASM-A-RELIABLE, which is UNVERIFIED (assumption marked UNVERIFIED by its author)",
-    "uses P:sim.flutter_nom_ms, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: mechanism/out/T293_sims/flutter_elevon_t293.md, 2026-12-22 (40,000 cSt fluid, CAD wing mass 263.4 g, spar and tape stiffness only, so a lower bound): 25 C, kd / nom / hi)",
+    "uses P:sim.flutter_nom_ms, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: mechanism/out/T346_sims/flutter_t346b.log, docs/audits/2026-12-24-T346-structure-reruns.md s8 (T-346b, 2026-12-24: 40,000 cSt fluid, wing parts 241.9 g, 9.90 g balance strip, elevon CG and inertia from the drawn section; spar and tape stiffness only, so a lower bound; with the calculated glass-skin stiffness 56.5 or more): 25 C, kd / nom / hi. Was 39.5 / 42.5 / 47.5)",
     "uses ASM-A-RELIABLE, which is UNVERIFIED (assumption marked UNVERIFIED by its author)"
    ],
    "status": "UNVERIFIED",
-   "margin": 0.3715277777777779,
+   "margin": 0.3368055555555557,
    "importance": 1
   },
   {
@@ -4155,13 +8254,13 @@ window.PROOF_GRAPH = {
     "ASM-A-RELIABLE"
    ],
    "outputs": {
-    "v_ms": 36.5
+    "v_ms": 34.5
    },
    "input_values": {
     "x": [
-     36.5,
-     39.0,
-     43.0
+     34.5,
+     37.0,
+     40.0
     ]
    },
    "defined_in": "redesign/qp/A/proofs/claims.a2_struct.json",
@@ -4193,22 +8292,22 @@ window.PROOF_GRAPH = {
     "WNG-010-R",
     "WNG-010-L"
    ],
-   "how": "TP-22 (TEST-PLAN-O4B.md): damping c 2.0e-3 to 3.6e-3 N m s/rad at 25 C and at least 1.2e-3 at about 50 C, each elevon; below 8.9e-4 the model flutters under 28.8 m/s (audit E2-3). O-rings BOM R13, fill checked every preflight.",
+   "how": "TP-22 (TEST-PLAN-O4B.md): damping c 2.0e-3 to 3.6e-3 N m s/rad at 25 C and at least 1.2e-3 at about 50 C, each elevon; below 8.9e-4 the model flutters under 28.8 m/s (audit E2-3). seal strips from the BOM S1 silicone sheet, fill checked every preflight.",
    "assumes": [
     "ASM-A-DAMPER-T",
     "ASM-A-RELIABLE"
    ],
-   "value": 36.5,
+   "value": 34.5,
    "defined_in": "redesign/qp/A/proofs/claims.a2_struct.json",
    "reasons": [
     "uses ASM-A-DAMPER-T, which is UNVERIFIED (assumption marked UNVERIFIED by its author)",
     "uses ASM-A-RELIABLE, which is UNVERIFIED (assumption marked UNVERIFIED by its author)",
-    "uses P:sim.flutter_hot_ms, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: mechanism/out/T293_sims/flutter_elevon_t293.md, 2026-12-22 (40,000 cSt fluid, CAD wing mass 263.4 g, spar and tape stiffness only, so a lower bound): hot 50 C, lowest of cf 0.25 / 0.35, wing corners kd / nom / hi)",
+    "uses P:sim.flutter_hot_ms, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: mechanism/out/T346_sims/flutter_t346b.log, docs/audits/2026-12-24-T346-structure-reruns.md s8 (T-346b, 2026-12-24: 40,000 cSt fluid, wing parts 241.9 g, 9.90 g balance strip, elevon CG and inertia from the drawn section; spar and tape stiffness only, so a lower bound; with the calculated glass-skin stiffness 47.5 or more): hot 50 C, lowest of cf 0.25 / 0.35, kd / nom / hi. Was 36.5 / 39.0 / 43.0)",
     "uses ASM-A-DAMPER-T, which is UNVERIFIED (assumption marked UNVERIFIED by its author)",
     "uses ASM-A-RELIABLE, which is UNVERIFIED (assumption marked UNVERIFIED by its author)"
    ],
    "status": "UNVERIFIED",
-   "margin": 0.2673611111111112,
+   "margin": 0.1979166666666668,
    "importance": 1
   },
   {
@@ -4226,11 +8325,11 @@ window.PROOF_GRAPH = {
     "ASM-A-RELIABLE"
    ],
    "outputs": {
-    "v_ms": 41.0
+    "v_ms": 41.5
    },
    "input_values": {
     "x": [
-     41.0,
+     41.5,
      44.5,
      50.5
     ]
@@ -4264,22 +8363,22 @@ window.PROOF_GRAPH = {
     "WNG-010-R",
     "WNG-010-L"
    ],
-   "how": "TP-22 (TEST-PLAN-O4B.md): damping c 2.0e-3 to 3.6e-3 N m s/rad at 25 C and at least 1.2e-3 at about 50 C, each elevon; below 8.9e-4 the model flutters under 28.8 m/s (audit E2-3). O-rings BOM R13, fill checked every preflight.",
+   "how": "TP-22 (TEST-PLAN-O4B.md): damping c 2.0e-3 to 3.6e-3 N m s/rad at 25 C and at least 1.2e-3 at about 50 C, each elevon; below 8.9e-4 the model flutters under 28.8 m/s (audit E2-3). seal strips from the BOM S1 silicone sheet, fill checked every preflight.",
    "assumes": [
     "ASM-A-DAMPER-T",
     "ASM-A-RELIABLE"
    ],
-   "value": 41.0,
+   "value": 41.5,
    "defined_in": "redesign/qp/A/proofs/claims.a2_struct.json",
    "reasons": [
     "uses ASM-A-DAMPER-T, which is UNVERIFIED (assumption marked UNVERIFIED by its author)",
     "uses ASM-A-RELIABLE, which is UNVERIFIED (assumption marked UNVERIFIED by its author)",
-    "uses P:sim.flutter_cold_ms, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: mechanism/out/T293_sims/flutter_elevon_t293.md, 2026-12-22 (40,000 cSt fluid, CAD wing mass 263.4 g, spar and tape stiffness only, so a lower bound): 0 C, kd / nom / hi)",
+    "uses P:sim.flutter_cold_ms, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: mechanism/out/T346_sims/flutter_t346b.log, docs/audits/2026-12-24-T346-structure-reruns.md s8 (T-346b, 2026-12-24: 40,000 cSt fluid, wing parts 241.9 g, 9.90 g balance strip, elevon CG and inertia from the drawn section; spar and tape stiffness only, so a lower bound; with the calculated glass-skin stiffness no onset up to 99): 0 C, kd / nom / hi. Was 41.0 / 44.5 / 50.5)",
     "uses ASM-A-DAMPER-T, which is UNVERIFIED (assumption marked UNVERIFIED by its author)",
     "uses ASM-A-RELIABLE, which is UNVERIFIED (assumption marked UNVERIFIED by its author)"
    ],
    "status": "UNVERIFIED",
-   "margin": 0.42361111111111127,
+   "margin": 0.4409722222222224,
    "importance": 1
   },
   {
@@ -4288,7 +8387,7 @@ window.PROOF_GRAPH = {
    "title": "Stored result: Elevon flutter onset with a half-filled (leaking) damper, kd corner",
    "script": "redesign/qp/A/proofs/claims_a2_struct.py",
    "function": "read_value",
-   "equation": "lowest onset with the damper half filled, kd corner; read from docs/audits/2026-12-22-audit-verification-V4.md S1-3, not re-run",
+   "equation": "lowest onset with the damper half filled, kd corner; read from docs/audits/2026-12-24-T346-structure-reruns.md s8",
    "inputs": {
     "v": "P:sim.flutter_half_kd_ms"
    },
@@ -4296,10 +8395,10 @@ window.PROOF_GRAPH = {
     "ASM-A-RELIABLE"
    ],
    "outputs": {
-    "v": 29.0
+    "v": 27.0
    },
    "input_values": {
-    "v": 29.0
+    "v": 27.0
    },
    "defined_in": "redesign/qp/A/proofs/claims.a2_struct.json",
    "status": "CHECKED",
@@ -4322,16 +8421,16 @@ window.PROOF_GRAPH = {
     "WNG-010-R",
     "WNG-010-L"
    ],
-   "how": "Onset is between 28.5 and 29.0 m/s (0.5 m/s grid) on spar and tape stiffness only, so it is not shown to clear the 28.8 line. With the calculated skin stiffness it is 46.5. The wing twist test decides. Seal with the two O-rings (BOM R13) and check the fill at every preflight.",
+   "how": "Onset is 27.0 m/s (0.5 m/s grid) on spar and tape stiffness only, which is under the 28.8 line. With the calculated skin stiffness it is 37.0. The wing twist test decides. Seal with two strips cut from the silicone sheet (BOM S1) and check the fill at every preflight.",
    "assumes": [
     "ASM-A-RELIABLE"
    ],
    "note": "Fault case, no limit: a limit waits for a run on a finer speed grid (E2-17). The skin stiffness is calculated, not measured.",
-   "value": 29.0,
+   "value": 27.0,
    "defined_in": "redesign/qp/A/proofs/claims.a2_struct.json",
    "reasons": [
     "uses ASM-A-RELIABLE, which is UNVERIFIED (assumption marked UNVERIFIED by its author)",
-    "uses P:sim.flutter_half_kd_ms, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: docs/audits/2026-12-22-audit-verification-V4.md S1-3: damper half filled, kd corner, spar and tape stiffness only: first unstable step of a 0.5 m/s grid, so the onset is between 28.5 and 29.0. With the calculated skin stiffness per span zone 46.5. The skin stiffness is calculated, not measured)",
+    "uses P:sim.flutter_half_kd_ms, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: mechanism/out/T346_sims/flutter_t346b.log, docs/audits/2026-12-24-T346-structure-reruns.md s8 (T-346b, 2026-12-24: 40,000 cSt fluid, wing parts 241.9 g, 9.90 g balance strip, elevon CG and inertia from the drawn section; spar and tape stiffness only, so a lower bound; with the calculated glass-skin stiffness 37.0): damper half filled, kd corner: first unstable step of a 0.5 m/s grid. Was 29.0)",
     "uses ASM-A-RELIABLE, which is UNVERIFIED (assumption marked UNVERIFIED by its author)"
    ],
    "status": "UNVERIFIED",
@@ -5056,10 +9155,10 @@ window.PROOF_GRAPH = {
     "v": "P:struct.ms_rib_torsion"
    },
    "outputs": {
-    "v": 0.028
+    "v": 0.01
    },
    "input_values": {
-    "v": 0.028
+    "v": 0.01
    },
    "defined_in": "redesign/qp/A/proofs/claims.a2_struct.json",
    "status": "CHECKED",
@@ -5085,13 +9184,13 @@ window.PROOF_GRAPH = {
     "FIN-002-L"
    ],
    "how": "Coupon tests TP-4, TP-5 and TP-7 (TEST-PLAN-O4B.md) before the parts are bonded or printed; re-run the script of the source file after a geometry change.",
-   "value": 0.028,
+   "value": 0.01,
    "defined_in": "redesign/qp/A/proofs/claims.a2_struct.json",
    "reasons": [
-    "uses P:struct.ms_rib_torsion, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: D-286 round (mechanism/out/D286_sims/REPORT.md, 2026-12-09, 1.9788 kg, flying CG 27.53 mm, D-282 roll gains): fin-rib rows R1 / R2 x 2.23, lowest RF over zeta 0.02 / 0.05 / 0.10 = 1.028; thin)"
+    "uses P:struct.ms_rib_torsion, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: docs/audits/2026-12-24-T337-landing.md (mechanism/out/T337_land/strength_d286_fly_z002005010.json): 1.9810 kg, flying CG 27.04 mm; fin-rib rows R1 / R2 x 2.23, lowest RF over zeta 0.02 / 0.05 / 0.10 = 1.010; thin. At zeta 0.05 or less 1.13. Was 1.028)"
    ],
    "status": "UNVERIFIED",
-   "margin": 0.028,
+   "margin": 0.01,
    "margin_abs": true,
    "importance": 1
   },
@@ -5213,12 +9312,12 @@ window.PROOF_GRAPH = {
     "m": "N m"
    },
    "outputs": {
-    "tau_mpa": 26.74479100339277
+    "tau_mpa": 15.238311153095877
    },
    "input_values": {
     "od": 16.0,
     "idd": 14.0,
-    "m": 5.16,
+    "m": 2.94,
     "k": 1.725
    },
    "defined_in": "redesign/qp/A/proofs/claims.a2_struct.json",
@@ -5276,15 +9375,15 @@ window.PROOF_GRAPH = {
     "CGE-001",
     "CGE-006"
    ],
-   "how": "Roll moment 5.16 N m from the X2216 load set (T293_report.md S1-7). A torsion coupon on the 16x14 offcut would replace the 30 MPa EST.",
-   "value": 26.74479100339277,
+   "how": "Roll moment 2.94 N m from the X2216 load set with the corrected motor cant (T-346 s3). A torsion coupon on the 16x14 offcut would replace the 30 MPa EST.",
+   "value": 15.238311153095877,
    "defined_in": "redesign/qp/A/proofs/claims.a2_struct.json",
    "reasons": [
-    "uses P:struct.bridge_roll_f2_nm, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: mechanism/out/T293_report.md S1-7 (T293_sims/bridge_torsion_t293.md), confirmed in V4: worst uncapped motor fault, X2216 load set, bridge alone (no struts, tray pad or inertia relief))",
+    "uses P:struct.bridge_roll_f2_nm, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: docs/audits/2026-12-24-T346-structure-reruns.md s3 (mechanism/out/T346_sims/bridge_t346.txt): worst uncapped motor fault with the corrected motor cant of D-289, X2216 load set, bridge alone (no struts, tray pad or inertia relief). Was 5.16 with the old cant)",
     "uses P:struct.cf_shear_mpa, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: fea_arm.py ALLOW cf_shear (EST, no coupon))"
    ],
    "status": "UNVERIFIED",
-   "margin": 0.10850696655357434,
+   "margin": 0.4920562948968041,
    "importance": 1
   },
   {
@@ -5320,18 +9419,18 @@ window.PROOF_GRAPH = {
   {
    "id": "CALC-A-LANDING-STROKE-READ",
    "type": "calculation",
-   "title": "Stored result: Landing crush stroke at 1.2 m/s on the fin-tip feet",
+   "title": "Stored result: Landing crush stroke at 1.2 m/s sink and 0.70 m/s of side drift on the fin-tip feet, forward flying CG limit",
    "script": "redesign/qp/A/proofs/claims_a2_struct.py",
    "function": "read_value",
-   "equation": "land_d286.py (80 landing runs, 1.9788 kg, flying CG 27.53 mm, 33 mm pad), mechanism/out/D286_sims/land_d286.txt; read, not re-run",
+   "equation": "landing runs at 1.9810 kg, CG 24.0 mm, 33 mm pad (mechanism/out/T351_trim/land_cg240_v0.65.txt, docs/audits/2026-12-24-T337-landing.md); read, not re-run",
    "inputs": {
     "v": "P:struct.landing_stroke_mm"
    },
    "outputs": {
-    "v": 20.52
+    "v": 21.45
    },
    "input_values": {
-    "v": 20.52
+    "v": 21.45
    },
    "defined_in": "redesign/qp/A/proofs/claims.a2_struct.json",
    "status": "CHECKED",
@@ -5340,7 +9439,7 @@ window.PROOF_GRAPH = {
   {
    "id": "CL-A-LANDING-STROKE",
    "type": "claim",
-   "title": "Landing crush stroke at 1.2 m/s on the fin-tip feet",
+   "title": "Landing crush stroke at 1.2 m/s sink and 0.70 m/s of side drift on the fin-tip feet, forward flying CG limit",
    "calc": "CALC-A-LANDING-STROKE-READ",
    "output": "v",
    "unit": "mm",
@@ -5362,14 +9461,15 @@ window.PROOF_GRAPH = {
     "GER-002-LR",
     "GER-002-LL"
    ],
-   "how": "TP-3: foam force-stroke curve and drop test at 1.2 m/s. 22 mm usable of the 33 mm pad is a 2/3 convention, not measured. Foam plateau and damping are EST (accepted region Fp 37.5-39.0 N, zeta 0.02-0.05). With the pack at the forward stop (not a flight position) 20.96 mm.",
-   "value": 20.52,
+   "how": "TP-3: foam force-stroke curve and drop test at 1.2 m/s. 22 mm usable of the 33 mm pad is a 2/3 convention, not measured. Foam plateau and damping are EST (accepted region Fp 37.5-39.0 N, zeta 0.02-0.05). At 0.65 m/s: 21.22 mm, 21.08 mm at the flying CG 27.06 mm, 21.38 mm with the pack at the forward stop (21.57 mm, not a flight position). Peak foot force 59.1 N: over the 56 N line of TP-3, so the load-path rows were run again at this mass (T-337); a measured pad curve decides. At 0.91 m/s of side drift, the largest without the landing script, 21.87 mm.",
+   "note": "The flight card asks for 0.5 m/s of drift or less; 0.70 covers the largest simulated drift with the landing script (D-293, D-294).",
+   "value": 21.45,
    "defined_in": "redesign/qp/A/proofs/claims.a2_struct.json",
    "reasons": [
-    "uses P:struct.landing_stroke_mm, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: D-286 round (mechanism/out/D286_sims/REPORT.md, 2026-12-09, 1.9788 kg, flying CG 27.53 mm, D-282 roll gains): land_d286.txt, worst corner of the accepted foam region at the flying CG (Fp 37.5 N, zeta 0.02); forward pack stop 20.96. Foam plateau and damping unmeasured (TP-3): EST)"
+    "uses P:struct.landing_stroke_mm, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: docs/audits/2026-12-24-T337-landing.md, mechanism/out/T351_trim: 1.9810 kg, CG 24.0 mm (forward flying limit), 1.2 m/s sink, 0.70 m/s side drift, worst corner of the accepted foam region. 21.22 at 0.65 m/s, 21.38 at the forward stop. Foam plateau and damping unmeasured (TP-3): EST. Was 20.62 without side drift)"
    ],
    "status": "UNVERIFIED",
-   "margin": 0.06727272727272729,
+   "margin": 0.025000000000000033,
    "importance": 1
   },
   {
@@ -5412,7 +9512,7 @@ window.PROOF_GRAPH = {
     "FIN-003-R",
     "FIN-003-L"
    ],
-   "how": "Weigh and test a FOAMULAR 150 block (M11); pull coupon for the cap bond (E1 step 5): tape-skin peel has no allowable.",
+   "how": "Weigh and test a FOAMULAR 150 block (M11); pull coupon for the cap bond (TEST-PLAN-O4B.md TP-18b): with no spreading, one wedge alone would see 0.78 MPa against 0.129.",
    "value": 0.81,
    "defined_in": "redesign/qp/A/proofs/claims.a2_struct.json",
    "status": "CHECKED",
@@ -5460,7 +9560,7 @@ window.PROOF_GRAPH = {
     "CGE-008",
     "PWR-001"
    ],
-   "how": "Weigh and test a FOAMULAR 150 block (M11); pull coupon for the cap bond (E1 step 5): tape-skin peel has no allowable.",
+   "how": "Weigh and test a FOAMULAR 150 block (M11); pull coupon for the cap bond (TEST-PLAN-O4B.md TP-18b): with no spreading, one wedge alone would see 0.78 MPa against 0.129.",
    "value": 0.36,
    "defined_in": "redesign/qp/A/proofs/claims.a2_struct.json",
    "status": "CHECKED",
@@ -5511,7 +9611,7 @@ window.PROOF_GRAPH = {
     "MEC-001-R",
     "MEC-001-L"
    ],
-   "how": "Weigh and test a FOAMULAR 150 block (M11); pull coupon for the cap bond (E1 step 5): tape-skin peel has no allowable.",
+   "how": "Weigh and test a FOAMULAR 150 block (M11); pull coupon for the cap bond (TEST-PLAN-O4B.md TP-18b): with no spreading, one wedge alone would see 0.78 MPa against 0.129.",
    "assumes": [
     "ASM-A-FOAM-ALLOW"
    ],
@@ -5530,7 +9630,7 @@ window.PROOF_GRAPH = {
   {
    "id": "CALC-A-FOAM-CAP-PEEL-READ",
    "type": "calculation",
-   "title": "Stored result: Stop reaction peeling a lens cap off the tape skin, MS on the foam (tension)",
+   "title": "Stored result: Stop reaction pulling a lens cap off the skinned foam, load spread over the bond, MS on the foam (tension)",
    "script": "redesign/qp/A/proofs/claims_a2_struct.py",
    "function": "read_value",
    "equation": "MS from structures/foam_103.py (compressive 103 kPa data sheet; tension 129 / shear 86 EST), output file named by the parameter; read, not re-run",
@@ -5541,10 +9641,10 @@ window.PROOF_GRAPH = {
     "ASM-A-FOAM-ALLOW"
    ],
    "outputs": {
-    "v": 0.19
+    "v": 0.38
    },
    "input_values": {
-    "v": 0.19
+    "v": 0.38
    },
    "defined_in": "redesign/qp/A/proofs/claims.a2_struct.json",
    "status": "CHECKED",
@@ -5553,7 +9653,7 @@ window.PROOF_GRAPH = {
   {
    "id": "CL-A-FOAM-CAP-PEEL",
    "type": "claim",
-   "title": "Stop reaction peeling a lens cap off the tape skin, MS on the foam (tension)",
+   "title": "Stop reaction pulling a lens cap off the skinned foam, load spread over the bond, MS on the foam (tension)",
    "calc": "CALC-A-FOAM-CAP-PEEL-READ",
    "output": "v",
    "unit": "-",
@@ -5571,19 +9671,19 @@ window.PROOF_GRAPH = {
     "WNG-008-LU",
     "WNG-008-LL"
    ],
-   "how": "Weigh and test a FOAMULAR 150 block (M11); pull coupon for the cap bond (E1 step 5): tape-skin peel has no allowable. The foam-to-spar bond claim was retired: slip fit, not a load path since D-226.",
+   "how": "Weigh and test a FOAMULAR 150 block (M11); pull coupon for the cap bond (TEST-PLAN-O4B.md TP-18b): with no spreading, one wedge alone would see 0.78 MPa against 0.129. The foam-to-spar bond claim was retired: slip fit, not a load path since D-226.",
    "assumes": [
     "ASM-A-FOAM-ALLOW"
    ],
-   "value": 0.19,
+   "value": 0.38,
    "defined_in": "redesign/qp/A/proofs/claims.a2_struct.json",
    "reasons": [
     "uses ASM-A-FOAM-ALLOW, which is UNVERIFIED (assumption marked UNVERIFIED by its author)",
-    "uses P:struct.foam_ms_cap_peel, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: T293_sims/foam_t293.md, confirmed in V4 S1-2: stop reaction peeling a lens cap, 108 against 129 kPa (tension EST; tape-skin peel has no allowable))",
+    "uses P:struct.foam_ms_cap_peel, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: structures/stop_tab_a.py (T-335, 2026-12-24): 2 x 22.7 N stop force x 1.4375 on 698 mm2 = 93.5 against 129 kPa (tension EST), load spread evenly; one wedge alone without spreading 0.78 MPa, a fail: coupon TP-18b decides. Was 0.19 with the old stop)",
     "uses ASM-A-FOAM-ALLOW, which is UNVERIFIED (assumption marked UNVERIFIED by its author)"
    ],
    "status": "UNVERIFIED",
-   "margin": 0.19,
+   "margin": 0.38,
    "margin_abs": true,
    "importance": 1
   },
@@ -5816,21 +9916,21 @@ window.PROOF_GRAPH = {
    "title": "highest",
    "script": "redesign/qp/A/proofs/claims_a2_struct.py",
    "function": "highest",
-   "equation": "worst FC acceleration (sum of axes) over 6,000-11,415 rpm, U 1.0 g mm per rotor, zeta 1 % and 0.5 %, kd / nom / hi; T-089: T-085 upgraded model (wing cell, tray, hub joint, 24 bound groups), mechanism/out/T089_data/t089_fvib.py; the spar-only values of structures_run.md s4 were 22.7-26.6",
+   "equation": "worst FC acceleration (sum of axes) over 6,000-11,415 rpm, U 1.0 g mm per rotor, zeta 1 % and 0.5 %, kd / nom / hi; T-347: 432 cases on the settled CAD at 1.9810 kg, mechanism/out/T347_sims; model T-085 (wing cell, tray, hub joint); the spar-only values of structures_run.md s4 were 22.7-26.6",
    "inputs": {
     "x": "P:sim.vib_fc_ms2"
    },
    "outputs": {
-    "a_ms2": 25.11
+    "a_ms2": 25.36
    },
    "input_values": {
     "x": [
-     9.48,
-     15.72,
-     8.61,
-     13.84,
-     13.12,
-     25.11
+     9.83,
+     16.72,
+     10.04,
+     17.15,
+     13.28,
+     25.36
     ]
    },
    "defined_in": "redesign/qp/A/proofs/claims.a2_struct.json",
@@ -5857,14 +9957,14 @@ window.PROOF_GRAPH = {
     "AVN-010",
     "AVN-007"
    ],
-   "how": "D-274 (T-133 phase 2): FC on the drawn T-arm carrier with four inclined silicone Shore 30A pads 2.865 x 2.865 x 6.35 mm (32.5 Hz EST), INS_HNTC2 fixed notch 120 Hz / BW 40 / 30 dB and Q_A_RAT_RLL_FLTD 20 (A.param); 72 FE bound cases x nine bench-band rows (mount zeta 0.035-0.14, frequency x0.9-x1.1) x both pack stops (T133_screen.md Phase 2, T133_data/p3.json). T-135 (audit N-M6): judged over the TP-10b 7b BENCH BAND only (translations 29.3-32.5 Hz at zeta 0.035-0.14; 32.5-35.8 Hz only at zeta <= 0.07): 32 rows (p3 + T133_data/t135_d30b.json), both variants, both stops: worst 25.26 m/s2 (D30 zeta 0.07 x1.1, flying stop, 6,025 rpm; D30b worst 25.01). The p3 value 29.79 (zeta 0.14 x1.1) lies outside the bench band and is not accepted on the built mount. Was (run p3, all rows): worst 29.79, nominal row 20.66, forward stop worst 12.31. Residual risk: the governing case is family B (hub-pitch / wing-bending mode about 100 Hz) hit by 1P at the sweep start 6,025 rpm (below the lowest hover 1P 6,789 rpm; lower rpm in descent / landing not analysed); T-135 (N-M5): the T-133 spin-up figure (88.9-208 m/s2 at 1,025 rpm) was a 2P artefact (prop_a.prop clamps rpm at the 5,000 rpm row) and is withdrawn; with the corrected thrust law the 1P unbalance on the mount and a 36 Hz structural mode gives up to 231 m/s2 steady state at 1,725-2,600 rpm, so Q_M_SPIN_MIN 0.15 -> 0.23 (A.param) keeps the minimum-flight rpm at 2,842-3,217 (at most 6.6 m/s2) and armed idle at 1,236-1,406 (at most 8.0 m/s2); the band is crossed in spin-up only (information, T133_data/t135_env2.txt, T135_report.md s4). Pad modulus and damping are EST: TP-10b step 7b (mount modes 29.3-35.8 Hz, zeta <= 0.14) on the built airframe is the gate, then IMU VIBE < 30 m/s2 in the first tethered hover (T-A-TETHER-VIBE). Was T-123a: 66.34 FAIL (Sorbothane 30, 39 Hz, zeta 0.40, pack at the flying stop). History, T-089 (D-237): FAILS on the upgraded model. The governing 94.6-108.7 Hz wing-flap / cage-bounce mode (T-085) is excited at its 1P resonance 5,676-6,521 rpm, below the lowest operating rpm 6,789, so the sweep (6,000-11,415 rpm) catches its flank: 82.7-97.9 m/s2 at zeta 1 %, 157-187 at 0.5 %; inside the operating window 6,789-8,028 rpm the same runs read 19.3-32.9 m/s2 (T089_report.md s3). Spar-only model (structures_run.md s4, no mode there): 22.7-26.6. IMU VIBE < 30 m/s2 in the first tethered hover (T-A-TETHER-VIBE) and the tap test (T-A-TAP) decide. Conservative method (modes summed in absolute value, sum of axes, four rotors in worst phase, zeta a guess); limit unchanged.",
-   "value": 25.11,
+   "how": "T-347 (2026-12-24, 1.9810 kg, settled CAD): worst 25.36 m/s2 at 6,025 rpm, pack at the flying stop. Earlier record: D-274 (T-133 phase 2): FC on the drawn T-arm carrier with four inclined silicone Shore 30A pads 2.865 x 2.865 x 6.35 mm (32.5 Hz EST), INS_HNTC2 fixed notch 120 Hz / BW 40 / 30 dB and Q_A_RAT_RLL_FLTD 20 (A.param); 72 FE bound cases x nine bench-band rows (mount zeta 0.035-0.14, frequency x0.9-x1.1) x both pack stops (T133_screen.md Phase 2, T133_data/p3.json). T-135 (audit N-M6): judged over the TP-10b 7b BENCH BAND only (translations 29.3-32.5 Hz at zeta 0.035-0.14; 32.5-35.8 Hz only at zeta <= 0.07): 32 rows (p3 + T133_data/t135_d30b.json), both variants, both stops: worst 25.26 m/s2 (D30 zeta 0.07 x1.1, flying stop, 6,025 rpm; D30b worst 25.01). The p3 value 29.79 (zeta 0.14 x1.1) lies outside the bench band and is not accepted on the built mount. Was (run p3, all rows): worst 29.79, nominal row 20.66, forward stop worst 12.31. Residual risk: the governing case is family B (hub-pitch / wing-bending mode about 100 Hz) hit by 1P at the sweep start 6,025 rpm (below the lowest hover 1P 6,789 rpm; lower rpm in descent / landing not analysed); T-135 (N-M5): the T-133 spin-up figure (88.9-208 m/s2 at 1,025 rpm) was a 2P artefact (prop_a.prop clamps rpm at the 5,000 rpm row) and is withdrawn; with the corrected thrust law the 1P unbalance on the mount and a 36 Hz structural mode gives up to 231 m/s2 steady state at 1,725-2,600 rpm, so Q_M_SPIN_MIN 0.15 -> 0.23 (A.param) keeps the minimum-flight rpm at 2,842-3,217 (at most 6.6 m/s2) and armed idle at 1,236-1,406 (at most 8.0 m/s2); the band is crossed in spin-up only (information, T133_data/t135_env2.txt, T135_report.md s4). Pad modulus and damping are EST: TP-10b step 7b (mount modes 29.3-35.8 Hz, zeta <= 0.14) on the built airframe is the gate, then IMU VIBE < 30 m/s2 in the first tethered hover (T-A-TETHER-VIBE). Was T-123a: 66.34 FAIL (Sorbothane 30, 39 Hz, zeta 0.40, pack at the flying stop). History, T-089 (D-237): FAILS on the upgraded model. The governing 94.6-108.7 Hz wing-flap / cage-bounce mode (T-085) is excited at its 1P resonance 5,676-6,521 rpm, below the lowest operating rpm 6,789, so the sweep (6,000-11,415 rpm) catches its flank: 82.7-97.9 m/s2 at zeta 1 %, 157-187 at 0.5 %; inside the operating window 6,789-8,028 rpm the same runs read 19.3-32.9 m/s2 (T089_report.md s3). Spar-only model (structures_run.md s4, no mode there): 22.7-26.6. IMU VIBE < 30 m/s2 in the first tethered hover (T-A-TETHER-VIBE) and the tap test (T-A-TAP) decide. Conservative method (modes summed in absolute value, sum of axes, four rotors in worst phase, zeta a guess); limit unchanged.",
+   "value": 25.36,
    "defined_in": "redesign/qp/A/proofs/claims.a2_struct.json",
    "reasons": [
-    "uses P:sim.vib_fc_ms2, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: D-280 (T-145D, 2026-12-06): re-run with the CURRENT repo model at the design span 0.95 m (A_SPAN default; fe_a.py span-parametrised, CAD part table D279 incl. tip cores, solid cups) with the same chain, rows and aggregation (mechanism/out/T145_data/t145d_run.py, t145d_table.py, t145d_095.json; scratch r095.json, 432 tasks, 5,576 s). Stored basis (old inputs) differed from the current model in mount-mode frequency by up to 1.5 % (one case checked at 0.90 m, T145_report.md D): cause FOUND: p3.json predates the solid motor cups, FE motor_g was 104.34 g, now 107.72 g (t084_modes_probe.fekw; all other FE inputs identical at 0.90 m); the 0.90 m current-model baseline was NOT run, so the span effect and the motor-mass effect are not separated. Result: stored (old inputs) [11.39, 20.06, 12.11, 21.04, 13.21, 25.26] (worst 25.26); current model at 0.90 m: not run; current model at 0.95 m [9.48, 15.72, 8.61, 13.84, 13.12, 25.11] (elementwise max of the 6,000-11,400 rpm sweep [9.48, 15.72, 6.76, 10.30, 13.12, 25.11] and the added 11,400-11,667 rpm range [9.48, 15.72, 8.61, 13.84, 7.04, 10.78]); worst 25.11 m/s2 (D30b zeta 0.07 x1.1, flying stop, nominal cell / 6061 hub / stiff pad, hi, 0.5 % structural, 6,000 rpm); limit 30: PASS. Before: T-142 (AM-118), 2026-12-05, D-277 sim round (mechanism/out/D277_sims/REPORT.md): added rpm range 11,400-11,667 (D277_sims/sweep_d277.py, same bench-band rows, both stops, 72 cases each): worst added-range FC acceleration [10.78, 17.56, 10.19, 16.73, 10.79, 13.86] m/s2 (worst 17.56, D30b zeta 0.14 x1.0, flying stop, 11,550 rpm), so the vector below (worst 25.26 at 6,025 rpm) is unchanged and the sweep now covers the model maximum steady rpm (11,524 static fallback / 11,433 scheduled) and the 11,667 limit. Before: T-135 (audit N-M6, 2026-12-05): worst over the TP-10b 7b BENCH BAND only (translations 29.3-32.5 Hz at zeta 0.035-0.14, i.e. x0.9-x1.0; 32.5-35.8 Hz, x1.1, only at zeta <= 0.07): 32 rows = p3 (20 band rows) + the six D30b band rows missing from p3 (T133_data/t135_d30b.py, t135_d30b.json), both variants, both stops, 72 cases each; worst 25.26 at D30 zeta 0.07 x1.1, flying stop, nominal cell / 6061 hub / stiff pack pad, hi, 6,025 rpm (D30b worst 25.01); the p3 all-rows value 29.79 (zeta 0.14 x1.1) is outside the band and is no longer accepted on the bench (T135_report.md, t135_band_noHNTCH.txt). Before T-135: Forced response at the FC, worst over the 72 cases, both modulus variants, all their rows and both pack stops (the flying stop governs every element), order kd 1 % / kd 0.5 % / nom 1 % / nom 0.5 % / hi 1 % / hi 0.5 % (sweep 6,000-11,415 rpm; worst 29.79 at structural zeta 0.5 %, mount zeta 0.14 x1.1, both variants, nominal cell / 6061 hub / stiff pack pad, hi, 6,025 rpm; 6 of the 72 cases of that row above 25.5, none above 30). Gent nominal row (mount zeta 0.07 x1.0): 7.86 / 13.86 / 8.25 / 14.34 / 10.80 / 20.66; forward stop worst 12.31. D-274 / T-133 review fixes, run p3 (AM-114): drawn T-arm carrier posts 27 / 107 mm, four inclined silicone Shore 30A pads 6.35 mm thick at 35.26 deg, cut oversize and trimmed to the TP-10b 7b band; two modulus variants: Gent 1.142 MPa (2.865 mm square; Gent's relation departs from data below 40A) and BS 903 0.731 MPa (3.35 mm square; S = 100 erf(3.186e-4 sqrt(E)), Wikipedia 'Shore durometer' read 2026-12-05); INS_HNTC2 fixed notch 120 Hz / BW 40 / 30 dB with the firmware Q 2.73 (NotchFilter.cpp calculate_A_and_Q; p2 used q = 3.0) and Q_A_RAT_RLL_FLTD 20 (F14, A.param); FC at s+0.075, arms 10x8, A_FC_SOFT=0 + mount lump; Gent variant nine rows (mount zeta 0.035 / 0.07 / 0.14 x frequency x0.9 / 1.0 / 1.1), BS 903 variant three rows (0.035 x0.9, 0.07 x1.0, 0.14 x1.1), x 72 FE bound cases x both pack stops (mechanism/out/T133_data/p3.json, p3_table.txt, mk_p3.py; T133_screen.md Phase 2 and review fixes; p2 kept as history). EST: pad modulus and damping, bound groups; TP-10b step 7b (translations 29.3-35.8 Hz, rotations x0.9-x1.1, 0.035 <= zeta <= 0.14) is the gate. Residual risks (review M4): the governing case is family B (hub-pitch / wing-bending mode about 100 Hz) excited by 1P at 6,025 rpm, the sweep start (6,000 rpm, below the lowest hover 1P 6,789 rpm; lower rpm in descent / landing not analysed); spin-up: the T-133 figure 88.9-208 m/s2 at 1,025 rpm was a 2P artefact (thrust clamped at the 5,000 rpm row) and is withdrawn (T-135 N-M5); corrected, 1P gives up to 231 m/s2 steady state at 1,725-2,600 rpm, avoided in steady flight by Q_M_SPIN_MIN 0.23 (minimum-flight rpm 2,842-3,217, at most 6.6 m/s2; armed idle 1,236-1,406, at most 8.0; T133_data/t135_env2.txt, information only, not a limit); SITL hover and transition / gust / roll cases were re-run with the D-274 A.param (T133_sitl.md). Was T-123a 66.34 FAIL with Sorbothane 30 at 39 Hz / zeta 0.40)"
+    "uses P:sim.vib_fc_ms2, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: docs/audits/2026-12-24-T347-vibration-gain.md, mechanism/out/T347_sims: 432 cases at 1.9810 kg on the settled CAD (D-292), roll rate gains x 0.95 (D-282), Q_A_RAT_PIT_FLTD 20 (D-296); order kd / nom / hi, each at 1 % then 0.5 % structural damping; masses not grown (the larger). Worst: pack at the flying stop, 6061 hub, nominal pad, 6,025 rpm. Was 25.11 (T-145D))"
    ],
    "status": "UNVERIFIED",
-   "margin": 0.163,
+   "margin": 0.15466666666666667,
    "importance": 1
   },
   {
@@ -5873,24 +9973,24 @@ window.PROOF_GRAPH = {
    "title": "lowest",
    "script": "redesign/qp/A/proofs/claims_a2_struct.py",
    "function": "lowest",
-   "equation": "smallest gain margin over pitch / roll / yaw x kd / nom / hi at the nominal mode frequencies (fu_cage.py, T-089 rebuild: X2216 / APC 9x4.5MR plant, T-085 FE, 1.9625 kg inertia, D-282 roll gains, T156_report.md)",
+   "equation": "smallest gain margin over pitch / roll / yaw x kd / nom / hi at the nominal mode frequencies (T-347 / T-369: 432 cases, X2216 / APC 9x4.5MR plant, T-085 FE at 1.9810 kg, torque of the leaning motors, D-282 roll gains, 20 Hz pitch D filter D-296)",
    "inputs": {
     "x": "P:sim.gm_nominal"
    },
    "outputs": {
-    "gm": 2.13
+    "gm": 2.37
    },
    "input_values": {
     "x": [
-     2.33,
-     2.23,
-     2.13,
-     2.48,
-     2.26,
-     2.13,
+     3.1,
+     3.05,
+     3.03,
+     2.9,
+     2.6,
      2.37,
-     2.16,
-     2.16
+     2.44,
+     2.44,
+     2.4
     ]
    },
    "defined_in": "redesign/qp/A/proofs/claims.a2_struct.json",
@@ -5917,14 +10017,14 @@ window.PROOF_GRAPH = {
     "CGE-004",
     "CGE-002-A"
    ],
-   "how": "Refined run with the pack aft and the predicted mass: 2.014 (pitch), 0.7 % above the limit (T293 S1-5). D-274 (T-133 phase 2): FC on the drawn T-arm carrier with four inclined silicone Shore 30A pads 2.865 x 2.865 x 6.35 mm (32.5 Hz EST), INS_HNTC2 fixed notch 120 Hz / BW 40 / 30 dB and Q_A_RAT_RLL_FLTD 20 (A.param); 72 FE bound cases x nine bench-band rows (mount zeta 0.035-0.14, frequency x0.9-x1.1) x both pack stops (T133_screen.md Phase 2, T133_data/p3.json). T-135 (audit N-M4 / N-M6): re-judged over the TP-10b 7b bench band rows (p3 band rows + six D30b rows) WITH the throttle-tracking INS_HNTCH modelled (fu_cage.hntch_bank, throttle points 0.42-1.00; below 0.42 (down to Q_M_SPIN_MIN 0.23), where the notch fades, is not run): BW 40 failed (roll 1.97 at modes -20 %, throttle 0.42), so INS_HNTCH_BW 40 -> 30 (filters only, gains unchanged): PASSES, minimum 2.03 nominal (roll, D30 x0.9, throttle 0.42), 2.06 at -20 %, 2.09 at +20 % (T133_data/t135_gm_bw30.json). Was (run p3, INS_HNTCH not modelled): minimum 2.06 (roll, Gent variant, mount frequency x0.9, zeta 0.14), pitch 2.30, yaw 2.09. The fixed notch removes the pitch cliff where the hub-pitch mode meets the mount pitch-rotation resonance; roll FLTD 20 lifts the 35 Hz roll mode margin. Re-run with the TP-10b 7b measured mount frequencies. History: T-092 (D-239): FC hard-mounted 75 mm off the wing centre gave pitch GM 2.52-4.00 on the beam FE (T091_report.md). T-089 (D-237 proposed): FAILS on the rebuilt model (pitch 1.13-1.36, roll 2.68-2.81, yaw 2.44-2.48; limit 2.0, D-191 method unchanged). The pitch loop at P 0.12 / D 0.0012 / FLTD 60 has too little margin against the first symmetric wing-flap / cage mode (26.7-29.6 Hz at kd / nom / hi, pitch gain 0.23-0.25 of the rigid gain; the limiting closed-loop pole is at 27-33 Hz, T089_report.md s2) with the X2216 thrust (TFULL 14.17 N per motor) and the heavier 1.88 kg airframe; the 94-109 Hz mode is not the limit. Re-run with the built-cage tap-test frequencies (T-A-TAP) and, if the built mode is as modelled, re-tune the pitch rate gains or add a notch before flight (T089_report.md s2, illustrative sensitivities only); hard-mounted FC.",
-   "value": 2.13,
+   "how": "D-296 (2026-12-24): pitch 3.03, roll 2.37, yaw 2.40. The older pitch margins (2.667 at D-286, 2.094 on the CAD of 2026-12-24) were about 12 % too high because the code did not count the 17 deg lean of the motors; the right value of the second was 1.856, a fail. The older smallest margins 2.13 and 2.119 were roll, where the code was 12 % too low. The pitch margin is cured by the 20 Hz pitch D filter. Rests on the modelled frame and pads (EST): TP-10b decides. Earlier record: D-274 (T-133 phase 2): FC on the drawn T-arm carrier with four inclined silicone Shore 30A pads 2.865 x 2.865 x 6.35 mm (32.5 Hz EST), INS_HNTC2 fixed notch 120 Hz / BW 40 / 30 dB and Q_A_RAT_RLL_FLTD 20 (A.param); 72 FE bound cases x nine bench-band rows (mount zeta 0.035-0.14, frequency x0.9-x1.1) x both pack stops (T133_screen.md Phase 2, T133_data/p3.json). T-135 (audit N-M4 / N-M6): re-judged over the TP-10b 7b bench band rows (p3 band rows + six D30b rows) WITH the throttle-tracking INS_HNTCH modelled (fu_cage.hntch_bank, throttle points 0.42-1.00; below 0.42 (down to Q_M_SPIN_MIN 0.23), where the notch fades, is not run): BW 40 failed (roll 1.97 at modes -20 %, throttle 0.42), so INS_HNTCH_BW 40 -> 30 (filters only, gains unchanged): PASSES, minimum 2.03 nominal (roll, D30 x0.9, throttle 0.42), 2.06 at -20 %, 2.09 at +20 % (T133_data/t135_gm_bw30.json). Was (run p3, INS_HNTCH not modelled): minimum 2.06 (roll, Gent variant, mount frequency x0.9, zeta 0.14), pitch 2.30, yaw 2.09. The fixed notch removes the pitch cliff where the hub-pitch mode meets the mount pitch-rotation resonance; roll FLTD 20 lifts the 35 Hz roll mode margin. Re-run with the TP-10b 7b measured mount frequencies. History: T-092 (D-239): FC hard-mounted 75 mm off the wing centre gave pitch GM 2.52-4.00 on the beam FE (T091_report.md). T-089 (D-237 proposed): FAILS on the rebuilt model (pitch 1.13-1.36, roll 2.68-2.81, yaw 2.44-2.48; limit 2.0, D-191 method unchanged). The pitch loop at P 0.12 / D 0.0012 / FLTD 60 has too little margin against the first symmetric wing-flap / cage mode (26.7-29.6 Hz at kd / nom / hi, pitch gain 0.23-0.25 of the rigid gain; the limiting closed-loop pole is at 27-33 Hz, T089_report.md s2) with the X2216 thrust (TFULL 14.17 N per motor) and the heavier 1.88 kg airframe; the 94-109 Hz mode is not the limit. Re-run with the built-cage tap-test frequencies (T-A-TAP) and, if the built mode is as modelled, re-tune the pitch rate gains or add a notch before flight (T089_report.md s2, illustrative sensitivities only); hard-mounted FC.",
+   "value": 2.37,
    "defined_in": "redesign/qp/A/proofs/claims.a2_struct.json",
    "reasons": [
-    "uses P:sim.gm_nominal, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: D-282 (T-156, 2026-12-08, AM-127 / AM-130): vibration / gain-margin re-run at the predicted mass 1.9625 kg and the current CAD inertia (GM.M_PRED / GM.M_BASIC = 1.9625 / 1.71424; rpm schedule at 1.9625 kg, band 96.46-327.74 Hz) with the roll rate gains x 0.95 (Q_A_RAT_RLL_P 0.19, I 0.2375, D 0.00285; FLTD 20, pitch and yaw unchanged), all 432 cases (mechanism/out/T151D_data/t152_gm.py -> r_rll095.json -> t152_rll095.json; table: python -I t151d_compare.py t152_rll095.json in T151D_data with A_SPAN=0.95 A_FC_SOFT=0 T135_BW=30, table_rll095_stdout.txt), order pit / rll / yaw x kd, nom, hi, values at the 2-decimal precision of the table tool. At the OLD roll gains (0.20 / 0.25 / 0.003) the re-run at 1.9625 kg gave a minimum of 1.99988 on the stored 300-point scan (1.9968 on the refined scan, T151D_data/t152_rollgain_stdout.txt), roll axis, hi corner: FAIL against 2.0 (mechanism/out/T151D_report.md s1; full 432-task run T151D_data/r_full.json, t151d_compare_full.txt). New minimum 2.127 (roll hi and pitch hi, stored 2.13 = 300-point grid value; refined 2.1025 on the four worst tasks, t152_rollgain_stdout.txt; the grid reads up to 1.55 % high, floor about 2.09, still >= 2.0): PASS. Flight checks with the new gains: D282_sims (roll 61.6 deg/s, 1.47 s; 8 hover wind runs); the transition / pitch runs and Lua cases WERE re-run with the new roll gains (D282_sims/sitl_d282.log, 16 runs exit 0; pitch use worst 0.50, see pitch_use_15_worst). EST: pad stiffness and damping. Before: D-280 (T-145D, 2026-12-06): re-run with the CURRENT repo model at the design span 0.95 m (A_SPAN default; fe_a.py span-parametrised, CAD part table D279 incl. tip cores, solid cups) with the same chain, rows and aggregation (mechanism/out/T145_data/t145d_run.py, t145d_table.py, t145d_095.json; scratch r095.json, 432 tasks, 5,576 s). Stored basis (old inputs) differed from the current model in mount-mode frequency by up to 1.5 % (one case checked at 0.90 m, T145_report.md D): cause FOUND: p3.json predates the solid motor cups, FE motor_g was 104.34 g, now 107.72 g (t084_modes_probe.fekw; all other FE inputs identical at 0.90 m); the 0.90 m current-model baseline was NOT run, so the span effect and the motor-mass effect are not separated. Result: stored (old inputs) [2.33, 2.23, 2.13, 2.48, 2.23, 2.03, 2.3, 2.09, 2.13]; current model at 0.90 m: not run; current model at 0.95 m [2.37, 2.26, 2.16, 2.37, 2.16, 2.03, 2.37, 2.16, 2.19]; minimum over the TP-10b 7b band rows, both stops and throttle 0.42 / 0.50 / 0.75 / 1.00 (INS_HNTCH BW 30), order pit / rll / yaw x kd, nom, hi (T145_data/t145d_095.json, with the case of each element); limit 2.0: PASS (min 2.03, roll hi, +1.5 %). Before: T-142 (AM-118), 2026-12-05, D-277 sim round (mechanism/out/D277_sims/REPORT.md): no re-run needed (D277_sims/REPORT.md s6): the gain-margin model takes no rpm input (t115_lib.py:110-125 gm_node; rpm only in forced() :19 / :79-:87) and scales the loop by thrust scale 0.77 / 1.0 / 1.25 (t089_gm.py:20), which covers the cap 0.931 / 0.94 / 1.0; the STALE flag was wrong for the gain margin. Before: T-135 (audit N-M4 / N-M6, 2026-12-05): re-pointed to the TP-10b 7b bench band rows (p3 band rows + six D30b rows) WITH the throttle-tracking INS_HNTCH modelled (fu_cage.hntch_bank: f = FREQ sqrt(thr / REF), floor FREQ, harmonics 1 + 2, ATT 40 dB, AP_Vehicle::update_throttle_notch read 2026-12-05) at throttle 0.42 / 0.50 / 0.75 / 1.00, minimum over all four (throttle points 0.42-1.00; below 0.42 (down to Q_M_SPIN_MIN 0.23), where the notch fades, is not run); INS_HNTCH_BW 30 (BW 40 gave roll 1.97 at -20 %, t135_hscreen.py); T133_data/t135_gm_bw30.json, t135_table_bw30.txt. Before T-135: [3.27, 2.89, 2.3, 2.6, 2.3, 2.06, 2.33, 2.09, 2.13]. Minimum gain margin over the 72 cases, both modulus variants, all rows and both pack stops at the nominal FE mode frequencies, order pit / rll / yaw x kd, nom, hi (min pitch 2.30, roll 2.06 at Gent x0.9 zeta 0.14, yaw 2.09; p2 with q 3.0 gave 2.09). D-274 / T-133 review fixes, run p3 (AM-114): drawn T-arm carrier posts 27 / 107 mm, four inclined silicone Shore 30A pads 6.35 mm thick at 35.26 deg, cut oversize and trimmed to the TP-10b 7b band; two modulus variants: Gent 1.142 MPa (2.865 mm square; Gent's relation departs from data below 40A) and BS 903 0.731 MPa (3.35 mm square; S = 100 erf(3.186e-4 sqrt(E)), Wikipedia 'Shore durometer' read 2026-12-05); INS_HNTC2 fixed notch 120 Hz / BW 40 / 30 dB with the firmware Q 2.73 (NotchFilter.cpp calculate_A_and_Q; p2 used q = 3.0) and Q_A_RAT_RLL_FLTD 20 (F14, A.param); FC at s+0.075, arms 10x8, A_FC_SOFT=0 + mount lump; Gent variant nine rows (mount zeta 0.035 / 0.07 / 0.14 x frequency x0.9 / 1.0 / 1.1), BS 903 variant three rows (0.035 x0.9, 0.07 x1.0, 0.14 x1.1), x 72 FE bound cases x both pack stops (mechanism/out/T133_data/p3.json, p3_table.txt, mk_p3.py; T133_screen.md Phase 2 and review fixes; p2 kept as history). EST: pad modulus and damping, bound groups; TP-10b step 7b (translations 29.3-35.8 Hz, rotations x0.9-x1.1, 0.035 <= zeta <= 0.14) is the gate. INS_HNTCH (throttle-tracking notch) not modelled)"
+    "uses P:sim.gm_nominal, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: docs/audits/2026-12-24-T347-vibration-gain.md, mechanism/out/T347_sims: 432 cases at 1.9810 kg on the settled CAD (D-292), roll rate gains x 0.95 (D-282), Q_A_RAT_PIT_FLTD 20 (D-296); Order pitch / roll / yaw, each kd, nom, hi. PITCH: every task computed with the torque of the leaning motors (pit_full_t369.py, 9,216 records, refined). ROLL: sweep value divided by 0.882, the share of the demanded torque the leaning motors give in roll (gm_t365.py), and by 1.0155 for the grid step; the lowest one refined. YAW: sweep value divided by 1.0155; the lowest one refined. All pitch margins before D-296 (2.667 at D-286, 2.094 on the CAD of 2026-12-24) were about 12 % too high; 2.13 and 2.119 were roll margins, about 12 % too low: the code scaled the motors to 1 N m per N m of demand, they give 1.12 in pitch. Correct value with the old 60 Hz D filter: 1.856, a fail. The propeller notch reference (0.42 or 0.343) and the throttle (0.30 to 0.75) change these by less than 0.12 (gm_t375.txt). Modes at their nominal frequency)"
    ],
    "status": "UNVERIFIED",
-   "margin": 0.06499999999999995,
+   "margin": 0.18500000000000005,
    "importance": 1
   },
   {
@@ -5939,30 +10039,30 @@ window.PROOF_GRAPH = {
     "hi": "P:sim.gm_shifted_up"
    },
    "outputs": {
-    "gm": 2.13
+    "gm": 2.16
    },
    "input_values": {
     "lo": [
-     4.39,
-     3.48,
-     2.6,
-     3.38,
-     2.64,
-     2.13,
-     2.26,
-     2.37,
-     2.37
+     3.1,
+     3.05,
+     3.0,
+     5.05,
+     3.43,
+     2.56,
+     2.16,
+     2.36,
+     2.44
     ],
     "hi": [
-     2.68,
-     2.68,
-     3.22,
-     2.52,
-     2.48,
-     2.52,
-     2.16,
+     3.1,
+     3.05,
+     3.0,
+     2.72,
+     2.64,
+     2.64,
      2.44,
-     2.48
+     2.22,
+     2.22
     ]
    },
    "defined_in": "redesign/qp/A/proofs/claims.a2_struct.json",
@@ -7095,16 +11195,16 @@ window.PROOF_GRAPH = {
     "CGE-004",
     "CGE-002-A"
    ],
-   "how": "Refined run with the pack aft and the predicted mass: 2.014 (pitch), 0.7 % above the limit (T293 S1-5). D-274 (T-133 phase 2): FC on the drawn T-arm carrier with four inclined silicone Shore 30A pads 2.865 x 2.865 x 6.35 mm (32.5 Hz EST), INS_HNTC2 fixed notch 120 Hz / BW 40 / 30 dB and Q_A_RAT_RLL_FLTD 20 (A.param); 72 FE bound cases x nine bench-band rows (mount zeta 0.035-0.14, frequency x0.9-x1.1) x both pack stops (T133_screen.md Phase 2, T133_data/p3.json). PASSES with every flexible mode shifted -20 % / +20 % (run p3, firmware notch Q, both pad-modulus variants): minimum 2.13 (yaw +20 %; -20 % minimum 2.16). History: T-092 (D-239) FC hard-mounted off-centre (T091_report.md). T-089 (D-237 proposed): FAILS on the rebuilt model with the modes shifted -20 % and +20 % (min 1.05, pitch +20 %); the 9-17 Hz / 21-43 Hz window of iter3_run.md belonged to the iteration-2 cage and is superseded. Tap test of the built cage (T-A-TAP) gives the real frequencies; re-tune the rate loop if the built mode is in the modelled range (T089_report.md s2).",
-   "note": "Values from the D-282 run (roll rate gains x 0.95) at 1.9625 kg; the same on the 300-point grid at 1.9788 kg (D286_sims/gm_d286.json).",
-   "value": 2.13,
+   "how": "D-296 (2026-12-24): lowest 2.16 (yaw, modes -20 %, kd corner), roll 2.56, pitch 3.00. Earlier record: D-274 (T-133 phase 2): FC on the drawn T-arm carrier with four inclined silicone Shore 30A pads 2.865 x 2.865 x 6.35 mm (32.5 Hz EST), INS_HNTC2 fixed notch 120 Hz / BW 40 / 30 dB and Q_A_RAT_RLL_FLTD 20 (A.param); 72 FE bound cases x nine bench-band rows (mount zeta 0.035-0.14, frequency x0.9-x1.1) x both pack stops (T133_screen.md Phase 2, T133_data/p3.json). PASSES with every flexible mode shifted -20 % / +20 % (run p3, firmware notch Q, both pad-modulus variants): minimum 2.13 (yaw +20 %; -20 % minimum 2.16). History: T-092 (D-239) FC hard-mounted off-centre (T091_report.md). T-089 (D-237 proposed): FAILS on the rebuilt model with the modes shifted -20 % and +20 % (min 1.05, pitch +20 %); the 9-17 Hz / 21-43 Hz window of iter3_run.md belonged to the iteration-2 cage and is superseded. Tap test of the built cage (T-A-TAP) gives the real frequencies; re-tune the rate loop if the built mode is in the modelled range (T089_report.md s2).",
+   "note": "Values from T-347, T-365 and T-369 at 1.9810 kg (docs/audits/2026-12-24-T347-vibration-gain.md).",
+   "value": 2.16,
    "defined_in": "redesign/qp/A/proofs/claims.a2_struct.json",
    "reasons": [
-    "uses P:sim.gm_shifted, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: D-282 (T-156, 2026-12-08, AM-127 / AM-130): vibration / gain-margin re-run at the predicted mass 1.9625 kg and the current CAD inertia (GM.M_PRED / GM.M_BASIC = 1.9625 / 1.71424; rpm schedule at 1.9625 kg, band 96.46-327.74 Hz) with the roll rate gains x 0.95 (Q_A_RAT_RLL_P 0.19, I 0.2375, D 0.00285; FLTD 20, pitch and yaw unchanged), all 432 cases (mechanism/out/T151D_data/t152_gm.py -> r_rll095.json -> t152_rll095.json; table: python -I t151d_compare.py t152_rll095.json in T151D_data with A_SPAN=0.95 A_FC_SOFT=0 T135_BW=30, table_rll095_stdout.txt), order pit / rll / yaw x kd, nom, hi, values at the 2-decimal precision of the table tool. At the OLD roll gains (0.20 / 0.25 / 0.003) the re-run at 1.9625 kg gave a minimum of 1.99988 on the stored 300-point scan (1.9968 on the refined scan, T151D_data/t152_rollgain_stdout.txt), roll axis, hi corner: FAIL against 2.0 (mechanism/out/T151D_report.md s1; full 432-task run T151D_data/r_full.json, t151d_compare_full.txt). New minimum 2.127 (roll hi and pitch hi, stored 2.13 = 300-point grid value; refined 2.1025 on the four worst tasks, t152_rollgain_stdout.txt; the grid reads up to 1.55 % high, floor about 2.09, still >= 2.0): PASS. Flight checks with the new gains: D282_sims (roll 61.6 deg/s, 1.47 s; 8 hover wind runs); the transition / pitch runs and Lua cases WERE re-run with the new roll gains (D282_sims/sitl_d282.log, 16 runs exit 0; pitch use worst 0.50, see pitch_use_15_worst). EST: pad stiffness and damping. Before: D-280 (T-145D, 2026-12-06): re-run with the CURRENT repo model at the design span 0.95 m (A_SPAN default; fe_a.py span-parametrised, CAD part table D279 incl. tip cores, solid cups) with the same chain, rows and aggregation (mechanism/out/T145_data/t145d_run.py, t145d_table.py, t145d_095.json; scratch r095.json, 432 tasks, 5,576 s). Stored basis (old inputs) differed from the current model in mount-mode frequency by up to 1.5 % (one case checked at 0.90 m, T145_report.md D): cause FOUND: p3.json predates the solid motor cups, FE motor_g was 104.34 g, now 107.72 g (t084_modes_probe.fekw; all other FE inputs identical at 0.90 m); the 0.90 m current-model baseline was NOT run, so the span effect and the motor-mass effect are not separated. Result: stored (old inputs) [4.39, 3.48, 2.56, 3.65, 2.68, 2.06, 2.19, 2.3, 2.33]; current model at 0.90 m: not run; current model at 0.95 m [4.39, 3.48, 2.6, 3.22, 2.52, 2.03, 2.26, 2.37, 2.37]; minimum over the TP-10b 7b band rows, both stops and throttle 0.42 / 0.50 / 0.75 / 1.00 (INS_HNTCH BW 30), order pit / rll / yaw x kd, nom, hi (T145_data/t145d_095.json, with the case of each element); limit 2.0: PASS (min 2.03, roll hi). Before: T-142 (AM-118), 2026-12-05, D-277 sim round (mechanism/out/D277_sims/REPORT.md): no re-run needed (D277_sims/REPORT.md s6): same as gm_nominal. Before: T-135 (audit N-M4 / N-M6, 2026-12-05): re-pointed to the TP-10b 7b bench band rows (p3 band rows + six D30b rows) WITH the throttle-tracking INS_HNTCH modelled (fu_cage.hntch_bank: f = FREQ sqrt(thr / REF), floor FREQ, harmonics 1 + 2, ATT 40 dB, AP_Vehicle::update_throttle_notch read 2026-12-05) at throttle 0.42 / 0.50 / 0.75 / 1.00, minimum over all four (throttle points 0.42-1.00; below 0.42 (down to Q_M_SPIN_MIN 0.23), where the notch fades, is not run); INS_HNTCH_BW 30 (BW 40 gave roll 1.97 at -20 %, t135_hscreen.py); T133_data/t135_gm_bw30.json, t135_table_bw30.txt. Before T-135: [7.76, 8.91, 4.67, 4.06, 2.89, 2.19, 2.16, 2.33, 2.33]. Same, all flexible modes shifted -20 % (FE scale 0.8), min over both variants, all rows and both stops (yaw kd 2.16 from the forward stop). T-133 review fixes p3 (mechanism/out/T133_data/p3.json, mk_p3.py; T133_screen.md); EST as gm_nominal)",
-    "uses P:sim.gm_shifted_up, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: D-282 (T-156, 2026-12-08, AM-127 / AM-130): vibration / gain-margin re-run at the predicted mass 1.9625 kg and the current CAD inertia (GM.M_PRED / GM.M_BASIC = 1.9625 / 1.71424; rpm schedule at 1.9625 kg, band 96.46-327.74 Hz) with the roll rate gains x 0.95 (Q_A_RAT_RLL_P 0.19, I 0.2375, D 0.00285; FLTD 20, pitch and yaw unchanged), all 432 cases (mechanism/out/T151D_data/t152_gm.py -> r_rll095.json -> t152_rll095.json; table: python -I t151d_compare.py t152_rll095.json in T151D_data with A_SPAN=0.95 A_FC_SOFT=0 T135_BW=30, table_rll095_stdout.txt), order pit / rll / yaw x kd, nom, hi, values at the 2-decimal precision of the table tool. At the OLD roll gains (0.20 / 0.25 / 0.003) the re-run at 1.9625 kg gave a minimum of 1.99988 on the stored 300-point scan (1.9968 on the refined scan, T151D_data/t152_rollgain_stdout.txt), roll axis, hi corner: FAIL against 2.0 (mechanism/out/T151D_report.md s1; full 432-task run T151D_data/r_full.json, t151d_compare_full.txt). New minimum 2.127 (roll hi and pitch hi, stored 2.13 = 300-point grid value; refined 2.1025 on the four worst tasks, t152_rollgain_stdout.txt; the grid reads up to 1.55 % high, floor about 2.09, still >= 2.0): PASS. Flight checks with the new gains: D282_sims (roll 61.6 deg/s, 1.47 s; 8 hover wind runs); the transition / pitch runs and Lua cases WERE re-run with the new roll gains (D282_sims/sitl_d282.log, 16 runs exit 0; pitch use worst 0.50, see pitch_use_15_worst). EST: pad stiffness and damping. Before: D-280 (T-145D, 2026-12-06): re-run with the CURRENT repo model at the design span 0.95 m (A_SPAN default; fe_a.py span-parametrised, CAD part table D279 incl. tip cores, solid cups) with the same chain, rows and aggregation (mechanism/out/T145_data/t145d_run.py, t145d_table.py, t145d_095.json; scratch r095.json, 432 tasks, 5,576 s). Stored basis (old inputs) differed from the current model in mount-mode frequency by up to 1.5 % (one case checked at 0.90 m, T145_report.md D): cause FOUND: p3.json predates the solid motor cups, FE motor_g was 104.34 g, now 107.72 g (t084_modes_probe.fekw; all other FE inputs identical at 0.90 m); the 0.90 m current-model baseline was NOT run, so the span effect and the motor-mass effect are not separated. Result: stored (old inputs) [2.64, 2.64, 3.22, 2.52, 2.44, 2.41, 2.09, 2.37, 2.41]; current model at 0.90 m: not run; current model at 0.95 m [2.68, 2.68, 3.22, 2.41, 2.37, 2.41, 2.16, 2.44, 2.48]; minimum over the TP-10b 7b band rows, both stops and throttle 0.42 / 0.50 / 0.75 / 1.00 (INS_HNTCH BW 30), order pit / rll / yaw x kd, nom, hi (T145_data/t145d_095.json, with the case of each element); limit 2.0: PASS (min 2.16). Before: T-142 (AM-118), 2026-12-05, D-277 sim round (mechanism/out/D277_sims/REPORT.md): no re-run needed (D277_sims/REPORT.md s6): same as gm_nominal. Before: T-135 (audit N-M4 / N-M6, 2026-12-05): re-pointed to the TP-10b 7b bench band rows (p3 band rows + six D30b rows) WITH the throttle-tracking INS_HNTCH modelled (fu_cage.hntch_bank: f = FREQ sqrt(thr / REF), floor FREQ, harmonics 1 + 2, ATT 40 dB, AP_Vehicle::update_throttle_notch read 2026-12-05) at throttle 0.42 / 0.50 / 0.75 / 1.00, minimum over all four (throttle points 0.42-1.00; below 0.42 (down to Q_M_SPIN_MIN 0.23), where the notch fades, is not run); INS_HNTCH_BW 30 (BW 40 gave roll 1.97 at -20 %, t135_hscreen.py); T133_data/t135_gm_bw30.json, t135_table_bw30.txt. Before T-135: [2.6, 2.56, 2.81, 2.52, 2.41, 2.37, 2.13, 2.37, 2.44]. Same, all flexible modes shifted +20 % (FE scale 1.2), min over both variants, all rows and both stops. T-133 review fixes p3 (mechanism/out/T133_data/p3.json, mk_p3.py; T133_screen.md); EST as gm_nominal)"
+    "uses P:sim.gm_shifted, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: docs/audits/2026-12-24-T347-vibration-gain.md, mechanism/out/T347_sims: 432 cases at 1.9810 kg on the settled CAD (D-292), roll rate gains x 0.95 (D-282), Q_A_RAT_PIT_FLTD 20 (D-296); Order pitch / roll / yaw, each kd, nom, hi. PITCH: every task computed with the torque of the leaning motors (pit_full_t369.py, 9,216 records, refined). ROLL: sweep value divided by 0.882, the share of the demanded torque the leaning motors give in roll (gm_t365.py), and by 1.0155 for the grid step; the lowest one refined. YAW: sweep value divided by 1.0155; the lowest one refined. All pitch margins before D-296 (2.667 at D-286, 2.094 on the CAD of 2026-12-24) were about 12 % too high; 2.13 and 2.119 were roll margins, about 12 % too low: the code scaled the motors to 1 N m per N m of demand, they give 1.12 in pitch. Correct value with the old 60 Hz D filter: 1.856, a fail. The propeller notch reference (0.42 or 0.343) and the throttle (0.30 to 0.75) change these by less than 0.12 (gm_t375.txt). Modes shifted -20 %; pitch kd and nom are lower bounds (the record keeps the lowest of the three shifts))",
+    "uses P:sim.gm_shifted_up, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: docs/audits/2026-12-24-T347-vibration-gain.md, mechanism/out/T347_sims: 432 cases at 1.9810 kg on the settled CAD (D-292), roll rate gains x 0.95 (D-282), Q_A_RAT_PIT_FLTD 20 (D-296); Order pitch / roll / yaw, each kd, nom, hi. PITCH: every task computed with the torque of the leaning motors (pit_full_t369.py, 9,216 records, refined). ROLL: sweep value divided by 0.882, the share of the demanded torque the leaning motors give in roll (gm_t365.py), and by 1.0155 for the grid step; the lowest one refined. YAW: sweep value divided by 1.0155; the lowest one refined. All pitch margins before D-296 (2.667 at D-286, 2.094 on the CAD of 2026-12-24) were about 12 % too high; 2.13 and 2.119 were roll margins, about 12 % too low: the code scaled the motors to 1 N m per N m of demand, they give 1.12 in pitch. Correct value with the old 60 Hz D filter: 1.856, a fail. The propeller notch reference (0.42 or 0.343) and the throttle (0.30 to 0.75) change these by less than 0.12 (gm_t375.txt). Modes shifted +20 %; pitch values are lower bounds (the record keeps the lowest of the three shifts))"
    ],
    "status": "UNVERIFIED",
-   "margin": 0.06499999999999995,
+   "margin": 0.08000000000000007,
    "importance": 1
   },
   {
@@ -7281,12 +11381,12 @@ window.PROOF_GRAPH = {
     "budget": "P:req.budget_usd"
    },
    "outputs": {
-    "total_usd": 1991.9001625,
-    "total_30_usd": 2100.0835262500004,
-    "margin_usd": 8.099837499999921,
-    "margin_30_usd": -100.08352625000043,
-    "reserve_usd": 346.96668750000003,
-    "shipping_usd": 76.82000000000001
+    "total_usd": 1999.5440125000002,
+    "total_30_usd": 2124.6981587500004,
+    "margin_usd": 0.4559874999997646,
+    "margin_30_usd": -124.6981587500004,
+    "reserve_usd": 299.2835625,
+    "shipping_usd": 88.94000000000001
    },
    "input_values": {
     "rows": [
@@ -7325,18 +11425,18 @@ window.PROOF_GRAPH = {
      [
       "W02",
       "power",
-      "RMRC",
+      "MotionRC",
       1.0,
-      68.33,
+      39.99,
       false
      ],
      [
       "W03",
       "power",
-      "RMRC",
-      2.0,
-      7.61,
-      false
+      "RDQ",
+      1.0,
+      7.49,
+      true
      ],
      [
       "W04",
@@ -7359,8 +11459,8 @@ window.PROOF_GRAPH = {
       "power",
       "Local",
       1.0,
-      6.0,
-      true
+      3.99,
+      false
      ],
      [
       "W07",
@@ -7368,7 +11468,7 @@ window.PROOF_GRAPH = {
       "Wiremasters",
       20.0,
       0.31,
-      false
+      true
      ],
      [
       "W08",
@@ -7381,15 +11481,15 @@ window.PROOF_GRAPH = {
      [
       "W09",
       "power",
-      "Amazon",
+      "DollarTree",
       1.0,
-      2.0,
-      true
+      1.25,
+      false
      ],
      [
       "V01",
       "avionics",
-      "RMRC",
+      "MotionRC",
       1.0,
       76.99,
       false
@@ -7407,7 +11507,7 @@ window.PROOF_GRAPH = {
       "avionics",
       "RMRC",
       1.0,
-      134.17,
+      130.85,
       false
      ],
      [
@@ -7429,9 +11529,9 @@ window.PROOF_GRAPH = {
      [
       "V06",
       "avionics",
-      "RMRC",
+      "MotionRC",
       1.0,
-      14.99,
+      13.39,
       false
      ],
      [
@@ -7446,7 +11546,7 @@ window.PROOF_GRAPH = {
       "M01",
       "mechanisms",
       "RMRC",
-      2.0,
+      3.0,
       13.99,
       false
      ],
@@ -7463,7 +11563,7 @@ window.PROOF_GRAPH = {
       "airframe",
       "Local",
       1.0,
-      45.0,
+      30.98,
       true
      ],
      [
@@ -7509,9 +11609,9 @@ window.PROOF_GRAPH = {
      [
       "R05",
       "airframe",
-      "Amazon",
+      "RMRC",
       1.0,
-      10.0,
+      12.32,
       true
      ],
      [
@@ -7519,7 +11619,7 @@ window.PROOF_GRAPH = {
       "airframe",
       "RMRC",
       1.0,
-      13.98,
+      8.99,
       false
      ],
      [
@@ -7535,7 +11635,7 @@ window.PROOF_GRAPH = {
       "ground_test",
       "Amazon",
       1.0,
-      45.15,
+      9.99,
       true
      ],
      [
@@ -7563,27 +11663,11 @@ window.PROOF_GRAPH = {
       true
      ],
      [
-      "B03",
-      "ground_test",
-      "Amazon",
-      1.0,
-      9.99,
-      false
-     ],
-     [
-      "B04",
-      "ground_test",
-      "Amazon",
-      1.0,
-      15.0,
-      true
-     ],
-     [
       "R11",
       "airframe",
       "Local",
       1.0,
-      10.0,
+      11.99,
       true
      ],
      [
@@ -7593,14 +11677,6 @@ window.PROOF_GRAPH = {
       1.0,
       10.99,
       false
-     ],
-     [
-      "R13",
-      "airframe",
-      "Amazon",
-      1.0,
-      6.0,
-      true
      ],
      [
       "T1",
@@ -7643,30 +11719,6 @@ window.PROOF_GRAPH = {
       false
      ],
      [
-      "T6",
-      "ground_test",
-      "Amazon",
-      1.0,
-      14.99,
-      true
-     ],
-     [
-      "T7",
-      "ground_test",
-      "Amazon",
-      1.0,
-      23.79,
-      true
-     ],
-     [
-      "T8",
-      "ground_test",
-      "Amazon",
-      1.0,
-      24.69,
-      true
-     ],
-     [
       "T9",
       "ground_test",
       "Amazon",
@@ -7685,10 +11737,10 @@ window.PROOF_GRAPH = {
      [
       "R15",
       "airframe",
-      "Carbonwebshop",
-      1.0,
-      48.73,
-      false
+      "eBay",
+      2.0,
+      19.5,
+      true
      ],
      [
       "T11",
@@ -7745,6 +11797,246 @@ window.PROOF_GRAPH = {
       1.0,
       5.37,
       false
+     ],
+     [
+      "V08",
+      "avionics",
+      "RDQ",
+      1.0,
+      36.99,
+      false
+     ],
+     [
+      "R17",
+      "airframe",
+      "AMain",
+      1.0,
+      7.15,
+      true
+     ],
+     [
+      "R18",
+      "airframe",
+      "Local",
+      2.0,
+      1.99,
+      false
+     ],
+     [
+      "W12",
+      "power",
+      "RMRC",
+      4.0,
+      0.79,
+      false
+     ],
+     [
+      "W13",
+      "power",
+      "RMRC",
+      1.0,
+      1.46,
+      true
+     ],
+     [
+      "W14",
+      "power",
+      "RMRC",
+      1.0,
+      4.99,
+      false
+     ],
+     [
+      "W15",
+      "power",
+      "RMRC",
+      1.0,
+      5.49,
+      true
+     ],
+     [
+      "W16",
+      "power",
+      "RMRC",
+      1.0,
+      2.09,
+      true
+     ],
+     [
+      "W17",
+      "power",
+      "DollarTree",
+      1.0,
+      1.5,
+      false
+     ],
+     [
+      "W18",
+      "power",
+      "DollarTree",
+      1.0,
+      1.5,
+      false
+     ],
+     [
+      "G06",
+      "ground_test",
+      "Local",
+      1.0,
+      11.99,
+      true
+     ],
+     [
+      "G07",
+      "ground_test",
+      "Amazon",
+      1.0,
+      10.49,
+      true
+     ],
+     [
+      "G08",
+      "ground_test",
+      "Amazon",
+      1.0,
+      9.99,
+      true
+     ],
+     [
+      "G09",
+      "ground_test",
+      "Local",
+      1.0,
+      6.99,
+      true
+     ],
+     [
+      "G10",
+      "ground_test",
+      "Local",
+      1.0,
+      5.99,
+      true
+     ],
+     [
+      "G11",
+      "ground_test",
+      "Local",
+      1.0,
+      13.98,
+      true
+     ],
+     [
+      "T7",
+      "airframe",
+      "DollarTree",
+      1.0,
+      1.5,
+      true
+     ],
+     [
+      "C09",
+      "ground_test",
+      "DollarTree",
+      4.0,
+      1.5,
+      true
+     ],
+     [
+      "C10",
+      "ground_test",
+      "Local",
+      1.0,
+      5.68,
+      true
+     ],
+     [
+      "C11",
+      "ground_test",
+      "DollarTree",
+      1.0,
+      4.5,
+      true
+     ],
+     [
+      "C12",
+      "airframe",
+      "Local",
+      1.0,
+      10.55,
+      true
+     ],
+     [
+      "C01",
+      "airframe",
+      "USComposites",
+      1.0,
+      5.95,
+      false
+     ],
+     [
+      "C02",
+      "airframe",
+      "USComposites",
+      1.0,
+      3.95,
+      false
+     ],
+     [
+      "C03",
+      "airframe",
+      "USComposites",
+      10.0,
+      0.5,
+      false
+     ],
+     [
+      "C04",
+      "airframe",
+      "DollarTree",
+      4.0,
+      1.5,
+      false
+     ],
+     [
+      "C05",
+      "airframe",
+      "Local",
+      1.0,
+      9.99,
+      true
+     ],
+     [
+      "C06",
+      "airframe",
+      "DollarTree",
+      1.0,
+      10.75,
+      true
+     ],
+     [
+      "C07",
+      "ground_test",
+      "Local",
+      1.0,
+      20.64,
+      true
+     ],
+     [
+      "C08",
+      "airframe",
+      "Local",
+      1.0,
+      2.0,
+      true
+     ],
+     [
+      "C13",
+      "airframe",
+      "DollarTree",
+      1.0,
+      2.75,
+      true
      ]
     ],
     "tax": 0.1025,
@@ -7755,40 +12047,28 @@ window.PROOF_GRAPH = {
       2.99
      ],
      [
-      "Alcobra",
-      10.71
-     ],
-     [
       "Amazon",
       0.0
      ],
      [
-      "Carbonwebshop",
-      25.0
+      "DollarTree",
+      0.0
      ],
      [
       "Local",
       0.0
      ],
      [
-      "Prusa",
-      10.71
+      "MotionRC",
+      0.0
      ],
      [
       "RDQ",
-      10.71
+      21.42
      ],
      [
       "RMRC",
-      0.0
-     ],
-     [
-      "SparkFun",
-      8.0
-     ],
-     [
-      "TMotor",
-      0.0
+      21.42
      ],
      [
       "USComposites",
@@ -7808,16 +12088,31 @@ window.PROOF_GRAPH = {
      ],
      [
       "eBay",
-      8.95
+      4.99
      ]
     ],
     "bump": 0.3,
     "tubes": [
-     "R02",
-     "R08",
-     "R10",
-     "R15",
-     "R16"
+     [
+      "R02",
+      1.0
+     ],
+     [
+      "R08",
+      2.0
+     ],
+     [
+      "R10",
+      1.0
+     ],
+     [
+      "R15",
+      1.0
+     ],
+     [
+      "R16",
+      2.0
+     ]
     ],
     "rship": [
      10.71,
@@ -7846,14 +12141,14 @@ window.PROOF_GRAPH = {
     "A-U1"
    ],
    "how": "python -I qp/A/bom_a.py (reads BOM-A.csv) gives the same total and margin. AM-013: the only budget gate is the total incl. crash reserve <= $2,000.",
-   "value": 1991.9001625,
+   "value": 1999.5440125000002,
    "defined_in": "redesign/qp/A/proofs/claims.a3_program.json",
    "reasons": [
     "uses P:cost.ship_usd, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: bom_a.py SHIP per distinct ship group, read from bom_a.py (single source, D-230), EST)",
     "uses P:cost.reserve_ship_usd, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: bom_a.py reserve(): 3 shipments at the original EST (definition unchanged, AM-018))"
    ],
    "status": "UNVERIFIED",
-   "margin": 0.004049918749999961,
+   "margin": 0.0002279937499998823,
    "importance": 1
   },
   {
@@ -7867,7 +12162,7 @@ window.PROOF_GRAPH = {
     "A-U1"
    ],
    "how": "python -I qp/A/bom_a.py; the board G7 rule (margin >= $100 at +30 %) is information only since AM-013.",
-   "value": -100.08352625000043,
+   "value": -124.6981587500004,
    "defined_in": "redesign/qp/A/proofs/claims.a3_program.json",
    "reasons": [
     "uses P:cost.ship_usd, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: bom_a.py SHIP per distinct ship group, read from bom_a.py (single source, D-230), EST)",
@@ -7887,7 +12182,7 @@ window.PROOF_GRAPH = {
     "A-U1"
    ],
    "how": "python -I qp/A/bom_a.py; information only since AM-013; Makers Pass outside the budget (user, memory).",
-   "value": 2100.0835262500004,
+   "value": 2124.6981587500004,
    "defined_in": "redesign/qp/A/proofs/claims.a3_program.json",
    "reasons": [
     "uses P:cost.ship_usd, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: bom_a.py SHIP per distinct ship group, read from bom_a.py (single source, D-230), EST)",
@@ -7902,7 +12197,7 @@ window.PROOF_GRAPH = {
    "title": "schedule",
    "script": "redesign/qp/A/proofs/claims_a3_program.py",
    "function": "schedule",
-   "equation": "schedule_a.py: gates F01-F06 at booked x p mornings a week, one crash loop after F04; slack = deadline - end of F06; latest-safe F01 start by search",
+   "equation": "schedule_a.py: gates F01-F06 at booked x p mornings a week, p per gate from the wind limit of the flight card, one crash loop after F04; slack = deadline - end of F06; latest-safe F01 start by search",
    "inputs": {
     "gates": "P:sched.gates",
     "start": "P:sched.start",
@@ -7913,13 +12208,15 @@ window.PROOF_GRAPH = {
     "booked": "P:sched.booked",
     "p": "P:sched.p_fly",
     "p_sens": "P:sched.p_fly_sens",
-    "req_f01": "P:sched.latest_safe_f01"
+    "req_f01": "P:sched.latest_safe_f01",
+    "closed": "P:sched.closed"
    },
    "outputs": {
-    "slack_days": 2,
-    "f01_slack_days": 2,
-    "f01_to_req_days": 2,
-    "slack_sens_days": -13
+    "slack_days": 3,
+    "f01_slack_days": 3,
+    "f01_to_req_days": 1,
+    "slack_sens_days": -9,
+    "slack_wait_days": -5
    },
    "input_values": {
     "gates": [
@@ -7930,7 +12227,7 @@ window.PROOF_GRAPH = {
      5,
      3
     ],
-    "start": "2027-02-16",
+    "start": "2027-02-17",
     "deadline": "2027-04-30",
     "repair": 11,
     "redo": 3,
@@ -7938,14 +12235,38 @@ window.PROOF_GRAPH = {
      "2027-03-22",
      "2027-03-26"
     ],
-    "booked": 4,
-    "p": 0.72,
-    "p_sens": 0.6,
-    "req_f01": "2027-02-18"
+    "booked": 5,
+    "p": [
+     0.66,
+     0.66,
+     0.58,
+     0.58,
+     0.58,
+     0.58
+    ],
+    "p_sens": [
+     0.66,
+     0.66,
+     0.45,
+     0.45,
+     0.45,
+     0.45
+    ],
+    "req_f01": "2027-02-18",
+    "closed": [
+     [
+      "2027-02-13",
+      "2027-02-15"
+     ],
+     [
+      "2027-03-20",
+      "2027-03-28"
+     ]
+    ]
    },
    "defined_in": "redesign/qp/A/proofs/claims.a3_program.json",
    "status": "CHECKED",
-   "importance": 4
+   "importance": 5
   },
   {
    "id": "CL-A-SCHED-SLACK",
@@ -7962,27 +12283,27 @@ window.PROOF_GRAPH = {
    "verifies": [
     "A-U2"
    ],
-   "how": "Input is the plan WITHOUT the coupon tests. With 48 h EST of coupon tests (schedule_a.py, T-304) F01 moves to 2 Mar 2027 and the slack is -11 d. Decision open (audit E4-6). Basis: F01 starts Tue 16 Feb 2027, 4 booked mornings a week, p 0.72 EST, one crash loop, F06 ends 28 Apr; Jacobs reopening 19 Jan is ASSUMED.",
-   "value": 2,
+   "how": "Plan: 40 team hours a week (AM-458 D16), 48 h EST of coupon tests included, main order after TP-1 on 22 Jan, one repair set made before Jacobs closes on 20 Mar. If the main order waits for 29 Jan the plan ends 4 days late; everything ordered at once gives +11 d (schedule_a.py). Basis: F01 starts Wed 17 Feb 2027, 5 booked mornings a week, 66 % of them under the hover wind limit of 2.5 m/s (F01, F02) and 58 % under the limit for flights with a transition (F03 to F06), EST, one crash loop, F06 ends 27 Apr. With 4 mornings a week it ends 11 May, 11 days late. Five mornings take 51 to 55 team hours a week in the flight weeks, more than the 40 of AM-458 D16 (T-411, docs: SCHEDULE-A.md). Jacobs reopening 19 Jan is ASSUMED.",
+   "value": 3,
    "defined_in": "redesign/qp/A/proofs/claims.a3_program.json",
    "reasons": [
     "uses P:sched.gates, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: schedule_a.py GATES: F01-F06 = 22 flown mornings (H2 plan numbers))",
-    "uses P:sched.start, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: plan start of F01 WITHOUT the coupon tests (AM-037 plan, T-103, D-248; Jacobs reopening 19 Jan assumed). With 48 h EST of coupon tests (schedule_a.py, T-304) F01 moves to 2 Mar 2027 and the slack is -11 d. Decision open (audit E4-6))",
+    "uses P:sched.start, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: schedule_a.py f01_start(): Jacobs closed 13 to 15 Feb (checks that need no shop fall there), 40 team hours a week (AM-458 D16), 48 h EST of coupon tests included, the main order placed after TP-1 on 22 Jan (AM-458 D2), 7 d lead EST; Jacobs reopening 19 Jan assumed (AM-458 D13, check after the break))",
     "uses P:sched.repair_days, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: crash repair loop after F04 (K09-L CR1 10.5 d rounded up))",
     "uses P:sched.redo, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: F04 repeated after the repair)",
     "uses P:sched.recess, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: spring recess books +1 morning (third-party calendar, not confirmed))",
-    "uses P:sched.p_fly, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: flyable fraction, low end of 72-81 % (DECISION.md l.175, a K09-L basis; RFS wind unmeasured))",
-    "uses P:sched.p_fly_sens, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: sensitivity, SCHEDULE-A.md basis table)"
+    "uses P:sched.p_fly, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: share of mornings under the wind limit of the flight card, per gate F01 to F06: 2.5 m/s hover only (D-301, T-405), 2.0 m/s with a transition; Oakland airport records, 446 mornings, 7 to 11 h, the lower of Oakland and Concord (docs/audits/2026-12-24-T390-cruise-rule.md, mechanism/out/T352_tip/wx390.txt). Field wind unmeasured. Was 0.72 for all)",
+    "uses P:sched.p_fly_sens, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: sensitivity: the Oakland share at 1.5 m/s for F03 to F06 (wx390.txt))"
    ],
    "status": "UNVERIFIED",
-   "margin": 2.0,
+   "margin": 3.0,
    "margin_abs": true,
    "importance": 1
   },
   {
    "id": "CL-A-SCHED-F01",
    "type": "claim",
-   "title": "Latest-safe F01 start minus the planned start (16 Feb, AM-037)",
+   "title": "Latest-safe F01 start minus the planned start (17 Feb, AM-037)",
    "calc": "CALC-A-SCHED",
    "output": "f01_slack_days",
    "unit": "d",
@@ -7994,27 +12315,27 @@ window.PROOF_GRAPH = {
    "verifies": [
     "A-D8"
    ],
-   "how": "Input is the plan WITHOUT the coupon tests. With 48 h EST of coupon tests (schedule_a.py, T-304) F01 moves to 2 Mar 2027 and the slack is -11 d. Decision open (audit E4-6). Latest safe start 18 Feb against the planned 16 Feb.",
-   "value": 2,
+   "how": "Plan: 40 team hours a week (AM-458 D16), 48 h EST of coupon tests included, main order after TP-1 on 22 Jan, one repair set made before Jacobs closes on 20 Mar. If the main order waits for 29 Jan the plan ends 4 days late; everything ordered at once gives +11 d (schedule_a.py). Latest safe start 20 Feb against the planned 17 Feb.",
+   "value": 3,
    "defined_in": "redesign/qp/A/proofs/claims.a3_program.json",
    "reasons": [
     "uses P:sched.gates, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: schedule_a.py GATES: F01-F06 = 22 flown mornings (H2 plan numbers))",
-    "uses P:sched.start, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: plan start of F01 WITHOUT the coupon tests (AM-037 plan, T-103, D-248; Jacobs reopening 19 Jan assumed). With 48 h EST of coupon tests (schedule_a.py, T-304) F01 moves to 2 Mar 2027 and the slack is -11 d. Decision open (audit E4-6))",
+    "uses P:sched.start, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: schedule_a.py f01_start(): Jacobs closed 13 to 15 Feb (checks that need no shop fall there), 40 team hours a week (AM-458 D16), 48 h EST of coupon tests included, the main order placed after TP-1 on 22 Jan (AM-458 D2), 7 d lead EST; Jacobs reopening 19 Jan assumed (AM-458 D13, check after the break))",
     "uses P:sched.repair_days, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: crash repair loop after F04 (K09-L CR1 10.5 d rounded up))",
     "uses P:sched.redo, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: F04 repeated after the repair)",
     "uses P:sched.recess, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: spring recess books +1 morning (third-party calendar, not confirmed))",
-    "uses P:sched.p_fly, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: flyable fraction, low end of 72-81 % (DECISION.md l.175, a K09-L basis; RFS wind unmeasured))",
-    "uses P:sched.p_fly_sens, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: sensitivity, SCHEDULE-A.md basis table)"
+    "uses P:sched.p_fly, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: share of mornings under the wind limit of the flight card, per gate F01 to F06: 2.5 m/s hover only (D-301, T-405), 2.0 m/s with a transition; Oakland airport records, 446 mornings, 7 to 11 h, the lower of Oakland and Concord (docs/audits/2026-12-24-T390-cruise-rule.md, mechanism/out/T352_tip/wx390.txt). Field wind unmeasured. Was 0.72 for all)",
+    "uses P:sched.p_fly_sens, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: sensitivity: the Oakland share at 1.5 m/s for F03 to F06 (wx390.txt))"
    ],
    "status": "UNVERIFIED",
-   "margin": 2.0,
+   "margin": 3.0,
    "margin_abs": true,
    "importance": 1
   },
   {
    "id": "CL-A-SCHED-F01-DATE",
    "type": "claim",
-   "title": "Days from the planned F01 start (16 Feb) to the 2027-02-18 trigger",
+   "title": "Days from the planned F01 start (17 Feb) to the 2027-02-18 trigger",
    "calc": "CALC-A-SCHED",
    "output": "f01_to_req_days",
    "unit": "d",
@@ -8026,42 +12347,65 @@ window.PROOF_GRAPH = {
    "verifies": [
     "A-D8"
    ],
-   "how": "Input is the plan WITHOUT the coupon tests. With 48 h EST of coupon tests (schedule_a.py, T-304) F01 moves to 2 Mar 2027 and the slack is -11 d. Decision open (audit E4-6). First tethered hover 16-21 Feb against the 2027-02-18 trigger (BOARD QP-3 R4).",
-   "value": 2,
+   "how": "Plan: 40 team hours a week (AM-458 D16), 48 h EST of coupon tests included, main order after TP-1 on 22 Jan, one repair set made before Jacobs closes on 20 Mar. If the main order waits for 29 Jan the plan ends 4 days late; everything ordered at once gives +11 d (schedule_a.py). First tethered hover 17-22 Feb against the 2027-02-18 trigger (BOARD QP-3 R4).",
+   "value": 1,
    "defined_in": "redesign/qp/A/proofs/claims.a3_program.json",
    "reasons": [
     "uses P:sched.gates, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: schedule_a.py GATES: F01-F06 = 22 flown mornings (H2 plan numbers))",
-    "uses P:sched.start, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: plan start of F01 WITHOUT the coupon tests (AM-037 plan, T-103, D-248; Jacobs reopening 19 Jan assumed). With 48 h EST of coupon tests (schedule_a.py, T-304) F01 moves to 2 Mar 2027 and the slack is -11 d. Decision open (audit E4-6))",
+    "uses P:sched.start, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: schedule_a.py f01_start(): Jacobs closed 13 to 15 Feb (checks that need no shop fall there), 40 team hours a week (AM-458 D16), 48 h EST of coupon tests included, the main order placed after TP-1 on 22 Jan (AM-458 D2), 7 d lead EST; Jacobs reopening 19 Jan assumed (AM-458 D13, check after the break))",
     "uses P:sched.repair_days, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: crash repair loop after F04 (K09-L CR1 10.5 d rounded up))",
     "uses P:sched.redo, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: F04 repeated after the repair)",
     "uses P:sched.recess, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: spring recess books +1 morning (third-party calendar, not confirmed))",
-    "uses P:sched.p_fly, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: flyable fraction, low end of 72-81 % (DECISION.md l.175, a K09-L basis; RFS wind unmeasured))",
-    "uses P:sched.p_fly_sens, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: sensitivity, SCHEDULE-A.md basis table)"
+    "uses P:sched.p_fly, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: share of mornings under the wind limit of the flight card, per gate F01 to F06: 2.5 m/s hover only (D-301, T-405), 2.0 m/s with a transition; Oakland airport records, 446 mornings, 7 to 11 h, the lower of Oakland and Concord (docs/audits/2026-12-24-T390-cruise-rule.md, mechanism/out/T352_tip/wx390.txt). Field wind unmeasured. Was 0.72 for all)",
+    "uses P:sched.p_fly_sens, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: sensitivity: the Oakland share at 1.5 m/s for F03 to F06 (wx390.txt))"
    ],
    "status": "UNVERIFIED",
-   "margin": 2.0,
+   "margin": 1.0,
    "margin_abs": true,
    "importance": 1
   },
   {
    "id": "CL-A-SCHED-SENS",
    "type": "claim",
-   "title": "Slack at p 0.60 (sensitivity, not the baseline)",
+   "title": "Slack if only 45 % of the mornings are calm enough for a transition (sensitivity, not the baseline)",
    "calc": "CALC-A-SCHED",
    "output": "slack_sens_days",
    "unit": "d",
-   "how": "Input is the plan WITHOUT the coupon tests. With 48 h EST of coupon tests (schedule_a.py, T-304) F01 moves to 2 Mar 2027 and the slack is -11 d. Decision open (audit E4-6).",
-   "note": "Sensitivity, no limit stated: at p 0.60 the plan ends 13 days after the deadline from the 16 Feb start, with 4 booked mornings and one crash loop.",
-   "value": -13,
+   "how": "Plan: 40 team hours a week (AM-458 D16), 48 h EST of coupon tests included, main order after TP-1 on 22 Jan, one repair set made before Jacobs closes on 20 Mar. If the main order waits for 29 Jan the plan ends 4 days late; everything ordered at once gives +11 d (schedule_a.py).",
+   "note": "Sensitivity, no limit stated: 45 % is the share of Oakland mornings at 1.5 m/s or less. The plan then ends 9 days after the deadline; a sixth booked morning a week brings it back to 1 day before.",
+   "value": -9,
    "defined_in": "redesign/qp/A/proofs/claims.a3_program.json",
    "reasons": [
     "uses P:sched.gates, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: schedule_a.py GATES: F01-F06 = 22 flown mornings (H2 plan numbers))",
-    "uses P:sched.start, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: plan start of F01 WITHOUT the coupon tests (AM-037 plan, T-103, D-248; Jacobs reopening 19 Jan assumed). With 48 h EST of coupon tests (schedule_a.py, T-304) F01 moves to 2 Mar 2027 and the slack is -11 d. Decision open (audit E4-6))",
+    "uses P:sched.start, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: schedule_a.py f01_start(): Jacobs closed 13 to 15 Feb (checks that need no shop fall there), 40 team hours a week (AM-458 D16), 48 h EST of coupon tests included, the main order placed after TP-1 on 22 Jan (AM-458 D2), 7 d lead EST; Jacobs reopening 19 Jan assumed (AM-458 D13, check after the break))",
     "uses P:sched.repair_days, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: crash repair loop after F04 (K09-L CR1 10.5 d rounded up))",
     "uses P:sched.redo, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: F04 repeated after the repair)",
     "uses P:sched.recess, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: spring recess books +1 morning (third-party calendar, not confirmed))",
-    "uses P:sched.p_fly, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: flyable fraction, low end of 72-81 % (DECISION.md l.175, a K09-L basis; RFS wind unmeasured))",
-    "uses P:sched.p_fly_sens, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: sensitivity, SCHEDULE-A.md basis table)"
+    "uses P:sched.p_fly, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: share of mornings under the wind limit of the flight card, per gate F01 to F06: 2.5 m/s hover only (D-301, T-405), 2.0 m/s with a transition; Oakland airport records, 446 mornings, 7 to 11 h, the lower of Oakland and Concord (docs/audits/2026-12-24-T390-cruise-rule.md, mechanism/out/T352_tip/wx390.txt). Field wind unmeasured. Was 0.72 for all)",
+    "uses P:sched.p_fly_sens, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: sensitivity: the Oakland share at 1.5 m/s for F03 to F06 (wx390.txt))"
+   ],
+   "status": "UNVERIFIED",
+   "importance": 1
+  },
+  {
+   "id": "CL-A-SCHED-REPAIR-WAITS",
+   "type": "claim",
+   "title": "Slack if the crash repair waits for Jacobs to open again on 29 March (information)",
+   "calc": "CALC-A-SCHED",
+   "output": "slack_wait_days",
+   "unit": "d",
+   "how": "Cut and print one repair set (arms, cups, ribs, feet) before Sat 20 Mar and agree on a room for gluing. Without that the plan ends 5 days late; 6 booked mornings a week or ordering everything at once bring it back in (schedule_a.py).",
+   "note": "Information, no limit: it shows what the plan depends on. Review T-342 B3.",
+   "value": -5,
+   "defined_in": "redesign/qp/A/proofs/claims.a3_program.json",
+   "reasons": [
+    "uses P:sched.gates, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: schedule_a.py GATES: F01-F06 = 22 flown mornings (H2 plan numbers))",
+    "uses P:sched.start, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: schedule_a.py f01_start(): Jacobs closed 13 to 15 Feb (checks that need no shop fall there), 40 team hours a week (AM-458 D16), 48 h EST of coupon tests included, the main order placed after TP-1 on 22 Jan (AM-458 D2), 7 d lead EST; Jacobs reopening 19 Jan assumed (AM-458 D13, check after the break))",
+    "uses P:sched.repair_days, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: crash repair loop after F04 (K09-L CR1 10.5 d rounded up))",
+    "uses P:sched.redo, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: F04 repeated after the repair)",
+    "uses P:sched.recess, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: spring recess books +1 morning (third-party calendar, not confirmed))",
+    "uses P:sched.p_fly, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: share of mornings under the wind limit of the flight card, per gate F01 to F06: 2.5 m/s hover only (D-301, T-405), 2.0 m/s with a transition; Oakland airport records, 446 mornings, 7 to 11 h, the lower of Oakland and Concord (docs/audits/2026-12-24-T390-cruise-rule.md, mechanism/out/T352_tip/wx390.txt). Field wind unmeasured. Was 0.72 for all)",
+    "uses P:sched.p_fly_sens, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: sensitivity: the Oakland share at 1.5 m/s for F03 to F06 (wx390.txt))"
    ],
    "status": "UNVERIFIED",
    "importance": 1
@@ -8081,12 +12425,12 @@ window.PROOF_GRAPH = {
     "ASM-A-TRUNK"
    ],
    "outputs": {
-    "ratio": 1.0
+    "ratio": 0.996
    },
    "input_values": {
     "box": [
      0.95,
-     0.5,
+     0.498,
      0.394
     ],
     "lim": [
@@ -8097,6 +12441,140 @@ window.PROOF_GRAPH = {
    },
    "defined_in": "redesign/qp/A/proofs/claims.a3_program.json",
    "status": "CHECKED",
+   "importance": 1
+  },
+  {
+   "id": "CALC-A-SEDAN",
+   "type": "calculation",
+   "title": "sedan fit",
+   "script": "redesign/qp/A/proofs/claims_a3_program.py",
+   "function": "sedan_fit",
+   "equation": "per sedan: max(span / inside width, span / (0.95 x lid opening width), length / floor length, height / inside height, height / (0.95 x lid opening height)), aircraft flat with the span across the car; worst of the three mid-size cars, and how many of all seven fit",
+   "inputs": {
+    "box": "P:box.packed_m",
+    "cars": "P:box.sedan",
+    "cut": "P:box.sedan_opening_factor",
+    "n_mid": "P:box.sedan_mid"
+   },
+   "outputs": {
+    "ratio": 0.9351562646118167,
+    "worst_all": 1.0360547036883547,
+    "n_fit": 4
+   },
+   "input_values": {
+    "box": [
+     0.95,
+     0.498,
+     0.394
+    ],
+    "cars": [
+     [
+      "Toyota Camry 2025+",
+      44.5,
+      39.0,
+      20.7,
+      44.9,
+      18.5
+     ],
+     [
+      "Honda Accord 2023+",
+      42.5,
+      39.4,
+      18.5,
+      43.3,
+      18.0
+     ],
+     [
+      "Nissan Altima 2019+",
+      40.9,
+      42.9,
+      20.5,
+      42.1,
+      21.7
+     ],
+     [
+      "Honda Civic 2022+",
+      40.0,
+      39.4,
+      22.4,
+      42.1,
+      18.5
+     ],
+     [
+      "Nissan Sentra 2020+",
+      40.0,
+      35.0,
+      19.0,
+      39.0,
+      17.0
+     ],
+     [
+      "Hyundai Elantra 2021+",
+      40.0,
+      28.0,
+      17.0,
+      44.5,
+      16.0
+     ],
+     [
+      "Toyota Corolla 2020+",
+      37.0,
+      35.0,
+      17.0,
+      38.0,
+      17.0
+     ]
+    ],
+    "cut": 0.95,
+    "n_mid": 3
+   },
+   "defined_in": "redesign/qp/A/proofs/claims.a3_program.json",
+   "status": "CHECKED",
+   "importance": 2
+  },
+  {
+   "id": "CL-A-SEDAN-FIT",
+   "type": "claim",
+   "title": "Packed aircraft against the trunks of three mid-size sedans (Camry, Accord, Altima), worst dimension (1.0 = just fits)",
+   "calc": "CALC-A-SEDAN",
+   "output": "ratio",
+   "unit": "-",
+   "limit": {
+    "op": "<=",
+    "value": 1.0,
+    "resolved": 1.0
+   },
+   "verifies": [
+    "A-U3"
+   ],
+   "how": "Try a 0.95 x 0.50 x 0.39 m cardboard box in the car that will be used.",
+   "note": "Trunk sizes come from a secondary site and are mostly estimates; its own 5 % allowance is taken off the lid openings. Of the compact cars only the Civic fits; Sentra, Elantra and Corolla do not (CL-A-SEDAN-COUNT).",
+   "value": 0.9351562646118167,
+   "defined_in": "redesign/qp/A/proofs/claims.a3_program.json",
+   "reasons": [
+    "uses P:box.sedan, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: trunk inside width, floor length, height, lid opening width and height; itemfits.com pages read 2026-12-24 (a secondary site that mixes measured and estimated figures; no maker sheet gives all five). First three: mid-size)",
+    "uses P:box.sedan_opening_factor, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: the same site takes 5 % off a lid opening for its taper and seals (read by review T-342, 2026-12-24))"
+   ],
+   "status": "UNVERIFIED",
+   "margin": 0.06484373538818333,
+   "importance": 1
+  },
+  {
+   "id": "CL-A-SEDAN-COUNT",
+   "type": "claim",
+   "title": "How many of seven common sedans take the packed aircraft, with the 5 % allowance (information)",
+   "calc": "CALC-A-SEDAN",
+   "output": "n_fit",
+   "unit": "-",
+   "how": "Try the cardboard box in the car that will be used.",
+   "note": "Information, no limit: Camry, Accord, Altima and Civic fit. The Sentra is 0.9 % and the Elantra 2.1 % over at the lid opening with the allowance; the Corolla is 0.4 in too narrow inside.",
+   "value": 4,
+   "defined_in": "redesign/qp/A/proofs/claims.a3_program.json",
+   "reasons": [
+    "uses P:box.sedan, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: trunk inside width, floor length, height, lid opening width and height; itemfits.com pages read 2026-12-24 (a secondary site that mixes measured and estimated figures; no maker sheet gives all five). First three: mid-size)",
+    "uses P:box.sedan_opening_factor, which is UNVERIFIED (marked UNVERIFIED in redesign/qp/A/params-A.json: the same site takes 5 % off a lid opening for its taper and seals (read by review T-342, 2026-12-24))"
+   ],
+   "status": "UNVERIFIED",
    "importance": 1
   },
   {
@@ -8119,14 +12597,14 @@ window.PROOF_GRAPH = {
     "ASM-A-TRUNK"
    ],
    "note": "limit 1.0 = the C3(a) box limit; the width 0.50 m sits exactly on the 0.50 m limit (ratio 1.00).",
-   "value": 1.0,
+   "value": 0.996,
    "defined_in": "redesign/qp/A/proofs/claims.a3_program.json",
    "reasons": [
     "uses ASM-A-TRUNK, which is UNVERIFIED (assumption marked UNVERIFIED by its author)",
     "uses ASM-A-TRUNK, which is UNVERIFIED (assumption marked UNVERIFIED by its author)"
    ],
    "status": "UNVERIFIED",
-   "margin": 0.0,
+   "margin": 0.0040000000000000036,
    "importance": 1
   },
   {
@@ -8327,10 +12805,10 @@ window.PROOF_GRAPH = {
     "v": "P:cad3d.assy_steps_ok"
    },
    "outputs": {
-    "v": 77
+    "v": 78
    },
    "input_values": {
-    "v": 77
+    "v": 78
    },
    "defined_in": "redesign/qp/A/proofs/claims.a3_program.json",
    "status": "CHECKED",
@@ -8352,10 +12830,10 @@ window.PROOF_GRAPH = {
     "A-U4"
    ],
    "how": "python -I qp/A/cad/a_assembly.py: 0 blocked, 0 unsupported, no wire laid before its ends. Definition (T-123c, audit m2): every plan step, including the steps that place no part, counted from cad/out/ASSEMBLY.md; the limit is the step count the build guide states (77), so a step dropped from the sweep fails the claim. Was 60 against 60 (T-099 gates record: 66 steps).",
-   "value": 77,
+   "value": 78,
    "defined_in": "redesign/qp/A/proofs/claims.a3_program.json",
    "status": "CHECKED",
-   "margin": 0.0,
+   "margin": 0.012987012987012988,
    "importance": 1
   },
   {
@@ -8369,10 +12847,10 @@ window.PROOF_GRAPH = {
     "v": "P:cad3d.assy_parts_placed"
    },
    "outputs": {
-    "v": 137
+    "v": 138
    },
    "input_values": {
-    "v": 137
+    "v": 138
    },
    "defined_in": "redesign/qp/A/proofs/claims.a3_program.json",
    "status": "CHECKED",
@@ -8388,13 +12866,13 @@ window.PROOF_GRAPH = {
    "limit": {
     "op": ">=",
     "ref": "P:cad3d.parts",
-    "resolved": 137
+    "resolved": 138
    },
    "verifies": [
     "A-U4"
    ],
    "how": "a_assembly.py: 129 of 129 parts placed (T-099 gates record 2026-11-23), none missing from the sequence.",
-   "value": 137,
+   "value": 138,
    "defined_in": "redesign/qp/A/proofs/claims.a3_program.json",
    "status": "CHECKED",
    "margin": 0.0,
@@ -8410,7 +12888,7 @@ window.PROOF_GRAPH = {
    "source": "SRC-A-MGATE",
    "note": "mission_gate_a.py G (also prop_a.py)",
    "status": "CHECKED",
-   "importance": 16
+   "importance": 18
   },
   {
    "id": "P:env.rho_kgm3",
@@ -8422,7 +12900,7 @@ window.PROOF_GRAPH = {
    "source": "SRC-A-MISSION",
    "note": "MISSION.md s1: rho 1.20 for the stall and cruise numbers",
    "status": "CHECKED",
-   "importance": 1
+   "importance": 7
   },
   {
    "id": "P:req.mass_gate_kg",
@@ -8458,7 +12936,7 @@ window.PROOF_GRAPH = {
    "source": "SRC-A-USER",
    "note": "AM-103 (user 2026-12-02): mass is not a hard constraint as long as it flies; the team can carry up to about 20 kg (user cap 25 kg, A-U5)",
    "status": "CHECKED",
-   "importance": 12
+   "importance": 17
   },
   {
    "id": "P:req.mass_user_max_kg",
@@ -8518,7 +12996,7 @@ window.PROOF_GRAPH = {
    "source": "SRC-A-REQ",
    "note": "A-P3: window >= +-5 % (R2 floor)",
    "status": "CHECKED",
-   "importance": 4
+   "importance": 3
   },
   {
    "id": "P:req.entry_low_w",
@@ -8530,7 +13008,7 @@ window.PROOF_GRAPH = {
    "source": "SRC-A-REQ",
    "note": "A-P3: entry thrust >= 1.33 W",
    "status": "CHECKED",
-   "importance": 6
+   "importance": 4
   },
   {
    "id": "P:req.entry_high_frac",
@@ -8542,7 +13020,7 @@ window.PROOF_GRAPH = {
    "source": "SRC-A-REQ",
    "note": "A-P3: entry <= 0.80 x T/W sag",
    "status": "CHECKED",
-   "importance": 6
+   "importance": 4
   },
   {
    "id": "P:req.sm_min_pct",
@@ -8590,22 +13068,22 @@ window.PROOF_GRAPH = {
    "source": "SRC-A-REQ",
    "note": "A-P4 hard aft limit = design-band lower end 43.0 mm - 0.05 x 245 mm chord (D-280: 43.0 = lowest NP estimate on the drawn 0.95 m planform 45.2 less the D-265 allowance 2.2 mm; D-265 was 44 = 46.2 less the same allowance, limit 31.75 for the arms, pods and hub ahead, not modelled; was 25.9 with NP 38.2)",
    "status": "CHECKED",
-   "importance": 4
+   "importance": 3
   },
   {
    "id": "P:req.cg_fly_fwd_mm",
    "type": "parameter",
    "title": "req.cg_fly_fwd_mm",
    "file": "redesign/qp/A/params-A.json",
-   "value": 26.0,
+   "value": 24.0,
    "unit": "mm",
    "source": "SRC-A-REQ",
-   "note": "A-P4: forward flying limit 26 mm (EST, linear between two D-272 SITL points, TEST-PLAN-O4B.md Flight settings)",
+   "note": "A-P4: forward flying limit 24.0 mm (D-293): the most forward CG at which every simulated flight limit was met, still air, the wind limit of the flight card and high drag; was 26 mm, EST between two D-272 points",
    "reasons": [
-    "marked UNVERIFIED in redesign/qp/A/params-A.json: A-P4: forward flying limit 26 mm (EST, linear between two D-272 SITL points, TEST-PLAN-O4B.md Flight settings)"
+    "marked UNVERIFIED in redesign/qp/A/params-A.json: A-P4: forward flying limit 24.0 mm (D-293): the most forward CG at which every simulated flight limit was met, still air, the wind limit of the flight card and high drag; was 26 mm, EST between two D-272 points"
    ],
    "status": "UNVERIFIED",
-   "importance": 2
+   "importance": 4
   },
   {
    "id": "P:req.cant_yaw_sum_max_m",
@@ -8624,12 +13102,12 @@ window.PROOF_GRAPH = {
    "type": "parameter",
    "title": "req.wire12_steady_a",
    "file": "redesign/qp/A/params-A.json",
-   "value": 44.0,
+   "value": 37.5,
    "unit": "A",
-   "source": "SRC-A-V3",
-   "note": "double-check V3 s6 item 2: 12 AWG, 55 A x 0.8 = 44 A steady (the hangar's rating); no wire data sheet read",
+   "source": "SRC-A-RAYCHEM",
+   "note": "Raychem conductor table, 12 AWG: 37.5 A for a 60 C rise, one wire in free air at 40 C ambient. The seller of the bought silicone wire (RMRC, W11) states no rating. Was 44 A (the hangar's 55 A x 0.8, no data sheet)",
    "reasons": [
-    "marked UNVERIFIED in redesign/qp/A/params-A.json: double-check V3 s6 item 2: 12 AWG, 55 A x 0.8 = 44 A steady (the hangar's rating); no wire data sheet read"
+    "marked UNVERIFIED in redesign/qp/A/params-A.json: Raychem conductor table, 12 AWG: 37.5 A for a 60 C rise, one wire in free air at 40 C ambient. The seller of the bought silicone wire (RMRC, W11) states no rating. Was 44 A (the hangar's 55 A x 0.8, no data sheet)"
    ],
    "status": "UNVERIFIED",
    "importance": 1
@@ -8890,6 +13368,18 @@ window.PROOF_GRAPH = {
    "importance": 1
   },
   {
+   "id": "P:req.tip_lean_factor",
+   "type": "parameter",
+   "title": "req.tip_lean_factor",
+   "file": "redesign/qp/A/params-A.json",
+   "value": 1.5,
+   "unit": "-",
+   "source": "SRC-A-REQ",
+   "note": "A-P9 (D-294): a standing aircraft may lean to the static tip-over angle divided by 1.5",
+   "status": "CHECKED",
+   "importance": 2
+  },
+  {
    "id": "P:req.vd_ms",
    "type": "parameter",
    "title": "req.vd_ms",
@@ -8899,7 +13389,19 @@ window.PROOF_GRAPH = {
    "source": "SRC-A-REQ",
    "note": "A-P13: VD 24 m/s (D-186)",
    "status": "CHECKED",
-   "importance": 7
+   "importance": 12
+  },
+  {
+   "id": "P:req.vd_over_vh",
+   "type": "parameter",
+   "title": "req.vd_over_vh",
+   "file": "redesign/qp/A/params-A.json",
+   "value": 1.25,
+   "unit": "-",
+   "source": "SRC-A-REQ",
+   "note": "D-186: VD at least 1.25 times the highest level speed",
+   "status": "CHECKED",
+   "importance": 2
   },
   {
    "id": "P:req.flutter_factor",
@@ -8978,10 +13480,58 @@ window.PROOF_GRAPH = {
    "type": "parameter",
    "title": "req.fence_bound_m",
    "file": "redesign/qp/A/params-A.json",
-   "value": 240.0,
+   "value": 215.0,
    "unit": "m",
    "source": "SRC-A-REQ",
-   "note": "A-P24: fence 250 m (240 m after FENCE_MARGIN 10)",
+   "note": "A-P24 (D-300): a normal flight stays inside FENCE_RADIUS; the breach is recorded at the radius itself (V4 S1-9). Was 240 m",
+   "status": "CHECKED",
+   "importance": 1
+  },
+  {
+   "id": "P:req.clear_circle_m",
+   "type": "parameter",
+   "title": "req.clear_circle_m",
+   "file": "redesign/qp/A/params-A.json",
+   "value": 350.0,
+   "unit": "m",
+   "source": "SRC-A-REQ",
+   "note": "A-P24 (D-300): circle around home without people or buildings; the field is not chosen",
+   "status": "CHECKED",
+   "importance": 1
+  },
+  {
+   "id": "P:req.vne_over_vd",
+   "type": "parameter",
+   "title": "req.vne_over_vd",
+   "file": "redesign/qp/A/params-A.json",
+   "value": 0.9,
+   "unit": "-",
+   "source": "SRC-A-REQ",
+   "note": "never-exceed speed = 0.9 x design dive speed, 14 CFR 23.1505",
+   "status": "CHECKED",
+   "importance": 3
+  },
+  {
+   "id": "P:req.turn_med_min",
+   "type": "parameter",
+   "title": "req.turn_med_min",
+   "file": "redesign/qp/A/params-A.json",
+   "value": 1.21,
+   "unit": "-",
+   "source": "SRC-A-REQ",
+   "note": "D-300: median stall margin in level turns, speed over the stall speed at that bank and mass (docs/audits/2026-12-24-T390-cruise-rule.md)",
+   "status": "CHECKED",
+   "importance": 1
+  },
+  {
+   "id": "P:req.turn_low_min",
+   "type": "parameter",
+   "title": "req.turn_low_min",
+   "file": "redesign/qp/A/params-A.json",
+   "value": 1.13,
+   "unit": "-",
+   "source": "SRC-A-REQ",
+   "note": "D-300: lowest moment in a turn; an upward gust of 0.315 x the hand wind at CLmax 0.70 and 1.99 kg still leaves lift (mechanism/out/T352_tip/line395.txt)",
    "status": "CHECKED",
    "importance": 1
   },
@@ -9054,12 +13604,12 @@ window.PROOF_GRAPH = {
    "type": "parameter",
    "title": "mass.basic_cad_kg",
    "file": "redesign/qp/A/params-A.json",
-   "value": 1.71372,
+   "value": 1.716159,
    "unit": "kg",
    "source": "SRC-A-CADMASS",
    "note": "cad_mass.json mass_basic_kg (CAD, no growth)",
    "status": "CHECKED",
-   "importance": 16
+   "importance": 22
   },
   {
    "id": "P:mass.growth_factor",
@@ -9074,7 +13624,7 @@ window.PROOF_GRAPH = {
     "marked UNVERIFIED in redesign/qp/A/params-A.json: MASS-GATE s7: predicted = basic x 1.1174 / (1 - overrun_frac) (was + 48 g; AM-230, D-286; growth by maturity, ASM-A3-MGA)"
    ],
    "status": "UNVERIFIED",
-   "importance": 13
+   "importance": 18
   },
   {
    "id": "P:mass.overrun_frac",
@@ -9089,7 +13639,7 @@ window.PROOF_GRAPH = {
     "marked UNVERIFIED in redesign/qp/A/params-A.json: MASS-GATE s4: build overrun 3.2 % (K09-L ratio 84 / 2,600). Basis: of predicted mass (AM-230, D-286); was of the 1.47 kg gate (47.04 g). m = basic x growth / (1 - 0.032)"
    ],
    "status": "UNVERIFIED",
-   "importance": 13
+   "importance": 18
   },
   {
    "id": "P:mass.est_cuts_g",
@@ -9204,19 +13754,49 @@ window.PROOF_GRAPH = {
     "marked UNVERIFIED in redesign/qp/A/params-A.json: CAD part PWR-001: 270 g listing (BOM W01) + 3.4 g EST for the XT90 conversion (cad/amodel/electrical.py)"
    ],
    "status": "UNVERIFIED",
-   "importance": 5
+   "importance": 0
+  },
+  {
+   "id": "P:mass.pack_slide_g",
+   "type": "parameter",
+   "title": "mass.pack_slide_g",
+   "file": "redesign/qp/A/params-A.json",
+   "value": 268.3,
+   "unit": "g",
+   "source": "SRC-A-CADMASS",
+   "note": "the part of PWR-001 that slides with the trim: cells and balance plug; the XT90 half on its lead stays taped on the skin. From cad_mass.json: (flying CG - forward-stop CG) x basic mass / trim_fly_m",
+   "reasons": [
+    "marked UNVERIFIED in redesign/qp/A/params-A.json: the part of PWR-001 that slides with the trim: cells and balance plug; the XT90 half on its lead stays taped on the skin. From cad_mass.json: (flying CG - forward-stop CG) x basic mass / trim_fly_m"
+   ],
+   "status": "UNVERIFIED",
+   "importance": 6
   },
   {
    "id": "P:mass.pack_trim_mm",
    "type": "parameter",
    "title": "mass.pack_trim_mm",
    "file": "redesign/qp/A/params-A.json",
-   "value": 29.0,
+   "value": 37.0,
    "unit": "mm",
    "source": "SRC-A-CADMASS",
-   "note": "D-267 (T-109): pack aft travel 29 mm (was 10 mm, FIXES2 s7): tray plate TRAY_X1 19.2 mm, strap channels cut through the wing core at |y| 24.5-45.5 mm so the strap loop clears the LE (strap outer face 21.1 mm, need 281.8 of 300 mm); collide_a / collide_glb_a / a_assembly PASS (mechanism/out/T109_data/TRAY-T109-RESULT.md); cad_mass.json trim_m. D-265 tried 28 mm without the channel: strap crossed the LE, reverted",
+   "note": "D-292 (T-335): mechanical end of the pack travel 37 mm (tray plate to x 19.2 mm). D-267 (T-109): 29 mm (was 10 mm, FIXES2 s7): tray plate TRAY_X1 19.2 mm, strap channels cut through the wing core at |y| 24.5-45.5 mm so the strap loop clears the LE (strap outer face 21.1 mm, need 281.8 of 300 mm); collide_a / collide_glb_a / a_assembly PASS (mechanism/out/T109_data/TRAY-T109-RESULT.md); cad_mass.json trim_m. D-265 tried 28 mm without the channel: strap crossed the LE, reverted",
    "status": "CHECKED",
-   "importance": 5
+   "importance": 6
+  },
+  {
+   "id": "P:mass.pack_trim_fly_mm",
+   "type": "parameter",
+   "title": "mass.pack_trim_fly_mm",
+   "file": "redesign/qp/A/params-A.json",
+   "value": 35.0,
+   "unit": "mm",
+   "source": "SRC-A-CADMASS",
+   "note": "D-292 (T-335): pack position as flown, aft of the forward stop; a foam block ahead of the pack holds it there (PWR-004), cut to length at the weigh-in; cad_mass.json trim_fly_m",
+   "reasons": [
+    "marked UNVERIFIED in redesign/qp/A/params-A.json: D-292 (T-335): pack position as flown, aft of the forward stop; a foam block ahead of the pack holds it there (PWR-004), cut to length at the weigh-in; cad_mass.json trim_fly_m"
+   ],
+   "status": "UNVERIFIED",
+   "importance": 6
   },
   {
    "id": "P:mass.pack_trim_fwd_mm",
@@ -9228,26 +13808,26 @@ window.PROOF_GRAPH = {
    "source": "SRC-A-CADMASS",
    "note": "D-205: forward pack travel 6 mm (D-202: 1 mm; D-199: 6 mm; D-196: 8 mm) (tray front lip 2 mm aft); cad_mass.json trim_fwd_m",
    "status": "CHECKED",
-   "importance": 5
+   "importance": 6
   },
   {
    "id": "P:mass.cg_x_mm",
    "type": "parameter",
    "title": "mass.cg_x_mm",
    "file": "redesign/qp/A/params-A.json",
-   "value": 22.878916042293955,
+   "value": 21.586384203022142,
    "unit": "mm",
    "source": "SRC-A-CADMASS",
    "note": "cad_mass.json cg_x_m, aft of the wing leading edge",
    "status": "CHECKED",
-   "importance": 7
+   "importance": 8
   },
   {
    "id": "P:mass.cg_y_mm",
    "type": "parameter",
    "title": "mass.cg_y_mm",
    "file": "redesign/qp/A/params-A.json",
-   "value": 3.6216663165511287,
+   "value": 4.188469133687496,
    "unit": "mm",
    "source": "SRC-A-CADMASS",
    "note": "cad_mass.json cg_y_m (lateral)",
@@ -9342,7 +13922,733 @@ window.PROOF_GRAPH = {
     "marked UNVERIFIED in redesign/qp/A/params-A.json: prop_a.py T: APC 9x4.5MR static rows of the vendor file PER3_9x45MR.dat (apcprop.com, read 2026-11-14; 13,000 and 14,000 rows from the saved copy mechanism/out/T286_data/E1/src/per3.dat, E1-13), rho 1.225, V = 0"
    ],
    "status": "UNVERIFIED",
-   "importance": 12
+   "importance": 11
+  },
+  {
+   "id": "P:prop.apc_fwd",
+   "type": "parameter",
+   "title": "prop.apc_fwd",
+   "file": "redesign/qp/A/params-A.json",
+   "value": [
+    [
+     4000,
+     [
+      [
+       0.0,
+       0.1148,
+       0.0461
+      ],
+      [
+       0.0223,
+       0.1128,
+       0.0464
+      ],
+      [
+       0.0447,
+       0.1107,
+       0.0465
+      ],
+      [
+       0.067,
+       0.1084,
+       0.0466
+      ],
+      [
+       0.0893,
+       0.106,
+       0.0467
+      ],
+      [
+       0.1117,
+       0.1034,
+       0.0466
+      ],
+      [
+       0.134,
+       0.1006,
+       0.0465
+      ],
+      [
+       0.1563,
+       0.0977,
+       0.0463
+      ],
+      [
+       0.1787,
+       0.0946,
+       0.046
+      ],
+      [
+       0.201,
+       0.0914,
+       0.0456
+      ],
+      [
+       0.2233,
+       0.088,
+       0.0451
+      ],
+      [
+       0.2457,
+       0.0844,
+       0.0445
+      ],
+      [
+       0.268,
+       0.0806,
+       0.0438
+      ],
+      [
+       0.2903,
+       0.0767,
+       0.043
+      ],
+      [
+       0.3126,
+       0.0726,
+       0.042
+      ],
+      [
+       0.335,
+       0.0683,
+       0.041
+      ],
+      [
+       0.3573,
+       0.0638,
+       0.0398
+      ],
+      [
+       0.3796,
+       0.0592,
+       0.0385
+      ],
+      [
+       0.402,
+       0.0545,
+       0.0371
+      ],
+      [
+       0.4243,
+       0.0496,
+       0.0356
+      ],
+      [
+       0.4466,
+       0.0447,
+       0.034
+      ],
+      [
+       0.469,
+       0.0396,
+       0.0322
+      ],
+      [
+       0.4913,
+       0.0345,
+       0.0304
+      ],
+      [
+       0.5136,
+       0.0293,
+       0.0285
+      ],
+      [
+       0.536,
+       0.024,
+       0.0265
+      ],
+      [
+       0.5583,
+       0.0187,
+       0.0245
+      ],
+      [
+       0.5806,
+       0.0133,
+       0.0223
+      ],
+      [
+       0.603,
+       0.008,
+       0.0201
+      ],
+      [
+       0.6253,
+       0.0027,
+       0.0178
+      ]
+     ]
+    ],
+    [
+     6000,
+     [
+      [
+       0.0,
+       0.1152,
+       0.0447
+      ],
+      [
+       0.022,
+       0.1133,
+       0.045
+      ],
+      [
+       0.044,
+       0.1112,
+       0.0452
+      ],
+      [
+       0.066,
+       0.109,
+       0.0453
+      ],
+      [
+       0.088,
+       0.1066,
+       0.0454
+      ],
+      [
+       0.11,
+       0.1041,
+       0.0454
+      ],
+      [
+       0.1319,
+       0.1013,
+       0.0452
+      ],
+      [
+       0.1539,
+       0.0985,
+       0.0451
+      ],
+      [
+       0.1759,
+       0.0955,
+       0.0448
+      ],
+      [
+       0.1979,
+       0.0922,
+       0.0444
+      ],
+      [
+       0.2199,
+       0.0889,
+       0.0439
+      ],
+      [
+       0.2419,
+       0.0854,
+       0.0434
+      ],
+      [
+       0.2639,
+       0.0817,
+       0.0427
+      ],
+      [
+       0.2859,
+       0.0778,
+       0.0419
+      ],
+      [
+       0.3079,
+       0.0738,
+       0.041
+      ],
+      [
+       0.3299,
+       0.0696,
+       0.0399
+      ],
+      [
+       0.3518,
+       0.0653,
+       0.0388
+      ],
+      [
+       0.3738,
+       0.0608,
+       0.0375
+      ],
+      [
+       0.3958,
+       0.0561,
+       0.0361
+      ],
+      [
+       0.4178,
+       0.0514,
+       0.0346
+      ],
+      [
+       0.4398,
+       0.0465,
+       0.033
+      ],
+      [
+       0.4618,
+       0.0416,
+       0.0312
+      ],
+      [
+       0.4838,
+       0.0365,
+       0.0294
+      ],
+      [
+       0.5058,
+       0.0314,
+       0.0275
+      ],
+      [
+       0.5278,
+       0.0263,
+       0.0255
+      ],
+      [
+       0.5498,
+       0.021,
+       0.0234
+      ],
+      [
+       0.5717,
+       0.0158,
+       0.0212
+      ],
+      [
+       0.5937,
+       0.0106,
+       0.0189
+      ],
+      [
+       0.6157,
+       0.0053,
+       0.0165
+      ],
+      [
+       0.6377,
+       0.0001,
+       0.0141
+      ]
+     ]
+    ],
+    [
+     8000,
+     [
+      [
+       0.0,
+       0.1158,
+       0.044
+      ],
+      [
+       0.0224,
+       0.1138,
+       0.0443
+      ],
+      [
+       0.0447,
+       0.1117,
+       0.0445
+      ],
+      [
+       0.0671,
+       0.1094,
+       0.0446
+      ],
+      [
+       0.0894,
+       0.1069,
+       0.0447
+      ],
+      [
+       0.1118,
+       0.1044,
+       0.0447
+      ],
+      [
+       0.1341,
+       0.1016,
+       0.0446
+      ],
+      [
+       0.1565,
+       0.0986,
+       0.0444
+      ],
+      [
+       0.1789,
+       0.0955,
+       0.0441
+      ],
+      [
+       0.2012,
+       0.0922,
+       0.0437
+      ],
+      [
+       0.2236,
+       0.0888,
+       0.0432
+      ],
+      [
+       0.2459,
+       0.0852,
+       0.0426
+      ],
+      [
+       0.2683,
+       0.0814,
+       0.0419
+      ],
+      [
+       0.2906,
+       0.0774,
+       0.041
+      ],
+      [
+       0.313,
+       0.0733,
+       0.0401
+      ],
+      [
+       0.3354,
+       0.069,
+       0.039
+      ],
+      [
+       0.3577,
+       0.0645,
+       0.0377
+      ],
+      [
+       0.3801,
+       0.0598,
+       0.0363
+      ],
+      [
+       0.4024,
+       0.0551,
+       0.0349
+      ],
+      [
+       0.4248,
+       0.0502,
+       0.0333
+      ],
+      [
+       0.4472,
+       0.0452,
+       0.0315
+      ],
+      [
+       0.4695,
+       0.0401,
+       0.0297
+      ],
+      [
+       0.4919,
+       0.035,
+       0.0278
+      ],
+      [
+       0.5142,
+       0.0297,
+       0.0257
+      ],
+      [
+       0.5366,
+       0.0244,
+       0.0235
+      ],
+      [
+       0.5589,
+       0.0191,
+       0.0213
+      ],
+      [
+       0.5813,
+       0.0138,
+       0.0189
+      ],
+      [
+       0.6037,
+       0.0084,
+       0.0165
+      ],
+      [
+       0.626,
+       0.0031,
+       0.014
+      ]
+     ]
+    ],
+    [
+     10000,
+     [
+      [
+       0.0,
+       0.1165,
+       0.0437
+      ],
+      [
+       0.0221,
+       0.1145,
+       0.044
+      ],
+      [
+       0.0441,
+       0.1124,
+       0.0442
+      ],
+      [
+       0.0662,
+       0.1101,
+       0.0443
+      ],
+      [
+       0.0882,
+       0.1077,
+       0.0444
+      ],
+      [
+       0.1103,
+       0.1052,
+       0.0444
+      ],
+      [
+       0.1324,
+       0.1024,
+       0.0443
+      ],
+      [
+       0.1544,
+       0.0995,
+       0.0442
+      ],
+      [
+       0.1765,
+       0.0965,
+       0.0439
+      ],
+      [
+       0.1986,
+       0.0932,
+       0.0435
+      ],
+      [
+       0.2206,
+       0.0899,
+       0.043
+      ],
+      [
+       0.2427,
+       0.0863,
+       0.0424
+      ],
+      [
+       0.2647,
+       0.0826,
+       0.0417
+      ],
+      [
+       0.2868,
+       0.0786,
+       0.0409
+      ],
+      [
+       0.3089,
+       0.0746,
+       0.0399
+      ],
+      [
+       0.3309,
+       0.0703,
+       0.0388
+      ],
+      [
+       0.353,
+       0.0659,
+       0.0376
+      ],
+      [
+       0.3751,
+       0.0613,
+       0.0363
+      ],
+      [
+       0.3971,
+       0.0566,
+       0.0348
+      ],
+      [
+       0.4192,
+       0.0518,
+       0.0332
+      ],
+      [
+       0.4412,
+       0.0469,
+       0.0315
+      ],
+      [
+       0.4633,
+       0.0419,
+       0.0297
+      ],
+      [
+       0.4854,
+       0.0368,
+       0.0277
+      ],
+      [
+       0.5074,
+       0.0316,
+       0.0257
+      ],
+      [
+       0.5295,
+       0.0264,
+       0.0235
+      ],
+      [
+       0.5516,
+       0.0211,
+       0.0213
+      ],
+      [
+       0.5736,
+       0.0158,
+       0.0189
+      ],
+      [
+       0.5957,
+       0.0105,
+       0.0165
+      ],
+      [
+       0.6177,
+       0.0053,
+       0.014
+      ],
+      [
+       0.6398,
+       0.0,
+       0.0114
+      ]
+     ]
+    ]
+   ],
+   "unit": "rpm, J, CT, CP",
+   "source": "SRC-A-APCFWD",
+   "note": "APC 9x4.5MR at forward speed: thrust and power coefficients over advance ratio at 4,000 to 10,000 rpm (D-290)",
+   "reasons": [
+    "marked UNVERIFIED in redesign/qp/A/params-A.json: APC 9x4.5MR at forward speed: thrust and power coefficients over advance ratio at 4,000 to 10,000 rpm (D-290)"
+   ],
+   "status": "UNVERIFIED",
+   "importance": 5
+  },
+  {
+   "id": "P:prop.avionics_w",
+   "type": "parameter",
+   "title": "prop.avionics_w",
+   "file": "redesign/qp/A/params-A.json",
+   "value": 7.4,
+   "unit": "W",
+   "source": "SRC-A-V1",
+   "note": "flight controller, GPS, receiver, servos in cruise: 0.5 A at 14.8 V, EST (sitl/fu_level.py)",
+   "reasons": [
+    "marked UNVERIFIED in redesign/qp/A/params-A.json: flight controller, GPS, receiver, servos in cruise: 0.5 A at 14.8 V, EST (sitl/fu_level.py)"
+   ],
+   "status": "UNVERIFIED",
+   "importance": 5
+  },
+  {
+   "id": "P:prop.dia_m",
+   "type": "parameter",
+   "title": "prop.dia_m",
+   "file": "redesign/qp/A/params-A.json",
+   "value": 0.2286,
+   "unit": "m",
+   "source": "SRC-A-PROPA",
+   "note": "prop_a.py D: 9 in",
+   "status": "CHECKED",
+   "importance": 5
+  },
+  {
+   "id": "P:prop.thr_rule",
+   "type": "parameter",
+   "title": "prop.thr_rule",
+   "file": "redesign/qp/A/params-A.json",
+   "value": [
+    67,
+    71,
+    74
+   ],
+   "unit": "%",
+   "source": "SRC-A-MISSION",
+   "note": "D-300: THR_MAX from the second flight on = throttle reading of the first level flight + 4, rounded down, at most 75; the readings expected at low / middle / high drag are 63.4, 67.0 and 70.5 (mechanism/out/T352_tip/card390.py)",
+   "reasons": [
+    "marked UNVERIFIED in redesign/qp/A/params-A.json: D-300: THR_MAX from the second flight on = throttle reading of the first level flight + 4, rounded down, at most 75; the readings expected at low / middle / high drag are 63.4, 67.0 and 70.5 (mechanism/out/T352_tip/card390.py)"
+   ],
+   "status": "UNVERIFIED",
+   "importance": 2
+  },
+  {
+   "id": "P:prop.speed_err_ms",
+   "type": "parameter",
+   "title": "prop.speed_err_ms",
+   "file": "redesign/qp/A/params-A.json",
+   "value": 0.5,
+   "unit": "m/s",
+   "source": "SRC-A-MISSION",
+   "note": "error of the airspeed held against the airspeed asked for, the calibration line of the flight card (D-300)",
+   "reasons": [
+    "marked UNVERIFIED in redesign/qp/A/params-A.json: error of the airspeed held against the airspeed asked for, the calibration line of the flight card (D-300)"
+   ],
+   "status": "UNVERIFIED",
+   "importance": 3
+  },
+  {
+   "id": "P:prop.thr_max",
+   "type": "parameter",
+   "title": "prop.thr_max",
+   "file": "redesign/qp/A/params-A.json",
+   "value": 70.0,
+   "unit": "%",
+   "source": "SRC-A-PARAM",
+   "note": "A.param THR_MAX: throttle ceiling in forward flight; FWD_BAT_VOLT_MAX keeps the motor voltage at the ceiling the same on every pack",
+   "status": "CHECKED",
+   "importance": 1
+  },
+  {
+   "id": "P:prop.v_cruise_start",
+   "type": "parameter",
+   "title": "prop.v_cruise_start",
+   "file": "redesign/qp/A/params-A.json",
+   "value": 16.5,
+   "unit": "V",
+   "source": "SRC-A-V1",
+   "note": "pack resting voltage when cruise starts: 16.8 - (16.8 - 14.92) x (4.7 Wh / 41.4 Wh) / 0.80, a straight line between the two pack states used here (full, and 20 % left); 4.7 Wh = 18 s hover climb to 35 m, height energy and transition (CALC-A-ENDURANCE terms). A real pack drops faster at first, so this is on the high side",
+   "reasons": [
+    "marked UNVERIFIED in redesign/qp/A/params-A.json: pack resting voltage when cruise starts: 16.8 - (16.8 - 14.92) x (4.7 Wh / 41.4 Wh) / 0.80, a straight line between the two pack states used here (full, and 20 % left); 4.7 Wh = 18 s hover climb to 35 m, height energy and transition (CALC-A-ENDURANCE terms). A real pack drops faster at first, so this is on the high side"
+   ],
+   "status": "UNVERIFIED",
+   "importance": 3
+  },
+  {
+   "id": "P:prop.fwd_bat_v",
+   "type": "parameter",
+   "title": "prop.fwd_bat_v",
+   "file": "redesign/qp/A/params-A.json",
+   "value": 16.8,
+   "unit": "V",
+   "source": "SRC-A-PARAM",
+   "note": "A.param FWD_BAT_VOLT_MAX",
+   "status": "CHECKED",
+   "importance": 3
   },
   {
    "id": "P:prop.kv",
@@ -9354,7 +14660,7 @@ window.PROOF_GRAPH = {
    "source": "SRC-A-PROPA",
    "note": "prop_a.py KV (T-083): SunnySky X2216 V3 880KV page (sunnyskyusa.com, read 2026-11-21)",
    "status": "CHECKED",
-   "importance": 12
+   "importance": 14
   },
   {
    "id": "P:prop.rm_ohm",
@@ -9369,7 +14675,7 @@ window.PROOF_GRAPH = {
     "marked UNVERIFIED in redesign/qp/A/params-A.json: AM-071 (audit M-4): effective motor resistance = winding 89 mohm (SunnySky X2216 V3 880KV page, read 2026-11-21) + two phase-lead extensions in series, 2 x 0.419 m mean (EXPOSED-WIRING.md E-HRN-02..05 0.502-0.537 m minus the 0.10 m stock lead) x 20.4 mohm/m (M22759/32-18, 6.23 ohm / 1000 ft, AM-071 vendor scout) = 17.1 mohm; was 0.089 (leads not modelled)"
    ],
    "status": "UNVERIFIED",
-   "importance": 12
+   "importance": 14
   },
   {
    "id": "P:prop.i0_a",
@@ -9384,7 +14690,7 @@ window.PROOF_GRAPH = {
     "marked UNVERIFIED in redesign/qp/A/params-A.json: prop_a.py I0 (T-083): SunnySky page 0.5 A at 10 V (read 2026-11-21); used at all voltages (EST); bench step M1 measures it"
    ],
    "status": "UNVERIFIED",
-   "importance": 12
+   "importance": 14
   },
   {
    "id": "P:prop.rp_ohm",
@@ -9399,7 +14705,7 @@ window.PROOF_GRAPH = {
     "marked UNVERIFIED in redesign/qp/A/params-A.json: prop_a.py rp: pack resistance 30 mohm EST (SIZING-A)"
    ],
    "status": "UNVERIFIED",
-   "importance": 11
+   "importance": 12
   },
   {
    "id": "P:prop.derate",
@@ -9414,7 +14720,7 @@ window.PROOF_GRAPH = {
     "marked UNVERIFIED in redesign/qp/A/params-A.json: prop_a.py DER: BOARD R3 derate, real thrust = 0.93 x APC table; a guess until bench M1"
    ],
    "status": "UNVERIFIED",
-   "importance": 12
+   "importance": 14
   },
   {
    "id": "P:prop.cant_deg",
@@ -9426,7 +14732,7 @@ window.PROOF_GRAPH = {
    "source": "SRC-A-PROPA",
    "note": "prop_a.py CANT (D-189; was 16, D-184)",
    "status": "CHECKED",
-   "importance": 12
+   "importance": 14
   },
   {
    "id": "P:prop.download",
@@ -9438,7 +14744,7 @@ window.PROOF_GRAPH = {
    "source": "SRC-A-PROPA",
    "note": "prop_a.py hover: x 0.97 download",
    "status": "CHECKED",
-   "importance": 12
+   "importance": 11
   },
   {
    "id": "P:prop.hot_sag",
@@ -9453,7 +14759,7 @@ window.PROOF_GRAPH = {
     "marked UNVERIFIED in redesign/qp/A/params-A.json: mission_gate_a.py: hot x0.97 on the sag case"
    ],
    "status": "UNVERIFIED",
-   "importance": 8
+   "importance": 9
   },
   {
    "id": "P:prop.spin_cap",
@@ -9468,7 +14774,7 @@ window.PROOF_GRAPH = {
     "marked UNVERIFIED in redesign/qp/A/params-A.json: AM-071 (audit M-3): A.param Q_M_SPIN_MAX 0.94 holds one saturated motor on a fresh pack at or below the APC MR limit 105,000 / 9 in = 11,667 rpm (apcprop.com rpm limits, read 2026-11-29 by the AM-070 audit; CL-A-PROP-RPM); was 0.993 (the duty at which four motors reach Q_M_BAT_CURR_MAX 72 A, T-083)"
    ],
    "status": "UNVERIFIED",
-   "importance": 11
+   "importance": 9
   },
   {
    "id": "P:prop.v_limit",
@@ -9483,7 +14789,7 @@ window.PROOF_GRAPH = {
     "marked UNVERIFIED in redesign/qp/A/params-A.json: D-277 (T-141, AM-117; 2 % margin by the T-141 review M-4): voltage constant of the Lua schedule sitl/lua/spin_cap.lua: Q_M_SPIN_MAX = clamp(V_limit / V_rest, 0.90, 1.0), V_rest = battery:voltage_resting_estimate(0). DERIVATION (prop_a.py model, APC PER3_9x45MR static rows, Kv 880, Rm 0.106, I0 0.5 A, pack R 30 mohm EST, one motor at duty d + three at hover 1.50 kg): the fresh pack (16.8 V) reaches the APC MR suggestion 105,000 / 9 in = 11,667 rpm at d = 0.9543, i.e. V_limit(exact) = 0.9543 x 16.8 = 16.03 V (rpm 11,524 at 0.94, 12,118 at 1.0, 20.5 A at 1.0). The value used gives 2.0 % rpm margin for the error of the resting-voltage estimate: the duty at which the fresh pack is 2 % under (11,434 rpm) is 0.9310 x 16.8 = 15.64 V. Schedule (loaded rpm / duty): 16.8 V 0.931 11,433; 16.4 V 0.954 11,411; 16.0 V 0.978 11,387; 15.64 V and below 1.0, 11,363 at 15.64 V, 10,895 at the 14.92 V sag, 8,902 at 12 V. The model rpm falls monotonically along the schedule, so the maximum scheduled rpm is the fresh-pack 11,433. STATIC FALLBACK (script not loaded / stopped before any write): A.param Q_M_SPIN_MAX 0.94 = prop.spin_cap, 11,524 rpm (+1.2 %, the AM-071 margin; it has no resting-voltage estimator in the path, so the 2 % estimator margin is not needed; it is judged in CL-A-PROP-RPM as the worst of script and fallback), static-cap window mass 1.971 kg (CL-A-WINDOW-MASS-STATIC)"
    ],
    "status": "UNVERIFIED",
-   "importance": 11
+   "importance": 9
   },
   {
    "id": "P:prop.v_fresh",
@@ -9495,7 +14801,7 @@ window.PROOF_GRAPH = {
    "source": "SRC-A-PROPA",
    "note": "4S fresh, 4.2 V/cell",
    "status": "CHECKED",
-   "importance": 11
+   "importance": 9
   },
   {
    "id": "P:prop.v_sag_rest",
@@ -9507,7 +14813,7 @@ window.PROOF_GRAPH = {
    "source": "SRC-A-PROPA",
    "note": "prop_a.py: 3.73 V/cell rest (20 % left) x 4",
    "status": "CHECKED",
-   "importance": 11
+   "importance": 12
   },
   {
    "id": "P:prop.esc_eff",
@@ -9522,7 +14828,7 @@ window.PROOF_GRAPH = {
     "marked UNVERIFIED in redesign/qp/A/params-A.json: prop_a.py hover: input power = V I / 0.98"
    ],
    "status": "UNVERIFIED",
-   "importance": 3
+   "importance": 7
   },
   {
    "id": "P:prop.ctrl_margin",
@@ -9537,7 +14843,7 @@ window.PROOF_GRAPH = {
     "marked UNVERIFIED in redesign/qp/A/params-A.json: prop_a.py hover: x 1.10 control margin (MISSION s4)"
    ],
    "status": "UNVERIFIED",
-   "importance": 3
+   "importance": 4
   },
   {
    "id": "P:prop.wire12_area_mm2",
@@ -9612,10 +14918,10 @@ window.PROOF_GRAPH = {
    "file": "redesign/qp/A/params-A.json",
    "value": 10.0,
    "unit": "s",
-   "source": "SRC-A-D286SIMS",
-   "note": "stated peak time for the temperature rise, EST; the longest time at the spin cap in the D-286 runs is 0.1 s (T074_lua)",
+   "source": "SRC-A-FN7b",
+   "note": "stated peak time for the temperature rise, EST, far above the 0.65 s a motor stays at 0.85 or more in the final round",
    "reasons": [
-    "marked UNVERIFIED in redesign/qp/A/params-A.json: stated peak time for the temperature rise, EST; the longest time at the spin cap in the D-286 runs is 0.1 s (T074_lua)"
+    "marked UNVERIFIED in redesign/qp/A/params-A.json: stated peak time for the temperature rise, EST, far above the 0.65 s a motor stays at 0.85 or more in the final round"
    ],
    "status": "UNVERIFIED",
    "importance": 2
@@ -9633,6 +14939,112 @@ window.PROOF_GRAPH = {
    "importance": 3
   },
   {
+   "id": "P:drag.items",
+   "type": "parameter",
+   "title": "drag.items",
+   "file": "redesign/qp/A/params-A.json",
+   "value": [
+    [
+     "arm tubes 10 mm",
+     0.00877,
+     0.89,
+     1.05,
+     1.2
+    ],
+    [
+     "fin tubes 16 mm behind the 3 mm plate",
+     0.011533,
+     0.5,
+     0.75,
+     0.95
+    ],
+    [
+     "hub sleeves",
+     0.001792,
+     0.5,
+     0.9,
+     1.1
+    ],
+    [
+     "cup plates and motor mounts",
+     0.003586,
+     0.6,
+     0.9,
+     1.2
+    ],
+    [
+     "motors end-on",
+     0.002411,
+     0.4,
+     0.65,
+     0.81
+    ],
+    [
+     "pack, tray, bay cover",
+     0.005164,
+     0.5,
+     0.8,
+     1.05
+    ],
+    [
+     "struts ahead of the wing",
+     0.002808,
+     0.3594,
+     0.611,
+     0.7906
+    ],
+    [
+     "feet",
+     0.00099,
+     0.5,
+     0.9,
+     1.2
+    ],
+    [
+     "wing section on the wing area",
+     0.226196,
+     0.0097,
+     0.0115,
+     0.015
+    ]
+   ],
+   "unit": "part, m2, Cd low, middle, high",
+   "source": "SRC-A-V1",
+   "note": "drag build-up by part, areas from the CAD, coefficients from V1 E1-1 (cited there; hub, cups, struts and feet EST). The claims use the middle column. Replaces CD0 0.0356 (drag area 0.0081 m2, an allowance from before the arms and fins were drawn)",
+   "reasons": [
+    "marked UNVERIFIED in redesign/qp/A/params-A.json: drag build-up by part, areas from the CAD, coefficients from V1 E1-1 (cited there; hub, cups, struts and feet EST). The claims use the middle column. Replaces CD0 0.0356 (drag area 0.0081 m2, an allowance from before the arms and fins were drawn)"
+   ],
+   "status": "UNVERIFIED",
+   "importance": 6
+  },
+  {
+   "id": "P:drag.e_oswald",
+   "type": "parameter",
+   "title": "drag.e_oswald",
+   "file": "redesign/qp/A/params-A.json",
+   "value": 0.8,
+   "unit": "-",
+   "source": "SRC-A-MGATE",
+   "note": "span efficiency of the induced drag, EST",
+   "reasons": [
+    "marked UNVERIFIED in redesign/qp/A/params-A.json: span efficiency of the induced drag, EST"
+   ],
+   "status": "UNVERIFIED",
+   "importance": 6
+  },
+  {
+   "id": "P:drag.alpha0_deg",
+   "type": "parameter",
+   "title": "drag.alpha0_deg",
+   "file": "redesign/qp/A/params-A.json",
+   "value": -0.52,
+   "unit": "deg",
+   "source": "SRC-A-AERO",
+   "note": "S5010 zero-lift angle (sitl/a_aero.py A0)",
+   "status": "CHECKED",
+   "importance": 5
+  },
+  {
    "id": "P:mission.s_m2",
    "type": "parameter",
    "title": "mission.s_m2",
@@ -9645,7 +15057,7 @@ window.PROOF_GRAPH = {
     "marked UNVERIFIED in redesign/qp/A/params-A.json: D-278 (T-143c): drawn planform, common.wing_area_drawn(), D-278 (span 0.95 m, chord to the hinge 0.18375 m, elevons |y| 0.04-0.35, fixed trailing-edge strips |y| 0.403-0.475 and the centre strip WNG-016 |y| <= 0.0395 (D-279, T-143e) at full chord 0.245 m; the gap 0.35-0.403 aft of the hinge and the 0.5 mm elevon end clearances are not counted). The old 0.22 m2 (mission_gate_a.py S, SIZING-A s2) was the B x C rectangle (0.9 x 0.245 = 0.2205); the drawn 0.90 m wing was 0.2034 m2. Follows env A_SPAN."
    ],
    "status": "UNVERIFIED",
-   "importance": 1
+   "importance": 7
   },
   {
    "id": "P:mission.clmax",
@@ -9663,52 +15075,64 @@ window.PROOF_GRAPH = {
    "importance": 0
   },
   {
+   "id": "P:mission.span_m",
+   "type": "parameter",
+   "title": "mission.span_m",
+   "file": "redesign/qp/A/params-A.json",
+   "value": 0.95,
+   "unit": "m",
+   "source": "SRC-A-CADCOMMON",
+   "note": "wing span, cad/amodel/common.py B",
+   "status": "CHECKED",
+   "importance": 6
+  },
+  {
    "id": "P:mission.cruise_ms",
    "type": "parameter",
    "title": "mission.cruise_ms",
    "file": "redesign/qp/A/params-A.json",
-   "value": 18.0,
+   "value": 18.5,
    "unit": "m/s",
-   "source": "SRC-A-MISSION",
-   "note": "D-255 (T-101, AM-059): cruise 18 m/s IAS, A.param AIRSPEED_CRUISE 18 (was 17, MISSION s1)",
+   "source": "SRC-A-PARAM",
+   "note": "D-300: A.param AIRSPEED_CRUISE. Was 18 (D-255), 17 (MISSION s1)",
    "status": "CHECKED",
-   "importance": 5
+   "importance": 9
   },
   {
    "id": "P:mission.bank_deg",
    "type": "parameter",
    "title": "mission.bank_deg",
    "file": "redesign/qp/A/params-A.json",
-   "value": 30.0,
+   "value": 25.0,
    "unit": "deg",
-   "source": "SRC-A-MISSION",
-   "note": "MISSION s2: bank 30 deg",
+   "source": "SRC-A-PARAM",
+   "note": "D-300: A.param ROLL_LIMIT_DEG, one bank limit for laps and returns. Was 30",
    "status": "CHECKED",
    "importance": 4
   },
   {
-   "id": "P:mission.leg_ref_m",
+   "id": "P:mission.lap_alt_m",
    "type": "parameter",
-   "title": "mission.leg_ref_m",
+   "title": "mission.lap_alt_m",
    "file": "redesign/qp/A/params-A.json",
-   "value": 300.0,
+   "value": 45.0,
    "unit": "m",
    "source": "SRC-A-MISSION",
-   "note": "MISSION.md s2: the need is set on a 300 m leg reference lap",
+   "note": "D-300: height of the laps; the descent starts there",
    "status": "CHECKED",
-   "importance": 4
+   "importance": 3
   },
   {
    "id": "P:mission.leg_m",
    "type": "parameter",
    "title": "mission.leg_m",
    "file": "redesign/qp/A/params-A.json",
-   "value": 150.0,
+   "value": 75.0,
    "unit": "m",
    "source": "SRC-A-MISSION",
-   "note": "MISSION.md s2: flown leg 150 m (BOARD QP-3 s3); waits for decision D8",
+   "note": "D-300: racetrack leg 75 m with 25 deg of bank; the lap is as long as the 120 m leg with 30 deg that AM-458 decision D8 set (620 m, 33.5 s). The leg that is flown is the leg the need is worked out on (D-290)",
    "status": "CHECKED",
-   "importance": 1
+   "importance": 4
   },
   {
    "id": "P:mission.settle_s",
@@ -9771,7 +15195,7 @@ window.PROOF_GRAPH = {
    "source": "SRC-A-MGATE",
    "note": "T-083: O4b pack RDQ 2800 mAh 4S 100C (racedayquads.com, read 2026-11-19, BOM W01); was Tattu 2300 (stale, config study CS-5)",
    "status": "CHECKED",
-   "importance": 1
+   "importance": 2
   },
   {
    "id": "P:mission.pack_v",
@@ -9783,7 +15207,7 @@ window.PROOF_GRAPH = {
    "source": "SRC-A-MGATE",
    "note": "4S nominal",
    "status": "CHECKED",
-   "importance": 1
+   "importance": 2
   },
   {
    "id": "P:mission.floor_frac",
@@ -9795,7 +15219,7 @@ window.PROOF_GRAPH = {
    "source": "SRC-A-MGATE",
    "note": "usable after the 0.90 floor",
    "status": "CHECKED",
-   "importance": 1
+   "importance": 2
   },
   {
    "id": "P:mission.reserve_frac",
@@ -9807,22 +15231,127 @@ window.PROOF_GRAPH = {
    "source": "SRC-A-MGATE",
    "note": "20 % reserve",
    "status": "CHECKED",
-   "importance": 1
+   "importance": 2
   },
   {
-   "id": "P:mission.hover_s",
+   "id": "P:mission.start_alt_m",
    "type": "parameter",
-   "title": "mission.hover_s",
+   "title": "mission.start_alt_m",
    "file": "redesign/qp/A/params-A.json",
-   "value": 141.7,
-   "unit": "s",
-   "source": "SRC-A-MGATE",
-   "note": "D-288 (AM-404, 2026-12-21): hover budget 141.7 s = climb 0-50 m 25 s (A2) + hold 15 s (flight-procedure limit: start the transition within 15 s of reaching 50 m; EST until flown; the earlier 35 s hold was an A2 estimate with no derivation) + descent 50-6 m at Q_WP_SPD_DN 1.2 m/s 36.7 s + final 6 m at Q_LAND_FINAL_SPD 0.3 m/s 20 s + landing detection 5 s + go-around 40 s; a derived budget, not a requirement (AM-105); the aircraft does not change, 20 s of hover energy moves into cruise margin; was 161.7 s with a 35 s hold (D-273). D-273 (AM-105): hover phases at the A.param settings, landing in QLAND after the back-transition (qland-mode.html, read 2026-12-02: descends at Q_WP_SPD_DN to Q_LAND_FINAL_ALT, then Q_LAND_FINAL_SPD; landed after motors at minimum 5 s): climb 0-50 m 25 s (A2) + hold 35 s (A2 EST, now 15 s) + descent 50-6 m at Q_WP_SPD_DN 1.2 m/s 36.7 s + final 6 m at Q_LAND_FINAL_SPD 0.3 m/s 20 s + landing detection 5 s + go-around 40 s; was 180 s with a 1 m/s descent and a 30 s landing hover not matching A.param",
+   "value": 35.0,
+   "unit": "m",
+   "source": "SRC-A-USER",
+   "note": "AM-458 decision D8 (2026-12-24): height at which the forward transition starts. Was 50 m",
+   "status": "CHECKED",
+   "importance": 3
+  },
+  {
+   "id": "P:mission.climb_ms",
+   "type": "parameter",
+   "title": "mission.climb_ms",
+   "file": "redesign/qp/A/params-A.json",
+   "value": 2.0,
+   "unit": "m/s",
+   "source": "SRC-A-MISSION",
+   "note": "MISSION s3: vertical climb 2 m/s (A2)",
    "reasons": [
-    "marked UNVERIFIED in redesign/qp/A/params-A.json: D-288 (AM-404, 2026-12-21): hover budget 141.7 s = climb 0-50 m 25 s (A2) + hold 15 s (flight-procedure limit: start the transition within 15 s of reaching 50 m; EST until flown; the earlier 35 s hold was an A2 estimate with no derivation) + descent 50-6 m at Q_WP_SPD_DN 1.2 m/s 36.7 s + final 6 m at Q_LAND_FINAL_SPD 0.3 m/s 20 s + landing detection 5 s + go-around 40 s; a derived budget, not a requirement (AM-105); the aircraft does not change, 20 s of hover energy moves into cruise margin; was 161.7 s with a 35 s hold (D-273). D-273 (AM-105): hover phases at the A.param settings, landing in QLAND after the back-transition (qland-mode.html, read 2026-12-02: descends at Q_WP_SPD_DN to Q_LAND_FINAL_ALT, then Q_LAND_FINAL_SPD; landed after motors at minimum 5 s): climb 0-50 m 25 s (A2) + hold 35 s (A2 EST, now 15 s) + descent 50-6 m at Q_WP_SPD_DN 1.2 m/s 36.7 s + final 6 m at Q_LAND_FINAL_SPD 0.3 m/s 20 s + landing detection 5 s + go-around 40 s; was 180 s with a 1 m/s descent and a 30 s landing hover not matching A.param"
+    "marked UNVERIFIED in redesign/qp/A/params-A.json: MISSION s3: vertical climb 2 m/s (A2)"
    ],
    "status": "UNVERIFIED",
-   "importance": 1
+   "importance": 3
+  },
+  {
+   "id": "P:mission.hold_s",
+   "type": "parameter",
+   "title": "mission.hold_s",
+   "file": "redesign/qp/A/params-A.json",
+   "value": 15.0,
+   "unit": "s",
+   "source": "SRC-A-MISSION",
+   "note": "D-288 (AM-404): start the transition within 15 s of reaching the start height; flight-procedure limit",
+   "reasons": [
+    "marked UNVERIFIED in redesign/qp/A/params-A.json: D-288 (AM-404): start the transition within 15 s of reaching the start height; flight-procedure limit"
+   ],
+   "status": "UNVERIFIED",
+   "importance": 3
+  },
+  {
+   "id": "P:mission.back_gain_m",
+   "type": "parameter",
+   "title": "mission.back_gain_m",
+   "file": "redesign/qp/A/params-A.json",
+   "value": 8.0,
+   "unit": "m",
+   "source": "SRC-A-D286SIMS",
+   "note": "height gained in the back-transition: 97.6 to 105.4 m in run D286_Z5, 108.2 to 115.4 m in D286_Z5_lua (case.fwd.csv, read 2026-12-24)",
+   "reasons": [
+    "marked UNVERIFIED in redesign/qp/A/params-A.json: height gained in the back-transition: 97.6 to 105.4 m in run D286_Z5, 108.2 to 115.4 m in D286_Z5_lua (case.fwd.csv, read 2026-12-24)"
+   ],
+   "status": "UNVERIFIED",
+   "importance": 3
+  },
+  {
+   "id": "P:mission.desc_ms",
+   "type": "parameter",
+   "title": "mission.desc_ms",
+   "file": "redesign/qp/A/params-A.json",
+   "value": 1.2,
+   "unit": "m/s",
+   "source": "SRC-A-PARAM",
+   "note": "A.param Q_WP_SPD_DN",
+   "status": "CHECKED",
+   "importance": 3
+  },
+  {
+   "id": "P:mission.final_alt_m",
+   "type": "parameter",
+   "title": "mission.final_alt_m",
+   "file": "redesign/qp/A/params-A.json",
+   "value": 6.0,
+   "unit": "m",
+   "source": "SRC-A-PARAM",
+   "note": "A.param Q_LAND_FINAL_ALT",
+   "status": "CHECKED",
+   "importance": 3
+  },
+  {
+   "id": "P:mission.final_ms",
+   "type": "parameter",
+   "title": "mission.final_ms",
+   "file": "redesign/qp/A/params-A.json",
+   "value": 0.3,
+   "unit": "m/s",
+   "source": "SRC-A-PARAM",
+   "note": "A.param Q_LAND_FINAL_SPD",
+   "status": "CHECKED",
+   "importance": 3
+  },
+  {
+   "id": "P:mission.detect_s",
+   "type": "parameter",
+   "title": "mission.detect_s",
+   "file": "redesign/qp/A/params-A.json",
+   "value": 5.0,
+   "unit": "s",
+   "source": "SRC-A-MISSION",
+   "note": "MISSION s3: landing detection (ardupilot.org qland-mode.html, read 2026-12-02)",
+   "status": "CHECKED",
+   "importance": 3
+  },
+  {
+   "id": "P:mission.goaround_s",
+   "type": "parameter",
+   "title": "mission.goaround_s",
+   "file": "redesign/qp/A/params-A.json",
+   "value": 40.0,
+   "unit": "s",
+   "source": "SRC-A-MISSION",
+   "note": "MISSION s3: one hover go-around, flight card 4b",
+   "reasons": [
+    "marked UNVERIFIED in redesign/qp/A/params-A.json: MISSION s3: one hover go-around, flight card 4b"
+   ],
+   "status": "UNVERIFIED",
+   "importance": 3
   },
   {
    "id": "P:mission.trans_wh_ref",
@@ -9837,7 +15366,7 @@ window.PROOF_GRAPH = {
     "marked UNVERIFIED in redesign/qp/A/params-A.json: both transitions at 1.37 kg, EST; taken first from the pack energy (MISSION.md s4); the script line it came from is gone"
    ],
    "status": "UNVERIFIED",
-   "importance": 1
+   "importance": 2
   },
   {
    "id": "P:mission.climb_wh_ref",
@@ -9852,22 +15381,7 @@ window.PROOF_GRAPH = {
     "marked UNVERIFIED in redesign/qp/A/params-A.json: climb at 1.37 kg, EST; as trans_wh_ref"
    ],
    "status": "UNVERIFIED",
-   "importance": 1
-  },
-  {
-   "id": "P:mission.cruise_w_ref",
-   "type": "parameter",
-   "title": "mission.cruise_w_ref",
-   "file": "redesign/qp/A/params-A.json",
-   "value": 179.9,
-   "unit": "W",
-   "source": "SRC-A-MGATE",
-   "note": "D-278 (T-143c) re-derived with the repo polar (mission_gate_a.py aero(), D-255 method): P = q S (CD0 + CL^2 / (pi AR e)) V / (0.26 x 0.76), CD0 0.0356 held constant with S (repo convention; EST), e 0.8, rho 1.20, mass 1.37 kg, 18 m/s; AR 3.990 (B 0.95 m, S 0.22620 m2 drawn planform) gives 159.6 W at 17 m/s x power ratio P(18)/P(17) 1.1270. Was 180.4 W (161 W x 1.1207, AR 3.68, S 0.22; the same formula reproduces 180.2 W there, the 161 was rounded).",
-   "reasons": [
-    "marked UNVERIFIED in redesign/qp/A/params-A.json: D-278 (T-143c) re-derived with the repo polar (mission_gate_a.py aero(), D-255 method): P = q S (CD0 + CL^2 / (pi AR e)) V / (0.26 x 0.76), CD0 0.0356 held constant with S (repo convention; EST), e 0.8, rho 1.20, mass 1.37 kg, 18 m/s; AR 3.990 (B 0.95 m, S 0.22620 m2 drawn planform) gives 159.6 W at 17 m/s x power ratio P(18)/P(17) 1.1270. Was 180.4 W (161 W x 1.1207, AR 3.68, S 0.22; the same formula reproduces 180.2 W there, the 161 was rounded)."
-   ],
-   "status": "UNVERIFIED",
-   "importance": 1
+   "importance": 2
   },
   {
    "id": "P:mission.ref_mass_kg",
@@ -9877,9 +15391,9 @@ window.PROOF_GRAPH = {
    "value": 1.37,
    "unit": "kg",
    "source": "SRC-A-MGATE",
-   "note": "reference mass of the three lines above",
+   "note": "reference mass of the two lines above",
    "status": "CHECKED",
-   "importance": 1
+   "importance": 2
   },
   {
    "id": "P:mission.trans_exp",
@@ -9894,34 +15408,34 @@ window.PROOF_GRAPH = {
     "marked UNVERIFIED in redesign/qp/A/params-A.json: transition energy scales as (m / 1.37)^1.5, EST"
    ],
    "status": "UNVERIFIED",
-   "importance": 1
+   "importance": 2
   },
   {
-   "id": "P:mission.cruise_exp",
+   "id": "P:mission.far_m",
    "type": "parameter",
-   "title": "mission.cruise_exp",
+   "title": "mission.far_m",
    "file": "redesign/qp/A/params-A.json",
-   "value": 0.58,
-   "unit": "-",
-   "source": "SRC-A-MGATE",
-   "note": "cruise power scales as (m / 1.37)^0.58, EST",
+   "value": 225.7,
+   "unit": "m",
+   "source": "SRC-A-FN7b",
+   "note": "mechanism/out/T353_table/final_FN7b.json (2026-12-24, docs/audits/2026-12-24-decision-fixes.md): 1.9810 kg and the heaviest aircraft of the card (D-297), flying CG 27.06 mm, CG 4.19 mm to the left and 7.03 mm to the back as drawn; farthest point from home over every flight inside the card, FN7_ab2_10_calm. Not in it (see far_breach_m): the circle down after a low battery, flights over the fence on purpose, and a failed airspeed sensor. Longest way after a low-battery warning in cruise 229 m (T430h_glb15_a340_s2). Was leg/2 + radius + a run-out of 110.2 m, which left breaching flights out",
    "reasons": [
-    "marked UNVERIFIED in redesign/qp/A/params-A.json: cruise power scales as (m / 1.37)^0.58, EST"
+    "marked UNVERIFIED in redesign/qp/A/params-A.json: mechanism/out/T353_table/final_FN7b.json (2026-12-24, docs/audits/2026-12-24-decision-fixes.md): 1.9810 kg and the heaviest aircraft of the card (D-297), flying CG 27.06 mm, CG 4.19 mm to the left and 7.03 mm to the back as drawn; farthest point from home over every flight inside the card, FN7_ab2_10_calm. Not in it (see far_breach_m): the circle down after a low battery, flights over the fence on purpose, and a failed airspeed sensor. Longest way after a low-battery warning in cruise 229 m (T430h_glb15_a340_s2). Was leg/2 + radius + a run-out of 110.2 m, which left breaching flights out"
    ],
    "status": "UNVERIFIED",
    "importance": 1
   },
   {
-   "id": "P:mission.runout_m",
+   "id": "P:mission.far_breach_m",
    "type": "parameter",
-   "title": "mission.runout_m",
+   "title": "mission.far_breach_m",
    "file": "redesign/qp/A/params-A.json",
-   "value": 94.0,
+   "value": 333.9,
    "unit": "m",
-   "source": "SRC-A-MISSION",
-   "note": "any-direction run-out after a cruise BATT_LOW, EST; waits for decision D8 (MISSION.md s2; audit S1-9: 110.2 m measured in one simulated wind case)",
+   "source": "SRC-A-FN7b",
+   "note": "mechanism/out/T353_table/final_FN7b.json (2026-12-24, docs/audits/2026-12-24-decision-fixes.md): 1.9810 kg and the heaviest aircraft of the card (D-297), flying CG 27.06 mm, CG 4.19 mm to the left and 7.03 mm to the back as drawn; farthest point from home in the circle down after a low battery, with a failed airspeed sensor, and in flights over the fence on purpose, the flights that lose battery and radio on the way out just inside the fence included: FN7_snx_rtl",
    "reasons": [
-    "marked UNVERIFIED in redesign/qp/A/params-A.json: any-direction run-out after a cruise BATT_LOW, EST; waits for decision D8 (MISSION.md s2; audit S1-9: 110.2 m measured in one simulated wind case)"
+    "marked UNVERIFIED in redesign/qp/A/params-A.json: mechanism/out/T353_table/final_FN7b.json (2026-12-24, docs/audits/2026-12-24-decision-fixes.md): 1.9810 kg and the heaviest aircraft of the card (D-297), flying CG 27.06 mm, CG 4.19 mm to the left and 7.03 mm to the back as drawn; farthest point from home in the circle down after a low battery, with a failed airspeed sensor, and in flights over the fence on purpose, the flights that lose battery and radio on the way out just inside the fence included: FN7_snx_rtl"
    ],
    "status": "UNVERIFIED",
    "importance": 1
@@ -9931,10 +15445,10 @@ window.PROOF_GRAPH = {
    "type": "parameter",
    "title": "mission.fence_m",
    "file": "redesign/qp/A/params-A.json",
-   "value": 250.0,
+   "value": 215.0,
    "unit": "m",
-   "source": "SRC-A-MISSION",
-   "note": "fence 250 m",
+   "source": "SRC-A-PARAM",
+   "note": "A.param FENCE_RADIUS: ArduPilot records the breach at the radius itself (V4 S1-9). Was 250",
    "status": "CHECKED",
    "importance": 0
   },
@@ -9945,10 +15459,37 @@ window.PROOF_GRAPH = {
    "file": "redesign/qp/A/params-A.json",
    "value": 10.0,
    "unit": "m",
-   "source": "SRC-A-MISSION",
-   "note": "FENCE_MARGIN 10 m",
+   "source": "SRC-A-PARAM",
+   "note": "A.param FENCE_MARGIN: warning distance only",
    "status": "CHECKED",
    "importance": 0
+  },
+  {
+   "id": "P:mission.hover_w_measured",
+   "type": "parameter",
+   "title": "mission.hover_w_measured",
+   "file": "redesign/qp/A/params-A.json",
+   "value": 384.0,
+   "unit": "W",
+   "source": "SRC-A-V1",
+   "note": "hover pack power from the electrical input measured by the University of Alabama in Huntsville on the same propeller (T-Motor MT2216, 900 rpm/V), at 1.9788 kg with the 1.10 control margin (V1 E1-2). Information until TP-1",
+   "reasons": [
+    "marked UNVERIFIED in redesign/qp/A/params-A.json: hover pack power from the electrical input measured by the University of Alabama in Huntsville on the same propeller (T-Motor MT2216, 900 rpm/V), at 1.9788 kg with the 1.10 control margin (V1 E1-2). Information until TP-1"
+   ],
+   "status": "UNVERIFIED",
+   "importance": 1
+  },
+  {
+   "id": "P:mission.hover_w_measured_kg",
+   "type": "parameter",
+   "title": "mission.hover_w_measured_kg",
+   "file": "redesign/qp/A/params-A.json",
+   "value": 1.9788,
+   "unit": "kg",
+   "source": "SRC-A-V1",
+   "note": "mass of the line above",
+   "status": "CHECKED",
+   "importance": 1
   },
   {
    "id": "P:yaw.cant_yaw_err_m",
@@ -10048,11 +15589,14 @@ window.PROOF_GRAPH = {
    "type": "parameter",
    "title": "sim.roll_a1_peak_degs",
    "file": "redesign/qp/A/params-A.json",
-   "value": 61.8,
+   "value": 87.6,
    "unit": "deg/s",
-   "source": "SRC-A-D286SIMS",
-   "note": "D-286 round (mechanism/out/D286_sims/REPORT.md, 2026-12-09, 1.9788 kg, flying CG 27.53 mm, D-282 roll gains): run D286_TU09_T074, peak roll rate; one sample, EST",
-   "status": "CHECKED",
+   "source": "SRC-A-FN7b",
+   "note": "mechanism/out/T353_table/final_FN7b.json (2026-12-24, docs/audits/2026-12-24-decision-fixes.md): 1.9810 kg and the heaviest aircraft of the card (D-297), flying CG 27.06 mm, CG 4.19 mm to the left and 7.03 mm to the back as drawn; lowest peak roll rate of roll100, roll125 (elevons 25 % stronger) and roll100_high (high drag). Was 61.8",
+   "reasons": [
+    "marked UNVERIFIED in redesign/qp/A/params-A.json: mechanism/out/T353_table/final_FN7b.json (2026-12-24, docs/audits/2026-12-24-decision-fixes.md): 1.9810 kg and the heaviest aircraft of the card (D-297), flying CG 27.06 mm, CG 4.19 mm to the left and 7.03 mm to the back as drawn; lowest peak roll rate of roll100, roll125 (elevons 25 % stronger) and roll100_high (high drag). Was 61.8"
+   ],
+   "status": "UNVERIFIED",
    "importance": 1
   },
   {
@@ -10060,11 +15604,14 @@ window.PROOF_GRAPH = {
    "type": "parameter",
    "title": "sim.roll_a1_bank_change_s",
    "file": "redesign/qp/A/params-A.json",
-   "value": 1.47,
+   "value": 1.05,
    "unit": "s",
-   "source": "SRC-A-D286SIMS",
-   "note": "D-286 round (mechanism/out/D286_sims/REPORT.md, 2026-12-09, 1.9788 kg, flying CG 27.53 mm, D-282 roll gains): run D286_TU09_T074, time for the bank to fall 60 deg from its value at the commanded reversal (D-255 definition). Command to command the D-255 run gave 1.81 s, above 1.7 s (docs/audits/2026-11-24-review-D255.md); one sample, EST",
-   "status": "CHECKED",
+   "source": "SRC-A-FN7b",
+   "note": "mechanism/out/T353_table/final_FN7b.json (2026-12-24, docs/audits/2026-12-24-decision-fixes.md): 1.9810 kg and the heaviest aircraft of the card (D-297), flying CG 27.06 mm, CG 4.19 mm to the left and 7.03 mm to the back as drawn; longest of the three roll runs, 60 deg from the bank at the commanded reversal (D-255 definition). Was 1.47",
+   "reasons": [
+    "marked UNVERIFIED in redesign/qp/A/params-A.json: mechanism/out/T353_table/final_FN7b.json (2026-12-24, docs/audits/2026-12-24-decision-fixes.md): 1.9810 kg and the heaviest aircraft of the card (D-297), flying CG 27.06 mm, CG 4.19 mm to the left and 7.03 mm to the back as drawn; longest of the three roll runs, 60 deg from the bank at the commanded reversal (D-255 definition). Was 1.47"
+   ],
+   "status": "UNVERIFIED",
    "importance": 1
   },
   {
@@ -10108,11 +15655,14 @@ window.PROOF_GRAPH = {
    "type": "parameter",
    "title": "sim.pitch_use_15_worst",
    "file": "redesign/qp/A/params-A.json",
-   "value": 0.5,
+   "value": 0.573,
    "unit": "-",
-   "source": "SRC-A-D286SIMS",
-   "note": "D-286 round (mechanism/out/D286_sims/REPORT.md, 2026-12-09, 1.9788 kg, flying CG 27.53 mm, D-282 roll gains): worst of Z5 0.46, Z5b 0.45, T074 / b / c 0.50; one sample per case, NP 45.9 mm EST. At the forward pack stop (not a flight position) RQ4 reaches 0.82",
-   "status": "CHECKED",
+   "source": "SRC-A-FN7b",
+   "note": "mechanism/out/T353_table/final_FN7b.json (2026-12-24, docs/audits/2026-12-24-decision-fixes.md): 1.9810 kg and the heaviest aircraft of the card (D-297), flying CG 27.06 mm, CG 4.19 mm to the left and 7.03 mm to the back as drawn; worst of every flight, phase and CG from 24.0 to 30.75 mm: T430h_b0_cg24.0_high_a350_s2, return. Largest mean of the two elevons over 15 deg. The older 0.50 left out the return and the 0.72 of its own round",
+   "reasons": [
+    "marked UNVERIFIED in redesign/qp/A/params-A.json: mechanism/out/T353_table/final_FN7b.json (2026-12-24, docs/audits/2026-12-24-decision-fixes.md): 1.9810 kg and the heaviest aircraft of the card (D-297), flying CG 27.06 mm, CG 4.19 mm to the left and 7.03 mm to the back as drawn; worst of every flight, phase and CG from 24.0 to 30.75 mm: T430h_b0_cg24.0_high_a350_s2, return. Largest mean of the two elevons over 15 deg. The older 0.50 left out the return and the 0.72 of its own round"
+   ],
+   "status": "UNVERIFIED",
    "importance": 1
   },
   {
@@ -10120,11 +15670,14 @@ window.PROOF_GRAPH = {
    "type": "parameter",
    "title": "sim.lean_belly_5ms_deg",
    "file": "redesign/qp/A/params-A.json",
-   "value": 28.5,
+   "value": 28.6,
    "unit": "deg",
-   "source": "SRC-A-D286SIMS",
-   "note": "D-286 round (mechanism/out/D286_sims/REPORT.md, 2026-12-09, 1.9788 kg, flying CG 27.53 mm, D-282 roll gains): run D286_belly5, worst lean of the 8 hover-wind runs",
-   "status": "CHECKED",
+   "source": "SRC-A-FN7b",
+   "note": "mechanism/out/T353_table/final_FN7b.json (2026-12-24, docs/audits/2026-12-24-decision-fixes.md): 1.9810 kg and the heaviest aircraft of the card (D-297), flying CG 27.06 mm, CG 4.19 mm to the left and 7.03 mm to the back as drawn; run FN7_belly5. Was 28.5",
+   "reasons": [
+    "marked UNVERIFIED in redesign/qp/A/params-A.json: mechanism/out/T353_table/final_FN7b.json (2026-12-24, docs/audits/2026-12-24-decision-fixes.md): 1.9810 kg and the heaviest aircraft of the card (D-297), flying CG 27.06 mm, CG 4.19 mm to the left and 7.03 mm to the back as drawn; run FN7_belly5. Was 28.5"
+   ],
+   "status": "UNVERIFIED",
    "importance": 1
   },
   {
@@ -10132,11 +15685,14 @@ window.PROOF_GRAPH = {
    "type": "parameter",
    "title": "sim.wind_ge85_s",
    "file": "redesign/qp/A/params-A.json",
-   "value": 0.0,
+   "value": 0.65,
    "unit": "s",
-   "source": "SRC-A-D286SIMS",
-   "note": "D-286 round (mechanism/out/D286_sims/REPORT.md, 2026-12-09, 1.9788 kg, flying CG 27.53 mm, D-282 roll gains): 0 s at or above 0.85 output in all 8 hover-wind runs (4 m/s + 1 m/s turbulence)",
-   "status": "CHECKED",
+   "source": "SRC-A-FN7b",
+   "note": "mechanism/out/T353_table/final_FN7b.json (2026-12-24, docs/audits/2026-12-24-decision-fixes.md): 1.9810 kg and the heaviest aircraft of the card (D-297), flying CG 27.06 mm, CG 4.19 mm to the left and 7.03 mm to the back as drawn; worst of all flights and hover runs, every phase: FN7_ab2_10_calm, return (hover runs 0.00 s). Was 0 s from hover runs only",
+   "reasons": [
+    "marked UNVERIFIED in redesign/qp/A/params-A.json: mechanism/out/T353_table/final_FN7b.json (2026-12-24, docs/audits/2026-12-24-decision-fixes.md): 1.9810 kg and the heaviest aircraft of the card (D-297), flying CG 27.06 mm, CG 4.19 mm to the left and 7.03 mm to the back as drawn; worst of all flights and hover runs, every phase: FN7_ab2_10_calm, return (hover runs 0.00 s). Was 0 s from hover runs only"
+   ],
+   "status": "UNVERIFIED",
    "importance": 1
   },
   {
@@ -10144,11 +15700,14 @@ window.PROOF_GRAPH = {
    "type": "parameter",
    "title": "sim.wind_cap_s",
    "file": "redesign/qp/A/params-A.json",
-   "value": 0.0,
+   "value": 0.2,
    "unit": "s",
-   "source": "SRC-A-D286SIMS",
-   "note": "D-286 round (mechanism/out/D286_sims/REPORT.md, 2026-12-09, 1.9788 kg, flying CG 27.53 mm, D-282 roll gains): 0 s at the spin cap in all 8 hover-wind runs",
-   "status": "CHECKED",
+   "source": "SRC-A-FN7b",
+   "note": "mechanism/out/T353_table/final_FN7b.json (2026-12-24, docs/audits/2026-12-24-decision-fixes.md): 1.9810 kg and the heaviest aircraft of the card (D-297), flying CG 27.06 mm, CG 4.19 mm to the left and 7.03 mm to the back as drawn; every phase, up to the wind limits of the flight card (belly5: 5 m/s)",
+   "reasons": [
+    "marked UNVERIFIED in redesign/qp/A/params-A.json: mechanism/out/T353_table/final_FN7b.json (2026-12-24, docs/audits/2026-12-24-decision-fixes.md): 1.9810 kg and the heaviest aircraft of the card (D-297), flying CG 27.06 mm, CG 4.19 mm to the left and 7.03 mm to the back as drawn; every phase, up to the wind limits of the flight card (belly5: 5 m/s)"
+   ],
+   "status": "UNVERIFIED",
    "importance": 1
   },
   {
@@ -10156,11 +15715,14 @@ window.PROOF_GRAPH = {
    "type": "parameter",
    "title": "sim.cn_beta",
    "file": "redesign/qp/A/params-A.json",
-   "value": 0.17652,
+   "value": 0.17626,
    "unit": "1/rad",
    "source": "SRC-A-LATDIR",
-   "note": "python -I sitl/latdir_a.py 18 27.53 0.3 1.9788, 2026-12-22 (E1-11: propeller plane at the CAD hub x, inertia scaled to 1.9788 kg): fins + wing 0.21112, propellers -0.03460; propeller slope 0 to 0.6 gives 0.211 to 0.142",
-   "status": "CHECKED",
+   "note": "python -I sitl/latdir_a.py 18 27.06 0.3 1.9810, 2026-12-24: fins + wing 0.21075, propellers -0.03449; propeller slope 0 to 0.6 gives 0.211 to 0.142. Was 0.17652",
+   "reasons": [
+    "marked UNVERIFIED in redesign/qp/A/params-A.json: python -I sitl/latdir_a.py 18 27.06 0.3 1.9810, 2026-12-24: fins + wing 0.21075, propellers -0.03449; propeller slope 0 to 0.6 gives 0.211 to 0.142. Was 0.17652"
+   ],
+   "status": "UNVERIFIED",
    "importance": 1
   },
   {
@@ -10168,24 +15730,135 @@ window.PROOF_GRAPH = {
    "type": "parameter",
    "title": "sim.wind_peak",
    "file": "redesign/qp/A/params-A.json",
-   "value": 0.802,
+   "value": 0.791,
    "unit": "-",
-   "source": "SRC-A-D286SIMS",
-   "note": "D-286 round (mechanism/out/D286_sims/REPORT.md, 2026-12-09, 1.9788 kg, flying CG 27.53 mm, D-282 roll gains): highest motor output in the 8 hover-wind runs",
-   "status": "CHECKED",
+   "source": "SRC-A-FN7b",
+   "note": "mechanism/out/T353_table/final_FN7b.json (2026-12-24, docs/audits/2026-12-24-decision-fixes.md): 1.9810 kg and the heaviest aircraft of the card (D-297), flying CG 27.06 mm, CG 4.19 mm to the left and 7.03 mm to the back as drawn; highest motor output in the pure hover runs, FN7_h60s1",
+   "reasons": [
+    "marked UNVERIFIED in redesign/qp/A/params-A.json: mechanism/out/T353_table/final_FN7b.json (2026-12-24, docs/audits/2026-12-24-decision-fixes.md): 1.9810 kg and the heaviest aircraft of the card (D-297), flying CG 27.06 mm, CG 4.19 mm to the left and 7.03 mm to the back as drawn; highest motor output in the pure hover runs, FN7_h60s1"
+   ],
+   "status": "UNVERIFIED",
    "importance": 0
+  },
+  {
+   "id": "P:sim.land_after_deg",
+   "type": "parameter",
+   "title": "sim.land_after_deg",
+   "file": "redesign/qp/A/params-A.json",
+   "value": 6.1,
+   "unit": "deg",
+   "source": "SRC-A-FN7b",
+   "note": "mechanism/out/T353_table/final_FN7b.json (2026-12-24, docs/audits/2026-12-24-decision-fixes.md): 1.9810 kg and the heaviest aircraft of the card (D-297), flying CG 27.06 mm, CG 4.19 mm to the left and 7.03 mm to the back as drawn; largest lean from first contact to the end of the log over 756 landings, FN7_grip_calm_s2; 0 fell",
+   "reasons": [
+    "marked UNVERIFIED in redesign/qp/A/params-A.json: mechanism/out/T353_table/final_FN7b.json (2026-12-24, docs/audits/2026-12-24-decision-fixes.md): 1.9810 kg and the heaviest aircraft of the card (D-297), flying CG 27.06 mm, CG 4.19 mm to the left and 7.03 mm to the back as drawn; largest lean from first contact to the end of the log over 756 landings, FN7_grip_calm_s2; 0 fell"
+   ],
+   "status": "UNVERIFIED",
+   "importance": 1
+  },
+  {
+   "id": "P:sim.turn_med",
+   "type": "parameter",
+   "title": "sim.turn_med",
+   "file": "redesign/qp/A/params-A.json",
+   "value": 1.195,
+   "unit": "-",
+   "source": "SRC-A-FN7b",
+   "note": "mechanism/out/T353_table/final_FN7b.json (2026-12-24, docs/audits/2026-12-24-decision-fixes.md): 1.9810 kg and the heaviest aircraft of the card (D-297), flying CG 27.06 mm, CG 4.19 mm to the left and 7.03 mm to the back as drawn; lowest median over the flights: T430h_gcr2_turn_a20",
+   "reasons": [
+    "marked UNVERIFIED in redesign/qp/A/params-A.json: mechanism/out/T353_table/final_FN7b.json (2026-12-24, docs/audits/2026-12-24-decision-fixes.md): 1.9810 kg and the heaviest aircraft of the card (D-297), flying CG 27.06 mm, CG 4.19 mm to the left and 7.03 mm to the back as drawn; lowest median over the flights: T430h_gcr2_turn_a20"
+   ],
+   "status": "UNVERIFIED",
+   "importance": 1
+  },
+  {
+   "id": "P:sim.turn_low",
+   "type": "parameter",
+   "title": "sim.turn_low",
+   "file": "redesign/qp/A/params-A.json",
+   "value": 1.132,
+   "unit": "-",
+   "source": "SRC-A-FN7b",
+   "note": "mechanism/out/T353_table/final_FN7b.json (2026-12-24, docs/audits/2026-12-24-decision-fixes.md): 1.9810 kg and the heaviest aircraft of the card (D-297), flying CG 27.06 mm, CG 4.19 mm to the left and 7.03 mm to the back as drawn; lowest moment over the flights: FN7_sd_mf_cg24.0_a340_s5",
+   "reasons": [
+    "marked UNVERIFIED in redesign/qp/A/params-A.json: mechanism/out/T353_table/final_FN7b.json (2026-12-24, docs/audits/2026-12-24-decision-fixes.md): 1.9810 kg and the heaviest aircraft of the card (D-297), flying CG 27.06 mm, CG 4.19 mm to the left and 7.03 mm to the back as drawn; lowest moment over the flights: FN7_sd_mf_cg24.0_a340_s5"
+   ],
+   "status": "UNVERIFIED",
+   "importance": 1
+  },
+  {
+   "id": "P:sim.entry_wind_lo_w",
+   "type": "parameter",
+   "title": "sim.entry_wind_lo_w",
+   "file": "redesign/qp/A/params-A.json",
+   "value": 1.3,
+   "unit": "-",
+   "source": "SRC-A-FN7b",
+   "note": "docs/audits/2026-12-24-T354-phase-limits.md: lowest entry thrust flown and passed, still air, high drag and 2.0 m/s of wind (read at 2 m, growing with height) up to 20 deg off the heading",
+   "reasons": [
+    "marked UNVERIFIED in redesign/qp/A/params-A.json: docs/audits/2026-12-24-T354-phase-limits.md: lowest entry thrust flown and passed, still air, high drag and 2.0 m/s of wind (read at 2 m, growing with height) up to 20 deg off the heading"
+   ],
+   "status": "UNVERIFIED",
+   "importance": 1
+  },
+  {
+   "id": "P:sim.entry_wind_hi_w",
+   "type": "parameter",
+   "title": "sim.entry_wind_hi_w",
+   "file": "redesign/qp/A/params-A.json",
+   "value": 1.44,
+   "unit": "-",
+   "source": "SRC-A-FN7b",
+   "note": "docs/audits/2026-12-24-T354-phase-limits.md: highest entry thrust that keeps every limit in 2.0 m/s of wind (read at 2 m, growing with height) up to 20 deg off the heading",
+   "reasons": [
+    "marked UNVERIFIED in redesign/qp/A/params-A.json: docs/audits/2026-12-24-T354-phase-limits.md: highest entry thrust that keeps every limit in 2.0 m/s of wind (read at 2 m, growing with height) up to 20 deg off the heading"
+   ],
+   "status": "UNVERIFIED",
+   "importance": 1
+  },
+  {
+   "id": "P:sim.mass_limit_fly_kg",
+   "type": "parameter",
+   "title": "sim.mass_limit_fly_kg",
+   "file": "redesign/qp/A/params-A.json",
+   "value": 2.02,
+   "unit": "kg",
+   "source": "SRC-A-FN7b",
+   "note": "docs/audits/2026-12-24-T370-mass-limit.md: heaviest built aircraft that keeps every limit from 1.30 to 1.44 x weight in 2.0 m/s of wind (read at 2 m, growing with height) up to 20 deg off the heading, CG and thrust line as drawn; forward transition on a fresh pack (15.65 V at rest), return on a used one (14.92 V)",
+   "reasons": [
+    "marked UNVERIFIED in redesign/qp/A/params-A.json: docs/audits/2026-12-24-T370-mass-limit.md: heaviest built aircraft that keeps every limit from 1.30 to 1.44 x weight in 2.0 m/s of wind (read at 2 m, growing with height) up to 20 deg off the heading, CG and thrust line as drawn; forward transition on a fresh pack (15.65 V at rest), return on a used one (14.92 V)"
+   ],
+   "status": "UNVERIFIED",
+   "importance": 2
+  },
+  {
+   "id": "P:sim.mass_limit_static_kg",
+   "type": "parameter",
+   "title": "sim.mass_limit_static_kg",
+   "file": "redesign/qp/A/params-A.json",
+   "value": 2.0,
+   "unit": "kg",
+   "source": "SRC-A-FN7b",
+   "note": "docs/audits/2026-12-24-T370-mass-limit.md: the same with the fixed motor cap 0.94 (spin_cap.lua not running), flights T379_*",
+   "reasons": [
+    "marked UNVERIFIED in redesign/qp/A/params-A.json: docs/audits/2026-12-24-T370-mass-limit.md: the same with the fixed motor cap 0.94 (spin_cap.lua not running), flights T379_*"
+   ],
+   "status": "UNVERIFIED",
+   "importance": 1
   },
   {
    "id": "P:sim.tipover_deg",
    "type": "parameter",
    "title": "sim.tipover_deg",
    "file": "redesign/qp/A/params-A.json",
-   "value": 30.77,
+   "value": 30.74,
    "unit": "deg",
-   "source": "SRC-A-T084",
-   "note": "T-145 (D-280, 2026-12-06): re-run by the T-141 method (mechanism/out/T145_data/tipover_t145.txt): a static geometry formula with no span input; the stored basis-A value 30.765 deg is unchanged, basis B (current cad_mass.json, CG z 6.78 mm) edge toward CG 30.725 / 31.197 / 30.833 deg at fwd trim / flying / forward stop (was 30.717 / 31.189 / 30.825 with CG z 6.84); the script types CG x 20.96 mm. Not STALE any more. Old note: D-277 (T-141): 33 mm foot pad, X_GROUND 0.3375 -> 0.3405, recomputed with the T-084 method (static tip-over atan((z_edge - cg_z) / (x_ground - cg_x)), landing_a.static formula, no sim; script and output mechanism/out/T141_data/tipover_t141.py / .txt): T-084 basis (drawn fwd trim end CG x 20.96 mm, cg_z 6.48 mm, pad edge z 196.7 mm) 31.003 -> 30.765 deg (reproduces the T-084 31.00 with the 30 mm pad, -0.079 deg per mm); at the current cad_mass.json CG z 6.84 mm: 30.72 deg at CG x 20.96 mm, 31.19 deg at the flying CG x 26.87 mm (was 31.43); pad-centre toward-CG bound 29.92 deg at 20.96 mm (below 30; it was 30.15) and 30.38 at 26.87 mm. Was: T-084 tipover_t084.txt: minimum 31.00 deg (drawn CG, forward trim end 20.96 mm; pivot the outer pad edge z 196.7 mm on the CG z side, D-215); pad-centre value 31.07 (landing_a.static); was SIZING-A 33.2 EST, and the drawn pads gave 29.2 (T-066)",
-   "status": "CHECKED",
-   "importance": 1
+   "source": "SRC-A-T337",
+   "note": "docs/audits/2026-12-24-T352-tip-over.md, mechanism/out/T351_trim/tip_2704.txt: outer pad edge toward the CG, pack at the forward stop (21.57 mm); 30.93 at 24.0 mm, 31.18 as flown. Was 30.77",
+   "reasons": [
+    "marked UNVERIFIED in redesign/qp/A/params-A.json: docs/audits/2026-12-24-T352-tip-over.md, mechanism/out/T351_trim/tip_2704.txt: outer pad edge toward the CG, pack at the forward stop (21.57 mm); 30.93 at 24.0 mm, 31.18 as flown. Was 30.77"
+   ],
+   "status": "UNVERIFIED",
+   "importance": 3
   },
   {
    "id": "P:sim.gust_n_vd",
@@ -10205,15 +15878,15 @@ window.PROOF_GRAPH = {
    "title": "sim.flutter_hot_ms",
    "file": "redesign/qp/A/params-A.json",
    "value": [
-    36.5,
-    39.0,
-    43.0
+    34.5,
+    37.0,
+    40.0
    ],
    "unit": "m/s",
-   "source": "SRC-A-T293",
-   "note": "mechanism/out/T293_sims/flutter_elevon_t293.md, 2026-12-22 (40,000 cSt fluid, CAD wing mass 263.4 g, spar and tape stiffness only, so a lower bound): hot 50 C, lowest of cf 0.25 / 0.35, wing corners kd / nom / hi",
+   "source": "SRC-A-T346",
+   "note": "mechanism/out/T346_sims/flutter_t346b.log, docs/audits/2026-12-24-T346-structure-reruns.md s8 (T-346b, 2026-12-24: 40,000 cSt fluid, wing parts 241.9 g, 9.90 g balance strip, elevon CG and inertia from the drawn section; spar and tape stiffness only, so a lower bound; with the calculated glass-skin stiffness 47.5 or more): hot 50 C, lowest of cf 0.25 / 0.35, kd / nom / hi. Was 36.5 / 39.0 / 43.0",
    "reasons": [
-    "marked UNVERIFIED in redesign/qp/A/params-A.json: mechanism/out/T293_sims/flutter_elevon_t293.md, 2026-12-22 (40,000 cSt fluid, CAD wing mass 263.4 g, spar and tape stiffness only, so a lower bound): hot 50 C, lowest of cf 0.25 / 0.35, wing corners kd / nom / hi"
+    "marked UNVERIFIED in redesign/qp/A/params-A.json: mechanism/out/T346_sims/flutter_t346b.log, docs/audits/2026-12-24-T346-structure-reruns.md s8 (T-346b, 2026-12-24: 40,000 cSt fluid, wing parts 241.9 g, 9.90 g balance strip, elevon CG and inertia from the drawn section; spar and tape stiffness only, so a lower bound; with the calculated glass-skin stiffness 47.5 or more): hot 50 C, lowest of cf 0.25 / 0.35, kd / nom / hi. Was 36.5 / 39.0 / 43.0"
    ],
    "status": "UNVERIFIED",
    "importance": 1
@@ -10224,15 +15897,15 @@ window.PROOF_GRAPH = {
    "title": "sim.flutter_nom_ms",
    "file": "redesign/qp/A/params-A.json",
    "value": [
-    39.5,
-    42.5,
-    47.5
+    38.5,
+    41.5,
+    46.5
    ],
    "unit": "m/s",
-   "source": "SRC-A-T293",
-   "note": "mechanism/out/T293_sims/flutter_elevon_t293.md, 2026-12-22 (40,000 cSt fluid, CAD wing mass 263.4 g, spar and tape stiffness only, so a lower bound): 25 C, kd / nom / hi",
+   "source": "SRC-A-T346",
+   "note": "mechanism/out/T346_sims/flutter_t346b.log, docs/audits/2026-12-24-T346-structure-reruns.md s8 (T-346b, 2026-12-24: 40,000 cSt fluid, wing parts 241.9 g, 9.90 g balance strip, elevon CG and inertia from the drawn section; spar and tape stiffness only, so a lower bound; with the calculated glass-skin stiffness 56.5 or more): 25 C, kd / nom / hi. Was 39.5 / 42.5 / 47.5",
    "reasons": [
-    "marked UNVERIFIED in redesign/qp/A/params-A.json: mechanism/out/T293_sims/flutter_elevon_t293.md, 2026-12-22 (40,000 cSt fluid, CAD wing mass 263.4 g, spar and tape stiffness only, so a lower bound): 25 C, kd / nom / hi"
+    "marked UNVERIFIED in redesign/qp/A/params-A.json: mechanism/out/T346_sims/flutter_t346b.log, docs/audits/2026-12-24-T346-structure-reruns.md s8 (T-346b, 2026-12-24: 40,000 cSt fluid, wing parts 241.9 g, 9.90 g balance strip, elevon CG and inertia from the drawn section; spar and tape stiffness only, so a lower bound; with the calculated glass-skin stiffness 56.5 or more): 25 C, kd / nom / hi. Was 39.5 / 42.5 / 47.5"
    ],
    "status": "UNVERIFIED",
    "importance": 1
@@ -10243,15 +15916,15 @@ window.PROOF_GRAPH = {
    "title": "sim.flutter_cold_ms",
    "file": "redesign/qp/A/params-A.json",
    "value": [
-    41.0,
+    41.5,
     44.5,
     50.5
    ],
    "unit": "m/s",
-   "source": "SRC-A-T293",
-   "note": "mechanism/out/T293_sims/flutter_elevon_t293.md, 2026-12-22 (40,000 cSt fluid, CAD wing mass 263.4 g, spar and tape stiffness only, so a lower bound): 0 C, kd / nom / hi",
+   "source": "SRC-A-T346",
+   "note": "mechanism/out/T346_sims/flutter_t346b.log, docs/audits/2026-12-24-T346-structure-reruns.md s8 (T-346b, 2026-12-24: 40,000 cSt fluid, wing parts 241.9 g, 9.90 g balance strip, elevon CG and inertia from the drawn section; spar and tape stiffness only, so a lower bound; with the calculated glass-skin stiffness no onset up to 99): 0 C, kd / nom / hi. Was 41.0 / 44.5 / 50.5",
    "reasons": [
-    "marked UNVERIFIED in redesign/qp/A/params-A.json: mechanism/out/T293_sims/flutter_elevon_t293.md, 2026-12-22 (40,000 cSt fluid, CAD wing mass 263.4 g, spar and tape stiffness only, so a lower bound): 0 C, kd / nom / hi"
+    "marked UNVERIFIED in redesign/qp/A/params-A.json: mechanism/out/T346_sims/flutter_t346b.log, docs/audits/2026-12-24-T346-structure-reruns.md s8 (T-346b, 2026-12-24: 40,000 cSt fluid, wing parts 241.9 g, 9.90 g balance strip, elevon CG and inertia from the drawn section; spar and tape stiffness only, so a lower bound; with the calculated glass-skin stiffness no onset up to 99): 0 C, kd / nom / hi. Was 41.0 / 44.5 / 50.5"
    ],
    "status": "UNVERIFIED",
    "importance": 1
@@ -10261,12 +15934,12 @@ window.PROOF_GRAPH = {
    "type": "parameter",
    "title": "sim.flutter_half_kd_ms",
    "file": "redesign/qp/A/params-A.json",
-   "value": 29.0,
+   "value": 27.0,
    "unit": "m/s",
-   "source": "SRC-A-V4",
-   "note": "docs/audits/2026-12-22-audit-verification-V4.md S1-3: damper half filled, kd corner, spar and tape stiffness only: first unstable step of a 0.5 m/s grid, so the onset is between 28.5 and 29.0. With the calculated skin stiffness per span zone 46.5. The skin stiffness is calculated, not measured",
+   "source": "SRC-A-T346",
+   "note": "mechanism/out/T346_sims/flutter_t346b.log, docs/audits/2026-12-24-T346-structure-reruns.md s8 (T-346b, 2026-12-24: 40,000 cSt fluid, wing parts 241.9 g, 9.90 g balance strip, elevon CG and inertia from the drawn section; spar and tape stiffness only, so a lower bound; with the calculated glass-skin stiffness 37.0): damper half filled, kd corner: first unstable step of a 0.5 m/s grid. Was 29.0",
    "reasons": [
-    "marked UNVERIFIED in redesign/qp/A/params-A.json: docs/audits/2026-12-22-audit-verification-V4.md S1-3: damper half filled, kd corner, spar and tape stiffness only: first unstable step of a 0.5 m/s grid, so the onset is between 28.5 and 29.0. With the calculated skin stiffness per span zone 46.5. The skin stiffness is calculated, not measured"
+    "marked UNVERIFIED in redesign/qp/A/params-A.json: mechanism/out/T346_sims/flutter_t346b.log, docs/audits/2026-12-24-T346-structure-reruns.md s8 (T-346b, 2026-12-24: 40,000 cSt fluid, wing parts 241.9 g, 9.90 g balance strip, elevon CG and inertia from the drawn section; spar and tape stiffness only, so a lower bound; with the calculated glass-skin stiffness 37.0): damper half filled, kd corner: first unstable step of a 0.5 m/s grid. Was 29.0"
    ],
    "status": "UNVERIFIED",
    "importance": 1
@@ -10426,18 +16099,18 @@ window.PROOF_GRAPH = {
    "title": "sim.vib_fc_ms2",
    "file": "redesign/qp/A/params-A.json",
    "value": [
-    9.48,
-    15.72,
-    8.61,
-    13.84,
-    13.12,
-    25.11
+    9.83,
+    16.72,
+    10.04,
+    17.15,
+    13.28,
+    25.36
    ],
    "unit": "m/s2",
-   "source": "SRC-A-D277SIMS",
-   "note": "D-280 (T-145D, 2026-12-06): re-run with the CURRENT repo model at the design span 0.95 m (A_SPAN default; fe_a.py span-parametrised, CAD part table D279 incl. tip cores, solid cups) with the same chain, rows and aggregation (mechanism/out/T145_data/t145d_run.py, t145d_table.py, t145d_095.json; scratch r095.json, 432 tasks, 5,576 s). Stored basis (old inputs) differed from the current model in mount-mode frequency by up to 1.5 % (one case checked at 0.90 m, T145_report.md D): cause FOUND: p3.json predates the solid motor cups, FE motor_g was 104.34 g, now 107.72 g (t084_modes_probe.fekw; all other FE inputs identical at 0.90 m); the 0.90 m current-model baseline was NOT run, so the span effect and the motor-mass effect are not separated. Result: stored (old inputs) [11.39, 20.06, 12.11, 21.04, 13.21, 25.26] (worst 25.26); current model at 0.90 m: not run; current model at 0.95 m [9.48, 15.72, 8.61, 13.84, 13.12, 25.11] (elementwise max of the 6,000-11,400 rpm sweep [9.48, 15.72, 6.76, 10.30, 13.12, 25.11] and the added 11,400-11,667 rpm range [9.48, 15.72, 8.61, 13.84, 7.04, 10.78]); worst 25.11 m/s2 (D30b zeta 0.07 x1.1, flying stop, nominal cell / 6061 hub / stiff pad, hi, 0.5 % structural, 6,000 rpm); limit 30: PASS. Before: T-142 (AM-118), 2026-12-05, D-277 sim round (mechanism/out/D277_sims/REPORT.md): added rpm range 11,400-11,667 (D277_sims/sweep_d277.py, same bench-band rows, both stops, 72 cases each): worst added-range FC acceleration [10.78, 17.56, 10.19, 16.73, 10.79, 13.86] m/s2 (worst 17.56, D30b zeta 0.14 x1.0, flying stop, 11,550 rpm), so the vector below (worst 25.26 at 6,025 rpm) is unchanged and the sweep now covers the model maximum steady rpm (11,524 static fallback / 11,433 scheduled) and the 11,667 limit. Before: T-135 (audit N-M6, 2026-12-05): worst over the TP-10b 7b BENCH BAND only (translations 29.3-32.5 Hz at zeta 0.035-0.14, i.e. x0.9-x1.0; 32.5-35.8 Hz, x1.1, only at zeta <= 0.07): 32 rows = p3 (20 band rows) + the six D30b band rows missing from p3 (T133_data/t135_d30b.py, t135_d30b.json), both variants, both stops, 72 cases each; worst 25.26 at D30 zeta 0.07 x1.1, flying stop, nominal cell / 6061 hub / stiff pack pad, hi, 6,025 rpm (D30b worst 25.01); the p3 all-rows value 29.79 (zeta 0.14 x1.1) is outside the band and is no longer accepted on the bench (T135_report.md, t135_band_noHNTCH.txt). Before T-135: Forced response at the FC, worst over the 72 cases, both modulus variants, all their rows and both pack stops (the flying stop governs every element), order kd 1 % / kd 0.5 % / nom 1 % / nom 0.5 % / hi 1 % / hi 0.5 % (sweep 6,000-11,415 rpm; worst 29.79 at structural zeta 0.5 %, mount zeta 0.14 x1.1, both variants, nominal cell / 6061 hub / stiff pack pad, hi, 6,025 rpm; 6 of the 72 cases of that row above 25.5, none above 30). Gent nominal row (mount zeta 0.07 x1.0): 7.86 / 13.86 / 8.25 / 14.34 / 10.80 / 20.66; forward stop worst 12.31. D-274 / T-133 review fixes, run p3 (AM-114): drawn T-arm carrier posts 27 / 107 mm, four inclined silicone Shore 30A pads 6.35 mm thick at 35.26 deg, cut oversize and trimmed to the TP-10b 7b band; two modulus variants: Gent 1.142 MPa (2.865 mm square; Gent's relation departs from data below 40A) and BS 903 0.731 MPa (3.35 mm square; S = 100 erf(3.186e-4 sqrt(E)), Wikipedia 'Shore durometer' read 2026-12-05); INS_HNTC2 fixed notch 120 Hz / BW 40 / 30 dB with the firmware Q 2.73 (NotchFilter.cpp calculate_A_and_Q; p2 used q = 3.0) and Q_A_RAT_RLL_FLTD 20 (F14, A.param); FC at s+0.075, arms 10x8, A_FC_SOFT=0 + mount lump; Gent variant nine rows (mount zeta 0.035 / 0.07 / 0.14 x frequency x0.9 / 1.0 / 1.1), BS 903 variant three rows (0.035 x0.9, 0.07 x1.0, 0.14 x1.1), x 72 FE bound cases x both pack stops (mechanism/out/T133_data/p3.json, p3_table.txt, mk_p3.py; T133_screen.md Phase 2 and review fixes; p2 kept as history). EST: pad modulus and damping, bound groups; TP-10b step 7b (translations 29.3-35.8 Hz, rotations x0.9-x1.1, 0.035 <= zeta <= 0.14) is the gate. Residual risks (review M4): the governing case is family B (hub-pitch / wing-bending mode about 100 Hz) excited by 1P at 6,025 rpm, the sweep start (6,000 rpm, below the lowest hover 1P 6,789 rpm; lower rpm in descent / landing not analysed); spin-up: the T-133 figure 88.9-208 m/s2 at 1,025 rpm was a 2P artefact (thrust clamped at the 5,000 rpm row) and is withdrawn (T-135 N-M5); corrected, 1P gives up to 231 m/s2 steady state at 1,725-2,600 rpm, avoided in steady flight by Q_M_SPIN_MIN 0.23 (minimum-flight rpm 2,842-3,217, at most 6.6 m/s2; armed idle 1,236-1,406, at most 8.0; T133_data/t135_env2.txt, information only, not a limit); SITL hover and transition / gust / roll cases were re-run with the D-274 A.param (T133_sitl.md). Was T-123a 66.34 FAIL with Sorbothane 30 at 39 Hz / zeta 0.40",
+   "source": "SRC-A-T347",
+   "note": "docs/audits/2026-12-24-T347-vibration-gain.md, mechanism/out/T347_sims: 432 cases at 1.9810 kg on the settled CAD (D-292), roll rate gains x 0.95 (D-282), Q_A_RAT_PIT_FLTD 20 (D-296); order kd / nom / hi, each at 1 % then 0.5 % structural damping; masses not grown (the larger). Worst: pack at the flying stop, 6061 hub, nominal pad, 6,025 rpm. Was 25.11 (T-145D)",
    "reasons": [
-    "marked UNVERIFIED in redesign/qp/A/params-A.json: D-280 (T-145D, 2026-12-06): re-run with the CURRENT repo model at the design span 0.95 m (A_SPAN default; fe_a.py span-parametrised, CAD part table D279 incl. tip cores, solid cups) with the same chain, rows and aggregation (mechanism/out/T145_data/t145d_run.py, t145d_table.py, t145d_095.json; scratch r095.json, 432 tasks, 5,576 s). Stored basis (old inputs) differed from the current model in mount-mode frequency by up to 1.5 % (one case checked at 0.90 m, T145_report.md D): cause FOUND: p3.json predates the solid motor cups, FE motor_g was 104.34 g, now 107.72 g (t084_modes_probe.fekw; all other FE inputs identical at 0.90 m); the 0.90 m current-model baseline was NOT run, so the span effect and the motor-mass effect are not separated. Result: stored (old inputs) [11.39, 20.06, 12.11, 21.04, 13.21, 25.26] (worst 25.26); current model at 0.90 m: not run; current model at 0.95 m [9.48, 15.72, 8.61, 13.84, 13.12, 25.11] (elementwise max of the 6,000-11,400 rpm sweep [9.48, 15.72, 6.76, 10.30, 13.12, 25.11] and the added 11,400-11,667 rpm range [9.48, 15.72, 8.61, 13.84, 7.04, 10.78]); worst 25.11 m/s2 (D30b zeta 0.07 x1.1, flying stop, nominal cell / 6061 hub / stiff pad, hi, 0.5 % structural, 6,000 rpm); limit 30: PASS. Before: T-142 (AM-118), 2026-12-05, D-277 sim round (mechanism/out/D277_sims/REPORT.md): added rpm range 11,400-11,667 (D277_sims/sweep_d277.py, same bench-band rows, both stops, 72 cases each): worst added-range FC acceleration [10.78, 17.56, 10.19, 16.73, 10.79, 13.86] m/s2 (worst 17.56, D30b zeta 0.14 x1.0, flying stop, 11,550 rpm), so the vector below (worst 25.26 at 6,025 rpm) is unchanged and the sweep now covers the model maximum steady rpm (11,524 static fallback / 11,433 scheduled) and the 11,667 limit. Before: T-135 (audit N-M6, 2026-12-05): worst over the TP-10b 7b BENCH BAND only (translations 29.3-32.5 Hz at zeta 0.035-0.14, i.e. x0.9-x1.0; 32.5-35.8 Hz, x1.1, only at zeta <= 0.07): 32 rows = p3 (20 band rows) + the six D30b band rows missing from p3 (T133_data/t135_d30b.py, t135_d30b.json), both variants, both stops, 72 cases each; worst 25.26 at D30 zeta 0.07 x1.1, flying stop, nominal cell / 6061 hub / stiff pack pad, hi, 6,025 rpm (D30b worst 25.01); the p3 all-rows value 29.79 (zeta 0.14 x1.1) is outside the band and is no longer accepted on the bench (T135_report.md, t135_band_noHNTCH.txt). Before T-135: Forced response at the FC, worst over the 72 cases, both modulus variants, all their rows and both pack stops (the flying stop governs every element), order kd 1 % / kd 0.5 % / nom 1 % / nom 0.5 % / hi 1 % / hi 0.5 % (sweep 6,000-11,415 rpm; worst 29.79 at structural zeta 0.5 %, mount zeta 0.14 x1.1, both variants, nominal cell / 6061 hub / stiff pack pad, hi, 6,025 rpm; 6 of the 72 cases of that row above 25.5, none above 30). Gent nominal row (mount zeta 0.07 x1.0): 7.86 / 13.86 / 8.25 / 14.34 / 10.80 / 20.66; forward stop worst 12.31. D-274 / T-133 review fixes, run p3 (AM-114): drawn T-arm carrier posts 27 / 107 mm, four inclined silicone Shore 30A pads 6.35 mm thick at 35.26 deg, cut oversize and trimmed to the TP-10b 7b band; two modulus variants: Gent 1.142 MPa (2.865 mm square; Gent's relation departs from data below 40A) and BS 903 0.731 MPa (3.35 mm square; S = 100 erf(3.186e-4 sqrt(E)), Wikipedia 'Shore durometer' read 2026-12-05); INS_HNTC2 fixed notch 120 Hz / BW 40 / 30 dB with the firmware Q 2.73 (NotchFilter.cpp calculate_A_and_Q; p2 used q = 3.0) and Q_A_RAT_RLL_FLTD 20 (F14, A.param); FC at s+0.075, arms 10x8, A_FC_SOFT=0 + mount lump; Gent variant nine rows (mount zeta 0.035 / 0.07 / 0.14 x frequency x0.9 / 1.0 / 1.1), BS 903 variant three rows (0.035 x0.9, 0.07 x1.0, 0.14 x1.1), x 72 FE bound cases x both pack stops (mechanism/out/T133_data/p3.json, p3_table.txt, mk_p3.py; T133_screen.md Phase 2 and review fixes; p2 kept as history). EST: pad modulus and damping, bound groups; TP-10b step 7b (translations 29.3-35.8 Hz, rotations x0.9-x1.1, 0.035 <= zeta <= 0.14) is the gate. Residual risks (review M4): the governing case is family B (hub-pitch / wing-bending mode about 100 Hz) excited by 1P at 6,025 rpm, the sweep start (6,000 rpm, below the lowest hover 1P 6,789 rpm; lower rpm in descent / landing not analysed); spin-up: the T-133 figure 88.9-208 m/s2 at 1,025 rpm was a 2P artefact (thrust clamped at the 5,000 rpm row) and is withdrawn (T-135 N-M5); corrected, 1P gives up to 231 m/s2 steady state at 1,725-2,600 rpm, avoided in steady flight by Q_M_SPIN_MIN 0.23 (minimum-flight rpm 2,842-3,217, at most 6.6 m/s2; armed idle 1,236-1,406, at most 8.0; T133_data/t135_env2.txt, information only, not a limit); SITL hover and transition / gust / roll cases were re-run with the D-274 A.param (T133_sitl.md). Was T-123a 66.34 FAIL with Sorbothane 30 at 39 Hz / zeta 0.40"
+    "marked UNVERIFIED in redesign/qp/A/params-A.json: docs/audits/2026-12-24-T347-vibration-gain.md, mechanism/out/T347_sims: 432 cases at 1.9810 kg on the settled CAD (D-292), roll rate gains x 0.95 (D-282), Q_A_RAT_PIT_FLTD 20 (D-296); order kd / nom / hi, each at 1 % then 0.5 % structural damping; masses not grown (the larger). Worst: pack at the flying stop, 6061 hub, nominal pad, 6,025 rpm. Was 25.11 (T-145D)"
    ],
    "status": "UNVERIFIED",
    "importance": 1
@@ -10448,21 +16121,21 @@ window.PROOF_GRAPH = {
    "title": "sim.gm_nominal",
    "file": "redesign/qp/A/params-A.json",
    "value": [
-    2.33,
-    2.23,
-    2.13,
-    2.48,
-    2.26,
-    2.13,
+    3.1,
+    3.05,
+    3.03,
+    2.9,
+    2.6,
     2.37,
-    2.16,
-    2.16
+    2.44,
+    2.44,
+    2.4
    ],
    "unit": "-",
-   "source": "SRC-A-T133",
-   "note": "D-282 (T-156, 2026-12-08, AM-127 / AM-130): vibration / gain-margin re-run at the predicted mass 1.9625 kg and the current CAD inertia (GM.M_PRED / GM.M_BASIC = 1.9625 / 1.71424; rpm schedule at 1.9625 kg, band 96.46-327.74 Hz) with the roll rate gains x 0.95 (Q_A_RAT_RLL_P 0.19, I 0.2375, D 0.00285; FLTD 20, pitch and yaw unchanged), all 432 cases (mechanism/out/T151D_data/t152_gm.py -> r_rll095.json -> t152_rll095.json; table: python -I t151d_compare.py t152_rll095.json in T151D_data with A_SPAN=0.95 A_FC_SOFT=0 T135_BW=30, table_rll095_stdout.txt), order pit / rll / yaw x kd, nom, hi, values at the 2-decimal precision of the table tool. At the OLD roll gains (0.20 / 0.25 / 0.003) the re-run at 1.9625 kg gave a minimum of 1.99988 on the stored 300-point scan (1.9968 on the refined scan, T151D_data/t152_rollgain_stdout.txt), roll axis, hi corner: FAIL against 2.0 (mechanism/out/T151D_report.md s1; full 432-task run T151D_data/r_full.json, t151d_compare_full.txt). New minimum 2.127 (roll hi and pitch hi, stored 2.13 = 300-point grid value; refined 2.1025 on the four worst tasks, t152_rollgain_stdout.txt; the grid reads up to 1.55 % high, floor about 2.09, still >= 2.0): PASS. Flight checks with the new gains: D282_sims (roll 61.6 deg/s, 1.47 s; 8 hover wind runs); the transition / pitch runs and Lua cases WERE re-run with the new roll gains (D282_sims/sitl_d282.log, 16 runs exit 0; pitch use worst 0.50, see pitch_use_15_worst). EST: pad stiffness and damping. Before: D-280 (T-145D, 2026-12-06): re-run with the CURRENT repo model at the design span 0.95 m (A_SPAN default; fe_a.py span-parametrised, CAD part table D279 incl. tip cores, solid cups) with the same chain, rows and aggregation (mechanism/out/T145_data/t145d_run.py, t145d_table.py, t145d_095.json; scratch r095.json, 432 tasks, 5,576 s). Stored basis (old inputs) differed from the current model in mount-mode frequency by up to 1.5 % (one case checked at 0.90 m, T145_report.md D): cause FOUND: p3.json predates the solid motor cups, FE motor_g was 104.34 g, now 107.72 g (t084_modes_probe.fekw; all other FE inputs identical at 0.90 m); the 0.90 m current-model baseline was NOT run, so the span effect and the motor-mass effect are not separated. Result: stored (old inputs) [2.33, 2.23, 2.13, 2.48, 2.23, 2.03, 2.3, 2.09, 2.13]; current model at 0.90 m: not run; current model at 0.95 m [2.37, 2.26, 2.16, 2.37, 2.16, 2.03, 2.37, 2.16, 2.19]; minimum over the TP-10b 7b band rows, both stops and throttle 0.42 / 0.50 / 0.75 / 1.00 (INS_HNTCH BW 30), order pit / rll / yaw x kd, nom, hi (T145_data/t145d_095.json, with the case of each element); limit 2.0: PASS (min 2.03, roll hi, +1.5 %). Before: T-142 (AM-118), 2026-12-05, D-277 sim round (mechanism/out/D277_sims/REPORT.md): no re-run needed (D277_sims/REPORT.md s6): the gain-margin model takes no rpm input (t115_lib.py:110-125 gm_node; rpm only in forced() :19 / :79-:87) and scales the loop by thrust scale 0.77 / 1.0 / 1.25 (t089_gm.py:20), which covers the cap 0.931 / 0.94 / 1.0; the STALE flag was wrong for the gain margin. Before: T-135 (audit N-M4 / N-M6, 2026-12-05): re-pointed to the TP-10b 7b bench band rows (p3 band rows + six D30b rows) WITH the throttle-tracking INS_HNTCH modelled (fu_cage.hntch_bank: f = FREQ sqrt(thr / REF), floor FREQ, harmonics 1 + 2, ATT 40 dB, AP_Vehicle::update_throttle_notch read 2026-12-05) at throttle 0.42 / 0.50 / 0.75 / 1.00, minimum over all four (throttle points 0.42-1.00; below 0.42 (down to Q_M_SPIN_MIN 0.23), where the notch fades, is not run); INS_HNTCH_BW 30 (BW 40 gave roll 1.97 at -20 %, t135_hscreen.py); T133_data/t135_gm_bw30.json, t135_table_bw30.txt. Before T-135: [3.27, 2.89, 2.3, 2.6, 2.3, 2.06, 2.33, 2.09, 2.13]. Minimum gain margin over the 72 cases, both modulus variants, all rows and both pack stops at the nominal FE mode frequencies, order pit / rll / yaw x kd, nom, hi (min pitch 2.30, roll 2.06 at Gent x0.9 zeta 0.14, yaw 2.09; p2 with q 3.0 gave 2.09). D-274 / T-133 review fixes, run p3 (AM-114): drawn T-arm carrier posts 27 / 107 mm, four inclined silicone Shore 30A pads 6.35 mm thick at 35.26 deg, cut oversize and trimmed to the TP-10b 7b band; two modulus variants: Gent 1.142 MPa (2.865 mm square; Gent's relation departs from data below 40A) and BS 903 0.731 MPa (3.35 mm square; S = 100 erf(3.186e-4 sqrt(E)), Wikipedia 'Shore durometer' read 2026-12-05); INS_HNTC2 fixed notch 120 Hz / BW 40 / 30 dB with the firmware Q 2.73 (NotchFilter.cpp calculate_A_and_Q; p2 used q = 3.0) and Q_A_RAT_RLL_FLTD 20 (F14, A.param); FC at s+0.075, arms 10x8, A_FC_SOFT=0 + mount lump; Gent variant nine rows (mount zeta 0.035 / 0.07 / 0.14 x frequency x0.9 / 1.0 / 1.1), BS 903 variant three rows (0.035 x0.9, 0.07 x1.0, 0.14 x1.1), x 72 FE bound cases x both pack stops (mechanism/out/T133_data/p3.json, p3_table.txt, mk_p3.py; T133_screen.md Phase 2 and review fixes; p2 kept as history). EST: pad modulus and damping, bound groups; TP-10b step 7b (translations 29.3-35.8 Hz, rotations x0.9-x1.1, 0.035 <= zeta <= 0.14) is the gate. INS_HNTCH (throttle-tracking notch) not modelled",
+   "source": "SRC-A-T347",
+   "note": "docs/audits/2026-12-24-T347-vibration-gain.md, mechanism/out/T347_sims: 432 cases at 1.9810 kg on the settled CAD (D-292), roll rate gains x 0.95 (D-282), Q_A_RAT_PIT_FLTD 20 (D-296); Order pitch / roll / yaw, each kd, nom, hi. PITCH: every task computed with the torque of the leaning motors (pit_full_t369.py, 9,216 records, refined). ROLL: sweep value divided by 0.882, the share of the demanded torque the leaning motors give in roll (gm_t365.py), and by 1.0155 for the grid step; the lowest one refined. YAW: sweep value divided by 1.0155; the lowest one refined. All pitch margins before D-296 (2.667 at D-286, 2.094 on the CAD of 2026-12-24) were about 12 % too high; 2.13 and 2.119 were roll margins, about 12 % too low: the code scaled the motors to 1 N m per N m of demand, they give 1.12 in pitch. Correct value with the old 60 Hz D filter: 1.856, a fail. The propeller notch reference (0.42 or 0.343) and the throttle (0.30 to 0.75) change these by less than 0.12 (gm_t375.txt). Modes at their nominal frequency",
    "reasons": [
-    "marked UNVERIFIED in redesign/qp/A/params-A.json: D-282 (T-156, 2026-12-08, AM-127 / AM-130): vibration / gain-margin re-run at the predicted mass 1.9625 kg and the current CAD inertia (GM.M_PRED / GM.M_BASIC = 1.9625 / 1.71424; rpm schedule at 1.9625 kg, band 96.46-327.74 Hz) with the roll rate gains x 0.95 (Q_A_RAT_RLL_P 0.19, I 0.2375, D 0.00285; FLTD 20, pitch and yaw unchanged), all 432 cases (mechanism/out/T151D_data/t152_gm.py -> r_rll095.json -> t152_rll095.json; table: python -I t151d_compare.py t152_rll095.json in T151D_data with A_SPAN=0.95 A_FC_SOFT=0 T135_BW=30, table_rll095_stdout.txt), order pit / rll / yaw x kd, nom, hi, values at the 2-decimal precision of the table tool. At the OLD roll gains (0.20 / 0.25 / 0.003) the re-run at 1.9625 kg gave a minimum of 1.99988 on the stored 300-point scan (1.9968 on the refined scan, T151D_data/t152_rollgain_stdout.txt), roll axis, hi corner: FAIL against 2.0 (mechanism/out/T151D_report.md s1; full 432-task run T151D_data/r_full.json, t151d_compare_full.txt). New minimum 2.127 (roll hi and pitch hi, stored 2.13 = 300-point grid value; refined 2.1025 on the four worst tasks, t152_rollgain_stdout.txt; the grid reads up to 1.55 % high, floor about 2.09, still >= 2.0): PASS. Flight checks with the new gains: D282_sims (roll 61.6 deg/s, 1.47 s; 8 hover wind runs); the transition / pitch runs and Lua cases WERE re-run with the new roll gains (D282_sims/sitl_d282.log, 16 runs exit 0; pitch use worst 0.50, see pitch_use_15_worst). EST: pad stiffness and damping. Before: D-280 (T-145D, 2026-12-06): re-run with the CURRENT repo model at the design span 0.95 m (A_SPAN default; fe_a.py span-parametrised, CAD part table D279 incl. tip cores, solid cups) with the same chain, rows and aggregation (mechanism/out/T145_data/t145d_run.py, t145d_table.py, t145d_095.json; scratch r095.json, 432 tasks, 5,576 s). Stored basis (old inputs) differed from the current model in mount-mode frequency by up to 1.5 % (one case checked at 0.90 m, T145_report.md D): cause FOUND: p3.json predates the solid motor cups, FE motor_g was 104.34 g, now 107.72 g (t084_modes_probe.fekw; all other FE inputs identical at 0.90 m); the 0.90 m current-model baseline was NOT run, so the span effect and the motor-mass effect are not separated. Result: stored (old inputs) [2.33, 2.23, 2.13, 2.48, 2.23, 2.03, 2.3, 2.09, 2.13]; current model at 0.90 m: not run; current model at 0.95 m [2.37, 2.26, 2.16, 2.37, 2.16, 2.03, 2.37, 2.16, 2.19]; minimum over the TP-10b 7b band rows, both stops and throttle 0.42 / 0.50 / 0.75 / 1.00 (INS_HNTCH BW 30), order pit / rll / yaw x kd, nom, hi (T145_data/t145d_095.json, with the case of each element); limit 2.0: PASS (min 2.03, roll hi, +1.5 %). Before: T-142 (AM-118), 2026-12-05, D-277 sim round (mechanism/out/D277_sims/REPORT.md): no re-run needed (D277_sims/REPORT.md s6): the gain-margin model takes no rpm input (t115_lib.py:110-125 gm_node; rpm only in forced() :19 / :79-:87) and scales the loop by thrust scale 0.77 / 1.0 / 1.25 (t089_gm.py:20), which covers the cap 0.931 / 0.94 / 1.0; the STALE flag was wrong for the gain margin. Before: T-135 (audit N-M4 / N-M6, 2026-12-05): re-pointed to the TP-10b 7b bench band rows (p3 band rows + six D30b rows) WITH the throttle-tracking INS_HNTCH modelled (fu_cage.hntch_bank: f = FREQ sqrt(thr / REF), floor FREQ, harmonics 1 + 2, ATT 40 dB, AP_Vehicle::update_throttle_notch read 2026-12-05) at throttle 0.42 / 0.50 / 0.75 / 1.00, minimum over all four (throttle points 0.42-1.00; below 0.42 (down to Q_M_SPIN_MIN 0.23), where the notch fades, is not run); INS_HNTCH_BW 30 (BW 40 gave roll 1.97 at -20 %, t135_hscreen.py); T133_data/t135_gm_bw30.json, t135_table_bw30.txt. Before T-135: [3.27, 2.89, 2.3, 2.6, 2.3, 2.06, 2.33, 2.09, 2.13]. Minimum gain margin over the 72 cases, both modulus variants, all rows and both pack stops at the nominal FE mode frequencies, order pit / rll / yaw x kd, nom, hi (min pitch 2.30, roll 2.06 at Gent x0.9 zeta 0.14, yaw 2.09; p2 with q 3.0 gave 2.09). D-274 / T-133 review fixes, run p3 (AM-114): drawn T-arm carrier posts 27 / 107 mm, four inclined silicone Shore 30A pads 6.35 mm thick at 35.26 deg, cut oversize and trimmed to the TP-10b 7b band; two modulus variants: Gent 1.142 MPa (2.865 mm square; Gent's relation departs from data below 40A) and BS 903 0.731 MPa (3.35 mm square; S = 100 erf(3.186e-4 sqrt(E)), Wikipedia 'Shore durometer' read 2026-12-05); INS_HNTC2 fixed notch 120 Hz / BW 40 / 30 dB with the firmware Q 2.73 (NotchFilter.cpp calculate_A_and_Q; p2 used q = 3.0) and Q_A_RAT_RLL_FLTD 20 (F14, A.param); FC at s+0.075, arms 10x8, A_FC_SOFT=0 + mount lump; Gent variant nine rows (mount zeta 0.035 / 0.07 / 0.14 x frequency x0.9 / 1.0 / 1.1), BS 903 variant three rows (0.035 x0.9, 0.07 x1.0, 0.14 x1.1), x 72 FE bound cases x both pack stops (mechanism/out/T133_data/p3.json, p3_table.txt, mk_p3.py; T133_screen.md Phase 2 and review fixes; p2 kept as history). EST: pad modulus and damping, bound groups; TP-10b step 7b (translations 29.3-35.8 Hz, rotations x0.9-x1.1, 0.035 <= zeta <= 0.14) is the gate. INS_HNTCH (throttle-tracking notch) not modelled"
+    "marked UNVERIFIED in redesign/qp/A/params-A.json: docs/audits/2026-12-24-T347-vibration-gain.md, mechanism/out/T347_sims: 432 cases at 1.9810 kg on the settled CAD (D-292), roll rate gains x 0.95 (D-282), Q_A_RAT_PIT_FLTD 20 (D-296); Order pitch / roll / yaw, each kd, nom, hi. PITCH: every task computed with the torque of the leaning motors (pit_full_t369.py, 9,216 records, refined). ROLL: sweep value divided by 0.882, the share of the demanded torque the leaning motors give in roll (gm_t365.py), and by 1.0155 for the grid step; the lowest one refined. YAW: sweep value divided by 1.0155; the lowest one refined. All pitch margins before D-296 (2.667 at D-286, 2.094 on the CAD of 2026-12-24) were about 12 % too high; 2.13 and 2.119 were roll margins, about 12 % too low: the code scaled the motors to 1 N m per N m of demand, they give 1.12 in pitch. Correct value with the old 60 Hz D filter: 1.856, a fail. The propeller notch reference (0.42 or 0.343) and the throttle (0.30 to 0.75) change these by less than 0.12 (gm_t375.txt). Modes at their nominal frequency"
    ],
    "status": "UNVERIFIED",
    "importance": 1
@@ -10473,21 +16146,21 @@ window.PROOF_GRAPH = {
    "title": "sim.gm_shifted",
    "file": "redesign/qp/A/params-A.json",
    "value": [
-    4.39,
-    3.48,
-    2.6,
-    3.38,
-    2.64,
-    2.13,
-    2.26,
-    2.37,
-    2.37
+    3.1,
+    3.05,
+    3.0,
+    5.05,
+    3.43,
+    2.56,
+    2.16,
+    2.36,
+    2.44
    ],
    "unit": "-",
-   "source": "SRC-A-T133",
-   "note": "D-282 (T-156, 2026-12-08, AM-127 / AM-130): vibration / gain-margin re-run at the predicted mass 1.9625 kg and the current CAD inertia (GM.M_PRED / GM.M_BASIC = 1.9625 / 1.71424; rpm schedule at 1.9625 kg, band 96.46-327.74 Hz) with the roll rate gains x 0.95 (Q_A_RAT_RLL_P 0.19, I 0.2375, D 0.00285; FLTD 20, pitch and yaw unchanged), all 432 cases (mechanism/out/T151D_data/t152_gm.py -> r_rll095.json -> t152_rll095.json; table: python -I t151d_compare.py t152_rll095.json in T151D_data with A_SPAN=0.95 A_FC_SOFT=0 T135_BW=30, table_rll095_stdout.txt), order pit / rll / yaw x kd, nom, hi, values at the 2-decimal precision of the table tool. At the OLD roll gains (0.20 / 0.25 / 0.003) the re-run at 1.9625 kg gave a minimum of 1.99988 on the stored 300-point scan (1.9968 on the refined scan, T151D_data/t152_rollgain_stdout.txt), roll axis, hi corner: FAIL against 2.0 (mechanism/out/T151D_report.md s1; full 432-task run T151D_data/r_full.json, t151d_compare_full.txt). New minimum 2.127 (roll hi and pitch hi, stored 2.13 = 300-point grid value; refined 2.1025 on the four worst tasks, t152_rollgain_stdout.txt; the grid reads up to 1.55 % high, floor about 2.09, still >= 2.0): PASS. Flight checks with the new gains: D282_sims (roll 61.6 deg/s, 1.47 s; 8 hover wind runs); the transition / pitch runs and Lua cases WERE re-run with the new roll gains (D282_sims/sitl_d282.log, 16 runs exit 0; pitch use worst 0.50, see pitch_use_15_worst). EST: pad stiffness and damping. Before: D-280 (T-145D, 2026-12-06): re-run with the CURRENT repo model at the design span 0.95 m (A_SPAN default; fe_a.py span-parametrised, CAD part table D279 incl. tip cores, solid cups) with the same chain, rows and aggregation (mechanism/out/T145_data/t145d_run.py, t145d_table.py, t145d_095.json; scratch r095.json, 432 tasks, 5,576 s). Stored basis (old inputs) differed from the current model in mount-mode frequency by up to 1.5 % (one case checked at 0.90 m, T145_report.md D): cause FOUND: p3.json predates the solid motor cups, FE motor_g was 104.34 g, now 107.72 g (t084_modes_probe.fekw; all other FE inputs identical at 0.90 m); the 0.90 m current-model baseline was NOT run, so the span effect and the motor-mass effect are not separated. Result: stored (old inputs) [4.39, 3.48, 2.56, 3.65, 2.68, 2.06, 2.19, 2.3, 2.33]; current model at 0.90 m: not run; current model at 0.95 m [4.39, 3.48, 2.6, 3.22, 2.52, 2.03, 2.26, 2.37, 2.37]; minimum over the TP-10b 7b band rows, both stops and throttle 0.42 / 0.50 / 0.75 / 1.00 (INS_HNTCH BW 30), order pit / rll / yaw x kd, nom, hi (T145_data/t145d_095.json, with the case of each element); limit 2.0: PASS (min 2.03, roll hi). Before: T-142 (AM-118), 2026-12-05, D-277 sim round (mechanism/out/D277_sims/REPORT.md): no re-run needed (D277_sims/REPORT.md s6): same as gm_nominal. Before: T-135 (audit N-M4 / N-M6, 2026-12-05): re-pointed to the TP-10b 7b bench band rows (p3 band rows + six D30b rows) WITH the throttle-tracking INS_HNTCH modelled (fu_cage.hntch_bank: f = FREQ sqrt(thr / REF), floor FREQ, harmonics 1 + 2, ATT 40 dB, AP_Vehicle::update_throttle_notch read 2026-12-05) at throttle 0.42 / 0.50 / 0.75 / 1.00, minimum over all four (throttle points 0.42-1.00; below 0.42 (down to Q_M_SPIN_MIN 0.23), where the notch fades, is not run); INS_HNTCH_BW 30 (BW 40 gave roll 1.97 at -20 %, t135_hscreen.py); T133_data/t135_gm_bw30.json, t135_table_bw30.txt. Before T-135: [7.76, 8.91, 4.67, 4.06, 2.89, 2.19, 2.16, 2.33, 2.33]. Same, all flexible modes shifted -20 % (FE scale 0.8), min over both variants, all rows and both stops (yaw kd 2.16 from the forward stop). T-133 review fixes p3 (mechanism/out/T133_data/p3.json, mk_p3.py; T133_screen.md); EST as gm_nominal",
+   "source": "SRC-A-T347",
+   "note": "docs/audits/2026-12-24-T347-vibration-gain.md, mechanism/out/T347_sims: 432 cases at 1.9810 kg on the settled CAD (D-292), roll rate gains x 0.95 (D-282), Q_A_RAT_PIT_FLTD 20 (D-296); Order pitch / roll / yaw, each kd, nom, hi. PITCH: every task computed with the torque of the leaning motors (pit_full_t369.py, 9,216 records, refined). ROLL: sweep value divided by 0.882, the share of the demanded torque the leaning motors give in roll (gm_t365.py), and by 1.0155 for the grid step; the lowest one refined. YAW: sweep value divided by 1.0155; the lowest one refined. All pitch margins before D-296 (2.667 at D-286, 2.094 on the CAD of 2026-12-24) were about 12 % too high; 2.13 and 2.119 were roll margins, about 12 % too low: the code scaled the motors to 1 N m per N m of demand, they give 1.12 in pitch. Correct value with the old 60 Hz D filter: 1.856, a fail. The propeller notch reference (0.42 or 0.343) and the throttle (0.30 to 0.75) change these by less than 0.12 (gm_t375.txt). Modes shifted -20 %; pitch kd and nom are lower bounds (the record keeps the lowest of the three shifts)",
    "reasons": [
-    "marked UNVERIFIED in redesign/qp/A/params-A.json: D-282 (T-156, 2026-12-08, AM-127 / AM-130): vibration / gain-margin re-run at the predicted mass 1.9625 kg and the current CAD inertia (GM.M_PRED / GM.M_BASIC = 1.9625 / 1.71424; rpm schedule at 1.9625 kg, band 96.46-327.74 Hz) with the roll rate gains x 0.95 (Q_A_RAT_RLL_P 0.19, I 0.2375, D 0.00285; FLTD 20, pitch and yaw unchanged), all 432 cases (mechanism/out/T151D_data/t152_gm.py -> r_rll095.json -> t152_rll095.json; table: python -I t151d_compare.py t152_rll095.json in T151D_data with A_SPAN=0.95 A_FC_SOFT=0 T135_BW=30, table_rll095_stdout.txt), order pit / rll / yaw x kd, nom, hi, values at the 2-decimal precision of the table tool. At the OLD roll gains (0.20 / 0.25 / 0.003) the re-run at 1.9625 kg gave a minimum of 1.99988 on the stored 300-point scan (1.9968 on the refined scan, T151D_data/t152_rollgain_stdout.txt), roll axis, hi corner: FAIL against 2.0 (mechanism/out/T151D_report.md s1; full 432-task run T151D_data/r_full.json, t151d_compare_full.txt). New minimum 2.127 (roll hi and pitch hi, stored 2.13 = 300-point grid value; refined 2.1025 on the four worst tasks, t152_rollgain_stdout.txt; the grid reads up to 1.55 % high, floor about 2.09, still >= 2.0): PASS. Flight checks with the new gains: D282_sims (roll 61.6 deg/s, 1.47 s; 8 hover wind runs); the transition / pitch runs and Lua cases WERE re-run with the new roll gains (D282_sims/sitl_d282.log, 16 runs exit 0; pitch use worst 0.50, see pitch_use_15_worst). EST: pad stiffness and damping. Before: D-280 (T-145D, 2026-12-06): re-run with the CURRENT repo model at the design span 0.95 m (A_SPAN default; fe_a.py span-parametrised, CAD part table D279 incl. tip cores, solid cups) with the same chain, rows and aggregation (mechanism/out/T145_data/t145d_run.py, t145d_table.py, t145d_095.json; scratch r095.json, 432 tasks, 5,576 s). Stored basis (old inputs) differed from the current model in mount-mode frequency by up to 1.5 % (one case checked at 0.90 m, T145_report.md D): cause FOUND: p3.json predates the solid motor cups, FE motor_g was 104.34 g, now 107.72 g (t084_modes_probe.fekw; all other FE inputs identical at 0.90 m); the 0.90 m current-model baseline was NOT run, so the span effect and the motor-mass effect are not separated. Result: stored (old inputs) [4.39, 3.48, 2.56, 3.65, 2.68, 2.06, 2.19, 2.3, 2.33]; current model at 0.90 m: not run; current model at 0.95 m [4.39, 3.48, 2.6, 3.22, 2.52, 2.03, 2.26, 2.37, 2.37]; minimum over the TP-10b 7b band rows, both stops and throttle 0.42 / 0.50 / 0.75 / 1.00 (INS_HNTCH BW 30), order pit / rll / yaw x kd, nom, hi (T145_data/t145d_095.json, with the case of each element); limit 2.0: PASS (min 2.03, roll hi). Before: T-142 (AM-118), 2026-12-05, D-277 sim round (mechanism/out/D277_sims/REPORT.md): no re-run needed (D277_sims/REPORT.md s6): same as gm_nominal. Before: T-135 (audit N-M4 / N-M6, 2026-12-05): re-pointed to the TP-10b 7b bench band rows (p3 band rows + six D30b rows) WITH the throttle-tracking INS_HNTCH modelled (fu_cage.hntch_bank: f = FREQ sqrt(thr / REF), floor FREQ, harmonics 1 + 2, ATT 40 dB, AP_Vehicle::update_throttle_notch read 2026-12-05) at throttle 0.42 / 0.50 / 0.75 / 1.00, minimum over all four (throttle points 0.42-1.00; below 0.42 (down to Q_M_SPIN_MIN 0.23), where the notch fades, is not run); INS_HNTCH_BW 30 (BW 40 gave roll 1.97 at -20 %, t135_hscreen.py); T133_data/t135_gm_bw30.json, t135_table_bw30.txt. Before T-135: [7.76, 8.91, 4.67, 4.06, 2.89, 2.19, 2.16, 2.33, 2.33]. Same, all flexible modes shifted -20 % (FE scale 0.8), min over both variants, all rows and both stops (yaw kd 2.16 from the forward stop). T-133 review fixes p3 (mechanism/out/T133_data/p3.json, mk_p3.py; T133_screen.md); EST as gm_nominal"
+    "marked UNVERIFIED in redesign/qp/A/params-A.json: docs/audits/2026-12-24-T347-vibration-gain.md, mechanism/out/T347_sims: 432 cases at 1.9810 kg on the settled CAD (D-292), roll rate gains x 0.95 (D-282), Q_A_RAT_PIT_FLTD 20 (D-296); Order pitch / roll / yaw, each kd, nom, hi. PITCH: every task computed with the torque of the leaning motors (pit_full_t369.py, 9,216 records, refined). ROLL: sweep value divided by 0.882, the share of the demanded torque the leaning motors give in roll (gm_t365.py), and by 1.0155 for the grid step; the lowest one refined. YAW: sweep value divided by 1.0155; the lowest one refined. All pitch margins before D-296 (2.667 at D-286, 2.094 on the CAD of 2026-12-24) were about 12 % too high; 2.13 and 2.119 were roll margins, about 12 % too low: the code scaled the motors to 1 N m per N m of demand, they give 1.12 in pitch. Correct value with the old 60 Hz D filter: 1.856, a fail. The propeller notch reference (0.42 or 0.343) and the throttle (0.30 to 0.75) change these by less than 0.12 (gm_t375.txt). Modes shifted -20 %; pitch kd and nom are lower bounds (the record keeps the lowest of the three shifts)"
    ],
    "status": "UNVERIFIED",
    "importance": 1
@@ -10498,21 +16171,21 @@ window.PROOF_GRAPH = {
    "title": "sim.gm_shifted_up",
    "file": "redesign/qp/A/params-A.json",
    "value": [
-    2.68,
-    2.68,
-    3.22,
-    2.52,
-    2.48,
-    2.52,
-    2.16,
+    3.1,
+    3.05,
+    3.0,
+    2.72,
+    2.64,
+    2.64,
     2.44,
-    2.48
+    2.22,
+    2.22
    ],
    "unit": "-",
-   "source": "SRC-A-T133",
-   "note": "D-282 (T-156, 2026-12-08, AM-127 / AM-130): vibration / gain-margin re-run at the predicted mass 1.9625 kg and the current CAD inertia (GM.M_PRED / GM.M_BASIC = 1.9625 / 1.71424; rpm schedule at 1.9625 kg, band 96.46-327.74 Hz) with the roll rate gains x 0.95 (Q_A_RAT_RLL_P 0.19, I 0.2375, D 0.00285; FLTD 20, pitch and yaw unchanged), all 432 cases (mechanism/out/T151D_data/t152_gm.py -> r_rll095.json -> t152_rll095.json; table: python -I t151d_compare.py t152_rll095.json in T151D_data with A_SPAN=0.95 A_FC_SOFT=0 T135_BW=30, table_rll095_stdout.txt), order pit / rll / yaw x kd, nom, hi, values at the 2-decimal precision of the table tool. At the OLD roll gains (0.20 / 0.25 / 0.003) the re-run at 1.9625 kg gave a minimum of 1.99988 on the stored 300-point scan (1.9968 on the refined scan, T151D_data/t152_rollgain_stdout.txt), roll axis, hi corner: FAIL against 2.0 (mechanism/out/T151D_report.md s1; full 432-task run T151D_data/r_full.json, t151d_compare_full.txt). New minimum 2.127 (roll hi and pitch hi, stored 2.13 = 300-point grid value; refined 2.1025 on the four worst tasks, t152_rollgain_stdout.txt; the grid reads up to 1.55 % high, floor about 2.09, still >= 2.0): PASS. Flight checks with the new gains: D282_sims (roll 61.6 deg/s, 1.47 s; 8 hover wind runs); the transition / pitch runs and Lua cases WERE re-run with the new roll gains (D282_sims/sitl_d282.log, 16 runs exit 0; pitch use worst 0.50, see pitch_use_15_worst). EST: pad stiffness and damping. Before: D-280 (T-145D, 2026-12-06): re-run with the CURRENT repo model at the design span 0.95 m (A_SPAN default; fe_a.py span-parametrised, CAD part table D279 incl. tip cores, solid cups) with the same chain, rows and aggregation (mechanism/out/T145_data/t145d_run.py, t145d_table.py, t145d_095.json; scratch r095.json, 432 tasks, 5,576 s). Stored basis (old inputs) differed from the current model in mount-mode frequency by up to 1.5 % (one case checked at 0.90 m, T145_report.md D): cause FOUND: p3.json predates the solid motor cups, FE motor_g was 104.34 g, now 107.72 g (t084_modes_probe.fekw; all other FE inputs identical at 0.90 m); the 0.90 m current-model baseline was NOT run, so the span effect and the motor-mass effect are not separated. Result: stored (old inputs) [2.64, 2.64, 3.22, 2.52, 2.44, 2.41, 2.09, 2.37, 2.41]; current model at 0.90 m: not run; current model at 0.95 m [2.68, 2.68, 3.22, 2.41, 2.37, 2.41, 2.16, 2.44, 2.48]; minimum over the TP-10b 7b band rows, both stops and throttle 0.42 / 0.50 / 0.75 / 1.00 (INS_HNTCH BW 30), order pit / rll / yaw x kd, nom, hi (T145_data/t145d_095.json, with the case of each element); limit 2.0: PASS (min 2.16). Before: T-142 (AM-118), 2026-12-05, D-277 sim round (mechanism/out/D277_sims/REPORT.md): no re-run needed (D277_sims/REPORT.md s6): same as gm_nominal. Before: T-135 (audit N-M4 / N-M6, 2026-12-05): re-pointed to the TP-10b 7b bench band rows (p3 band rows + six D30b rows) WITH the throttle-tracking INS_HNTCH modelled (fu_cage.hntch_bank: f = FREQ sqrt(thr / REF), floor FREQ, harmonics 1 + 2, ATT 40 dB, AP_Vehicle::update_throttle_notch read 2026-12-05) at throttle 0.42 / 0.50 / 0.75 / 1.00, minimum over all four (throttle points 0.42-1.00; below 0.42 (down to Q_M_SPIN_MIN 0.23), where the notch fades, is not run); INS_HNTCH_BW 30 (BW 40 gave roll 1.97 at -20 %, t135_hscreen.py); T133_data/t135_gm_bw30.json, t135_table_bw30.txt. Before T-135: [2.6, 2.56, 2.81, 2.52, 2.41, 2.37, 2.13, 2.37, 2.44]. Same, all flexible modes shifted +20 % (FE scale 1.2), min over both variants, all rows and both stops. T-133 review fixes p3 (mechanism/out/T133_data/p3.json, mk_p3.py; T133_screen.md); EST as gm_nominal",
+   "source": "SRC-A-T347",
+   "note": "docs/audits/2026-12-24-T347-vibration-gain.md, mechanism/out/T347_sims: 432 cases at 1.9810 kg on the settled CAD (D-292), roll rate gains x 0.95 (D-282), Q_A_RAT_PIT_FLTD 20 (D-296); Order pitch / roll / yaw, each kd, nom, hi. PITCH: every task computed with the torque of the leaning motors (pit_full_t369.py, 9,216 records, refined). ROLL: sweep value divided by 0.882, the share of the demanded torque the leaning motors give in roll (gm_t365.py), and by 1.0155 for the grid step; the lowest one refined. YAW: sweep value divided by 1.0155; the lowest one refined. All pitch margins before D-296 (2.667 at D-286, 2.094 on the CAD of 2026-12-24) were about 12 % too high; 2.13 and 2.119 were roll margins, about 12 % too low: the code scaled the motors to 1 N m per N m of demand, they give 1.12 in pitch. Correct value with the old 60 Hz D filter: 1.856, a fail. The propeller notch reference (0.42 or 0.343) and the throttle (0.30 to 0.75) change these by less than 0.12 (gm_t375.txt). Modes shifted +20 %; pitch values are lower bounds (the record keeps the lowest of the three shifts)",
    "reasons": [
-    "marked UNVERIFIED in redesign/qp/A/params-A.json: D-282 (T-156, 2026-12-08, AM-127 / AM-130): vibration / gain-margin re-run at the predicted mass 1.9625 kg and the current CAD inertia (GM.M_PRED / GM.M_BASIC = 1.9625 / 1.71424; rpm schedule at 1.9625 kg, band 96.46-327.74 Hz) with the roll rate gains x 0.95 (Q_A_RAT_RLL_P 0.19, I 0.2375, D 0.00285; FLTD 20, pitch and yaw unchanged), all 432 cases (mechanism/out/T151D_data/t152_gm.py -> r_rll095.json -> t152_rll095.json; table: python -I t151d_compare.py t152_rll095.json in T151D_data with A_SPAN=0.95 A_FC_SOFT=0 T135_BW=30, table_rll095_stdout.txt), order pit / rll / yaw x kd, nom, hi, values at the 2-decimal precision of the table tool. At the OLD roll gains (0.20 / 0.25 / 0.003) the re-run at 1.9625 kg gave a minimum of 1.99988 on the stored 300-point scan (1.9968 on the refined scan, T151D_data/t152_rollgain_stdout.txt), roll axis, hi corner: FAIL against 2.0 (mechanism/out/T151D_report.md s1; full 432-task run T151D_data/r_full.json, t151d_compare_full.txt). New minimum 2.127 (roll hi and pitch hi, stored 2.13 = 300-point grid value; refined 2.1025 on the four worst tasks, t152_rollgain_stdout.txt; the grid reads up to 1.55 % high, floor about 2.09, still >= 2.0): PASS. Flight checks with the new gains: D282_sims (roll 61.6 deg/s, 1.47 s; 8 hover wind runs); the transition / pitch runs and Lua cases WERE re-run with the new roll gains (D282_sims/sitl_d282.log, 16 runs exit 0; pitch use worst 0.50, see pitch_use_15_worst). EST: pad stiffness and damping. Before: D-280 (T-145D, 2026-12-06): re-run with the CURRENT repo model at the design span 0.95 m (A_SPAN default; fe_a.py span-parametrised, CAD part table D279 incl. tip cores, solid cups) with the same chain, rows and aggregation (mechanism/out/T145_data/t145d_run.py, t145d_table.py, t145d_095.json; scratch r095.json, 432 tasks, 5,576 s). Stored basis (old inputs) differed from the current model in mount-mode frequency by up to 1.5 % (one case checked at 0.90 m, T145_report.md D): cause FOUND: p3.json predates the solid motor cups, FE motor_g was 104.34 g, now 107.72 g (t084_modes_probe.fekw; all other FE inputs identical at 0.90 m); the 0.90 m current-model baseline was NOT run, so the span effect and the motor-mass effect are not separated. Result: stored (old inputs) [2.64, 2.64, 3.22, 2.52, 2.44, 2.41, 2.09, 2.37, 2.41]; current model at 0.90 m: not run; current model at 0.95 m [2.68, 2.68, 3.22, 2.41, 2.37, 2.41, 2.16, 2.44, 2.48]; minimum over the TP-10b 7b band rows, both stops and throttle 0.42 / 0.50 / 0.75 / 1.00 (INS_HNTCH BW 30), order pit / rll / yaw x kd, nom, hi (T145_data/t145d_095.json, with the case of each element); limit 2.0: PASS (min 2.16). Before: T-142 (AM-118), 2026-12-05, D-277 sim round (mechanism/out/D277_sims/REPORT.md): no re-run needed (D277_sims/REPORT.md s6): same as gm_nominal. Before: T-135 (audit N-M4 / N-M6, 2026-12-05): re-pointed to the TP-10b 7b bench band rows (p3 band rows + six D30b rows) WITH the throttle-tracking INS_HNTCH modelled (fu_cage.hntch_bank: f = FREQ sqrt(thr / REF), floor FREQ, harmonics 1 + 2, ATT 40 dB, AP_Vehicle::update_throttle_notch read 2026-12-05) at throttle 0.42 / 0.50 / 0.75 / 1.00, minimum over all four (throttle points 0.42-1.00; below 0.42 (down to Q_M_SPIN_MIN 0.23), where the notch fades, is not run); INS_HNTCH_BW 30 (BW 40 gave roll 1.97 at -20 %, t135_hscreen.py); T133_data/t135_gm_bw30.json, t135_table_bw30.txt. Before T-135: [2.6, 2.56, 2.81, 2.52, 2.41, 2.37, 2.13, 2.37, 2.44]. Same, all flexible modes shifted +20 % (FE scale 1.2), min over both variants, all rows and both stops. T-133 review fixes p3 (mechanism/out/T133_data/p3.json, mk_p3.py; T133_screen.md); EST as gm_nominal"
+    "marked UNVERIFIED in redesign/qp/A/params-A.json: docs/audits/2026-12-24-T347-vibration-gain.md, mechanism/out/T347_sims: 432 cases at 1.9810 kg on the settled CAD (D-292), roll rate gains x 0.95 (D-282), Q_A_RAT_PIT_FLTD 20 (D-296); Order pitch / roll / yaw, each kd, nom, hi. PITCH: every task computed with the torque of the leaning motors (pit_full_t369.py, 9,216 records, refined). ROLL: sweep value divided by 0.882, the share of the demanded torque the leaning motors give in roll (gm_t365.py), and by 1.0155 for the grid step; the lowest one refined. YAW: sweep value divided by 1.0155; the lowest one refined. All pitch margins before D-296 (2.667 at D-286, 2.094 on the CAD of 2026-12-24) were about 12 % too high; 2.13 and 2.119 were roll margins, about 12 % too low: the code scaled the motors to 1 N m per N m of demand, they give 1.12 in pitch. Correct value with the old 60 Hz D filter: 1.856, a fail. The propeller notch reference (0.42 or 0.343) and the throttle (0.30 to 0.75) change these by less than 0.12 (gm_t375.txt). Modes shifted +20 %; pitch values are lower bounds (the record keeps the lowest of the three shifts)"
    ],
    "status": "UNVERIFIED",
    "importance": 1
@@ -10714,12 +16387,12 @@ window.PROOF_GRAPH = {
    "type": "parameter",
    "title": "struct.bridge_roll_f2_nm",
    "file": "redesign/qp/A/params-A.json",
-   "value": 5.16,
+   "value": 2.94,
    "unit": "N m",
-   "source": "SRC-A-T293",
-   "note": "mechanism/out/T293_report.md S1-7 (T293_sims/bridge_torsion_t293.md), confirmed in V4: worst uncapped motor fault, X2216 load set, bridge alone (no struts, tray pad or inertia relief)",
+   "source": "SRC-A-T346",
+   "note": "docs/audits/2026-12-24-T346-structure-reruns.md s3 (mechanism/out/T346_sims/bridge_t346.txt): worst uncapped motor fault with the corrected motor cant of D-289, X2216 load set, bridge alone (no struts, tray pad or inertia relief). Was 5.16 with the old cant",
    "reasons": [
-    "marked UNVERIFIED in redesign/qp/A/params-A.json: mechanism/out/T293_report.md S1-7 (T293_sims/bridge_torsion_t293.md), confirmed in V4: worst uncapped motor fault, X2216 load set, bridge alone (no struts, tray pad or inertia relief)"
+    "marked UNVERIFIED in redesign/qp/A/params-A.json: docs/audits/2026-12-24-T346-structure-reruns.md s3 (mechanism/out/T346_sims/bridge_t346.txt): worst uncapped motor fault with the corrected motor cant of D-289, X2216 load set, bridge alone (no struts, tray pad or inertia relief). Was 5.16 with the old cant"
    ],
    "status": "UNVERIFIED",
    "importance": 1
@@ -10780,12 +16453,12 @@ window.PROOF_GRAPH = {
    "type": "parameter",
    "title": "struct.ms_rib_torsion",
    "file": "redesign/qp/A/params-A.json",
-   "value": 0.028,
+   "value": 0.01,
    "unit": "-",
-   "source": "SRC-A-D286SIMS",
-   "note": "D-286 round (mechanism/out/D286_sims/REPORT.md, 2026-12-09, 1.9788 kg, flying CG 27.53 mm, D-282 roll gains): fin-rib rows R1 / R2 x 2.23, lowest RF over zeta 0.02 / 0.05 / 0.10 = 1.028; thin",
+   "source": "SRC-A-T337",
+   "note": "docs/audits/2026-12-24-T337-landing.md (mechanism/out/T337_land/strength_d286_fly_z002005010.json): 1.9810 kg, flying CG 27.04 mm; fin-rib rows R1 / R2 x 2.23, lowest RF over zeta 0.02 / 0.05 / 0.10 = 1.010; thin. At zeta 0.05 or less 1.13. Was 1.028",
    "reasons": [
-    "marked UNVERIFIED in redesign/qp/A/params-A.json: D-286 round (mechanism/out/D286_sims/REPORT.md, 2026-12-09, 1.9788 kg, flying CG 27.53 mm, D-282 roll gains): fin-rib rows R1 / R2 x 2.23, lowest RF over zeta 0.02 / 0.05 / 0.10 = 1.028; thin"
+    "marked UNVERIFIED in redesign/qp/A/params-A.json: docs/audits/2026-12-24-T337-landing.md (mechanism/out/T337_land/strength_d286_fly_z002005010.json): 1.9810 kg, flying CG 27.04 mm; fin-rib rows R1 / R2 x 2.23, lowest RF over zeta 0.02 / 0.05 / 0.10 = 1.010; thin. At zeta 0.05 or less 1.13. Was 1.028"
    ],
    "status": "UNVERIFIED",
    "importance": 1
@@ -10915,12 +16588,12 @@ window.PROOF_GRAPH = {
    "type": "parameter",
    "title": "struct.landing_stroke_mm",
    "file": "redesign/qp/A/params-A.json",
-   "value": 20.52,
+   "value": 21.45,
    "unit": "mm",
-   "source": "SRC-A-D286SIMS",
-   "note": "D-286 round (mechanism/out/D286_sims/REPORT.md, 2026-12-09, 1.9788 kg, flying CG 27.53 mm, D-282 roll gains): land_d286.txt, worst corner of the accepted foam region at the flying CG (Fp 37.5 N, zeta 0.02); forward pack stop 20.96. Foam plateau and damping unmeasured (TP-3): EST",
+   "source": "SRC-A-T337",
+   "note": "docs/audits/2026-12-24-T337-landing.md, mechanism/out/T351_trim: 1.9810 kg, CG 24.0 mm (forward flying limit), 1.2 m/s sink, 0.70 m/s side drift, worst corner of the accepted foam region. 21.22 at 0.65 m/s, 21.38 at the forward stop. Foam plateau and damping unmeasured (TP-3): EST. Was 20.62 without side drift",
    "reasons": [
-    "marked UNVERIFIED in redesign/qp/A/params-A.json: D-286 round (mechanism/out/D286_sims/REPORT.md, 2026-12-09, 1.9788 kg, flying CG 27.53 mm, D-282 roll gains): land_d286.txt, worst corner of the accepted foam region at the flying CG (Fp 37.5 N, zeta 0.02); forward pack stop 20.96. Foam plateau and damping unmeasured (TP-3): EST"
+    "marked UNVERIFIED in redesign/qp/A/params-A.json: docs/audits/2026-12-24-T337-landing.md, mechanism/out/T351_trim: 1.9810 kg, CG 24.0 mm (forward flying limit), 1.2 m/s sink, 0.70 m/s side drift, worst corner of the accepted foam region. 21.22 at 0.65 m/s, 21.38 at the forward stop. Foam plateau and damping unmeasured (TP-3): EST. Was 20.62 without side drift"
    ],
    "status": "UNVERIFIED",
    "importance": 1
@@ -10981,12 +16654,12 @@ window.PROOF_GRAPH = {
    "type": "parameter",
    "title": "struct.foam_ms_cap_peel",
    "file": "redesign/qp/A/params-A.json",
-   "value": 0.19,
+   "value": 0.38,
    "unit": "-",
-   "source": "SRC-A-T293",
-   "note": "T293_sims/foam_t293.md, confirmed in V4 S1-2: stop reaction peeling a lens cap, 108 against 129 kPa (tension EST; tape-skin peel has no allowable)",
+   "source": "SRC-A-T335",
+   "note": "structures/stop_tab_a.py (T-335, 2026-12-24): 2 x 22.7 N stop force x 1.4375 on 698 mm2 = 93.5 against 129 kPa (tension EST), load spread evenly; one wedge alone without spreading 0.78 MPa, a fail: coupon TP-18b decides. Was 0.19 with the old stop",
    "reasons": [
-    "marked UNVERIFIED in redesign/qp/A/params-A.json: T293_sims/foam_t293.md, confirmed in V4 S1-2: stop reaction peeling a lens cap, 108 against 129 kPa (tension EST; tape-skin peel has no allowable)"
+    "marked UNVERIFIED in redesign/qp/A/params-A.json: structures/stop_tab_a.py (T-335, 2026-12-24): 2 x 22.7 N stop force x 1.4375 on 698 mm2 = 93.5 against 129 kPa (tension EST), load spread evenly; one wedge alone without spreading 0.78 MPa, a fail: coupon TP-18b decides. Was 0.19 with the old stop"
    ],
    "status": "UNVERIFIED",
    "importance": 1
@@ -11431,18 +17104,18 @@ window.PROOF_GRAPH = {
     [
      "W02",
      "power",
-     "RMRC",
+     "MotionRC",
      1.0,
-     68.33,
+     39.99,
      false
     ],
     [
      "W03",
      "power",
-     "RMRC",
-     2.0,
-     7.61,
-     false
+     "RDQ",
+     1.0,
+     7.49,
+     true
     ],
     [
      "W04",
@@ -11465,8 +17138,8 @@ window.PROOF_GRAPH = {
      "power",
      "Local",
      1.0,
-     6.0,
-     true
+     3.99,
+     false
     ],
     [
      "W07",
@@ -11474,7 +17147,7 @@ window.PROOF_GRAPH = {
      "Wiremasters",
      20.0,
      0.31,
-     false
+     true
     ],
     [
      "W08",
@@ -11487,15 +17160,15 @@ window.PROOF_GRAPH = {
     [
      "W09",
      "power",
-     "Amazon",
+     "DollarTree",
      1.0,
-     2.0,
-     true
+     1.25,
+     false
     ],
     [
      "V01",
      "avionics",
-     "RMRC",
+     "MotionRC",
      1.0,
      76.99,
      false
@@ -11513,7 +17186,7 @@ window.PROOF_GRAPH = {
      "avionics",
      "RMRC",
      1.0,
-     134.17,
+     130.85,
      false
     ],
     [
@@ -11535,9 +17208,9 @@ window.PROOF_GRAPH = {
     [
      "V06",
      "avionics",
-     "RMRC",
+     "MotionRC",
      1.0,
-     14.99,
+     13.39,
      false
     ],
     [
@@ -11552,7 +17225,7 @@ window.PROOF_GRAPH = {
      "M01",
      "mechanisms",
      "RMRC",
-     2.0,
+     3.0,
      13.99,
      false
     ],
@@ -11569,7 +17242,7 @@ window.PROOF_GRAPH = {
      "airframe",
      "Local",
      1.0,
-     45.0,
+     30.98,
      true
     ],
     [
@@ -11615,9 +17288,9 @@ window.PROOF_GRAPH = {
     [
      "R05",
      "airframe",
-     "Amazon",
+     "RMRC",
      1.0,
-     10.0,
+     12.32,
      true
     ],
     [
@@ -11625,7 +17298,7 @@ window.PROOF_GRAPH = {
      "airframe",
      "RMRC",
      1.0,
-     13.98,
+     8.99,
      false
     ],
     [
@@ -11641,7 +17314,7 @@ window.PROOF_GRAPH = {
      "ground_test",
      "Amazon",
      1.0,
-     45.15,
+     9.99,
      true
     ],
     [
@@ -11669,27 +17342,11 @@ window.PROOF_GRAPH = {
      true
     ],
     [
-     "B03",
-     "ground_test",
-     "Amazon",
-     1.0,
-     9.99,
-     false
-    ],
-    [
-     "B04",
-     "ground_test",
-     "Amazon",
-     1.0,
-     15.0,
-     true
-    ],
-    [
      "R11",
      "airframe",
      "Local",
      1.0,
-     10.0,
+     11.99,
      true
     ],
     [
@@ -11699,14 +17356,6 @@ window.PROOF_GRAPH = {
      1.0,
      10.99,
      false
-    ],
-    [
-     "R13",
-     "airframe",
-     "Amazon",
-     1.0,
-     6.0,
-     true
     ],
     [
      "T1",
@@ -11749,30 +17398,6 @@ window.PROOF_GRAPH = {
      false
     ],
     [
-     "T6",
-     "ground_test",
-     "Amazon",
-     1.0,
-     14.99,
-     true
-    ],
-    [
-     "T7",
-     "ground_test",
-     "Amazon",
-     1.0,
-     23.79,
-     true
-    ],
-    [
-     "T8",
-     "ground_test",
-     "Amazon",
-     1.0,
-     24.69,
-     true
-    ],
-    [
      "T9",
      "ground_test",
      "Amazon",
@@ -11791,10 +17416,10 @@ window.PROOF_GRAPH = {
     [
      "R15",
      "airframe",
-     "Carbonwebshop",
-     1.0,
-     48.73,
-     false
+     "eBay",
+     2.0,
+     19.5,
+     true
     ],
     [
      "T11",
@@ -11851,6 +17476,246 @@ window.PROOF_GRAPH = {
      1.0,
      5.37,
      false
+    ],
+    [
+     "V08",
+     "avionics",
+     "RDQ",
+     1.0,
+     36.99,
+     false
+    ],
+    [
+     "R17",
+     "airframe",
+     "AMain",
+     1.0,
+     7.15,
+     true
+    ],
+    [
+     "R18",
+     "airframe",
+     "Local",
+     2.0,
+     1.99,
+     false
+    ],
+    [
+     "W12",
+     "power",
+     "RMRC",
+     4.0,
+     0.79,
+     false
+    ],
+    [
+     "W13",
+     "power",
+     "RMRC",
+     1.0,
+     1.46,
+     true
+    ],
+    [
+     "W14",
+     "power",
+     "RMRC",
+     1.0,
+     4.99,
+     false
+    ],
+    [
+     "W15",
+     "power",
+     "RMRC",
+     1.0,
+     5.49,
+     true
+    ],
+    [
+     "W16",
+     "power",
+     "RMRC",
+     1.0,
+     2.09,
+     true
+    ],
+    [
+     "W17",
+     "power",
+     "DollarTree",
+     1.0,
+     1.5,
+     false
+    ],
+    [
+     "W18",
+     "power",
+     "DollarTree",
+     1.0,
+     1.5,
+     false
+    ],
+    [
+     "G06",
+     "ground_test",
+     "Local",
+     1.0,
+     11.99,
+     true
+    ],
+    [
+     "G07",
+     "ground_test",
+     "Amazon",
+     1.0,
+     10.49,
+     true
+    ],
+    [
+     "G08",
+     "ground_test",
+     "Amazon",
+     1.0,
+     9.99,
+     true
+    ],
+    [
+     "G09",
+     "ground_test",
+     "Local",
+     1.0,
+     6.99,
+     true
+    ],
+    [
+     "G10",
+     "ground_test",
+     "Local",
+     1.0,
+     5.99,
+     true
+    ],
+    [
+     "G11",
+     "ground_test",
+     "Local",
+     1.0,
+     13.98,
+     true
+    ],
+    [
+     "T7",
+     "airframe",
+     "DollarTree",
+     1.0,
+     1.5,
+     true
+    ],
+    [
+     "C09",
+     "ground_test",
+     "DollarTree",
+     4.0,
+     1.5,
+     true
+    ],
+    [
+     "C10",
+     "ground_test",
+     "Local",
+     1.0,
+     5.68,
+     true
+    ],
+    [
+     "C11",
+     "ground_test",
+     "DollarTree",
+     1.0,
+     4.5,
+     true
+    ],
+    [
+     "C12",
+     "airframe",
+     "Local",
+     1.0,
+     10.55,
+     true
+    ],
+    [
+     "C01",
+     "airframe",
+     "USComposites",
+     1.0,
+     5.95,
+     false
+    ],
+    [
+     "C02",
+     "airframe",
+     "USComposites",
+     1.0,
+     3.95,
+     false
+    ],
+    [
+     "C03",
+     "airframe",
+     "USComposites",
+     10.0,
+     0.5,
+     false
+    ],
+    [
+     "C04",
+     "airframe",
+     "DollarTree",
+     4.0,
+     1.5,
+     false
+    ],
+    [
+     "C05",
+     "airframe",
+     "Local",
+     1.0,
+     9.99,
+     true
+    ],
+    [
+     "C06",
+     "airframe",
+     "DollarTree",
+     1.0,
+     10.75,
+     true
+    ],
+    [
+     "C07",
+     "ground_test",
+     "Local",
+     1.0,
+     20.64,
+     true
+    ],
+    [
+     "C08",
+     "airframe",
+     "Local",
+     1.0,
+     2.0,
+     true
+    ],
+    [
+     "C13",
+     "airframe",
+     "DollarTree",
+     1.0,
+     2.75,
+     true
     ]
    ],
    "unit": "id, subsystem, ship group, qty, USD each, unverified",
@@ -11906,40 +17771,28 @@ window.PROOF_GRAPH = {
      2.99
     ],
     [
-     "Alcobra",
-     10.71
-    ],
-    [
      "Amazon",
      0.0
     ],
     [
-     "Carbonwebshop",
-     25.0
+     "DollarTree",
+     0.0
     ],
     [
      "Local",
      0.0
     ],
     [
-     "Prusa",
-     10.71
+     "MotionRC",
+     0.0
     ],
     [
      "RDQ",
-     10.71
+     21.42
     ],
     [
      "RMRC",
-     0.0
-    ],
-    [
-     "SparkFun",
-     8.0
-    ],
-    [
-     "TMotor",
-     0.0
+     21.42
     ],
     [
      "USComposites",
@@ -11959,7 +17812,7 @@ window.PROOF_GRAPH = {
     ],
     [
      "eBay",
-     8.95
+     4.99
     ]
    ],
    "unit": "USD",
@@ -11996,15 +17849,30 @@ window.PROOF_GRAPH = {
    "title": "cost.reserve_tube_ids",
    "file": "redesign/qp/A/params-A.json",
    "value": [
-    "R02",
-    "R08",
-    "R10",
-    "R15",
-    "R16"
+    [
+     "R02",
+     1.0
+    ],
+    [
+     "R08",
+     2.0
+    ],
+    [
+     "R10",
+     1.0
+    ],
+    [
+     "R15",
+     1.0
+    ],
+    [
+     "R16",
+     2.0
+    ]
    ],
-   "unit": "-",
+   "unit": "id, tubes in one airframe set",
    "source": "SRC-A-BOMPY",
-   "note": "bom_a.py reserve(): the carbon-tube set (R09 left the BOM, T-306)",
+   "note": "bom_a.py reserve(): one carbon-tube set beyond the BOM spares (AM-018); R15 is a 2-pack with 1 spare (D-291)",
    "status": "CHECKED",
    "importance": 3
   },
@@ -12028,22 +17896,22 @@ window.PROOF_GRAPH = {
     "marked UNVERIFIED in redesign/qp/A/params-A.json: schedule_a.py GATES: F01-F06 = 22 flown mornings (H2 plan numbers)"
    ],
    "status": "UNVERIFIED",
-   "importance": 4
+   "importance": 5
   },
   {
    "id": "P:sched.start",
    "type": "parameter",
    "title": "sched.start",
    "file": "redesign/qp/A/params-A.json",
-   "value": "2027-02-16",
+   "value": "2027-02-17",
    "unit": "date",
    "source": "SRC-A-SCHEDPY",
-   "note": "plan start of F01 WITHOUT the coupon tests (AM-037 plan, T-103, D-248; Jacobs reopening 19 Jan assumed). With 48 h EST of coupon tests (schedule_a.py, T-304) F01 moves to 2 Mar 2027 and the slack is -11 d. Decision open (audit E4-6)",
+   "note": "schedule_a.py f01_start(): Jacobs closed 13 to 15 Feb (checks that need no shop fall there), 40 team hours a week (AM-458 D16), 48 h EST of coupon tests included, the main order placed after TP-1 on 22 Jan (AM-458 D2), 7 d lead EST; Jacobs reopening 19 Jan assumed (AM-458 D13, check after the break)",
    "reasons": [
-    "marked UNVERIFIED in redesign/qp/A/params-A.json: plan start of F01 WITHOUT the coupon tests (AM-037 plan, T-103, D-248; Jacobs reopening 19 Jan assumed). With 48 h EST of coupon tests (schedule_a.py, T-304) F01 moves to 2 Mar 2027 and the slack is -11 d. Decision open (audit E4-6)"
+    "marked UNVERIFIED in redesign/qp/A/params-A.json: schedule_a.py f01_start(): Jacobs closed 13 to 15 Feb (checks that need no shop fall there), 40 team hours a week (AM-458 D16), 48 h EST of coupon tests included, the main order placed after TP-1 on 22 Jan (AM-458 D2), 7 d lead EST; Jacobs reopening 19 Jan assumed (AM-458 D13, check after the break)"
    ],
    "status": "UNVERIFIED",
-   "importance": 4
+   "importance": 5
   },
   {
    "id": "P:sched.deadline",
@@ -12055,7 +17923,7 @@ window.PROOF_GRAPH = {
    "source": "SRC-A-USER",
    "note": "CLAUDE.md: built and flight-tested by the end of April 2027",
    "status": "CHECKED",
-   "importance": 4
+   "importance": 5
   },
   {
    "id": "P:sched.repair_days",
@@ -12070,7 +17938,7 @@ window.PROOF_GRAPH = {
     "marked UNVERIFIED in redesign/qp/A/params-A.json: crash repair loop after F04 (K09-L CR1 10.5 d rounded up)"
    ],
    "status": "UNVERIFIED",
-   "importance": 4
+   "importance": 5
   },
   {
    "id": "P:sched.redo",
@@ -12085,7 +17953,7 @@ window.PROOF_GRAPH = {
     "marked UNVERIFIED in redesign/qp/A/params-A.json: F04 repeated after the repair"
    ],
    "status": "UNVERIFIED",
-   "importance": 4
+   "importance": 5
   },
   {
    "id": "P:sched.recess",
@@ -12103,49 +17971,84 @@ window.PROOF_GRAPH = {
     "marked UNVERIFIED in redesign/qp/A/params-A.json: spring recess books +1 morning (third-party calendar, not confirmed)"
    ],
    "status": "UNVERIFIED",
-   "importance": 4
+   "importance": 5
+  },
+  {
+   "id": "P:sched.closed",
+   "type": "parameter",
+   "title": "sched.closed",
+   "file": "redesign/qp/A/params-A.json",
+   "value": [
+    [
+     "2027-02-13",
+     "2027-02-15"
+    ],
+    [
+     "2027-03-20",
+     "2027-03-28"
+    ]
+   ],
+   "unit": "date",
+   "source": "SRC-A-SCHEDPY",
+   "note": "schedule_a.py CLOSED: Jacobs closed, jacobsinstitute.berkeley.edu/making-at-jacobs/, read 2026-12-24",
+   "status": "CHECKED",
+   "importance": 5
   },
   {
    "id": "P:sched.booked",
    "type": "parameter",
    "title": "sched.booked",
    "file": "redesign/qp/A/params-A.json",
-   "value": 4,
+   "value": 5,
    "unit": "mornings/wk",
    "source": "SRC-A-SCHEDPY",
-   "note": "baseline: 4 booked mornings per week (team's choice, BOARD G9)",
+   "note": "5 booked mornings a week (D-300: the wind limit for a transition leaves about three mornings in five). Was 4 (BOARD G9)",
    "status": "CHECKED",
-   "importance": 4
+   "importance": 5
   },
   {
    "id": "P:sched.p_fly",
    "type": "parameter",
    "title": "sched.p_fly",
    "file": "redesign/qp/A/params-A.json",
-   "value": 0.72,
+   "value": [
+    0.66,
+    0.66,
+    0.58,
+    0.58,
+    0.58,
+    0.58
+   ],
    "unit": "-",
    "source": "SRC-A-SCHEDPY",
-   "note": "flyable fraction, low end of 72-81 % (DECISION.md l.175, a K09-L basis; RFS wind unmeasured)",
+   "note": "share of mornings under the wind limit of the flight card, per gate F01 to F06: 2.5 m/s hover only (D-301, T-405), 2.0 m/s with a transition; Oakland airport records, 446 mornings, 7 to 11 h, the lower of Oakland and Concord (docs/audits/2026-12-24-T390-cruise-rule.md, mechanism/out/T352_tip/wx390.txt). Field wind unmeasured. Was 0.72 for all",
    "reasons": [
-    "marked UNVERIFIED in redesign/qp/A/params-A.json: flyable fraction, low end of 72-81 % (DECISION.md l.175, a K09-L basis; RFS wind unmeasured)"
+    "marked UNVERIFIED in redesign/qp/A/params-A.json: share of mornings under the wind limit of the flight card, per gate F01 to F06: 2.5 m/s hover only (D-301, T-405), 2.0 m/s with a transition; Oakland airport records, 446 mornings, 7 to 11 h, the lower of Oakland and Concord (docs/audits/2026-12-24-T390-cruise-rule.md, mechanism/out/T352_tip/wx390.txt). Field wind unmeasured. Was 0.72 for all"
    ],
    "status": "UNVERIFIED",
-   "importance": 4
+   "importance": 5
   },
   {
    "id": "P:sched.p_fly_sens",
    "type": "parameter",
    "title": "sched.p_fly_sens",
    "file": "redesign/qp/A/params-A.json",
-   "value": 0.6,
+   "value": [
+    0.66,
+    0.66,
+    0.45,
+    0.45,
+    0.45,
+    0.45
+   ],
    "unit": "-",
    "source": "SRC-A-SCHEDPY",
-   "note": "sensitivity, SCHEDULE-A.md basis table",
+   "note": "sensitivity: the Oakland share at 1.5 m/s for F03 to F06 (wx390.txt)",
    "reasons": [
-    "marked UNVERIFIED in redesign/qp/A/params-A.json: sensitivity, SCHEDULE-A.md basis table"
+    "marked UNVERIFIED in redesign/qp/A/params-A.json: sensitivity: the Oakland share at 1.5 m/s for F03 to F06 (wx390.txt)"
    ],
    "status": "UNVERIFIED",
-   "importance": 4
+   "importance": 5
   },
   {
    "id": "P:sched.latest_safe_f01",
@@ -12157,7 +18060,7 @@ window.PROOF_GRAPH = {
    "source": "SRC-A-REQ",
    "note": "A-D8: first tethered hover by 2027-02-18 (R4 trigger, revised by BOARD QP-3)",
    "status": "CHECKED",
-   "importance": 4
+   "importance": 5
   },
   {
    "id": "P:box.packed_m",
@@ -12166,14 +18069,113 @@ window.PROOF_GRAPH = {
    "file": "redesign/qp/A/params-A.json",
    "value": [
     0.95,
-    0.5,
+    0.498,
     0.394
    ],
    "unit": "m",
    "source": "SRC-A-REQ",
-   "note": "D-278 (T-143c): long axis = the span, common.B (0.95 m; was 0.90). A-U3: A is one piece, span x 0.50 x 0.394 m, props on (T-084: fin pads reach z +-196.7 mm = FIN_H 0.1937 + 3 mm, 393.4 mm, was 0.39 m; t083_bbox.py on the T-084 CAD: x 490.9 mm; D-277: the 33 mm pad moves the aft-most face (X_GROUND) 3 mm aft, x about 493.9 mm of 500 EST (1.2 % margin; BOX-FIT stays 1.0 because 0.50 is the rounded value, so it cannot show the +3 mm); t083_bbox.py not re-run, the conductor re-measures from the CAD; y and z unchanged); the trunk size is `—` (no car measured)",
+   "note": "0.498 m with the props parked (docs/audits/2026-12-22-audit-verification-V3.md H1-12; was rounded to 0.50). D-278 (T-143c): long axis = the span, common.B (0.95 m; was 0.90). A-U3: A is one piece, span x 0.50 x 0.394 m, props on (T-084: fin pads reach z +-196.7 mm = FIN_H 0.1937 + 3 mm, 393.4 mm, was 0.39 m; t083_bbox.py on the T-084 CAD: x 490.9 mm; D-277: the 33 mm pad moves the aft-most face (X_GROUND) 3 mm aft, x about 493.9 mm of 500 EST (1.2 % margin; BOX-FIT stays 1.0 because 0.50 is the rounded value, so it cannot show the +3 mm); t083_bbox.py not re-run, the conductor re-measures from the CAD; y and z unchanged); the trunk: sedan_open_m below (AM-458 D7)",
    "status": "CHECKED",
-   "importance": 1
+   "importance": 3
+  },
+  {
+   "id": "P:box.sedan",
+   "type": "parameter",
+   "title": "box.sedan",
+   "file": "redesign/qp/A/params-A.json",
+   "value": [
+    [
+     "Toyota Camry 2025+",
+     44.5,
+     39.0,
+     20.7,
+     44.9,
+     18.5
+    ],
+    [
+     "Honda Accord 2023+",
+     42.5,
+     39.4,
+     18.5,
+     43.3,
+     18.0
+    ],
+    [
+     "Nissan Altima 2019+",
+     40.9,
+     42.9,
+     20.5,
+     42.1,
+     21.7
+    ],
+    [
+     "Honda Civic 2022+",
+     40.0,
+     39.4,
+     22.4,
+     42.1,
+     18.5
+    ],
+    [
+     "Nissan Sentra 2020+",
+     40.0,
+     35.0,
+     19.0,
+     39.0,
+     17.0
+    ],
+    [
+     "Hyundai Elantra 2021+",
+     40.0,
+     28.0,
+     17.0,
+     44.5,
+     16.0
+    ],
+    [
+     "Toyota Corolla 2020+",
+     37.0,
+     35.0,
+     17.0,
+     38.0,
+     17.0
+    ]
+   ],
+   "unit": "in",
+   "source": "SRC-A-SEDAN",
+   "note": "trunk inside width, floor length, height, lid opening width and height; itemfits.com pages read 2026-12-24 (a secondary site that mixes measured and estimated figures; no maker sheet gives all five). First three: mid-size",
+   "reasons": [
+    "marked UNVERIFIED in redesign/qp/A/params-A.json: trunk inside width, floor length, height, lid opening width and height; itemfits.com pages read 2026-12-24 (a secondary site that mixes measured and estimated figures; no maker sheet gives all five). First three: mid-size"
+   ],
+   "status": "UNVERIFIED",
+   "importance": 2
+  },
+  {
+   "id": "P:box.sedan_mid",
+   "type": "parameter",
+   "title": "box.sedan_mid",
+   "file": "redesign/qp/A/params-A.json",
+   "value": 3,
+   "unit": "-",
+   "source": "SRC-A-SEDAN",
+   "note": "the first three cars of the list are the mid-size (standard) sedans of AM-458 D7; the other four are compact cars",
+   "status": "CHECKED",
+   "importance": 2
+  },
+  {
+   "id": "P:box.sedan_opening_factor",
+   "type": "parameter",
+   "title": "box.sedan_opening_factor",
+   "file": "redesign/qp/A/params-A.json",
+   "value": 0.95,
+   "unit": "-",
+   "source": "SRC-A-SEDAN",
+   "note": "the same site takes 5 % off a lid opening for its taper and seals (read by review T-342, 2026-12-24)",
+   "reasons": [
+    "marked UNVERIFIED in redesign/qp/A/params-A.json: the same site takes 5 % off a lid opening for its taper and seals (read by review T-342, 2026-12-24)"
+   ],
+   "status": "UNVERIFIED",
+   "importance": 2
   },
   {
    "id": "P:cad3d.n_over_tol",
@@ -12228,7 +18230,7 @@ window.PROOF_GRAPH = {
    "type": "parameter",
    "title": "cad3d.parts",
    "file": "redesign/qp/A/params-A.json",
-   "value": 137,
+   "value": 138,
    "unit": "-",
    "source": "SRC-A-COLL",
    "note": "report.json parts checked",
@@ -12252,7 +18254,7 @@ window.PROOF_GRAPH = {
    "type": "parameter",
    "title": "cad3d.assy_steps_ok",
    "file": "redesign/qp/A/params-A.json",
-   "value": 77,
+   "value": 78,
    "unit": "-",
    "source": "SRC-A-ASSY",
    "note": "T-123c (audit m2): rows of cad/out/ASSEMBLY.md (every plan step) whose path is ok with no blocking pair and nothing unsupported; computed from the generated table. Previously the count of assembly.json + assembly_bench.json steps with no blocking pair (60)",
@@ -12264,7 +18266,7 @@ window.PROOF_GRAPH = {
    "type": "parameter",
    "title": "cad3d.assy_steps_json",
    "file": "redesign/qp/A/params-A.json",
-   "value": 60,
+   "value": 61,
    "unit": "-",
    "source": "SRC-A-ASSY",
    "note": "record: the earlier count, assembly.json steps + assembly_bench.json steps (60); not a claim input since T-123c",
@@ -12276,7 +18278,7 @@ window.PROOF_GRAPH = {
    "type": "parameter",
    "title": "cad3d.assy_parts_placed",
    "file": "redesign/qp/A/params-A.json",
-   "value": 137,
+   "value": 138,
    "unit": "-",
    "source": "SRC-A-ASSY",
    "note": "assembly.json parts placed (computed; current a_assembly run per T-099 gates record: 129 of 129)",
@@ -12286,9 +18288,9 @@ window.PROOF_GRAPH = {
   {
    "id": "WNG-001",
    "type": "part",
-   "title": "Wing core, XPS 25 kg/m3 + tape skin + glue + hinge tape (lumped)",
+   "title": "Wing core, XPS 25 kg/m3, bare foam under the glass skin (|y| <= 400 mm) + tape skin on the two tips only (|y| > 400 mm, 4.0 g, put on after the glass has cured) + hinge tape; glue has no mass of its own: weigh it on the first core (T-335, E3-8)",
    "status": "UNVERIFIED",
-   "importance": 11
+   "importance": 13
   },
   {
    "id": "WNG-002",
@@ -12302,7 +18304,7 @@ window.PROOF_GRAPH = {
    "type": "part",
    "title": "Pack RDQ Series 2800 mAh 4S 100C, XT60 as sold re-terminated to an XT90 female, sockets (BOM W10 pigtail cut to 25 mm and lap-spliced, AM-071 review N-6) (107 x 33 x 46 mm, 270 g, T-077; + 3.4 g EST: XT90 half 4.5 g - XT60 3.0 g + 2 x 25 mm of 12 AWG at 38 g/m)",
    "status": "UNVERIFIED",
-   "importance": 14
+   "importance": 17
   },
   {
    "id": "CGE-001",
@@ -12316,56 +18318,70 @@ window.PROOF_GRAPH = {
    "type": "part",
    "title": "Fin tube 16x14 x 0.3874 m (R; T-084: 2 x FIN_H, was 0.36 m)",
    "status": "UNVERIFIED",
-   "importance": 6
+   "importance": 7
   },
   {
    "id": "FIN-001-L",
    "type": "part",
    "title": "Fin tube 16x14 x 0.3874 m (L; T-084: 2 x FIN_H, was 0.36 m)",
    "status": "UNVERIFIED",
-   "importance": 6
+   "importance": 8
   },
   {
    "id": "CGE-008",
    "type": "part",
    "title": "Pack tray R1 (T-077: 1.2 mm windowed plate on a 2.0 mm root pad + ribs, 2.0 mm end walls with windows, two 40 x 2.0 mm tabs per lip; mass = drawn solid volume x 1.27, T-067 basis M applied by printed_mass.json when present)",
    "status": "UNVERIFIED",
-   "importance": 8
+   "importance": 9
+  },
+  {
+   "id": "PWR-004",
+   "type": "part",
+   "title": "Pack forward block (T-335, E2-14): XPS 25 kg/m3, offcut of the wing foam (BOM R01, $0), 34.5 x 90 x 20 mm, bonded on the tray plate ahead of the pack at its flying position (35 mm aft of the forward stop); stops the pack sliding forward; mass = drawn volume x 25 kg/m3",
+   "status": "UNVERIFIED",
+   "importance": 1
+  },
+  {
+   "id": "HRN-001",
+   "type": "part",
+   "title": "Harness remainder, bottom-up (D-198): phase-lead extensions, splices, ESC ribbon, sensor leads, servo ties, sleeves / ties / tape / solder - lumped",
+   "status": "UNVERIFIED",
+   "importance": 1
   },
   {
    "id": "PRP-001-UR",
    "type": "part",
    "title": "Motor SunnySky X2216 V3 880KV short shaft (UR), 67.5 g with 100 mm leads (EST that the page mass includes them)",
    "status": "UNVERIFIED",
-   "importance": 7
+   "importance": 8
   },
   {
    "id": "PRP-001-UL",
    "type": "part",
    "title": "Motor SunnySky X2216 V3 880KV short shaft (UL), 67.5 g with 100 mm leads (EST that the page mass includes them)",
    "status": "UNVERIFIED",
-   "importance": 7
+   "importance": 8
   },
   {
    "id": "PRP-001-LR",
    "type": "part",
    "title": "Motor SunnySky X2216 V3 880KV short shaft (LR), 67.5 g with 100 mm leads (EST that the page mass includes them)",
    "status": "UNVERIFIED",
-   "importance": 7
+   "importance": 8
   },
   {
    "id": "PRP-001-LL",
    "type": "part",
    "title": "Motor SunnySky X2216 V3 880KV short shaft (LL), 67.5 g with 100 mm leads (EST that the page mass includes them)",
    "status": "UNVERIFIED",
-   "importance": 7
+   "importance": 8
   },
   {
    "id": "PRP-003",
    "type": "part",
    "title": "ESC SpeedyBee BLS 35A Mini V2 4-in-1 with leads",
    "status": "UNVERIFIED",
-   "importance": 5
+   "importance": 6
   },
   {
    "id": "PRP-002-UR",
@@ -12414,7 +18430,7 @@ window.PROOF_GRAPH = {
    "type": "part",
    "title": "Arm tube A 10x8 x 0.5525 m, ONE continuous tube from motor cup to motor cup through the hub (D-202; UR + LL)",
    "status": "UNVERIFIED",
-   "importance": 9
+   "importance": 10
   },
   {
    "id": "CGE-002-B",
@@ -12456,28 +18472,28 @@ window.PROOF_GRAPH = {
    "type": "part",
    "title": "Foot shoe (UR; T-077 p8: Markforged X7 Onyx, the T-080 s3.5 / CG-closure s2 recovery, -1 g; mass from printed_mass.json at Onyx 1.20 g/cm3)",
    "status": "UNVERIFIED",
-   "importance": 2
+   "importance": 3
   },
   {
    "id": "GER-001-UL",
    "type": "part",
    "title": "Foot shoe (UL; T-077 p8: Markforged X7 Onyx, the T-080 s3.5 / CG-closure s2 recovery, -1 g; mass from printed_mass.json at Onyx 1.20 g/cm3)",
    "status": "UNVERIFIED",
-   "importance": 2
+   "importance": 3
   },
   {
    "id": "GER-001-LR",
    "type": "part",
    "title": "Foot shoe (LR; T-077 p8: Markforged X7 Onyx, the T-080 s3.5 / CG-closure s2 recovery, -1 g; mass from printed_mass.json at Onyx 1.20 g/cm3)",
    "status": "UNVERIFIED",
-   "importance": 2
+   "importance": 3
   },
   {
    "id": "GER-001-LL",
    "type": "part",
    "title": "Foot shoe (LL; T-077 p8: Markforged X7 Onyx, the T-080 s3.5 / CG-closure s2 recovery, -1 g; mass from printed_mass.json at Onyx 1.20 g/cm3)",
    "status": "UNVERIFIED",
-   "importance": 2
+   "importance": 3
   },
   {
    "id": "WNG-006-R",
@@ -12496,14 +18512,14 @@ window.PROOF_GRAPH = {
   {
    "id": "WNG-007-R",
    "type": "part",
-   "title": "Elevon balance (D-187 v2, D-205, T-077 p8 R): 10.0 g lead strip 20 mm ahead of the hinge (7.0 x 1.19 mm x 106 mm, three layers of 1/64 in lead sheet; T-077 p8 flutter re-run) + 2 PETG/CF tabs 0.5 g (caps are separate parts WNG-008)",
+   "title": "Elevon balance and stop tabs (D-187 v2, D-205, T-077 p8, T-335 R): 9.9 g lead strip 20 mm ahead of the hinge (7.0 x 1.19 mm x 106 mm, three layers of 1/64 in lead sheet, two slots 1.2 x 3.5 mm for the tabs) + 2 carbon stop tabs on edge (1.0 mm in y = two layers of BOM T2 0.5 mm sheet, 4.0 mm deep, 15 mm into the elevon) 0.44 g + 2 epoxy-flock ties 3 mm wide between the glass skins 0.58 g (caps are separate parts WNG-008)",
    "status": "UNVERIFIED",
    "importance": 5
   },
   {
    "id": "WNG-007-L",
    "type": "part",
-   "title": "Elevon balance (D-187 v2, D-205, T-077 p8 L): 10.0 g lead strip 20 mm ahead of the hinge (7.0 x 1.19 mm x 106 mm, three layers of 1/64 in lead sheet; T-077 p8 flutter re-run) + 2 PETG/CF tabs 0.5 g (caps are separate parts WNG-008)",
+   "title": "Elevon balance and stop tabs (D-187 v2, D-205, T-077 p8, T-335 L): 9.9 g lead strip 20 mm ahead of the hinge (7.0 x 1.19 mm x 106 mm, three layers of 1/64 in lead sheet, two slots 1.2 x 3.5 mm for the tabs) + 2 carbon stop tabs on edge (1.0 mm in y = two layers of BOM T2 0.5 mm sheet, 4.0 mm deep, 15 mm into the elevon) 0.44 g + 2 epoxy-flock ties 3 mm wide between the glass skins 0.58 g (caps are separate parts WNG-008)",
    "status": "UNVERIFIED",
    "importance": 5
   },
@@ -12552,14 +18568,14 @@ window.PROOF_GRAPH = {
   {
    "id": "FIN-002-R",
    "type": "part",
-   "title": "Fin rib tube 25x23 (R)",
+   "title": "Fin rib tube 25x23 (R; blue as the BOM R15 listing says, shade EST)",
    "status": "UNVERIFIED",
    "importance": 1
   },
   {
    "id": "FIN-002-L",
    "type": "part",
-   "title": "Fin rib tube 25x23 (L)",
+   "title": "Fin rib tube 25x23 (L; blue as the BOM R15 listing says, shade EST)",
    "status": "UNVERIFIED",
    "importance": 1
   },
@@ -12580,28 +18596,28 @@ window.PROOF_GRAPH = {
   {
    "id": "GER-002-UR",
    "type": "part",
-   "title": "Foot pad EVA/PE 12x15x33 (UR)",
+   "title": "Foot pad 12x15x33 (UR; foam and block area open until TP-3: kneeling pad T7 or XPS R01)",
    "status": "UNVERIFIED",
    "importance": 1
   },
   {
    "id": "GER-002-UL",
    "type": "part",
-   "title": "Foot pad EVA/PE 12x15x33 (UL)",
+   "title": "Foot pad 12x15x33 (UL; foam and block area open until TP-3: kneeling pad T7 or XPS R01)",
    "status": "UNVERIFIED",
    "importance": 1
   },
   {
    "id": "GER-002-LR",
    "type": "part",
-   "title": "Foot pad EVA/PE 12x15x33 (LR)",
+   "title": "Foot pad 12x15x33 (LR; foam and block area open until TP-3: kneeling pad T7 or XPS R01)",
    "status": "UNVERIFIED",
    "importance": 1
   },
   {
    "id": "GER-002-LL",
    "type": "part",
-   "title": "Foot pad EVA/PE 12x15x33 (LL)",
+   "title": "Foot pad 12x15x33 (LL; foam and block area open until TP-3: kneeling pad T7 or XPS R01)",
    "status": "UNVERIFIED",
    "importance": 1
   },
@@ -12636,28 +18652,28 @@ window.PROOF_GRAPH = {
   {
    "id": "WNG-008-RU",
    "type": "part",
-   "title": "Lens cap + stop bosses (R, upper skin): wall 0.6 mm, >= 0.5 mm clearance to the lead at the +-21 deg stop",
+   "title": "Lens cap + stop bosses (R, upper skin): wall 0.6 mm, 2.2 mm over a 24 mm wide band at each boss (T-335), >= 0.5 mm clearance to the lead and tabs at the +-21 deg stop",
    "status": "UNVERIFIED",
    "importance": 3
   },
   {
    "id": "WNG-008-RL",
    "type": "part",
-   "title": "Lens cap + stop bosses (R, lower skin): wall 0.6 mm, >= 0.5 mm clearance to the lead at the +-21 deg stop",
+   "title": "Lens cap + stop bosses (R, lower skin): wall 0.6 mm, 2.2 mm over a 24 mm wide band at each boss (T-335), >= 0.5 mm clearance to the lead and tabs at the +-21 deg stop",
    "status": "UNVERIFIED",
    "importance": 2
   },
   {
    "id": "WNG-008-LU",
    "type": "part",
-   "title": "Lens cap + stop bosses (L, upper skin): wall 0.6 mm, >= 0.5 mm clearance to the lead at the +-21 deg stop",
+   "title": "Lens cap + stop bosses (L, upper skin): wall 0.6 mm, 2.2 mm over a 24 mm wide band at each boss (T-335), >= 0.5 mm clearance to the lead and tabs at the +-21 deg stop",
    "status": "UNVERIFIED",
    "importance": 3
   },
   {
    "id": "WNG-008-LL",
    "type": "part",
-   "title": "Lens cap + stop bosses (L, lower skin): wall 0.6 mm, >= 0.5 mm clearance to the lead at the +-21 deg stop",
+   "title": "Lens cap + stop bosses (L, lower skin): wall 0.6 mm, 2.2 mm over a 24 mm wide band at each boss (T-335), >= 0.5 mm clearance to the lead and tabs at the +-21 deg stop",
    "status": "UNVERIFIED",
    "importance": 2
   },
@@ -12913,6 +18929,11 @@ window.PROOF_GRAPH = {
   },
   {
    "source": "T-A-CG-BREADBOARD",
+   "target": "CL-A-CG-FLY",
+   "type": "verifies"
+  },
+  {
+   "source": "T-A-CG-BREADBOARD",
    "target": "CL-A-SM",
    "type": "verifies"
   },
@@ -12972,6 +18993,11 @@ window.PROOF_GRAPH = {
    "type": "verifies"
   },
   {
+   "source": "T-A-C3-PITCHOVER",
+   "target": "CL-A-WINDOW-WIND",
+   "type": "verifies"
+  },
+  {
    "source": "T-A-WIND-HEADING",
    "target": "CL-A-WIND-OUTPUT",
    "type": "verifies"
@@ -12979,6 +19005,11 @@ window.PROOF_GRAPH = {
   {
    "source": "T-A-WIND-HEADING",
    "target": "CL-A-WIND-LEAN",
+   "type": "verifies"
+  },
+  {
+   "source": "T-A-WIND-HEADING",
+   "target": "CL-A-LAND-UPRIGHT",
    "type": "verifies"
   },
   {
@@ -13127,12 +19158,17 @@ window.PROOF_GRAPH = {
    "type": "uses"
   },
   {
-   "source": "P:mass.pack_g",
+   "source": "P:mass.pack_slide_g",
    "target": "CALC-A-CG-TRIM",
    "type": "uses"
   },
   {
    "source": "P:mass.pack_trim_mm",
+   "target": "CALC-A-CG-TRIM",
+   "type": "uses"
+  },
+  {
+   "source": "P:mass.pack_trim_fly_mm",
    "target": "CALC-A-CG-TRIM",
    "type": "uses"
   },
@@ -13157,7 +19193,7 @@ window.PROOF_GRAPH = {
    "type": "uses"
   },
   {
-   "source": "CL-A-CG-TRIM-AFT",
+   "source": "CL-A-CG-FLY",
    "target": "CALC-A-SM",
    "type": "uses"
   },
@@ -13173,6 +19209,11 @@ window.PROOF_GRAPH = {
   },
   {
    "source": "CL-A-MASS-PRED",
+   "target": "CALC-A-CG-ADDED",
+   "type": "uses"
+  },
+  {
+   "source": "CL-A-CG-FLY",
    "target": "CALC-A-CG-ADDED",
    "type": "uses"
   },
@@ -13314,6 +19355,41 @@ window.PROOF_GRAPH = {
   {
    "source": "CL-A-CG-TRIM-FWD",
    "target": "CGE-008",
+   "type": "about"
+  },
+  {
+   "source": "CALC-A-CG-TRIM",
+   "target": "CL-A-CG-FLY",
+   "type": "derives-from"
+  },
+  {
+   "source": "P:req.cg_fly_fwd_mm",
+   "target": "CL-A-CG-FLY",
+   "type": "uses"
+  },
+  {
+   "source": "CL-A-CG-FLY",
+   "target": "A-P4",
+   "type": "verifies"
+  },
+  {
+   "source": "CL-A-CG-FLY",
+   "target": "PWR-001",
+   "type": "about"
+  },
+  {
+   "source": "CL-A-CG-FLY",
+   "target": "PWR-004",
+   "type": "about"
+  },
+  {
+   "source": "CL-A-CG-FLY",
+   "target": "CGE-008",
+   "type": "about"
+  },
+  {
+   "source": "CL-A-CG-FLY",
+   "target": "HRN-001",
    "type": "about"
   },
   {
@@ -13602,6 +19678,51 @@ window.PROOF_GRAPH = {
    "type": "about"
   },
   {
+   "source": "P:sim.entry_wind_lo_w",
+   "target": "CALC-A-WINDOW-WIND",
+   "type": "uses"
+  },
+  {
+   "source": "P:sim.entry_wind_hi_w",
+   "target": "CALC-A-WINDOW-WIND",
+   "type": "uses"
+  },
+  {
+   "source": "CALC-A-WINDOW-WIND",
+   "target": "CL-A-WINDOW-WIND",
+   "type": "derives-from"
+  },
+  {
+   "source": "P:req.window_min_pct",
+   "target": "CL-A-WINDOW-WIND",
+   "type": "uses"
+  },
+  {
+   "source": "CL-A-WINDOW-WIND",
+   "target": "A-P3",
+   "type": "verifies"
+  },
+  {
+   "source": "CL-A-WINDOW-WIND",
+   "target": "PRP-001-UR",
+   "type": "about"
+  },
+  {
+   "source": "CL-A-WINDOW-WIND",
+   "target": "PRP-001-UL",
+   "type": "about"
+  },
+  {
+   "source": "CL-A-WINDOW-WIND",
+   "target": "PRP-001-LR",
+   "type": "about"
+  },
+  {
+   "source": "CL-A-WINDOW-WIND",
+   "target": "PRP-001-LL",
+   "type": "about"
+  },
+  {
    "source": "P:prop.apc_table",
    "target": "CALC-A-WINDOW-MASS",
    "type": "uses"
@@ -13772,12 +19893,27 @@ window.PROOF_GRAPH = {
    "type": "uses"
   },
   {
-   "source": "CALC-A-WINDOW-MASS-STATIC",
+   "source": "P:sim.mass_limit_fly_kg",
+   "target": "CALC-A-MASS-FLOWN",
+   "type": "uses"
+  },
+  {
+   "source": "P:sim.mass_limit_static_kg",
+   "target": "CALC-A-MASS-FLOWN-STATIC",
+   "type": "uses"
+  },
+  {
+   "source": "CALC-A-WINDOW-MASS",
+   "target": "CL-A-WINDOW-MASS-THRUST",
+   "type": "derives-from"
+  },
+  {
+   "source": "CALC-A-MASS-FLOWN-STATIC",
    "target": "CL-A-WINDOW-MASS-STATIC",
    "type": "derives-from"
   },
   {
-   "source": "CALC-A-WINDOW-MASS",
+   "source": "CALC-A-MASS-FLOWN",
    "target": "CL-A-WINDOW-MASS",
    "type": "derives-from"
   },
@@ -14222,7 +20358,7 @@ window.PROOF_GRAPH = {
    "type": "uses"
   },
   {
-   "source": "P:mission.leg_ref_m",
+   "source": "P:mission.leg_m",
    "target": "CALC-A-CRUISE-NEED",
    "type": "uses"
   },
@@ -14247,7 +20383,127 @@ window.PROOF_GRAPH = {
    "type": "uses"
   },
   {
-   "source": "P:prop.apc_table",
+   "source": "P:mission.start_alt_m",
+   "target": "CALC-A-HOVER-BUDGET",
+   "type": "uses"
+  },
+  {
+   "source": "P:mission.lap_alt_m",
+   "target": "CALC-A-HOVER-BUDGET",
+   "type": "uses"
+  },
+  {
+   "source": "P:mission.climb_ms",
+   "target": "CALC-A-HOVER-BUDGET",
+   "type": "uses"
+  },
+  {
+   "source": "P:mission.hold_s",
+   "target": "CALC-A-HOVER-BUDGET",
+   "type": "uses"
+  },
+  {
+   "source": "P:mission.back_gain_m",
+   "target": "CALC-A-HOVER-BUDGET",
+   "type": "uses"
+  },
+  {
+   "source": "P:mission.desc_ms",
+   "target": "CALC-A-HOVER-BUDGET",
+   "type": "uses"
+  },
+  {
+   "source": "P:mission.final_alt_m",
+   "target": "CALC-A-HOVER-BUDGET",
+   "type": "uses"
+  },
+  {
+   "source": "P:mission.final_ms",
+   "target": "CALC-A-HOVER-BUDGET",
+   "type": "uses"
+  },
+  {
+   "source": "P:mission.detect_s",
+   "target": "CALC-A-HOVER-BUDGET",
+   "type": "uses"
+  },
+  {
+   "source": "P:mission.goaround_s",
+   "target": "CALC-A-HOVER-BUDGET",
+   "type": "uses"
+  },
+  {
+   "source": "P:drag.items",
+   "target": "CALC-A-DRAG",
+   "type": "uses"
+  },
+  {
+   "source": "P:drag.e_oswald",
+   "target": "CALC-A-DRAG",
+   "type": "uses"
+  },
+  {
+   "source": "P:env.g_ms2",
+   "target": "CALC-A-DRAG",
+   "type": "uses"
+  },
+  {
+   "source": "P:env.rho_kgm3",
+   "target": "CALC-A-DRAG",
+   "type": "uses"
+  },
+  {
+   "source": "P:mission.s_m2",
+   "target": "CALC-A-DRAG",
+   "type": "uses"
+  },
+  {
+   "source": "P:mission.span_m",
+   "target": "CALC-A-DRAG",
+   "type": "uses"
+  },
+  {
+   "source": "P:mission.cruise_ms",
+   "target": "CALC-A-DRAG",
+   "type": "uses"
+  },
+  {
+   "source": "CL-A-MASS-PRED",
+   "target": "CALC-A-DRAG",
+   "type": "uses"
+  },
+  {
+   "source": "P:drag.items",
+   "target": "CALC-A-ENDURANCE",
+   "type": "uses"
+  },
+  {
+   "source": "P:drag.e_oswald",
+   "target": "CALC-A-ENDURANCE",
+   "type": "uses"
+  },
+  {
+   "source": "P:drag.alpha0_deg",
+   "target": "CALC-A-ENDURANCE",
+   "type": "uses"
+  },
+  {
+   "source": "P:prop.apc_fwd",
+   "target": "CALC-A-ENDURANCE",
+   "type": "uses"
+  },
+  {
+   "source": "P:prop.avionics_w",
+   "target": "CALC-A-ENDURANCE",
+   "type": "uses"
+  },
+  {
+   "source": "P:prop.dia_m",
+   "target": "CALC-A-ENDURANCE",
+   "type": "uses"
+  },
+  {
+   "source": "P:prop.esc_eff",
    "target": "CALC-A-ENDURANCE",
    "type": "uses"
   },
@@ -14277,12 +20533,42 @@ window.PROOF_GRAPH = {
    "type": "uses"
   },
   {
-   "source": "P:prop.download",
+   "source": "P:env.g_ms2",
    "target": "CALC-A-ENDURANCE",
    "type": "uses"
   },
   {
-   "source": "P:prop.esc_eff",
+   "source": "P:env.rho_kgm3",
+   "target": "CALC-A-ENDURANCE",
+   "type": "uses"
+  },
+  {
+   "source": "P:mission.s_m2",
+   "target": "CALC-A-ENDURANCE",
+   "type": "uses"
+  },
+  {
+   "source": "P:mission.span_m",
+   "target": "CALC-A-ENDURANCE",
+   "type": "uses"
+  },
+  {
+   "source": "P:mission.cruise_ms",
+   "target": "CALC-A-ENDURANCE",
+   "type": "uses"
+  },
+  {
+   "source": "CL-A-MASS-PRED",
+   "target": "CALC-A-ENDURANCE",
+   "type": "uses"
+  },
+  {
+   "source": "P:prop.apc_table",
+   "target": "CALC-A-ENDURANCE",
+   "type": "uses"
+  },
+  {
+   "source": "P:prop.download",
    "target": "CALC-A-ENDURANCE",
    "type": "uses"
   },
@@ -14292,12 +20578,22 @@ window.PROOF_GRAPH = {
    "type": "uses"
   },
   {
-   "source": "P:env.g_ms2",
+   "source": "CL-A-HOVER-BUDGET",
    "target": "CALC-A-ENDURANCE",
    "type": "uses"
   },
   {
-   "source": "CL-A-MASS-PRED",
+   "source": "P:mission.bank_deg",
+   "target": "CALC-A-ENDURANCE",
+   "type": "uses"
+  },
+  {
+   "source": "P:mission.leg_m",
+   "target": "CALC-A-ENDURANCE",
+   "type": "uses"
+  },
+  {
+   "source": "CL-A-CRUISE-RADIUS",
    "target": "CALC-A-ENDURANCE",
    "type": "uses"
   },
@@ -14322,22 +20618,12 @@ window.PROOF_GRAPH = {
    "type": "uses"
   },
   {
-   "source": "P:mission.hover_s",
-   "target": "CALC-A-ENDURANCE",
-   "type": "uses"
-  },
-  {
    "source": "P:mission.trans_wh_ref",
    "target": "CALC-A-ENDURANCE",
    "type": "uses"
   },
   {
    "source": "P:mission.climb_wh_ref",
-   "target": "CALC-A-ENDURANCE",
-   "type": "uses"
-  },
-  {
-   "source": "P:mission.cruise_w_ref",
    "target": "CALC-A-ENDURANCE",
    "type": "uses"
   },
@@ -14352,22 +20638,452 @@ window.PROOF_GRAPH = {
    "type": "uses"
   },
   {
-   "source": "P:mission.cruise_exp",
-   "target": "CALC-A-ENDURANCE",
+   "source": "P:drag.items",
+   "target": "CALC-A-ENDURANCE-HIGH",
+   "type": "uses"
+  },
+  {
+   "source": "P:drag.e_oswald",
+   "target": "CALC-A-ENDURANCE-HIGH",
+   "type": "uses"
+  },
+  {
+   "source": "P:drag.alpha0_deg",
+   "target": "CALC-A-ENDURANCE-HIGH",
+   "type": "uses"
+  },
+  {
+   "source": "P:prop.apc_fwd",
+   "target": "CALC-A-ENDURANCE-HIGH",
+   "type": "uses"
+  },
+  {
+   "source": "P:prop.avionics_w",
+   "target": "CALC-A-ENDURANCE-HIGH",
+   "type": "uses"
+  },
+  {
+   "source": "P:prop.dia_m",
+   "target": "CALC-A-ENDURANCE-HIGH",
+   "type": "uses"
+  },
+  {
+   "source": "P:prop.esc_eff",
+   "target": "CALC-A-ENDURANCE-HIGH",
+   "type": "uses"
+  },
+  {
+   "source": "P:prop.kv",
+   "target": "CALC-A-ENDURANCE-HIGH",
+   "type": "uses"
+  },
+  {
+   "source": "P:prop.rm_ohm",
+   "target": "CALC-A-ENDURANCE-HIGH",
+   "type": "uses"
+  },
+  {
+   "source": "P:prop.i0_a",
+   "target": "CALC-A-ENDURANCE-HIGH",
+   "type": "uses"
+  },
+  {
+   "source": "P:prop.derate",
+   "target": "CALC-A-ENDURANCE-HIGH",
+   "type": "uses"
+  },
+  {
+   "source": "P:prop.cant_deg",
+   "target": "CALC-A-ENDURANCE-HIGH",
+   "type": "uses"
+  },
+  {
+   "source": "P:env.g_ms2",
+   "target": "CALC-A-ENDURANCE-HIGH",
+   "type": "uses"
+  },
+  {
+   "source": "P:env.rho_kgm3",
+   "target": "CALC-A-ENDURANCE-HIGH",
+   "type": "uses"
+  },
+  {
+   "source": "P:mission.s_m2",
+   "target": "CALC-A-ENDURANCE-HIGH",
+   "type": "uses"
+  },
+  {
+   "source": "P:mission.span_m",
+   "target": "CALC-A-ENDURANCE-HIGH",
+   "type": "uses"
+  },
+  {
+   "source": "P:mission.cruise_ms",
+   "target": "CALC-A-ENDURANCE-HIGH",
+   "type": "uses"
+  },
+  {
+   "source": "CL-A-MASS-PRED",
+   "target": "CALC-A-ENDURANCE-HIGH",
+   "type": "uses"
+  },
+  {
+   "source": "P:prop.apc_table",
+   "target": "CALC-A-ENDURANCE-HIGH",
+   "type": "uses"
+  },
+  {
+   "source": "P:prop.download",
+   "target": "CALC-A-ENDURANCE-HIGH",
+   "type": "uses"
+  },
+  {
+   "source": "P:prop.ctrl_margin",
+   "target": "CALC-A-ENDURANCE-HIGH",
+   "type": "uses"
+  },
+  {
+   "source": "CL-A-HOVER-BUDGET",
+   "target": "CALC-A-ENDURANCE-HIGH",
+   "type": "uses"
+  },
+  {
+   "source": "P:mission.bank_deg",
+   "target": "CALC-A-ENDURANCE-HIGH",
    "type": "uses"
   },
   {
    "source": "P:mission.leg_m",
-   "target": "CALC-A-FENCE",
+   "target": "CALC-A-ENDURANCE-HIGH",
    "type": "uses"
   },
   {
    "source": "CL-A-CRUISE-RADIUS",
-   "target": "CALC-A-FENCE",
+   "target": "CALC-A-ENDURANCE-HIGH",
    "type": "uses"
   },
   {
-   "source": "P:mission.runout_m",
+   "source": "P:mission.pack_ah",
+   "target": "CALC-A-ENDURANCE-HIGH",
+   "type": "uses"
+  },
+  {
+   "source": "P:mission.pack_v",
+   "target": "CALC-A-ENDURANCE-HIGH",
+   "type": "uses"
+  },
+  {
+   "source": "P:mission.floor_frac",
+   "target": "CALC-A-ENDURANCE-HIGH",
+   "type": "uses"
+  },
+  {
+   "source": "P:mission.reserve_frac",
+   "target": "CALC-A-ENDURANCE-HIGH",
+   "type": "uses"
+  },
+  {
+   "source": "P:mission.trans_wh_ref",
+   "target": "CALC-A-ENDURANCE-HIGH",
+   "type": "uses"
+  },
+  {
+   "source": "P:mission.climb_wh_ref",
+   "target": "CALC-A-ENDURANCE-HIGH",
+   "type": "uses"
+  },
+  {
+   "source": "P:mission.ref_mass_kg",
+   "target": "CALC-A-ENDURANCE-HIGH",
+   "type": "uses"
+  },
+  {
+   "source": "P:mission.trans_exp",
+   "target": "CALC-A-ENDURANCE-HIGH",
+   "type": "uses"
+  },
+  {
+   "source": "P:mission.hover_w_measured",
+   "target": "CALC-A-ENDURANCE-HIGH",
+   "type": "uses"
+  },
+  {
+   "source": "P:mission.hover_w_measured_kg",
+   "target": "CALC-A-ENDURANCE-HIGH",
+   "type": "uses"
+  },
+  {
+   "source": "P:drag.items",
+   "target": "CALC-A-LEVEL-SPEED",
+   "type": "uses"
+  },
+  {
+   "source": "P:drag.e_oswald",
+   "target": "CALC-A-LEVEL-SPEED",
+   "type": "uses"
+  },
+  {
+   "source": "P:drag.alpha0_deg",
+   "target": "CALC-A-LEVEL-SPEED",
+   "type": "uses"
+  },
+  {
+   "source": "P:prop.apc_fwd",
+   "target": "CALC-A-LEVEL-SPEED",
+   "type": "uses"
+  },
+  {
+   "source": "P:prop.avionics_w",
+   "target": "CALC-A-LEVEL-SPEED",
+   "type": "uses"
+  },
+  {
+   "source": "P:prop.dia_m",
+   "target": "CALC-A-LEVEL-SPEED",
+   "type": "uses"
+  },
+  {
+   "source": "P:prop.esc_eff",
+   "target": "CALC-A-LEVEL-SPEED",
+   "type": "uses"
+  },
+  {
+   "source": "P:prop.kv",
+   "target": "CALC-A-LEVEL-SPEED",
+   "type": "uses"
+  },
+  {
+   "source": "P:prop.rm_ohm",
+   "target": "CALC-A-LEVEL-SPEED",
+   "type": "uses"
+  },
+  {
+   "source": "P:prop.i0_a",
+   "target": "CALC-A-LEVEL-SPEED",
+   "type": "uses"
+  },
+  {
+   "source": "P:prop.derate",
+   "target": "CALC-A-LEVEL-SPEED",
+   "type": "uses"
+  },
+  {
+   "source": "P:prop.cant_deg",
+   "target": "CALC-A-LEVEL-SPEED",
+   "type": "uses"
+  },
+  {
+   "source": "P:env.g_ms2",
+   "target": "CALC-A-LEVEL-SPEED",
+   "type": "uses"
+  },
+  {
+   "source": "P:env.rho_kgm3",
+   "target": "CALC-A-LEVEL-SPEED",
+   "type": "uses"
+  },
+  {
+   "source": "P:mission.s_m2",
+   "target": "CALC-A-LEVEL-SPEED",
+   "type": "uses"
+  },
+  {
+   "source": "P:mission.span_m",
+   "target": "CALC-A-LEVEL-SPEED",
+   "type": "uses"
+  },
+  {
+   "source": "CL-A-MASS-PRED",
+   "target": "CALC-A-LEVEL-SPEED",
+   "type": "uses"
+  },
+  {
+   "source": "P:prop.thr_max",
+   "target": "CALC-A-LEVEL-SPEED",
+   "type": "uses"
+  },
+  {
+   "source": "P:prop.fwd_bat_v",
+   "target": "CALC-A-LEVEL-SPEED",
+   "type": "uses"
+  },
+  {
+   "source": "P:prop.rp_ohm",
+   "target": "CALC-A-LEVEL-SPEED",
+   "type": "uses"
+  },
+  {
+   "source": "P:prop.v_cruise_start",
+   "target": "CALC-A-LEVEL-SPEED",
+   "type": "uses"
+  },
+  {
+   "source": "P:prop.v_sag_rest",
+   "target": "CALC-A-LEVEL-SPEED",
+   "type": "uses"
+  },
+  {
+   "source": "P:prop.hot_sag",
+   "target": "CALC-A-LEVEL-SPEED",
+   "type": "uses"
+  },
+  {
+   "source": "P:drag.items",
+   "target": "CALC-A-LEVEL-SPEED-RULE",
+   "type": "uses"
+  },
+  {
+   "source": "P:drag.e_oswald",
+   "target": "CALC-A-LEVEL-SPEED-RULE",
+   "type": "uses"
+  },
+  {
+   "source": "P:drag.alpha0_deg",
+   "target": "CALC-A-LEVEL-SPEED-RULE",
+   "type": "uses"
+  },
+  {
+   "source": "P:prop.apc_fwd",
+   "target": "CALC-A-LEVEL-SPEED-RULE",
+   "type": "uses"
+  },
+  {
+   "source": "P:prop.avionics_w",
+   "target": "CALC-A-LEVEL-SPEED-RULE",
+   "type": "uses"
+  },
+  {
+   "source": "P:prop.dia_m",
+   "target": "CALC-A-LEVEL-SPEED-RULE",
+   "type": "uses"
+  },
+  {
+   "source": "P:prop.esc_eff",
+   "target": "CALC-A-LEVEL-SPEED-RULE",
+   "type": "uses"
+  },
+  {
+   "source": "P:prop.kv",
+   "target": "CALC-A-LEVEL-SPEED-RULE",
+   "type": "uses"
+  },
+  {
+   "source": "P:prop.rm_ohm",
+   "target": "CALC-A-LEVEL-SPEED-RULE",
+   "type": "uses"
+  },
+  {
+   "source": "P:prop.i0_a",
+   "target": "CALC-A-LEVEL-SPEED-RULE",
+   "type": "uses"
+  },
+  {
+   "source": "P:prop.derate",
+   "target": "CALC-A-LEVEL-SPEED-RULE",
+   "type": "uses"
+  },
+  {
+   "source": "P:prop.cant_deg",
+   "target": "CALC-A-LEVEL-SPEED-RULE",
+   "type": "uses"
+  },
+  {
+   "source": "P:env.g_ms2",
+   "target": "CALC-A-LEVEL-SPEED-RULE",
+   "type": "uses"
+  },
+  {
+   "source": "P:env.rho_kgm3",
+   "target": "CALC-A-LEVEL-SPEED-RULE",
+   "type": "uses"
+  },
+  {
+   "source": "P:mission.s_m2",
+   "target": "CALC-A-LEVEL-SPEED-RULE",
+   "type": "uses"
+  },
+  {
+   "source": "P:mission.span_m",
+   "target": "CALC-A-LEVEL-SPEED-RULE",
+   "type": "uses"
+  },
+  {
+   "source": "CL-A-MASS-PRED",
+   "target": "CALC-A-LEVEL-SPEED-RULE",
+   "type": "uses"
+  },
+  {
+   "source": "P:prop.thr_rule",
+   "target": "CALC-A-LEVEL-SPEED-RULE",
+   "type": "uses"
+  },
+  {
+   "source": "P:prop.fwd_bat_v",
+   "target": "CALC-A-LEVEL-SPEED-RULE",
+   "type": "uses"
+  },
+  {
+   "source": "P:prop.rp_ohm",
+   "target": "CALC-A-LEVEL-SPEED-RULE",
+   "type": "uses"
+  },
+  {
+   "source": "P:prop.v_cruise_start",
+   "target": "CALC-A-LEVEL-SPEED-RULE",
+   "type": "uses"
+  },
+  {
+   "source": "P:prop.v_sag_rest",
+   "target": "CALC-A-LEVEL-SPEED-RULE",
+   "type": "uses"
+  },
+  {
+   "source": "P:prop.hot_sag",
+   "target": "CALC-A-LEVEL-SPEED-RULE",
+   "type": "uses"
+  },
+  {
+   "source": "P:mission.cruise_ms",
+   "target": "CALC-A-SPEED-HELD",
+   "type": "uses"
+  },
+  {
+   "source": "P:prop.speed_err_ms",
+   "target": "CALC-A-SPEED-HELD",
+   "type": "uses"
+  },
+  {
+   "source": "P:mission.cruise_ms",
+   "target": "CALC-A-SPEED-SLOWEST",
+   "type": "uses"
+  },
+  {
+   "source": "P:prop.speed_err_ms",
+   "target": "CALC-A-SPEED-SLOWEST",
+   "type": "uses"
+  },
+  {
+   "source": "P:req.vd_ms",
+   "target": "CALC-A-VNE",
+   "type": "uses"
+  },
+  {
+   "source": "P:req.vne_over_vd",
+   "target": "CALC-A-VNE",
+   "type": "uses"
+  },
+  {
+   "source": "P:req.vd_ms",
+   "target": "CALC-A-VH-MAX",
+   "type": "uses"
+  },
+  {
+   "source": "P:req.vd_over_vh",
+   "target": "CALC-A-VH-MAX",
+   "type": "uses"
+  },
+  {
+   "source": "P:mission.far_m",
    "target": "CALC-A-FENCE",
    "type": "uses"
   },
@@ -14385,6 +21101,31 @@ window.PROOF_GRAPH = {
    "source": "CALC-A-CRUISE-NEED",
    "target": "CL-A-CRUISE-RADIUS",
    "type": "derives-from"
+  },
+  {
+   "source": "CALC-A-HOVER-BUDGET",
+   "target": "CL-A-HOVER-BUDGET",
+   "type": "derives-from"
+  },
+  {
+   "source": "CL-A-HOVER-BUDGET",
+   "target": "PWR-001",
+   "type": "about"
+  },
+  {
+   "source": "CALC-A-DRAG",
+   "target": "CL-A-DRAG-AREA",
+   "type": "derives-from"
+  },
+  {
+   "source": "CL-A-DRAG-AREA",
+   "target": "CGE-002-A",
+   "type": "about"
+  },
+  {
+   "source": "CL-A-DRAG-AREA",
+   "target": "FIN-001-L",
+   "type": "about"
   },
   {
    "source": "CALC-A-ENDURANCE",
@@ -14412,6 +21153,106 @@ window.PROOF_GRAPH = {
    "type": "about"
   },
   {
+   "source": "CALC-A-ENDURANCE-HIGH",
+   "target": "CL-A-CRUISE-AVAIL-HIGH",
+   "type": "derives-from"
+  },
+  {
+   "source": "CL-A-CRUISE-NEED",
+   "target": "CL-A-CRUISE-AVAIL-HIGH",
+   "type": "uses"
+  },
+  {
+   "source": "CL-A-CRUISE-AVAIL-HIGH",
+   "target": "A-D2",
+   "type": "verifies"
+  },
+  {
+   "source": "CL-A-CRUISE-AVAIL-HIGH",
+   "target": "PWR-001",
+   "type": "about"
+  },
+  {
+   "source": "CL-A-CRUISE-AVAIL-HIGH",
+   "target": "PRP-003",
+   "type": "about"
+  },
+  {
+   "source": "CALC-A-LEVEL-SPEED",
+   "target": "CL-A-LEVEL-SPEED",
+   "type": "derives-from"
+  },
+  {
+   "source": "CL-A-VNE",
+   "target": "CL-A-LEVEL-SPEED",
+   "type": "uses"
+  },
+  {
+   "source": "CL-A-LEVEL-SPEED",
+   "target": "A-P13",
+   "type": "verifies"
+  },
+  {
+   "source": "CALC-A-LEVEL-SPEED-RULE",
+   "target": "CL-A-LEVEL-SPEED-RULE",
+   "type": "derives-from"
+  },
+  {
+   "source": "CL-A-VNE",
+   "target": "CL-A-LEVEL-SPEED-RULE",
+   "type": "uses"
+  },
+  {
+   "source": "CL-A-LEVEL-SPEED-RULE",
+   "target": "A-P13",
+   "type": "verifies"
+  },
+  {
+   "source": "CALC-A-SPEED-HELD",
+   "target": "CL-A-SPEED-HELD",
+   "type": "derives-from"
+  },
+  {
+   "source": "CL-A-VH-MAX",
+   "target": "CL-A-SPEED-HELD",
+   "type": "uses"
+  },
+  {
+   "source": "CL-A-SPEED-HELD",
+   "target": "A-P13",
+   "type": "verifies"
+  },
+  {
+   "source": "CALC-A-SPEED-SLOWEST",
+   "target": "CL-A-SPEED-SLOWEST",
+   "type": "derives-from"
+  },
+  {
+   "source": "CALC-A-VNE",
+   "target": "CL-A-VNE",
+   "type": "derives-from"
+  },
+  {
+   "source": "CALC-A-VH-MAX",
+   "target": "CL-A-VH-MAX",
+   "type": "derives-from"
+  },
+  {
+   "source": "CALC-A-LEVEL-SPEED-RULE",
+   "target": "CL-A-LEVEL-SPEED-HIGH-DRAG",
+   "type": "derives-from"
+  },
+  {
+   "source": "P:mission.cruise_ms",
+   "target": "CL-A-LEVEL-SPEED-HIGH-DRAG",
+   "type": "uses"
+  },
+  {
+   "source": "CL-A-LEVEL-SPEED-HIGH-DRAG",
+   "target": "A-D2",
+   "type": "verifies"
+  },
+  {
    "source": "CALC-A-FENCE",
    "target": "CL-A-FENCE",
    "type": "derives-from"
@@ -14425,6 +21266,86 @@ window.PROOF_GRAPH = {
    "source": "CL-A-FENCE",
    "target": "A-P24",
    "type": "verifies"
+  },
+  {
+   "source": "P:mission.far_breach_m",
+   "target": "CALC-A-CLEAR",
+   "type": "uses"
+  },
+  {
+   "source": "CALC-A-CLEAR",
+   "target": "CL-A-CLEAR-CIRCLE",
+   "type": "derives-from"
+  },
+  {
+   "source": "P:req.clear_circle_m",
+   "target": "CL-A-CLEAR-CIRCLE",
+   "type": "uses"
+  },
+  {
+   "source": "CL-A-CLEAR-CIRCLE",
+   "target": "A-P24",
+   "type": "verifies"
+  },
+  {
+   "source": "P:sim.turn_med",
+   "target": "CALC-A-TURN-MED",
+   "type": "uses"
+  },
+  {
+   "source": "P:sim.turn_low",
+   "target": "CALC-A-TURN-LOW",
+   "type": "uses"
+  },
+  {
+   "source": "ASM-A-CLMAX",
+   "target": "CL-A-TURN-MEDIAN",
+   "type": "assumes"
+  },
+  {
+   "source": "CALC-A-TURN-MED",
+   "target": "CL-A-TURN-MEDIAN",
+   "type": "derives-from"
+  },
+  {
+   "source": "P:req.turn_med_min",
+   "target": "CL-A-TURN-MEDIAN",
+   "type": "uses"
+  },
+  {
+   "source": "CL-A-TURN-MEDIAN",
+   "target": "A-P6",
+   "type": "verifies"
+  },
+  {
+   "source": "CL-A-TURN-MEDIAN",
+   "target": "WNG-001",
+   "type": "about"
+  },
+  {
+   "source": "ASM-A-CLMAX",
+   "target": "CL-A-TURN-LOWEST",
+   "type": "assumes"
+  },
+  {
+   "source": "CALC-A-TURN-LOW",
+   "target": "CL-A-TURN-LOWEST",
+   "type": "derives-from"
+  },
+  {
+   "source": "P:req.turn_low_min",
+   "target": "CL-A-TURN-LOWEST",
+   "type": "uses"
+  },
+  {
+   "source": "CL-A-TURN-LOWEST",
+   "target": "A-P6",
+   "type": "verifies"
+  },
+  {
+   "source": "CL-A-TURN-LOWEST",
+   "target": "WNG-001",
+   "type": "about"
   },
   {
    "source": "ASM-A-CLMAX",
@@ -14472,7 +21393,7 @@ window.PROOF_GRAPH = {
    "type": "derives-from"
   },
   {
-   "source": "P:mission.cruise_ms",
+   "source": "CL-A-SPEED-SLOWEST",
    "target": "CL-A-STALL-PRED",
    "type": "uses"
   },
@@ -14823,6 +21744,71 @@ window.PROOF_GRAPH = {
   },
   {
    "source": "CL-A-TIPOVER",
+   "target": "FIN-001-L",
+   "type": "about"
+  },
+  {
+   "source": "P:sim.tipover_deg",
+   "target": "CALC-A-TIP-LEAN",
+   "type": "uses"
+  },
+  {
+   "source": "P:req.tip_lean_factor",
+   "target": "CALC-A-TIP-LEAN",
+   "type": "uses"
+  },
+  {
+   "source": "CALC-A-TIP-LEAN",
+   "target": "CL-A-TIP-LEAN-MAX",
+   "type": "derives-from"
+  },
+  {
+   "source": "P:sim.land_after_deg",
+   "target": "CALC-A-LAND-UPRIGHT-READ",
+   "type": "uses"
+  },
+  {
+   "source": "CALC-A-LAND-UPRIGHT-READ",
+   "target": "CL-A-LAND-UPRIGHT",
+   "type": "derives-from"
+  },
+  {
+   "source": "CL-A-TIP-LEAN-MAX",
+   "target": "CL-A-LAND-UPRIGHT",
+   "type": "uses"
+  },
+  {
+   "source": "CL-A-LAND-UPRIGHT",
+   "target": "A-P9",
+   "type": "verifies"
+  },
+  {
+   "source": "CL-A-LAND-UPRIGHT",
+   "target": "GER-001-UR",
+   "type": "about"
+  },
+  {
+   "source": "CL-A-LAND-UPRIGHT",
+   "target": "GER-001-UL",
+   "type": "about"
+  },
+  {
+   "source": "CL-A-LAND-UPRIGHT",
+   "target": "GER-001-LR",
+   "type": "about"
+  },
+  {
+   "source": "CL-A-LAND-UPRIGHT",
+   "target": "GER-001-LL",
+   "type": "about"
+  },
+  {
+   "source": "CL-A-LAND-UPRIGHT",
+   "target": "FIN-001-R",
+   "type": "about"
+  },
+  {
+   "source": "CL-A-LAND-UPRIGHT",
    "target": "FIN-001-L",
    "type": "about"
   },
@@ -17887,6 +24873,11 @@ window.PROOF_GRAPH = {
    "type": "uses"
   },
   {
+   "source": "P:sched.closed",
+   "target": "CALC-A-SCHED",
+   "type": "uses"
+  },
+  {
    "source": "CALC-A-SCHED",
    "target": "CL-A-SCHED-SLACK",
    "type": "derives-from"
@@ -17922,6 +24913,11 @@ window.PROOF_GRAPH = {
    "type": "derives-from"
   },
   {
+   "source": "CALC-A-SCHED",
+   "target": "CL-A-SCHED-REPAIR-WAITS",
+   "type": "derives-from"
+  },
+  {
    "source": "ASM-A-TRUNK",
    "target": "CALC-A-BOX",
    "type": "assumes"
@@ -17935,6 +24931,41 @@ window.PROOF_GRAPH = {
    "source": "P:req.box_limit_m",
    "target": "CALC-A-BOX",
    "type": "uses"
+  },
+  {
+   "source": "P:box.packed_m",
+   "target": "CALC-A-SEDAN",
+   "type": "uses"
+  },
+  {
+   "source": "P:box.sedan",
+   "target": "CALC-A-SEDAN",
+   "type": "uses"
+  },
+  {
+   "source": "P:box.sedan_opening_factor",
+   "target": "CALC-A-SEDAN",
+   "type": "uses"
+  },
+  {
+   "source": "P:box.sedan_mid",
+   "target": "CALC-A-SEDAN",
+   "type": "uses"
+  },
+  {
+   "source": "CALC-A-SEDAN",
+   "target": "CL-A-SEDAN-FIT",
+   "type": "derives-from"
+  },
+  {
+   "source": "CL-A-SEDAN-FIT",
+   "target": "A-U3",
+   "type": "verifies"
+  },
+  {
+   "source": "CALC-A-SEDAN",
+   "target": "CL-A-SEDAN-COUNT",
+   "type": "derives-from"
   },
   {
    "source": "ASM-A-TRUNK",
@@ -18207,7 +25238,7 @@ window.PROOF_GRAPH = {
    "type": "cites"
   },
   {
-   "source": "SRC-A-V3",
+   "source": "SRC-A-RAYCHEM",
    "target": "P:req.wire12_steady_a",
    "type": "cites"
   },
@@ -18318,7 +25349,17 @@ window.PROOF_GRAPH = {
   },
   {
    "source": "SRC-A-REQ",
+   "target": "P:req.tip_lean_factor",
+   "type": "cites"
+  },
+  {
+   "source": "SRC-A-REQ",
    "target": "P:req.vd_ms",
+   "type": "cites"
+  },
+  {
+   "source": "SRC-A-REQ",
+   "target": "P:req.vd_over_vh",
    "type": "cites"
   },
   {
@@ -18354,6 +25395,26 @@ window.PROOF_GRAPH = {
   {
    "source": "SRC-A-REQ",
    "target": "P:req.fence_bound_m",
+   "type": "cites"
+  },
+  {
+   "source": "SRC-A-REQ",
+   "target": "P:req.clear_circle_m",
+   "type": "cites"
+  },
+  {
+   "source": "SRC-A-REQ",
+   "target": "P:req.vne_over_vd",
+   "type": "cites"
+  },
+  {
+   "source": "SRC-A-REQ",
+   "target": "P:req.turn_med_min",
+   "type": "cites"
+  },
+  {
+   "source": "SRC-A-REQ",
+   "target": "P:req.turn_low_min",
    "type": "cites"
   },
   {
@@ -18418,7 +25479,17 @@ window.PROOF_GRAPH = {
   },
   {
    "source": "SRC-A-CADMASS",
+   "target": "P:mass.pack_slide_g",
+   "type": "cites"
+  },
+  {
+   "source": "SRC-A-CADMASS",
    "target": "P:mass.pack_trim_mm",
+   "type": "cites"
+  },
+  {
+   "source": "SRC-A-CADMASS",
+   "target": "P:mass.pack_trim_fly_mm",
    "type": "cites"
   },
   {
@@ -18449,6 +25520,46 @@ window.PROOF_GRAPH = {
   {
    "source": "SRC-A-PROPA",
    "target": "P:prop.apc_table",
+   "type": "cites"
+  },
+  {
+   "source": "SRC-A-APCFWD",
+   "target": "P:prop.apc_fwd",
+   "type": "cites"
+  },
+  {
+   "source": "SRC-A-V1",
+   "target": "P:prop.avionics_w",
+   "type": "cites"
+  },
+  {
+   "source": "SRC-A-PROPA",
+   "target": "P:prop.dia_m",
+   "type": "cites"
+  },
+  {
+   "source": "SRC-A-MISSION",
+   "target": "P:prop.thr_rule",
+   "type": "cites"
+  },
+  {
+   "source": "SRC-A-MISSION",
+   "target": "P:prop.speed_err_ms",
+   "type": "cites"
+  },
+  {
+   "source": "SRC-A-PARAM",
+   "target": "P:prop.thr_max",
+   "type": "cites"
+  },
+  {
+   "source": "SRC-A-V1",
+   "target": "P:prop.v_cruise_start",
+   "type": "cites"
+  },
+  {
+   "source": "SRC-A-PARAM",
+   "target": "P:prop.fwd_bat_v",
    "type": "cites"
   },
   {
@@ -18547,13 +25658,23 @@ window.PROOF_GRAPH = {
    "type": "cites"
   },
   {
-   "source": "SRC-A-D286SIMS",
-   "target": "P:prop.wire_peak_s",
+   "source": "SRC-A-PROPA",
+   "target": "P:prop.hover_mass_ref_kg",
    "type": "cites"
   },
   {
-   "source": "SRC-A-PROPA",
-   "target": "P:prop.hover_mass_ref_kg",
+   "source": "SRC-A-V1",
+   "target": "P:drag.items",
+   "type": "cites"
+  },
+  {
+   "source": "SRC-A-MGATE",
+   "target": "P:drag.e_oswald",
+   "type": "cites"
+  },
+  {
+   "source": "SRC-A-AERO",
+   "target": "P:drag.alpha0_deg",
    "type": "cites"
   },
   {
@@ -18567,18 +25688,23 @@ window.PROOF_GRAPH = {
    "type": "cites"
   },
   {
-   "source": "SRC-A-MISSION",
+   "source": "SRC-A-CADCOMMON",
+   "target": "P:mission.span_m",
+   "type": "cites"
+  },
+  {
+   "source": "SRC-A-PARAM",
    "target": "P:mission.cruise_ms",
    "type": "cites"
   },
   {
-   "source": "SRC-A-MISSION",
+   "source": "SRC-A-PARAM",
    "target": "P:mission.bank_deg",
    "type": "cites"
   },
   {
    "source": "SRC-A-MISSION",
-   "target": "P:mission.leg_ref_m",
+   "target": "P:mission.lap_alt_m",
    "type": "cites"
   },
   {
@@ -18627,8 +25753,48 @@ window.PROOF_GRAPH = {
    "type": "cites"
   },
   {
-   "source": "SRC-A-MGATE",
-   "target": "P:mission.hover_s",
+   "source": "SRC-A-USER",
+   "target": "P:mission.start_alt_m",
+   "type": "cites"
+  },
+  {
+   "source": "SRC-A-MISSION",
+   "target": "P:mission.climb_ms",
+   "type": "cites"
+  },
+  {
+   "source": "SRC-A-MISSION",
+   "target": "P:mission.hold_s",
+   "type": "cites"
+  },
+  {
+   "source": "SRC-A-D286SIMS",
+   "target": "P:mission.back_gain_m",
+   "type": "cites"
+  },
+  {
+   "source": "SRC-A-PARAM",
+   "target": "P:mission.desc_ms",
+   "type": "cites"
+  },
+  {
+   "source": "SRC-A-PARAM",
+   "target": "P:mission.final_alt_m",
+   "type": "cites"
+  },
+  {
+   "source": "SRC-A-PARAM",
+   "target": "P:mission.final_ms",
+   "type": "cites"
+  },
+  {
+   "source": "SRC-A-MISSION",
+   "target": "P:mission.detect_s",
+   "type": "cites"
+  },
+  {
+   "source": "SRC-A-MISSION",
+   "target": "P:mission.goaround_s",
    "type": "cites"
   },
   {
@@ -18643,11 +25809,6 @@ window.PROOF_GRAPH = {
   },
   {
    "source": "SRC-A-MGATE",
-   "target": "P:mission.cruise_w_ref",
-   "type": "cites"
-  },
-  {
-   "source": "SRC-A-MGATE",
    "target": "P:mission.ref_mass_kg",
    "type": "cites"
   },
@@ -18657,23 +25818,23 @@ window.PROOF_GRAPH = {
    "type": "cites"
   },
   {
-   "source": "SRC-A-MGATE",
-   "target": "P:mission.cruise_exp",
-   "type": "cites"
-  },
-  {
-   "source": "SRC-A-MISSION",
-   "target": "P:mission.runout_m",
-   "type": "cites"
-  },
-  {
-   "source": "SRC-A-MISSION",
+   "source": "SRC-A-PARAM",
    "target": "P:mission.fence_m",
    "type": "cites"
   },
   {
-   "source": "SRC-A-MISSION",
+   "source": "SRC-A-PARAM",
    "target": "P:mission.fence_margin_m",
+   "type": "cites"
+  },
+  {
+   "source": "SRC-A-V1",
+   "target": "P:mission.hover_w_measured",
+   "type": "cites"
+  },
+  {
+   "source": "SRC-A-V1",
+   "target": "P:mission.hover_w_measured_kg",
    "type": "cites"
   },
   {
@@ -18712,16 +25873,6 @@ window.PROOF_GRAPH = {
    "type": "cites"
   },
   {
-   "source": "SRC-A-D286SIMS",
-   "target": "P:sim.roll_a1_peak_degs",
-   "type": "cites"
-  },
-  {
-   "source": "SRC-A-D286SIMS",
-   "target": "P:sim.roll_a1_bank_change_s",
-   "type": "cites"
-  },
-  {
    "source": "SRC-A-D195SITL",
    "target": "P:sim.roll_141_degs",
    "type": "cites"
@@ -18737,37 +25888,12 @@ window.PROOF_GRAPH = {
    "type": "cites"
   },
   {
-   "source": "SRC-A-D286SIMS",
-   "target": "P:sim.pitch_use_15_worst",
-   "type": "cites"
-  },
-  {
-   "source": "SRC-A-D286SIMS",
-   "target": "P:sim.lean_belly_5ms_deg",
-   "type": "cites"
-  },
-  {
-   "source": "SRC-A-D286SIMS",
-   "target": "P:sim.wind_ge85_s",
-   "type": "cites"
-  },
-  {
-   "source": "SRC-A-D286SIMS",
-   "target": "P:sim.wind_cap_s",
-   "type": "cites"
-  },
-  {
    "source": "SRC-A-LATDIR",
    "target": "P:sim.cn_beta",
    "type": "cites"
   },
   {
-   "source": "SRC-A-D286SIMS",
-   "target": "P:sim.wind_peak",
-   "type": "cites"
-  },
-  {
-   "source": "SRC-A-T084",
+   "source": "SRC-A-T337",
    "target": "P:sim.tipover_deg",
    "type": "cites"
   },
@@ -18777,22 +25903,22 @@ window.PROOF_GRAPH = {
    "type": "cites"
   },
   {
-   "source": "SRC-A-T293",
+   "source": "SRC-A-T346",
    "target": "P:sim.flutter_hot_ms",
    "type": "cites"
   },
   {
-   "source": "SRC-A-T293",
+   "source": "SRC-A-T346",
    "target": "P:sim.flutter_nom_ms",
    "type": "cites"
   },
   {
-   "source": "SRC-A-T293",
+   "source": "SRC-A-T346",
    "target": "P:sim.flutter_cold_ms",
    "type": "cites"
   },
   {
-   "source": "SRC-A-V4",
+   "source": "SRC-A-T346",
    "target": "P:sim.flutter_half_kd_ms",
    "type": "cites"
   },
@@ -18847,22 +25973,22 @@ window.PROOF_GRAPH = {
    "type": "cites"
   },
   {
-   "source": "SRC-A-D277SIMS",
+   "source": "SRC-A-T347",
    "target": "P:sim.vib_fc_ms2",
    "type": "cites"
   },
   {
-   "source": "SRC-A-T133",
+   "source": "SRC-A-T347",
    "target": "P:sim.gm_nominal",
    "type": "cites"
   },
   {
-   "source": "SRC-A-T133",
+   "source": "SRC-A-T347",
    "target": "P:sim.gm_shifted",
    "type": "cites"
   },
   {
-   "source": "SRC-A-T133",
+   "source": "SRC-A-T347",
    "target": "P:sim.gm_shifted_up",
    "type": "cites"
   },
@@ -18937,7 +26063,7 @@ window.PROOF_GRAPH = {
    "type": "cites"
   },
   {
-   "source": "SRC-A-T293",
+   "source": "SRC-A-T346",
    "target": "P:struct.bridge_roll_f2_nm",
    "type": "cites"
   },
@@ -18962,7 +26088,7 @@ window.PROOF_GRAPH = {
    "type": "cites"
   },
   {
-   "source": "SRC-A-D286SIMS",
+   "source": "SRC-A-T337",
    "target": "P:struct.ms_rib_torsion",
    "type": "cites"
   },
@@ -19007,7 +26133,7 @@ window.PROOF_GRAPH = {
    "type": "cites"
   },
   {
-   "source": "SRC-A-D286SIMS",
+   "source": "SRC-A-T337",
    "target": "P:struct.landing_stroke_mm",
    "type": "cites"
   },
@@ -19032,7 +26158,7 @@ window.PROOF_GRAPH = {
    "type": "cites"
   },
   {
-   "source": "SRC-A-T293",
+   "source": "SRC-A-T335",
    "target": "P:struct.foam_ms_cap_peel",
    "type": "cites"
   },
@@ -19238,6 +26364,11 @@ window.PROOF_GRAPH = {
   },
   {
    "source": "SRC-A-SCHEDPY",
+   "target": "P:sched.closed",
+   "type": "cites"
+  },
+  {
+   "source": "SRC-A-SCHEDPY",
    "target": "P:sched.booked",
    "type": "cites"
   },
@@ -19259,6 +26390,21 @@ window.PROOF_GRAPH = {
   {
    "source": "SRC-A-REQ",
    "target": "P:box.packed_m",
+   "type": "cites"
+  },
+  {
+   "source": "SRC-A-SEDAN",
+   "target": "P:box.sedan",
+   "type": "cites"
+  },
+  {
+   "source": "SRC-A-SEDAN",
+   "target": "P:box.sedan_mid",
+   "type": "cites"
+  },
+  {
+   "source": "SRC-A-SEDAN",
+   "target": "P:box.sedan_opening_factor",
    "type": "cites"
   },
   {

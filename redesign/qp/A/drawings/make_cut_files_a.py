@@ -1,7 +1,8 @@
 """make_cut_files_a.py (T-302c, audit E3-3 / E3-13): 1:1 mm DXF files for the 0.5 mm carbon-plate parts and the
-T2 nest, and a true OpenCASCADE solid of the machined centre node CGE-006.
+T2 nest, and true OpenCASCADE solids of the machined centre node CGE-006, the root fittings FIN-003 and the bulkheads FIN-005 (T-339).
 
     python -I redesign/qp/A/drawings/make_cut_files_a.py            (needs shapely, gmsh, PIL; exit 1 on a failed check)
+    ... --solids                                                    (only the FIN-003 / FIN-005 solids; needs gmsh and Blender)
 
 Geometry comes from the CAD build (stub backend): part bodies and cuts. Output: drawings/cut/ and
 cad/step/parts/CGE-006-solid.step. CGE-006 also reads drawings/out/_work/CGE-006.stl (Blender exact boolean).
@@ -10,7 +11,9 @@ import json
 import math
 import os
 import struct
+import subprocess
 import sys
+import tempfile
 
 sys.dont_write_bytecode = True
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -25,7 +28,10 @@ from shapely.affinity import rotate, translate                # noqa: E402
 from shapely.geometry import Point, Polygon, box              # noqa: E402
 from shapely.ops import unary_union                           # noqa: E402
 
+import cad_source                                             # noqa: E402
 import dxf                                                    # noqa: E402
+
+BLENDER = os.environ.get('BLENDER', os.path.expanduser('~/tools/blender/blender-4.5.14-windows-x64/blender.exe'))
 
 CUT = os.path.join(HERE, 'cut')
 LAYOUT = os.path.join(QA, 'mechanism', 'out', 'T286_data', 'V4', 'nest_v4_layout_mm.json')
@@ -496,14 +502,138 @@ def centre_node(ctx):
     check(set(dia) == want_d, 'CGE-006: true cylinder faces, diameters %s mm, CAD %s' % (sorted(dia), sorted(want_d)))
 
 
+# ----------------------------------------------------------------------------- true solids of shop-made parts (T-339)
+SOLIDS = ['FIN-003-R', 'FIN-003-L', 'FIN-005-R', 'FIN-005-L']     # open in the faceted STEP export; machined (FIN-003) or waterjet (FIN-005)
+
+
+def placed(s, M):
+    """One CAD shape (cylinder, plain ring or prism) as a gmsh solid in the aircraft frame, mm."""
+    o = gmsh.model.occ
+    if s.kind == 'revolve':
+        ax = {round(a, 9) for a, _ in s.profile}
+        rad = {round(r, 9) for _, r in s.profile}
+        assert len(s.profile) == 4 and len(ax) == 2 and len(rad) == 2, 'not a cylinder or plain ring: %s' % s.name
+        axis, st, length, r = cyl(s)
+        d = [0.0, 0.0, 0.0]
+        d['XYZ'.index(axis)] = length
+        tag = o.addCylinder(*st, *d, r)
+        r_in = min(rad) * 1e3
+        if r_in > 1e-6:
+            out, _ = o.cut([(3, tag)], [(3, o.addCylinder(*st, *d, r_in))])
+            assert len(out) == 1
+            tag = out[0][1]
+    else:
+        tag = occ_shape(s)
+    o.affineTransform([(3, tag)], [M[i][j] * (1e3 if j == 3 else 1) for i in range(3) for j in range(4)])
+    return (3, tag)
+
+
+def closed_edges():
+    """Number of surface mesh edges not shared by exactly two triangles (0 = closed)."""
+    gmsh.option.setNumber('Mesh.MeshSizeMax', 2.0)
+    gmsh.option.setNumber('Mesh.MeshSizeFromCurvature', 96)
+    gmsh.model.mesh.generate(2)
+    count = {}
+    for _d, t in gmsh.model.getEntities(2):
+        types, _ids, nodes = gmsh.model.mesh.getElements(2, t)
+        for ty, nd in zip(types, nodes):
+            assert ty == 2
+            for i in range(0, len(nd), 3):
+                for a, b in ((0, 1), (1, 2), (2, 0)):
+                    key = tuple(sorted((int(nd[i + a]), int(nd[i + b]))))
+                    count[key] = count.get(key, 0) + 1
+    return sum(1 for n in count.values() if n != 2)
+
+
+def shop_only(pid):
+    """FIN-003 is machined: only its shop cuts. Its other two cuts are the space of the neighbour tubes and would remove the plug.
+    FIN-005 is waterjet cut: every cut (spar hole, edge trim), as in its DXF."""
+    return pid.startswith('FIN-003')
+
+
+def mesh_volume():
+    """Volume (mm3) of the solids from a tetrahedron mesh on the surface mesh closed_edges() made."""
+    gmsh.model.mesh.generate(3)
+    tags, xyz, _ = gmsh.model.mesh.getNodes()
+    at = dict(zip(tags.tolist(), xyz.reshape(-1, 3)))
+    total = 0.0
+    nodes = gmsh.model.mesh.getElementsByType(4)[1].tolist()
+    for i in range(0, len(nodes), 4):
+        p, q, r, t = (at[n] for n in nodes[i:i + 4])
+        u, v, w = q - p, r - p, t - p
+        total += abs(u[0] * (v[1] * w[2] - v[2] * w[1]) - u[1] * (v[0] * w[2] - v[2] * w[0]) + u[2] * (v[0] * w[1] - v[1] * w[0])) / 6
+    return float(total)
+
+
+def blender_reference(ctx):
+    """{part: (volume mm3, bbox mm)} of the CAD solid with the same cuts, from ref_volumes_blender.py (exact boolean, own code path)."""
+    jobs = []
+    for pid in SOLIDS:
+        c = ctx.components[pid]
+        jobs.append(dict(family='print', members=[pid], member_jobs=[], matrix=c.matrix(),
+                         bodies=[cad_source.shape_to_json(s) for s in c.shapes],
+                         gate_cuts=[[cad_source.shape_to_json(s), M] for s, M in c.world_cuts(shop_only=shop_only(pid))]))
+    with tempfile.TemporaryDirectory() as d:
+        j, v, b = (os.path.join(d, n) for n in ('jobs.json', 'vol.json', 'box.json'))
+        with open(j, 'w', encoding='utf-8') as fh:
+            json.dump(jobs, fh)
+        subprocess.run([BLENDER, '-b', '--factory-startup', '--python-exit-code', '1', '-P', os.path.join(HERE, 'ref_volumes_blender.py'),
+                        '--', j, v, b], check=True, capture_output=True,
+                       env=dict(os.environ, REF_SEG='192'))   # 192 segments per circle: the default 48 reads 1 mm tube walls 0.8 % low
+        vol, box_ = json.load(open(v)), json.load(open(b))
+    return {p: (vol[p], box_[p]) for p in SOLIDS}
+
+
+def shop_solids(ctx):
+    ref = blender_reference(ctx)
+    o = gmsh.model.occ
+    for pid in SOLIDS:
+        c = ctx.components[pid]
+        path = os.path.join(os.path.dirname(STEP), pid + '-solid.step')
+        gmsh.clear()
+        tags = [placed(s, c.matrix()) for s in c.shapes]
+        if len(tags) > 1:
+            tags, _ = o.fuse(tags[:1], tags[1:])
+        cuts = [placed(s, M if M is not None else c.matrix()) for s, M, _n, sh in c.cuts if sh or not shop_only(pid)]
+        if cuts:
+            tags, _ = o.cut(tags, cuts)
+        o.synchronize()
+        crumbs = [(d, t) for d, t in gmsh.model.getEntities(3) if o.getMass(d, t) < 0.1]   # loose slivers of the faceted outlines, < 0.1 mm3
+        if crumbs:
+            o.remove(crumbs, recursive=True)
+            o.synchronize()
+        n = len(gmsh.model.getEntities(3))
+        gmsh.write(path)
+        gmsh.clear()
+        o.importShapes(path)
+        o.synchronize()
+        vols = gmsh.model.getEntities(3)
+        want_n = 2 if pid.startswith('FIN-005') else 1                        # FIN-005 = two separate 0.5 mm plates
+        check(len(vols) == n == want_n, '%s: STEP read back %d solid(s), expected %d (%d loose slivers left out)' % (pid, len(vols), want_n, len(crumbs)))
+        bad = closed_edges()                                    # meshes the surfaces
+        vol = mesh_volume()     # not o.getMass: OCC's own integral read 0.7 % high on the FIN-003 intersecting bores
+        xyz = gmsh.model.mesh.getNodes()[1].reshape(-1, 3)      # box from surface nodes: OCC's own box is loose on trimmed cylinders
+        bb = [float(x) for x in xyz.min(axis=0)] + [float(x) for x in xyz.max(axis=0)]
+        check(bad == 0, '%s: closed (mesh edges not shared by two triangles: %d)' % (pid, bad))
+        rv, rb = ref[pid]
+        check(abs(vol - rv) / rv <= 0.005, '%s: volume %.2f mm3, CAD solid %.2f mm3, diff %.3f %%' % (pid, vol, rv, (vol - rv) / rv * 100))
+        if shop_only(pid):                                                    # second reference: the CAD mass (drawn volume, voxel sum)
+            drawn = c.mass_g / 2.70 * 1000
+            check(abs(vol - drawn) / drawn <= 0.005, '%s: volume %.2f mm3, CAD mass %.2f g / 2.70 = %.1f mm3, diff %.3f %%' % (pid, vol, c.mass_g, drawn, (vol - drawn) / drawn * 100))
+        err = max(abs(a - b) for a, b in zip(bb, rb))
+        check(err <= 0.05, '%s: bounding box %s, largest difference from the CAD solid %.4f mm' % (pid, [round(x, 3) for x in bb], err))
+
+
 def main():
     gmsh.initialize()
     gmsh.option.setNumber('General.Verbosity', 1)
     ctx = build_ctx()
-    parts = flat_parts(ctx)
-    write_parts(parts)
-    readme(nest(parts))
-    centre_node(ctx)
+    if '--solids' not in sys.argv:          # --solids: only the true solids of SOLIDS, cut files untouched
+        parts = flat_parts(ctx)
+        write_parts(parts)
+        readme(nest(parts))
+        centre_node(ctx)
+    shop_solids(ctx)
     gmsh.finalize()
     print('%d check(s) failed' % len(FAILS))
     return 1 if FAILS else 0

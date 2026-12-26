@@ -1,6 +1,6 @@
 """Concept A single BOM.  Reproduce: python -I bom_a.py  (stdlib; reads BOM-A.csv beside it; prints markdown; writes nothing)
 Basis: tax 10.25 % on goods (not shipping); FAA $5; budget $2,000. Shipping per distinct ship_group (SHIP table below), EST for most groups.
-RMRC, Amazon and TMotor are $0 in SHIP: assumed free, rate not read at checkout.
+Amazon is $0 in SHIP: assumed free, rate not read at checkout.
 Status: verified = vendor page read on date_checked; unverified = not read on a product page, snippet (U) or estimate (EST).
 Rule: a verified line needs a product link (no empty, search, category or home-page link), else exit 1.
 Crash reserve = one bad crash BEYOND the spares in the BOM: 1 flight pack + 1 motor + 1 servo + 1 full airframe set
@@ -9,7 +9,10 @@ it (a bad crash that also kills them is not covered); stated in MASS-GATE / BASE
 import csv, os, math
 from urllib.parse import urlsplit
 TAX, FAA, BUDGET, BUMP = 0.1025, 5.0, 2000.0, 0.30
-SHIP = {"RMRC": 0.0, "TMotor": 0.0, "Amazon": 0.0, "Prusa": 10.71, "SparkFun": 8.00, "Local": 0.0, "RDQ": 10.71, "Alcobra": 10.71, "Zoro": 5.99, "Wicks": 10.71, "USComposites": 10.71, "Carbonwebshop": 25.00, "Wiremasters": 10.71, "eBay": 8.95, "AMain": 2.99}   # D-274: S1 is now the Zoro silicone sheet (ship group Zoro); no BOM line uses eBay any more, so its $8.95 (D-272, the Sorbothane listing snippet 2026-12-02) is not charged. AMain $2.99 flat rate read on the R12 product page 2026-12-08 (AM-131). AM-071: Wiremasters (W07 ETFE) shipping EST as the other small vendors
+SHIP = {"RMRC": 21.42, "Amazon": 0.0, "Local": 0.0, "DollarTree": 0.0, "MotionRC": 0.0, "RDQ": 21.42, "Zoro": 5.99, "Wicks": 10.71, "USComposites": 10.71, "Wiremasters": 10.71, "eBay": 4.99, "AMain": 2.99}
+# D-291 (T-330), sources in docs/audits/2026-12-24-bom-prices-c.md section 1. RMRC: two orders, EST 10.71 each. The seller ships free when the cheapest rate is under 5 % of the order
+# (page read 2026-12-24); the rate for 1 m tubes is not published, so nothing is assumed free (review T-330-1 F4). RDQ: two shipments, EST 10.71 each (one pack for TP-1, then the second pack with the Remote ID module).
+# MotionRC free from $99 (read). eBay 4.99 = the R15 tube listing (read); the B04 bearings ship free. AMain 2.99 flat and Zoro 5.99: read earlier (AM-131). The others: EST, no rate published.
 rows = list(csv.DictReader(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "BOM-A.csv"), encoding="utf-8")))
 for r in rows:
     r["qty"] = float(r["qty"]); r["u"] = float(r["unit_usd"]); r["spares"] = float(r["spares"])
@@ -26,7 +29,7 @@ def line(i): return next(r["u"] for r in rows if r["id"] == i)
 def ship(): return sum(SHIP[g] for g in {r["ship_group"] for r in rows})
 def reserve(bump=0.0):
     f = 1 + bump
-    tubes = sum(r["qty"]*r["u"] for r in rows if r["id"] in ("R02", "R08", "R10", "R15", "R16"))   # QP-4: full carbon-tube set (R02, R08, R10, R15, R16)
+    tubes = sum((r["qty"]-r["spares"])*r["u"] for r in rows if r["id"] in ("R02", "R08", "R10", "R15", "R16"))   # one airframe set, beyond the BOM spares (AM-018); R15 is a 2-pack with 1 spare   # QP-4: full carbon-tube set (R02, R08, R10, R15, R16)
     airset = line("R01")*f + tubes + 0.5*line("R03")*f
     return (line("W01") + line("P01") + line("M01") + airset)*(1+TAX) + 10.71 + 15.0 + 10.71   # T-082: reserve keeps its 3 shipments at the original EST (definition unchanged)
 def totals(bump=0.0):

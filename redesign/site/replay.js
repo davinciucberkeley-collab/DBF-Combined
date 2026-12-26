@@ -8,9 +8,9 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import M from './model.js?v=f81c89febb';
+import M from './model.js?v=fdee215953';
 
-const VER = '20261202b', GLB_URL = 'assets/concept-a.opt.glb?v=a7c6c7090b', GLB_B64 = 'data/assembly.opt.glb.part1.js?v=79ad22aa1d';
+const VER = '20261202b', GLB_URL = 'assets/concept-a.opt.glb?v=099334d057', GLB_B64 = 'data/assembly.opt.glb.part1.js?v=f703c245b7';
 const REDUCE = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
 const $ = (s, r = document) => r.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));

@@ -113,7 +113,7 @@ TARGETS = {
     'gate_build': dict(inputs=[GEO, A + '/cad/a_build_steps.py', A + '/cad/a_assembly_plan.py', A + '/cad/a_assembly.py',
                                A + '/cad/a_assembly_blender.py'] + COLLIDE_SRC,
                        cmds=[py(A + '/cad/a_assembly.py')], after=['gate_cad', 'fingerprint'], soft=['gate_cad', 'fingerprint'],
-                       outs=[A + '/cad/out/assembly.json'], est=35, what='3-D gate: build sequence, 77 steps, no part blocked (a_assembly)'),
+                       outs=[A + '/cad/out/assembly.json'], est=35, what='3-D gate: build sequence, 78 steps, no part blocked (a_assembly)'),
     'glb':        dict(inputs=[GEO, APP, PRO] + GLB_SRC, after=['gate_build', 'fingerprint'], soft=['gate_build', 'fingerprint'],
                        outs=[SITE + '/assets/concept-a.glb', W + '/glb/assembly.glb'], est=4,
                        what='exported 3-D model (GLB) for the Explorer, replays and viewer',
@@ -169,7 +169,7 @@ TARGETS = {
     'build_sequence': dict(inputs=[A + '/cad/a_assembly_plan.py', A + '/cad/a_build_steps.py', A + '/cad/export_build_sequence.py', A + '/cad/out/assembly.json',
                                    A + '/cad/out/assembly_bench.json', A + '/cad/out/assembly_spar.json'],
                            after=['gate_build'], soft=['gate_build'], outs=[A + '/cad/out/build-sequence-a.json'], est=1,
-                           what='77-step build sequence file for the hangar viewer (T-174 / T-186; the hangar copy is a separate hangar commit, reported, not written)',
+                           what='78-step build sequence file for the hangar viewer (T-174 / T-186; the hangar copy is a separate hangar commit, reported, not written)',
                            cmds=[py(A + '/cad/export_build_sequence.py')]),
     'ga_sheet':   dict(inputs=[GEO, APP, PRO, CON, 'redesign/showcase/concept-a/make_sheet_a.py', 'redesign/showcase/drawing/*.py', 'redesign/blender/*.py',
                                A + '/params-A.json', 'redesign/params/CHANGE-LOG.md'],
@@ -201,7 +201,7 @@ TARGETS = {
     'status':     dict(inputs=[SITE + '/sync_status_a.py', 'docs/task-ledger.md', 'redesign/params/CHANGE-LOG.md', A + '/bom_a.py', A + '/BOM-A.csv'], est=1,
                        what='Status page', cmds=[py(SITE + '/sync_status_a.py')]),
     # bom: sync_bom_a.py rewrites the BOM tab of site/app.html and the hand-written BOM figures elsewhere on the page (T-125c); like status, app.html is not declared as an out (see the app_html lock)
-    'bom':        dict(inputs=[A + '/BOM-A.csv', A + '/ORDER-1.csv', A + '/bom_a.py', SITE + '/sync_bom_a.py'], est=1,
+    'bom':        dict(inputs=[A + '/BOM-A.csv', A + '/ORDER-1.csv', A + '/ORDER-TP1.csv', A + '/bom_a.py', SITE + '/sync_bom_a.py'], est=1,
                        what='BOM tab and BOM figures on the Explorer page', cmds=[py(SITE + '/sync_bom_a.py')]),
     # raw=True: make_bibliography.py scans text line by line, so a citation in a comment is an input (T-125b M4). Declared from its in_scope(): the
     # claims / params json, site/*.py and every text file under docs/. site/app.html is NOT declared: other targets rewrite it (cache tags, status,

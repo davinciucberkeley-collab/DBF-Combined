@@ -365,7 +365,7 @@ def jobs():
         cuts = sorted((f for f, _s in cuts), key=lambda f: f.get('clear', False))      # neighbour-space rows last
         rec = dict(part=pid, name=c.name, material=c.material or info.get('material'), mass_g=c.mass_g, matrix=c.matrix(),
                    bodies=[cad_source.shape_to_json(s) for s in c.shapes],
-                   cuts=[[cad_source.shape_to_json(s), Mw] for s, Mw in c.world_cuts(shop_only=not printed)],
+                   cuts=[[cad_source.shape_to_json(s), Mw] for s, Mw in c.world_cuts(shop_only=not printed and pid not in DXF_PARTS)],   # N-16: a DXF part is drawn with every cut its cut file has
                    gate_cuts=[[cad_source.shape_to_json(s), Mw] for s, Mw in c.world_cuts()],     # for the print-file check
                    body_features=body, cut_features=cuts, family=family(c.material or info.get('material')))
         groups.setdefault(base_id(pid), []).append(rec)

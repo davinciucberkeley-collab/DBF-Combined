@@ -40,21 +40,22 @@ LIVE = [
         "{P:mass.basic_cad_kg} * {P:mass.growth_factor} / (1 - {P:mass.overrun_frac})")]),
     ("CALC-A-CRUISE-NEED", [
         ("radius_m", "m", "{P:mission.cruise_ms}^2 / ({P:env.g_ms2} * tan({D:mission.bank_deg}))"),
-        ("lap_s", "s", "(2 * {P:mission.leg_ref_m} + 2 * pi * {C:CALC-A-CRUISE-NEED|radius_m}) / {P:mission.cruise_ms}"),
+        ("lap_s", "s", "(2 * {P:mission.leg_m} + 2 * pi * {C:CALC-A-CRUISE-NEED|radius_m}) / {P:mission.cruise_ms}"),
         ("need_s", "s", "{P:mission.settle_s} + ({P:mission.laps} + {P:mission.goaround_laps} + {P:mission.runin_laps}) "
                         "* {C:CALC-A-CRUISE-NEED|lap_s}")]),
     ("CALC-A-FENCE", [("bound_m", "m",
-        "{P:mission.leg_m} / 2 + {C:CALC-A-CRUISE-NEED|radius_m} + {P:mission.runout_m}")]),
+        "{P:mission.far_m}")]),
     ("CALC-A-CUTS", [("x_g", "g",
         "{P:mass.est_cuts_g} - ({P:req.mass_target_kg} - {C:CALC-A-MASS-PRED|m_kg}) / {P:mass.growth_factor}")]),
     ("CALC-A-STALL-PRED", [
         ("vs_ms", "m/s", "sqrt(2 * {C:CALC-A-MASS-PRED|m_kg} * {P:env.g_ms2} / ({P:env.rho_kgm3} * {P:mission.s_m2} * {A:ASM-A-CLMAX}))"),
         ("k_vs_ms", "m/s", "{P:req.cruise_ratio} * {C:CALC-A-STALL-PRED|vs_ms}")]),
     ("CALC-A-CG-TRIM", [
-        ("shift_mm", "mm", "{P:mass.pack_g} * {P:mass.pack_trim_mm} / {P:mass.basic_cad_kg}"),
-        ("fwd_mm", "mm", "{P:mass.cg_x_mm} - {P:mass.pack_g} * {P:mass.pack_trim_fwd_mm} / {P:mass.basic_cad_kg}"),
-        ("aft_mm", "mm", "{P:mass.cg_x_mm} + {C:CALC-A-CG-TRIM|shift_mm}")]),
-    ("CALC-A-SM", [("sm_pct", "", "({A:ASM-A-NP} - {C:CALC-A-CG-TRIM|aft_mm}) / {P:cg.chord_mm} * 100")]),
+        ("shift_mm", "mm", "{P:mass.pack_slide_g} * {P:mass.pack_trim_mm} / {P:mass.basic_cad_kg}"),
+        ("fwd_mm", "mm", "{P:mass.cg_x_mm} - {P:mass.pack_slide_g} * {P:mass.pack_trim_fwd_mm} / {P:mass.basic_cad_kg}"),
+        ("aft_mm", "mm", "{P:mass.cg_x_mm} + {C:CALC-A-CG-TRIM|shift_mm}"),
+        ("fly_mm", "mm", "{P:mass.cg_x_mm} + {P:mass.pack_slide_g} * {P:mass.pack_trim_fly_mm} / {P:mass.basic_cad_kg}")]),
+    ("CALC-A-SM", [("sm_pct", "", "({A:ASM-A-NP} - {C:CALC-A-CG-TRIM|fly_mm}) / {P:cg.chord_mm} * 100")]),
     ("CALC-A-YAW", [("n_m", "N m",
         "{P:yaw.cant_term_ref_nm} * {P:yaw.arm_factor} * sin({D:yaw.cant_deg}) / sin({D:yaw.cant_ref_deg})"
         " + {P:yaw.q_gain} * {P:yaw.q_model_nmm}")]),

@@ -28,7 +28,7 @@ HUB_ARM_R0 = R_IN - 0.002                   # arm socket floor (2 mm)
 HUB_ARM_R1 = R_IN + HUB_SOCK                # open mouth of the arm socket (r 56.2 mm)
 HUB_SPOKE_D = 0.022                         # radial web depth along x (sleeve to socket), one wall (HUB_W) thick
 HUB_STRUT_S = (-0.017, 0.032)               # strut socket: from 17 mm behind the strut end (web to the bridge sleeve) to 32 mm ahead (30 mm socket)
-PACK_XL_, PACK_ZL_ = PACK_X[1] - 0.0050, 0.009 + 0.0230   # lead exit x and z (= electrical.PACK_XL, PACK_ZL; keep equal)
+PACK_XL_, PACK_ZL_ = PACK_X_FLY[1] - 0.0050, 0.009 + 0.0230   # lead exit x and z (= electrical.PACK_XL, PACK_ZL; keep equal)
 CUP_PAT = (0.019, 0.016)                    # T-083: no longer drilled (the X2216 sits on its X-mount PRP-006, bolted at r 17 on the diagonals; see propulsion.py). Was: MN2212 mounting pattern 19 mm (along the arm, y) x 16 mm (z): retailers list 16x19 and 19x25 (getfpv MN2212 V2.0 page, search 2026-11-15; T-Motor drawing: 4-M2.5 on 19 x 16 (read 2026-11-15); cup holes M2.5 clearance 2.9 mm, D-194)
 CUP_R = 0.006                               # cantilever plate +y corner radius (D-272: O7 9 mm trial reverted with O3; T115_cup_fea.md "mass subtraction")
 CUP_R_WEB = 0.006                           # web -y corner radius (unchanged 6 mm: those corners sit on the 4.2 mm web)
@@ -441,7 +441,14 @@ BAL_ARM_DY = 0.035                          # two horn tabs at BAL_YC +- this
 BAL_REACH, BAL_L, BAL_T = 0.020, 0.0070, 0.00119   # lead centre 20 mm ahead of the hinge axis; strip 7.0 x 1.19 mm (three layers of 1/64 in lead sheet, E3-6) x BAL_W. 10.0 g is the flutter case T-077 p8 (mechanism/out/T077p8_data/flutter_p8.md: damped cases B-E pass, worst E kd onset 29.5 >= 28.8 m/s; undamped A fails)
 BAL_LEAD_G = BAL_L * BAL_T * BAL_W * 11.34e6    # g, lead 11.34 g/cm3: 10.01 g
 BAL_DZ = -0.0033                            # lead centre z below the hinge axis: D-193 S5010 (8.6 mm deep at the hinge): -3.3 mm balances the +-21 deg sweep so lead pokes about 2.6 mm through BOTH skins (cad/out/STOP_CHECK.md) (was -6.0 mm in the 16.8 mm placeholder section; at -6.0 on S5010 the lower cap would poke 5.7 mm)
-BAL_ARM_W, BAL_ARM_T = 0.006, 0.0012        # horn arm (CF-reinforced PETG strip) width, thickness
+BAL_ARM_W, BAL_ARM_T = 0.0010, 0.0040        # T-335 (E2-2 option A): stop tab = carbon plate ON EDGE: 1.0 mm in y (two layers of BOM T2 0.5 mm sheet), 4.0 mm deep in z. Was a 6 x 1.2 mm PETG / CF strip butt-bonded to the elevon nose
+BAL_SLOT_L = 0.0035                         # the plate runs 3.5 mm (half the strip) into a slot cut in the lead strip from its aft edge: a side-bonded joint (a 1.0 x 1.2 mm butt joint gives 3.6 MPa in a 3.4 g gust against 2.0 MPa EST, structures/stop_tab_a.py)
+BAL_SLOT_W = 0.0012                         # width of that slot: 0.1 mm of epoxy each side
+BAL_TIP_T = 0.0024                          # plate depth at its front end (tapered over the 3.5 mm in the lead, so that the plate stays inside the envelope of the lead)
+BAL_BURY = 0.0150                           # the plate runs 15 mm into the elevon behind the hinge line (E2-2)
+BAL_BURY_DZ = -0.00498                      # plate centre below the hinge axis at the buried end: middle of the 6.0 mm deep section there (upper skin -1.98, lower -7.99 mm, CALC from s5010.dat), so 1.0 mm is left above and below: no taper needed
+BAL_FLK_W, BAL_FLK_SKIN = 0.0030, 0.0002    # tie to the glass skin: epoxy + cotton flock block 3 mm wide round the buried plate, up to the inner face of both skins (0.2 mm left for the 2 plies, EST)
+RHO_CF_PLATE = 1.6                          # g/cm3 (= RHO_CF_SHEET, BOM T2)
 HINGE_Z = zu(XH)
 
 
@@ -454,11 +461,43 @@ def _ccw(l):
 
 
 def bal_arm_loop():
-    xe = XH - BAL_REACH + BAL_L / 2             # aft end of the lead block
+    """Exposed part of the stop tab (x-z plane), from the hinge line to its front end in the lead slot. The stop bosses touch its straight edge between x = XH - 0.4 mm and the aft edge of the lead."""
+    xe = XH - BAL_REACH + BAL_L / 2             # aft edge of the lead strip
     zc = HINGE_Z + BAL_DZ
-    zr = HINGE_Z - 0.0035                       # arm root on the elevon nose face (x = XH)
-    t = BAL_ARM_T / 2
-    return _ccw([(XH - 0.0004, zr + t), (xe, zc + t), (xe, zc - t), (XH - 0.0004, zr - t)])   # 0.4 mm epoxy gap to the elevon nose
+    zr = HINGE_Z - 0.0035                       # plate centre at the elevon nose face (x = XH)
+    t, tt = BAL_ARM_T / 2, BAL_TIP_T / 2
+    return _ccw([(XH, zr + t), (xe, zc + t), (xe - BAL_SLOT_L, zc + tt), (xe - BAL_SLOT_L, zc - tt), (xe, zc - t), (XH, zr - t)])
+
+
+def bal_bury_loop():
+    """Part of the stop tab inside the elevon (x-z plane), 4.0 mm deep all the way."""
+    zr, zb, t = HINGE_Z - 0.0035, HINGE_Z + BAL_BURY_DZ, BAL_ARM_T / 2
+    return _ccw([(XH, zr + t), (XH, zr - t), (XH + BAL_BURY, zb - t), (XH + BAL_BURY, zb + t)])
+
+
+def bal_flock_loops():
+    """(whole pocket in the elevon, filler above the plate, filler below the plate): the flock-epoxy tie between the two glass skins."""
+    zr, zb, t = HINGE_Z - 0.0035, HINGE_Z + BAL_BURY_DZ, BAL_ARM_T / 2
+    xs = [XH + BAL_BURY * k / 6.0 for k in range(7)]
+    up = [(x, zu(x) - BAL_FLK_SKIN) for x in xs]
+    lo = [(x, zl(x) + BAL_FLK_SKIN) for x in xs]
+    return (_ccw(up + lo[::-1]), _ccw(up + [(XH + BAL_BURY, zb + t), (XH, zr + t)]), _ccw(lo + [(XH + BAL_BURY, zb - t), (XH, zr - t)]))
+
+
+def bal_slot_fit_mm():
+    """Least cover (mm, section outline to the plate edge) above and below the buried plate."""
+    zr, zb, t = HINGE_Z - 0.0035, HINGE_Z + BAL_BURY_DZ, BAL_ARM_T / 2
+    pts = [(XH + BAL_BURY * k / 60.0, zr + (zb - zr) * k / 60.0) for k in range(61)]
+    return min(zu(x) - z - t for x, z in pts) * 1e3, min(z - t - zl(x) for x, z in pts) * 1e3
+
+
+def bal_masses():
+    """(lead net of its two slots, two carbon plates, two flock ties) in g, for ONE elevon; from the drawn volumes."""
+    lead = BAL_LEAD_G - 2 * BAL_SLOT_W * BAL_SLOT_L * BAL_T * 11.34e6
+    plates = 2 * (abs(_poly_area(bal_arm_loop())) + abs(_poly_area(bal_bury_loop()))) * BAL_ARM_W * 1e6 * RHO_CF_PLATE
+    w, u, l = bal_flock_loops()
+    flk = 2 * (abs(_poly_area(w)) * (BAL_FLK_W - BAL_ARM_W) + (abs(_poly_area(u)) + abs(_poly_area(l))) * BAL_ARM_W) * 1e6 * RHO_FLOX
+    return lead, plates, flk
 
 
 def bal_lead_loop():
@@ -507,10 +546,13 @@ def bal_sweep_loop(margin=0.0005):
     return _ccw(out)
 
 # ------------------------------------------------------------------ FIXES2: lens caps, mechanical stops, hinge damper
-CAP_WALL, CAP_CLR, CAP_SLOPE = 0.0006, 0.00052, 0.20      # printed single wall 0.6 mm (vase-mode print, EST); clearance lead / tab to the cap cavity at the stop >= 0.5 mm; ramp 1:5
+CAP_WALL, CAP_CLR, CAP_SLOPE = 0.0006, 0.00052, 0.20      # printed wall 0.6 mm (EST); clearance lead / tab to the cap cavity at the stop >= 0.5 mm; ramp 1:5
+# T-335 (E2-2): at servo stall one boss pushes 22.7 N x 1.4375 outward on the cap; the 0.6 mm wall fails (structures/stop_tab_a.py). Local fix at each boss, CAP_PAD_W wide in y:
+CAP_PAD_T, CAP_PAD_W = 0.0016, 0.024        # pad of 1.6 mm on the OUTSIDE of the cap (wall 2.2 mm in all), from the fore ramp to the boss, then thinning to 0 at the aft end
+CAP_WEDGE_X = {'U': XH - 0.0241, 'L': XH - 0.0225}      # solid wedge under the fore ramp up to here (at least 0.5 mm ahead of the lead sweep, stop_check.py): bears on the wing skin and carries the pad
 CAP_Y0, CAP_Y1 = BAL_YC - BAL_W / 2 - 0.002, BAL_YC + BAL_W / 2 + 0.002
-BOSS_S = (0.62, 0.90)                       # stop boss touches the tab face between 55 % and 85 % of the tab length from the root (clear of the lead by >= 0.5 mm)
-BOSS_W = 0.006                              # boss width (= tab width)
+BOSS_S = (0.70, 0.96)                       # stop boss touches the tab edge between 70 % and 96 % of the tab length from the root (T-335: was 62-90 %; closer to the lead, so a smaller force and a shorter arm in the cap wall; clear of the lead by >= 0.5 mm, stop_check.py)
+BOSS_W = 0.006                              # boss width (the 1.0 mm carbon plate meets its middle)
 RHO_PETG = 1.27                             # g/cm3
 
 
@@ -616,6 +658,32 @@ def boss_loop(side, buried=True):
     return _ccw([p0, p1, top(p1), top(p0)])
 
 
+def cap_pad_loops(side, ov=0.0003):
+    """T-335: (outer pad loop, inner wedge loop) of the local reinforcement at one boss, x-z plane. ov = overlap into the cap wall, so that the print is one body (0 for the mass)."""
+    xs, ho = cap_profile(side)
+    xw = CAP_WEDGE_X[side]
+    xb = max(p[0] for p in boss_loop(side))                     # aft end of the boss
+    kn = [(xw - 0.0085, 0.0), (xw - 0.0005, CAP_PAD_T), (xw + 0.0045, CAP_PAD_T), (xb, 0.0005), (xs[-1], 0.0)]
+
+    def h_at(x):
+        for i in range(len(xs) - 1):
+            if xs[i] <= x <= xs[i + 1]:
+                return ho[i] + (x - xs[i]) / (xs[i + 1] - xs[i]) * (ho[i + 1] - ho[i])
+        return ho[-1]
+
+    def p_at(x):
+        for (x0, p0), (x1, p1) in zip(kn, kn[1:]):
+            if x0 <= x <= x1:
+                return p0 + (x - x0) / (x1 - x0) * (p1 - p0)
+        return 0.0
+    gx = sorted(set([k[0] for k in kn] + [x for x in xs if kn[0][0] < x < kn[-1][0]]))
+    pad = [(x, _out(side, x, h_at(x) + p_at(x))) for x in gx] + [(x, _out(side, x, max(h_at(x) - ov, 0.0))) for x in gx[::-1]]
+    x0 = min(x for x, h in zip(xs, ho) if h > CAP_WALL + 1e-6)
+    wx = [x0] + [x for x in xs if x0 < x < xw] + [xw]
+    wedge = [(x, _out(side, x, h_at(x) - CAP_WALL + (ov if x > x0 else 0.0))) for x in wx] + [(x, _skin(side, x)) for x in wx[::-1][:-1]]
+    return _ccw(pad), _ccw(wedge)
+
+
 CAP_FL_W, CAP_FL_T = 0.003, 0.0004          # bonding flange: 3 mm wide, 0.4 mm thick on both y sides and the fore end (none at the aft end: it faces the elevon)
 
 
@@ -635,6 +703,7 @@ def cap_mass_g(side):
     vol = a_arch * (ly - 2 * CAP_WALL) + 2 * a_end * CAP_WALL
     bl = boss_loop(side)
     vol += 2 * abs(_poly_area(bl)) * BOSS_W
+    vol += 2 * sum(abs(_poly_area(l_)) for l_ in cap_pad_loops(side, 0.0)) * CAP_PAD_W      # T-335 pads and wedges
     fb, ff = cap_flange_loops(side)
     vol += 2 * abs(_poly_area(fb)) * CAP_FL_W + abs(_poly_area(ff)) * (CAP_Y1 - CAP_Y0 + 2 * CAP_FL_W)
     return vol * 1e6 * RHO_PETG
@@ -1001,8 +1070,9 @@ def tray_stats():
 # (core section 3372 mm2, CALC from core_loop, hinge-forward part) x 25 kg/m3 and the tape skin at the old rate (24.2 g per 0.9 m of span, iter2_run.py:18; knowledge/span-plus-50-2026-12-06.md s2).
 CORE_ADD_FOAM_G = 3372e-6 * (B - SPAN_OLD) * 25.0 * 1000.0          # g: section x added length x 25 kg/m3 (both tips together)
 CORE_ADD_TAPE_G = 24.2 * (B - SPAN_OLD) / SPAN_OLD                   # g: tape at 24.2 g per 0.9 m of span
-CORE_G = 100.1 + CORE_ADD_FOAM_G + CORE_ADD_TAPE_G
-P('WNG-001', 'Wing core, XPS 25 kg/m3 + tape skin + glue + hinge tape (lumped)', 'wing', round(CORE_G, 1), 'XPS foam 25 kg/m3 + packing tape')   # QP-4 FIXES item 3: 116 - 13.7 (foam 82 g x 5/30) - 0.3 (elevon span moved 10 mm); D-193 S5010: core section area 3457 -> 3372 mm2 (CALC from core_loop, hinge-forward part) = -85 mm2 x 0.90 m x 25 kg/m3 = -1.9 g
+CORE_TAPE_UNDER_GLASS_G = 21.5             # T-335 (E3-8): the glass goes on bare sanded foam, so the tape drawn under it (|y| <= 0.40 m) comes off; 21.5 of 25.5 g (docs/audits/2026-12-22-audit-verification-V4.md s E3-8; mechanism/out/T286_data/V4/tape.txt)
+CORE_G = 100.1 + CORE_ADD_FOAM_G + CORE_ADD_TAPE_G - CORE_TAPE_UNDER_GLASS_G
+P('WNG-001', 'Wing core, XPS 25 kg/m3, bare foam under the glass skin (|y| <= 400 mm) + tape skin on the two tips only (|y| > 400 mm, 4.0 g, put on after the glass has cured) + hinge tape; glue has no mass of its own: weigh it on the first core (T-335, E3-8)', 'wing', round(CORE_G, 1), 'XPS foam 25 kg/m3 + packing tape')   # QP-4 FIXES item 3: 116 - 13.7 (foam 82 g x 5/30) - 0.3 (elevon span moved 10 mm); D-193 S5010: core section area 3457 -> 3372 mm2 (CALC from core_loop, hinge-forward part) = -85 mm2 x 0.90 m x 25 kg/m3 = -1.9 g
 for s_ in 'RL':
     if HAS_STRIP15:      # D-278: no strip is drawn at A_SPAN 0.90 (the old wing has none)
         _sf = strip15_mass_parts()
@@ -1030,16 +1100,17 @@ ELEV_MASS_G = round(6.7 + ELEV_GLASS_DM_G, 1)   # 12.4 g EST
 P('WNG-006-R', 'Elevon right (D-271: 2 plies 1080 glass + epoxy wet-layup skin on both faces and the nose face, a closed torsion cell; tape hinge on the upper surface only; mass 6.7 g foam + tape + 5.7 g EST glass net of the tape)', 'wing', ELEV_MASS_G, 'XPS foam + 1080 glass / epoxy skin')   # 8.5 - 0.73 (foam 4.4 g x 5/30) + 0.26 (10 mm more span); D-193 S5010: aft-section area 410 -> 247 mm2 (CALC) x 0.309 m x 25 kg/m3 = -1.26 g per elevon
 P('WNG-006-L', 'Elevon left (D-271: glass skin as the right elevon)', 'wing', ELEV_MASS_G, 'XPS foam + 1080 glass / epoxy skin')
 for s_ in 'RL':
-    P('WNG-007-' + s_, 'Elevon balance (D-187 v2, D-205, T-077 p8 %s): %.1f g lead strip %.0f mm ahead of the hinge (%.1f x %.2f mm x %.0f mm, three layers of 1/64 in lead sheet; T-077 p8 flutter re-run) + 2 PETG/CF tabs 0.5 g (caps are separate parts WNG-008)' % (s_, BAL_LEAD_G, BAL_REACH * 1e3, BAL_L * 1e3, BAL_T * 1e3, BAL_W * 1e3), 'wing', round(BAL_LEAD_G + 0.5, 1), 'lead + PETG/CF')
+    _bm = bal_masses()
+    P('WNG-007-' + s_, 'Elevon balance and stop tabs (D-187 v2, D-205, T-077 p8, T-335 %s): %.1f g lead strip %.0f mm ahead of the hinge (%.1f x %.2f mm x %.0f mm, three layers of 1/64 in lead sheet, two slots %.1f x %.1f mm for the tabs) + 2 carbon stop tabs on edge (%.1f mm in y = two layers of BOM T2 0.5 mm sheet, %.1f mm deep, %.0f mm into the elevon) %.2f g + 2 epoxy-flock ties %.0f mm wide between the glass skins %.2f g (caps are separate parts WNG-008)' % (s_, _bm[0], BAL_REACH * 1e3, BAL_L * 1e3, BAL_T * 1e3, BAL_W * 1e3, BAL_SLOT_W * 1e3, BAL_SLOT_L * 1e3, BAL_ARM_W * 1e3, BAL_ARM_T * 1e3, BAL_BURY * 1e3, _bm[1], BAL_FLK_W * 1e3, _bm[2]), 'wing', round(sum(_bm), 2), 'lead + CFRP sheet + epoxy / flock')
     for sd in 'UL':      # FIXES2: lens caps with the mechanical stop bosses (mass from the drawn volume, PETG 1.27 g/cm3)
-        P('WNG-008-%s%s' % (s_, sd), 'Lens cap + stop bosses (%s, %s skin): wall %.1f mm, >= %.1f mm clearance to the lead at the +-%.0f deg stop' % (s_, 'upper' if sd == 'U' else 'lower', CAP_WALL * 1e3, CAP_CLR * 1e3, ELEV_STOP),
+        P('WNG-008-%s%s' % (s_, sd), 'Lens cap + stop bosses (%s, %s skin): wall %.1f mm, %.1f mm over a %.0f mm wide band at each boss (T-335), >= %.1f mm clearance to the lead and tabs at the +-%.0f deg stop' % (s_, 'upper' if sd == 'U' else 'lower', CAP_WALL * 1e3, (CAP_WALL + CAP_PAD_T) * 1e3, CAP_PAD_W * 1e3, CAP_CLR * 1e3, ELEV_STOP),
           'wing', round(cap_mass_g(sd), 1), 'PETG (printed)')
     P('WNG-009-' + s_, 'Hinge damper stator (%s): printed housing + pin, 40,000 cSt silicone fluid (D-283; preload strips removed)' % s_, 'wing', DMP_STATOR_G, 'PETG + silicone')
     P('WNG-010-' + s_, 'Hinge damper rotor (%s): sleeve + flange bonded on the elevon tip' % s_, 'wing', DMP_ROTOR_G, 'PETG (printed)')
 # fins (allocation 70 g; STRUCTURES iteration 2: 119 g)
 for s in 'RL':
     P('FIN-001-' + s, 'Fin tube 16x14 x %.4f m (%s; T-084: 2 x FIN_H, was 0.36 m)' % (2 * FIN_H, s), 'fins', round(tube_g(2 * FIN_H, FIN_OD, FIN_ID), 1), 'CFRP tube')
-    P('FIN-002-' + s, 'Fin rib tube 25x23 (%s)' % s, 'fins', round(tube_g(RIB_X1 - RIB_X0, RIB_OD, RIB_ID), 1), 'CFRP tube')      # D-200: mass from the drawn length (215.5 mm; was 14.8 g for the DOC 0.227 m)
+    P('FIN-002-' + s, 'Fin rib tube 25x23 (%s; blue as the BOM R15 listing says, shade EST)' % s, 'fins', round(tube_g(RIB_X1 - RIB_X0, RIB_OD, RIB_ID), 1), 'CFRP tube')      # D-200: mass from the drawn length (215.5 mm; was 14.8 g for the DOC 0.227 m)
     P('FIN-003-' + s, 'Fin root fitting (%s; T-083b, replaces the PETG root block): machined 6061-T6, ring OD %.1f / bore %.1f x %.0f mm on the fin tube, plug OD %.1f / ID %.1f x %.0f mm bonded inside the 25x23 rib end, end plate %.1f mm x %.1f mm diameter notched by the fin tube; mass = drawn volume (voxel 0.2 mm) x 2.70 g/cm3'
       % (s, 2 * (FIN_OD / 2 + FB_GAP + FB_TR) * 1e3, (FIN_OD + 2 * FB_GAP) * 1e3, FB_HR * 1e3, (RIB_ID - 2 * FB_GAP) * 1e3, (RIB_ID - 2 * FB_GAP - 2 * FB_TP) * 1e3, (RIB_X1 - BLK_X0) * 1e3, FB_TE * 1e3, 2 * FB_RD * 1e3),
       'fins', round(fin_block_volume_m3() * 1e6 * RHO_AL, 2), 'Al 6061-T6 (machined)')
@@ -1102,9 +1173,9 @@ for s in 'RL':
     E('E-WNG-1' + ('0' if s == 'R' else '1'), 'WNG-006-' + s, 'WNG-001', 'CT-TAPE-HINGE', 'wing', 'tape hinge, upper surface; tape film not drawn (product and thickness "—", BOM R05; T-022 Q2)',
       motion=dict(axis='Y', range_deg=[-ELEV_POSE, ELEV_POSE]))
 for s in 'RL':
-    E('E-WNG-2' + ('0' if s == 'R' else '1'), 'WNG-007-' + s, 'WNG-006-' + s, EPX, 'wing', 'balance horn root bonded to the elevon nose face (D-187)')
+    E('E-WNG-2' + ('0' if s == 'R' else '1'), 'WNG-007-' + s, 'WNG-006-' + s, EPX, 'wing', 'two carbon stop tabs run 15 mm into flock-epoxy pockets in the elevon, tied to both glass skins (T-335, was a butt bond on the nose face, D-187)')
     for k_, sd in enumerate('UL'):
-        E('E-WNG-3%d%s' % (k_, s), 'WNG-008-%s%s' % (s, sd), 'WNG-001', EPX, 'wing', 'lens cap flange bonded on the tape skin over the strip window; the stop bosses pass through the window to the tab (FIXES2)')
+        E('E-WNG-3%d%s' % (k_, s), 'WNG-008-%s%s' % (s, sd), 'WNG-001', EPX, 'wing', 'lens cap flange bonded on the glass skin over the strip window; the stop bosses pass through the window to the tab (FIXES2)')
     E('E-WNG-4' + s, 'WNG-009-' + s, 'WNG-001', EPX, 'wing', 'damper housing bonded in the core notch at the elevon tip, axis on the hinge line (FIXES2)')
     E('E-WNG-5' + s, 'WNG-010-' + s, 'WNG-006-' + s, EPX, 'wing', 'damper rotor flange bonded on the elevon tip face (FIXES2)')
     E('E-WNG-6' + s, 'WNG-010-' + s, 'WNG-009-' + s, EPX, 'wing', 'rotor sleeve in the fluid-filled annulus of the stator, 0.30 mm gaps, not bonded (modelled as a bonded contact so the sequence check sees support; FIXES2)')
@@ -1183,11 +1254,27 @@ def build_wing(ctx):
         pl.tube('Y', (SPAR_X, y - 0.010, 0.0), 0.020, PLUG_R, 0.002, name='plug')
     ev = ctx.part('WNG-006-R', rgb=(0.95, 0.5, 0.1))
     k9.elevon(ev, COORDS, C, 1 - ELEV_FRAC, ELEV_Y0, ELEV_Y1, gap=GAP_Y)
+    for dy_ in (-BAL_ARM_DY, BAL_ARM_DY):                 # T-335: pockets for the stop tabs and their flock ties (open at the nose face; the cut starts 0.5 mm ahead of the hinge line, because the lofted nose face bulges 0.26 mm ahead of it, collide_a 2026-12-24)
+        _pk = bal_flock_loops()[0]
+        ev.cut_prism('Y', BAL_YC + dy_ - BAL_FLK_W / 2, [[(x - 0.0005 if abs(x - XH) < 1e-9 else x, z) for x, z in _pk]], BAL_FLK_W, name='stop tab pocket 3 x 15 mm (T-335)')
     ctx.mirror('WNG-006-R', 'WNG-006-L', plane='XZ')
     bw = ctx.part('WNG-007-R', rgb=(0.35, 0.35, 0.4))
-    for dy_ in (-BAL_ARM_DY, BAL_ARM_DY):
-        bw.prism('Y', BAL_YC + dy_ - BAL_ARM_W / 2, [bal_arm_loop()], BAL_ARM_W, name='balance horn tab')
-    bw.prism('Y', BAL_YC - BAL_W / 2, [bal_lead_loop()], BAL_W, name='balance lead block')
+    for dy_ in (-BAL_ARM_DY, BAL_ARM_DY):                 # T-335: carbon plate on edge (exposed part + part in the elevon), flock tie on both sides, above and below
+        yc_ = BAL_YC + dy_
+        bw.prism('Y', yc_ - BAL_ARM_W / 2, [bal_arm_loop()], BAL_ARM_W, name='carbon stop tab, exposed part')
+        bw.prism('Y', yc_ - BAL_ARM_W / 2, [bal_bury_loop()], BAL_ARM_W, name='carbon stop tab, 15 mm in the elevon')
+        fw_, fu_, fl_ = bal_flock_loops()
+        for ya_ in (yc_ - BAL_FLK_W / 2, yc_ + BAL_ARM_W / 2):
+            bw.prism('Y', ya_, [fw_], (BAL_FLK_W - BAL_ARM_W) / 2, name='flock-epoxy tie, side')
+        for l_ in (fu_, fl_):
+            bw.prism('Y', yc_ - BAL_ARM_W / 2, [l_], BAL_ARM_W, name='flock-epoxy tie, plate edge to skin')
+    _ll = bal_lead_loop()                                 # lead strip: full-width front half, aft half in three pieces between the two slots
+    _x0, _x1 = min(p[0] for p in _ll), max(p[0] for p in _ll)
+    _z0, _z1 = min(p[1] for p in _ll), max(p[1] for p in _ll)
+    _xm, _hs = _x1 - BAL_SLOT_L, BAL_SLOT_W / 2
+    bw.box((_x0, BAL_YC - BAL_W / 2, _z0), (_xm, BAL_YC + BAL_W / 2, _z1), name='balance lead strip')
+    for ya_, yb_ in ((-BAL_W / 2, -BAL_ARM_DY - _hs), (-BAL_ARM_DY + _hs, BAL_ARM_DY - _hs), (BAL_ARM_DY + _hs, BAL_W / 2)):
+        bw.box((_xm, BAL_YC + ya_, _z0), (_x1, BAL_YC + yb_, _z1), name='balance lead strip, between the tab slots')
     ctx.mirror('WNG-007-R', 'WNG-007-L', plane='XZ')
     for sd in 'UL':                                       # FIXES2: lens caps with stop bosses (right side; left by mirror)
         cp = ctx.part('WNG-008-R' + sd, rgb=(0.8, 0.8, 0.85))
@@ -1197,6 +1284,8 @@ def build_wing(ctx):
         cp.prism('Y', CAP_Y1 - wl, [cap_end_loop(sd)], wl, name='lens cap end wall')
         for dy_ in (-BAL_ARM_DY, BAL_ARM_DY):
             cp.prism('Y', BAL_YC + dy_ - BOSS_W / 2, [boss_loop(sd)], BOSS_W, name='mechanical stop boss')
+            for l_, n_ in zip(cap_pad_loops(sd), ('boss pad, outside (T-335)', 'wedge under the fore ramp (T-335)')):
+                cp.prism('Y', BAL_YC + dy_ - CAP_PAD_W / 2, [l_], CAP_PAD_W, name=n_)
         fb_, ff_ = cap_flange_loops(sd)
         cp.prism('Y', CAP_Y0 - CAP_FL_W, [fb_], CAP_FL_W, name='cap bonding flange')
         cp.prism('Y', CAP_Y1, [fb_], CAP_FL_W, name='cap bonding flange')
@@ -1317,7 +1406,7 @@ def build_fins(ctx):
     t = ctx.part('FIN-001-R', rgb=(0.1, 0.1, 0.1))
     t.tube('Z', (XFIN_T, YFIN, -FIN_H), 2 * FIN_H, FIN_OD / 2, FIN_ID / 2, name='fin tube')
     ctx.mirror('FIN-001-R', 'FIN-001-L', plane='XZ')
-    r = ctx.part('FIN-002-R', rgb=(0.1, 0.1, 0.1))
+    r = ctx.part('FIN-002-R', rgb=(0.05, 0.15, 0.50))      # T-349 F5: BOM R15 is listed as a blue tube; shade EST
     r.tube('X', (RIB_X0, RIB_Y, 0.0), RIB_X1 - RIB_X0, RIB_OD / 2, RIB_ID / 2, name='rib tube %.0fx%.0f CF (T-077 p8, D-226), axis |y| %.0f mm' % (RIB_OD * 1e3, RIB_ID * 1e3, RIB_Y * 1e3))
     ctx.mirror('FIN-002-R', 'FIN-002-L', plane='XZ')
     b = ctx.part('FIN-003-R', rgb=(0.80, 0.80, 0.82))

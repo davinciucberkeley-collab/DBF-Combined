@@ -21,10 +21,10 @@
     "basic": "kg"
    },
    "outputs": {
-    "m_kg": 1.9782135619834709
+    "m_kg": 1.9810289944214876
    },
    "input_values": {
-    "basic": 1.71372,
+    "basic": 1.716159,
     "gf": 1.1174,
     "over": 0.032
    }
@@ -50,12 +50,12 @@
     "ASM-A-CUTS"
    ],
    "outputs": {
-    "x_g": 496.41793626585905
+    "x_g": 498.93756436503287
    },
    "input_values": {
     "cuts": 41.6,
     "target": 1.47,
-    "m": 1.9782135619834709,
+    "m": 1.9810289944214876,
     "gf": 1.1174
    }
   },
@@ -106,12 +106,12 @@
    ],
    "how": "Weigh-in (T-A-WEIGH): weigh foam, printed parts and epoxy first, then the aircraft with pack. AM-103 / D-273: mass is not a design target; the aircraft must fly at its real mass (CL-A-MASS-GATE-ROOM, CL-A-TW-*-PRED, CL-A-STALL-PRED, CL-A-CRUISE-AVAIL) and stay carryable (team figure about 20 kg, user cap 25 kg).",
    "note": "INFORMATIONAL: the 20 kg limit is far away; the mass checks that bind are CL-A-MASS-GATE-ROOM (flyable mass), CL-A-STALL-PRED and CL-A-CRUISE-AVAIL. Kept because other claims reference the predicted mass.",
-   "value": 1.9782135619834709
+   "value": 1.9810289944214876
   },
   {
    "id": "CL-A-MASS-GATE-ROOM",
    "type": "claim",
-   "title": "Predicted mass against the flyable mass (largest mass with a +-5 % transition window, spin cap)",
+   "title": "Predicted mass against the heaviest aircraft that flies the transition within every limit",
    "calc": "CALC-A-MASS-PRED",
    "output": "m_kg",
    "unit": "kg",
@@ -123,8 +123,8 @@
     "A-P1"
    ],
    "how": "As-built weigh-in against the window mass, then the C3 pitch-over at the as-weighed mass (T-A-C3-PITCHOVER); bench TP-1 thrust replaces the 0.93 derate.",
-   "note": "The limit is physical: the largest mass that keeps the +-5 % transition entry window (A-P3; D-273, AM-103).",
-   "value": 1.9782135619834709
+   "note": "The limit is physical: the heaviest simulated aircraft that keeps every limit over the +-5 % entry window (A-P3; D-273, D-297). The predicted mass already holds 11.7 % growth and the 3.2 % build overrun.",
+   "value": 1.9810289944214876
   },
   {
    "id": "CL-A-MASS-USER",
@@ -141,7 +141,7 @@
     "A-U5"
    ],
    "how": "Weigh-in.",
-   "value": 1.9782135619834709
+   "value": 1.9810289944214876
   },
   {
    "id": "CL-A-STRUCT-MASS",
@@ -169,11 +169,12 @@
    "title": "cg trim",
    "script": "redesign/qp/A/proofs/claims_a1_flight.py",
    "function": "cg_trim",
-   "equation": "ends = CG - m_pack x trim_fwd / m_basic, CG + m_pack x trim / m_basic",
+   "equation": "ends = CG - m_pack x trim_fwd / m_basic, CG + m_pack x trim / m_basic; flying CG = CG + m_pack x fly / m_basic",
    "inputs": {
     "cg": "P:mass.cg_x_mm",
-    "pack": "P:mass.pack_g",
+    "pack": "P:mass.pack_slide_g",
     "trim": "P:mass.pack_trim_mm",
+    "fly": "P:mass.pack_trim_fly_mm",
     "trim_fwd": "P:mass.pack_trim_fwd_mm",
     "basic": "P:mass.basic_cad_kg"
    },
@@ -182,16 +183,18 @@
     "basic": "kg"
    },
    "outputs": {
-    "shift_mm": 4.626543425997246,
-    "fwd_mm": 22.878916042293955,
-    "aft_mm": 27.5054594682912
+    "shift_mm": 5.784487334798233,
+    "fwd_mm": 21.586384203022142,
+    "aft_mm": 27.370871537820374,
+    "fly_mm": 27.0581965467502
    },
    "input_values": {
-    "cg": 22.878916042293955,
-    "pack": 273.4,
-    "trim": 29.0,
+    "cg": 21.586384203022142,
+    "pack": 268.3,
+    "trim": 37.0,
+    "fly": 35.0,
     "trim_fwd": 0.0,
-    "basic": 1.71372
+    "basic": 1.716159
    }
   },
   {
@@ -200,10 +203,10 @@
    "title": "static margin",
    "script": "redesign/qp/A/proofs/claims_a1_flight.py",
    "function": "static_margin",
-   "equation": "SM = (NP - CG_aft) / chord x 100, CG_aft = CG with the pack at the aft end of its travel",
+   "equation": "SM = (NP - CG_fly) / chord x 100, CG_fly = CG with the pack where it is flown",
    "inputs": {
     "np": "ASM-A-NP",
-    "cg": "CL-A-CG-TRIM-AFT",
+    "cg": "CL-A-CG-FLY",
     "c": "P:cg.chord_mm"
    },
    "units": {
@@ -214,11 +217,11 @@
     "ASM-A-NP"
    ],
    "outputs": {
-    "sm_pct": 7.5079757272280805
+    "sm_pct": 7.690532021734612
    },
    "input_values": {
     "np": 45.9,
-    "cg": 27.5054594682912,
+    "cg": 27.0581965467502,
     "c": 245.0
    }
   },
@@ -228,10 +231,11 @@
    "title": "cg added mass",
    "script": "redesign/qp/A/proofs/claims_a1_flight.py",
    "function": "cg_added_mass",
-   "equation": "added mass = m_pred - m_basic (growth + build overrun). Its centre x puts the CG on a limit when x = (limit x m_pred - m_basic x CG_basic) / (m_pred - m_basic); CG_basic with the pack at its aft stop (lo_mm, hi_mm) or at its forward stop (hi_moved_mm)",
+   "equation": "added mass = m_pred - m_basic (growth + build overrun). Its centre x puts the CG on a limit when x = (limit x m_pred - m_basic x CG_basic) / (m_pred - m_basic); CG_basic with the pack where it is flown (lo_fixed_mm, hi_fixed_mm), at its aft stop (lo_mm) or at its forward stop (hi_moved_mm)",
    "inputs": {
     "basic": "P:mass.basic_cad_kg",
     "m": "CL-A-MASS-PRED",
+    "cg_fly": "CL-A-CG-FLY",
     "cg_aft": "CL-A-CG-TRIM-AFT",
     "cg_fwd": "CL-A-CG-TRIM-FWD",
     "lo": "P:req.cg_fly_fwd_mm",
@@ -240,21 +244,24 @@
    "units": {
     "basic": "kg",
     "m": "kg",
+    "cg_fly": "mm",
     "cg_aft": "mm",
     "cg_fwd": "mm"
    },
    "outputs": {
-    "added_kg": 0.26449356198347096,
-    "lo_mm": 16.245751236239066,
-    "hi_mm": 51.77219032593118,
-    "hi_moved_mm": 81.7487233671985
+    "added_kg": 0.2648699944214876,
+    "lo_mm": 2.1592794604409513,
+    "lo_fixed_mm": 4.1851790009759515,
+    "hi_fixed_mm": 54.67011876001208,
+    "hi_moved_mm": 90.12336071937457
    },
    "input_values": {
-    "basic": 1.71372,
-    "m": 1.9782135619834709,
-    "cg_aft": 27.5054594682912,
-    "cg_fwd": 22.878916042293955,
-    "lo": 26.0,
+    "basic": 1.716159,
+    "m": 1.9810289944214876,
+    "cg_fly": 27.0581965467502,
+    "cg_aft": 27.370871537820374,
+    "cg_fwd": 21.586384203022142,
+    "lo": 24.0,
     "hi": 30.75
    }
   },
@@ -269,10 +276,10 @@
     "v": "P:mass.cg_x_mm"
    },
    "outputs": {
-    "v": 22.878916042293955
+    "v": 21.586384203022142
    },
    "input_values": {
-    "v": 22.878916042293955
+    "v": 21.586384203022142
    }
   },
   {
@@ -295,8 +302,8 @@
     "WNG-001",
     "WNG-002"
    ],
-   "how": "Weigh and balance after every build stage that adds mass; pack where the balance reads 26 to 30.35 mm (TEST-PLAN-O4B.md Flight settings).",
-   "value": 22.878916042293955
+   "how": "Weigh and balance after every build stage that adds mass; pack where the balance reads 24 to 30.35 mm (TEST-PLAN-O4B.md Flight settings).",
+   "value": 21.586384203022142
   },
   {
    "id": "CALC-A-CG-HI-READ",
@@ -309,10 +316,10 @@
     "v": "P:mass.cg_x_mm"
    },
    "outputs": {
-    "v": 22.878916042293955
+    "v": 21.586384203022142
    },
    "input_values": {
-    "v": 22.878916042293955
+    "v": 21.586384203022142
    }
   },
   {
@@ -334,7 +341,7 @@
     "CGE-008"
    ],
    "how": "Balance of the built aircraft. Band 19 to 30.35 mm; hard aft limit 30.75 mm = lowest neutral-point estimate 43.0 mm less 5 % of the 245 mm chord (D-280). The neutral point is unmeasured: TP-11 trim gradient.",
-   "value": 22.878916042293955
+   "value": 21.586384203022142
   },
   {
    "id": "CL-A-CG-TRIM-AFT",
@@ -355,7 +362,7 @@
     "CGE-008"
    ],
    "how": "Slide the pack to the aft slot stop and re-measure CG (M5).",
-   "value": 27.5054594682912
+   "value": 27.370871537820374
   },
   {
    "id": "CL-A-CG-TRIM-FWD",
@@ -376,12 +383,36 @@
     "CGE-008"
    ],
    "how": "Slide the pack to the forward slot stop and re-measure CG (M5).",
-   "value": 22.878916042293955
+   "value": 21.586384203022142
+  },
+  {
+   "id": "CL-A-CG-FLY",
+   "type": "claim",
+   "title": "Flying CG (pack where it is flown), forward flying limit",
+   "calc": "CALC-A-CG-TRIM",
+   "output": "fly_mm",
+   "unit": "mm",
+   "limit": {
+    "op": ">=",
+    "ref": "P:req.cg_fly_fwd_mm"
+   },
+   "verifies": [
+    "A-P4"
+   ],
+   "parts": [
+    "PWR-001",
+    "PWR-004",
+    "CGE-008",
+    "HRN-001"
+   ],
+   "how": "Balance the finished aircraft and set the pack where it reads 24 to 30.35 mm; then cut the foam block to length (TEST-PLAN-O4B.md Flight settings).",
+   "note": "New in D-292: until then no claim tested the forward limit, and the wire harness was one lump in the wrong place, which hid 1.9 mm (docs/audits/2026-12-24-harness-cg-check.md).",
+   "value": 27.0581965467502
   },
   {
    "id": "CL-A-SM",
    "type": "claim",
-   "title": "Static margin at the flying CG (pack at the aft end of its travel)",
+   "title": "Static margin at the flying CG",
    "calc": "CALC-A-SM",
    "output": "sm_pct",
    "unit": "% chord",
@@ -396,11 +427,11 @@
     "WNG-001",
     "PWR-001"
    ],
-   "how": "At the lowest neutral-point estimate, 43.0 mm, the same CG gives (43.0 - 27.51) / 245 = 6.3 %. The neutral point is measured by the trim gradient (TP-11).",
+   "how": "At the lowest neutral-point estimate, 43.0 mm, the same CG gives about 6.3 % ((43.0 - flying CG) / 245). The neutral point is measured by the trim gradient (TP-11).",
    "assumes": [
     "ASM-A-NP"
    ],
-   "value": 7.5079757272280805
+   "value": 7.690532021734612
   },
   {
    "id": "CL-A-CG-ADDED-LO",
@@ -413,9 +444,9 @@
     "PWR-001",
     "CGE-008"
    ],
-   "how": "Weigh and balance after every build stage that adds mass; pack where the balance reads 26 to 30.35 mm (TEST-PLAN-O4B.md Flight settings). Added mass centred ahead of this edge puts the CG forward of 26 mm with no pack travel left: ballast in the fin tubes. The shop rule in TEST-PLAN-O4B.md is tighter: it is rounded inward and uses the 30.35 mm operating limit.",
+   "how": "Weigh and balance after every build stage that adds mass; pack where the balance reads 24 to 30.35 mm (TEST-PLAN-O4B.md Flight settings). Added mass centred ahead of this edge puts the CG forward of 24.0 mm with no pack travel left: ballast in the fin tubes. The shop rule in TEST-PLAN-O4B.md is tighter: it is rounded inward and uses the 30.35 mm operating limit.",
    "note": "Information, no limit: where the added mass will sit is not known, the weigh-and-balance gate is the test.",
-   "value": 16.245751236239066
+   "value": 2.1592794604409513
   },
   {
    "id": "CL-A-CG-ADDED-HI",
@@ -428,9 +459,9 @@
     "PWR-001",
     "CGE-008"
    ],
-   "how": "Weigh and balance after every build stage that adds mass; pack where the balance reads 26 to 30.35 mm (TEST-PLAN-O4B.md Flight settings). This edge uses the 30.75 mm hard limit. The shop rule in TEST-PLAN-O4B.md is tighter: it is rounded inward and uses the 30.35 mm operating limit. With the pack left at the aft stop the aft edge is hi_mm of the same calculation, about 51 mm. Growth on the made wing, fin and foot parts alone sits at about 149 mm (double-check V1, E1-5): the pack cannot correct that.",
+   "how": "Weigh and balance after every build stage that adds mass; pack where the balance reads 24 to 30.35 mm (TEST-PLAN-O4B.md Flight settings). This edge uses the 30.75 mm hard limit. The shop rule in TEST-PLAN-O4B.md is tighter: it is rounded inward and uses the 30.35 mm operating limit. With the pack left where it is flown the aft edge is hi_fixed_mm of the same calculation. Growth on the made wing, fin and foot parts alone sits at about 149 mm (double-check V1, E1-5): the pack cannot correct that.",
    "note": "Information, no limit: where the added mass will sit is not known, the weigh-and-balance gate is the test.",
-   "value": 81.7487233671985
+   "value": 90.12336071937457
   },
   {
    "id": "CALC-A-CG-LATERAL-READ",
@@ -443,10 +474,10 @@
     "v": "P:mass.cg_y_mm"
    },
    "outputs": {
-    "v": 3.6216663165511287
+    "v": 4.188469133687496
    },
    "input_values": {
-    "v": 3.6216663165511287
+    "v": 4.188469133687496
    }
   },
   {
@@ -464,7 +495,7 @@
     "A-P4"
    ],
    "how": "Hang the built aircraft on its spar centre; lateral CG <= 5 mm.",
-   "value": 3.6216663165511287
+   "value": 4.188469133687496
   },
   {
    "id": "CALC-A-TW-PRED",
@@ -496,13 +527,13 @@
     "m": "kg"
    },
    "outputs": {
-    "fresh_cap": 2.2744273712698626,
-    "sag_cap": 2.0088318106797756,
-    "fresh_unc": 2.5273417130405496,
-    "sag_unc": 2.0088318106797756,
-    "window_cap_pct": 9.433410776773389,
-    "window_unc_pct": 9.433410776773389,
-    "sag_cap_gf": 3973.8983316305444
+    "fresh_cap": 2.27119496194273,
+    "sag_cap": 2.005976864963282,
+    "fresh_unc": 2.5237498626128843,
+    "sag_unc": 2.005976864963282,
+    "window_cap_pct": 9.362928474314359,
+    "window_unc_pct": 9.362928474314359,
+    "sag_cap_gf": 3973.898331630978
    },
    "input_values": {
     "apc_table": [
@@ -572,7 +603,7 @@
     "g": 9.807,
     "lo": 1.33,
     "hi_frac": 0.8,
-    "m": 1.9782135619834709
+    "m": 1.9810289944214876
    }
   },
   {
@@ -597,7 +628,7 @@
     "PRP-001-LL"
    ],
    "how": "Bench thrust stand (M1): per-motor thrust at the 0.94 spin cap on a fresh and a sagged pack (bench_analysis.py); model uses APC static data x 0.93 derate (a guess until M1).",
-   "value": 2.2744273712698626
+   "value": 2.27119496194273
   },
   {
    "id": "CL-A-TW-SAG-PRED",
@@ -622,7 +653,7 @@
     "PWR-001"
    ],
    "how": "Bench thrust stand (M1): per-motor thrust at the 0.94 spin cap on a fresh and a sagged pack (bench_analysis.py); model uses APC static data x 0.93 derate (a guess until M1).",
-   "value": 2.0088318106797756
+   "value": 2.005976864963282
   },
   {
    "id": "CL-A-WINDOW-PRED",
@@ -644,8 +675,51 @@
     "PRP-001-LR",
     "PRP-001-LL"
    ],
-   "how": "Thrust limits only (1.33 W low, 0.80 x T/W sag high). Under the 110 m altitude fence only about +-2.8 % is usable from a 50 m start, which FAILS 5 % (V4 M1); waits for decisions D8 / D9. C3 time-domain pitch-over run at the as-weighed mass (T-A-C3-PITCHOVER).",
-   "value": 9.433410776773389
+   "how": "Thrust limits only (1.33 W low, 0.80 x T/W sag high): this sizing sets the flying mass limit. The throttle to fly comes from the simulated window, CL-A-WINDOW-WIND. C3 time-domain pitch-over run at the as-weighed mass (T-A-C3-PITCHOVER).",
+   "value": 9.362928474314359
+  },
+  {
+   "id": "CALC-A-WINDOW-WIND",
+   "type": "calculation",
+   "title": "window wind",
+   "script": "redesign/qp/A/proofs/claims_a1_flight.py",
+   "function": "window_wind",
+   "equation": "half width of the simulated entry window = (hi - lo) / (hi + lo) x 100",
+   "inputs": {
+    "lo": "P:sim.entry_wind_lo_w",
+    "hi": "P:sim.entry_wind_hi_w"
+   },
+   "outputs": {
+    "pct": 5.1094890510948865
+   },
+   "input_values": {
+    "lo": 1.3,
+    "hi": 1.44
+   }
+  },
+  {
+   "id": "CL-A-WINDOW-WIND",
+   "type": "claim",
+   "title": "Transition entry window at the wind limit of the flight card (2.0 m/s read at 2 m, growing with height), simulated with every flight limit met",
+   "calc": "CALC-A-WINDOW-WIND",
+   "output": "pct",
+   "unit": "%",
+   "limit": {
+    "op": ">=",
+    "ref": "P:req.window_min_pct"
+   },
+   "verifies": [
+    "A-P3"
+   ],
+   "parts": [
+    "PRP-001-UR",
+    "PRP-001-UL",
+    "PRP-001-LR",
+    "PRP-001-LL"
+   ],
+   "how": "The script sitl/lua/entry.lua sets the thrust at 1.37 x weight from the hover throttle it has just measured (D-307) and refuses a pack under 15.6 V at rest. Thrust stand: its factor to 1 % (entry_factor.py). First three transitions in still air: climb speed one second after the switch 2.5 to 3.0 m/s; the logs show the motor time at 0.85 output or more before the hand-over.",
+   "note": "D-300, D-304, D-307. Lower end 1.30 x weight: below it the wing comes down stalled. Upper end 1.44, flown; at 1.46 one flight in ten has 0.75 s: above it motor 2 stays at 0.85 or more for longer than 0.5 s. Both flown in the last round at 1.981 and 2.02 kg with the wind from ahead and 20 deg to each side.",
+   "value": 5.1094890510948865
   },
   {
    "id": "CALC-A-WINDOW-MASS",
@@ -674,7 +748,7 @@
     "w": "P:req.window_min_pct"
    },
    "outputs": {
-    "m_kg": 2.1626657587105003
+    "m_kg": 2.162665758710736
    },
    "input_values": {
     "apc_table": [
@@ -774,7 +848,7 @@
     "w": "P:req.window_min_pct"
    },
    "outputs": {
-    "m_kg": 1.9705084672025048
+    "m_kg": 1.9705084672027802
    },
    "input_values": {
     "apc_table": [
@@ -848,21 +922,66 @@
    }
   },
   {
-   "id": "CL-A-WINDOW-MASS-STATIC",
+   "id": "CALC-A-MASS-FLOWN",
+   "type": "calculation",
+   "title": "mass flown",
+   "script": "redesign/qp/A/proofs/claims_a1_flight.py",
+   "function": "mass_flown",
+   "equation": "heaviest simulated aircraft that keeps every limit in the whole entry window at the wind limit of the flight card",
+   "inputs": {
+    "m": "P:sim.mass_limit_fly_kg"
+   },
+   "outputs": {
+    "m_kg": 2.02
+   },
+   "input_values": {
+    "m": 2.02
+   }
+  },
+  {
+   "id": "CALC-A-MASS-FLOWN-STATIC",
+   "type": "calculation",
+   "title": "mass flown static",
+   "script": "redesign/qp/A/proofs/claims_a1_flight.py",
+   "function": "mass_flown_static",
+   "equation": "the same with the fixed motor cap 0.94",
+   "inputs": {
+    "m": "P:sim.mass_limit_static_kg"
+   },
+   "outputs": {
+    "m_kg": 2.0
+   },
+   "input_values": {
+    "m": 2.0
+   }
+  },
+  {
+   "id": "CL-A-WINDOW-MASS-THRUST",
    "type": "claim",
-   "title": "Largest mass with a +-5 % window with the STATIC cap 0.94 (script not running; information, D-277)",
-   "calc": "CALC-A-WINDOW-MASS-STATIC",
+   "title": "Largest mass by total thrust alone (superseded by CL-A-WINDOW-MASS; information)",
+   "calc": "CALC-A-WINDOW-MASS",
    "output": "m_kg",
    "unit": "kg",
-   "how": "If spin_cap.lua is not running (GCS text absent) the thrust-window numbers of the schedule do not apply and this static-cap window does (1.971 kg nominal; since D-286 the predicted mass is 1.979 kg, 0.4 % above it): fly only with the script confirmed loaded, or accept this smaller window.",
+   "how": "Not a flying limit. Bench TP-1 thrust replaces the 0.93 derate.",
+   "note": "INFORMATIONAL (D-297): compares total thrust with weight only; no off-centre balance point, no side wind, no steering share.",
+   "value": 2.162665758710736
+  },
+  {
+   "id": "CL-A-WINDOW-MASS-STATIC",
+   "type": "claim",
+   "title": "Heaviest aircraft that flies the transition with the STATIC cap 0.94 (script not running; information, D-277, D-297)",
+   "calc": "CALC-A-MASS-FLOWN-STATIC",
+   "output": "m_kg",
+   "unit": "kg",
+   "how": "If spin_cap.lua is not running (GCS text absent) the thrust-window numbers of the schedule do not apply and this static-cap window does (flown in the simulator at 14.9 V at rest). Fly only with the script confirmed loaded.",
    "note": "INFORMATIONAL, no limit stated (T-141 review M-4): the fallback state of the Lua schedule; compare CL-A-MASS-PRED.",
-   "value": 1.9705084672025048
+   "value": 2.0
   },
   {
    "id": "CL-A-WINDOW-MASS",
    "type": "claim",
-   "title": "Largest mass with a +-5 % window (spin cap)",
-   "calc": "CALC-A-WINDOW-MASS",
+   "title": "Heaviest aircraft that flies the transition within every limit, at the wind limit of the flight card",
+   "calc": "CALC-A-MASS-FLOWN",
    "output": "m_kg",
    "unit": "kg",
    "limit": {
@@ -872,8 +991,8 @@
    "verifies": [
     "A-P3"
    ],
-   "how": "Bench TP-1 thrust replaces the 0.93 derate; the weighed mass is compared with this number.",
-   "value": 2.1626657587105003
+   "how": "Weigh-in: the built mass is compared with this number (go / no-go table of the flight card). Bench TP-1 thrust replaces the 0.93 derate, then the flights are repeated.",
+   "value": 2.02
   },
   {
    "id": "CALC-A-MOTOR-I",
@@ -902,8 +1021,8 @@
     "m": "kg"
    },
    "outputs": {
-    "i_a": 18.658148032042327,
-    "rpm": 11523.692087035102,
+    "i_a": 18.658148032094893,
+    "rpm": 11523.692087052028,
     "v_at_max_i": 16.8,
     "v_at_max_rpm": 16.8,
     "static_cap_governs_i": 1.0,
@@ -1005,7 +1124,7 @@
     "m": "kg"
    },
    "outputs": {
-    "i_a": 25.63893161311935
+    "i_a": 25.63893161344041
    },
    "input_values": {
     "apc_table": [
@@ -1098,7 +1217,7 @@
     "PRP-003"
    ],
    "how": "TP-1: one motor alone draws about 15.7 A on the sagged pack at 94 % and 18.8 A on the fresh pack at 93 % (model, EST); limit 24.94 A, motor base stop at 55 C. The value here has the other three motors at hover.",
-   "value": 18.658148032042327
+   "value": 18.658148032094893
   },
   {
    "id": "CL-A-PROP-RPM",
@@ -1122,7 +1241,7 @@
    ],
    "how": "TP-1 / TP-2: rpm by audio FFT at a fresh pack (duty 0.94) and at a sagged pack (scheduled duty 1.0) <= 11,667 (APC MR limit 105,000 / 9 in); the claim is the maximum over resting voltages 12.0-16.8 V in the model (D-277: script 11,433 at 16.8 V with the 2 % margin, static fallback 11,524, judged at the worst of the two).",
    "note": "Without a cap the case is about 12,290 rpm (EST), over the APC limit.",
-   "value": 11523.692087035102
+   "value": 11523.692087052028
   },
   {
    "id": "CL-A-ESC-I",
@@ -1142,7 +1261,7 @@
     "PRP-003"
    ],
    "how": "Compare the SpeedyBee BLS 35A Mini V2 page (35 A continuous per channel) with 1.25 x the one-motor current at full duty.",
-   "value": 25.63893161311935
+   "value": 25.63893161344041
   },
   {
    "id": "CALC-A-WIRE-BATT",
@@ -1180,11 +1299,11 @@
     "m": "kg"
    },
    "outputs": {
-    "hover_a": 22.05612702216116,
-    "peak_a": 64.8640950699676,
+    "hover_a": 22.105016191414556,
+    "peak_a": 64.86409506996861,
     "v_at_peak": 15.64,
-    "drop_v": 0.21066133595231168,
-    "rise_k": 19.147516272689618
+    "drop_v": 0.21066133595231495,
+    "rise_k": 19.147516272690215
    },
    "input_values": {
     "apc_table": [
@@ -1254,7 +1373,7 @@
     "eff": 0.98,
     "cm": 1.1,
     "g": 9.807,
-    "m": 1.9782135619834709,
+    "m": 1.9810289944214876,
     "area": 3.31,
     "loop": 0.625,
     "rho": 1.72e-08,
@@ -1284,7 +1403,7 @@
     "PRP-003"
    ],
    "how": "TP-2: battery current logged against the WM150 at 10, 30 and 60 A; the hover current is read from the tethered-hover log.",
-   "value": 22.05612702216116
+   "value": 22.105016191414556
   },
   {
    "id": "CL-A-WIRE-BATT-PEAK",
@@ -1300,8 +1419,8 @@
     "PRP-003"
    ],
    "how": "TP-2: the 72 A run (Q_M_BAT_CURR_MAX 72).",
-   "note": "Information, no limit. This peak is above the 44 A steady rating of the wire, and no short-time rating was found. The same calculation gives the voltage drop (drop_v, about 0.2 V) and the temperature rise with no heat loss over a stated 10 s (rise_k, about 19 K).",
-   "value": 64.8640950699676
+   "note": "Information, no limit. This peak is above the 37.5 A steady rating of the wire, and no short-time rating was found. The same calculation gives the voltage drop (drop_v, about 0.2 V) and the temperature rise with no heat loss over a stated 10 s (rise_k, about 19 K).",
+   "value": 64.86409506996861
   },
   {
    "id": "CALC-A-CRUISE-NEED",
@@ -1309,31 +1428,168 @@
    "title": "cruise need",
    "script": "redesign/qp/A/proofs/claims_a1_flight.py",
    "function": "cruise_need",
-   "equation": "R = V^2 / (g tan(bank)); lap = 2 L_ref + 2 pi R; need = settle + (laps + go-around + run-in) x lap / V",
+   "equation": "R = V^2 / (g tan(bank)); lap = 2 L + 2 pi R; need = settle + (laps + go-around + run-in) x lap / V",
    "inputs": {
     "v": "P:mission.cruise_ms",
     "g": "P:env.g_ms2",
     "bank": "P:mission.bank_deg",
-    "leg": "P:mission.leg_ref_m",
+    "leg": "P:mission.leg_m",
     "settle": "P:mission.settle_s",
     "laps": "P:mission.laps",
     "ga": "P:mission.goaround_laps",
     "runin": "P:mission.runin_laps"
    },
    "outputs": {
-    "need_s": 201.57756293265368,
-    "radius_m": 57.22284711454229,
-    "lap_s": 53.30787512361533
+    "need_s": 132.34168527369462,
+    "radius_m": 74.84016452986606,
+    "lap_s": 33.52619579248418
    },
    "input_values": {
-    "v": 18.0,
+    "v": 18.5,
     "g": 9.807,
-    "bank": 30.0,
-    "leg": 300.0,
+    "bank": 25.0,
+    "leg": 75.0,
     "settle": 15.0,
     "laps": 2.0,
     "ga": 1.0,
     "runin": 0.5
+   }
+  },
+  {
+   "id": "CALC-A-HOVER-BUDGET",
+   "type": "calculation",
+   "title": "hover budget",
+   "script": "redesign/qp/A/proofs/claims_a1_flight.py",
+   "function": "hover_budget",
+   "equation": "t = H / v_climb + hold + (H_laps + gain - H_final) / v_down + H_final / v_final + detection + go-around",
+   "inputs": {
+    "start_alt_m": "P:mission.start_alt_m",
+    "lap_alt_m": "P:mission.lap_alt_m",
+    "climb_ms": "P:mission.climb_ms",
+    "hold_s": "P:mission.hold_s",
+    "back_gain_m": "P:mission.back_gain_m",
+    "desc_ms": "P:mission.desc_ms",
+    "final_alt_m": "P:mission.final_alt_m",
+    "final_ms": "P:mission.final_ms",
+    "detect_s": "P:mission.detect_s",
+    "goaround_s": "P:mission.goaround_s"
+   },
+   "outputs": {
+    "value": 136.66666666666669
+   },
+   "input_values": {
+    "start_alt_m": 35.0,
+    "lap_alt_m": 45.0,
+    "climb_ms": 2.0,
+    "hold_s": 15.0,
+    "back_gain_m": 8.0,
+    "desc_ms": 1.2,
+    "final_alt_m": 6.0,
+    "final_ms": 0.3,
+    "detect_s": 5.0,
+    "goaround_s": 40.0
+   }
+  },
+  {
+   "id": "CALC-A-DRAG",
+   "type": "calculation",
+   "title": "drag area",
+   "script": "redesign/qp/A/proofs/claims_a1_flight.py",
+   "function": "drag_area",
+   "equation": "drag area = sum of area x Cd over the parts; D = q x drag area + W^2 / (q pi b^2 e)",
+   "inputs": {
+    "items": "P:drag.items",
+    "e": "P:drag.e_oswald",
+    "g": "P:env.g_ms2",
+    "rho": "P:env.rho_kgm3",
+    "s": "P:mission.s_m2",
+    "b": "P:mission.span_m",
+    "v": "P:mission.cruise_ms",
+    "m": "CL-A-MASS-PRED"
+   },
+   "units": {
+    "m": "kg"
+   },
+   "outputs": {
+    "cda_m2": 0.033604742,
+    "cda_low_m2": 0.0238640964,
+    "cda_high_m2": 0.0419308048,
+    "cd0": 0.14856207780725023,
+    "drag_n": 7.711083024392813
+   },
+   "input_values": {
+    "items": [
+     [
+      "arm tubes 10 mm",
+      0.00877,
+      0.89,
+      1.05,
+      1.2
+     ],
+     [
+      "fin tubes 16 mm behind the 3 mm plate",
+      0.011533,
+      0.5,
+      0.75,
+      0.95
+     ],
+     [
+      "hub sleeves",
+      0.001792,
+      0.5,
+      0.9,
+      1.1
+     ],
+     [
+      "cup plates and motor mounts",
+      0.003586,
+      0.6,
+      0.9,
+      1.2
+     ],
+     [
+      "motors end-on",
+      0.002411,
+      0.4,
+      0.65,
+      0.81
+     ],
+     [
+      "pack, tray, bay cover",
+      0.005164,
+      0.5,
+      0.8,
+      1.05
+     ],
+     [
+      "struts ahead of the wing",
+      0.002808,
+      0.3594,
+      0.611,
+      0.7906
+     ],
+     [
+      "feet",
+      0.00099,
+      0.5,
+      0.9,
+      1.2
+     ],
+     [
+      "wing section on the wing area",
+      0.226196,
+      0.0097,
+      0.0115,
+      0.015
+     ]
+    ],
+    "e": 0.8,
+    "g": 9.807,
+    "rho": 1.2,
+    "s": 0.2262,
+    "b": 0.95,
+    "v": 18.5,
+    "m": 1.9810289944214876
    }
   },
   {
@@ -1342,41 +1598,747 @@
    "title": "endurance",
    "script": "redesign/qp/A/proofs/claims_a1_flight.py",
    "function": "endurance",
-   "equation": "t = (E_usable - E_hover - E_trans - E_climb) / P_cruise; E_usable = Ah x V x 0.90 x 0.80; hover and cruise power from the prop model and the (m / 1.37) scalings",
+   "equation": "t = (E_usable - E_hover - E_trans - E_climb) / P_cruise; E_usable = Ah x V x 0.90 x 0.80; hover power from the static propeller table; cruise power from the drag build-up and the propeller table at forward speed, averaged over the straight legs and the turns",
    "inputs": {
-    "apc_table": "P:prop.apc_table",
+    "items": "P:drag.items",
+    "e": "P:drag.e_oswald",
+    "a0": "P:drag.alpha0_deg",
+    "fwd": "P:prop.apc_fwd",
+    "avi": "P:prop.avionics_w",
+    "dia": "P:prop.dia_m",
+    "eff": "P:prop.esc_eff",
     "kv": "P:prop.kv",
-    "rm_ohm": "P:prop.rm_ohm",
-    "i0_a": "P:prop.i0_a",
-    "derate": "P:prop.derate",
-    "cant_deg": "P:prop.cant_deg",
-    "download": "P:prop.download",
-    "esc_eff": "P:prop.esc_eff",
-    "ctrl_margin": "P:prop.ctrl_margin",
+    "rm": "P:prop.rm_ohm",
+    "i0": "P:prop.i0_a",
+    "der": "P:prop.derate",
+    "cant": "P:prop.cant_deg",
     "g": "P:env.g_ms2",
+    "rho": "P:env.rho_kgm3",
+    "s": "P:mission.s_m2",
+    "b": "P:mission.span_m",
+    "v": "P:mission.cruise_ms",
     "m": "CL-A-MASS-PRED",
+    "apc_table": "P:prop.apc_table",
+    "dl": "P:prop.download",
+    "cm": "P:prop.ctrl_margin",
+    "hover_s": "CL-A-HOVER-BUDGET",
+    "bank": "P:mission.bank_deg",
+    "leg": "P:mission.leg_m",
+    "r_turn": "CL-A-CRUISE-RADIUS",
     "pack_ah": "P:mission.pack_ah",
     "pack_v": "P:mission.pack_v",
     "floor_frac": "P:mission.floor_frac",
     "reserve_frac": "P:mission.reserve_frac",
-    "hover_s": "P:mission.hover_s",
     "trans_wh_ref": "P:mission.trans_wh_ref",
     "climb_wh_ref": "P:mission.climb_wh_ref",
-    "cruise_w_ref": "P:mission.cruise_w_ref",
     "ref_mass_kg": "P:mission.ref_mass_kg",
-    "trans_exp": "P:mission.trans_exp",
-    "cruise_exp": "P:mission.cruise_exp"
+    "trans_exp": "P:mission.trans_exp"
    },
    "units": {
-    "m": "kg"
+    "m": "kg",
+    "hover_s": "s",
+    "r_turn": "m"
    },
    "outputs": {
-    "cruise_s": 231.7734677461722,
+    "cruise_s": 170.77194979928004,
     "usable_wh": 29.8368,
-    "hover_w": 314.4832329941133,
-    "cruise_w": 222.62384322804726
+    "hover_w": 315.1478893512242,
+    "cruise_w": 310.7501391309315
    },
    "input_values": {
+    "items": [
+     [
+      "arm tubes 10 mm",
+      0.00877,
+      0.89,
+      1.05,
+      1.2
+     ],
+     [
+      "fin tubes 16 mm behind the 3 mm plate",
+      0.011533,
+      0.5,
+      0.75,
+      0.95
+     ],
+     [
+      "hub sleeves",
+      0.001792,
+      0.5,
+      0.9,
+      1.1
+     ],
+     [
+      "cup plates and motor mounts",
+      0.003586,
+      0.6,
+      0.9,
+      1.2
+     ],
+     [
+      "motors end-on",
+      0.002411,
+      0.4,
+      0.65,
+      0.81
+     ],
+     [
+      "pack, tray, bay cover",
+      0.005164,
+      0.5,
+      0.8,
+      1.05
+     ],
+     [
+      "struts ahead of the wing",
+      0.002808,
+      0.3594,
+      0.611,
+      0.7906
+     ],
+     [
+      "feet",
+      0.00099,
+      0.5,
+      0.9,
+      1.2
+     ],
+     [
+      "wing section on the wing area",
+      0.226196,
+      0.0097,
+      0.0115,
+      0.015
+     ]
+    ],
+    "e": 0.8,
+    "a0": -0.52,
+    "fwd": [
+     [
+      4000,
+      [
+       [
+        0.0,
+        0.1148,
+        0.0461
+       ],
+       [
+        0.0223,
+        0.1128,
+        0.0464
+       ],
+       [
+        0.0447,
+        0.1107,
+        0.0465
+       ],
+       [
+        0.067,
+        0.1084,
+        0.0466
+       ],
+       [
+        0.0893,
+        0.106,
+        0.0467
+       ],
+       [
+        0.1117,
+        0.1034,
+        0.0466
+       ],
+       [
+        0.134,
+        0.1006,
+        0.0465
+       ],
+       [
+        0.1563,
+        0.0977,
+        0.0463
+       ],
+       [
+        0.1787,
+        0.0946,
+        0.046
+       ],
+       [
+        0.201,
+        0.0914,
+        0.0456
+       ],
+       [
+        0.2233,
+        0.088,
+        0.0451
+       ],
+       [
+        0.2457,
+        0.0844,
+        0.0445
+       ],
+       [
+        0.268,
+        0.0806,
+        0.0438
+       ],
+       [
+        0.2903,
+        0.0767,
+        0.043
+       ],
+       [
+        0.3126,
+        0.0726,
+        0.042
+       ],
+       [
+        0.335,
+        0.0683,
+        0.041
+       ],
+       [
+        0.3573,
+        0.0638,
+        0.0398
+       ],
+       [
+        0.3796,
+        0.0592,
+        0.0385
+       ],
+       [
+        0.402,
+        0.0545,
+        0.0371
+       ],
+       [
+        0.4243,
+        0.0496,
+        0.0356
+       ],
+       [
+        0.4466,
+        0.0447,
+        0.034
+       ],
+       [
+        0.469,
+        0.0396,
+        0.0322
+       ],
+       [
+        0.4913,
+        0.0345,
+        0.0304
+       ],
+       [
+        0.5136,
+        0.0293,
+        0.0285
+       ],
+       [
+        0.536,
+        0.024,
+        0.0265
+       ],
+       [
+        0.5583,
+        0.0187,
+        0.0245
+       ],
+       [
+        0.5806,
+        0.0133,
+        0.0223
+       ],
+       [
+        0.603,
+        0.008,
+        0.0201
+       ],
+       [
+        0.6253,
+        0.0027,
+        0.0178
+       ]
+      ]
+     ],
+     [
+      6000,
+      [
+       [
+        0.0,
+        0.1152,
+        0.0447
+       ],
+       [
+        0.022,
+        0.1133,
+        0.045
+       ],
+       [
+        0.044,
+        0.1112,
+        0.0452
+       ],
+       [
+        0.066,
+        0.109,
+        0.0453
+       ],
+       [
+        0.088,
+        0.1066,
+        0.0454
+       ],
+       [
+        0.11,
+        0.1041,
+        0.0454
+       ],
+       [
+        0.1319,
+        0.1013,
+        0.0452
+       ],
+       [
+        0.1539,
+        0.0985,
+        0.0451
+       ],
+       [
+        0.1759,
+        0.0955,
+        0.0448
+       ],
+       [
+        0.1979,
+        0.0922,
+        0.0444
+       ],
+       [
+        0.2199,
+        0.0889,
+        0.0439
+       ],
+       [
+        0.2419,
+        0.0854,
+        0.0434
+       ],
+       [
+        0.2639,
+        0.0817,
+        0.0427
+       ],
+       [
+        0.2859,
+        0.0778,
+        0.0419
+       ],
+       [
+        0.3079,
+        0.0738,
+        0.041
+       ],
+       [
+        0.3299,
+        0.0696,
+        0.0399
+       ],
+       [
+        0.3518,
+        0.0653,
+        0.0388
+       ],
+       [
+        0.3738,
+        0.0608,
+        0.0375
+       ],
+       [
+        0.3958,
+        0.0561,
+        0.0361
+       ],
+       [
+        0.4178,
+        0.0514,
+        0.0346
+       ],
+       [
+        0.4398,
+        0.0465,
+        0.033
+       ],
+       [
+        0.4618,
+        0.0416,
+        0.0312
+       ],
+       [
+        0.4838,
+        0.0365,
+        0.0294
+       ],
+       [
+        0.5058,
+        0.0314,
+        0.0275
+       ],
+       [
+        0.5278,
+        0.0263,
+        0.0255
+       ],
+       [
+        0.5498,
+        0.021,
+        0.0234
+       ],
+       [
+        0.5717,
+        0.0158,
+        0.0212
+       ],
+       [
+        0.5937,
+        0.0106,
+        0.0189
+       ],
+       [
+        0.6157,
+        0.0053,
+        0.0165
+       ],
+       [
+        0.6377,
+        0.0001,
+        0.0141
+       ]
+      ]
+     ],
+     [
+      8000,
+      [
+       [
+        0.0,
+        0.1158,
+        0.044
+       ],
+       [
+        0.0224,
+        0.1138,
+        0.0443
+       ],
+       [
+        0.0447,
+        0.1117,
+        0.0445
+       ],
+       [
+        0.0671,
+        0.1094,
+        0.0446
+       ],
+       [
+        0.0894,
+        0.1069,
+        0.0447
+       ],
+       [
+        0.1118,
+        0.1044,
+        0.0447
+       ],
+       [
+        0.1341,
+        0.1016,
+        0.0446
+       ],
+       [
+        0.1565,
+        0.0986,
+        0.0444
+       ],
+       [
+        0.1789,
+        0.0955,
+        0.0441
+       ],
+       [
+        0.2012,
+        0.0922,
+        0.0437
+       ],
+       [
+        0.2236,
+        0.0888,
+        0.0432
+       ],
+       [
+        0.2459,
+        0.0852,
+        0.0426
+       ],
+       [
+        0.2683,
+        0.0814,
+        0.0419
+       ],
+       [
+        0.2906,
+        0.0774,
+        0.041
+       ],
+       [
+        0.313,
+        0.0733,
+        0.0401
+       ],
+       [
+        0.3354,
+        0.069,
+        0.039
+       ],
+       [
+        0.3577,
+        0.0645,
+        0.0377
+       ],
+       [
+        0.3801,
+        0.0598,
+        0.0363
+       ],
+       [
+        0.4024,
+        0.0551,
+        0.0349
+       ],
+       [
+        0.4248,
+        0.0502,
+        0.0333
+       ],
+       [
+        0.4472,
+        0.0452,
+        0.0315
+       ],
+       [
+        0.4695,
+        0.0401,
+        0.0297
+       ],
+       [
+        0.4919,
+        0.035,
+        0.0278
+       ],
+       [
+        0.5142,
+        0.0297,
+        0.0257
+       ],
+       [
+        0.5366,
+        0.0244,
+        0.0235
+       ],
+       [
+        0.5589,
+        0.0191,
+        0.0213
+       ],
+       [
+        0.5813,
+        0.0138,
+        0.0189
+       ],
+       [
+        0.6037,
+        0.0084,
+        0.0165
+       ],
+       [
+        0.626,
+        0.0031,
+        0.014
+       ]
+      ]
+     ],
+     [
+      10000,
+      [
+       [
+        0.0,
+        0.1165,
+        0.0437
+       ],
+       [
+        0.0221,
+        0.1145,
+        0.044
+       ],
+       [
+        0.0441,
+        0.1124,
+        0.0442
+       ],
+       [
+        0.0662,
+        0.1101,
+        0.0443
+       ],
+       [
+        0.0882,
+        0.1077,
+        0.0444
+       ],
+       [
+        0.1103,
+        0.1052,
+        0.0444
+       ],
+       [
+        0.1324,
+        0.1024,
+        0.0443
+       ],
+       [
+        0.1544,
+        0.0995,
+        0.0442
+       ],
+       [
+        0.1765,
+        0.0965,
+        0.0439
+       ],
+       [
+        0.1986,
+        0.0932,
+        0.0435
+       ],
+       [
+        0.2206,
+        0.0899,
+        0.043
+       ],
+       [
+        0.2427,
+        0.0863,
+        0.0424
+       ],
+       [
+        0.2647,
+        0.0826,
+        0.0417
+       ],
+       [
+        0.2868,
+        0.0786,
+        0.0409
+       ],
+       [
+        0.3089,
+        0.0746,
+        0.0399
+       ],
+       [
+        0.3309,
+        0.0703,
+        0.0388
+       ],
+       [
+        0.353,
+        0.0659,
+        0.0376
+       ],
+       [
+        0.3751,
+        0.0613,
+        0.0363
+       ],
+       [
+        0.3971,
+        0.0566,
+        0.0348
+       ],
+       [
+        0.4192,
+        0.0518,
+        0.0332
+       ],
+       [
+        0.4412,
+        0.0469,
+        0.0315
+       ],
+       [
+        0.4633,
+        0.0419,
+        0.0297
+       ],
+       [
+        0.4854,
+        0.0368,
+        0.0277
+       ],
+       [
+        0.5074,
+        0.0316,
+        0.0257
+       ],
+       [
+        0.5295,
+        0.0264,
+        0.0235
+       ],
+       [
+        0.5516,
+        0.0211,
+        0.0213
+       ],
+       [
+        0.5736,
+        0.0158,
+        0.0189
+       ],
+       [
+        0.5957,
+        0.0105,
+        0.0165
+       ],
+       [
+        0.6177,
+        0.0053,
+        0.014
+       ],
+       [
+        0.6398,
+        0.0,
+        0.0114
+       ]
+      ]
+     ]
+    ],
+    "avi": 7.4,
+    "dia": 0.2286,
+    "eff": 0.98,
+    "kv": 880.0,
+    "rm": 0.106,
+    "i0": 0.5,
+    "der": 0.93,
+    "cant": 17.0,
+    "g": 9.807,
+    "rho": 1.2,
+    "s": 0.2262,
+    "b": 0.95,
+    "v": 18.5,
+    "m": 1.9810289944214876,
     "apc_table": [
      [
       5000,
@@ -1429,27 +2391,2402 @@
       425.273
      ]
     ],
-    "kv": 880.0,
-    "rm_ohm": 0.106,
-    "i0_a": 0.5,
-    "derate": 0.93,
-    "cant_deg": 17.0,
-    "download": 0.97,
-    "esc_eff": 0.98,
-    "ctrl_margin": 1.1,
-    "g": 9.807,
-    "m": 1.9782135619834709,
+    "dl": 0.97,
+    "cm": 1.1,
+    "hover_s": 136.66666666666669,
+    "bank": 25.0,
+    "leg": 75.0,
+    "r_turn": 74.84016452986606,
     "pack_ah": 2.8,
     "pack_v": 14.8,
     "floor_frac": 0.9,
     "reserve_frac": 0.8,
-    "hover_s": 141.7,
     "trans_wh_ref": 1.56,
     "climb_wh_ref": 0.29,
-    "cruise_w_ref": 179.9,
+    "ref_mass_kg": 1.37,
+    "trans_exp": 1.5
+   }
+  },
+  {
+   "id": "CALC-A-ENDURANCE-HIGH",
+   "type": "calculation",
+   "title": "endurance high",
+   "script": "redesign/qp/A/proofs/claims_a1_flight.py",
+   "function": "endurance_high",
+   "equation": "the same energy sum with the high drag column and mass + 3 %; worst: also the hover power measured by the University of Alabama in Huntsville, x (m / m_ref)^1.5",
+   "inputs": {
+    "items": "P:drag.items",
+    "e": "P:drag.e_oswald",
+    "a0": "P:drag.alpha0_deg",
+    "fwd": "P:prop.apc_fwd",
+    "avi": "P:prop.avionics_w",
+    "dia": "P:prop.dia_m",
+    "eff": "P:prop.esc_eff",
+    "kv": "P:prop.kv",
+    "rm": "P:prop.rm_ohm",
+    "i0": "P:prop.i0_a",
+    "der": "P:prop.derate",
+    "cant": "P:prop.cant_deg",
+    "g": "P:env.g_ms2",
+    "rho": "P:env.rho_kgm3",
+    "s": "P:mission.s_m2",
+    "b": "P:mission.span_m",
+    "v": "P:mission.cruise_ms",
+    "m": "CL-A-MASS-PRED",
+    "apc_table": "P:prop.apc_table",
+    "dl": "P:prop.download",
+    "cm": "P:prop.ctrl_margin",
+    "hover_s": "CL-A-HOVER-BUDGET",
+    "bank": "P:mission.bank_deg",
+    "leg": "P:mission.leg_m",
+    "r_turn": "CL-A-CRUISE-RADIUS",
+    "pack_ah": "P:mission.pack_ah",
+    "pack_v": "P:mission.pack_v",
+    "floor_frac": "P:mission.floor_frac",
+    "reserve_frac": "P:mission.reserve_frac",
+    "trans_wh_ref": "P:mission.trans_wh_ref",
+    "climb_wh_ref": "P:mission.climb_wh_ref",
+    "ref_mass_kg": "P:mission.ref_mass_kg",
+    "trans_exp": "P:mission.trans_exp",
+    "hw": "P:mission.hover_w_measured",
+    "hm": "P:mission.hover_w_measured_kg"
+   },
+   "units": {
+    "m": "kg",
+    "hover_s": "s",
+    "r_turn": "m"
+   },
+   "outputs": {
+    "cruise_s": 139.09325507267528,
+    "measured_hover_s": 130.260227167335,
+    "worst_s": 111.73610571338264
+   },
+   "input_values": {
+    "items": [
+     [
+      "arm tubes 10 mm",
+      0.00877,
+      0.89,
+      1.05,
+      1.2
+     ],
+     [
+      "fin tubes 16 mm behind the 3 mm plate",
+      0.011533,
+      0.5,
+      0.75,
+      0.95
+     ],
+     [
+      "hub sleeves",
+      0.001792,
+      0.5,
+      0.9,
+      1.1
+     ],
+     [
+      "cup plates and motor mounts",
+      0.003586,
+      0.6,
+      0.9,
+      1.2
+     ],
+     [
+      "motors end-on",
+      0.002411,
+      0.4,
+      0.65,
+      0.81
+     ],
+     [
+      "pack, tray, bay cover",
+      0.005164,
+      0.5,
+      0.8,
+      1.05
+     ],
+     [
+      "struts ahead of the wing",
+      0.002808,
+      0.3594,
+      0.611,
+      0.7906
+     ],
+     [
+      "feet",
+      0.00099,
+      0.5,
+      0.9,
+      1.2
+     ],
+     [
+      "wing section on the wing area",
+      0.226196,
+      0.0097,
+      0.0115,
+      0.015
+     ]
+    ],
+    "e": 0.8,
+    "a0": -0.52,
+    "fwd": [
+     [
+      4000,
+      [
+       [
+        0.0,
+        0.1148,
+        0.0461
+       ],
+       [
+        0.0223,
+        0.1128,
+        0.0464
+       ],
+       [
+        0.0447,
+        0.1107,
+        0.0465
+       ],
+       [
+        0.067,
+        0.1084,
+        0.0466
+       ],
+       [
+        0.0893,
+        0.106,
+        0.0467
+       ],
+       [
+        0.1117,
+        0.1034,
+        0.0466
+       ],
+       [
+        0.134,
+        0.1006,
+        0.0465
+       ],
+       [
+        0.1563,
+        0.0977,
+        0.0463
+       ],
+       [
+        0.1787,
+        0.0946,
+        0.046
+       ],
+       [
+        0.201,
+        0.0914,
+        0.0456
+       ],
+       [
+        0.2233,
+        0.088,
+        0.0451
+       ],
+       [
+        0.2457,
+        0.0844,
+        0.0445
+       ],
+       [
+        0.268,
+        0.0806,
+        0.0438
+       ],
+       [
+        0.2903,
+        0.0767,
+        0.043
+       ],
+       [
+        0.3126,
+        0.0726,
+        0.042
+       ],
+       [
+        0.335,
+        0.0683,
+        0.041
+       ],
+       [
+        0.3573,
+        0.0638,
+        0.0398
+       ],
+       [
+        0.3796,
+        0.0592,
+        0.0385
+       ],
+       [
+        0.402,
+        0.0545,
+        0.0371
+       ],
+       [
+        0.4243,
+        0.0496,
+        0.0356
+       ],
+       [
+        0.4466,
+        0.0447,
+        0.034
+       ],
+       [
+        0.469,
+        0.0396,
+        0.0322
+       ],
+       [
+        0.4913,
+        0.0345,
+        0.0304
+       ],
+       [
+        0.5136,
+        0.0293,
+        0.0285
+       ],
+       [
+        0.536,
+        0.024,
+        0.0265
+       ],
+       [
+        0.5583,
+        0.0187,
+        0.0245
+       ],
+       [
+        0.5806,
+        0.0133,
+        0.0223
+       ],
+       [
+        0.603,
+        0.008,
+        0.0201
+       ],
+       [
+        0.6253,
+        0.0027,
+        0.0178
+       ]
+      ]
+     ],
+     [
+      6000,
+      [
+       [
+        0.0,
+        0.1152,
+        0.0447
+       ],
+       [
+        0.022,
+        0.1133,
+        0.045
+       ],
+       [
+        0.044,
+        0.1112,
+        0.0452
+       ],
+       [
+        0.066,
+        0.109,
+        0.0453
+       ],
+       [
+        0.088,
+        0.1066,
+        0.0454
+       ],
+       [
+        0.11,
+        0.1041,
+        0.0454
+       ],
+       [
+        0.1319,
+        0.1013,
+        0.0452
+       ],
+       [
+        0.1539,
+        0.0985,
+        0.0451
+       ],
+       [
+        0.1759,
+        0.0955,
+        0.0448
+       ],
+       [
+        0.1979,
+        0.0922,
+        0.0444
+       ],
+       [
+        0.2199,
+        0.0889,
+        0.0439
+       ],
+       [
+        0.2419,
+        0.0854,
+        0.0434
+       ],
+       [
+        0.2639,
+        0.0817,
+        0.0427
+       ],
+       [
+        0.2859,
+        0.0778,
+        0.0419
+       ],
+       [
+        0.3079,
+        0.0738,
+        0.041
+       ],
+       [
+        0.3299,
+        0.0696,
+        0.0399
+       ],
+       [
+        0.3518,
+        0.0653,
+        0.0388
+       ],
+       [
+        0.3738,
+        0.0608,
+        0.0375
+       ],
+       [
+        0.3958,
+        0.0561,
+        0.0361
+       ],
+       [
+        0.4178,
+        0.0514,
+        0.0346
+       ],
+       [
+        0.4398,
+        0.0465,
+        0.033
+       ],
+       [
+        0.4618,
+        0.0416,
+        0.0312
+       ],
+       [
+        0.4838,
+        0.0365,
+        0.0294
+       ],
+       [
+        0.5058,
+        0.0314,
+        0.0275
+       ],
+       [
+        0.5278,
+        0.0263,
+        0.0255
+       ],
+       [
+        0.5498,
+        0.021,
+        0.0234
+       ],
+       [
+        0.5717,
+        0.0158,
+        0.0212
+       ],
+       [
+        0.5937,
+        0.0106,
+        0.0189
+       ],
+       [
+        0.6157,
+        0.0053,
+        0.0165
+       ],
+       [
+        0.6377,
+        0.0001,
+        0.0141
+       ]
+      ]
+     ],
+     [
+      8000,
+      [
+       [
+        0.0,
+        0.1158,
+        0.044
+       ],
+       [
+        0.0224,
+        0.1138,
+        0.0443
+       ],
+       [
+        0.0447,
+        0.1117,
+        0.0445
+       ],
+       [
+        0.0671,
+        0.1094,
+        0.0446
+       ],
+       [
+        0.0894,
+        0.1069,
+        0.0447
+       ],
+       [
+        0.1118,
+        0.1044,
+        0.0447
+       ],
+       [
+        0.1341,
+        0.1016,
+        0.0446
+       ],
+       [
+        0.1565,
+        0.0986,
+        0.0444
+       ],
+       [
+        0.1789,
+        0.0955,
+        0.0441
+       ],
+       [
+        0.2012,
+        0.0922,
+        0.0437
+       ],
+       [
+        0.2236,
+        0.0888,
+        0.0432
+       ],
+       [
+        0.2459,
+        0.0852,
+        0.0426
+       ],
+       [
+        0.2683,
+        0.0814,
+        0.0419
+       ],
+       [
+        0.2906,
+        0.0774,
+        0.041
+       ],
+       [
+        0.313,
+        0.0733,
+        0.0401
+       ],
+       [
+        0.3354,
+        0.069,
+        0.039
+       ],
+       [
+        0.3577,
+        0.0645,
+        0.0377
+       ],
+       [
+        0.3801,
+        0.0598,
+        0.0363
+       ],
+       [
+        0.4024,
+        0.0551,
+        0.0349
+       ],
+       [
+        0.4248,
+        0.0502,
+        0.0333
+       ],
+       [
+        0.4472,
+        0.0452,
+        0.0315
+       ],
+       [
+        0.4695,
+        0.0401,
+        0.0297
+       ],
+       [
+        0.4919,
+        0.035,
+        0.0278
+       ],
+       [
+        0.5142,
+        0.0297,
+        0.0257
+       ],
+       [
+        0.5366,
+        0.0244,
+        0.0235
+       ],
+       [
+        0.5589,
+        0.0191,
+        0.0213
+       ],
+       [
+        0.5813,
+        0.0138,
+        0.0189
+       ],
+       [
+        0.6037,
+        0.0084,
+        0.0165
+       ],
+       [
+        0.626,
+        0.0031,
+        0.014
+       ]
+      ]
+     ],
+     [
+      10000,
+      [
+       [
+        0.0,
+        0.1165,
+        0.0437
+       ],
+       [
+        0.0221,
+        0.1145,
+        0.044
+       ],
+       [
+        0.0441,
+        0.1124,
+        0.0442
+       ],
+       [
+        0.0662,
+        0.1101,
+        0.0443
+       ],
+       [
+        0.0882,
+        0.1077,
+        0.0444
+       ],
+       [
+        0.1103,
+        0.1052,
+        0.0444
+       ],
+       [
+        0.1324,
+        0.1024,
+        0.0443
+       ],
+       [
+        0.1544,
+        0.0995,
+        0.0442
+       ],
+       [
+        0.1765,
+        0.0965,
+        0.0439
+       ],
+       [
+        0.1986,
+        0.0932,
+        0.0435
+       ],
+       [
+        0.2206,
+        0.0899,
+        0.043
+       ],
+       [
+        0.2427,
+        0.0863,
+        0.0424
+       ],
+       [
+        0.2647,
+        0.0826,
+        0.0417
+       ],
+       [
+        0.2868,
+        0.0786,
+        0.0409
+       ],
+       [
+        0.3089,
+        0.0746,
+        0.0399
+       ],
+       [
+        0.3309,
+        0.0703,
+        0.0388
+       ],
+       [
+        0.353,
+        0.0659,
+        0.0376
+       ],
+       [
+        0.3751,
+        0.0613,
+        0.0363
+       ],
+       [
+        0.3971,
+        0.0566,
+        0.0348
+       ],
+       [
+        0.4192,
+        0.0518,
+        0.0332
+       ],
+       [
+        0.4412,
+        0.0469,
+        0.0315
+       ],
+       [
+        0.4633,
+        0.0419,
+        0.0297
+       ],
+       [
+        0.4854,
+        0.0368,
+        0.0277
+       ],
+       [
+        0.5074,
+        0.0316,
+        0.0257
+       ],
+       [
+        0.5295,
+        0.0264,
+        0.0235
+       ],
+       [
+        0.5516,
+        0.0211,
+        0.0213
+       ],
+       [
+        0.5736,
+        0.0158,
+        0.0189
+       ],
+       [
+        0.5957,
+        0.0105,
+        0.0165
+       ],
+       [
+        0.6177,
+        0.0053,
+        0.014
+       ],
+       [
+        0.6398,
+        0.0,
+        0.0114
+       ]
+      ]
+     ]
+    ],
+    "avi": 7.4,
+    "dia": 0.2286,
+    "eff": 0.98,
+    "kv": 880.0,
+    "rm": 0.106,
+    "i0": 0.5,
+    "der": 0.93,
+    "cant": 17.0,
+    "g": 9.807,
+    "rho": 1.2,
+    "s": 0.2262,
+    "b": 0.95,
+    "v": 18.5,
+    "m": 1.9810289944214876,
+    "apc_table": [
+     [
+      5000,
+      2.674,
+      20.063
+     ],
+     [
+      6000,
+      3.859,
+      34.224
+     ],
+     [
+      7000,
+      5.264,
+      53.842
+     ],
+     [
+      8000,
+      6.892,
+      79.836
+     ],
+     [
+      9000,
+      8.746,
+      113.149
+     ],
+     [
+      10000,
+      10.83,
+      154.758
+     ],
+     [
+      11000,
+      13.149,
+      205.68
+     ],
+     [
+      12000,
+      15.706,
+      266.981
+     ],
+     [
+      13000,
+      18.507,
+      339.781
+     ],
+     [
+      14000,
+      21.559,
+      425.273
+     ]
+    ],
+    "dl": 0.97,
+    "cm": 1.1,
+    "hover_s": 136.66666666666669,
+    "bank": 25.0,
+    "leg": 75.0,
+    "r_turn": 74.84016452986606,
+    "pack_ah": 2.8,
+    "pack_v": 14.8,
+    "floor_frac": 0.9,
+    "reserve_frac": 0.8,
+    "trans_wh_ref": 1.56,
+    "climb_wh_ref": 0.29,
     "ref_mass_kg": 1.37,
     "trans_exp": 1.5,
-    "cruise_exp": 0.58
+    "hw": 384.0,
+    "hm": 1.9788
+   }
+  },
+  {
+   "id": "CALC-A-LEVEL-SPEED",
+   "type": "calculation",
+   "title": "level speed",
+   "script": "redesign/qp/A/proofs/claims_a1_flight.py",
+   "function": "level_speed",
+   "equation": "speed at which the motor voltage for level flight equals THR_MAX x FWD_BAT_VOLT_MAX x (1 - R_pack x I_pack / V_rest); pack at the start of cruise for the highest speed, sagged pack and hot motors for the lowest",
+   "inputs": {
+    "items": "P:drag.items",
+    "e": "P:drag.e_oswald",
+    "a0": "P:drag.alpha0_deg",
+    "fwd": "P:prop.apc_fwd",
+    "avi": "P:prop.avionics_w",
+    "dia": "P:prop.dia_m",
+    "eff": "P:prop.esc_eff",
+    "kv": "P:prop.kv",
+    "rm": "P:prop.rm_ohm",
+    "i0": "P:prop.i0_a",
+    "der": "P:prop.derate",
+    "cant": "P:prop.cant_deg",
+    "g": "P:env.g_ms2",
+    "rho": "P:env.rho_kgm3",
+    "s": "P:mission.s_m2",
+    "b": "P:mission.span_m",
+    "m": "CL-A-MASS-PRED",
+    "thr": "P:prop.thr_max",
+    "vb": "P:prop.fwd_bat_v",
+    "rp": "P:prop.rp_ohm",
+    "v_fresh": "P:prop.v_cruise_start",
+    "v_sag": "P:prop.v_sag_rest",
+    "hot": "P:prop.hot_sag"
+   },
+   "units": {
+    "m": "kg"
+   },
+   "outputs": {
+    "v_ms": 19.189706088519163,
+    "v_low_drag_ms": 20.325120596739218,
+    "v_high_drag_ms": 18.08143216148163,
+    "v_mid_sag_ms": 18.90541129513299,
+    "v_full_thrust_ms": 19.470695443627772
+   },
+   "input_values": {
+    "items": [
+     [
+      "arm tubes 10 mm",
+      0.00877,
+      0.89,
+      1.05,
+      1.2
+     ],
+     [
+      "fin tubes 16 mm behind the 3 mm plate",
+      0.011533,
+      0.5,
+      0.75,
+      0.95
+     ],
+     [
+      "hub sleeves",
+      0.001792,
+      0.5,
+      0.9,
+      1.1
+     ],
+     [
+      "cup plates and motor mounts",
+      0.003586,
+      0.6,
+      0.9,
+      1.2
+     ],
+     [
+      "motors end-on",
+      0.002411,
+      0.4,
+      0.65,
+      0.81
+     ],
+     [
+      "pack, tray, bay cover",
+      0.005164,
+      0.5,
+      0.8,
+      1.05
+     ],
+     [
+      "struts ahead of the wing",
+      0.002808,
+      0.3594,
+      0.611,
+      0.7906
+     ],
+     [
+      "feet",
+      0.00099,
+      0.5,
+      0.9,
+      1.2
+     ],
+     [
+      "wing section on the wing area",
+      0.226196,
+      0.0097,
+      0.0115,
+      0.015
+     ]
+    ],
+    "e": 0.8,
+    "a0": -0.52,
+    "fwd": [
+     [
+      4000,
+      [
+       [
+        0.0,
+        0.1148,
+        0.0461
+       ],
+       [
+        0.0223,
+        0.1128,
+        0.0464
+       ],
+       [
+        0.0447,
+        0.1107,
+        0.0465
+       ],
+       [
+        0.067,
+        0.1084,
+        0.0466
+       ],
+       [
+        0.0893,
+        0.106,
+        0.0467
+       ],
+       [
+        0.1117,
+        0.1034,
+        0.0466
+       ],
+       [
+        0.134,
+        0.1006,
+        0.0465
+       ],
+       [
+        0.1563,
+        0.0977,
+        0.0463
+       ],
+       [
+        0.1787,
+        0.0946,
+        0.046
+       ],
+       [
+        0.201,
+        0.0914,
+        0.0456
+       ],
+       [
+        0.2233,
+        0.088,
+        0.0451
+       ],
+       [
+        0.2457,
+        0.0844,
+        0.0445
+       ],
+       [
+        0.268,
+        0.0806,
+        0.0438
+       ],
+       [
+        0.2903,
+        0.0767,
+        0.043
+       ],
+       [
+        0.3126,
+        0.0726,
+        0.042
+       ],
+       [
+        0.335,
+        0.0683,
+        0.041
+       ],
+       [
+        0.3573,
+        0.0638,
+        0.0398
+       ],
+       [
+        0.3796,
+        0.0592,
+        0.0385
+       ],
+       [
+        0.402,
+        0.0545,
+        0.0371
+       ],
+       [
+        0.4243,
+        0.0496,
+        0.0356
+       ],
+       [
+        0.4466,
+        0.0447,
+        0.034
+       ],
+       [
+        0.469,
+        0.0396,
+        0.0322
+       ],
+       [
+        0.4913,
+        0.0345,
+        0.0304
+       ],
+       [
+        0.5136,
+        0.0293,
+        0.0285
+       ],
+       [
+        0.536,
+        0.024,
+        0.0265
+       ],
+       [
+        0.5583,
+        0.0187,
+        0.0245
+       ],
+       [
+        0.5806,
+        0.0133,
+        0.0223
+       ],
+       [
+        0.603,
+        0.008,
+        0.0201
+       ],
+       [
+        0.6253,
+        0.0027,
+        0.0178
+       ]
+      ]
+     ],
+     [
+      6000,
+      [
+       [
+        0.0,
+        0.1152,
+        0.0447
+       ],
+       [
+        0.022,
+        0.1133,
+        0.045
+       ],
+       [
+        0.044,
+        0.1112,
+        0.0452
+       ],
+       [
+        0.066,
+        0.109,
+        0.0453
+       ],
+       [
+        0.088,
+        0.1066,
+        0.0454
+       ],
+       [
+        0.11,
+        0.1041,
+        0.0454
+       ],
+       [
+        0.1319,
+        0.1013,
+        0.0452
+       ],
+       [
+        0.1539,
+        0.0985,
+        0.0451
+       ],
+       [
+        0.1759,
+        0.0955,
+        0.0448
+       ],
+       [
+        0.1979,
+        0.0922,
+        0.0444
+       ],
+       [
+        0.2199,
+        0.0889,
+        0.0439
+       ],
+       [
+        0.2419,
+        0.0854,
+        0.0434
+       ],
+       [
+        0.2639,
+        0.0817,
+        0.0427
+       ],
+       [
+        0.2859,
+        0.0778,
+        0.0419
+       ],
+       [
+        0.3079,
+        0.0738,
+        0.041
+       ],
+       [
+        0.3299,
+        0.0696,
+        0.0399
+       ],
+       [
+        0.3518,
+        0.0653,
+        0.0388
+       ],
+       [
+        0.3738,
+        0.0608,
+        0.0375
+       ],
+       [
+        0.3958,
+        0.0561,
+        0.0361
+       ],
+       [
+        0.4178,
+        0.0514,
+        0.0346
+       ],
+       [
+        0.4398,
+        0.0465,
+        0.033
+       ],
+       [
+        0.4618,
+        0.0416,
+        0.0312
+       ],
+       [
+        0.4838,
+        0.0365,
+        0.0294
+       ],
+       [
+        0.5058,
+        0.0314,
+        0.0275
+       ],
+       [
+        0.5278,
+        0.0263,
+        0.0255
+       ],
+       [
+        0.5498,
+        0.021,
+        0.0234
+       ],
+       [
+        0.5717,
+        0.0158,
+        0.0212
+       ],
+       [
+        0.5937,
+        0.0106,
+        0.0189
+       ],
+       [
+        0.6157,
+        0.0053,
+        0.0165
+       ],
+       [
+        0.6377,
+        0.0001,
+        0.0141
+       ]
+      ]
+     ],
+     [
+      8000,
+      [
+       [
+        0.0,
+        0.1158,
+        0.044
+       ],
+       [
+        0.0224,
+        0.1138,
+        0.0443
+       ],
+       [
+        0.0447,
+        0.1117,
+        0.0445
+       ],
+       [
+        0.0671,
+        0.1094,
+        0.0446
+       ],
+       [
+        0.0894,
+        0.1069,
+        0.0447
+       ],
+       [
+        0.1118,
+        0.1044,
+        0.0447
+       ],
+       [
+        0.1341,
+        0.1016,
+        0.0446
+       ],
+       [
+        0.1565,
+        0.0986,
+        0.0444
+       ],
+       [
+        0.1789,
+        0.0955,
+        0.0441
+       ],
+       [
+        0.2012,
+        0.0922,
+        0.0437
+       ],
+       [
+        0.2236,
+        0.0888,
+        0.0432
+       ],
+       [
+        0.2459,
+        0.0852,
+        0.0426
+       ],
+       [
+        0.2683,
+        0.0814,
+        0.0419
+       ],
+       [
+        0.2906,
+        0.0774,
+        0.041
+       ],
+       [
+        0.313,
+        0.0733,
+        0.0401
+       ],
+       [
+        0.3354,
+        0.069,
+        0.039
+       ],
+       [
+        0.3577,
+        0.0645,
+        0.0377
+       ],
+       [
+        0.3801,
+        0.0598,
+        0.0363
+       ],
+       [
+        0.4024,
+        0.0551,
+        0.0349
+       ],
+       [
+        0.4248,
+        0.0502,
+        0.0333
+       ],
+       [
+        0.4472,
+        0.0452,
+        0.0315
+       ],
+       [
+        0.4695,
+        0.0401,
+        0.0297
+       ],
+       [
+        0.4919,
+        0.035,
+        0.0278
+       ],
+       [
+        0.5142,
+        0.0297,
+        0.0257
+       ],
+       [
+        0.5366,
+        0.0244,
+        0.0235
+       ],
+       [
+        0.5589,
+        0.0191,
+        0.0213
+       ],
+       [
+        0.5813,
+        0.0138,
+        0.0189
+       ],
+       [
+        0.6037,
+        0.0084,
+        0.0165
+       ],
+       [
+        0.626,
+        0.0031,
+        0.014
+       ]
+      ]
+     ],
+     [
+      10000,
+      [
+       [
+        0.0,
+        0.1165,
+        0.0437
+       ],
+       [
+        0.0221,
+        0.1145,
+        0.044
+       ],
+       [
+        0.0441,
+        0.1124,
+        0.0442
+       ],
+       [
+        0.0662,
+        0.1101,
+        0.0443
+       ],
+       [
+        0.0882,
+        0.1077,
+        0.0444
+       ],
+       [
+        0.1103,
+        0.1052,
+        0.0444
+       ],
+       [
+        0.1324,
+        0.1024,
+        0.0443
+       ],
+       [
+        0.1544,
+        0.0995,
+        0.0442
+       ],
+       [
+        0.1765,
+        0.0965,
+        0.0439
+       ],
+       [
+        0.1986,
+        0.0932,
+        0.0435
+       ],
+       [
+        0.2206,
+        0.0899,
+        0.043
+       ],
+       [
+        0.2427,
+        0.0863,
+        0.0424
+       ],
+       [
+        0.2647,
+        0.0826,
+        0.0417
+       ],
+       [
+        0.2868,
+        0.0786,
+        0.0409
+       ],
+       [
+        0.3089,
+        0.0746,
+        0.0399
+       ],
+       [
+        0.3309,
+        0.0703,
+        0.0388
+       ],
+       [
+        0.353,
+        0.0659,
+        0.0376
+       ],
+       [
+        0.3751,
+        0.0613,
+        0.0363
+       ],
+       [
+        0.3971,
+        0.0566,
+        0.0348
+       ],
+       [
+        0.4192,
+        0.0518,
+        0.0332
+       ],
+       [
+        0.4412,
+        0.0469,
+        0.0315
+       ],
+       [
+        0.4633,
+        0.0419,
+        0.0297
+       ],
+       [
+        0.4854,
+        0.0368,
+        0.0277
+       ],
+       [
+        0.5074,
+        0.0316,
+        0.0257
+       ],
+       [
+        0.5295,
+        0.0264,
+        0.0235
+       ],
+       [
+        0.5516,
+        0.0211,
+        0.0213
+       ],
+       [
+        0.5736,
+        0.0158,
+        0.0189
+       ],
+       [
+        0.5957,
+        0.0105,
+        0.0165
+       ],
+       [
+        0.6177,
+        0.0053,
+        0.014
+       ],
+       [
+        0.6398,
+        0.0,
+        0.0114
+       ]
+      ]
+     ]
+    ],
+    "avi": 7.4,
+    "dia": 0.2286,
+    "eff": 0.98,
+    "kv": 880.0,
+    "rm": 0.106,
+    "i0": 0.5,
+    "der": 0.93,
+    "cant": 17.0,
+    "g": 9.807,
+    "rho": 1.2,
+    "s": 0.2262,
+    "b": 0.95,
+    "m": 1.9810289944214876,
+    "thr": 70.0,
+    "vb": 16.8,
+    "rp": 0.03,
+    "v_fresh": 16.5,
+    "v_sag": 14.92,
+    "hot": 0.97
+   }
+  },
+  {
+   "id": "CALC-A-LEVEL-SPEED-RULE",
+   "type": "calculation",
+   "title": "level speed rule",
+   "script": "redesign/qp/A/proofs/claims_a1_flight.py",
+   "function": "level_speed_rule",
+   "equation": "as CALC-A-LEVEL-SPEED, each drag estimate with the THR_MAX the flight card gives for it (reading + 4)",
+   "inputs": {
+    "items": "P:drag.items",
+    "e": "P:drag.e_oswald",
+    "a0": "P:drag.alpha0_deg",
+    "fwd": "P:prop.apc_fwd",
+    "avi": "P:prop.avionics_w",
+    "dia": "P:prop.dia_m",
+    "eff": "P:prop.esc_eff",
+    "kv": "P:prop.kv",
+    "rm": "P:prop.rm_ohm",
+    "i0": "P:prop.i0_a",
+    "der": "P:prop.derate",
+    "cant": "P:prop.cant_deg",
+    "g": "P:env.g_ms2",
+    "rho": "P:env.rho_kgm3",
+    "s": "P:mission.s_m2",
+    "b": "P:mission.span_m",
+    "m": "CL-A-MASS-PRED",
+    "thr": "P:prop.thr_rule",
+    "vb": "P:prop.fwd_bat_v",
+    "rp": "P:prop.rp_ohm",
+    "v_fresh": "P:prop.v_cruise_start",
+    "v_sag": "P:prop.v_sag_rest",
+    "hot": "P:prop.hot_sag"
+   },
+   "units": {
+    "m": "kg"
+   },
+   "outputs": {
+    "v_highest_ms": 19.502581486988873,
+    "v_high_drag_ms": 18.996194220020204,
+    "v_mid_sag_ms": 19.150001719580874
+   },
+   "input_values": {
+    "items": [
+     [
+      "arm tubes 10 mm",
+      0.00877,
+      0.89,
+      1.05,
+      1.2
+     ],
+     [
+      "fin tubes 16 mm behind the 3 mm plate",
+      0.011533,
+      0.5,
+      0.75,
+      0.95
+     ],
+     [
+      "hub sleeves",
+      0.001792,
+      0.5,
+      0.9,
+      1.1
+     ],
+     [
+      "cup plates and motor mounts",
+      0.003586,
+      0.6,
+      0.9,
+      1.2
+     ],
+     [
+      "motors end-on",
+      0.002411,
+      0.4,
+      0.65,
+      0.81
+     ],
+     [
+      "pack, tray, bay cover",
+      0.005164,
+      0.5,
+      0.8,
+      1.05
+     ],
+     [
+      "struts ahead of the wing",
+      0.002808,
+      0.3594,
+      0.611,
+      0.7906
+     ],
+     [
+      "feet",
+      0.00099,
+      0.5,
+      0.9,
+      1.2
+     ],
+     [
+      "wing section on the wing area",
+      0.226196,
+      0.0097,
+      0.0115,
+      0.015
+     ]
+    ],
+    "e": 0.8,
+    "a0": -0.52,
+    "fwd": [
+     [
+      4000,
+      [
+       [
+        0.0,
+        0.1148,
+        0.0461
+       ],
+       [
+        0.0223,
+        0.1128,
+        0.0464
+       ],
+       [
+        0.0447,
+        0.1107,
+        0.0465
+       ],
+       [
+        0.067,
+        0.1084,
+        0.0466
+       ],
+       [
+        0.0893,
+        0.106,
+        0.0467
+       ],
+       [
+        0.1117,
+        0.1034,
+        0.0466
+       ],
+       [
+        0.134,
+        0.1006,
+        0.0465
+       ],
+       [
+        0.1563,
+        0.0977,
+        0.0463
+       ],
+       [
+        0.1787,
+        0.0946,
+        0.046
+       ],
+       [
+        0.201,
+        0.0914,
+        0.0456
+       ],
+       [
+        0.2233,
+        0.088,
+        0.0451
+       ],
+       [
+        0.2457,
+        0.0844,
+        0.0445
+       ],
+       [
+        0.268,
+        0.0806,
+        0.0438
+       ],
+       [
+        0.2903,
+        0.0767,
+        0.043
+       ],
+       [
+        0.3126,
+        0.0726,
+        0.042
+       ],
+       [
+        0.335,
+        0.0683,
+        0.041
+       ],
+       [
+        0.3573,
+        0.0638,
+        0.0398
+       ],
+       [
+        0.3796,
+        0.0592,
+        0.0385
+       ],
+       [
+        0.402,
+        0.0545,
+        0.0371
+       ],
+       [
+        0.4243,
+        0.0496,
+        0.0356
+       ],
+       [
+        0.4466,
+        0.0447,
+        0.034
+       ],
+       [
+        0.469,
+        0.0396,
+        0.0322
+       ],
+       [
+        0.4913,
+        0.0345,
+        0.0304
+       ],
+       [
+        0.5136,
+        0.0293,
+        0.0285
+       ],
+       [
+        0.536,
+        0.024,
+        0.0265
+       ],
+       [
+        0.5583,
+        0.0187,
+        0.0245
+       ],
+       [
+        0.5806,
+        0.0133,
+        0.0223
+       ],
+       [
+        0.603,
+        0.008,
+        0.0201
+       ],
+       [
+        0.6253,
+        0.0027,
+        0.0178
+       ]
+      ]
+     ],
+     [
+      6000,
+      [
+       [
+        0.0,
+        0.1152,
+        0.0447
+       ],
+       [
+        0.022,
+        0.1133,
+        0.045
+       ],
+       [
+        0.044,
+        0.1112,
+        0.0452
+       ],
+       [
+        0.066,
+        0.109,
+        0.0453
+       ],
+       [
+        0.088,
+        0.1066,
+        0.0454
+       ],
+       [
+        0.11,
+        0.1041,
+        0.0454
+       ],
+       [
+        0.1319,
+        0.1013,
+        0.0452
+       ],
+       [
+        0.1539,
+        0.0985,
+        0.0451
+       ],
+       [
+        0.1759,
+        0.0955,
+        0.0448
+       ],
+       [
+        0.1979,
+        0.0922,
+        0.0444
+       ],
+       [
+        0.2199,
+        0.0889,
+        0.0439
+       ],
+       [
+        0.2419,
+        0.0854,
+        0.0434
+       ],
+       [
+        0.2639,
+        0.0817,
+        0.0427
+       ],
+       [
+        0.2859,
+        0.0778,
+        0.0419
+       ],
+       [
+        0.3079,
+        0.0738,
+        0.041
+       ],
+       [
+        0.3299,
+        0.0696,
+        0.0399
+       ],
+       [
+        0.3518,
+        0.0653,
+        0.0388
+       ],
+       [
+        0.3738,
+        0.0608,
+        0.0375
+       ],
+       [
+        0.3958,
+        0.0561,
+        0.0361
+       ],
+       [
+        0.4178,
+        0.0514,
+        0.0346
+       ],
+       [
+        0.4398,
+        0.0465,
+        0.033
+       ],
+       [
+        0.4618,
+        0.0416,
+        0.0312
+       ],
+       [
+        0.4838,
+        0.0365,
+        0.0294
+       ],
+       [
+        0.5058,
+        0.0314,
+        0.0275
+       ],
+       [
+        0.5278,
+        0.0263,
+        0.0255
+       ],
+       [
+        0.5498,
+        0.021,
+        0.0234
+       ],
+       [
+        0.5717,
+        0.0158,
+        0.0212
+       ],
+       [
+        0.5937,
+        0.0106,
+        0.0189
+       ],
+       [
+        0.6157,
+        0.0053,
+        0.0165
+       ],
+       [
+        0.6377,
+        0.0001,
+        0.0141
+       ]
+      ]
+     ],
+     [
+      8000,
+      [
+       [
+        0.0,
+        0.1158,
+        0.044
+       ],
+       [
+        0.0224,
+        0.1138,
+        0.0443
+       ],
+       [
+        0.0447,
+        0.1117,
+        0.0445
+       ],
+       [
+        0.0671,
+        0.1094,
+        0.0446
+       ],
+       [
+        0.0894,
+        0.1069,
+        0.0447
+       ],
+       [
+        0.1118,
+        0.1044,
+        0.0447
+       ],
+       [
+        0.1341,
+        0.1016,
+        0.0446
+       ],
+       [
+        0.1565,
+        0.0986,
+        0.0444
+       ],
+       [
+        0.1789,
+        0.0955,
+        0.0441
+       ],
+       [
+        0.2012,
+        0.0922,
+        0.0437
+       ],
+       [
+        0.2236,
+        0.0888,
+        0.0432
+       ],
+       [
+        0.2459,
+        0.0852,
+        0.0426
+       ],
+       [
+        0.2683,
+        0.0814,
+        0.0419
+       ],
+       [
+        0.2906,
+        0.0774,
+        0.041
+       ],
+       [
+        0.313,
+        0.0733,
+        0.0401
+       ],
+       [
+        0.3354,
+        0.069,
+        0.039
+       ],
+       [
+        0.3577,
+        0.0645,
+        0.0377
+       ],
+       [
+        0.3801,
+        0.0598,
+        0.0363
+       ],
+       [
+        0.4024,
+        0.0551,
+        0.0349
+       ],
+       [
+        0.4248,
+        0.0502,
+        0.0333
+       ],
+       [
+        0.4472,
+        0.0452,
+        0.0315
+       ],
+       [
+        0.4695,
+        0.0401,
+        0.0297
+       ],
+       [
+        0.4919,
+        0.035,
+        0.0278
+       ],
+       [
+        0.5142,
+        0.0297,
+        0.0257
+       ],
+       [
+        0.5366,
+        0.0244,
+        0.0235
+       ],
+       [
+        0.5589,
+        0.0191,
+        0.0213
+       ],
+       [
+        0.5813,
+        0.0138,
+        0.0189
+       ],
+       [
+        0.6037,
+        0.0084,
+        0.0165
+       ],
+       [
+        0.626,
+        0.0031,
+        0.014
+       ]
+      ]
+     ],
+     [
+      10000,
+      [
+       [
+        0.0,
+        0.1165,
+        0.0437
+       ],
+       [
+        0.0221,
+        0.1145,
+        0.044
+       ],
+       [
+        0.0441,
+        0.1124,
+        0.0442
+       ],
+       [
+        0.0662,
+        0.1101,
+        0.0443
+       ],
+       [
+        0.0882,
+        0.1077,
+        0.0444
+       ],
+       [
+        0.1103,
+        0.1052,
+        0.0444
+       ],
+       [
+        0.1324,
+        0.1024,
+        0.0443
+       ],
+       [
+        0.1544,
+        0.0995,
+        0.0442
+       ],
+       [
+        0.1765,
+        0.0965,
+        0.0439
+       ],
+       [
+        0.1986,
+        0.0932,
+        0.0435
+       ],
+       [
+        0.2206,
+        0.0899,
+        0.043
+       ],
+       [
+        0.2427,
+        0.0863,
+        0.0424
+       ],
+       [
+        0.2647,
+        0.0826,
+        0.0417
+       ],
+       [
+        0.2868,
+        0.0786,
+        0.0409
+       ],
+       [
+        0.3089,
+        0.0746,
+        0.0399
+       ],
+       [
+        0.3309,
+        0.0703,
+        0.0388
+       ],
+       [
+        0.353,
+        0.0659,
+        0.0376
+       ],
+       [
+        0.3751,
+        0.0613,
+        0.0363
+       ],
+       [
+        0.3971,
+        0.0566,
+        0.0348
+       ],
+       [
+        0.4192,
+        0.0518,
+        0.0332
+       ],
+       [
+        0.4412,
+        0.0469,
+        0.0315
+       ],
+       [
+        0.4633,
+        0.0419,
+        0.0297
+       ],
+       [
+        0.4854,
+        0.0368,
+        0.0277
+       ],
+       [
+        0.5074,
+        0.0316,
+        0.0257
+       ],
+       [
+        0.5295,
+        0.0264,
+        0.0235
+       ],
+       [
+        0.5516,
+        0.0211,
+        0.0213
+       ],
+       [
+        0.5736,
+        0.0158,
+        0.0189
+       ],
+       [
+        0.5957,
+        0.0105,
+        0.0165
+       ],
+       [
+        0.6177,
+        0.0053,
+        0.014
+       ],
+       [
+        0.6398,
+        0.0,
+        0.0114
+       ]
+      ]
+     ]
+    ],
+    "avi": 7.4,
+    "dia": 0.2286,
+    "eff": 0.98,
+    "kv": 880.0,
+    "rm": 0.106,
+    "i0": 0.5,
+    "der": 0.93,
+    "cant": 17.0,
+    "g": 9.807,
+    "rho": 1.2,
+    "s": 0.2262,
+    "b": 0.95,
+    "m": 1.9810289944214876,
+    "thr": [
+     67,
+     71,
+     74
+    ],
+    "vb": 16.8,
+    "rp": 0.03,
+    "v_fresh": 16.5,
+    "v_sag": 14.92,
+    "hot": 0.97
+   }
+  },
+  {
+   "id": "CALC-A-SPEED-HELD",
+   "type": "calculation",
+   "title": "speed held",
+   "script": "redesign/qp/A/proofs/claims_a1_flight.py",
+   "function": "speed_held",
+   "equation": "speed asked for + error of the speed that is held",
+   "inputs": {
+    "v": "P:mission.cruise_ms",
+    "err": "P:prop.speed_err_ms"
+   },
+   "outputs": {
+    "value": 19.0
+   },
+   "input_values": {
+    "v": 18.5,
+    "err": 0.5
+   }
+  },
+  {
+   "id": "CALC-A-SPEED-SLOWEST",
+   "type": "calculation",
+   "title": "speed slowest",
+   "script": "redesign/qp/A/proofs/claims_a1_flight.py",
+   "function": "speed_slowest",
+   "equation": "speed asked for - error of the speed that is held",
+   "inputs": {
+    "v": "P:mission.cruise_ms",
+    "err": "P:prop.speed_err_ms"
+   },
+   "outputs": {
+    "value": 18.0
+   },
+   "input_values": {
+    "v": 18.5,
+    "err": 0.5
+   }
+  },
+  {
+   "id": "CALC-A-VNE",
+   "type": "calculation",
+   "title": "vne",
+   "script": "redesign/qp/A/proofs/claims_a1_flight.py",
+   "function": "vne",
+   "equation": "never-exceed speed = 0.9 x VD (14 CFR 23.1505)",
+   "inputs": {
+    "vd": "P:req.vd_ms",
+    "k": "P:req.vne_over_vd"
+   },
+   "outputs": {
+    "value": 21.6
+   },
+   "input_values": {
+    "vd": 24.0,
+    "k": 0.9
+   }
+  },
+  {
+   "id": "CALC-A-VH-MAX",
+   "type": "calculation",
+   "title": "vh max",
+   "script": "redesign/qp/A/proofs/claims_a1_flight.py",
+   "function": "vh_max",
+   "equation": "highest level speed allowed = VD / 1.25",
+   "inputs": {
+    "vd": "P:req.vd_ms",
+    "k": "P:req.vd_over_vh"
+   },
+   "outputs": {
+    "value": 19.2
+   },
+   "input_values": {
+    "vd": 24.0,
+    "k": 1.25
    }
   },
   {
@@ -1458,28 +4795,21 @@
    "title": "fence bound",
    "script": "redesign/qp/A/proofs/claims_a1_flight.py",
    "function": "fence_bound",
-   "equation": "bound = L/2 + R + run-out (any direction after cruise BATT_LOW)",
+   "equation": "bound = farthest point from home in the simulated flights inside the flight card, without the three cases of the clear circle",
    "inputs": {
-    "leg": "P:mission.leg_m",
-    "r": "CL-A-CRUISE-RADIUS",
-    "runout": "P:mission.runout_m"
-   },
-   "units": {
-    "r": "m"
+    "far": "P:mission.far_m"
    },
    "outputs": {
-    "bound_m": 226.22284711454228
+    "bound_m": 225.7
    },
    "input_values": {
-    "leg": 150.0,
-    "r": 57.22284711454229,
-    "runout": 94.0
+    "far": 225.7
    }
   },
   {
    "id": "CL-A-CRUISE-NEED",
    "type": "claim",
-   "title": "Cruise time the mission needs (300 m reference lap)",
+   "title": "Cruise time the mission needs (75 m racetrack leg, 25 deg of bank)",
    "calc": "CALC-A-CRUISE-NEED",
    "output": "need_s",
    "unit": "s",
@@ -1490,19 +4820,48 @@
    "verifies": [
     "A-D2"
    ],
-   "how": "Flight card 4b: settle 15 s, 2 laps, 1 go-around, run-in <= 1/2 lap at the cruise speed (18 m/s, D-255); requirement 3.5 min = 210 s (A-D2).",
-   "note": "limit 210 s = the 3.5 min requirement of A-D2 / MISSION s2",
-   "value": 201.57756293265368
+   "how": "Flight card 4b: settle 15 s, 2 laps, 1 go-around lap, run-in of half a lap at 18.5 m/s; requirement 3.5 min = 210 s (A-D2).",
+   "note": "D-290 (AM-458, D1 and D8): the need is worked out on the lap that is flown: 620 m, 33.5 s (D-300: 75 m legs with 25 deg of bank take the same time as 120 m legs with 30 deg). It was 201.6 s on a 300 m reference lap that nobody was going to fly.",
+   "value": 132.34168527369462
   },
   {
    "id": "CL-A-CRUISE-RADIUS",
    "type": "claim",
-   "title": "Turn radius at the cruise speed (18 m/s, D-255), 30 deg bank",
+   "title": "Turn radius at the cruise speed (18.5 m/s) with 25 deg of bank (D-300)",
    "calc": "CALC-A-CRUISE-NEED",
    "output": "radius_m",
    "unit": "m",
-   "how": "R = V^2 / (g tan 30) = 57.2 m at 18 m/s.",
-   "value": 57.22284711454229
+   "how": "R = V^2 / (g tan 25) = 74.8 m at 18.5 m/s. First laps: read the circle from the GPS track.",
+   "value": 74.84016452986606
+  },
+  {
+   "id": "CL-A-HOVER-BUDGET",
+   "type": "claim",
+   "title": "Hover time taken from the pack before cruise is counted",
+   "calc": "CALC-A-HOVER-BUDGET",
+   "output": "value",
+   "unit": "s",
+   "parts": [
+    "PWR-001"
+   ],
+   "how": "Climb to 35 m 17.5 s, hold 15 s, descent from 53 m to 6 m 39.2 s, last 6 m 20 s, landing detection 5 s, one go-around 40 s. TP-19: read the times from the first full-mission log.",
+   "note": "Information, no limit: a derived budget (AM-105). The descent starts 8 m above the lap height of 45 m (D-300), kept from the first simulator runs, where the back-transition gained about 8 m; in the final runs it gains under 2 m, so 5 s of this budget are spare.",
+   "value": 136.66666666666669
+  },
+  {
+   "id": "CL-A-DRAG-AREA",
+   "type": "claim",
+   "title": "Cruise drag area of the aircraft without the wing's induced drag (middle estimate)",
+   "calc": "CALC-A-DRAG",
+   "output": "cda_m2",
+   "unit": "m2",
+   "parts": [
+    "CGE-002-A",
+    "FIN-001-L"
+   ],
+   "how": "First level flight (TP-11): throttle, volts and amps at 18.5 m/s give the drag.",
+   "note": "Information, no limit. Range 0.0239 to 0.0419 m2 (D-290). The bare arm tubes and fin tubes make up about half of it. The old figure was 0.0081 m2 and no claim uses it any more.",
+   "value": 0.033604742
   },
   {
    "id": "CL-A-CRUISE-AVAIL",
@@ -1522,13 +4881,138 @@
     "PWR-001",
     "PRP-003"
    ],
-   "how": "Hover budget 141.7 s with a 15 s hold at 50 m (D-288, a flight-procedure limit, EST until flown). TP-1 replaces the 0.93 derate, then TP-20: cruise from the end of the climb to BATT_LOW >= 201.6 s on the 300 m reference lap (the flown 150 m course needs about 143 s), BATT_LOW at 790 mAh left of 2800. Power constants are EST (eta_p 0.26 x 0.76); the cruise drag waits for decision D1. With the double-check's middle drag the time is about 180 s and this claim FAILS (V1, E1-1).",
-   "value": 231.7734677461722
+   "how": "TP-1 replaces the 0.93 thrust factor, then TP-20: fly 132.3 s of cruise on the 75 m racetrack and have 1,360 mAh left when back in hover (790 mAh for BATT_LOW, the rest for one go-around, the descent and the landing).",
+   "note": "Provisional until TP-1 measures the hover watts and the first level flight measures the cruise power.",
+   "value": 170.77194979928004
+  },
+  {
+   "id": "CL-A-CRUISE-AVAIL-HIGH",
+   "type": "claim",
+   "title": "Cruise time to BATT_LOW with the high drag estimate and 3 % more mass",
+   "calc": "CALC-A-ENDURANCE-HIGH",
+   "output": "cruise_s",
+   "unit": "s",
+   "limit": {
+    "op": ">=",
+    "ref": "CL-A-CRUISE-NEED"
+   },
+   "verifies": [
+    "A-D2"
+   ],
+   "parts": [
+    "PWR-001",
+    "PRP-003"
+   ],
+   "how": "As CL-A-CRUISE-AVAIL.",
+   "note": "Provisional until TP-1 measures the hover watts and the first level flight measures the cruise power. With the hover power measured in Alabama (384 W at 1.979 kg) in place of the propeller table the time is 140 s at middle drag (+6 % on the need) and 120 s at high drag (9 % short); with 3 % more mass 130 s (2 % short) and 112 s (16 % short). So the bench test TP-1 decides: 79 W per motor or less passes at high drag, 90 W at middle drag; the measured Alabama power is 87 W.",
+   "value": 139.09325507267528
+  },
+  {
+   "id": "CL-A-LEVEL-SPEED",
+   "type": "claim",
+   "title": "First level flight (THR_MAX 70): highest level speed if the airspeed sensor reads low and the drag is at the low estimate",
+   "calc": "CALC-A-LEVEL-SPEED",
+   "output": "v_low_drag_ms",
+   "unit": "m/s",
+   "limit": {
+    "op": "<=",
+    "ref": "CL-A-VNE"
+   },
+   "verifies": [
+    "A-P13"
+   ],
+   "how": "First cruise log: throttle, volts and airspeed in level flight. The throttle reading sets THR_MAX for the next flight (flight card).",
+   "note": "D-300. This is the fault case: with a sensor that reads right the autopilot holds 18.5 m/s and the ceiling is not reached. THR_MAX 66 for the first flight is withdrawn: at high drag the aircraft could not hold its speed with it.",
+   "value": 20.325120596739218
+  },
+  {
+   "id": "CL-A-LEVEL-SPEED-RULE",
+   "type": "claim",
+   "title": "Later flights (THR_MAX = first reading + 4): highest level speed if the airspeed sensor reads low, worst of the low and middle drag estimates",
+   "calc": "CALC-A-LEVEL-SPEED-RULE",
+   "output": "v_highest_ms",
+   "unit": "m/s",
+   "limit": {
+    "op": "<=",
+    "ref": "CL-A-VNE"
+   },
+   "verifies": [
+    "A-P13"
+   ],
+   "how": "First level flight: read the throttle at 18.5 m/s, add 4, round down, 75 at most; no wing-borne flight above a reading of 71.",
+   "note": "D-300, docs/audits/2026-12-24-T390-cruise-rule.md. Pack at the start of cruise.",
+   "value": 19.502581486988873
+  },
+  {
+   "id": "CL-A-SPEED-HELD",
+   "type": "claim",
+   "title": "Speed held in cruise with the allowed error of the airspeed",
+   "calc": "CALC-A-SPEED-HELD",
+   "output": "value",
+   "unit": "m/s",
+   "limit": {
+    "op": "<=",
+    "ref": "CL-A-VH-MAX"
+   },
+   "verifies": [
+    "A-P13"
+   ],
+   "how": "Airspeed calibration on the first circles, then the airspeed trace of the first cruise log.",
+   "value": 19.0
+  },
+  {
+   "id": "CL-A-SPEED-SLOWEST",
+   "type": "claim",
+   "title": "Slowest true speed in cruise with the allowed error of the airspeed",
+   "calc": "CALC-A-SPEED-SLOWEST",
+   "output": "value",
+   "unit": "m/s",
+   "how": "Airspeed calibration on the first circles (flight card): the reading is right to 0.5 m/s.",
+   "note": "The stall margin is judged at this speed, not at the 18.5 m/s on the display (review T-400, M13).",
+   "value": 18.0
+  },
+  {
+   "id": "CL-A-VNE",
+   "type": "claim",
+   "title": "Never-exceed speed",
+   "calc": "CALC-A-VNE",
+   "output": "value",
+   "unit": "m/s",
+   "how": "0.9 x VD 24 m/s = 21.6 m/s (14 CFR 23.1505). Flight card: throttle back above it.",
+   "value": 21.6
+  },
+  {
+   "id": "CL-A-VH-MAX",
+   "type": "claim",
+   "title": "Highest level speed allowed by the design dive speed",
+   "calc": "CALC-A-VH-MAX",
+   "output": "value",
+   "unit": "m/s",
+   "how": "VD 24 m/s / 1.25 = 19.2 m/s (D-186).",
+   "value": 19.2
+  },
+  {
+   "id": "CL-A-LEVEL-SPEED-HIGH-DRAG",
+   "type": "claim",
+   "title": "Level speed late in the flight at the high drag estimate, THR_MAX by the rule (74)",
+   "calc": "CALC-A-LEVEL-SPEED-RULE",
+   "output": "v_high_drag_ms",
+   "unit": "m/s",
+   "limit": {
+    "op": ">=",
+    "ref": "P:mission.cruise_ms"
+   },
+   "verifies": [
+    "A-D2"
+   ],
+   "how": "First cruise log: the aircraft holds 18.5 m/s with the throttle below the ceiling.",
+   "note": "Pack with 20 % left, hot motors. On the first level flight (THR_MAX 70) the high drag estimate gives about 18.1 m/s at that point, so that flight is one circle and back.",
+   "value": 18.996194220020204
   },
   {
    "id": "CL-A-FENCE",
    "type": "claim",
-   "title": "Any-direction bound after a cruise BATT_LOW",
+   "title": "Farthest point from home in every simulated flight inside the flight card (without the circle down after a low battery, a fence crossed on purpose and a failed airspeed sensor)",
    "calc": "CALC-A-FENCE",
    "output": "bound_m",
    "unit": "m",
@@ -1539,8 +5023,126 @@
    "verifies": [
     "A-P24"
    ],
-   "how": "Racetrack leg 150 m, FENCE_RADIUS 240. Run-out 94 m is EST. With the 110.2 m seen in one 4 m/s wind run the bound is 242.4 m and this claim FAILS; waits for decision D8.",
-   "value": 226.22284711454228
+   "how": "Flight card: transition into the wind, laps kept centred on home. First turn into the wind, laps with 75 m legs and 25 deg of bank (D-300), FENCE_RADIUS from A.param; the number is the worst flight of the final round.",
+   "note": "Every flight inside the flight card; a lost radio alone is held to this line too (206 m flown). The 350 m circle (CL-A-CLEAR-CIRCLE) counts instead only in the circle down after a low battery (D-303; 26 simulated flights cross the fence there), for a fence crossed on purpose and for an airspeed sensor that fails. A transition with the wind behind is forbidden by the flight card and is not in this number.",
+   "value": 225.7
+  },
+  {
+   "id": "CALC-A-CLEAR",
+   "type": "calculation",
+   "title": "clear circle",
+   "script": "redesign/qp/A/proofs/claims_a1_flight.py",
+   "function": "clear_circle",
+   "equation": "farthest simulated point of the three cases of the clear circle",
+   "inputs": {
+    "far": "P:mission.far_breach_m"
+   },
+   "outputs": {
+    "clear_m": 333.9
+   },
+   "input_values": {
+    "far": 333.9
+   }
+  },
+  {
+   "id": "CL-A-CLEAR-CIRCLE",
+   "type": "claim",
+   "title": "Farthest point from home after any fault: battery, radio, GPS or airspeed sensor lost",
+   "calc": "CALC-A-CLEAR",
+   "output": "clear_m",
+   "unit": "m",
+   "limit": {
+    "op": "<=",
+    "ref": "P:req.clear_circle_m"
+   },
+   "verifies": [
+    "A-P24"
+   ],
+   "how": "Flight card: a circle of 350 m around home without people or buildings. The field is not chosen yet.",
+   "note": "D-300. Battery and radio fail 18 m inside the fence with the aircraft flying outward; the autopilot turns it round and lands it.",
+   "value": 333.9
+  },
+  {
+   "id": "CALC-A-TURN-MED",
+   "type": "calculation",
+   "title": "turn median",
+   "script": "redesign/qp/A/proofs/claims_a1_flight.py",
+   "function": "turn_median",
+   "equation": "lowest median of (airspeed / stall speed at the flown bank and mass) in the level turns, all flights",
+   "inputs": {
+    "k": "P:sim.turn_med"
+   },
+   "outputs": {
+    "ratio": 1.195
+   },
+   "input_values": {
+    "k": 1.195
+   }
+  },
+  {
+   "id": "CALC-A-TURN-LOW",
+   "type": "calculation",
+   "title": "turn lowest",
+   "script": "redesign/qp/A/proofs/claims_a1_flight.py",
+   "function": "turn_lowest",
+   "equation": "lowest moment of (airspeed / stall speed at the flown bank and mass) in the level turns, all flights",
+   "inputs": {
+    "k": "P:sim.turn_low"
+   },
+   "outputs": {
+    "ratio": 1.132
+   },
+   "input_values": {
+    "k": 1.132
+   }
+  },
+  {
+   "id": "CL-A-TURN-MEDIAN",
+   "type": "claim",
+   "title": "Stall margin in the turns, median of the worst flight",
+   "calc": "CALC-A-TURN-MED",
+   "output": "ratio",
+   "unit": "x stall",
+   "limit": {
+    "op": ">=",
+    "ref": "P:req.turn_med_min"
+   },
+   "verifies": [
+    "A-P6"
+   ],
+   "parts": [
+    "WNG-001"
+   ],
+   "how": "Airspeed and bank in the first laps, after TP-11 has measured the stall speed.",
+   "assumes": [
+    "ASM-A-CLMAX"
+   ],
+   "note": "D-300: ROLL_LIMIT_DEG 25, 18.5 m/s.",
+   "value": 1.195
+  },
+  {
+   "id": "CL-A-TURN-LOWEST",
+   "type": "claim",
+   "title": "Stall margin in the turns, lowest moment of every flight",
+   "calc": "CALC-A-TURN-LOW",
+   "output": "ratio",
+   "unit": "x stall",
+   "limit": {
+    "op": ">=",
+    "ref": "P:req.turn_low_min"
+   },
+   "verifies": [
+    "A-P6"
+   ],
+   "parts": [
+    "WNG-001"
+   ],
+   "how": "As the median. This claim sets the wind limit for flights with a transition (2.0 m/s read at 2 m); a higher measured CLmax raises it.",
+   "assumes": [
+    "ASM-A-CLMAX"
+   ],
+   "note": "D-300, docs/audits/2026-12-24-T390-cruise-rule.md.",
+   "value": 1.132
   },
   {
    "id": "CALC-A-STALL-PRED",
@@ -1566,11 +5168,11 @@
     "ASM-A-CLMAX"
    ],
    "outputs": {
-    "vs_ms": 13.805499288824477,
-    "k_vs_ms": 17.94714907547182
+    "vs_ms": 13.815319924855448,
+    "k_vs_ms": 17.959915902312083
    },
    "input_values": {
-    "m": 1.9782135619834709,
+    "m": 1.9810289944214876,
     "g": 9.807,
     "rho": 1.2,
     "s": 0.2262,
@@ -1587,7 +5189,7 @@
    "unit": "m/s",
    "limit": {
     "op": "<=",
-    "ref": "P:mission.cruise_ms"
+    "ref": "CL-A-SPEED-SLOWEST"
    },
    "verifies": [
     "A-P6"
@@ -1595,11 +5197,12 @@
    "parts": [
     "WNG-001"
    ],
-   "how": "Thin: it fails from about +1 % mass. TP-11: the measured CLmax must be 0.746 or more at 1.9788 kg (0.768 at mass +3 %) to keep 1.3 Vs <= 18 m/s. UIUC section data suggest 0.75 to 0.91 for the wing (ASM-A-CLMAX).",
+   "how": "TP-11: the measured CLmax must be 0.747 or more at 1.981 kg, 0.750 at 1.99 kg and 0.762 at 2.02 kg to keep 1.3 Vs <= 18.0 m/s. UIUC section data suggest 0.75 to 0.91 for the wing (ASM-A-CLMAX).",
    "assumes": [
     "ASM-A-CLMAX"
    ],
-   "value": 17.94714907547182
+   "note": "THIN: 0.2 % on an estimated CLmax. Judged at the slowest true speed the calibration allows, 18.0 m/s; at the 18.5 m/s on the display the margin would be 2.9 %. Over 1.99 kg it does not pass on the estimate: until TP-11 has measured CLmax such an aircraft makes the transition in still air only (D-297). The flight simulation is no evidence for 0.75: its wing carries 0.726 with straight elevons and 0.54 trimmed (T-435).",
+   "value": 17.959915902312083
   },
   {
    "id": "CALC-A-YAW",
@@ -1755,24 +5358,24 @@
   {
    "id": "CALC-A-WIND-LEAN-READ",
    "type": "calculation",
-   "title": "Stored result: Belly-on hover lean at 5 m/s (SITL max)",
+   "title": "Stored result: Belly-on hover lean at 5 m/s (largest simulated)",
    "script": "redesign/qp/A/proofs/claims_a1_flight.py",
    "function": "read_value",
-   "equation": "D-286 round (mechanism/out/D286_sims/REPORT.md, 1.9788 kg, flying CG 27.53 mm): run D286_belly5, 5 m/s belly-on, 1 m/s turbulence; read, not re-run",
+   "equation": "final round of 2026-12-24 and 25 (docs/audits/2026-12-24-decision-fixes.md, results table; mechanism/out/T353_table/final_FN7b.json), 1.9810 kg, flying CG 27.06 mm: run FN7_belly5, 5 m/s belly-on, 1 m/s turbulence; read, not re-run",
    "inputs": {
     "v": "P:sim.lean_belly_5ms_deg"
    },
    "outputs": {
-    "v": 28.5
+    "v": 28.6
    },
    "input_values": {
-    "v": 28.5
+    "v": 28.6
    }
   },
   {
    "id": "CL-A-WIND-LEAN",
    "type": "claim",
-   "title": "Belly-on hover lean at 5 m/s (SITL max)",
+   "title": "Belly-on hover lean at 5 m/s (largest simulated)",
    "calc": "CALC-A-WIND-LEAN-READ",
    "output": "v",
    "unit": "deg",
@@ -1787,29 +5390,29 @@
     "WNG-001"
    ],
    "how": "Tethered hover with the wing edge into the wind; the heading rule keeps the belly out of the wind above 3 m/s.",
-   "value": 28.5
+   "value": 28.6
   },
   {
    "id": "CALC-A-WIND-OUTPUT-READ",
    "type": "calculation",
-   "title": "Stored result: Longest time any motor is at or above 0.85 output, 4 m/s turbulence hover (SITL, 1.9788 kg)",
+   "title": "Stored result: Longest time any motor is at or above 0.85 output, any flight phase, up to the wind limits of the flight card",
    "script": "redesign/qp/A/proofs/claims_a1_flight.py",
    "function": "read_value",
-   "equation": "D-286 round (mechanism/out/D286_sims/REPORT.md, 1.9788 kg, flying CG 27.53 mm): 8 hover-wind runs, 4 m/s + 1 m/s turbulence; read, not re-run",
+   "equation": "final round of 2026-12-24 and 25 (docs/audits/2026-12-24-decision-fixes.md, results table; mechanism/out/T353_table/final_FN7b.json), 1.9810 kg, flying CG 27.06 mm: worst of all runs and phases, the heaviest aircraft of the card (D-297) included; read, not re-run",
    "inputs": {
     "v": "P:sim.wind_ge85_s"
    },
    "outputs": {
-    "v": 0.0
+    "v": 0.65
    },
    "input_values": {
-    "v": 0.0
+    "v": 0.65
    }
   },
   {
    "id": "CL-A-WIND-OUTPUT",
    "type": "claim",
-   "title": "Longest time any motor is at or above 0.85 output, 4 m/s turbulence hover (SITL, 1.9788 kg)",
+   "title": "Longest time any motor is at or above 0.85 output, any flight phase, up to the wind limits of the flight card",
    "calc": "CALC-A-WIND-OUTPUT-READ",
    "output": "v",
    "unit": "s",
@@ -1826,31 +5429,31 @@
     "PRP-001-LR",
     "PRP-001-LL"
    ],
-   "how": "Log motor outputs in the tethered turbulence hover at <= 4 m/s mean: no motor above 0.85 for more than 0.5 s, none at full output.",
-   "note": "Highest output in the 8 runs 0.802 (P:sim.wind_peak): reported, not a limit.",
-   "value": 0.0
+   "how": "Log motor outputs in the tethered hover at the wind limit (2.5 m/s, read at 2 m): no motor above 0.85 for more than 0.5 s, none at full output.",
+   "note": "D-295: until then this claim read the pure hover runs only and left out the mode changes. The same 0.5 s holds after the forward hand-over, because the hover assist steers with the motors there too (review T-355 B1). Highest output in the pure hover runs: P:sim.wind_peak, reported, not a limit.",
+   "value": 0.65
   },
   {
    "id": "CALC-A-WIND-CAP-READ",
    "type": "calculation",
-   "title": "Stored result: Time any motor is at the spin cap, 4 m/s turbulence hover (SITL, 1.9788 kg)",
+   "title": "Stored result: Time any motor is at full output (the spin cap), any flight phase, up to the wind limits of the flight card",
    "script": "redesign/qp/A/proofs/claims_a1_flight.py",
    "function": "read_value",
-   "equation": "same 8 SITL runs; read, not re-run",
+   "equation": "final round of 2026-12-24 and 25 (docs/audits/2026-12-24-decision-fixes.md, results table; mechanism/out/T353_table/final_FN7b.json), 1.9810 kg, flying CG 27.06 mm: worst of all runs and phases, the heaviest aircraft of the card (D-297) included; read, not re-run",
    "inputs": {
     "v": "P:sim.wind_cap_s"
    },
    "outputs": {
-    "v": 0.0
+    "v": 0.2
    },
    "input_values": {
-    "v": 0.0
+    "v": 0.2
    }
   },
   {
    "id": "CL-A-WIND-CAP",
    "type": "claim",
-   "title": "Time any motor is at the spin cap, 4 m/s turbulence hover (SITL, 1.9788 kg)",
+   "title": "Time any motor is at full output (the spin cap), any flight phase, up to the wind limits of the flight card",
    "calc": "CALC-A-WIND-CAP-READ",
    "output": "v",
    "unit": "s",
@@ -1867,30 +5470,30 @@
     "PRP-001-LR",
     "PRP-001-LL"
    ],
-   "how": "Log motor outputs in the tethered turbulence hover: no sample at the cap.",
-   "value": 0.0
+   "how": "Log motor outputs in the tethered turbulence hover and in the first transitions: no sample at the cap.",
+   "value": 0.2
   },
   {
    "id": "CALC-A-CNBETA-READ",
    "type": "calculation",
-   "title": "Stored result: Directional stability Cn_beta in cruise (18 m/s, CG 27.53 mm, 1.9788 kg; fins + wing + propeller estimate)",
+   "title": "Stored result: Directional stability Cn_beta in cruise (18 m/s, CG 27.06 mm, 1.9810 kg; fins + wing + propeller estimate)",
    "script": "redesign/qp/A/proofs/claims_a1_flight.py",
    "function": "read_value",
-   "equation": "python -I sitl/latdir_a.py 18 27.53 0.3 1.9788: N_v from a_aero.airframe central differences, Cn_beta = N_v V / (q S b), plus -4 kp A_disc x_p / (S b) for the propellers, x_p from the propeller plane; read, not re-run",
+   "equation": "python -I sitl/latdir_a.py 18 27.06 0.3 1.9810: N_v from a_aero.airframe central differences, Cn_beta = N_v V / (q S b), plus -4 kp A_disc x_p / (S b) for the propellers, x_p from the propeller plane; read, not re-run",
    "inputs": {
     "v": "P:sim.cn_beta"
    },
    "outputs": {
-    "v": 0.17652
+    "v": 0.17626
    },
    "input_values": {
-    "v": 0.17652
+    "v": 0.17626
    }
   },
   {
    "id": "CL-A-CNBETA",
    "type": "claim",
-   "title": "Directional stability Cn_beta in cruise (18 m/s, CG 27.53 mm, 1.9788 kg; fins + wing + propeller estimate)",
+   "title": "Directional stability Cn_beta in cruise (18 m/s, CG 27.06 mm, 1.9810 kg; fins + wing + propeller estimate)",
    "calc": "CALC-A-CNBETA-READ",
    "output": "v",
    "unit": "1/rad",
@@ -1907,7 +5510,7 @@
     "WNG-001"
    ],
    "how": "First cruise sorties: read the yaw response to the TP-19 roll doublets (Dutch roll period about 0.76 s, damping 0.15 EST) from the IMU log.",
-   "value": 0.17652
+   "value": 0.17626
   },
   {
    "id": "CALC-A-TIPOVER-READ",
@@ -1915,15 +5518,15 @@
    "title": "Stored result: Static tip-over angle on the fin tips",
    "script": "redesign/qp/A/proofs/claims_a1_flight.py",
    "function": "read_value",
-   "equation": "SIZING-A s4 geometry (feet 0.36 m apart, CG 0.275 m above); read, not recomputed",
+   "equation": "tip about the outer pad edge toward the CG, drawn pads and CG (mechanism/out/T351_trim/tip_2704.txt, 2026-12-24); read, not recomputed",
    "inputs": {
     "v": "P:sim.tipover_deg"
    },
    "outputs": {
-    "v": 30.77
+    "v": 30.74
    },
    "input_values": {
-    "v": 30.77
+    "v": 30.74
    }
   },
   {
@@ -1948,30 +5551,103 @@
     "FIN-001-R",
     "FIN-001-L"
    ],
-   "how": "Tilt test of the built aircraft on its feet (CG 20-26 mm): tips over at >= 30 deg.",
-   "value": 30.77
+   "how": "Tilt test of the built aircraft on its feet with the pack at the forward stop: tips over at >= 30 deg.",
+   "note": "Pack at the forward stop, the worst place for the pack; as flown 31.18 deg.",
+   "value": 30.74
+  },
+  {
+   "id": "CALC-A-TIP-LEAN",
+   "type": "calculation",
+   "title": "tip lean",
+   "script": "redesign/qp/A/proofs/claims_a1_flight.py",
+   "function": "tip_lean",
+   "equation": "allowed lean after contact = static tip-over angle / 1.5",
+   "inputs": {
+    "a": "P:sim.tipover_deg",
+    "k": "P:req.tip_lean_factor"
+   },
+   "outputs": {
+    "deg": 20.493333333333332
+   },
+   "input_values": {
+    "a": 30.74,
+    "k": 1.5
+   }
+  },
+  {
+   "id": "CL-A-TIP-LEAN-MAX",
+   "type": "claim",
+   "title": "Largest lean allowed on the ground after a landing",
+   "calc": "CALC-A-TIP-LEAN",
+   "output": "deg",
+   "unit": "deg",
+   "how": "Tilt test as CL-A-TIPOVER.",
+   "value": 20.493333333333332
+  },
+  {
+   "id": "CALC-A-LAND-UPRIGHT-READ",
+   "type": "calculation",
+   "title": "Stored result: Automatic landing in wind up to the limit of the flight card: largest lean after the feet touch (90 = on its back)",
+   "script": "redesign/qp/A/proofs/claims_a1_flight.py",
+   "function": "read_value",
+   "equation": "final round of 2026-12-24 and 25 (docs/audits/2026-12-24-decision-fixes.md, results table; mechanism/out/T353_table/final_FN7b.json), 1.9810 kg, flying CG 27.06 mm: largest lean from contact to the end of the log over every automatic landing in up to 3 m/s of wind read at 2 m, the heaviest aircraft of the card included; read, not re-run",
+   "inputs": {
+    "v": "P:sim.land_after_deg"
+   },
+   "outputs": {
+    "v": 6.1
+   },
+   "input_values": {
+    "v": 6.1
+   }
+  },
+  {
+   "id": "CL-A-LAND-UPRIGHT",
+   "type": "claim",
+   "title": "Automatic landing in wind up to the limit of the flight card: largest lean after the feet touch (90 = on its back)",
+   "calc": "CALC-A-LAND-UPRIGHT-READ",
+   "output": "v",
+   "unit": "deg",
+   "limit": {
+    "op": "<=",
+    "ref": "CL-A-TIP-LEAN-MAX"
+   },
+   "verifies": [
+    "A-P9"
+   ],
+   "parts": [
+    "GER-001-UR",
+    "GER-001-UL",
+    "GER-001-LR",
+    "GER-001-LL",
+    "FIN-001-R",
+    "FIN-001-L"
+   ],
+   "how": "TEST-PLAN-O4B.md 2.0b steps 4 to 7: tethered, then free automatic landings with landing.lua, calm first, then 2 to 3 m/s.",
+   "note": "D-294. Rests on the script sitl/lua/landing.lua (wing edge into the wind; lean cap of 3 deg when the ground carries the aircraft, so the autopilot stops pushing and switches the motors off itself). Landings are flown at 2.5 m/s read at 2 m, the limit of a hover-only flight, with the wind growing with height; landings after a transition at 2.0 m/s. Without the script 13 of 40 simulated landings in 4 m/s ended on the back (docs/audits/2026-12-24-T352-tip-over.md) and the flight card allows 2 m/s only.",
+   "value": 6.1
   },
   {
    "id": "CALC-A-ROLL-141-READ",
    "type": "calculation",
-   "title": "Stored result: Peak roll rate in SITL at cruise speed (RLL2SRV_RMAX 45, 1.9788 kg, EST)",
+   "title": "Stored result: Lowest peak roll rate in the simulated bank reversals at cruise speed (RLL2SRV_RMAX 45, 1.9810 kg, EST)",
    "script": "redesign/qp/A/proofs/claims_a1_flight.py",
    "function": "read_value",
-   "equation": "D-286 round (mechanism/out/D286_sims/REPORT.md, 1.9788 kg, flying CG 27.53 mm): run D286_TU09_T074, peak roll rate after the gust start (roll_metric_d286.txt); read, not re-run",
+   "equation": "final round of 2026-12-24 and 25 (docs/audits/2026-12-24-decision-fixes.md, results table; mechanism/out/T353_table/final_FN7b.json), 1.9810 kg, flying CG 27.06 mm: runs FN7_roll100, FN7_roll125, FN7_roll100_high; read, not re-run",
    "inputs": {
     "v": "P:sim.roll_a1_peak_degs"
    },
    "outputs": {
-    "v": 61.8
+    "v": 87.6
    },
    "input_values": {
-    "v": 61.8
+    "v": 87.6
    }
   },
   {
    "id": "CL-A-ROLL-141",
    "type": "claim",
-   "title": "Peak roll rate in SITL at cruise speed (RLL2SRV_RMAX 45, 1.9788 kg, EST)",
+   "title": "Lowest peak roll rate in the simulated bank reversals at cruise speed (RLL2SRV_RMAX 45, 1.9810 kg, EST)",
    "calc": "CALC-A-ROLL-141-READ",
    "output": "v",
    "unit": "deg/s",
@@ -1987,29 +5663,29 @@
     "WNG-006-L"
    ],
    "how": "Measure the roll rate on the first cruise (T-A-FIRST-CRUISE).",
-   "value": 61.8
+   "value": 87.6
   },
   {
    "id": "CALC-A-ROLL-GATE-READ",
    "type": "calculation",
-   "title": "Stored result: Category B: time for a 60 deg bank change in SITL at cruise speed (D-255 definition, 1.9788 kg, EST)",
+   "title": "Stored result: Category B: time for a 60 deg bank change in the simulation at cruise speed (D-255 definition, 1.9810 kg, EST)",
    "script": "redesign/qp/A/proofs/claims_a1_flight.py",
    "function": "read_value",
-   "equation": "D-286 round (mechanism/out/D286_sims/REPORT.md, 1.9788 kg, flying CG 27.53 mm): run D286_TU09_T074, time for the bank to fall 60 deg from its value at the commanded reversal; read, not re-run",
+   "equation": "final round of 2026-12-24 and 25 (docs/audits/2026-12-24-decision-fixes.md, results table; mechanism/out/T353_table/final_FN7b.json), 1.9810 kg, flying CG 27.06 mm: runs FN7_roll100, FN7_roll125, FN7_roll100_high, time for the bank to change 60 deg from its value at the commanded reversal; read, not re-run",
    "inputs": {
     "v": "P:sim.roll_a1_bank_change_s"
    },
    "outputs": {
-    "v": 1.47
+    "v": 1.05
    },
    "input_values": {
-    "v": 1.47
+    "v": 1.05
    }
   },
   {
    "id": "CL-A-ROLL-GATE",
    "type": "claim",
-   "title": "Category B: time for a 60 deg bank change in SITL at cruise speed (D-255 definition, 1.9788 kg, EST)",
+   "title": "Category B: time for a 60 deg bank change in the simulation at cruise speed (D-255 definition, 1.9810 kg, EST)",
    "calc": "CALC-A-ROLL-GATE-READ",
    "output": "v",
    "unit": "s",
@@ -2024,30 +5700,30 @@
     "WNG-006-R",
     "WNG-006-L"
    ],
-   "how": "The pass rests on the D-255 definition (bank at the commanded reversal). Command to command the D-255 run gave 1.81 s, above 1.7 s (docs/audits/2026-11-24-review-D255.md). One sample. Measure on the first cruise (T-A-FIRST-CRUISE).",
-   "value": 1.47
+   "how": "The pass rests on the D-255 definition (bank at the commanded reversal). Command to command the D-255 run gave 1.81 s, above 1.7 s (docs/audits/2026-11-24-review-D255.md). Worst of three runs. Measure on the first cruise (T-A-FIRST-CRUISE).",
+   "value": 1.05
   },
   {
    "id": "CALC-A-PITCH-USE-READ",
    "type": "calculation",
-   "title": "Stored result: Elevon pitch use in transition (share of the 15 deg basis; the 0.60 line is 9 deg)",
+   "title": "Stored result: Elevon pitch use, worst of all flight phases (mean of the two elevons, share of the 15 deg basis; the 0.60 line is 9 deg)",
    "script": "redesign/qp/A/proofs/claims_a1_flight.py",
    "function": "read_value",
-   "equation": "D-286 round (mechanism/out/D286_sims/REPORT.md, 1.9788 kg, flying CG 27.53 mm): transition runs Z5, Z5b, T074 / b / c, largest mean elevon / 15 deg (fwd_sum.py pitch_use_15); read, not re-run",
+   "equation": "final round of 2026-12-24 and 25 (docs/audits/2026-12-24-decision-fixes.md, results table; mechanism/out/T353_table/final_FN7b.json), 1.9810 kg, flying CG 27.06 mm, 24.0 to 30.75 mm, the heaviest aircraft of the card included; read, not re-run",
    "inputs": {
     "v": "P:sim.pitch_use_15_worst"
    },
    "outputs": {
-    "v": 0.5
+    "v": 0.573
    },
    "input_values": {
-    "v": 0.5
+    "v": 0.573
    }
   },
   {
    "id": "CL-A-PITCH-USE",
    "type": "claim",
-   "title": "Elevon pitch use in transition (share of the 15 deg basis; the 0.60 line is 9 deg)",
+   "title": "Elevon pitch use, worst of all flight phases (mean of the two elevons, share of the 15 deg basis; the 0.60 line is 9 deg)",
    "calc": "CALC-A-PITCH-USE-READ",
    "output": "v",
    "unit": "-",
@@ -2062,8 +5738,9 @@
     "WNG-006-R",
     "WNG-006-L"
    ],
-   "how": "First transition flight logs the elevon commands (TP-19: peak mean elevon <= 9 deg). The runs scatter by about 0.03 and the neutral point is an estimate; TP-11 measures the trim gradient. With the pack at the forward stop (not a flight position) RQ4 reaches 0.82.",
-   "value": 0.5
+   "how": "First transition flight logs the elevon commands (TP-19: peak mean elevon <= 9 deg). Repeats scatter by about 0.03 and the neutral point is an estimate, so a repeat can fail when the value is within 0.03 of the line; TP-11 measures the trim gradient.",
+   "note": "D-295: the older value 0.50 came from five runs of the forward transition and left out the same round's 0.72 and the return, up to 0.87. This value is the worst of every run, phase and flying CG from 24.0 to 30.75 mm.",
+   "value": 0.573
   }
  ]
 }

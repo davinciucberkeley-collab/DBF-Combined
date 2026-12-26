@@ -5,7 +5,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import prop_a as pa   # APC 9x4.5MR model, CANT 17 deg (prop_a.py), derate 0.93
 G, RHO = 9.807, 1.20
 import planform_a as pf                                                    # D-278 (T-143c): span and DRAWN planform from the CAD (common.B, common.wing_area_drawn())
-S, CLMAX, CD0, E = pf.S, 0.75, 0.0356, 0.8                                # S: was the typed 0.22 (SIZING-A s2, the B x C rectangle; the drawn 0.90 m wing was 0.2034 m2)
+S, CLMAX, E = pf.S, 0.75, 0.8; CD0 = 0.0336/S                                # CD0: the audited drag build-up, middle case 0.0336 m2 (CL-A-DRAG-AREA, D-290; was 0.0356 on S = 0.0081 m2). S: was the typed 0.22 (SIZING-A s2, the B x C rectangle; the drawn 0.90 m wing was 0.2034 m2)
 AR = pf.B**2/S
 VS = math.sqrt(2*1.226*G/(RHO*S*CLMAX))                               # at 1.226 kg sized mass (SIZING-A)
 def vs(m): return math.sqrt(2*m*G/(RHO*S*CLMAX))

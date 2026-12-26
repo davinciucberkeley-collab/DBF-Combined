@@ -7,7 +7,7 @@
    "name": "R2 mounting bosses (T-073 R2, T-077 p5): 4 FC pad posts 6 x 6 mm on the 80 mm square, no holes, 4 ESC bosses 6 x 6 on the 20 x 20 pattern, 4 GPS corner pads 6 x 6 and 2 RX strip pads 5 x 11 mm (T-073 s.R2 Phase 2: GPS / RX pads), each up to the pad plane ZP (heights from the skin), bonded to the skin, printed PETG 6 x 6 x h (T-070); mass = drawn volume x T-067 basis",
    "subsystem": "avionics",
    "status": "MODELLED",
-   "mass_g": 1.27,
+   "mass_g": 1.96,
    "material": "PETG (printed)",
    "cg_xyz_m": [
     0.0643,
@@ -68,7 +68,7 @@
    "name": "Pad wedges x8 (T-115 / D-272 sub-decision E): printed PETG, four on the FC posts and four under the carrier arm tips, each a trapezoid prism 5.5 mm wide whose face (normal tilted 35.26 deg above horizontal) carries the pad end; mass = drawn volume x 1.27 g/cm3 (EST)",
    "subsystem": "avionics",
    "status": "MODELLED",
-   "mass_g": 0.35,
+   "mass_g": 0.41,
    "material": "PETG (printed)",
    "cg_xyz_m": [
     0.067,
@@ -80,17 +80,17 @@
   },
   {
    "id": "AVN-012",
-   "name": "M2 spacers x4 (T-115 / D-272): nylon, OD 4.0 x ID 2.2 x 2.0 mm between the carrier and the FC board (Stage 5: 2 mm standoff); dimensions EST, vendor part and price \"-\"",
+   "name": "M2 spacers x4 (T-115 / D-272, D-291): printed PETG, OD 4.0 x ID 2.2 x 2.0 mm between the carrier and the FC board (Stage 5: 2 mm standoff)",
    "subsystem": "avionics",
    "status": "MODELLED",
-   "mass_g": 0.08,
-   "material": "PA66 (nylon)",
+   "mass_g": 0.089,
+   "material": "PETG (printed)",
    "cg_xyz_m": [
     0.047,
     -0.075,
     0.0241
    ],
-   "make_or_buy": "buy",
+   "make_or_buy": "make",
    "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)"
   },
   {

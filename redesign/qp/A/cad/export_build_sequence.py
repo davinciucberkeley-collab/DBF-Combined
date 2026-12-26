@@ -1,4 +1,4 @@
-"""export_build_sequence.py - T-174: write the concept A build sequence (77 steps) as one JSON file for the dbf-hangar viewer.
+"""export_build_sequence.py - T-174: write the concept A build sequence (78 steps) as one JSON file for the dbf-hangar viewer.
 Run: python -I redesign/qp/A/cad/export_build_sequence.py   -> redesign/qp/A/cad/out/build-sequence-a.json
 No gate, no Blender, no sims. Sources: a_assembly_plan.STEPS (id, caption, parts, direction, travel, electrical edges, BENCH, SPAR_BENCH),
 a_build_steps.BY_ID (short titles), out/assembly.json + assembly_bench.json + assembly_spar.json (swept-path result per step, written by a_assembly.py).
@@ -16,7 +16,7 @@ import a_build_steps as bs            # noqa: E402
 
 OUT = os.path.join(HERE, 'out', 'build-sequence-a.json')
 HANGAR_PLANE = os.environ.get('HANGAR_PLANE', os.path.join(ROOT, '..', 'dbf-hangar', 'designs', 'concept-a-reborn', 'plane.yaml'))
-EXPECT = {'steps': 77, 'bench': 16, 'marker': 13, 'main': 48, 'spar_bench': 4, 'unique_parts': 137}   # knowledge/build-steps-67-vs-77-2026-12-09.md
+EXPECT = {'steps': 78, 'bench': 16, 'marker': 13, 'main': 49, 'spar_bench': 4, 'unique_parts': 138}   # 77 steps and 137 parts until D-292 (knowledge/build-steps-67-vs-77-2026-12-09.md); D-292 added the pack forward block PWR-004 with its own step
 
 
 def load_gate():

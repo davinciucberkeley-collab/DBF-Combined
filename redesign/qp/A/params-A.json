@@ -100,10 +100,10 @@
    "note": "A-P4 hard aft limit = design-band lower end 43.0 mm - 0.05 x 245 mm chord (D-280: 43.0 = lowest NP estimate on the drawn 0.95 m planform 45.2 less the D-265 allowance 2.2 mm; D-265 was 44 = 46.2 less the same allowance, limit 31.75 for the arms, pods and hub ahead, not modelled; was 25.9 with NP 38.2)"
   },
   "cg_fly_fwd_mm": {
-   "value": 26.0,
+   "value": 24.0,
    "unit": "mm",
    "source": "SRC-A-REQ",
-   "note": "A-P4: forward flying limit 26 mm (EST, linear between two D-272 SITL points, TEST-PLAN-O4B.md Flight settings)",
+   "note": "A-P4: forward flying limit 24.0 mm (D-293): the most forward CG at which every simulated flight limit was met, still air, the wind limit of the flight card and high drag; was 26 mm, EST between two D-272 points",
    "status": "UNVERIFIED"
   },
   "cant_yaw_sum_max_m": {
@@ -113,10 +113,10 @@
    "note": "audit H1-1, double-check V1: the drawn cups gave -0.3215 m per N, the corrected cups +0.0010 m per N from the meshes; the line is twice that"
   },
   "wire12_steady_a": {
-   "value": 44.0,
+   "value": 37.5,
    "unit": "A",
-   "source": "SRC-A-V3",
-   "note": "double-check V3 s6 item 2: 12 AWG, 55 A x 0.8 = 44 A steady (the hangar's rating); no wire data sheet read",
+   "source": "SRC-A-RAYCHEM",
+   "note": "Raychem conductor table, 12 AWG: 37.5 A for a 60 C rise, one wire in free air at 40 C ambient. The seller of the bought silicone wire (RMRC, W11) states no rating. Was 44 A (the hangar's 55 A x 0.8, no data sheet)",
    "status": "UNVERIFIED"
   },
   "cg_lateral_max_mm": {
@@ -246,11 +246,23 @@
    "source": "SRC-A-REQ",
    "note": "A-P9"
   },
+  "tip_lean_factor": {
+   "value": 1.5,
+   "unit": "-",
+   "source": "SRC-A-REQ",
+   "note": "A-P9 (D-294): a standing aircraft may lean to the static tip-over angle divided by 1.5"
+  },
   "vd_ms": {
    "value": 24.0,
    "unit": "m/s",
    "source": "SRC-A-REQ",
    "note": "A-P13: VD 24 m/s (D-186)"
+  },
+  "vd_over_vh": {
+   "value": 1.25,
+   "unit": "-",
+   "source": "SRC-A-REQ",
+   "note": "D-186: VD at least 1.25 times the highest level speed"
   },
   "flutter_factor": {
    "value": 1.2,
@@ -289,10 +301,34 @@
    "note": "A-P10(a): >= 20 % from every rotor band"
   },
   "fence_bound_m": {
-   "value": 240.0,
+   "value": 215.0,
    "unit": "m",
    "source": "SRC-A-REQ",
-   "note": "A-P24: fence 250 m (240 m after FENCE_MARGIN 10)"
+   "note": "A-P24 (D-300): a normal flight stays inside FENCE_RADIUS; the breach is recorded at the radius itself (V4 S1-9). Was 240 m"
+  },
+  "clear_circle_m": {
+   "value": 350.0,
+   "unit": "m",
+   "source": "SRC-A-REQ",
+   "note": "A-P24 (D-300): circle around home without people or buildings; the field is not chosen"
+  },
+  "vne_over_vd": {
+   "value": 0.9,
+   "unit": "-",
+   "source": "SRC-A-REQ",
+   "note": "never-exceed speed = 0.9 x design dive speed, 14 CFR 23.1505"
+  },
+  "turn_med_min": {
+   "value": 1.21,
+   "unit": "-",
+   "source": "SRC-A-REQ",
+   "note": "D-300: median stall margin in level turns, speed over the stall speed at that bank and mass (docs/audits/2026-12-24-T390-cruise-rule.md)"
+  },
+  "turn_low_min": {
+   "value": 1.13,
+   "unit": "-",
+   "source": "SRC-A-REQ",
+   "note": "D-300: lowest moment in a turn; an upward gust of 0.315 x the hand wind at CLmax 0.70 and 1.99 kg still leaves lift (mechanism/out/T352_tip/line395.txt)"
   },
   "g7_total_usd": {
    "value": 1800.0,
@@ -331,7 +367,7 @@
  },
  "mass": {
   "basic_cad_kg": {
-   "value": 1.71372,
+   "value": 1.716159,
    "unit": "kg",
    "source": "SRC-A-CADMASS",
    "note": "cad_mass.json mass_basic_kg (CAD, no growth)"
@@ -433,11 +469,25 @@
    "note": "CAD part PWR-001: 270 g listing (BOM W01) + 3.4 g EST for the XT90 conversion (cad/amodel/electrical.py)",
    "status": "UNVERIFIED"
   },
+  "pack_slide_g": {
+   "value": 268.3,
+   "unit": "g",
+   "source": "SRC-A-CADMASS",
+   "note": "the part of PWR-001 that slides with the trim: cells and balance plug; the XT90 half on its lead stays taped on the skin. From cad_mass.json: (flying CG - forward-stop CG) x basic mass / trim_fly_m",
+   "status": "UNVERIFIED"
+  },
   "pack_trim_mm": {
-   "value": 29.0,
+   "value": 37.0,
    "unit": "mm",
    "source": "SRC-A-CADMASS",
-   "note": "D-267 (T-109): pack aft travel 29 mm (was 10 mm, FIXES2 s7): tray plate TRAY_X1 19.2 mm, strap channels cut through the wing core at |y| 24.5-45.5 mm so the strap loop clears the LE (strap outer face 21.1 mm, need 281.8 of 300 mm); collide_a / collide_glb_a / a_assembly PASS (mechanism/out/T109_data/TRAY-T109-RESULT.md); cad_mass.json trim_m. D-265 tried 28 mm without the channel: strap crossed the LE, reverted"
+   "note": "D-292 (T-335): mechanical end of the pack travel 37 mm (tray plate to x 19.2 mm). D-267 (T-109): 29 mm (was 10 mm, FIXES2 s7): tray plate TRAY_X1 19.2 mm, strap channels cut through the wing core at |y| 24.5-45.5 mm so the strap loop clears the LE (strap outer face 21.1 mm, need 281.8 of 300 mm); collide_a / collide_glb_a / a_assembly PASS (mechanism/out/T109_data/TRAY-T109-RESULT.md); cad_mass.json trim_m. D-265 tried 28 mm without the channel: strap crossed the LE, reverted"
+  },
+  "pack_trim_fly_mm": {
+   "value": 35.0,
+   "unit": "mm",
+   "source": "SRC-A-CADMASS",
+   "note": "D-292 (T-335): pack position as flown, aft of the forward stop; a foam block ahead of the pack holds it there (PWR-004), cut to length at the weigh-in; cad_mass.json trim_fly_m",
+   "status": "UNVERIFIED"
   },
   "pack_trim_fwd_mm": {
    "value": 0.0,
@@ -446,13 +496,13 @@
    "note": "D-205: forward pack travel 6 mm (D-202: 1 mm; D-199: 6 mm; D-196: 8 mm) (tray front lip 2 mm aft); cad_mass.json trim_fwd_m"
   },
   "cg_x_mm": {
-   "value": 22.878916042293955,
+   "value": 21.586384203022142,
    "unit": "mm",
    "source": "SRC-A-CADMASS",
    "note": "cad_mass.json cg_x_m, aft of the wing leading edge"
   },
   "cg_y_mm": {
-   "value": 3.6216663165511287,
+   "value": 4.188469133687496,
    "unit": "mm",
    "source": "SRC-A-CADMASS",
    "note": "cad_mass.json cg_y_m (lateral)"
@@ -530,6 +580,674 @@
    "source": "SRC-A-PROPA",
    "note": "prop_a.py T: APC 9x4.5MR static rows of the vendor file PER3_9x45MR.dat (apcprop.com, read 2026-11-14; 13,000 and 14,000 rows from the saved copy mechanism/out/T286_data/E1/src/per3.dat, E1-13), rho 1.225, V = 0",
    "status": "UNVERIFIED"
+  },
+  "apc_fwd": {
+   "value": [
+    [
+     4000,
+     [
+      [
+       0.0,
+       0.1148,
+       0.0461
+      ],
+      [
+       0.0223,
+       0.1128,
+       0.0464
+      ],
+      [
+       0.0447,
+       0.1107,
+       0.0465
+      ],
+      [
+       0.067,
+       0.1084,
+       0.0466
+      ],
+      [
+       0.0893,
+       0.106,
+       0.0467
+      ],
+      [
+       0.1117,
+       0.1034,
+       0.0466
+      ],
+      [
+       0.134,
+       0.1006,
+       0.0465
+      ],
+      [
+       0.1563,
+       0.0977,
+       0.0463
+      ],
+      [
+       0.1787,
+       0.0946,
+       0.046
+      ],
+      [
+       0.201,
+       0.0914,
+       0.0456
+      ],
+      [
+       0.2233,
+       0.088,
+       0.0451
+      ],
+      [
+       0.2457,
+       0.0844,
+       0.0445
+      ],
+      [
+       0.268,
+       0.0806,
+       0.0438
+      ],
+      [
+       0.2903,
+       0.0767,
+       0.043
+      ],
+      [
+       0.3126,
+       0.0726,
+       0.042
+      ],
+      [
+       0.335,
+       0.0683,
+       0.041
+      ],
+      [
+       0.3573,
+       0.0638,
+       0.0398
+      ],
+      [
+       0.3796,
+       0.0592,
+       0.0385
+      ],
+      [
+       0.402,
+       0.0545,
+       0.0371
+      ],
+      [
+       0.4243,
+       0.0496,
+       0.0356
+      ],
+      [
+       0.4466,
+       0.0447,
+       0.034
+      ],
+      [
+       0.469,
+       0.0396,
+       0.0322
+      ],
+      [
+       0.4913,
+       0.0345,
+       0.0304
+      ],
+      [
+       0.5136,
+       0.0293,
+       0.0285
+      ],
+      [
+       0.536,
+       0.024,
+       0.0265
+      ],
+      [
+       0.5583,
+       0.0187,
+       0.0245
+      ],
+      [
+       0.5806,
+       0.0133,
+       0.0223
+      ],
+      [
+       0.603,
+       0.008,
+       0.0201
+      ],
+      [
+       0.6253,
+       0.0027,
+       0.0178
+      ]
+     ]
+    ],
+    [
+     6000,
+     [
+      [
+       0.0,
+       0.1152,
+       0.0447
+      ],
+      [
+       0.022,
+       0.1133,
+       0.045
+      ],
+      [
+       0.044,
+       0.1112,
+       0.0452
+      ],
+      [
+       0.066,
+       0.109,
+       0.0453
+      ],
+      [
+       0.088,
+       0.1066,
+       0.0454
+      ],
+      [
+       0.11,
+       0.1041,
+       0.0454
+      ],
+      [
+       0.1319,
+       0.1013,
+       0.0452
+      ],
+      [
+       0.1539,
+       0.0985,
+       0.0451
+      ],
+      [
+       0.1759,
+       0.0955,
+       0.0448
+      ],
+      [
+       0.1979,
+       0.0922,
+       0.0444
+      ],
+      [
+       0.2199,
+       0.0889,
+       0.0439
+      ],
+      [
+       0.2419,
+       0.0854,
+       0.0434
+      ],
+      [
+       0.2639,
+       0.0817,
+       0.0427
+      ],
+      [
+       0.2859,
+       0.0778,
+       0.0419
+      ],
+      [
+       0.3079,
+       0.0738,
+       0.041
+      ],
+      [
+       0.3299,
+       0.0696,
+       0.0399
+      ],
+      [
+       0.3518,
+       0.0653,
+       0.0388
+      ],
+      [
+       0.3738,
+       0.0608,
+       0.0375
+      ],
+      [
+       0.3958,
+       0.0561,
+       0.0361
+      ],
+      [
+       0.4178,
+       0.0514,
+       0.0346
+      ],
+      [
+       0.4398,
+       0.0465,
+       0.033
+      ],
+      [
+       0.4618,
+       0.0416,
+       0.0312
+      ],
+      [
+       0.4838,
+       0.0365,
+       0.0294
+      ],
+      [
+       0.5058,
+       0.0314,
+       0.0275
+      ],
+      [
+       0.5278,
+       0.0263,
+       0.0255
+      ],
+      [
+       0.5498,
+       0.021,
+       0.0234
+      ],
+      [
+       0.5717,
+       0.0158,
+       0.0212
+      ],
+      [
+       0.5937,
+       0.0106,
+       0.0189
+      ],
+      [
+       0.6157,
+       0.0053,
+       0.0165
+      ],
+      [
+       0.6377,
+       0.0001,
+       0.0141
+      ]
+     ]
+    ],
+    [
+     8000,
+     [
+      [
+       0.0,
+       0.1158,
+       0.044
+      ],
+      [
+       0.0224,
+       0.1138,
+       0.0443
+      ],
+      [
+       0.0447,
+       0.1117,
+       0.0445
+      ],
+      [
+       0.0671,
+       0.1094,
+       0.0446
+      ],
+      [
+       0.0894,
+       0.1069,
+       0.0447
+      ],
+      [
+       0.1118,
+       0.1044,
+       0.0447
+      ],
+      [
+       0.1341,
+       0.1016,
+       0.0446
+      ],
+      [
+       0.1565,
+       0.0986,
+       0.0444
+      ],
+      [
+       0.1789,
+       0.0955,
+       0.0441
+      ],
+      [
+       0.2012,
+       0.0922,
+       0.0437
+      ],
+      [
+       0.2236,
+       0.0888,
+       0.0432
+      ],
+      [
+       0.2459,
+       0.0852,
+       0.0426
+      ],
+      [
+       0.2683,
+       0.0814,
+       0.0419
+      ],
+      [
+       0.2906,
+       0.0774,
+       0.041
+      ],
+      [
+       0.313,
+       0.0733,
+       0.0401
+      ],
+      [
+       0.3354,
+       0.069,
+       0.039
+      ],
+      [
+       0.3577,
+       0.0645,
+       0.0377
+      ],
+      [
+       0.3801,
+       0.0598,
+       0.0363
+      ],
+      [
+       0.4024,
+       0.0551,
+       0.0349
+      ],
+      [
+       0.4248,
+       0.0502,
+       0.0333
+      ],
+      [
+       0.4472,
+       0.0452,
+       0.0315
+      ],
+      [
+       0.4695,
+       0.0401,
+       0.0297
+      ],
+      [
+       0.4919,
+       0.035,
+       0.0278
+      ],
+      [
+       0.5142,
+       0.0297,
+       0.0257
+      ],
+      [
+       0.5366,
+       0.0244,
+       0.0235
+      ],
+      [
+       0.5589,
+       0.0191,
+       0.0213
+      ],
+      [
+       0.5813,
+       0.0138,
+       0.0189
+      ],
+      [
+       0.6037,
+       0.0084,
+       0.0165
+      ],
+      [
+       0.626,
+       0.0031,
+       0.014
+      ]
+     ]
+    ],
+    [
+     10000,
+     [
+      [
+       0.0,
+       0.1165,
+       0.0437
+      ],
+      [
+       0.0221,
+       0.1145,
+       0.044
+      ],
+      [
+       0.0441,
+       0.1124,
+       0.0442
+      ],
+      [
+       0.0662,
+       0.1101,
+       0.0443
+      ],
+      [
+       0.0882,
+       0.1077,
+       0.0444
+      ],
+      [
+       0.1103,
+       0.1052,
+       0.0444
+      ],
+      [
+       0.1324,
+       0.1024,
+       0.0443
+      ],
+      [
+       0.1544,
+       0.0995,
+       0.0442
+      ],
+      [
+       0.1765,
+       0.0965,
+       0.0439
+      ],
+      [
+       0.1986,
+       0.0932,
+       0.0435
+      ],
+      [
+       0.2206,
+       0.0899,
+       0.043
+      ],
+      [
+       0.2427,
+       0.0863,
+       0.0424
+      ],
+      [
+       0.2647,
+       0.0826,
+       0.0417
+      ],
+      [
+       0.2868,
+       0.0786,
+       0.0409
+      ],
+      [
+       0.3089,
+       0.0746,
+       0.0399
+      ],
+      [
+       0.3309,
+       0.0703,
+       0.0388
+      ],
+      [
+       0.353,
+       0.0659,
+       0.0376
+      ],
+      [
+       0.3751,
+       0.0613,
+       0.0363
+      ],
+      [
+       0.3971,
+       0.0566,
+       0.0348
+      ],
+      [
+       0.4192,
+       0.0518,
+       0.0332
+      ],
+      [
+       0.4412,
+       0.0469,
+       0.0315
+      ],
+      [
+       0.4633,
+       0.0419,
+       0.0297
+      ],
+      [
+       0.4854,
+       0.0368,
+       0.0277
+      ],
+      [
+       0.5074,
+       0.0316,
+       0.0257
+      ],
+      [
+       0.5295,
+       0.0264,
+       0.0235
+      ],
+      [
+       0.5516,
+       0.0211,
+       0.0213
+      ],
+      [
+       0.5736,
+       0.0158,
+       0.0189
+      ],
+      [
+       0.5957,
+       0.0105,
+       0.0165
+      ],
+      [
+       0.6177,
+       0.0053,
+       0.014
+      ],
+      [
+       0.6398,
+       0.0,
+       0.0114
+      ]
+     ]
+    ]
+   ],
+   "unit": "rpm, J, CT, CP",
+   "source": "SRC-A-APCFWD",
+   "note": "APC 9x4.5MR at forward speed: thrust and power coefficients over advance ratio at 4,000 to 10,000 rpm (D-290)",
+   "status": "UNVERIFIED"
+  },
+  "avionics_w": {
+   "value": 7.4,
+   "unit": "W",
+   "source": "SRC-A-V1",
+   "note": "flight controller, GPS, receiver, servos in cruise: 0.5 A at 14.8 V, EST (sitl/fu_level.py)",
+   "status": "UNVERIFIED"
+  },
+  "dia_m": {
+   "value": 0.2286,
+   "unit": "m",
+   "source": "SRC-A-PROPA",
+   "note": "prop_a.py D: 9 in"
+  },
+  "thr_rule": {
+   "value": [
+    67,
+    71,
+    74
+   ],
+   "unit": "%",
+   "source": "SRC-A-MISSION",
+   "note": "D-300: THR_MAX from the second flight on = throttle reading of the first level flight + 4, rounded down, at most 75; the readings expected at low / middle / high drag are 63.4, 67.0 and 70.5 (mechanism/out/T352_tip/card390.py)",
+   "status": "UNVERIFIED"
+  },
+  "speed_err_ms": {
+   "value": 0.5,
+   "unit": "m/s",
+   "source": "SRC-A-MISSION",
+   "note": "error of the airspeed held against the airspeed asked for, the calibration line of the flight card (D-300)",
+   "status": "UNVERIFIED"
+  },
+  "thr_max": {
+   "value": 70.0,
+   "unit": "%",
+   "source": "SRC-A-PARAM",
+   "note": "A.param THR_MAX: throttle ceiling in forward flight; FWD_BAT_VOLT_MAX keeps the motor voltage at the ceiling the same on every pack"
+  },
+  "v_cruise_start": {
+   "value": 16.5,
+   "unit": "V",
+   "source": "SRC-A-V1",
+   "note": "pack resting voltage when cruise starts: 16.8 - (16.8 - 14.92) x (4.7 Wh / 41.4 Wh) / 0.80, a straight line between the two pack states used here (full, and 20 % left); 4.7 Wh = 18 s hover climb to 35 m, height energy and transition (CALC-A-ENDURANCE terms). A real pack drops faster at first, so this is on the high side",
+   "status": "UNVERIFIED"
+  },
+  "fwd_bat_v": {
+   "value": 16.8,
+   "unit": "V",
+   "source": "SRC-A-PARAM",
+   "note": "A.param FWD_BAT_VOLT_MAX"
   },
   "kv": {
    "value": 880.0,
@@ -659,8 +1377,8 @@
   "wire_peak_s": {
    "value": 10.0,
    "unit": "s",
-   "source": "SRC-A-D286SIMS",
-   "note": "stated peak time for the temperature rise, EST; the longest time at the spin cap in the D-286 runs is 0.1 s (T074_lua)",
+   "source": "SRC-A-FN7b",
+   "note": "stated peak time for the temperature rise, EST, far above the 0.65 s a motor stays at 0.85 or more in the final round",
    "status": "UNVERIFIED"
   },
   "hover_mass_ref_kg": {
@@ -668,6 +1386,92 @@
    "unit": "kg",
    "source": "SRC-A-PROPA",
    "note": "prop_a.py one_motor(m=1.50): 30 g above the 1.47 kg gate, so the one-motor current is conservative"
+  }
+ },
+ "drag": {
+  "items": {
+   "value": [
+    [
+     "arm tubes 10 mm",
+     0.00877,
+     0.89,
+     1.05,
+     1.2
+    ],
+    [
+     "fin tubes 16 mm behind the 3 mm plate",
+     0.011533,
+     0.5,
+     0.75,
+     0.95
+    ],
+    [
+     "hub sleeves",
+     0.001792,
+     0.5,
+     0.9,
+     1.1
+    ],
+    [
+     "cup plates and motor mounts",
+     0.003586,
+     0.6,
+     0.9,
+     1.2
+    ],
+    [
+     "motors end-on",
+     0.002411,
+     0.4,
+     0.65,
+     0.81
+    ],
+    [
+     "pack, tray, bay cover",
+     0.005164,
+     0.5,
+     0.8,
+     1.05
+    ],
+    [
+     "struts ahead of the wing",
+     0.002808,
+     0.3594,
+     0.611,
+     0.7906
+    ],
+    [
+     "feet",
+     0.00099,
+     0.5,
+     0.9,
+     1.2
+    ],
+    [
+     "wing section on the wing area",
+     0.226196,
+     0.0097,
+     0.0115,
+     0.015
+    ]
+   ],
+   "unit": "part, m2, Cd low, middle, high",
+   "source": "SRC-A-V1",
+   "note": "drag build-up by part, areas from the CAD, coefficients from V1 E1-1 (cited there; hub, cups, struts and feet EST). The claims use the middle column. Replaces CD0 0.0356 (drag area 0.0081 m2, an allowance from before the arms and fins were drawn)",
+   "status": "UNVERIFIED"
+  },
+  "e_oswald": {
+   "value": 0.8,
+   "unit": "-",
+   "source": "SRC-A-MGATE",
+   "note": "span efficiency of the induced drag, EST",
+   "status": "UNVERIFIED"
+  },
+  "alpha0_deg": {
+   "value": -0.52,
+   "unit": "deg",
+   "source": "SRC-A-AERO",
+   "note": "S5010 zero-lift angle (sitl/a_aero.py A0)"
   }
  },
  "mission": {
@@ -685,29 +1489,35 @@
    "note": "CLmax 0.75 EST; measured stall replaces it (MISSION s1)",
    "status": "UNVERIFIED"
   },
+  "span_m": {
+   "value": 0.95,
+   "unit": "m",
+   "source": "SRC-A-CADCOMMON",
+   "note": "wing span, cad/amodel/common.py B"
+  },
   "cruise_ms": {
-   "value": 18.0,
+   "value": 18.5,
    "unit": "m/s",
-   "source": "SRC-A-MISSION",
-   "note": "D-255 (T-101, AM-059): cruise 18 m/s IAS, A.param AIRSPEED_CRUISE 18 (was 17, MISSION s1)"
+   "source": "SRC-A-PARAM",
+   "note": "D-300: A.param AIRSPEED_CRUISE. Was 18 (D-255), 17 (MISSION s1)"
   },
   "bank_deg": {
-   "value": 30.0,
+   "value": 25.0,
    "unit": "deg",
-   "source": "SRC-A-MISSION",
-   "note": "MISSION s2: bank 30 deg"
+   "source": "SRC-A-PARAM",
+   "note": "D-300: A.param ROLL_LIMIT_DEG, one bank limit for laps and returns. Was 30"
   },
-  "leg_ref_m": {
-   "value": 300.0,
+  "lap_alt_m": {
+   "value": 45.0,
    "unit": "m",
    "source": "SRC-A-MISSION",
-   "note": "MISSION.md s2: the need is set on a 300 m leg reference lap"
+   "note": "D-300: height of the laps; the descent starts there"
   },
   "leg_m": {
-   "value": 150.0,
+   "value": 75.0,
    "unit": "m",
    "source": "SRC-A-MISSION",
-   "note": "MISSION.md s2: flown leg 150 m (BOARD QP-3 s3); waits for decision D8"
+   "note": "D-300: racetrack leg 75 m with 25 deg of bank; the lap is as long as the 120 m leg with 30 deg that AM-458 decision D8 set (620 m, 33.5 s). The leg that is flown is the leg the need is worked out on (D-290)"
   },
   "settle_s": {
    "value": 15.0,
@@ -758,11 +1568,62 @@
    "source": "SRC-A-MGATE",
    "note": "20 % reserve"
   },
-  "hover_s": {
-   "value": 141.7,
+  "start_alt_m": {
+   "value": 35.0,
+   "unit": "m",
+   "source": "SRC-A-USER",
+   "note": "AM-458 decision D8 (2026-12-24): height at which the forward transition starts. Was 50 m"
+  },
+  "climb_ms": {
+   "value": 2.0,
+   "unit": "m/s",
+   "source": "SRC-A-MISSION",
+   "note": "MISSION s3: vertical climb 2 m/s (A2)",
+   "status": "UNVERIFIED"
+  },
+  "hold_s": {
+   "value": 15.0,
    "unit": "s",
-   "source": "SRC-A-MGATE",
-   "note": "D-288 (AM-404, 2026-12-21): hover budget 141.7 s = climb 0-50 m 25 s (A2) + hold 15 s (flight-procedure limit: start the transition within 15 s of reaching 50 m; EST until flown; the earlier 35 s hold was an A2 estimate with no derivation) + descent 50-6 m at Q_WP_SPD_DN 1.2 m/s 36.7 s + final 6 m at Q_LAND_FINAL_SPD 0.3 m/s 20 s + landing detection 5 s + go-around 40 s; a derived budget, not a requirement (AM-105); the aircraft does not change, 20 s of hover energy moves into cruise margin; was 161.7 s with a 35 s hold (D-273). D-273 (AM-105): hover phases at the A.param settings, landing in QLAND after the back-transition (qland-mode.html, read 2026-12-02: descends at Q_WP_SPD_DN to Q_LAND_FINAL_ALT, then Q_LAND_FINAL_SPD; landed after motors at minimum 5 s): climb 0-50 m 25 s (A2) + hold 35 s (A2 EST, now 15 s) + descent 50-6 m at Q_WP_SPD_DN 1.2 m/s 36.7 s + final 6 m at Q_LAND_FINAL_SPD 0.3 m/s 20 s + landing detection 5 s + go-around 40 s; was 180 s with a 1 m/s descent and a 30 s landing hover not matching A.param",
+   "source": "SRC-A-MISSION",
+   "note": "D-288 (AM-404): start the transition within 15 s of reaching the start height; flight-procedure limit",
+   "status": "UNVERIFIED"
+  },
+  "back_gain_m": {
+   "value": 8.0,
+   "unit": "m",
+   "source": "SRC-A-D286SIMS",
+   "note": "height gained in the back-transition: 97.6 to 105.4 m in run D286_Z5, 108.2 to 115.4 m in D286_Z5_lua (case.fwd.csv, read 2026-12-24)",
+   "status": "UNVERIFIED"
+  },
+  "desc_ms": {
+   "value": 1.2,
+   "unit": "m/s",
+   "source": "SRC-A-PARAM",
+   "note": "A.param Q_WP_SPD_DN"
+  },
+  "final_alt_m": {
+   "value": 6.0,
+   "unit": "m",
+   "source": "SRC-A-PARAM",
+   "note": "A.param Q_LAND_FINAL_ALT"
+  },
+  "final_ms": {
+   "value": 0.3,
+   "unit": "m/s",
+   "source": "SRC-A-PARAM",
+   "note": "A.param Q_LAND_FINAL_SPD"
+  },
+  "detect_s": {
+   "value": 5.0,
+   "unit": "s",
+   "source": "SRC-A-MISSION",
+   "note": "MISSION s3: landing detection (ardupilot.org qland-mode.html, read 2026-12-02)"
+  },
+  "goaround_s": {
+   "value": 40.0,
+   "unit": "s",
+   "source": "SRC-A-MISSION",
+   "note": "MISSION s3: one hover go-around, flight card 4b",
    "status": "UNVERIFIED"
   },
   "trans_wh_ref": {
@@ -779,18 +1640,11 @@
    "note": "climb at 1.37 kg, EST; as trans_wh_ref",
    "status": "UNVERIFIED"
   },
-  "cruise_w_ref": {
-   "value": 179.9,
-   "unit": "W",
-   "source": "SRC-A-MGATE",
-   "note": "D-278 (T-143c) re-derived with the repo polar (mission_gate_a.py aero(), D-255 method): P = q S (CD0 + CL^2 / (pi AR e)) V / (0.26 x 0.76), CD0 0.0356 held constant with S (repo convention; EST), e 0.8, rho 1.20, mass 1.37 kg, 18 m/s; AR 3.990 (B 0.95 m, S 0.22620 m2 drawn planform) gives 159.6 W at 17 m/s x power ratio P(18)/P(17) 1.1270. Was 180.4 W (161 W x 1.1207, AR 3.68, S 0.22; the same formula reproduces 180.2 W there, the 161 was rounded).",
-   "status": "UNVERIFIED"
-  },
   "ref_mass_kg": {
    "value": 1.37,
    "unit": "kg",
    "source": "SRC-A-MGATE",
-   "note": "reference mass of the three lines above"
+   "note": "reference mass of the two lines above"
   },
   "trans_exp": {
    "value": 1.5,
@@ -799,31 +1653,44 @@
    "note": "transition energy scales as (m / 1.37)^1.5, EST",
    "status": "UNVERIFIED"
   },
-  "cruise_exp": {
-   "value": 0.58,
-   "unit": "-",
-   "source": "SRC-A-MGATE",
-   "note": "cruise power scales as (m / 1.37)^0.58, EST",
+  "far_m": {
+   "value": 225.7,
+   "unit": "m",
+   "source": "SRC-A-FN7b",
+   "note": "mechanism/out/T353_table/final_FN7b.json (2026-12-24, docs/audits/2026-12-24-decision-fixes.md): 1.9810 kg and the heaviest aircraft of the card (D-297), flying CG 27.06 mm, CG 4.19 mm to the left and 7.03 mm to the back as drawn; farthest point from home over every flight inside the card, FN7_ab2_10_calm. Not in it (see far_breach_m): the circle down after a low battery, flights over the fence on purpose, and a failed airspeed sensor. Longest way after a low-battery warning in cruise 229 m (T430h_glb15_a340_s2). Was leg/2 + radius + a run-out of 110.2 m, which left breaching flights out",
    "status": "UNVERIFIED"
   },
-  "runout_m": {
-   "value": 94.0,
+  "far_breach_m": {
+   "value": 333.9,
    "unit": "m",
-   "source": "SRC-A-MISSION",
-   "note": "any-direction run-out after a cruise BATT_LOW, EST; waits for decision D8 (MISSION.md s2; audit S1-9: 110.2 m measured in one simulated wind case)",
+   "source": "SRC-A-FN7b",
+   "note": "mechanism/out/T353_table/final_FN7b.json (2026-12-24, docs/audits/2026-12-24-decision-fixes.md): 1.9810 kg and the heaviest aircraft of the card (D-297), flying CG 27.06 mm, CG 4.19 mm to the left and 7.03 mm to the back as drawn; farthest point from home in the circle down after a low battery, with a failed airspeed sensor, and in flights over the fence on purpose, the flights that lose battery and radio on the way out just inside the fence included: FN7_snx_rtl",
    "status": "UNVERIFIED"
   },
   "fence_m": {
-   "value": 250.0,
+   "value": 215.0,
    "unit": "m",
-   "source": "SRC-A-MISSION",
-   "note": "fence 250 m"
+   "source": "SRC-A-PARAM",
+   "note": "A.param FENCE_RADIUS: ArduPilot records the breach at the radius itself (V4 S1-9). Was 250"
   },
   "fence_margin_m": {
    "value": 10.0,
    "unit": "m",
-   "source": "SRC-A-MISSION",
-   "note": "FENCE_MARGIN 10 m"
+   "source": "SRC-A-PARAM",
+   "note": "A.param FENCE_MARGIN: warning distance only"
+  },
+  "hover_w_measured": {
+   "value": 384.0,
+   "unit": "W",
+   "source": "SRC-A-V1",
+   "note": "hover pack power from the electrical input measured by the University of Alabama in Huntsville on the same propeller (T-Motor MT2216, 900 rpm/V), at 1.9788 kg with the 1.10 control margin (V1 E1-2). Information until TP-1",
+   "status": "UNVERIFIED"
+  },
+  "hover_w_measured_kg": {
+   "value": 1.9788,
+   "unit": "kg",
+   "source": "SRC-A-V1",
+   "note": "mass of the line above"
   }
  },
  "yaw": {
@@ -877,16 +1744,18 @@
  },
  "sim": {
   "roll_a1_peak_degs": {
-   "value": 61.8,
+   "value": 87.6,
    "unit": "deg/s",
-   "source": "SRC-A-D286SIMS",
-   "note": "D-286 round (mechanism/out/D286_sims/REPORT.md, 2026-12-09, 1.9788 kg, flying CG 27.53 mm, D-282 roll gains): run D286_TU09_T074, peak roll rate; one sample, EST"
+   "source": "SRC-A-FN7b",
+   "note": "mechanism/out/T353_table/final_FN7b.json (2026-12-24, docs/audits/2026-12-24-decision-fixes.md): 1.9810 kg and the heaviest aircraft of the card (D-297), flying CG 27.06 mm, CG 4.19 mm to the left and 7.03 mm to the back as drawn; lowest peak roll rate of roll100, roll125 (elevons 25 % stronger) and roll100_high (high drag). Was 61.8",
+   "status": "UNVERIFIED"
   },
   "roll_a1_bank_change_s": {
-   "value": 1.47,
+   "value": 1.05,
    "unit": "s",
-   "source": "SRC-A-D286SIMS",
-   "note": "D-286 round (mechanism/out/D286_sims/REPORT.md, 2026-12-09, 1.9788 kg, flying CG 27.53 mm, D-282 roll gains): run D286_TU09_T074, time for the bank to fall 60 deg from its value at the commanded reversal (D-255 definition). Command to command the D-255 run gave 1.81 s, above 1.7 s (docs/audits/2026-11-24-review-D255.md); one sample, EST"
+   "source": "SRC-A-FN7b",
+   "note": "mechanism/out/T353_table/final_FN7b.json (2026-12-24, docs/audits/2026-12-24-decision-fixes.md): 1.9810 kg and the heaviest aircraft of the card (D-297), flying CG 27.06 mm, CG 4.19 mm to the left and 7.03 mm to the back as drawn; longest of the three roll runs, 60 deg from the bank at the commanded reversal (D-255 definition). Was 1.47",
+   "status": "UNVERIFIED"
   },
   "roll_141_degs": {
    "value": 106.9,
@@ -907,46 +1776,102 @@
    "note": "STALE since D-278: computed at span 0.90 m / S 0.22 m2 (not re-run at 0.95 m; T-144 / T-145 re-ran SITL, landing and the rib rows; T-145 stage D stopped: FE vibration / gain margin: vib_fc_ms2 and gm_* re-run at 0.95 m by T-145D (un-flagged); vib_inband_corners (T-085 count) not re-run; the stored p3.json differed from the current model by up to 1.5 % at 0.90 m (motor_g 104.34 -> 107.72 g), see mechanism/out/T145_report.md; the elevon-peak and roll_141 / roll_150 records are D-195 runs that cannot be reproduced, the fin / bond rows need structures_a.py s5-s6 which rewrites structures_run.md). D-195: worst elevon peak in the transition runs at the CAD CG, 1.455 / 1.47 kg (R5_t0, R5_g0 11.5; wind 4 m/s 10.3; CG 19.3 forward trim end 12.0, R5_cgf)"
   },
   "pitch_use_15_worst": {
-   "value": 0.5,
+   "value": 0.573,
    "unit": "-",
-   "source": "SRC-A-D286SIMS",
-   "note": "D-286 round (mechanism/out/D286_sims/REPORT.md, 2026-12-09, 1.9788 kg, flying CG 27.53 mm, D-282 roll gains): worst of Z5 0.46, Z5b 0.45, T074 / b / c 0.50; one sample per case, NP 45.9 mm EST. At the forward pack stop (not a flight position) RQ4 reaches 0.82"
+   "source": "SRC-A-FN7b",
+   "note": "mechanism/out/T353_table/final_FN7b.json (2026-12-24, docs/audits/2026-12-24-decision-fixes.md): 1.9810 kg and the heaviest aircraft of the card (D-297), flying CG 27.06 mm, CG 4.19 mm to the left and 7.03 mm to the back as drawn; worst of every flight, phase and CG from 24.0 to 30.75 mm: T430h_b0_cg24.0_high_a350_s2, return. Largest mean of the two elevons over 15 deg. The older 0.50 left out the return and the 0.72 of its own round",
+   "status": "UNVERIFIED"
   },
   "lean_belly_5ms_deg": {
-   "value": 28.5,
+   "value": 28.6,
    "unit": "deg",
-   "source": "SRC-A-D286SIMS",
-   "note": "D-286 round (mechanism/out/D286_sims/REPORT.md, 2026-12-09, 1.9788 kg, flying CG 27.53 mm, D-282 roll gains): run D286_belly5, worst lean of the 8 hover-wind runs"
+   "source": "SRC-A-FN7b",
+   "note": "mechanism/out/T353_table/final_FN7b.json (2026-12-24, docs/audits/2026-12-24-decision-fixes.md): 1.9810 kg and the heaviest aircraft of the card (D-297), flying CG 27.06 mm, CG 4.19 mm to the left and 7.03 mm to the back as drawn; run FN7_belly5. Was 28.5",
+   "status": "UNVERIFIED"
   },
   "wind_ge85_s": {
-   "value": 0.0,
+   "value": 0.65,
    "unit": "s",
-   "source": "SRC-A-D286SIMS",
-   "note": "D-286 round (mechanism/out/D286_sims/REPORT.md, 2026-12-09, 1.9788 kg, flying CG 27.53 mm, D-282 roll gains): 0 s at or above 0.85 output in all 8 hover-wind runs (4 m/s + 1 m/s turbulence)"
+   "source": "SRC-A-FN7b",
+   "note": "mechanism/out/T353_table/final_FN7b.json (2026-12-24, docs/audits/2026-12-24-decision-fixes.md): 1.9810 kg and the heaviest aircraft of the card (D-297), flying CG 27.06 mm, CG 4.19 mm to the left and 7.03 mm to the back as drawn; worst of all flights and hover runs, every phase: FN7_ab2_10_calm, return (hover runs 0.00 s). Was 0 s from hover runs only",
+   "status": "UNVERIFIED"
   },
   "wind_cap_s": {
-   "value": 0.0,
+   "value": 0.2,
    "unit": "s",
-   "source": "SRC-A-D286SIMS",
-   "note": "D-286 round (mechanism/out/D286_sims/REPORT.md, 2026-12-09, 1.9788 kg, flying CG 27.53 mm, D-282 roll gains): 0 s at the spin cap in all 8 hover-wind runs"
+   "source": "SRC-A-FN7b",
+   "note": "mechanism/out/T353_table/final_FN7b.json (2026-12-24, docs/audits/2026-12-24-decision-fixes.md): 1.9810 kg and the heaviest aircraft of the card (D-297), flying CG 27.06 mm, CG 4.19 mm to the left and 7.03 mm to the back as drawn; every phase, up to the wind limits of the flight card (belly5: 5 m/s)",
+   "status": "UNVERIFIED"
   },
   "cn_beta": {
-   "value": 0.17652,
+   "value": 0.17626,
    "unit": "1/rad",
    "source": "SRC-A-LATDIR",
-   "note": "python -I sitl/latdir_a.py 18 27.53 0.3 1.9788, 2026-12-22 (E1-11: propeller plane at the CAD hub x, inertia scaled to 1.9788 kg): fins + wing 0.21112, propellers -0.03460; propeller slope 0 to 0.6 gives 0.211 to 0.142"
+   "note": "python -I sitl/latdir_a.py 18 27.06 0.3 1.9810, 2026-12-24: fins + wing 0.21075, propellers -0.03449; propeller slope 0 to 0.6 gives 0.211 to 0.142. Was 0.17652",
+   "status": "UNVERIFIED"
   },
   "wind_peak": {
-   "value": 0.802,
+   "value": 0.791,
    "unit": "-",
-   "source": "SRC-A-D286SIMS",
-   "note": "D-286 round (mechanism/out/D286_sims/REPORT.md, 2026-12-09, 1.9788 kg, flying CG 27.53 mm, D-282 roll gains): highest motor output in the 8 hover-wind runs"
+   "source": "SRC-A-FN7b",
+   "note": "mechanism/out/T353_table/final_FN7b.json (2026-12-24, docs/audits/2026-12-24-decision-fixes.md): 1.9810 kg and the heaviest aircraft of the card (D-297), flying CG 27.06 mm, CG 4.19 mm to the left and 7.03 mm to the back as drawn; highest motor output in the pure hover runs, FN7_h60s1",
+   "status": "UNVERIFIED"
+  },
+  "land_after_deg": {
+   "value": 6.1,
+   "unit": "deg",
+   "source": "SRC-A-FN7b",
+   "note": "mechanism/out/T353_table/final_FN7b.json (2026-12-24, docs/audits/2026-12-24-decision-fixes.md): 1.9810 kg and the heaviest aircraft of the card (D-297), flying CG 27.06 mm, CG 4.19 mm to the left and 7.03 mm to the back as drawn; largest lean from first contact to the end of the log over 756 landings, FN7_grip_calm_s2; 0 fell",
+   "status": "UNVERIFIED"
+  },
+  "turn_med": {
+   "value": 1.195,
+   "unit": "-",
+   "source": "SRC-A-FN7b",
+   "note": "mechanism/out/T353_table/final_FN7b.json (2026-12-24, docs/audits/2026-12-24-decision-fixes.md): 1.9810 kg and the heaviest aircraft of the card (D-297), flying CG 27.06 mm, CG 4.19 mm to the left and 7.03 mm to the back as drawn; lowest median over the flights: T430h_gcr2_turn_a20",
+   "status": "UNVERIFIED"
+  },
+  "turn_low": {
+   "value": 1.132,
+   "unit": "-",
+   "source": "SRC-A-FN7b",
+   "note": "mechanism/out/T353_table/final_FN7b.json (2026-12-24, docs/audits/2026-12-24-decision-fixes.md): 1.9810 kg and the heaviest aircraft of the card (D-297), flying CG 27.06 mm, CG 4.19 mm to the left and 7.03 mm to the back as drawn; lowest moment over the flights: FN7_sd_mf_cg24.0_a340_s5",
+   "status": "UNVERIFIED"
+  },
+  "entry_wind_lo_w": {
+   "value": 1.3,
+   "unit": "-",
+   "source": "SRC-A-FN7b",
+   "note": "docs/audits/2026-12-24-T354-phase-limits.md: lowest entry thrust flown and passed, still air, high drag and 2.0 m/s of wind (read at 2 m, growing with height) up to 20 deg off the heading",
+   "status": "UNVERIFIED"
+  },
+  "entry_wind_hi_w": {
+   "value": 1.44,
+   "unit": "-",
+   "source": "SRC-A-FN7b",
+   "note": "docs/audits/2026-12-24-T354-phase-limits.md: highest entry thrust that keeps every limit in 2.0 m/s of wind (read at 2 m, growing with height) up to 20 deg off the heading",
+   "status": "UNVERIFIED"
+  },
+  "mass_limit_fly_kg": {
+   "value": 2.02,
+   "unit": "kg",
+   "source": "SRC-A-FN7b",
+   "note": "docs/audits/2026-12-24-T370-mass-limit.md: heaviest built aircraft that keeps every limit from 1.30 to 1.44 x weight in 2.0 m/s of wind (read at 2 m, growing with height) up to 20 deg off the heading, CG and thrust line as drawn; forward transition on a fresh pack (15.65 V at rest), return on a used one (14.92 V)",
+   "status": "UNVERIFIED"
+  },
+  "mass_limit_static_kg": {
+   "value": 2.0,
+   "unit": "kg",
+   "source": "SRC-A-FN7b",
+   "note": "docs/audits/2026-12-24-T370-mass-limit.md: the same with the fixed motor cap 0.94 (spin_cap.lua not running), flights T379_*",
+   "status": "UNVERIFIED"
   },
   "tipover_deg": {
-   "value": 30.77,
+   "value": 30.74,
    "unit": "deg",
-   "source": "SRC-A-T084",
-   "note": "T-145 (D-280, 2026-12-06): re-run by the T-141 method (mechanism/out/T145_data/tipover_t145.txt): a static geometry formula with no span input; the stored basis-A value 30.765 deg is unchanged, basis B (current cad_mass.json, CG z 6.78 mm) edge toward CG 30.725 / 31.197 / 30.833 deg at fwd trim / flying / forward stop (was 30.717 / 31.189 / 30.825 with CG z 6.84); the script types CG x 20.96 mm. Not STALE any more. Old note: D-277 (T-141): 33 mm foot pad, X_GROUND 0.3375 -> 0.3405, recomputed with the T-084 method (static tip-over atan((z_edge - cg_z) / (x_ground - cg_x)), landing_a.static formula, no sim; script and output mechanism/out/T141_data/tipover_t141.py / .txt): T-084 basis (drawn fwd trim end CG x 20.96 mm, cg_z 6.48 mm, pad edge z 196.7 mm) 31.003 -> 30.765 deg (reproduces the T-084 31.00 with the 30 mm pad, -0.079 deg per mm); at the current cad_mass.json CG z 6.84 mm: 30.72 deg at CG x 20.96 mm, 31.19 deg at the flying CG x 26.87 mm (was 31.43); pad-centre toward-CG bound 29.92 deg at 20.96 mm (below 30; it was 30.15) and 30.38 at 26.87 mm. Was: T-084 tipover_t084.txt: minimum 31.00 deg (drawn CG, forward trim end 20.96 mm; pivot the outer pad edge z 196.7 mm on the CG z side, D-215); pad-centre value 31.07 (landing_a.static); was SIZING-A 33.2 EST, and the drawn pads gave 29.2 (T-066)"
+   "source": "SRC-A-T337",
+   "note": "docs/audits/2026-12-24-T352-tip-over.md, mechanism/out/T351_trim/tip_2704.txt: outer pad edge toward the CG, pack at the forward stop (21.57 mm); 30.93 at 24.0 mm, 31.18 as flown. Was 30.77",
+   "status": "UNVERIFIED"
   },
   "gust_n_vd": {
    "value": 2.74,
@@ -956,42 +1881,42 @@
   },
   "flutter_hot_ms": {
    "value": [
-    36.5,
-    39.0,
-    43.0
+    34.5,
+    37.0,
+    40.0
    ],
    "unit": "m/s",
-   "source": "SRC-A-T293",
-   "note": "mechanism/out/T293_sims/flutter_elevon_t293.md, 2026-12-22 (40,000 cSt fluid, CAD wing mass 263.4 g, spar and tape stiffness only, so a lower bound): hot 50 C, lowest of cf 0.25 / 0.35, wing corners kd / nom / hi",
+   "source": "SRC-A-T346",
+   "note": "mechanism/out/T346_sims/flutter_t346b.log, docs/audits/2026-12-24-T346-structure-reruns.md s8 (T-346b, 2026-12-24: 40,000 cSt fluid, wing parts 241.9 g, 9.90 g balance strip, elevon CG and inertia from the drawn section; spar and tape stiffness only, so a lower bound; with the calculated glass-skin stiffness 47.5 or more): hot 50 C, lowest of cf 0.25 / 0.35, kd / nom / hi. Was 36.5 / 39.0 / 43.0",
    "status": "UNVERIFIED"
   },
   "flutter_nom_ms": {
    "value": [
-    39.5,
-    42.5,
-    47.5
+    38.5,
+    41.5,
+    46.5
    ],
    "unit": "m/s",
-   "source": "SRC-A-T293",
-   "note": "mechanism/out/T293_sims/flutter_elevon_t293.md, 2026-12-22 (40,000 cSt fluid, CAD wing mass 263.4 g, spar and tape stiffness only, so a lower bound): 25 C, kd / nom / hi",
+   "source": "SRC-A-T346",
+   "note": "mechanism/out/T346_sims/flutter_t346b.log, docs/audits/2026-12-24-T346-structure-reruns.md s8 (T-346b, 2026-12-24: 40,000 cSt fluid, wing parts 241.9 g, 9.90 g balance strip, elevon CG and inertia from the drawn section; spar and tape stiffness only, so a lower bound; with the calculated glass-skin stiffness 56.5 or more): 25 C, kd / nom / hi. Was 39.5 / 42.5 / 47.5",
    "status": "UNVERIFIED"
   },
   "flutter_cold_ms": {
    "value": [
-    41.0,
+    41.5,
     44.5,
     50.5
    ],
    "unit": "m/s",
-   "source": "SRC-A-T293",
-   "note": "mechanism/out/T293_sims/flutter_elevon_t293.md, 2026-12-22 (40,000 cSt fluid, CAD wing mass 263.4 g, spar and tape stiffness only, so a lower bound): 0 C, kd / nom / hi",
+   "source": "SRC-A-T346",
+   "note": "mechanism/out/T346_sims/flutter_t346b.log, docs/audits/2026-12-24-T346-structure-reruns.md s8 (T-346b, 2026-12-24: 40,000 cSt fluid, wing parts 241.9 g, 9.90 g balance strip, elevon CG and inertia from the drawn section; spar and tape stiffness only, so a lower bound; with the calculated glass-skin stiffness no onset up to 99): 0 C, kd / nom / hi. Was 41.0 / 44.5 / 50.5",
    "status": "UNVERIFIED"
   },
   "flutter_half_kd_ms": {
-   "value": 29.0,
+   "value": 27.0,
    "unit": "m/s",
-   "source": "SRC-A-V4",
-   "note": "docs/audits/2026-12-22-audit-verification-V4.md S1-3: damper half filled, kd corner, spar and tape stiffness only: first unstable step of a 0.5 m/s grid, so the onset is between 28.5 and 29.0. With the calculated skin stiffness per span zone 46.5. The skin stiffness is calculated, not measured",
+   "source": "SRC-A-T346",
+   "note": "mechanism/out/T346_sims/flutter_t346b.log, docs/audits/2026-12-24-T346-structure-reruns.md s8 (T-346b, 2026-12-24: 40,000 cSt fluid, wing parts 241.9 g, 9.90 g balance strip, elevon CG and inertia from the drawn section; spar and tape stiffness only, so a lower bound; with the calculated glass-skin stiffness 37.0): damper half filled, kd corner: first unstable step of a 0.5 m/s grid. Was 29.0",
    "status": "UNVERIFIED"
   },
   "wing_flutter_ms": {
@@ -1079,67 +2004,67 @@
   },
   "vib_fc_ms2": {
    "value": [
-    9.48,
-    15.72,
-    8.61,
-    13.84,
-    13.12,
-    25.11
+    9.83,
+    16.72,
+    10.04,
+    17.15,
+    13.28,
+    25.36
    ],
    "unit": "m/s2",
-   "source": "SRC-A-D277SIMS",
-   "note": "D-280 (T-145D, 2026-12-06): re-run with the CURRENT repo model at the design span 0.95 m (A_SPAN default; fe_a.py span-parametrised, CAD part table D279 incl. tip cores, solid cups) with the same chain, rows and aggregation (mechanism/out/T145_data/t145d_run.py, t145d_table.py, t145d_095.json; scratch r095.json, 432 tasks, 5,576 s). Stored basis (old inputs) differed from the current model in mount-mode frequency by up to 1.5 % (one case checked at 0.90 m, T145_report.md D): cause FOUND: p3.json predates the solid motor cups, FE motor_g was 104.34 g, now 107.72 g (t084_modes_probe.fekw; all other FE inputs identical at 0.90 m); the 0.90 m current-model baseline was NOT run, so the span effect and the motor-mass effect are not separated. Result: stored (old inputs) [11.39, 20.06, 12.11, 21.04, 13.21, 25.26] (worst 25.26); current model at 0.90 m: not run; current model at 0.95 m [9.48, 15.72, 8.61, 13.84, 13.12, 25.11] (elementwise max of the 6,000-11,400 rpm sweep [9.48, 15.72, 6.76, 10.30, 13.12, 25.11] and the added 11,400-11,667 rpm range [9.48, 15.72, 8.61, 13.84, 7.04, 10.78]); worst 25.11 m/s2 (D30b zeta 0.07 x1.1, flying stop, nominal cell / 6061 hub / stiff pad, hi, 0.5 % structural, 6,000 rpm); limit 30: PASS. Before: T-142 (AM-118), 2026-12-05, D-277 sim round (mechanism/out/D277_sims/REPORT.md): added rpm range 11,400-11,667 (D277_sims/sweep_d277.py, same bench-band rows, both stops, 72 cases each): worst added-range FC acceleration [10.78, 17.56, 10.19, 16.73, 10.79, 13.86] m/s2 (worst 17.56, D30b zeta 0.14 x1.0, flying stop, 11,550 rpm), so the vector below (worst 25.26 at 6,025 rpm) is unchanged and the sweep now covers the model maximum steady rpm (11,524 static fallback / 11,433 scheduled) and the 11,667 limit. Before: T-135 (audit N-M6, 2026-12-05): worst over the TP-10b 7b BENCH BAND only (translations 29.3-32.5 Hz at zeta 0.035-0.14, i.e. x0.9-x1.0; 32.5-35.8 Hz, x1.1, only at zeta <= 0.07): 32 rows = p3 (20 band rows) + the six D30b band rows missing from p3 (T133_data/t135_d30b.py, t135_d30b.json), both variants, both stops, 72 cases each; worst 25.26 at D30 zeta 0.07 x1.1, flying stop, nominal cell / 6061 hub / stiff pack pad, hi, 6,025 rpm (D30b worst 25.01); the p3 all-rows value 29.79 (zeta 0.14 x1.1) is outside the band and is no longer accepted on the bench (T135_report.md, t135_band_noHNTCH.txt). Before T-135: Forced response at the FC, worst over the 72 cases, both modulus variants, all their rows and both pack stops (the flying stop governs every element), order kd 1 % / kd 0.5 % / nom 1 % / nom 0.5 % / hi 1 % / hi 0.5 % (sweep 6,000-11,415 rpm; worst 29.79 at structural zeta 0.5 %, mount zeta 0.14 x1.1, both variants, nominal cell / 6061 hub / stiff pack pad, hi, 6,025 rpm; 6 of the 72 cases of that row above 25.5, none above 30). Gent nominal row (mount zeta 0.07 x1.0): 7.86 / 13.86 / 8.25 / 14.34 / 10.80 / 20.66; forward stop worst 12.31. D-274 / T-133 review fixes, run p3 (AM-114): drawn T-arm carrier posts 27 / 107 mm, four inclined silicone Shore 30A pads 6.35 mm thick at 35.26 deg, cut oversize and trimmed to the TP-10b 7b band; two modulus variants: Gent 1.142 MPa (2.865 mm square; Gent's relation departs from data below 40A) and BS 903 0.731 MPa (3.35 mm square; S = 100 erf(3.186e-4 sqrt(E)), Wikipedia 'Shore durometer' read 2026-12-05); INS_HNTC2 fixed notch 120 Hz / BW 40 / 30 dB with the firmware Q 2.73 (NotchFilter.cpp calculate_A_and_Q; p2 used q = 3.0) and Q_A_RAT_RLL_FLTD 20 (F14, A.param); FC at s+0.075, arms 10x8, A_FC_SOFT=0 + mount lump; Gent variant nine rows (mount zeta 0.035 / 0.07 / 0.14 x frequency x0.9 / 1.0 / 1.1), BS 903 variant three rows (0.035 x0.9, 0.07 x1.0, 0.14 x1.1), x 72 FE bound cases x both pack stops (mechanism/out/T133_data/p3.json, p3_table.txt, mk_p3.py; T133_screen.md Phase 2 and review fixes; p2 kept as history). EST: pad modulus and damping, bound groups; TP-10b step 7b (translations 29.3-35.8 Hz, rotations x0.9-x1.1, 0.035 <= zeta <= 0.14) is the gate. Residual risks (review M4): the governing case is family B (hub-pitch / wing-bending mode about 100 Hz) excited by 1P at 6,025 rpm, the sweep start (6,000 rpm, below the lowest hover 1P 6,789 rpm; lower rpm in descent / landing not analysed); spin-up: the T-133 figure 88.9-208 m/s2 at 1,025 rpm was a 2P artefact (thrust clamped at the 5,000 rpm row) and is withdrawn (T-135 N-M5); corrected, 1P gives up to 231 m/s2 steady state at 1,725-2,600 rpm, avoided in steady flight by Q_M_SPIN_MIN 0.23 (minimum-flight rpm 2,842-3,217, at most 6.6 m/s2; armed idle 1,236-1,406, at most 8.0; T133_data/t135_env2.txt, information only, not a limit); SITL hover and transition / gust / roll cases were re-run with the D-274 A.param (T133_sitl.md). Was T-123a 66.34 FAIL with Sorbothane 30 at 39 Hz / zeta 0.40",
+   "source": "SRC-A-T347",
+   "note": "docs/audits/2026-12-24-T347-vibration-gain.md, mechanism/out/T347_sims: 432 cases at 1.9810 kg on the settled CAD (D-292), roll rate gains x 0.95 (D-282), Q_A_RAT_PIT_FLTD 20 (D-296); order kd / nom / hi, each at 1 % then 0.5 % structural damping; masses not grown (the larger). Worst: pack at the flying stop, 6061 hub, nominal pad, 6,025 rpm. Was 25.11 (T-145D)",
    "status": "UNVERIFIED"
   },
   "gm_nominal": {
    "value": [
-    2.33,
-    2.23,
-    2.13,
-    2.48,
-    2.26,
-    2.13,
+    3.1,
+    3.05,
+    3.03,
+    2.9,
+    2.6,
     2.37,
-    2.16,
-    2.16
+    2.44,
+    2.44,
+    2.4
    ],
    "unit": "-",
-   "source": "SRC-A-T133",
-   "note": "D-282 (T-156, 2026-12-08, AM-127 / AM-130): vibration / gain-margin re-run at the predicted mass 1.9625 kg and the current CAD inertia (GM.M_PRED / GM.M_BASIC = 1.9625 / 1.71424; rpm schedule at 1.9625 kg, band 96.46-327.74 Hz) with the roll rate gains x 0.95 (Q_A_RAT_RLL_P 0.19, I 0.2375, D 0.00285; FLTD 20, pitch and yaw unchanged), all 432 cases (mechanism/out/T151D_data/t152_gm.py -> r_rll095.json -> t152_rll095.json; table: python -I t151d_compare.py t152_rll095.json in T151D_data with A_SPAN=0.95 A_FC_SOFT=0 T135_BW=30, table_rll095_stdout.txt), order pit / rll / yaw x kd, nom, hi, values at the 2-decimal precision of the table tool. At the OLD roll gains (0.20 / 0.25 / 0.003) the re-run at 1.9625 kg gave a minimum of 1.99988 on the stored 300-point scan (1.9968 on the refined scan, T151D_data/t152_rollgain_stdout.txt), roll axis, hi corner: FAIL against 2.0 (mechanism/out/T151D_report.md s1; full 432-task run T151D_data/r_full.json, t151d_compare_full.txt). New minimum 2.127 (roll hi and pitch hi, stored 2.13 = 300-point grid value; refined 2.1025 on the four worst tasks, t152_rollgain_stdout.txt; the grid reads up to 1.55 % high, floor about 2.09, still >= 2.0): PASS. Flight checks with the new gains: D282_sims (roll 61.6 deg/s, 1.47 s; 8 hover wind runs); the transition / pitch runs and Lua cases WERE re-run with the new roll gains (D282_sims/sitl_d282.log, 16 runs exit 0; pitch use worst 0.50, see pitch_use_15_worst). EST: pad stiffness and damping. Before: D-280 (T-145D, 2026-12-06): re-run with the CURRENT repo model at the design span 0.95 m (A_SPAN default; fe_a.py span-parametrised, CAD part table D279 incl. tip cores, solid cups) with the same chain, rows and aggregation (mechanism/out/T145_data/t145d_run.py, t145d_table.py, t145d_095.json; scratch r095.json, 432 tasks, 5,576 s). Stored basis (old inputs) differed from the current model in mount-mode frequency by up to 1.5 % (one case checked at 0.90 m, T145_report.md D): cause FOUND: p3.json predates the solid motor cups, FE motor_g was 104.34 g, now 107.72 g (t084_modes_probe.fekw; all other FE inputs identical at 0.90 m); the 0.90 m current-model baseline was NOT run, so the span effect and the motor-mass effect are not separated. Result: stored (old inputs) [2.33, 2.23, 2.13, 2.48, 2.23, 2.03, 2.3, 2.09, 2.13]; current model at 0.90 m: not run; current model at 0.95 m [2.37, 2.26, 2.16, 2.37, 2.16, 2.03, 2.37, 2.16, 2.19]; minimum over the TP-10b 7b band rows, both stops and throttle 0.42 / 0.50 / 0.75 / 1.00 (INS_HNTCH BW 30), order pit / rll / yaw x kd, nom, hi (T145_data/t145d_095.json, with the case of each element); limit 2.0: PASS (min 2.03, roll hi, +1.5 %). Before: T-142 (AM-118), 2026-12-05, D-277 sim round (mechanism/out/D277_sims/REPORT.md): no re-run needed (D277_sims/REPORT.md s6): the gain-margin model takes no rpm input (t115_lib.py:110-125 gm_node; rpm only in forced() :19 / :79-:87) and scales the loop by thrust scale 0.77 / 1.0 / 1.25 (t089_gm.py:20), which covers the cap 0.931 / 0.94 / 1.0; the STALE flag was wrong for the gain margin. Before: T-135 (audit N-M4 / N-M6, 2026-12-05): re-pointed to the TP-10b 7b bench band rows (p3 band rows + six D30b rows) WITH the throttle-tracking INS_HNTCH modelled (fu_cage.hntch_bank: f = FREQ sqrt(thr / REF), floor FREQ, harmonics 1 + 2, ATT 40 dB, AP_Vehicle::update_throttle_notch read 2026-12-05) at throttle 0.42 / 0.50 / 0.75 / 1.00, minimum over all four (throttle points 0.42-1.00; below 0.42 (down to Q_M_SPIN_MIN 0.23), where the notch fades, is not run); INS_HNTCH_BW 30 (BW 40 gave roll 1.97 at -20 %, t135_hscreen.py); T133_data/t135_gm_bw30.json, t135_table_bw30.txt. Before T-135: [3.27, 2.89, 2.3, 2.6, 2.3, 2.06, 2.33, 2.09, 2.13]. Minimum gain margin over the 72 cases, both modulus variants, all rows and both pack stops at the nominal FE mode frequencies, order pit / rll / yaw x kd, nom, hi (min pitch 2.30, roll 2.06 at Gent x0.9 zeta 0.14, yaw 2.09; p2 with q 3.0 gave 2.09). D-274 / T-133 review fixes, run p3 (AM-114): drawn T-arm carrier posts 27 / 107 mm, four inclined silicone Shore 30A pads 6.35 mm thick at 35.26 deg, cut oversize and trimmed to the TP-10b 7b band; two modulus variants: Gent 1.142 MPa (2.865 mm square; Gent's relation departs from data below 40A) and BS 903 0.731 MPa (3.35 mm square; S = 100 erf(3.186e-4 sqrt(E)), Wikipedia 'Shore durometer' read 2026-12-05); INS_HNTC2 fixed notch 120 Hz / BW 40 / 30 dB with the firmware Q 2.73 (NotchFilter.cpp calculate_A_and_Q; p2 used q = 3.0) and Q_A_RAT_RLL_FLTD 20 (F14, A.param); FC at s+0.075, arms 10x8, A_FC_SOFT=0 + mount lump; Gent variant nine rows (mount zeta 0.035 / 0.07 / 0.14 x frequency x0.9 / 1.0 / 1.1), BS 903 variant three rows (0.035 x0.9, 0.07 x1.0, 0.14 x1.1), x 72 FE bound cases x both pack stops (mechanism/out/T133_data/p3.json, p3_table.txt, mk_p3.py; T133_screen.md Phase 2 and review fixes; p2 kept as history). EST: pad modulus and damping, bound groups; TP-10b step 7b (translations 29.3-35.8 Hz, rotations x0.9-x1.1, 0.035 <= zeta <= 0.14) is the gate. INS_HNTCH (throttle-tracking notch) not modelled",
+   "source": "SRC-A-T347",
+   "note": "docs/audits/2026-12-24-T347-vibration-gain.md, mechanism/out/T347_sims: 432 cases at 1.9810 kg on the settled CAD (D-292), roll rate gains x 0.95 (D-282), Q_A_RAT_PIT_FLTD 20 (D-296); Order pitch / roll / yaw, each kd, nom, hi. PITCH: every task computed with the torque of the leaning motors (pit_full_t369.py, 9,216 records, refined). ROLL: sweep value divided by 0.882, the share of the demanded torque the leaning motors give in roll (gm_t365.py), and by 1.0155 for the grid step; the lowest one refined. YAW: sweep value divided by 1.0155; the lowest one refined. All pitch margins before D-296 (2.667 at D-286, 2.094 on the CAD of 2026-12-24) were about 12 % too high; 2.13 and 2.119 were roll margins, about 12 % too low: the code scaled the motors to 1 N m per N m of demand, they give 1.12 in pitch. Correct value with the old 60 Hz D filter: 1.856, a fail. The propeller notch reference (0.42 or 0.343) and the throttle (0.30 to 0.75) change these by less than 0.12 (gm_t375.txt). Modes at their nominal frequency",
    "status": "UNVERIFIED"
   },
   "gm_shifted": {
    "value": [
-    4.39,
-    3.48,
-    2.6,
-    3.38,
-    2.64,
-    2.13,
-    2.26,
-    2.37,
-    2.37
+    3.1,
+    3.05,
+    3.0,
+    5.05,
+    3.43,
+    2.56,
+    2.16,
+    2.36,
+    2.44
    ],
    "unit": "-",
-   "source": "SRC-A-T133",
-   "note": "D-282 (T-156, 2026-12-08, AM-127 / AM-130): vibration / gain-margin re-run at the predicted mass 1.9625 kg and the current CAD inertia (GM.M_PRED / GM.M_BASIC = 1.9625 / 1.71424; rpm schedule at 1.9625 kg, band 96.46-327.74 Hz) with the roll rate gains x 0.95 (Q_A_RAT_RLL_P 0.19, I 0.2375, D 0.00285; FLTD 20, pitch and yaw unchanged), all 432 cases (mechanism/out/T151D_data/t152_gm.py -> r_rll095.json -> t152_rll095.json; table: python -I t151d_compare.py t152_rll095.json in T151D_data with A_SPAN=0.95 A_FC_SOFT=0 T135_BW=30, table_rll095_stdout.txt), order pit / rll / yaw x kd, nom, hi, values at the 2-decimal precision of the table tool. At the OLD roll gains (0.20 / 0.25 / 0.003) the re-run at 1.9625 kg gave a minimum of 1.99988 on the stored 300-point scan (1.9968 on the refined scan, T151D_data/t152_rollgain_stdout.txt), roll axis, hi corner: FAIL against 2.0 (mechanism/out/T151D_report.md s1; full 432-task run T151D_data/r_full.json, t151d_compare_full.txt). New minimum 2.127 (roll hi and pitch hi, stored 2.13 = 300-point grid value; refined 2.1025 on the four worst tasks, t152_rollgain_stdout.txt; the grid reads up to 1.55 % high, floor about 2.09, still >= 2.0): PASS. Flight checks with the new gains: D282_sims (roll 61.6 deg/s, 1.47 s; 8 hover wind runs); the transition / pitch runs and Lua cases WERE re-run with the new roll gains (D282_sims/sitl_d282.log, 16 runs exit 0; pitch use worst 0.50, see pitch_use_15_worst). EST: pad stiffness and damping. Before: D-280 (T-145D, 2026-12-06): re-run with the CURRENT repo model at the design span 0.95 m (A_SPAN default; fe_a.py span-parametrised, CAD part table D279 incl. tip cores, solid cups) with the same chain, rows and aggregation (mechanism/out/T145_data/t145d_run.py, t145d_table.py, t145d_095.json; scratch r095.json, 432 tasks, 5,576 s). Stored basis (old inputs) differed from the current model in mount-mode frequency by up to 1.5 % (one case checked at 0.90 m, T145_report.md D): cause FOUND: p3.json predates the solid motor cups, FE motor_g was 104.34 g, now 107.72 g (t084_modes_probe.fekw; all other FE inputs identical at 0.90 m); the 0.90 m current-model baseline was NOT run, so the span effect and the motor-mass effect are not separated. Result: stored (old inputs) [4.39, 3.48, 2.56, 3.65, 2.68, 2.06, 2.19, 2.3, 2.33]; current model at 0.90 m: not run; current model at 0.95 m [4.39, 3.48, 2.6, 3.22, 2.52, 2.03, 2.26, 2.37, 2.37]; minimum over the TP-10b 7b band rows, both stops and throttle 0.42 / 0.50 / 0.75 / 1.00 (INS_HNTCH BW 30), order pit / rll / yaw x kd, nom, hi (T145_data/t145d_095.json, with the case of each element); limit 2.0: PASS (min 2.03, roll hi). Before: T-142 (AM-118), 2026-12-05, D-277 sim round (mechanism/out/D277_sims/REPORT.md): no re-run needed (D277_sims/REPORT.md s6): same as gm_nominal. Before: T-135 (audit N-M4 / N-M6, 2026-12-05): re-pointed to the TP-10b 7b bench band rows (p3 band rows + six D30b rows) WITH the throttle-tracking INS_HNTCH modelled (fu_cage.hntch_bank: f = FREQ sqrt(thr / REF), floor FREQ, harmonics 1 + 2, ATT 40 dB, AP_Vehicle::update_throttle_notch read 2026-12-05) at throttle 0.42 / 0.50 / 0.75 / 1.00, minimum over all four (throttle points 0.42-1.00; below 0.42 (down to Q_M_SPIN_MIN 0.23), where the notch fades, is not run); INS_HNTCH_BW 30 (BW 40 gave roll 1.97 at -20 %, t135_hscreen.py); T133_data/t135_gm_bw30.json, t135_table_bw30.txt. Before T-135: [7.76, 8.91, 4.67, 4.06, 2.89, 2.19, 2.16, 2.33, 2.33]. Same, all flexible modes shifted -20 % (FE scale 0.8), min over both variants, all rows and both stops (yaw kd 2.16 from the forward stop). T-133 review fixes p3 (mechanism/out/T133_data/p3.json, mk_p3.py; T133_screen.md); EST as gm_nominal",
+   "source": "SRC-A-T347",
+   "note": "docs/audits/2026-12-24-T347-vibration-gain.md, mechanism/out/T347_sims: 432 cases at 1.9810 kg on the settled CAD (D-292), roll rate gains x 0.95 (D-282), Q_A_RAT_PIT_FLTD 20 (D-296); Order pitch / roll / yaw, each kd, nom, hi. PITCH: every task computed with the torque of the leaning motors (pit_full_t369.py, 9,216 records, refined). ROLL: sweep value divided by 0.882, the share of the demanded torque the leaning motors give in roll (gm_t365.py), and by 1.0155 for the grid step; the lowest one refined. YAW: sweep value divided by 1.0155; the lowest one refined. All pitch margins before D-296 (2.667 at D-286, 2.094 on the CAD of 2026-12-24) were about 12 % too high; 2.13 and 2.119 were roll margins, about 12 % too low: the code scaled the motors to 1 N m per N m of demand, they give 1.12 in pitch. Correct value with the old 60 Hz D filter: 1.856, a fail. The propeller notch reference (0.42 or 0.343) and the throttle (0.30 to 0.75) change these by less than 0.12 (gm_t375.txt). Modes shifted -20 %; pitch kd and nom are lower bounds (the record keeps the lowest of the three shifts)",
    "status": "UNVERIFIED"
   },
   "gm_shifted_up": {
    "value": [
-    2.68,
-    2.68,
-    3.22,
-    2.52,
-    2.48,
-    2.52,
-    2.16,
+    3.1,
+    3.05,
+    3.0,
+    2.72,
+    2.64,
+    2.64,
     2.44,
-    2.48
+    2.22,
+    2.22
    ],
    "unit": "-",
-   "source": "SRC-A-T133",
-   "note": "D-282 (T-156, 2026-12-08, AM-127 / AM-130): vibration / gain-margin re-run at the predicted mass 1.9625 kg and the current CAD inertia (GM.M_PRED / GM.M_BASIC = 1.9625 / 1.71424; rpm schedule at 1.9625 kg, band 96.46-327.74 Hz) with the roll rate gains x 0.95 (Q_A_RAT_RLL_P 0.19, I 0.2375, D 0.00285; FLTD 20, pitch and yaw unchanged), all 432 cases (mechanism/out/T151D_data/t152_gm.py -> r_rll095.json -> t152_rll095.json; table: python -I t151d_compare.py t152_rll095.json in T151D_data with A_SPAN=0.95 A_FC_SOFT=0 T135_BW=30, table_rll095_stdout.txt), order pit / rll / yaw x kd, nom, hi, values at the 2-decimal precision of the table tool. At the OLD roll gains (0.20 / 0.25 / 0.003) the re-run at 1.9625 kg gave a minimum of 1.99988 on the stored 300-point scan (1.9968 on the refined scan, T151D_data/t152_rollgain_stdout.txt), roll axis, hi corner: FAIL against 2.0 (mechanism/out/T151D_report.md s1; full 432-task run T151D_data/r_full.json, t151d_compare_full.txt). New minimum 2.127 (roll hi and pitch hi, stored 2.13 = 300-point grid value; refined 2.1025 on the four worst tasks, t152_rollgain_stdout.txt; the grid reads up to 1.55 % high, floor about 2.09, still >= 2.0): PASS. Flight checks with the new gains: D282_sims (roll 61.6 deg/s, 1.47 s; 8 hover wind runs); the transition / pitch runs and Lua cases WERE re-run with the new roll gains (D282_sims/sitl_d282.log, 16 runs exit 0; pitch use worst 0.50, see pitch_use_15_worst). EST: pad stiffness and damping. Before: D-280 (T-145D, 2026-12-06): re-run with the CURRENT repo model at the design span 0.95 m (A_SPAN default; fe_a.py span-parametrised, CAD part table D279 incl. tip cores, solid cups) with the same chain, rows and aggregation (mechanism/out/T145_data/t145d_run.py, t145d_table.py, t145d_095.json; scratch r095.json, 432 tasks, 5,576 s). Stored basis (old inputs) differed from the current model in mount-mode frequency by up to 1.5 % (one case checked at 0.90 m, T145_report.md D): cause FOUND: p3.json predates the solid motor cups, FE motor_g was 104.34 g, now 107.72 g (t084_modes_probe.fekw; all other FE inputs identical at 0.90 m); the 0.90 m current-model baseline was NOT run, so the span effect and the motor-mass effect are not separated. Result: stored (old inputs) [2.64, 2.64, 3.22, 2.52, 2.44, 2.41, 2.09, 2.37, 2.41]; current model at 0.90 m: not run; current model at 0.95 m [2.68, 2.68, 3.22, 2.41, 2.37, 2.41, 2.16, 2.44, 2.48]; minimum over the TP-10b 7b band rows, both stops and throttle 0.42 / 0.50 / 0.75 / 1.00 (INS_HNTCH BW 30), order pit / rll / yaw x kd, nom, hi (T145_data/t145d_095.json, with the case of each element); limit 2.0: PASS (min 2.16). Before: T-142 (AM-118), 2026-12-05, D-277 sim round (mechanism/out/D277_sims/REPORT.md): no re-run needed (D277_sims/REPORT.md s6): same as gm_nominal. Before: T-135 (audit N-M4 / N-M6, 2026-12-05): re-pointed to the TP-10b 7b bench band rows (p3 band rows + six D30b rows) WITH the throttle-tracking INS_HNTCH modelled (fu_cage.hntch_bank: f = FREQ sqrt(thr / REF), floor FREQ, harmonics 1 + 2, ATT 40 dB, AP_Vehicle::update_throttle_notch read 2026-12-05) at throttle 0.42 / 0.50 / 0.75 / 1.00, minimum over all four (throttle points 0.42-1.00; below 0.42 (down to Q_M_SPIN_MIN 0.23), where the notch fades, is not run); INS_HNTCH_BW 30 (BW 40 gave roll 1.97 at -20 %, t135_hscreen.py); T133_data/t135_gm_bw30.json, t135_table_bw30.txt. Before T-135: [2.6, 2.56, 2.81, 2.52, 2.41, 2.37, 2.13, 2.37, 2.44]. Same, all flexible modes shifted +20 % (FE scale 1.2), min over both variants, all rows and both stops. T-133 review fixes p3 (mechanism/out/T133_data/p3.json, mk_p3.py; T133_screen.md); EST as gm_nominal",
+   "source": "SRC-A-T347",
+   "note": "docs/audits/2026-12-24-T347-vibration-gain.md, mechanism/out/T347_sims: 432 cases at 1.9810 kg on the settled CAD (D-292), roll rate gains x 0.95 (D-282), Q_A_RAT_PIT_FLTD 20 (D-296); Order pitch / roll / yaw, each kd, nom, hi. PITCH: every task computed with the torque of the leaning motors (pit_full_t369.py, 9,216 records, refined). ROLL: sweep value divided by 0.882, the share of the demanded torque the leaning motors give in roll (gm_t365.py), and by 1.0155 for the grid step; the lowest one refined. YAW: sweep value divided by 1.0155; the lowest one refined. All pitch margins before D-296 (2.667 at D-286, 2.094 on the CAD of 2026-12-24) were about 12 % too high; 2.13 and 2.119 were roll margins, about 12 % too low: the code scaled the motors to 1 N m per N m of demand, they give 1.12 in pitch. Correct value with the old 60 Hz D filter: 1.856, a fail. The propeller notch reference (0.42 or 0.343) and the throttle (0.30 to 0.75) change these by less than 0.12 (gm_t375.txt). Modes shifted +20 %; pitch values are lower bounds (the record keeps the lowest of the three shifts)",
    "status": "UNVERIFIED"
   }
  },
@@ -1239,10 +2164,10 @@
    "note": "D-206: bridge 16x14 (cad/amodel/wing.py BR_ID)"
   },
   "bridge_roll_f2_nm": {
-   "value": 5.16,
+   "value": 2.94,
    "unit": "N m",
-   "source": "SRC-A-T293",
-   "note": "mechanism/out/T293_report.md S1-7 (T293_sims/bridge_torsion_t293.md), confirmed in V4: worst uncapped motor fault, X2216 load set, bridge alone (no struts, tray pad or inertia relief)",
+   "source": "SRC-A-T346",
+   "note": "docs/audits/2026-12-24-T346-structure-reruns.md s3 (mechanism/out/T346_sims/bridge_t346.txt): worst uncapped motor fault with the corrected motor cant of D-289, X2216 load set, bridge alone (no struts, tray pad or inertia relief). Was 5.16 with the old cant",
    "status": "UNVERIFIED"
   },
   "bridge_roll_s2_nm": {
@@ -1271,10 +2196,10 @@
    "note": "D-202: prop strike is a damage case at factor 1.0"
   },
   "ms_rib_torsion": {
-   "value": 0.028,
+   "value": 0.01,
    "unit": "-",
-   "source": "SRC-A-D286SIMS",
-   "note": "D-286 round (mechanism/out/D286_sims/REPORT.md, 2026-12-09, 1.9788 kg, flying CG 27.53 mm, D-282 roll gains): fin-rib rows R1 / R2 x 2.23, lowest RF over zeta 0.02 / 0.05 / 0.10 = 1.028; thin",
+   "source": "SRC-A-T337",
+   "note": "docs/audits/2026-12-24-T337-landing.md (mechanism/out/T337_land/strength_d286_fly_z002005010.json): 1.9810 kg, flying CG 27.04 mm; fin-rib rows R1 / R2 x 2.23, lowest RF over zeta 0.02 / 0.05 / 0.10 = 1.010; thin. At zeta 0.05 or less 1.13. Was 1.028",
    "status": "UNVERIFIED"
   },
   "ms_fin_inplane": {
@@ -1334,10 +2259,10 @@
    "status": "UNVERIFIED"
   },
   "landing_stroke_mm": {
-   "value": 20.52,
+   "value": 21.45,
    "unit": "mm",
-   "source": "SRC-A-D286SIMS",
-   "note": "D-286 round (mechanism/out/D286_sims/REPORT.md, 2026-12-09, 1.9788 kg, flying CG 27.53 mm, D-282 roll gains): land_d286.txt, worst corner of the accepted foam region at the flying CG (Fp 37.5 N, zeta 0.02); forward pack stop 20.96. Foam plateau and damping unmeasured (TP-3): EST",
+   "source": "SRC-A-T337",
+   "note": "docs/audits/2026-12-24-T337-landing.md, mechanism/out/T351_trim: 1.9810 kg, CG 24.0 mm (forward flying limit), 1.2 m/s sink, 0.70 m/s side drift, worst corner of the accepted foam region. 21.22 at 0.65 m/s, 21.38 at the forward stop. Foam plateau and damping unmeasured (TP-3): EST. Was 20.62 without side drift",
    "status": "UNVERIFIED"
   },
   "landing_stroke_max_mm": {
@@ -1366,10 +2291,10 @@
    "status": "UNVERIFIED"
   },
   "foam_ms_cap_peel": {
-   "value": 0.19,
+   "value": 0.38,
    "unit": "-",
-   "source": "SRC-A-T293",
-   "note": "T293_sims/foam_t293.md, confirmed in V4 S1-2: stop reaction peeling a lens cap, 108 against 129 kPa (tension EST; tape-skin peel has no allowable)",
+   "source": "SRC-A-T335",
+   "note": "structures/stop_tab_a.py (T-335, 2026-12-24): 2 x 22.7 N stop force x 1.4375 on 698 mm2 = 93.5 against 129 kPa (tension EST), load spread evenly; one wedge alone without spreading 0.78 MPa, a fail: coupon TP-18b decides. Was 0.19 with the old stop",
    "status": "UNVERIFIED"
   }
  },
@@ -1600,18 +2525,18 @@
     [
      "W02",
      "power",
-     "RMRC",
+     "MotionRC",
      1.0,
-     68.33,
+     39.99,
      false
     ],
     [
      "W03",
      "power",
-     "RMRC",
-     2.0,
-     7.61,
-     false
+     "RDQ",
+     1.0,
+     7.49,
+     true
     ],
     [
      "W04",
@@ -1634,8 +2559,8 @@
      "power",
      "Local",
      1.0,
-     6.0,
-     true
+     3.99,
+     false
     ],
     [
      "W07",
@@ -1643,7 +2568,7 @@
      "Wiremasters",
      20.0,
      0.31,
-     false
+     true
     ],
     [
      "W08",
@@ -1656,15 +2581,15 @@
     [
      "W09",
      "power",
-     "Amazon",
+     "DollarTree",
      1.0,
-     2.0,
-     true
+     1.25,
+     false
     ],
     [
      "V01",
      "avionics",
-     "RMRC",
+     "MotionRC",
      1.0,
      76.99,
      false
@@ -1682,7 +2607,7 @@
      "avionics",
      "RMRC",
      1.0,
-     134.17,
+     130.85,
      false
     ],
     [
@@ -1704,9 +2629,9 @@
     [
      "V06",
      "avionics",
-     "RMRC",
+     "MotionRC",
      1.0,
-     14.99,
+     13.39,
      false
     ],
     [
@@ -1721,7 +2646,7 @@
      "M01",
      "mechanisms",
      "RMRC",
-     2.0,
+     3.0,
      13.99,
      false
     ],
@@ -1738,7 +2663,7 @@
      "airframe",
      "Local",
      1.0,
-     45.0,
+     30.98,
      true
     ],
     [
@@ -1784,9 +2709,9 @@
     [
      "R05",
      "airframe",
-     "Amazon",
+     "RMRC",
      1.0,
-     10.0,
+     12.32,
      true
     ],
     [
@@ -1794,7 +2719,7 @@
      "airframe",
      "RMRC",
      1.0,
-     13.98,
+     8.99,
      false
     ],
     [
@@ -1810,7 +2735,7 @@
      "ground_test",
      "Amazon",
      1.0,
-     45.15,
+     9.99,
      true
     ],
     [
@@ -1838,27 +2763,11 @@
      true
     ],
     [
-     "B03",
-     "ground_test",
-     "Amazon",
-     1.0,
-     9.99,
-     false
-    ],
-    [
-     "B04",
-     "ground_test",
-     "Amazon",
-     1.0,
-     15.0,
-     true
-    ],
-    [
      "R11",
      "airframe",
      "Local",
      1.0,
-     10.0,
+     11.99,
      true
     ],
     [
@@ -1868,14 +2777,6 @@
      1.0,
      10.99,
      false
-    ],
-    [
-     "R13",
-     "airframe",
-     "Amazon",
-     1.0,
-     6.0,
-     true
     ],
     [
      "T1",
@@ -1918,30 +2819,6 @@
      false
     ],
     [
-     "T6",
-     "ground_test",
-     "Amazon",
-     1.0,
-     14.99,
-     true
-    ],
-    [
-     "T7",
-     "ground_test",
-     "Amazon",
-     1.0,
-     23.79,
-     true
-    ],
-    [
-     "T8",
-     "ground_test",
-     "Amazon",
-     1.0,
-     24.69,
-     true
-    ],
-    [
      "T9",
      "ground_test",
      "Amazon",
@@ -1960,10 +2837,10 @@
     [
      "R15",
      "airframe",
-     "Carbonwebshop",
-     1.0,
-     48.73,
-     false
+     "eBay",
+     2.0,
+     19.5,
+     true
     ],
     [
      "T11",
@@ -2020,6 +2897,246 @@
      1.0,
      5.37,
      false
+    ],
+    [
+     "V08",
+     "avionics",
+     "RDQ",
+     1.0,
+     36.99,
+     false
+    ],
+    [
+     "R17",
+     "airframe",
+     "AMain",
+     1.0,
+     7.15,
+     true
+    ],
+    [
+     "R18",
+     "airframe",
+     "Local",
+     2.0,
+     1.99,
+     false
+    ],
+    [
+     "W12",
+     "power",
+     "RMRC",
+     4.0,
+     0.79,
+     false
+    ],
+    [
+     "W13",
+     "power",
+     "RMRC",
+     1.0,
+     1.46,
+     true
+    ],
+    [
+     "W14",
+     "power",
+     "RMRC",
+     1.0,
+     4.99,
+     false
+    ],
+    [
+     "W15",
+     "power",
+     "RMRC",
+     1.0,
+     5.49,
+     true
+    ],
+    [
+     "W16",
+     "power",
+     "RMRC",
+     1.0,
+     2.09,
+     true
+    ],
+    [
+     "W17",
+     "power",
+     "DollarTree",
+     1.0,
+     1.5,
+     false
+    ],
+    [
+     "W18",
+     "power",
+     "DollarTree",
+     1.0,
+     1.5,
+     false
+    ],
+    [
+     "G06",
+     "ground_test",
+     "Local",
+     1.0,
+     11.99,
+     true
+    ],
+    [
+     "G07",
+     "ground_test",
+     "Amazon",
+     1.0,
+     10.49,
+     true
+    ],
+    [
+     "G08",
+     "ground_test",
+     "Amazon",
+     1.0,
+     9.99,
+     true
+    ],
+    [
+     "G09",
+     "ground_test",
+     "Local",
+     1.0,
+     6.99,
+     true
+    ],
+    [
+     "G10",
+     "ground_test",
+     "Local",
+     1.0,
+     5.99,
+     true
+    ],
+    [
+     "G11",
+     "ground_test",
+     "Local",
+     1.0,
+     13.98,
+     true
+    ],
+    [
+     "T7",
+     "airframe",
+     "DollarTree",
+     1.0,
+     1.5,
+     true
+    ],
+    [
+     "C09",
+     "ground_test",
+     "DollarTree",
+     4.0,
+     1.5,
+     true
+    ],
+    [
+     "C10",
+     "ground_test",
+     "Local",
+     1.0,
+     5.68,
+     true
+    ],
+    [
+     "C11",
+     "ground_test",
+     "DollarTree",
+     1.0,
+     4.5,
+     true
+    ],
+    [
+     "C12",
+     "airframe",
+     "Local",
+     1.0,
+     10.55,
+     true
+    ],
+    [
+     "C01",
+     "airframe",
+     "USComposites",
+     1.0,
+     5.95,
+     false
+    ],
+    [
+     "C02",
+     "airframe",
+     "USComposites",
+     1.0,
+     3.95,
+     false
+    ],
+    [
+     "C03",
+     "airframe",
+     "USComposites",
+     10.0,
+     0.5,
+     false
+    ],
+    [
+     "C04",
+     "airframe",
+     "DollarTree",
+     4.0,
+     1.5,
+     false
+    ],
+    [
+     "C05",
+     "airframe",
+     "Local",
+     1.0,
+     9.99,
+     true
+    ],
+    [
+     "C06",
+     "airframe",
+     "DollarTree",
+     1.0,
+     10.75,
+     true
+    ],
+    [
+     "C07",
+     "ground_test",
+     "Local",
+     1.0,
+     20.64,
+     true
+    ],
+    [
+     "C08",
+     "airframe",
+     "Local",
+     1.0,
+     2.0,
+     true
+    ],
+    [
+     "C13",
+     "airframe",
+     "DollarTree",
+     1.0,
+     2.75,
+     true
     ]
    ],
    "unit": "id, subsystem, ship group, qty, USD each, unverified",
@@ -2051,40 +3168,28 @@
      2.99
     ],
     [
-     "Alcobra",
-     10.71
-    ],
-    [
      "Amazon",
      0.0
     ],
     [
-     "Carbonwebshop",
-     25.0
+     "DollarTree",
+     0.0
     ],
     [
      "Local",
      0.0
     ],
     [
-     "Prusa",
-     10.71
+     "MotionRC",
+     0.0
     ],
     [
      "RDQ",
-     10.71
+     21.42
     ],
     [
      "RMRC",
-     0.0
-    ],
-    [
-     "SparkFun",
-     8.0
-    ],
-    [
-     "TMotor",
-     0.0
+     21.42
     ],
     [
      "USComposites",
@@ -2104,7 +3209,7 @@
     ],
     [
      "eBay",
-     8.95
+     4.99
     ]
    ],
    "unit": "USD",
@@ -2125,15 +3230,30 @@
   },
   "reserve_tube_ids": {
    "value": [
-    "R02",
-    "R08",
-    "R10",
-    "R15",
-    "R16"
+    [
+     "R02",
+     1.0
+    ],
+    [
+     "R08",
+     2.0
+    ],
+    [
+     "R10",
+     1.0
+    ],
+    [
+     "R15",
+     1.0
+    ],
+    [
+     "R16",
+     2.0
+    ]
    ],
-   "unit": "-",
+   "unit": "id, tubes in one airframe set",
    "source": "SRC-A-BOMPY",
-   "note": "bom_a.py reserve(): the carbon-tube set (R09 left the BOM, T-306)"
+   "note": "bom_a.py reserve(): one carbon-tube set beyond the BOM spares (AM-018); R15 is a 2-pack with 1 spare (D-291)"
   }
  },
  "sched": {
@@ -2152,10 +3272,10 @@
    "status": "UNVERIFIED"
   },
   "start": {
-   "value": "2027-02-16",
+   "value": "2027-02-17",
    "unit": "date",
    "source": "SRC-A-SCHEDPY",
-   "note": "plan start of F01 WITHOUT the coupon tests (AM-037 plan, T-103, D-248; Jacobs reopening 19 Jan assumed). With 48 h EST of coupon tests (schedule_a.py, T-304) F01 moves to 2 Mar 2027 and the slack is -11 d. Decision open (audit E4-6)",
+   "note": "schedule_a.py f01_start(): Jacobs closed 13 to 15 Feb (checks that need no shop fall there), 40 team hours a week (AM-458 D16), 48 h EST of coupon tests included, the main order placed after TP-1 on 22 Jan (AM-458 D2), 7 d lead EST; Jacobs reopening 19 Jan assumed (AM-458 D13, check after the break)",
    "status": "UNVERIFIED"
   },
   "deadline": {
@@ -2188,24 +3308,53 @@
    "note": "spring recess books +1 morning (third-party calendar, not confirmed)",
    "status": "UNVERIFIED"
   },
+  "closed": {
+   "value": [
+    [
+     "2027-02-13",
+     "2027-02-15"
+    ],
+    [
+     "2027-03-20",
+     "2027-03-28"
+    ]
+   ],
+   "unit": "date",
+   "source": "SRC-A-SCHEDPY",
+   "note": "schedule_a.py CLOSED: Jacobs closed, jacobsinstitute.berkeley.edu/making-at-jacobs/, read 2026-12-24"
+  },
   "booked": {
-   "value": 4,
+   "value": 5,
    "unit": "mornings/wk",
    "source": "SRC-A-SCHEDPY",
-   "note": "baseline: 4 booked mornings per week (team's choice, BOARD G9)"
+   "note": "5 booked mornings a week (D-300: the wind limit for a transition leaves about three mornings in five). Was 4 (BOARD G9)"
   },
   "p_fly": {
-   "value": 0.72,
+   "value": [
+    0.66,
+    0.66,
+    0.58,
+    0.58,
+    0.58,
+    0.58
+   ],
    "unit": "-",
    "source": "SRC-A-SCHEDPY",
-   "note": "flyable fraction, low end of 72-81 % (DECISION.md l.175, a K09-L basis; RFS wind unmeasured)",
+   "note": "share of mornings under the wind limit of the flight card, per gate F01 to F06: 2.5 m/s hover only (D-301, T-405), 2.0 m/s with a transition; Oakland airport records, 446 mornings, 7 to 11 h, the lower of Oakland and Concord (docs/audits/2026-12-24-T390-cruise-rule.md, mechanism/out/T352_tip/wx390.txt). Field wind unmeasured. Was 0.72 for all",
    "status": "UNVERIFIED"
   },
   "p_fly_sens": {
-   "value": 0.6,
+   "value": [
+    0.66,
+    0.66,
+    0.45,
+    0.45,
+    0.45,
+    0.45
+   ],
    "unit": "-",
    "source": "SRC-A-SCHEDPY",
-   "note": "sensitivity, SCHEDULE-A.md basis table",
+   "note": "sensitivity: the Oakland share at 1.5 m/s for F03 to F06 (wx390.txt)",
    "status": "UNVERIFIED"
   },
   "latest_safe_f01": {
@@ -2219,12 +3368,89 @@
   "packed_m": {
    "value": [
     0.95,
-    0.5,
+    0.498,
     0.394
    ],
    "unit": "m",
    "source": "SRC-A-REQ",
-   "note": "D-278 (T-143c): long axis = the span, common.B (0.95 m; was 0.90). A-U3: A is one piece, span x 0.50 x 0.394 m, props on (T-084: fin pads reach z +-196.7 mm = FIN_H 0.1937 + 3 mm, 393.4 mm, was 0.39 m; t083_bbox.py on the T-084 CAD: x 490.9 mm; D-277: the 33 mm pad moves the aft-most face (X_GROUND) 3 mm aft, x about 493.9 mm of 500 EST (1.2 % margin; BOX-FIT stays 1.0 because 0.50 is the rounded value, so it cannot show the +3 mm); t083_bbox.py not re-run, the conductor re-measures from the CAD; y and z unchanged); the trunk size is `—` (no car measured)"
+   "note": "0.498 m with the props parked (docs/audits/2026-12-22-audit-verification-V3.md H1-12; was rounded to 0.50). D-278 (T-143c): long axis = the span, common.B (0.95 m; was 0.90). A-U3: A is one piece, span x 0.50 x 0.394 m, props on (T-084: fin pads reach z +-196.7 mm = FIN_H 0.1937 + 3 mm, 393.4 mm, was 0.39 m; t083_bbox.py on the T-084 CAD: x 490.9 mm; D-277: the 33 mm pad moves the aft-most face (X_GROUND) 3 mm aft, x about 493.9 mm of 500 EST (1.2 % margin; BOX-FIT stays 1.0 because 0.50 is the rounded value, so it cannot show the +3 mm); t083_bbox.py not re-run, the conductor re-measures from the CAD; y and z unchanged); the trunk: sedan_open_m below (AM-458 D7)"
+  },
+  "sedan": {
+   "value": [
+    [
+     "Toyota Camry 2025+",
+     44.5,
+     39.0,
+     20.7,
+     44.9,
+     18.5
+    ],
+    [
+     "Honda Accord 2023+",
+     42.5,
+     39.4,
+     18.5,
+     43.3,
+     18.0
+    ],
+    [
+     "Nissan Altima 2019+",
+     40.9,
+     42.9,
+     20.5,
+     42.1,
+     21.7
+    ],
+    [
+     "Honda Civic 2022+",
+     40.0,
+     39.4,
+     22.4,
+     42.1,
+     18.5
+    ],
+    [
+     "Nissan Sentra 2020+",
+     40.0,
+     35.0,
+     19.0,
+     39.0,
+     17.0
+    ],
+    [
+     "Hyundai Elantra 2021+",
+     40.0,
+     28.0,
+     17.0,
+     44.5,
+     16.0
+    ],
+    [
+     "Toyota Corolla 2020+",
+     37.0,
+     35.0,
+     17.0,
+     38.0,
+     17.0
+    ]
+   ],
+   "unit": "in",
+   "source": "SRC-A-SEDAN",
+   "note": "trunk inside width, floor length, height, lid opening width and height; itemfits.com pages read 2026-12-24 (a secondary site that mixes measured and estimated figures; no maker sheet gives all five). First three: mid-size",
+   "status": "UNVERIFIED"
+  },
+  "sedan_mid": {
+   "value": 3,
+   "unit": "-",
+   "source": "SRC-A-SEDAN",
+   "note": "the first three cars of the list are the mid-size (standard) sedans of AM-458 D7; the other four are compact cars"
+  },
+  "sedan_opening_factor": {
+   "value": 0.95,
+   "unit": "-",
+   "source": "SRC-A-SEDAN",
+   "note": "the same site takes 5 % off a lid opening for its taper and seals (read by review T-342, 2026-12-24)",
+   "status": "UNVERIFIED"
   }
  },
  "cad3d": {
@@ -2253,7 +3479,7 @@
    "note": "report.json kinks (wire folds)"
   },
   "parts": {
-   "value": 137,
+   "value": 138,
    "unit": "-",
    "source": "SRC-A-COLL",
    "note": "report.json parts checked"
@@ -2265,19 +3491,19 @@
    "note": "T-123c (audit m2), 2026-12-04: DEFINITION = the plan steps, the number the build guide states it follows (BUILD-GUIDE-A.md header, 'the N steps of qp/A/cad/a_assembly_plan.py'; 77): main run + D-202 bench run + spar-plug bench run, including the steps that place no part. Was the count of assembly.json + assembly_bench.json steps (60: it left out the 4 spar-bench steps and the 13 steps that place no part), and the limit was that same count, so a dropped step could not fail it"
   },
   "assy_steps_ok": {
-   "value": 77,
+   "value": 78,
    "unit": "-",
    "source": "SRC-A-ASSY",
    "note": "T-123c (audit m2): rows of cad/out/ASSEMBLY.md (every plan step) whose path is ok with no blocking pair and nothing unsupported; computed from the generated table. Previously the count of assembly.json + assembly_bench.json steps with no blocking pair (60)"
   },
   "assy_steps_json": {
-   "value": 60,
+   "value": 61,
    "unit": "-",
    "source": "SRC-A-ASSY",
    "note": "record: the earlier count, assembly.json steps + assembly_bench.json steps (60); not a claim input since T-123c"
   },
   "assy_parts_placed": {
-   "value": 137,
+   "value": 138,
    "unit": "-",
    "source": "SRC-A-ASSY",
    "note": "assembly.json parts placed (computed; current a_assembly run per T-099 gates record: 129 of 129)"

@@ -10,7 +10,7 @@
    "mass_g": 273.4,
    "material": "LiPo",
    "cg_xyz_m": [
-    -0.0349,
+    -0.0006,
     0.0013,
     0.0318
    ],
@@ -20,32 +20,47 @@
   },
   {
    "id": "PWR-002",
-   "name": "Pack straps x2: 20 mm webbing with buckle, each about 266 mm (inner loop 236 mm + 30 mm overlap, EST), at y +-35 mm, each a closed loop round the tray plate (front and aft edges) and the pack; BOM W08 STRIX 20 x 300 mm covers each loop (second strap price \"-\"); mass scaled 5.5 g x length / 300 mm per strap, EST (11 g if both are used uncut)",
+   "name": "Pack straps x2: 20 mm webbing with buckle, each cut to 282 mm (inner loop 228 mm, the rest is overlap, EST), at y +-35 mm, each a closed loop round the tray plate, the front edge of the foam block and the pack; buckle not drawn; BOM W08 STRIX 20 x 300 mm covers each loop; mass scaled 5.5 g x length / 300 mm per strap, EST (11 g if both are used uncut)",
    "subsystem": "power",
    "status": "MODELLED",
-   "mass_g": 9.7,
+   "mass_g": 10.3,
    "material": "nylon webbing + plastic buckle",
    "cg_xyz_m": [
-    -0.0214,
+    -0.0144,
     0.0,
-    0.032
+    0.0279
    ],
    "make_or_buy": "buy",
    "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)"
   },
   {
    "id": "PWR-003",
-   "name": "Anti-slip pad 100 x 30 x 1.0 mm silicone rubber sheet on the tray floor (BOM W09; thickness, size and density EST)",
+   "name": "Anti-slip pad 100 x 30 x 1.0 mm on the tray floor (BOM W09, non-slip shelf liner since D-291; thickness EST, mass EST as silicone sheet 1.15 g/cm3: weigh the liner)",
    "subsystem": "power",
    "status": "MODELLED",
    "mass_g": 3.5,
-   "material": "silicone rubber",
+   "material": "non-slip shelf liner (foamed PVC on mesh, EST)",
    "cg_xyz_m": [
-    -0.036,
+    -0.001,
     0.0,
     0.0085
    ],
    "make_or_buy": "buy",
+   "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)"
+  },
+  {
+   "id": "PWR-004",
+   "name": "Pack forward block (T-335, E2-14): XPS 25 kg/m3, offcut of the wing foam (BOM R01, $0), 34.5 x 90 x 20 mm, bonded on the tray plate ahead of the pack at its flying position (35 mm aft of the forward stop); stops the pack sliding forward; mass = drawn volume x 25 kg/m3",
+   "subsystem": "power",
+   "status": "MODELLED",
+   "mass_g": 1.55,
+   "material": "XPS foam 25 kg/m3",
+   "cg_xyz_m": [
+    -0.0363,
+    0.0,
+    0.018
+   ],
+   "make_or_buy": "make",
    "notes": "concept A CAD (qp/A/cad/a_model.py); mass per MASS-GATE / STRUCTURES iteration 2 or vendor page (EST where marked in a_model.py)"
   }
  ],
@@ -70,7 +85,7 @@
    "part_b": "CGE-008",
    "via": "CT-STRAP-VELCRO",
    "owner": "power",
-   "notes": "pack sits on the anti-slip pad PWR-003 on the tray floor, between the integral lips; strap PWR-002 holds it",
+   "notes": "pack sits on the anti-slip pad PWR-003 on the tray floor, between the block PWR-004 and the rear lip; strap PWR-002 holds it",
    "retention": {
     "item": "anti-slip pad + strap",
     "count": 1
@@ -92,6 +107,14 @@
    "via": "CT-STRAP-VELCRO",
    "owner": "power",
    "notes": "strap bears on the pack top face"
+  },
+  {
+   "id": "E-PWR-05",
+   "part_a": "PWR-004",
+   "part_b": "CGE-008",
+   "via": "CT-EPOXY",
+   "owner": "power",
+   "notes": "pack forward block bonded on the tray plate top; its aft face stops the pack 0.5 mm ahead of the flying position (T-335, E2-14)"
   }
  ],
  "acknowledges": [

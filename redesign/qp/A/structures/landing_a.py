@@ -80,8 +80,47 @@ def rot(axis, a):
     return np.eye(3)+math.sin(a)*K+(1-math.cos(a))*K@K
 
 
+_CURVES = {}
+def load_pad_curve(path):
+    """T-337: measured pad curve for one pad.  CSV header stroke_mm,force_n[,unload_force_n]; lines starting with # and blank lines skipped;
+    stroke strictly increasing.  A point (0, 0) is added if the first stroke is above 0.  Returns the arrays in m and N plus k, the unloading
+    stiffness: secant from the origin to the first loading point at or above half the largest force."""
+    if path not in _CURVES:
+        with open(path, encoding="utf-8-sig") as f:
+            rows = [[c.strip() for c in ln.split(",")] for ln in f if ln.strip() and not ln.lstrip().startswith("#")]
+        head, rows = rows[0], rows[1:]
+        col = lambda n: np.array([float(r[head.index(n)]) for r in rows])
+        x, F = col("stroke_mm")*1e-3, col("force_n")
+        U = col("unload_force_n") if "unload_force_n" in head else None
+        if x[0] > 0:
+            x, F = np.r_[0.0, x], np.r_[0.0, F]
+            if U is not None: U = np.r_[0.0, U]
+        if len(x) < 2 or x[0] < 0 or np.any(np.diff(x) <= 0) or F.max() <= 0: raise ValueError("pad curve %s: need increasing stroke_mm >= 0 and a positive force_n" % path)
+        i = int(np.argmax(F >= 0.5*F.max()))
+        if x[i] <= 0: raise ValueError("pad curve %s: force_n at zero stroke must be below half the largest force" % path)
+        _CURVES[path] = dict(x=x, F=F, U=U, k=F[i]/x[i])
+    return _CURVES[path]
+
+
+def curve_load(c, d):
+    """Loading force at penetration d (m): linear interpolation, last slope kept beyond the last point, never below 0."""
+    x, F = c["x"], c["F"]
+    if d > x[-1]: return max(0.0, F[-1]+(F[-1]-F[-2])/(x[-1]-x[-2])*(d-x[-1]))
+    return float(np.interp(d, x, F))
+
+
+def curve_force(c, d, dh):
+    """Pad force at d for a pad whose largest penetration so far is dh.  d >= dh: loading curve.  Below dh: down the initial stiffness from
+    the loading curve at dh, not below the measured unload curve (if given) and not above the loading curve."""
+    if d >= dh: return curve_load(c, d)
+    f = curve_load(c, dh)-c["k"]*(dh-d)
+    u = 0.0 if c["U"] is None else float(np.interp(d, c["x"], c["U"]))
+    if u > 0: f = max(f, u)
+    return min(f, curve_load(c, d))       # may be negative inside the set, as in the plateau model; the foot force is clipped at 0 by the caller
+
+
 def simulate(m=M_GATE, Fp=45.0, s_y=0.0015, s_max=0.022, v_sink=1.2, th_n=0.0, th_w=0.0, drift=0.0, drift_dir=0.0, lam=0.667,
-             mu=MU, dt=1e-4, T=1.5, y_foot=None, z_foot=None, x_foot=None, zeta=0.05, k_stop=5e5, cgdx=0.0, cg_override=None, trace=False, hist=None):
+             mu=MU, dt=1e-4, T=1.5, y_foot=None, z_foot=None, x_foot=None, zeta=0.05, k_stop=5e5, cgdx=0.0, cg_override=None, trace=False, hist=None, pad_curve=None):
     g_ = geom(); y_foot = g_['y_foot'] if y_foot is None else y_foot; z_foot = g_['z_foot'] if z_foot is None else z_foot; x_foot = g_['x_foot'] if x_foot is None else x_foot
     mm, cg, I = mass_props(m)
     if cg_override is None and g_['cg'] is not None: cg_override = g_['cg']      # CAD CG (x, y, z); inertia stays the ITEMS roll-up about its own CG (same as AR-008)
@@ -95,6 +134,8 @@ def simulate(m=M_GATE, Fp=45.0, s_y=0.0015, s_max=0.022, v_sink=1.2, th_n=0.0, t
     v = np.array([drift*math.cos(drift_dir), drift*math.sin(drift_dir), -v_sink]); w = np.zeros(3)
     ke = Fp/s_y; sp = np.zeros(4); dmax = np.zeros(4); fside = np.zeros(4); nmax = 0.0; Fmax = np.zeros(4); rib_idx = 0.0; tors_max = 0.0
     feet_b = [np.array([x_foot-RIB_X0, 0.0, sz*z_foot]) for sy in (1, -1) for sz in (1, -1)]      # foot arm from the rib root, body frame
+    PC = load_pad_curve(pad_curve) if pad_curve else None      # T-337: measured curve replaces the plateau (Fp, s_y then unused)
+    if PC is not None: ke = PC["k"]; dh = np.zeros(4)
     c_d = 2*zeta*math.sqrt(ke*mm/4)
     W = mm*G; t = 0.0; nst = int(T/dt); TRC = []
     for _ in range(nst):
@@ -108,8 +149,12 @@ def simulate(m=M_GATE, Fp=45.0, s_y=0.0015, s_max=0.022, v_sink=1.2, th_n=0.0, t
             if hist is not None: dcur[i] = max(0.0, d)
             if d <= 0: continue
             vp = v+np.cross(w, rw)
-            fe = ke*(d-sp[i])
-            if fe > Fp: sp[i] = d-Fp/ke; fe = Fp
+            if PC is None:
+                fe = ke*(d-sp[i])
+                if fe > Fp: sp[i] = d-Fp/ke; fe = Fp
+            else:
+                fe = curve_force(PC, d, dh[i])
+                if d > dh[i]: dh[i] = d; sp[i] = max(0.0, d-fe/ke)
             if d > s_max: fe += k_stop*(d-s_max)
             fn = max(0.0, fe+(c_d*(-vp[2]) if -vp[2] > 0 else 0.0))
             if hist is not None: fcur[i] = fn
@@ -199,9 +244,15 @@ def static():
 
 if __name__ == "__main__":
     print(static())
+    curve = None
+    if "--pad-curve" in sys.argv:                       # T-337: python -I landing_a.py --pad-curve FILE
+        i = sys.argv.index("--pad-curve")
+        if i+1 >= len(sys.argv): sys.exit("--pad-curve needs a CSV file")
+        curve = sys.argv[i+1]; del sys.argv[i:i+2]; load_pad_curve(curve)
     sweep = sys.argv[1:] and [float(x) for x in sys.argv[1:]] or [45.0]
     for Fp in sweep:
-        print(f"\n### plateau {Fp} N per foot, usable stroke 22 mm (D-277: 33 mm pad)")
+        if curve: print(f"\n### measured pad curve {curve}, usable stroke 22 mm (D-277: 33 mm pad)")
+        else: print(f"\n### plateau {Fp} N per foot, usable stroke 22 mm (D-277: 33 mm pad)")
         cases = [("hard level", dict(v_sink=1.2)), ("hard 10 narrow", dict(v_sink=1.2, th_n=10)), ("hard 10 narrow neg", dict(v_sink=1.2, th_n=-10)),
                  ("hard 10 wide", dict(v_sink=1.2, th_w=10)), ("hard 7/7 combo", dict(v_sink=1.2, th_n=7, th_w=7)),
                  ("hard 10 narrow + drift .5", dict(v_sink=1.2, th_n=10, drift=0.5, drift_dir=0.0)),
@@ -210,7 +261,7 @@ if __name__ == "__main__":
         for name, kw in cases:
             _tr = os.environ.get("LAND_TRACE")                      # T-105: opt-in time histories into the directory named by LAND_TRACE; unset = unchanged
             _h = [] if _tr else None
-            r = simulate(Fp=Fp, hist=_h, **kw)
+            r = simulate(Fp=Fp, hist=_h, pad_curve=curve, **kw)
             if _tr:
                 os.makedirs(_tr, exist_ok=True)
                 write_trace(os.path.join(_tr, "landing_%s%s.json" % (name.replace(" ", "_").replace("+", "plus").replace("/", "-").replace(".", "p"), "_%gN" % Fp if len(sweep) > 1 else "")), name, Fp, kw, r, _h)

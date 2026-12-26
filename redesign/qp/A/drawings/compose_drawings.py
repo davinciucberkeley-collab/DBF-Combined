@@ -522,12 +522,43 @@ def drill_layout(fig, job, meta, reg):
     ax.text(-0.05 * Lt, 0.22, text, fontsize=6.8, color=INK, va='top', family='monospace', linespacing=1.35)
 
 
+# Fit of bores that take a bonded or slide-in tube or rod (T-339, audit E3-13). Rules from the repo; the five bores that had none follow D-292.
+PRINTED = 'printed at CAD size; sand until the measured tube slides in by hand, then about 0.1 mm epoxy gap (D-292, EST)'
+FIT = {   # base id: [(drawn diameter mm, text the feature name must contain, fit text)]
+    'CGE-001': [(10.0, 'tube', 'ream to measured arm tube OD + 0.2 mm, about 10.2 (D-220, D-289, TEST-PLAN-O4B TP-4)'),
+                (12.0, 'doubler', 'ream to measured doubler OD + 0.2 mm, about 12.2 over s 11..32 (D-289, TP-4)'),
+                (16.0, 'bridge', 'ream to measured bridge tube OD + 0.2 mm, about 16.2 (D-289, D-292, TP-4)'),
+                (8.0, 'strut', 'ream to measured strut tube OD + 0.2 mm, about 8.2 (D-292: the TP-4 rule for every tube in 6061)')],
+    'CGE-003': [(10.2, 'sleeve', 'printed as drawn, 10.2 mm: 0.1 mm epoxy gap on the arm tube (T-115)')],
+    'CGE-006': [(12.3, 'spar', 'as drawn, 12.3 mm: slip fit on the spar, NOT bonded (D-226, build step A2)'),
+                (16.0, 'bridge', 'ream to measured bridge tube OD + 0.2 mm (TEST-PLAN-O4B, sleeves and fittings, TP-4)')],
+    'CGE-007': [(8.0, 'strut', PRINTED), (12.0, 'spar', PRINTED)],
+    'CGE-009': [(10.2, 'doubler', 'slides on the arm tube with about 0.1 mm epoxy gap: sand or hone to fit, keep wall >= 0.85 mm (build step, D-272)')],
+    'FIN-003': [(16.2, '', 'ream to measured fin tube OD + 0.2 mm (TEST-PLAN-O4B, fittings, TP-4)')],
+    'FIN-005': [(12.0, 'spar', 'waterjet at CAD size; open only if the measured spar needs it; flox (drawings/cut/README)')],
+    'FIN-009': [(25.0, 'rib', 'waterjet at CAD size; open by hand only if the measured rib needs it; flox (D-292)')],
+    'GER-001': [(16.0, 'shoe', PRINTED)],
+    'WNG-013': [(12.0, 'spar', 'waterjet at CAD size; open only if the measured spar needs it; flox (drawings/cut/README)')],
+}
+
+
+def fit_note(job, tag, f):
+    """' | FIT: ...' for a bore that takes a tube or rod, else ''."""
+    if f['kind'] != 'revolve' or f.get('clear'):
+        return ''
+    d = f.get('d_in') if tag == 'body' else f.get('d_out')
+    for dia, word, text in FIT.get(mk.base_id(job['members'][0]), []):
+        if d and abs(d - dia) < 0.005 and word in f['name'].lower():
+            return '. FIT: ' + text
+    return ''
+
+
 def feature_rows(job):
     rows = []
     for tag, feats in (('body', job['body_features']), ('cut', job['cut_features'])):
         for g in mk.collapse(feats):
             f = g['f']
-            rows.append((tag, g['n'], f['name'], mk.describe(f, g['at'])))
+            rows.append((tag, g['n'], f['name'], mk.describe(f, g['at']) + fit_note(job, tag, f)))
     return rows
 
 

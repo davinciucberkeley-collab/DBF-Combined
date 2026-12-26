@@ -796,7 +796,7 @@ class BlenderBackend(fk.Backend):
     def end(self, ctx):
         edges_of = {}
         for e in (self.graph.edges.values() if self.graph else []):
-            for p in (e.get('part_a'), e.get('part_b')):
+            for p in {e.get('part_a'), e.get('part_b')}:
                 edges_of.setdefault(p, []).append(e['id'])
         for pid, ob in self.objects.items():
             bm = self.bm.pop(pid)

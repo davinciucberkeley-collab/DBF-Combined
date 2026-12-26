@@ -14,7 +14,9 @@ Proves (exit 1 on any ERROR; --strict: on any WARN too):
   touch     the two parts of every structural or thermal edge touch (bounding boxes within --tol-mm), joint
             origins lie on both parts, wire ends lie on their parts. Ground items ("flight": false) are modelled in
             the aircraft frame at their transport position, so cradle-to-wing edges are touch-checked too; an edge
-            marked "stowed": true (a flight part removed for transport, e.g. a prop in its tray slot) is not
+            marked "stowed": true (a flight part removed for transport, e.g. a prop in its tray slot) is not. A wire
+            with both ends on one part must start on its term_a body and stop on its term_b body (T-350, tests in
+            redesign/interfaces/test_same_part_wire.py)
   transport ground-item bodies (each wall, cradle, tray) must not overlap a flight part they have no edge with:
             a cradle pressing a fin, or a part that does not fit inside the box (WARN; stowed parts exempt). A
             transport edge may list "also_contacts": [ids] of parts bonded to its flight partner (the tape skin on
@@ -51,6 +53,42 @@ from backends.stub_backend import StubBackend     # noqa: E402
 
 ALLOWED = {'electrical': ('wire',), 'hinged': ('revolute', 'slider'),
            'mechanical': ('rigid', 'contact'), 'thermal': ('rigid', 'contact'), 'kinematic': ('revolute', 'slider')}
+
+
+END_BLOB = 'solder joint / crimp'          # body drawn round every wire end by the harness builder: it follows the wire, so it proves nothing
+
+
+def same_part_ends(comp, wire, term_a, term_b, tol=0.0005):
+    """T-350: a wire with both ends on one part must start on the body named term_a and stop on the body named term_b (names
+    match from the start, case ignored; `tol` m beyond the wire's radius). The centre line and every drawn strand are
+    tested. Returns None if all is well, else what is wrong."""
+    def named(t):
+        t = t.strip().lower()
+        return [s for s in comp.shapes if (s.name or '').lower().startswith(t) and not (s.name or '').lower().startswith(END_BLOB)]
+
+    def gap(p, bodies):
+        out = []
+        for s in bodies:
+            q = [comp.to_world(x) for x in s.points()]
+            out.append(point_gap(p, tuple(tuple(f(x[i] for x in q) for i in range(3)) for f in (min, max))))
+        return min(out)
+    A, B = named(term_a), named(term_b)
+    for t, bodies in ((term_a, A), (term_b, B)):
+        if not bodies:
+            return '%s has no body named "%s"' % (comp.id, t)
+    if any(x is y for x in A for y in B):
+        return 'term_a and term_b name the same body of %s' % comp.id
+    for t, bodies in ((term_a, A), (term_b, B)):
+        if len(bodies) > 1:
+            return '"%s" names %d bodies of %s, it must name one' % (t, len(bodies), comp.id)
+    for pts, dia in [(wire.points, wire.dia)] + list(wire.strands):
+        for label, p, own, name, other in (('first', pts[0], A, term_a, B), ('last', pts[-1], B, term_b, A)):
+            d, o = gap(p, own), gap(p, other)
+            if d > dia / 2 + tol:
+                return '%s end is %.1f mm off "%s"' % (label, d * 1000, name)
+            if o <= d:
+                return '%s end lies on the other termination, not on "%s"' % (label, name)
+    return None
 
 
 def run_checks(root, list_file, tol=0.002, budget=None, log=lambda *a: None, datums=None):
@@ -140,6 +178,10 @@ def run_checks(root, list_file, tol=0.002, budget=None, log=lambda *a: None, dat
                     off = min(off, max(point_gap(p0, ba), point_gap(p1, ba)), max(point_gap(p0, bb), point_gap(p1, bb)))
                 if off > tol:
                     add('ERROR', 'touch', eid, 'wire end is %.1f mm off its part' % (off * 1000))
+                elif a is b and merge_check.two_terminations(e):
+                    bad = same_part_ends(a, obj, e['term_a'], e['term_b'])
+                    if bad:
+                        add('ERROR', 'touch', eid, bad)
     for eid, regs in sorted(reg.items()):
         add('ERROR', 'register', eid, 'CAD registers an edge that no interfaces.json declares')
 

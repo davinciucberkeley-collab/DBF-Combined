@@ -1,0 +1,86 @@
+-- entry.lua  (concept A, T-421, 2026-12-24)  Sets the thrust of the forward transition, so that no hand on a stick mark has to.
+-- STATUS: in use since D-307, simulated only. Bench and first-flight steps: TEST-PLAN-O4B.md 2.0b, 4b to 4e.
+-- What the pilot does: hover in QLOITER, throttle stick centred, wait for "FORWARD READY", move the mode switch to position 3. The stick stays centred until the landing. Moving the switch back breaks off at any time, with or without this script.
+-- Why it works: while the nose comes down ArduPlane 4.7 flies with MAX(Q_M_THST_HOVER, last throttle), whatever the forward mode and wherever the stick is (tailsitter.cpp:869), and remembers the result as the last throttle
+--   (AC_AttitudeControl_Multi.cpp:351). So a hover value that is GAIN times too high until a tenth of a second after the nose starts down holds the thrust until the hand-over. The parameters are written in RAM only.
+-- 1 MEASURE  in QHOVER / QLOITER: the mean throttle of the steady hover, corrected for the lean (sin of the pitch). Mass, air density and pack voltage are in this reading.
+-- 2 PERMIT   position 3 of the mode switch (FLTMODE3) is QLOITER in A.param: without this script it does nothing. When the reading, the pack and the height are good the script makes it QSTABILIZE. If the script dies then, the switch gives a
+--            hover in QSTABILIZE, never a forward transition at hover thrust. In forward flight it is CRUISE. FBWA or CRUISE straight from a hover is refused (back to QLOITER).
+-- 3 ENTRY    after the switch: LEAD_MS straight up in QSTABILIZE at the entry thrust (without it the aircraft climbs 10 m less and meets the air at up to 18 deg, T421_n2*), FBWA for the nose-down phase, CRUISE by itself when the nose is under NOSE deg,
+--            just before the hand-over (20 deg). The speed controller starts while the thrust is still held, so its first step (motors to idle for 0.05 s, throttle_suppressed after every mode change, mode.cpp) does not reach the motors.
+--            In QSTABILIZE a centred stick gives exactly Q_M_THST_HOVER (get_pilot_throttle, quadplane.cpp:1119); with Q_THROTTLE_EXPO 1 the curve is flat there, so a stick that is not quite centred changes nothing.
+-- 4 STOP     any other mode (the pilot, a failsafe, landing.lua) ends it. A forward mode chosen by a failsafe before the wing carries becomes QLOITER (the same way back as the pilot's own break-off). With the radio lost it sinks at
+--            0.5 m/s there (quadplane.cpp:1386) and ArduPlane lands it 5 s after the loss (FS_LONG_TIMEOUT). Why: ArduPlane answers a lost radio with CIRCLE at the height of that moment, but the aircraft climbs on for
+--            10 to 20 m; at the hand-over the speed controller then cuts the motors to get down again, and the aircraft dived from 65 to under 37 m (T421_radio1). Longer than LONG_MS: back to QLOITER.
+local UPDATE_MS = 20
+local QSTAB, FBWA, CRUISE, QHOVER, QLOITER = 17, 5, 7, 18, 19
+local CIRCLE, RTL, LALT = 1, 11, 25      -- the modes a failsafe chooses in forward flight
+local SLOT    = "FLTMODE3"
+local CH      = param:get("FLTMODE_CH") or 6
+local GAIN    = 1.51    -- throttle for 1.37 x weight / hover throttle (the middle of the clean window 1.30 to 1.44). CALC 1.503 to 1.522 over 1.85 to 2.02 kg and 15.65 to 16.6 V, entry_factor.py (thrust curve 0.55, 17 deg lean of the motors); from the thrust stand (TP-1) once it is measured
+local LEAD_MS  = 1000   -- straight up before the nose comes down; 0 = none
+local RAISE_MS = 100
+local NOSE    = 21      -- deg
+local LONG_MS = 8000
+local V_MIN   = 15.45   -- V, the autopilot's own estimate at rest. It reads 0.14 V less than the pack has (simulated: 15.31 at 15.45, 16.27 at 16.4), so this is a pack of 15.6 V: motor output stays under 0.85 in the climb
+local H_MIN   = 30      -- m over home; the flight card enters at 35 m
+local TYP     = 0.92    -- normal reading here / Q_M_THST_HOVER. The parameter belongs to a used pack (14.92 V at rest), the reading to a pack over 15.45 V (0.919 to 0.922 simulated at 1.85 to 2.02 kg); from the log of the first hover flight
+local BAND    = 0.12    -- the reading may differ this much from that: more is a wrong parameter, a sick motor or a wrong mass. The entry thrust itself comes from the reading only
+local VZ_MAX, GS_MAX, SETTLE_MS, STEADY_MS, TAU = 0.4, 1.5, 2000, 8000, 2.0      -- m/s, m/s, ms, ms, s: what counts as a steady hover; the first SETTLE_MS of it are not read (the throttle is still low after a climb), READY after STEADY_MS; filter of the reading
+local HOV     = param:get("Q_M_THST_HOVER") or 0      -- the A.param value, read once at the start
+local EXPO    = param:get("Q_THROTTLE_EXPO") or 0.2
+local hov, since, was, t0, raised, slot, why, kind, now_in = nil, nil, nil, nil, nil, nil, "", nil, nil      -- t0: time of the switch, now_in: the mode this script has set
+
+local function say(l, s) gcs:send_text(l, "entry.lua: " .. s) end
+local function set_slot(m) if slot ~= m and param:set(SLOT, m) then slot = m end end
+local function restore() param:set("Q_M_THST_HOVER", HOV); param:set("Q_THROTTLE_EXPO", EXPO); raised = nil end
+local function lower() if raised then restore() end end
+local function stop() t0 = nil; lower(); set_slot(QLOITER) end      -- the next entry needs a new steady hover and a new reading
+
+local function third() local p = rc:get_pwm(CH); return p and p > 1360 and p <= 1490 end      -- the switch is in its third position (QSTABILIZE is also its first)
+
+local function measure(now)
+  local vel, p = ahrs:get_velocity_NED(), ahrs:get_relative_position_D_home()
+  local steady = vel and math.abs(vel:z()) < VZ_MAX and math.sqrt(vel:x()^2 + vel:y()^2) < GS_MAX
+  if steady then
+    local x = motors:get_throttle() * math.sin(ahrs:get_pitch_rad())
+    if not since then since = now; if slot ~= QSTAB then hov = nil end end      -- a new hover is a new reading: the one from the ground was kept until 2026-12-25 and gave 3.4 % too little thrust in the moment of READY (T421_early_*)
+    if now - since >= SETTLE_MS then hov = hov and hov + (x - hov) * (UPDATE_MS * 0.001) / TAU or x end
+  else since = nil end
+  local v, w, k = battery:voltage_resting_estimate(0) or 0, "", 0      -- k: kind of reason, so that a message comes once per change and not with every digit
+  if not (since and now - since >= STEADY_MS) then w = slot == QSTAB and "" or "not steady"; k = w == "" and 0 or 1      -- once given, a gust does not take the permission away
+  elseif math.abs(hov / (TYP * HOV) - 1) > BAND then w = string.format("hover throttle %.3f not %.3f", hov, TYP * HOV); k = 2 end
+  if v < V_MIN then w = string.format("pack %.2f V", v); k = 3 end
+  if -p < H_MIN then w = "too low"; k = 1 end
+  why = w
+  if k ~= kind then kind = k; if k == 0 then say(5, string.format("FORWARD READY %.3f %.2f V", hov, v)) elseif k > 1 then say(4, "NOT READY, " .. w) end end
+  set_slot(w == "" and QSTAB or QLOITER)
+end
+
+local function step()
+  local m, now = vehicle:get_mode(), millis():tofloat()
+  if raised and now - raised >= LEAD_MS + RAISE_MS then lower() end
+  if not arming:is_armed() then hov = nil; since = nil; t0 = nil; was = m; set_slot(QLOITER); return end
+  if t0 then
+    if m ~= now_in then stop()                                                      -- somebody else took over: the pilot (a hover mode), or a failsafe
+      if now_in == FBWA and (m == CIRCLE or m == RTL or m == LALT) then vehicle:set_mode(QLOITER); say(2, "forward mode before the wing carries, hover"); m = QLOITER end
+    elseif m == QSTAB then if not third() then stop() elseif now - t0 >= LEAD_MS then vehicle:set_mode(FBWA); now_in = FBWA; m = FBWA end      -- position 1 is QSTABILIZE too
+    elseif math.deg(ahrs:get_pitch_rad()) < NOSE then t0 = nil; lower(); vehicle:set_mode(CRUISE); set_slot(CRUISE); m = CRUISE
+    elseif now - t0 > LONG_MS then stop(); vehicle:set_mode(QLOITER); say(2, "TOO LONG, hover") end
+  elseif m == QSTAB and slot == QSTAB and hov and (was == QHOVER or was == QLOITER) and third() then
+    param:set("Q_THROTTLE_EXPO", 1); param:set("Q_M_THST_HOVER", math.min(GAIN * hov, 0.65)); raised = now; t0 = now; now_in = QSTAB
+    say(5, string.format("entry %.3f", GAIN * hov))
+  elseif (m == CRUISE or m == FBWA) and (was == QHOVER or was == QLOITER or was == QSTAB) then vehicle:set_mode(QLOITER); say(2, "NO ENTRY, " .. why); m = QLOITER
+  elseif m == QHOVER or m == QLOITER then measure(now) end
+  if m ~= QHOVER and m ~= QLOITER then since = nil end
+  was = m
+end
+local function update()
+  local ok, err = pcall(step)
+  if ok then return update, UPDATE_MS end
+  restore(); param:set(SLOT, QLOITER); if t0 then vehicle:set_mode(QLOITER) end      -- stopped in the middle of an entry: back to the hover
+  gcs:send_text(2, "entry.lua STOPPED: " .. string.sub(tostring(err), 1, 30))
+end
+if HOV < 0.2 or HOV > 0.45 then gcs:send_text(2, "entry.lua: hover throttle out of range, no forward flight"); return end
+gcs:send_text(6, "entry.lua loaded")
+return update()

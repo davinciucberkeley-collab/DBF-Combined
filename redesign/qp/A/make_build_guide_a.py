@@ -151,9 +151,9 @@ def main():
     A('| Soldering, heat-shrink, multimeter | Jacobs Electronics Lab (studio 110), in-lab only, with fume extraction | Steps E3b and E6. |')
     A('| Epoxy, CA, assembly | Team workspace W | Cures take 24 h each (K09-L practice); see section 3. |')
     A('')
-    A('**Tools to have on the bench** (BOM G02 lists 0.1 g scale, caliper, IR thermometer, load cell; the rest is `EST`, not in BOM-A): 0.1 g scale (G02), caliper (G02), 1 m steel rule, tube cutter or fine saw, sandpaper, hex keys 1.5 / 2 mm, small screwdrivers, pliers, Z-bend pliers, tweezers, servo tester, multimeter (Jacobs EL), heat gun (Jacobs EL), mixing cups, gloves, IPA, masking and packing tape, 48 mm tape.')
+    A('**Tools to have on the bench.** In the BOM: digital scale 0.1 g (G07), 10 kg load cell (G02), caliper (G06), IR thermometer (G08), multimeter (G09), hex keys (G10), stripper, flush cutter, tweezers, knife and adjustable wrench (G11), goggles (C09), mixing cups (C02), brushes (C03), gloves (C04), masks (C05), tapes and small consumables (C06), hardboard, dowel, 1.90 mm and No. 58 drill bits (C07), syringe (C08). From the Jacobs workshops (provided with the Maker Pass, `knowledge/2026-12-24-jacobs-tools.md`): soldering station and solder, heat gun, bench supply, steel rule, screwdrivers, pliers, wrenches. Not stated on their pages, assumed until checked after the break (AM-458 D13): tube cutter or fine saw, end mills, boring head, reamers, printing with our own PETG, cutting carbon, epoxy lay-up.')
     A('')
-    A('**Consumables from BOM-A:** foam, tape, glue R01; ' + CONS + '; PETG R03; epoxy (local) and fasteners, hinge tape R05; thin and gap-filling CA R07; threadlocker W06; heat-shrink W05; 18 AWG ETFE wire W07; XT90 pigtails W10; 12 AWG wire W11; silicone sheet W09; lead sheet R11; silicone fluid R12; silicone cord and O-rings R13.')
+    A('**Consumables from BOM-A:** foam R01; ' + CONS + '; PETG R03; 5 min epoxy R18, lay-up epoxy T4; fasteners R05; hinge tape R17; foam-safe glue R07; threadlocker W06; heat-shrink W05; 18 AWG ETFE wire W07; XT90 pigtails W10; 12 AWG wire W11; shelf liner W09 (pack pad); silicone sheet S1 (flight controller pads, damper seals); lead sheet R11; silicone fluid R12.')
     A('')
     A('**Safety, for the whole build:**')
     A('')
@@ -251,7 +251,7 @@ def main():
     # ------------------------------------------------------------------ 3 cure plan
     A('## 3. Cure plan')
     A('')
-    A('Epoxy cures 24 h before a bond takes load (K09-L `BUILD-GUIDE.md` practice; read the pot label: BOM R05 epoxy is bought locally, the RMRC 15 min epoxy is on backorder). `SCHEDULE-A.md` plans 6 serial 24 h cures; batch the bonds so that you wait six times, not once per step:')
+    A('Epoxy cures 24 h before a bond takes load (K09-L `BUILD-GUIDE.md` practice; read the pot label: the 5 minute epoxy is BOM R18, the laminating epoxy T4). `SCHEDULE-A.md` plans 6 serial 24 h cures; batch the bonds so that you wait six times, not once per step:')
     A('')
     A('| Wait | After step | What cures together |')
     A('|---|---|---|')
@@ -402,7 +402,7 @@ OPEN_ITEMS = [
     '**Motor direction change:** the ESC configuration steps (BLHeli_S, DShot) are not written for concept A; swapping two phase leads reverses a brushless motor (EST).',
     '**Pad flange bond:** the tray bond width fell from 80 to 59 mm (D-199); no coupon has been run (HARNESS-ENCLOSED D-199.5).',
     '**Hub socket coupon pull test:** still open (ARMS s5, s7): do not fly before it is run.',
-    '**Epoxy brand and pot life:** BOM R05 epoxy is `EST` (bought locally). Cure times are K09-L practice, read the label.',
+    '**Epoxy brand and pot life:** 5 minute epoxy R18 (bought locally), laminating epoxy T4 (US Composites 635 with 556 hardener). Cure times are K09-L practice, read the label.',
     '**Servo centre pulse, screw torques, shrink-tube sizes, solder temperature:** not in the repo; `EST` or "per vendor sheet".',
 ]
 

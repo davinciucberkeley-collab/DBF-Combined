@@ -454,6 +454,15 @@
    "pairs": []
   },
   {
+   "id": "E3i",
+   "parts": [
+    "PWR-004"
+   ],
+   "worst_mm": 0.0,
+   "first_hit_t_mm": null,
+   "pairs": []
+  },
+  {
    "id": "E4",
    "parts": [
     "PWR-001"

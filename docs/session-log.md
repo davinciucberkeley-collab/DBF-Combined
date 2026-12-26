@@ -262,3 +262,234 @@
 - 2026-12-23T00:14:07-06:00 SessionStart source=compact session=3ca2b4b7
 - 2026-12-23T00:14:08-06:00 PostCompact trigger=auto session=3ca2b4b7
 - 2026-12-23T19:08:47-06:00 SessionStart source=resume session=e187c5dd
+- 2026-12-24T00:28:49-07:00 SessionStart source=startup session=eb85789a
+- 2026-12-24T00:33:56-07:00 PreCompact trigger=auto session=eb85789a missing=none
+- 2026-12-24T00:35:18-07:00 SessionStart source=compact session=eb85789a
+- 2026-12-24T00:35:19-07:00 PostCompact trigger=auto session=eb85789a
+- 2026-12-24T00:37:50-07:00 SessionStart source=resume session=3ca2b4b7
+- 2026-12-24T00:38:34-07:00 PreCompact trigger=auto session=3ca2b4b7 missing=none
+- 2026-12-24T00:39:39-07:00 SessionStart source=compact session=3ca2b4b7
+- 2026-12-24T00:39:40-07:00 PostCompact trigger=auto session=3ca2b4b7
+- 2026-12-24T00:43:55-07:00 PreCompact trigger=auto session=eb85789a missing=none
+- 2026-12-24T00:44:08-07:00 PreCompact trigger=auto session=3ca2b4b7 missing=none
+- 2026-12-24T00:46:20-07:00 SessionStart source=compact session=3ca2b4b7
+- 2026-12-24T00:46:23-07:00 PostCompact trigger=auto session=3ca2b4b7
+- 2026-12-24T00:48:45-07:00 SessionStart source=compact session=eb85789a
+- 2026-12-24T00:48:45-07:00 PostCompact trigger=auto session=eb85789a
+- 2026-12-24T00:59:22-07:00 PreCompact trigger=auto session=3ca2b4b7 missing=none
+- 2026-12-24T00:59:34-07:00 PreCompact trigger=auto session=eb85789a missing=none
+- 2026-12-24T01:06:44-07:00 SessionStart source=compact session=3ca2b4b7
+- 2026-12-24T01:06:48-07:00 PostCompact trigger=auto session=3ca2b4b7
+- 2026-12-24T01:10:28-07:00 SessionStart source=compact session=eb85789a
+- 2026-12-24T01:10:29-07:00 PostCompact trigger=auto session=eb85789a
+- 2026-12-24T01:19:49-07:00 PreCompact trigger=auto session=3ca2b4b7 missing=none
+- 2026-12-24T01:21:54-07:00 SessionStart source=compact session=3ca2b4b7
+- 2026-12-24T01:21:55-07:00 PostCompact trigger=auto session=3ca2b4b7
+- 2026-12-24T01:32:25-07:00 PreCompact trigger=auto session=3ca2b4b7 missing=none
+- 2026-12-24T01:34:38-07:00 PreCompact trigger=auto session=3ca2b4b7 missing=none
+- 2026-12-24T01:34:45-07:00 SessionStart source=compact session=3ca2b4b7
+- 2026-12-24T01:34:46-07:00 PostCompact trigger=auto session=3ca2b4b7
+- 2026-12-24T01:37:09-07:00 PreCompact trigger=auto session=3ca2b4b7 missing=none
+- 2026-12-24T01:40:50-07:00 PreCompact trigger=auto session=eb85789a missing=none
+- 2026-12-24T01:43:03-07:00 PreCompact trigger=auto session=3ca2b4b7 missing=none
+- 2026-12-24T01:43:12-07:00 PreCompact trigger=auto session=e187c5dd missing=none
+- 2026-12-24T01:47:03-07:00 SessionStart source=compact session=3ca2b4b7
+- 2026-12-24T01:47:04-07:00 PostCompact trigger=auto session=3ca2b4b7
+- 2026-12-24T01:55:03-07:00 SessionStart source=compact session=eb85789a
+- 2026-12-24T01:55:04-07:00 PostCompact trigger=auto session=eb85789a
+- 2026-12-24T01:58:19-07:00 PreCompact trigger=auto session=3ca2b4b7 missing=none
+- 2026-12-24T01:58:33-07:00 PreCompact trigger=auto session=3ca2b4b7 missing=none
+- 2026-12-24T02:08:32-07:00 SessionStart source=compact session=3ca2b4b7
+- 2026-12-24T02:08:33-07:00 PostCompact trigger=auto session=3ca2b4b7
+- 2026-12-24T02:27:08-07:00 SessionStart source=compact session=e187c5dd
+- 2026-12-24T02:27:09-07:00 PostCompact trigger=auto session=e187c5dd
+- 2026-12-24T02:33:36-07:00 PreCompact trigger=auto session=3ca2b4b7 missing=none
+- 2026-12-24T02:37:35-07:00 SessionStart source=compact session=3ca2b4b7
+- 2026-12-24T02:37:36-07:00 PostCompact trigger=auto session=3ca2b4b7
+- 2026-12-24T02:53:26-07:00 PreCompact trigger=auto session=3ca2b4b7 missing=none
+- 2026-12-24T02:58:43-07:00 SessionStart source=compact session=3ca2b4b7
+- 2026-12-24T02:58:45-07:00 PostCompact trigger=auto session=3ca2b4b7
+- 2026-12-24T03:11:42-07:00 PreCompact trigger=auto session=3ca2b4b7 missing=none
+- 2026-12-24T03:16:05-07:00 SessionStart source=compact session=3ca2b4b7
+- 2026-12-24T03:16:06-07:00 PostCompact trigger=auto session=3ca2b4b7
+- 2026-12-24T03:27:16-07:00 PreCompact trigger=auto session=3ca2b4b7 missing=none
+- 2026-12-24T03:29:55-07:00 SessionStart source=compact session=3ca2b4b7
+- 2026-12-24T03:29:56-07:00 PostCompact trigger=auto session=3ca2b4b7
+- 2026-12-24T03:40:34-07:00 PreCompact trigger=auto session=3ca2b4b7 missing=none
+- 2026-12-24T03:49:49-07:00 SessionStart source=compact session=3ca2b4b7
+- 2026-12-24T03:49:49-07:00 PostCompact trigger=auto session=3ca2b4b7
+- 2026-12-24T04:21:58-07:00 PreCompact trigger=auto session=3ca2b4b7 missing=none
+- 2026-12-24T04:29:16-07:00 SessionStart source=compact session=3ca2b4b7
+- 2026-12-24T04:29:19-07:00 PostCompact trigger=auto session=3ca2b4b7
+- 2026-12-24T04:35:36-07:00 PreCompact trigger=auto session=3ca2b4b7 missing=none
+- 2026-12-24T04:37:40-07:00 SessionStart source=compact session=3ca2b4b7
+- 2026-12-24T04:37:41-07:00 PostCompact trigger=auto session=3ca2b4b7
+- 2026-12-24T04:47:38-07:00 PreCompact trigger=auto session=3ca2b4b7 missing=none
+- 2026-12-24T04:49:21-07:00 SessionStart source=compact session=3ca2b4b7
+- 2026-12-24T04:49:22-07:00 PostCompact trigger=auto session=3ca2b4b7
+- 2026-12-24T04:56:24-07:00 PreCompact trigger=auto session=3ca2b4b7 missing=none
+- 2026-12-24T04:59:17-07:00 SessionStart source=compact session=3ca2b4b7
+- 2026-12-24T04:59:17-07:00 PostCompact trigger=auto session=3ca2b4b7
+- 2026-12-24T05:13:07-07:00 PreCompact trigger=auto session=3ca2b4b7 missing=none
+- 2026-12-24T05:21:17-07:00 SessionStart source=compact session=3ca2b4b7
+- 2026-12-24T05:21:19-07:00 PostCompact trigger=auto session=3ca2b4b7
+- 2026-12-24T05:49:12-07:00 PreCompact trigger=auto session=3ca2b4b7 missing=none
+- 2026-12-24T06:00:23-07:00 SessionStart source=compact session=3ca2b4b7
+- 2026-12-24T06:00:23-07:00 PostCompact trigger=auto session=3ca2b4b7
+- 2026-12-24T06:21:54-07:00 PreCompact trigger=auto session=3ca2b4b7 missing=none
+- 2026-12-24T06:28:58-07:00 SessionStart source=compact session=3ca2b4b7
+- 2026-12-24T06:28:58-07:00 PostCompact trigger=auto session=3ca2b4b7
+- 2026-12-24T06:46:04-07:00 PreCompact trigger=auto session=3ca2b4b7 missing=none
+- 2026-12-24T06:49:06-07:00 SessionStart source=compact session=3ca2b4b7
+- 2026-12-24T06:49:08-07:00 PostCompact trigger=auto session=3ca2b4b7
+- 2026-12-24T07:15:12-07:00 PreCompact trigger=auto session=3ca2b4b7 missing=none
+- 2026-12-24T07:23:21-07:00 SessionStart source=compact session=3ca2b4b7
+- 2026-12-24T07:23:22-07:00 PostCompact trigger=auto session=3ca2b4b7
+- 2026-12-24T07:43:56-07:00 PreCompact trigger=auto session=3ca2b4b7 missing=none
+- 2026-12-24T07:53:57-07:00 SessionStart source=compact session=3ca2b4b7
+- 2026-12-24T07:53:57-07:00 PostCompact trigger=auto session=3ca2b4b7
+- 2026-12-24T08:56:54-07:00 PreCompact trigger=auto session=3ca2b4b7 missing=none
+- 2026-12-24T08:57:02-07:00 PreCompact trigger=auto session=e187c5dd missing=none
+- 2026-12-24T09:04:06-07:00 PreCompact trigger=auto session=3ca2b4b7 missing=none
+- 2026-12-24T09:23:17-07:00 SessionStart source=compact session=3ca2b4b7
+- 2026-12-24T09:23:18-07:00 PostCompact trigger=auto session=3ca2b4b7
+- 2026-12-24T10:04:56-07:00 PreCompact trigger=auto session=3ca2b4b7 missing=none
+- 2026-12-24T10:08:00-07:00 SessionStart source=compact session=3ca2b4b7
+- 2026-12-24T10:08:01-07:00 PostCompact trigger=auto session=3ca2b4b7
+- 2026-12-24T10:09:20-07:00 SessionStart source=compact session=e187c5dd
+- 2026-12-24T10:09:20-07:00 PostCompact trigger=auto session=e187c5dd
+- 2026-12-24T10:30:09-07:00 PreCompact trigger=auto session=3ca2b4b7 missing=none
+- 2026-12-24T10:46:04-07:00 PreCompact trigger=auto session=3ca2b4b7 missing=none
+- 2026-12-24T10:49:43-07:00 SessionStart source=compact session=3ca2b4b7
+- 2026-12-24T10:49:43-07:00 PostCompact trigger=auto session=3ca2b4b7
+- 2026-12-24T11:12:48-07:00 PreCompact trigger=auto session=3ca2b4b7 missing=none
+- 2026-12-24T11:19:35-07:00 SessionStart source=compact session=3ca2b4b7
+- 2026-12-24T11:19:37-07:00 PostCompact trigger=auto session=3ca2b4b7
+- 2026-12-24T11:35:13-07:00 PreCompact trigger=auto session=3ca2b4b7 missing=none
+- 2026-12-24T11:39:35-07:00 SessionStart source=compact session=3ca2b4b7
+- 2026-12-24T11:39:36-07:00 PostCompact trigger=auto session=3ca2b4b7
+- 2026-12-24T11:53:43-07:00 PreCompact trigger=auto session=3ca2b4b7 missing=none
+- 2026-12-24T11:58:37-07:00 SessionStart source=compact session=3ca2b4b7
+- 2026-12-24T11:58:38-07:00 PostCompact trigger=auto session=3ca2b4b7
+- 2026-12-24T12:31:05-07:00 SessionStart source=resume session=eb85789a
+- 2026-12-24T12:45:43-07:00 PreCompact trigger=auto session=3ca2b4b7 missing=none
+- 2026-12-24T12:55:26-07:00 SessionStart source=compact session=3ca2b4b7
+- 2026-12-24T12:55:27-07:00 PostCompact trigger=auto session=3ca2b4b7
+- 2026-12-24T13:12:37-07:00 PreCompact trigger=auto session=3ca2b4b7 missing=none
+- 2026-12-24T14:22:05-07:00 SessionStart source=compact session=3ca2b4b7
+- 2026-12-24T14:22:05-07:00 PostCompact trigger=auto session=3ca2b4b7
+- 2026-12-24T14:31:12-07:00 PreCompact trigger=auto session=3ca2b4b7 missing=none
+- 2026-12-24T14:34:39-07:00 SessionStart source=compact session=3ca2b4b7
+- 2026-12-24T14:34:40-07:00 PostCompact trigger=auto session=3ca2b4b7
+- 2026-12-24T14:45:04-07:00 PreCompact trigger=auto session=3ca2b4b7 missing=none
+- 2026-12-24T14:50:47-07:00 SessionStart source=compact session=3ca2b4b7
+- 2026-12-24T14:50:48-07:00 PostCompact trigger=auto session=3ca2b4b7
+- 2026-12-24T15:07:47-07:00 PreCompact trigger=auto session=3ca2b4b7 missing=none
+- 2026-12-24T15:10:00-07:00 SessionStart source=compact session=3ca2b4b7
+- 2026-12-24T15:10:05-07:00 PostCompact trigger=auto session=3ca2b4b7
+- 2026-12-24T15:24:33-07:00 PreCompact trigger=auto session=3ca2b4b7 missing=none
+- 2026-12-24T15:38:17-07:00 SessionStart source=compact session=3ca2b4b7
+- 2026-12-24T15:38:17-07:00 PostCompact trigger=auto session=3ca2b4b7
+- 2026-12-24T15:44:51-07:00 PreCompact trigger=auto session=3ca2b4b7 missing=none
+- 2026-12-24T15:47:18-07:00 SessionStart source=compact session=3ca2b4b7
+- 2026-12-24T15:47:21-07:00 PostCompact trigger=auto session=3ca2b4b7
+- 2026-12-24T15:53:37-07:00 PreCompact trigger=auto session=3ca2b4b7 missing=none
+- 2026-12-24T15:55:01-07:00 PreCompact trigger=auto session=3ca2b4b7 missing=none
+- 2026-12-24T15:59:07-07:00 SessionStart source=compact session=3ca2b4b7
+- 2026-12-24T15:59:09-07:00 PostCompact trigger=auto session=3ca2b4b7
+- 2026-12-24T16:16:22-07:00 PreCompact trigger=auto session=3ca2b4b7 missing=none
+- 2026-12-24T16:23:02-07:00 SessionStart source=compact session=3ca2b4b7
+- 2026-12-24T16:23:03-07:00 PostCompact trigger=auto session=3ca2b4b7
+- 2026-12-24T16:48:30-07:00 PreCompact trigger=auto session=3ca2b4b7 missing=none
+- 2026-12-24T16:56:35-07:00 SessionStart source=compact session=3ca2b4b7
+- 2026-12-24T16:56:37-07:00 PostCompact trigger=auto session=3ca2b4b7
+- 2026-12-24T17:09:11-07:00 PreCompact trigger=auto session=3ca2b4b7 missing=none
+- 2026-12-24T17:10:45-07:00 SessionStart source=compact session=3ca2b4b7
+- 2026-12-24T17:10:46-07:00 PostCompact trigger=auto session=3ca2b4b7
+- 2026-12-24T17:15:33-07:00 PreCompact trigger=auto session=3ca2b4b7 missing=none
+- 2026-12-24T17:18:48-07:00 PreCompact trigger=auto session=3ca2b4b7 missing=none
+- 2026-12-24T17:21:28-07:00 SessionStart source=compact session=3ca2b4b7
+- 2026-12-24T17:21:30-07:00 PostCompact trigger=auto session=3ca2b4b7
+- 2026-12-24T17:29:56-07:00 PreCompact trigger=auto session=3ca2b4b7 missing=none
+- 2026-12-24T17:33:02-07:00 SessionStart source=compact session=3ca2b4b7
+- 2026-12-24T17:33:03-07:00 PostCompact trigger=auto session=3ca2b4b7
+- 2026-12-24T17:49:30-07:00 PreCompact trigger=auto session=3ca2b4b7 missing=none
+- 2026-12-24T18:05:18-07:00 SessionStart source=compact session=3ca2b4b7
+- 2026-12-24T18:05:19-07:00 PostCompact trigger=auto session=3ca2b4b7
+- 2026-12-24T18:27:19-07:00 PreCompact trigger=auto session=3ca2b4b7 missing=none
+- 2026-12-24T18:29:56-07:00 SessionStart source=compact session=3ca2b4b7
+- 2026-12-24T18:29:58-07:00 PostCompact trigger=auto session=3ca2b4b7
+- 2026-12-24T18:57:30-07:00 PreCompact trigger=auto session=3ca2b4b7 missing=none
+- 2026-12-24T19:12:49-07:00 SessionStart source=compact session=3ca2b4b7
+- 2026-12-24T19:12:50-07:00 PostCompact trigger=auto session=3ca2b4b7
+- 2026-12-24T20:27:29-07:00 PreCompact trigger=auto session=3ca2b4b7 missing=none
+- 2026-12-24T21:24:59-07:00 SessionStart source=compact session=3ca2b4b7
+- 2026-12-24T21:25:01-07:00 PostCompact trigger=auto session=3ca2b4b7
+- 2026-12-24T21:56:52-07:00 PreCompact trigger=auto session=3ca2b4b7 missing=none
+- 2026-12-24T22:23:59-07:00 SessionStart source=compact session=3ca2b4b7
+- 2026-12-24T22:23:59-07:00 PostCompact trigger=auto session=3ca2b4b7
+- 2026-12-24T22:41:22-07:00 PreCompact trigger=auto session=3ca2b4b7 missing=none
+- 2026-12-24T23:08:29-07:00 SessionStart source=compact session=3ca2b4b7
+- 2026-12-24T23:08:29-07:00 PostCompact trigger=auto session=3ca2b4b7
+- 2026-12-25T00:22:40-07:00 PreCompact trigger=auto session=3ca2b4b7 missing=none
+- 2026-12-25T00:29:11-07:00 SessionStart source=compact session=3ca2b4b7
+- 2026-12-25T00:29:13-07:00 PostCompact trigger=auto session=3ca2b4b7
+- 2026-12-25T01:00:19-07:00 PreCompact trigger=auto session=3ca2b4b7 missing=none
+- 2026-12-25T01:15:05-07:00 SessionStart source=compact session=3ca2b4b7
+- 2026-12-25T01:15:05-07:00 PostCompact trigger=auto session=3ca2b4b7
+- 2026-12-25T01:47:39-07:00 PreCompact trigger=auto session=3ca2b4b7 missing=none
+- 2026-12-25T02:04:09-07:00 SessionStart source=compact session=3ca2b4b7
+- 2026-12-25T02:04:10-07:00 PostCompact trigger=auto session=3ca2b4b7
+- 2026-12-25T03:25:43-07:00 PreCompact trigger=auto session=3ca2b4b7 missing=none
+- 2026-12-25T04:21:29-07:00 PreCompact trigger=auto session=e187c5dd missing=none
+- 2026-12-25T04:41:04-07:00 SessionStart source=compact session=3ca2b4b7
+- 2026-12-25T04:41:05-07:00 PostCompact trigger=auto session=3ca2b4b7
+- 2026-12-25T04:50:58-07:00 SessionStart source=compact session=e187c5dd
+- 2026-12-25T04:50:59-07:00 PostCompact trigger=auto session=e187c5dd
+- 2026-12-25T05:50:56-07:00 PreCompact trigger=auto session=3ca2b4b7 missing=none
+- 2026-12-25T06:03:33-07:00 SessionStart source=compact session=3ca2b4b7
+- 2026-12-25T06:03:34-07:00 PostCompact trigger=auto session=3ca2b4b7
+- 2026-12-25T06:55:22-07:00 PreCompact trigger=auto session=3ca2b4b7 missing=none
+- 2026-12-25T07:26:42-07:00 SessionStart source=compact session=3ca2b4b7
+- 2026-12-25T07:26:44-07:00 PostCompact trigger=auto session=3ca2b4b7
+- 2026-12-25T08:32:10-07:00 PreCompact trigger=auto session=3ca2b4b7 missing=none
+- 2026-12-25T09:37:36-07:00 SessionStart source=compact session=3ca2b4b7
+- 2026-12-25T09:37:36-07:00 PostCompact trigger=auto session=3ca2b4b7
+- 2026-12-25T10:39:17-07:00 PreCompact trigger=auto session=3ca2b4b7 missing=none
+- 2026-12-25T11:09:22-07:00 SessionStart source=compact session=3ca2b4b7
+- 2026-12-25T11:09:22-07:00 PostCompact trigger=auto session=3ca2b4b7
+- 2026-12-25T11:35:21-07:00 PreCompact trigger=auto session=3ca2b4b7 missing=none
+- 2026-12-25T12:32:19-07:00 SessionStart source=compact session=3ca2b4b7
+- 2026-12-25T12:32:26-07:00 PostCompact trigger=auto session=3ca2b4b7
+- 2026-12-25T13:37:25-07:00 PreCompact trigger=auto session=3ca2b4b7 missing=none
+- 2026-12-25T13:37:28-07:00 PreCompact trigger=auto session=3ca2b4b7 missing=none
+- 2026-12-25T13:44:37-07:00 SessionStart source=compact session=3ca2b4b7
+- 2026-12-25T13:44:38-07:00 PostCompact trigger=auto session=3ca2b4b7
+- 2026-12-25T14:47:22-07:00 PreCompact trigger=auto session=3ca2b4b7 missing=none
+- 2026-12-25T14:54:33-07:00 PreCompact trigger=auto session=3ca2b4b7 missing=none
+- 2026-12-25T15:05:22-07:00 SessionStart source=compact session=3ca2b4b7
+- 2026-12-25T15:05:22-07:00 PostCompact trigger=auto session=3ca2b4b7
+- 2026-12-25T15:15:34-07:00 PreCompact trigger=auto session=3ca2b4b7 missing=none
+- 2026-12-25T15:18:39-07:00 SessionStart source=compact session=3ca2b4b7
+- 2026-12-25T15:18:40-07:00 PostCompact trigger=auto session=3ca2b4b7
+- 2026-12-25T15:26:58-07:00 PreCompact trigger=auto session=3ca2b4b7 missing=none
+- 2026-12-25T15:29:45-07:00 SessionStart source=compact session=3ca2b4b7
+- 2026-12-25T15:29:48-07:00 PostCompact trigger=auto session=3ca2b4b7
+- 2026-12-25T15:38:45-07:00 PreCompact trigger=auto session=3ca2b4b7 missing=none
+- 2026-12-25T15:43:23-07:00 SessionStart source=compact session=3ca2b4b7
+- 2026-12-25T15:43:26-07:00 PostCompact trigger=auto session=3ca2b4b7
+- 2026-12-25T15:54:03-07:00 PreCompact trigger=auto session=3ca2b4b7 missing=none
+- 2026-12-25T15:55:54-07:00 SessionStart source=compact session=3ca2b4b7
+- 2026-12-25T15:55:55-07:00 PostCompact trigger=auto session=3ca2b4b7
+- 2026-12-25T16:02:36-07:00 PreCompact trigger=auto session=3ca2b4b7 missing=none
+- 2026-12-25T16:14:21-07:00 SessionStart source=compact session=3ca2b4b7
+- 2026-12-25T16:14:21-07:00 PostCompact trigger=auto session=3ca2b4b7
+- 2026-12-25T16:22:03-07:00 PreCompact trigger=auto session=3ca2b4b7 missing=none
+- 2026-12-25T16:38:55-07:00 SessionStart source=compact session=3ca2b4b7
+- 2026-12-25T16:38:56-07:00 PostCompact trigger=auto session=3ca2b4b7
+- 2026-12-25T17:54:21-07:00 PreCompact trigger=auto session=3ca2b4b7 missing=none
+- 2026-12-25T18:12:14-07:00 SessionStart source=compact session=3ca2b4b7
+- 2026-12-25T18:12:17-07:00 PostCompact trigger=auto session=3ca2b4b7
+- 2026-12-25T19:00:57-07:00 PreCompact trigger=auto session=3ca2b4b7 missing=none
+- 2026-12-25T19:59:08-07:00 SessionStart source=compact session=3ca2b4b7
+- 2026-12-25T19:59:10-07:00 PostCompact trigger=auto session=3ca2b4b7

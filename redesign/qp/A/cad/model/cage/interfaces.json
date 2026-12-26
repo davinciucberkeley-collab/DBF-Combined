@@ -277,7 +277,7 @@
    "name": "Strut clamp on spar (R), R4 resized T-077 p7: ring OD 21 x 21, socket OD 12.5 / bore 8 x 27, fillet R 4.0 (mass from printed_mass.json)",
    "subsystem": "cage",
    "status": "MODELLED",
-   "mass_g": 6.34,
+   "mass_g": 7.57,
    "material": "PETG (printed)",
    "cg_xyz_m": [
     0.0548,
@@ -307,7 +307,7 @@
    "name": "Strut clamp on spar (L), R4 resized T-077 p7: ring OD 21 x 21, socket OD 12.5 / bore 8 x 27, fillet R 4.0 (mass from printed_mass.json)",
    "subsystem": "cage",
    "status": "MODELLED",
-   "mass_g": 6.34,
+   "mass_g": 7.57,
    "material": "PETG (printed)",
    "cg_xyz_m": [
     0.0548,
@@ -337,10 +337,10 @@
    "name": "Pack tray R1 (T-077: 1.2 mm windowed plate on a 2.0 mm root pad + ribs, 2.0 mm end walls with windows, two 40 x 2.0 mm tabs per lip; mass = drawn solid volume x 1.27, T-067 basis M applied by printed_mass.json when present)",
    "subsystem": "cage",
    "status": "MODELLED",
-   "mass_g": 13.3,
+   "mass_g": 14.51,
    "material": "PETG (printed)",
    "cg_xyz_m": [
-    -0.0202,
+    -0.0162,
     0.0,
     0.0115
    ],
@@ -651,6 +651,7 @@
   "E-PRP-11",
   "E-PWR-01",
   "E-PWR-02",
-  "E-PWR-03"
+  "E-PWR-03",
+  "E-PWR-05"
  ]
 }

@@ -7,7 +7,7 @@
    "name": "Foot shoe (UR; T-077 p8: Markforged X7 Onyx, the T-080 s3.5 / CG-closure s2 recovery, -1 g; mass from printed_mass.json at Onyx 1.20 g/cm3)",
    "subsystem": "landing",
    "status": "MODELLED",
-   "mass_g": 4.3,
+   "mass_g": 4.99,
    "material": "Onyx (Markforged X7, printed)",
    "cg_xyz_m": [
     0.2981,
@@ -19,11 +19,11 @@
   },
   {
    "id": "GER-002-UR",
-   "name": "Foot pad EVA/PE 12x15x33 (UR)",
+   "name": "Foot pad 12x15x33 (UR; foam and block area open until TP-3: kneeling pad T7 or XPS R01)",
    "subsystem": "landing",
    "status": "MODELLED",
    "mass_g": 0.77,
-   "material": "EVA / PE foam",
+   "material": "foam, chosen by TP-3 (mass EST for EVA / PE)",
    "cg_xyz_m": [
     0.324,
     0.38,
@@ -37,7 +37,7 @@
    "name": "Foot shoe (UL; T-077 p8: Markforged X7 Onyx, the T-080 s3.5 / CG-closure s2 recovery, -1 g; mass from printed_mass.json at Onyx 1.20 g/cm3)",
    "subsystem": "landing",
    "status": "MODELLED",
-   "mass_g": 4.3,
+   "mass_g": 4.99,
    "material": "Onyx (Markforged X7, printed)",
    "cg_xyz_m": [
     0.2981,
@@ -49,11 +49,11 @@
   },
   {
    "id": "GER-002-UL",
-   "name": "Foot pad EVA/PE 12x15x33 (UL)",
+   "name": "Foot pad 12x15x33 (UL; foam and block area open until TP-3: kneeling pad T7 or XPS R01)",
    "subsystem": "landing",
    "status": "MODELLED",
    "mass_g": 0.77,
-   "material": "EVA / PE foam",
+   "material": "foam, chosen by TP-3 (mass EST for EVA / PE)",
    "cg_xyz_m": [
     0.324,
     -0.38,
@@ -67,7 +67,7 @@
    "name": "Foot shoe (LR; T-077 p8: Markforged X7 Onyx, the T-080 s3.5 / CG-closure s2 recovery, -1 g; mass from printed_mass.json at Onyx 1.20 g/cm3)",
    "subsystem": "landing",
    "status": "MODELLED",
-   "mass_g": 4.3,
+   "mass_g": 4.99,
    "material": "Onyx (Markforged X7, printed)",
    "cg_xyz_m": [
     0.2981,
@@ -79,11 +79,11 @@
   },
   {
    "id": "GER-002-LR",
-   "name": "Foot pad EVA/PE 12x15x33 (LR)",
+   "name": "Foot pad 12x15x33 (LR; foam and block area open until TP-3: kneeling pad T7 or XPS R01)",
    "subsystem": "landing",
    "status": "MODELLED",
    "mass_g": 0.77,
-   "material": "EVA / PE foam",
+   "material": "foam, chosen by TP-3 (mass EST for EVA / PE)",
    "cg_xyz_m": [
     0.324,
     0.38,
@@ -97,7 +97,7 @@
    "name": "Foot shoe (LL; T-077 p8: Markforged X7 Onyx, the T-080 s3.5 / CG-closure s2 recovery, -1 g; mass from printed_mass.json at Onyx 1.20 g/cm3)",
    "subsystem": "landing",
    "status": "MODELLED",
-   "mass_g": 4.3,
+   "mass_g": 4.99,
    "material": "Onyx (Markforged X7, printed)",
    "cg_xyz_m": [
     0.2981,
@@ -109,11 +109,11 @@
   },
   {
    "id": "GER-002-LL",
-   "name": "Foot pad EVA/PE 12x15x33 (LL)",
+   "name": "Foot pad 12x15x33 (LL; foam and block area open until TP-3: kneeling pad T7 or XPS R01)",
    "subsystem": "landing",
    "status": "MODELLED",
    "mass_g": 0.77,
-   "material": "EVA / PE foam",
+   "material": "foam, chosen by TP-3 (mass EST for EVA / PE)",
    "cg_xyz_m": [
     0.324,
     -0.38,

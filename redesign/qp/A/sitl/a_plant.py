@@ -7,18 +7,21 @@ copter forward = +z_b (belly), copter right = +y_b, copter down = -x_b (tail).""
 import json, math, socket, struct, sys, random, os
 
 cfg = json.loads(sys.argv[1])
-G = 9.81; RHO = 1.225
+# T-336: air density from params-A.json env.rho_kgm3 (1.225 with env A_AERO=d286); default motor X2216 (A_MOTOR=mn2212 gives the old one)
+MOTOR = os.environ.get("A_MOTOR", "x2216").lower(); LEGACY = os.environ.get("A_AERO", "").lower() == "d286"
+_PJ = json.load(open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "params-A.json"), encoding="utf-8"))
+G = 9.81; RHO = 1.225 if LEGACY else _PJ["env"]["rho_kgm3"]["value"]
 M = cfg.get("mass", 1.23)
 CANT = math.radians(cfg.get("cant_deg", 14.0))
 TSCALE = cfg.get("thrust_scale", 0.767)     # 1.0 = maker table at 14.8 V; 0.767 = sagged pack, hot (sizing_a.py: 13.16 V, x0.97)
 DOWNLOAD = 0.97                             # 3 % slipstream download (sizing_a.py DOWNLOAD)
 KQ = 0.0204                                 # prop torque / thrust, m (sizing: 65 N mm at 3.19 N)
-if os.environ.get('A_MOTOR', 'mn2212').lower() == 'x2216': KQ = 0.0145       # T-097: X2216 + APC 9x4.5MR shaft torque / thrust, m (T089_report s1.1, prop_a.py T-083 model)
+if MOTOR == 'x2216': KQ = 0.0145       # T-097: X2216 + APC 9x4.5MR shaft torque / thrust, m (T089_report s1.1, prop_a.py T-083 model)
 TAU_M = 0.04                                # motor + ESC + rotor lag, s (EST)
 # T-101 / AM-062 (D-258), opt-in cfg x2216_hover=1 (with A_MOTOR=x2216): hover-mode static thrust and rpm from the X2216 V3 880KV + APC 9x4.5MR model
 #   (prop_a.full: pack rest voltage cfg vrest, default 14.92 V = 3.73 V/cell sag, pack R 30 mohm, four motors at one duty), x DER 0.93 x hot 0.97 when vrest < 15.5 V
 #   (the mission_gate_a.py 'sag' basis). Below duty 0.5 the APC table ends (5000 rpm), so thrust ~ duty^2 from the 0.5 point (EST). Default off: the MN2212 table below is unchanged.
-XH = bool(cfg.get("x2216_hover", 0)) and os.environ.get('A_MOTOR', 'mn2212').lower() == 'x2216'
+XH = bool(cfg.get("x2216_hover", 0)) and MOTOR == 'x2216'
 if XH:
     sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
     import prop_a as _PA
@@ -47,7 +50,16 @@ if cfg.get("cad", 1):                                                   # QP-4 7
     _cp = os.path.join(os.path.dirname(os.path.abspath(__file__)), "cad_mass.json")
     if os.path.exists(_cp):
         CADM = json.load(open(_cp))
-        CG_AFT = cfg.get("cg_aft", CADM["cg_x_m"])
+        # T-336 (audit S1-5): CG and inertia at the flying pack position (cfg pack=fly, default); pack=fwd gives the CAD (pack-forward) values, as in the D-286 round.
+        CAD_CG, CAD_I = CADM["cg_x_m"], CADM["I_cad_axes_kgm2"]
+        if cfg.get("pack", "fwd" if LEGACY else "fly") == "fly":
+            if "flying" in CADM: CAD_CG, CAD_I = CADM["flying"]["cg_x_m"], {k: CADM["flying"][k] for k in ("Ixx", "Iyy", "Izz")}     # cad_mass.py works it out from the parts
+            else:                                                       # move the pack mass by the flying trim, about the new CG
+                _mp = _PJ["mass"]["pack_g"]["value"] / 1000.0; _mt = CADM["mass_basic_kg"]; _dx = CADM.get("trim_fly_m", CADM["trim_m"])
+                _xp = 0.5 * sum(CADM["pack_x_m"]); CAD_CG = CADM["cg_x_m"] + _mp * _dx / _mt
+                _di = _mp * ((_xp + _dx) ** 2 - _xp ** 2) - _mt * (CAD_CG ** 2 - CADM["cg_x_m"] ** 2)
+                CAD_I = dict(Ixx=CAD_I["Ixx"], Iyy=CAD_I["Iyy"] + _di, Izz=CAD_I["Izz"] + _di)
+        CG_AFT = cfg.get("cg_aft", CAD_CG)
 random.seed(cfg.get("seed", 1))
 # ---- QP-3 forward-flight mode: cfg fwd=1 switches the motors to the APC 9x4.5MR + MN2212 + pack model (a_aero.py) and the wing / elevons / fins to the
 #      full-alpha model. fwd=0 is the unchanged hover plant (regression: same numbers as QP-2 / WIND.md).
@@ -57,7 +69,9 @@ if FWD:
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import a_aero as AE
     AE.SLIP = cfg.get("slip", 0.0)
-    if "cg_aft" in cfg and CADM: AE.set_cg(cfg["cg_aft"])
+    if CADM: AE.set_cg(CG_AFT)
+    if "clmax" in cfg: AE.CLMAX, AE.ASTALL = (lambda c: (float(c[0]), math.radians(float(c[1]) if len(c) > 1 else 17.0)))(str(cfg["clmax"]).split(":"))      # T-435: a wing that carries more than 0.75 (stall test TP-11); <CL>[:<angle of the stall, deg>]
+    if "drag" in cfg: AE.set_drag(cfg["drag"])                          # T-336: low | mid | high parasite drag area (params-A.json drag.items)
     if "cm0" in cfg: AE.CM0 = cfg["cm0"]   # T-101 D-253 opt-in: section Cm0 sensitivity (reflex trim study); default = a_aero.CM0 (S5010 +0.008)
     VREST = cfg.get("vrest", 14.92)            # pack rest voltage, V (14.92 = 3.73 V/cell, the T/W-sag state of MASS-GATE; 16.8 fresh)
     HOT = cfg.get("hot", 0.97 if VREST < 15.5 else 1.0)   # winding-hot thrust factor used with the sag state (sizing_a.py)
@@ -85,17 +99,24 @@ Ixx += mw * B_W ** 2 / 12; Iyy += mw * C_W ** 2 / 12; Izz += mw * (B_W ** 2 + C_
 Iyy += 2 * 0.018 * kk * 0.36 ** 2 / 12 * 0; Izz += 2 * 0.018 * kk * 0.36 ** 2 / 12                # fin own inertia (small)
 I = (Ixx, Iyy, Izz)
 if CADM:                                                                # CAD point masses + own inertias, scaled to the case mass; body axes (x fwd, y right, z down)
-    _k = M / CADM["mass_basic_kg"]; _c = CADM["I_cad_axes_kgm2"]
+    _k = M / CADM["mass_basic_kg"]; _c = CAD_I
     I = (_c["Ixx"] * _k, _c["Iyy"] * _k, _c["Izz"] * _k)               # CAD x aft/y right/z up: diagonal terms are the same in body axes
 
 # ---- motors: (copter f = +z_b, r = +y_b, spin +1 CCW). ArduCopter X: 1 FR ccw, 2 RL ccw, 3 FL cw, 4 RR cw
+# T-364 (2026-12-24): the CG is not on the centre planes (cad_mass.json: about 4.2 mm left, 7.0 mm towards the back) and the motors lean, so their thrust line has moved sideways between the arm end and the propeller plane.
+#   Until then this plant put the CG on y = z = 0 and the thrust at the propeller plane on the arm-end y, z (pitch torque 7 % too high, roll 5 % too low, docs/audits/2026-12-24-T365-motor-torque-check.md).
+#   OY, OZ = centre planes seen from the CG, body axes (y right, z belly), m.  cfg cgy, cgz (CAD axes, mm) and stx (CAD x of the arm end, m) override; A_AERO=d286 or cad=0 keeps the old model.
+_NEW = bool(CADM) and not LEGACY
+OY = -cfg.get("cgy", CADM["flying"]["cg_y_m"] * 1e3 if _NEW else 0.0) * 1e-3; OZ = cfg.get("cgz", CADM["flying"]["cg_z_m"] * 1e3 if _NEW else 0.0) * 1e-3
+STX = cfg.get("stx", CADM["motor_station_x_m"] if _NEW else None); MIR = cfg.get("mir", 1)      # mir = -1: side gusts of the opposite sign (mirror test)
 YM, ZM, XM = 0.19 * ARM, 0.13 * ARM, 0.11
 if CADM: XM = -CADM["prop_hub_x_aft_of_LE_m"] + CG_AFT                  # prop plane 121 mm ahead of the LE (CAD), forward of the CG by this
 mot = [(+ZM, +YM, +1), (-ZM, -YM, +1), (+ZM, -YM, -1), (-ZM, +YM, -1)]
 mpos, mtang, mspin = [], [], []
 for f, r, s in mot:
     rho = math.hypot(f, r)
-    mpos.append((XM, r, f)); mtang.append((0.0, f / rho, -r / rho)); mspin.append(s)   # t = (-r f_hat + f r_hat)/rho in body (x,y,z)
+    _k = 0.0 if STX is None else s * math.tan(CANT) * (XM - CG_AFT + STX) / rho      # sideways travel of the thrust line per m of arm
+    mpos.append((XM, r + OY + _k * f, f + OZ - _k * r)); mtang.append((0.0, f / rho, -r / rho)); mspin.append(s)   # t = (-r f_hat + f r_hat)/rho in body (x,y,z)
 
 TAB_U = [0.0, 0.5, 0.65, 0.75, 0.85, 1.0]; TAB_G = [0.0, 293.0, 476.0, 605.0, 742.0, 918.0]   # V: store.tmotor.com MN2212 V2.0 KV780, 14.8 V
 def tstat(u):
@@ -135,13 +156,17 @@ FOOT_X = -((CADM["x_ground_m"] if CADM else 0.30) - CG_AFT)
 q = mat2q(((0, 0, 1), (0, 1, 0), (-1, 0, 0)))      # body x -> up, y -> east, z -> north
 pos = (0.0, 0.0, FOOT_X); vel = (0.0, 0.0, 0.0); om = (0.0, 0.0, 0.0)
 uf = [0.0] * 4
-feet = [(FOOT_X, sy * (CADM["fin_y_m"] if CADM else 0.45), sz * 0.18) for sy in (1, -1) for sz in (1, -1)]
+feet = [(FOOT_X, sy * (CADM["fin_y_m"] if CADM else 0.45) + OY, sz * cfg.get("foot_z", 0.1907) + OZ) for sy in (1, -1) for sz in (1, -1)]     # T-352: foot_z = half stance belly to back: pad centre 0.1907 m as drawn (0.18 until 2026-12-24)
+MU_G = cfg.get("mu_ground", 0.6)                                       # T-352: friction of the feet on the ground
 turb = [0.0, 0.0, 0.0]
 GV = dict(t0=None, dur=1.08, vert=0.0, side=0.0)                 # T-101 C3G 1-cos gust set by cmd.json (gv_t0 = plant time of the start, s)
 
+PROF = cfg.get("wind_prof", 0)                                          # T-392: 1 = WIND is the hand reading at 2 m and grows with height: log profile, roughness 0.03 m (open grass, EST); 50 m = 1.77 x
+def prof(h): return math.log(max(h, 0.3) / 0.03) / math.log(2.0 / 0.03) if PROF else 1.0
+
 def air_wind(t, tw0):
     s = 0.0 if tw0 is None else min(max((t - tw0) / RAMP, 0.0), 1.0)
-    w = WIND * s
+    w = WIND * s * prof(-pos[2])                          # pos is north, east, DOWN
     if GUST and tw0 is not None:
         tg = t - (tw0 + RAMP + cfg.get("gust_at", 20.0))
         if 0 <= tg <= GUST_T: w += GUST * 0.5 * (1 - math.cos(2 * math.pi * tg / GUST_T))
@@ -151,7 +176,7 @@ def air_wind(t, tw0):
     return (-w * math.cos(WFROM) + turb[0], -w * math.sin(WFROM) + turb[1], turb[2])
 
 # ---- forward-flight loads (fwd=1): motors from APC data, wing / elevons / fins from a_aero.airframe
-DG = dict(alpha=0.0, V=0.0, hinge=0.0, vbus=0.0, ipack=0.0, rpm=[0] * 4, ibus=[0] * 4, dl=0.0, dr=0.0, wh=0.0, thr_tot=0.0)
+DG = dict(alpha=0.0, V=0.0, hinge=0.0, vbus=0.0, ipack=0.0, rpm=[0] * 4, ibus=[0] * 4, iw=[0.0] * 4, dl=0.0, dr=0.0, wh=0.0, thr_tot=0.0)
 ST = dict(dl=0.0, dr=0.0, vbus=0.0, ipack=0.0, wh=0.0, vrest=None, dead=[False] * 4, elv_dead=False)
 if FWD:
     ST["vbus"] = VREST; ST["vrest"] = VREST
@@ -163,15 +188,15 @@ def fwd_loads(dt, pwm, vrel):
         if ST["dead"][i]: u = 0.0
         uf[i] += (u - uf[i]) * min(1.0, dt / TAU_M)
         rv = add(vrel, sc(cross(om, mpos[i]), -1.0))
-        vax = max(0.0, -rv[0])
+        s = math.sin(CANT) * mspin[i]
+        d = (math.cos(CANT), s * mtang[i][1], s * mtang[i][2])   # unit thrust axis
+        vax = max(0.0, -(rv[0] * d[0] + rv[1] * d[1] + rv[2] * d[2]))   # T-336: inflow along the leaning motor axis (was the body x speed), as CALC-A-LEVEL-SPEED
         rpm, Tt, Qt, Ip = AE.motor(uf[i] * vbus, vax)
         th = Tt * AE.DER * AE.DOWNLOAD * HOT
         if ST["dead"][i]: th = 0.0; Qt = 0.0; Ip = 0.0     # failed motor: rotor drag neglected (EST: it is a fatal case either way)
         thr.append(th)
         pm = uf[i] * vbus * Ip / 0.98 if Ip > 0 else 0.0   # bus power incl ESC 0.98
-        itot += pm / vbus; DG["rpm"][i] = rpm; DG["ibus"][i] = pm / vbus; tsum += th
-        s = math.sin(CANT) * mspin[i]
-        d = (math.cos(CANT), s * mtang[i][1], s * mtang[i][2])
+        itot += pm / vbus; DG["rpm"][i] = rpm; DG["ibus"][i] = pm / vbus; DG["iw"][i] = max(Ip, 0.0); tsum += th      # iw: winding current at the lagged output uf (T-419); the log's u is the command, so i / u is wrong while the output is still following
         fv = (th * d[0], th * d[1], th * d[2])
         F = add(F, fv); T = add(T, cross(mpos[i], fv))
         T = add(T, sc(d, -mspin[i] * Qt))                       # reaction torque about the shaft
@@ -191,13 +216,13 @@ def fwd_loads(dt, pwm, vrel):
     if AE.SLIP > 0: wash = AE.SLIP * max(0.0, 2.0 * (tsum / 4.0) / (RHO * 0.0410))
     Fa, Ta, dg = AE.airframe(u_, v_, w_, p_, q_, r_, ST["dl"], ST["dr"], wash)
     DG.update(alpha=dg["alpha"], V=dg["V"], hinge=dg["hinge"], vbus=ST["vbus"], ipack=itot, dl=ST["dl"], dr=ST["dr"], wh=ST["wh"], thr_tot=tsum)
-    return add(F, Fa), add(T, Ta), thr
+    return add(F, Fa), add(add(T, Ta), cross((0.0, OY, OZ), Fa)), thr      # air loads act in the centre planes
 
 def step(t, dt, pwm, tw0):
     global q, pos, vel, om, uf, turb
     if TURB and tw0 is not None:
         a = math.exp(-dt / 2.0); b = TURB * math.sqrt(1 - a * a)
-        turb = [turb[0]*a + b*random.gauss(0, 1), turb[1]*a + b*random.gauss(0, 1), turb[2]*a + 0.5*b*random.gauss(0, 1)]
+        turb = [turb[0]*a + b*random.gauss(0, 1), turb[1]*a + MIR*b*random.gauss(0, 1), turb[2]*a + 0.5*b*random.gauss(0, 1)]
     wn = air_wind(t, tw0)
     wb = irot(q, wn); vb = irot(q, vel)
     vrel = (wb[0]-vb[0], wb[1]-vb[1], wb[2]-vb[2])          # air velocity relative to the body, body axes
@@ -227,10 +252,10 @@ def step(t, dt, pwm, tw0):
         fx = 0.5 * RHO * S_W * 0.10 * abs(vrel[0]) * vrel[0]
         ycp = -0.25 * B_W * max(-1.0, min(1.0, vrel[1] / (2.75 * abs(vrel[2]) + 1e-6))) if abs(vrel[2]) > 1e-3 else 0.0
         xcp = -(0.5 * C_W - CG_AFT)
-        F = add(F, (fx, 0.0, fz)); T = add(T, cross((xcp, ycp, 0.0), (fx, 0.0, fz)))
+        F = add(F, (fx, 0.0, fz)); T = add(T, cross((xcp, ycp + OY, OZ), (fx, 0.0, fz)))
         # fins: two plates normal to y, centre 0.2154 m aft of the CG
         fy = 0.5 * RHO * A_FIN * CDF * abs(vrel[1]) * vrel[1]
-        F = add(F, (0.0, fy, 0.0)); T = add(T, cross((-(0.24 - CG_AFT), 0.0, 0.0), (0.0, fy, 0.0)))
+        F = add(F, (0.0, fy, 0.0)); T = add(T, cross((-(0.24 - CG_AFT), OY, OZ), (0.0, fy, 0.0)))
     # ground contact: four fin-foot points
     Fc = (0.0, 0.0, 0.0); Tc = (0.0, 0.0, 0.0); touch = 0
     for fp in feet:
@@ -238,7 +263,7 @@ def step(t, dt, pwm, tw0):
         if pz > 0:
             vp = add(vel, rot(q, cross(om, fp)))
             n = max(0.0, 4000.0 * pz + 25.0 * vp[2]); touch += 1
-            fh = (-200.0 * vp[0], -200.0 * vp[1]); fm = math.hypot(*fh); lim = 0.6 * n
+            fh = (-200.0 * vp[0], -200.0 * vp[1]); fm = math.hypot(*fh); lim = MU_G * n
             if fm > lim and fm > 0: fh = (fh[0] * lim / fm, fh[1] * lim / fm)
             fb = irot(q, (fh[0], fh[1], -n)); Fc = add(Fc, fb); Tc = add(Tc, cross(fp, fb))
     Ft = add(F, Fc); Tt = add(T, Tc)
@@ -308,7 +333,7 @@ try:
                               *[round((p_ - 1000) / 1000.0, 3) for p_ in pwm[:4]], *[round(x, 3) for x in thr], round(math.degrees(DG["dl"]), 2), round(math.degrees(DG["dr"]), 2),
                               round(DG["ipack"], 2), round(DG["vbus"], 2), *[round(x, 2) for x in DG["ibus"]], round(DG["hinge"], 4), round(DG["wh"], 3), touch,
                               round(wspd, 2), round(-vrel[2], 2), round(-vrel[1], 2), round(math.degrees(om[0]), 1), round(math.degrees(om[1]), 1), round(math.degrees(om[2]), 1),
-                              round(-aspec[2] / G, 2)))
+                              round(-aspec[2] / G, 2), *[round(x, 2) for x in DG["iw"]]))
             if t > cfg.get("max_t", 900.0): break
         else:
             if t_alt is None and alt >= ALT_TRIG and touch == 0:
@@ -328,14 +353,15 @@ try:
             if t > cfg.get("max_t", 400.0) and t_end is None: break
         js = {"timestamp": t, "imu": {"gyro": list(om), "accel_body": list(aspec)}, "position": list(pos), "quaternion": list(q),
               "velocity": list(vel), "airspeed": max(0.0, -vrel[0]) if not FWD else max(0.0, -vrel[0])}
+        if FWD and cfg.get("bat_json", 1): js["battery"] = {"voltage": ST["vbus"], "current": ST["ipack"]}     # T-336: the FC battery monitor reads the plant pack (loaded voltage, pack current)
         sock.sendto(("\n" + json.dumps(js) + "\n").encode(), addr)
 finally:
     if FWD:
         with open(out + ".fwd.csv", "w") as f:
-            f.write("t,pn,pe,alt,vn,ve,vu,pitch,roll,hdg_nose,hdg_belly,alpha,V,u_ax,u1,u2,u3,u4,th1,th2,th3,th4,dl,dr,ipack,vbus,i1,i2,i3,i4,hinge,wh,touch,wind,w_air,v_air,p,q,r,nz\n")
+            f.write("t,pn,pe,alt,vn,ve,vu,pitch,roll,hdg_nose,hdg_belly,alpha,V,u_ax,u1,u2,u3,u4,th1,th2,th3,th4,dl,dr,ipack,vbus,i1,i2,i3,i4,hinge,wh,touch,wind,w_air,v_air,p,q,r,nz,iw1,iw2,iw3,iw4\n")
             for r in frows: f.write(",".join(str(x) for x in r) + "\n")
         json.dump(evlog, open(out + ".events.json", "w"))
     with open(out + ".csv", "w") as f:
         f.write("t,wind,lean,yaw_err,pos_err,alt_dev,u1,u2,u3,u4,pn,pe,alt,th1,th2,th3,th4\n")
         for r in rows: f.write(",".join(str(x) for x in r) + "\n")
-    json.dump({"t_end": t, "I": I, "mass": M, "reached_alt": t_alt is not None, "cfg": cfg}, open(out + ".plant.json", "w"))
+    json.dump({"t_end": t, "I": I, "mass": M, "cg_aft": CG_AFT, "rho": RHO, "motor": MOTOR, "reached_alt": t_alt is not None, "cfg": cfg}, open(out + ".plant.json", "w"))

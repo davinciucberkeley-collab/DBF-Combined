@@ -47,10 +47,10 @@
    "race_m": 0.0,
    "groove_m": 0.0,
    "cover_m": 0.0,
-   "exposed_m": 0.1289,
-   "total_m": 0.1289,
+   "exposed_m": 0.0829,
+   "total_m": 0.0829,
    "min_bend_mm": 4.0,
-   "total_strand_m": 0.258
+   "total_strand_m": 0.166
   },
   {
    "edge": "E-HRN-14",
@@ -201,6 +201,6 @@
   "RACE": 1.5451907590355136,
   "GROOVE": 3.317500999352979,
   "COVER": 3.8605854328255487,
-  "EXPOSED": 0.6117630965331473
+  "EXPOSED": 0.5198263639419282
  }
 }
