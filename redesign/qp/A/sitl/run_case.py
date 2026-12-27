@@ -39,10 +39,11 @@ over = dict(Q_M_PWM_TYPE=0, BATT_VOLT_MULT=10.1, BATT_AMP_PERVLT=17, SIM_BATT_VO
             FS_GCS_ENABL=0, SIM_RC_FAIL=0, RNGFND1_TYPE=0, EK3_ENABLE=1)
 if kv.get("fence", "1") == "0": over["FENCE_ENABLE"] = 0
 over.update(pov)
-_sl = os.path.join(run, "scripts", "spin_cap.lua")          # T-336: the spin-cap schedule flies on the aircraft, so it is on by default (lua=0 switches it off)
-if kv.get("lua", "1") == "1":
-    os.makedirs(os.path.dirname(_sl), exist_ok=True); open(_sl, "w", newline="\n").write(open(os.path.join(HERE, "lua", "spin_cap.lua"), encoding="utf-8").read())
-elif os.path.exists(_sl): os.remove(_sl)
+for _s in ("spin_cap.lua", "landing.lua", "entry.lua"):          # T-336: the scripts of the aircraft are on by default (lua=0: none). Until 2026-12-26 only spin_cap.lua was here, so the hover-only runs flew without the other two (T-448, review T-449, G4)
+    _sl = os.path.join(run, "scripts", _s)
+    if kv.get("lua", "1") == "1":
+        os.makedirs(os.path.dirname(_sl), exist_ok=True); open(_sl, "w", newline="\n").write(open(os.path.join(HERE, "lua", _s), encoding="utf-8").read())
+    elif os.path.exists(_sl): os.remove(_sl)
 d = {k: v for k, v in lines}; d.update({k: str(v) for k, v in over.items()})
 dfile = os.path.join(run, "A_sitl.parm")
 open(dfile, "w").write("\n".join(f"{k} {v}" for k, v in d.items()) + "\n")
@@ -57,6 +58,7 @@ if "pack" in kv: cfg["pack"] = kv["pack"]
 if "prof" in kv: cfg["wind_prof"] = int(kv["prof"])        # T-392: wind= is the hand reading at 2 m, stronger with height
 if "cg" in kv: cfg["cg_aft"] = float(kv["cg"]) * 1e-3     # T-101 AM-061 opt-in: CG aft of the LE, mm (a_plant re-references the aero arms); default = cad_mass.json
 INST = int(kv.get("inst", 0))
+import prearm_check; CARD = os.path.join(run, "scripts"); prearm_check.scripts_fit(CARD)      # T-448: a script the autopilot would not load stops the run here
 plant = subprocess.Popen([sys.executable, os.path.join(HERE, "a_plant.py"), json.dumps(cfg)], stdout=open(os.path.join(run, "plant.log"), "w"),
                          stderr=subprocess.STDOUT)
 time.sleep(1.0)
@@ -88,7 +90,7 @@ def run_for(sec, cond=None):
         pump()
         if cond and cond(): return True
     return False
-res = dict(tag=tag, cfg=cfg, overrides=pov, events=events)
+res = dict(tag=tag, cfg=cfg, overrides=pov, events=events, scripts=sorted(os.listdir(CARD)) if os.path.isdir(CARD) else [])      # T-449 G4: what was on the card
 def getp(name):
     for _ in range(3):
         m.mav.param_request_read_send(m.target_system, m.target_component, name.encode(), -1)
@@ -101,7 +103,8 @@ try:
     res["readback"] = {k: getp(k) for k in ("Q_ANGLE_MAX", "Q_A_ANGLE_MAX", "Q_LOIT_ANG_MAX", "Q_M_SPIN_MAX", "Q_M_THST_EXPO", "Q_A_RAT_RLL_P",
                                             "Q_A_RAT_YAW_P", "Q_FRAME_CLASS", "Q_TAILSIT_ENABLE", "Q_WVANE_ENABLE", "Q_A_ANGLE_BOOST", "Q_TAILSIT_DSKLD",
                                             "Q_P_NE_VEL_I", "Q_P_NE_VEL_IMAX", "Q_P_NE_VEL_D", "Q_P_ACC_XY_P", "Q_P_ACC_XY_I", "Q_PILOT_ACCEL", "Q_PILOT_SPD_UP", "Q_LOIT_ANG_MAX", "Q_P_NE_POS_P", "Q_P_NE_VEL_P", "Q_TAILSIT_MOTMX")}
-    run_for(30); ok = run_for(90, lambda: any("EKF3 active" in e[1] for e in events)); res["estimator_ready"] = ok; assert ok, "main estimator never in use"; run_for(3)      # T-403: as on the ground of the real aircraft (pre-arm check), see run_fwd.py settle()
+    run_for(30); ok = run_for(90, lambda: any("EKF3 active" in e[1] for e in events)); res["estimator_ready"] = ok; assert ok, "main estimator never in use"; m.mav.command_long_send(m.target_system, m.target_component, 401, 0, 0, 0, 0, 0, 0, 0, 0); run_for(3)      # T-403: as on the ground of the real aircraft (pre-arm check), see run_fwd.py settle()
+    prearm_check.check(events, os.listdir(CARD) if os.path.isdir(CARD) else [], float(d["SIM_BATT_VOLTAGE"]), float(d["BATT_ARM_VOLT"]), from_boot=False)      # T-448: the arm command goes past the pre-arm checks, so every message without an explanation stops the run here
     m.mav.command_long_send(m.target_system, m.target_component, 400, 0, 1, 21196, 0, 0, 0, 0, 0)
     run_for(5, lambda: st["armed"])
     rc[5] = 1556; run_for(3)                                  # R9 slot 4 = QHOVER

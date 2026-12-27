@@ -1,0 +1,12 @@
+the new script goes down 3 s earlier (7 s after the forward flight, not 10): 7 m less, by the speed away from home in the first 10 s of the way down of T450_both_w2; taken off below
+gust pattern 1: loss 161 m from home, 54 m high; together 344 m (T-450, pattern 1: 346.4)
+   contact of 1.5 s, 0.4 to 1.5 s lost: 346 to 353 m
+   GPS first: goes down 2 s earlier after the first loss (8 s and not 10): 332 m, +-10 for the sticks
+   radio first: as a loss 3 s later on the lap, 181 m from home: 347 m
+gust pattern 2: loss 155 m from home, 54 m high; together 334 m (T-450, pattern 1: 346.4)
+   contact of 1.5 s, 0.4 to 1.5 s lost: 337 to 343 m
+   GPS first: goes down 2 s earlier after the first loss (8 s and not 10): 322 m, +-10 for the sticks
+   radio first: as a loss 3 s later on the lap, 172 m from home: 342 m
+hover at 45 m: 31 s from the loss, 91 m with the wind, 93 to 170 m from home
+way home as a hover, 170 to 200 m out, 20 to 45 m high: 18 s from the loss, 48 m with the wind, 218 to 264 m from home
+   far end: 31 s from the loss, 91 m with the wind, 291 to 368 m from home

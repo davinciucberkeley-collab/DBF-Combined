@@ -1,0 +1,74 @@
+
+## FN7b: 809 flights, 0 without a result file []
+landing.lua   on the card 797, start message 797; on the card without a start message: none; not on the card: ['FN7_belly5', 'FN7_h60s1', 'FN7_h60s2', 'FN7_h60s3', 'FN7_h70s1', 'FN7_h70s2', 'FN7_h80s1', 'FN7_h90s1', 'FN7_w7_0', 'FN7_w7_45', 'FN7_w7_90', 'FN7_w8g']; versions {'e2498397': 566, None: 12, '6083a385': 8, '01809aa3': 223}
+entry.lua     on the card 797, start message 797; on the card without a start message: none; not on the card: ['FN7_belly5', 'FN7_h60s1', 'FN7_h60s2', 'FN7_h60s3', 'FN7_h70s1', 'FN7_h70s2', 'FN7_h80s1', 'FN7_h90s1', 'FN7_w7_0', 'FN7_w7_45', 'FN7_w7_90', 'FN7_w8g']; versions {'e9c34b3e': 484, None: 12, 'c8b4e7e5': 38, 'b9ea7ea7': 52, '2b17fba2': 217, '0bc907d3': 3, 'd5d8e791': 3}
+spin_cap.lua  on the card 809, start message 797; on the card without a start message: ['FN7_belly5', 'FN7_h60s1', 'FN7_h60s2', 'FN7_h60s3', 'FN7_h70s1', 'FN7_h70s2', 'FN7_h80s1', 'FN7_h90s1', 'FN7_w7_0', 'FN7_w7_45', 'FN7_w7_90', 'FN7_w8g']; not on the card: none; versions {'df634334': 809}
+script error or stop texts: none []
+spin_cap text every 10 s: longest gap 10.7 s, flights with a gap over 11 s: 0
+PreArm / Arm texts before arming:
+   809 flights  PreArm: AHRS: not using configured AHRS type   e.g. FN7_2laps
+   807 flights  PreArm: Battery 1 below minimum arming voltage   e.g. FN7_2laps
+after arming or after the landing:
+   113 flights  PreArm: Battery 1 below minimum arming voltage   e.g. FN7_allfs
+    96 flights  PreArm: QLand mode not armable   e.g. FN7_allfs
+    17 flights  PreArm: AHRS: not using configured AHRS type   e.g. T430h_gcr1_turn_a340
+    17 flights  PreArm: GPS 1: Bad fix   e.g. T430h_gcr1_turn_a340
+    14 flights  PreArm: Radio failsafe on   e.g. FN7_allfs
+     2 flights  PreArm: Check mag field (xy diff:106>100)   e.g. T430h_ghd15_a0_s1
+last PreArm text 30.7 to 30.7 s, main estimator in use 47.6 to 47.8 s, armed 50.6 to 50.9 s
+
+## T-435, 84 + 15 flights: 99 flights, 0 without a result file []
+landing.lua   on the card 99, start message 99; on the card without a start message: none; not on the card: none; versions {'dde7d24b': 99}
+entry.lua     on the card 99, start message 99; on the card without a start message: none; not on the card: none; versions {'890b8e56': 99}
+spin_cap.lua  on the card 99, start message 99; on the card without a start message: none; not on the card: none; versions {'df634334': 99}
+script error or stop texts: none []
+spin_cap text every 10 s: longest gap 10.3 s, flights with a gap over 11 s: 0
+PreArm / Arm texts before arming:
+    99 flights  PreArm: AHRS: not using configured AHRS type   e.g. T435_ab10_0
+    99 flights  PreArm: Battery 1 below minimum arming voltage   e.g. T435_ab10_0
+after arming or after the landing:
+     8 flights  PreArm: Battery 1 below minimum arming voltage   e.g. T435_ab3_0
+     8 flights  PreArm: QLand mode not armable   e.g. T435_ab3_0
+last PreArm text 30.7 to 30.7 s, main estimator in use 47.8 to 47.8 s, armed 50.9 to 50.9 s
+
+## T-435, trials: 76 flights, 0 without a result file []
+landing.lua   on the card 76, start message 76; on the card without a start message: none; not on the card: none; versions {'dde7d24b': 76}
+entry.lua     on the card 76, start message 76; on the card without a start message: none; not on the card: none; versions {'f9886553': 1, 'c80e5852': 61, '890b8e56': 14}
+spin_cap.lua  on the card 76, start message 76; on the card without a start message: none; not on the card: none; versions {'df634334': 76}
+script error or stop texts: none []
+spin_cap text every 10 s: longest gap 10.3 s, flights with a gap over 11 s: 0
+PreArm / Arm texts before arming:
+    76 flights  PreArm: AHRS: not using configured AHRS type   e.g. T435a_st1000_calm
+    76 flights  PreArm: Battery 1 below minimum arming voltage   e.g. T435a_st1000_calm
+after arming or after the landing:
+    20 flights  PreArm: Battery 1 below minimum arming voltage   e.g. T435a_st_w54_hi
+    20 flights  PreArm: QLand mode not armable   e.g. T435a_st_w54_hi
+last PreArm text 30.7 to 30.7 s, main estimator in use 47.8 to 47.8 s, armed 50.9 to 50.9 s
+
+## T-436 / T-437, 44 flights: 44 flights, 0 without a result file []
+landing.lua   on the card 44, start message 44; on the card without a start message: none; not on the card: none; versions {'2ded3064': 42, 'dde7d24b': 2}
+entry.lua     on the card 44, start message 44; on the card without a start message: none; not on the card: none; versions {'890b8e56': 44}
+spin_cap.lua  on the card 44, start message 44; on the card without a start message: none; not on the card: none; versions {'df634334': 44}
+script error or stop texts: none []
+spin_cap text every 10 s: longest gap 10.3 s, flights with a gap over 11 s: 0
+PreArm / Arm texts before arming:
+    44 flights  PreArm: AHRS: not using configured AHRS type   e.g. T436_home_lb2d_0_h1
+    44 flights  PreArm: Battery 1 below minimum arming voltage   e.g. T436_home_lb2d_0_h1
+after arming or after the landing:
+     6 flights  PreArm: Battery 1 below minimum arming voltage   e.g. T436_home_lb2d_0_h15
+     6 flights  PreArm: QLand mode not armable   e.g. T436_home_lb2d_0_h15
+last PreArm text 30.7 to 30.7 s, main estimator in use 47.8 to 47.8 s, armed 50.9 to 50.9 s
+
+## T-436, trials: 16 flights, 0 without a result file []
+landing.lua   on the card 16, start message 16; on the card without a start message: none; not on the card: none; versions {'2ded3064': 15, 'dde7d24b': 1}
+entry.lua     on the card 16, start message 16; on the card without a start message: none; not on the card: none; versions {'890b8e56': 16}
+spin_cap.lua  on the card 16, start message 16; on the card without a start message: none; not on the card: none; versions {'df634334': 16}
+script error or stop texts: none []
+spin_cap text every 10 s: longest gap 10.2 s, flights with a gap over 11 s: 0
+PreArm / Arm texts before arming:
+    16 flights  PreArm: AHRS: not using configured AHRS type   e.g. T436s_w54_hi_w0_s3_k1.5
+    16 flights  PreArm: Battery 1 below minimum arming voltage   e.g. T436s_w54_hi_w0_s3_k1.5
+after arming or after the landing:
+     1 flights  PreArm: Battery 1 below minimum arming voltage   e.g. T436t_home_lbd_0_h15
+     1 flights  PreArm: QLand mode not armable   e.g. T436t_home_lbd_0_h15
+last PreArm text 30.7 to 30.7 s, main estimator in use 47.8 to 47.8 s, armed 50.9 to 50.9 s

@@ -1,0 +1,33 @@
+Flown mornings in the plan: 22, and 3 more after a crash
+
+| Team hours a week until the first hover (per person) | Main order | First hover | 3 booked | 4 booked | 5 booked | 6 booked |
+|---|---|---|---|---|---|---|
+| 40 (10.0) | after TP-1, 22 Jan | 17 Feb | 05 Jun, -36 d; no crash -13 d | 11 May, -11 d; no crash +9 d | 27 Apr, +3 d; no crash +21 d | 18 Apr, +12 d; no crash +30 d |
+| 50 (12.5) | after TP-1, 22 Jan | 16 Feb | 04 Jun, -35 d; no crash -12 d | 10 May, -10 d; no crash +10 d | 26 Apr, +4 d; no crash +22 d | 16 Apr, +14 d; no crash +31 d |
+| 60 (15.0) | after TP-1, 22 Jan | 10 Feb | 27 May, -27 d; no crash -4 d | 04 May, -4 d; no crash +16 d | 19 Apr, +11 d; no crash +29 d | 10 Apr, +20 d; no crash +36 d |
+| 80 (20.0) | after TP-1, 22 Jan | 07 Feb | 26 May, -26 d; no crash -3 d | 01 May, -1 d; no crash +21 d | 16 Apr, +14 d; no crash +32 d | 07 Apr, +23 d; no crash +39 d |
+| 40 (10.0) | with the first, by 8 Jan | 10 Feb | 27 May, -27 d; no crash -4 d | 04 May, -4 d; no crash +16 d | 19 Apr, +11 d; no crash +29 d | 10 Apr, +20 d; no crash +36 d |
+| 50 (12.5) | with the first, by 8 Jan | 06 Feb | 24 May, -24 d; no crash -1 d | 30 Apr, +0 d; no crash +22 d | 16 Apr, +14 d; no crash +33 d | 06 Apr, +24 d; no crash +40 d |
+| 60 (15.0) | with the first, by 8 Jan | 03 Feb | 21 May, -21 d; no crash +2 d | 25 Apr, +5 d; no crash +23 d | 12 Apr, +18 d; no crash +35 d | 04 Apr, +26 d; no crash +43 d |
+| 80 (20.0) | with the first, by 8 Jan | 30 Jan | 18 May, -18 d; no crash +7 d | 23 Apr, +7 d; no crash +29 d | 09 Apr, +21 d; no crash +39 d | 30 Mar, +31 d; no crash +47 d |
+
+| Booked a week | F03 on: at the field, called off the evening before | hover weeks, 17 Feb to 4 Mar | hover weeks with the repair set (19 h in 3 weeks) | per person, F03 on | per person, hover weeks with repair set | field mornings per person |
+|---|---|---|---|---|---|---|
+| 3 | 31; 25 h | 33; 28 h | 39; 35 h | 7.6; 6.2 h | 9.8; 8.6 h | 2.2 |
+| 4 | 41; 33 h | 44; 38 h | 50; 44 h | 10.2; 8.3 h | 12.5; 11.0 h | 3.0 |
+| 5 | 51; 41 h | 55; 47 h | 61; 53 h | 12.7; 10.4 h | 15.3; 13.4 h | 3.8 |
+| 6 | 61; 50 h | 66; 57 h | 72; 63 h | 15.3; 12.4 h | 18.0; 15.7 h | 4.5 |
+
+| Booked a week | latest first hover, one crash | without a crash |
+|---|---|---|
+| 3 | 13 Jan | 05 Feb |
+| 4 | 06 Feb | 27 Feb |
+| 5 | 20 Feb | 12 Mar |
+| 6 | 02 Mar | 19 Mar |
+
+Days left with one crash, 40 h a week, main order after TP-1, by the share of mornings calm enough for a transition (hover 0.66)
+| Booked | 0.45 | 0.50 | 0.58 (plan) | 0.70 |
+|---|---|---|---|---|
+| 4 | -26 | -22 | -11 | -3 |
+| 5 | -9 | -3 | +3 | +10 |
+| 6 | +1 | +6 | +12 | +19 |

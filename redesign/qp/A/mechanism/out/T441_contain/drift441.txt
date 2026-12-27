@@ -1,0 +1,76 @@
+| flight | wind 2 m | home, m | speed then | moved 3 s | 6 s | 10 s | 15 s | speed at 15 s | height change | wind there | home at 15 s |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| T428_no_ho_a0 | 2.5 | 6 | 0.1 | 1 | 8 | 19 | 38 | 4.2 | +0.3 | 3.8 | 41 |
+| T428_no_ho_a180 | 2.5 | 7 | 0.1 | 2 | 10 | 27 | 56 | 5.7 | +0.3 | 4.2 | 60 |
+| T428b_cr1_down_a20 | 2.0 | 125 | 21.9 | 63 | 105 | 122 | 127 | 2.3 | +3.3 | 3.9 | 164 |
+| T428b_cr1_down_a340 | 2.0 | 156 | 18.4 | 51 | 79 | 83 | 83 | 5.4 | +3.2 | 3.4 | 167 |
+| T428b_cr1_down_calm | 0.0 | 131 | 18.0 | 53 | 83 | 86 | 75 | 2.4 | +3.9 | 0.0 | 131 |
+| T428b_cr1_turn_a20 | 2.0 | 100 | 16.1 | 48 | 75 | 73 | 58 | 4.6 | +4.4 | 4.2 | 108 |
+| T428b_cr1_turn_a340 | 2.0 | 109 | 18.0 | 55 | 86 | 94 | 90 | 2.6 | +4.7 | 3.7 | 158 |
+| T428b_cr1_turn_calm | 0.0 | 136 | 17.8 | 52 | 81 | 83 | 73 | 2.9 | +4.4 | 0.0 | 188 |
+| T428b_cr2_down_a20 | 2.0 | 126 | 21.6 | 64 | 106 | 124 | 129 | 2.5 | +2.9 | 3.6 | 163 |
+| T428b_cr2_down_a340 | 2.0 | 157 | 18.5 | 52 | 81 | 85 | 84 | 5.5 | +2.7 | 3.9 | 166 |
+| T428b_cr2_down_calm | 0.0 | 130 | 18.0 | 53 | 84 | 87 | 76 | 2.4 | +3.4 | 0.0 | 132 |
+| T428b_cr2_turn_a20 | 2.0 | 99 | 15.7 | 48 | 74 | 73 | 60 | 4.6 | +4.2 | 3.6 | 104 |
+| T428b_cr2_turn_a340 | 2.0 | 109 | 17.8 | 55 | 87 | 95 | 91 | 2.9 | +4.8 | 3.6 | 158 |
+| T428b_cr2_turn_calm | 0.0 | 136 | 17.7 | 52 | 81 | 83 | 72 | 3.1 | +3.9 | 0.0 | 188 |
+| T428c_lb15_a20_s1 | 2.0 | 182 | 21.3 | 56 | 74 | 82 | 85 | 1.0 | +2.7 | 3.4 | 133 |
+| T428c_lb15_a20_s2 | 2.0 | 187 | 21.2 | 65 | 108 | 126 | 135 | 2.0 | +3.1 | 2.6 | 108 |
+| T428c_lb15_a340_s1 | 2.0 | 229 | 21.6 | 59 | 85 | 94 | 98 | 2.8 | +2.9 | 3.0 | 215 |
+| T428c_lb15_a340_s2 | 2.0 | 236 | 21.5 | 62 | 103 | 121 | 132 | 3.9 | +2.9 | 2.6 | 215 |
+| T428c_lb15_calm | 0.0 | 208 | 18.1 | 52 | 80 | 83 | 71 | 2.3 | +3.3 | 0.0 | 143 |
+| T428c_lb3_a20_s1 | 2.0 | 160 | 14.0 | 41 | 65 | 54 | 24 | 6.3 | -2.1 | 3.0 | 184 |
+| T428c_lb3_a20_s2 | 2.0 | 158 | 13.4 | 41 | 64 | 52 | 22 | 6.7 | -1.4 | 4.7 | 180 |
+| T428c_lb3_a340_s1 | 2.0 | 162 | 14.9 | 46 | 74 | 70 | 47 | 4.6 | -2.2 | 3.3 | 198 |
+| T428c_lb3_a340_s2 | 2.0 | 160 | 14.0 | 44 | 73 | 69 | 49 | 5.1 | -1.4 | 5.0 | 194 |
+| T428c_lb3_calm | 0.0 | 170 | 17.9 | 53 | 87 | 90 | 77 | 3.3 | -1.0 | 0.0 | 242 |
+
+Moves through the air by itself in seconds 11 to 18 after the loss (cruise flights) and in blocks of 10 s (hover flights), m/s
+  T428_no_ho_a0: 1.8, 2.7, 1.9, 0.9, 0.8, 2.0
+  T428_no_ho_a180: 1.7, 1.5, 0.7, 0.3, 1.1, 2.3
+  T428b_cr1_down_a20: along -1.9, across -1.7, together 2.5; direction turns +4.6 deg/s
+  T428b_cr1_down_a340: along -1.6, across -1.8, together 2.4; direction turns +4.6 deg/s
+  T428b_cr1_down_calm: along -2.1, across -1.1, together 2.3; direction turns +4.3 deg/s
+  T428b_cr1_turn_a20: along -2.1, across -2.5, together 3.3; direction turns +7.2 deg/s
+  T428b_cr1_turn_a340: along -2.0, across -2.5, together 3.2; direction turns +7.6 deg/s
+  T428b_cr1_turn_calm: along -1.7, across -2.2, together 2.8; direction turns +6.3 deg/s
+  T428b_cr2_down_a20: along -2.0, across -1.8, together 2.7; direction turns +5.8 deg/s
+  T428b_cr2_down_a340: along -1.8, across -1.8, together 2.5; direction turns +5.5 deg/s
+  T428b_cr2_down_calm: along -2.1, across -1.1, together 2.4; direction turns +4.3 deg/s
+  T428b_cr2_turn_a20: along -2.0, across -2.3, together 3.1; direction turns +7.7 deg/s
+  T428b_cr2_turn_a340: along -2.1, across -2.2, together 3.1; direction turns +7.6 deg/s
+  T428b_cr2_turn_calm: along -1.7, across -2.3, together 2.9; direction turns +6.2 deg/s
+
+T428_no_ho_a0: moved 173 m in 60 s at 20 to 21 m; mean wind there 3.73 m/s; ratio 0.77
+
+T428_no_ho_a180: moved 273 m in 60 s at 20 to 21 m; mean wind there 4.13 m/s; ratio 1.10
+
+T428_no_rc_a20 modes [[106.22, 1], [110.32, 'RTL'], [136.22, 'QRTL']]
+    -5 s:     12 m from home, height  59.4, ground speed  15.9, climb  -1.0, wind 3.5
+    +0 s:     84 m from home, height  60.3, ground speed  13.4, climb  -1.2, wind 3.9
+    +5 s:    140 m from home, height  54.3, ground speed  17.0, climb  -2.2, wind 4.1
+   +10 s:    154 m from home, height  51.0, ground speed  20.4, climb  +0.2, wind 3.6
+   +20 s:     64 m from home, height  49.7, ground speed  19.2, climb  +0.1, wind 2.9
+   +26 s:     56 m from home, height  48.9, ground speed  15.9, climb  -0.1, wind 3.5
+   +30 s:     69 m from home, height  55.2, ground speed   3.0, climb  -0.2, wind 3.6
+   +40 s:    106 m from home, height  18.4, ground speed  18.6, climb  +2.5, wind 3.1
+   +58 s:    328 m from home, height  49.3, ground speed  13.2, climb  +0.2, wind 4.1
+   +80 s:    613 m from home, height  49.3, ground speed  12.9, climb  -0.0, wind 3.9
+  +120 s:   1129 m from home, height  49.4, ground speed  13.2, climb  -0.1, wind 4.7
+  +180 s:   1917 m from home, height  49.5, ground speed  12.8, climb  -0.1, wind 3.3
+  end  +180 s: 1919 m, height 49.5, climb -0.1
+
+T428_no_rc_a340 modes [[106.52, 1], [110.32, 'RTL'], [168.62, 'QRTL']]
+    -5 s:     14 m from home, height  59.5, ground speed  16.3, climb  -1.0, wind 3.5
+    +0 s:     90 m from home, height  60.4, ground speed  14.5, climb  -1.1, wind 3.8
+    +5 s:    160 m from home, height  54.1, ground speed  19.8, climb  -2.1, wind 4.6
+   +10 s:    197 m from home, height  51.0, ground speed  21.4, climb  +0.1, wind 3.6
+   +20 s:    107 m from home, height  49.8, ground speed  15.9, climb  +0.0, wind 3.2
+   +26 s:     48 m from home, height  49.2, ground speed  17.6, climb  +0.2, wind 3.0
+   +30 s:     61 m from home, height  49.4, ground speed  15.2, climb  +0.3, wind 3.5
+   +40 s:     83 m from home, height  50.1, ground speed  20.7, climb  +0.0, wind 3.9
+   +58 s:     60 m from home, height  50.1, ground speed  14.5, climb  -0.0, wind 4.0
+   +80 s:     57 m from home, height  -0.3, ground speed   0.0, climb  -0.0, wind 1.4
+  +120 s:     57 m from home, height  -0.3, ground speed   0.0, climb  -0.0, wind 2.1
+  +180 s:     57 m from home, height  -0.3, ground speed   0.0, climb  +0.0, wind 0.7
+  end  +180 s: 57 m, height -0.3, climb -0.0

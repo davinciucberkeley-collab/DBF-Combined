@@ -55,7 +55,7 @@ The bench check leaves about 1.0 m/s either way (6 %, `2026-12-24-T390-cruise-ru
 
 Neither the fence nor the gain allows it, so it is not flown.
 
-**D. Calibrate the tube on a pole from a car on a closed lot** (`2026-12-24-T390-cruise-rule.md`, section 2, way b): error about 2.7 % (EST), $0. Then the first level flight has the sensor of all later flights, which kept 1.13 in 256 of 256. It needs a car, a closed lot and a second person, so it is a safety question for the team and stays Dillon's choice. It is the way out if A or B costs too many mornings.
+**D. Calibrate the tube on a pole from a car on a closed lot** (`2026-12-24-T390-cruise-rule.md`, section 2, way b): error about 2.7 % (EST), $0 (**corrected 2026-12-26, T-440: $26.27 that the parts list does not have, and the car adds 2 to 4 % to the safe side**). Then the first level flight has the sensor of all later flights, which kept 1.13 in 256 of 256. It needs a car, a closed lot and two more people (T-440), so it is a safety question for the team and stays Dillon's choice. It is the way out if A or B costs too many mornings.
 
 ## Check flights (`redesign/qp/A/mechanism/out/T352_tip/run_t425.sh`, 90 flights)
 
@@ -88,6 +88,6 @@ Judged with the rules of the round (`T353_table/results_t353.py` 1638994d, `fina
 
 **A has no margin in the lowest moment: 1.1303 against 1.13.** One of 18 flights sits on the line; the next lowest is 1.137. Another gust pattern could go under it. What still stands behind the line: it already holds the largest upward gust of two minutes at 2.0 m/s of wind (T-390 page, "Lowest moment in a gust"), and A flies at half that wind.
 
-**So the better way is D: calibrate the tube before the first level flight,** on a pole from a car on a closed lot. Then the flight has the 2.0 m/s limit of every other flight, and the calm mornings go up from 13 / 24 % to 58 / 61 % (Oakland / Concord). It costs $0, a closed lot, a driver and a second person. Whether the team does that is Dillon's decision.
+**So D would save the most mornings: calibrate the tube before the first level flight,** on a pole from a car on a closed lot. Then the flight has the 2.0 m/s limit of every other flight, and the calm mornings go up from 13 / 24 % to 58 / 61 % (Oakland / Concord). It costs $26.27 (corrected 2026-12-26, T-440; was "$0"), a closed lot and three people. What is left towards the stall: about 2.2 % (T-440). Whether the team does that is Dillon's decision.
 
 **Over 1.99 kg with a calibrated sensor:** "still air" on the card means under 1.0 m/s at the hand. Three break-offs in the first turn at that wind pass, 1.211 against 1.21; in 2.0 m/s four of them did not (1.197 to 1.203, `FN7_ab2_turn_*`, `FN7_c_gpsc_turn_*`).

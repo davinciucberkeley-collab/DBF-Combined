@@ -1,6 +1,6 @@
 # Concept A schedule to 30 April 2027
 
-Status `PROPOSED`. Nothing ordered. **No fabrication before Jacobs reopens (AM-037; access from 19 Jan 2027, published). First order (TP-1 bench set): early January, last date about Fri 8 Jan. Main order: held until TP-1 has passed, plan Fri 22 Jan. Go / no-go Fri 29 Jan 2027 (D-248).** Flights to 27 April, 3 days before the deadline, need **5 booked flight mornings a week, and that does not fit in 40 team hours a week** (section "What a flight morning costs"; T-411). As written the plan closes with 4 mornings on 11 May (11 days late), with 3 on 5 June (36 days late), with 2 on 24 July. **Open question for Dillon: which levers to take.** The recommended set closes with 4 mornings on 23 April. Every case needs one repair set made before Jacobs closes on 20 March (without it the plan as written ends 8 days later). Flight dates and slack: `python -I redesign/qp/A/schedule_a.py`. Older timelines are in git history.
+Status `PROPOSED`. Nothing ordered. **No fabrication before Jacobs reopens (AM-037; access from 19 Jan 2027, published). First order (TP-1 bench set): early January, last date about Fri 8 Jan. Main order: held until TP-1 has passed, plan Fri 22 Jan. Go / no-go Fri 29 Jan 2027 (D-248).** **Every test flight stays in the plan, and 40 team hours a week is a minimum and not a cap (AM-467, 2026-12-26).** With 5 booked flight mornings a week the flights end on 27 April, 3 days before the deadline, one crash included. With 4 they end on 11 May, 11 days late, or on 21 April if nothing breaks. Up to 80 h a week more hours alone do not change that; the calm mornings set the end. **Open for Dillon: how many mornings a week the four can book, and when the main order goes out** (section "The options"). Every case with a crash needs one repair set made before Jacobs closes on 20 March (without it the plan as written ends 8 days later). Flight dates and slack: `python -I redesign/qp/A/schedule_a.py`. Older timelines are in git history.
 
 ## Basis
 
@@ -21,14 +21,14 @@ Status `PROPOSED`. Nothing ordered. **No fabrication before Jacobs reopens (AM-0
 | Jacobs last fall access day | Fri 18 Dec 2026 | `jacobsinstitute.berkeley.edu/making-at-jacobs/`, read 2026-11-23 |
 | Jacobs spring access | **19 Jan to 14 May 2027**, closed 13 to 15 Feb and 20 to 28 Mar; pass registration opens 12 Jan | `jacobsinstitute.berkeley.edu/making-at-jacobs/` and `/hours-and-access/`, read 2026-12-24 (`knowledge/2026-12-24-jacobs-tools.md`) |
 | Hands-on tool trainings | "only available in the first half of each semester" (fall: 31 Aug - 23 Oct); spring window opens with the term, dates not published; a ShopBot / printer / electronics training missing on 19 Jan costs days (not modelled, "-") | same page |
-| Team hours | 40 h/wk: 4 people x 10 h, the minimum Dillon states (AM-458 D16); nothing is fabricated over winter break | `schedule_a.py` RATE |
+| Team hours | 40 h/wk: 4 people x 10 h, the minimum Dillon states (AM-458 D16). Not a cap (AM-467); he named no upper figure. Nothing is fabricated over winter break | `schedule_a.py` RATE |
 | Hours before first hover | bench stand + prints + solder + campaign 12 h + power stack 8.5 h + first cut 30 h + B2 14.5 h + checks 12 h = 77 h, plus coupon tests 48 h = **125 h** (all `EST`) | `schedule_a.py` |
 
 ## Coupon test hours
 
 Test days as `TEST-PLAN-O4B.md` s1 states them, cures not counted: TP-3 and its drop rig 2, TP-4 1, TP-5 1, TP-7 1.5, TP-8 1.5, TP-9 0.5, TP-10b 0.5 = **8 days**. At 6 team hours a day (`EST`, the plan states days only) = **48 h**. TP-12 to TP-18, TP-21 and TP-22 have no stated duration and are not counted, so the real total is higher. D-312 (2026-12-25): TP-9 is withdrawn, so 7.5 days and 45 h; the plan below still counts 48 h.
 
-## Timeline (as written, only with 5 booked mornings a week: not confirmed, see below)
+## Timeline (with 5 booked mornings a week: not confirmed, see "The options")
 
 | ID | Task | Dates | Fabrication? |
 |---|---|---|---|
@@ -80,7 +80,7 @@ A failed test at D1 reopens the configuration (AM-016). Wing cores cut before 29
 | hours x1.25 | 22 Feb | 2 May | -2 d |
 | hours x0.8 | 16 Feb | 26 Apr | +4 d |
 
-**First level flight in 1.0 m/s at most (D-308, 2026-12-25):** until the airspeed sensor is calibrated. One hour that calm comes on 40 % of the mornings in Oakland (52 % in Concord), against 58 % for a normal transition. That one flight then takes 1 / 0.40 = 2.5 booked mornings instead of 1.7, about one day more with 5 booked mornings a week, two in a row without luck 36 % of the time (EST, not in the table above). Hover flights can use the mornings between. If the sensor is calibrated on a pole from a car first, it costs nothing (T-425, Dillon's choice).
+**First level flight in 1.0 m/s at most (D-308, 2026-12-25):** until the airspeed sensor is calibrated. One hour that calm comes on 40 % of the mornings in Oakland (52 % in Concord), against 72 % (79 %) with one hour under the normal 2.0 m/s. That one flight then takes 1 / 0.40 = 2.5 booked mornings instead of 1.4, about 1.6 days more with 5 booked mornings a week, two in a row without luck 36 % of the time (EST, not in the table above). Hover flights can use the mornings between. If the sensor is calibrated on a pole from a car first, that time is not lost; the pole costs $26.27 that the parts list does not have (T-440, Dillon's choice).
 
 **What the lower wind limit costs (D-300):** with the old share of 0.72 the plan with 4 mornings a week had 1 day of slack. At 2.0 m/s for a transition it is 7 days late, so the plan now books 5 mornings a week. The hover-only limit of 2.5 instead of 4 m/s (D-301, T-405) costs four more days: +3 instead of +7.
 
@@ -98,52 +98,82 @@ All `EST`, `schedule_a.py`. Three people at the field: the flight card names fou
 | **One flown morning** | | | **14.3** (17.6 with four people) | |
 | **One morning lost to wind at the field** (travel and half an hour) | 1.5 | 3 | **4.5** (0 if called off the evening before) | `EST` |
 
-| Booked a week | Flown, F03 on | Team hours for flying | **Left of 40 h for building and repairs** | In the hover weeks | Field mornings per person | Plan as written ends | If nothing crashes |
-|---|---|---|---|---|---|---|---|
-| 2 | 1.2 | 20 | +20 | +18 | 1.5 | 24 Jul, -85 d | 25 Jun, -56 d |
-| 3 | 1.7 | 31 | +9 | +7 | 2.2 | 5 Jun, -36 d | 13 May, -13 d |
-| 4 | 2.3 | 41 | **-1** | **-4** | 3.0 | 11 May, -11 d | 21 Apr, +9 d |
-| 5 | 2.9 | 51 | **-11** | **-15** | 3.8 | 27 Apr, +3 d | 9 Apr, +21 d |
+| Booked a week | Team hours for flying, F03 on | Hover weeks (17 Feb to 4 Mar) with the repair set | Hours per person, F03 on | Hours per person, hover weeks | Field mornings per person |
+|---|---|---|---|---|---|
+| 3 | 31 (25) | 39 (35) | 7.6 (6.2) | 9.8 (8.6) | 2.2 |
+| **4** | **41 (33)** | **50 (44)** | **10.2 (8.3)** | **12.5 (11.0)** | **3.0** |
+| **5** | **51 (41)** | **61 (53)** | **12.7 (10.4)** | **15.3 (13.4)** | **3.8** |
+| 6 | 61 (50) | 72 (63) | 15.3 (12.4) | 18.0 (15.7) | 4.5 |
 
-In the same weeks (17 February to 10 March) the repair set has to be made: about 19 h (`EST`, K09-L stages 4, 8 and 10 x 0.65). In the crash loop itself nobody flies, so its 11 days have 63 team hours.
+In brackets: windy mornings are called off the evening before. The repair set (arms, cups, ribs, feet) takes about 19 h (`EST`, K09-L stages 4, 8 and 10 x 0.65), spread here over three weeks. Not in it: a repair after a crash. In those 11 days nobody flies.
 
-**Finding: at 10 hours per person a week the plan as written does not close.** Three booked mornings is the most that leaves time for the repair set, and that ends in June. Five mornings take 51 to 55 team hours, 13 to 14 h per person, with nothing left over.
+**The practice landings fit in.** Steps 5a and 5b (AM-467: 20 landings by hand) are flown in the 7 hover mornings F01 and F02. With the other hover landings before the first transition (steps 4f, 5 and 6) that is 40 landings. At about 6 a pack they take 7 of the 14 packs of those mornings (`EST`; TP-23 and the first hovers share the rest). **Open (T-448): with `BATT_ARM_VOLT` 16.0 the aircraft does not arm again after about 1 minute of hover, so a pack gives one or two landings, not 6, and the 40 landings would take 10 to 20 mornings instead of 7. Proposed: a lower value for the hover sessions, measured in TP-1 step 3a. Dillon decides: `docs/audits/2026-12-26-T448-pre-arm-check.md`, section 2.**
 
-**Timetable: not known.** The slot is 07:00 to 10:00. With travel that is about 06:45 to 10:15, on 3 mornings a week per person for 4 booked and on nearly 4 for 5 booked. Nobody has checked this against the class timetables of the four. Whether the field can be booked on weekends: —.
+## The options, with every test flight kept (T-439, AM-467)
 
-### Levers
+22 flown mornings, and 3 more after a crash. Days left before 30 April, one crash in the plan; in brackets without a crash. All `EST`, `mechanism/out/T439_schedule/nocap439.py`.
 
-| Lever | 3 booked | 4 booked | 5 booked | What it risks |
+| Team hours a week until the first hover (per person) | Main order | First hover | 4 booked mornings | 5 booked mornings |
 |---|---|---|---|---|
-| Plan as written | -36 d | -11 d | +3 d | |
-| A. Everything ordered at once, by 8 Jan | -27 d | -4 d | +11 d | about $1,300 is spent before TP-1 has shown the thrust; against Dillon's answer to D2 |
-| **B. F03 and F04 merged: 5 mornings instead of 7** | -26 d | -5 d | +8 d | the first transition and the tuning share flights. This aircraft cannot be tuned without a transition anyway (it takes off as a hover). A surprise in the transition then also stops the tuning |
-| **C. F05 with 10 landings after a transition instead of 20: 3 mornings instead of 5** | -28 d | -5 d | +8 d | 10 good landings out of 10 prove only 74 % (95 % confidence), 20 of 20 prove 86 %. F02 still has 20 landings with the same landing script |
-| **D. Two full missions instead of three, F04 repeated on 2 mornings instead of 3** | -28 d | -5 d | +7 d | one failed mission leaves a single good one to show |
-| E. Transition wind limit 2.5 instead of 2.0 m/s from F05 on | -33 d | -8 d | +5 d | only if TP-11 measures enough lift and the flights at 2.5 m/s are simulated and pass: not done |
-| F. Tethered hover F01 in a hall | -34 d | -10 d | +4 d | needs a hall: — |
-| **B + C + D** | **-10 d** | **+7 d** | +17 d | the three risks above |
-| B + C + D + E | -8 d | +9 d | +19 d | |
-| A to E together | -3 d | +17 d | +27 d | |
+| 40 (10) | after TP-1, 22 Jan | 17 Feb | 11 May, **-11** (+9) | 27 Apr, **+3** (+21) |
+| 50 (12.5) | after TP-1, 22 Jan | 16 Feb | 10 May, **-10** (+10) | 26 Apr, **+4** (+22) |
+| 60 (15) | after TP-1, 22 Jan | 10 Feb | 4 May, **-4** (+16) | 19 Apr, **+11** (+29) |
+| 80 (20) | after TP-1, 22 Jan | 7 Feb | 1 May, **-1** (+21) | 16 Apr, **+14** (+32) |
+| 40 (10) | with the first order, by 8 Jan | 10 Feb | 4 May, **-4** (+16) | 19 Apr, **+11** (+29) |
+| 50 (12.5) | with the first order, by 8 Jan | 6 Feb | 30 Apr, **0** (+22) | 16 Apr, **+14** (+33) |
+| 60 (15) | with the first order, by 8 Jan | 3 Feb | 25 Apr, **+5** (+23) | 12 Apr, **+18** (+35) |
+| 80 (20) | with the first order, by 8 Jan | 30 Jan | 23 Apr, **+7** (+29) | 9 Apr, **+21** (+39) |
+
+- **4 booked mornings, one crash:** closes only if everything is ordered by 8 January **and** the team works 50 h or more a week until the first hover. That puts the main order, $995.50, before TP-1 has shown the thrust, and it reverses Dillon's answer to D2.
+- The rows "by 8 Jan" need every part in the room on 19 January, so nothing may be back-ordered. On 22 December the GPS and the flight pack were.
+- **4 booked mornings, no crash:** closes in every row.
+- **5 booked mornings:** closes in every row, with or without a crash.
+- From 40 to 50 h only one day is gained with the main order after TP-1: Jacobs is closed from 13 to 15 February.
+- 3 booked mornings end in May or June with a crash, whatever the hours. 6 booked end between 30 March and 18 April.
+
+### What limits the plan now
+
+| Limit | What it does |
+|---|---|
+| **1. Booked mornings and calm air. This is the binding one** | 25 flown mornings are needed with a crash. Of 5 booked mornings about 3 are calm enough, of 4 about 2.3. From 5 booked mornings, one a week more or less moves the end by 9 to 14 days (from 4 to 3 by 25); ten team hours a week more move it by 1 to 7 days |
+| **2. Class timetables** | Not known. 5 booked mornings need each person on 3.8 mornings a week from about 06:45 to 10:15, 4 booked need 3.0. Whether the field can be booked at weekends: — |
+| **3. The day of the main order** | Every day it slips moves the end by a day. The latest first hover is 20 February with 5 booked mornings and 6 February with 4 (with a crash), 12 March and 27 February without |
+| 4. Team hours | No longer a limit by themselves. They still cost: 12.7 h per person a week with 5 booked mornings, 15.3 h in the hover weeks |
+
+**If fewer mornings are calm than the airports say** (days left, one crash, 40 h, main order after TP-1):
+
+| Booked | 45 % calm | 50 % | 58 % (plan) | 70 % |
+|---|---|---|---|---|
+| 4 | -26 | -22 | -11 | -3 |
+| 5 | -9 | -3 | +3 | +10 |
+| 6 | +1 | +6 | +12 | +19 |
+
+The field itself has not been measured (WN1, 3 mornings in January).
+
+### Other ways, for information
+
+| Way | 4 booked | 5 booked | State |
+|---|---|---|---|
+| Transition wind limit 2.5 instead of 2.0 m/s from F05 on | -8 d | +5 d | keeps every flight; only if TP-11 measures enough lift and flights at 2.5 m/s are simulated and pass: not done |
+| Tethered hover F01 in a hall | -10 d | +4 d | keeps every flight; needs a hall: — |
+| Fewer flights (F03 and F04 merged, 10 instead of 20 landings after a transition, two missions instead of three) | +7 d | +17 d | **not proposed: no test flight is cut for the hours alone (AM-467).** Figures in `schedule_a.py` |
 
 **Afternoons are no lever.** 12 % of them are calm enough for a transition and 19 % for a hover (Oakland, `wx390.txt`): 8 bookings and 47 team hours for one flown transition session, against 18 team hours in the morning.
 
-**Recommended to Dillon: B + C + D with 4 booked mornings, and call a windy morning off the evening before.** It ends 23 April, 7 days before the deadline. Flying then takes 33 team hours a week, 38 in the hover weeks. That leaves 2 to 7 h a week for the repair set, about 11 of its 19 h: some 8 h more are needed before 10 March, or the set is made before the first hover. With 3 mornings no set of levers closes with a crash in the plan; without a crash, B + C + D ends 9 days early.
-
 ## Parts of the main order: from which day the time counts
 
-- It counts in **calendar days from the day the main order is placed**, 22 January in this plan. Nothing has been ordered: Order 1 is on hold (AM-140), and both orders wait for Dillon's go.
+- It counts in **calendar days from the day the main order is placed**, 22 January in this plan. Nothing has been ordered: Order 1 is on hold (AM-140, again AM-467), and both orders wait for Dillon's go.
 - As written (5 mornings) the parts must be there by **1 February**: 10 days after 22 January. If the order goes out later, the days shrink one for one: placed on 25 January, 7 days are left; the lead time is 7 days (`EST`).
-- With B + C + D and 4 mornings they must be there by **6 February** (15 days). With 4 mornings and no levers there is no date that works.
+- With 4 mornings and one crash in the plan there is no date that works, unless the main order goes out with the first one and the team works 50 h a week or more (table above).
 - The first order (TP-1 bench set) has its own limit: its parts must be there when Jacobs opens on 19 January. With 7 days of lead time (`EST`) that is an order by **12 January** at the latest; the plan says 8 January. After that every day of delay moves the whole plan by a day.
 
 Latest first hover for the plan as written: **20 February**. TP-1 has to pass the first time.
 
 ## Needed from the team
 
-1. Keep 40 team hours a week from 19 January, and check with Jacobs right after the break that printing, cutting, soldering and testing are possible as planned (assumed, AM-458 D13).
-2. Place the order by Fri 8 Jan.
-3. **Decide how the flights fit (open, question for Dillon):** the levers B, C and D with 4 booked mornings a week from 17 February, or more than 40 team hours a week. Each of the four checks the own class timetable for 06:45 to 10:15 on 3 mornings a week. Look at the forecast the evening before: about two mornings in five are too windy for a transition; call them off.
+1. Work at least 40 team hours a week from 19 January, and check with Jacobs right after the break that printing, cutting, soldering and testing are possible as planned (assumed, AM-458 D13).
+2. Place the first order by Fri 8 Jan, if Dillon releases it (on hold, AM-467).
+3. **Say how many flight mornings a week the four can book from 17 February** (open, question for Dillon): each checks the own class timetable for 06:45 to 10:15, on 3 mornings a week for 4 booked and on nearly 4 for 5 booked. Look at the forecast the evening before: about two mornings in five are too windy for a transition; call them off.
 4. Name workspace W (glue, cures; it is also the only room for the repair while Jacobs is closed 20 to 28 March). Ask Jacobs that XPS may go on the ShopBot (D-203), and whether they supply the cutters: 1/8 in and 1/4 in end mills and a boring head for the hub, ShopBot cutters for the core. The budget has no line for them. Ask before the main order.
 5. Find a force frame or build the lever rig by 15 Jan (TP-4, TP-5, TP-13, TP-14).
 6. Make one repair set by 10 March, before the first transition; Jacobs is closed from 20 March.

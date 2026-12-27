@@ -20,6 +20,7 @@ the ledger and the spec are.
 - **Scripts that changed the texts once and must not run again:** listed in `redesign/qp/A/mechanism/out/T352_tip/prep/TODO-final.md`; originals of the texts are not kept in the repo.
 - **Contain the laptop user path, strip before any commit:** the raw folders `T336_sims`, `T347_sims`, `T351_trim`, `T352_tip`, `T353_table`, `T354_limits`, `T346_sims`, `A/cad/out/_gate_*.log`, `A/cad/out/glb/glb_report.json`, and the review pages T-385 to T-437.
 - **Waiting on Dillon:** the list "Waiting on Dillon" in the report (flying field, first order, schedule, two risks after a lost GPS, vetoes on D-290 to D-312).
+- **AM-467 (2026-12-26, conductor session):** first order stays on hold; the third servo may go if prices rise; the 40 team hours a week are a minimum, not a cap; practice landings accepted for the hand landing after a lost GPS. Still open with him: GPS and radio lost together (explained to him 12-26), the airspeed calibration on a pole from a car (no parts-list line; the papers say $0 EST), the flying field, the legal steps, the vetoes.
 - **Prepared, not written:** a new status paragraph for `CLAUDE.md` (`docs/audits/2026-12-25-claude-md-status-text.md`); that file is Dillon's.
 - **Next action on resume:** the first order after his hand read of the prices. The hangar steps (T-311) are with their own session.
 

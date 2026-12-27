@@ -13,6 +13,8 @@ which can be cleared at any time. They are now copied to a durable folder outsid
 | Parameter files | `src/quadplane.parm`, `src/quadplane-copter_tailsitter.parm`, `src/plane.parm` | `src/` |
 | Python | 3.14.2 venv; `fastcrc==0.5.0`, `lxml==6.1.3`, `pymavlink==2.4.50` | `requirements-venv.txt` (pip freeze of the old venv) |
 
+**Also needed since 2026-12-26 (T-448): `texluac`,** part of MiKTeX and TeX Live, on the PATH. `run_fwd.py` and `run_case.py` count the local variables of every script before the start (`prearm_check.py`, `lua_limits.py`) and do not fly without it.
+
 Venv recreated there on 2026-11-19 (`venv/`, imports checked). To rebuild it:
 
 ```

@@ -1,0 +1,434 @@
+| Flight | lost: home / height | acts after, s | sinks after, s | **touch, m from home** | sink | motors off, s | 0.85 for, s | at full, s | not QLAND, s | side speed | lean at the end | lines |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| `T452_tog_s2` | 155 / 53 | 3.23 | 11.2 | **339.2** | 1.06 | 4.0 | 0.00 | 0.00 | 0.47 | 3.7 | 0 | all 11 kept |
+| `T452_rc1_s1` | 160 / 54 | 3.36 | 14.2 | **377.2** | 0.95 | 3.1 | 0.00 | 0.00 | 0.00 | 4.2 | 0 | **MISSED: touch inside 350 m** |
+| `T452_rc1_s2` | 155 / 53 | 3.24 | 14.2 | **373.1** | 1.09 | 3.5 | 0.00 | 0.00 | 0.00 | 4.2 | 0 | **MISSED: touch inside 350 m** |
+| `T452_gps1_s1` | 159 / 53 | 3.01 | 9.3 | **302.4** | 0.97 | 3.9 | 0.00 | 0.00 | 0.00 | 3.7 | 0 | all 9 kept |
+| `T452_gps1_s2` | 155 / 54 | 3.01 | 9.2 | **304.8** | 0.99 | 4.6 | 0.20 | 0.00 | 0.00 | 3.2 | 0 | all 9 kept |
+| `T452_down_calm` | 134 / 44 | 3.23 | 11.2 | **166.0** | 1.02 | 2.7 | 0.00 | 0.00 | 0.00 | 2.1 | 0 | all 9 kept |
+| `T452_home_s1` | 207 / 31 | 3.22 | 3.2 | **257.7** | 1.04 | 3.3 | 0.00 | 0.00 | 0.00 | 2.1 | 0 | all 9 kept |
+| `T452_home_s2` | 208 / 31 | 3.21 | 3.2 | **251.0** | 0.99 | 3.1 | 0.00 | 0.00 | 0.00 | 2.2 | 0 | all 9 kept |
+| `T452_land_s1` | 136 / 55 | 3.27 | 3.3 | **163.4** | 1.01 | 3.6 | 0.00 | 0.00 | 0.00 | 2.2 | 0 | all 9 kept |
+| `T452_land_s2` | 175 / 52 | 3.27 | 3.3 | **148.3** | 0.94 | 2.4 | 0.00 | 0.00 | 0.00 | 3.0 | 0 | all 9 kept |
+| `T452_hov_s1` | 20 / 45 | 3.23 | 3.3 | **85.8** | 1.01 | 2.8 | 0.00 | 0.00 | 0.00 | 1.4 | 0 | all 9 kept |
+| `T452_hov_s2` | 20 / 45 | 3.27 | 3.3 | **96.1** | 1.04 | 3.2 | 0.00 | 0.00 | 0.00 | 2.0 | 0 | all 9 kept |
+| `T452_entry1` | 47 / 42 | 3.37 | 9.1 | **123.0** | 1.08 | 2.2 | 0.00 | 0.00 | 0.00 | 0.8 | 0 | all 9 kept |
+| `T452_entry3` | 45 / 56 | 3.27 | 9.1 | **119.8** | 0.94 | 2.4 | 0.00 | 0.00 | 0.00 | 0.7 | 0 | all 9 kept |
+| `T452_orc_a20` | 8 / 65 | — | — | **0.3** | 0.28 | 6.2 | 0.00 | 0.00 | — | 0.0 | 0 | all 5 kept |
+| `T452_orc_a350` | 9 / 61 | — | — | **0.2** | 0.30 | 6.1 | 0.00 | 0.00 | — | 0.0 | 0 | all 5 kept |
+| `T452_ogps_a20` | 100 / 64 | — | — | **94.7** | 0.20 | 4.3 | 0.00 | 0.00 | — | 0.1 | 0 | all 5 kept |
+| `T452_ogps_a340` | 108 / 63 | — | — | **157.5** | 0.18 | 4.7 | 0.00 | 0.00 | — | 0.3 | 0 | all 5 kept |
+| `T452_rcback` | 159 / 53 | 3.36 | 11.3 | **264.0** | 0.19 | 4.9 | 0.00 | 0.00 | 40.65 | 0.3 | 0 | all 10 kept |
+| `T452_gpsback` | 162 / 54 | 3.26 | 11.1 | **250.9** | 0.30 | 6.1 | 0.00 | 0.00 | 0.00 | 0.0 | 0 | all 10 kept |
+| `T452_gap` | 110 / 63 | 2.99 | 69.9 | **153.6** | 0.13 | 4.8 | 0.00 | 0.00 | 32.80 | 0.4 | 0 | all 10 kept |
+
+### T452_tog_s2
+
+case=trans wind=2.0 from=340 seed=2 bothlost=126 contact=22:1.5:1650 landlua=landing_t452
+
+- kept: lost in the planned phase of the flight (mode 7)
+- kept: loads the trial script, no script fault
+- kept: touches the ground
+- kept: touch inside 350 m
+- kept: sink 1.2 m/s or less
+- kept: no motor at full
+- kept: motors never stopped in the air
+- kept: script acts once
+- kept: script stops the motors, off within 5 s of the touch
+- kept: contact of 1.2 to 1.8 s in the log
+- kept: in another mode than QLAND for 1.5 s at most
+- loss: first at 115.8 s, second 0.0 s later, 154.8 m from home, 52.7 m high, 21.3 m/s over the ground; mode before 7
+- modes, s after the first loss: +1.20 1, +3.23 20, +25.63 18, +25.64 20, +27.35 18, +27.82 20
+- touch 43.1 s after the first loss, 339.2 m from home, rests at 342.9 m, farthest 342.9 m; sink 1.06, side speed 3.74 m/s; script stops the motors 3.89 s after it, output gone 3.97 s after the touch; highest output before it 0.81; largest lean after it 10 deg, at the end 0; highest point after it 0.47 m
+- goes down for good (over 1.0 m/s for 3 s) from 11.2 s on, 219 m from home, 0.6 m/s through the air; fastest second 2.89 m/s
+- radio failsafe on [1.2, 27.99], off [25.25], contacts [1.6] s; script memory 89523 of 100000 bytes; script faults none
+- texts: +1.2 Throttle failsafe on; +1.2 RC Short Failsafe: switched to Circle; +1.3 landing.lua: GPS LOST, QHOVER, land by hand now; +1.3 landing.lua: fence reports only; +3.2 landing.lua: GPS+RADIO LOST, down on the spot; +3.2 landing.lua: lean cap 0.1 deg; +3.2 landing.lua: fence: home as a hover; +3.2 landing.lua: no forward approach; +3.2 landing.lua: way home 2 m/s; +3.2 landing.lua: height home 20 m; +4.4 Transition VTOL done, timeout; +5.2 RC Long Failsafe On: switched to QLand; +10.1 AHRS: DCM active; +18.2 EKF3 IMU1 stopped aiding; +18.2 EKF3 IMU0 stopped aiding; +25.2 Throttle failsafe off; +25.6 RC Long Failsafe Cleared; +27.3 landing.lua: lean cap 0 deg; +27.4 landing.lua: edge into wind on; +27.4 landing.lua: edge into wind off; +27.8 landing.lua: lean cap 0.1 deg; +28.0 Throttle failsafe on; +28.0 RC Short Failsafe On; +31.2 Circle fence breached; +31.9 RC Long Failsafe On: switched to QLand; +47.0 Throttle disarmed; +47.0 landing.lua: TOUCH h -0.1 thr 0.00, motors off; +47.0 landing.lua: fence: home in forward flight; +47.0 landing.lua: Q_OPTIONS as in A.param; +47.0 landing.lua: way home 5 m/s; +47.0 landing.lua: height home 50 m; +47.0 landing.lua: fence active; +47.0 landing.lua: lean cap 0 deg
+
+### T452_rc1_s1
+
+case=trans wind=2.0 from=340 seed=1 bothlost=126 first=radio:3 landlua=landing_t452
+
+- kept: lost in the planned phase of the flight (mode 7)
+- kept: loads the trial script, no script fault
+- kept: touches the ground
+- **MISSED**: touch inside 350 m
+- kept: sink 1.2 m/s or less
+- kept: no motor at full
+- kept: motors never stopped in the air
+- kept: script acts once
+- kept: script stops the motors, off within 5 s of the touch
+- loss: first at 116.1 s, second 3.0 s later, 159.8 m from home, 53.8 m high, 21.9 m/s over the ground; mode before 7
+- modes, s after the first loss: +1.20 1, +5.28 11, +6.36 20
+- touch 44.9 s after the first loss, 377.2 m from home, rests at 381.2 m, farthest 381.2 m; sink 0.95, side speed 4.19 m/s; script stops the motors 3.02 s after it, output gone 3.10 s after the touch; highest output before it 0.82; largest lean after it 5 deg, at the end 0; highest point after it 0.43 m
+- goes down for good (over 1.0 m/s for 3 s) from 14.2 s on, 255 m from home, 0.5 m/s through the air; fastest second 2.51 m/s
+- radio failsafe on [1.2], off [], contacts [] s; script memory 83435 of 100000 bytes; script faults none
+- texts: +1.2 Throttle failsafe on; +1.2 RC Short Failsafe: switched to Circle; +4.4 landing.lua: GPS LOST, QHOVER, land by hand now; +4.4 landing.lua: fence reports only; +5.3 RC Long Failsafe On: switched to RTL; +6.4 landing.lua: GPS+RADIO LOST, down on the spot; +6.4 landing.lua: lean cap 0.1 deg; +6.4 landing.lua: fence: home as a hover; +6.4 landing.lua: no forward approach; +6.4 landing.lua: way home 2 m/s; +6.4 landing.lua: height home 20 m; +7.3 Circle fence breached; +7.9 Transition VTOL done, timeout; +13.2 AHRS: DCM active; +21.3 EKF3 IMU1 stopped aiding; +21.3 EKF3 IMU0 stopped aiding; +47.9 Throttle disarmed; +47.9 landing.lua: TOUCH h -0.1 thr 0.00, motors off; +47.9 landing.lua: fence: home in forward flight; +47.9 landing.lua: Q_OPTIONS as in A.param; +47.9 landing.lua: way home 5 m/s; +47.9 landing.lua: height home 50 m; +47.9 landing.lua: fence active; +47.9 landing.lua: lean cap 0 deg; +52.2 Land complete
+
+### T452_rc1_s2
+
+case=trans wind=2.0 from=340 seed=2 bothlost=126 first=radio:3 landlua=landing_t452
+
+- kept: lost in the planned phase of the flight (mode 7)
+- kept: loads the trial script, no script fault
+- kept: touches the ground
+- **MISSED**: touch inside 350 m
+- kept: sink 1.2 m/s or less
+- kept: no motor at full
+- kept: motors never stopped in the air
+- kept: script acts once
+- kept: script stops the motors, off within 5 s of the touch
+- loss: first at 116.0 s, second 3.0 s later, 154.9 m from home, 52.9 m high, 21.3 m/s over the ground; mode before 7
+- modes, s after the first loss: +1.20 1, +5.05 11, +6.24 20
+- touch 45.3 s after the first loss, 373.1 m from home, rests at 377.7 m, farthest 377.7 m; sink 1.09, side speed 4.19 m/s; script stops the motors 3.39 s after it, output gone 3.51 s after the touch; highest output before it 0.81; largest lean after it 4 deg, at the end 0; highest point after it 0.49 m
+- goes down for good (over 1.0 m/s for 3 s) from 14.2 s on, 242 m from home, 0.9 m/s through the air; fastest second 2.51 m/s
+- radio failsafe on [1.2], off [], contacts [] s; script memory 83434 of 100000 bytes; script faults none
+- texts: +1.2 Throttle failsafe on; +1.2 RC Short Failsafe: switched to Circle; +4.3 landing.lua: GPS LOST, QHOVER, land by hand now; +4.3 landing.lua: fence reports only; +5.0 RC Long Failsafe On: switched to RTL; +6.2 landing.lua: GPS+RADIO LOST, down on the spot; +6.2 landing.lua: lean cap 0.1 deg; +6.3 landing.lua: fence: home as a hover; +6.3 landing.lua: no forward approach; +6.3 landing.lua: way home 2 m/s; +6.3 landing.lua: height home 20 m; +7.6 Transition VTOL done, timeout; +9.1 Circle fence breached; +13.1 AHRS: DCM active; +21.2 EKF3 IMU1 stopped aiding; +21.2 EKF3 IMU0 stopped aiding; +48.7 Throttle disarmed; +48.7 landing.lua: TOUCH h 0.2 thr 0.00, motors off; +48.7 landing.lua: fence: home in forward flight; +48.7 landing.lua: Q_OPTIONS as in A.param; +48.7 landing.lua: way home 5 m/s; +48.7 landing.lua: height home 50 m; +48.7 landing.lua: fence active; +48.7 landing.lua: lean cap 0 deg; +57.4 Land complete
+
+### T452_gps1_s1
+
+case=trans wind=2.0 from=340 seed=1 bothlost=126 first=gps:3 landlua=landing_t452
+
+- kept: lost in the planned phase of the flight (mode 7)
+- kept: loads the trial script, no script fault
+- kept: touches the ground
+- kept: touch inside 350 m
+- kept: sink 1.2 m/s or less
+- kept: no motor at full
+- kept: motors never stopped in the air
+- kept: script acts once
+- kept: script stops the motors, off within 5 s of the touch
+- loss: first at 115.7 s, second 3.1 s later, 158.5 m from home, 53.0 m high, 21.8 m/s over the ground; mode before 7
+- modes, s after the first loss: +1.37 18, +4.30 20
+- touch 40.7 s after the first loss, 302.4 m from home, rests at 305.8 m, farthest 305.8 m; sink 0.97, side speed 3.73 m/s; script stops the motors 3.83 s after it, output gone 3.91 s after the touch; highest output before it 0.78; largest lean after it 10 deg, at the end 0; highest point after it 0.44 m
+- goes down for good (over 1.0 m/s for 3 s) from 9.3 s on, 212 m from home, 1.4 m/s through the air; fastest second 2.64 m/s
+- radio failsafe on [4.3], off [], contacts [] s; script memory 89523 of 100000 bytes; script faults none
+- texts: +1.4 landing.lua: GPS LOST, QHOVER, land by hand now; +1.4 landing.lua: fence reports only; +1.4 entry.lua: NOT READY, pack 14.92 V; +1.4 landing.lua: fence: home as a hover; +1.4 landing.lua: no forward approach; +1.4 landing.lua: way home 2 m/s; +1.4 landing.lua: height home 20 m; +3.0 Transition VTOL done, timeout; +4.3 Throttle failsafe on; +4.3 RC Short Failsafe: switched to QLand; +4.3 landing.lua: edge into wind on; +4.3 landing.lua: lean cap 10 deg; +6.1 landing.lua: GPS+RADIO LOST, down on the spot; +6.1 landing.lua: lean cap 0.1 deg; +6.1 landing.lua: edge into wind off; +8.3 AHRS: DCM active; +8.3 RC Long Failsafe On: switched to QLand; +16.3 EKF3 IMU0 stopped aiding; +16.3 EKF3 IMU1 stopped aiding; +34.0 Circle fence breached; +44.5 Throttle disarmed; +44.5 landing.lua: TOUCH h 0.3 thr 0.00, motors off; +44.5 landing.lua: fence: home in forward flight; +44.5 landing.lua: Q_OPTIONS as in A.param; +44.5 landing.lua: way home 5 m/s; +44.5 landing.lua: height home 50 m; +44.5 landing.lua: fence active; +44.5 landing.lua: lean cap 0 deg
+
+### T452_gps1_s2
+
+case=trans wind=2.0 from=340 seed=2 bothlost=126 first=gps:3 landlua=landing_t452
+
+- kept: lost in the planned phase of the flight (mode 7)
+- kept: loads the trial script, no script fault
+- kept: touches the ground
+- kept: touch inside 350 m
+- kept: sink 1.2 m/s or less
+- kept: no motor at full
+- kept: motors never stopped in the air
+- kept: script acts once
+- kept: script stops the motors, off within 5 s of the touch
+- loss: first at 116.4 s, second 3.0 s later, 155.0 m from home, 53.7 m high, 21.3 m/s over the ground; mode before 7
+- modes, s after the first loss: +1.27 18, +4.22 20
+- touch 40.5 s after the first loss, 304.8 m from home, rests at 308.3 m, farthest 308.3 m; sink 0.99, side speed 3.20 m/s; script stops the motors 4.53 s after it, output gone 4.63 s after the touch; highest output before it 0.88; largest lean after it 24 deg, at the end 0; highest point after it 0.79 m
+- goes down for good (over 1.0 m/s for 3 s) from 9.2 s on, 206 m from home, 1.4 m/s through the air; fastest second 2.65 m/s
+- radio failsafe on [4.22], off [], contacts [] s; script memory 83472 of 100000 bytes; script faults none
+- texts: +1.3 landing.lua: GPS LOST, QHOVER, land by hand now; +1.3 landing.lua: fence reports only; +1.3 entry.lua: NOT READY, pack 14.93 V; +1.3 landing.lua: fence: home as a hover; +1.3 landing.lua: no forward approach; +1.3 landing.lua: way home 2 m/s; +1.3 landing.lua: height home 20 m; +2.9 Transition VTOL done, timeout; +4.2 Throttle failsafe on; +4.2 RC Short Failsafe: switched to QLand; +4.2 landing.lua: edge into wind on; +4.2 landing.lua: lean cap 10 deg; +6.0 landing.lua: GPS+RADIO LOST, down on the spot; +6.0 landing.lua: lean cap 0.1 deg; +6.0 landing.lua: edge into wind off; +8.2 AHRS: DCM active; +8.3 RC Long Failsafe On: switched to QLand; +16.2 EKF3 IMU1 stopped aiding; +16.2 EKF3 IMU0 stopped aiding; +22.0 Circle fence breached; +45.0 Throttle disarmed; +45.0 landing.lua: TOUCH h -0.0 thr 0.00, motors off; +45.0 landing.lua: fence: home in forward flight; +45.0 landing.lua: Q_OPTIONS as in A.param; +45.0 landing.lua: way home 5 m/s; +45.0 landing.lua: height home 50 m; +45.1 landing.lua: fence active; +45.1 landing.lua: lean cap 0 deg
+
+### T452_down_calm
+
+case=trans wind=0.0 from=0 seed=1 lose=down:0 landlua=landing_t452
+
+- kept: lost in the planned phase of the flight (mode 7)
+- kept: loads the trial script, no script fault
+- kept: touches the ground
+- kept: touch inside 350 m
+- kept: sink 1.2 m/s or less
+- kept: no motor at full
+- kept: motors never stopped in the air
+- kept: script acts once
+- kept: script stops the motors, off within 5 s of the touch
+- loss: first at 122.6 s, second 0.0 s later, 133.8 m from home, 43.7 m high, 18.1 m/s over the ground; mode before 7
+- modes, s after the first loss: +1.20 1, +3.23 20
+- touch 39.2 s after the first loss, 166.0 m from home, rests at 166.9 m, farthest 166.9 m; sink 1.02, side speed 2.14 m/s; script stops the motors 2.61 s after it, output gone 2.69 s after the touch; highest output before it 0.81; largest lean after it 2 deg, at the end 0; highest point after it 0.35 m
+- goes down for good (over 1.0 m/s for 3 s) from 11.2 s on, 131 m from home, 0.6 m/s through the air; fastest second 2.53 m/s
+- radio failsafe on [1.2], off [], contacts [] s; script memory 83435 of 100000 bytes; script faults none
+- texts: +1.2 Throttle failsafe on; +1.2 RC Short Failsafe: switched to Circle; +1.2 landing.lua: GPS LOST, QHOVER, land by hand now; +1.2 landing.lua: fence reports only; +3.2 landing.lua: GPS+RADIO LOST, down on the spot; +3.2 landing.lua: lean cap 0.1 deg; +3.3 landing.lua: fence: home as a hover; +3.3 landing.lua: no forward approach; +3.3 landing.lua: way home 2 m/s; +3.3 landing.lua: height home 20 m; +4.7 Transition VTOL done, timeout; +5.1 RC Long Failsafe On: switched to QLand; +10.1 AHRS: DCM active; +18.2 EKF3 IMU0 stopped aiding; +18.2 EKF3 IMU1 stopped aiding; +41.8 Throttle disarmed; +41.8 landing.lua: TOUCH h -0.0 thr 0.00, motors off; +41.8 landing.lua: fence: home in forward flight; +41.8 landing.lua: Q_OPTIONS as in A.param; +41.8 landing.lua: way home 5 m/s; +41.8 landing.lua: height home 50 m; +41.9 landing.lua: fence active; +41.9 landing.lua: lean cap 0 deg
+
+### T452_home_s1
+
+case=hdrift wind=2.0 from=0 seed=1 lose=home:15 landlua=landing_t452
+
+- kept: lost in the planned phase of the flight (mode 21)
+- kept: loads the trial script, no script fault
+- kept: touches the ground
+- kept: touch inside 350 m
+- kept: sink 1.2 m/s or less
+- kept: no motor at full
+- kept: motors never stopped in the air
+- kept: script acts once
+- kept: script stops the motors, off within 5 s of the touch
+- loss: first at 182.4 s, second 0.0 s later, 207.1 m from home, 30.7 m high, 1.5 m/s over the ground; mode before 21
+- modes, s after the first loss: +3.22 20
+- touch 21.9 s after the first loss, 257.7 m from home, rests at 258.9 m, farthest 258.9 m; sink 1.04, side speed 2.07 m/s; script stops the motors 3.20 s after it, output gone 3.30 s after the touch; highest output before it 0.73; largest lean after it 16 deg, at the end 0; highest point after it 0.57 m
+- goes down for good (over 1.0 m/s for 3 s) from 3.2 s on, 203 m from home, 5.0 m/s through the air; fastest second 2.06 m/s
+- radio failsafe on [1.21], off [], contacts [] s; script memory 83519 of 100000 bytes; script faults none
+- texts: +1.2 Throttle failsafe on; +1.2 RC Short Failsafe On; +1.2 landing.lua: GPS LOST, QHOVER, land by hand now; +3.2 landing.lua: GPS+RADIO LOST, down on the spot; +3.2 landing.lua: fence: home in forward flight; +3.2 landing.lua: Q_OPTIONS as in A.param; +3.2 landing.lua: way home 5 m/s; +3.2 landing.lua: height home 50 m; +3.2 landing.lua: lean cap 0.1 deg; +3.2 landing.lua: edge into wind off; +3.2 landing.lua: fence: home as a hover; +3.2 landing.lua: no forward approach; +3.2 landing.lua: way home 2 m/s; +3.2 landing.lua: height home 20 m; +5.3 RC Long Failsafe On: switched to QLand; +7.0 AHRS: DCM active; +15.0 EKF3 IMU1 stopped aiding; +15.1 EKF3 IMU0 stopped aiding; +25.1 Throttle disarmed; +25.1 landing.lua: TOUCH h 0.0 thr 0.00, motors off; +25.1 landing.lua: fence: home in forward flight; +25.1 landing.lua: Q_OPTIONS as in A.param; +25.1 landing.lua: way home 5 m/s; +25.1 landing.lua: height home 50 m; +25.1 landing.lua: fence active; +25.1 landing.lua: lean cap 0 deg; +34.3 PreArm: AHRS: not using configured AHRS type; +34.3 PreArm: GPS 1: Bad fix; +34.3 PreArm: Battery 1 below minimum arming voltage; +34.3 PreArm: Radio failsafe on; +34.3 PreArm: QLand mode not armable
+
+### T452_home_s2
+
+case=hdrift wind=2.0 from=0 seed=2 lose=home:15 landlua=landing_t452
+
+- kept: lost in the planned phase of the flight (mode 21)
+- kept: loads the trial script, no script fault
+- kept: touches the ground
+- kept: touch inside 350 m
+- kept: sink 1.2 m/s or less
+- kept: no motor at full
+- kept: motors never stopped in the air
+- kept: script acts once
+- kept: script stops the motors, off within 5 s of the touch
+- loss: first at 175.0 s, second 0.0 s later, 207.9 m from home, 30.9 m high, 1.4 m/s over the ground; mode before 21
+- modes, s after the first loss: +3.21 20
+- touch 22.0 s after the first loss, 251.0 m from home, rests at 252.1 m, farthest 252.1 m; sink 0.99, side speed 2.23 m/s; script stops the motors 2.93 s after it, output gone 3.05 s after the touch; highest output before it 0.74; largest lean after it 6 deg, at the end 0; highest point after it 0.45 m
+- goes down for good (over 1.0 m/s for 3 s) from 3.2 s on, 203 m from home, 5.5 m/s through the air; fastest second 2.06 m/s
+- radio failsafe on [1.19], off [], contacts [] s; script memory 83519 of 100000 bytes; script faults none
+- texts: +1.2 Throttle failsafe on; +1.2 RC Short Failsafe On; +1.2 landing.lua: GPS LOST, QHOVER, land by hand now; +3.2 landing.lua: GPS+RADIO LOST, down on the spot; +3.2 landing.lua: fence: home in forward flight; +3.2 landing.lua: Q_OPTIONS as in A.param; +3.2 landing.lua: way home 5 m/s; +3.2 landing.lua: height home 50 m; +3.2 landing.lua: lean cap 0.1 deg; +3.2 landing.lua: edge into wind off; +3.2 landing.lua: fence: home as a hover; +3.2 landing.lua: no forward approach; +3.2 landing.lua: way home 2 m/s; +3.2 landing.lua: height home 20 m; +5.0 RC Long Failsafe On: switched to QLand; +7.0 AHRS: DCM active; +15.0 EKF3 IMU0 stopped aiding; +15.0 EKF3 IMU1 stopped aiding; +24.9 Throttle disarmed; +24.9 landing.lua: TOUCH h -0.0 thr 0.00, motors off; +24.9 landing.lua: fence: home in forward flight; +24.9 landing.lua: Q_OPTIONS as in A.param; +24.9 landing.lua: way home 5 m/s; +24.9 landing.lua: height home 50 m; +25.0 landing.lua: fence active; +25.0 landing.lua: lean cap 0 deg
+
+### T452_land_s1
+
+case=battL wind=2.0 from=20 seed=1 lose=land:8 landlua=landing_t452
+
+- kept: lost in the planned phase of the flight (mode 20)
+- kept: loads the trial script, no script fault
+- kept: touches the ground
+- kept: touch inside 350 m
+- kept: sink 1.2 m/s or less
+- kept: no motor at full
+- kept: motors never stopped in the air
+- kept: script acts once
+- kept: script stops the motors, off within 5 s of the touch
+- loss: first at 135.8 s, second 0.0 s later, 136.4 m from home, 55.0 m high, 0.2 m/s over the ground; mode before 20
+- modes, s after the first loss: 
+- touch 33.7 s after the first loss, 163.4 m from home, rests at 164.4 m, farthest 164.4 m; sink 1.01, side speed 2.17 m/s; script stops the motors 3.53 s after it, output gone 3.61 s after the touch; highest output before it 0.74; largest lean after it 17 deg, at the end 0; highest point after it 0.70 m
+- goes down for good (over 1.0 m/s for 3 s) from 3.3 s on, 137 m from home, 3.6 m/s through the air; fastest second 2.10 m/s
+- radio failsafe on [1.21], off [], contacts [] s; script memory 83434 of 100000 bytes; script faults none
+- texts: +1.2 Throttle failsafe on; +1.2 RC Short Failsafe On; +1.3 landing.lua: GPS LOST, QHOVER, land by hand now; +1.8 landing.lua: lean cap 0 deg; +3.3 landing.lua: GPS+RADIO LOST, down on the spot; +3.3 landing.lua: lean cap 0.1 deg; +3.3 landing.lua: edge into wind off; +5.2 RC Long Failsafe On: switched to QLand; +7.1 AHRS: DCM active; +15.1 EKF3 IMU0 stopped aiding; +15.1 EKF3 IMU1 stopped aiding; +37.2 Throttle disarmed; +37.2 landing.lua: TOUCH h 0.2 thr 0.00, motors off; +37.2 landing.lua: fence: home in forward flight; +37.2 landing.lua: Q_OPTIONS as in A.param; +37.2 landing.lua: way home 5 m/s; +37.2 landing.lua: height home 50 m; +37.3 landing.lua: fence active; +37.3 landing.lua: lean cap 0 deg; +49.9 PreArm: AHRS: not using configured AHRS type; +49.9 PreArm: GPS 1: Bad fix; +49.9 PreArm: Battery 1 below minimum arming voltage; +49.9 PreArm: Radio failsafe on; +49.9 PreArm: QLand mode not armable
+
+### T452_land_s2
+
+case=battL wind=2.0 from=20 seed=2 lose=land:8 landlua=landing_t452
+
+- kept: lost in the planned phase of the flight (mode 20)
+- kept: loads the trial script, no script fault
+- kept: touches the ground
+- kept: touch inside 350 m
+- kept: sink 1.2 m/s or less
+- kept: no motor at full
+- kept: motors never stopped in the air
+- kept: script acts once
+- kept: script stops the motors, off within 5 s of the touch
+- loss: first at 153.2 s, second 0.0 s later, 175.4 m from home, 52.1 m high, 0.1 m/s over the ground; mode before 20
+- modes, s after the first loss: 
+- touch 32.1 s after the first loss, 148.3 m from home, rests at 149.3 m, farthest 176.5 m; sink 0.94, side speed 2.98 m/s; script stops the motors 2.30 s after it, output gone 2.39 s after the touch; highest output before it 0.75; largest lean after it 2 deg, at the end 0; highest point after it 0.33 m
+- goes down for good (over 1.0 m/s for 3 s) from 3.3 s on, 176 m from home, 4.4 m/s through the air; fastest second 2.12 m/s
+- radio failsafe on [1.19], off [], contacts [] s; script memory 83435 of 100000 bytes; script faults none
+- texts: +0.8 landing.lua: lean cap 0 deg; +1.2 Throttle failsafe on; +1.2 RC Short Failsafe On; +1.3 landing.lua: GPS LOST, QHOVER, land by hand now; +3.3 landing.lua: GPS+RADIO LOST, down on the spot; +3.3 landing.lua: lean cap 0.1 deg; +3.3 landing.lua: edge into wind off; +5.2 RC Long Failsafe On: switched to QLand; +7.0 AHRS: DCM active; +15.0 EKF3 IMU0 stopped aiding; +15.0 EKF3 IMU1 stopped aiding; +34.4 Throttle disarmed; +34.4 landing.lua: TOUCH h -0.1 thr 0.00, motors off; +34.4 landing.lua: fence: home in forward flight; +34.4 landing.lua: Q_OPTIONS as in A.param; +34.4 landing.lua: way home 5 m/s; +34.4 landing.lua: height home 50 m; +34.5 landing.lua: fence active; +34.5 landing.lua: lean cap 0 deg
+
+### T452_hov_s1
+
+case=hdrift wind=2.0 from=0 seed=1 lose=hover:5 landlua=landing_t452
+
+- kept: lost in the planned phase of the flight (mode 19)
+- kept: loads the trial script, no script fault
+- kept: touches the ground
+- kept: touch inside 350 m
+- kept: sink 1.2 m/s or less
+- kept: no motor at full
+- kept: motors never stopped in the air
+- kept: script acts once
+- kept: script stops the motors, off within 5 s of the touch
+- loss: first at 96.4 s, second 0.0 s later, 20.1 m from home, 45.2 m high, 0.1 m/s over the ground; mode before 19
+- modes, s after the first loss: +1.20 20
+- touch 29.5 s after the first loss, 85.8 m from home, rests at 86.1 m, farthest 86.1 m; sink 1.01, side speed 1.42 m/s; script stops the motors 2.76 s after it, output gone 2.85 s after the touch; highest output before it 0.75; largest lean after it 7 deg, at the end 0; highest point after it 0.46 m
+- goes down for good (over 1.0 m/s for 3 s) from 3.3 s on, 20 m from home, 3.4 m/s through the air; fastest second 2.10 m/s
+- radio failsafe on [1.2], off [], contacts [] s; script memory 83431 of 100000 bytes; script faults none
+- texts: +1.2 Throttle failsafe on; +1.2 RC Short Failsafe: switched to QLand; +1.2 landing.lua: edge into wind on; +1.2 landing.lua: fence reports only; +1.2 landing.lua: GPS LOST, QHOVER, land by hand now; +3.2 Weathervane Active: side in; +3.2 landing.lua: GPS+RADIO LOST, down on the spot; +3.2 landing.lua: lean cap 0.1 deg; +3.3 landing.lua: edge into wind off; +5.3 RC Long Failsafe On: switched to QLand; +7.1 AHRS: DCM active; +15.1 EKF3 IMU1 stopped aiding; +15.1 EKF3 IMU0 stopped aiding; +32.3 Throttle disarmed; +32.3 landing.lua: TOUCH h 0.3 thr 0.00, motors off; +32.3 landing.lua: fence: home in forward flight; +32.3 landing.lua: Q_OPTIONS as in A.param; +32.3 landing.lua: way home 5 m/s; +32.3 landing.lua: height home 50 m; +32.3 landing.lua: fence active; +32.3 landing.lua: lean cap 0 deg; +40.7 Land complete
+
+### T452_hov_s2
+
+case=hdrift wind=2.0 from=0 seed=2 lose=hover:5 landlua=landing_t452
+
+- kept: lost in the planned phase of the flight (mode 19)
+- kept: loads the trial script, no script fault
+- kept: touches the ground
+- kept: touch inside 350 m
+- kept: sink 1.2 m/s or less
+- kept: no motor at full
+- kept: motors never stopped in the air
+- kept: script acts once
+- kept: script stops the motors, off within 5 s of the touch
+- loss: first at 96.4 s, second 0.0 s later, 20.4 m from home, 45.2 m high, 0.1 m/s over the ground; mode before 19
+- modes, s after the first loss: +1.22 20
+- touch 29.5 s after the first loss, 96.1 m from home, rests at 96.8 m, farthest 96.8 m; sink 1.04, side speed 1.98 m/s; script stops the motors 3.06 s after it, output gone 3.15 s after the touch; highest output before it 0.74; largest lean after it 8 deg, at the end 0; highest point after it 0.53 m
+- goes down for good (over 1.0 m/s for 3 s) from 3.3 s on, 20 m from home, 4.2 m/s through the air; fastest second 2.09 m/s
+- radio failsafe on [1.22], off [], contacts [] s; script memory 89523 of 100000 bytes; script faults none
+- texts: +1.2 Throttle failsafe on; +1.2 RC Short Failsafe: switched to QLand; +1.2 landing.lua: edge into wind on; +1.2 landing.lua: fence reports only; +1.3 landing.lua: GPS LOST, QHOVER, land by hand now; +3.2 Weathervane Active: side in; +3.3 landing.lua: GPS+RADIO LOST, down on the spot; +3.3 landing.lua: lean cap 0.1 deg; +3.3 landing.lua: edge into wind off; +5.3 RC Long Failsafe On: switched to QLand; +7.1 AHRS: DCM active; +15.1 EKF3 IMU1 stopped aiding; +15.1 EKF3 IMU0 stopped aiding; +32.6 Throttle disarmed; +32.6 landing.lua: TOUCH h -0.1 thr 0.00, motors off; +32.6 landing.lua: fence: home in forward flight; +32.6 landing.lua: Q_OPTIONS as in A.param; +32.6 landing.lua: way home 5 m/s; +32.6 landing.lua: height home 50 m; +32.6 landing.lua: fence active; +32.6 landing.lua: lean cap 0 deg
+
+### T452_entry1
+
+case=trans wind=2.0 from=340 seed=1 lose=entry:1 landlua=landing_t452
+
+- kept: lost in the planned phase of the flight (mode 5)
+- kept: loads the trial script, no script fault
+- kept: touches the ground
+- kept: touch inside 350 m
+- kept: sink 1.2 m/s or less
+- kept: no motor at full
+- kept: motors never stopped in the air
+- kept: script acts once
+- kept: script stops the motors, off within 5 s of the touch
+- loss: first at 97.9 s, second 0.0 s later, 47.5 m from home, 41.8 m high, 1.1 m/s over the ground; mode before 5
+- modes, s after the first loss: +1.20 1, +1.22 19, +3.37 20
+- touch 40.4 s after the first loss, 123.0 m from home, rests at 123.0 m, farthest 123.0 m; sink 1.08, side speed 0.80 m/s; script stops the motors 2.08 s after it, output gone 2.19 s after the touch; highest output before it 0.83; largest lean after it 1 deg, at the end 0; highest point after it 0.33 m
+- goes down for good (over 1.0 m/s for 3 s) from 9.1 s on, 50 m from home, 1.8 m/s through the air; fastest second 2.61 m/s
+- radio failsafe on [1.2], off [], contacts [] s; script memory 83435 of 100000 bytes; script faults none
+- texts: +1.2 Throttle failsafe on; +1.2 RC Short Failsafe: switched to Circle; +1.2 entry.lua: forward mode too early, hover; +1.2 landing.lua: fence: home as a hover; +1.2 landing.lua: no forward approach; +1.2 landing.lua: way home 2 m/s; +1.2 landing.lua: height home 20 m; +1.2 Transition VTOL done; +1.4 landing.lua: GPS LOST, QHOVER, land by hand now; +1.4 landing.lua: fence reports only; +3.4 landing.lua: GPS+RADIO LOST, down on the spot; +3.4 landing.lua: lean cap 0.1 deg; +5.2 RC Long Failsafe On: switched to QLand; +7.2 AHRS: DCM active; +15.2 EKF3 IMU1 stopped aiding; +15.2 EKF3 IMU0 stopped aiding; +42.5 Throttle disarmed; +42.5 landing.lua: TOUCH h -0.1 thr 0.00, motors off; +42.5 landing.lua: fence: home in forward flight; +42.5 landing.lua: Q_OPTIONS as in A.param; +42.5 landing.lua: way home 5 m/s; +42.5 landing.lua: height home 50 m; +42.5 landing.lua: fence active; +42.5 landing.lua: lean cap 0 deg; +56.8 PreArm: AHRS: not using configured AHRS type; +56.8 PreArm: GPS 1: Bad fix; +56.8 PreArm: Battery 1 below minimum arming voltage; +56.8 PreArm: Radio failsafe on; +56.8 PreArm: QLand mode not armable
+
+### T452_entry3
+
+case=trans wind=2.0 from=340 seed=1 lose=entry:3 landlua=landing_t452
+
+- kept: lost in the planned phase of the flight (mode 5)
+- kept: loads the trial script, no script fault
+- kept: touches the ground
+- kept: touch inside 350 m
+- kept: sink 1.2 m/s or less
+- kept: no motor at full
+- kept: motors never stopped in the air
+- kept: script acts once
+- kept: script stops the motors, off within 5 s of the touch
+- loss: first at 100.2 s, second 0.0 s later, 44.6 m from home, 56.0 m high, 4.6 m/s over the ground; mode before 5
+- modes, s after the first loss: +1.22 1, +1.23 19, +3.27 20
+- touch 46.8 s after the first loss, 119.8 m from home, rests at 119.9 m, farthest 119.9 m; sink 0.94, side speed 0.68 m/s; script stops the motors 2.29 s after it, output gone 2.39 s after the touch; highest output before it 0.84; largest lean after it 2 deg, at the end 0; highest point after it 0.34 m
+- goes down for good (over 1.0 m/s for 3 s) from 9.1 s on, 35 m from home, 1.2 m/s through the air; fastest second 2.57 m/s
+- radio failsafe on [1.22], off [], contacts [] s; script memory 83435 of 100000 bytes; script faults none
+- texts: +1.2 Throttle failsafe on; +1.2 RC Short Failsafe: switched to Circle; +1.2 entry.lua: forward mode too early, hover; +1.2 landing.lua: fence: home as a hover; +1.2 landing.lua: no forward approach; +1.2 landing.lua: way home 2 m/s; +1.2 landing.lua: height home 20 m; +1.2 landing.lua: lean cap 10 deg; +1.2 Transition VTOL done; +1.3 landing.lua: GPS LOST, QHOVER, land by hand now; +1.3 landing.lua: fence reports only; +3.3 landing.lua: GPS+RADIO LOST, down on the spot; +3.3 landing.lua: lean cap 0.1 deg; +5.2 RC Long Failsafe On: switched to QLand; +7.1 AHRS: DCM active; +15.1 EKF3 IMU1 stopped aiding; +15.1 EKF3 IMU0 stopped aiding; +49.1 Throttle disarmed; +49.1 landing.lua: TOUCH h -0.1 thr 0.00, motors off; +49.1 landing.lua: fence: home in forward flight; +49.1 landing.lua: Q_OPTIONS as in A.param; +49.1 landing.lua: way home 5 m/s; +49.1 landing.lua: height home 50 m; +49.1 landing.lua: fence active; +49.1 landing.lua: lean cap 0 deg; +54.5 PreArm: AHRS: not using configured AHRS type; +54.5 PreArm: GPS 1: Bad fix; +54.5 PreArm: Battery 1 below minimum arming voltage; +54.5 PreArm: Radio failsafe on; +54.5 PreArm: QLand mode not armable
+
+### T452_orc_a20
+
+case=rcC wind=2.0 from=20 seed=3 landlua=landing_t452
+
+- kept: lost in the planned phase of the flight (mode 7)
+- kept: loads the trial script, no script fault
+- kept: part 7 stays silent
+- kept: same modes in the same order as T430h_rcc_a20_s3
+- kept: each change within 3 s of it
+- loss: first at 104.7 s, second 0.0 s later, 8.3 m from home, 64.6 m high, 14.8 m/s over the ground; mode before 7
+- modes, s after the first loss: +1.22 1, +5.35 11, +31.41 21, +87.28 20
+- modes of T430h_rcc_a20_s3: +1.20 1, +5.28 11, +31.11 21, +86.94 20; touch 0.3 m from home (this flight 0.3), sink 0.30 (0.28)
+- touch 114.1 s after the first loss, 0.3 m from home, rests at 0.3 m, farthest 145.9 m; sink 0.28, side speed 0.02 m/s; script stops the motors never, output gone 6.20 s after the touch; highest output before it 0.83; largest lean after it 1 deg, at the end 0; highest point after it 0.32 m
+- radio failsafe on [1.22], off [], contacts [] s; script memory 89523 of 100000 bytes; script faults none
+- texts: +1.2 Throttle failsafe on; +1.2 RC Short Failsafe: switched to Circle; +5.3 RC Long Failsafe On: switched to RTL; +16.6 Selected an approach path of 24.6; +26.0 Starting VTOL land approach path; +31.4 VTOL Position1 d=54.7; +31.4 VTOL position1 d=54.7 r=112.5; +31.4 VTOL Position1 d=54.7; +31.4 landing.lua: edge into wind on; +31.4 landing.lua: fence reports only; +31.4 landing.lua: lean cap 10 deg; +32.7 Transition VTOL done, timeout; +32.7 VTOL Overshoot d=52.8 cs=-0.2 yerr=92.1; +35.6 landing.lua: lean cap 15 deg; +40.6 landing.lua: lean cap 0 deg; +51.9 VTOL position2 started v=3.5 d=9.9 h=49.9; +55.0 Land descend started; +56.1 Weathervane Active: side in; +87.3 landing.lua: fence: home as a hover; +87.3 landing.lua: no forward approach; +87.3 landing.lua: way home 2 m/s; +87.3 landing.lua: height home 20 m; +114.9 landing.lua: on the ground, h 0.5 thr 0.08; +114.9 landing.lua: lean cap 3 deg; +120.1 Land complete; +120.1 Throttle disarmed; +120.2 landing.lua: edge into wind off; +120.2 landing.lua: fence: home in forward flight; +120.2 landing.lua: Q_OPTIONS as in A.param; +120.2 landing.lua: way home 5 m/s; +120.2 landing.lua: height home 50 m; +120.2 landing.lua: fence active; +120.2 landing.lua: lean cap 0 deg
+
+### T452_orc_a350
+
+case=rcC wind=2.0 from=350 seed=2 landlua=landing_t452
+
+- kept: lost in the planned phase of the flight (mode 7)
+- kept: loads the trial script, no script fault
+- kept: part 7 stays silent
+- kept: same modes in the same order as T430h_rcc_a350_s2
+- kept: each change within 3 s of it
+- loss: first at 104.4 s, second 0.0 s later, 8.9 m from home, 61.5 m high, 15.4 m/s over the ground; mode before 7
+- modes, s after the first loss: +1.18 1, +5.32 11, +28.11 21, +70.26 20
+- modes of T430h_rcc_a350_s2: +1.20 1, +5.28 11, +28.31 21, +69.30 20; touch 0.2 m from home (this flight 0.2), sink 0.30 (0.30)
+- touch 97.0 s after the first loss, 0.2 m from home, rests at 0.2 m, farthest 169.6 m; sink 0.30, side speed 0.02 m/s; script stops the motors never, output gone 6.10 s after the touch; highest output before it 0.84; largest lean after it 1 deg, at the end 0; highest point after it 0.32 m
+- radio failsafe on [1.18], off [], contacts [] s; script memory 83224 of 100000 bytes; script faults none
+- texts: +1.2 Throttle failsafe on; +1.2 RC Short Failsafe: switched to Circle; +5.3 RC Long Failsafe On: switched to RTL; +20.5 Selected an approach path of -4.0; +22.3 Starting VTOL land approach path; +28.1 VTOL Position1 d=53.3; +28.1 VTOL position1 d=53.3 r=112.5; +28.1 VTOL Position1 d=53.3; +28.1 landing.lua: edge into wind on; +28.1 landing.lua: fence reports only; +28.1 landing.lua: lean cap 10 deg; +29.5 Transition VTOL done, timeout; +32.5 landing.lua: lean cap 15 deg; +34.0 VTOL position2 started v=2.3 d=9.8 h=50.1; +37.5 landing.lua: lean cap 0 deg; +37.9 Land descend started; +39.0 Weathervane Active: side in; +70.3 landing.lua: fence: home as a hover; +70.3 landing.lua: no forward approach; +70.3 landing.lua: way home 2 m/s; +70.3 landing.lua: height home 20 m; +97.8 landing.lua: on the ground, h 0.5 thr 0.10; +97.8 landing.lua: lean cap 3 deg; +103.0 Land complete; +103.0 Throttle disarmed; +103.1 landing.lua: edge into wind off; +103.1 landing.lua: fence: home in forward flight; +103.1 landing.lua: Q_OPTIONS as in A.param; +103.1 landing.lua: way home 5 m/s; +103.1 landing.lua: height home 50 m; +103.1 landing.lua: fence active; +103.1 landing.lua: lean cap 0 deg
+
+### T452_ogps_a20
+
+case=trans abort=turn gpscut=3 wind=2.0 from=20 seed=1 landlua=landing_t452
+
+- kept: lost in the planned phase of the flight (mode 7)
+- kept: loads the trial script, no script fault
+- kept: part 7 stays silent
+- kept: same modes in the same order as T430h_gcr1_turn_a20
+- kept: each change within 3 s of it
+- loss: first at 112.3 s, second 0.0 s later, 100.1 m from home, 63.6 m high, 16.0 m/s over the ground; mode before 7
+- modes, s after the first loss: +1.36 18
+- modes of T430h_gcr1_turn_a20: +1.36 18; touch 94.6 m from home (this flight 94.7), sink 0.30 (0.20)
+- touch 100.7 s after the first loss, 94.7 m from home, rests at 94.7 m, farthest 144.0 m; sink 0.20, side speed 0.15 m/s; script stops the motors never, output gone 4.27 s after the touch; highest output before it 0.80; largest lean after it 0 deg, at the end 0; highest point after it 0.31 m
+- radio failsafe on [], off [], contacts [] s; script memory 83122 of 100000 bytes; script faults none
+- texts: +1.4 landing.lua: GPS LOST, QHOVER, land by hand now; +1.4 landing.lua: fence reports only; +1.4 entry.lua: NOT READY, pack 14.95 V; +1.4 landing.lua: fence: home as a hover; +1.4 landing.lua: no forward approach; +1.4 landing.lua: way home 2 m/s; +1.4 landing.lua: height home 20 m; +2.8 Transition VTOL done, timeout; +8.3 AHRS: DCM active; +16.3 EKF3 IMU0 stopped aiding; +16.3 EKF3 IMU1 stopped aiding; +104.8 Throttle disarmed; +104.8 landing.lua: fence: home in forward flight; +104.8 landing.lua: Q_OPTIONS as in A.param; +104.8 landing.lua: way home 5 m/s; +104.8 landing.lua: height home 50 m; +104.8 landing.lua: fence active
+
+### T452_ogps_a340
+
+case=trans abort=turn gpscut=3 wind=2.0 from=340 seed=1 landlua=landing_t452
+
+- kept: lost in the planned phase of the flight (mode 7)
+- kept: loads the trial script, no script fault
+- kept: part 7 stays silent
+- kept: same modes in the same order as T430h_gcr1_turn_a340
+- kept: each change within 3 s of it
+- loss: first at 112.1 s, second 0.0 s later, 108.4 m from home, 63.5 m high, 18.0 m/s over the ground; mode before 7
+- modes, s after the first loss: +1.40 18
+- modes of T430h_gcr1_turn_a340: +1.27 18; touch 152.4 m from home (this flight 157.5), sink 0.22 (0.18)
+- touch 99.5 s after the first loss, 157.5 m from home, rests at 157.4 m, farthest 177.8 m; sink 0.18, side speed 0.34 m/s; script stops the motors never, output gone 4.68 s after the touch; highest output before it 0.81; largest lean after it 2 deg, at the end 0; highest point after it 0.33 m
+- radio failsafe on [], off [], contacts [] s; script memory 89523 of 100000 bytes; script faults none
+- texts: +1.4 landing.lua: GPS LOST, QHOVER, land by hand now; +1.4 landing.lua: fence reports only; +1.4 entry.lua: NOT READY, pack 14.90 V; +1.4 landing.lua: fence: home as a hover; +1.4 landing.lua: no forward approach; +1.4 landing.lua: way home 2 m/s; +1.4 landing.lua: height home 20 m; +2.8 Transition VTOL done, timeout; +8.3 AHRS: DCM active; +16.3 EKF3 IMU0 stopped aiding; +16.3 EKF3 IMU1 stopped aiding; +50.0 Circle fence breached; +56.7 entry.lua: NOT READY, pack 14.92 V; +104.1 Throttle disarmed; +104.1 landing.lua: fence: home in forward flight; +104.1 landing.lua: Q_OPTIONS as in A.param; +104.1 landing.lua: way home 5 m/s; +104.1 landing.lua: height home 50 m; +104.1 landing.lua: fence active; +104.6 PreArm: AHRS: not using configured AHRS type; +104.6 PreArm: GPS 1: Bad fix; +104.6 PreArm: Battery 1 below minimum arming voltage; +104.6 PreArm: Vehicle breaching Circle fence
+
+### T452_rcback
+
+case=trans wind=2.0 from=340 seed=1 bothlost=126 radioback=22 landlua=landing_t452
+
+- kept: lost in the planned phase of the flight (mode 7)
+- kept: loads the trial script, no script fault
+- kept: touches the ground
+- kept: touch inside 350 m
+- kept: sink 1.2 m/s or less
+- kept: no motor at full
+- kept: motors never stopped in the air
+- kept: script acts once
+- kept: the pilot has it for 0.5 s or more, within 3.5 s of the first frame
+- kept: the script stops no motor
+- loss: first at 115.9 s, second 0.0 s later, 159.1 m from home, 53.0 m high, 21.9 m/s over the ground; mode before 7
+- modes, s after the first loss: +1.20 1, +3.36 20, +25.81 17, +25.84 20, +26.51 18, +26.54 20, +27.45 18
+- touch 68.0 s after the first loss, 264.0 m from home, rests at 264.0 m, farthest 270.1 m; sink 0.19, side speed 0.30 m/s; script stops the motors never, output gone 4.88 s after the touch; highest output before it 0.82; largest lean after it 1 deg, at the end 0; highest point after it 0.32 m
+- goes down for good (over 1.0 m/s for 3 s) from 11.3 s on, 227 m from home, 0.4 m/s through the air; fastest second 2.46 m/s
+- radio failsafe on [1.2], off [25.35], contacts [] s; script memory 83412 of 100000 bytes; script faults none
+- texts: +1.2 Throttle failsafe on; +1.2 RC Short Failsafe: switched to Circle; +1.4 landing.lua: GPS LOST, QHOVER, land by hand now; +1.4 landing.lua: fence reports only; +3.4 landing.lua: GPS+RADIO LOST, down on the spot; +3.4 landing.lua: lean cap 0.1 deg; +3.4 landing.lua: fence: home as a hover; +3.4 landing.lua: no forward approach; +3.4 landing.lua: way home 2 m/s; +3.4 landing.lua: height home 20 m; +4.6 Transition VTOL done, timeout; +5.2 RC Long Failsafe On: switched to QLand; +7.8 Circle fence breached; +10.2 AHRS: DCM active; +10.8 Fence breach cleared; +14.8 Circle fence breached; +18.3 EKF3 IMU1 stopped aiding; +18.3 EKF3 IMU0 stopped aiding; +25.4 Throttle failsafe off; +25.5 RC Long Failsafe Cleared; +25.8 Manual recovery started; +25.8 Manual recovery started; +26.5 Manual recovery started; +26.5 Manual recovery started; +27.4 landing.lua: lean cap 0 deg; +27.4 landing.lua: edge into wind on; +27.4 Manual recovery started; +27.5 landing.lua: edge into wind off; +72.8 Throttle disarmed; +72.8 landing.lua: fence: home in forward flight; +72.8 landing.lua: Q_OPTIONS as in A.param; +72.8 landing.lua: way home 5 m/s; +72.8 landing.lua: height home 50 m; +72.8 landing.lua: fence active
+
+### T452_gpsback
+
+case=trans wind=2.0 from=340 seed=1 bothlost=126 gpsret=5 landlua=landing_t452
+
+- kept: lost in the planned phase of the flight (mode 7)
+- kept: loads the trial script, no script fault
+- kept: touches the ground
+- kept: touch inside 350 m
+- kept: sink 1.2 m/s or less
+- kept: no motor at full
+- kept: motors never stopped in the air
+- kept: script acts once
+- kept: GPS back: normal automatic landing (QLAND to the touch)
+- kept: the script stops no motor, the autopilot does
+- loss: first at 116.6 s, second 0.0 s later, 161.9 m from home, 53.7 m high, 22.0 m/s over the ground; mode before 7
+- modes, s after the first loss: +1.22 1, +3.26 20
+- touch 67.0 s after the first loss, 250.9 m from home, rests at 250.9 m, farthest 252.7 m; sink 0.30, side speed 0.02 m/s; script stops the motors never, output gone 6.10 s after the touch; highest output before it 0.81; largest lean after it 1 deg, at the end 0; highest point after it 0.32 m
+- goes down for good (over 1.0 m/s for 3 s) from 11.1 s on, 229 m from home, 1.3 m/s through the air; fastest second 2.16 m/s
+- radio failsafe on [1.22], off [], contacts [] s; script memory 83520 of 100000 bytes; script faults none
+- texts: +1.2 Throttle failsafe on; +1.2 RC Short Failsafe: switched to Circle; +1.3 landing.lua: GPS LOST, QHOVER, land by hand now; +1.3 landing.lua: fence reports only; +3.3 landing.lua: GPS+RADIO LOST, down on the spot; +3.3 landing.lua: lean cap 0.1 deg; +3.3 landing.lua: fence: home as a hover; +3.3 landing.lua: no forward approach; +3.3 landing.lua: way home 2 m/s; +3.3 landing.lua: height home 20 m; +4.5 Transition VTOL done, timeout; +5.1 RC Long Failsafe On: switched to QLand; +7.5 Circle fence breached; +8.4 AHRS: DCM active; +8.4 AHRS: EKF3 active; +18.5 landing.lua: GPS back; +18.5 landing.lua: lean cap 0 deg; +18.5 landing.lua: edge into wind on; +21.1 Weathervane Active: side in; +67.7 landing.lua: on the ground, h 0.5 thr 0.09; +67.7 landing.lua: lean cap 3 deg; +73.0 Land complete; +73.0 Throttle disarmed; +73.0 landing.lua: edge into wind off; +73.0 landing.lua: fence: home in forward flight; +73.0 landing.lua: Q_OPTIONS as in A.param; +73.0 landing.lua: way home 5 m/s; +73.0 landing.lua: height home 50 m; +73.0 landing.lua: fence active; +73.0 landing.lua: lean cap 0 deg
+
+### T452_gap
+
+case=trans abort=turn gpscut=3 wind=2.0 from=340 seed=1 gapat=20:3.5 landlua=landing_t452
+
+- kept: lost in the planned phase of the flight (mode 7)
+- kept: loads the trial script, no script fault
+- kept: touches the ground
+- kept: touch inside 350 m
+- kept: sink 1.2 m/s or less
+- kept: no motor at full
+- kept: motors never stopped in the air
+- kept: script acts once
+- kept: the pilot has it again for 0.5 s or more, within 3.5 s of the first frame, or it stands on the ground
+- kept: the script stops no motor
+- loss: first at 111.8 s, second 66.9 s later, 109.5 m from home, 63.1 m high, 17.8 m/s over the ground; mode before 7
+- modes, s after the first loss: +1.28 18, +68.11 20, +70.47 18, +70.48 20, +72.47 17, +72.47 20, +72.55 18
+- touch 105.3 s after the first loss, 153.6 m from home, rests at 153.7 m, farthest 173.1 m; sink 0.13, side speed 0.36 m/s; script stops the motors never, output gone 4.78 s after the touch; highest output before it 0.81; largest lean after it 0 deg, at the end 0; highest point after it 0.31 m
+- goes down for good (over 1.0 m/s for 3 s) from 69.9 s on, 153 m from home, 4.6 m/s through the air; fastest second 3.40 m/s
+- radio failsafe on [68.11], off [70.45], contacts [] s; script memory 83412 of 100000 bytes; script faults none
+- texts: +1.3 landing.lua: GPS LOST, QHOVER, land by hand now; +1.3 landing.lua: fence reports only; +1.3 entry.lua: NOT READY, pack 14.90 V; +1.3 landing.lua: fence: home as a hover; +1.3 landing.lua: no forward approach; +1.3 landing.lua: way home 2 m/s; +1.3 landing.lua: height home 20 m; +2.6 Transition VTOL done, timeout; +8.2 AHRS: DCM active; +16.2 EKF3 IMU0 stopped aiding; +16.2 EKF3 IMU1 stopped aiding; +68.1 Throttle failsafe on; +68.1 RC Short Failsafe: switched to QLand; +68.1 landing.lua: edge into wind on; +69.9 landing.lua: GPS+RADIO LOST, down on the spot; +69.9 landing.lua: lean cap 0.1 deg; +69.9 landing.lua: edge into wind off; +70.5 Throttle failsafe off; +70.5 RC Short Failsafe Cleared; +70.5 Flight mode QHover restored; +72.5 landing.lua: lean cap 0 deg; +72.5 landing.lua: edge into wind on; +72.6 landing.lua: edge into wind off; +87.6 Circle fence breached; +110.0 Throttle disarmed; +110.0 landing.lua: fence: home in forward flight; +110.0 landing.lua: Q_OPTIONS as in A.param; +110.0 landing.lua: way home 5 m/s; +110.0 landing.lua: height home 50 m; +110.0 landing.lua: fence active
+
+21 flights, 19 keep every line; missed: T452_rc1_s1, T452_rc1_s2

@@ -1,0 +1,18 @@
+exponent 1.33; error above the roof, EST beyond 2.59 to 4.36 m: 1.0 m 7.1 %, 1.5 m 4.1 %, 1.8 m 3.2 %, 2.0 m 2.8 %, 2.3 m 2.3 %, 2.6 m 2.0 %, 3.0 m 1.6 %, 4.4 m 1.0 %
+ahead of the bumper, source with its mirror image in the road, frontal area 2.2 m2 EST: 2 m -9 %, 3 m -4 %, 4 m -2 %, 5 m -1 %
+wind changes by 0.5 m/s between the run out and the run back: half of it stays in the mean of the two; share for one pair / four pairs (independent, EST): 12.0 m/s 2.08 / 1.04 %, 15.0 m/s 1.67 / 0.83 %, 18.5 m/s 1.35 / 0.68 %, 20.0 m/s 1.25 / 0.62 %
+box of 0.01 m2 behind the static holes: 4.4 % at 0.135 m straight behind (T-442 F6); 0.3 % if it hangs on the pole 0.30 m lower and 0.285 m behind; pole of 23.4 mm 0.285 m behind them: 0.2 %
+arm that holds the probe, front face 0.135 m behind the holes: 38 x 89 mm stud 1.5 %, strip of 20 x 20 mm 0.2 % (T-443 S2)
+towards the stall at 18.5 m/s, one pair: wind 1.35, GPS 0.05 m/s 0.3, straightness of the sensor 1.5 (3 % of pressure, TP-24 b), box, pole and thin arm 0.7: root of squares 2.2 %, all added 3.9 %
+air density: shown speed / speed in standard air after a calibration against the GPS, if it is not corrected: 5 deg C -1.8 %, 10 deg C -0.9 %, 15 deg C -0.0 %, 25 deg C +1.7 %
+
+| Speed | mph | gather speed at 2 m/s2 | hold 8 s | brake at 3 m/s2 | 50 m left over | straight needed |
+|---|---|---|---|---|---|---|
+| 12.0 m/s | 27 | 36 m | 96 m | 24 m | 50 m | **206 m** |
+| 15.0 m/s | 34 | 56 m | 120 m | 38 m | 50 m | **264 m** |
+| 18.5 m/s | 41 | 86 m | 148 m | 57 m | 50 m | **341 m** |
+| 20.0 m/s | 45 | 100 m | 160 m | 67 m | 50 m | **377 m** |
+pole 2.6 m free, 15 m/s: drag 11 N, moment at the roof 17 N m, stress 37 MPa, tip bends 29 mm
+pole 2.6 m free, 20 m/s: drag 20 N, moment at the roof 30 N m, stress 67 MPa, tip bends 52 mm
+
+The set as described: goods $23.83, with 10.25 % tax $26.27. Only the conduit new: $11.68. Straps and stud, pole from the wood allowance G03: $10.19. Third servo gone frees $15.42, with the $0.46 left $15.88. Remote ID line $40.78

@@ -38,6 +38,8 @@ Transition height 35 m: D-290. Cruise speed, throttle ceiling, bank, laps, fence
 
 **One rule: SB stands in the middle.** Down only in a hover that has lasted 2 s, to land. Up only to call the aircraft home. **Before SC goes up: SB to the middle first,** else SC up is QSTABILIZE.
 
+**In the air, SC up: never SB down. With the throttle stick at the bottom the motors stop pulling and the aircraft falls** (6 m in 2.4 s in the simulator, `T452_gap`). After "GPS LOST" too: land with SB in the middle. Only exception: the last resort in the table, and then the throttle stick to the middle first.
+
 | What you want | Lever |
 |---|---|
 | Lift off, hold, move about | both in the middle (6) |

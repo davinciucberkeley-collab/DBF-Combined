@@ -4,7 +4,7 @@ These scripts decide whether a simulated flight of concept A keeps every limit. 
 
 **What you can do with a fresh clone:** run the tests. With the simulator folder from Dillon also: fly new flights and judge them. **What you cannot do:** judge our 809 original flights again. The logs of the last rounds (`sitl/runs/`) are too large for the repository. With the simulator you can fly the lists again.
 
-All commands run in Git Bash (Git for Windows in its default folder), in this folder unless noted. Clone into a folder without spaces in its path. The same goes for the folder of the simulator. `python` needs `numpy`. The Lua tests need `texlua` (part of MiKTeX) or `lua` 5.3 or newer; without it they are skipped.
+All commands run in Git Bash (Git for Windows in its default folder), in this folder unless noted. Clone into a folder without spaces in its path. The same goes for the folder of the simulator. `python` needs `numpy`. The Lua tests need `texlua` (part of MiKTeX) or `lua` 5.3 or newer; without it they are skipped. **Every flight needs `texluac` too** (MiKTeX or TeX Live, `../../../sitl/TOOLCHAIN.md`).
 
 ## 1. Run the tests (no simulator needed)
 

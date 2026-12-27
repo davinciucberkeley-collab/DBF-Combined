@@ -28,5 +28,5 @@ margin: `docs/audits/2026-12-24-decision-fixes.md` (T-330, D-290 to D-312, answe
 - **Proof chain:** 134 claims, 4 failing (`proofs/out/CHAIN.md`). 3-D gates: all three pass on the final CAD (25 December 2026): 0 overlaps over 0.05 mm, 78 build steps, 0 blocked, 0 loose wire ends.
 - **Money:** parts list $1,999.54 of $2,000 (margin $0.46), nothing borrowed (AM-458). First order (bench set) $699.76,
   main order $995.50 after the motor test TP-1 (D-291). **Nothing is bought; the orders wait for Dillon** (AM-140); no fabrication
-  before Jacobs reopens (AM-037). The flight plan needs 5 booked mornings a week = 51 to 55 team hours (EST) against 40; with 4 it ends 11 days late, open (T-411, SCHEDULE-A.md); go / no-go Fri 2027-01-29 (D-248).
+  before Jacobs reopens (AM-037). The flight plan needs 5 booked mornings a week = 51 to 61 team hours (EST; 40 is a minimum, AM-467); with 4 it ends 11 days late with one crash, open (T-439, SCHEDULE-A.md); go / no-go Fri 2027-01-29 (D-248).
 

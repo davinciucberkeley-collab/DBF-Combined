@@ -1,0 +1,34 @@
+course rate in CIRCLE 5.8 5.8 3.7 3.3 3.8 3.3, mean 4.3 deg/s; in the RTL turn 13.1 13.7 12.7 13.7, mean 13.3 deg/s
+height 0 / 3 / 6 / 10 / 15 s after the loss of the radio: T452_rc1_s1 54 49 52; T452_rc1_s2 53 49 50; T452_orc_a20 65 60 61 56 51; T452_orc_a350 61 58 59 53 51; T430h_rcc_a20_s3 64 59 60 55 50; T430h_rcc_a350_s2 61 58 58 53 51; lower by 3.9 m after 3 s, mean
+way of T452_rc1_s1 from the loss of the GPS: 147 m ahead, -7 m to the right through the air in 41.8 s; wind met / wind by the formula 0.99
+way of T452_rc1_s2 from the loss of the GPS: 141 m ahead, -1 m to the right through the air in 42.2 s; wind met / wind by the formula 1.10
+
+Check on flown moments (radio lost -> GPS lost by the recording, then the way of the OTHER flight):
+  T452_rc1_s1     gap 3.0 s: place when the GPS goes off by 3 m; touch 397 m, flown 377 (+20)
+  T452_rc1_s2     gap 3.0 s: place when the GPS goes off by 4 m; touch 370 m, flown 373 (-3)
+  T444_both_a340  gap 0.0 s: place when the GPS goes off by 0 m; touch 348 m, flown 346 (+2)
+  T450_both_w2    gap 0.0 s: place when the GPS goes off by 0 m; touch 344 m, flown 346 (-3)
+Check on the four flights that lost only the radio (calculated against recorded, GPS good all the time):
+  T452_orc_a20       5 s: place off by 6 m, distance from home -2 m; 10 s: place off by 24 m, distance from home -1 m; 15 s: place off by 32 m, distance from home +5 m
+  T452_orc_a350      5 s: place off by 10 m, distance from home -8 m; 10 s: place off by 23 m, distance from home -6 m; 15 s: place off by 26 m, distance from home +3 m
+  T430h_rcc_a20_s3   5 s: place off by 8 m, distance from home -4 m; 10 s: place off by 23 m, distance from home -6 m; 15 s: place off by 30 m, distance from home +1 m
+  T430h_rcc_a350_s2  5 s: place off by 9 m, distance from home -7 m; 10 s: place off by 20 m, distance from home -5 m; 15 s: place off by 21 m, distance from home +3 m
+
+1527 lap moments in forward flight. Farthest touch and share outside, the larger of the two ways; laps as recorded in 2.0 m/s, everything after the loss of the radio in the wind named
+
+| GPS lost after the radio by | farthest, 2.0 m/s | outside 350 m | outside 380 m | outside 400 m | farthest, 1.0 m/s | outside 350 m | outside 380 m |
+|---|---|---|---|---|---|---|---|
+| 0 s | **367 m** | 2.0 % | 0.0 % | 0.0 % | 311 m | 0.0 % | 0.0 % |
+| 1 s | **371 m** | 2.4 % | 0.0 % | 0.0 % | 315 m | 0.0 % | 0.0 % |
+| 2 s | **385 m** | 3.9 % | 0.3 % | 0.0 % | 325 m | 0.0 % | 0.0 % |
+| 3 s | **399 m** | 5.6 % | 1.4 % | 0.0 % | 336 m | 0.0 % | 0.0 % |
+| 4 s | **415 m** | 9.1 % | 3.5 % | 1.0 % | 350 m | 0.0 % | 0.0 % |
+| 5 s | **432 m** | 13.5 % | 6.1 % | 3.1 % | 363 m | 1.1 % | 0.0 % |
+| 6 s | **442 m** | 15.6 % | 8.3 % | 4.8 % | 368 m | 2.7 % | 0.0 % |
+| 7 s | **444 m** | 17.0 % | 9.6 % | 5.5 % | 370 m | 2.9 % | 0.0 % |
+| 8 s | **443 m** | 18.6 % | 9.8 % | 6.0 % | 370 m | 2.4 % | 0.0 % |
+| 10 s | **440 m** | 17.6 % | 9.5 % | 5.1 % | 358 m | 0.7 % | 0.0 % |
+| 12 s | **420 m** | 16.1 % | 6.9 % | 2.5 % | 335 m | 0.0 % | 0.0 % |
+| 15 s | **383 m** | 7.9 % | 0.7 % | 0.0 % | 314 m | 0.0 % | 0.0 % |
+
+worst: 444 m, GPS 7 s after the radio, FN7_hi_a340_s1, 162 m from home when the radio went

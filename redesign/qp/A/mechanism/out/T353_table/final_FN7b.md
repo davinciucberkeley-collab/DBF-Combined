@@ -282,6 +282,8 @@ All limits met.
 
 ## Hover only: 12 runs
 
+**Flown without `landing.lua` and `entry.lua`, only `spin_cap.lua` was on the card (T-448, note added by hand on 2026-12-26). They do not count for the final configuration until flown again.**
+
 | Run | Wind | Gust | Lean, deg | Limit | Highest output | 0.85 or more, s | Full, s | Result |
 |---|---|---|---|---|---|---|---|---|
 | FN7_belly5 | 5 | 0 | 28.6 | 40 | 0.752 | 0.00 | 0.00 | pass |

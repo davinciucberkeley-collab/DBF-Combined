@@ -1,0 +1,212 @@
+
+## T450_both_w2
+
+wind at the hand 2.0 m/s from 340 deg; 1.9810 kg; script ['landlua=landing_t450']
+lost at 115.9 s: 159 m from home (77.6 north, 139.0 east), 53.0 m high, ground speed 21.9 m/s, course 127 deg; turn reached True
+modes after the loss, s: +1.2 1, +3.3 QLAND, +25.8 QHOVER, +25.8 QLAND
+messages after the loss, s:
+     +1.2  Throttle failsafe on
+     +1.2  RC Short Failsafe: switched to Circle
+     +1.3  landing.lua: GPS LOST, QHOVER, land by hand now
+     +1.3  landing.lua: fence reports only
+     +3.4  landing.lua: GPS+RADIO LOST, down on the spot
+     +3.4  landing.lua: lean cap 0.1 deg
+     +3.4  landing.lua: fence: home as a hover
+     +3.4  landing.lua: no forward approach
+     +3.4  landing.lua: way home 2 m/s
+     +3.4  landing.lua: height home 20 m
+     +4.6  Transition VTOL done, timeout
+     +5.1  RC Long Failsafe On: switched to QLand
+     +7.1  spin_cap V 14.89 cap 1.000
+     +7.4  Circle fence breached
+    +10.1  AHRS: DCM active
+    +10.8  Fence breach cleared
+    +15.1  Circle fence breached
+    +17.3  spin_cap V 14.89 cap 1.000
+    +18.3  EKF3 IMU1 stopped aiding
+    +18.3  EKF3 IMU0 stopped aiding
+    +25.4  Throttle failsafe off
+    +25.4  RC Long Failsafe Cleared
+    +25.8  Manual recovery started
+    +25.8  Manual recovery started
+    +27.3  Throttle failsafe on
+    +27.3  RC Short Failsafe On
+    +27.4  spin_cap V 14.90 cap 1.000
+    +31.4  RC Long Failsafe On: switched to QLand
+    +37.4  spin_cap V 14.90 cap 1.000
+    +47.5  spin_cap V 14.91 cap 1.000
+    +48.9  Throttle disarmed
+    +48.9  landing.lua: TOUCH h 0.2 thr 0.00, motors off
+    +48.9  landing.lua: fence: home in forward flight
+    +48.9  landing.lua: Q_OPTIONS as in A.param
+    +48.9  landing.lua: way home 5 m/s
+    +48.9  landing.lua: height home 50 m
+    +49.0  landing.lua: fence active
+    +49.0  landing.lua: lean cap 0 deg
+    +57.6  spin_cap V 14.92 cap 1.000
+
+| s after the loss | home, m | height, m | climb, m/s | ground speed, m/s | wind there, m/s | own motion, m/s | its direction, deg | lean, deg | highest motor output |
+|---|---|---|---|---|---|---|---|---|---|
+| 0 | 159 | 53.0 | -1.8 | 21.9 | 4.6 | 18.2 | 119 | 89 | 0.73 |
+| 2 | 174 | 49.4 | -1.6 | 21.8 | 3.7 | 18.2 | 143 | 88 | 0.71 |
+| 4 | 190 | 48.9 | +1.2 | 20.9 | 3.5 | 17.4 | 155 | 77 | 0.68 |
+| 6 | 206 | 54.2 | +1.7 | 15.6 | 3.2 | 12.4 | 155 | 49 | 0.62 |
+| 8 | 218 | 53.2 | -1.7 | 6.2 | 4.4 | 1.8 | 149 | 11 | 0.82 |
+| 10 | 224 | 52.8 | -0.2 | 4.7 | 3.5 | 1.2 | 141 | 1 | 0.68 |
+| 12 | 229 | 52.7 | +0.0 | 2.3 | 3.7 | 1.5 | 357 | 9 | 0.68 |
+| 14 | 231 | 52.8 | -0.2 | 1.1 | 3.5 | 2.6 | 353 | 8 | 0.62 |
+| 16 | 234 | 49.2 | -2.6 | 1.3 | 2.4 | 1.8 | 11 | 4 | 0.68 |
+| 18 | 236 | 45.0 | -1.6 | 1.7 | 2.7 | 2.5 | 17 | 4 | 0.68 |
+| 20 | 240 | 41.5 | -2.0 | 2.4 | 2.6 | 2.3 | 37 | 3 | 0.67 |
+| 22 | 246 | 37.5 | -2.0 | 2.9 | 3.1 | 2.5 | 41 | 2 | 0.67 |
+| 24 | 252 | 33.5 | -2.0 | 3.5 | 3.3 | 2.6 | 52 | 3 | 0.69 |
+| 26 | 260 | 29.5 | -2.1 | 4.2 | 2.6 | 2.7 | 81 | 3 | 0.70 |
+| 28 | 268 | 25.5 | -1.9 | 4.8 | 3.2 | 2.9 | 84 | 3 | 0.69 |
+| 30 | 278 | 21.5 | -2.0 | 5.2 | 2.9 | 3.1 | 99 | 3 | 0.68 |
+| 32 | 287 | 17.7 | -2.0 | 5.1 | 3.4 | 2.9 | 91 | 2 | 0.68 |
+| 34 | 297 | 13.5 | -2.0 | 5.3 | 3.0 | 3.1 | 102 | 3 | 0.71 |
+| 36 | 307 | 9.6 | -2.0 | 5.3 | 3.5 | 2.7 | 96 | 2 | 0.74 |
+| 38 | 317 | 7.6 | -0.6 | 5.4 | 3.1 | 2.9 | 108 | 2 | 0.67 |
+| 40 | 326 | 5.5 | -1.1 | 5.0 | 2.6 | 2.8 | 113 | 2 | 0.70 |
+| 42 | 335 | 3.5 | -1.0 | 4.5 | 2.9 | 2.2 | 102 | 1 | 0.69 |
+| 44 | 343 | 1.3 | -1.1 | 4.0 | 2.1 | 2.2 | 118 | 1 | 0.70 |
+| 46 | 348 | 0.4 | -0.5 | 2.3 | 1.3 | 1.1 | 125 | 2 | 0.64 |
+| 48 | 350 | 0.3 | -0.0 | 0.0 | 1.6 | 1.6 | 340 | 0 | 0.39 |
+| 50 | 350 | 0.3 | -0.0 | 0.0 | 1.6 | 1.6 | 340 | 0 | 0.00 |
+| 52 | 350 | 0.3 | -0.0 | 0.0 | 1.7 | 1.7 | 340 | 0 | 0.00 |
+| 54 | 350 | 0.3 | +0.0 | 0.0 | 0.9 | 0.9 | 340 | 0 | 0.00 |
+
+stop: script acts 3.4 s after the loss; 10 s later 231 m from home, 52.8 m high, moving 2.6 m/s through the air; largest climb over the height at the loss +2.2 m, lowest sink rate -2.6 m/s
+sinking: 31.7 s, 121 m over the ground, of it 67 m by its own motion and 93 m by the wind; own motion 2.1 m/s as a straight line, 2.6 m/s along its path; last 10 s 2.5 m/s -> LASTED
+sink rate over 1 s while sinking: 0.2 to 2.6 m/s; largest lean 9 deg
+
+TOUCH 45.1 s after the loss: **346 m from home** (-135.8 north, 318.7 east), line 350; sink 0.91 m/s, line 1.2; side speed 3.59 m/s; lean 0 deg; farthest after the loss 350 m, at the end of the record 350 m
+motors after the touch: off 4.02 s after it; stopped in the air: no; highest output 0.88, over 0.85 for 0.05 s, at full 0.00 s
+after the touch: largest lean 11 deg, at the end 0 deg (over 45 = fell over), highest point 0.5 m
+motors from the loss to the touch: highest output 0.82, over 0.85 for 0.00 s (line 0.5 in normal flights), at full 0.00 s, line 0
+calculated by the rule of where441.py, unchanged, for this very moment: only with the wind 328 m; own motion straight on 290 to 324; turning on as recorded 355 to 381; half as fast 327 to 386; largest one straight away from home 428
+
+### T450_both_w2, from the autopilot's log (seconds after the loss)
+
+scripts on the card ['entry.lua', 'landing.lua', 'spin_cap.lua']; start text: ['landing.lua loaded: TRIAL T-450, stops motors']
+script acts at 3.40; that message 1 times
+radio contact: 'failsafe off' 25.45, 'on' again 27.39, so frames from about 25.41 to 26.21 = **0.80 s**; the script was told 'radio good' for about 1.76 s; height 30.6 m
+sinks 2.00 m/s in the 5 s before, 10.0 m in the 5 s from the contact on: time lost against 2.0 m/s **-0.01 s**, against the 5 s before -0.02 s; lowest sink rate from the contact to 3 s later 1.88 m/s, in the 5 s before 1.94
+modes from the loss on: +1.22 1, +3.40 20, +25.81 18, +25.82 20
+time in another mode than QLAND (20) from the script's message to the touch: 0.01 s
+touch 45.07; script stops the motors 3.90 s after it; in the air below 10 m (9.2 s): lowest throttle 0.00, longest window of the touch test 0.00 s of 1.5
+script memory (SCR, 12159 lines, SCR_HEAP_SIZE 100000.0): largest Total_mem 81573, first 79419, last 80956; largest Run_mem by script {'landing.lua': 1414, 'spin_cap.lua': 855, 'entry.lua': 1329}; longest run, us {'landing.lua': 1666, 'spin_cap.lua': 833, 'entry.lua': 833}; before arming 3520 lines
+pre-arm texts: [(30.7, 'PreArm: AHRS: not using configured AHRS type'), (30.7, 'PreArm: Battery 1 below minimum arming voltage'), (47.8, 'PreArm: Battery 1 below minimum arming voltage')]
+memory or script fault texts: []
+
+## T450_both_w1
+
+wind at the hand 1.0 m/s from 340 deg; 1.9810 kg; script ['landlua=landing_t450']
+lost at 115.5 s: 161 m from home (94.7 north, 130.1 east), 54.6 m high, ground speed 19.9 m/s, course 127 deg; turn reached True
+modes after the loss, s: +1.1 1, +3.3 QLAND, +25.6 QHOVER, +25.6 QLAND
+messages after the loss, s:
+     +1.1  Throttle failsafe on
+     +1.1  RC Short Failsafe: switched to Circle
+     +1.3  landing.lua: GPS LOST, QHOVER, land by hand now
+     +1.3  landing.lua: fence reports only
+     +3.3  landing.lua: GPS+RADIO LOST, down on the spot
+     +3.3  landing.lua: lean cap 0.1 deg
+     +3.4  landing.lua: fence: home as a hover
+     +3.4  landing.lua: no forward approach
+     +3.4  landing.lua: way home 2 m/s
+     +3.4  landing.lua: height home 20 m
+     +4.5  Transition VTOL done, timeout
+     +5.2  RC Long Failsafe On: switched to QLand
+     +7.3  spin_cap V 14.88 cap 1.000
+    +10.1  AHRS: DCM active
+    +17.4  spin_cap V 14.89 cap 1.000
+    +18.3  EKF3 IMU1 stopped aiding
+    +18.3  EKF3 IMU0 stopped aiding
+    +25.3  Throttle failsafe off
+    +25.5  RC Long Failsafe Cleared
+    +25.6  entry.lua: NOT READY, pack 14.89 V
+    +27.2  Throttle failsafe on
+    +27.2  RC Short Failsafe On
+    +27.5  spin_cap V 14.89 cap 1.000
+    +31.2  RC Long Failsafe On: switched to QLand
+    +37.5  spin_cap V 14.89 cap 1.000
+    +47.5  spin_cap V 14.90 cap 1.000
+    +48.9  Throttle disarmed
+    +48.9  landing.lua: TOUCH h 0.1 thr 0.00, motors off
+    +48.9  landing.lua: fence: home in forward flight
+    +48.9  landing.lua: Q_OPTIONS as in A.param
+    +48.9  landing.lua: way home 5 m/s
+    +48.9  landing.lua: height home 50 m
+    +48.9  landing.lua: fence active
+    +48.9  landing.lua: lean cap 0 deg
+    +57.6  spin_cap V 14.92 cap 1.000
+
+| s after the loss | home, m | height, m | climb, m/s | ground speed, m/s | wind there, m/s | own motion, m/s | its direction, deg | lean, deg | highest motor output |
+|---|---|---|---|---|---|---|---|---|---|
+| 0 | 161 | 54.6 | -2.0 | 19.9 | 2.2 | 18.0 | 123 | 89 | 0.72 |
+| 2 | 169 | 51.1 | -1.4 | 20.1 | 1.9 | 18.3 | 148 | 87 | 0.72 |
+| 4 | 176 | 50.4 | +1.0 | 19.1 | 1.9 | 17.2 | 159 | 77 | 0.68 |
+| 6 | 186 | 55.2 | +1.6 | 14.0 | 1.7 | 12.3 | 159 | 46 | 0.62 |
+| 8 | 193 | 54.3 | -1.5 | 4.1 | 2.0 | 2.1 | 152 | 11 | 0.81 |
+| 10 | 196 | 54.0 | -0.2 | 2.8 | 1.7 | 1.1 | 137 | 0 | 0.68 |
+| 12 | 199 | 53.9 | +0.0 | 0.9 | 1.9 | 1.4 | 7 | 9 | 0.69 |
+| 14 | 200 | 54.1 | -0.3 | 1.1 | 1.8 | 2.6 | 360 | 7 | 0.59 |
+| 16 | 201 | 50.1 | -2.7 | 1.2 | 1.1 | 1.9 | 17 | 4 | 0.69 |
+| 18 | 203 | 46.1 | -1.6 | 1.6 | 1.4 | 2.4 | 22 | 3 | 0.66 |
+| 20 | 206 | 42.7 | -1.9 | 1.9 | 1.4 | 2.2 | 40 | 2 | 0.67 |
+| 22 | 210 | 38.5 | -2.1 | 2.3 | 1.4 | 2.2 | 53 | 2 | 0.69 |
+| 24 | 215 | 34.6 | -2.0 | 2.7 | 1.6 | 2.3 | 66 | 2 | 0.68 |
+| 26 | 221 | 30.6 | -2.0 | 3.2 | 1.1 | 2.6 | 93 | 3 | 0.68 |
+| 28 | 228 | 26.6 | -2.0 | 3.7 | 1.9 | 2.6 | 91 | 3 | 0.70 |
+| 30 | 235 | 22.6 | -2.0 | 4.0 | 1.4 | 2.9 | 108 | 3 | 0.69 |
+| 32 | 242 | 18.6 | -2.0 | 3.9 | 1.5 | 2.8 | 106 | 2 | 0.69 |
+| 34 | 249 | 14.7 | -2.1 | 3.8 | 1.6 | 2.6 | 106 | 2 | 0.67 |
+| 36 | 255 | 10.7 | -2.0 | 3.8 | 1.7 | 2.5 | 107 | 2 | 0.68 |
+| 38 | 262 | 7.9 | -0.7 | 3.8 | 1.8 | 2.4 | 109 | 2 | 0.68 |
+| 40 | 268 | 6.3 | -1.1 | 3.6 | 1.5 | 2.4 | 115 | 1 | 0.66 |
+| 42 | 274 | 4.0 | -1.1 | 3.2 | 1.4 | 2.1 | 115 | 1 | 0.67 |
+| 44 | 279 | 2.0 | -1.0 | 3.0 | 1.1 | 2.0 | 122 | 1 | 0.67 |
+| 46 | 284 | 0.4 | +0.3 | 1.6 | 0.8 | 0.9 | 128 | 3 | 0.70 |
+| 48 | 285 | 0.3 | -0.0 | 0.0 | 0.7 | 0.7 | 340 | 0 | 0.36 |
+| 50 | 285 | 0.3 | -0.0 | 0.0 | 0.9 | 0.9 | 340 | 0 | 0.00 |
+| 52 | 285 | 0.3 | -0.0 | 0.0 | 1.0 | 1.0 | 340 | 0 | 0.00 |
+| 54 | 285 | 0.3 | +0.0 | 0.0 | 0.5 | 0.5 | 340 | 0 | 0.00 |
+
+stop: script acts 3.3 s after the loss; 10 s later 200 m from home, 54.0 m high, moving 2.7 m/s through the air; largest climb over the height at the loss +1.6 m, lowest sink rate -2.4 m/s
+sinking: 32.4 s, 87 m over the ground, of it 62 m by its own motion and 48 m by the wind; own motion 1.9 m/s as a straight line, 2.4 m/s along its path; last 10 s 2.2 m/s -> LASTED
+sink rate over 1 s while sinking: 0.2 to 2.7 m/s; largest lean 9 deg
+
+TOUCH 45.7 s after the loss: **283 m from home** (-65.9 north, 275.6 east), line 350; sink 0.94 m/s, line 1.2; side speed 2.62 m/s; lean 1 deg; farthest after the loss 285 m, at the end of the record 285 m
+motors after the touch: off 3.30 s after it; stopped in the air: no; highest output 0.81, over 0.85 for 0.00 s, at full 0.00 s
+after the touch: largest lean 7 deg, at the end 0 deg (over 45 = fell over), highest point 0.5 m
+motors from the loss to the touch: highest output 0.81, over 0.85 for 0.00 s (line 0.5 in normal flights), at full 0.00 s, line 0
+calculated by the rule of where441.py, unchanged, for this very moment: only with the wind 252 m; own motion straight on 233 to 273; turning on as recorded 291 to 306; half as fast 271 to 327; largest one straight away from home 356
+
+### T450_both_w1, from the autopilot's log (seconds after the loss)
+
+scripts on the card ['entry.lua', 'landing.lua', 'spin_cap.lua']; start text: ['landing.lua loaded: TRIAL T-450, stops motors']
+script acts at 3.37; that message 1 times
+radio contact: 'failsafe off' 25.36, 'on' again 27.28, so frames from about 25.32 to 26.10 = **0.78 s**; the script was told 'radio good' for about 1.74 s; height 32.0 m
+sinks 1.99 m/s in the 5 s before, 10.1 m in the 5 s from the contact on: time lost against 2.0 m/s **-0.05 s**, against the 5 s before -0.07 s; lowest sink rate from the contact to 3 s later 1.92 m/s, in the 5 s before 1.88
+modes from the loss on: +1.20 1, +3.37 20, +25.66 18, +25.69 20
+time in another mode than QLAND (20) from the script's message to the touch: 0.03 s
+touch 45.72; script stops the motors 3.21 s after it; in the air below 10 m (9.4 s): lowest throttle 0.00, longest window of the touch test 0.04 s of 1.5
+script memory (SCR, 12192 lines, SCR_HEAP_SIZE 100000.0): largest Total_mem 81610, first 79419, last 81232; largest Run_mem by script {'landing.lua': 1414, 'spin_cap.lua': 855, 'entry.lua': 1329}; longest run, us {'landing.lua': 1666, 'spin_cap.lua': 833, 'entry.lua': 1666}; before arming 3549 lines
+pre-arm texts: [(30.7, 'PreArm: AHRS: not using configured AHRS type'), (30.7, 'PreArm: Battery 1 below minimum arming voltage'), (47.8, 'PreArm: Battery 1 below minimum arming voltage')]
+memory or script fault texts: []
+
+### Another moment of the lap (calculation)
+
+T450_both_w2: way through the air from the loss to the touch, 45.0 s: 153 m ahead, 8 m to the right; touch 346 m from home; wind met / wind by the formula 1.00
+T450_both_w1: way through the air from the loss to the touch, 45.7 s: 151 m ahead, 12 m to the right; touch 283 m from home; wind met / wind by the formula 1.00
+
+| way of | wind at the hand | wind x | the rule at the flight's own moment | flown | farthest of 1781 moments | less the difference at the flown moment | outside 350 m |
+|---|---|---|---|---|---|---|---|
+| T450_both_w2 | 2.0 | 1.10 | 355 | 346 | 369 | 360 | 2.0 % |
+| T450_both_w2 | 2.0 | 1.00 | 345 | 346 | 358 | 359 | 0.7 % |
+| T450_both_w2 | 1.0 | 1.10 | 355 | 346 | 312 | 304 | 0.0 % |
+| T450_both_w2 | 1.0 | 1.00 | 345 | 346 | 308 | 309 | 0.0 % |
+| T450_both_w1 | 2.0 | 1.10 | 286 | 283 | 366 | 363 | 1.6 % |
+| T450_both_w1 | 2.0 | 1.00 | 282 | 283 | 355 | 356 | 0.3 % |
+| T450_both_w1 | 1.0 | 1.10 | 286 | 283 | 309 | 307 | 0.0 % |
+| T450_both_w1 | 1.0 | 1.00 | 282 | 283 | 305 | 306 | 0.0 % |

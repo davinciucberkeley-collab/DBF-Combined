@@ -156,6 +156,7 @@ def window(m):
     return 1.33, 0.80 * tw_cap
 
 # ---------------------------------------------------------------- start plant + SITL
+import prearm_check; CARD = os.path.join(run, "scripts"); prearm_check.scripts_fit(CARD)      # T-448: a script the autopilot would not load stops the run here
 plant = subprocess.Popen([sys.executable, os.path.join(HERE, "a_plant.py"), json.dumps(cfg)], stdout=open(os.path.join(run, "plant.log"), "w"), stderr=subprocess.STDOUT)
 time.sleep(1.5)
 env = dict(os.environ); env["PATH"] = SITL + os.pathsep + env["PATH"]
@@ -243,7 +244,7 @@ def cmd(**kw):
     c.update(kw); json.dump(c, open(os.path.join(run, "cmd.json"), "w")); os.utime(os.path.join(run, "cmd.json"), None)
 
 QSTAB, FBWA, CRZ, QHOV, RTLm, QLOI = 1100, 1300, 1425, 1556, 1685, 1817
-res = dict(tag=tag, landing=LAND or "off", fence_quiet_low_battery=QUIET, args=sys.argv[2:], case=case, mass=MASS, cfg=cfg, marks={})
+res = dict(tag=tag, landing=LAND or "off", fence_quiet_low_battery=QUIET, args=sys.argv[2:], case=case, mass=MASS, cfg=cfg, marks={}, scripts=sorted(os.listdir(CARD)) if os.path.isdir(CARD) else [])      # T-449 G4: what was on the card
 mk = res["marks"]
 def bank_pwm(deg):
     """roll stick for a bank demand, deg (right positive); RC1 range as loaded (A.param or the firmware default)"""
@@ -393,7 +394,8 @@ def stall_test():
 def settle():
     """T-403: the real aircraft cannot be armed before the main position estimator is in use (AP_AHRS.cpp pre_arm_check, "not using configured AHRS type"). ARMING_CHECK is 0 here, and until 2026-12-24 every flight was armed after 30 s, flew on the
     backup estimator and changed over in the air 51 to 64 s after the start: a jump of the target that leaned the aircraft to 40 deg in a hover (T402_hold180)"""
-    run_for(30); ok = run_for(90, lambda: seen("EKF3 active")); res["estimator_ready"] = ok; assert ok, "main estimator never in use"; run_for(3)
+    run_for(30); ok = run_for(90, lambda: seen("EKF3 active")); res["estimator_ready"] = ok; assert ok, "main estimator never in use"; m.mav.command_long_send(m.target_system, m.target_component, 401, 0, 0, 0, 0, 0, 0, 0, 0); run_for(3)      # 401 = run the pre-arm checks now, with the main estimator in use (T-448; tried in T-450)
+    prearm_check.check(events, os.listdir(CARD) if os.path.isdir(CARD) else [], float(d["SIM_BATT_VOLTAGE"]), float(d["BATT_ARM_VOLT"]))      # T-448: the arm command goes past the pre-arm checks, so every message without an explanation stops the run here
 def hover_setup(alt_goal, hold=40.0):
     settle()
     m.mav.command_long_send(m.target_system, m.target_component, 400, 0, 1, 21196, 0, 0, 0, 0, 0)

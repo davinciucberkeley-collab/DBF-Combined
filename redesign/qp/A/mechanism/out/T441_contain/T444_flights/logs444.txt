@@ -1,0 +1,20 @@
+
+T444_both_a340: touch 45.32 s after the loss, motors off 7.77 s after the touch; barometer noise of the simulator 0.2 m
+  throttle for the last time over the line 0.206: 2.64 s after the touch; largest and smallest logged height from there on -0.14 and -0.53 m
+  window of the touch test starts, s after the touch: 0.00, 1.21, 2.12, 2.55, 2.68, 3.03, 3.12, 3.20, 3.42, 4.20, 4.33, 5.11, 5.93, 6.71, 6.80
+  height smoothed over 0.2 s: motors off 3.7 s after the touch
+  height smoothed over 0.5 s: motors off 3.7 s after the touch
+  height smoothed over 1.0 s: motors off 3.7 s after the touch
+  without the height: motors off 3.7 s after the touch
+  s after the loss: error of the main estimator / of the other one, deg: 2: 0.1 / 0.7, 6: 0.4 / 5.0, 8: 0.4 / 14.3, 9: 0.4 / 12.9, 10: 0.4 / 10.8, 11: 0.4 / 0.4, 12: 0.4 / 0.4, 14: 0.4 / 0.4, 16: 0.5 / 0.5, 20: 0.6 / 0.6, 25: 1.1 / 1.1, 30: 1.9 / 1.9, 35: 2.1 / 2.1, 40: 1.7 / 1.7, 44: 1.0 / 1.0
+  the change-over: -116.1 s AHRS: DCM active, 10.1 s AHRS: DCM active
+
+T444_both_calm: touch 46.74 s after the loss, motors off 2.17 s after the touch; barometer noise of the simulator 0.2 m
+  throttle for the last time over the line 0.206: 1.22 s after the touch; largest and smallest logged height from there on -0.15 and -0.42 m
+  window of the touch test starts, s after the touch: 0.96, 1.18, 1.27
+  height smoothed over 0.2 s: motors off 2.3 s after the touch (the log ends before)
+  height smoothed over 0.5 s: motors off 2.3 s after the touch (the log ends before)
+  height smoothed over 1.0 s: motors off 2.3 s after the touch (the log ends before)
+  without the height: motors off 2.3 s after the touch (the log ends before)
+  s after the loss: error of the main estimator / of the other one, deg: 2: 0.1 / 0.7, 6: 0.2 / 4.4, 8: 0.3 / 13.4, 9: 0.3 / 12.2, 10: 0.3 / 10.0, 11: 0.4 / 0.4, 12: 0.4 / 0.4, 14: 0.5 / 0.5, 16: 0.6 / 0.6, 20: 0.7 / 0.7, 25: 1.1 / 1.1, 30: 1.8 / 1.8, 35: 1.8 / 1.8, 40: 1.2 / 1.2, 44: 0.6 / 0.6
+  the change-over: -115.5 s AHRS: DCM active, 10.1 s AHRS: DCM active

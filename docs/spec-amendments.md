@@ -4579,3 +4579,76 @@ Verbatim (Dillon, answering "Should I push this commit to redesign/v1 on GitHub?
 > Push it
 
 Reading: the go for one push of `redesign/v1` with commit 77892b98 and this record. No pull request, no merge, no purchase.
+
+## AM-467 — 2026-12-26 — Answers to four of the open decisions; two questions
+
+Verbatim (Dillon, in the audit conductor session, answering the list of eight open decisions from `docs/audits/2026-12-24-decision-fixes.md`, "Waiting on Dillon"):
+
+> Still hold the first order, drop the third servo, the 40 team hours a week can be extended, we will do practice landings, explain the gps and radio lost issue, and is the pole from a car accounted for in the budget?
+
+Reading, in the order of the list he answered:
+
+- **First order ($699.76, `redesign/qp/A/ORDER-TP1.csv`):** stays on hold. No purchase.
+- **Third servo (BOM line M01, 3 x $13.99):** his answer to "if prices rise by more than the $0.46 left, may the third servo go?" is yes. Conductor's reading: the servo stays in the list until a price rise needs the money; if he meant to drop it now, he will say so.
+- **Schedule:** the 40 team hours a week (AM-458 D16) are a minimum, not a cap. Conductor's reading: no test flight is cut for the hours alone; the plan may use more than 40 team hours a week. He named no upper figure.
+- **Landing by hand after a lost GPS:** the team flies with that risk after the practice landings (TEST-PLAN steps 5a and 5b), as recommended.
+- **GPS and radio lost together:** not decided; he asks for an explanation.
+- **Airspeed calibration on a pole from a car:** not decided; he asks whether the budget accounts for it.
+
+No commit, push, pull request, purchase or film render is asked for.
+
+## AM-468 — 2026-12-26 — Go for the first two simulated flights of the GPS-and-radio test
+
+Verbatim (Dillon, in the audit conductor session, answering "Fly the first 2 simulated flights of the GPS-and-radio test?"):
+
+> Yes, fly 2
+
+Reading: the go for stage 1 of `docs/audits/2026-12-26-T441-gps-and-radio-lost.md` section "Smallest flight set": two simulated flights with GPS and radio both lost at the far turn, one with wind from 340 deg and one without wind, and the trial change of `landing.lua` those two flights need. The pass lines written in that paper before the flights stay as they are. The other 21 flights of the set need a new go. No commit, push, pull request, purchase or film render is asked for; the flown aircraft settings (`A.param`, the scripts on the card) do not change on the strength of two flights.
+
+## AM-469 — 2026-12-26 — Go for the two simulated flights, given here as well
+
+Verbatim (Dillon, in the audit-fixes session, the button under "Prepare a trial script for losing GPS and radio, and fly the first 2 simulated flights?"):
+
+> Yes, two flights
+
+Reading: the same go as AM-468, for the same two flights. Both were already flown when it came (T-444). It is not read as a go for further flights: neither the other 21 of T-441 nor a repeat with a changed trial script. No commit, push or purchase is asked for.
+
+## AM-470 — 2026-12-26 — Go to repeat the two simulated flights with an improved trial script and a 5 s motor line
+
+Verbatim (Dillon, in the audit-fixes session, answering "Improve the trial script and repeat the two flights, with 5 s allowed until the motors stop?"):
+
+> Yes, two again
+
+Reading: the go for the two flights of T-444 once more, with a corrected trial copy of `landing.lua`, and Dillon's decision that the motors may run up to 5 s after the touch in this test (was 2 s in T-441). The other lines stay. The 21 further flights need a new go. No commit, push or purchase is asked for, and nothing on the aircraft changes.
+
+## AM-471 — 2026-12-26 — Go for two other simulated flights with a short radio contact
+
+Verbatim (Dillon, in the audit-fixes session, answering "Fly these two simulated flights?"):
+
+> Yes, fly the two
+
+Reading: two simulated flights with GPS and radio both lost, one in 2.0 m/s and one in 1.0 m/s of wind, each with the radio back for a moment on the way down, and the small addition to the trial runner that this needs. The pass lines stay: 350 m, 1.2 m/s of sink, motors off within 5 s of the touch (AM-470), no motor at full. No further flight, commit, push or purchase is asked for, and nothing on the aircraft changes.
+
+## AM-472 — 2026-12-26 — Go to close the gaps of the trial script and fly the other 21 simulated flights
+
+Verbatim (Dillon, in the audit-fixes session, answering "Fix the trial script's gaps, then fly the other 21 simulated flights?"):
+
+> Yes, fix and fly
+
+Reading: the go for a further trial copy of `landing.lua` that closes the open gaps of T-450 section 7, a fresh review of it before the flights, and then the 21 flights of stage 2 in `docs/audits/2026-12-26-T441-gps-and-radio-lost.md` section 5, once each. The pass lines stay: 350 m, 1.2 m/s of sink, motors off within 5 s of the touch (AM-470), no motor at full, same modes as today in the four single losses. No repeat and no further flight, no commit, push or purchase is asked for, and nothing on the aircraft changes.
+
+## AM-473 — 2026-12-26 — Go for the warning about the levers SB and SC on the flight card
+
+Verbatim (Dillon, in the audit-fixes session, answering "Add the warning about SB and SC to the flight card?"):
+
+> Add the warning
+
+Reading: one warning on the flight card, as proposed: "SC up: never SB down. With the throttle stick at the bottom the motors stop pulling and the aircraft falls." The conductor adds "In the air" and the exception of the last resort, because the preflight list and the lever table use this position. No setting, script or other file of the aircraft changes. No commit, push or purchase is asked for.
+
+## AM-474 — 2026-12-26 — Commit the work on GPS and radio loss
+
+Verbatim (Dillon, in the audit-fixes session, answering "Commit this work?"):
+
+> Commit the working tree changes with a sensible message.
+
+Reading: the go for one local commit on `redesign/v1` of the work of T-439 to T-455 and the changed record files. No push, no pull request, no merge. The raw simulation files, the private meeting transcript and the other older untracked files stay out, as named before the question.
