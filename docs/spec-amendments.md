@@ -4652,3 +4652,11 @@ Verbatim (Dillon, in the audit-fixes session, answering "Commit this work?"):
 > Commit the working tree changes with a sensible message.
 
 Reading: the go for one local commit on `redesign/v1` of the work of T-439 to T-455 and the changed record files. No push, no pull request, no merge. The raw simulation files, the private meeting transcript and the other older untracked files stay out, as named before the question.
+
+## AM-475 — 2026-12-26 — Push the work on GPS and radio loss
+
+Verbatim (Dillon, in the audit-fixes session, answering "Push this commit to redesign/v1 on GitHub?"):
+
+> Push it
+
+Reading: the go for one push of `redesign/v1` with commit f920e1bd and this record. No pull request, no merge, no purchase.
